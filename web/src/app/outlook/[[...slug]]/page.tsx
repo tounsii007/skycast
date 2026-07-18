@@ -8,7 +8,11 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryName } from "@/lib/seo/place-format";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import { localizedCountry } from "@/lib/place-i18n";
+import { tstr } from "@/lib/i18n-server";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
 /** A valid 2-letter slug[0] → its English country name, else "" (bare /outlook or junk). */
 function outlookCountry(slug?: string[]): string {
@@ -26,12 +30,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const { slug } = await params;
   const country = outlookCountry(slug);
   if (!country) return {};
-  const cc = (slug![0] || "").toLowerCase();
-  return viewMetadata({
-    title: `${country} 16-Day Weather Outlook`,
-    description: `The 16-day weather outlook for ${country}: a country-wide, day-by-day temperature and rain-chance heatmap for the next two weeks.`,
-    path: `/outlook/${cc}`,
-    og: { eyebrow: "16-Day Outlook", title: country, subtitle: "Country-wide two-week trend" },
+  const cc = (slug![0] || "").toUpperCase();
+  // English x-default for /outlook/<cc> + reciprocal hreflang cluster to the localized
+  // /<lang>/outlook/<cc> twins (titleFor is evaluated per effective language).
+  return localizedViewMetadata({
+    view: "outlook",
+    lang: "en",
+    path: `/outlook/${cc.toLowerCase()}`,
+    titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: localizedCountry(cc, l, countryName(cc)) }),
+    descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: localizedCountry(cc, l, countryName(cc)) }),
+    ogEyebrow: "16-Day Outlook",
+    ogSubtitle: "Country-wide two-week trend",
   });
 }
 

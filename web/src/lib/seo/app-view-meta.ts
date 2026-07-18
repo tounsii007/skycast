@@ -19,8 +19,8 @@ import { tstr } from "@/lib/i18n-server";
 export function localizedViewMetadata(opts: {
   view: string;
   lang: string;
-  titleKey: string;
-  descKey: string;
+  titleKey?: string;
+  descKey?: string;
   path: string;
   ogEyebrow?: string;
   ogSubtitle?: string;
@@ -28,13 +28,19 @@ export function localizedViewMetadata(opts: {
    *  VIEW_SEO-backed isViewTranslated(view, lang). Views that live outside VIEW_SEO
    *  (e.g. /pro, whose copy is in pro-faq) pass their own predicate. */
   isTranslated?: (lang: string) => boolean;
+  /** Dynamic title/description for parameterised views (per-country /outlook/<cc>,
+   *  per-pair /compare/<a-vs-b>): called with the EFFECTIVE language (the route language
+   *  when translated, else "en") so the returned string is already in the right language.
+   *  Takes precedence over titleKey/descKey. */
+  titleFor?: (effLang: string) => string;
+  descFor?: (effLang: string) => string;
 }): Metadata {
   const { view, lang, titleKey, descKey, path } = opts;
   const nativelyTranslated = opts.isTranslated ?? ((l: string) => isViewTranslated(view, l));
   const translated = lang !== "en" && lang !== "en-US" && nativelyTranslated(lang);
   const effLang = translated ? lang : "en";
-  const title = tstr(effLang, titleKey);
-  const description = tstr(effLang, descKey);
+  const title = opts.titleFor ? opts.titleFor(effLang) : tstr(effLang, titleKey ?? "");
+  const description = opts.descFor ? opts.descFor(effLang) : tstr(effLang, descKey ?? "");
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
 
   const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };

@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isSeoLang } from "@/lib/seo/i18n-seo";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { countryName } from "@/lib/seo/place-format";
+import { localizedCountry } from "@/lib/place-i18n";
+import { tstr } from "@/lib/i18n-server";
+import { OutlookView } from "@/components/outlook/OutlookView";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+
+/** Valid 2-letter cc from slug[0], else "" (bare /outlook). Mirrors the top-level route. */
+function outlookCc(slug?: string[]): string {
+  const cc = (slug?.[0] || "").toUpperCase();
+  return cc.length === 2 && countryName(cc).toUpperCase() !== cc ? cc : "";
+}
+
+// Localized twin of /outlook/[[...slug]]. Bare /<lang>/outlook = localized hub; the
+// per-country /<lang>/outlook/<cc> gets a localized title/H1 (localizedCountry + the
+// outlook.country* templates); /<lang>/outlook/<cc>/<day> canonicalises to /<lang>/outlook/<cc>.
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug?: string[] }> }): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const cc = outlookCc(slug);
+  if (!cc) {
+    return localizedViewMetadata({ view: "outlook", lang, titleKey: "page.outlookTitle", descKey: "page.outlookDesc", path: "/outlook", ogEyebrow: "16-Day Outlook", ogSubtitle: "Highs · lows · rain chance · heatmap" });
+  }
+  const country = (l: string) => localizedCountry(cc, l, countryName(cc));
+  return localizedViewMetadata({
+    view: "outlook",
+    lang,
+    path: `/outlook/${cc.toLowerCase()}`,
+    titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: country(l) }),
+    descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: country(l) }),
+    ogEyebrow: "16-Day Outlook",
+    ogSubtitle: "Country-wide two-week trend",
+  });
+}
+
+export default async function LocalizedOutlookPage({ params }: { params: Promise<{ lang: string; slug?: string[] }> }) {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const cc = outlookCc(slug);
+  const cname = cc ? localizedCountry(cc, lang, countryName(cc)) : "";
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="outlook" lang={lang} />
+      <ViewBreadcrumb titleKey="page.outlookTitle" className="mb-2" lang={lang} />
+      {cc ? (
+        <header className="mb-3">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{interp(tstr(lang, "outlook.countryH1"), { country: cname })}</h1>
+          <p className="mt-0.5 text-sm text-ink-soft">{interp(tstr(lang, "outlook.countryLead"), { country: cname })}</p>
+        </header>
+      ) : (
+        <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" lang={lang} />
+      )}
+      <ViewIntro view="outlook" lang={lang} />
+      <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="outlook" lang={lang} />
+      <ViewExplore view="outlook" />
+    </div>
+  );
+}
