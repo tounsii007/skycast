@@ -317,6 +317,17 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
           <polygon points="0,256 160,150 320,256" fill="#cfe4f7" /><polygon points="120,256 320,120 520,256" fill="#dcecfa" />
           <polygon points="380,256 560,160 740,256" fill="#cfe4f7" />
           <polygon points="120,256 320,120 380,182 300,256" fill="#ffffff" opacity="0.8" />
+          {/* Lit ice-festival sculpture (a little ice castle) */}
+          <g transform="translate(356 196)">
+            <rect x="0" y="0" width="88" height="60" rx="2" fill="#bfe3f7" opacity="0.9" />
+            <rect x="0" y="0" width="88" height="60" rx="2" fill="#60a5fa" opacity="0.15" />
+            <rect x="-8" y="-16" width="20" height="20" fill="#d7eefc" /><rect x="76" y="-16" width="20" height="20" fill="#d7eefc" />
+            <rect x="32" y="-28" width="24" height="30" fill="#e8f6ff" />
+            <rect x="34" y="30" width="20" height="30" fill="#7ec3ea" opacity="0.6" />
+            <circle cx="44" cy="16" r="4" fill="#fff7d6" style={{ animation: A("evTwinkle 2.4s ease-in-out infinite") }} />
+          </g>
+          {/* Bundled-up visitors */}
+          <Crowd reduce={reduce} fill="#3a4a63" baseline={300} count={14} />
           <Fallers kind="snow" accent={accent} reduce={reduce} />
         </>
       );
@@ -452,17 +463,27 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "racket":
       return (
         <>
+          {/* Stadium stands + crowd behind the court */}
+          <rect y="150" width="800" height="62" fill="#1f6b45" opacity="0.35" />
+          <Crowd reduce={reduce} fill="#1c5138" baseline={210} count={32} />
           {/* Court */}
-          <rect y="250" width="800" height="70" fill="#2f7d4f" />
-          <rect x="120" y="262" width="560" height="50" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.8" />
-          <line x1="400" y1="256" x2="400" y2="316" stroke="#ffffff" strokeWidth="2" opacity="0.8" />
-          {/* Bouncing ball */}
-          <circle cx="360" cy="210" r="12" fill={accent} stroke="#65a30d" strokeWidth="1.5" style={{ animation: A("evBounce 1.4s ease-in-out infinite"), transformOrigin: "360px 210px" }} />
-          {/* Racket */}
-          <g transform="translate(470 150) rotate(24)">
-            <ellipse cx="0" cy="0" rx="34" ry="44" fill="none" stroke="#1f2937" strokeWidth="6" />
-            <line x1="0" y1="44" x2="0" y2="96" stroke="#1f2937" strokeWidth="8" strokeLinecap="round" />
+          <rect y="248" width="800" height="72" fill="#2f7d4f" />
+          <rect x="120" y="258" width="560" height="58" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.85" />
+          <line x1="400" y1="248" x2="400" y2="316" stroke="#ffffff" strokeWidth="2" opacity="0.85" />
+          {/* Net across the middle */}
+          <g stroke="#e5e7eb">
+            <line x1="110" y1="238" x2="110" y2="290" strokeWidth="3" /><line x1="690" y1="238" x2="690" y2="290" strokeWidth="3" />
+            <line x1="110" y1="242" x2="690" y2="242" strokeWidth="3" />
+            {Array.from({ length: 30 }).map((_, i) => (<line key={i} x1={110 + i * 19.3} y1="242" x2={110 + i * 19.3} y2="276" strokeWidth="0.7" opacity="0.5" />))}
           </g>
+          {/* Player silhouette mid-swing */}
+          <g transform="translate(250 214)" fill="#111827" stroke="#111827">
+            <circle cx="0" cy="-42" r="9" />
+            <path d="M0 -34 L-4 -6 M0 -20 L-20 -30 M0 -20 L22 -34 M-4 -6 L-16 22 M-4 -6 L14 20" strokeWidth="6" strokeLinecap="round" fill="none" />
+            <g transform="translate(22 -34) rotate(-32)"><ellipse cx="0" cy="-14" rx="12" ry="16" fill="none" strokeWidth="4" /><line x1="0" y1="2" x2="0" y2="18" strokeWidth="5" strokeLinecap="round" /></g>
+          </g>
+          {/* Bouncing ball */}
+          <circle cx="470" cy="200" r="11" fill={accent} stroke="#65a30d" strokeWidth="1.5" style={{ animation: A("evBounce 1.4s ease-in-out infinite"), transformOrigin: "470px 200px" }} />
         </>
       );
 
