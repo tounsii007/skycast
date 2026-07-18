@@ -1200,6 +1200,41 @@ export const EVENTS: Record<string, SkyEvent> = {
     eventType: "Festival",
     primary: { city: "Tunis", lat: 36.8065, lon: 10.1815 },
   },
+  "ghriba-pilgrimage-djerba": {
+    slug: "ghriba-pilgrimage-djerba",
+    name: "El Ghriba Pilgrimage",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "Lag BaOmer (April/May)",
+    blurb: "the annual Jewish pilgrimage to the El Ghriba synagogue in Erriadh, Djerba — one of Africa's oldest",
+    // Held on Lag BaOmer (33rd day of the Omer, a Hebrew-calendar date), so there is no clean
+    // Gregorian rule: the computed dates are pinned per year (2-day gathering ending on Lag
+    // BaOmer), with an approximate May fallback flagged provisional for unpinned years.
+    schedule: {
+      kind: "annual",
+      rule: { type: "fixed", startMonth: 5, startDay: 14, durationDays: 1 },
+      ruleExact: false,
+      known: {
+        2025: ["2025-05-15", "2025-05-16"],
+        2026: ["2026-05-04", "2026-05-05"],
+        2027: ["2027-05-24", "2027-05-25"],
+        2028: ["2028-05-13", "2028-05-14"],
+      },
+    },
+    eventType: "Festival",
+    primary: { city: "Djerba", lat: 33.8144, lon: 10.8592 },
+  },
+  "djerba-ulysses-festival": {
+    slug: "djerba-ulysses-festival",
+    name: "Djerba Ulysses Festival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "spring (dates vary)",
+    blurb: "Djerba's cultural festival celebrating the island's Homeric legend as the land of the Lotus-eaters",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 4, startDay: 20, durationDays: 3 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Djerba", lat: 33.8756, lon: 10.8571 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);

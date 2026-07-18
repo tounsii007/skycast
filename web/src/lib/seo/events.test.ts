@@ -230,7 +230,13 @@ describe("Tunisia batch", () => {
   });
   it("all Tunisian events map to the Africa region bucket", () => {
     const tn = Object.values(EVENTS).filter((e) => e.countryCode === "TN");
-    expect(tn.length).toBeGreaterThanOrEqual(11);
+    expect(tn.length).toBeGreaterThanOrEqual(13);
+  });
+  it("Ghriba pilgrimage — pinned Lag BaOmer dates, provisional beyond", () => {
+    // 2027 edition is pinned (Lag BaOmer 25 May 2027), so exact.
+    expect(editionInYear("ghriba-pilgrimage-djerba", 2027)).toMatchObject({ start: "2027-05-24", end: "2027-05-25", exact: true });
+    // Beyond the pinned window it falls back to the approximate rule (provisional).
+    expect(editionInYear("ghriba-pilgrimage-djerba", 2030).exact).toBe(false);
   });
 });
 
