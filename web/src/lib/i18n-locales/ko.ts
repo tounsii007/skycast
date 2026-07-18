@@ -647,6 +647,8 @@ export const ui: Record<string, string> = {
  "page.airQualityTitle": "대기질",
  "page.airQualityDesc": "실시간 대기질 지수와 오염물질 수치 — PM2.5, PM10, NO₂, O₃ 등 — 도시별 건강 영향을 한눈에 확인하세요.",
  "page.airQualityLocalCta": "내 위치의 대기질 보기",
+ "cmp.metaTitle": "{a} vs {b} 날씨 — 나란히 비교",
+ "cmp.metaDesc": "{a}와 {b}의 날씨를 실시간으로 비교하세요: 기온, 체감, 바람, 습도, 자외선, 비 — 오늘 어디 조건이 더 좋은지 확인하세요.",
  "sev.outlook": "대류 전망",
  "sev.tier.none": "없음",
  "sev.tier.marginal": "미미",

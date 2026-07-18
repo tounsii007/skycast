@@ -647,6 +647,8 @@ export const ui: Record<string, string> = {
  "page.airQualityTitle": "Chất lượng không khí",
  "page.airQualityDesc": "Chỉ số chất lượng không khí và nồng độ chất ô nhiễm theo thời gian thực — PM2.5, PM10, NO₂, O₃ và nhiều hơn nữa — kèm đánh giá sức khỏe rõ ràng cho mọi thành phố.",
  "page.airQualityLocalCta": "Xem chất lượng không khí nơi bạn ở",
+ "cmp.metaTitle": "Thời tiết {a} vs {b} — so sánh song song",
+ "cmp.metaDesc": "So sánh thời tiết tại {a} và {b} ngay bây giờ: nhiệt độ, cảm giác, gió, độ ẩm, UV và mưa — xem hôm nay nơi nào có điều kiện tốt hơn.",
  "sev.outlook": "Triển vọng đối lưu",
  "sev.tier.none": "Không có",
  "sev.tier.marginal": "Cận biên",

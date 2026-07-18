@@ -647,6 +647,8 @@ export const ui: Record<string, string> = {
  "page.airQualityTitle": "大気質",
  "page.airQualityDesc": "リアルタイムの大気質指数と汚染物質濃度（PM2.5、PM10、NO₂、O₃ など）を、どの都市でも健康への影響がひと目でわかる形でお届けします。",
  "page.airQualityLocalCta": "現在地の大気質を見る",
+ "cmp.metaTitle": "{a} vs {b} の天気 — 並べて比較",
+ "cmp.metaDesc": "{a} と {b} の天気をリアルタイムで比較：気温、体感、風、湿度、UV、雨 — 今日どちらの条件が良いかがわかります。",
  "sev.outlook": "対流の見通し",
  "sev.tier.none": "なし",
  "sev.tier.marginal": "わずか",

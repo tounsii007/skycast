@@ -647,6 +647,8 @@ export const ui: Record<string, string> = {
  "page.airQualityTitle": "空气质量",
  "page.airQualityDesc": "实时空气质量指数与污染物浓度——PM2.5、PM10、NO₂、O₃ 等——为每座城市提供清晰的健康提示。",
  "page.airQualityLocalCta": "查看你所在位置的空气质量",
+ "cmp.metaTitle": "{a} vs {b} 天气 — 并排对比",
+ "cmp.metaDesc": "实时对比 {a} 和 {b} 的天气：气温、体感、风、湿度、紫外线和降雨 — 看看今天哪里条件更好。",
  "sev.outlook": "对流展望",
  "sev.tier.none": "无",
  "sev.tier.marginal": "边缘",
