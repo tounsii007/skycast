@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EVENTS } from "@/lib/seo/events";
 import { currentEdition as currentEventEdition, editionPhase, daysUntil } from "@/lib/seo/event-schedule";
 import { currentEdition as oktoberfestEdition } from "@/lib/seo/oktoberfest";
+import { continentOf, type Continent } from "@/lib/continents";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, collectionPageLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -11,6 +12,12 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 export const revalidate = 1800;
 
 const PATH = "/event-weather";
+// Continent bucket → the region key the hub groups by (and its i18n label evh.reg.<key>).
+const REGION_KEY: Record<Continent, string> = {
+  Europe: "europe", Africa: "africa", "N.America": "northAmerica",
+  "S.America": "southAmerica", Asia: "asia", Oceania: "oceania", Other: "other",
+};
+
 const TITLE = "Event Weather — Forecasts & Climate for the World's Biggest Events";
 const DESC =
   "Weather for the world's biggest recurring events — Oktoberfest, the World Cup, marathons, Grands Prix and more. Exact dates, the climate to expect, and a live forecast as each one nears.";
@@ -46,7 +53,7 @@ export default function EventWeatherHub() {
       phase = editionPhase(ed);
       days = Math.max(daysUntil(ed), 0);
     }
-    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, start, end, year, phase, daysUntil: days });
+    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], start, end, year, phase, daysUntil: days });
   }
   // Soonest first: running events (daysUntil 0) lead, then by days to start, ties by name.
   cards.sort((a, b) => a.daysUntil - b.daysUntil || a.name.localeCompare(b.name));

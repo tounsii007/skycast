@@ -19,12 +19,17 @@ export interface HubCard {
   city: string;
   countryCode: string;
   country: string;
+  /** Region key (europe/africa/northAmerica/…) for grouping + the evh.reg.<key> label. */
+  region: string;
   start: string; // ISO
   end: string; // ISO
   year: number;
   phase: EventPhase;
   daysUntil: number;
 }
+
+// Fixed continent order for the grouped sections + jump-nav.
+const REGION_ORDER = ["europe", "africa", "northAmerica", "southAmerica", "asia", "oceania", "other"] as const;
 
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
@@ -54,6 +59,28 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
           ? t("ev.startsTomorrow")
           : interp(t("ev.countdown"), { days: fmtNum(c.daysUntil, tag) });
 
+  // Group cards by region (cards arrive already sorted soonest-first, so each group stays
+  // sorted). Only regions that actually have events get a section + a jump-nav chip.
+  const groups = REGION_ORDER.map((r) => ({ region: r, items: cards.filter((c) => c.region === r) })).filter((g) => g.items.length > 0);
+
+  const renderCard = (c: HubCard) => (
+    <motion.li key={c.slug} variants={item}>
+      <Link
+        href={`/event-weather/${c.slug}`}
+        className="group flex h-full items-center justify-between gap-3 rounded-2xl glass px-4 py-3.5 transition hover:ring-1 hover:ring-brand/30"
+      >
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
+          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
+            <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
+            <span className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
+          </div>
+        </div>
+        <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
+      </Link>
+    </motion.li>
+  );
+
   return (
     <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
@@ -67,25 +94,25 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("evh.intro")}</p>
       </motion.header>
 
-      <motion.ul variants={container} className="grid gap-2.5 sm:grid-cols-2">
-        {cards.map((c) => (
-          <motion.li key={c.slug} variants={item}>
-            <Link
-              href={`/event-weather/${c.slug}`}
-              className="group flex h-full items-center justify-between gap-3 rounded-2xl glass px-4 py-3.5 transition hover:ring-1 hover:ring-brand/30"
-            >
-              <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
-                <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
-                  <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
-                  <span className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
-                </div>
-              </div>
-              <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
-            </Link>
-          </motion.li>
-        ))}
-      </motion.ul>
+      {/* Region jump-nav — anchors to each continent section. */}
+      {groups.length > 1 && (
+        <motion.nav variants={item} className="flex flex-wrap gap-2" aria-label={t("evh.heading")}>
+          {groups.map((g) => (
+            <a key={g.region} href={`#reg-${g.region}`} className="rounded-full glass px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:text-ink hover:ring-1 hover:ring-brand/30">
+              {t(`evh.reg.${g.region}`)} <span className="text-ink-dim">{g.items.length}</span>
+            </a>
+          ))}
+        </motion.nav>
+      )}
+
+      {groups.map((g) => (
+        <motion.section key={g.region} id={`reg-${g.region}`} variants={item} className="scroll-mt-20" aria-label={t(`evh.reg.${g.region}`)}>
+          <h2 className="mb-2.5 text-sm font-semibold text-ink">{t(`evh.reg.${g.region}`)}</h2>
+          <motion.ul variants={container} className="grid gap-2.5 sm:grid-cols-2">
+            {g.items.map(renderCard)}
+          </motion.ul>
+        </motion.section>
+      ))}
 
       {children && <motion.div variants={item}>{children}</motion.div>}
     </motion.div>
