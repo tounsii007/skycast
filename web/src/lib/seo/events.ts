@@ -4110,6 +4110,58 @@ export const EVENTS: Record<string, SkyEvent> = {
     theme: "music",
     primary: { city: "El Callao", lat: 7.35, lon: -61.83 },
   },
+  // ── Venezuela — Afro-Venezuelan drum & folk-music traditions (fixed saints' days). ────────
+  "fiesta-de-san-juan": {
+    slug: "fiesta-de-san-juan",
+    name: "Fiesta de San Juan Bautista",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "23–24 June",
+    blurb: "the UNESCO-listed Afro-Venezuelan drum festival of the Barlovento coast, centred on Curiepe",
+    // Feast of St John the Baptist, 24 June — a fixed date, exact.
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 6, startDay: 23, durationDays: 1 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Curiepe", lat: 10.47, lon: -66.3 },
+  },
+  "parranda-de-san-pedro": {
+    slug: "parranda-de-san-pedro",
+    name: "Parranda de San Pedro",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "29 June",
+    blurb: "a UNESCO-listed music-and-dance tradition of Guarenas and Guatire, honouring St Peter",
+    // Feast of St Peter, 29 June — a fixed date, exact.
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 6, startDay: 29, durationDays: 0 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Guatire", lat: 10.47, lon: -66.54 },
+  },
+  "tamunangue": {
+    slug: "tamunangue",
+    name: "Tamunangue (Fiesta de San Antonio)",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "13 June",
+    blurb: "a folk music-and-dance devotion to St Anthony in the state of Lara, centred on El Tocuyo",
+    // Feast of St Anthony of Padua, 13 June — a fixed date, exact.
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 6, startDay: 13, durationDays: 1 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "El Tocuyo", lat: 9.79, lon: -69.79 },
+  },
+  "fiesta-de-san-benito": {
+    slug: "fiesta-de-san-benito",
+    name: "Fiesta de San Benito",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "late December / early January",
+    blurb: "the chimbángeles drum festival for St Benedict, in the towns of southern Lake Maracaibo",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 27, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Bobures", lat: 9.15, lon: -71.03 },
+  },
 
   // ── Music festivals — Asia & Oceania. theme:"music". ─────────────────────────────────────
   "fuji-rock-festival": {
