@@ -46,7 +46,7 @@ export function generateMetadata(): Metadata {
   const t = hubStrings("en");
   const title = t("dir.metaTitle");
   const description = t("dir.metaDesc");
-  const canonical = `${SITE_URL}/cities`;
+  const canonical = `${SITE_URL}/weather-cities`;
   return {
     title,
     description,
@@ -61,8 +61,8 @@ export default async function CitiesDirectoryPage() {
   const popular = await buildPopular();
   const t = hubStrings("en");
   const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: "/" }, { name: t("dir.crumb"), url: "/cities" }]),
-    collectionPageLd({ path: "/cities", name: t("dir.h1"), description: t("dir.intro"), inLanguage: "en" }),
+    trailLd([{ name: t("home"), url: "/" }, { name: t("dir.crumb"), url: "/weather-cities" }]),
+    collectionPageLd({ path: "/weather-cities", name: t("dir.h1"), description: t("dir.intro"), inLanguage: "en" }),
     // The directory is, structurally, a collection of per-country weather hubs (the 500 city
     // links below are the HTML crawl bridge). Mirrors the /countries ItemList shape.
     itemListLd(t("dir.byCountry"), groups.map((g) => ({ name: countryName(g.cc), url: `/country/${g.countrySlug}` }))),
@@ -80,7 +80,7 @@ export default async function CitiesDirectoryPage() {
           country-first /countries hub (reduces internal browse-intent cannibalisation). */}
       <p className="mt-5 text-sm text-ink-soft">
         Prefer to start from a whole country? Browse{" "}
-        <Link href="/countries" className="font-medium text-brand hover:underline">weather by country</Link>.
+        <Link href="/weather-countries" className="font-medium text-brand hover:underline">weather by country</Link>.
       </p>
     </>
   );

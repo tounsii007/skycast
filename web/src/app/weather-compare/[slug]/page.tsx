@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // all consolidate to a single page (no duplicates). Showcase pairs stay self-canonical.
   const bareSlug = comparePairSlug(citySlug(a), citySlug(b));
   const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : (await isIndexableComparePair(bareSlug)) ? bareSlug : null;
-  const canonical = `${SITE_URL}/compare/${indexedSlug ?? slug}`;
+  const canonical = `${SITE_URL}/weather-compare/${indexedSlug ?? slug}`;
   // Index ONLY the canonical direction. "berlin-vs-hamburg" indexes; the reverse
   // "hamburg-vs-berlin" and any country-scoped form canonicalize to it but are noindex,
   // so a pair is never indexed in both directions (Google sees one URL per comparison).
@@ -114,8 +114,8 @@ export default async function ComparePage({ params }: Props) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript([
-            trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` }]),
-            webPageLd({ path: `/compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+            trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/weather-compare/${slug}` }]),
+            webPageLd({ path: `/weather-compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
           ]) }}
         />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -166,8 +166,8 @@ export default async function ComparePage({ params }: Props) {
     { q: interp(EN["cmp.faqQ2"], { a: a.name, b: b.name }), a: interp(EN["cmp.faqA2"], { a: a.name, b: b.name, ta: `${round(ba.temperature)}°C`, tb: `${round(bb.temperature)}°C` }) },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` }]),
-    webPageLd({ path: `/compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/weather-compare/${slug}` }]),
+    webPageLd({ path: `/weather-compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(faqs),
   ]);
 

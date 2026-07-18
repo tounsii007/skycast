@@ -125,24 +125,24 @@ export function SeoFooter() {
   ]);
   const cmpLinks: Array<[string, string]> = rotate(COMPARE_POOL, 2, off).map(([a, b, slug]) => [
     `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
-    `/compare/${slug}`,
+    `/weather-compare/${slug}`,
   ]);
   const explore: Array<[string, string]> = [
     [t("foot.bestHiking"), "/best-weather-for-hiking"],
     [t("foot.bestCycling"), "/best-weather-for-cycling"],
-    [t("foot.rainMap"), "/maps/rain"],
-    [t("foot.tempMap"), "/maps/temperature"],
-    [t("foot.windMap"), "/maps/wind"],
-    [t("foot.cloudMap"), "/maps/clouds"],
-    [t("foot.stormMap"), "/maps/lightning"],
-    [t("foot.news"), "/news/weather"],
+    [t("foot.rainMap"), "/weather-maps/rain"],
+    [t("foot.tempMap"), "/weather-maps/temperature"],
+    [t("foot.windMap"), "/weather-maps/wind"],
+    [t("foot.cloudMap"), "/weather-maps/clouds"],
+    [t("foot.stormMap"), "/weather-maps/lightning"],
+    [t("foot.news"), "/weather-news/weather"],
     ...btLinks,
     ...cmpLinks,
     [t("foot.oktoberfest"), "/event-weather/oktoberfest"],
     // The vertical index hubs (list ALL curated destinations) — better link targets
     // than a single example slug, and localized per language.
-    [hubStrings(code)("beach.crumb"), `${seoPrefix}/beach`],
-    [hubStrings(code)("ski.crumb"), `${seoPrefix}/ski`],
+    [hubStrings(code)("beach.crumb"), `${seoPrefix}/beach-weather`],
+    [hubStrings(code)("ski.crumb"), `${seoPrefix}/ski-weather`],
     [hubStrings(code)("bt.crumb"), `${seoPrefix}/best-time-to-visit`],
   ];
 
@@ -166,9 +166,9 @@ export function SeoFooter() {
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
-        <Link href="/countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
-        <Link href="/cities" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
-        <Link href="/compare" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
+        <Link href="/weather-countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
+        <Link href="/weather-cities" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
+        <Link href="/weather-compare" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
         <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
         <Link href="/imprint" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
         <Link href="/privacy" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>

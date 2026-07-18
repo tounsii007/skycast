@@ -206,18 +206,18 @@ export function intentFor(pageType: SeoPageType): IntentDefinition {
 // Keyed by the first meaningful path segment (or a compound for hub roots).
 const ROUTE_FAMILY: Record<string, SeoPageType> = {
   weather: "city-weather",
-  hourly: "hourly",
+  "hourly-weather": "hourly",
   climate: "climate",
-  history: "history",
+  "weather-history": "history",
   "best-time-to-visit": "best-time-to-visit",
-  travel: "travel",
-  outdoor: "outdoor",
-  longrange: "longrange",
+  "travel-weather": "travel",
+  "outdoor-weather": "outdoor",
+  "long-range-forecast": "longrange",
   "air-quality": "air-quality",
   pollen: "pollen",
-  aviation: "aviation",
-  airport: "aviation",
-  compare: "compare",
+  "aviation-weather": "aviation",
+  "airport-weather": "aviation",
+  "weather-compare": "compare",
 };
 
 /** Resolve a pathname (with or without a /<lang>/ prefix) to its owning page type, or

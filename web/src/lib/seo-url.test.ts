@@ -33,7 +33,7 @@ describe("seoUrlForLang", () => {
   });
 
   it("returns null for client-localized pages like /compare (no server lang prefix)", () => {
-    expect(seoUrlForLang("/compare/london-vs-paris", "de")).toBeNull();
+    expect(seoUrlForLang("/weather-compare/london-vs-paris", "de")).toBeNull();
   });
 
   it("falls back to the un-prefixed EN route for an unsupported target language", () => {

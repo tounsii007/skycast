@@ -33,7 +33,7 @@ export function mapLayerMetadata(layer: string, lang: string): Metadata {
   const title = t(`${layer}.title`);
   const description = t(`${layer}.desc`);
   const translated = lang !== "en" && hasMapsLocale(lang);
-  const path = `/maps/${layer}`;
+  const path = `/weather-maps/${layer}`;
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
 
   const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };
@@ -59,7 +59,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   const name = t(`${layer}.name`);
   const translated = lang !== "en" && hasMapsLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const mapHref = `${prefix}/map?overlay=${s.overlay}`;
+  const mapHref = `${prefix}/weather-map?overlay=${s.overlay}`;
 
   const h1 = t(`${layer}.h1`);
   const desc = t(`${layer}.desc`);
@@ -77,8 +77,8 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   ];
   const inLang = translated ? BCP47[lang as PageLang] : "en";
   const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: "/" }, { name: t("maps"), url: "/map" }, { name: h1, url: `${prefix}/maps/${layer}` }]),
-    webPageLd({ path: `${prefix}/maps/${layer}`, name: h1, dateModified: new Date().toISOString(), inLanguage: inLang }),
+    trailLd([{ name: t("home"), url: "/" }, { name: t("maps"), url: "/map" }, { name: h1, url: `${prefix}/weather-maps/${layer}` }]),
+    webPageLd({ path: `${prefix}/weather-maps/${layer}`, name: h1, dateModified: new Date().toISOString(), inLanguage: inLang }),
     faqLd(faqs),
   ]);
 
@@ -87,7 +87,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("home"), href: `${prefix}/` },
-        { label: t("maps"), href: `${prefix}/map` },
+        { label: t("maps"), href: `${prefix}/weather-map` },
         { label: name },
       ]} />
 
@@ -157,7 +157,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
         <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {Object.keys(STRUCT).filter((k) => k !== layer).map((k) => (
-            <Link key={k} href={`${prefix}/maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs capitalize text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{t(`${k}.name`)}</Link>
+            <Link key={k} href={`${prefix}/weather-maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs capitalize text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{t(`${k}.name`)}</Link>
           ))}
         </div>
       </section>

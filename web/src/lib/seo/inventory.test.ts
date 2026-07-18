@@ -19,7 +19,7 @@ vi.mock("./sitemap-source", () => ({
   STATIC: [{ path: "/", priority: 1 }, { path: "/map", priority: 0.8 }], // 2 core URLs
   nonCityCategories: () => [
     { key: "countries", priority: 0.9, build: () => ["/country/a", "/country/b", "/country/c"] }, // 3
-    { key: "airports", priority: 0.9, build: () => ["/airport/x"] }, // 1
+    { key: "airports", priority: 0.9, build: () => ["/airport-weather/x"] }, // 1
   ],
   categoryChunkCount: (key: string) => (key === "countries" ? 1 : 1),
   localizableSet: () => new Set(["/country/a", "/country/b"]), // 2 localizable base paths

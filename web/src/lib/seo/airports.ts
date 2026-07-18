@@ -34,7 +34,7 @@ export function airportByIata(code: string): Airport | null {
 }
 
 export function airportPath(a: Airport): string {
-  return `/airport/${a.iata.toLowerCase()}`;
+  return `/airport-weather/${a.iata.toLowerCase()}`;
 }
 
 export function allAirportPaths(): string[] {

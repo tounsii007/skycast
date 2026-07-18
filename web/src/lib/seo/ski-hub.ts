@@ -24,7 +24,7 @@ export function skiResortSeeds(): ResortSeed[] {
 export function skiHubMetadata(lang: string): Metadata {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
-  const enPath = "/ski";
+  const enPath = "/ski-weather";
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const title = t("ski.metaTitle");
   const description = t("ski.metaDesc");
@@ -43,11 +43,11 @@ export function skiHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = skiResortSeeds().map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski/${r.slug}` }));
+  const allItems = skiResortSeeds().map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski-weather/${r.slug}` }));
   return jsonLdScript([
-    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski` }]),
+    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski-weather` }]),
     itemListLd(t("ski.h1"), allItems),
-    webPageLd({ path: `${prefix}/ski`, name: t("ski.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
+    webPageLd({ path: `${prefix}/ski-weather`, name: t("ski.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
     faqLd([1, 2, 3].map((n) => ({ q: t(`ski.faqQ${n}`), a: t(`ski.faqA${n}`) }))),
   ]);
 }

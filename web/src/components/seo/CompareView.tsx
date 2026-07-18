@@ -170,7 +170,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
     return cs && city ? `${cs}_${city}` : city;
   };
   const go = (an: string, acc: string, bn: string, bcc: string) =>
-    router.push(`/compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`);
+    router.push(`/weather-compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`);
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
@@ -370,7 +370,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
           return (
             <Link
               key={`${name}-${cc}`}
-              href={`/compare/${aTok}-vs-${tk}`}
+              href={`/weather-compare/${aTok}-vs-${tk}`}
               className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
             >
               <Flag code={cc} className="text-sm" />

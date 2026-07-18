@@ -52,7 +52,7 @@ export function CompareRedirect() {
     // Include the locale prefix ourselves so the browser goes STRAIGHT to the localized
     // page — no extra 307 middleware redirect to inject the locale, and no risk of the
     // middleware guessing the wrong language from Accept-Language.
-    router.replace(`/${code}/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+    router.replace(`/${code}/weather-compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
   }, [place, code, router]);
 
   return (

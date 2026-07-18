@@ -42,7 +42,7 @@ export function beachMetadata(slug: string, lang: string): Metadata {
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasBeachLocale(lang);
-  const enPath = `/beach/${curatedSlug(r.name)}`;
+  const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
@@ -147,9 +147,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach` }, { name: t("crumb", { name }), url: `${prefix}/beach/${slug}` }]),
-    geoPlaceLd({ type: "Beach", name, path: `/beach/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/beach/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
+    geoPlaceLd({ type: "Beach", name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 
@@ -160,7 +160,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
       <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("crumbHome"), href: `${prefix}/` },
-        { label: hubStrings(lang)("beach.crumb"), href: `${prefix}/beach` },
+        { label: hubStrings(lang)("beach.crumb"), href: `${prefix}/beach-weather` },
         { label: t("crumb", { name }) },
       ]} />
 

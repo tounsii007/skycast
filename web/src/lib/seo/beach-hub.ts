@@ -25,7 +25,7 @@ export function beachSeeds(): PlaceSeed[] {
 export function beachHubMetadata(lang: string): Metadata {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
-  const enPath = "/beach";
+  const enPath = "/beach-weather";
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const title = t("beach.metaTitle");
   const description = t("beach.metaDesc");
@@ -44,11 +44,11 @@ export function beachHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach/${b.slug}` }));
+  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach-weather/${b.slug}` }));
   return jsonLdScript([
-    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach` }]),
+    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach-weather` }]),
     itemListLd(t("beach.h1"), allItems),
-    webPageLd({ path: `${prefix}/beach`, name: t("beach.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
+    webPageLd({ path: `${prefix}/beach-weather`, name: t("beach.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
     faqLd([1, 2, 3].map((n) => ({ q: t(`beach.faqQ${n}`), a: t(`beach.faqA${n}`) }))),
   ]);
 }

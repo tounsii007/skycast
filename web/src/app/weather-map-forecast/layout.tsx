@@ -10,7 +10,7 @@ export const metadata: Metadata = localizedViewMetadata({
   lang: "en",
   titleKey: "page.outlookTitle",
   descKey: "page.outlookDesc",
-  path: "/16-day-forecast",
+  path: "/weather-map-forecast",
   ogEyebrow: "16-Day Outlook",
   ogSubtitle: "Highs · lows · rain chance · heatmap",
 });

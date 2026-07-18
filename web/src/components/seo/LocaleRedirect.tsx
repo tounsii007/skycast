@@ -15,7 +15,7 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 // intentionally NOT redirected — they client-localize to the app language in place (like
 // /cities), so they must stay on their own URL rather than bounce to /<lang>/…. Leaf pages
 // (/beach/<slug>, /ski/<slug>) are still server-rendered per language, so they redirect.
-const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/", "/beach/", "/ski/"];
+const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/", "/beach-weather/", "/ski-weather/"];
 const LOCALIZABLE_EXACT: string[] = [];
 
 export function LocaleRedirect() {

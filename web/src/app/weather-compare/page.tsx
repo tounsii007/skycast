@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
   const t = hubStrings("en");
   const title = t("cmp.metaTitle");
   const description = t("cmp.metaDesc");
-  const canonical = `${SITE_URL}/compare`;
+  const canonical = `${SITE_URL}/weather-compare`;
   const images = ogCityImage(t("cmp.crumb"), "", "en", title);
   return {
     title,
@@ -31,9 +31,9 @@ export function generateMetadata(): Metadata {
 export default function CompareHubPage() {
   const t = hubStrings("en");
   const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: "/" }, { name: t("cmp.crumb"), url: "/compare" }]),
-    collectionPageLd({ path: "/compare", name: t("cmp.h1"), description: t("cmp.intro"), inLanguage: "en" }),
-    itemListLd(t("cmp.popularTitle"), ALL_COMPARE_PAIRS.map((p) => ({ name: `${p.a} vs ${p.b}`, url: `/compare/${p.slug}` }))),
+    trailLd([{ name: t("home"), url: "/" }, { name: t("cmp.crumb"), url: "/weather-compare" }]),
+    collectionPageLd({ path: "/weather-compare", name: t("cmp.h1"), description: t("cmp.intro"), inLanguage: "en" }),
+    itemListLd(t("cmp.popularTitle"), ALL_COMPARE_PAIRS.map((p) => ({ name: `${p.a} vs ${p.b}`, url: `/weather-compare/${p.slug}` }))),
     faqLd([
       { q: t("cmp.faqQ1"), a: t("cmp.faqA1") },
       { q: t("cmp.faqQ2"), a: t("cmp.faqA2") },

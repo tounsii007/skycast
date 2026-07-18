@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   return localizedViewMetadata({
     view: "outlook",
     lang: "en",
-    path: `/16-day-forecast/${cc.toLowerCase()}`,
+    path: `/weather-map-forecast/${cc.toLowerCase()}`,
     titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: localizedCountry(cc, l, countryName(cc)) }),
     descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: localizedCountry(cc, l, countryName(cc)) }),
     ogEyebrow: "16-Day Outlook",

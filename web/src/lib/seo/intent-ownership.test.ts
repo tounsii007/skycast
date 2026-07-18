@@ -169,7 +169,7 @@ describe("anchorTextFor / routeFamilyPageType helpers", () => {
     expect(routeFamilyPageType("/de/weather/deutschland/berlin")).toBe("city-weather");
     expect(routeFamilyPageType("/climate/germany/berlin")).toBe("climate");
     expect(routeFamilyPageType("/air-quality/germany/berlin")).toBe("air-quality");
-    expect(routeFamilyPageType("/airport/eddf")).toBe("aviation");
+    expect(routeFamilyPageType("/airport-weather/eddf")).toBe("aviation");
     expect(routeFamilyPageType("/")).toBeNull();
     expect(routeFamilyPageType("/about")).toBeNull();
   });

@@ -25,9 +25,9 @@ export function AboutView() {
     { title: t("about.power4t"), body: t("about.power4b") },
   ];
   const explore = [
-    { label: t("foot.rainMap"), href: "/maps/rain" },
+    { label: t("foot.rainMap"), href: "/weather-maps/rain" },
     { label: t("foot.bestHiking"), href: "/best-weather-for-hiking" },
-    { label: t("foot.compareLP"), href: "/compare/london-vs-paris" },
+    { label: t("foot.compareLP"), href: "/weather-compare/london-vs-paris" },
     { label: t("foot.bestTimeSpain"), href: "/best-time-to-visit/spain" },
   ];
 

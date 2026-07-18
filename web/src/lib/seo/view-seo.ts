@@ -397,7 +397,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   outlook: {
     app: {
       name: "16-Day Country Outlook",
-      path: "/16-day-forecast",
+      path: "/weather-map-forecast",
       description:
         "A country-wide 16-day weather outlook: daily highs, lows, conditions and rain chance as a shareable heatmap for any country and day.",
       features: [

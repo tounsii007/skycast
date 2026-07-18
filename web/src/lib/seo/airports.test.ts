@@ -13,7 +13,7 @@ describe("seo/airports", () => {
 
   it("builds lowercase /airport/<iata> paths", () => {
     const fra = airportByIata("fra")!;
-    expect(airportPath(fra)).toBe("/airport/fra");
+    expect(airportPath(fra)).toBe("/airport-weather/fra");
   });
 
   it("exposes the full airport set for the sitemap", () => {
@@ -21,7 +21,7 @@ describe("seo/airports", () => {
     expect(paths.length).toBe(airportCount());
     expect(paths.length).toBeGreaterThan(5000);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toContain("/airport/fra");
+    expect(paths).toContain("/airport-weather/fra");
   });
 
   it("returns curated hubs for SSG + nearby airports for linking", () => {

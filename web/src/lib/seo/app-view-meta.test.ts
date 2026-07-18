@@ -43,8 +43,8 @@ describe("localizedViewMetadata — canonical policy (maps pattern)", () => {
   });
   it("folds an UNtranslated language back to the English canonical (no duplicate)", () => {
     // Force the untranslated branch via the predicate override.
-    const m = localizedViewMetadata({ view: "hourly", lang: "de", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly", isTranslated: () => false });
-    expect(m.alternates!.canonical).toBe(`${SITE_URL}/hourly`);
+    const m = localizedViewMetadata({ view: "hourly", lang: "de", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly-weather", isTranslated: () => false });
+    expect(m.alternates!.canonical).toBe(`${SITE_URL}/hourly-weather`);
   });
 });
 
@@ -76,11 +76,11 @@ describe("localizedViewMetadata — reciprocal hreflang cluster", () => {
 
 describe("localizedViewMetadata — localized title/description", () => {
   it("uses the route-language title for a translated twin, English for the x-default", () => {
-    const de = localizedViewMetadata({ view: "hourly", lang: "de", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly" });
-    const en = localizedViewMetadata({ view: "hourly", lang: "en", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly" });
+    const de = localizedViewMetadata({ view: "hourly", lang: "de", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly-weather" });
+    const en = localizedViewMetadata({ view: "hourly", lang: "en", titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/hourly-weather" });
     expect(typeof de.title).toBe("string");
     expect(de.title).not.toBe(en.title); // DE title differs from EN
-    expect(de.openGraph!.url).toBe(`${SITE_URL}/de/hourly`);
-    expect(en.openGraph!.url).toBe(`${SITE_URL}/hourly`);
+    expect(de.openGraph!.url).toBe(`${SITE_URL}/de/hourly-weather`);
+    expect(en.openGraph!.url).toBe(`${SITE_URL}/hourly-weather`);
   });
 });

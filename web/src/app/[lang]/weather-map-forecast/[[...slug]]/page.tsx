@@ -29,13 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang, slug } = await params;
   const cc = outlookCc(slug);
   if (!cc) {
-    return localizedViewMetadata({ view: "outlook", lang, titleKey: "page.outlookTitle", descKey: "page.outlookDesc", path: "/16-day-forecast", ogEyebrow: "16-Day Outlook", ogSubtitle: "Highs · lows · rain chance · heatmap" });
+    return localizedViewMetadata({ view: "outlook", lang, titleKey: "page.outlookTitle", descKey: "page.outlookDesc", path: "/weather-map-forecast", ogEyebrow: "16-Day Outlook", ogSubtitle: "Highs · lows · rain chance · heatmap" });
   }
   const country = (l: string) => localizedCountry(cc, l, countryName(cc));
   return localizedViewMetadata({
     view: "outlook",
     lang,
-    path: `/16-day-forecast/${cc.toLowerCase()}`,
+    path: `/weather-map-forecast/${cc.toLowerCase()}`,
     titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: country(l) }),
     descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: country(l) }),
     ogEyebrow: "16-Day Outlook",

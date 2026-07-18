@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(r.city.countryCode);
   const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ`;
   const description = `Is it good weather to be outside in ${r.city.name}, ${country}? Live outdoor activity scores for hiking, running, cycling, camping and grilling, plus the best day this week.`;
-  const path = cityPath(r.city).replace("/weather/", "/outdoor/");
+  const path = cityPath(r.city).replace("/weather/", "/outdoor-weather/");
   const canonical = `${SITE_URL}${path}`;
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback),
   // on top of the population gate. Shared per-request fetch, reused by the page below.
@@ -68,9 +68,9 @@ export default async function OutdoorPage({ params }: Props) {
 
   if (!fc) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]),
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor-weather/") }]),
       placeLd(city),
-      webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+      webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor-weather/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     ]);
     return (
       <div className="pb-6">
@@ -121,7 +121,7 @@ export default async function OutdoorPage({ params }: Props) {
     { q: `What is the best outdoor activity in ${city.name} today?`, a: summary },
     { q: `Is it good weather for hiking in ${city.name}?`, a: `Hiking scores ${items[0].today}/100 in ${city.name} today (${items[0].bandLabel.toLowerCase()}).` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor-weather/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor-weather/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

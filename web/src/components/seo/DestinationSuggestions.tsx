@@ -15,7 +15,7 @@ import { Flag } from "@/components/ui/Flag";
 export function DestinationSuggestions({ kind, lat, lon, excludeName, heading, prefix = "", lang = "en" }: { kind: "beach" | "ski"; lat: number; lon: number; excludeName: string; heading: string; prefix?: string; lang?: string }) {
   const near = nearbyDestinations(kind, lat, lon, 6, excludeName);
   if (!near.length) return null;
-  const base = `${prefix}${kind === "ski" ? "/ski" : "/beach"}`;
+  const base = `${prefix}${kind === "ski" ? "/ski-weather" : "/beach-weather"}`;
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>

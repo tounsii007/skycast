@@ -60,7 +60,7 @@ export function CompareHubView() {
     // /compare has NO localized ([lang]) route — the detail page is a single canonical
     // surface. Route to the unprefixed /compare/<slug> so a non-English user's "compare my
     // city" click doesn't land on a /<lang>/compare 404.
-    router.push(`/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+    router.push(`/weather-compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
   };
 
   return (
@@ -119,7 +119,7 @@ export function CompareHubView() {
             <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {g.pairs.map((p) => (
-                <Link key={p.slug} href={`/compare/${p.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                <Link key={p.slug} href={`/weather-compare/${p.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
                   <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 </Link>

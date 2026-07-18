@@ -1013,7 +1013,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               only on the EN city page (avoids de→en cross-language links). */}
           {lang === "en" && (
             <>
-              <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
+              <Link href={cityPath(city).replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
               <Link href={cityPath(city).replace("/weather/", "/history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather history</Link>
               <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
               <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate &amp; averages</Link>

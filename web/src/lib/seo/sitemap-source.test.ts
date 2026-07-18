@@ -37,11 +37,11 @@ const URL = "https://weathervio.com";
 
 describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => {
   const cases: Array<[string, (l: string) => boolean]> = [
-    ["/beach", hasHubLocale],
-    ["/ski", hasHubLocale],
+    ["/beach-weather", hasHubLocale],
+    ["/ski-weather", hasHubLocale],
     ["/best-time-to-visit", hasHubLocale],
-    ["/beach/malibu", hasBeachLocale],
-    ["/ski/zermatt", hasSkiLocale],
+    ["/beach-weather/malibu", hasBeachLocale],
+    ["/ski-weather/zermatt", hasSkiLocale],
     ["/best-time-to-visit/bali", hasBestTimeLocale],
   ];
 
@@ -58,8 +58,8 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
   });
 
   it("distinguishes the hub root from its detail pages by locale set", async () => {
-    const rootLangs = Object.keys((await sitemapHreflang("/beach", URL))!).sort();
-    const detailLangs = Object.keys((await sitemapHreflang("/beach/malibu", URL))!).sort();
+    const rootLangs = Object.keys((await sitemapHreflang("/beach-weather", URL))!).sort();
+    const detailLangs = Object.keys((await sitemapHreflang("/beach-weather/malibu", URL))!).sort();
     expect(rootLangs).toContain("x-default");
     expect(detailLangs).toContain("x-default");
   });

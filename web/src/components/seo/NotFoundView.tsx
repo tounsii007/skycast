@@ -30,7 +30,7 @@ export function NotFoundView() {
   const links = [
     { href: overview, label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },
     { href: localePath("/search", code), label: t("nf.search"), Icon: Search, accent: ACCENTS.teal },
-    { href: localePath("/countries", code), label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },
+    { href: localePath("/weather-countries", code), label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },
     { href: localePath("/travel", code), label: t("nav.travel"), Icon: Plane, accent: ACCENTS.warn },
   ];
   return (

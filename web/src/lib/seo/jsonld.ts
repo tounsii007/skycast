@@ -208,7 +208,7 @@ export function airportBreadcrumbLd(a: AirportLike): object {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: countryName(a.countryCode), item: `${SITE_URL}/country/${countrySlug(a.countryCode)}` },
-      { "@type": "ListItem", position: 3, name: `${a.name} Airport (${a.iata})`, item: `${SITE_URL}/airport/${a.iata.toLowerCase()}` },
+      { "@type": "ListItem", position: 3, name: `${a.name} Airport (${a.iata})`, item: `${SITE_URL}/airport-weather/${a.iata.toLowerCase()}` },
     ],
   };
 }
@@ -221,7 +221,7 @@ export function airportLd(a: AirportLike): object {
     iataCode: a.iata,
     address: { "@type": "PostalAddress", addressCountry: a.countryCode },
     geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lon },
-    url: `${SITE_URL}/airport/${a.iata.toLowerCase()}`,
+    url: `${SITE_URL}/airport-weather/${a.iata.toLowerCase()}`,
   };
 }
 

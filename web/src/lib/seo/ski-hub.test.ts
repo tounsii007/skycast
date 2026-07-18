@@ -22,9 +22,9 @@ describe("skiResortSeeds", () => {
 
 describe("skiHubMetadata — canonical per language", () => {
   it("English → /ski; translated → /<lang>/ski; unknown → EN fallback", () => {
-    expect(skiHubMetadata("en").alternates?.canonical).toBe(`${SITE_URL}/ski`);
-    expect(skiHubMetadata(TRANSLATED).alternates?.canonical).toBe(`${SITE_URL}/${TRANSLATED}/ski`);
-    expect(skiHubMetadata("zz").alternates?.canonical).toBe(`${SITE_URL}/ski`);
+    expect(skiHubMetadata("en").alternates?.canonical).toBe(`${SITE_URL}/ski-weather`);
+    expect(skiHubMetadata(TRANSLATED).alternates?.canonical).toBe(`${SITE_URL}/${TRANSLATED}/ski-weather`);
+    expect(skiHubMetadata("zz").alternates?.canonical).toBe(`${SITE_URL}/ski-weather`);
     expect(String(skiHubMetadata("en").title).length).toBeGreaterThan(0);
   });
 });
@@ -33,7 +33,7 @@ describe("skiHubLd — structured data", () => {
   it("emits valid JSON with Breadcrumb + ItemList + WebPage and language-prefixed URLs", () => {
     const types = (JSON.parse(skiHubLd("en")) as Array<{ "@type": string }>).map((b) => b["@type"]);
     expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "ItemList", "WebPage"]));
-    expect(skiHubLd("en")).toContain(`${SITE_URL}/ski/`);
-    expect(skiHubLd(TRANSLATED)).toContain(`${SITE_URL}/${TRANSLATED}/ski/`);
+    expect(skiHubLd("en")).toContain(`${SITE_URL}/ski-weather/`);
+    expect(skiHubLd(TRANSLATED)).toContain(`${SITE_URL}/${TRANSLATED}/ski-weather/`);
   });
 });

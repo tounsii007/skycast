@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const heavy = pathname.startsWith("/map") || pathname.startsWith("/cities");
+  const heavy = pathname.startsWith("/weather-map") || pathname.startsWith("/weather-cities");
 
   return (
     <AnimatePresence mode="wait" initial={false}>

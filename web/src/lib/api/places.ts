@@ -129,7 +129,7 @@ export function primaryCityPerCountry(): Promise<PlaceJson[] | null> {
 
 // ── Countries / regions / hubs ──────────────────────────────────────────────
 export function allCountriesDetailed(): Promise<CountryDetailJson[] | null> {
-  return get<CountryDetailJson[]>("/countries", undefined, 86_400, BULK_TIMEOUT_MS);
+  return get<CountryDetailJson[]>("/weather-countries", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export function allCountrySlugs(): Promise<string[] | null> {
   return get<string[]>("/country-slugs", undefined, 86_400, BULK_TIMEOUT_MS);

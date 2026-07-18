@@ -39,7 +39,7 @@ export function skiMetadata(slug: string, lang: string): Metadata {
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasSkiLocale(lang);
-  const enPath = `/ski/${curatedSlug(r.name)}`;
+  const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
@@ -120,9 +120,9 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   ];
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
   const ld = jsonLdScript([
-    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski` }, { name: t("crumb", { name }), url: `${prefix}/ski/${slug}` }]),
-    geoPlaceLd({ type: "SkiResort", name, path: `/ski/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/ski/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski-weather` }, { name: t("crumb", { name }), url: `${prefix}/ski-weather/${slug}` }]),
+    geoPlaceLd({ type: "SkiResort", name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 
@@ -133,7 +133,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
 
       <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("crumbHome"), href: `${prefix}/` },
-        { label: hubStrings(lang)("ski.crumb"), href: `${prefix}/ski` },
+        { label: hubStrings(lang)("ski.crumb"), href: `${prefix}/ski-weather` },
         { label: t("crumb", { name }) },
       ]} />
 

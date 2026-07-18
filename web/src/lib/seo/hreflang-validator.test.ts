@@ -21,13 +21,13 @@ describe("validateCluster — the site's real cluster builders are clean", () =>
   });
 
   it("an english-only leaf (selfHreflang) has no issues", () => {
-    const canonical = `${SITE}/airport/eddf`;
+    const canonical = `${SITE}/airport-weather/eddf`;
     const cluster = selfHreflang(canonical, SITE);
     expect(validateCluster(cluster, { canonical, siteUrl: SITE, policy: "english-only" })).toEqual([]);
   });
 
   it("a regional-localized hub (localizedHreflang, subset) has no issues", () => {
-    const path = "/ski";
+    const path = "/ski-weather";
     const hasLocale = (l: string) => ["de", "fr", "it"].includes(l);
     const cluster = localizedHreflang(path, SITE, hasLocale);
     expect(validateCluster(cluster, { canonical: `${SITE}${path}`, siteUrl: SITE, policy: "regional-localized" })).toEqual([]);
@@ -115,8 +115,8 @@ describe("checkReciprocity", () => {
   });
 
   it("flags a target that emits no cluster", () => {
-    const cluster = localizedHreflang("/ski", SITE, (l) => l === "de");
-    const issues = checkReciprocity(cluster, (url) => (url.includes("/de/") ? null : localizedHreflang("/ski", SITE, (l) => l === "de")));
+    const cluster = localizedHreflang("/ski-weather", SITE, (l) => l === "de");
+    const issues = checkReciprocity(cluster, (url) => (url.includes("/de/") ? null : localizedHreflang("/ski-weather", SITE, (l) => l === "de")));
     expect(codes(issues)).toContain("TARGET_MISSING_CLUSTER");
   });
 });

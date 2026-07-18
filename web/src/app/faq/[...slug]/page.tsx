@@ -101,7 +101,7 @@ export default async function FaqPage({ params }: Props) {
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Weather forecast</Link>
-          <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Outdoor score</Link>
+          <Link href={cityPath(city).replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Outdoor score</Link>
         </div>
       </section>
 

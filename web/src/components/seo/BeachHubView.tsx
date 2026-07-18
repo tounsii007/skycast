@@ -106,7 +106,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               {/* Strand-Chips */}
               <div className="relative flex flex-wrap gap-2">
                 {g.items.map((it) => (
-                  <Link key={it.slug} href={`${prefix}/beach/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {it.name}
                     <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                   </Link>

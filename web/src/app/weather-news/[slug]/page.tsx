@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isTopic(slug)) return { title: "Weather news — not found" };
   const t = TOPICS[slug];
   const title = `${t.title}`;
-  const canonical = `${SITE_URL}/news/${slug}`;
+  const canonical = `${SITE_URL}/weather-news/${slug}`;
   // Topic-specific OG card (was the generic site image) — eyebrow marks it as news.
   const images = ogCityImage(t.title, "", "en", t.title, undefined, "Weather News");
   return {
@@ -112,13 +112,13 @@ export default async function NewsPage({ params }: Props) {
   const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
   const topicImage = ogCityImage(meta.title, "", "en", meta.title, undefined, "Weather News")[0].url;
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "/" }, { name: "News", url: `/news/${slug}` }]),
+    trailLd([{ name: "Home", url: "/" }, { name: "News", url: `/weather-news/${slug}` }]),
     {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       headline: meta.title,
       description: lead,
-      url: `${SITE_URL}/news/${slug}`,
+      url: `${SITE_URL}/weather-news/${slug}`,
       datePublished: publishedIso,
       dateModified: nowIso,
       image: [topicImage],
@@ -146,8 +146,8 @@ export default async function NewsPage({ params }: Props) {
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">Explore live weather</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/maps/rain" className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Rain map</Link>
-            <Link href="/maps/temperature" className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Temperature map</Link>
+            <Link href="/weather-maps/rain" className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Rain map</Link>
+            <Link href="/weather-maps/temperature" className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Temperature map</Link>
             <Link href="/best-weather-for-hiking" className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best weather rankings</Link>
           </div>
         </section>
@@ -161,7 +161,7 @@ export default async function NewsPage({ params }: Props) {
         <h2 className="text-sm font-semibold text-ink">More weather news</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {(Object.keys(TOPICS) as Topic[]).filter((tp) => tp !== slug).map((tp) => (
-            <Link key={tp} href={`/news/${tp}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{TOPICS[tp].title}</Link>
+            <Link key={tp} href={`/weather-news/${tp}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{TOPICS[tp].title}</Link>
           ))}
         </div>
       </section>

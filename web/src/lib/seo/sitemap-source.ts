@@ -29,23 +29,23 @@ export const CHUNK = 25000;
 export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/weather-map", priority: 0.8 },
-  { path: "/16-day-forecast", priority: 0.8 },
+  { path: "/weather-map-forecast", priority: 0.8 },
   { path: "/travel-weather", priority: 0.7 },
   { path: "/professional-weather", priority: 0.7 },
   { path: "/weather-copilot", priority: 0.7 },
   { path: "/climate", priority: 0.6 },
   { path: "/weather-history", priority: 0.6 },
-  { path: "/hourly", priority: 0.6 },
+  { path: "/hourly-weather", priority: 0.6 },
   { path: "/aviation-weather", priority: 0.6 },
   { path: "/severe-weather", priority: 0.6 },
   { path: "/long-range-forecast", priority: 0.6 },
   { path: "/about", priority: 0.5 },
-  { path: "/countries", priority: 0.6 },
-  { path: "/cities", priority: 0.7 },
-  { path: "/beach", priority: 0.7 },
-  { path: "/ski", priority: 0.7 },
+  { path: "/weather-countries", priority: 0.6 },
+  { path: "/weather-cities", priority: 0.7 },
+  { path: "/beach-weather", priority: 0.7 },
+  { path: "/ski-weather", priority: 0.7 },
   { path: "/best-time-to-visit", priority: 0.7 },
-  { path: "/compare", priority: 0.7 },
+  { path: "/weather-compare", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
@@ -122,7 +122,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
   const variants: string[] = [];
   for (const p of topCities) {
-    variants.push(p.replace("/weather/", "/outdoor/"));
+    variants.push(p.replace("/weather/", "/outdoor-weather/"));
     variants.push(p.replace("/weather/", "/faq/"));
     variants.push(p.replace("/weather/", "/weather-history/"));
   }
@@ -133,8 +133,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
-  const maps = MAP_LAYERS.map((m) => `/maps/${m}`);
-  const news = NEWS_TOPICS.map((t) => `/news/${t}`);
+  const maps = MAP_LAYERS.map((m) => `/weather-maps/${m}`);
+  const news = NEWS_TOPICS.map((t) => `/weather-news/${t}`);
   const events = EVENT_SLUGS.map((ev) => `/event-weather/${ev}`);
 
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
@@ -149,15 +149,15 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     climate.push(`/climate/${s}`);
     travel.push(`/best-time-to-visit/${s}`);
   }
-  for (const s of skiSlugs()) travel.push(`/ski/${s}`);
-  for (const s of beachSlugs()) travel.push(`/beach/${s}`);
+  for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
+  for (const s of beachSlugs()) travel.push(`/beach-weather/${s}`);
   // Famous holiday islands/regions (bali, mallorca, sardinia, …) — best-time guides that
   // aren't a top-2000 city slug, so list them explicitly for discovery.
   for (const s of vacationSlugs()) travel.push(`/best-time-to-visit/${s}`);
 
   // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
   // via internal links but would balloon the sitemap).
-  const compare = (await sitemapComparePairs()).map((pair) => `/compare/${pair}`);
+  const compare = (await sitemapComparePairs()).map((pair) => `/weather-compare/${pair}`);
   // Compare PICKS (⭐⭐⭐⭐⭐) — curated, audience-targeted comparisons: DE/UK/US home city
   // × holiday spot, world islands, most-searched destination metros. Own named sitemap so
   // Search Console tracks these high-intent pages separately from the generic compare pool.
@@ -165,7 +165,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // in two sitemap files (no duplicate place mention).
   const compareSet = new Set(compare);
   const comparePicks = (await curatedComparePairs())
-    .map((pair) => `/compare/${pair}`)
+    .map((pair) => `/weather-compare/${pair}`)
     .filter((u) => !compareSet.has(u));
 
   cachedLocalizable = localizable;
@@ -225,10 +225,10 @@ export async function localizableSet(): Promise<Set<string>> {
  *    best-weather/<country>, top cities) carry ALL SEO languages (pathHreflang).
  */
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
-  if (path === "/beach" || path === "/ski" || path === "/best-time-to-visit")
+  if (path === "/beach-weather" || path === "/ski-weather" || path === "/best-time-to-visit")
     return localizedHreflang(path, siteUrl, hasHubLocale);
-  if (path.startsWith("/beach/")) return localizedHreflang(path, siteUrl, hasBeachLocale);
-  if (path.startsWith("/ski/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
+  if (path.startsWith("/beach-weather/")) return localizedHreflang(path, siteUrl, hasBeachLocale);
+  if (path.startsWith("/ski-weather/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
   if (path.startsWith("/best-time-to-visit/"))
     return localizedHreflang(path, siteUrl, hasBestTimeLocale);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;

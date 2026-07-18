@@ -116,7 +116,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     if (validCc) return;
     const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
     const resolved = (normCc(saved) ?? pickInitialCountry(place.countryCode)).toLowerCase();
-    router.replace(`/16-day-forecast/${resolved}/${DAY_SLUGS[0]}`);
+    router.replace(`/weather-map-forecast/${resolved}/${DAY_SLUGS[0]}`);
   }, [validCc, place.countryCode, router]);
 
   // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
@@ -127,11 +127,11 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
       /* ignore */
     }
     setCc(next.toUpperCase()); // instant feedback; the route sync confirms it
-    router.push(`/16-day-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
+    router.push(`/weather-map-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
   };
   // Switch day → replace the URL (no history spam); no refetch (data has 3 days).
   const selectDay = (i: number) => {
-    router.replace(`/16-day-forecast/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
+    router.replace(`/weather-map-forecast/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
   };
 
   const [shape, setShape] = useState<CountryShape | null>(null);

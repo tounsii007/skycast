@@ -28,19 +28,19 @@ const SEO_LANGS = new Set([
 const SEO_NATIVE = new Set([
   "weather", "country", "air-quality", "pollen", "best-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
-  "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach", "ski",
-  "maps",
+  "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
+  "weather-maps",
   // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
   // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
-  "hourly", "long-range-forecast", "severe-weather", "aviation-weather", "travel-weather", "weather-copilot", "weather-map", "professional-weather", "16-day-forecast",
+  "hourly-weather", "long-range-forecast", "severe-weather", "aviation-weather", "travel-weather", "weather-copilot", "weather-map", "professional-weather", "weather-map-forecast",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
 const APP_VIEWS = new Set([
-  "about", "airport", "aviation-weather", "cities", "climate",
-  "compare", "contact", "weather-copilot", "countries", "event-weather", "faq", "weather-history",
-  "hourly", "imprint", "long-range-forecast", "weather-map", "news", "outdoor", "16-day-forecast",
+  "about", "airport-weather", "aviation-weather", "weather-cities", "climate",
+  "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
+  "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-news", "outdoor-weather", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
@@ -53,13 +53,25 @@ const COOKIE = "weathervio.locale";
 const RENAMED: Record<string, string> = {
   severe: "severe-weather",
   map: "weather-map",
-  outlook: "16-day-forecast",
+  outlook: "weather-map-forecast",
+  "16-day-forecast": "weather-map-forecast",
   longrange: "long-range-forecast",
   travel: "travel-weather",
   copilot: "weather-copilot",
   pro: "professional-weather",
   aviation: "aviation-weather",
   history: "weather-history",
+  // IT-U5: hub/app-view URLs given a descriptive weather-bearing path.
+  beach: "beach-weather",
+  ski: "ski-weather",
+  maps: "weather-maps",
+  cities: "weather-cities",
+  countries: "weather-countries",
+  compare: "weather-compare",
+  outdoor: "outdoor-weather",
+  news: "weather-news",
+  airport: "airport-weather",
+  hourly: "hourly-weather",
 };
 
 /** Best language for a request with no URL prefix: saved cookie → Accept-Language → en. */

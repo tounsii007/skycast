@@ -30,16 +30,16 @@ describe("beachSeeds", () => {
 describe("beachHubMetadata — canonical + hreflang per language", () => {
   it("English canonicalises to the un-prefixed /beach", () => {
     const m = beachHubMetadata("en");
-    expect(m.alternates?.canonical).toBe(`${SITE_URL}/beach`);
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/beach-weather`);
     expect(String(m.title).length).toBeGreaterThan(0);
-    expect(m.alternates?.languages?.["x-default"]).toBe(`${SITE_URL}/beach`);
+    expect(m.alternates?.languages?.["x-default"]).toBe(`${SITE_URL}/beach-weather`);
   });
   it("a translated language canonicalises to /<lang>/beach", () => {
     const m = beachHubMetadata(TRANSLATED);
-    expect(m.alternates?.canonical).toBe(`${SITE_URL}/${TRANSLATED}/beach`);
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/${TRANSLATED}/beach-weather`);
   });
   it("an untranslated/unknown language falls back to the EN canonical", () => {
-    expect(beachHubMetadata("zz").alternates?.canonical).toBe(`${SITE_URL}/beach`);
+    expect(beachHubMetadata("zz").alternates?.canonical).toBe(`${SITE_URL}/beach-weather`);
   });
 });
 
@@ -53,8 +53,8 @@ describe("beachHubLd — structured data", () => {
   });
   it("prefixes item + breadcrumb URLs with the language for a translated hub", () => {
     const en = beachHubLd("en");
-    expect(en).toContain(`${SITE_URL}/beach/`);
+    expect(en).toContain(`${SITE_URL}/beach-weather/`);
     const loc = beachHubLd(TRANSLATED);
-    expect(loc).toContain(`${SITE_URL}/${TRANSLATED}/beach/`);
+    expect(loc).toContain(`${SITE_URL}/${TRANSLATED}/beach-weather/`);
   });
 });

@@ -42,11 +42,11 @@ export const metadata: Metadata = {
   title: "Weather by Country — Every Country Worldwide",
   description:
     "Browse the live weather and 16-day forecast by country — every country worldwide, with its major cities, regions and airports.",
-  alternates: { canonical: `${SITE_URL}/countries`, languages: selfHreflang(`${SITE_URL}/countries`, SITE_URL) },
+  alternates: { canonical: `${SITE_URL}/weather-countries`, languages: selfHreflang(`${SITE_URL}/weather-countries`, SITE_URL) },
   openGraph: {
     title: "Weather by Country — Every Country Worldwide",
     description: "Live weather and forecasts for every country worldwide.",
-    url: `${SITE_URL}/countries`,
+    url: `${SITE_URL}/weather-countries`,
     siteName: "Weathervio",
     type: "website",
     images: ogCityImage("Weather by Country", "", "en", "Weather by Country — Every Country Worldwide"),
@@ -75,11 +75,11 @@ export default async function CountriesPage() {
     if (b) temps[c.cc] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
   });
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "" }, { name: "Countries", url: "/countries" }]),
+    trailLd([{ name: "Home", url: "" }, { name: "Countries", url: "/weather-countries" }]),
     // ItemList of all ~200 countries — surfaces the full crawl bridge to search engines
     // as structured data, not just a breadcrumb.
     itemListLd("Countries", countries.map((c) => ({ name: c.name, url: `/country/${c.slug}` }))),
-    webPageLd({ path: "/countries", name: "Weather by Country", dateModified: new Date().toISOString(), inLanguage: "en" }),
+    webPageLd({ path: "/weather-countries", name: "Weather by Country", dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(COUNTRIES_FAQ),
   ]);
 
@@ -96,7 +96,7 @@ export default async function CountriesPage() {
           city-first /cities directory (reduces internal browse-intent cannibalisation). */}
       <p className="mt-5 text-sm text-ink-soft">
         Know the city already? Jump straight to it in the{" "}
-        <Link href="/cities" className="font-medium text-brand hover:underline">cities directory</Link>.
+        <Link href="/weather-cities" className="font-medium text-brand hover:underline">cities directory</Link>.
       </p>
     </>
   );

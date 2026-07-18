@@ -39,7 +39,7 @@ export const PRIMARY_NAV: NavItem[] = [
   // The former radar (/weather-map) and city (/cities) maps are now one unified view at
   // /weather-map (basemap-style × weather-overlay axes + a city-pills toggle).
   { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned, accent: "teal" },
-  { href: "/16-day-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2, accent: "good" },
+  { href: "/weather-map-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2, accent: "good" },
   { href: "/weather-copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles, accent: "extreme" },
   { href: "/travel-weather", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane, accent: "warn" },
 ];
@@ -54,7 +54,7 @@ export const PRO_NAV: NavItem[] = [
   // — Forecast horizon: extend the time axis beyond the overview's "now/today".
   // Detailed 48-hour table — moved off the overview into its own view (short label
   // nav.hourly so it doesn't wrap; the long "sec.hourly" stays a section title).
-  { href: "/hourly", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
+  { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
   { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
   // — Looking back: the past days + the long-term climate normals.
   { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
@@ -69,10 +69,10 @@ export const PRO_NAV: NavItem[] = [
   { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
   // — Explore & compare: discover somewhere new, then rank/contrast places.
   { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
-  { href: "/countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
+  { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
   // Compare two cities head-to-head — /compare redirects to the user's city vs a
   // random European capital; the in-page pickers swap in any city worldwide.
-  { href: "/compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale, accent: "teal" },
+  { href: "/weather-compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale, accent: "teal" },
 ];
 
 /** True when the current path belongs to a nav item (exact for "/", prefix else).
