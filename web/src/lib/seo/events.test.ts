@@ -153,6 +153,21 @@ describe("Europe batch", () => {
   });
 });
 
+describe("Africa batch", () => {
+  it("Abu Simbel Sun Festival — fixed 22 February", () => {
+    expect(editionInYear("abu-simbel-sun-festival", 2026)).toMatchObject({ start: "2026-02-22", exact: true });
+  });
+  it("Durban July — first Saturday of July", () => {
+    const ed = editionInYear("durban-july", 2026);
+    expect(dow(ed.start)).toBe(6);
+    expect(ed).toMatchObject({ start: "2026-07-04", exact: true });
+  });
+  it("shifting-date events flagged provisional", () => {
+    expect(editionInYear("timkat-gondar", 2027).exact).toBe(false);
+    expect(editionInYear("marrakesh-marathon", 2027).exact).toBe(false);
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
