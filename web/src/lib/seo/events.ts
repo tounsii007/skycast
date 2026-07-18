@@ -4058,6 +4058,59 @@ export const EVENTS: Record<string, SkyEvent> = {
     primary: { city: "Bogotá", lat: 4.658, lon: -74.093 },
   },
 
+  // ── Music festivals — Venezuela. A limited modern-festival scene, so this pairs the main
+  //    contemporary festivals with the country's iconic, music-centred traditions (gaita,
+  //    calypso, Afro-Venezuelan drums — several UNESCO-listed). theme:"music". ────────────────
+  "festival-nuevas-bandas": {
+    slug: "festival-nuevas-bandas",
+    name: "Festival Nuevas Bandas",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "November",
+    blurb: "Venezuela's most important festival for emerging rock and alternative bands, in Caracas",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 11, startDay: 1, durationDays: 10 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Caracas", lat: 10.49, lon: -66.88 },
+  },
+  "feria-del-sol-merida": {
+    slug: "feria-del-sol-merida",
+    name: "Feria Internacional del Sol",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "February (Carnival season)",
+    blurb: "Mérida's great Andean fair, with headline concerts during the Carnival season",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 2, startDay: 10, durationDays: 9 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Mérida", lat: 8.6, lon: -71.15 },
+  },
+  "feria-de-la-chinita": {
+    slug: "feria-de-la-chinita",
+    name: "Feria de La Chinita",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "mid-November",
+    blurb: "Maracaibo's great fair around 18 November — the home of gaita zuliana music",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 11, startDay: 15, durationDays: 5 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Maracaibo", lat: 10.65, lon: -71.64 },
+  },
+  "carnaval-de-el-callao": {
+    slug: "carnaval-de-el-callao",
+    name: "Carnaval de El Callao",
+    country: "Venezuela",
+    countryCode: "VE",
+    when: "the Carnival weekend (February / March)",
+    blurb: "a UNESCO-listed Carnival of calypso and mining-town culture in El Callao, Bolívar",
+    // Tied to Carnival (the long weekend before Ash Wednesday) → Easter-tied, exact.
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -51, endOffset: -47 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "El Callao", lat: 7.35, lon: -61.83 },
+  },
+
   // ── Music festivals — Asia & Oceania. theme:"music". ─────────────────────────────────────
   "fuji-rock-festival": {
     slug: "fuji-rock-festival",
