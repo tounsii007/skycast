@@ -541,14 +541,19 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
 
     case "lantern":
       return (
-        <g>
-          {[[180, 200], [300, 240], [430, 190], [560, 230], [650, 200], [240, 160], [500, 150]].map(([x, y], i) => (
-            <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evFloatUp ${5 + (i % 4)}s ease-in-out infinite`), animationDelay: `${-i * 0.9}s` }}>
-              <path d="M-12 0 q12 -18 24 0 q0 22 -12 30 q-12 -8 -12 -30 Z" fill={accent} opacity="0.92" />
-              <ellipse cx="0" cy="4" rx="6" ry="8" fill="#fff7d6" />
-            </g>
-          ))}
-        </g>
+        <>
+          {/* Still water with a soft reflection band, and people on the bank releasing lanterns */}
+          <rect y="286" width="800" height="34" fill="#160c2e" opacity="0.6" />
+          <Crowd reduce={reduce} fill="#160c2e" baseline={292} count={18} />
+          <g>
+            {[[180, 200], [300, 240], [430, 190], [560, 230], [650, 200], [240, 160], [500, 150], [370, 120], [700, 150], [120, 140]].map(([x, y], i) => (
+              <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evFloatUp ${5 + (i % 4)}s ease-in-out infinite`), animationDelay: `${-i * 0.9}s` }}>
+                <path d="M-12 0 q12 -18 24 0 q0 22 -12 30 q-12 -8 -12 -30 Z" fill={accent} opacity="0.92" />
+                <ellipse cx="0" cy="4" rx="6" ry="8" fill="#fff7d6" />
+              </g>
+            ))}
+          </g>
+        </>
       );
 
     case "flower":
@@ -571,6 +576,8 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "fire":
       return (
         <>
+          {/* Onlookers gathered in the dark */}
+          <Crowd reduce={reduce} fill="#241019" baseline={300} count={20} />
           {/* Bonfire */}
           <g transform="translate(400 236)">
             <path d="M0 -40 C 20 -18 18 -4 8 8 C 22 2 22 -14 30 -22 C 34 -4 24 12 6 24 L-6 24 C -22 12 -30 -8 -22 -26 C -16 -12 -18 2 -2 8 C -14 -6 -16 -22 0 -40 Z" fill={accent} style={{ animation: A("evSway 1.6s ease-in-out infinite"), transformOrigin: "0px 20px" }} />
@@ -612,6 +619,6 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
       );
 
     default:
-      return (<><Bunting accent={accent} /><Marquee accent={accent} /></>);
+      return (<><Bunting accent={accent} /><StageLights x={400} y={230} accent={accent} reduce={reduce} /><Marquee accent={accent} /><Crowd reduce={reduce} count={26} /><Fallers kind="confetti" accent={accent} reduce={reduce} /></>);
   }
 }
