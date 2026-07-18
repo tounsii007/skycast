@@ -140,6 +140,71 @@ export const EVENTS: Record<string, SkyEvent> = {
     eventType: "Festival",
     primary: { city: "Nuremberg", lat: 49.4542, lon: 11.0775 },
   },
+
+  // ── Marathons: organiser-set single dates that don't follow a clean rule, so the
+  //    announced dates are pinned and a weekday rule is only an inexact fallback (which
+  //    surfaces the "provisional dates" note). NYC is the exception — reliably the first
+  //    Sunday of November — so it uses an exact rule with no pinned dates. ──────────────
+  "berlin-marathon": {
+    slug: "berlin-marathon",
+    name: "Berlin Marathon",
+    country: "Germany",
+    countryCode: "DE",
+    when: "late September",
+    blurb: "one of the six World Marathon Majors, famously flat and fast through the heart of Berlin",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 9, weekday: 0, nth: -1, durationDays: 0 },
+      ruleExact: false,
+      known: { 2025: ["2025-09-21", "2025-09-21"], 2026: ["2026-09-20", "2026-09-20"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "Berlin", lat: 52.5163, lon: 13.3777 },
+  },
+  "london-marathon": {
+    slug: "london-marathon",
+    name: "London Marathon",
+    country: "United Kingdom",
+    countryCode: "GB",
+    when: "late April",
+    blurb: "a World Marathon Major from Greenwich to The Mall, one of the largest road races on earth",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 4, weekday: 0, nth: -1, durationDays: 0 },
+      ruleExact: false,
+      known: { 2025: ["2025-04-27", "2025-04-27"], 2026: ["2026-04-26", "2026-04-26"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "London", lat: 51.5074, lon: -0.1278 },
+  },
+  "paris-marathon": {
+    slug: "paris-marathon",
+    name: "Paris Marathon",
+    country: "France",
+    countryCode: "FR",
+    when: "early April",
+    blurb: "a fast spring marathon down the Champs-Élysées and along the Seine",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 4, weekday: 0, nth: 2, durationDays: 0 },
+      ruleExact: false,
+      known: { 2025: ["2025-04-13", "2025-04-13"], 2026: ["2026-04-12", "2026-04-12"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "Paris", lat: 48.8566, lon: 2.3522 },
+  },
+  "new-york-marathon": {
+    slug: "new-york-marathon",
+    name: "New York City Marathon",
+    country: "United States",
+    countryCode: "US",
+    when: "the first Sunday of November",
+    blurb: "the world's largest marathon, run across all five boroughs of New York City",
+    // Reliably the first Sunday of November every year — an exact rule, no pins needed.
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 11, weekday: 0, nth: 1, durationDays: 0 } },
+    eventType: "SportsEvent",
+    primary: { city: "New York City", lat: 40.7681, lon: -73.9776 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);

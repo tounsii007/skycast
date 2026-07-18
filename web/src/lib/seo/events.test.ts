@@ -30,6 +30,25 @@ describe("Batch A event schedules reproduce the real published dates", () => {
   });
 });
 
+describe("Marathon schedules", () => {
+  it("pinned organiser dates are authoritative and exact", () => {
+    expect(editionInYear("berlin-marathon", 2025)).toMatchObject({ start: "2025-09-21", exact: true });
+    expect(editionInYear("london-marathon", 2026)).toMatchObject({ start: "2026-04-26", exact: true });
+    expect(editionInYear("paris-marathon", 2025)).toMatchObject({ start: "2025-04-13", exact: true });
+  });
+  it("unpinned years fall back to a Sunday and are flagged provisional (exact:false)", () => {
+    for (const slug of ["berlin-marathon", "london-marathon", "paris-marathon"]) {
+      const ed = editionInYear(slug, 2029);
+      expect(ed.exact, `${slug} 2029 provisional`).toBe(false);
+      expect(new Date(`${ed.start}T00:00:00Z`).getUTCDay(), `${slug} 2029 Sunday`).toBe(0);
+    }
+  });
+  it("NYC Marathon is the first Sunday of November — exact, no pins", () => {
+    expect(editionInYear("new-york-marathon", 2025)).toMatchObject({ start: "2025-11-02", exact: true });
+    expect(editionInYear("new-york-marathon", 2026)).toMatchObject({ start: "2026-11-01", exact: true });
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
