@@ -1,12 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Hourly Weather Forecast",
-  description:
-    "The detailed hour-by-hour forecast for the next 48 hours — temperature, feels-like, precipitation, wind, gusts, pressure, humidity, cloud cover, visibility and UV for your location.",
+// English x-default for /hourly. Uses the SAME builder as the localized /<lang>/hourly
+// twins so the hreflang cluster is reciprocal: /hourly declares x-default + en + every
+// natively translated /<lang>/hourly, and each localized page points back here.
+export const metadata: Metadata = localizedViewMetadata({
+  view: "hourly",
+  lang: "en",
+  titleKey: "page.hourlyTitle",
+  descKey: "page.hourlyDesc",
   path: "/hourly",
-  og: { eyebrow: "Hourly Forecast", title: "Next 48 hours", subtitle: "Temperature · rain · wind · CSV export" },
+  ogEyebrow: "Hourly Forecast",
+  ogSubtitle: "Temperature · rain · wind · CSV export",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

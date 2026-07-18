@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SEO_LANGS, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { isViewTranslated } from "@/lib/seo/view-seo";
+import { tstr } from "@/lib/i18n-server";
+
+/**
+ * Metadata for a LOCALIZED app-view route (/<lang>/<view>) and its English x-default
+ * (/<view>). Mirrors the maps /<lang>/maps/<layer> policy exactly:
+ *   - a NATIVELY translated /<lang>/<view> gets a SELF-canonical → it is indexed as its
+ *     own localized page;
+ *   - an untranslated one canonicalises back to the English /<view> → Google never
+ *     indexes duplicate English content under a foreign prefix;
+ *   - the hreflang cluster lists en + x-default + every SEO language whose intro AND FAQ
+ *     are natively translated, so the mapping is reciprocal and complete.
+ * Title/description come from the i18n table (page.<view>Title/Desc) in the effective
+ * language, so the localized route ships a localized <title> and OG card.
+ */
+export function localizedViewMetadata(opts: {
+  view: string;
+  lang: string;
+  titleKey: string;
+  descKey: string;
+  path: string;
+  ogEyebrow?: string;
+  ogSubtitle?: string;
+}): Metadata {
+  const { view, lang, titleKey, descKey, path } = opts;
+  const translated = lang !== "en" && lang !== "en-US" && isViewTranslated(view, lang);
+  const effLang = translated ? lang : "en";
+  const title = tstr(effLang, titleKey);
+  const description = tstr(effLang, descKey);
+  const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
+
+  const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };
+  for (const l of SEO_LANGS) if (isViewTranslated(view, l)) languages[l] = `${SITE_URL}/${l}${path}`;
+
+  const ogLocale = OG_LOCALE[effLang as PageLang] ?? OG_LOCALE.en;
+  const images = opts.ogEyebrow
+    ? [
+        {
+          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.ogEyebrow)}&title=${encodeURIComponent(title)}${opts.ogSubtitle ? `&subtitle=${encodeURIComponent(opts.ogSubtitle)}` : ""}`,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ]
+    : undefined;
+
+  return {
+    title,
+    description,
+    alternates: { canonical, languages },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: ogLocale, images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}

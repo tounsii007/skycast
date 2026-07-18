@@ -30,6 +30,9 @@ const SEO_NATIVE = new Set([
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach", "ski",
   "maps",
+  // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
+  // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
+  "hourly",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the

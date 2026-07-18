@@ -8,20 +8,26 @@
 // renders the default (English) surface, matching the indexable self-canonical page.
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { tstr } from "@/lib/i18n-server";
 import { isRtlLang } from "@/lib/seo/i18n-seo";
 
-export function ViewBreadcrumb({ titleKey, className = "" }: { titleKey: string; className?: string }) {
+// `lang` (optional): SSR-localizes the trail + points Home at /<lang>/ for the localized
+// /<lang>/<view> routes (see ViewIntro). Un-prefixed app-views omit it (client-localized).
+export function ViewBreadcrumb({ titleKey, className = "", lang: propLang }: { titleKey: string; className?: string; lang?: string }) {
   const { t, code } = useLocale();
-  const dir = isRtlLang(code) ? "rtl" : "ltr";
+  const lang = propLang ?? code;
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  const tr = (k: string) => (propLang ? tstr(propLang, k) : t(k));
+  const homeHref = propLang ? `/${propLang}/` : "/";
   return (
-    <nav dir={dir} className={`text-xs text-ink-dim ${className}`} aria-label={t("lbl.breadcrumb")}>
+    <nav dir={dir} className={`text-xs text-ink-dim ${className}`} aria-label={tr("lbl.breadcrumb")}>
       <ol className="flex flex-wrap items-center">
         <li className="flex items-center">
-          <Link href="/" className="transition hover:text-ink">{t("nav.home")}</Link>
+          <Link href={homeHref} className="transition hover:text-ink">{tr("nav.home")}</Link>
         </li>
         <li className="flex items-center">
           <span className="mx-1.5 opacity-40" aria-hidden="true">/</span>
-          <span className="text-ink-soft" aria-current="page">{t(titleKey)}</span>
+          <span className="text-ink-soft" aria-current="page">{tr(titleKey)}</span>
         </li>
       </ol>
     </nav>

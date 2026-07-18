@@ -601,6 +601,22 @@ export function viewFaqItems(key: string, lang: string): ViewFaqItem[] {
   );
 }
 
+/** True when the view's intro AND FAQ are NATIVELY translated for `lang` (inline en/de
+ *  or a VIEW_*_L10N block) — i.e. NOT just an English fallback. Drives per-locale
+ *  indexability: a natively translated /<lang>/<view> is a self-canonical, indexable
+ *  page; an untranslated one must canonicalise back to the English /<view> so Google
+ *  never indexes duplicate English content under a foreign prefix (mirrors the maps
+ *  /<lang>/maps/<layer> policy). `en` is always considered translated. */
+export function isViewTranslated(key: string, lang: string): boolean {
+  if (lang === "en" || lang === "en-US") return true;
+  const e = VIEW_SEO[key];
+  if (!e) return false;
+  const base = lang.split("-")[0];
+  const hasIntro = !!(e.intro[lang] || VIEW_INTRO_L10N[lang]?.[key] || e.intro[base] || VIEW_INTRO_L10N[base]?.[key]);
+  const hasFaq = !!(e.faq[lang] || VIEW_FAQ_L10N[lang]?.[key] || e.faq[base] || VIEW_FAQ_L10N[base]?.[key]);
+  return hasIntro && hasFaq;
+}
+
 /** WebApplication fields for a view (consumed by ViewJsonLd, a server component). */
 export function viewApp(key: string): { name: string; description: string; path: string; features: string[] } | null {
   const e = VIEW_SEO[key];

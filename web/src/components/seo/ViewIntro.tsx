@@ -7,9 +7,13 @@
 import { useLocale } from "@/lib/i18n";
 import { viewIntro } from "@/lib/seo/view-seo";
 
-export function ViewIntro({ view }: { view: string }) {
+// `lang` (optional): when a server route passes it (the localized /<lang>/<view> pages),
+// the intro is resolved for THAT language at SSR time — the client `useLocale()` returns
+// "en" during SSR, so without an explicit lang the SSR copy would always be English. The
+// un-prefixed app-views omit it and keep the client-localized behaviour unchanged.
+export function ViewIntro({ view, lang: propLang }: { view: string; lang?: string }) {
   const { code } = useLocale();
-  const intro = viewIntro(view, code);
+  const intro = viewIntro(view, propLang ?? code);
   if (!intro) return null;
   return (
     <section className="mb-6" aria-label="Overview">
