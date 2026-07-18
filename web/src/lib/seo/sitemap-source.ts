@@ -28,17 +28,17 @@ export const CHUNK = 25000;
 
 export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
-  { path: "/map", priority: 0.8 },
-  { path: "/outlook", priority: 0.8 },
-  { path: "/travel", priority: 0.7 },
-  { path: "/pro", priority: 0.7 },
-  { path: "/copilot", priority: 0.7 },
+  { path: "/weather-map", priority: 0.8 },
+  { path: "/16-day-forecast", priority: 0.8 },
+  { path: "/travel-weather", priority: 0.7 },
+  { path: "/professional-weather", priority: 0.7 },
+  { path: "/weather-copilot", priority: 0.7 },
   { path: "/climate", priority: 0.6 },
-  { path: "/history", priority: 0.6 },
+  { path: "/weather-history", priority: 0.6 },
   { path: "/hourly", priority: 0.6 },
-  { path: "/aviation", priority: 0.6 },
+  { path: "/aviation-weather", priority: 0.6 },
   { path: "/severe-weather", priority: 0.6 },
-  { path: "/longrange", priority: 0.6 },
+  { path: "/long-range-forecast", priority: 0.6 },
   { path: "/about", priority: 0.5 },
   { path: "/countries", priority: 0.6 },
   { path: "/cities", priority: 0.7 },
@@ -118,13 +118,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   const pollen = topCities.map((p) => p.replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
 
-  // Variants (internal, preserved): activity/faq/history secondary pages + time-window
+  // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
   const variants: string[] = [];
   for (const p of topCities) {
     variants.push(p.replace("/weather/", "/outdoor/"));
     variants.push(p.replace("/weather/", "/faq/"));
-    variants.push(p.replace("/weather/", "/history/"));
+    variants.push(p.replace("/weather/", "/weather-history/"));
   }
   // Forecast variants only for cities with real search demand (≥ VARIANT_MIN_POP) —
   // gating the tail out of the sitemap mirrors the page-level noindex so the ~2M

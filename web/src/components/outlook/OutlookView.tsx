@@ -47,7 +47,7 @@ interface OutlookBundle {
 
 const CC_KEY = "weathervio.outlookCountry";
 
-/** Icon per outlook field layer (matches the /map overlay switcher's icons). */
+/** Icon per outlook field layer (matches the /weather-map overlay switcher's icons). */
 const LAYER_ICON: Record<OutlookLayer, typeof CloudRain> = {
   temp: Thermometer,
   precip: CloudRain,
@@ -56,7 +56,7 @@ const LAYER_ICON: Record<OutlookLayer, typeof CloudRain> = {
 };
 
 // URL day segment ↔ selected-day index. The map shows 3 days (today / tomorrow /
-// +2), so the route reads /outlook/<cc>/<day> e.g. /outlook/tn/tomorrow.
+// +2), so the route reads /16-day-forecast/<cc>/<day> e.g. /16-day-forecast/tn/tomorrow.
 export const DAY_SLUGS = ["today", "tomorrow", "in-2-days"] as const;
 function daySlugToIndex(slug: string | undefined): number {
   const i = (DAY_SLUGS as readonly string[]).indexOf((slug ?? "").toLowerCase());
@@ -70,7 +70,7 @@ function normCc(s: string | undefined | null): string | null {
 
 // CountryMap is a heavy client-only canvas (window/document, requestAnimationFrame,
 // per-pixel IDW raster). Code-split it so its weight stays out of the shared
-// chunk and only loads with the /outlook view; `ssr: false` since it touches the
+// chunk and only loads with the /16-day-forecast view; `ssr: false` since it touches the
 // DOM directly. The fallback mirrors the in-panel loading Skeleton (the parent
 // only mounts it once `hasData`, so this rarely shows — but stays seamless).
 const CountryMap = dynamic(() => import("./CountryMap").then((m) => m.CountryMap), {
@@ -94,13 +94,13 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const { t } = useLocale();
   const router = useRouter();
 
-  // The URL is the source of truth: /outlook/<cc>/<day>. Country + day are
+  // The URL is the source of truth: /16-day-forecast/<cc>/<day>. Country + day are
   // derived from the route params (so links and back/forward just work).
   const validCc = normCc(routeCc);
   const selectedDay = daySlugToIndex(routeDay);
 
   // Seed cc SSR-deterministically: the validated route country, else the detected
-  // one (a bare/invalid /outlook is canonicalised to a real URL by the effect
+  // one (a bare/invalid /16-day-forecast is canonicalised to a real URL by the effect
   // below). localStorage is read only AFTER mount to avoid a hydration mismatch.
   const [cc, setCc] = useState<string>(() => validCc ?? pickInitialCountry(place.countryCode));
 
@@ -111,12 +111,12 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [validCc]);
 
-  // Bare or invalid /outlook → canonicalise to the saved/detected country + today.
+  // Bare or invalid /16-day-forecast → canonicalise to the saved/detected country + today.
   useEffect(() => {
     if (validCc) return;
     const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
     const resolved = (normCc(saved) ?? pickInitialCountry(place.countryCode)).toLowerCase();
-    router.replace(`/outlook/${resolved}/${DAY_SLUGS[0]}`);
+    router.replace(`/16-day-forecast/${resolved}/${DAY_SLUGS[0]}`);
   }, [validCc, place.countryCode, router]);
 
   // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
@@ -127,11 +127,11 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
       /* ignore */
     }
     setCc(next.toUpperCase()); // instant feedback; the route sync confirms it
-    router.push(`/outlook/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
+    router.push(`/16-day-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
   };
   // Switch day → replace the URL (no history spam); no refetch (data has 3 days).
   const selectDay = (i: number) => {
-    router.replace(`/outlook/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
+    router.replace(`/16-day-forecast/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
   };
 
   const [shape, setShape] = useState<CountryShape | null>(null);

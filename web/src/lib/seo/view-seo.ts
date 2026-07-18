@@ -41,6 +41,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   aviation: {
     app: {
       name: "Aviation Weather",
+      path: "/aviation-weather",
       description:
         "Aviation weather board: flight category (VFR/MVFR/IFR/LIFR), cloud ceiling, visibility, surface and crosswind, gusts and QNH pressure for airports and any coordinate.",
       features: [
@@ -133,6 +134,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   history: {
     app: {
       name: "Weather History",
+      path: "/weather-history",
       description:
         "Recent weather history for any place: the last weeks of daily highs, lows and rainfall, plus the warmest, coldest and wettest days of the period.",
       features: [
@@ -219,6 +221,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   longrange: {
     app: {
       name: "Long-Range Forecast",
+      path: "/long-range-forecast",
       description:
         "The long-range 35-day weather outlook for your location: ensemble temperature and precipitation trends with a confidence cone that widens as the forecast reaches further out.",
       features: [
@@ -262,6 +265,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   map: {
     app: {
       name: "Weather Map",
+      path: "/weather-map",
       description:
         "Interactive weather map: animated precipitation radar plus wind, temperature and cloud overlays on a global basemap, with city markers and shareable deep links.",
       features: [
@@ -393,6 +397,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   outlook: {
     app: {
       name: "16-Day Country Outlook",
+      path: "/16-day-forecast",
       description:
         "A country-wide 16-day weather outlook: daily highs, lows, conditions and rain chance as a shareable heatmap for any country and day.",
       features: [
@@ -484,6 +489,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   travel: {
     app: {
       name: "Travel Weather",
+      path: "/travel-weather",
       description:
         "Travel weather explorer: find where the weather is best right now across cities, beaches and ski resorts, and compare destinations for your trip.",
       features: [
@@ -527,6 +533,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   copilot: {
     app: {
       name: "Weather Copilot",
+      path: "/weather-copilot",
       description:
         "An AI weather assistant: ask plain-language questions about the forecast and get direct answers plus practical recommendations for your day.",
       features: [

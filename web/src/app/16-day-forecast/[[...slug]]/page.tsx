@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import { OutlookView } from "@/components/outlook/OutlookView";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { countryName } from "@/lib/seo/place-format";
+import { localizedCountry } from "@/lib/place-i18n";
+import { tstr } from "@/lib/i18n-server";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+
+/** A valid 2-letter slug[0] → its English country name, else "" (bare /16-day-forecast or junk). */
+function outlookCountry(slug?: string[]): string {
+  const cc = (slug?.[0] || "").toUpperCase();
+  if (cc.length !== 2) return "";
+  const name = countryName(cc);
+  return name && name.toUpperCase() !== cc ? name : "";
+}
+
+// Per-country metadata: /16-day-forecast/<cc> gets a sharp, country-specific title + its own
+// canonical so it can rank for the "<country> 16-day forecast" long-tail; /16-day-forecast/<cc>/<day>
+// canonicalises back to /16-day-forecast/<cc> (path is built from the cc only, so the day filter
+// never spawns a thin duplicate). Bare /16-day-forecast returns {} → inherits the layout hub metadata.
+export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const country = outlookCountry(slug);
+  if (!country) return {};
+  const cc = (slug![0] || "").toUpperCase();
+  // English x-default for /16-day-forecast/<cc> + reciprocal hreflang cluster to the localized
+  // /<lang>/16-day-forecast/<cc> twins (titleFor is evaluated per effective language).
+  return localizedViewMetadata({
+    view: "outlook",
+    lang: "en",
+    path: `/16-day-forecast/${cc.toLowerCase()}`,
+    titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: localizedCountry(cc, l, countryName(cc)) }),
+    descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: localizedCountry(cc, l, countryName(cc)) }),
+    ogEyebrow: "16-Day Outlook",
+    ogSubtitle: "Country-wide two-week trend",
+  });
+}
+
+/**
+ * Country outlook with a shareable URL. The optional catch-all serves:
+ *   /16-day-forecast                 → resolves the saved/detected country (client-side
+ *                              redirect to the canonical URL below)
+ *   /16-day-forecast/<cc>            → that country, today
+ *   /16-day-forecast/<cc>/<day>      → that country + day (today | tomorrow | in-2-days)
+ * e.g. /16-day-forecast/tn/tomorrow. OutlookView validates the params and drives all
+ * country/day changes through the router so links and back/forward just work.
+ */
+export default async function OutlookPage({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}) {
+  const { slug } = await params;
+  const country = outlookCountry(slug);
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="outlook" />
+      <ViewBreadcrumb titleKey="page.outlookTitle" className="mb-2" />
+      {/* Country pages carry a distinct, server-rendered heading (named country) so each
+          /16-day-forecast/<cc> is genuinely unique crawlable content, not a title-only duplicate. */}
+      {country ? (
+        <header className="mb-3">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{`${country} — 16-Day Weather Outlook`}</h1>
+          <p className="mt-0.5 text-sm text-ink-soft">{`A country-wide, day-by-day temperature and rain-chance heatmap for ${country} over the next two weeks.`}</p>
+        </header>
+      ) : (
+        <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
+      )}
+      <ViewIntro view="outlook" />
+      <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
+      {/* Ad — below the country outlook heatmap + day cards, never over the map. */}
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="outlook" />
+      <ViewExplore view="outlook" />
+    </div>
+  );
+}

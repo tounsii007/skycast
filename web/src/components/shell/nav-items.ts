@@ -36,12 +36,12 @@ export interface NavItem {
 /** Everyday consumer views — always in the mobile bottom bar. */
 export const PRIMARY_NAV: NavItem[] = [
   { href: "/", key: "nav.overview", shortKey: "nav.home", icon: LayoutDashboard, accent: "info" },
-  // The former radar (/map) and city (/cities) maps are now one unified view at
-  // /map (basemap-style × weather-overlay axes + a city-pills toggle).
-  { href: "/map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned, accent: "teal" },
-  { href: "/outlook", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2, accent: "good" },
-  { href: "/copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles, accent: "extreme" },
-  { href: "/travel", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane, accent: "warn" },
+  // The former radar (/weather-map) and city (/cities) maps are now one unified view at
+  // /weather-map (basemap-style × weather-overlay axes + a city-pills toggle).
+  { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned, accent: "teal" },
+  { href: "/16-day-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2, accent: "good" },
+  { href: "/weather-copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles, accent: "extreme" },
+  { href: "/travel-weather", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane, accent: "warn" },
 ];
 
 /** Professional / fachlich views — grouped under "Profi" on desktop and behind
@@ -55,9 +55,9 @@ export const PRO_NAV: NavItem[] = [
   // Detailed 48-hour table — moved off the overview into its own view (short label
   // nav.hourly so it doesn't wrap; the long "sec.hourly" stays a section title).
   { href: "/hourly", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
-  { href: "/longrange", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
+  { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
   // — Looking back: the past days + the long-term climate normals.
-  { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
+  { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
   // — Health & hazards: what affects safety and wellbeing today. The air-quality and
   // pollen entries redirect (LocationRedirect) to the SEO page for the user's city.
@@ -65,8 +65,8 @@ export const PRO_NAV: NavItem[] = [
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
   // — Specialist tools.
-  { href: "/aviation", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
-  { href: "/pro", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
+  { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
+  { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
   // — Explore & compare: discover somewhere new, then rank/contrast places.
   { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
   { href: "/countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
@@ -76,7 +76,7 @@ export const PRO_NAV: NavItem[] = [
 ];
 
 /** True when the current path belongs to a nav item (exact for "/", prefix else).
- *  Locale-prefix tolerant: /de/map highlights the /map item. */
+ *  Locale-prefix tolerant: /de/weather-map highlights the /weather-map item. */
 export function isActive(pathname: string, href: string): boolean {
   const bare = stripLocale(pathname);
   return href === "/" ? bare === "/" : bare.startsWith(href);

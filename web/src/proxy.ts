@@ -32,16 +32,16 @@ const SEO_NATIVE = new Set([
   "maps",
   // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
   // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
-  "hourly", "longrange", "severe-weather", "aviation", "travel", "copilot", "map", "pro", "outlook",
+  "hourly", "long-range-forecast", "severe-weather", "aviation-weather", "travel-weather", "weather-copilot", "weather-map", "professional-weather", "16-day-forecast",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
 const APP_VIEWS = new Set([
-  "about", "airport", "aviation", "cities", "climate",
-  "compare", "contact", "copilot", "countries", "event-weather", "faq", "history",
-  "hourly", "imprint", "longrange", "map", "news", "outdoor", "outlook",
-  "privacy", "pro", "search", "severe-weather", "travel", "weather-records",
+  "about", "airport", "aviation-weather", "cities", "climate",
+  "compare", "contact", "weather-copilot", "countries", "event-weather", "faq", "weather-history",
+  "hourly", "imprint", "long-range-forecast", "weather-map", "news", "outdoor", "16-day-forecast",
+  "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
 const COOKIE = "weathervio.locale";
@@ -52,6 +52,14 @@ const COOKIE = "weathervio.locale";
 // VIEW_SEO key + the `view` prop unchanged — only the URL moves.
 const RENAMED: Record<string, string> = {
   severe: "severe-weather",
+  map: "weather-map",
+  outlook: "16-day-forecast",
+  longrange: "long-range-forecast",
+  travel: "travel-weather",
+  copilot: "weather-copilot",
+  pro: "professional-weather",
+  aviation: "aviation-weather",
+  history: "weather-history",
 };
 
 /** Best language for a request with no URL prefix: saved cookie → Accept-Language → en. */

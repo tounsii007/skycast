@@ -25,16 +25,16 @@ const HUB_ICON: Record<string, LucideIcon> = {
   "/ski": Snowflake,
   "/best-time-to-visit": CalendarClock,
   "/climate": LineChart,
-  "/aviation": Plane,
+  "/aviation-weather": Plane,
   "/severe-weather": TriangleAlert,
-  "/map": MapIcon,
+  "/weather-map": MapIcon,
   "/hourly": Clock,
-  "/outlook": CalendarRange,
-  "/longrange": Telescope,
+  "/16-day-forecast": CalendarRange,
+  "/long-range-forecast": Telescope,
   "/best-weather-for-hiking": Footprints,
-  "/travel": Trophy,
-  "/copilot": Sparkles,
-  "/pro": Crown,
+  "/travel-weather": Trophy,
+  "/weather-copilot": Sparkles,
+  "/professional-weather": Crown,
 };
 
 export async function HomeExplore() {
