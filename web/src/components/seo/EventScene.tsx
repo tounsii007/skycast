@@ -559,17 +559,19 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "flower":
       return (
         <>
+          {/* Grass path with strollers under the blossom */}
+          <path d="M0 252 Q 200 240 400 250 T 800 246 V320 H0 Z" fill="#8bbf5e" />
+          <Crowd reduce={reduce} fill="#4a6b3c" baseline={300} count={12} />
+          {/* Two cherry trees with pink canopies */}
+          {[[110, 248, 1], [640, 248, 0.85]].map(([tx, ty, s], t) => (
+            <g key={t} transform={`translate(${tx} ${ty}) scale(${s})`}>
+              <path d="M0 0 V-70 M0 -46 L-22 -64 M0 -40 L26 -60" stroke="#6b4423" strokeWidth="6" strokeLinecap="round" fill="none" />
+              {[[0, -84, 30], [-26, -68, 22], [28, -70, 22], [-14, -58, 18], [16, -56, 18]].map(([bx, by, r], i) => (
+                <circle key={i} cx={bx} cy={by} r={r} fill={i % 2 ? "#fbcfe0" : accent} opacity="0.92" style={{ animation: A(`evBob ${3 + i}s ease-in-out infinite`), animationDelay: `${-i}s`, transformOrigin: `${bx}px ${by}px` }} />
+              ))}
+            </g>
+          ))}
           <Fallers kind="petal" accent={accent} reduce={reduce} />
-          {/* Blossom sprig */}
-          <g transform="translate(120 230)">
-            <path d="M0 60 Q40 10 120 -20" stroke="#6b4423" strokeWidth="4" fill="none" />
-            {[[30, 32], [64, 8], [96, -8], [120, -20], [50, 44]].map(([x, y], i) => (
-              <g key={i} transform={`translate(${x} ${y})`}>
-                {Array.from({ length: 5 }).map((_, k) => { const a = (k / 5) * Math.PI * 2; return <ellipse key={k} cx={Math.cos(a) * 7} cy={Math.sin(a) * 7} rx="5" ry="3" fill={accent} transform={`rotate(${(a * 180) / Math.PI})`} />; })}
-                <circle r="3" fill="#fde68a" />
-              </g>
-            ))}
-          </g>
         </>
       );
 
