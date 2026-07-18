@@ -147,6 +147,11 @@ describe("Music festivals (Germany batch)", () => {
     expect(EVENTS["wacken-open-air"].theme).toBe("music");
     expect(EVENTS["wacken-open-air"].eventType).toBe("Festival");
   });
+  it("Wave-Gotik-Treffen = Whitsun Fri–Mon (exact) + Mayday = fixed 30 April", () => {
+    // 2026: Easter 5 Apr → Pentecost Sun 24 May; WGT Fri 22 – Whit Mon 25 May.
+    expect(editionInYear("wave-gotik-treffen", 2026)).toMatchObject({ start: "2026-05-22", end: "2026-05-25", exact: true });
+    expect(editionInYear("mayday-dortmund", 2026)).toMatchObject({ start: "2026-04-30", end: "2026-04-30", exact: true });
+  });
   it("exact non-European music dates: Byron Bay Bluesfest (Easter) + Rhythm and Vines (fixed)", () => {
     // Bluesfest = Easter long weekend (Thu–Mon). 2026 Easter Sun 5 Apr → Thu 2 – Mon 6 Apr.
     expect(editionInYear("bluesfest-byron-bay", 2026)).toMatchObject({ start: "2026-04-02", end: "2026-04-06", exact: true });
