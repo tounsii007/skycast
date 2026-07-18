@@ -187,6 +187,25 @@ describe("USA batch", () => {
   });
 });
 
+describe("Brazil batch", () => {
+  it("São Paulo Carnival — Easter-tied", () => {
+    expect(editionInYear("carnival-sao-paulo", 2026)).toMatchObject({ start: "2026-02-13", end: "2026-02-18", exact: true });
+  });
+  it("Festa de São João — fixed 23–24 June", () => {
+    expect(editionInYear("festa-de-sao-joao-campina-grande", 2026)).toMatchObject({ start: "2026-06-23", end: "2026-06-24", exact: true });
+  });
+  it("Círio de Nazaré — second Sunday of October", () => {
+    const ed = editionInYear("cirio-de-nazare-belem", 2026);
+    expect(ed.start).toBe("2026-10-11");
+    expect(dow(ed.start)).toBe(0);
+  });
+  it("Parintins — last weekend of June (Fri–Sun)", () => {
+    const ed = editionInYear("parintins-folklore-festival", 2026);
+    expect(dow(ed.start)).toBe(5); // Friday
+    expect(dow(ed.end)).toBe(0); // Sunday
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
