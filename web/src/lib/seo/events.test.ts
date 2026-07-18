@@ -147,6 +147,12 @@ describe("Music festivals (Germany batch)", () => {
     expect(EVENTS["wacken-open-air"].theme).toBe("music");
     expect(EVENTS["wacken-open-air"].eventType).toBe("Festival");
   });
+  it("exact non-European music dates: Byron Bay Bluesfest (Easter) + Rhythm and Vines (fixed)", () => {
+    // Bluesfest = Easter long weekend (Thu–Mon). 2026 Easter Sun 5 Apr → Thu 2 – Mon 6 Apr.
+    expect(editionInYear("bluesfest-byron-bay", 2026)).toMatchObject({ start: "2026-04-02", end: "2026-04-06", exact: true });
+    // Rhythm and Vines = fixed 29–31 December.
+    expect(editionInYear("rhythm-and-vines", 2026)).toMatchObject({ start: "2026-12-29", end: "2026-12-31", exact: true });
+  });
 });
 
 describe("World marathons", () => {
