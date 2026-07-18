@@ -130,6 +130,29 @@ describe("Local & seasonal festivals", () => {
   });
 });
 
+describe("Europe batch", () => {
+  it("Las Fallas — fixed 15–19 March", () => {
+    expect(editionInYear("las-fallas-valencia", 2026)).toMatchObject({ start: "2026-03-15", end: "2026-03-19", exact: true });
+  });
+  it("Semana Santa Sevilla — Palm Sunday to Easter (exact)", () => {
+    // Easter 2026 = 5 Apr → Palm Sunday 29 Mar.
+    expect(editionInYear("semana-santa-sevilla", 2026)).toMatchObject({ start: "2026-03-29", end: "2026-04-05", exact: true });
+  });
+  it("King's Day — pinned 26 Apr in Sunday years, else 27 Apr", () => {
+    expect(editionInYear("kings-day-amsterdam", 2025)).toMatchObject({ start: "2025-04-26", exact: true });
+    expect(editionInYear("kings-day-amsterdam", 2026)).toMatchObject({ start: "2026-04-27", exact: true });
+  });
+  it("fixed national/cultural days", () => {
+    expect(editionInYear("bastille-day-paris", 2026).start).toBe("2026-07-14");
+    expect(editionInYear("st-patricks-day-dublin", 2026).start).toBe("2026-03-17");
+    expect(editionInYear("fete-de-la-musique", 2026).start).toBe("2026-06-21");
+    expect(editionInYear("palio-di-siena", 2026).start).toBe("2026-07-02");
+    // Asked on 5 Jan, the 1 Jan concert has passed, so it rolls to next New Year's Day.
+    expect(currentEdition(EVENTS["vienna-new-year-concert"].schedule, at("2026-06-01")).start).toBe("2027-01-01");
+    expect(currentEdition(EVENTS["vienna-new-year-concert"].schedule, at("2025-12-15")).start).toBe("2026-01-01");
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
