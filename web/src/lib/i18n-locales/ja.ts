@@ -38,6 +38,8 @@ export const ui: Record<string, string> = {
  "ev.climateNote": "開催まであと{days}日 — 約16日間の予報期間の範囲外です。以下の数値はこの時期の{city}の平年の気候であり、まだ予報ではありません。リアルタイム予報は開始の約16日前に利用可能になります。",
  "ev.typicalDated": "{dates}頃の平年の天気",
  "ev.typicalDatedSub": "{city}の気候平年値{baseline}。",
+ "evh.heading": "イベントの天気",
+ "evh.intro": "世界最大級の定期開催イベントの天気——正確な開催日、予想される気候、そして各イベントが近づくにつれてのライブ予報。",
  "okt.crumb": "オクトーバーフェスト",
  "okt.title": "オクトーバーフェスト {year}",
  "okt.lead": "オクトーバーフェストは世界最大の民衆祭で、毎年{city}（{country}）のテレージエンヴィーゼで開催され、初開催は{first}年です。ほとんどが屋外で行われるため、天気がその日を左右します。日ごとの見通しをまとめました。",

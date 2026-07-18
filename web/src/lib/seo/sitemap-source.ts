@@ -135,7 +135,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
   const maps = MAP_LAYERS.map((m) => `/weather-maps/${m}`);
   const news = NEWS_TOPICS.map((t) => `/weather-news/${t}`);
-  const events = EVENT_SLUGS.map((ev) => `/event-weather/${ev}`);
+  const events = ["/event-weather", ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`)];
 
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
   // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.

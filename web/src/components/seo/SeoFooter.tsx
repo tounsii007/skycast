@@ -138,7 +138,7 @@ export function SeoFooter() {
     [t("foot.news"), "/weather-news/weather"],
     ...btLinks,
     ...cmpLinks,
-    [t("foot.oktoberfest"), "/event-weather/oktoberfest"],
+    [t("evh.heading"), "/event-weather"],
     // The vertical index hubs (list ALL curated destinations) — better link targets
     // than a single example slug, and localized per language.
     [hubStrings(code)("beach.crumb"), `${seoPrefix}/beach-weather`],

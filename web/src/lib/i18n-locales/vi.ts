@@ -38,6 +38,8 @@ export const ui: Record<string, string> = {
  "ev.climateNote": "Vẫn còn {days} ngày nữa — ngoài khung dự báo khoảng 16 ngày. Các số liệu bên dưới là khí hậu điển hình của {city} vào thời điểm này trong năm, chưa phải là dự báo; dự báo trực tiếp sẽ mở khoảng 16 ngày trước khi bắt đầu.",
  "ev.typicalDated": "Thời tiết điển hình quanh {dates}",
  "ev.typicalDatedSub": "Giá trị khí hậu trung bình cho {city}{baseline}.",
+ "evh.heading": "Thời tiết sự kiện",
+ "evh.intro": "Thời tiết cho những sự kiện định kỳ lớn nhất thế giới — ngày chính xác, khí hậu dự kiến và dự báo trực tiếp khi mỗi sự kiện đến gần.",
  "okt.crumb": "Oktoberfest",
  "okt.title": "Oktoberfest {year}",
  "okt.lead": "Oktoberfest là lễ hội dân gian lớn nhất thế giới — được tổ chức hằng năm tại Theresienwiese ở {city}, {country}, và lần đầu diễn ra vào năm {first}. Gần như mọi hoạt động đều ở ngoài trời, nên thời tiết có thể quyết định cả ngày. Dưới đây là những gì bạn có thể mong đợi, theo từng ngày.",

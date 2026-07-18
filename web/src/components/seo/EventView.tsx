@@ -125,7 +125,9 @@ export function EventView({ name, city, countryCode, country, months, climate, b
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{t("ev.crumb")} · {name}</span>
+        <Link href="/event-weather" className="transition hover:text-ink">{t("evh.heading")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{name}</span>
       </motion.nav>
 
       <motion.header variants={item}>

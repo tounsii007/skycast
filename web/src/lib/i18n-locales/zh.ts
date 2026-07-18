@@ -38,6 +38,8 @@ export const ui: Record<string, string> = {
  "ev.climateNote": "距开始还有{days}天——超出约16天的预报窗口。以下数据为{city}此时节的典型气候，尚非预报；实时预报将在开始前约16天开放。",
  "ev.typicalDated": "{dates}前后的典型天气",
  "ev.typicalDatedSub": "{city}的气候平均值{baseline}。",
+ "evh.heading": "活动天气",
+ "evh.intro": "全球最大型定期活动的天气——精确日期、预期气候，以及随着每场活动临近的实时预报。",
  "okt.crumb": "慕尼黑啤酒节",
  "okt.title": "慕尼黑啤酒节 {year}",
  "okt.lead": "慕尼黑啤酒节是世界上最大的民间节庆——每年在{city}（{country}）的特蕾西娅草坪举办，最早可追溯到{first}年。几乎所有活动都在露天进行，因此天气往往决定一天的体验。以下是逐日的天气预期。",

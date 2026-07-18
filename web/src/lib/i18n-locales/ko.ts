@@ -38,6 +38,8 @@ export const ui: Record<string, string> = {
  "ev.climateNote": "아직 {days}일 남았습니다 — 약 16일 예보 범위를 벗어납니다. 아래 수치는 이 시기 {city}의 평년 기후이며 아직 예보가 아닙니다. 실시간 예보는 시작 약 16일 전에 제공됩니다.",
  "ev.typicalDated": "{dates} 무렵의 평년 날씨",
  "ev.typicalDatedSub": "{city}의 기후 평년값{baseline}.",
+ "evh.heading": "이벤트 날씨",
+ "evh.intro": "세계 최대 규모의 정기 이벤트 날씨 — 정확한 날짜, 예상되는 기후, 그리고 각 이벤트가 다가올수록 제공되는 실시간 예보.",
  "okt.crumb": "옥토버페스트",
  "okt.title": "옥토버페스트 {year}",
  "okt.lead": "옥토버페스트는 세계 최대의 민속 축제로, 매년 {city}({country})의 테레지엔비제에서 열리며 {first}년에 처음 개최되었습니다. 거의 모든 것이 야외에서 진행되므로 날씨가 하루를 좌우할 수 있습니다. 날짜별로 예상되는 날씨를 정리했습니다.",
