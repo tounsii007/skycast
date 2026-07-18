@@ -31,10 +31,11 @@ export const NIGHT_THEMES: ReadonlySet<EventTheme> = new Set<EventTheme>(["newye
 // Keyword → theme table, scanned against the lower-cased event name. First match wins, so
 // order from most specific to most generic.
 const NAME_RULES: Array<[RegExp, EventTheme]> = [
-  [/formula|grand prix|\bf1\b|motogp|race|rally|500\b|nascar/i, "motorsport"],
+  // Cycling before motorsport so "Amstel Gold Race" isn't caught by a bare "race".
+  [/tour de|tour of|cycl|giro|vuelta|roubaix|flanders|san.?remo|li[eè]ge|bastogne|strade bianche|amstel|dauphin|paris.?nice|\buci\b|peloton|bike|velo|gran fondo/i, "cycling"],
+  [/formula|grand prix|\bf1\b|motogp|\bnascar\b|rally|\b500\b|le mans|24 hours|superbike|indycar|bathurst|pikes peak|goodwood|isle of man tt|daytona|n[üu]rburgring/i, "motorsport"],
   [/marathon|\brun\b|10k|half.?marathon/i, "running"],
-  [/tour de|cycl|giro|vuelta|bike|velo/i, "cycling"],
-  [/wimbledon|tennis|\bopen\b(?!.*air)|\batp\b|\bwta\b/i, "racket"],
+  [/wimbledon|tennis|roland garros|garros|australian open|us open|\bopen\b(?!.*air)|masters\b|\batp\b|\bwta\b|indian wells|monte.?carlo|davis cup|billie jean/i, "racket"],
   [/carnival|carnaval|karneval|mardi gras|fasching|fastnacht/i, "carnival"],
   [/christmas|christkindl|weihnacht|advent|noël|navidad/i, "christmas"],
   [/new year|silvester|hogmanay|nochevieja|réveillon|nye\b/i, "newyear"],

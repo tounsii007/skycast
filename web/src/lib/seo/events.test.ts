@@ -114,6 +114,27 @@ describe("Batch C — touring events + future one-time", () => {
   });
 });
 
+describe("Tennis & cycling", () => {
+  it("Grand Slams + ATP Finals — pinned 2026 windows are exact", () => {
+    expect(editionInYear("australian-open", 2026)).toMatchObject({ start: "2026-01-18", end: "2026-02-01", exact: true });
+    expect(editionInYear("roland-garros", 2026)).toMatchObject({ start: "2026-05-24", end: "2026-06-07", exact: true });
+    expect(editionInYear("us-open-tennis", 2026)).toMatchObject({ start: "2026-08-31", end: "2026-09-13", exact: true });
+    expect(editionInYear("atp-finals-turin", 2026)).toMatchObject({ start: "2026-11-15", end: "2026-11-22", exact: true });
+  });
+  it("cycling Monuments + Grand Tours — pinned 2026 dates on the right weekday", () => {
+    expect(editionInYear("milan-san-remo", 2026)).toMatchObject({ start: "2026-03-21", exact: true });
+    expect(dow(editionInYear("milan-san-remo", 2026).start)).toBe(6); // Saturday
+    expect(editionInYear("tour-of-flanders", 2026)).toMatchObject({ start: "2026-04-05", exact: true });
+    expect(editionInYear("paris-roubaix", 2026)).toMatchObject({ start: "2026-04-12", exact: true });
+    expect(editionInYear("giro-ditalia", 2026)).toMatchObject({ start: "2026-05-09", end: "2026-05-31", exact: true });
+    expect(editionInYear("vuelta-espana", 2026)).toMatchObject({ start: "2026-08-22", end: "2026-09-13", exact: true });
+  });
+  it("unpinned tennis Masters / cycling Classics are flagged provisional", () => {
+    expect(editionInYear("shanghai-masters", 2027).exact).toBe(false);
+    expect(editionInYear("liege-bastogne-liege", 2027).exact).toBe(false);
+  });
+});
+
 describe("World marathons", () => {
   it("confirmed 2026 marathon dates are pinned exact and fall on the right weekday", () => {
     expect(editionInYear("tokyo-marathon", 2026)).toMatchObject({ start: "2026-03-01", exact: true });

@@ -328,20 +328,35 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "cycling":
       return (
         <>
-          <rect y="250" width="800" height="70" fill="#5a8f3c" />
-          <rect y="262" width="800" height="8" fill="#e5e7eb" opacity="0.7" />
-          {/* Two spinning wheels + frame */}
+          {/* Rolling hills + road */}
+          <path d="M0 250 Q 200 224 400 244 T 800 236 V320 H0 Z" fill="#6ea84a" />
+          <rect y="256" width="800" height="64" fill="#5a8f3c" />
+          <rect y="266" width="800" height="6" fill="#e5e7eb" opacity="0.6" />
+          {Array.from({ length: 12 }).map((_, i) => (<rect key={`cl${i}`} x={i * 70} y="288" width="38" height="4" fill="#ffffff" opacity="0.55" />))}
+          {/* Cyclist: spinning wheels, frame, rider leaning over the bars */}
           <g transform="translate(300 214)">
             {[0, 120].map((dx, w) => (
               <g key={w} transform={`translate(${dx} 0)`}>
                 <circle r="34" fill="none" stroke="#1f2937" strokeWidth="4" />
-                <g style={{ animation: A("evSpin 1.1s linear infinite"), transformOrigin: "0px 0px" }}>
-                  {Array.from({ length: 8 }).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 32} y2={Math.sin(a) * 32} stroke="#9ca3af" strokeWidth="1.6" />; })}
+                <g style={{ animation: A("evSpin 0.7s linear infinite"), transformOrigin: "0px 0px" }}>
+                  {Array.from({ length: 8 }).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 32} y2={Math.sin(a) * 32} stroke="#9ca3af" strokeWidth="1.4" />; })}
                 </g>
+                <circle r="4" fill="#334155" />
               </g>
             ))}
+            {/* frame */}
             <path d="M0 0 L60 0 L34 -34 Z" fill="none" stroke={accent} strokeWidth="5" />
             <line x1="60" y1="0" x2="120" y2="0" stroke={accent} strokeWidth="5" />
+            <line x1="34" y1="-34" x2="18" y2="-40" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" />
+            <line x1="120" y1="0" x2="116" y2="-34" stroke={accent} strokeWidth="5" />
+            {/* rider */}
+            <g stroke="#111827" strokeWidth="6" strokeLinecap="round" fill="none">
+              <line x1="116" y1="-34" x2="70" y2="-30" />
+              <path d="M70 -30 L40 -6" />
+              <path d="M70 -30 L104 -14 L120 0" />
+              <path d="M40 -6 L60 0 M40 -6 L20 6" />
+            </g>
+            <circle cx="112" cy="-42" r="8" fill="#111827" />
           </g>
         </>
       );
