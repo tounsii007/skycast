@@ -443,6 +443,90 @@ export const EVENTS: Record<string, SkyEvent> = {
       { city: "Casablanca", lat: 33.5731, lon: -7.5898 },
     ],
   },
+
+  // ── Local & seasonal festivals ────────────────────────────────────────────────────────
+  "san-fermin-pamplona": {
+    slug: "san-fermin-pamplona",
+    name: "San Fermín (Running of the Bulls)",
+    country: "Spain",
+    countryCode: "ES",
+    when: "6–14 July",
+    blurb: "Pamplona's festival of the encierro — the running of the bulls — held on the same dates every year",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 6, durationDays: 8 } },
+    eventType: "Festival",
+    primary: { city: "Pamplona", lat: 42.8125, lon: -1.6458 },
+  },
+  "la-tomatina-bunol": {
+    slug: "la-tomatina-bunol",
+    name: "La Tomatina",
+    country: "Spain",
+    countryCode: "ES",
+    when: "the last Wednesday of August",
+    blurb: "the world's biggest tomato fight, in the town of Buñol near Valencia",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 3, nth: -1, durationDays: 0 } },
+    eventType: "Festival",
+    primary: { city: "Buñol", lat: 39.4207, lon: -0.7912 },
+  },
+  "notting-hill-carnival": {
+    slug: "notting-hill-carnival",
+    name: "Notting Hill Carnival",
+    country: "United Kingdom",
+    countryCode: "GB",
+    when: "the August bank-holiday weekend",
+    blurb: "Europe's biggest street carnival, on the Sunday and Monday of the late-August bank holiday",
+    // Runs the Sunday and Monday of the UK August bank holiday (the last Monday of August).
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 1, nth: -1, durationDays: 1, anchor: "end" } },
+    eventType: "Festival",
+    primary: { city: "London", lat: 51.5127, lon: -0.2039 },
+  },
+  "rio-carnival": {
+    slug: "rio-carnival",
+    name: "Rio Carnival",
+    country: "Brazil",
+    countryCode: "BR",
+    when: "the days before Ash Wednesday (Feb/Mar)",
+    blurb: "the world's biggest carnival — the Sambadrome parades and street blocos of Rio de Janeiro",
+    // Friday before Ash Wednesday (Easter − 51) through Ash Wednesday (Easter − 46).
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -51, endOffset: -46 } },
+    eventType: "Festival",
+    primary: { city: "Rio de Janeiro", lat: -22.9068, lon: -43.1729 },
+  },
+  "venice-carnival": {
+    slug: "venice-carnival",
+    name: "Venice Carnival",
+    country: "Italy",
+    countryCode: "IT",
+    when: "the ~two weeks ending on Shrove Tuesday (Feb/Mar)",
+    blurb: "the Carnevale di Venezia — masked balls and costumes across the city, ending on Mardi Gras",
+    // Ends on Shrove Tuesday (Easter − 47); the opening drifts year to year, so it's an
+    // inexact fallback that surfaces the provisional-dates note.
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -63, endOffset: -47 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Venice", lat: 45.4408, lon: 12.3155 },
+  },
+  "songkran-thailand": {
+    slug: "songkran-thailand",
+    name: "Songkran (Thai New Year)",
+    country: "Thailand",
+    countryCode: "TH",
+    when: "13–15 April",
+    blurb: "the Thai New Year water festival, celebrated nationwide on fixed dates",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 4, startDay: 13, durationDays: 2 } },
+    eventType: "Festival",
+    primary: { city: "Bangkok", lat: 13.7563, lon: 100.5018 },
+  },
+  "albuquerque-balloon-fiesta": {
+    slug: "albuquerque-balloon-fiesta",
+    name: "Albuquerque International Balloon Fiesta",
+    country: "United States",
+    countryCode: "US",
+    when: "the first nine days of October",
+    blurb: "the world's largest hot-air balloon festival, over the New Mexico high desert",
+    // The first Saturday of October, running nine days to the following Sunday.
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 10, weekday: 6, nth: 1, durationDays: 8 } },
+    eventType: "Festival",
+    primary: { city: "Albuquerque", lat: 35.0844, lon: -106.6504 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);

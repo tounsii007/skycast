@@ -3,6 +3,7 @@ import { EVENTS } from "./events";
 import { currentEdition } from "./event-schedule";
 
 const at = (iso: string) => new Date(`${iso}T00:00:00Z`);
+const dow = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDay(); // 0=Sun … 6=Sat
 // Compute a specific year's edition by asking from a day early in that year.
 const editionInYear = (slug: string, year: number) => currentEdition(EVENTS[slug].schedule, at(`${year}-01-05`));
 
@@ -92,6 +93,40 @@ describe("Batch C — touring events + future one-time", () => {
   it("Euro 2028 / World Cup 2030 — window flagged approximate (exact:false)", () => {
     expect(currentEdition(EVENTS["euro-2028"].schedule, at("2026-07-18")).exact).toBe(false);
     expect(currentEdition(EVENTS["world-cup-2030"].schedule, at("2026-07-18")).exact).toBe(false);
+  });
+});
+
+describe("Local & seasonal festivals", () => {
+  it("San Fermín — fixed 6–14 July", () => {
+    expect(editionInYear("san-fermin-pamplona", 2026)).toMatchObject({ start: "2026-07-06", end: "2026-07-14", exact: true });
+  });
+  it("La Tomatina — last Wednesday of August", () => {
+    const ed = editionInYear("la-tomatina-bunol", 2026);
+    expect(dow(ed.start)).toBe(3); // Wednesday
+    expect(ed.start).toBe("2026-08-26");
+  });
+  it("Notting Hill Carnival — Sunday+Monday of the August bank holiday", () => {
+    const ed = editionInYear("notting-hill-carnival", 2026);
+    expect(ed).toMatchObject({ start: "2026-08-30", end: "2026-08-31", exact: true });
+    expect(dow(ed.start)).toBe(0); // Sunday
+    expect(dow(ed.end)).toBe(1); // Monday
+  });
+  it("Rio Carnival — Friday before to Ash Wednesday (Easter-tied)", () => {
+    // Easter 2026 = 5 Apr → Ash Wed 18 Feb, Carnival Friday 13 Feb.
+    expect(editionInYear("rio-carnival", 2026)).toMatchObject({ start: "2026-02-13", end: "2026-02-18", exact: true });
+  });
+  it("Songkran — fixed 13–15 April", () => {
+    expect(editionInYear("songkran-thailand", 2026)).toMatchObject({ start: "2026-04-13", end: "2026-04-15", exact: true });
+  });
+  it("Balloon Fiesta — first Saturday of October, nine days", () => {
+    const ed = editionInYear("albuquerque-balloon-fiesta", 2026);
+    expect(ed).toMatchObject({ start: "2026-10-03", end: "2026-10-11", exact: true });
+    expect(dow(ed.start)).toBe(6); // Saturday
+  });
+  it("Venice Carnival — ends on Shrove Tuesday, opening flagged provisional", () => {
+    const ed = editionInYear("venice-carnival", 2026);
+    expect(ed.end).toBe("2026-02-17"); // Shrove Tuesday
+    expect(ed.exact).toBe(false);
   });
 });
 
