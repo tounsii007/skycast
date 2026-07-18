@@ -4163,6 +4163,71 @@ export const EVENTS: Record<string, SkyEvent> = {
     primary: { city: "Bobures", lat: 9.15, lon: -71.03 },
   },
 
+  // ── Music festivals — Ecuador. A modest modern scene (mostly Quito) paired with the
+  //    country's music-centred Andean traditions. theme:"music". ────────────────────────────
+  "quitofest": {
+    slug: "quitofest",
+    name: "Quitofest",
+    country: "Ecuador",
+    countryCode: "EC",
+    when: "November / December",
+    blurb: "Ecuador's biggest free rock and independent-music festival, in Quito",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 11, weekday: 6, nth: -1, durationDays: 1 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Quito", lat: -0.18, lon: -78.47 },
+  },
+  "fiestas-de-quito": {
+    slug: "fiestas-de-quito",
+    name: "Fiestas de Quito",
+    country: "Ecuador",
+    countryCode: "EC",
+    when: "early December",
+    blurb: "Quito's founding festivities — concerts, serenatas and música around 6 December",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 1, durationDays: 6 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Quito", lat: -0.22, lon: -78.51 },
+  },
+  "musica-sacra-quito": {
+    slug: "musica-sacra-quito",
+    name: "Festival de Música Sacra de Quito",
+    country: "Ecuador",
+    countryCode: "EC",
+    when: "Holy Week (March / April)",
+    blurb: "sacred music in the colonial churches of Quito during Holy Week",
+    // Runs during Holy Week (Palm Sunday to the eve of Easter), so it's tied to Easter — exact.
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -7, endOffset: -1 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Quito", lat: -0.22, lon: -78.51 },
+  },
+  "fiesta-de-la-musica-quito": {
+    slug: "fiesta-de-la-musica-quito",
+    name: "Fiesta de la Música (Quito)",
+    country: "Ecuador",
+    countryCode: "EC",
+    when: "21 June",
+    blurb: "the Ecuadorian edition of the worldwide day of free music, on 21 June",
+    // World Music Day — a fixed date, 21 June, exact.
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 6, startDay: 21, durationDays: 0 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Quito", lat: -0.18, lon: -78.47 },
+  },
+  "ecuador-jazz": {
+    slug: "ecuador-jazz",
+    name: "Ecuador Jazz",
+    country: "Ecuador",
+    countryCode: "EC",
+    when: "June / July",
+    blurb: "an international jazz festival across venues in Quito",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 6, startDay: 25, durationDays: 6 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Quito", lat: -0.18, lon: -78.47 },
+  },
+
   // ── Music festivals — Asia & Oceania. theme:"music". ─────────────────────────────────────
   "fuji-rock-festival": {
     slug: "fuji-rock-festival",
