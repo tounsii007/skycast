@@ -5,7 +5,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
+import { countrySlug, citySlug } from "@/lib/seo/place-format";
 import { topCitiesOf, topWorldCities, cityCounts } from "@/lib/db/seo";
 import { DIRECTORY_CC, CITIES_PER_COUNTRY } from "@/lib/seo/cities-showcase";
 import { CitiesDirectory, type DirGroup, type DirCity } from "@/components/seo/CitiesDirectory";
@@ -63,9 +63,11 @@ export default async function CitiesDirectoryPage() {
   const ld = jsonLdScript([
     trailLd([{ name: t("home"), url: "/" }, { name: t("dir.crumb"), url: "/weather-cities" }]),
     collectionPageLd({ path: "/weather-cities", name: t("dir.h1"), description: t("dir.intro"), inLanguage: "en" }),
-    // The directory is, structurally, a collection of per-country weather hubs (the 500 city
-    // links below are the HTML crawl bridge). Mirrors the /countries ItemList shape.
-    itemListLd(t("dir.byCountry"), groups.map((g) => ({ name: countryName(g.cc), url: `/country/${g.countrySlug}` }))),
+    // City-first ItemList: enumerate the actual CITY links the directory renders (the crawl
+    // bridge), NOT the ~200 /country/<slug> hubs — those are /weather-countries' ItemList, and
+    // duplicating them here made the two hubs' structured data identical. This list now matches
+    // the visible page and gives search engines a distinct city-level entry point.
+    itemListLd(t("dir.h1"), groups.flatMap((g) => g.cities.map((c) => ({ name: c.name, url: c.path })))),
     faqLd([
       { q: t("dir.faqQ1"), a: t("dir.faqA1") },
       { q: t("dir.faqQ2"), a: t("dir.faqA2") },

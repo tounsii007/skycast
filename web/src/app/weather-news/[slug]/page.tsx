@@ -63,6 +63,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Topic-specific OG card (was the generic site image) — eyebrow marks it as news.
   const images = ogCityImage(t.title, "", "en", t.title, undefined, "Weather News");
   return {
+    // The generic "weather" topic has no live ranking (only heatwave-europe/storm-germany
+    // fetch data) → it renders a thin header + explore links. Keep it crawlable but out of the
+    // index; the two data-backed topics stay indexable.
+    robots: slug === "weather" ? { index: false, follow: true } : undefined,
     title,
     description: t.desc,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },

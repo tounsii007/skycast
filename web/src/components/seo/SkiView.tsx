@@ -37,7 +37,10 @@ export function skiMetadata(slug: string, lang: string): Metadata {
   const r = resolveSki(slug);
   if (!r) return { title: hubStrings(lang)("ski.metaTitle") };
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
-  const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
+  const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
+  // Prepend the curated per-resort characterisation so every resort's meta description carries a
+  // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
+  const description = r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc;
   const translated = lang !== "en" && hasSkiLocale(lang);
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
@@ -162,6 +165,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </div>
       </section>
 
+      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: r.blurb })}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on

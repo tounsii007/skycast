@@ -52,7 +52,7 @@ const ACT_ACCENT: Record<Activity, string> = {
   grilling: ACCENTS.hot,
 };
 
-export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metadata {
+export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): Promise<Metadata> {
   const S = activityStrings(lang);
   const name = activityName(lang, a);
   // English embeds the lowercased name in running text; ar/fa have no case.
@@ -66,13 +66,35 @@ export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metada
   // Branded social card via the shared /og/view route (localized headline).
   const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(name)}&title=${encodeURIComponent(S.h1(name))}`;
   const images = [{ url: ogImage, width: 1200, height: 630, alt: title }];
+  // Thin-content guard: the page's unique substance IS the live world ranking; the prose
+  // (H1/summary/FAQ) is a keyword-swap template shared across the five activities. If the
+  // ranking can't be built (total upstream failure → ranked === []), the page degrades to a
+  // near-duplicate template, so noindex,follow it until the ranking is back. Reuses the same
+  // shared-cache briefs the render awaits (one fetch per TTL across all activities + replicas).
+  const rankable = await rankBriefsAvailable();
   return {
+    ...(rankable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
+}
+
+/** True when the world-ranking briefs can be built (≥1 usable city). Probes the SAME shared
+ *  cache key the render awaits, so this adds no extra upstream fetch beyond the per-TTL one.
+ *  False on total upstream failure → drives the metadata thin-content noindex gate. */
+async function rankBriefsAvailable(): Promise<boolean> {
+  try {
+    const cities = await topWorldCities(N);
+    const briefs = await cachedJson(`rank:world:${N}`, RANK_BRIEFS_TTL, () =>
+      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
+    );
+    return Array.isArray(briefs) && briefs.some(Boolean);
+  } catch {
+    return false;
+  }
 }
 
 export async function ActivityRanking({ activity, lang = "en" }: { activity: Activity; lang?: ActivityLang }) {
