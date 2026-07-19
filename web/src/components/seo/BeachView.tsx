@@ -35,6 +35,17 @@ const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "�
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 
+/** Keep a meta description within Google's ~160-char snippet window so the front-loaded
+ *  blurb + place name never get clipped mid-word. Trims at a word boundary for space-using
+ *  scripts, hard-cuts for CJK (no spaces), and appends an ellipsis. Language-neutral. */
+function clampMeta(s: string, max = 160): string {
+  if (s.length <= max) return s;
+  const slice = s.slice(0, max - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
+}
+
 export function beachMetadata(slug: string, lang: string): Metadata {
   const t = beachStrings(lang);
   const r = resolveBeach(slug);
@@ -43,7 +54,7 @@ export function beachMetadata(slug: string, lang: string): Metadata {
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
   // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc;
+  const description = clampMeta(r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc);
   const translated = lang !== "en" && hasBeachLocale(lang);
   const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;

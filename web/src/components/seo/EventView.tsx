@@ -25,6 +25,7 @@ import { AdInArticle } from "@/components/ads";
 import { EventDaysGrid } from "@/components/seo/EventDaysGrid";
 import { EventScene } from "@/components/seo/EventScene";
 import { eventCopy } from "@/lib/seo/event-copy";
+import { mattersKeyFor } from "@/lib/seo/event-theme";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
@@ -163,7 +164,9 @@ export function EventView({ slug, name, blurb, context, city, countryCode, count
   }
 
   const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
-  const mattersKey = category === "sports" ? "ev.mattersSports" : category === "music" ? "ev.mattersMusic" : "ev.mattersFestivals";
+  // Genre-specific "why weather matters" line (music → jazz/classical/rock/electronic/folk),
+  // inferred from the English name + blurb so two same-city events don't read identically.
+  const mattersKey = mattersKeyFor(category, theme, name, blurb);
   const matters = interp(t(mattersKey), { name });
 
   // Per-event UNIQUE prose (the differentiators beyond the templated sentences above): the

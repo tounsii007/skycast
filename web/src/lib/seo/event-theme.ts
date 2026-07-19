@@ -75,3 +75,25 @@ export function resolveEventTheme(
   for (const [re, theme] of NAME_RULES) if (re.test(name)) return theme;
   return eventType === "Festival" ? "festival" : "default";
 }
+
+// ── Genre-specific "why the weather matters" key ─────────────────────────────────────────────
+// The event body's intro line is a shared i18n template; picking a genre-specific variant makes
+// two same-city, same-season events read differently. Music events branch by sub-genre inferred
+// from the (English) name + blurb; sports/festivals keep their category key. Returns an ev.* key
+// that resolves through the app's t() (all variants are translated in all 35 locales).
+export function mattersKeyFor(
+  category: "sports" | "music" | "festivals",
+  _theme: EventTheme,
+  name: string,
+  blurb: string,
+): string {
+  if (category === "sports") return "ev.mattersSports";
+  if (category === "festivals") return "ev.mattersFestivals";
+  const s = `${name} ${blurb}`.toLowerCase();
+  if (/\bjazz\b/.test(s)) return "ev.mattersJazz";
+  if (/classical|symphon|philharmon|orchestr|\bopera\b|opern|chamber|klassik|baroque|choir|choral/.test(s)) return "ev.mattersClassical";
+  if (/electronic|techno|trance|\bhouse\b|\bedm\b|\brave\b|hardstyle|\bdj\b|dance music|electro|dubstep|dance-music/.test(s)) return "ev.mattersElectronic";
+  if (/\brock\b|\bmetal\b|\bpunk\b|hardcore|\bindie\b/.test(s)) return "ev.mattersRock";
+  if (/\bfolk\b|world music|world-music|traditional|malouf|andalus|gnawa|diwan|chamam|folklore|\bworld\b|roots/.test(s)) return "ev.mattersFolk";
+  return "ev.mattersMusic";
+}
