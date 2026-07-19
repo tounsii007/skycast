@@ -10,6 +10,7 @@ const BASE: Record<string, Record<string, string>> = {
   en: {
     metaTitle: "{name} Beach Weather — Water Temperature, UV & Waves",
     metaDesc: "Live beach weather for {name}, {country}: sea temperature, air temperature, UV index, wave height and conditions for a day at the beach.",
+    blurbLead: "{name} is known for {blurb}.",
     crumbHome: "Home",
     crumb: "Beach · {name}",
     h1: "{name} Beach Weather",
@@ -64,6 +65,7 @@ const BASE: Record<string, Record<string, string>> = {
   de: {
     metaTitle: "Strandwetter {name} — Wassertemperatur, UV & Wellen",
     metaDesc: "Live-Strandwetter für {name}, {country}: Wassertemperatur, Lufttemperatur, UV-Index, Wellenhöhe und Bedingungen für einen Tag am Strand.",
+    blurbLead: "{name} ist bekannt für {blurb}.",
     crumbHome: "Startseite",
     crumb: "Strand · {name}",
     h1: "Strandwetter {name}",
