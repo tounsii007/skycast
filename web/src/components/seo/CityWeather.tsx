@@ -340,6 +340,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       vH1 = vt.h1.hourly(cityLoc);
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
     }
+    // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
+    // a partial MET Norway fallback): use the 14-day range lead — genuine, URL-unique forecast
+    // content — instead of letting `vLead ?? summary` fall back to the base OVERVIEW summary,
+    // which would make the variant page a near-duplicate of /weather/<city> (thin + duplicate).
+    if (vLead === null && fc.daily.length) {
+      const lo = Math.min(...fc.daily.map((d) => d.tempMin));
+      const hi = Math.max(...fc.daily.map((d) => d.tempMax));
+      vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
+    }
   }
 
   // Use the LOCALIZED city name inside the FAQ question/answer templates so an

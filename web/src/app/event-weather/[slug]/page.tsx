@@ -87,7 +87,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogCat = e.eventType === "SportsEvent" ? "Sport" : ogTheme === "music" ? "Music" : "Festival";
   const ogQuery = new URLSearchParams({ n: titleName, d: enDates(ed), v: `${e.primary.city}, ${e.country}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${e.primary.city}` });
   const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
+  // Thin-content gate: an OUT-OF-WINDOW event whose climate normals are unavailable renders only
+  // the blurb + bare month labels (no weather data at all) → noindex,follow until the climatology
+  // returns (self-heals on the next revalidation). In-window events always carry the live forecast,
+  // so they stay indexable without a probe; skipped at constrained build (the SITE_URL climate hop
+  // is unreachable there, and no event should be baked noindex).
+  const inWindow = editionPhase(ed) === "forecast" || editionPhase(ed) === "running";
+  let hasData = inWindow || SKIP_DETAIL_PRERENDER;
+  if (!hasData) {
+    try {
+      hasData = (await getClimateBrief(SITE_URL, e.primary.lat, e.primary.lon, new Date().getUTCFullYear())) != null;
+    } catch {
+      hasData = false;
+    }
+  }
   return {
+    ...(hasData ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },

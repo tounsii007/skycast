@@ -45,6 +45,25 @@ function isTopic(s: string): s is Topic {
   return s === "weather" || s === "heatwave-europe" || s === "storm-germany";
 }
 
+/** Can the topic's live ranking be built (≥1 city with data)? Drives the metadata thin-content
+ *  gate so a data topic whose upstream is down (renders only the thin "Explore" fallback) is not
+ *  indexed. Reuses the SAME getBriefsDirect the render awaits (Next fetch memoization → shared,
+ *  no extra round trip). Non-data "weather" topic is gated separately (always noindex). */
+async function newsDataAvailable(slug: Topic): Promise<boolean> {
+  try {
+    const points =
+      slug === "heatwave-europe"
+        ? EUROPE_CITIES.map((c) => ({ lat: c.lat, lon: c.lon }))
+        : slug === "storm-germany"
+          ? (await topCitiesOf("DE", 30)).map((c) => ({ lat: c.lat, lon: c.lon }))
+          : [];
+    if (!points.length) return false;
+    return (await getBriefsDirect(points)).some(Boolean);
+  } catch {
+    return false;
+  }
+}
+
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
   return Object.keys(TOPICS).map((slug) => ({ slug }));
@@ -62,11 +81,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}/weather-news/${slug}`;
   // Topic-specific OG card (was the generic site image) — eyebrow marks it as news.
   const images = ogCityImage(t.title, "", "en", t.title, undefined, "Weather News");
+  // The generic "weather" topic never has a live ranking (always noindex). The two data-backed
+  // topics stay indexable ONLY while their ranking is buildable — if the upstream is down they
+  // render just the thin "Explore" fallback, so noindex,follow them until data returns
+  // (self-heals on the next revalidation). Skipped during the constrained build (getBriefsDirect
+  // returns [] there; no topic prerenders then anyway).
+  const rankable = slug !== "weather" && (SKIP_DETAIL_PRERENDER || (await newsDataAvailable(slug)));
   return {
-    // The generic "weather" topic has no live ranking (only heatwave-europe/storm-germany
-    // fetch data) → it renders a thin header + explore links. Keep it crawlable but out of the
-    // index; the two data-backed topics stay indexable.
-    robots: slug === "weather" ? { index: false, follow: true } : undefined,
+    robots: rankable ? undefined : { index: false, follow: true },
     title,
     description: t.desc,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
