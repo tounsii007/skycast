@@ -100,6 +100,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "the six days from Fat Thursday to Ash Wednesday (Feb/Mar)",
     blurb: "Germany's biggest street carnival — the 'fifth season' peaks over the Karnevalstage in Cologne",
+    context: "Centred on the Altstadt, it climaxes on Rosenmontag with a great parade of floats through the city; revellers greet each other with the call \"Kölle Alaaf.\"",
     // The street-carnival days: Weiberfastnacht (Fat Thursday, Easter − 52) through Ash
     // Wednesday (Easter − 46). Movable but exactly tied to Easter, so the rule is authoritative.
     schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -52, endOffset: -46 } },
@@ -126,6 +127,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "31 December",
     blurb: "one of the world's largest open-air New Year's Eve parties, on the Straße des 17. Juni",
+    context: "The party stretches along the boulevard between the Brandenburg Gate and the Victory Column, with stages set up in the Tiergarten and fireworks framing the 18th-century gate.",
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 31, durationDays: 0 } },
     eventType: "Festival",
     primary: { city: "Berlin", lat: 52.5163, lon: 13.3777 },
@@ -193,6 +195,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "the Friday before Advent to 24 December",
     blurb: "one of the oldest and most famous Christmas markets in the world, on Nuremberg's Hauptmarkt",
+    context: "It opens each year with the Christkind, a costumed young woman, reciting a prologue from the balcony of the Frauenkirche; its wooden stalls are nicknamed the \"little town from wood and cloth.\"",
     // Opens the Friday before the first Sunday of Advent, closes 24 December — the official
     // Christkindlesmarkt convention, reproduced exactly by the Advent rule (no pins needed).
     schedule: { kind: "annual", rule: { type: "advent", openOffset: -2, closeDay: 24 } },
@@ -208,6 +211,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "the Wednesday before Advent to 24 December",
     blurb: "Germany's oldest documented Christmas market (since 1434), on Dresden's Altmarkt",
+    context: "Its name comes from the Striezel, an old word for the Dresden Stollen fruit cake, which is honoured each year by a Stollenfest parading a giant loaf through the city.",
     // Traditionally opens the Wednesday before the first Sunday of Advent, closes 24 December.
     schedule: { kind: "annual", rule: { type: "advent", openOffset: -4, closeDay: 24 } },
     eventType: "Festival",
@@ -220,6 +224,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late November to 23 December",
     blurb: "the cluster of markets by the Cathedral and across the old town, among Germany's most visited",
+    context: "The largest of the cluster sits directly beneath the twin spires of Cologne Cathedral, complemented by separate themed markets at the Alter Markt, Neumarkt and the Rudolfplatz.",
     // Opening drifts a little year to year (roughly the Monday ~4 weeks before Christmas), so
     // it's an inexact fallback — surfaces the provisional-dates note.
     schedule: { kind: "annual", rule: { type: "advent", openOffset: -6, closeDay: 23 }, ruleExact: false },
@@ -280,6 +285,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late September",
     blurb: "one of the six World Marathon Majors, famously flat and fast through the heart of Berlin",
+    context: "The looped course finishes by passing through the Brandenburg Gate onto Straße des 17. Juni, and its smooth roads have hosted numerous men's and women's world records.",
     schedule: {
       kind: "annual",
       rule: { type: "nthWeekday", month: 9, weekday: 0, nth: -1, durationDays: 0 },
@@ -443,6 +449,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late October",
     blurb: "a fast autumn marathon finishing with a red-carpet stadium sprint in Frankfurt",
+    context: "First held in 1981, it is one of Germany's oldest city marathons and ends inside the Festhalle exhibition arena on an indoor red-carpet finishing straight.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 10, weekday: 0, nth: -1, durationDays: 0 }, ruleExact: false, known: { 2026: ["2026-10-25", "2026-10-25"] } },
     eventType: "SportsEvent",
     primary: { city: "Frankfurt", lat: 50.1109, lon: 8.6821 },
@@ -454,6 +461,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late April",
     blurb: "Germany's largest spring marathon, a flat loop through the port city of Hamburg",
+    context: "The route circles the Alster lakes and city centre, starting and finishing near the Messehallen exhibition grounds in Germany's largest port city.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 4, weekday: 0, nth: -1, durationDays: 0 }, ruleExact: false },
     eventType: "SportsEvent",
     primary: { city: "Hamburg", lat: 53.5511, lon: 9.9937 },
@@ -465,6 +473,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "mid-October",
     blurb: "an autumn marathon finishing in Munich's Olympic Stadium",
+    context: "The course finishes inside the 1972 Olympic Stadium, running beneath the distinctive tented roof of the Olympiapark built for the Munich Games.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 10, weekday: 0, nth: 2, durationDays: 0 }, ruleExact: false, known: { 2026: ["2026-10-11", "2026-10-11"] } },
     eventType: "SportsEvent",
     primary: { city: "Munich", lat: 48.1351, lon: 11.582 },
@@ -1656,6 +1665,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "early July",
     blurb: "a free three-day open-air music festival across the squares of Marburg's old town",
+    context: "Staged across the market square and lanes beneath Marburg's hilltop Landgrave castle, the university-town festival programmes local and regional bands on several open-air stages.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 1, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -1669,6 +1679,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late May",
     blurb: "one of Hesse's biggest free open-air music festivals, in the castle moat of Darmstadt",
+    context: "It spreads across multiple stages in the grounds around the Residenzschloss in the centre of Darmstadt, drawing large crowds over a late-spring weekend.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 5, weekday: 5, nth: -1, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -1681,6 +1692,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late August",
     blurb: "a huge culture and music festival along both banks of the Main in Frankfurt",
+    context: "It runs along the Museumsufer, the riverbank concentration of institutions such as the Städel and the German Film Museum, combining music stages with open museums on both banks of the Main.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 5, nth: -1, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
