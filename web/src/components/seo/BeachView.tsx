@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
-import { getForecastDirect, getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
+import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
+import { getForecastCached } from "@/lib/seo/air-cached";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -59,10 +60,15 @@ function clampMeta(s: string, max = 160): string {
   return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
 }
 
-export function beachMetadata(slug: string, lang: string): Metadata {
+export async function beachMetadata(slug: string, lang: string): Promise<Metadata> {
   const t = beachStrings(lang);
   const r = resolveBeach(slug);
   if (!r) return { title: hubStrings(lang)("beach.metaTitle") };
+  // Thin-content data gate: a beach whose live forecast is unavailable renders only the
+  // "unavailable" placeholder (below) — noindex,follow it so that thin body never enters the
+  // index (self-heals on the next revalidation). Reuses the SAME getForecastCached the render
+  // awaits (React-cache shared per request → no extra upstream fetch).
+  const fcAvailable = (await getForecastCached(r.lat, r.lon)) != null;
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
@@ -74,6 +80,7 @@ export function beachMetadata(slug: string, lang: string): Metadata {
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
   return {
+    ...(fcAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBeachLocale) },
@@ -92,7 +99,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const name = localizedCity(r.name, lang);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
-  const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastDirect(r.lat, r.lon), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
+  const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastCached(r.lat, r.lon), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
   const marine = marRes.status === "fulfilled" ? marRes.value : null;
   const marineHourly = marHRes.status === "fulfilled" ? marHRes.value : null;

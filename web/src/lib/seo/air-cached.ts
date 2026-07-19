@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { getAirQualityExtended, getForecastDirect, getHistoryDirect } from "@/lib/forecast-server";
+import { getAirQualityExtended, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -29,6 +29,16 @@ export const getForecastCached = cache(async (lat: number, lon: number) => {
 export const getHistoryCached = cache(async (lat: number, lon: number, days: number) => {
   try {
     return await getHistoryDirect(lat, lon, days);
+  } catch {
+    return null;
+  }
+});
+
+/** Snow/ski reading (ski-resort page), null on failure — shared by generateMetadata's
+ *  index gate and the render so a resort with no live snow data is noindexed, not thin-indexed. */
+export const getSnowCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getSnowDirect(lat, lon);
   } catch {
     return null;
   }

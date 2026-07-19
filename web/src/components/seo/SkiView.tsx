@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react";
 import { resolveSki, curatedSlug } from "@/lib/seo/curated";
-import { getSnowDirect } from "@/lib/forecast-server";
+import { getSnowCached } from "@/lib/seo/air-cached";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
@@ -32,10 +32,15 @@ const clamp = (n: number) => Math.max(0, Math.min(100, n));
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 55 ? "#7cc5ff" : s >= 35 ? ACCENTS.mod : "#7c89a6");
 const AV_COLORS = ["#7c89a6", "#4ea24e", "#ffd24c", "#ff9f43", "#ff5d6c", "#c01018"];
 
-export function skiMetadata(slug: string, lang: string): Metadata {
+export async function skiMetadata(slug: string, lang: string): Promise<Metadata> {
   const t = skiStrings(lang);
   const r = resolveSki(slug);
   if (!r) return { title: hubStrings(lang)("ski.metaTitle") };
+  // Thin-content data gate: a resort whose live snow data is unavailable renders only the
+  // "unavailable" placeholder (below) — noindex,follow it so that thin body never enters the
+  // index (self-heals on the next revalidation). Reuses the SAME getSnowCached the render
+  // awaits (React-cache shared per request → no extra upstream fetch).
+  const snowAvailable = (await getSnowCached(r.lat, r.lon)) != null;
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
@@ -47,6 +52,7 @@ export function skiMetadata(slug: string, lang: string): Metadata {
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
   return {
+    ...(snowAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasSkiLocale) },
@@ -65,8 +71,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const name = localizedCity(r.name, lang);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
-  let snow: Awaited<ReturnType<typeof getSnowDirect>> | null = null;
-  try { snow = await getSnowDirect(r.lat, r.lon); } catch { snow = null; }
+  const snow = await getSnowCached(r.lat, r.lon);
 
   if (!snow) {
     return (
