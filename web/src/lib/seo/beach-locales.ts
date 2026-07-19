@@ -110,6 +110,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Най-приятните часове на {name} обикновено са късната сутрин и късния следобед — от двете страни на обедния пик на UV. Проверете температурата на морето и днешния UV индекс по-горе, за да изберете подходящия момент.",
   },
   "ca": {
+    "blurbLead": "{name} és coneguda per {blurb}.",
     "bdAir": "Calor de l'aire",
     "bdSun": "Sol",
     "bdWater": "Calor de l'aigua",
@@ -326,6 +327,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Οι πιο άνετες ώρες σε {name} είναι συνήθως αργά το πρωί και αργά το απόγευμα, εκατέρωθεν της μεσημβρινής κορύφωσης της υπεριώδους ακτινοβολίας. Ελέγξτε τη θερμοκρασία της θάλασσας και τον σημερινό δείκτη UV παραπάνω για να επιλέξετε το κατάλληλο χρονικό διάστημα.",
   },
   "es": {
+    "blurbLead": "{name} es conocida por {blurb}.",
     "bdAir": "Calor del aire",
     "bdSun": "Sol",
     "bdWater": "Calor del agua",
@@ -542,6 +544,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Miellyttävimmät tunnit kohteessa {name} ovat yleensä aamupäivällä ja myöhään iltapäivällä, keskipäivän UV-huipun molemmin puolin. Katso yltä meriveden lämpötila ja tämän päivän UV-arvo ja valitse niiden perusteella paras ajankohtasi.",
   },
   "fr": {
+    "blurbLead": "{name} est réputée pour {blurb}.",
     "bdAir": "Chaleur de l'air",
     "bdSun": "Ensoleillement",
     "bdWater": "Chaleur de l'eau",
@@ -758,6 +761,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Þægilegustu stundirnar við {name} eru yfirleitt um miðjan morgun og síðdegis, sitt hvorum megin við hámark útfjólublárrar geislunar um hádegið. Skoðaðu sjávarhitann og UV-gildi dagsins hér að ofan til að velja rétta tímann.",
   },
   "it": {
+    "blurbLead": "{name} è nota per {blurb}.",
     "bdAir": "Calore dell'aria",
     "bdSun": "Sole",
     "bdWater": "Calore dell'acqua",
@@ -1082,6 +1086,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De mest behagelige timene ved {name} er som regel sen formiddag og sen ettermiddag, på hver side av UV-toppen midt på dagen. Sjekk sjøtemperaturen og dagens UV-verdi ovenfor for å velge tidsrommet ditt.",
   },
   "nl": {
+    "blurbLead": "{name} staat bekend om {blurb}.",
     "bdAir": "Luchtwarmte",
     "bdSun": "Zonneschijn",
     "bdWater": "Waterwarmte",
@@ -1190,6 +1195,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najprzyjemniejsze godziny w {name} to zwykle późny poranek i późne popołudnie, po obu stronach południowego szczytu promieniowania UV. Sprawdź powyżej temperaturę wody i dzisiejszy wskaźnik UV, aby wybrać odpowiedni moment.",
   },
   "pt": {
+    "blurbLead": "{name} é conhecida por {blurb}.",
     "bdAir": "Calor do ar",
     "bdSun": "Sol",
     "bdWater": "Calor da água",
@@ -1244,6 +1250,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "As horas mais agradáveis em {name} costumam ser o meio da manhã e o fim da tarde, antes e depois do pico de UV do meio-dia. Consulte acima a temperatura do mar e o UV de hoje para escolher a sua janela.",
   },
   "ro": {
+    "blurbLead": "{name} este cunoscută pentru {blurb}.",
     "bdAir": "Căldura aerului",
     "bdSun": "Soare",
     "bdWater": "Căldura apei",
