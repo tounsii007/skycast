@@ -149,10 +149,15 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
+  // Unique per-beach descriptions for the structured data: the curated blurb sentence
+  // describes the PLACE, and the meta-description (blurb + template) describes the PAGE.
+  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: r.blurb }) : undefined;
+  const metaDescription = t("metaDesc", { name, country });
+  const pageDesc = r.blurb ? `${r.blurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
-    geoPlaceLd({ type: "Beach", name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    geoPlaceLd({ type: "Beach", name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc }),
+    webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 

@@ -114,6 +114,8 @@ export function webPageLd(opts: {
   inLanguage?: string;
   /** CSS selectors of the read-aloud-worthy nodes (headline + lead) → voice-search eligibility. */
   speakable?: string[];
+  /** Optional page description (the localized meta description) → carried on the WebPage node. */
+  description?: string;
   /** The page's primary image (the per-city OG card) → ties the card to the page entity.
    *  A bare URL keeps the minimal ImageObject; the object form emits a COMPLETE ImageObject
    *  (localized caption + intrinsic width/height) so Google can use the card in image-rich
@@ -141,6 +143,7 @@ export function webPageLd(opts: {
     name: opts.name,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     publisher: { "@id": `${SITE_URL}/#org` },
+    ...(opts.description ? { description: opts.description } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
     ...(imageObj ? { primaryImageOfPage: imageObj } : {}),
@@ -169,11 +172,12 @@ export function collectionPageLd(opts: { path: string; name: string; description
 /** Generic geo Place node for non-city leaf pages (beach / ski / event venue). Unlike
  *  placeLd it takes an explicit canonical path + schema.org @type, so the URL points at
  *  the leaf page itself rather than a /weather city path. */
-export function geoPlaceLd(opts: { type?: string; name: string; path: string; lat: number; lon: number; countryCode: string }): object {
+export function geoPlaceLd(opts: { type?: string; name: string; path: string; lat: number; lon: number; countryCode: string; description?: string }): object {
   return {
     "@context": "https://schema.org",
     "@type": opts.type ?? "Place",
     name: opts.name,
+    ...(opts.description ? { description: opts.description } : {}),
     url: `${SITE_URL}${opts.path}`,
     geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
     address: { "@type": "PostalAddress", addressCountry: opts.countryCode },
