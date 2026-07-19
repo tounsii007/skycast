@@ -8,7 +8,7 @@ import { skiSlugs, resolveSki, curatedSlug, type Destination } from "@/lib/seo/c
 import { localizedCity } from "@/lib/place-i18n";
 import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { localizedHreflang, OG_LOCALE, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, collectionPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import type { ResortSeed } from "@/components/seo/SkiHubView";
 
@@ -47,7 +47,7 @@ export function skiHubLd(lang: string): string {
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski-weather` }]),
     itemListLd(t("ski.h1"), allItems),
-    webPageLd({ path: `${prefix}/ski-weather`, name: t("ski.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
+    collectionPageLd({ path: `${prefix}/ski-weather`, name: t("ski.h1"), description: t("ski.intro"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
     faqLd([1, 2, 3].map((n) => ({ q: t(`ski.faqQ${n}`), a: t(`ski.faqA${n}`) }))),
   ]);
 }

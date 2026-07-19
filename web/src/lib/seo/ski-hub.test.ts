@@ -30,9 +30,9 @@ describe("skiHubMetadata — canonical per language", () => {
 });
 
 describe("skiHubLd — structured data", () => {
-  it("emits valid JSON with Breadcrumb + ItemList + WebPage and language-prefixed URLs", () => {
+  it("emits valid JSON with Breadcrumb + ItemList + CollectionPage and language-prefixed URLs", () => {
     const types = (JSON.parse(skiHubLd("en")) as Array<{ "@type": string }>).map((b) => b["@type"]);
-    expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "ItemList", "WebPage"]));
+    expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "ItemList", "CollectionPage"]));
     expect(skiHubLd("en")).toContain(`${SITE_URL}/ski-weather/`);
     expect(skiHubLd(TRANSLATED)).toContain(`${SITE_URL}/${TRANSLATED}/ski-weather/`);
   });
