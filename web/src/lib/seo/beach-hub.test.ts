@@ -44,12 +44,15 @@ describe("beachHubMetadata — canonical + hreflang per language", () => {
 });
 
 describe("beachHubLd — structured data", () => {
-  it("emits Breadcrumb + ItemList + WebPage as valid JSON", () => {
-    const blocks = JSON.parse(beachHubLd("en")) as Array<{ "@type": string }>;
+  it("emits Breadcrumb + ItemList + CollectionPage as valid JSON", () => {
+    const blocks = JSON.parse(beachHubLd("en")) as Array<{ "@type": string; description?: string }>;
     const types = blocks.map((b) => b["@type"]);
     expect(types).toContain("BreadcrumbList");
     expect(types).toContain("ItemList");
-    expect(types).toContain("WebPage");
+    // The hub is a directory → CollectionPage (a WebPage subtype) carrying a localized description.
+    expect(types).toContain("CollectionPage");
+    const coll = blocks.find((b) => b["@type"] === "CollectionPage");
+    expect(coll?.description && coll.description.length).toBeGreaterThan(0);
   });
   it("prefixes item + breadcrumb URLs with the language for a translated hub", () => {
     const en = beachHubLd("en");
