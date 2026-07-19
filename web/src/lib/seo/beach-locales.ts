@@ -2,6 +2,7 @@
 // EN + DE live inline in the sibling *-i18n.ts as the hand-authored source.
 export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
+    "blurbLead": "{name} مشهورة بـ {blurb}.",
     "bdAir": "دفء الهواء",
     "bdSun": "سطوع الشمس",
     "bdWater": "دفء الماء",
@@ -441,6 +442,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Kõige mugavamad tunnid {name} rannas on tavaliselt hilishommik ja pärastlõuna lõpp, mõlemal pool keskpäevast UV-tippu. Sobiva aja valimiseks vaata ülalt merevee temperatuuri ja tänast UV-indeksit.",
   },
   "fa": {
+    "blurbLead": "{name} به‌خاطر {blurb} مشهور است.",
     "bdAir": "گرمای هوا",
     "bdSun": "آفتاب",
     "bdWater": "گرمای آب",
@@ -825,6 +827,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Le ore più piacevoli a {name} sono di solito la tarda mattinata e il tardo pomeriggio, prima e dopo il picco di raggi UV di mezzogiorno. Controlla qui sopra la temperatura del mare e l'indice UV di oggi per scegliere il momento giusto.",
   },
   "ja": {
+    "blurbLead": "{name}は{blurb}で知られています。",
     "bdAir": "気温の暖かさ",
     "bdSun": "日差し",
     "bdWater": "海水の暖かさ",
@@ -879,6 +882,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name}で最も快適な時間帯は、正午のUVピークを挟んだ午前遅めと夕方前が一般的です。上に表示されている海水温と本日のUV指数を確認して、ご自身に合った時間帯をお選びください。",
   },
   "ko": {
+    "blurbLead": "{name}은(는) {blurb}로 유명합니다.",
     "bdAir": "기온의 따뜻함",
     "bdSun": "햇볕",
     "bdWater": "수온의 따뜻함",
@@ -1648,6 +1652,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Найкомфортніші години у {name} — це зазвичай пізній ранок і надвечір'я, тобто до й після полуденного піку УФ-випромінювання. Перегляньте температуру моря та сьогоднішній рівень УФ вище, щоб обрати свій час.",
   },
   "vi": {
+    "blurbLead": "{name} nổi tiếng với {blurb}.",
     "bdAir": "Độ ấm không khí",
     "bdSun": "Nắng",
     "bdWater": "Độ ấm nước biển",
@@ -1702,6 +1707,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Những giờ dễ chịu nhất ở {name} thường là giữa buổi sáng và cuối buổi chiều, tức là trước và sau đỉnh tia UV giữa trưa. Hãy xem nhiệt độ nước biển và chỉ số UV hôm nay ở phía trên để chọn khung giờ phù hợp cho mình.",
   },
   "zh": {
+    "blurbLead": "{name}以{blurb}闻名。",
     "bdAir": "气温暖度",
     "bdSun": "日照",
     "bdWater": "海水暖度",
