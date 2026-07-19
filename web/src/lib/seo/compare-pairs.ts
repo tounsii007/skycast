@@ -27,10 +27,14 @@ export const SHOWCASE_PAIRS = [
   "barcelona-vs-rome",
 ];
 
-// Size of the global city pool that gets paired exhaustively. 1800 cities → C(1800,2) ≈
-// 1.62M indexable comparison pages (all are major world cities, pop > ~75k, with real
-// demand), plus the within-country pairs, showcase + capital-vs-reference pairs.
-const POOL = 2800;
+// Size of the global city pool that gets paired exhaustively. Deliberately BOUNDED to the
+// most-searched major world cities: 800 cities → C(800,2) ≈ 320k indexable comparison pages
+// (all pop > ~150k, internationally known, with real "X vs Y" cross-border demand), plus the
+// within-country pairs (mid-size intra-country demand), showcase + capital-vs-reference +
+// curated tiers. Lowered from 2800 (which pairwise produced ~3.9M near-templated URLs — a
+// scaled-content risk) so every exhaustive-pool pair is a genuinely high-demand comparison,
+// not a doorway. The smaller tiers below still cover the mid/small-city long tail on demand.
+const POOL = 800;
 // Top cities WITHIN each country that get paired with each other — so even mid-size
 // cities get useful in-country pages ("Lyon vs Marseille"). Pairs are still bare-slug
 // and guarded for global resolvability, so only unambiguously-named cities qualify.
@@ -61,7 +65,7 @@ const REFERENCE_SLUGS = [
 ];
 
 let pairsCache: string[] | null = null;
-// Caches for the STRUCTURAL isIndexableComparePair predicate (avoids materialising the ~4M pairs).
+// Caches for the STRUCTURAL isIndexableComparePair predicate (avoids materialising the ~320k pairs).
 let poolSetCache: Set<string> | null = null;
 let nonPoolSet: Set<string> | null = null;
 
@@ -128,7 +132,7 @@ async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string
     if (a && b) skip.add(key(a, b));
   }
   // 1) Global megacity pool — every unordered pair. GATED: isIndexableComparePair tests pool
-  //    membership STRUCTURALLY (a Set lookup on both slugs), so this O(n²) ≈ C(POOL,2) ≈ 3.9M
+  //    membership STRUCTURALLY (a Set lookup on both slugs), so this O(n²) ≈ C(POOL,2) ≈ 320k
   //    build runs ONLY for the full-set caller (comparePairSlugs), never on the per-request
   //    indexability check that previously blocked the event loop + pinned hundreds of MB.
   if (includeGlobalPool) {
@@ -207,7 +211,7 @@ async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string
   return out;
 }
 
-/** The FULL indexable set (incl. the ~4M global-pool pairs). Only callers that truly need the
+/** The FULL indexable set (incl. the ~320k global-pool pairs). Only callers that truly need the
  *  whole enumeration should use this; isIndexableComparePair does NOT (it checks structurally). */
 export async function comparePairSlugs(): Promise<string[]> {
   if (pairsCache) return pairsCache;
@@ -228,7 +232,7 @@ async function nonPoolComparePairSlugs(): Promise<string[]> {
 // ---------------------------------------------------------------------------
 // CURATED "picks" — high-intent, audience-targeted comparisons that search
 // demand loves but the pool/within-country tiers don't naturally produce (a big
-// home city vs a holiday resort that ranks far below the top-2800 pool). Every
+// home city vs a holiday resort that ranks far below the top-800 pool). Every
 // slug below was verified to resolve to the INTENDED famous place (its globally
 // most-populous bearer) against the live place dataset — ambiguous ones (e.g.
 // "tenerife"→Colombia, "rhodes"→Australia, "lanzarote"→Mexico) were replaced by
@@ -316,9 +320,9 @@ export async function curatedComparePairs(): Promise<string[]> {
   return out;
 }
 
-// The compare set is combinatorial (~5M pairs once the global pool + within-country +
-// deep tiers are expanded). Listing ALL of them in the sitemap made the sitemap ~5M
-// URLs and timed out the build's sitemap prerender. So the SITEMAP lists only a bounded,
+// The compare set is combinatorial (~345k pairs once the global pool + within-country +
+// deep tiers are expanded; it was ~5M before POOL was lowered to 800). Listing ALL of them
+// in the sitemap strained the build's sitemap prerender. So the SITEMAP lists only a bounded,
 // highest-value slice (showcase + the most-prominent global-pool pairs); the rest stay
 // robots-INDEXABLE (isIndexableComparePair below still uses the full set) and reachable
 // via internal links — they're just not sitemap-listed. This generator STOPS at `cap`,
@@ -347,7 +351,7 @@ export async function sitemapComparePairs(cap = 150_000): Promise<string[]> {
 
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
 export async function isIndexableComparePair(slug: string): Promise<boolean> {
-  // Structural predicate — O(1)-ish membership WITHOUT materialising the ~4M global-pool pairs.
+  // Structural predicate — O(1)-ish membership WITHOUT materialising the ~320k global-pool pairs.
   // Building that set blocked the Node event loop for seconds on the first /compare render after
   // a deploy (every other request stalled behind it) and then pinned hundreds of MB permanently.
   // A pair is indexable iff it is a showcase pair, both its cities are in the global pool, or it

@@ -25,7 +25,7 @@ describe("comparePairSlugs (indexable compare set)", () => {
   beforeAll(async () => { pairs = await comparePairSlugs(); }, 120_000);
 
   it("produces a large but bounded set of comparison slugs", () => {
-    expect(pairs.length).toBeGreaterThan(200_000); // POOL=2800 pairwise ≈ 3.9M
+    expect(pairs.length).toBeGreaterThan(200_000); // POOL=800 pairwise ≈ 320k + within-country/deep/curated tiers
     expect(pairs.length).toBeLessThan(5_000_000);
   });
 

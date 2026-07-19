@@ -22,9 +22,10 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
-// Prerender only the established showcase pairs at build (cheap). The full ~9.7k curated
-// set of major-city / capital comparisons is indexable (see robots below) + listed in the
-// sitemap, so Google crawls them and they render on-demand via ISR.
+// Prerender only the established showcase pairs at build (cheap). The bounded indexable set
+// (POOL=800 pairwise + within-country/deep/curated tiers, see compare-pairs.ts) is indexable
+// (robots below) + listed in the sitemap, so Google crawls them and they render on-demand via
+// ISR. Pairs whose live data is unavailable are held out of the index (data gate below).
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
   return SHOWCASE_PAIRS.map((slug) => ({ slug }));
@@ -57,6 +58,19 @@ async function parsePair(slug: string): Promise<[City, City] | null> {
   return [a, b];
 }
 
+/** Are live briefs available for BOTH cities? Used by the metadata thin-content gate so a
+ *  comparison that would render only the "data unavailable" placeholder is not indexed. Reuses
+ *  getBriefsDirect (same call the body makes → deduped by Next fetch memoization); any failure
+ *  or a missing side counts as unavailable → noindex (fail-safe). */
+async function compareDataAvailable(a: City, b: City): Promise<boolean> {
+  try {
+    const briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
+    return !!briefs[0] && !!briefs[1];
+  } catch {
+    return false;
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const pair = await parsePair(slug);
@@ -74,7 +88,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Index ONLY the canonical direction. "berlin-vs-hamburg" indexes; the reverse
   // "hamburg-vs-berlin" and any country-scoped form canonicalize to it but are noindex,
   // so a pair is never indexed in both directions (Google sees one URL per comparison).
-  const indexThis = indexedSlug != null && slug === indexedSlug;
+  let indexThis = indexedSlug != null && slug === indexedSlug;
+  // Thin-content data gate: never index a comparison whose live briefs are unavailable —
+  // such a page renders ONLY the "data unavailable" placeholder (below), which must stay out
+  // of the index (it self-heals on the next revalidation once briefs return). The probe reuses
+  // the SAME getBriefsDirect(a,b) call the body makes, so Next's per-request fetch memoization
+  // dedupes it — no extra upstream round trip. Skipped during the constrained build (where
+  // getBriefsDirect returns [] by design) so the prerendered showcase pairs stay indexable.
+  if (indexThis && !SKIP_DETAIL_PRERENDER && !(await compareDataAvailable(a, b))) {
+    indexThis = false;
+  }
   return {
     title,
     description,
