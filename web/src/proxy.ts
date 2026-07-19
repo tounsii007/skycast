@@ -17,15 +17,18 @@ const LOCALES = new Set([
 ]);
 
 // Languages with native /<lang>/ SSR (app/[lang]/…). en/en-US are NOT here — their
-// SEO surface is the un-prefixed top-level route (x-default).
-const SEO_LANGS = new Set([
+// SEO surface is the un-prefixed top-level route (x-default). Exported ONLY so a drift test
+// (proxy-drift.test.ts) can assert it stays in sync with lib/seo/i18n-seo.SEO_LANGS — the proxy
+// keeps its own copy because it must stay import-free.
+export const SEO_LANGS = new Set([
   "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "cs", "sk", "hu",
   "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv", "et", "ca", "is", "tr", "ar",
   "fa", "ja", "zh", "ko", "vi",
 ]);
 
 // First path segment of the SEO routes that have a /<lang>/ counterpart (app/[lang]/…).
-const SEO_NATIVE = new Set([
+// Exported ONLY for the drift test, which asserts it equals the real app/[lang]/ directories.
+export const SEO_NATIVE = new Set([
   "weather", "country", "air-quality", "pollen", "best-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
