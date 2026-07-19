@@ -244,7 +244,10 @@ export default async function EventWeatherPage({ params }: Props) {
       <SetPagePlace name={e.primary.city} countryCode={e.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <EventView
+        slug={e.slug}
         name={e.name}
+        blurb={e.blurb}
+        context={e.context ?? null}
         city={e.primary.city}
         countryCode={e.countryCode}
         country={e.country}

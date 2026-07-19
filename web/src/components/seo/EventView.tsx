@@ -24,6 +24,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AdInArticle } from "@/components/ads";
 import { EventDaysGrid } from "@/components/seo/EventDaysGrid";
 import { EventScene } from "@/components/seo/EventScene";
+import { eventCopy } from "@/lib/seo/event-copy";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
@@ -44,7 +45,13 @@ export interface EventEdition {
   exact: boolean;
 }
 export interface EventViewProps {
+  /** Event slug — keys the per-event localized copy (blurb + context). */
+  slug: string;
   name: string;
+  /** Short descriptive line (English base); localized via event-copy when available. */
+  blurb: string;
+  /** Optional venue · character · history sentence (English base); localized via event-copy. */
+  context?: string | null;
   city: string;
   countryCode: string;
   country: string;
@@ -79,7 +86,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
+export function EventView({ slug, name, blurb, context, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -159,6 +166,13 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const mattersKey = category === "sports" ? "ev.mattersSports" : category === "music" ? "ev.mattersMusic" : "ev.mattersFestivals";
   const matters = interp(t(mattersKey), { name });
 
+  // Per-event UNIQUE prose (the differentiators beyond the templated sentences above): the
+  // descriptive blurb + an optional venue/character/history context line — localized to the
+  // active locale when a native translation exists, else the English base (see event-copy.ts).
+  const { blurb: locBlurb, context: locContext } = eventCopy(slug, code, blurb, context ?? null);
+  const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  const blurbSentence = locBlurb ? `${cap(locBlurb.trim()).replace(/[.]$/, "")}.` : null;
+
   // Countdown / status badge: "Happening now" while running, else a day countdown.
   const badge =
     phase === "running"
@@ -205,8 +219,12 @@ export function EventView({ name, city, countryCode, country, months, climate, b
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(name) ? name : `${name} ${edition.year}`}</h1>
           <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
         </div>
+        {blurbSentence && <p className="mt-2 max-w-3xl text-sm font-medium text-ink-soft">{blurbSentence}</p>}
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{matters}</p>
+        {locContext && (
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{locContext}</p>
+        )}
         {!edition.exact && (
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) })}</p>
         )}

@@ -21,6 +21,11 @@ export interface SkyEvent {
   /** Human "season" label for prose (e.g. "late May") — the exact dates come from `schedule`. */
   when: string;
   blurb: string;
+  /** A short, event-specific context sentence (venue · character · history) shown in the page
+   *  body — the per-event uniqueness signal beyond the templated prose. English base; native
+   *  translations live in event-copy.ts (filled country by country). Optional: omitted when no
+   *  reliable venue/history is known (never fabricated). */
+  context?: string;
   /** Recurrence / one-time schedule. Drives the edition dates, phase and climate months. */
   schedule: EventSchedule;
   /** schema.org event @type — a festival vs a sporting event, for the Event JSON-LD. */
@@ -1798,6 +1803,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "early July",
     blurb: "one of Europe's biggest reggae and dancehall festivals, at the Fühlinger See lake in Cologne",
+    context: "Held on the meadows around the Fühlinger See lake since 1986, it draws reggae, dancehall and afrobeat fans from across Europe for three sun-soaked (or rain-soaked) days each July.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 1, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -2470,6 +2476,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "late September",
     blurb: "Europe's biggest club and showcase festival, across the venues of St. Pauli in Hamburg",
+    context: "Each September it turns the clubs, theatres and bars around the Reeperbahn into stages for hundreds of emerging artists, making Hamburg's nightlife district a showcase for the music of tomorrow.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 9, weekday: 3, nth: -1, durationDays: 4 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -3043,6 +3050,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "NL",
     when: "July",
     blurb: "one of the world's greatest jazz festivals, held indoors at Ahoy in Rotterdam",
+    context: "Since moving from The Hague to the Ahoy arena in Rotterdam, it has packed a dozen indoor stages of jazz, soul, funk and blues into a single July weekend — weatherproof, but a magnet for the whole city.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 2, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -4807,6 +4815,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CH",
     when: "early to mid-July",
     blurb: "a world-famous festival on the shore of Lake Geneva at Montreux",
+    context: "Founded in 1967 by Claude Nobs, it has grown from a pure jazz event into a two-week celebration of every genre, with intimate lakeside stages that have hosted legends from Miles Davis to Prince.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 1, durationDays: 14 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -6619,6 +6628,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "JP",
     when: "late July",
     blurb: "Japan's biggest outdoor festival, in the mountains at the Naeba ski resort — often rainy",
+    context: "Set among the forest and ski slopes of Naeba in Niigata, it is renowned as one of the world's most beautiful — and rainiest — festivals, where waterproofs and boots matter as much as the line-up.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: -1, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
