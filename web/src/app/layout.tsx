@@ -26,9 +26,11 @@ export const metadata: Metadata = {
   // Resolves all relative metadata URLs (OG/Twitter images, canonical) against
   // the canonical origin so social/SEO tags emit absolute URLs in every env.
   metadataBase: new URL(SITE_URL),
-  // Default self-canonical for the homepage (and any page that doesn't set its own).
-  // Every SEO route + app view overrides alternates.canonical, so this only governs /.
-  alternates: { canonical: "/" },
+  // NO default canonical here on purpose. The homepage sets its own (app/page.tsx), and every
+  // SEO route + app view sets its own too. A layout-level `canonical: "/"` was a duplicate-content
+  // TRAP: any route that forgot its override would silently canonicalize to the homepage. Without
+  // a default, such a route simply emits no canonical tag → Google self-canonicalizes to the real
+  // URL (the safe fallback) instead of collapsing onto "/".
   // Per-page titles (where set) render as "<Page> — Weathervio"; the home/default
   // keeps the full marketing title.
   title: {
