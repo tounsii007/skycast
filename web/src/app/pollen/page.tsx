@@ -5,6 +5,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Crawlable pollen hub (hardened like /severe, /climate). Was a noindex LocationRedirect
@@ -20,6 +21,7 @@ export default function PollenIndexPage() {
       <PageHeading titleKey="page.pollenTitle" descKey="page.pollenDesc" />
       <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
       <ViewIntro view="pollen" />
+      <HubGuide view="pollen" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="pollen" />

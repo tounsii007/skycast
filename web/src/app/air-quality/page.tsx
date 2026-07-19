@@ -5,6 +5,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Crawlable air-quality hub (hardened like /pollen, /severe). Was a noindex LocationRedirect
@@ -20,6 +21,7 @@ export default function AirQualityIndexPage() {
       <PageHeading titleKey="page.airQualityTitle" descKey="page.airQualityDesc" />
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
       <ViewIntro view="air-quality" />
+      <HubGuide view="air-quality" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="air-quality" />
