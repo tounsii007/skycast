@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityIndexRobots } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = await getHistoryCached(city.lat, city.lon, 21);
   const hasHistory = !!h && h.days.length > 0;
   return {
-    robots: seoRobots(city.pop) ?? (hasHistory ? undefined : { index: false, follow: true }),
+    robots: cityIndexRobots(city) ?? (hasHistory ? undefined : { index: false, follow: true }),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },

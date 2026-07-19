@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityIndexRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // noindexed. Reverted to the stable population gate only; the transient thin fallback is
   // self-healing on the next ISR pass (revalidate 1800). See lib/seo/air-cached.
   return {
-    robots: seoRobots(city.pop),
+    robots: cityIndexRobots(city),
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },

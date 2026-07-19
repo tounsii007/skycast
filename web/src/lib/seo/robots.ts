@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { indexDecision } from "./index-value-score";
 
 /**
  * Population-aware index gate (noindex,follow below the threshold — kept out of the
@@ -12,4 +13,32 @@ import type { Metadata } from "next";
  */
 export function seoRobots(pop: number, threshold = 500): Metadata["robots"] {
   return pop >= threshold ? undefined : { index: false, follow: true };
+}
+
+/**
+ * Value-aware index gate for the SECONDARY per-city routes (air-quality / pollen /
+ * outdoor / faq / history / climate). Layers the Index Value Score (index-value-score.ts)
+ * ON TOP of the plain population gate so that a SHADOWED place — a non-primary same-name
+ * town (DB `is_shadowed`), whose /weather page already canonicalizes to a region-qualified
+ * URL — does not ALSO multiply into 6 indexed secondary near-duplicate pages. The value
+ * score maps `isShadowed` to tier D ("never indexable"), which we honor here with
+ * noindex,follow (still crawlable so its links are followed).
+ *
+ * IMPORTANT — this only ever TIGHTENS, it never de-indexes a normal city: for a
+ * non-shadowed place the score reaches tier D only below ~22 population (already far under
+ * every route's 500 threshold), so any non-shadowed city at/above `threshold` returns
+ * exactly what `seoRobots` returns (undefined → indexable). We deliberately do NOT flip the
+ * primary index decision onto the raw value-score tiers: with only population + shadow
+ * signals available at request time (no GSC demand/history yet), the default weights would
+ * de-index everything under ~33k population — a large ranking regression. The lifecycle
+ * half of the model (retire zero-impression pages after the grace window) needs the GSC
+ * store + cron and is wired separately; this gate uses only the hard, safe shadow signal.
+ */
+export function cityIndexRobots(
+  city: { pop: number; shadowed?: boolean; slug?: string },
+  threshold = 500,
+): Metadata["robots"] {
+  const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
+  if (decision.tier === "D") return { index: false, follow: true };
+  return seoRobots(city.pop, threshold);
 }

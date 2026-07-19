@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityIndexRobots } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // the render in this Next fork, so a full page could be wrongly noindexed — reverted to the
   // stable coverage + population gate; the transient fallback self-heals on the next ISR pass.)
   return {
-    robots: isPollenCoverage(city.lat, city.lon) ? seoRobots(city.pop) : { index: false, follow: true },
+    robots: isPollenCoverage(city.lat, city.lon) ? cityIndexRobots(city) : { index: false, follow: true },
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },

@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityIndexRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     // ERA5-backed deep tier: noindex the small-population long tail (same 500 gate as
     // air-quality/pollen) so only substantive cities carry an indexable climate page.
-    robots: seoRobots(r.city.pop),
+    robots: cityIndexRobots(r.city),
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },

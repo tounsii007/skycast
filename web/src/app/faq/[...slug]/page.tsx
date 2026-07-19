@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityIndexRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // on top of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon);
   return {
-    robots: seoRobots(r.city.pop) ?? (fc ? undefined : { index: false, follow: true }),
+    robots: cityIndexRobots(r.city) ?? (fc ? undefined : { index: false, follow: true }),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
