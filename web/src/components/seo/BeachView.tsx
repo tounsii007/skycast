@@ -13,6 +13,7 @@ import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
+import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -73,7 +74,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
   // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = clampMeta(r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc);
+  const description = clampMeta(r.blurb ? `${localizedBlurb(r.blurb, lang)} — ${baseDesc}` : baseDesc);
   const translated = lang !== "en" && hasBeachLocale(lang);
   const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
@@ -187,9 +188,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   ];
   // Unique per-beach descriptions for the structured data: the curated blurb sentence
   // describes the PLACE, and the meta-description (blurb + template) describes the PAGE.
-  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: r.blurb }) : undefined;
+  const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
+  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined;
   const metaDescription = t("metaDesc", { name, country });
-  const pageDesc = r.blurb ? `${r.blurb} — ${metaDescription}` : metaDescription;
+  const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
     geoPlaceLd({ type: ["Beach", "TouristAttraction"], name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc, touristAttraction: true }),
@@ -233,7 +235,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         </div>
       </section>
 
-      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: r.blurb })}</p>}
+      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
       <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
 

@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
+import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -64,7 +65,7 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
   // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = clampMeta(r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc);
+  const description = clampMeta(r.blurb ? `${localizedBlurb(r.blurb, lang)} — ${baseDesc}` : baseDesc);
   const translated = lang !== "en" && hasSkiLocale(lang);
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
@@ -153,9 +154,10 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
   // Unique per-resort descriptions for the structured data (mirrors BeachView): the curated blurb
   // describes the PLACE, the meta description (blurb + template) describes the PAGE.
-  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: r.blurb }) : undefined;
+  const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
+  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined;
   const metaDescription = t("metaDesc", { name, country });
-  const pageDesc = r.blurb ? `${r.blurb} — ${metaDescription}` : metaDescription;
+  const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski-weather` }, { name: t("crumb", { name }), url: `${prefix}/ski-weather/${slug}` }]),
     geoPlaceLd({ type: ["SkiResort", "SportsActivityLocation", "TouristAttraction"], name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc, touristAttraction: true }),
@@ -199,7 +201,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </div>
       </section>
 
-      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: r.blurb })}</p>}
+      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
       <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
 
