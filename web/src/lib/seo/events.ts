@@ -139,6 +139,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "31 December",
     blurb: "London's midnight fireworks over the Thames and the London Eye",
+    context: "The ticketed display centres on the London Eye on the South Bank, with pyrotechnics choreographed to music and Big Ben's chimes marking midnight across the capital.",
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 31, durationDays: 0 } },
     eventType: "Festival",
     primary: { city: "London", lat: 51.5033, lon: -0.1196 },
@@ -183,6 +184,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "30 December to 1 January",
     blurb: "Scotland's three-day New Year festival — torchlight procession, street party and Loony Dook",
+    context: "Centred on Princes Street and the city's Old Town, the celebrations draw huge international crowds, with the Loony Dook seeing swimmers plunge into the chilly Firth of Forth at South Queensferry.",
     // A multi-day festival: 30 December through 1 January (the close rolls into the new year).
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 30, durationDays: 2 } },
     eventType: "Festival",
@@ -302,6 +304,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "late April",
     blurb: "a World Marathon Major from Greenwich to The Mall, one of the largest road races on earth",
+    context: "Held each spring since 1981, the 26.2-mile course passes landmarks including the Cutty Sark, Tower Bridge and Buckingham Palace, and is a major charity-fundraising occasion.",
     schedule: {
       kind: "annual",
       rule: { type: "nthWeekday", month: 4, weekday: 0, nth: -1, durationDays: 0 },
@@ -911,6 +914,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "early July",
     blurb: "the British Grand Prix at Silverstone, one of Formula 1's fastest and most historic circuits",
+    context: "Silverstone hosted the very first Formula 1 World Championship race in 1950, and its high-speed corners like Copse and Maggotts-Becketts make it a favourite among drivers.",
     // The race weekend (Fri practice → Sun race), so the day grid covers practice, qualifying
     // and the race. FIA-set dates are pinned; the "first Fri of July + weekend" rule is inexact.
     schedule: {
@@ -1382,6 +1386,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "23 July to 2 August 2026",
     blurb: "a pared-back Commonwealth Games across four venues in Glasgow",
+    context: "Glasgow stepped in as host after the event lost its original venue, delivering a slimmed-down programme concentrated in a compact cluster of existing city venues around Scotstoun and the Emirates Arena.",
     // Confirmed exact dates.
     schedule: { kind: "oneTime", start: "2026-07-23", end: "2026-08-02", concludedRedirect: "/weather-countries" },
     eventType: "SportsEvent",
@@ -1394,6 +1399,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "June to July 2028",
     blurb: "the UEFA European Championship, co-hosted across the UK and Ireland",
+    context: "The tournament is shared between England, Scotland, Wales, Northern Ireland and the Republic of Ireland, with Wembley Stadium expected to stage the showpiece final.",
     // The tournament window is confirmed but the exact match schedule isn't published yet, so
     // the dates are flagged approximate (provisional-dates note) rather than shown as final.
     schedule: { kind: "oneTime", start: "2028-06-09", end: "2028-07-09", approxDates: true, concludedRedirect: "/weather-countries" },
@@ -1457,6 +1463,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "the August bank-holiday weekend",
     blurb: "Europe's biggest street carnival, on the Sunday and Monday of the late-August bank holiday",
+    context: "Rooted in London's Caribbean community since the 1960s, the west London celebration features steel bands, elaborate masquerade costumes, sound systems and Trinidadian-style mas parading through the streets.",
     // Runs the Sunday and Monday of the UK August bank holiday (the last Monday of August).
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 1, nth: -1, durationDays: 1, anchor: "end" } },
     eventType: "Festival",
@@ -1628,6 +1635,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "most of August",
     blurb: "the world's largest arts festival, filling Edinburgh through August",
+    context: "Open-access and unjuried, it grew from performers who arrived uninvited to the 1947 Edinburgh International Festival, and now stages thousands of shows across hundreds of venues, heavy on comedy and theatre.",
     schedule: {
       kind: "annual",
       rule: { type: "fixed", startMonth: 8, startDay: 1, durationDays: 24 },
@@ -2674,6 +2682,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "late June",
     blurb: "the legendary festival at Worthy Farm in Somerset — mud, music and the Pyramid Stage",
+    context: "Founded by dairy farmer Michael Eavis in 1970, the enormous festival spreads across Worthy Farm's fields, takes a periodic fallow year to let the land recover, and is known for headline sets on the Pyramid Stage.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 3, nth: -1, durationDays: 4 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -2686,6 +2695,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "mid-June",
     blurb: "a classic rock and pop festival at Seaclose Park in Newport on the Isle of Wight",
+    context: "The event revives the island's celebrated 1968-1970 festivals, whose 1970 edition drew a vast crowd and featured Jimi Hendrix; the modern version returns each June at Seaclose Park beside the River Medina.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 4, nth: 2, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -2698,6 +2708,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "mid-June",
     blurb: "the UK's biggest rock and metal festival, at Donington Park",
+    context: "Staged at the Donington Park motor-racing circuit in Leicestershire, it succeeded the earlier Monsters of Rock events and draws tens of thousands of rock and metal fans each June.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 5, nth: 2, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -2710,6 +2721,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "mid-July",
     blurb: "a city-centre music festival on Glasgow Green",
+    context: "Launched in 2017 on the historic Glasgow Green as a successor to Scotland's T in the Park, it runs as a non-camping event drawing big rock, pop and indie headliners.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 2, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -2722,6 +2734,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "GB",
     when: "early July",
     blurb: "a big hip-hop and R&B festival in Finsbury Park, London",
+    context: "One of the UK's leading urban-music events, it has become a key summer showcase for grime, rap and R&B, and its north London edition uses Finsbury Park's open green space.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 1, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
