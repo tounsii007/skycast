@@ -265,9 +265,9 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
 
       {/* Activity-DISTINCT, SSR guide (what the score rewards for this activity) — lifts the
           page out of the keyword-swap-template tier with genuine, per-activity substance.
-          English-only, so rendered only on the un-prefixed EN page; the /<lang>/ variants stay
-          fully localized (localizing this guide is the follow-up). */}
-      {lang === "en" && <ActivityGuide activity={activity} />}
+          Localized across every SEO language (data-driven distinctness), so the /<lang>/
+          variants get it in their own language too. */}
+      <ActivityGuide activity={activity} lang={lang} act={act} />
 
       {/* These "best weather for <activity>" pages answer concrete, high-intent queries
           and drive long sessions → one native in-article unit between the ranking and
