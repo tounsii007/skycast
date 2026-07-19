@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
@@ -10,6 +11,7 @@ import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
+import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -293,6 +295,14 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
       <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
       <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />
+
+      {/* Cross-vertical link for the SAME destination — reciprocal with BestTimeView's beach chip.
+          Reuses the localized best-time crumb label (no extra i18n). Strengthens internal linking. */}
+      <div className="flex flex-wrap gap-2">
+        <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30">
+          {bestTimeStrings(lang)("crumb", { name })}
+        </Link>
+      </div>
       <FaqList faqs={faqs} />
       <FreshnessNote lang={lang as PageLang} />
     </div>
