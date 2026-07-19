@@ -27,6 +27,24 @@ export const SHOWCASE_PAIRS = [
   "barcelona-vs-rome",
 ];
 
+// Some showcase slugs are stored in NON-alphabetical order (e.g. "tokyo-vs-singapore", whose
+// canonical alphabetical form is "singapore-vs-tokyo") because that URL may already rank. Their
+// alphabetical twin is the SAME comparison and must consolidate onto the showcase URL — otherwise
+// BOTH get indexed self-canonical (duplicate content). This maps the alphabetical twin slug →
+// its showcase slug so the page canonicalizes the twin to the showcase form + noindexes it, and
+// isIndexableComparePair rejects the twin (it is represented by the showcase entry, which the
+// generator already emits in its place via the showcase skip-set).
+export const SHOWCASE_CANONICAL: Record<string, string> = (() => {
+  const m: Record<string, string> = {};
+  for (const s of SHOWCASE_PAIRS) {
+    const [a, b] = s.split("-vs-");
+    if (!a || !b) continue;
+    const bare = comparePairSlug(a, b);
+    if (bare !== s) m[bare] = s; // non-alphabetical showcase → alphabetical twin maps to it
+  }
+  return m;
+})();
+
 // Size of the global city pool that gets paired exhaustively. Deliberately BOUNDED to the
 // most-searched major world cities: 800 cities → C(800,2) ≈ 320k indexable comparison pages
 // (all pop > ~150k, internationally known, with real "X vs Y" cross-border demand), plus the
@@ -363,6 +381,7 @@ export async function isIndexableComparePair(slug: string): Promise<boolean> {
   const [a, b] = parts;
   if (!a || !b || a === b) return false;
   if (comparePairSlug(a, b) !== slug) return false; // only the canonical (alphabetical) URL indexes
+  if (slug in SHOWCASE_CANONICAL) return false; // alphabetical twin of a showcase pair → the showcase entry represents it
   if (!poolSetCache) poolSetCache = new Set(await poolSlugs());
   if (poolSetCache.has(a) && poolSetCache.has(b)) return true;
   if (!nonPoolSet) nonPoolSet = new Set(await nonPoolComparePairSlugs());

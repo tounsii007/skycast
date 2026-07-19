@@ -14,7 +14,7 @@ import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { SHOWCASE_PAIRS, isIndexableComparePair } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair } from "@/lib/seo/compare-pairs";
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -81,9 +81,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Compare the weather in ${a.name} and ${b.name} right now: temperature, feels-like, wind, humidity, UV and rain — see which has the better conditions today.`;
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
   // scoped tokens) onto the ONE indexed bare-sorted URL — so internal links + the sitemap
-  // all consolidate to a single page (no duplicates). Showcase pairs stay self-canonical.
+  // all consolidate to a single page (no duplicates). Showcase pairs stay self-canonical;
+  // the alphabetical TWIN of a non-alphabetical showcase pair consolidates onto the showcase
+  // URL (SHOWCASE_CANONICAL), so a showcase comparison is never indexed under two URLs.
   const bareSlug = comparePairSlug(citySlug(a), citySlug(b));
-  const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : (await isIndexableComparePair(bareSlug)) ? bareSlug : null;
+  const indexedSlug = SHOWCASE_PAIRS.includes(slug)
+    ? slug
+    : SHOWCASE_CANONICAL[bareSlug] ?? ((await isIndexableComparePair(bareSlug)) ? bareSlug : null);
   const canonical = `${SITE_URL}/weather-compare/${indexedSlug ?? slug}`;
   // Index ONLY the canonical direction. "berlin-vs-hamburg" indexes; the reverse
   // "hamburg-vs-berlin" and any country-scoped form canonicalize to it but are noindex,

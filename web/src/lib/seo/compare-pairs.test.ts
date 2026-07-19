@@ -18,7 +18,8 @@ vi.mock("@/lib/db/seo", () => ({
     })),
 }));
 
-import { comparePairSlugs, isIndexableComparePair, SHOWCASE_PAIRS } from "./compare-pairs";
+import { comparePairSlugs, isIndexableComparePair, SHOWCASE_PAIRS, SHOWCASE_CANONICAL } from "./compare-pairs";
+import { comparePairSlug } from "@/lib/slug";
 
 describe("comparePairSlugs (indexable compare set)", () => {
   let pairs: string[];
@@ -89,4 +90,24 @@ describe("comparePairSlugs (indexable compare set)", () => {
       expect(await isIndexableComparePair(slug), `non-member ${slug}`).toBe(full.has(slug));
     }
   }, 60_000);
+
+  // A showcase pair stored NON-alphabetically (e.g. "tokyo-vs-singapore") must NOT be indexed
+  // under both its own URL and its alphabetical twin ("singapore-vs-tokyo") — that is duplicate
+  // content. The twin must consolidate onto the showcase URL: not indexable, and not emitted.
+  it("de-dupes non-alphabetical showcase pairs (twin is not indexable, not emitted)", async () => {
+    const twins = Object.keys(SHOWCASE_CANONICAL);
+    expect(twins.length, "expected some non-alphabetical showcase pairs").toBeGreaterThan(0);
+    for (const twin of twins) {
+      const showcase = SHOWCASE_CANONICAL[twin];
+      expect(SHOWCASE_PAIRS, `showcase target ${showcase}`).toContain(showcase);
+      expect(twin, "twin must be the alphabetical form").toBe(comparePairSlug(...twin.split("-vs-") as [string, string]));
+      expect(twin, "twin must differ from its showcase slug").not.toBe(showcase);
+      // The showcase form is indexable; the alphabetical twin is NOT (consolidates onto it).
+      expect(await isIndexableComparePair(showcase), `showcase ${showcase} indexable`).toBe(true);
+      expect(await isIndexableComparePair(twin), `twin ${twin} NOT indexable`).toBe(false);
+      // And the generator must not emit the twin (only the showcase form).
+      expect(pairs, `twin ${twin} not emitted`).not.toContain(twin);
+      expect(pairs, `showcase ${showcase} emitted`).toContain(showcase);
+    }
+  });
 });
