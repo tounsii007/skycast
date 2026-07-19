@@ -2650,6 +2650,43 @@ export const BEACHES: Destination[] = [
   { name: "New Chums Beach", country: "New Zealand", countryCode: "NZ", lat: -36.7500, lon: 175.7500, blurb: "Walk-in Coromandel gem" },
   { name: "Maitai Bay", country: "New Zealand", countryCode: "NZ", lat: -34.8200, lon: 173.4000, blurb: "Far-north twin coves" },
   { name: "Kaiteriteri", country: "New Zealand", countryCode: "NZ", lat: -41.0400, lon: 173.0200, blurb: "Golden Abel-Tasman gateway" },
+
+  // ——— Iteration K: second-wave depth for famous beach nations (16–17 → ~22) ———
+  // Thailand
+  { name: "Patong Beach", country: "Thailand", countryCode: "TH", lat: 7.8965, lon: 98.2960, blurb: "Phuket's liveliest strip" },
+  { name: "Kata Beach (Phuket)", country: "Thailand", countryCode: "TH", lat: 7.8210, lon: 98.2980, blurb: "Family-and-surf bay" },
+  { name: "Karon Beach", country: "Thailand", countryCode: "TH", lat: 7.8460, lon: 98.2940, blurb: "Long squeaky-sand strand" },
+  { name: "Nai Harn", country: "Thailand", countryCode: "TH", lat: 7.7740, lon: 98.3060, blurb: "South-Phuket lagoon bay" },
+  { name: "Chaweng (Koh Samui)", country: "Thailand", countryCode: "TH", lat: 9.5380, lon: 100.0620, blurb: "Samui's main beach" },
+  { name: "Bang Tao", country: "Thailand", countryCode: "TH", lat: 7.9930, lon: 98.2930, blurb: "Laguna resort coast" },
+  // Croatia
+  { name: "Brela (Punta Rata)", country: "Croatia", countryCode: "HR", lat: 43.3720, lon: 16.9260, blurb: "Makarska-riviera pine cove" },
+  { name: "Sakarun (Dugi Otok)", country: "Croatia", countryCode: "HR", lat: 44.1360, lon: 14.8570, blurb: "Caribbean-blue island bay" },
+  { name: "Stiniva (Vis)", country: "Croatia", countryCode: "HR", lat: 43.0280, lon: 16.1600, blurb: "Cliff-cradled pebble cove" },
+  { name: "Lokrum", country: "Croatia", countryCode: "HR", lat: 42.6250, lon: 18.1200, blurb: "Dubrovnik island rocks" },
+  { name: "Lapad (Dubrovnik)", country: "Croatia", countryCode: "HR", lat: 42.6600, lon: 18.0770, blurb: "Bay-side promenade beach" },
+  { name: "Trogir", country: "Croatia", countryCode: "HR", lat: 43.5150, lon: 16.2510, blurb: "UNESCO-town coast" },
+  // Türkiye
+  { name: "Iztuzu (Dalyan)", country: "Türkiye", countryCode: "TR", lat: 36.7770, lon: 28.6120, blurb: "Turtle-nesting river spit" },
+  { name: "Kaputaş", country: "Türkiye", countryCode: "TR", lat: 36.2020, lon: 29.4310, blurb: "Turquoise ravine beach" },
+  { name: "Kabak", country: "Türkiye", countryCode: "TR", lat: 36.4780, lon: 29.1030, blurb: "Bohemian valley cove" },
+  { name: "Alaçatı", country: "Türkiye", countryCode: "TR", lat: 38.2760, lon: 26.3720, blurb: "Windsurf-and-stone town" },
+  { name: "Sarıgerme", country: "Türkiye", countryCode: "TR", lat: 36.7350, lon: 28.6640, blurb: "Long pine-backed sands" },
+  { name: "İçmeler", country: "Türkiye", countryCode: "TR", lat: 36.8110, lon: 28.2280, blurb: "Mountain-framed Marmaris bay" },
+  // Egypt
+  { name: "Marsa Matrouh", country: "Egypt", countryCode: "EG", lat: 31.3540, lon: 27.2370, blurb: "Mediterranean lagoon town" },
+  { name: "Ras Mohammed", country: "Egypt", countryCode: "EG", lat: 27.7280, lon: 34.2530, blurb: "National-park reef tip" },
+  { name: "Abu Dabbab", country: "Egypt", countryCode: "EG", lat: 25.3400, lon: 34.7300, blurb: "Dugong-and-turtle bay" },
+  { name: "Port Ghalib", country: "Egypt", countryCode: "EG", lat: 25.5380, lon: 34.6350, blurb: "Marina resort coast" },
+  { name: "Ageeba Beach", country: "Egypt", countryCode: "EG", lat: 31.3800, lon: 27.0800, blurb: "Cliff-cove Matrouh gem" },
+  { name: "Sharm El Naga", country: "Egypt", countryCode: "EG", lat: 26.8600, lon: 33.9200, blurb: "Snorkel-house-reef bay" },
+  // Vietnam
+  { name: "My Khe Beach", country: "Vietnam", countryCode: "VN", lat: 16.0570, lon: 108.2490, blurb: "Da-Nang long city beach" },
+  { name: "Ong Lang (Phu Quoc)", country: "Vietnam", countryCode: "VN", lat: 10.2670, lon: 103.9200, blurb: "Quiet west-coast cove" },
+  { name: "Cua Dai (Hoi An)", country: "Vietnam", countryCode: "VN", lat: 15.8960, lon: 108.3690, blurb: "Palm-lined river-mouth sand" },
+  { name: "Nhat Le", country: "Vietnam", countryCode: "VN", lat: 17.4700, lon: 106.6300, blurb: "Quang-Binh dune beach" },
+  { name: "Bai Xep (Quy Nhon)", country: "Vietnam", countryCode: "VN", lat: 13.7220, lon: 109.2560, blurb: "Fishing-village cove" },
+  { name: "Ho Coc", country: "Vietnam", countryCode: "VN", lat: 10.4700, lon: 107.4400, blurb: "Wild eastern-coast sands" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
