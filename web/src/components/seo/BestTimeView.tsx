@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
+import { ArrowUp, CalendarCheck, Droplets, Sparkles, Sun, Thermometer, Umbrella } from "lucide-react";
 import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type ResolvedPlace } from "@/lib/db/seo";
 import { countryName } from "@/lib/seo/place-format";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
@@ -183,7 +183,6 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
   const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => monthName(m, "short"));
   const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
-  const monYear = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { month: "short", year: "numeric", timeZone: "UTC" });
 
   const year = new Date().getUTCFullYear();
   const [clim, forecast] = await Promise.all([
@@ -427,22 +426,17 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         </div>
       </section>
 
+      {/* De-duplicated vs. /climate: this page owns the TRAVEL-TIMING angle (warmest/coolest
+          month), while the all-time records + long-term warming trend — pure climate-reference —
+          live on /climate/<city> (linked below + at the page foot). Keeping both blocks here made
+          two indexable pages for the same city share a large ERA5 body; this keeps them distinct. */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("climateDetail")}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <Stat icon={<Flame className="size-4" style={{ color: ACCENTS.hot }} aria-hidden="true" />} label={t("hottestDay")} value={clim.warmest ? `${round(clim.warmest.value)}°` : "—"} sub={clim.warmest ? monYear(clim.warmest.date) : ""} />
-          <Stat icon={<Snowflake className="size-4" style={{ color: ACCENTS.cold }} aria-hidden="true" />} label={t("coldestDay")} value={clim.coldest ? `${round(clim.coldest.value)}°` : "—"} sub={clim.coldest ? monYear(clim.coldest.date) : ""} />
-          <Stat icon={<Sun className="size-4" style={{ color: ACCENTS.mod }} aria-hidden="true" />} label={t("warmDaysYear")} value={`${round(th.summer)}`} sub="≥ 25°C" />
-          <Stat icon={<Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />} label={t("wettestDay")} value={clim.wettest ? `${round(clim.wettest.value)} mm` : "—"} sub={clim.wettest ? monYear(clim.wettest.date) : ""} />
-        </div>
-        {clim.trend && Math.abs(clim.trend.slopePerDecade) >= 0.05 && (
-          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-ink-dim">
-            <TrendingUp className="size-3.5" style={{ color: ACCENTS.warn }} aria-hidden="true" />
-            {t("warmingTrend", { name: p.name, slope: `${clim.trend.slopePerDecade > 0 ? "+" : ""}${clim.trend.slopePerDecade}`, year: clim.trend.firstYear, total: `${clim.trend.totalChange > 0 ? "+" : ""}${clim.trend.totalChange}` })}
-          </p>
-        )}
-        <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-ink-dim">
+        <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-dim">
           <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)}°C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)}°C)` : "—" })}
+        </p>
+        <p className="mt-2 text-xs text-ink-dim">
+          <Link href={`${prefix}/climate/${p.slug}`} className="text-ink-soft underline-offset-2 transition hover:text-ink hover:underline">{t("fullClimate")}</Link>
         </p>
       </section>
 
@@ -479,15 +473,5 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
     </>
-  );
-}
-
-function Stat({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string; sub?: string }) {
-  return (
-    <div className="rounded-2xl bg-white/[0.03] p-3">
-      <div className="flex items-center gap-1.5 text-[11px] text-ink-dim">{icon}<span className="truncate">{label}</span></div>
-      <div className="mt-1 text-lg font-bold text-ink tnum">{value}</div>
-      {sub && <div className="text-[10px] text-ink-dim">{sub}</div>}
-    </div>
   );
 }
