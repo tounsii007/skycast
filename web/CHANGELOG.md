@@ -9,6 +9,1011 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.9.30 — 2026-07-19
+
+- Fixed: **seo:** Duplicate/Thin-Content-Härtung — Ski-Blurbs, cities-ItemList, noindex-Gates (07652be)
+
+## v1.9.29 — 2026-07-19
+
+- Performance: **seo:** einzigartige JSON-LD-Descriptions pro Strand (1ec5b94)
+
+## 2026-07-19 (pre-versioning) — 2026-07-19
+
+- Maintenance: **version:** 1.9.27 -\> 1.9.28 (einzigartiger Blurb-Intro pro Strand, 34 Sprachen) (c174ebc)
+- Added: **beach:** Blurb-Lead i18n 5/5 — asiatische + RTL Sprachen (34/34 komplett) (52e4a5c)
+- Added: **beach:** Blurb-Lead i18n 4/5 — nordische + übrige europäische (8b0ade3)
+- Added: **beach:** Blurb-Lead i18n 3/5 — slawische + baltische Sprachen (5e8616f)
+- Added: **beach:** Blurb-Lead i18n 2/5 — romanische Sprachen + NL (232e583)
+- Added: **beach:** Blurb-Lead pro Strand — Mechanik + EN/DE (Iter 1/5) (6153c10)
+- Added: **events:** sichtbarer Blurb + event-spezifisches Kontextfeld im Body (Infra) (af64099)
+- Maintenance: **version:** 1.9.26 -\> 1.9.27 (Strand-Coverage 685→2025, 176 Länder) (b92873d)
+- Maintenance: **version:** 1.10.0 -\> 1.9.26 (Patch-Reihe fortsetzen statt Minor-Sprung) (d550173)
+- Maintenance: **version:** Bump auf 1.10.0 nach großem Event-Weather-Ausbau (d60f5ff)
+- Added: **events:** Musikfestivals Hamburg II — Klassik/Sommer/Volksfest/Metal (5) (b5fbb92)
+- Added: **events:** Musikfestivals Hamburg I — Showcase/Hafen/Jazz (5 Events) (4203e42)
+- Added: **events:** Musikfestivals Berlin II — Jazz/Klassik/Straße/Mittsommer (5) (6b119cb)
+- Added: **events:** Musikfestivals Berlin I — Elektronik/Pop/Experimental (5 Events) (da04b0e)
+- Added: **events:** Musikfestivals NRW III — Klassik/Jazz/City (5 Events) (53da155)
+- Added: **events:** Musikfestivals NRW II — Indie/Rock/Regional (5 Events) (41fc47b)
+- Added: **events:** Musikfestivals NRW I — EDM/Pop/Rock (5 Events) (1b450bf)
+- Added: **events:** Musikfestivals Hessen II — Klassik/Neue Musik/Heritage/Indie (5) (f3c325d)
+- Added: **events:** Musikfestivals Hessen I — Open-Airs/Stadtfeste (5 Events) (c39d852)
+- Added: **events:** Musikfestivals Bahrain II — Sommer/Nationalfeiertag (2 Events) (bda8421)
+- Added: **events:** Musikfestivals Bahrain I — Kultur/Klassik (2 Events) (b1370d5)
+- Added: **events:** Musikfestivals Qatar II — Jazz/Stadtfestival (2 Events) (1bb8768)
+- Added: **events:** Musikfestivals Qatar I — Nationalfeiertag/Dhow (2 Events) (ef20bcd)
+- Added: **events:** Musikfestivals Jordanien II — Fête de la Musique/Sommer (2 Events) (2dea6cc)
+- Added: **events:** Musikfestivals Jordanien I — Wüste/Amman/Jazz (3 Events) (bc26829)
+- Added: **events:** Musikfestivals Saudi-Arabien II — Heritage/regional (4 Events) (73d0508)
+- Added: **events:** Musikfestivals Saudi-Arabien I — moderne Festivals (5 Events) (791d112)
+- Added: **events:** Musikfestivals Algerien II — Amazigh/Andalous/Sahara (4 Events) (8a24929)
+- Added: **events:** Musikfestivals Algerien I — Raï/Malouf/Diwan/Andalous/Klassik (5) (ac620b6)
+- Added: **events:** Musikfestivals Norwegen II — Jazz/Klassik/Sami/Berge (5 Events) (2cc9357)
+- Added: **events:** Musikfestivals Norwegen I — Rock/Pop/Beach/Blues (5 Events) (f0e8f0a)
+- Added: **events:** Musikfestivals Finnland II — Jazz/Oper/Folk/Indie (5 Events) (03f3941)
+- Added: **events:** Musikfestivals Finnland I — Rock/Pop/Metal/EDM (5 Events) (d65bf3f)
+- Added: **events:** Musikfestivals Schweden II — Indie/Folk/Klassik/Showcase (5 Events) (c04bc8c)
+- Added: **events:** Musikfestivals Schweden I — Stadt/Sommer (5 Events) (0a5adae)
+- Added: **events:** Musikfestivals Türkei III — Heritage/regionale Klassik (5 Events) (a00dac0)
+- Added: **events:** Musikfestivals Türkei II — Jazz/Klassik (5 Events) (db710ee)
+- Added: **events:** Musikfestivals Türkei I — Rock/Pop/Elektronik (5 Events) (c821c55)
+- Added: **events:** Musikfestivals Dubai II — Beach/Hip-Hop/Stadtfest (3 Events) (df0f022)
+- Added: **events:** Musikfestivals Dubai I — Pop/Elektronik/Kultur (4 Events) (67a6277)
+- Added: **events:** Musikfestivals Tunesien II — regionale Sommerfestivals (3 Events) (d6f66c5)
+- Added: **events:** Musikfestivals Tunesien I — Klassik/Malouf/Jazz/Elektronik (5 Events) (501de1e)
+- Added: **events:** Musikfestivals Niederlande III — regional/genre (5 Events) (c03cfa6)
+- Added: **events:** Musikfestivals Niederlande II — Jazz/Pop/Rock/Kultur (5 Events) (2467de6)
+- Added: **events:** Musikfestivals Niederlande I — Elektronik/Dance (5 Events) (9360e13)
+- Added: **events:** Musikfestivals Vietnam II — traditionell/kulturell (3 Events) (117f6ef)
+- Added: **events:** Musikfestivals Vietnam I — modern/electronic (5 Events) (567c5c8)
+- Added: **events:** Musikfestivals Indien II — Klassik/Sufi/Folk (5 Events) (854959b)
+- Added: **events:** Musikfestivals Indien I — Rock/Indie/EDM (5 Events) (65678dc)
+- Added: **events:** Musikfestivals China II — Jazz/Indie/Pop/Volksmusik (5 Events) (9663224)
+- Added: **events:** Musikfestivals China I — Rock/Indie/Grassland/EDM (5 Events) (96013a3)
+- Added: **events:** Musikfestivals Japan III — Idol/Klassik/Jazz (5 Events) (5614fd0)
+- Added: **events:** Musikfestivals Japan II — Jahreswechsel/Jazz/Traditionell (5 Events) (fe6a96e)
+- Added: **events:** Musikfestivals Japan I — Rock/Pop/Electronic (5 Events) (2993424)
+- Added: **events:** Musikfestivals Liechtenstein II — national/klassisch (2 Events) (e438655)
+- Added: **events:** Musikfestivals Liechtenstein I — moderne Festivals (3 Events) (3035fdb)
+- Added: **events:** Musikfestivals Luxemburg II — Blues/Klassik/World (5 Events) (dd9db65)
+- Added: **events:** Musikfestivals Luxemburg I — Open-Air/Rock/Pop (5 Events) (3ea037f)
+- Added: **events:** Musikfestivals Schweiz III — Jazz/Klassik/Elektronik (5 Events) (e1cd108)
+- Added: **events:** Musikfestivals Schweiz II — Open-Airs (5 Events) (c1b96db)
+- Added: **events:** Musikfestivals Argentinien III — Modern/Tango/Jazz (5 Events) (7127051)
+- Added: **events:** Musikfestivals Argentinien II — Folklore (5 Events) (5625486)
+- Added: **events:** Musikfestivals Brasilien III — Electronic/Jazz/Klassik/Sertanejo (5) (36dcd45)
+- Added: **events:** Musikfestivals Brasilien II — große Pop/Rock-Festivals (5 Events) (68449b5)
+- Added: **events:** Musikfestivals Bolivien II — regional/modern (5 Events) (1855d6b)
+- Added: **events:** Musikfestivals Bolivien I — große Andentraditionen (5 Events) (f56033c)
+- Added: **events:** Musikfestivals Kuba V — Havanna Rap/Klassik/Chor (5 Events) (fe1042e)
+- Added: **events:** Musikfestivals Kuba IV — Genre-Festivals (Danzón/Changüí/Punto/Trova) (5) (942a5b8)
+- Added: **events:** Musikfestivals Peru II — Andine/Amazonische Traditionen (5 Events) (faa5b92)
+- Added: **events:** Musikfestivals Peru I — moderne Festivals (Lima) + Criolla (5 Events) (cfebc9e)
+
+## 2026-07-18 (pre-versioning) — 2026-07-18
+
+- Added: **events:** Musikfestivals Kuba III — Karneval/Parrandas + Son/Klassik (5 Events) (a24ba57)
+- Added: **events:** Musikfestivals Kuba II — Trova/Bolero/Traditionell (5 Events) (f628409)
+- Added: **beach:** Vertiefung J — berühmte Reiseziele erweitert (d639b54)
+- Added: **events:** Musikfestivals Kuba I — Jazz & moderne Festivals (5 Events) (5bf1f1f)
+- Added: **events:** Musikfestivals Chile III — Folk/Regional + Jazz/Klassik (5 Events) (7376a10)
+- Added: **events:** Musikfestivals Chile II — moderne Festivals (5 Events) (e0b34fb)
+- Added: **events:** Musikfestivals Ecuador II — Andine Musik-/Tanztraditionen (5 Events) (d1e7692)
+- Added: **events:** Musikfestivals Ecuador I — urbane Festivals (Quito) (5 Events) (44c4dfe)
+- Added: **events:** Musikfestivals Venezuela II — Afro-venezolanische Trommel-/Folk-Traditionen (4) (fd5edc1)
+- Added: **events:** Musikfestivals Venezuela I — Festivals & Musik-Messen (4 Events) (b78cc3e)
+- Added: **beach:** Neue Küstengebiete I — Naher Osten, Asien-Pazifik & Rest (a6263dd)
+- Added: **events:** Musikfestivals Mexiko III — Boutique/Küste/Regional (5 Events) (7550763)
+- Added: **events:** Musikfestivals Mexiko II — Monterrey & Guadalajara (5 Events) (4dcfe2e)
+- Added: **events:** Musikfestivals Mexiko I — Mexiko-Stadt (5 Events) (ada0179)
+- Added: **beach:** Neue Küstengebiete H — Afrika & Südamerika-Atlantik (ff29abb)
+- Added: **events:** Musikfestivals London III — Proms/Kuratiert/Electronic (5 Events) (74312ec)
+- Added: **beach:** Neue Küstengebiete G — Atlantik/Karibik/Nordatlantik-Inseln (e050437)
+- Added: **events:** Musikfestivals London II — Eintages-Park-Festivals (5 Events) (5fa1457)
+- Added: **events:** Musikfestivals London I — Große Park-Festivals (5 Events) (a7ac0fd)
+- Added: **events:** Musikfestivals Portugal IV — Algarve & Atlantik-Inseln (5 Events) (dcba6fe)
+- Added: **events:** Musikfestivals Portugal III — Electronic/Afrobeats/Jazz (5 Events) (1e2b6eb)
+- Added: **events:** Musikfestivals Portugal II — Rock/Indie/Pop (5 Events) (91bf695)
+- Added: **events:** Musikfestivals Italien IV — Jazz/Folk/Sanremo (5 Events) (1ba272a)
+- Added: **events:** Musikfestivals Italien III — Oper & Klassik (5 Events) (0459175)
+- Added: **events:** Musikfestivals Italien II — Rock/Pop/EDM (5 Events) (1e93be9)
+- Added: **events:** Musikfestivals Spanien V — Inseln/Andalusien/Madrid (5 Events) (d275163)
+- Added: **events:** Musikfestivals Spanien IV — Metal + Flamenco/Sommerreihen (6 Events) (9984720)
+- Added: **events:** Musikfestivals Spanien III — Indie/Rock/Pop (7 Events) (1444a1e)
+- Added: **events:** Musikfestivals Spanien II — EDM/Electronic (5 Events) (e6e030d)
+- Added: **events:** Musikfestivals Deutschland V — Klassik/Jazz/Oper (7 Events) (4cf77f2)
+- Added: **events:** Musikfestivals Deutschland IV — Pop/Indie/Hip-Hop (6 Events) (6050413)
+- Added: **events:** Musikfestivals Deutschland III — Gothic & Electronic (7 Events) (916c7b1)
+- Added: **events:** Musikfestivals Deutschland II — Metal & Rock (6 Events) (42aca76)
+- Added: **beach:** Coverage-Garantie Iter F — Amerika-Festland → ALLE 146 Länder ≥10 (b140dd5)
+- Added: **beach:** Coverage-Garantie Iter E — Pazifik/Ozeanien & Malediven auf ≥10 (b18f267)
+- Added: **events:** Musikfestivals Nordafrika III — Wüsten-/Ruinenfeste (4 Events) (77cd1b8)
+- Added: **events:** Musikfestivals Nordafrika II — Algerien/Ägypten/Tunesien (5 Events) (9628f79)
+- Added: **beach:** Coverage-Garantie Iter D — Naher Osten & Asien auf ≥10 (e7f0bc3)
+- Added: **events:** Musikfestivals Nordafrika I — Marokko (6 Events) (13c7e30)
+- Added: **beach:** Coverage-Garantie Iter C — Afrika & Indischer Ozean auf ≥10 (b92ed9f)
+- Added: **events:** Musikfestivals Afrika & Naher Osten (Iteration 4 außereuropäisch) — 10 Events (711ac2a)
+- Added: **events:** Musikfestivals Asien & Ozeanien (Iteration 3 außereuropäisch) — 14 Events (2dfaeec)
+- Added: **events:** Musikfestivals Südamerika (Iteration 2 außereuropäisch) — 9 Events (c9372bb)
+- Added: **beach:** Coverage-Garantie Iter B — Europa auf ≥10 Strände (70a4cc5)
+- Added: **events:** Musikfestivals Nordamerika (Iteration 1 außereuropäisch) — 12 Events (fc38397)
+- Added: **beach:** Coverage-Garantie Iter A — Karibik/Atlantik-Inseln auf ≥10 Strände (6e40a99)
+- Added: **events:** Musikfestivals Frankreich + Alpenraum (Iteration 6) — 16 Events (978ea26)
+- Added: **events:** Musikfestivals Mittel- & Osteuropa (Iteration 5) — 14 Events (ccdfa07)
+- Added: **events:** Musikfestivals Südeuropa (Iteration 4) — 12 Events (256a1f6)
+- Added: **events:** Musikfestivals Nordeuropa + Baltikum (Iteration 3) — 15 Events (a776ecf)
+- Added: **events:** Musikfestivals UK/Irland + Benelux (Iteration 2) — 16 Events (1181959)
+- Added: **events:** Musikfestivals Deutschland (Iteration 1) + optionales theme-Feld (5aea1f8)
+- Fixed: **i18n:** muttersprachliche Review-Korrekturen an neuen Event-Keys (f4a585f)
+- Added: **events:** Wetter-Verdikt-Chip je Event („Warm · Meist trocken") — 35 Sprachen (0d34467)
+- Added: **events:** Social-Share-Bild für den Event-Hub (a28bc88)
+- Added: **events:** themenbezogenes Social-Share-Bild (OG) je Event (8c1e990)
+- Added: **events:** F1-Session-Labels (Training/Qualifying/Rennen) im Tagesraster — 35 Sprachen (5eb625f)
+- Added: **events:** datengetriebene Regen-FAQ je Event — 35 Sprachen (a5cf59f)
+- Added: **events:** Kirschblüten-Hero-Szene realistischer (volle Bäume + Spaziergänger) (3f2a274)
+- Added: **events:** letzte Hero-Szenen belebt (default/fire/lantern mit Publikum) (f54b066)
+- Added: **events:** Wasser- & Ballon-Hero-Szenen realistischer (1968afd)
+- Added: **events:** neues "stadium"-Theme für Fußball- & Turnier-Events (6c21115)
+- Added: **events:** Tennis- & Winter-Hero-Szenen realistischer (1e9ff37)
+- Added: **events:** kategorie-spezifische Wetter-Einleitung je Event — 35 Sprachen (a440afd)
+- Added: **events:** Festival-Hero-Szenen realistischer (Publikum, Bühne, Skyline) (dbddc8a)
+- Added: **events:** Kategorie-Filter im Hub (Alle/Sport/Musik/Feste) — 35 Sprachen (e1b9f86)
+- Added: **events:** Event-Hub visuell aufgewertet — Theme-Icon + Akzent je Karte (07ae55f)
+- Added: **events:** professionellere Event-Darstellung (Summary, Bester-Tag, Packliste, Dataset-LD) (b1b532a)
+- Added: **events:** Tennis-Grand-Slams/Masters + Radsport-Monumente (24 Events) (3fe58b6)
+- Added: **events:** 24 Welt-Marathons + realistischere Lauf-Szene (d8cae54)
+- Added: **events:** kompletter F1-Kalender 2026 — 21 neue Grand-Prix-Seiten (b8f5b28)
+- Added: **events:** animiertes Hero-Bild je Event (wie Oktoberfest) (dec9036)
+- Added: **events:** Tag-für-Tag-Wetterserie für ALLE Events (wie Oktoberfest) (c24ef67)
+- Added: **events:** Ghriba-Wallfahrt + Djerba-Ulysses-Festival (Iteration 20) (ac7c6ba)
+- Added: **events:** Tunesien-Wüstenfeste + Nationalfeiertage — 6 Events (Iteration 19) (b44b9b7)
+- Added: **events:** Tunesien-Sommerfestivals — 5 Events (Iteration 18) (89c14cb)
+- Added: **events:** Asien-Batch — 8 Events (Iteration 17) (39ff234)
+- Added: **events:** Brasilien-Batch — 7 Events (Iteration 16) (8938da6)
+- Added: **events:** USA-Batch — 10 Events (Iteration 14) (9c4a5dc)
+- Added: **events:** Afrika-Batch — 7 Events (Iteration 13) (277e45c)
+- Added: **events:** Europa-Batch — 11 Events (Iteration 11) (7a6bea9)
+- Added: **events:** Hub nach Region gruppiert — skalierbare Architektur (Iteration 10) (87ac0f6)
+- Added: **events:** lokale saisonale Feste (Iteration 9) (0d0704b)
+- Added: **events:** Euro 2028, WM 2030, Commonwealth Games 2026 (Iteration 8) (a55e778)
+- Added: **events:** Silvester weiterer Städte (Iteration 7) (0a7471b)
+- Added: **events:** Weihnachtsmärkte weiterer Städte + Advent-Regel (Iteration 6) (0e2fb00)
+- Added: **events:** Event-Hub /event-weather + Cross-Links (Iteration 5) (13e7642)
+- Added: **events:** Tour de France, F1 Silverstone/Monza, LA-2028-Olympia (Iteration 4) (23d6650)
+- Added: **events:** Marathons Berlin/London/Paris/New York (Iteration 3) (b33bec6)
+- Added: **events:** Batch A — Karneval, Wimbledon, Silvester, Christkindlesmarkt (Iteration 2) (6e550b1)
+- Added: **events:** Freshness-Engine für Event-Wetter (Iteration 1) (235c5d9)
+- Changed: **urls:** alte URL-Redirects entfernt (App unveröffentlicht) + 6 stale interne Alt-Links gefixt (5589cd2)
+- Changed: **compare:** cmp.metaTitle/metaDesc nativ in 32 Sprachen (Compare-Hub-Meta) (23c370c)
+- Fixed: **tests:** 5 vorbestehende Test-Fehler behoben (RE-Kontinent, forecast-nowcast, warnings-coords, climate-L2-Cache-Isolation) (d0d0d93)
+- Changed: **urls:** 11 weitere App-View/Hub-URLs auf beschreibende weather-Pfade (IT-U4/U5) (624a9e1)
+- Changed: **urls:** 8 App-View-URLs auf beschreibende Pfade (map→weather-map, outlook→16-day-forecast, longrange→long-range-forecast, travel→travel-weather, copilot→weather-copilot, pro→professional-weather, aviation→aviation-weather, history→weather-history) + 301-Redirects (f84afa3)
+- Changed: **url:** /severe -\> /severe-weather (Pilot) mit 301-Redirect (URL-Umzug) (a1982c9)
+- Changed: **titles:** beschreibendere SEO-Titel/H1 in 34 Sprachen (page.\*Title/Desc) (271bc30)
+- Changed: ux/seo(nav): beschreibendere Menütexte in 34 Sprachen (nav.\* Labels) (f032a03)
+- Changed: outlook.country\* Templates nativ in 32 Sprachen (per-Land-Outlook lokalisiert) (ea099ac)
+- Changed: **app-views:** /outlook mehrsprachig (Hub + per-Land) + Tests; localizedViewMetadata titleFor/descFor (43f48a1)
+- Changed: **app-views:** /pro mehrsprachig + Tests (localizedViewMetadata verallgemeinert) (b280afc)
+- Changed: **app-views:** Mehrsprachigkeit-Rollout auf longrange/severe/aviation/travel/copilot/map (cb0128d)
+- Changed: **app-views:** Mehrsprachigkeit-Pilot /hourly (lokalisierte SSR + reziprokes hreflang) (88fd19a)
+- Changed: **beach/ski:** faqQ4 nativ in 32 Sprachen (beach/ski-locales regeneriert) (dfd33a6)
+- Changed: **beach/ski:** 4. wertvolle FAQ (Timing/Bedingungen+Sicherheit) EN+DE (7ef5233)
+- Changed: seo(map)+i18n: map 'echtes Radar?'-E-E-A-T-FAQ + DE-Fix; AQI-Hub 32-Sprachen-Lokalisierung (dad714c)
+- Changed: **hubs:** countries/cities Kannibalisierung entschärft (d469d0b)
+- Changed: **views:** Air-Quality-Hub, history-Intent, METAR/TAF-Definitionen, best-time Ad-Dichte (3ea8aea)
+- Changed: native 32-Sprachen-Übersetzung der neuen Keys (Maps-Lese-Guide/FAQ, Footer-Layer, Pollen-Hub) (1410dd0)
+
+## 2026-07-17 (pre-versioning) — 2026-07-17
+
+- Changed: **views:** weather-records All-Time-Routing, severe Warnstufen-FAQ, Footer alle 5 Maps-Layer, climate-Tiefe (53f6c84)
+- Changed: **views:** Maps-Tiefe+FAQ-Dedup, AQI/Pollen-Dataset-LD, Pollen-Hub, Home-OG-ImageObject, Outlook-Pro-Land-Metadata (5168657)
+- Fixed: **shell:** App-Marke im Mobil-Header + Stadtname nicht mehr abgeschnitten + BrandMark ans Favicon (8319c06)
+- Fixed: **icons:** App-/PWA-Icon (pwa-icon.svg) ans Tab-Favicon angeglichen (23dec2e)
+- Added: **dashboard:** 'Bestes Wetter heute' zeigt jetzt fixe 7 Eintraege (19b61c0)
+- Fixed: **dashboard:** 'Staedte in der Naehe' nicht mehr fast leer bei gleichmaessigem Wetter (7bf17be)
+- Changed: **P1-fix:** air-quality/pollen Metadata-Probe zurueckgenommen (Divergenz-Risiko) (e52de69)
+- Changed: **proxy+P4:** un-praefixierte Canonical/App-View-URLs fuer en/Googlebot mit 200 statt 307 (e2a177c)
+- Changed: **P1:** Fallbacks vor Thin-Indexierung schuetzen (noindex bei Datenausfall) (61dfa49)
+- Changed: **compare-hub:** fehlenden hreflang-Cluster ergaenzt (im Deep-Audit gefunden) (c8f29d9)
+- Changed: **app-views:** sichtbare, lokalisierte Breadcrumbs auf allen App-Views (7d38c04)
+- Fixed: **i18n:** Region-Hub-Breadcrumb/H1 nutzte englischen Laendernamen (11b50a3)
+- Fixed: **i18n:** sichtbarer About-Text sagte in ALLEN Sprachen '30 languages' statt 34 (742b938)
+- Tests: **i18n:** End-to-End-Aufloesung im FAQ-Coverage-Test (f8cd9d9)
+- Changed: **i18n:** FAQ-Hubs + AQI/Pollen-Quellen nativ in alle 32 Restsprachen (12a431a)
+- Changed: **polish:** Sprachzahl-Konstante, /pro-ViewExplore, history datasetLd, robots, legal (Rec 10) (72e4d65)
+- Changed: **per-view:** AQI/Pollen H2+Quellen, Home softwareAppLd, News Links+OG (It5) (88b9463)
+- Changed: **deep-tier:** weather-records Links+FAQ, outdoor OG-Eyebrow, /faq FreshnessNote (Rec 6) (4f3d667)
+- Changed: **hubs:** FAQPage auf alle Index-Hubs (Rec 7) (eadf7a0)
+- Changed: **app-views:** Freshness-Signale (Rec 8) (afbf950)
+- Changed: **app-views:** x-default+en hreflang cluster für alle App-Views (Rec 5) (b34c79c)
+- Fixed: **seo:** give /hourly its own H1 via PageHeading — not a duplicate in the shared ViewIntro (8dada31)
+- Fixed: **seo:** generalize the upstream retry to snow + history fetchers too (58d7c0d)
+
+## v1.9.25 — 2026-07-17
+
+- Performance: **seo:** extend the shared-Redis climate L2 to getClimateBriefDirect too (5040520)
+
+## v1.9.24 — 2026-07-17
+
+- Performance: **api:** coordinate-keyed shared-Redis cache for client weather /api routes (v1.9.24 · P3) (6098c14)
+
+## v1.9.23 — 2026-07-17
+
+- Performance: **seo:** shared-Redis caching for climate briefs, country grids + static place lists (29918d6)
+
+## v1.9.22 — 2026-07-17
+
+- Performance: **seo:** cache country/activity ranking briefs in shared Redis (cc4f307)
+
+## v1.9.21 — 2026-07-17
+
+- Fixed: **seo:** country rankings show ALL cities, not just 2 — use gap-tolerant getBriefsSparse (03b6a20)
+
+## v1.9.20 — 2026-07-17
+
+- Fixed: **seo:** resolve the 4 P0 bugs from the deep SEO evaluation + refresh the report (71fb2cc)
+
+## v1.9.19 — 2026-07-17
+
+- Fixed: **seo:** history + best-time pages resolve Intl-vs-Java slug mismatches too (562814e)
+
+## v1.9.18 — 2026-07-17
+
+- Fixed: **seo:** country hub + breadcrumb no longer 404 on Intl-vs-Java slug mismatch (030f620)
+
+## v1.9.17 — 2026-07-17
+
+- Fixed: **seo:** never render a bare-title weather page — self-heal + robust resolution (d824740)
+
+## v1.9.15 — 2026-07-17
+
+- Fixed: **seo:** resolve curated travel destinations so AQI/pollen/weather pages never 404 (e578f77)
+
+## v1.9.14 — 2026-07-16
+
+- Fixed: **pollen:** retry the air-quality fetch + Java-cache it so pollen pages stop rendering empty (0f6f1a7)
+
+## v1.9.13 — 2026-07-16
+
+- Performance: **cache:** 3 latency-audit levers — Redis shared ISR cache, cache-warming cron, forecast-passthrough cache (689f88e)
+
+## v1.9.12 — 2026-07-16
+
+- Fixed: **city:** retry the MET Norway fallback so city weather pages never render empty (bd7efaf)
+
+## v1.9.11 — 2026-07-16
+
+- Fixed: **country:** raise the upstream query cap so ALL city temps load (not just ~35) (d06d3cc)
+
+## v1.9.10 — 2026-07-16
+
+- Fixed: **flags:** retry flag loads up to 4× + serve them cache-first in the SW (250390f)
+
+## v1.9.9 — 2026-07-16
+
+- Performance: **flags:** cache the bundled country-flag SVGs "forever" (immutable) (925714c)
+
+## v1.9.8 — 2026-07-16
+
+- Fixed: **countries:** stop the /countries grid baking empty + make the country query ~1400× faster (55fb63c)
+- Added: **i18n:** groundwork for new locales — English fallback for inline strings (ce299dd)
+
+## v1.9.7 — 2026-07-16
+
+- Performance: **climate:** cache the ERA5 archive at the Java layer + parallelize the trend pull (4e44360)
+- Added: **search:** micro-states complete — AD/MC/LI/SM/VA/Kosovo (ca2b4cc)
+
+## v1.9.6 — 2026-07-16
+
+- Fixed: **theme:** make the wind compass + dial instruments theme-aware for the light design (2e374ff)
+
+## v1.9.5 — 2026-07-16
+
+- Added: **forecast:** pin backend hourly/daily labels to the place's IANA zone (DST-correct) (f5e4629)
+
+## v1.9.4 — 2026-07-16
+
+- Added: **theme:** theme-aware accent palette so status/metric colours stay readable in light mode (a0572db)
+
+## 2026-07-16 (pre-versioning) — 2026-07-16
+
+- Fixed: **time:** use the place's authoritative IANA timezone for the live clock (DST-correct) (f2d77d3)
+- Fixed: **theme:** make text readable in BOTH themes (dark: coupling, light-mode scrim + tokens) (508373e)
+- Fixed: **best-time:** resilient climatology — no blank page when ERA5 is throttled (a3780c0)
+- Performance: **seo:** stop materializing the ~4M compare-pair set on every /compare render + parallelize oktoberfest N+1 (a4cb508)
+- Fixed: **seo:** bound pickForKey walk — infinite loop that 504'd the whole site (fc12421)
+
+## 2026-07-15 (pre-versioning) — 2026-07-15
+
+- Performance: **best-time:** memoize hot per-render place reads to cut dynamic warm latency (9092d43)
+- Maintenance: **ops:** cache-warming script + save the production latency audit (d52f38a)
+- Performance: **weather:** fetch forecast in parallel with the place-pool DB queries (0864330)
+- Performance: **best-time:** stream heavy climatology behind Suspense for fast TTFB (7b14f63)
+- Performance: **ssr:** bound upstream weather fetches — timeout + concurrency + circuit breaker (83a52ab)
+- Added: **seo/data:** Java api as the sole mandatory data tier — remove node-postgres from web (223c61f)
+- Added: **mobile/i18n:** fill 122 app-chrome keys × 27 locales + lt register, fa digits (36ce365)
+- Fixed: **web/i18n:** translate copilot swim replies (27 langs) + native single-string fixes (7d608ec)
+- Maintenance: **release:** bump versions for the app-state Java migration (Iter D) (c91d815)
+- Added: **seo-store:** Java persistence for the GSC/AdSense history store (Iter D) (e80363d)
+- Added: **appstate:** route Next.js app-state + map through Java (Java-primary, pg fallback) (7cb7a64)
+- Maintenance: **release:** bump versions for the SEO→Java data-tier migration (63eb4a0)
+- Tests: **seo:** complete sitemap-source db/seo mock (compare-pairs deps) (172a071)
+- Changed: **seo:** revert force-dynamic build workaround — pages back to SSG/ISR (0f7518c)
+- Added: **seo:** remove the ~2.3 GB in-memory world-places set — fully Java-primary (93a3c6e)
+- Changed: **seo:** migrate cities/countries/search off in-memory + restore ISR config (940142f)
+- Changed: **seo:** migrate sitemap-source + resolve-city-server off in-memory locations (28a45ce)
+- Changed: **seo:** migrate the core weather pages off in-memory locations (b9f4f34)
+- Changed: **seo:** migrate airport/event-weather/news/compare pages off in-memory (99137dc)
+- Changed: **seo:** migrate city-leaf pages (aq/pollen/faq/outdoor/history/climate) off in-memory (281725f)
+- Changed: **seo:** migrate country-hub pages off in-memory locations (202eae1)
+- Changed: **seo:** BestTimeView → async Java-primary resolution (5743ea5)
+- Changed: **seo:** CitySuggestions → async db/seo + add looseCitySlug facade fn (115227c)
+- Added: **ext:** Java /ext/data passthrough for IP-geo + national warning feeds (65e959a)
+- Changed: **seo:** RegionHub + NearbyCityLink → async Java-primary db/seo (e9f3a21)
+- Changed: **seo:** migrate explore + city/country SEO components off the in-memory set (df3714e)
+- Changed: **seo:** repoint pure-only callers to dataset-free place-format (9a0f713)
+- Added: **seo:** complete Java-primary db/seo facade + dataset-free place-format (5a0c381)
+- Added: **seo:** Java-primary data tier — /api/v1/places + external-API routing (6c76660)
+
+## v1.9.3 — 2026-07-15
+
+- Fixed: **hourly:** show the visitor's own city, not the London example, once located (145ee22)
+
+## v1.9.2 — 2026-07-15
+
+- Fixed: **seo:** pollen coverage by coordinate + sitemap runtime robustness (2ca04f1)
+
+## 2026-07-14 (pre-versioning) — 2026-07-14
+
+- Fixed: **build:** getBriefsDirect/getBriefsSparse im Constrained-Build gaten (f4e2d47)
+- Fixed: **build:** OG-/Icon-Bild-Routen force-dynamic (satori-Build-Hang) (6c0321f)
+- Fixed: **build:** explore-Ranking im Constrained-Build via mockRank (kein Live-Fetch) (3c316d7)
+- Performance: **seo:** topCitiesOf-Länderindex + Build-/Typ-/Timeout-Fixes (0aa3192)
+- Docs: **web/seo:** visuelle Gesamtbewertung nach 10 SEO-Iterationen (b84c29f)
+- Fixed: **web/sec:** push/send Bearer-Vergleich in konstanter Zeit (69ea59f)
+- Fixed: **sec/db:** kein Default-DB-Passwort in Prod + TLS-Cert-Pruefung an (489937e)
+
+## v1.7.42 — 2026-07-14
+
+- Added: **web/seo:** SERP-Hygiene, LD-Audit, Provenienz, CWV-Segmentierung, data-nosnippet — 48 Tests (37e82e1)
+
+## v1.7.41 — 2026-07-14
+
+- Added: **web/seo:** wahrheitsgemaesses Sitemap-lastmod + kontextabhaengige Discovery-Links, 15 Tests (fb38d75)
+
+## v1.7.40 — 2026-07-14
+
+- Added: **web/ssr:** SSR-Fallbacks fuer App-Views + barrierefreie Chart/Karten-Tabellen, 10 Tests (7647029)
+
+## v1.7.39 — 2026-07-14
+
+- Added: **web/seo:** hreflang-/Canonical-Graph-Validator, 17 Tests (48678e8)
+
+## v1.7.38 — 2026-07-14
+
+- Added: **web/seo:** Index-Lifecycle-Zustandsmodell mit Hysterese, 16 Tests (d298738)
+
+## v1.7.37 — 2026-07-14
+
+- Added: **web/seo:** dynamischer Index Value Score + Tiers A/B/C/D, 11 Tests (97fa52d)
+
+## v1.7.36 — 2026-07-14
+
+- Added: **web/consensus:** Modellvergleich + transparente Prognosekonfidenz, 13 neue Tests (2bbeba9)
+
+## v1.7.35 — 2026-07-14
+
+- Added: **web/insights:** datengetriebene Wetter-Insight-Engine + SSR-Sektion, 14 Tests (0a6e11c)
+
+## v1.7.34 — 2026-07-14
+
+- Added: **web/seo:** Query-Intent-Ownership-Registry — Anti-Kannibalisierung, 17 Tests (5d4c635)
+
+## v1.7.33 — 2026-07-14
+
+- Tests: **web/db:** Push-Subscription-Store fail-soft — 8 Tests (cc176e4)
+
+## v1.7.32 — 2026-07-14
+
+- Tests: **web/db:** Map-Places-Selektion — 5 Tests (a68c27c)
+
+## v1.7.31 — 2026-07-14
+
+- Tests: **web/db:** place-feedback Store — 5 Tests (9d32f8a)
+
+## v1.7.30 — 2026-07-14
+
+- Tests: **web:** api-stats Akkumulation + Flush-Recovery — 7 Tests (c093b68)
+
+## v1.7.29 — 2026-07-14
+
+- Tests: **web/seo:** Hub-Locale-Praedikate — 16 Tests (6ec31e5)
+
+## v1.7.28 — 2026-07-14
+
+- Tests: **web:** flugwetter-fields Query + Level-Abdeckung — 4 Tests (eafe1bb)
+
+## v1.7.27 — 2026-07-13
+
+- Tests: **web:** longrange-fields Query-Builder — 4 Tests (847e764)
+
+## v1.7.26 — 2026-07-13
+
+- Fixed: **web:** severe-fields Test-Token-Regex erlaubt Drucklevel-Felder (21fda40)
+
+## v1.7.25 — 2026-07-13
+
+- Tests: **web:** severe-fields Query-Builder — 2 Tests (9a57c9c)
+
+## v1.7.24 — 2026-07-13
+
+- Tests: **web:** climate-fields Query-Builder — 4 Tests (dce924b)
+
+## v1.7.23 — 2026-07-13
+
+- Tests: **web/warnings:** Warn-Dispatch Routing + Fallback + Merge — 10 Tests (d519bac)
+
+## v1.7.22 — 2026-07-13
+
+- Tests: **web/seo:** /best-time-to-visit-Hub Metadata + JSON-LD — 3 Tests (d4299cc)
+
+## v1.7.21 — 2026-07-13
+
+- Tests: **web/seo:** /ski-Hub Metadata + JSON-LD — 3 Tests (440b973)
+
+## v1.7.20 — 2026-07-13
+
+- Tests: **web/seo:** /beach-Hub Metadata + JSON-LD — 7 Tests (23e85c2)
+
+## v1.7.19 — 2026-07-13
+
+- Tests: **web/seo:** faqx Platzhalter-Substitution — 5 Tests (1a4a5e3)
+
+## v1.7.18 — 2026-07-13
+
+- Tests: **web/seo:** AQI/Pollen-Page-Labels — 5 Tests (002c4d5)
+
+## v1.7.17 — 2026-07-13
+
+- Tests: **web/seo:** viewMetadata-Builder — 3 Tests (721fb19)
+
+## v1.7.16 — 2026-07-13
+
+- Tests: **web/db:** DB-Env-Parser — 8 Tests (b4f0495)
+
+## v1.7.15 — 2026-07-13
+
+- Tests: **web/seo:** continentAccent Präzedenz-Mapping — 4 Tests (40a4a72)
+
+## v1.7.14 — 2026-07-13
+
+- Changed: test+fix(web/warnings): finalize mutierte Eingabe — 11 Tests (8a239fc)
+
+## v1.7.13 — 2026-07-13
+
+- Changed: test+fix(web/seo): countryName warf bei malformed Code — 8 Tests (de05bba)
+
+## v1.7.12 — 2026-07-13
+
+- Tests: **web/warnings:** Warn-Feed HTTP-Cache — 10 Tests (8656571)
+
+## v1.7.11 — 2026-07-13
+
+- Tests: **web/seo:** City-FAQ-Generator — 10 Tests (594fa7b)
+
+## v1.7.10 — 2026-07-13
+
+- Tests: **web/seo:** noindex-Gate seoRobots festgenagelt — 6 Tests (940966e)
+
+## v1.7.9 — 2026-07-13
+
+- Tests: **web:** Web-Push base64url-Dekodierung — 7 Tests (832723a)
+
+## v1.7.8 — 2026-07-13
+
+- Tests: **web:** oktoberfest-server Aggregation + never-throws — 12 Tests (cae7a2f)
+
+## v1.7.7 — 2026-07-13
+
+- Tests: **web:** climate-server Cache + Retry-Backoff — 11 Tests (85c4d5e)
+
+## v1.7.6 — 2026-07-13
+
+- Tests: **web:** pagePlaceStore external store — 6 Tests (484e22a)
+
+## v1.7.5 — 2026-07-13
+
+- Maintenance: **web:** Version-Bump auf v1.7.5 (Map-Client-Tests) (a302b97)
+- Tests: **web:** Map-Client-Fetcher — 8 Tests (fetch gemockt) (612976a)
+
+## v1.7.4 — 2026-07-13
+
+- Tests: **web:** Integrität der generierten City-Pools — 10 Tests (2bcf6ad)
+
+## v1.7.3 — 2026-07-13
+
+- Tests: **web:** Pro-Forecast-Feldlisten + Query-Fragment — 5 Tests (81d6b5b)
+
+## v1.7.2 — 2026-07-13
+
+- Tests: **web/e2e:** Playwright-Smoke für SSR-Explore-Sektionen (5d183d6)
+
+## v1.7.1 — 2026-07-13
+
+- Changed: test+harden(web/ads): adblock — 11 Tests, {brand}-Leck vorgebeugt (fb8dd22)
+
+## v1.7.0 — 2026-07-13
+
+- Tests: **web/seo:** Sitemap-Chunk-Mathematik + hreflang-Routing — 14 Tests (d183355)
+
+## v1.6.99 — 2026-07-13
+
+- Tests: **web/db:** Postgres-Resolver-Logik gemockt — 18 Tests (db5cf8e)
+
+## v1.6.98 — 2026-07-13
+
+- Changed: test+fix(web/seo): curatedSlug-Transliteration + nearbyDestinations-Clamp (e82a581)
+
+## v1.6.97 — 2026-07-13
+
+- Tests: **web/seo:** Oktoberfest-Datumslogik — Regressionsnetz, 6 Tests (0e33986)
+
+## v1.6.96 — 2026-07-13
+
+- Tests: **web/ads:** Consent-Mode-v2-Bridge — GDPR-Invarianten (jsdom), 8 Tests (85f0fa0)
+
+## v1.6.95 — 2026-07-13
+
+- Changed: test+fix(web/seo): pollenRank(NaN) zeigte Maximalrisiko statt "keine Daten" (0b3652a)
+
+## v1.6.94 — 2026-07-13
+
+- Tests: **web/ads:** fail-closed Ad-Gate abgesichert — Env-Matrix, 7 Tests (3c34980)
+
+## v1.6.93 — 2026-07-13
+
+- Tests: **web/seo:** a11y-Regressionsnetz (axe) für Explore-Sektionen (dbd1603)
+
+## v1.6.92 — 2026-07-13
+
+- Changed: test+fix(web): spreadPool erzeugte Duplikate bei n\>len — Fuzz-Test fand es (19b52d8)
+
+## v1.6.91 — 2026-07-13
+
+- Changed: test+fix(web): Nearby isDistrict flaggte Datum-Städte falsch (596bc15)
+
+## v1.6.90 — 2026-07-13
+
+- Changed: test+harden(web): Auth-Gate stats-auth — 9 Tests, 1 Schwäche + Härtung (e8281f9)
+
+## v1.6.89 — 2026-07-13
+
+- Changed: test+harden(web/seo): Verifizierungs-Token trimmen + testbar (08fdd1d)
+
+## v1.6.88 — 2026-07-13
+
+- Changed: test+fix(web/seo): OG-Eyebrow für Airport/FAQ tatsächlich anzeigen (755122e)
+
+## v1.6.87 — 2026-07-13
+
+- Changed: test+refactor(web/seo): Link-Inventar in testbares Modul + 12 Tests (b08c439)
+
+## 2026-07-13 (pre-versioning) — 2026-07-13
+
+- Tests: **web/seo:** IndexNow-Test-Fetch-Mocks sauber typisiert (kein any) (ef492d4)
+
+## v1.6.86 — 2026-07-13
+
+- Changed: test+fix(web/seo): IndexNow-Tests decken 2 Schwächen auf — behoben (83b91b7)
+
+## v1.6.85 — 2026-07-13
+
+- Docs: **seo:** Report final — alle 6 Gruppen sehr gut, Empfehlungen abgehakt (8de259a)
+- Added: **web/seo:** Helpful-Content-Guard + Staged-Release-Runbook (bb49606)
+
+## v1.6.84 — 2026-07-13
+
+- Performance: **web:** Resource-Hints für Ad-/Analytics-Origins (6a551d0)
+
+## v1.6.83 — 2026-07-13
+
+- Added: **web/seo:** Off-Page-Enabler — GSC/Bing-Verifizierung + IndexNow (ce9ad38)
+
+## v1.6.82 — 2026-07-13
+
+- Added: **web/seo:** Trust/Legal aufgewertet — interne Links + ContactPage-LD (913698e)
+
+## v1.6.81 — 2026-07-13
+
+- Docs: **seo:** visuelle Bewertung nach Iteration 1-3 gesamtaktualisiert (933fdfc)
+- Added: **web/seo:** OG-Karten für Airport- & FAQ-Seiten (886ea58)
+
+## v1.6.80 — 2026-07-13
+
+- Docs: **seo:** Bewertung aktualisiert — Homepage & App-Views auf sehr gut (f2558ed)
+- Added: **web/seo:** App-Views crawlbar vertieft — ViewExplore-Linksektion (778e140)
+
+## v1.6.79 — 2026-07-13
+
+- Added: **web/seo:** Homepage crawlbar — SSR-Explore-Sektion + Meta/JSON-LD (4146f0d)
+
+## v1.6.78 — 2026-07-12
+
+- Fixed: **web/seo:** Muttersprachler-Review der nicht-lateinischen App-View-Locales (e3ef402)
+
+## v1.6.77 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Persisch – ALLE 34 Locales komplett (e41aac2)
+
+## v1.6.76 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Arabisch (054cecb)
+
+## v1.6.75 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Koreanisch (ee00b87)
+
+## v1.6.74 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Chinesisch (e93d193)
+
+## v1.6.73 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Japanisch (bd3662f)
+
+## v1.6.72 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Vietnamesisch (c5de07d)
+
+## v1.6.71 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Türkisch (872f58b)
+
+## v1.6.70 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Isländisch (9ce6749)
+
+## v1.6.69 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Katalanisch (e29f9ac)
+
+## v1.6.68 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Litauisch (18e88c0)
+
+## v1.6.67 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Lettisch (da69850)
+
+## v1.6.66 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Estnisch (9811430)
+
+## v1.6.65 — 2026-07-12
+
+- Maintenance: **web:** .next-Cache vor jedem dev/build automatisch löschen (c12afee)
+
+## v1.6.64 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Slowenisch (55036cf)
+
+## v1.6.63 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – Orte-Liste (Bayern-Städte, Seen, Nachbarregionen) (2874e66)
+
+## v1.6.62 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Kroatisch (f0cd959)
+
+## v1.6.61 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest-Tageskarten moderner (getönter Icon-Chip, Hover, größere Temp) (2df46a8)
+
+## v1.6.60 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Bulgarisch (f74f4d6)
+
+## v1.6.59 — 2026-07-12
+
+- Fixed: **web/seo:** Oktoberfest-Hero – Brezn neben Bier, Fahne aufs Zelt, Höhe gedeckelt (697e99f)
+
+## v1.6.58 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Ungarisch (4976b97)
+
+## v1.6.57 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Finnisch (76f17d2)
+
+## v1.6.56 — 2026-07-12
+
+- Added: **web/i18n:** ICU-Plurals in t()-Schicht + Oktoberfest-Countdown darauf umgestellt (f6fc402)
+
+## v1.6.55 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Norwegisch (2e22e2f)
+
+## v1.6.54 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Dänisch (d43dbaf)
+
+## v1.6.53 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – aufklappbares Tages-Detail (Böen/Sonne + Stunden bei Live) (cce6838)
+
+## v1.6.52 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Tschechisch (e6d116d)
+
+## v1.6.51 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – datengetriebene Packliste (efe61ee)
+
+## v1.6.50 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Slowakisch (2482e50)
+
+## v1.6.49 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – fest-spezifisches OG-Bild (bayrische Social-Card) (1a632b6)
+
+## v1.6.48 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Griechisch (f95a1a9)
+
+## v1.6.47 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – "Gut zu wissen"-Karte (Anstich, Zeltzeiten, Maß, Eintritt) (b7df18b)
+
+## v1.6.46 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Schwedisch (9729f8e)
+
+## v1.6.45 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Rumänisch (487e836)
+
+## v1.6.44 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – "Bester Tag"-Empfehlung im Tages-Raster (122c22b)
+
+## v1.6.43 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – Wochenende-vs-Werktag-Wettervergleich (592eb9a)
+
+## v1.6.42 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Ukrainisch (0f84d78)
+
+## v1.6.41 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Russisch (e28aad3)
+
+## v1.6.40 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review Finnougrisch/Baltisch/Griechisch/Türkisch (b795c4d)
+
+## v1.6.39 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Polnisch (05c6c01)
+
+## v1.6.38 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review Germanisch/Nordisch (8284568)
+
+## v1.6.37 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Niederländisch (53b0c1a)
+
+## v1.6.36 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review CJK + Vietnamesisch (3e4a88a)
+
+## v1.6.35 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review Romanisch (Numerus-Bruch + rum. „de") (62e7443)
+
+## v1.6.34 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Portugiesisch (cdb77d8)
+
+## v1.6.33 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review Slawisch (Zahl-Nomen-Kongruenz bei {area}=42) (980fbe6)
+
+## v1.6.32 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Italienisch (9b09c71)
+
+## v1.6.31 — 2026-07-12
+
+- Fixed: **web/i18n:** Oktoberfest – Native-Review Arabisch (Zahl-Nomen-Kongruenz / Tamyiz) (137ce0e)
+
+## v1.6.30 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Spanisch (454edd4)
+
+## v1.6.29 — 2026-07-12
+
+- Added: **web/seo:** App-View-Intros/FAQs – Lokalisierungs-Infra + Französisch (01b1604)
+
+## v1.6.28 — 2026-07-12
+
+- Added: **web/seo:** BreadcrumbList-LD auch für /pro (Konsistenz mit App-Views) (94580f8)
+
+## v1.6.27 — 2026-07-12
+
+- Added: **web/seo:** BreadcrumbList-LD für alle App-Views (c91001f)
+
+## v1.6.26 — 2026-07-12
+
+- Added: **web/seo:** OG-Bilder für Aktivitäts- + Karten-Layer-Seiten (47cbea2)
+
+## v1.6.25 — 2026-07-12
+
+- Added: **web/seo:** /hourly in die Sitemap aufgenommen (0dfa3bd)
+
+## v1.6.24 — 2026-07-12
+
+- Added: **web/seo:** /map /hourly /outlook /copilot gehärtet (SSR-Intro/FAQ, FAQPage/WebApplication-LD, OG) (cc4a44e)
+
+## v1.6.23 — 2026-07-12
+
+- Added: **web/seo:** /climate /history /longrange /severe /travel gehärtet (SSR-Intro/FAQ, FAQPage/WebApplication-LD, OG) (cbbe6df)
+
+## v1.6.22 — 2026-07-12
+
+- Added: **web/seo:** App-View-SEO-Infra + /aviation gehärtet (SSR-Intro/FAQ, FAQPage/WebApplication-LD, OG-Card) (0ecf500)
+
+## v1.6.21 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – wärmster & nassester Tag im Raster hervorgehoben (41a1cea)
+
+## v1.6.20 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – animierte Temperatur- & Regen-Trendgrafik über alle Fest-Tage (fb2c900)
+
+## v1.6.19 — 2026-07-12
+
+- Added: **web/seo:** /pro SEO-Härtung – SSR-FAQ + FAQPage/WebApplication-LD, OG-Card, crawlbarer Intro (057f752)
+
+## v1.6.18 — 2026-07-12
+
+- Added: **web/seo:** Oktoberfest – dedizierte, datenreiche Ansicht mit Tageswetter aller Wiesn-Tage (4708530)
+
+## v1.6.16 — 2026-07-12
+
+- Added: **web/seo:** 14-Tage-Variante zeigt exakt 14 Tage (Konsistenz) (7c22fe3)
+
+## v1.6.15 — 2026-07-12
+
+- Added: **web/seo:** Varianten-Inhalte – Morgen Wind/Gefühlt, Wochenend-Vergleich, Stunden-Tabelle (d2dda5a)
+
+## v1.6.14 — 2026-07-12
+
+- Added: **web/seo:** 14-Tage – einzigartiges, datengetriebenes Trend-Narrativ (75af393)
+
+## v1.6.13 — 2026-07-12
+
+- Added: **web/seo:** Varianten – hreflang-Fix + Geo-LD + variantenspezifische OG-Cards (79440cb)
+
+## v1.6.12 — 2026-07-11
+
+- Fixed: **web/config:** fehlendes experimental:{ wiederhergestellt + Turbopack/kein CPU-Cap (978107e)
+
+## v1.6.11 — 2026-07-11
+
+- Added: **web/seo:** variantenspezifische FAQ + FAQPage-JSON-LD je Zeitfenster (2e41f9d)
+
+## v1.6.10 — 2026-07-11
+
+- Added: **web/seo:** Stündlich-Ansicht – "nächste Regenpause"-Hinweis (8b9d093)
+
+## v1.6.9 — 2026-07-11
+
+- Added: **web/seo:** 14-Tage-Ansicht – Wind-Drift + Sonnenauf/-untergang-Drift (4cc2d2e)
+
+## v1.6.8 — 2026-07-11
+
+- Fixed: **web/seo:** Varianten-Diagramme über Client-Wrapper (500 behoben) + CPU-Cap lokal aufheben (97c7826)
+
+## v1.6.7 — 2026-07-11
+
+- Added: **web/seo:** praktische Diagramme je Prognose-Variante (ec879f4)
+
+## v1.6.6 — 2026-07-11
+
+- Added: **web/seo:** Prognose-Varianten entkoppeln – dedizierter Body je Fenster (31be751)
+
+## v1.6.5 — 2026-07-11
+
+- Added: **web/copilot:** Temperatur-Kurve mit Titel (Legende) + Hover-Tooltip (a4ae372)
+- Added: **search:** German city districts searchable (GeoNames PPLX) (dbbf1e9)
+
+## v1.6.4 — 2026-07-11
+
+- Added: **web/dashboard:** 48h-Temperaturkarte mit Tagesabschnitts-Min/Max + Titel (f70d405)
+
+## v1.6.3 — 2026-07-11
+
+- Fixed: **web/ui:** Scroll-Kategorien mit weicher Rand-Ausblendung statt hartem Abschnitt (fa84157)
+
+## v1.6.2 — 2026-07-11
+
+- Added: **web/travel:** Reisekategorien in einer scrollbaren Zeile, kein Mehr/Weniger (1b6b980)
+
+## v1.6.1 — 2026-07-11
+
+- Added: **web/pro:** 48h-Temperaturkarte mit Tagesabschnitts-Min/Max + Titel (d6aca3c)
+
+## v1.6.0 — 2026-07-11
+
+- Added: **web/pro:** Profi-FAQ nativ in allen 35 Sprachen + Paritaetstest (ea16090)
+
+## v1.5.99 — 2026-07-11
+
+- Added: **web/pro:** Profi-FAQ – 11 weitere Sprachen (e4869e6)
+
+## v1.5.98 — 2026-07-11
+
+- Added: **web/pro:** fachliche FAQ unten im Profi-Board (Fundament + 8 Sprachen) (3bf9350)
+
+## v1.5.97 — 2026-07-11
+
+- Added: **web/pro:** zwei Rechteck-Anzeigen fuellen die freien Grid-Zellen (cfc2229)
+
+## v1.5.96 — 2026-07-11
+
+- Added: **web/pro:** Profi-Board in thematische Sektionen gliedern (2cb5f73)
+
+## v1.5.95 — 2026-07-11
+
+- Added: **web/pro:** Garten-Karte Feinschliff – Chips umbrechen, Frost kompakt (12dbcc2)
+
+## v1.5.94 — 2026-07-11
+
+- Added: **web/pro:** Garten-Karte im Profi-Board + i18n (35 Locales) (13f6e48)
+
+## v1.5.93 — 2026-07-11
+
+- Added: **web/pro:** Garten-Entscheidungshilfe – Datenschicht (Boden + Verdicts) (520c840)
+
+## v1.5.92 — 2026-07-11
+
+- Added: **web/ads:** Native In-Article-Anzeige auf bisher werbefreien SEO-Seiten (1bbaffc)
+
+## v1.5.91 — 2026-07-11
+
+- Added: **web/sitemap:** Guard warnt bei Chunks nahe Googles 50-MB/50k-Limit (1fcba25)
+
+## v1.5.90 — 2026-07-11
+
+- Added: **web/sitemap:** Travel-Verticals mit hreflang-Alternates + SEO-Index-Analyse (d34e8b0)
+
+## v1.5.89 — 2026-07-11
+
+- Added: **web/beach:** Strand-Liste vertieft — 631 → 685 Orte, 146 Länder (b93331b)
+
+## v1.5.88 — 2026-07-11
+
+- Added: **web/beach:** Strand-Liste vertieft — 563 → 631 Orte, 135 Länder (af668a0)
+
+## v1.5.87 — 2026-07-11
+
+- Added: **web/beach:** Strand-Liste weiter vertieft — 418 → 563 Orte, 127 Länder (b5e47a4)
+
+## v1.5.86 — 2026-07-11
+
+- Added: **web/beach:** Strand-Liste vertieft — 248 → 418 Orte, 104 Länder (8f39425)
+
+## v1.5.85 — 2026-07-11
+
+- Changed: **web/ui:** Export-Button des Stunden-Tabellen-Menüs lokalisiert (65e4199)
+
+## v1.5.84 — 2026-07-11
+
+- Changed: a11y+i18n(web/seo): SVG-Diagramm-aria-labels lokalisiert (3bca18f)
+
 ## v1.5.83 — 2026-07-11
 
 - Changed: **web/seo:** Not-Found-Seitentitel der Vertical-Views lokalisiert (6469b78)
@@ -859,17 +1864,9 @@ series occasionally interleaves where a shared file was touched.
 - Added: **search:** metro queue v2 — ALL 450 world metros (DB-generated) (61a9d7f)
 - Added: **search:** worldwide expansion — metro queue + global GeoNames PPLX (63a613e)
 
-## v1.9.8 — 2026-07-02
-
-- Added: **i18n:** groundwork for new locales — English fallback for inline strings (ce299dd)
-
 ## v1.3.79 — 2026-07-02
 
 - Tests: **e2e:** route matrix, i18n/RTL, prefs persistence, SEO essentials + CI job (7fe52c1)
-
-## v1.9.7 — 2026-07-02
-
-- Added: **search:** micro-states complete — AD/MC/LI/SM/VA/Kosovo (ca2b4cc)
 
 ## v1.3.78 — 2026-07-02
 
@@ -906,10 +1903,6 @@ series occasionally interleaves where a shared file was touched.
 ## v1.3.70 — 2026-07-02
 
 - Docs: **changelog:** generated CHANGELOG.md + generator script (5e9f0ca)
-
-## v1.6.5 — 2026-07-02
-
-- Added: **search:** German city districts searchable (GeoNames PPLX) (dbbf1e9)
 
 ## v1.3.69 — 2026-07-01
 
