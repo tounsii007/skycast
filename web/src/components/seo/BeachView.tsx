@@ -37,6 +37,17 @@ const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "�
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 
+/** Rough warm-beach window from latitude: tropics (|lat|<23.5) are year-round; temperate zones
+ *  peak in their hemisphere's summer; high latitudes (|lat|>55) get a short mid-summer window.
+ *  Months are 1-based; a wrap (e.g. Dec→Mar for the south) is fine for display. */
+function seasonWindow(lat: number): { year: boolean; from: number; to: number } {
+  const abs = Math.abs(lat);
+  if (abs < 23.5) return { year: true, from: 0, to: 0 };
+  const north = lat >= 0;
+  if (abs > 55) return north ? { year: false, from: 7, to: 8 } : { year: false, from: 1, to: 2 };
+  return north ? { year: false, from: 6, to: 9 } : { year: false, from: 12, to: 3 };
+}
+
 /** Keep a meta description within Google's ~160-char snippet window so the front-loaded
  *  blurb + place name never get clipped mid-word. Trims at a word boundary for space-using
  *  scripts, hard-cuts for CJK (no spaces), and appends an ellipsis. Language-neutral. */
@@ -156,6 +167,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   ];
 
   const summary = t("summary", { name, country, air: round(c.temperature), feels: round(c.apparentTemperature), uv: round(uvMax), uvlabel: uv.label.toLowerCase(), score, cond });
+  // Latitude-derived "best beach months" line — localized month names come from Intl (no manual
+  // per-language month translation); the surrounding template is the localized season/seasonYear key.
+  const sw = seasonWindow(r.lat);
+  const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
+  const seasonText = sw.year ? t("seasonYear", { name }) : t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
   const faqs = [
     { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water) }) : t("faqA1none", { name }) },
     { q: t("faqQ2", { name }), a: summary },
@@ -212,6 +228,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
       {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: r.blurb })}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}
