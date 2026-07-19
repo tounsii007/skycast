@@ -56,6 +56,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "عادةً ما تكون أكثر الساعات راحةً في {name} في وقت متأخر من الصباح وفي أواخر بعد الظهر، أي على جانبي ذروة الأشعة فوق البنفسجية وقت الظهيرة. تحقق من درجة حرارة البحر ومؤشر الأشعة فوق البنفسجية لليوم أعلاه لاختيار الوقت المناسب لك.",
   },
   "bg": {
+    "blurbLead": "{name} е известен с {blurb}.",
     "bdAir": "Топлина на въздуха",
     "bdSun": "Слънчево греене",
     "bdWater": "Топлина на водата",
@@ -165,6 +166,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Les hores més agradables a {name} solen ser a mig matí i a última hora de la tarda, just abans i després del pic d'UV del migdia. Consulta la temperatura del mar i l'índex UV d'avui a dalt per triar el teu moment.",
   },
   "cs": {
+    "blurbLead": "{name} je známé díky {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Sluneční svit",
     "bdWater": "Teplo vody",
@@ -382,6 +384,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Las horas más agradables en {name} suelen ser media mañana y el final de la tarde, justo antes y después del pico de radiación UV del mediodía. Consulta arriba la temperatura del mar y el índice UV de hoy para elegir tu momento.",
   },
   "et": {
+    "blurbLead": "{name} on tuntud {blurb} poolest.",
     "bdAir": "Õhusoojus",
     "bdSun": "Päikesepaiste",
     "bdWater": "Veesoojus",
@@ -599,6 +602,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Les heures les plus agréables à {name} sont généralement en fin de matinée et en fin d'après-midi, de part et d'autre du pic d'UV de la mi-journée. Consultez la température de la mer et l'indice UV du jour ci-dessus pour choisir votre créneau.",
   },
   "hr": {
+    "blurbLead": "{name} poznat je po {blurb}.",
     "bdAir": "Toplina zraka",
     "bdSun": "Sunčanost",
     "bdWater": "Toplina mora",
@@ -924,6 +928,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name}에서 가장 쾌적한 시간대는 보통 오전 중반과 늦은 오후로, 정오의 자외선 최고치를 앞뒤로 피한 시간입니다. 위에서 수온과 오늘의 자외선 지수를 확인해 알맞은 시간대를 골라 보세요.",
   },
   "lt": {
+    "blurbLead": "{name} garsėja {blurb}.",
     "bdAir": "Oro šiluma",
     "bdSun": "Saulė",
     "bdWater": "Vandens šiluma",
@@ -978,6 +983,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Maloniausios valandos {name} paprastai būna vėlyvą rytą ir vėlyvą popietę — abipus vidurdienio UV piko. Norėdami pasirinkti tinkamą laiką, viršuje pasitikrinkite jūros temperatūrą ir šios dienos UV indeksą.",
   },
   "lv": {
+    "blurbLead": "{name} ir pazīstams ar {blurb}.",
     "bdAir": "Gaisa siltums",
     "bdSun": "Saule",
     "bdWater": "Ūdens siltums",
@@ -1141,6 +1147,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De aangenaamste uren bij {name} zijn meestal het late ochtenduur en de late namiddag, net voor en na de UV-piek rond het middaguur. Bekijk hierboven de zeewatertemperatuur en de UV-index van vandaag om je tijdvenster te kiezen.",
   },
   "pl": {
+    "blurbLead": "{name} słynie z {blurb}.",
     "bdAir": "Ciepło powietrza",
     "bdSun": "Nasłonecznienie",
     "bdWater": "Ciepło wody",
@@ -1305,6 +1312,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Cele mai plăcute ore la {name} sunt de obicei la mijlocul dimineții și spre sfârșitul după-amiezii, de o parte și de alta a vârfului UV de la prânz. Verifică temperatura mării și valoarea UV de azi afișate mai sus pentru a-ți alege intervalul potrivit.",
   },
   "ru": {
+    "blurbLead": "{name} известен благодаря {blurb}.",
     "bdAir": "Тепло воздуха",
     "bdSun": "Солнечность",
     "bdWater": "Тепло воды",
@@ -1359,6 +1367,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Самые комфортные часы в {name} — это, как правило, позднее утро и вторая половина дня, до и после полуденного пика УФ-излучения. Чтобы выбрать подходящее время, посмотрите температуру воды и сегодняшний УФ-индекс выше.",
   },
   "sk": {
+    "blurbLead": "{name} je známe vďaka {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Slnečný svit",
     "bdWater": "Teplo vody",
@@ -1413,6 +1422,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najpríjemnejšie hodiny v {name} sú zvyčajne neskoré dopoludnie a neskoré popoludnie, teda po oboch stranách poludňajšieho vrcholu UV žiarenia. Pri výbere vhodného času si vyššie pozrite teplotu mora a dnešný index UV žiarenia.",
   },
   "sl": {
+    "blurbLead": "{name} je znan po {blurb}.",
     "bdAir": "Toplota zraka",
     "bdSun": "Sončnost",
     "bdWater": "Toplota vode",
@@ -1575,6 +1585,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name} sahilinde en konforlu saatler genellikle öğlen UV zirvesinin iki yanında, kuşluk vakti ile ikindi sonrasıdır. Zaman aralığınızı belirlemek için yukarıdaki deniz sıcaklığını ve bugünkü UV değerini kontrol edin.",
   },
   "uk": {
+    "blurbLead": "{name} відомий завдяки {blurb}.",
     "bdAir": "Тепло повітря",
     "bdSun": "Сонячність",
     "bdWater": "Тепло води",
