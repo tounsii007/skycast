@@ -2,6 +2,8 @@
 // EN + DE live inline in the sibling *-i18n.ts as the hand-authored source.
 export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
+    "season": "أفضل أشهر الشاطئ في {name}: {from}–{to}.",
+    "seasonYear": "{name} وجهة شاطئية على مدار السنة.",
     "blurbLead": "{name} مشهورة بـ {blurb}.",
     "bdAir": "دفء الهواء",
     "bdSun": "سطوع الشمس",
@@ -57,6 +59,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "عادةً ما تكون أكثر الساعات راحةً في {name} في وقت متأخر من الصباح وفي أواخر بعد الظهر، أي على جانبي ذروة الأشعة فوق البنفسجية وقت الظهيرة. تحقق من درجة حرارة البحر ومؤشر الأشعة فوق البنفسجية لليوم أعلاه لاختيار الوقت المناسب لك.",
   },
   "bg": {
+    "season": "Най-надеждните плажни месеци в {name}: {from}–{to}.",
+    "seasonYear": "{name} е плажна дестинация целогодишно.",
     "blurbLead": "{name} е известен с {blurb}.",
     "bdAir": "Топлина на въздуха",
     "bdSun": "Слънчево греене",
@@ -112,6 +116,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Най-приятните часове на {name} обикновено са късната сутрин и късния следобед — от двете страни на обедния пик на UV. Проверете температурата на морето и днешния UV индекс по-горе, за да изберете подходящия момент.",
   },
   "ca": {
+    "season": "Els mesos de platja més fiables a {name} van de {from} a {to}.",
+    "seasonYear": "{name} és una destinació de platja tot l'any.",
     "blurbLead": "{name} és coneguda per {blurb}.",
     "bdAir": "Calor de l'aire",
     "bdSun": "Sol",
@@ -167,6 +173,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Les hores més agradables a {name} solen ser a mig matí i a última hora de la tarda, just abans i després del pic d'UV del migdia. Consulta la temperatura del mar i l'índex UV d'avui a dalt per triar el teu moment.",
   },
   "cs": {
+    "season": "Nejspolehlivější měsíce na pláž v {name}: {from}–{to}.",
+    "seasonYear": "{name} je plážová destinace po celý rok.",
     "blurbLead": "{name} je známé díky {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Sluneční svit",
@@ -222,6 +230,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Nejpříjemnější hodiny v lokalitě {name} jsou obvykle dopoledne a pozdní odpoledne, tedy před polednem a po poledním vrcholu UV záření. Podívejte se výše na teplotu moře a dnešní UV index a vyberte si vhodné časové okno.",
   },
   "da": {
+    "season": "De mest pålidelige strandmåneder i {name} er fra {from} til {to}.",
+    "seasonYear": "{name} er en stranddestination hele året.",
     "blurbLead": "{name} er kendt for {blurb}.",
     "bdAir": "Luftvarme",
     "bdSun": "Solskin",
@@ -277,6 +287,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De mest behagelige timer ved {name} er som regel sidst på formiddagen og sidst på eftermiddagen, altså på hver sin side af UV-toppen midt på dagen. Tjek vandtemperaturen og dagens UV-værdi ovenfor for at vælge dit tidsvindue.",
   },
   "el": {
+    "season": "Οι καλύτεροι μήνες για παραλία στο {name}: {from}–{to}.",
+    "seasonYear": "Το {name} είναι προορισμός για παραλία όλο τον χρόνο.",
     "blurbLead": "{name} φημίζεται για {blurb}.",
     "bdAir": "Ζέστη αέρα",
     "bdSun": "Λιακάδα",
@@ -332,6 +344,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Οι πιο άνετες ώρες σε {name} είναι συνήθως αργά το πρωί και αργά το απόγευμα, εκατέρωθεν της μεσημβρινής κορύφωσης της υπεριώδους ακτινοβολίας. Ελέγξτε τη θερμοκρασία της θάλασσας και τον σημερινό δείκτη UV παραπάνω για να επιλέξετε το κατάλληλο χρονικό διάστημα.",
   },
   "es": {
+    "season": "Los meses de playa más fiables en {name} van de {from} a {to}.",
+    "seasonYear": "{name} es un destino de playa durante todo el año.",
     "blurbLead": "{name} es conocida por {blurb}.",
     "bdAir": "Calor del aire",
     "bdSun": "Sol",
@@ -387,6 +401,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Las horas más agradables en {name} suelen ser media mañana y el final de la tarde, justo antes y después del pico de radiación UV del mediodía. Consulta arriba la temperatura del mar y el índice UV de hoy para elegir tu momento.",
   },
   "et": {
+    "season": "Kõige kindlamad rannakuud {name}: {from}–{to}.",
+    "seasonYear": "{name} sobib rannasihtkohaks aasta läbi.",
     "blurbLead": "{name} on tuntud {blurb} poolest.",
     "bdAir": "Õhusoojus",
     "bdSun": "Päikesepaiste",
@@ -442,6 +458,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Kõige mugavamad tunnid {name} rannas on tavaliselt hilishommik ja pärastlõuna lõpp, mõlemal pool keskpäevast UV-tippu. Sobiva aja valimiseks vaata ülalt merevee temperatuuri ja tänast UV-indeksit.",
   },
   "fa": {
+    "season": "بهترین ماه‌های ساحلی در {name}: از {from} تا {to}.",
+    "seasonYear": "{name} یک مقصد ساحلی در تمام سال است.",
     "blurbLead": "{name} به‌خاطر {blurb} مشهور است.",
     "bdAir": "گرمای هوا",
     "bdSun": "آفتاب",
@@ -497,6 +515,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "راحت‌ترین ساعت‌ها در {name} معمولاً اواسط صبح و اواخر بعدازظهر است، یعنی درست پیش و پس از اوج اشعه‌ی فرابنفش ظهر. برای انتخاب بازه‌ی زمانی خود، دمای آب و مقدار فرابنفش امروز را در بالا بررسی کنید.",
   },
   "fi": {
+    "season": "Luotettavimmat rantakuukaudet kohteessa {name}: {from}–{to}.",
+    "seasonYear": "{name} on ympärivuotinen rantakohde.",
     "blurbLead": "{name} on tunnettu {blurb} ansiosta.",
     "bdAir": "Ilman lämpö",
     "bdSun": "Auringonpaiste",
@@ -552,6 +572,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Miellyttävimmät tunnit kohteessa {name} ovat yleensä aamupäivällä ja myöhään iltapäivällä, keskipäivän UV-huipun molemmin puolin. Katso yltä meriveden lämpötila ja tämän päivän UV-arvo ja valitse niiden perusteella paras ajankohtasi.",
   },
   "fr": {
+    "season": "Les mois de plage les plus fiables à {name} vont de {from} à {to}.",
+    "seasonYear": "{name} est une destination balnéaire toute l'année.",
     "blurbLead": "{name} est réputée pour {blurb}.",
     "bdAir": "Chaleur de l'air",
     "bdSun": "Ensoleillement",
@@ -607,6 +629,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Les heures les plus agréables à {name} sont généralement en fin de matinée et en fin d'après-midi, de part et d'autre du pic d'UV de la mi-journée. Consultez la température de la mer et l'indice UV du jour ci-dessus pour choisir votre créneau.",
   },
   "hr": {
+    "season": "Najpouzdaniji mjeseci za plažu u {name}: {from}–{to}.",
+    "seasonYear": "{name} je cjelogodišnja destinacija za plažu.",
     "blurbLead": "{name} poznat je po {blurb}.",
     "bdAir": "Toplina zraka",
     "bdSun": "Sunčanost",
@@ -662,6 +686,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najugodniji sati u mjestu {name} obično su kasno prijepodne i kasno poslijepodne, s obje strane podnevnog vrhunca UV zračenja. Provjerite temperaturu mora i današnji UV indeks iznad kako biste odabrali svoj termin.",
   },
   "hu": {
+    "season": "A legmegbízhatóbb strandhónapok itt: {name} — {from}–{to}.",
+    "seasonYear": "{name} egész évben strandcélpont.",
     "blurbLead": "{name} nevezetessége: {blurb}.",
     "bdAir": "Levegő melege",
     "bdSun": "Napsütés",
@@ -717,6 +743,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "A legkellemesebb órák itt, {name}, általában a késő délelőtt és a késő délután, közvetlenül a déli UV-csúcs előtt és után. Nézd meg fent a tengervíz hőmérsékletét és a mai UV-értéket, hogy kiválaszd a megfelelő időpontot.",
   },
   "is": {
+    "season": "Áreiðanlegustu strandmánuðirnir á {name} eru frá {from} til {to}.",
+    "seasonYear": "{name} er strandáfangastaður allt árið.",
     "blurbLead": "{name} er þekkt fyrir {blurb}.",
     "bdAir": "Lofthlýja",
     "bdSun": "Sólskin",
@@ -772,6 +800,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Þægilegustu stundirnar við {name} eru yfirleitt um miðjan morgun og síðdegis, sitt hvorum megin við hámark útfjólublárrar geislunar um hádegið. Skoðaðu sjávarhitann og UV-gildi dagsins hér að ofan til að velja rétta tímann.",
   },
   "it": {
+    "season": "I mesi da spiaggia più affidabili a {name} vanno da {from} a {to}.",
+    "seasonYear": "{name} è una meta balneare tutto l'anno.",
     "blurbLead": "{name} è nota per {blurb}.",
     "bdAir": "Calore dell'aria",
     "bdSun": "Sole",
@@ -827,6 +857,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Le ore più piacevoli a {name} sono di solito la tarda mattinata e il tardo pomeriggio, prima e dopo il picco di raggi UV di mezzogiorno. Controlla qui sopra la temperatura del mare e l'indice UV di oggi per scegliere il momento giusto.",
   },
   "ja": {
+    "season": "{name}のベストな海水浴シーズンは{from}から{to}です。",
+    "seasonYear": "{name}は一年を通して楽しめるビーチデスティネーションです。",
     "blurbLead": "{name}は{blurb}で知られています。",
     "bdAir": "気温の暖かさ",
     "bdSun": "日差し",
@@ -882,6 +914,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name}で最も快適な時間帯は、正午のUVピークを挟んだ午前遅めと夕方前が一般的です。上に表示されている海水温と本日のUV指数を確認して、ご自身に合った時間帯をお選びください。",
   },
   "ko": {
+    "season": "{name}에서 가장 안정적인 해변 시즌은 {from}부터 {to}까지입니다.",
+    "seasonYear": "{name}은(는) 사계절 내내 즐길 수 있는 해변 여행지입니다.",
     "blurbLead": "{name}은(는) {blurb}로 유명합니다.",
     "bdAir": "기온의 따뜻함",
     "bdSun": "햇볕",
@@ -937,6 +971,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name}에서 가장 쾌적한 시간대는 보통 오전 중반과 늦은 오후로, 정오의 자외선 최고치를 앞뒤로 피한 시간입니다. 위에서 수온과 오늘의 자외선 지수를 확인해 알맞은 시간대를 골라 보세요.",
   },
   "lt": {
+    "season": "Patikimiausi paplūdimio mėnesiai {name}: {from}–{to}.",
+    "seasonYear": "{name} yra ištisus metus tinkama paplūdimio kryptis.",
     "blurbLead": "{name} garsėja {blurb}.",
     "bdAir": "Oro šiluma",
     "bdSun": "Saulė",
@@ -992,6 +1028,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Maloniausios valandos {name} paprastai būna vėlyvą rytą ir vėlyvą popietę — abipus vidurdienio UV piko. Norėdami pasirinkti tinkamą laiką, viršuje pasitikrinkite jūros temperatūrą ir šios dienos UV indeksą.",
   },
   "lv": {
+    "season": "Uzticamākie pludmales mēneši {name}: {from}–{to}.",
+    "seasonYear": "{name} ir pludmales galamērķis visu gadu.",
     "blurbLead": "{name} ir pazīstams ar {blurb}.",
     "bdAir": "Gaisa siltums",
     "bdSun": "Saule",
@@ -1047,6 +1085,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Vispatīkamākās stundas {name} parasti ir vēlā priekšpusdienā un vēlā pēcpusdienā, abpus UV starojuma dienas maksimumam. Lai izvēlētos savu laika logu, apskati jūras temperatūru un šodienas UV vērtību iepriekš.",
   },
   "nb": {
+    "season": "De mest pålitelige strandmånedene i {name} er fra {from} til {to}.",
+    "seasonYear": "{name} er et strandmål hele året.",
     "blurbLead": "{name} er kjent for {blurb}.",
     "bdAir": "Luftvarme",
     "bdSun": "Solskinn",
@@ -1102,6 +1142,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De mest behagelige timene ved {name} er som regel sen formiddag og sen ettermiddag, på hver side av UV-toppen midt på dagen. Sjekk sjøtemperaturen og dagens UV-verdi ovenfor for å velge tidsrommet ditt.",
   },
   "nl": {
+    "season": "De betrouwbaarste strandmaanden in {name} lopen van {from} tot {to}.",
+    "seasonYear": "{name} is het hele jaar door een strandbestemming.",
     "blurbLead": "{name} staat bekend om {blurb}.",
     "bdAir": "Luchtwarmte",
     "bdSun": "Zonneschijn",
@@ -1157,6 +1199,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De aangenaamste uren bij {name} zijn meestal het late ochtenduur en de late namiddag, net voor en na de UV-piek rond het middaguur. Bekijk hierboven de zeewatertemperatuur en de UV-index van vandaag om je tijdvenster te kiezen.",
   },
   "pl": {
+    "season": "Najbardziej niezawodne miesiące plażowe w {name}: {from}–{to}.",
+    "seasonYear": "{name} to całoroczny kierunek plażowy.",
     "blurbLead": "{name} słynie z {blurb}.",
     "bdAir": "Ciepło powietrza",
     "bdSun": "Nasłonecznienie",
@@ -1212,6 +1256,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najprzyjemniejsze godziny w {name} to zwykle późny poranek i późne popołudnie, po obu stronach południowego szczytu promieniowania UV. Sprawdź powyżej temperaturę wody i dzisiejszy wskaźnik UV, aby wybrać odpowiedni moment.",
   },
   "pt": {
+    "season": "Os meses de praia mais fiáveis em {name} vão de {from} a {to}.",
+    "seasonYear": "{name} é um destino de praia durante todo o ano.",
     "blurbLead": "{name} é conhecida por {blurb}.",
     "bdAir": "Calor do ar",
     "bdSun": "Sol",
@@ -1267,6 +1313,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "As horas mais agradáveis em {name} costumam ser o meio da manhã e o fim da tarde, antes e depois do pico de UV do meio-dia. Consulte acima a temperatura do mar e o UV de hoje para escolher a sua janela.",
   },
   "ro": {
+    "season": "Cele mai sigure luni de plajă la {name} sunt din {from} până în {to}.",
+    "seasonYear": "{name} este o destinație de plajă tot anul.",
     "blurbLead": "{name} este cunoscută pentru {blurb}.",
     "bdAir": "Căldura aerului",
     "bdSun": "Soare",
@@ -1322,6 +1370,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Cele mai plăcute ore la {name} sunt de obicei la mijlocul dimineții și spre sfârșitul după-amiezii, de o parte și de alta a vârfului UV de la prânz. Verifică temperatura mării și valoarea UV de azi afișate mai sus pentru a-ți alege intervalul potrivit.",
   },
   "ru": {
+    "season": "Самые надёжные пляжные месяцы в {name}: {from}–{to}.",
+    "seasonYear": "{name} подходит для пляжного отдыха круглый год.",
     "blurbLead": "{name} известен благодаря {blurb}.",
     "bdAir": "Тепло воздуха",
     "bdSun": "Солнечность",
@@ -1377,6 +1427,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Самые комфортные часы в {name} — это, как правило, позднее утро и вторая половина дня, до и после полуденного пика УФ-излучения. Чтобы выбрать подходящее время, посмотрите температуру воды и сегодняшний УФ-индекс выше.",
   },
   "sk": {
+    "season": "Najspoľahlivejšie mesiace na pláž v {name}: {from}–{to}.",
+    "seasonYear": "{name} je plážová destinácia po celý rok.",
     "blurbLead": "{name} je známe vďaka {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Slnečný svit",
@@ -1432,6 +1484,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najpríjemnejšie hodiny v {name} sú zvyčajne neskoré dopoludnie a neskoré popoludnie, teda po oboch stranách poludňajšieho vrcholu UV žiarenia. Pri výbere vhodného času si vyššie pozrite teplotu mora a dnešný index UV žiarenia.",
   },
   "sl": {
+    "season": "Najzanesljivejši meseci za plažo v {name}: {from}–{to}.",
+    "seasonYear": "{name} je plažna destinacija vse leto.",
     "blurbLead": "{name} je znan po {blurb}.",
     "bdAir": "Toplota zraka",
     "bdSun": "Sončnost",
@@ -1487,6 +1541,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Najprijetnejše ure na lokaciji {name} so običajno pozno dopoldne in pozno popoldne, tik pred opoldanskim vrhom UV-sevanja in po njem. Za izbiro pravega termina preverite temperaturo morja in današnjo vrednost UV zgoraj.",
   },
   "sv": {
+    "season": "De mest pålitliga strandmånaderna i {name} är från {from} till {to}.",
+    "seasonYear": "{name} är ett strandmål året runt.",
     "blurbLead": "{name} är känt för {blurb}.",
     "bdAir": "Luftvärme",
     "bdSun": "Solsken",
@@ -1542,6 +1598,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "De behagligaste timmarna vid {name} är oftast sen förmiddag och sen eftermiddag, på var sin sida om UV-toppen mitt på dagen. Kolla vattentemperaturen och dagens UV-värde ovan för att välja ditt tidsfönster.",
   },
   "tr": {
+    "season": "{name} için en iyi plaj ayları: {from}–{to}.",
+    "seasonYear": "{name} yıl boyunca bir plaj destinasyonudur.",
     "blurbLead": "{name}, {blurb} ile ünlüdür.",
     "bdAir": "Hava sıcaklığı",
     "bdSun": "Güneş",
@@ -1597,6 +1655,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "{name} sahilinde en konforlu saatler genellikle öğlen UV zirvesinin iki yanında, kuşluk vakti ile ikindi sonrasıdır. Zaman aralığınızı belirlemek için yukarıdaki deniz sıcaklığını ve bugünkü UV değerini kontrol edin.",
   },
   "uk": {
+    "season": "Найнадійніші пляжні місяці в {name}: {from}–{to}.",
+    "seasonYear": "{name} підходить для пляжного відпочинку цілий рік.",
     "blurbLead": "{name} відомий завдяки {blurb}.",
     "bdAir": "Тепло повітря",
     "bdSun": "Сонячність",
@@ -1652,6 +1712,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Найкомфортніші години у {name} — це зазвичай пізній ранок і надвечір'я, тобто до й після полуденного піку УФ-випромінювання. Перегляньте температуру моря та сьогоднішній рівень УФ вище, щоб обрати свій час.",
   },
   "vi": {
+    "season": "Những tháng biển đẹp nhất ở {name} kéo dài từ {from} đến {to}.",
+    "seasonYear": "{name} là điểm đến biển quanh năm.",
     "blurbLead": "{name} nổi tiếng với {blurb}.",
     "bdAir": "Độ ấm không khí",
     "bdSun": "Nắng",
@@ -1707,6 +1769,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Những giờ dễ chịu nhất ở {name} thường là giữa buổi sáng và cuối buổi chiều, tức là trước và sau đỉnh tia UV giữa trưa. Hãy xem nhiệt độ nước biển và chỉ số UV hôm nay ở phía trên để chọn khung giờ phù hợp cho mình.",
   },
   "zh": {
+    "season": "{name}最可靠的海滩月份为{from}至{to}。",
+    "seasonYear": "{name}是全年皆宜的海滩目的地。",
     "blurbLead": "{name}以{blurb}闻名。",
     "bdAir": "气温暖度",
     "bdSun": "日照",
