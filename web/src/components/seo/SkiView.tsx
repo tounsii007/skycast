@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react";
 import { resolveSki, curatedSlug } from "@/lib/seo/curated";
@@ -9,6 +10,7 @@ import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
+import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -32,6 +34,23 @@ const clamp = (n: number) => Math.max(0, Math.min(100, n));
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 55 ? "#7cc5ff" : s >= 35 ? ACCENTS.mod : "#7c89a6");
 const AV_COLORS = ["#7c89a6", "#4ea24e", "#ffd24c", "#ff9f43", "#ff5d6c", "#c01018"];
 
+/** Snow-season window from hemisphere: Northern resorts (lat >= 0) run Dec–Mar, Southern Jun–Sep.
+ *  Months are 1-based; a wrap (Dec→Mar) is fine for display. Altitude/glacier nuance isn't in the
+ *  dataset, so this stays a hemisphere-level heuristic. */
+function skiSeasonWindow(lat: number): { from: number; to: number } {
+  return lat >= 0 ? { from: 12, to: 3 } : { from: 6, to: 9 };
+}
+
+/** Keep a meta description within Google's ~160-char snippet window so the front-loaded blurb +
+ *  place name never get clipped mid-word. Word-boundary trim for space scripts, hard-cut for CJK. */
+function clampMeta(s: string, max = 160): string {
+  if (s.length <= max) return s;
+  const slice = s.slice(0, max - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
+}
+
 export async function skiMetadata(slug: string, lang: string): Promise<Metadata> {
   const t = skiStrings(lang);
   const r = resolveSki(slug);
@@ -45,7 +64,7 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
   // unique lead fragment (the blurb is a language-neutral placeholder value, same in all langs).
-  const description = r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc;
+  const description = clampMeta(r.blurb ? `${r.blurb} — ${baseDesc}` : baseDesc);
   const translated = lang !== "en" && hasSkiLocale(lang);
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
@@ -120,6 +139,11 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   ];
 
   const summary = t("summary", { name, country, base: depth, fresh: snow.freshSnow7dCm, cond: cond.toLowerCase(), tempmax: round(snow.tempMax) });
+  // Hemisphere-derived "main ski season" line — localized month names via Intl (no manual month
+  // translation); the surrounding template is the localized `season` key.
+  const sw = skiSeasonWindow(r.lat);
+  const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
+  const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
   const faqs = [
     { q: t("faqQ1", { name }), a: summary },
     { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name }) },
@@ -127,10 +151,15 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
+  // Unique per-resort descriptions for the structured data (mirrors BeachView): the curated blurb
+  // describes the PLACE, the meta description (blurb + template) describes the PAGE.
+  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: r.blurb }) : undefined;
+  const metaDescription = t("metaDesc", { name, country });
+  const pageDesc = r.blurb ? `${r.blurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski-weather` }, { name: t("crumb", { name }), url: `${prefix}/ski-weather/${slug}` }]),
-    geoPlaceLd({ type: "SkiResort", name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    geoPlaceLd({ type: ["SkiResort", "SportsActivityLocation", "TouristAttraction"], name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc, touristAttraction: true }),
+    webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 
@@ -172,6 +201,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
 
       {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: r.blurb })}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}
@@ -272,6 +302,14 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
 
       <DestinationSuggestions kind="ski" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
       <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />
+
+      {/* Cross-vertical link for the SAME destination — reciprocal with BestTimeView's ski chip.
+          Reuses the localized best-time crumb label (no extra i18n). Strengthens internal linking. */}
+      <div className="flex flex-wrap gap-2">
+        <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30">
+          {bestTimeStrings(lang)("crumb", { name })}
+        </Link>
+      </div>
       <FaqList faqs={faqs} />
       <FreshnessNote lang={lang as PageLang} />
     </div>

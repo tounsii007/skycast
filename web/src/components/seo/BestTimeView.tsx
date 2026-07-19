@@ -7,8 +7,9 @@ import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type Reso
 import { countryName } from "@/lib/seo/place-format";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { resolveVacation, vacationAlias, curatedSlug, resolveBeach } from "@/lib/seo/curated";
+import { resolveVacation, vacationAlias, curatedSlug, resolveBeach, resolveSki } from "@/lib/seo/curated";
 import { beachStrings } from "@/lib/seo/beach-i18n";
+import { skiStrings } from "@/lib/seo/ski-i18n";
 import { getClimateBriefDirect } from "@/lib/climate-server";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { seasonOf, type Season } from "@/lib/climate";
@@ -469,6 +470,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
             BeachView's best-time chip. Reuses the localized beach crumb label (no extra i18n). */}
         {resolveBeach(p.slug) && (
           <Link href={`${prefix}/beach-weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{beachStrings(lang)("crumb", { name: p.name })}</Link>
+        )}
+        {/* If this destination is a curated ski resort, link to its snow report — reciprocal with
+            SkiView's best-time chip. Reuses the localized ski crumb label (no extra i18n). */}
+        {resolveSki(p.slug) && (
+          <Link href={`${prefix}/ski-weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{skiStrings(lang)("crumb", { name: p.name })}</Link>
         )}
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
