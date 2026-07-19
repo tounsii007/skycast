@@ -172,7 +172,20 @@ export function collectionPageLd(opts: { path: string; name: string; description
 /** Generic geo Place node for non-city leaf pages (beach / ski / event venue). Unlike
  *  placeLd it takes an explicit canonical path + schema.org @type, so the URL points at
  *  the leaf page itself rather than a /weather city path. */
-export function geoPlaceLd(opts: { type?: string; name: string; path: string; lat: number; lon: number; countryCode: string; description?: string }): object {
+export function geoPlaceLd(opts: {
+  type?: string | string[];
+  name: string;
+  path: string;
+  lat: number;
+  lon: number;
+  countryCode: string;
+  description?: string;
+  /** Emit TouristAttraction-flavour fields (free public access) — set for open-air leaf places
+   *  like beaches so they qualify as visitor attractions in structured data. */
+  touristAttraction?: boolean;
+  /** e.g. "Beachgoers", "Surfers" — the audience the attraction is aimed at. */
+  touristType?: string;
+}): object {
   return {
     "@context": "https://schema.org",
     "@type": opts.type ?? "Place",
@@ -182,6 +195,8 @@ export function geoPlaceLd(opts: { type?: string; name: string; path: string; la
     geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
     address: { "@type": "PostalAddress", addressCountry: opts.countryCode },
     containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
+    ...(opts.touristAttraction ? { isAccessibleForFree: true, publicAccess: true } : {}),
+    ...(opts.touristType ? { touristType: opts.touristType } : {}),
   };
 }
 
