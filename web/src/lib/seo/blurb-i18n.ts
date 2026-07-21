@@ -9,6 +9,7 @@ import ar from "./blurb-locales/ar";
 import bg from "./blurb-locales/bg";
 import ca from "./blurb-locales/ca";
 import cs from "./blurb-locales/cs";
+import da from "./blurb-locales/da";
 import de from "./blurb-locales/de";
 import el from "./blurb-locales/el";
 import es from "./blurb-locales/es";
@@ -27,6 +28,7 @@ import pt from "./blurb-locales/pt";
 import ro from "./blurb-locales/ro";
 import ru from "./blurb-locales/ru";
 import sk from "./blurb-locales/sk";
+import sl from "./blurb-locales/sl";
 import sv from "./blurb-locales/sv";
 import tr from "./blurb-locales/tr";
 import uk from "./blurb-locales/uk";
@@ -37,6 +39,7 @@ const DICTS: Record<string, BlurbDict> = {
   bg,
   ca,
   cs,
+  da,
   de,
   el,
   es,
@@ -55,6 +58,7 @@ const DICTS: Record<string, BlurbDict> = {
   ro,
   ru,
   sk,
+  sl,
   sv,
   tr,
   uk,
