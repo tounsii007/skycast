@@ -8,6 +8,7 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
+import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
@@ -41,7 +42,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   // noindexed the page if it is null — no second upstream call here.
   const ext = await getAirExtCached(city.lat, city.lon);
 
-  if (!ext) {
+  if (!ext || !hasAirQualityData(ext)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>

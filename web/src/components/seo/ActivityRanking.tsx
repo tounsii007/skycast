@@ -77,7 +77,9 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
     ...(rankable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) },
+    alternates: rankable
+      ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) }
+      : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -92,7 +94,7 @@ async function rankBriefsAvailable(): Promise<boolean> {
     const briefs = await cachedJson(`rank:world:${N}`, RANK_BRIEFS_TTL, () =>
       getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
     );
-    return Array.isArray(briefs) && briefs.some(Boolean);
+    return Array.isArray(briefs) && briefs.filter(Boolean).length >= 10;
   } catch {
     return false;
   }

@@ -4,7 +4,7 @@
 // daily row carries a temperature range, the precip-probability cell is ALWAYS
 // present (dry days show "0%" rather than an empty cell), and a row expands to
 // reveal the sunrise/sunset/daylight detail.
-import { render, screen, cleanup, within, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import type { Forecast } from "@/lib/types";
 import { LocaleProvider } from "@/lib/i18n";

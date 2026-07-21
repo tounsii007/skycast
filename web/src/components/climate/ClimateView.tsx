@@ -45,9 +45,12 @@ function recentYears(): number[] {
 function Freshness({ iso, t, tag }: { iso: string; t: T; tag: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    setNow(Date.now());
+    const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(id);
+    };
   }, []);
   if (now == null) return null;
   const ts = Date.parse(iso);
@@ -212,8 +215,6 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
   // Diverging signed anomaly bars around a zero line.
   const present = c.monthlyAnomaly.filter((v): v is number => v != null);
   const maxAbs = Math.max(1, ...present.map((v) => Math.abs(v)));
-  const aboveN = present.filter((v) => v > 0).length;
-  const belowN = present.filter((v) => v < 0).length;
   // Only render months that have actually occurred — i.e. up to the last month
   // with data. For the current reference year that hides the empty future months
   // (Jul–Dec while we're in June) and reveals each new month automatically as its
@@ -338,7 +339,10 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
   // Mount-gated so server and client agree (no hydration flash at a month edge);
   // marks where "now" sits in the climatological year over the temp strip.
   const [nowMonth, setNowMonth] = useState<number | null>(null);
-  useEffect(() => { setNowMonth(new Date().getUTCMonth()); }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setNowMonth(new Date().getUTCMonth()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const nowLeft = nowMonth != null ? `${((nowMonth + 0.5) / 12) * 100}%` : null;
   return (
     <GlassCard edge="ring">

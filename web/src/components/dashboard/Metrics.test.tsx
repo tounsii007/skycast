@@ -3,7 +3,7 @@
 // Covers the forecast-driven metric cards (Pressure / Humidity / Visibility /
 // Wind), including the labels that used to clip on narrow widths ("hPa", the
 // dew-point footer).
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { render, screen, cleanup, within, act } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import type { Forecast } from "@/lib/types";
 import { LocaleProvider } from "@/lib/i18n";
@@ -81,6 +81,7 @@ describe("Metrics cards", () => {
     vi.setSystemTime(new Date("2026-06-18T12:00:00Z"));
     try {
       const { container } = wrap(<SunriseSunsetCard />);
+      act(() => vi.advanceTimersByTime(60_000));
       // Countdown label (LocaleProvider default = EN).
       expect(container.textContent).toMatch(/until sun(set|rise)/);
       // Clouds appear because live cloud-cover (40%) ≥ the 25% threshold.

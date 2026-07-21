@@ -36,18 +36,15 @@ export function Flag({
 }) {
   const cc = (code || "").trim().toLowerCase();
   // 0 = bundled static asset, 1 = flagcdn proxy fallback, 2 = give up → ISO code text.
-  const [stage, setStage] = useState(0);
-  // Retry counter WITHIN the current stage (0 = first try, up to MAX_RETRIES retries).
-  const [attempt, setAttempt] = useState(0);
+  const [load, setLoad] = useState({ cc, stage: 0, attempt: 0 });
+  const current = load.cc === cc ? load : { cc, stage: 0, attempt: 0 };
+  const { stage, attempt } = current;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Reset the fallback stage + retry budget when the country changes (the same <Flag> instance
-  // is reused across re-renders as a list re-sorts). Also drop any pending retry so it can't
-  // fire against the NEW country.
+  // A country change derives a fresh stage synchronously during render. The effect only
+  // cancels a retry belonging to the previous country.
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
-    setStage(0);
-    setAttempt(0);
   }, [cc]);
 
   // Never leave a scheduled retry running after unmount.
@@ -78,11 +75,15 @@ export function Flag({
       // Small increasing backoff (150/300/450/600 ms) so a transient burst/5xx has time to clear
       // before we re-request; keyed remount below re-fires the load.
       const delay = 150 * (attempt + 1);
-      timer.current = setTimeout(() => setAttempt((a) => a + 1), delay);
+      timer.current = setTimeout(() => {
+        setLoad((prev) => {
+          const value = prev.cc === cc ? prev : { cc, stage: 0, attempt: 0 };
+          return { ...value, attempt: value.attempt + 1 };
+        });
+      }, delay);
     } else {
       // Retries for this source exhausted → next fallback source with a fresh retry budget.
-      setStage((s) => s + 1);
-      setAttempt(0);
+      setLoad({ cc, stage: stage + 1, attempt: 0 });
     }
   };
 
@@ -90,7 +91,7 @@ export function Flag({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       // Remount on every (stage, attempt) change so the browser re-attempts the load.
-      key={`${stage}-${attempt}`}
+      key={`${cc}-${stage}-${attempt}`}
       src={src}
       alt={label ?? ""}
       // Eager: the flags are tiny same-origin static SVGs (~1 KB each), so loading the whole

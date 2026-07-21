@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { m as motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
@@ -50,33 +50,16 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   // every re-render (forecast numbers tick constantly while the same alerts
   // persist). So we key the announced text off a stable SIGNATURE of the current
   // alert set (each alert's id + severity) and only refresh it when that changes.
-  const [announce, setAnnounce] = useState("");
-  const prevSig = useRef("");
-
   if (!forecast) {
     return <Skeleton className="h-[200px] rounded-3xl glass" />;
   }
   const alerts = [...official, ...deriveAlerts(forecast, air, code, units)];
 
-  // Signature of the live alert set: id + severity per alert. Changes only when
-  // an alert appears, clears, or escalates (e.g. watch → warning) — NOT when the
-  // underlying forecast numbers tick. We update the announced text + ref during
-  // render (guarded by the ref so it can't loop), the standard "derive from
-  // props without an extra commit" pattern; the assertive live region below then
-  // speaks it exactly once per real change.
-  const sig = alerts.map((a) => `${a.id}:${a.severity}`).join("|");
-  if (sig !== prevSig.current) {
-    prevSig.current = sig;
-    // Announce a concise summary: the "N active alert(s)" count plus the
-    // highest-severity title, all already localized. Empty when all-clear, so
-    // returning to calm doesn't speak — and a later re-appearance announces
-    // again because the signature changed.
-    setAnnounce(
-      alerts.length === 0
-        ? ""
-        : `${t("sec.severe")}: ${pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag))} — ${alerts[0].title}`,
-    );
-  }
+  // Derive the live-region text directly. React leaves an unchanged text node alone,
+  // so ordinary forecast ticks do not re-announce the same warning.
+  const announce = alerts.length === 0
+    ? ""
+    : [t("sec.severe") + ":", pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag)), "—", alerts[0].title].join(" ");
 
   if (alerts.length === 0) {
     // No active warnings. On opted-in views (adWhenClear), use this freed slot for

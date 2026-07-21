@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LocaleProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme-context";
@@ -45,7 +45,7 @@ describe("ThemeToggle", () => {
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content,
     ).toBe(THEME_COLORS.light);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
-    expect(btn.getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() => expect(btn.getAttribute("aria-pressed")).toBe("true"));
     // And back:
     await act(async () => {
       fireEvent.click(btn);
@@ -59,7 +59,7 @@ describe("ThemeToggle", () => {
     const { findByTestId } = wrap();
     const btn = await findByTestId("theme-toggle");
     expect(document.documentElement.dataset.theme).toBe("light");
-    expect(btn.getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() => expect(btn.getAttribute("aria-pressed")).toBe("true"));
   });
 
   it("exposes a non-empty localized action label", async () => {

@@ -5,27 +5,34 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // eslint-plugin-react-hooks v6 (React 19) ships aggressive new rules that
-  // flag idiomatic data-fetching, localStorage hydration and animation code as
-  // errors, which would break `next build`. Rules with zero violations are
-  // promoted to "error"; the rest stay "warn" because they fire on idiomatic
-  // patterns here, not correctness bugs.
+  // React 19 hook correctness rules are hard gates. Hydration, cache and animation
+  // effects in this codebase are structured around asynchronous callbacks or derived
+  // state, so render-time ref access and synchronous effect cascades are regressions.
   {
+    // Keep these plugin rules on the same file types as eslint-config-next's
+    // react-hooks registration. In particular, non-React cache-handler.cjs must
+    // not receive a rule whose plugin is intentionally absent for .cjs files.
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
-      // Clean across src — enforce as a hard gate.
       "react-hooks/purity": "error",
-      // Idiomatic localStorage/state hydration inside mount effects (one-time sync from external store, not a render loop).
-      "react-hooks/set-state-in-effect": "warn",
-      // Idiomatic ref access in data-fetch/animation cleanup (refs read in async callbacks/effects, not during render).
-      "react-hooks/refs": "warn",
-      // Idiomatic in-place context state shaping during data-fetch/hydration; values are not shared React state being mutated mid-render.
-      "react-hooks/immutability": "warn",
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/refs": "error",
+      "react-hooks/immutability": "error",
+    },
+  },
+  {
+    // This cache adapter is loaded by Next.js through the CommonJS module
+    // contract, so require() is intentional and cannot be replaced by import.
+    files: ["cache-handler.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
     },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    "coverage/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

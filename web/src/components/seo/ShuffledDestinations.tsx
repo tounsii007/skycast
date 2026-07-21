@@ -25,7 +25,10 @@ function pick(items: Dest[], n: number): Dest[] {
  */
 export function ShuffledDestinations({ items, basePath, count = 12 }: { items: Dest[]; basePath: string; count?: number }) {
   const [list, setList] = useState<Dest[]>(() => items.slice(0, count));
-  useEffect(() => { setList(pick(items, count)); }, [items, count]);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setList(pick(items, count)));
+    return () => cancelAnimationFrame(frame);
+  }, [items, count]);
   if (!list.length) return null;
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

@@ -18,7 +18,10 @@ export function CookieConsent() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (getConsent() === null) setOpen(true);
+    const frame = requestAnimationFrame(() => {
+      if (getConsent() === null) setOpen(true);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   if (!open) return null;

@@ -15,14 +15,17 @@ export function ForecastFeedback({ slug, cc, city }: { slug: string; cc?: string
   const [pct, setPct] = useState<number | null>(null);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(key)) setVoted(true);
-    } catch { /* ignore */ }
+    const frame = requestAnimationFrame(() => {
+      try {
+        if (localStorage.getItem(key)) setVoted(true);
+      } catch { /* ignore */ }
+    });
     const q = new URLSearchParams({ slug, ...(cc ? { cc } : {}) }).toString();
     fetch(`/api/feedback?${q}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d && typeof d.pct === "number") setPct(d.pct); })
       .catch(() => { /* ignore */ });
+    return () => cancelAnimationFrame(frame);
   }, [key, slug, cc]);
 
   function vote(verdict: "accurate" | "off") {

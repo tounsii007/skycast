@@ -130,18 +130,17 @@ export default function WeatherBackground({ kind, isDay }: Props) {
 }
 
 /* ------------------------------ Stars ------------------------------ */
+const STARS = Array.from({ length: 70 }, (_, i) => ({
+  left: (i * 137.508) % 100,
+  top: (i * 53.13) % 60,
+  size: (i % 3) + 1,
+  delay: (i % 7) * 0.5,
+}));
+
 function Stars() {
-  const stars = useRef(
-    Array.from({ length: 70 }, (_, i) => ({
-      left: (i * 137.508) % 100,
-      top: (i * 53.13) % 60,
-      size: (i % 3) + 1,
-      delay: (i % 7) * 0.5,
-    })),
-  ).current;
   return (
     <div className="absolute inset-0">
-      {stars.map((s, i) => (
+      {STARS.map((s, i) => (
         <span
           key={i}
           className="absolute rounded-full bg-white"

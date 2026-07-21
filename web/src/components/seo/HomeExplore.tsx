@@ -48,7 +48,7 @@ export async function HomeExplore() {
         <p className="max-w-3xl text-sm leading-relaxed text-muted">
           Weathervio gives you the current conditions, an hourly and 15-day forecast, rain
           radar, wind, air quality, pollen, UV and long-term climate for more than a million
-          cities and towns — in 34 languages. Jump straight to a popular city below, or browse
+          cities and towns — in English. Jump straight to a popular city below, or browse
           every country, compare two places, or plan a trip around the best weather.
         </p>
       </div>

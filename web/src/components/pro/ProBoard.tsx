@@ -76,9 +76,11 @@ export function ProBoard() {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    const memKey = `pro:${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
-    setLoading(true);
-    setError(false);
+    queueMicrotask(() => {
+      if (ctrl.signal.aborted) return;
+      const memKey = `pro:${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
+      setLoading(true);
+      setError(false);
     // Stale-while-error: on a rate-limited / network failure, serve the last good
     // board (flagged stale) instead of blanking; only a first-ever load with no cache
     // shows the recoverable error card.
@@ -91,7 +93,8 @@ export function ProBoard() {
         if (e?.name === "AbortError") return; // superseded / unmounted
         setError(true);
       })
-      .finally(() => setLoading(false));
+        .finally(() => setLoading(false));
+    });
     return () => ctrl.abort();
   }, [place.latitude, place.longitude, nonce]);
 

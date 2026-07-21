@@ -18,11 +18,14 @@ export function ComfortGauge({ value, color, size = 104 }: { value: number; colo
   const frac = Math.max(0, Math.min(1, value / 100));
 
   const mv = useMotionValue(reduce ? value : 0);
-  const [display, setDisplay] = useState(reduce ? value : 0);
+  const [display, setDisplay] = useState(0);
   const offset = useTransform(mv, (v) => C * (1 - Math.max(0, Math.min(1, v / 100))));
 
   useEffect(() => {
-    if (reduce) { setDisplay(value); mv.set(value); return; }
+    if (reduce) {
+      mv.set(value);
+      return;
+    }
     const controls = animate(mv, value, { duration: 1.25, ease: [0.2, 0.8, 0.2, 1], onUpdate: (v) => setDisplay(Math.round(v)) });
     return () => controls.stop();
   }, [value, reduce, mv]);
@@ -49,7 +52,7 @@ export function ComfortGauge({ value, color, size = 104 }: { value: number; colo
       </svg>
 
       <div className="absolute flex flex-col items-center leading-none">
-        <span className="text-[2.1rem] font-bold tnum" style={{ color, textShadow: `0 0 18px ${tint(color, 33)}` }}>{display}</span>
+        <span className="text-[2.1rem] font-bold tnum" style={{ color, textShadow: `0 0 18px ${tint(color, 33)}` }}>{reduce ? value : display}</span>
         <span className="mt-0.5 text-[10px] font-medium text-ink-dim tnum">/100</span>
       </div>
     </div>

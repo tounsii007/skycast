@@ -29,9 +29,19 @@ export function WeatherAlertsOptIn() {
 
   useEffect(() => {
     if (!pushSupported()) return;
-    setSupported(true);
-    setDenied(notificationPermission() === "denied");
-    void isSubscribed().then(setOn);
+    let active = true;
+    const frame = requestAnimationFrame(() => {
+      if (!active) return;
+      setSupported(true);
+      setDenied(notificationPermission() === "denied");
+      void isSubscribed().then((value) => {
+        if (active) setOn(value);
+      });
+    });
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   if (!supported) return null;

@@ -16,12 +16,9 @@ import { Skeleton } from "@/components/ui/Skeleton";
  *  reduced motion by rendering the final value immediately. */
 function CountUp({ value, delay = 0 }: { value: number; delay?: number }) {
   const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? value : 0);
+  const [n, setN] = useState(0);
   useEffect(() => {
-    if (reduce) {
-      setN(value);
-      return;
-    }
+    if (reduce) return;
     const controls = animate(0, value, {
       duration: 0.8,
       delay,
@@ -30,7 +27,7 @@ function CountUp({ value, delay = 0 }: { value: number; delay?: number }) {
     });
     return () => controls.stop();
   }, [value, delay, reduce]);
-  return <>{Math.round(n)}</>;
+  return <>{Math.round(reduce ? value : n)}</>;
 }
 
 /** One compact stat in a forecast card's footer: a tinted icon, a count-up value

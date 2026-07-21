@@ -102,14 +102,24 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
 
 export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
   const dict = getDict(locale);
-  const forecast = await getForecast(city.lat, city.lon);
   const isCity = (city.population ?? 0) >= 15000;
+  const forecastPromise = getForecast(city.lat, city.lon);
+  const airPromise = getAir(city.lat, city.lon);
+  const nearbyPromise = nearbyLinkedPlaces(city.lat, city.lon, city.slug, 12);
+  const districtsPromise = isCity
+    ? cityDistricts(city.lat, city.lon, city.countryCode, 12, city.name)
+    : Promise.resolve([]);
+  const climatePromise = getClimate(city.lat, city.lon);
+
+  // Alerts may derive from the forecast. Start every independent request first, then
+  // overlap alert resolution with any DB/climate request that is still in flight.
+  const forecast = await forecastPromise;
   const [air, alerts, nearby, districts, climate] = await Promise.all([
-    getAir(city.lat, city.lon),
+    airPromise,
     getAlerts(city.lat, city.lon, forecast, locale),
-    nearbyLinkedPlaces(city.lat, city.lon, city.slug, 12),
-    isCity ? cityDistricts(city.lat, city.lon, city.countryCode, 12, city.name) : Promise.resolve([]),
-    getClimate(city.lat, city.lon),
+    nearbyPromise,
+    districtsPromise,
+    climatePromise,
   ]);
   const cond = codeToLabel(forecast.current.weatherCode, locale, forecast.current.isDay);
   const day = forecast.daily[0];

@@ -319,7 +319,7 @@ export function worldCupEditions(list: Destination[]): number[] {
 // geography: Russia / Turkey / Cyprus → Europe; Kazakhstan / Georgia / Armenia →
 // Asia; Egypt → Africa (+ Arab); Greenland → Americas.
 const EUROPE_CC = new Set([
-  "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FO",
+  "AD", "AL", "AT", "AX", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FO",
   "FR", "GB", "GG", "GI", "GR", "HR", "HU", "IE", "IM", "IS", "IT", "JE", "LI", "LT", "LU", "LV",
   "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM",
   "TR", "UA", "VA", "XK",
@@ -334,7 +334,7 @@ const AFRICA_CC = new Set([
   "AO", "BF", "BI", "BJ", "BW", "CD", "CF", "CG", "CI", "CM", "CV", "DJ", "DZ", "EG", "EH", "ER",
   "ET", "GA", "GH", "GM", "GN", "GQ", "GW", "KE", "KM", "LR", "LS", "LY", "MA", "MG", "ML", "MR",
   "MU", "MW", "MZ", "NA", "NE", "NG", "RE", "RW", "SC", "SD", "SL", "SN", "SO", "SS", "ST", "SZ", "TD",
-  "TG", "TN", "TZ", "UG", "ZA", "ZM", "ZW",
+  "TG", "TN", "TZ", "UG", "YT", "ZA", "ZM", "ZW",
 ]);
 const AMERICAS_CC = new Set([
   "AG", "AI", "AR", "AW", "BB", "BL", "BM", "BO", "BQ", "BR", "BS", "BZ", "CA", "CL", "CO", "CR",
@@ -343,7 +343,7 @@ const AMERICAS_CC = new Set([
   "TT", "US", "UY", "VC", "VE", "VG", "VI",
 ]);
 const OCEANIA_CC = new Set([
-  "AS", "AU", "CK", "FJ", "FM", "GU", "KI", "MH", "MP", "NC", "NF", "NR", "NU", "NZ", "PF", "PG",
+  "AS", "AU", "CC", "CK", "CX", "FJ", "FM", "GU", "KI", "MH", "MP", "NC", "NF", "NR", "NU", "NZ", "PF", "PG",
   "PW", "SB", "TK", "TO", "TV", "VU", "WF", "WS",
 ]);
 

@@ -6,7 +6,9 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, countrySlug, cityPath, citySlug } from "@/lib/seo/place-format";
 import { nearbyCities, topWorldCities, topEuropeCities } from "@/lib/db/seo";
-import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
+import { getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
+import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel, popForCode } from "@/lib/weather-codes";
 import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits, tempColor } from "@/lib/units";
@@ -75,7 +77,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // coords, so they run CONCURRENTLY with the place-pool DB queries below instead of waiting
   // behind them (latency-audit rec.: fetch the forecast in parallel with resolve, not
   // sequentially). Promises are awaited together further down.
-  const fcP = getForecastDirect(city.lat, city.lon);
+  const fcP = getForecastCached(city.lat, city.lon);
   const airP = getAirQualityDirect(city.lat, city.lon);
   // Mark as handled so a rejection during the DB await below can't surface as an
   // unhandledRejection before Promise.allSettled attaches its handler (it still sees the rejection).
@@ -108,7 +110,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const bwEuropeBriefs = bwBriefs.slice(bwWorld.length, bwWorld.length + bwEurope.length);
   const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length); // CurrentBrief[], index-aligned with nearCandidates
 
-  if (!fc) {
+  if (!fc || !hasForecastData(fc)) {
     // BOTH upstreams (Open-Meteo + MET Norway) were transiently unavailable at render
     // time — without a rescue this would render only the <h1> AND ISR would cache that
     // empty shell for the whole revalidate window. Mount the client fallback: it
@@ -408,7 +410,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const climateText = variant
     ? null
     : lang === "en"
-      ? cityClimateIntro(city.name, country, city.lat)
+      ? cityClimateIntro(city.name, country, city.lat, city.lon)
       : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat);
   const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);

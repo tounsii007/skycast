@@ -112,7 +112,9 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
   const perfScaleRef = useRef(1);
   // Latest props for the imperative render loop (avoids re-binding listeners).
   const stateRef = useRef({ layer, points, gridN, bounds, opacity, lightBase, isotherms });
-  stateRef.current = { layer, points, gridN, bounds, opacity, lightBase, isotherms };
+  useEffect(() => {
+    stateRef.current = { layer, points, gridN, bounds, opacity, lightBase, isotherms };
+  }, [layer, points, gridN, bounds, opacity, lightBase, isotherms]);
   // Imperative API set up inside the map effect, called by the prop effects below.
   const apiRef = useRef<{ start: () => void; refreshData: () => void } | null>(null);
 
@@ -703,9 +705,15 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
   const [shown, setShown] = useState(true);
   useEffect(() => {
     apiRef.current?.start();
-    setShown(false);
-    const id = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(id);
+    let showFrame = 0;
+    const hideFrame = requestAnimationFrame(() => {
+      setShown(false);
+      showFrame = requestAnimationFrame(() => setShown(true));
+    });
+    return () => {
+      cancelAnimationFrame(hideFrame);
+      cancelAnimationFrame(showFrame);
+    };
   }, [layer]);
 
   // Rebuild field / repopulate particles when fresh samples arrive.

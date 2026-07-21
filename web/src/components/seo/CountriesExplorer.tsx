@@ -88,15 +88,18 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
   // Seeded from the SSR prop so the first client paint matches the server (no hydration gap).
   const [effTemps, setEffTemps] = useState<Record<string, Temp>>(() => temps ?? {});
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(COUNTRIES_CACHE_KEY);
-      const cached = raw ? (JSON.parse(raw) as { temps?: Record<string, Temp> }) : null;
-      const merged = { ...(cached?.temps ?? {}), ...(temps ?? {}) };
-      setEffTemps(merged);
-      localStorage.setItem(COUNTRIES_CACHE_KEY, JSON.stringify({ temps: merged, at: Date.now() }));
-    } catch {
-      // localStorage unavailable / quota / corrupt JSON — fall back to the SSR temps.
-    }
+    const frame = requestAnimationFrame(() => {
+      try {
+        const raw = localStorage.getItem(COUNTRIES_CACHE_KEY);
+        const cached = raw ? (JSON.parse(raw) as { temps?: Record<string, Temp> }) : null;
+        const merged = { ...(cached?.temps ?? {}), ...(temps ?? {}) };
+        setEffTemps(merged);
+        localStorage.setItem(COUNTRIES_CACHE_KEY, JSON.stringify({ temps: merged, at: Date.now() }));
+      } catch {
+        // localStorage unavailable / quota / corrupt JSON — fall back to the SSR temps.
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, [temps]);
 
   // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
@@ -108,8 +111,11 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
   // value on mount → the popular block + the long tail reshuffle on every page open.
   const [seed, setSeed] = useState(0);
   useEffect(() => {
-    setMounted(true);
-    setSeed((Math.floor(Math.random() * 0xffffffff) >>> 0) || 1);
+    const frame = requestAnimationFrame(() => {
+      setMounted(true);
+      setSeed((Math.floor(Math.random() * 0xffffffff) >>> 0) || 1);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
   const localized = useMemo(
     () => countries.map((c) => ({ ...c, label: mounted ? localizedCountry(c.cc, code, c.name) : c.name })),

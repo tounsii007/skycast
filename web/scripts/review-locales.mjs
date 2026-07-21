@@ -19,7 +19,6 @@ function translatable(s) {
   const words = s.replace(/\{\w+\}/g, " ").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !WHITELIST.has(w) && !UNIVERSAL.has(w));
   return words.length > 0;
 }
-const LATIN_LANGS = new Set(["fr","es","it","pt","ro","ca","nl","sv","da","nb","is","pl","cs","sk","sl","hr","lt","lv","et","fi","hu","tr","vi","de","en","uk","ru","bg","el"]); // scripts where latin/accented is normal-ish
 const NONLATIN = new Set(["ja","zh","ko","ar","fa"]);
 
 function enBlock(file) {

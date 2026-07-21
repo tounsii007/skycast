@@ -31,17 +31,20 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
   const [target, setTarget] = useState<{ href: string; name: string } | null>(null);
 
   useEffect(() => {
-    let p: GeoPlace = place;
-    try {
-      const saved = localStorage.getItem(PLACE_KEY);
-      if (saved) p = JSON.parse(saved) as GeoPlace;
-    } catch {
-      /* use context place */
-    }
-    const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
-    const country = countrySlugOf(p.countryCode) || slugify(p.country || "");
-    const city = slugify(p.name || "");
-    if (country && city) setTarget({ href: `${prefix}/${kind}/${country}/${city}`, name: p.name });
+    const frame = requestAnimationFrame(() => {
+      let p: GeoPlace = place;
+      try {
+        const saved = localStorage.getItem(PLACE_KEY);
+        if (saved) p = JSON.parse(saved) as GeoPlace;
+      } catch {
+        /* use context place */
+      }
+      const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
+      const country = countrySlugOf(p.countryCode) || slugify(p.country || "");
+      const city = slugify(p.name || "");
+      if (country && city) setTarget({ href: `${prefix}/${kind}/${country}/${city}`, name: p.name });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [kind, place, code]);
 
   if (!target) return null;

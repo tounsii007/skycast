@@ -169,7 +169,7 @@ async function main() {
           [ALIAS_MIN_POP],
         )).rows.map((r) => r.id),
       );
-      for (const [id, { cc: acc, name, alt, pop: _pop }] of altById) {
+      for (const [id, { cc: acc, name, alt }] of altById) {
         if (!newIds.has(id)) continue;
         const citySlug = slugify(name);
         let added = 0;

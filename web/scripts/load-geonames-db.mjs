@@ -48,19 +48,6 @@ function slugify(s) {
     .replace(/^-+|-+$/g, "");
 }
 
-const enRegion = new Intl.DisplayNames(["en"], { type: "region" });
-const ccSlugCache = new Map();
-function countrySlug(cc) {
-  let s = ccSlugCache.get(cc);
-  if (s === undefined) {
-    let name = cc;
-    try { name = enRegion.of(cc.toUpperCase()) ?? cc; } catch { name = cc; }
-    s = slugify(name);
-    ccSlugCache.set(cc, s);
-  }
-  return s;
-}
-
 // COPY TEXT-format escaping: NULL is \N, and \ \t \n \r must be backslash-escaped.
 const esc = (v) =>
   v === null || v === undefined || v === ""

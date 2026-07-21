@@ -59,16 +59,15 @@ export function NearbyCities() {
     return () => ctrl.abort();
   }, [key, place.latitude, place.longitude, data?.key]);
 
-  const cands = data?.key === key ? data.cands : [];
-
   // Exclude the nearest SURROUNDINGS_SHOW places (the surroundings list owns those),
   // then take the next nearby cities. Deterministic from the same candidate set, so
   // the two lists partition cleanly.
   const pool = useMemo(() => {
+    const cands = data?.key === key ? data.cands : [];
     const surr = nearestDeduped(cands, code, place, SURROUNDINGS_SHOW);
     const skip = new Set(surr.map((d) => coordKey(d.lat, d.lon)));
     return nearestDeduped(cands, code, place, POOL, skip);
-  }, [cands, code, place]);
+  }, [data, key, code, place]);
 
   const { data: briefData } = useDestinationBriefs(pool);
   const { forecast } = useForecastData();

@@ -47,13 +47,15 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
     if (!open) return;
     const term = q.trim();
     if (term.length < 2) {
-      setResults([]);
-      setLoading(false);
-      return;
+      const frame = requestAnimationFrame(() => {
+        setResults([]);
+        setLoading(false);
+      });
+      return () => cancelAnimationFrame(frame);
     }
     const ctrl = new AbortController();
-    setLoading(true);
     const id = setTimeout(() => {
+      setLoading(true);
       geocode(term, ctrl.signal, code)
         .then((r) => setResults(r.slice(0, 6)))
         .catch(() => {})

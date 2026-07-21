@@ -7,7 +7,7 @@
 // place from storage first (cold-load safe) and builds COUNTRY-SCOPED slug tokens
 // (<countrySlug>_<citySlug>) so a same-name city resolves to the RIGHT one (Marburg
 // an der Lahn, DE — not Marburg, AU). Client-safe slug helpers only (no 50 MB dataset).
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Scale } from "lucide-react";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
@@ -34,7 +34,7 @@ const tokenFor = (name: string, cc: string): string => {
 export function CompareRedirect() {
   const { place } = useLocation();
   const { t, code } = useLocale();
-  const [label, setLabel] = useState(() => localizedCity(place.name, code));
+  const label = localizedCity(place.name, code);
 
   const router = useRouter();
   useEffect(() => {
@@ -45,7 +45,6 @@ export function CompareRedirect() {
     } catch {
       /* use context place */
     }
-    setLabel(localizedCity(p.name, code));
     const mine = tokenFor(p.name, p.countryCode);
     const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
     const [cn, cc] = pool[Math.floor(Math.random() * pool.length)] ?? ["Paris", "FR"];

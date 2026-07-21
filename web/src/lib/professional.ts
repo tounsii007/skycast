@@ -257,7 +257,6 @@ export async function getProfessional(
 
   /* ---- shared new hourly series (next 24h from the current hour) ---- */
   const tempHr = next24(d.hourly.temperature_2m);
-  const rhSeries = next24(d.hourly.relative_humidity_2m);
   const dewSeries = next24(d.hourly.dew_point_2m);
   const vpdSeries = next24(d.hourly.vapour_pressure_deficit);
   const uvSeries = next24(d.hourly.uv_index);

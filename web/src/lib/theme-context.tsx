@@ -42,8 +42,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    setThemeState(readStoredTheme(window.localStorage));
-    setPrefersDark(systemDark());
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (e: MediaQueryListEvent) => setPrefersDark(e.matches);
     mq.addEventListener("change", onChange);

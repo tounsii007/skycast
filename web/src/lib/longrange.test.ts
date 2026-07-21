@@ -192,7 +192,7 @@ describe("getLongrange — fetch orchestration (mocked)", () => {
   });
 
   it("throws when the REQUIRED deterministic spine 429s", async () => {
-    vi.stubGlobal("fetch", vi.fn(async (u: string | URL) => new Response("rate", { status: 429 })));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("rate", { status: 429 })));
     await expect(getLongrange(50, 8)).rejects.toThrow(/longrange_429/);
   });
 });

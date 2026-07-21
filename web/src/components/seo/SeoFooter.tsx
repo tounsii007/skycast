@@ -112,7 +112,8 @@ export function SeoFooter() {
   // mismatch); after mount, and on every route change, pick a fresh slice.
   const [off, setOff] = useState(0);
   useEffect(() => {
-    setOff(Math.floor(Math.random() * CITY_POOL.length));
+    const frame = requestAnimationFrame(() => setOff(Math.floor(Math.random() * CITY_POOL.length)));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   const cityWeather = t("foot.cityWeather");

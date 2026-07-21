@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react";
 import { resolveSki, curatedSlug } from "@/lib/seo/curated";
 import { getSnowCached } from "@/lib/seo/air-cached";
+import { hasSnowData } from "@/lib/seo/data-quality";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
@@ -60,7 +61,7 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   // "unavailable" placeholder (below) — noindex,follow it so that thin body never enters the
   // index (self-heals on the next revalidation). Reuses the SAME getSnowCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
-  const snowAvailable = (await getSnowCached(r.lat, r.lon)) != null;
+  const snowAvailable = hasSnowData(await getSnowCached(r.lat, r.lon));
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
@@ -75,7 +76,9 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
     ...(snowAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasSkiLocale) },
+    alternates: snowAvailable
+      ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasSkiLocale) }
+      : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -93,7 +96,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
 
   const snow = await getSnowCached(r.lat, r.lon);
 
-  if (!snow) {
+  if (!snow || !hasSnowData(snow)) {
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />

@@ -114,7 +114,11 @@ describe("fetchOfficialWarnings", () => {
   });
 
   it("forwards the AbortSignal to fetch", async () => {
-    const f = vi.fn(async (_url: string, _init?: RequestInit) => okJson({ warnings: [] }));
+    const f = vi.fn(async (url: string, init?: RequestInit) => {
+      void url;
+      void init;
+      return okJson({ warnings: [] });
+    });
     vi.stubGlobal("fetch", f);
     const ctrl = new AbortController();
     await fetchOfficialWarnings(place(), "en", ctrl.signal);

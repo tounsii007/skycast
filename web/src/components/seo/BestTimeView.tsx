@@ -10,7 +10,8 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug, resolveBeach, resolveSki } from "@/lib/seo/curated";
 import { beachStrings } from "@/lib/seo/beach-i18n";
 import { skiStrings } from "@/lib/seo/ski-i18n";
-import { getClimateBriefDirect } from "@/lib/climate-server";
+import { getClimateDirectCached } from "@/lib/seo/climate-cached";
+import { hasClimateData } from "@/lib/seo/climate-quality";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { seasonOf, type Season } from "@/lib/climate";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -21,7 +22,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { seoRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -89,6 +90,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const t = bestTimeStrings(lang);
   const p = await resolveBestTime(segments);
   if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
+  const climate = await getClimateDirectCached(p.lat, p.lon, new Date().getUTCFullYear());
   localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
   const description = t("metaDesc", { name: p.name });
@@ -99,11 +101,14 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title);
+  const robots = cityDataRobots(p, hasClimateData(climate));
   return {
     title,
     description,
-    robots: seoRobots(p.pop),
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBestTimeLocale) },
+    robots,
+    alternates: robots
+      ? { canonical }
+      : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBestTimeLocale) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -187,11 +192,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
   const year = new Date().getUTCFullYear();
   const [clim, forecast] = await Promise.all([
-    getClimateBriefDirect(p.lat, p.lon, year).catch(() => null),
+    getClimateDirectCached(p.lat, p.lon, year),
     getForecastDirect(p.lat, p.lon).catch(() => null),
   ]);
 
-  if (!clim) {
+  if (!clim || !hasClimateData(clim)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
       geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),

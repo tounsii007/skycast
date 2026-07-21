@@ -60,13 +60,15 @@ export function CountryCities({
   useEffect(() => {
     const term = q.trim();
     if (term.length < 2) {
-      setResults([]);
-      setLoading(false);
-      return;
+      const frame = requestAnimationFrame(() => {
+        setResults([]);
+        setLoading(false);
+      });
+      return () => cancelAnimationFrame(frame);
     }
     const ctrl = new AbortController();
-    setLoading(true);
     const id = setTimeout(() => {
+      setLoading(true);
       // Ask for many results (100) because we then keep only this ONE country — with the
       // default 10, a mid-sized town is starved out by same-name places in other countries.
       geocode(term, ctrl.signal, code, 100)

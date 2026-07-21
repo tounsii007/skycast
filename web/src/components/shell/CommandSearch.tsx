@@ -71,29 +71,35 @@ export function CommandSearch({ open, onClose }: Props) {
       // Remember what was focused so we can return focus when the dialog closes.
       restoreRef.current = document.activeElement as HTMLElement | null;
       // Seed the focus-trap cache once the dialog has mounted.
-      setTimeout(() => {
+      const focusTimer = window.setTimeout(() => {
         inputRef.current?.focus();
         refreshFocusables();
       }, 60);
+      return () => window.clearTimeout(focusTimer);
     } else {
-      setQ("");
-      setResults([]);
-      setActive(0);
-      setGeoError(null);
-      restoreRef.current?.focus?.();
-      restoreRef.current = null;
+      const frame = requestAnimationFrame(() => {
+        setQ("");
+        setResults([]);
+        setActive(0);
+        setGeoError(null);
+        restoreRef.current?.focus?.();
+        restoreRef.current = null;
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [open]);
 
   useEffect(() => {
     if (!q.trim()) {
-      setResults([]);
-      setLoading(false);
-      return;
+      const frame = requestAnimationFrame(() => {
+        setResults([]);
+        setLoading(false);
+      });
+      return () => cancelAnimationFrame(frame);
     }
-    setLoading(true);
     const ctrl = new AbortController();
     const t = setTimeout(() => {
+      setLoading(true);
       geocode(q, ctrl.signal, lang)
         .then((r) => {
           setResults(r);
@@ -106,7 +112,7 @@ export function CommandSearch({ open, onClose }: Props) {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q]);
+  }, [q, lang]);
 
   const choose = (p: GeoPlace) => {
     setPlace(p);

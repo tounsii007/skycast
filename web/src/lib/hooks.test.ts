@@ -303,7 +303,7 @@ describe("useForecast", () => {
     // Advance well past the 60s freshness window — the cache entry is now stale
     // and is evicted on read, forcing a fresh fetch on the next mount.
     vi.setSystemTime(61_000);
-    const second = renderHook(() => useForecast(lat, lon));
+    renderHook(() => useForecast(lat, lon));
     await act(async () => {
       await vi.runAllTimersAsync();
     });

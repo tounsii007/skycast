@@ -31,6 +31,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
     const s = q.trim().toLowerCase();
     return s ? options.filter((o) => o.name.toLowerCase().includes(s) || o.cc.toLowerCase().includes(s)) : options;
   }, [options, q]);
+  const safeActive = Math.min(active, Math.max(0, filtered.length - 1));
 
   useEffect(() => {
     if (!open) return;
@@ -41,21 +42,12 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
     return () => document.removeEventListener("mousedown", onDoc);
   }, [open]);
 
-  // Reset the highlight to the current selection (or top) each time the list opens.
+  // Keep the highlighted row visible. Its in-range value is derived during render;
+  // input/open handlers own the actual selection state.
   useEffect(() => {
     if (!open) return;
-    const i = filtered.findIndex((o) => o.cc === value);
-    setActive(i >= 0 ? i : 0);
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Keep the highlight in range as the filter narrows, and scroll it into view.
-  useEffect(() => {
-    setActive((a) => Math.min(a, Math.max(0, filtered.length - 1)));
-  }, [filtered.length]);
-  useEffect(() => {
-    if (!open) return;
-    listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [active, open]);
+    listRef.current?.querySelector<HTMLElement>(`[data-idx="${safeActive}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [safeActive, open]);
 
   const closeAndFocus = () => {
     setOpen(false);
@@ -66,11 +58,16 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
     onChange(cc);
     closeAndFocus();
   };
+  const openPicker = () => {
+    const i = filtered.findIndex((o) => o.cc === value);
+    setActive(i >= 0 ? i : 0);
+    setOpen(true);
+  };
 
   const onTriggerKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      setOpen(true);
+      openPicker();
     }
   };
   const onListKey = (e: React.KeyboardEvent) => {
@@ -88,7 +85,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
       setActive(filtered.length - 1);
     } else if (e.key === "Enter") {
       e.preventDefault();
-      const o = filtered[active];
+      const o = filtered[safeActive];
       if (o) commit(o.cc);
     } else if (e.key === "Escape") {
       e.preventDefault();
@@ -102,7 +99,10 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
     <div ref={ref} className="relative">
       <button
         ref={btnRef}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (open) setOpen(false);
+          else openPicker();
+        }}
         onKeyDown={onTriggerKey}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -122,13 +122,16 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
             <input suppressHydrationWarning
               ref={inputRef}
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setActive(0);
+              }}
               placeholder={t("outlook.searchCountry")}
               autoFocus
               role="combobox"
               aria-expanded
               aria-controls={listId}
-              aria-activedescendant={filtered[active] ? `cp-opt-${filtered[active].cc}` : undefined}
+              aria-activedescendant={filtered[safeActive] ? `cp-opt-${filtered[safeActive].cc}` : undefined}
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-dim"
             />
           </div>
@@ -150,7 +153,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
                 onClick={() => commit(o.cc)}
                 onMouseEnter={() => setActive(i)}
                 className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-sm transition ${
-                  i === active ? "bg-veil-strong text-ink" : o.cc === value ? "bg-veil text-ink" : "text-ink-soft"
+                  i === safeActive ? "bg-veil-strong text-ink" : o.cc === value ? "bg-veil text-ink" : "text-ink-soft"
                 }`}
               >
                 <Flag code={o.cc} />

@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -114,6 +115,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // IP placeholder stands. Requesting precise location on load is intentional here
   // (the user wants their exact location); the browser remembers the grant/deny.
   useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+    if (cancelled) return;
     try {
       const p = localStorage.getItem(PLACE_KEY);
       if (p) {
@@ -136,9 +140,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore corrupt storage */
     }
+    });
 
     const ctrl = new AbortController();
-    let cancelled = false;
     // Persist the detected place, but don't push it into "recents" — those are
     // the user's explicit searches.
     const apply = (p: GeoPlace) => {
@@ -282,10 +286,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => { /* offline / db unavailable → keep the place as-is */ });
     return () => ctrl.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resolved, place.latitude, place.longitude]);
 
-  const setPlace = (p: GeoPlace) => {
+  const setPlace = useCallback((p: GeoPlace) => {
     // A place chosen from search is already named in the active language (geocode
     // ran with `code`), so mark it localized — the language-relocalize effect then
     // leaves its specific name (e.g. the district "Höchst") untouched instead of
@@ -302,18 +305,18 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       } catch {}
       return next;
     });
-  };
+  }, [code]);
 
-  const setUnits = (u: UnitSystem) => {
+  const setUnits = useCallback((u: UnitSystem) => {
     setUnitsState(u);
     try {
       localStorage.setItem(UNITS_KEY, u);
     } catch {}
-  };
+  }, []);
 
   // Star toggle: a place already in favorites (matched by id) is removed,
   // otherwise it is prepended (newest-starred first). Persisted immediately.
-  const toggleFavorite = (p: GeoPlace) => {
+  const toggleFavorite = useCallback((p: GeoPlace) => {
     setFavorites((prev) => {
       const exists = prev.some((x) => x.id === p.id);
       const next = exists ? prev.filter((x) => x.id !== p.id) : [p, ...prev];
@@ -322,9 +325,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       } catch {}
       return next;
     });
-  };
+  }, []);
 
-  const isFavorite = (id: number) => favorites.some((x) => x.id === id);
+  const isFavorite = useCallback((id: number) => favorites.some((x) => x.id === id), [favorites]);
 
   const value = useMemo<LocationState>(
     () => ({
@@ -339,7 +342,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       toggleUnits: () => setUnits(units === "metric" ? "imperial" : "metric"),
       resolved,
     }),
-    [place, recents, favorites, units, resolved],
+    [place, setPlace, recents, favorites, toggleFavorite, isFavorite, units, setUnits, resolved],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

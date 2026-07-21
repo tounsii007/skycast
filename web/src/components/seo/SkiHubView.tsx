@@ -32,7 +32,10 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const loc = mounted ? code : lang;
   const localeTag = mounted ? tag : "en";
 

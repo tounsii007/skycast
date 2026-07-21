@@ -81,6 +81,12 @@ const CountryMap = dynamic(() => import("./CountryMap").then((m) => m.CountryMap
 // One retry (not the default 3) for the heavy 429-prone grid calls — they degrade to
 // the cached/stale snapshot, so a long retry-backoff would only delay that fallback.
 const OUTLOOK_GRID_RETRIES = 1;
+const freshFields = (): Record<OutlookLayer, number[][]> => ({
+  temp: [],
+  precip: [],
+  clouds: [],
+  wind: [],
+});
 
 function gridN(frame: CountryShape["frame"]): number {
   const span = Math.max(frame.maxLat - frame.minLat, frame.maxLon - frame.minLon);
@@ -102,14 +108,8 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   // Seed cc SSR-deterministically: the validated route country, else the detected
   // one (a bare/invalid /16-day-forecast is canonicalised to a real URL by the effect
   // below). localStorage is read only AFTER mount to avoid a hydration mismatch.
-  const [cc, setCc] = useState<string>(() => validCc ?? pickInitialCountry(place.countryCode));
-
-  // Keep cc in sync with the route param (direct links, back/forward).
-  useEffect(() => {
-    if (validCc && validCc !== cc) setCc(validCc);
-    // cc intentionally omitted — we only react to the URL changing.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [validCc]);
+  const [fallbackCc, setFallbackCc] = useState<string>(() => validCc ?? pickInitialCountry(place.countryCode));
+  const cc = validCc ?? fallbackCc;
 
   // Bare or invalid /16-day-forecast → canonicalise to the saved/detected country + today.
   useEffect(() => {
@@ -126,7 +126,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     } catch {
       /* ignore */
     }
-    setCc(next.toUpperCase()); // instant feedback; the route sync confirms it
+    setFallbackCc(next.toUpperCase()); // instant feedback; the route confirms it
     router.push(`/weather-map-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
   };
   // Switch day → replace the URL (no history spam); no refetch (data has 3 days).
@@ -139,13 +139,12 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const [gridSize, setGridSize] = useState(0); // n for the row-major n×n grid
   const [cities, setCities] = useState<City[]>([]);
   // Per-day, per-LAYER grid field (each is 3 days × gridLen) + per-pill conditions.
-  const emptyFields: Record<OutlookLayer, number[][]> = { temp: [], precip: [], clouds: [], wind: [] };
-  const [dayFields, setDayFields] = useState<Record<OutlookLayer, number[][]>>(emptyFields);
+  const [dayFields, setDayFields] = useState<Record<OutlookLayer, number[][]>>(freshFields);
   const [layer, setLayer] = useState<OutlookLayer>("temp");
   const [cityField, setCityField] = useState<PointNow[][]>([]);
   // Per-city, per-LAYER pill VALUE (3 days × cities) — what each pill prints for
   // the active layer (temp °, precip %, cloud %, wind km/h).
-  const [cityVals, setCityVals] = useState<Record<OutlookLayer, number[][]>>(emptyFields);
+  const [cityVals, setCityVals] = useState<Record<OutlookLayer, number[][]>>(freshFields);
   const [outlook, setOutlook] = useState<OutlookDay[]>([]);
   // selectedDay is derived from the route (see above), not local state.
   const [loading, setLoading] = useState(true);
@@ -157,6 +156,8 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   useEffect(() => {
     const reqId = ++reqRef.current;
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     setError(false);
     const memKey = `outlook:${cc}`;
     // Apply a (fresh or cached/stale) bundle to the panel state.
@@ -184,9 +185,9 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
       setLoading(true);
       // Clear so the panel never shows the old country/day under a new shape.
       setGrid([]);
-      setDayFields(emptyFields);
+      setDayFields(freshFields());
       setCityField([]);
-      setCityVals(emptyFields);
+      setCityVals(freshFields());
     }
     (async () => {
       try {
@@ -333,6 +334,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
         if (reqRef.current === reqId) setLoading(false);
       }
     })();
+    });
     return () => ctrl.abort();
   }, [cc, retryNonce]);
 

@@ -7,7 +7,7 @@
 // Builds the slug with the client-safe slugify (NOT lib/seo/locations, which would pull the
 // 50 MB world dataset into the bundle). Reads the saved place from storage first so a cold
 // full-page load doesn't briefly redirect to the default before the context hydrates.
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -31,7 +31,7 @@ export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "b
   const { place } = useLocation();
   const { code } = useLocale();
   const router = useRouter();
-  const [label, setLabel] = useState(place.name);
+  const label = place.name;
 
   useEffect(() => {
     // Authoritative saved place from storage (covers a cold load where the context place is
@@ -44,7 +44,6 @@ export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "b
     } catch {
       /* use context place */
     }
-    setLabel(p.name);
     const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
     const country = countrySlugOf(p.countryCode) || slugify(p.country || "");
     const city = slugify(p.name || "");

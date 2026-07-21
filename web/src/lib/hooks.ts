@@ -178,6 +178,8 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     // Reuse a still-fresh in-memory result for this coordinate (revisit/remount)
     // instead of re-hitting /api/forecast. retry() evicts first (below), so a
     // user-driven retry always refetches.
@@ -186,7 +188,7 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
       lastKey.current = key;
       setStale(null);
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getForecast(lat, lon, ctrl.signal, tz)
@@ -211,6 +213,7 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
           error: e instanceof Error ? e.message : "Failed to load forecast",
         });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, nonce]);
@@ -245,13 +248,15 @@ export function useDestinationBriefs(dests: Destination[]): {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     // Reuse a still-fresh batched result for this exact destination set instead
     // of re-firing the (heavy, multi-coordinate) /api/briefs request on remount.
     const cached = memGet<DestBrief[]>(memKey);
     if (cached) {
       setData(cached);
       setLoading(false);
-      return () => ctrl.abort();
+      return;
     }
     setLoading(true);
     const lats = dests.map((d) => d.lat);
@@ -275,6 +280,7 @@ export function useDestinationBriefs(dests: Destination[]): {
         setData([]);
         setLoading(false);
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
@@ -305,10 +311,12 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     const cached = memGet<History>(memKey);
     if (cached) {
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getHistory(lat, lon, days, ctrl.signal)
@@ -324,6 +332,7 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
           error: e instanceof Error ? e.message : "Failed to load history",
         });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memKey, nonce]);
@@ -358,11 +367,13 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     const cached = memGet<Flugwetter>(memKey);
     if (cached) {
       setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getFlugwetter(lat, lon, ctrl.signal)
@@ -387,6 +398,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
           error: e instanceof Error ? e.message : "Failed to load aviation data",
         });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memKey, nonce]);
@@ -413,11 +425,13 @@ export function useSevere(lat: number, lon: number): SevereResult {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     const cached = memGet<Severe>(memKey);
     if (cached) {
       setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getSevere(lat, lon, ctrl.signal)
@@ -438,6 +452,7 @@ export function useSevere(lat: number, lon: number): SevereResult {
         setStaleTs(null);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load severe weather" });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memKey, nonce]);
@@ -475,6 +490,8 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     const force = forceRef.current;
     forceRef.current = false;
     if (!force) {
@@ -483,7 +500,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
         setStaleTs(null);
         setTrendPending(false);
         setState({ data: cached, loading: false, error: null });
-        return () => ctrl.abort();
+        return;
       }
     }
     // No in-memory hit. If a last-known-good snapshot exists for this exact
@@ -548,6 +565,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
         setTrendPending(false);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load climate data" });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memKey, nonce]);
@@ -578,11 +596,13 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     const cached = memGet<Longrange>(memKey);
     if (cached) {
       setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getLongrange(lat, lon, ctrl.signal)
@@ -603,6 +623,7 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
         setStaleTs(null);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load long-range data" });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [memKey, nonce]);
@@ -630,13 +651,15 @@ export function useAirQuality(lat: number, lon: number): AirQualityResult {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    queueMicrotask(() => {
+    if (ctrl.signal.aborted) return;
     // Reuse a still-fresh in-memory result for this coordinate (revisit/remount)
     // instead of re-hitting /api/air. retry() evicts first, so it always refetches.
     const cached = memGet<AirQuality>(memKey);
     if (cached) {
       setStale(null);
       setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+      return;
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     getAirQuality(lat, lon, ctrl.signal)
@@ -659,6 +682,7 @@ export function useAirQuality(lat: number, lon: number): AirQualityResult {
           error: e instanceof Error ? e.message : "Failed to load air quality",
         });
       });
+    });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, nonce]);

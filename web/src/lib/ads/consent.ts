@@ -22,7 +22,6 @@ export function applyConsentMode(c: Consent): void {
   if (typeof window === "undefined") return;
   const w = window as unknown as { dataLayer?: unknown[]; adsbygoogle?: { requestNonPersonalizedAds?: number } };
   w.dataLayer = w.dataLayer || [];
-  // eslint-disable-next-line prefer-rest-params
   const gtag = (...args: unknown[]) => w.dataLayer!.push(args);
   const g = c === "all" ? "granted" : "denied";
   gtag("consent", "update", {

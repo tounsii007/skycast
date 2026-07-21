@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { comfortScore, comfortScoreWith } from "@/lib/travel";
+import { comfortScore } from "@/lib/travel";
 import {
   recommendations,
   outdoorScore,

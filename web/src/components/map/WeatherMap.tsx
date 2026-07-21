@@ -38,7 +38,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { layerSpec, tempLegendStops } from "@/lib/outlook-layers";
+import { tempLegendStops } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
 import { fetchMapCities, fetchCountryAnchors, type CountryAnchor } from "@/lib/map-cities-client";
 import {
@@ -385,6 +385,10 @@ export function WeatherMap() {
 
   /* ---- init map once ---- */
   useEffect(() => {
+    const markers = markerRefs.current;
+    const clearBaseFadeTimer = () => {
+      if (baseFadeTimerRef.current != null) clearTimeout(baseFadeTimerRef.current);
+    };
     if (mapRef.current || !containerRef.current) return;
     let disposed = false;
 
@@ -543,7 +547,7 @@ export function WeatherMap() {
     return () => {
       disposed = true;
       if (moveRafRef.current != null) cancelAnimationFrame(moveRafRef.current);
-      if (baseFadeTimerRef.current != null) clearTimeout(baseFadeTimerRef.current);
+      clearBaseFadeTimer();
       sampleCtrlRef.current?.abort();
       cityCtrlRef.current?.abort();
       labelCtrlRef.current?.abort();
@@ -551,7 +555,7 @@ export function WeatherMap() {
       mapRef.current?.remove();
       mapRef.current = null;
       inspectMarkerRef.current = null;
-      markerRefs.current.clear();
+      markers.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -700,7 +704,8 @@ export function WeatherMap() {
     if (overlay !== "precip" && overlay !== "none") sampleRef.current();
     else {
       // Leaving a field overlay clears its sampled grid so the canvas blanks.
-      setPoints([]);
+      const frame = requestAnimationFrame(() => setPoints([]));
+      return () => cancelAnimationFrame(frame);
     }
   }, [overlay, ready]);
 
@@ -772,7 +777,8 @@ export function WeatherMap() {
   }, [playing, overlay, rv, speed, loop]);
 
   /* ---- city pills data refresh ---- */
-  refreshRef.current = async () => {
+  useEffect(() => {
+    refreshRef.current = async () => {
     const map = mapRef.current;
     if (!map || !ready) return;
     if (!showCities) {
@@ -854,13 +860,18 @@ export function WeatherMap() {
     } finally {
       if (cityReqRef.current === reqId) setCitiesLoading(false);
     }
-  };
+    };
+    return () => {
+      refreshRef.current = () => {};
+    };
+  }, [ready, showCities, overlay]);
 
   /* ---- place labels: country names zoomed out, nearby cities zoomed in ----
      Reads the map directly so it sees the live zoom + bounds on every settle
      (including pure pans, where the zoom state is unchanged). Reassigned each
      render so it closes over the current locale + cities toggle. */
-  computeLabelsRef.current = async () => {
+  useEffect(() => {
+    computeLabelsRef.current = async () => {
     const m = mapRef.current;
     if (!m || !ready) return;
     const z = m.getZoom();
@@ -905,7 +916,11 @@ export function WeatherMap() {
       labelCtrlRef.current?.abort();
       setPlaceLabels([]);
     }
-  };
+    };
+    return () => {
+      computeLabelsRef.current = () => {};
+    };
+  }, [ready, showCities, code]);
 
   /* ---- first load + re-fetch when cities toggle / ready changes ---- */
   useEffect(() => {

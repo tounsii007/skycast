@@ -274,9 +274,12 @@ export function SunriseSunsetCard() {
   // neutral server / pre-hydration state; refresh the live position each minute.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    setNow(Date.now());
+    const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(id);
+    };
   }, []);
   if (loading || !forecast) {
     return <Skeleton className="h-[230px] rounded-3xl glass" />;

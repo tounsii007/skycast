@@ -258,12 +258,15 @@ export function TravelExplorer() {
   // categories below it are shuffled.
   const [catShuffle, setCatShuffle] = useState<number[] | null>(null);
   useEffect(() => {
-    const idx = CATS.map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
-    }
-    setCatShuffle(idx);
+    const frame = requestAnimationFrame(() => {
+      const idx = CATS.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      setCatShuffle(idx);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // "Nearby" tab — the closest real places to the current location (worldwide,
@@ -285,14 +288,17 @@ export function TravelExplorer() {
   // = not loaded yet (drives the skeleton on the Nearby tab); [] = loaded but empty.
   const [nearbyCands, setNearbyCands] = useState<NearbyCandidate[] | null>(null);
   useEffect(() => {
-    setNearbyCands(null);
+    const frame = requestAnimationFrame(() => setNearbyCands(null));
     const ctrl = new AbortController();
     fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
       .then((c) => setNearbyCands(c))
       .catch(() => {
         /* aborted (location changed) or offline — keep prior list */
       });
-    return () => ctrl.abort();
+    return () => {
+      cancelAnimationFrame(frame);
+      ctrl.abort();
+    };
   }, [place.latitude, place.longitude]);
   const nearbyList = useMemo(
     () => sliceNearby(nearbyCands ?? [], nearbyKm, { minKm: nearbyMinKm }),
@@ -306,7 +312,8 @@ export function TravelExplorer() {
   // hidden), then the effect fills it on the client and the season gate engages.
   const [month, setMonth] = useState<number | null>(null);
   useEffect(() => {
-    setMonth(new Date().getMonth() + 1);
+    const frame = requestAnimationFrame(() => setMonth(new Date().getMonth() + 1));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // SKI SEASON GATING. The viewer is assumed Northern-hemisphere, so in the
@@ -344,7 +351,9 @@ export function TravelExplorer() {
   // If Ski was the selected tab when it becomes unavailable (off-season or before
   // the month is known on the client), fall back to "cities".
   useEffect(() => {
-    if (cat === "ski" && !skiHemisphere) setCat("cities");
+    if (cat !== "ski" || skiHemisphere) return;
+    const frame = requestAnimationFrame(() => setCat("cities"));
+    return () => cancelAnimationFrame(frame);
   }, [cat, skiHemisphere]);
 
   const active = cats.find((c) => c.key === cat) ?? cats[0];

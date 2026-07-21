@@ -53,7 +53,10 @@ export function ThemeToggle() {
   // theme (possibly light, stamped pre-hydration on <html>) only enters JSX
   // after mount so server/client markup never diverges.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const isDark = mounted ? resolved === "dark" : true;
   const tip = THEME_TIP[code] ?? THEME_TIP.en;

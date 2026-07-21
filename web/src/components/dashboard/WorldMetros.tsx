@@ -70,7 +70,8 @@ export function WorldMetros() {
   // then reroll to a random dozen AFTER hydration for per-load variety.
   const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
   useEffect(() => {
-    setPicks(pickRandom(CITIES, SHOW));
+    const frame = requestAnimationFrame(() => setPicks(pickRandom(CITIES, SHOW)));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const pool = picks;

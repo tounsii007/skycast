@@ -60,7 +60,8 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
 
   // Close the "Mehr" overflow sheet whenever the route changes (a tap navigated).
   useEffect(() => {
-    setMoreOpen(false);
+    const frame = requestAnimationFrame(() => setMoreOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   // Is the current route one of the Profi/Fach views? Then the "Mehr" tab is active.

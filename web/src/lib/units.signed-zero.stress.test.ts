@@ -45,8 +45,6 @@ function hasMinus(s: string): boolean {
   return MINUS_GLYPHS.test(stripped);
 }
 
-const SYSTEMS: UnitSystem[] = ["metric", "imperial"];
-
 // ---------------------------------------------------------------------------
 // Ground truth: confirm the two JS coercion paths really disagree on -0,
 // independent of any Weathervio code. If this ever stops holding, the whole

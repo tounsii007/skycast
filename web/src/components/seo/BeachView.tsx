@@ -5,6 +5,7 @@ import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide
 import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
 import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -69,7 +70,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // "unavailable" placeholder (below) — noindex,follow it so that thin body never enters the
   // index (self-heals on the next revalidation). Reuses the SAME getForecastCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
-  const fcAvailable = (await getForecastCached(r.lat, r.lon)) != null;
+  const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon));
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
@@ -84,7 +85,9 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
     ...(fcAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBeachLocale) },
+    alternates: fcAvailable
+      ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBeachLocale) }
+      : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -105,7 +108,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const marine = marRes.status === "fulfilled" ? marRes.value : null;
   const marineHourly = marHRes.status === "fulfilled" ? marHRes.value : null;
 
-  if (!fc) {
+  if (!fc || !hasForecastData(fc)) {
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />

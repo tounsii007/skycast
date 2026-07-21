@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
-import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, Snowflake, Wind, Zap } from "lucide-react";
+import { AlertTriangle, CloudRain, Droplets, Flame, Snowflake, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useSevere } from "@/lib/hooks";

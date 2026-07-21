@@ -99,7 +99,10 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   // Deterministic SSR + first paint (English names, no geo/localStorage); enhance after mount.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const q = query.trim().toLowerCase();
   const searching = q.length > 0;

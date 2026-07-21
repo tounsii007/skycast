@@ -71,7 +71,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
 
   return (
     <ul className="mt-3 divide-y divide-white/5">
-      {days.map((d, i) => {
+      {days.map((d) => {
         const isOpen = open === d.date;
         const left = ((d.tempMin - weekMin) / span) * 100;
         const width = Math.max(((d.tempMax - d.tempMin) / span) * 100, 6);

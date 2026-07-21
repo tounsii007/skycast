@@ -103,11 +103,10 @@ export function CitySurroundings() {
     return () => ctrl.abort();
   }, [key, place.latitude, place.longitude, data?.key]);
 
-  const cands = data?.key === key ? data.cands : [];
-  const pool = useMemo(
-    () => nearestDeduped(cands, code, place, SURROUNDINGS_SHOW),
-    [cands, code, place],
-  );
+  const pool = useMemo(() => {
+    const cands = data?.key === key ? data.cands : [];
+    return nearestDeduped(cands, code, place, SURROUNDINGS_SHOW);
+  }, [data, key, code, place]);
 
   const { data: briefData } = useDestinationBriefs(pool);
   const tempByKey = useMemo(() => {

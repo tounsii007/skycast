@@ -12,6 +12,7 @@
 //
 //   SITE_ORIGIN     frontend to warm (default http://127.0.0.1:8081 — the local prod proxy)
 //   BACKEND_ORIGIN  where /api/v1/places/top-world lives (default = SITE_ORIGIN)
+//   SKYCAST_INTERNAL_API_TOKEN  shared token for the private Java endpoint (required)
 //   --top           how many top-population cities to warm (default 300)
 //   --concurrency   parallel in-flight requests (default 6 — deliberately gentle on upstream)
 //   --paths         comma list of page templates to warm per city (default: the heavy ones)
@@ -29,6 +30,11 @@ const args = Object.fromEntries(
 const SITE = (process.env.SITE_ORIGIN || "http://127.0.0.1:8081").replace(/\/+$/, "");
 const BACKEND = (process.env.BACKEND_ORIGIN || SITE).replace(/\/+$/, "");
 const TOP = Math.max(1, Math.min(50_000, Number(args.top) || 300));
+const INTERNAL_TOKEN = (process.env.SKYCAST_INTERNAL_API_TOKEN || "").trim();
+const INTERNAL_HEADERS = Object.freeze({
+  accept: "application/json",
+  "x-skycast-internal-token": INTERNAL_TOKEN,
+});
 const CONCURRENCY = Math.max(1, Math.min(32, Number(args.concurrency) || 6));
 // Default to the templates the audit found heaviest to cold-render (best-time worst by far).
 // `weather` uses the bare path; the /en/-prefixed ones canonicalize under a locale.
@@ -62,7 +68,7 @@ const BEST_TIME_DESTINATIONS = [
 /** Pull the top-N most populous city slugs from the Java places tier. */
 async function topCitySlugs(n) {
   const url = `${BACKEND}/api/v1/places/top-world?n=${n}`;
-  const res = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(url, { headers: INTERNAL_HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`top-world ${res.status} from ${url}`);
   const rows = await res.json();
   // Each row carries the DB canonical slug; fall back to a name-slug if absent.
@@ -98,6 +104,9 @@ async function pool(items, concurrency, worker) {
 }
 
 async function main() {
+  if (!INTERNAL_TOKEN) {
+    throw new Error("SKYCAST_INTERNAL_API_TOKEN must be set");
+  }
   log(`warming ${TOP} cities × ${PATHS.length} paths on ${SITE} (concurrency ${CONCURRENCY})`);
   const slugs = await topCitySlugs(TOP);
   log(`resolved ${slugs.length} city slugs from ${BACKEND}`);

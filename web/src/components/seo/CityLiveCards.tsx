@@ -30,7 +30,10 @@ import type { Forecast, GeoPlace } from "@/lib/types";
 export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: GeoPlace }) {
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   if (!mounted) return null;
 
   // Subtle staggered entrance: each section fades + rises in after the mount gate,

@@ -45,13 +45,18 @@ export function ExploreSection() {
 
   useEffect(() => {
     let alive = true;
-    setLoading(true);
+    const frame = requestAnimationFrame(() => {
+      if (alive) setLoading(true);
+    });
     fetch(`/api/explore?category=${category}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => { if (alive) setRows(d.destinations ?? []); })
       .catch(() => { if (alive) setRows([]); })
       .finally(() => { if (alive) setLoading(false); });
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+    };
   }, [category]);
 
   return (

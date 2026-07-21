@@ -102,9 +102,11 @@ function LanguagePicker() {
   // listbox so the arrow-key contract works immediately.
   useEffect(() => {
     if (!open) return;
-    const i = LOCALES.findIndex((l) => l.code === code);
-    setActive(i >= 0 ? i : 0);
-    const id = window.setTimeout(() => listRef.current?.focus(), 0);
+    const id = window.setTimeout(() => {
+      const i = LOCALES.findIndex((l) => l.code === code);
+      setActive(i >= 0 ? i : 0);
+      listRef.current?.focus();
+    }, 0);
     return () => window.clearTimeout(id);
   }, [open, code]);
 

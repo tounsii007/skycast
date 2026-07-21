@@ -73,7 +73,8 @@ export function SeoWorldStrip({
 
   const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
   useEffect(() => {
-    setPicks(pickRandom(CITIES, SHOW));
+    const frame = requestAnimationFrame(() => setPicks(pickRandom(CITIES, SHOW)));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const { data: briefData } = useDestinationBriefs(picks);

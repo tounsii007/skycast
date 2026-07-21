@@ -533,9 +533,12 @@ export function CountryMap({
   // it would be wrong at dpr≠1. A dedicated identity context keeps the test in
   // the same CSS-px space the Path2D was built in.
   const hitCtxRef = useRef<CanvasRenderingContext2D | null>(null);
-  if (hitCtxRef.current === null && typeof document !== "undefined") {
+  useEffect(() => {
     hitCtxRef.current = document.createElement("canvas").getContext("2d");
-  }
+    return () => {
+      hitCtxRef.current = null;
+    };
+  }, []);
 
   /* ---- hover/tap inspect: pixel-space IDW, inside-country gate, imperative tooltip ---- */
   const inspect = (clientX: number, clientY: number) => {
