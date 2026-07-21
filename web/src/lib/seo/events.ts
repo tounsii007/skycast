@@ -58,6 +58,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "MC",
     when: "late May / early June",
     blurb: "the most prestigious race on the Formula 1 calendar, run through the streets of Monte Carlo",
+    context: "First run in 1929, the circuit winds past the harbour and through the Casino Square, and includes the Fairmont hairpin, the slowest corner in Formula 1.",
     // Race dates are set by the FIA each season and don't follow a clean rule, so the announced
     // race weekends (Fri practice → Sun race) are pinned; the "first weekend of June" rule is
     // only an inexact fallback for unpinned future seasons.
@@ -356,6 +357,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "JP",
     when: "the first Sunday of March",
     blurb: "a World Marathon Major through the heart of Tokyo, typically cold and dry",
+    context: "Launched in 2007, the race joined the World Marathon Majors series and follows a course passing landmarks including the Imperial Palace and Tokyo Tower, finishing near Tokyo Station.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 3, weekday: 0, nth: 1, durationDays: 0 }, ruleExact: false, known: { 2026: ["2026-03-01", "2026-03-01"] } },
     eventType: "SportsEvent",
     primary: { city: "Tokyo", lat: 35.6895, lon: 139.6917 },
@@ -632,6 +634,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "AU",
     when: "mid-January to the first Sunday of February",
     blurb: "the first tennis Grand Slam of the year at Melbourne Park, often brutally hot",
+    context: "Held at Melbourne Park since 1988, the tournament was the first Grand Slam to install retractable roofs on its main courts, allowing play to continue through heat and rain.",
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 1, startDay: 18, durationDays: 14 }, ruleExact: false, known: { 2026: ["2026-01-18", "2026-02-01"] } },
     eventType: "SportsEvent",
     primary: { city: "Melbourne", lat: -37.8221, lon: 144.9787 },
@@ -643,6 +646,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "FR",
     when: "late May to early June",
     blurb: "the French Open, the clay-court Grand Slam at Roland-Garros in Paris",
+    context: "Named after aviator Roland Garros, the Paris venue opened in 1928 and is the only Grand Slam still played on clay; Rafael Nadal won the men's singles title there a record fourteen times.",
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 5, startDay: 24, durationDays: 14 }, ruleExact: false, known: { 2026: ["2026-05-24", "2026-06-07"] } },
     eventType: "SportsEvent",
     primary: { city: "Paris", lat: 48.847, lon: 2.253 },
@@ -911,6 +915,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     // traditional Champs-Élysées finish — anchors the climatology. Dates are pinned where
     // announced; the "first Saturday of July + 3 weeks" fallback is inexact.
     blurb: "cycling's greatest race — three weeks around France, finishing on the Champs-Élysées in Paris",
+    context: "First held in 1903 and organised by Amaury Sport Organisation, the race's overall leader wears the yellow jersey (maillot jaune), a colour chosen to match the newsprint of founding sponsor L'Auto.",
     schedule: {
       kind: "annual",
       rule: { type: "nthWeekday", month: 7, weekday: 6, nth: 1, durationDays: 22 },
@@ -1498,6 +1503,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "BR",
     when: "the days before Ash Wednesday (Feb/Mar)",
     blurb: "the world's biggest carnival — the Sambadrome parades and street blocos of Rio de Janeiro",
+    context: "The Sambadrome Marquês de Sapucaí, designed by Oscar Niemeyer and opened in 1984, hosts the competitive parades of Rio's samba schools, which are judged over two nights during the festivities.",
     // Friday before Ash Wednesday (Easter − 51) through Ash Wednesday (Easter − 46).
     schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -51, endOffset: -46 } },
     eventType: "Festival",
@@ -1677,6 +1683,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "BE",
     when: "the last two weekends of July",
     blurb: "the world's biggest electronic-music festival, staged in Boom near Antwerp",
+    context: "First staged in 2005 at De Schorre recreation park, the festival is known for its elaborately themed main stage, which changes design each year and draws attendees from over 200 countries.",
     schedule: {
       kind: "annual",
       rule: { type: "fixed", startMonth: 7, startDay: 18, durationDays: 9 },
@@ -8554,6 +8561,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "Patriots' Day (third Monday of April)",
     blurb: "the world's oldest annual marathon, run on Patriots' Day from Hopkinton to Boston",
+    context: "First run in 1897 and organised by the Boston Athletic Association, the course is famed for Heartbreak Hill near Newton and requires most entrants to run a qualifying time.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 4, weekday: 1, nth: 3, durationDays: 0 } },
     eventType: "SportsEvent",
     primary: { city: "Boston", lat: 42.3601, lon: -71.0589 },
@@ -8614,6 +8622,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "two weekends in April",
     blurb: "the desert music-and-arts festival in Indio, California, across two weekends",
+    context: "Held at the Empire Polo Club in the Coachella Valley since 1999, the festival is promoted by Goldenvoice and repeats an identical line-up across its two consecutive weekends.",
     schedule: {
       kind: "annual",
       rule: { type: "nthWeekday", month: 4, weekday: 5, nth: 2, durationDays: 9 },
@@ -8748,6 +8757,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CN",
     when: "the new moon between late Jan and mid-Feb",
     blurb: "the Spring Festival — the most important holiday in China, celebrated over a week",
+    context: "Marking the start of the lunar calendar, the holiday triggers the Chunyun travel period, the world's largest annual human migration, as people return home for family reunion dinners.",
     // Lunisolar: no clean Gregorian rule, so the dates are pinned per year (the fixed-Feb
     // fallback only keeps unpinned future years alive, flagged provisional).
     schedule: {
