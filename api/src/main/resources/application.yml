@@ -50,9 +50,12 @@ logging:
   pattern:
     level: "%5p [%X{correlationId:-}]"
 
-# Upstream weather providers (all keyless).
+# Upstream weather providers (free tier by default; commercial Open-Meteo is optional).
 skycast:
   user-agent: "weathervio-api/1.0 (https://weathervio.com)"
+  sitemap:
+    # Keep sitemap discovery aligned with the page-level noindex floor. May be raised, not lowered.
+    min-pop: ${SKYCAST_SITEMAP_MIN_POP:2000}
   # Allowed browser origins for the public read API (comma-separated). Defaults to the real known
   # Weathervio front-ends — the production web app and the Next.js dev server — NOT a "*" wildcard, so a
   # browser on an arbitrary origin can't read responses. Override per-environment via the
@@ -65,6 +68,9 @@ skycast:
     air-quality: https://air-quality-api.open-meteo.com/v1/air-quality
     met-no: https://api.met.no/weatherapi/locationforecast/2.0/compact
     rainviewer: https://api.rainviewer.com/public/weather-maps.json
+    # Optional commercial key: switches every Open-Meteo family host to customer-* and
+    # appends apikey server-side. Never pass this value to either browser bundle.
+    api-key: ${OPEN_METEO_API_KEY:}
   # Outbound Apache HttpClient 5 pool. Default is 5/route — too small for the 12-way /explore
   # fan-out that mostly targets one host. Size per-route above the largest fan-out, with headroom.
   http-pool:
@@ -110,6 +116,8 @@ skycast:
     fallback-host: https://tilecache.rainviewer.com
     radar-tile-suffix: "/256/{z}/{x}/{y}/4/1_1.png"
     satellite-tile-suffix: "/256/{z}/{x}/{y}/0/0_0.png"
+  internal-api:
+    token: ${SKYCAST_INTERNAL_API_TOKEN:}
   # Per-IP token-bucket rate limit on /api/v1/** (RateLimitFilter). A client may burst up to
   # `burst` requests, replenished at `requests-per-minute`. In-memory + single-instance only —
   # a multi-instance deployment needs a shared store (bucket4j + Redis/Hazelcast). Set

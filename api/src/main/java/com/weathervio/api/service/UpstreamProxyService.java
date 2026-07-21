@@ -1,17 +1,20 @@
 package com.weathervio.api.service;
 
 import com.weathervio.api.exception.UpstreamException;
+import com.weathervio.api.client.OpenMeteoUrls;
+import com.weathervio.api.config.WeathervioProperties;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /**
- * Generic same-shape passthrough to the keyless upstream providers the Weathervio clients
+ * Generic same-shape passthrough to upstream providers the Weathervio clients
  * use. The web app (and mobile) route their data fetches through here instead of calling
  * a provider directly, so no client — browser, web server or device — ever touches a
  * weather/geocode provider: all provider access, the contact User-Agent, connection
@@ -23,15 +26,15 @@ import org.springframework.web.client.RestClientException;
 @Service
 public class UpstreamProxyService {
 
-    /** Keyless upstream endpoints the clients build requests from (mirrors web `OM`/`RADAR`/`REVGEO`/met.no). */
+    /** Upstream endpoints the clients build requests from (mirrors web `OM`/`RADAR`/`REVGEO`/met.no). */
     public enum Host {
         // Open-Meteo family
-        FORECAST("https://api.open-meteo.com/v1/forecast"),
-        AIR_QUALITY("https://air-quality-api.open-meteo.com/v1/air-quality"),
-        MARINE("https://marine-api.open-meteo.com/v1/marine"),
-        ARCHIVE("https://archive-api.open-meteo.com/v1/archive"),
-        ENSEMBLE("https://ensemble-api.open-meteo.com/v1/ensemble"),
-        GEOCODING("https://geocoding-api.open-meteo.com/v1/search"),
+        FORECAST("https://api.open-meteo.com/v1/forecast", true),
+        AIR_QUALITY("https://air-quality-api.open-meteo.com/v1/air-quality", true),
+        MARINE("https://marine-api.open-meteo.com/v1/marine", true),
+        ARCHIVE("https://archive-api.open-meteo.com/v1/archive", true),
+        ENSEMBLE("https://ensemble-api.open-meteo.com/v1/ensemble", true),
+        GEOCODING("https://geocoding-api.open-meteo.com/v1/search", true),
         // Other keyless providers
         MET_NO("https://api.met.no/weatherapi/locationforecast/2.0/compact"),
         RAINVIEWER("https://api.rainviewer.com/public/weather-maps.json"),
@@ -39,16 +42,34 @@ public class UpstreamProxyService {
         ATLAS("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
 
         private final String base;
+        private final boolean openMeteo;
 
         Host(String base) {
+            this(base, false);
+        }
+
+        Host(String base, boolean openMeteo) {
             this.base = base;
+            this.openMeteo = openMeteo;
         }
     }
 
     private final RestClient http;
+    private final String openMeteoApiKey;
 
+    @Autowired
+    public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props) {
+        this(builder, props.upstream() == null ? null : props.upstream().apiKey());
+    }
+
+    /** Backwards-compatible constructor for focused unit tests (free-tier URLs). */
     public UpstreamProxyService(RestClient.Builder builder) {
+        this(builder, (String) null);
+    }
+
+    private UpstreamProxyService(RestClient.Builder builder, String openMeteoApiKey) {
         this.http = builder.build();
+        this.openMeteoApiKey = openMeteoApiKey;
     }
 
     /**
@@ -121,7 +142,15 @@ public class UpstreamProxyService {
         if (query != null && query.length() > MAX_QUERY_LEN) {
             return ResponseEntity.badRequest().body("{\"error\":\"query_too_long\"}");
         }
-        String url = host.base + (query == null || query.isBlank() ? "" : "?" + query);
+        if (host.openMeteo && query != null
+                && query.matches("(?i)(?:^|.*&)apikey(?:=.*)?(?:&.*|$)")) {
+            return ResponseEntity.badRequest().body("{\"error\":\"reserved_parameter\"}");
+        }
+        String base = host.openMeteo
+                ? OpenMeteoUrls.endpoint(host.base, openMeteoApiKey)
+                : host.base;
+        String url = base + (query == null || query.isBlank() ? "" : "?" + query);
+        if (host.openMeteo) url = OpenMeteoUrls.authenticate(url, openMeteoApiKey);
         // Build a concrete URI so RestClient does NOT treat a crafted '{' in the raw query as a
         // URI-template placeholder (that path threw a 500; the host itself stays fixed, so this
         // is not an SSRF, only input-hygiene + a clean 400 on malformed queries).

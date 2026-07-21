@@ -10,9 +10,10 @@ import "server-only";
 // unreachable, timeout, non-200. The base URL is the SERVER-side origin WEATHERVIO_BACKEND_ORIGIN
 // (e.g. http://api:8080), NOT the public NEXT_PUBLIC_ one — these calls never leave the private network.
 import type { City } from "@/lib/world-cities";
+import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "./internal-auth";
 
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
-const PLACES = BASE ? `${BASE}/api/v1/places` : "";
+const PLACES = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/places` : "";
 // Interactive reads (resolve, top-N, nearby, in-view) must stay snappy so a page never hangs.
 const TIMEOUT_MS = 6000;
 // Whole-table SSG/sitemap aggregates (indexable count, chunk boundaries, path streams, country
@@ -80,7 +81,7 @@ async function get<T>(path: string, params?: Query, revalidate = 3600, timeoutMs
   try {
     const res = await fetch(`${PLACES}${path}${qs(params)}`, {
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { accept: "application/json" },
+      headers: INTERNAL_ACCEPT_HEADERS,
       next: { revalidate },
     });
     if (!res.ok) return null;

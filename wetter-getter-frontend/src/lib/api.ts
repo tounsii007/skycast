@@ -12,12 +12,15 @@ import { rankDestinations, type ExploreCategory, type RankedDestination } from "
 //   2. Open-Meteo public APIs          (the exact upstreams the backend proxies) — dev default
 //   3. deterministic mock              (fully offline) — last resort
 //
-// Everything is server-side (this module is `server-only`), so there is no CORS and
-// no API key. Next's fetch cache (revalidate) keeps upstream calls cheap.
+// Everything is server-side (this module is `server-only`), so there is no CORS.
+// In Docker, raw Open-Meteo passthroughs go through the shared Java cache.
 
 const BACKEND_URL = process.env.BACKEND_URL; // e.g. http://localhost:8080/api/v1
+const INTERNAL_API_TOKEN = process.env.SKYCAST_INTERNAL_API_TOKEN?.trim();
 const OM_FORECAST = "https://api.open-meteo.com/v1/forecast";
-const OM_AIR = "https://air-quality-api.open-meteo.com/v1/air-quality";
+const OM_AIR = BACKEND_URL
+  ? `${BACKEND_URL}/om/air-quality`
+  : "https://air-quality-api.open-meteo.com/v1/air-quality";
 const OM_MARINE = "https://marine-api.open-meteo.com/v1/marine";
 
 const TIMEOUT_MS = 6000;
@@ -36,7 +39,10 @@ async function fetchJson(url: string, revalidate: number): Promise<any> {
   const ctrl = new AbortController();
   const to = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, next: { revalidate } });
+    const headers = BACKEND_URL && INTERNAL_API_TOKEN && url.startsWith(BACKEND_URL)
+      ? { "X-Skycast-Internal-Token": INTERNAL_API_TOKEN }
+      : undefined;
+    const res = await fetch(url, { headers, signal: ctrl.signal, next: { revalidate } });
     if (!res.ok) throw new Error(`upstream ${res.status}`);
     return await res.json();
   } finally {
@@ -267,16 +273,9 @@ function isCompleteAir(a: unknown): a is AirQuality {
 }
 
 export async function getAir(lat: number, lon: number): Promise<AirQuality> {
-  if (BACKEND_URL) {
-    try {
-      const a = await fetchJson(`${BACKEND_URL}/air-quality?lat=${lat}&lon=${lon}`, 1800);
-      // Only trust the backend when it carries the full chart shape; otherwise use Open-Meteo
-      // (the same upstream the backend proxies), which always builds aqiTabs/pollenHours/…
-      if (isCompleteAir(a)) return a;
-    } catch { /* fall through */ }
-  }
   try {
-    return await openMeteoAir(lat, lon);
+    const a = await openMeteoAir(lat, lon);
+    return isCompleteAir(a) ? a : mockAir(lat, lon);
   } catch {
     return mockAir(lat, lon);
   }

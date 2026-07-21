@@ -15,13 +15,14 @@ public record WeathervioProperties(
         Radar radar,
         RateLimit rateLimit
 ) {
-    /** Upstream provider base URLs (all keyless). */
+    /** Upstream provider base URLs plus the optional server-side Open-Meteo customer key. */
     public record Upstream(
             String forecast,
             String geocoding,
             String airQuality,
             String metNo,
-            String rainviewer
+            String rainviewer,
+            String apiKey
     ) {}
 
     /** Outbound Apache HttpClient 5 connection-pool sizing + timeouts — see {@code HttpClientConfig}. */

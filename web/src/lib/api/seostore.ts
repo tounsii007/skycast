@@ -1,16 +1,17 @@
 import "server-only";
+import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED, INTERNAL_JSON_HEADERS } from "./internal-auth";
 // SERVER-ONLY client for the Java SEO-history store (/api/v1/seo/*). The SOLE path for the nightly
 // GSC/AdSense ingest + the ops-dashboard trend reads; lib/seo/seo-store calls these and nothing
 // else — no node-postgres fallback. A null/undefined return signals a backend hiccup and the reads
 // degrade to empty. Server-side origin only.
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
-const SEO = BASE ? `${BASE}/api/v1/seo` : "";
+const SEO = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/seo` : "";
 const TIMEOUT_MS = 8000;
 
 async function get<T>(path: string): Promise<T | null> {
   if (!SEO) return null;
   try {
-    const res = await fetch(`${SEO}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { accept: "application/json" } });
+    const res = await fetch(`${SEO}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: INTERNAL_ACCEPT_HEADERS });
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch {
@@ -23,7 +24,7 @@ async function post(path: string, body: unknown): Promise<{ count: number } | nu
   try {
     const res = await fetch(`${SEO}${path}`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: INTERNAL_JSON_HEADERS,
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

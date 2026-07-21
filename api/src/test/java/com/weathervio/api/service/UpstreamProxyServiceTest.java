@@ -65,4 +65,19 @@ class UpstreamProxyServiceTest {
         assertThat(res.getBody()).contains("query_too_long");
         server.verify();
     }
+
+    @Test
+    void refusesCallerSuppliedApiKeysWithoutHittingUpstream() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        UpstreamProxyService svc = new UpstreamProxyService(builder);
+        server.expect(never(), requestTo(containsString("open-meteo")));
+
+        ResponseEntity<String> res = svc.fetch(
+                UpstreamProxyService.Host.FORECAST, "latitude=1&apikey=attacker");
+
+        assertThat(res.getStatusCode().value()).isEqualTo(400);
+        assertThat(res.getBody()).contains("reserved_parameter");
+        server.verify();
+    }
 }

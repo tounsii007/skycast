@@ -134,24 +134,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if (!uri.startsWith(ApiPaths.API_V1 + "/")) {
             return true;
         }
-        // The SEO/places + app-state APIs are INTERNAL server-to-server surfaces: the Next.js SSR
-        // tier calls them to render pages / build the sitemap / persist RUM+feedback+push, so a
-        // public per-browser-IP limit would throttle the app's OWN traffic. Exempt them ONLY for a
-        // genuine internal caller — a private/loopback socket peer with NO forwarding header. Public
-        // traffic reaches the api through nginx, which ALWAYS appends X-Forwarded-For, so browser
-        // hits to these paths keep being limited by real IP.
-        return isInternalApi(uri) && isDirectInternalCall(request);
-    }
-
-    /** The internal server-to-server API surfaces (SEO/places + app-state writes). */
-    private static boolean isInternalApi(String uri) {
-        String base = ApiPaths.API_V1;
-        return uri.startsWith(base + "/places/")
-                || uri.startsWith(base + "/vitals")
-                || uri.startsWith(base + "/feedback")
-                || uri.startsWith(base + "/push/")
-                || uri.startsWith(base + "/seo/")
-                || uri.startsWith(base + "/stats/");
+        // All direct private-network calls are our SSR tiers, including weather, place and app-state
+        // endpoints. Public nginx calls always carry a forwarding header and remain limited.
+        return isDirectInternalCall(request);
     }
 
     /** True when the request came DIRECTLY from a trusted internal peer (no proxy header, and the

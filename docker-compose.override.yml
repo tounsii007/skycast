@@ -35,6 +35,7 @@ services:
     environment:
       NODE_OPTIONS: --max-old-space-size=896
     deploy:
+      replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
         # 1.0→1.5 CPU/replica: full-page render/serialize was CPU-bound (~22 req/s plateau at 1 CPU).
         # Vertical bump (not a 3rd replica) keeps RAM flat on this tight-free-RAM host. Memory unchanged.
@@ -47,6 +48,14 @@ services:
       resources:
         limits: { cpus: "0.6", memory: 640M }
         reservations: { memory: 224M }
+  wetter-getter:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=640
+    deploy:
+      replicas: ${WETTER_GETTER_REPLICAS:-2}
+      resources:
+        limits: { cpus: '0.8', memory: 768M }
+        reservations: { memory: 192M }
   proxy:
     deploy:
       resources:

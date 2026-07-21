@@ -1,11 +1,12 @@
 import "server-only";
+import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED, INTERNAL_JSON_HEADERS } from "./internal-auth";
 // SERVER-ONLY client for the Java telemetry store (/api/v1/stats/*) — per-endpoint API counters
 // (api_stats) + frontend view hits (view_stats). This is the SOLE path: the Next.js tier no longer
 // touches Postgres. Writes are buffered flushes (best-effort — a flush failure keeps the buffer for
 // the next tick, never throwing into a request); reads back the ops-dashboard rollups. Server-side
 // origin only (WEATHERVIO_BACKEND_ORIGIN, e.g. http://api:8080).
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
-const STATS = BASE ? `${BASE}/api/v1/stats` : "";
+const STATS = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/stats` : "";
 const TIMEOUT_MS = 8000;
 
 /** POST a flush batch. Returns true on success; false (and never throws) so the caller can retry. */
@@ -14,7 +15,7 @@ async function post(path: string, body: unknown): Promise<boolean> {
   try {
     const res = await fetch(`${STATS}${path}`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: INTERNAL_JSON_HEADERS,
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -29,7 +30,7 @@ async function get<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${STATS}${path}`, {
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { accept: "application/json" },
+      headers: INTERNAL_ACCEPT_HEADERS,
       cache: "no-store",
     });
     if (!res.ok) return null;

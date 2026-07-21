@@ -133,6 +133,20 @@ class RateLimitFilterTest {
     }
 
     @Test
+    void directInternalWeatherCallsAreExemptFromRateLimit() throws Exception {
+        RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);
+        FilterChain chain = mock(FilterChain.class);
+
+        for (int i = 0; i < 10; i++) {
+            MockHttpServletResponse res = new MockHttpServletResponse();
+            filter.doFilter(request(API, "172.20.0.6"), res, chain);
+            assertThat(res.getStatus()).isEqualTo(200);
+        }
+        assertThat(filter.trackedClients()).isZero();
+        verify(chain, times(10)).doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
     void proxiedPlacesCallsStayRateLimited() throws Exception {
         // A /places hit that arrived via nginx carries X-Forwarded-For → it is PUBLIC traffic and
         // stays limited by the real client IP.

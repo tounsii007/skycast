@@ -157,14 +157,14 @@ public class SeoService {
     }
 
     // ── Sitemap path generators ──────────────────────────────────────────────────
-    // Env-configurable population floor (SITEMAP_MIN_POP → skycast.sitemap.min-pop, default 1)
-    // so the long tail can be RELEASED IN STAGES. Applied IDENTICALLY across count / keyset page /
-    // chunk boundaries or the chunks disagree. Clamped to >= 1 (pop=0 placeholders are noindex).
-    @Value("${skycast.sitemap.min-pop:1}")
+    // Env-configurable population floor (SITEMAP_MIN_POP → skycast.sitemap.min-pop, default 2000).
+    // It may be raised for staged releases, but never lowered below the page-level index gate.
+    // Applied identically across count / keyset page / chunk boundaries so chunks cannot disagree.
+    @Value("${skycast.sitemap.min-pop:2000}")
     private long minPopConfig;
 
     public long sitemapMinPop() {
-        return Math.max(1, minPopConfig);
+        return Math.max(2000, minPopConfig);
     }
 
     public List<String> allRegionPaths() { return places.allRegionPaths(); }

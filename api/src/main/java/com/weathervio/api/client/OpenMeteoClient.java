@@ -56,9 +56,11 @@ public class OpenMeteoClient {
 
     private final RestClient http;
     private final WeathervioProperties props;
+    private final String apiKey;
 
     public OpenMeteoClient(RestClient.Builder builder, WeathervioProperties props) {
         this.props = props;
+        this.apiKey = props.upstream().apiKey();
         this.http = builder.build();
     }
 
@@ -80,8 +82,11 @@ public class OpenMeteoClient {
                     unless = "#result == null || (#result.path('results').isArray() && !#result.path('results').isEmpty())")
     })
     public JsonNode geocode(String query) {
+        String url = OpenMeteoUrls.authenticate(
+                OpenMeteoUrls.endpoint(props.upstream().geocoding(), apiKey)
+                        + "?name={q}&count=10&language=en&format=json", apiKey);
         JsonNode root = http.get()
-                .uri(props.upstream().geocoding() + "?name={q}&count=10&language=en&format=json", query)
+                .uri(url, query)
                 .retrieve()
                 .body(JsonNode.class);
         return guardErrorFlag(root, "geocode " + query);
@@ -103,12 +108,13 @@ public class OpenMeteoClient {
     @Cacheable(cacheNames = "om-forecast", key = "#lat + ',' + #lon + ',' + (#tz == null ? '' : #tz)")
     public JsonNode forecast(double lat, double lon, String tz) {
         String zone = (tz != null && tz.contains("/")) ? tz : "auto";
-        String url = props.upstream().forecast()
+        String url = OpenMeteoUrls.endpoint(props.upstream().forecast(), apiKey)
                 + "?latitude={lat}&longitude={lon}"
                 + "&current=" + CURRENT
                 + "&hourly=" + HOURLY
                 + "&daily=" + DAILY
                 + "&timezone={tz}&forecast_days=15";
+        url = OpenMeteoUrls.authenticate(url, apiKey);
         JsonNode root = http.get().uri(url, lat, lon, zone).retrieve().body(JsonNode.class);
         return guardSections(root, "forecast", lat, lon, "current", "hourly", "daily");
     }
@@ -118,11 +124,12 @@ public class OpenMeteoClient {
     // See forecast(): guardSections precludes a null result, so the unless guard was dead code.
     @Cacheable(cacheNames = "om-brief", key = "#lat + ',' + #lon")
     public JsonNode brief(double lat, double lon) {
-        String url = props.upstream().forecast()
+        String url = OpenMeteoUrls.endpoint(props.upstream().forecast(), apiKey)
                 + "?latitude={lat}&longitude={lon}"
                 + "&current=" + BRIEF_CURRENT
                 + "&daily=" + BRIEF_DAILY
                 + "&timezone=auto&forecast_days=1";
+        url = OpenMeteoUrls.authenticate(url, apiKey);
         JsonNode root = http.get().uri(url, lat, lon).retrieve().body(JsonNode.class);
         return guardSections(root, "brief", lat, lon, "current", "daily");
     }
@@ -132,9 +139,10 @@ public class OpenMeteoClient {
     // See forecast(): guardSections precludes a null result, so the unless guard was dead code.
     @Cacheable(cacheNames = "om-air", key = "#lat + ',' + #lon")
     public JsonNode airQuality(double lat, double lon) {
-        String url = props.upstream().airQuality()
+        String url = OpenMeteoUrls.endpoint(props.upstream().airQuality(), apiKey)
                 + "?latitude={lat}&longitude={lon}&current=" + AIR
                 + "&hourly=us_aqi&forecast_days=2&timezone=auto";
+        url = OpenMeteoUrls.authenticate(url, apiKey);
         JsonNode root = http.get().uri(url, lat, lon).retrieve().body(JsonNode.class);
         return guardSections(root, "air-quality", lat, lon, "current");
     }

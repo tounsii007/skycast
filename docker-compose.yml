@@ -101,6 +101,9 @@ services:
     image: skycast-api:latest
     environment:
       SERVER_PORT: "8080"
+      SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
+      SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}
       # Production hardening profile (Swagger off, CORS without localhost, XFF pinning).
       SPRING_PROFILES_ACTIVE: prod
       # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.
@@ -153,6 +156,8 @@ services:
       # its keyless passthrough (/api/v1/om/*, /ext/*) and ALL place/SEO/app-state/telemetry through
       # /api/v1/* — the Next server never calls Open-Meteo/MET or Postgres directly. No fallback.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
+      SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
+      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
     env_file:
       - path: ./web/.env.local
         required: false
@@ -198,6 +203,8 @@ services:
       # proxies weather (/om/*, /ext/*) AND place/SEO/app-state data (/api/v1/*) through Java, so it
       # needs no Postgres of its own. Reached over the edge network via the compose DNS name.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
+      SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
+      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
     env_file:
       - path: ./web/.env.local
         required: false
@@ -228,15 +235,17 @@ services:
     entrypoint: ["sh", "-c"]
     command:
       - |
-        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, every $${WARM_INTERVAL:-21600}s)"
+        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, every $${WARM_INTERVAL:-240}s)"
         sleep 20
         while true; do
           node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} || echo "[warmer] run exited non-zero"
-          sleep $${WARM_INTERVAL:-21600}
+          sleep $${WARM_INTERVAL:-240}
         done
     environment:
-      SITE_ORIGIN: http://frontend:3000
+      SITE_ORIGIN: ${WEATHERVIO_WARM_ORIGIN:-https://proxy}
+      NODE_TLS_REJECT_UNAUTHORIZED: ${WEATHERVIO_WARM_TLS_INSECURE:-1}
       BACKEND_ORIGIN: http://api:8080
+      SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
     depends_on:
       frontend:
         condition: service_healthy
@@ -250,7 +259,6 @@ services:
   # private network and uses the shared Spring backend as its PRIMARY weather
   # source (BACKEND_URL is server-side only, so the docker DNS name suffices).
   wetter-getter:
-    container_name: wettergetter
     build:
       context: ./wetter-getter-frontend
       dockerfile: Dockerfile
@@ -259,18 +267,22 @@ services:
       NODE_ENV: production
       PORT: "3000"
       BACKEND_URL: http://api:8080/api/v1
+      SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
       POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-6}
+      DB_LOOKUP_CACHE_MAX: ${DB_LOOKUP_CACHE_MAX:-20000}
       NEXT_PUBLIC_SITE_URL: ${WETTERGETTER_SITE_URL:-https://wettergetter.de}
     depends_on:
       postgres:
         condition: service_healthy
       api:
         condition: service_started
+    labels:
+      autoheal: 'true'
     networks: [edge, internal]
     restart: unless-stopped
 
