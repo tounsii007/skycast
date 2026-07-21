@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, cityIsIndexable } from "@/lib/seo/place-format";
+import { countryName, cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
+import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { isForecastVariant, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
-import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
+import { getForecastCached } from "@/lib/seo/air-cached";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { hasForecastData } from "@/lib/seo/data-quality";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -63,14 +65,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       const title = VARIANT_META.metaTitle[variant](r.city.name);
       const description = VARIANT_META.metaDesc[variant](r.city.name, country);
       const canonical = `${SITE_URL}${basePath}/${variant}`;
+      const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon)), VARIANT_MIN_POP);
+      const indexable = !robots;
       return {
         title,
         description,
-        robots: seoRobots(r.city.pop, VARIANT_MIN_POP),
+        robots,
         // Self-canonical variant URL + a full hreflang cluster at the VARIANT path
         // (all SEO languages carry variant copy, so no alternate 404s). Variant OG
         // card gets the variant title so the social preview matches the page.
-        alternates: { canonical, languages: pathHreflang(`${basePath}/${variant}`, SITE_URL) },
+        alternates: indexable
+          ? { canonical, languages: pathHreflang(`${basePath}/${variant}`, SITE_URL) }
+          : { canonical },
         openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, variant) },
         twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, variant) },
       };
@@ -79,11 +85,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = t.metaTitle(r.city.name);
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
+    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon)), PRIMARY_CITY_MIN_POP);
+    const indexable = !robots;
     return {
       title,
       description,
-      robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
-      alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
+      robots,
+      alternates: indexable ? { canonical, languages: pathHreflang(basePath, SITE_URL) } : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title) },
     };
@@ -96,10 +104,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
     const regPath = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}${regPath}`;
+    const indexable = (await citiesInRegion(reg.countryCode, reg.regionSlug, 5)).length >= 5;
     return {
       title,
       description,
-      alternates: { canonical, languages: pathHreflang(regPath, SITE_URL) },
+      robots: indexable ? undefined : { index: false, follow: true },
+      alternates: indexable ? { canonical, languages: pathHreflang(regPath, SITE_URL) } : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country) },
     };
@@ -115,11 +125,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
     const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
     const description = variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country);
+    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const indexable = !robots;
     return {
       title,
       description,
-      robots: variant ? seoRobots(fb.pop, VARIANT_MIN_POP) : (cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true }),
-      alternates: { canonical, languages: pathHreflang(`${basePath}${variant ? `/${variant}` : ""}`, SITE_URL) },
+      robots,
+      alternates: indexable
+        ? { canonical, languages: pathHreflang(`${basePath}${variant ? `/${variant}` : ""}`, SITE_URL) }
+        : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
     };

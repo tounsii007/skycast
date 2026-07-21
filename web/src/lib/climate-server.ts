@@ -49,6 +49,18 @@ const cache = new Map<string, Entry>();
 // replica's warm result serves ALL replicas and survives restarts. Past years are immutable → cached
 // 30 days in Redis (memory-conscious vs the 1-year L1); current/future year uses the short window.
 const PAST_REDIS_TTL_S = Number(process.env.CLIMATE_PAST_REDIS_TTL_S) > 0 ? Number(process.env.CLIMATE_PAST_REDIS_TTL_S) : 30 * 24 * 60 * 60;
+/** Whole-operation deadline for the proxied climate brief. Next replaces the build-time global
+ * fetch wrapper while installing its cache, so the signal must originate here to guarantee that
+ * an unreachable SITE_URL cannot hold an SSG worker until Next's 300-second page timeout. */
+const CLIMATE_BRIEF_TIMEOUT_MS = Math.max(
+  2_000,
+  Math.min(120_000, Number(process.env.CLIMATE_BRIEF_TIMEOUT_MS) || 15_000),
+);
+
+function climateBriefSignal(signal?: AbortSignal): AbortSignal {
+  const deadline = AbortSignal.timeout(CLIMATE_BRIEF_TIMEOUT_MS);
+  return signal ? AbortSignal.any([signal, deadline]) : deadline;
+}
 
 /** Abort-aware delay for the retry backoff. */
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
@@ -92,6 +104,10 @@ export async function getClimateBrief(
     }
   }
 
+  // Apply one deadline to the complete compute/retry sequence. Passing it into getClimate means
+  // every underlying fetch receives a real caller signal even after Next patches global fetch.
+  const fetchSignal = climateBriefSignal(signal);
+
   // The keyless ERA5 archive is rate-limited (each brief = 3 multi-decade pulls), so
   // a brief 429 burst would otherwise fail the view. Retry transient rate-limits /
   // 5xx with backoff before giving up; non-retriable errors (bad coords, abort)
@@ -99,10 +115,10 @@ export async function getClimateBrief(
   const delays = [0, 700, 1800];
   let climate: Climate | null = null;
   for (let i = 0; i < delays.length; i++) {
-    if (signal?.aborted) throw new DOMException("aborted", "AbortError");
-    if (delays[i]) await sleep(delays[i], signal);
+    if (fetchSignal.aborted) throw fetchSignal.reason;
+    if (delays[i]) await sleep(delays[i], fetchSignal);
     try {
-      climate = await getClimate(lat, lon, year, signal, new Date(), origin, core ? { skipTrend: true } : undefined);
+      climate = await getClimate(lat, lon, year, fetchSignal, new Date(), origin, core ? { skipTrend: true } : undefined);
       break;
     } catch (e) {
       const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);

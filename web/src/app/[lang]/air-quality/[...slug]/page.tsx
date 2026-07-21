@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getAirExtCached } from "@/lib/seo/air-cached";
+import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -25,11 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = ps(lang, "aqi.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/air-quality/");
   const canonical = `${SITE_URL}/${lang}${path}`;
+  const ext = await getAirExtCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasAirQualityData(ext));
   return {
-    robots: cityIndexRobots(city),
+    robots,
     title,
     description,
-    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title) },
   };

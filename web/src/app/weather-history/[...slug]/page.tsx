@@ -6,8 +6,9 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
+import { hasHistoryData } from "@/lib/seo/data-quality";
 import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
@@ -49,12 +50,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Also noindex when the recent history is unavailable/empty (transient failure → thin
   // fallback), on top of the population gate. Shared per-request fetch, reused by the page.
   const h = await getHistoryCached(city.lat, city.lon, 21);
-  const hasHistory = !!h && h.days.length > 0;
+  const hasHistory = hasHistoryData(h);
+  const robots = cityDataRobots(city, hasHistory);
   return {
-    robots: cityIndexRobots(city) ?? (hasHistory ? undefined : { index: false, follow: true }),
+    robots,
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(city.name, country) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country) },
   };
@@ -69,7 +71,7 @@ export default async function HistoryPage({ params }: Props) {
   // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
   const h = await getHistoryCached(city.lat, city.lon, 21);
 
-  if (!h || h.days.length === 0) {
+  if (!h || !hasHistoryData(h)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/weather-history/") }]),
       placeLd(city),

@@ -4,6 +4,12 @@ import type { Locale } from "@/i18n/config";
 import { codeToLabel } from "./weather";
 import { NARRATIVE_TEMPLATES, DATA_SOURCE_NOTE } from "./narrative-locales";
 
+const BACKEND_URL = process.env.BACKEND_URL;
+const INTERNAL_API_TOKEN = process.env.SKYCAST_INTERNAL_API_TOKEN?.trim();
+const ARCHIVE_URL = BACKEND_URL
+  ? `${BACKEND_URL}/om/archive`
+  : "https://archive-api.open-meteo.com/v1/archive";
+
 // Interpolate {placeholders} in a narrative fragment (values are pre-formatted).
 const subN = (t: string, v: Record<string, string | number>) =>
   (t ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
@@ -89,12 +95,15 @@ export async function getClimate(lat: number, lon: number): Promise<MonthClimate
     const start = new Date(Date.UTC(end.getUTCFullYear() - 1, end.getUTCMonth() + 1, 1));
     const fmt = (d: Date) => d.toISOString().slice(0, 10);
     const url =
-      `https://archive-api.open-meteo.com/v1/archive?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}` +
+      `${ARCHIVE_URL}?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}` +
       `&start_date=${fmt(start)}&end_date=${fmt(end)}` +
       `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 6000);
-    const res = await fetch(url, { signal: ctrl.signal, next: { revalidate: 2592000 } });
+    const headers = BACKEND_URL && INTERNAL_API_TOKEN
+      ? { "X-Skycast-Internal-Token": INTERNAL_API_TOKEN }
+      : undefined;
+    const res = await fetch(url, { headers, signal: ctrl.signal, next: { revalidate: 2592000 } });
     clearTimeout(timer);
     if (!res.ok) return null;
     const j = await res.json();

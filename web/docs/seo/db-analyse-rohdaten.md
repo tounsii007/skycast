@@ -1,5 +1,9 @@
 # DB-Analyse — Rohdaten (Postgres `skycast`)
 
+> **Historischer Datenbank-Snapshot:** Die aktuelle Freigabe nutzt 2.000 Einwohner für primäre
+> Stadtseiten, 50.000 für sekundäre Stadtseiten und höchstens 20.000 Compare-Paare. Nur Englisch
+> ist veröffentlicht. Die folgenden Counts sind keine aktuelle Indexprognose.
+
 Erhoben per `docker exec skycast-postgres psql -U skycast -d skycast` gegen den laufenden
 Container (`postgres:17-alpine`, healthy, `127.0.0.1:5432`). Stand: siehe Git-Commit-Datum.
 

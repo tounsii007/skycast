@@ -25,6 +25,15 @@ export const isPollenCoverage = (lat?: number, lon?: number): boolean =>
   lat >= POLLEN_BOX.minLat && lat <= POLLEN_BOX.maxLat &&
   lon >= POLLEN_BOX.minLon && lon <= POLLEN_BOX.maxLon;
 
+/** True only when at least one real current allergen reading exists. Zero is valid data;
+ * missing/all-null pollen payloads are not. Kept structural so callers need no server type. */
+export function hasPollenData(value: unknown): boolean {
+  if (!value || typeof value !== "object" || !("current" in value)) return false;
+  const current = (value as { current?: { pollen?: Record<string, unknown> } }).current;
+  const pollen = current?.pollen;
+  return !!pollen && Object.values(pollen).some((v) => typeof v === "number" && Number.isFinite(v));
+}
+
 /** True when the country has Open-Meteo pollen coverage (Europe). Coarse fallback — prefer
  *  isPollenCoverage(lat, lon) when coordinates are available (it handles overseas territories). */
 export const isPollenRegion = (countryCode?: string): boolean =>

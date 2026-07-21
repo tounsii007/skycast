@@ -5,13 +5,14 @@ import "server-only";
 // robots.txt) import from here so the chunk count can never drift between them.
 import {
   allCountrySlugs,
-  shadowedCityPaths,
-  allRegionPaths,
   topWorldCities,
   topCityPaths,
   cityPathsAbovePop,
+  cityCounts,
 } from "@/lib/db/seo";
-import { citySlug } from "@/lib/seo/place-format";
+import { cityPath, citySlug } from "@/lib/seo/place-format";
+import { SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
+import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
@@ -22,6 +23,7 @@ import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
+import { countryCcFromSlug } from "@/lib/seo/country-slug";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
 export const CHUNK = 25000;
@@ -66,7 +68,7 @@ export interface SitemapCategory {
 
 const ACTIVITIES = ["hiking", "running", "cycling", "camping", "grilling"];
 const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
-const NEWS_TOPICS = ["weather", "heatwave-europe", "storm-germany"];
+const NEWS_TOPICS = ["heatwave-europe", "storm-germany"];
 
 // Built once (the source arrays are large) and memoized for the whole build/revalidation.
 let cachedCategories: Promise<SitemapCategory[]> | null = null;
@@ -85,6 +87,7 @@ function buildCategories(): Promise<SitemapCategory[]> {
 async function computeCategories(): Promise<SitemapCategory[]> {
   const localizable = new Set<string>();
   const countrySlugs = await allCountrySlugs();
+  const countsByCountry = await cityCounts();
 
   // Countries (⭐⭐⭐⭐⭐) — localizable hubs.
   const countries: string[] = [];
@@ -98,25 +101,30 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   for (const s of countrySlugs) {
     bestWeather.push(`/best-weather/${s}`);
     localizable.add(`/best-weather/${s}`);
-    bestWeather.push(`/weather-records/${s}`);
+    const cc = countryCcFromSlug(s);
+    if (cc && (countsByCountry[cc] ?? 0) >= 5) bestWeather.push(`/weather-records/${s}`);
   }
   for (const a of ACTIVITIES) bestWeather.push(`/best-weather-for-${a}`);
 
   // Top cities are localizable (bounded) — declared before the category builds use them.
   for (const p of await topCityPaths(10000)) localizable.add(p);
 
-  // Regions (internal, must be preserved) — region-qualified same-name twins +
-  // /weather/<country>/<region> hubs.
-  const regions: string[] = [...(await shadowedCityPaths()), ...(await allRegionPaths())];
-
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
 
-  // Secondary per-city page types — only the top cities (pop>=500), so no noindex URL
+  // Secondary per-city page types — only substantial cities (pop>=50k), so no sub-threshold URL
   // (all gated) and the sitemap stays a sane size. Split into named categories.
-  const topCities = await cityPathsAbovePop(500, 250_000);
+  const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 50_000);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
-  const pollen = topCities.map((p) => p.replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
+  // The editorial climate/travel/pollen lists share the same secondary-city floor as their
+  // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
+  // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
+  const editorialCities = (await topWorldCities(2000)).filter((c) =>
+    !c.shadowed && Number.isFinite(c.pop) && c.pop >= SECONDARY_CITY_MIN_POP
+  );
+  const pollen = editorialCities
+    .filter((c) => isPollenCoverage(c.lat, c.lon))
+    .map((c) => cityPath(c).replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
 
   // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
@@ -142,7 +150,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const climate: string[] = [];
   const travel: string[] = [];
   const climSeen = new Set<string>();
-  for (const c of await topWorldCities(2000)) {
+  for (const c of editorialCities) {
     const s = citySlug(c);
     if (climSeen.has(s)) continue;
     climSeen.add(s);
@@ -155,8 +163,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // aren't a top-2000 city slug, so list them explicitly for discovery.
   for (const s of vacationSlugs()) travel.push(`/best-time-to-visit/${s}`);
 
-  // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
-  // via internal links but would balloon the sitemap).
+  // Compare: page-level robots and sitemap share this same bounded quality corpus.
   const compare = (await sitemapComparePairs()).map((pair) => `/weather-compare/${pair}`);
   // Compare PICKS (⭐⭐⭐⭐⭐) — curated, audience-targeted comparisons: DE/UK/US home city
   // × holiday spot, world islands, most-searched destination metros. Own named sitemap so
@@ -180,7 +187,6 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
     ["best-weather", 0.9, bestWeather],
-    ["regions", 0.8, regions],
     ["air-quality", 0.8, airQuality],
     ["pollen", 0.8, pollen],
     ["travel", 0.8, travel],

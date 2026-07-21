@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, cityIsIndexable } from "@/lib/seo/place-format";
-import { resolveCityLoose, resolveRegion } from "@/lib/db/seo";
+import { countryName, cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
+import { citiesInRegion, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isForecastVariant, hasVariantLocale, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
-import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
+import { getForecastCached } from "@/lib/seo/air-cached";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { hasForecastData } from "@/lib/seo/data-quality";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
 // Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
@@ -54,21 +56,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = vs ? vs.metaDesc[variant!](r.city.name, country) : t.metaDesc(r.city.name, country);
     const path = cityPath(r.city);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
+    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const indexable = !robots;
     return {
       title,
       description,
-      // Mirror the EN gate: pop=0 placeholders noindex, EXCEPT in full-index countries
-      // (whose whole long tail indexes) so the localized surface matches the EN one and
-      // hreflang never points an indexed page at a noindex alternate. Time-variants use
-      // the higher VARIANT_MIN_POP floor (same as EN) to avoid near-duplicate bloat.
-      robots: variant
-        ? seoRobots(r.city.pop, VARIANT_MIN_POP)
-        : cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
+      // Mirror the EN population, shadow and data gates so hreflang never points an indexed
+      // page at a noindex alternate. Time variants use the higher VARIANT_MIN_POP floor.
+      robots,
       // hreflang cluster at the SAME path form as the canonical: for a variant, the
       // per-language VARIANT URLs (every SEO language carries variant copy now), else
       // the base city path. Keeps canonical + alternates consistent (no base↔variant
       // mismatch).
-      alternates: { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) },
+      alternates: indexable
+        ? { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) }
+        : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
     };
@@ -82,10 +84,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}/${lang}${path}`;
     const title = ps(lang, "region.metaTitle", vars);
     const description = ps(lang, "region.metaDesc", vars);
+    const indexable = (await citiesInRegion(reg.countryCode, reg.regionSlug, 5)).length >= 5;
     return {
       title,
       description,
-      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+      robots: indexable ? undefined : { index: false, follow: true },
+      alternates: indexable ? { canonical, languages: pathHreflang(path, SITE_URL) } : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(reg.regionName, country, lang) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, lang) },
     };
@@ -102,17 +106,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const title = vs ? vs.metaTitle[variant!](fb.name) : t.metaTitle(fb.name);
     const description = vs ? vs.metaDesc[variant!](fb.name, country) : t.metaDesc(fb.name, country);
+    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const indexable = !robots;
     return {
       title,
       description,
-      robots: variant
-        ? seoRobots(fb.pop, VARIANT_MIN_POP)
-        : cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
+      robots,
       // hreflang cluster at the SAME path form as the canonical: for a variant, the
       // per-language VARIANT URLs (every SEO language carries variant copy now), else
       // the base city path. Keeps canonical + alternates consistent (no base↔variant
       // mismatch).
-      alternates: { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) },
+      alternates: indexable
+        ? { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) }
+        : { canonical },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
     };

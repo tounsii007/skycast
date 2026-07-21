@@ -71,6 +71,30 @@ describe("getClimateBrief — warm cache", () => {
 });
 
 describe("getClimateBrief — retry / error handling", () => {
+  it("always gives the climate layer a hard-deadline signal", async () => {
+    gc.mockImplementation(async (_lat, _lon, _year, signal) => {
+      expect(signal).toBeInstanceOf(AbortSignal);
+      expect(signal?.aborted).toBe(false);
+      return CLIMATE;
+    });
+
+    await getClimateBrief("o", 14, 14, PAST);
+    expect(gc).toHaveBeenCalledTimes(1);
+  });
+
+  it("composes the caller abort signal with its own deadline", async () => {
+    const caller = new AbortController();
+    gc.mockImplementation(async (_lat, _lon, _year, signal) => {
+      caller.abort();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(signal?.aborted).toBe(true);
+      throw signal?.reason;
+    });
+
+    await expect(getClimateBrief("o", 15, 15, PAST, caller.signal)).rejects.toThrow(/abort/i);
+    expect(gc).toHaveBeenCalledTimes(1);
+  });
+
   it("retries a transient 429 and succeeds", async () => {
     gc.mockRejectedValueOnce(new ClimateFetchError(429)).mockResolvedValueOnce(CLIMATE);
     const brief = await getClimateBrief("o", 10, 10, PAST);

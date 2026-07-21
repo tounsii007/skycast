@@ -5,15 +5,14 @@ import { describe, it, expect, vi } from "vitest";
 // not the data source. Every category comes out non-empty and deduped.
 vi.mock("@/lib/db/seo", () => ({
   allCountrySlugs: async () => ["germany", "france"],
+  cityCounts: async () => ({ DE: 100, FR: 100 }),
   topCityPaths: async (n: number) =>
     Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
-  shadowedCityPaths: async () => ["/weather/germany/bavaria/friedberg"],
-  allRegionPaths: async () => ["/weather/germany/bavaria"],
   cityPathsAbovePop: async (_minPop: number, cap: number) =>
     Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`),
   topWorldCities: async (n: number) =>
     Array.from({ length: Math.min(n, 30) }, (_, i) => ({
-      name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: 1000 - i, slug: `city${i}`,
+      name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: i === 0 ? 1_000 : 100_000 - i, slug: `city${i}`,
     })),
   // compare-pairs (imported by sitemap-source for the compare categories) also reads these:
   primaryCityPerCountry: async () =>
@@ -106,5 +105,17 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
       const list = c.build();
       expect(new Set(list).size, `${c.key} has duplicate URLs`).toBe(list.length);
     }
+  });
+
+  it("never advertises the permanently noindex generic news shell", async () => {
+    expect(await nonCityPaths()).not.toContain("/weather-news/weather");
+  });
+
+  it("keeps sub-threshold editorial cities out of secondary sitemaps", async () => {
+    const paths = await nonCityPaths();
+    expect(paths).not.toContain("/climate/city0");
+    expect(paths).not.toContain("/pollen/germany/city0");
+    expect(paths).not.toContain("/best-time-to-visit/city0");
+    expect(paths).toContain("/climate/city1");
   });
 });

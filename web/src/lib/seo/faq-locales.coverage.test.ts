@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SEO_LANGS } from "./i18n-seo";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { hubStrings } from "./hub-i18n";
@@ -8,7 +8,7 @@ import { ps } from "./i18n-seo-pages";
 // The new FAQ/source strings (v1.9.21) must be NATIVELY translated for every SEO language,
 // not left to EN fallback. EN + DE live inline (hub-i18n BASE / i18n-seo-pages EN+de), so the
 // two augment modules must cover exactly the remaining SEO languages with the full key set.
-const LANGS = SEO_LANGS.filter((l) => l !== "de");
+const LANGS = TRANSLATION_LANGS.filter((l) => l !== "de");
 
 const HUB_KEYS = [
   "beach.faqTitle", "beach.faqQ1", "beach.faqA1", "beach.faqQ2", "beach.faqA2", "beach.faqQ3", "beach.faqA3",

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { activityStrings, activityName, hasActivityLocale } from "./activity-i18n";
 import { ACTIVITY_TEMPLATES } from "./activity-locales";
-import { SEO_LANGS } from "./i18n-seo";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 import type { Activity } from "./activity-score";
 
 const ACTS: Activity[] = ["hiking", "running", "cycling", "camping", "grilling"];
@@ -19,7 +19,7 @@ describe("activity-i18n templates (all languages)", () => {
   });
 
   it("covers every SEO language (routes never fall back to English)", () => {
-    for (const lang of SEO_LANGS) expect(hasActivityLocale(lang), `activity locale ${lang}`).toBe(true);
+    for (const lang of TRANSLATION_LANGS) expect(hasActivityLocale(lang), `activity locale ${lang}`).toBe(true);
     expect(hasActivityLocale("en")).toBe(true);
     expect(hasActivityLocale("xx")).toBe(false);
   });

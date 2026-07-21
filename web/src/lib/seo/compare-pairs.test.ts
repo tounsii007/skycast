@@ -18,16 +18,33 @@ vi.mock("@/lib/db/seo", () => ({
     })),
 }));
 
-import { comparePairSlugs, isIndexableComparePair, SHOWCASE_PAIRS, SHOWCASE_CANONICAL } from "./compare-pairs";
+import {
+  comparePairSlugs,
+  sitemapComparePairs,
+  curatedComparePairs,
+  isIndexableComparePair,
+  SHOWCASE_PAIRS,
+  SHOWCASE_CANONICAL,
+  COMPARE_PAIR_INDEX_BUDGET,
+} from "./compare-pairs";
 import { comparePairSlug } from "@/lib/slug";
 
 describe("comparePairSlugs (indexable compare set)", () => {
   let pairs: string[];
   beforeAll(async () => { pairs = await comparePairSlugs(); }, 120_000);
 
-  it("produces a large but bounded set of comparison slugs", () => {
-    expect(pairs.length).toBeGreaterThan(200_000); // POOL=800 pairwise ≈ 320k + within-country/deep/curated tiers
-    expect(pairs.length).toBeLessThan(5_000_000);
+  it("produces a deliberately small, globally bounded set of comparison slugs", () => {
+    expect(pairs.length).toBeGreaterThan(4_000); // POOL=100 already contributes 4,950 major-city pairs
+    expect(pairs.length).toBeLessThanOrEqual(COMPARE_PAIR_INDEX_BUDGET);
+  });
+
+  it("keeps every indexable comparison in the combined generic + curated sitemap corpus", async () => {
+    const generic = await sitemapComparePairs();
+    const curated = await curatedComparePairs();
+    const combined = new Set([...generic, ...curated]);
+    expect(combined.size).toBeLessThanOrEqual(COMPARE_PAIR_INDEX_BUDGET);
+    expect(combined).toEqual(new Set(pairs));
+    expect(generic.some((slug) => curated.includes(slug))).toBe(false);
   });
 
   it("includes every established showcase pair verbatim (kept canonical)", () => {
@@ -68,10 +85,8 @@ describe("comparePairSlugs (indexable compare set)", () => {
     expect(await isIndexableComparePair("")).toBe(false);
   });
 
-  // The predicate no longer materialises the full ~4M pair set; it decides membership
-  // structurally (pool Set lookup + the smaller tiers). This asserts it stays EXACTLY equivalent
-  // to the full-set membership across a broad sample of every tier + rejects non-members.
-  it("isIndexableComparePair is EXACTLY equivalent to full-set membership (structural predicate)", async () => {
+  // The predicate and sitemap share the exact same bounded source of truth.
+  it("isIndexableComparePair is EXACTLY equivalent to sitemap membership", async () => {
     const full = new Set(pairs);
     // Spread ~800 samples across the whole ordered set (pool tier dominates the middle) …
     const step = Math.max(1, Math.floor(pairs.length / 800));

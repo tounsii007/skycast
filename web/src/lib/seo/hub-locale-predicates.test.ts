@@ -3,7 +3,7 @@ import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
 import { hasHubLocale } from "./hub-i18n";
-import { SEO_LANGS } from "./i18n-seo";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 
 const PREDICATES: Array<[string, (l: string) => boolean]> = [
   ["hasBeachLocale", hasBeachLocale],
@@ -12,7 +12,7 @@ const PREDICATES: Array<[string, (l: string) => boolean]> = [
   ["hasHubLocale", hasHubLocale],
 ];
 // Langs the app legitimately serves (SEO_LANGS + the English base surfaces).
-const ALLOWED = new Set<string>([...SEO_LANGS, "en", "en-US"]);
+const ALLOWED = new Set<string>([...TRANSLATION_LANGS, "en", "en-US"]);
 
 describe.each(PREDICATES)("%s — translated-locale predicate", (name, has) => {
   it("returns false for a nonsense language and never throws", () => {
@@ -22,7 +22,7 @@ describe.each(PREDICATES)("%s — translated-locale predicate", (name, has) => {
   });
 
   it("claims at least one real translated language (translations exist)", () => {
-    expect(SEO_LANGS.some((l) => has(l))).toBe(true);
+    expect(TRANSLATION_LANGS.some((l) => has(l))).toBe(true);
   });
 
   it("never claims a language outside the app's known SEO/English surfaces", () => {
@@ -32,7 +32,7 @@ describe.each(PREDICATES)("%s — translated-locale predicate", (name, has) => {
   });
 
   it("agrees with the ALLOWED set for the languages it does claim", () => {
-    const claimed = SEO_LANGS.filter((l) => has(l));
+    const claimed = TRANSLATION_LANGS.filter((l) => has(l));
     for (const l of claimed) expect(ALLOWED.has(l), `${name} claims non-allowed ${l}`).toBe(true);
   });
 });

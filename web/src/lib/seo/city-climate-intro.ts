@@ -35,13 +35,17 @@ function hash(s: string): number {
  *  different hash of the place, so two same-zone/same-hemisphere cities rarely share the
  *  same wording (4 × 3 × 3 = 36 combinations per zone/hemisphere vs. the old 4) — a
  *  stronger hedge against the "templated at scale" Helpful-Content signal. Pure + stable. */
-export function cityClimateIntro(name: string, country: string, lat: number): string {
+export function cityClimateIntro(name: string, country: string, lat: number, lon: number): string {
   const z = ZONE[climateZone(lat)];
   const bare = z.climate.replace(/^an? /, "");
   const south = lat < 0;
   const sM = south ? "December to February" : "June to August";
   const wM = south ? "June to August" : "December to February";
   const latKey = String(Math.round(lat * 10));
+  const lonKey = String(Math.round(lon * 10));
+  const coordinate = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "E" : "W"}`;
+  const latitudePosition = lat === 0 ? "on the equator" : `${lat > 0 ? "north" : "south"} of the equator`;
+  const longitudePosition = lon === 0 ? "on the Greenwich meridian" : `${lon > 0 ? "east" : "west"} of Greenwich`;
 
   const climate = [
     `${name} has ${z.climate}.`,
@@ -56,11 +60,17 @@ export function cityClimateIntro(name: string, country: string, lat: number): st
     `Its ${sM} summers tend to be ${z.summer}; the ${wM} winters, ${z.winter}.`,
   ][hash(country + "|" + name) % 3];
 
+  const geography = [
+    `The forecast point lies near ${coordinate}, ${latitudePosition} and ${longitudePosition}.`,
+    `${name}'s weather data is centred near ${coordinate}; that latitude helps explain the timing and strength of its seasons.`,
+    `At approximately ${coordinate}, ${name} follows the seasonal cycle of the ${south ? "Southern" : "Northern"} Hemisphere.`,
+  ][hash(`${name}|${latKey}|${lonKey}`) % 3];
+
   const closing = [
     `The forecast below shows how today's live conditions in ${name} compare with that seasonal baseline, hour by hour and across the next 16 days.`,
     `Below, the live forecast sets today's actual weather in ${name} against this typical pattern — hourly and across the next 16 days.`,
     `See how the current conditions in ${name} line up with this baseline in the live hourly and 16-day forecast below.`,
   ][hash(name + "|" + latKey) % 3];
 
-  return `${climate} ${seasons} ${closing}`;
+  return `${climate} ${geography} ${seasons} ${closing}`;
 }

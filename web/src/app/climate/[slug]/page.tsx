@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { getClimateBrief } from "@/lib/climate-server";
+import { getClimateCached } from "@/lib/seo/climate-cached";
+import { hasClimateData } from "@/lib/seo/climate-quality";
 import type { ClimateRecord } from "@/lib/climate";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
@@ -11,7 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -36,13 +37,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${r.city.name} Climate — Monthly Averages, Records & Trends`;
   const description = `The climate of ${r.city.name}, ${country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.`;
   const canonical = `${SITE_URL}/climate/${citySlug(r.city)}`; // canonical slug folds exonym/alias inputs onto one URL
+  const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
+  const robots = cityDataRobots(r.city, hasClimateData(clim));
   return {
     title,
     description,
-    // ERA5-backed deep tier: noindex the small-population long tail (same 500 gate as
-    // air-quality/pollen) so only substantive cities carry an indexable climate page.
-    robots: cityIndexRobots(r.city),
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    // ERA5-backed deep tier: apply the shared 50,000 secondary-city floor and require a
+    // complete climate record so only substantive city/data combinations remain indexable.
+    robots,
+    alternates: robots ? { canonical } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
   };
@@ -56,16 +59,11 @@ export default async function ClimateCityPage({ params }: Props) {
   const country = countryName(city.countryCode);
 
   const year = new Date().getUTCFullYear();
-  let clim: Awaited<ReturnType<typeof getClimateBrief>> | null = null;
-  try {
-    clim = await getClimateBrief(SITE_URL, city.lat, city.lon, year);
-  } catch {
-    clim = null;
-  }
+  const clim = await getClimateCached(city.lat, city.lon, year);
 
   // No ERA5 data (e.g. the climate upstream is briefly unreachable) → render a useful
   // fallback that links onward, NOT a 404 (which a transient failure should never cause).
-  if (!clim) {
+  if (!clim || !hasClimateData(clim)) {
     // Even without ERA5 data, emit the structural LD (place + page + breadcrumb) so the
     // page is never SEO-empty during a transient upstream rate-limit.
     const fbLd = jsonLdScript([

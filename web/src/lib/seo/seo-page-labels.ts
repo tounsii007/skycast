@@ -2,7 +2,8 @@
 // the handful of NEW short labels the modernized pages added (European AQI, 24-hour trend,
 // Pollutants heading, 24 h peak). Kept here as a small self-contained table (the same
 // pattern as lib/seo/fact-levels' aqLevelLabel) rather than scattered across the 30+
-// per-language blocks of i18n-seo-pages — one place to read, all 34 languages, native.
+// per-language blocks of i18n-seo-pages. Non-English entries remain unpublished review drafts
+// until the human Native-Speaker release gate approves their complete rendered surfaces.
 import type { PageLang } from "./i18n-seo";
 
 export type AqiUiKey = "euAqi" | "next24h" | "pollutants" | "peak" | "inCountry" | "worldwide";
@@ -51,7 +52,7 @@ export function aqiUi(lang: PageLang, key: AqiUiKey): string {
 
 export type PollenUiKey = "outlook" | "inCountry" | "worldwide";
 
-// "4-day outlook" heading for the pollen forecast strip — native across all 34 languages.
+// "4-day outlook" heading for the pollen forecast strip — English plus review drafts.
 const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
   en: { outlook: "4-day outlook", inCountry: "Pollen in {country}", worldwide: "Worldwide" }, de: { outlook: "4-Tage-Ausblick", inCountry: "Pollen in {country}", worldwide: "Weltweit" },
   es: { outlook: "Previsión a 4 días", inCountry: "Polen en {country}", worldwide: "En el mundo" }, fr: { outlook: "Prévisions sur 4 jours", inCountry: "Pollen en {country}", worldwide: "Dans le monde" },

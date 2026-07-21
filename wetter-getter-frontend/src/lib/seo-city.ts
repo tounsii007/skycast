@@ -11,12 +11,13 @@ import { isIndexablePlace } from "./seo/pageQuality";
 import { LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import type { CityRef } from "./types";
+import { cache } from "react";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wettergetter.de";
 
 // Resolve a city URL to a CityRef: curated flagship first (has landmark imagery),
 // then the Postgres places store (5M rows), then a ?lat/lon fallback.
-export async function resolveCity(
+async function resolveCityUncached(
   countrySlug: string,
   citySlug: string,
   sp?: Record<string, string | string[] | undefined>
@@ -77,6 +78,30 @@ export async function resolveCity(
     };
   }
   return null;
+}
+
+// generateMetadata and the page body resolve the same city during one server render.
+// Normalize the optional query values to primitives so React can deduplicate the work.
+const resolveCityCached = cache((
+  countrySlug: string, citySlug: string, lat?: string, lon?: string, cc?: string
+) => resolveCityUncached(
+  countrySlug,
+  citySlug,
+  lat !== undefined || lon !== undefined || cc !== undefined ? { lat, lon, cc } : undefined
+));
+
+export function resolveCity(
+  countrySlug: string,
+  citySlug: string,
+  sp?: Record<string, string | string[] | undefined>,
+): Promise<CityRef | null> {
+  return resolveCityCached(
+    countrySlug,
+    citySlug,
+    typeof sp?.lat === "string" ? sp.lat : undefined,
+    typeof sp?.lon === "string" ? sp.lon : undefined,
+    typeof sp?.cc === "string" ? sp.cc : undefined,
+  );
 }
 
 // Baked slug-images whose depicted country is NOT the most-populous bearer of that slug,

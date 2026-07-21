@@ -25,6 +25,7 @@ const okText = (text: string) =>
 function routeStub(routes: Array<[RegExp, () => Response]>) {
   const urls: string[] = [];
   const fetchMock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    void init;
     const url = String(input);
     urls.push(url);
     for (const [re, body] of routes) if (re.test(url)) return body();

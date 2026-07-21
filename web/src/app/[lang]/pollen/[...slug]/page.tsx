@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { hasPollenData, isPollenCoverage } from "@/lib/pollen-region";
+import { getAirExtCached } from "@/lib/seo/air-cached";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -25,11 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = ps(lang, "pollen.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}/${lang}${path}`;
+  const covered = isPollenCoverage(city.lat, city.lon);
+  const ext = covered ? await getAirExtCached(city.lat, city.lon) : null;
+  const robots = cityDataRobots(city, covered && hasPollenData(ext));
   return {
-    robots: cityIndexRobots(city),
+    robots,
     title,
     description,
-    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title) },
   };

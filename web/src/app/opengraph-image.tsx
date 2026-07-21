@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { LANG_COUNT } from "@/lib/seo/i18n-seo";
+import { LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nicht beim Build prerendern
 
 // Branded 1200×630 social card used for Open Graph + Twitter link previews.
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
           }}
         >
           A world-class weather platform — global radar, an AI copilot, travel mode and
-          professional-grade forecasts in {LANG_COUNT} languages.
+          professional-grade forecasts in {LANGUAGE_CLAIM}.
         </div>
       </div>
     ),

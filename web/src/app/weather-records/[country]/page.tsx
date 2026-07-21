@@ -71,11 +71,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // the page renders a bare "temporarily unavailable" shell — noindex,follow it so a blip
   // never lands a thin page in the index. Recovers to indexable on the next good ISR pass.
   const scored = await getScored(cc);
+  const rankable = scored.length >= 5;
   return {
     title,
     description,
-    robots: scored.length === 0 ? { index: false, follow: true } : undefined,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    robots: rankable ? undefined : { index: false, follow: true },
+    alternates: rankable ? { canonical, languages: selfHreflang(canonical, SITE_URL) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -98,9 +99,8 @@ export default async function WeatherRecordsPage({ params }: Props) {
     </nav>
   );
 
-  if (scored.length === 0) {
-    // Keep the page indexable + structurally described even if the live batch fails — the
-    // country + page entities don't depend on the ranking data.
+  if (scored.length < 5) {
+    // Keep the route useful and crawlable, but metadata noindexes this insufficient ranking.
     const fbLd = jsonLdScript([
       trailLd([
         { name: "Home", url: "/" },

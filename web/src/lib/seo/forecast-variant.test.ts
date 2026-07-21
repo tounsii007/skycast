@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { variantStrings, hasVariantLocale, FORECAST_VARIANTS } from "./forecast-variant";
 import { VARIANT_TEMPLATES } from "./variant-locales";
-import { SEO_LANGS } from "./i18n-seo";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 
 describe("forecast-variant templates (all languages)", () => {
   it("keeps the English output byte-identical to the original copy", () => {
@@ -18,7 +18,7 @@ describe("forecast-variant templates (all languages)", () => {
   });
 
   it("covers every SEO language (so variant routes never fall back to English)", () => {
-    for (const lang of SEO_LANGS) {
+    for (const lang of TRANSLATION_LANGS) {
       expect(hasVariantLocale(lang), `variant locale ${lang}`).toBe(true);
     }
     expect(hasVariantLocale("en")).toBe(true);

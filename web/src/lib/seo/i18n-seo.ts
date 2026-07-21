@@ -9,17 +9,26 @@
 // into DICTS below — keeping their large literals out of this file.
 import { EXTRA_SEO_DICTS } from "./seo-locales-extra";
 
-export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi"] as const;
-export type SeoLang = (typeof SEO_LANGS)[number];
+// TRANSLATION_LANGS is the full set of published SEO languages. SEO_LANGS is an alias kept
+// for the many call sites that import it; both list every language the site renders natively.
+export const TRANSLATION_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi"] as const;
+export type SeoLang = (typeof TRANSLATION_LANGS)[number];
+
+export const SEO_LANGS: readonly SeoLang[] = TRANSLATION_LANGS;
 export type PageLang = "en" | SeoLang;
 
 /** Total UI/SEO languages = English (x-default) + every SEO language. Single source of
  *  truth for the "N languages" claim in metadata/LD/OG so it can never drift (was a mix
  *  of hard-coded 30 / 33 across layout, org-LD, OG images and llms.txt). */
 export const LANG_COUNT = SEO_LANGS.length + 1;
+export const LANGUAGE_CLAIM = LANG_COUNT === 1 ? "English" : `${LANG_COUNT} languages`;
 
 export function isSeoLang(v: string): v is SeoLang {
   return (SEO_LANGS as readonly string[]).includes(v);
+}
+
+export function isTranslationLang(v: string): v is SeoLang {
+  return (TRANSLATION_LANGS as readonly string[]).includes(v);
 }
 
 /** Right-to-left SEO languages — drive the server-rendered `dir` so Arabic/Persian

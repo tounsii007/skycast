@@ -7,6 +7,7 @@ import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -55,11 +56,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // transient upstream failure never indexes a thin page. Shared per-request fetch (the page
   // below reuses this result, no extra upstream call).
   const fc = await getForecastCached(a.lat, a.lon);
+  const hasData = hasForecastData(fc);
   return {
     title,
     description,
-    robots: fc ? undefined : { index: false, follow: true },
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    robots: hasData ? undefined : { index: false, follow: true },
+    alternates: hasData ? { canonical, languages: selfHreflang(canonical, SITE_URL) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -78,7 +80,7 @@ export default async function AirportWeatherPage({ params }: Props) {
   // noindexed the page if null; no second upstream call here.
   const fc = await getForecastCached(a.lat, a.lon);
 
-  if (!fc) {
+  if (!fc || !hasForecastData(fc)) {
     return (
       <div className="pb-6">
         <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />

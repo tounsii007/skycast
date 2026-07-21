@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
@@ -40,11 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback),
   // on top of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon);
+  const robots = cityDataRobots(r.city, hasForecastData(fc));
   return {
-    robots: cityIndexRobots(r.city) ?? (fc ? undefined : { index: false, follow: true }),
+    robots,
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -60,7 +62,7 @@ export default async function FaqPage({ params }: Props) {
   // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
   const fc = await getForecastCached(city.lat, city.lon);
 
-  if (!fc) {
+  if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "FAQ", url: cityPath(city).replace("/weather/", "/faq/") }]),
       placeLd(city),

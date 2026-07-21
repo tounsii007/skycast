@@ -1,5 +1,9 @@
 # Tiefenanalyse — Index-Umfang gegen die echte Datenbank
 
+> **Historischer Datenbank-Snapshot:** Die aktuelle Freigabe nutzt 2.000 Einwohner für primäre
+> Stadtseiten, 50.000 für sekundäre Stadtseiten und höchstens 20.000 Compare-Paare. Nur Englisch
+> ist veröffentlicht. Die folgenden Counts sind keine aktuelle Indexprognose.
+
 > Ausgewertet gegen den **laufenden Postgres-Container** (`skycast-postgres`, 7,39 Mio Orte),
 > nicht mehr gegen den älteren Datei-Datensatz. Rohdaten: [`db-analyse-rohdaten.md`](./db-analyse-rohdaten.md).
 > Visualisierung: [`tiefenanalyse-db.html`](./tiefenanalyse-db.html).

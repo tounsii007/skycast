@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countryName, countrySlug, citySlug, cityPath, cityIsIndexable, FULL_INDEX_COUNTRIES } from "./place-format";
+import { countryName, countrySlug, citySlug, cityPath, cityIsIndexable, PRIMARY_CITY_MIN_POP } from "./place-format";
 import type { City } from "@/lib/world-cities";
 
 // Pure SEO formatting (no dataset). The place RESOLUTION/ranking behaviour it used to sit next
@@ -38,13 +38,14 @@ describe("place-format — cityPath (2- vs 3-level canonical)", () => {
 });
 
 describe("place-format — indexability gate", () => {
-  it("indexes any place with population >= 1", () => {
-    expect(cityIsIndexable("XX", 1)).toBe(true);
-    expect(cityIsIndexable("XX", 0)).toBe(false);
+  it("indexes only primary places at or above the shared population floor", () => {
+    expect(PRIMARY_CITY_MIN_POP).toBe(2_000);
+    expect(cityIsIndexable("XX", 1_999)).toBe(false);
+    expect(cityIsIndexable("XX", 2_000)).toBe(true);
   });
 
-  it("indexes even pop=0 placeholders in a full-index country", () => {
-    expect(FULL_INDEX_COUNTRIES.has("DE")).toBe(true);
-    expect(cityIsIndexable("DE", 0)).toBe(true);
+  it("never indexes shadowed same-name twins", () => {
+    expect(cityIsIndexable("DE", 50_000, true)).toBe(false);
+    expect(cityIsIndexable("DE", 50_000, false)).toBe(true);
   });
 });

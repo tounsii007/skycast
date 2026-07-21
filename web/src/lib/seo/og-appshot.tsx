@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { LANG_COUNT } from "@/lib/seo/i18n-seo";
+import { LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 
 // Branded PWA install-promo "screenshots" referenced from the web manifest. Chrome /
 // Android render a richer install dialog (title + preview) when a manifest ships
@@ -61,7 +61,7 @@ export function renderAppShot(wide: boolean): ImageResponse {
         </div>
 
         <div style={{ display: "flex", marginTop: 52, fontSize: 30, color: "#9fb2d0", maxWidth: wide ? 900 : 560, lineHeight: 1.4 }}>
-          Live forecasts, radar, air quality and an AI weather copilot — for a million places, in {LANG_COUNT} languages.
+          Live forecasts, radar, air quality and an AI weather copilot — for a million places, in {LANGUAGE_CLAIM}.
         </div>
       </div>
     ),

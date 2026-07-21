@@ -45,47 +45,34 @@ export const SHOWCASE_CANONICAL: Record<string, string> = (() => {
   return m;
 })();
 
-// Size of the global city pool that gets paired exhaustively. Deliberately BOUNDED to the
-// most-searched major world cities: 800 cities → C(800,2) ≈ 320k indexable comparison pages
-// (all pop > ~150k, internationally known, with real "X vs Y" cross-border demand), plus the
-// within-country pairs (mid-size intra-country demand), showcase + capital-vs-reference +
-// curated tiers. Lowered from 2800 (which pairwise produced ~3.9M near-templated URLs — a
-// scaled-content risk) so every exhaustive-pool pair is a genuinely high-demand comparison,
-// not a doorway. The smaller tiers below still cover the mid/small-city long tail on demand.
-const POOL = 800;
+// Size of the global city pool that gets paired exhaustively. Keep this deliberately small:
+// 100 cities produce 4,950 unordered pairs, enough to cover internationally meaningful
+// comparisons without turning every conceivable search permutation into an indexable page.
+const POOL = 100;
 // Top cities WITHIN each country that get paired with each other — so even mid-size
 // cities get useful in-country pages ("Lyon vs Marseille"). Pairs are still bare-slug
 // and guarded for global resolvability, so only unambiguously-named cities qualify.
-const WITHIN_COUNTRY_K = 40;
+const WITHIN_COUNTRY_K = 8;
 // How deep to look per country when collecting that country's top cities (and the pool
 // for the global topBySlug map). Bounded by the topWorldCities cache prefix.
 const COUNTRY_SCAN = 6000;
-// DEEP coverage countries: their small + medium towns (far below the global POOL) get
-// indexable /compare pages too — paired with each other AND with the global reference
-// cities — so the freshly-added settlements for these countries are comparable, not just
-// their top handful. Each candidate slug is still validated for global bare-slug
+// Selected deeper-coverage countries receive a small top-25 comparison tier, paired with
+// each other and global reference cities. Each candidate slug is still validated for bare-slug
 // resolvability (resolveCityLoose → most-populous wins), so a bare URL never points at a
 // bigger same-name city elsewhere.
 const DEEP_COUNTRIES = ["AU", "CA", "NZ", "US", "NL", "DK", "TN", "DE"];
 // Top-N cities per deep country that enter the compare set (by population). C(N,2) within
 // pairs + N×references per country — bounded, demand-weighted (all pop≥1, real towns).
-const DEEP_WITHIN_K = 300;
+const DEEP_WITHIN_K = 12;
 // The most-COMPARED-against cities (by search demand, not raw population) that every
 // country's primary city is also paired with — so even a small capital gets useful pages
 // like "Reykjavik vs London". Bare slugs; each is validated for resolvability before use.
 const REFERENCE_SLUGS = [
   "london", "paris", "new-york-city", "tokyo", "dubai", "singapore", "los-angeles",
   "hong-kong", "sydney", "rome", "barcelona", "berlin", "madrid", "istanbul", "bangkok", "amsterdam",
-  "moscow", "toronto", "chicago", "miami", "mumbai", "cairo", "shanghai", "sao-paulo",
-  "delhi", "beijing", "seoul", "mexico-city", "jakarta", "lagos", "vienna", "munich",
-  "zurich", "milan", "lisbon", "athens", "prague", "warsaw", "stockholm", "copenhagen",
-  "kuala-lumpur", "manila", "buenos-aires", "santiago",
 ];
 
 let pairsCache: string[] | null = null;
-// Caches for the STRUCTURAL isIndexableComparePair predicate (avoids materialising the ~320k pairs).
-let poolSetCache: Set<string> | null = null;
-let nonPoolSet: Set<string> | null = null;
 
 const key = (a: string, b: string): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
@@ -126,7 +113,7 @@ async function topBySlug(): Promise<Map<string, City>> {
 /** All indexable compare slugs: the showcase pairs first, then every canonical
  *  (alphabetically-ordered) pair of pool cities, the top cities within each country,
  *  and capital × reference pairs — skipping duplicates. */
-async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string[]> {
+async function buildComparePairSlugs(): Promise<string[]> {
   const slugs = await poolSlugs();
   const skip = new Set<string>();
   const out: string[] = [];
@@ -149,14 +136,10 @@ async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string
     const [a, b] = p.split("-vs-");
     if (a && b) skip.add(key(a, b));
   }
-  // 1) Global megacity pool — every unordered pair. GATED: isIndexableComparePair tests pool
-  //    membership STRUCTURALLY (a Set lookup on both slugs), so this O(n²) ≈ C(POOL,2) ≈ 320k
-  //    build runs ONLY for the full-set caller (comparePairSlugs), never on the per-request
-  //    indexability check that previously blocked the event loop + pinned hundreds of MB.
-  if (includeGlobalPool) {
-    for (let i = 0; i < slugs.length; i++) {
-      for (let j = i + 1; j < slugs.length; j++) addPair(slugs[i], slugs[j]);
-    }
+  // 1) Global major-city pool — every unordered pair. At POOL=100 this is intentionally
+  //    modest enough to enumerate once and reuse for both sitemap and page-level robots.
+  for (let i = 0; i < slugs.length; i++) {
+    for (let j = i + 1; j < slugs.length; j++) addPair(slugs[i], slugs[j]);
   }
   // 2) Within-country pairs — the top cities of each country paired with each other.
   //    topWorldCities is pop-desc, so grouping preserves per-country pop order.
@@ -229,22 +212,11 @@ async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string
   return out;
 }
 
-/** The FULL indexable set (incl. the ~320k global-pool pairs). Only callers that truly need the
- *  whole enumeration should use this; isIndexableComparePair does NOT (it checks structurally). */
+/** Candidate comparison set before the final global index budget is applied. */
 export async function comparePairSlugs(): Promise<string[]> {
   if (pairsCache) return pairsCache;
-  pairsCache = await buildComparePairSlugs(true);
+  pairsCache = await buildComparePairSlugs();
   return pairsCache;
-}
-
-let nonPoolPairsCache: string[] | null = null;
-/** Only the SMALL tiers (within-country / deep / primary×ref / curated) — every indexable pair
- *  that is NOT simply "both cities in the global pool". Union with the pool-membership test
- *  reproduces comparePairSlugs() exactly, without building the combinatorial pool set. */
-async function nonPoolComparePairSlugs(): Promise<string[]> {
-  if (nonPoolPairsCache) return nonPoolPairsCache;
-  nonPoolPairsCache = await buildComparePairSlugs(false);
-  return nonPoolPairsCache;
 }
 
 // ---------------------------------------------------------------------------
@@ -338,52 +310,33 @@ export async function curatedComparePairs(): Promise<string[]> {
   return out;
 }
 
-// The compare set is combinatorial (~345k pairs once the global pool + within-country +
-// deep tiers are expanded; it was ~5M before POOL was lowered to 800). Listing ALL of them
-// in the sitemap strained the build's sitemap prerender. So the SITEMAP lists only a bounded,
-// highest-value slice (showcase + the most-prominent global-pool pairs); the rest stay
-// robots-INDEXABLE (isIndexableComparePair below still uses the full set) and reachable
-// via internal links — they're just not sitemap-listed. This generator STOPS at `cap`,
-// so it never materialises the full 5M (which is what strained the build).
+// The candidate set is intentionally modest, and one hard budget controls both sitemap
+// membership and page-level indexability. Pairs outside this corpus remain usable in the app
+// but receive noindex,follow and cannot silently grow a combinatorial search footprint.
+export const COMPARE_PAIR_INDEX_BUDGET = 20_000;
 let sitemapCache: string[] | null = null;
-export async function sitemapComparePairs(cap = 150_000): Promise<string[]> {
+let indexablePairSet: Set<string> | null = null;
+export async function sitemapComparePairs(): Promise<string[]> {
   if (sitemapCache) return sitemapCache;
-  const slugs = await poolSlugs();
-  const out: string[] = [...SHOWCASE_PAIRS];
-  const skip = new Set<string>();
-  for (const p of SHOWCASE_PAIRS) {
-    const [a, b] = p.split("-vs-");
-    if (a && b) skip.add(key(a, b));
-  }
-  for (let i = 0; i < slugs.length && out.length < cap; i++) {
-    for (let j = i + 1; j < slugs.length && out.length < cap; j++) {
-      const k = key(slugs[i], slugs[j]);
-      if (skip.has(k)) continue;
-      skip.add(k);
-      out.push(comparePairSlug(slugs[i], slugs[j]));
-    }
-  }
-  sitemapCache = out;
-  return out;
+  const curated = await curatedComparePairs();
+  const curatedSet = new Set(curated);
+  const genericBudget = Math.max(0, COMPARE_PAIR_INDEX_BUDGET - curated.length);
+  sitemapCache = (await comparePairSlugs())
+    .filter((slug) => !curatedSet.has(slug))
+    .slice(0, genericBudget);
+  return sitemapCache;
 }
 
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
 export async function isIndexableComparePair(slug: string): Promise<boolean> {
-  // Structural predicate — O(1)-ish membership WITHOUT materialising the ~320k global-pool pairs.
-  // Building that set blocked the Node event loop for seconds on the first /compare render after
-  // a deploy (every other request stalled behind it) and then pinned hundreds of MB permanently.
-  // A pair is indexable iff it is a showcase pair, both its cities are in the global pool, or it
-  // is one of the smaller within-country / deep / primary×ref / curated tiers. This reproduces
-  // comparePairSlugs() membership exactly (asserted by the equivalence test).
-  if (SHOWCASE_PAIRS.includes(slug)) return true;
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return false;
   const [a, b] = parts;
   if (!a || !b || a === b) return false;
-  if (comparePairSlug(a, b) !== slug) return false; // only the canonical (alphabetical) URL indexes
-  if (slug in SHOWCASE_CANONICAL) return false; // alphabetical twin of a showcase pair → the showcase entry represents it
-  if (!poolSetCache) poolSetCache = new Set(await poolSlugs());
-  if (poolSetCache.has(a) && poolSetCache.has(b)) return true;
-  if (!nonPoolSet) nonPoolSet = new Set(await nonPoolComparePairSlugs());
-  return nonPoolSet.has(slug);
+  if (!SHOWCASE_PAIRS.includes(slug) && comparePairSlug(a, b) !== slug) return false;
+  if (slug in SHOWCASE_CANONICAL) return false;
+  if (!indexablePairSet) {
+    indexablePairSet = new Set([...(await sitemapComparePairs()), ...(await curatedComparePairs())]);
+  }
+  return indexablePairSet.has(slug);
 }

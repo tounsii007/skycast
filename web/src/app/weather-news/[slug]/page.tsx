@@ -58,7 +58,7 @@ async function newsDataAvailable(slug: Topic): Promise<boolean> {
           ? (await topCitiesOf("DE", 30)).map((c) => ({ lat: c.lat, lon: c.lon }))
           : [];
     if (!points.length) return false;
-    return (await getBriefsDirect(points)).some(Boolean);
+    return (await getBriefsDirect(points)).filter(Boolean).length >= 5;
   } catch {
     return false;
   }
@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: rankable ? undefined : { index: false, follow: true },
     title,
     description: t.desc,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: rankable ? { canonical, languages: selfHreflang(canonical, SITE_URL) } : { canonical },
     openGraph: { title, description: t.desc, url: canonical, siteName: "Weathervio", type: "article", images },
     twitter: { card: "summary_large_image", title, description: t.desc, images },
   };

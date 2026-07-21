@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
+import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 /**
  * Population-aware index gate (noindex,follow below the threshold — kept out of the
- * index but still crawled so its links are followed). Used at two thresholds:
- *  - secondary per-city pages (air-quality/pollen/outdoor/faq/history, incl. the
- *    localized /<lang>/ ones) at the default 500 — the deep-tier villages below the
- *    worldwide cities500 floor are the thinnest, most doorway-like surface;
- *  - the primary /weather page at threshold 1 — only the ~849k zero-population
- *    placeholder entries are gated, so EVERY real-population village still indexes,
- *    bounding the unbounded long tail without losing village coverage.
+ * index but still crawled so its links are followed). Callers choose the threshold for
+ * their intent: primary forecasts use 2,000; secondary city pages use 50,000.
  */
-export function seoRobots(pop: number, threshold = 500): Metadata["robots"] {
+export function seoRobots(pop: number, threshold = PRIMARY_CITY_MIN_POP): Metadata["robots"] {
   return pop >= threshold ? undefined : { index: false, follow: true };
 }
+
+/** Secondary city pages need substantially more search demand and content depth than the
+ * primary forecast page because every place can fan out into several closely related intents. */
+export const SECONDARY_CITY_MIN_POP = 50_000;
 
 /**
  * Value-aware index gate for the SECONDARY per-city routes (air-quality / pollen /
@@ -26,7 +26,7 @@ export function seoRobots(pop: number, threshold = 500): Metadata["robots"] {
  *
  * IMPORTANT — this only ever TIGHTENS, it never de-indexes a normal city: for a
  * non-shadowed place the score reaches tier D only below ~22 population (already far under
- * every route's 500 threshold), so any non-shadowed city at/above `threshold` returns
+ * every route threshold), so any non-shadowed city at/above `threshold` returns
  * exactly what `seoRobots` returns (undefined → indexable). We deliberately do NOT flip the
  * primary index decision onto the raw value-score tiers: with only population + shadow
  * signals available at request time (no GSC demand/history yet), the default weights would
@@ -36,9 +36,19 @@ export function seoRobots(pop: number, threshold = 500): Metadata["robots"] {
  */
 export function cityIndexRobots(
   city: { pop: number; shadowed?: boolean; slug?: string },
-  threshold = 500,
+  threshold = SECONDARY_CITY_MIN_POP,
 ): Metadata["robots"] {
   const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
   if (decision.tier === "D") return { index: false, follow: true };
   return seoRobots(city.pop, threshold);
+}
+
+/** Combines the stable city-value gate with a page-specific data-availability gate. A route
+ * that can only render an unavailable/empty fallback must not remain indexable. */
+export function cityDataRobots(
+  city: { pop: number; shadowed?: boolean; slug?: string },
+  hasData: boolean,
+  threshold = SECONDARY_CITY_MIN_POP,
+): Metadata["robots"] {
+  return cityIndexRobots(city, threshold) ?? (hasData ? undefined : { index: false, follow: true });
 }

@@ -23,7 +23,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 export const revalidate = 1800;
 
 // Prerender only the established showcase pairs at build (cheap). The bounded indexable set
-// (POOL=800 pairwise + within-country/deep/curated tiers, see compare-pairs.ts) is indexable
+// (POOL=100 pairwise + tightly bounded country/curated tiers, see compare-pairs.ts) is indexable
 // (robots below) + listed in the sitemap, so Google crawls them and they render on-demand via
 // ISR. Pairs whose live data is unavailable are held out of the index (data gate below).
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     robots: indexThis ? undefined : { index: false, follow: true },
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: indexThis ? { canonical, languages: selfHreflang(canonical, SITE_URL) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: cmpImages },
     twitter: { card: "summary_large_image", title, description, images: cmpImages },
   };

@@ -27,8 +27,6 @@ import {
 // record.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const RAD = Math.PI / 180;
-
 /** Approx solstice/equinox UTC instants for 2026 (good enough for the model). */
 const JUN_SOLSTICE = "2026-06-21T12:00:00Z";
 const DEC_SOLSTICE = "2026-12-21T12:00:00Z";

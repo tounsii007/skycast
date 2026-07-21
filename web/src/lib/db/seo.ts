@@ -11,7 +11,7 @@ import "server-only";
 // empty and resolutions to null (a not-found), rather than reaching a database.
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
-import { cityPath } from "@/lib/seo/place-format";
+import { cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
@@ -116,13 +116,11 @@ export async function topCitiesOf(countryCode: string, n: number): Promise<City[
 }
 
 /** Sitemap population floor — the minimum population a primary place needs to enter the
- *  XML sitemap. Env-configurable (`SITEMAP_MIN_POP`, default 1) so the long tail can be
- *  RELEASED IN STAGES as the domain's crawl budget / authority grows. Values < 1 are
- *  clamped to 1 (pop=0 placeholders are noindex regardless). Kept in Next.js as a pure
- *  read so the sitemap route + inventory agree with the Java-side floor. */
+ * XML sitemap. It can be raised for stricter rollouts, but never lowered below the page-level
+ * index gate: a sitemap must not advertise URLs whose metadata says noindex. */
 export function sitemapMinPop(): number {
   const v = Number(process.env.SITEMAP_MIN_POP);
-  return Number.isFinite(v) && v >= 1 ? Math.floor(v) : 1;
+  return Number.isFinite(v) ? Math.max(PRIMARY_CITY_MIN_POP, Math.floor(v)) : PRIMARY_CITY_MIN_POP;
 }
 
 /** How many distinct INDEXABLE city pages exist — primary (non-shadowed) places at/above the

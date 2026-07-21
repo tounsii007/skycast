@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isPollenRegion, isPollenCoverage } from "./pollen-region";
+import { hasPollenData, isPollenRegion, isPollenCoverage } from "./pollen-region";
 
 // Open-Meteo pollen (CAMS) only covers Europe — this gate hides the Pollen menu
 // entry elsewhere so it never shows a permanent "no data".
@@ -51,5 +51,13 @@ describe("isPollenCoverage", () => {
   it("is safe for missing coordinates", () => {
     expect(isPollenCoverage(undefined, undefined)).toBe(false);
     expect(isPollenCoverage(56, undefined)).toBe(false);
+  });
+});
+
+describe("hasPollenData", () => {
+  it("accepts zero as a real reading and rejects missing/all-null payloads", () => {
+    expect(hasPollenData({ current: { pollen: { grass: 0, birch: undefined } } })).toBe(true);
+    expect(hasPollenData({ current: { pollen: { grass: null, birch: undefined } } })).toBe(false);
+    expect(hasPollenData(null)).toBe(false);
   });
 });

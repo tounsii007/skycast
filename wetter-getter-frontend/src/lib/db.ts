@@ -15,6 +15,52 @@ import type { Verdict } from "./feedback";
 let pool: Pool | null = null;
 let disabled = false;
 
+type StableCacheEntry = { expiresAt: number; value: Promise<unknown> };
+const stableLookupCache = new Map<string, StableCacheEntry>();
+const configuredStableCacheMax = Number(process.env.DB_LOOKUP_CACHE_MAX ?? 20000);
+const STABLE_CACHE_MAX = Number.isFinite(configuredStableCacheMax)
+  ? Math.min(100000, Math.max(100, configuredStableCacheMax))
+  : 20000;
+const PLACE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const LINK_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** Bounded per-replica LRU/TTL cache. The Promise value also coalesces concurrent cold renders. */
+async function stableLookup<T>(
+  key: string,
+  ttlMs: number,
+  load: () => Promise<T>,
+  shouldKeep: (value: T) => boolean = () => true,
+): Promise<T> {
+  const now = Date.now();
+  const hit = stableLookupCache.get(key);
+  if (hit && hit.expiresAt > now) {
+    stableLookupCache.delete(key);
+    stableLookupCache.set(key, hit);
+    return hit.value as Promise<T>;
+  }
+  if (hit) stableLookupCache.delete(key);
+
+  const value = load();
+  const entry: StableCacheEntry = { expiresAt: now + ttlMs, value };
+  stableLookupCache.set(key, entry);
+  while (stableLookupCache.size > STABLE_CACHE_MAX) {
+    const oldest = stableLookupCache.keys().next().value as string | undefined;
+    if (oldest === undefined) break;
+    stableLookupCache.delete(oldest);
+  }
+
+  try {
+    const result = await value;
+    if (!shouldKeep(result) && stableLookupCache.get(key) === entry) {
+      stableLookupCache.delete(key);
+    }
+    return result;
+  } catch (error) {
+    if (stableLookupCache.get(key) === entry) stableLookupCache.delete(key);
+    throw error;
+  }
+}
+
 function getPool(): Pool | null {
   if (disabled) return null;
   if (pool) return pool;
@@ -480,7 +526,7 @@ export async function parentCityForCoords(lat: number, lon: number, cc?: string,
 
 // Top districts (PPLX) of a city, for "search the city → see its Stadtteile too".
 // Small bbox around the city centre, deduped by name, biggest first.
-export async function cityDistricts(
+async function queryCityDistricts(
   lat: number, lon: number, cc: string, limit = 3, excludeName?: string
 ): Promise<GeoPlace[]> {
   const p = getPool();
@@ -520,7 +566,18 @@ export async function cityDistricts(
         timezone: r.timezone ?? "auto", population: r.population ? Number(r.population) : null,
         featureCode: r.feature_code ?? "",
       }));
-  } catch { return []; }
+  } catch (e) {
+    if (isConnErr(e)) throw new DbUnavailableError();
+    return [];
+  }
+}
+
+export function cityDistricts(
+  lat: number, lon: number, cc: string, limit = 3, excludeName?: string
+): Promise<GeoPlace[]> {
+  const key = `districts:${lat.toFixed(4)}:${lon.toFixed(4)}:${cc}:${limit}:${excludeName ?? ""}`;
+  return stableLookup(key, LINK_TTL_MS,
+    () => queryCityDistricts(lat, lon, cc, limit, excludeName)).catch(() => []);
 }
 
 export interface NearbyCity { name: string; lat: number; lon: number; population: number }
@@ -547,7 +604,7 @@ export async function nearbyCities(lat: number, lon: number, limit = 14): Promis
   } catch { return []; }
 }
 
-export async function resolvePlaceBySlug(countrySlug: string, slug: string): Promise<GeoPlace | null> {
+async function queryPlaceBySlug(countrySlug: string, slug: string): Promise<GeoPlace | null> {
   const p = getPool();
   if (!p) throw new DbUnavailableError(); // DB unavailable → caller returns 5xx (retry), not 404
   try {
@@ -583,6 +640,11 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
   }
 }
 
+export function resolvePlaceBySlug(countrySlug: string, slug: string): Promise<GeoPlace | null> {
+  const key = `place:${countrySlug.toLowerCase()}:${slug.toLowerCase()}`;
+  return stableLookup(key, PLACE_TTL_MS, () => queryPlaceBySlug(countrySlug, slug), (place) => place !== null);
+}
+
 // ---------------------------------------------------------------------------
 // Internal linking (SEO): neighbouring places with routable slugs, so every city
 // page links into the long tail and Google can crawl the whole place graph.
@@ -598,7 +660,7 @@ export interface LinkedPlace {
 // Nearest places around a city that have their own weather page. Population floor
 // keeps the links meaningful (villages yes, pop-0 duplicate rows no); the bbox is
 // served by the places_lat_lon index.
-export async function nearbyLinkedPlaces(
+async function queryNearbyLinkedPlaces(
   lat: number, lon: number, excludeSlug: string, limit = 12
 ): Promise<LinkedPlace[]> {
   const p = getPool();
@@ -629,7 +691,18 @@ export async function nearbyLinkedPlaces(
       name: r.name, slug: r.slug, countrySlug: r.country_slug,
       population: Number(r.population),
     }));
-  } catch { return []; }
+  } catch (e) {
+    if (isConnErr(e)) throw new DbUnavailableError();
+    return [];
+  }
+}
+
+export function nearbyLinkedPlaces(
+  lat: number, lon: number, excludeSlug: string, limit = 12
+): Promise<LinkedPlace[]> {
+  const key = `nearby:${lat.toFixed(4)}:${lon.toFixed(4)}:${excludeSlug}:${limit}`;
+  return stableLookup(key, LINK_TTL_MS,
+    () => queryNearbyLinkedPlaces(lat, lon, excludeSlug, limit)).catch(() => []);
 }
 
 // ---------------------------------------------------------------------------

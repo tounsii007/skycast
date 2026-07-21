@@ -1,12 +1,13 @@
 // HELPFUL-CONTENT GUARD (P1 "Content-Qualität im Maßstab absichern").
 //
-// The gazetteer ships ~5M auto-generated city pages. Google's Helpful-Content system
+// The gazetteer can resolve millions of city routes, while only a conservative qualified
+// subset is published. Large-scale templating is still a risk even in that bounded corpus:
 // penalises "templated at scale" — thin pages that differ only by an interpolated name.
 // The per-city evergreen climate intro (city-climate-intro.ts) is the mitigation: every
 // indexable page carries distinguishing, non-live descriptive prose whose WORDING varies
 // city to city. This test LOCKS that guarantee in CI, so a future change that weakens the
 // generator (shorter prose, fewer sentence pools → more duplication) fails the build
-// instead of silently degrading 5M pages into a doorway pattern.
+// instead of silently degrading the published city corpus into a doorway pattern.
 import { describe, it, expect } from "vitest";
 import { cityClimateIntro } from "./city-climate-intro";
 
@@ -30,9 +31,10 @@ describe("helpful-content guard — every indexed city carries sufficient, uniqu
   it("gives every city a substantial intro (min word floor)", () => {
     for (const name of NAMES.slice(0, 40)) {
       for (const lat of LATS) {
-        const intro = cityClimateIntro(name, "Testland", lat);
+        const intro = cityClimateIntro(name, "Testland", lat, 12.345);
         expect(intro).toContain(name); // distinguishing: names the place
-        expect(WORDS(intro)).toBeGreaterThanOrEqual(20); // not a thin one-liner
+        expect(intro).toMatch(/\d+\.\d°[NS], \d+\.\d°[EW]/);
+        expect(WORDS(intro)).toBeGreaterThanOrEqual(45);
       }
     }
   });
@@ -40,19 +42,20 @@ describe("helpful-content guard — every indexed city carries sufficient, uniqu
   it("is not templated at scale — skeletons vary widely within one zone/hemisphere", () => {
     // Hold zone + hemisphere FIXED (temperate north, lat 50) and vary only the name:
     // if the generator were one template, all skeletons would collapse to 1.
-    const skels = new Set(NAMES.map((n) => skeleton(cityClimateIntro(n, "Testland", 50), n, "Testland")));
+    const skels = new Set(NAMES.map((n) => skeleton(cityClimateIntro(n, "Testland", 50, 10), n, "Testland")));
     // 4 climate × 3 season × 3 closing sentence pools ⇒ many structural variants.
     expect(skels.size).toBeGreaterThanOrEqual(12);
   });
 
   it("keeps duplication low across a broad multi-zone sample", () => {
     const skels: string[] = [];
-    for (const name of NAMES) {
-      for (const lat of LATS) skels.push(skeleton(cityClimateIntro(name, "Testland", lat), name, "Testland"));
+    for (const [i, name] of NAMES.entries()) {
+      const lon = ((i * 37) % 360) - 180;
+      for (const lat of LATS) skels.push(skeleton(cityClimateIntro(name, "Testland", lat, lon), name, "Testland"));
     }
     const distinct = new Set(skels).size;
     // No single skeleton may dominate: distinct/total well above a doorway threshold.
-    expect(distinct / skels.length).toBeGreaterThan(0.02); // ≥ ~67 distinct skeletons here
+    expect(distinct / skels.length).toBeGreaterThan(0.9);
     // And the single most common skeleton must not cover the majority of pages.
     const counts = new Map<string, number>();
     for (const s of skels) counts.set(s, (counts.get(s) ?? 0) + 1);
@@ -61,7 +64,7 @@ describe("helpful-content guard — every indexed city carries sufficient, uniqu
   });
 
   it("localises seasons by hemisphere (factual, not boilerplate)", () => {
-    expect(cityClimateIntro("Northville", "Testland", 50)).toContain("June to August");
-    expect(cityClimateIntro("Southville", "Testland", -50)).toContain("December to February");
+    expect(cityClimateIntro("Northville", "Testland", 50, 10)).toContain("June to August");
+    expect(cityClimateIntro("Southville", "Testland", -50, 10)).toContain("December to February");
   });
 });

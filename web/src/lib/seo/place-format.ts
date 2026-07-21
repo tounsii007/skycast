@@ -48,46 +48,14 @@ export function cityPath(c: PlaceLike): string {
   return `/weather/${cs}/${slug}`;
 }
 
-// Countries whose ENTIRE settlement long tail is indexed — including the GeoNames pop=0
-// placeholder entries the worldwide pop>=1 gate would otherwise noindex. Opt-in per country.
-// Drives BOTH the /weather page robots and the sitemap, so the two never disagree.
-export const FULL_INDEX_COUNTRIES = new Set<string>([
-  "AU", "CA", "NZ", "US", "NL", "DK", "TN", "DE", "ES", "BE", "IT", "AT", "CH", "GB", "JP", "FR",
-  "KR", "MX", "SE", "FI", "NO", "BR", "CO", "CL", "MA", "EG", "KE", "NG", "LU", "PT", "TR", "QA",
-  "AE", "LB", "IL",
-  "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "HT", "JM", "TT", "BS", "BB", "PR",
-  "AR", "BO", "EC", "GY", "PE", "PY", "SR", "UY", "VE", "GF",
-  "ZA", "LY", "GR", "MT",
-  "RU", "UA",
-  "DZ", "SD", "SS",
-  "GH", "CI", "SN", "BJ", "TG",
-  "ML", "BF", "NE", "GN", "GW", "GM", "SL", "LR", "MR", "CV",
-  "CD", "CM", "TD",
-  "CF", "CG", "GA", "GQ", "ST", "AO",
-  "ET", "TZ", "UG", "RW", "BI",
-  "SO", "DJ", "ER", "MG", "KM", "MU",
-  "MZ", "MW", "ZM", "ZW",
-  "NA", "BW", "LS", "SZ",
-  "PL", "CZ", "SK",
-  "HU", "RO", "BG", "MD",
-  "LT", "LV", "EE", "BY",
-  "RS", "HR", "SI", "BA", "MK", "AL", "ME", "XK",
-  "SA", "YE", "OM", "KW", "BH",
-  "IQ", "JO", "SY", "PS", "CY",
-  "IR", "GE", "AM", "AZ",
-  "KZ", "UZ", "KG", "TJ", "TM", "MN",
-  "NP", "BD", "LK", "BT", "MV",
-  "PK", "AF",
-  "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "TL", "PH",
-  "KP", "TW", "HK", "MO", "IE", "IS",
-  "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
-  "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",
-  "LI", "MF", "MH", "MS", "NF", "NR", "NU", "PF", "PM", "PN", "PW", "SC", "SH", "SJ",
-  "SM", "SX", "TC", "TF", "TK", "TO", "TV", "UM", "VA", "VC", "VG", "WF", "AQ",
-]);
+/** Conservative floor for primary city pages and city sitemap entries. Tiny settlements and
+ * gazetteer placeholders stay crawlable for users, but are kept out of search until they have
+ * enough demand and content depth to justify a standalone landing page. */
+export const PRIMARY_CITY_MIN_POP = 2_000;
 
-/** Is a place allowed in the index? population ≥ 1 anywhere, OR any population in a full-index
- *  country (so those countries' whole settlement tail indexes). Mirrors cityIsIndexable. */
-export function cityIsIndexable(countryCode: string, pop: number): boolean {
-  return pop >= 1 || FULL_INDEX_COUNTRIES.has(countryCode);
+/** A primary city page may be indexed only when it clears the population floor and is the
+ * canonical, non-shadowed place for its country/slug. Region-qualified same-name twins remain
+ * accessible but noindex, which prevents thousands of near-identical pages competing in search. */
+export function cityIsIndexable(_countryCode: string, pop: number, shadowed = false): boolean {
+  return !shadowed && Number.isFinite(pop) && pop >= PRIMARY_CITY_MIN_POP;
 }

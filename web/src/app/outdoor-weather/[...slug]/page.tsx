@@ -5,8 +5,9 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
-import { cityIndexRobots } from "@/lib/seo/robots";
+import { cityDataRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
@@ -46,11 +47,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback),
   // on top of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon);
+  const robots = cityDataRobots(r.city, hasForecastData(fc));
   return {
-    robots: cityIndexRobots(r.city) ?? (fc ? undefined : { index: false, follow: true }),
+    robots,
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country, "en", `${r.city.name} outdoor weather score`, undefined, "Outdoor") },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", `${r.city.name} outdoor weather score`, undefined, "Outdoor") },
   };
@@ -66,7 +68,7 @@ export default async function OutdoorPage({ params }: Props) {
   // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
   const fc = await getForecastCached(city.lat, city.lon);
 
-  if (!fc) {
+  if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor-weather/") }]),
       placeLd(city),

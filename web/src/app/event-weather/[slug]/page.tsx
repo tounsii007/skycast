@@ -6,7 +6,8 @@ import { currentEdition as currentEventEdition, editionPhase, editionMonths, edi
 import { getEventDays, type EventDay } from "@/lib/event-weather-server";
 import { resolveEventTheme, THEME_ACCENT } from "@/lib/seo/event-theme";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
-import { getClimateBrief } from "@/lib/climate-server";
+import { getClimateCoreCached } from "@/lib/seo/climate-cached";
+import { hasClimateData } from "@/lib/seo/climate-quality";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
@@ -87,16 +88,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogCat = e.eventType === "SportsEvent" ? "Sport" : ogTheme === "music" ? "Music" : "Festival";
   const ogQuery = new URLSearchParams({ n: titleName, d: enDates(ed), v: `${e.primary.city}, ${e.country}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${e.primary.city}` });
   const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
-  // Thin-content gate: an OUT-OF-WINDOW event whose climate normals are unavailable renders only
-  // the blurb + bare month labels (no weather data at all) → noindex,follow until the climatology
-  // returns (self-heals on the next revalidation). In-window events always carry the live forecast,
-  // so they stay indexable without a probe; skipped at constrained build (the SITE_URL climate hop
-  // is unreachable there, and no event should be baked noindex).
-  const inWindow = editionPhase(ed) === "forecast" || editionPhase(ed) === "running";
-  let hasData = inWindow || SKIP_DETAIL_PRERENDER;
+  // Thin-content gate: climate normals are the stable, year-round weather substance of every
+  // event page. Validate them in every phase instead of assuming an in-window live forecast is
+  // available. A transient forecast failure must not leave a blurb-only URL indexable.
+  // Constrained builds skip the internal SITE_URL probe so pages are not baked noindex merely
+  // because that build environment cannot call itself.
+  let hasData = SKIP_DETAIL_PRERENDER;
   if (!hasData) {
     try {
-      hasData = (await getClimateBrief(SITE_URL, e.primary.lat, e.primary.lon, new Date().getUTCFullYear())) != null;
+      hasData = hasClimateData(await getClimateCoreCached(e.primary.lat, e.primary.lon, new Date().getUTCFullYear()));
     } catch {
       hasData = false;
     }
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...(hasData ? {} : { robots: { index: false, follow: true } as const }),
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    alternates: hasData ? { canonical, languages: selfHreflang(canonical, SITE_URL) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -137,7 +137,7 @@ export default async function EventWeatherPage({ params }: Props) {
   let climate: ClimMonth[] = [];
   let baseline: string | null = null;
   try {
-    const clim = await getClimateBrief(SITE_URL, e.primary.lat, e.primary.lon, year);
+    const clim = await getClimateCoreCached(e.primary.lat, e.primary.lon, year);
     if (clim) {
       baseline = clim.baseline;
       climate = months.map((m) => ({ month: m, temp: clim.monthlyTempNormal[m - 1] ?? null, precip: clim.monthlyPrecipNormal[m - 1] ?? null }));
