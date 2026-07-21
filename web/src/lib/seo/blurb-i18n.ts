@@ -14,12 +14,16 @@ import de from "./blurb-locales/de";
 import el from "./blurb-locales/el";
 import es from "./blurb-locales/es";
 import et from "./blurb-locales/et";
+import fa from "./blurb-locales/fa";
 import fi from "./blurb-locales/fi";
 import fr from "./blurb-locales/fr";
 import hr from "./blurb-locales/hr";
 import hu from "./blurb-locales/hu";
 import is from "./blurb-locales/is";
 import it from "./blurb-locales/it";
+import ja from "./blurb-locales/ja";
+import ko from "./blurb-locales/ko";
+import lt from "./blurb-locales/lt";
 import lv from "./blurb-locales/lv";
 import nb from "./blurb-locales/nb";
 import nl from "./blurb-locales/nl";
@@ -32,6 +36,8 @@ import sl from "./blurb-locales/sl";
 import sv from "./blurb-locales/sv";
 import tr from "./blurb-locales/tr";
 import uk from "./blurb-locales/uk";
+import vi from "./blurb-locales/vi";
+import zh from "./blurb-locales/zh";
 
 // ——— registered languages (auto-generated) ———
 const DICTS: Record<string, BlurbDict> = {
@@ -44,12 +50,16 @@ const DICTS: Record<string, BlurbDict> = {
   el,
   es,
   et,
+  fa,
   fi,
   fr,
   hr,
   hu,
   is,
   it,
+  ja,
+  ko,
+  lt,
   lv,
   nb,
   nl,
@@ -62,6 +72,8 @@ const DICTS: Record<string, BlurbDict> = {
   sv,
   tr,
   uk,
+  vi,
+  zh,
 };
 
 /** Localize a curated blurb into `lang`, or return the English original (en / unknown lang /
