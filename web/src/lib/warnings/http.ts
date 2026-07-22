@@ -21,6 +21,10 @@ interface GetOpts {
   accept?: string;
   /** Extra request headers (merged over UA/Accept). */
   headers?: Record<string, string>;
+  /** Redirect policy. Defaults to fetch's "follow"; pass "error" for URLs derived from
+   *  untrusted feed content (CAP-link deref) so a same-host link can't 30x-redirect to
+   *  an internal host and defeat the host allowlist (second-order SSRF). */
+  redirect?: RequestRedirect;
 }
 
 /** GET `url` as text with a per-URL TTL cache. Throws on non-ok / network error
@@ -35,6 +39,7 @@ export async function cachedText(url: string, opts: GetOpts = {}): Promise<strin
   // authority directly. Cache key stays the ORIGINAL url (stable regardless of BACKEND).
   const res = await fetch(extData(url), {
     signal: opts.signal ?? AbortSignal.timeout(8000),
+    ...(opts.redirect ? { redirect: opts.redirect } : {}),
     headers: {
       "User-Agent": UA,
       ...(opts.accept ? { Accept: opts.accept } : {}),

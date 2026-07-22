@@ -26,11 +26,38 @@ function nameMatches(areaDesc: string, ctx: WarnCtx): boolean {
   return needles.some((n) => hay.includes(n));
 }
 
-/** Collect linked CAP-XML URLs from an Atom/RSS index (href/url/link/id/guid → *.xml). */
+/** True if `linkHost` is the feed's host or a subdomain of its registrable domain
+ *  (last two labels). Constrains CAP-link dereferencing to the feed's own site so a
+ *  compromised/spoofed feed can't point us at an internal or arbitrary host. */
+function sameSite(linkHost: string, feedHost: string): boolean {
+  if (!linkHost || !feedHost) return false;
+  if (linkHost === feedHost) return true;
+  const base = feedHost.split(".").slice(-2).join(".");
+  return base.includes(".") && (linkHost === base || linkHost.endsWith("." + base));
+}
+
+/** Collect linked CAP-XML URLs from an Atom/RSS index (href/url/link/id/guid → *.xml).
+ *  Only links on the SAME SITE as the feed are kept — the host allowlist that blocks
+ *  second-order SSRF via a poisoned feed (paired with redirect:"error" at the fetch). */
 function capLinks(feedXml: string, selfUrl: string): string[] {
+  let feedHost = "";
+  try {
+    feedHost = new URL(selfUrl).host.toLowerCase();
+  } catch {
+    return []; // can't establish the trust anchor → dereference nothing
+  }
   const urls = new Set<string>();
   const add = (u?: string) => {
-    if (u && /^https?:\/\/\S+\.xml(\?\S*)?$/i.test(u) && u !== selfUrl) urls.add(u);
+    if (!u || u === selfUrl) return;
+    if (!/^https?:\/\/\S+\.xml(\?\S*)?$/i.test(u)) return;
+    let host = "";
+    try {
+      host = new URL(u).host.toLowerCase();
+    } catch {
+      return;
+    }
+    if (!sameSite(host, feedHost)) return; // cross-host link → drop (SSRF guard)
+    urls.add(u);
   };
   for (const re of [
     /(?:href|url)="([^"]+)"/gi,
@@ -101,9 +128,14 @@ export async function resolveCapFeed(
   const links = capLinks(feed, feedUrl).slice(0, opts.max ?? 12);
   const docs = await Promise.all(
     links.map((u) =>
-      cachedText(u, { signal: ctx.signal, ttlMs: opts.ttlMs, accept: "application/xml" }).catch(
-        () => "",
-      ),
+      cachedText(u, {
+        signal: ctx.signal,
+        ttlMs: opts.ttlMs,
+        accept: "application/xml",
+        // Feed-derived URL: don't follow redirects, so a same-site link can't bounce us
+        // to an internal host and defeat the sameSite() allowlist above.
+        redirect: "error",
+      }).catch(() => ""),
     ),
   );
   for (const doc of docs) {

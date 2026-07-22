@@ -46,6 +46,22 @@ describe("resolveCapFeed", () => {
     expect(out[0].id).toBe("L1");
   });
 
+  it("does NOT dereference a CROSS-HOST linked CAP document (second-order SSRF guard)", async () => {
+    const fetchSpy = vi.fn(async (i: string | URL | Request) => {
+      const u = String(i);
+      // An internal/other host the poisoned feed tries to make us fetch — must never be hit.
+      if (u.includes("169.254.169.254") || u.includes("evil")) return okText(capAlert({ id: "SSRF", polygon: square }));
+      return okText(`<feed><entry><link href="http://169.254.169.254/alert.xml"/></entry>` +
+        `<entry><link href="https://evil.example/alert.xml"/></entry></feed>`);
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+    const out = await resolveCapFeed("https://x/feed.atom", ctx(), { source: "WMO" });
+    expect(out).toEqual([]); // cross-host links dropped → nothing dereferenced/matched
+    // Only the index feed itself was fetched; neither malicious link was.
+    const fetched = fetchSpy.mock.calls.map((c) => String(c[0]));
+    expect(fetched.some((u) => u.includes("169.254") || u.includes("evil"))).toBe(false);
+  });
+
   it("excludes an alert whose polygon does NOT contain the point", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", polygon: square })}</feed>`)));
     const out = await resolveCapFeed("https://x/feed", ctx({ lat: 10, lon: 10 }), { source: "MetService" });
