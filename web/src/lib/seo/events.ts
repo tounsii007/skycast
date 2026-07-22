@@ -3681,6 +3681,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "SE",
     when: "early September",
     blurb: "a showcase music festival across the venues of Örebro",
+    context: "A showcase music festival held across the venues of Örebro in central Sweden, spotlighting emerging artists.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 9, weekday: 3, nth: 1, durationDays: 4 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",

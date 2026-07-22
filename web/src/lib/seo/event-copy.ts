@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "live-at-heart": {
+    context: {
+      "ar": "مهرجان موسيقي استعراضي يُقام في أماكن مختلفة بمدينة Örebro وسط السويد، ويسلّط الضوء على الفنانين الصاعدين.",
+      "bg": "Витринен музикален фестивал, който се провежда на сцените на Örebro в централна Швеция и представя изгряващи изпълнители.",
+      "ca": "Un festival de música tipus aparador que se celebra als espais d'Örebro, al centre de Suècia, i que posa en relleu artistes emergents.",
+      "cs": "Přehlídkový hudební festival konající se na koncertních místech Örebro ve středním Švédsku, který představuje začínající umělce.",
+      "da": "En showcase-musikfestival, der afholdes på spillesteder rundt om i Örebro i det centrale Sverige og sætter spot på nye, lovende kunstnere.",
+      "de": "Ein Showcase-Musikfestival, das an verschiedenen Spielstätten in Örebro in Mittelschweden stattfindet und aufstrebende Künstler ins Rampenlicht rückt.",
+      "el": "Ένα φεστιβάλ μουσικής προβολής που διεξάγεται στους διάφορους χώρους του Örebro στην κεντρική Σουηδία, αναδεικνύοντας ανερχόμενους καλλιτέχνες.",
+      "es": "Un festival de música tipo escaparate celebrado en las salas de Örebro, en el centro de Suecia, que da protagonismo a artistas emergentes.",
+      "et": "Tutvustav muusikafestival, mis toimub Kesk-Rootsis asuva Örebro linna eri esinemispaikades ja tõstab esile tõusvaid artiste.",
+      "fa": "جشنواره‌ای موسیقایی از نوع شوکیس که در مکان‌های مختلف Örebro در مرکز سوئد برگزار می‌شود و هنرمندان نوظهور را معرفی می‌کند.",
+      "fi": "Esittelevä musiikkifestivaali, joka järjestetään Keski-Ruotsissa sijaitsevan Örebron eri esiintymispaikoissa ja nostaa esiin nousevia artisteja.",
+      "fr": "Un festival-vitrine de musique organisé dans les salles d'Örebro, dans le centre de la Suède, qui met en lumière des artistes émergents.",
+      "hr": "Showcase glazbeni festival koji se održava na koncertnim mjestima Örebra u središnjoj Švedskoj i predstavlja umjetnike u usponu.",
+      "hu": "Bemutatkozó zenei fesztivál, amelyet a közép-svédországi Örebro helyszínein rendeznek meg, és a feltörekvő előadókat állítja a középpontba.",
+      "is": "Kynningartónlistarhátíð sem haldin er á ýmsum tónleikastöðum í Örebro í Mið-Svíþjóð og varpar ljósi á upprennandi listamenn.",
+      "it": "Un festival musicale vetrina che si svolge nei locali di Örebro, nella Svezia centrale, dedicato agli artisti emergenti.",
+      "ja": "スウェーデン中部のエレブルーの複数の会場で開催される、新進アーティストにスポットを当てるショーケース音楽フェスティバル。",
+      "ko": "스웨덴 중부 외레브루의 여러 공연장에서 열리며 신진 아티스트를 조명하는 쇼케이스 음악 페스티벌입니다.",
+      "lt": "Pristatomasis muzikos festivalis, vykstantis įvairiose Erebro miesto koncertų erdvėse Švedijos centre ir pristatantis kylančius atlikėjus.",
+      "lv": "Prezentācijas mūzikas festivāls, kas norisinās dažādās Erebrū norises vietās Zviedrijas centrālajā daļā un izceļ jaunos māksliniekus.",
+      "nb": "En musikkfestival i showcase-format som holdes på ulike scener i Örebro i Midt-Sverige og løfter frem nye, lovende artister.",
+      "nl": "Een showcasefestival voor muziek dat op verschillende podia in Örebro in Midden-Zweden plaatsvindt en opkomende artiesten in de schijnwerpers zet.",
+      "pl": "Prezentacyjny festiwal muzyczny odbywający się w salach koncertowych Örebro w środkowej Szwecji, promujący wschodzących artystów.",
+      "pt": "Um festival de música em formato de mostra realizado nos espaços de Örebro, no centro da Suécia, que destaca artistas emergentes.",
+      "ro": "Un festival de muzică de tip showcase organizat în spațiile din Örebro, în centrul Suediei, care pune în lumină artiști emergenți.",
+      "ru": "Смотровой музыкальный фестиваль, проходящий на площадках города Örebro в центральной Швеции и представляющий начинающих артистов.",
+      "sk": "Prehliadkový hudobný festival konajúci sa na koncertných miestach Örebro v strednom Švédsku, ktorý predstavuje začínajúcich umelcov.",
+      "sl": "Predstavitveni glasbeni festival, ki poteka na prizoriščih Örebra v osrednji Švedski in izpostavlja glasbenike v vzponu.",
+      "sv": "En musikfestival med showcaseformat som hålls på scener runt om i Örebro i Mellansverige och lyfter fram nya, lovande artister.",
+      "tr": "İsveç'in orta kesimindeki Örebro'nun mekânlarında düzenlenen, yükselen sanatçıları öne çıkaran bir showcase müzik festivali.",
+      "uk": "Оглядовий музичний фестиваль, що проходить на майданчиках міста Örebro в центральній Швеції та представляє артистів-початківців.",
+      "vi": "Một lễ hội âm nhạc trình diễn được tổ chức tại các địa điểm ở Örebro thuộc miền trung Thụy Điển, tôn vinh các nghệ sĩ mới nổi.",
+      "zh": "一场在瑞典中部厄勒布鲁各处场馆举办的展演音乐节，聚焦崭露头角的新兴艺术家。",
+    },
+  },
   "stockholm-marathon": {
     context: {
       "ar": "ماراثون خلاب يُقام في مطلع الصيف ويُخاض يوم السبت عبر جزر Stockholm، وينتهي في الملعب الأولمبي المُقام عام 1912.",
