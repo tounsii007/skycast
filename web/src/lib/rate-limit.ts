@@ -36,6 +36,18 @@
  * are the real denial-of-wallet backstop in that untrusted case.)
  *
  * The first x-forwarded-for hop then x-real-ip mirrors src/app/api/location. */
+/** Whether XFF / X-Real-IP may be trusted for per-IP keying, read from the standard
+ *  envs. True only when a reverse proxy you control overwrites those headers with the
+ *  real client IP (nginx does). Shared by the public rate-limited routes so they agree
+ *  on when per-IP keying is meaningful vs. must collapse to a shared bucket. */
+export function trustProxyFromEnv(): boolean {
+  const truthy = (v?: string): boolean => {
+    const s = (v ?? "").trim().toLowerCase();
+    return s === "1" || s === "true" || s === "yes" || s === "on";
+  };
+  return truthy(process.env.WEATHERVIO_TRUSTED_PROXY) || truthy(process.env.TRUSTED_PROXY);
+}
+
 export function clientIp(req: Request, trustProxy: boolean): string {
   if (!trustProxy) return "untrusted"; // headers are spoofable → one shared bucket
   const xff = req.headers.get("x-forwarded-for");
