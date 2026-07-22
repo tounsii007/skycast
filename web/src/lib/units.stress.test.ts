@@ -488,12 +488,15 @@ describe("fmtClock — locales, numeral systems, extreme zones (no drift)", () =
     expect(ref).toBe("09:45");
   });
 
-  it("a 12h locale (en-US) keeps the AM/PM convention", () => {
+  it("a 12h locale (en-US) is normalised to the 24-hour clock", () => {
+    // The clock is language-independent by policy (see lib/intl-cache.clockOptions): the same
+    // instant must not read "10:00 PM" in en-US and "22:00" in de.
     const pm = fmtClock("2026-06-19T22:00", "en-US");
-    expect(pm).toMatch(/10[:.]00/);
-    expect(pm.toUpperCase()).toContain("PM");
+    expect(pm).toMatch(/22[:.]00/);
+    expect(pm.toUpperCase()).not.toContain("PM");
     const am = fmtClock("2026-06-19T07:05", "en-US");
-    expect(am.toUpperCase()).toContain("AM");
+    expect(am).toMatch(/07[:.]05/);
+    expect(am.toUpperCase()).not.toContain("AM");
   });
 
   it("returns empty string for unparseable input (no NaN:NaN leakage)", () => {

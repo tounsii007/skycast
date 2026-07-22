@@ -18,13 +18,55 @@ export function latnDigits(locale: string): string {
   return base === "ar" || base === "fa" ? `${locale}-u-nu-latn` : locale;
 }
 
+/**
+ * The tag every date/time readout is formatted with: Western digits (see latnDigits) AND the
+ * GREGORIAN calendar.
+ *
+ * Pinning the calendar matters because a few locales default to a non-Gregorian one — bare
+ * `fa` resolves to the Persian calendar, so "22 July" rendered as "31 Tir" while every other
+ * language (and all the forecast data around it) showed the Gregorian date. The weather data
+ * is Gregorian, so the labels must be too. Any explicit `-u-ca-` a caller supplies wins.
+ */
+export function stableCalendarTag(locale: string): string {
+  // Built with Intl.Locale rather than string concatenation: a tag may already carry a `-u-`
+  // singleton (e.g. "fa-u-ca-persian"), and appending a second one produces an INVALID tag that
+  // Intl silently falls back on. Intl.Locale merges the extension keys correctly instead.
+  try {
+    const parsed = new Intl.Locale(locale);
+    const base = locale.split("-")[0].toLowerCase();
+    const wantsLatn = base === "ar" || base === "fa";
+    return new Intl.Locale(locale, {
+      calendar: parsed.calendar ?? "gregory",
+      numberingSystem: parsed.numberingSystem ?? (wantsLatn ? "latn" : undefined),
+    }).toString();
+  } catch {
+    return latnDigits(locale); // malformed tag → at least keep the digit policy
+  }
+}
+
+/**
+ * Options for a CLOCK readout (anything showing an hour). The place's local time is DATA — like
+ * the temperature — so it must read identically no matter which UI language is selected. Left to
+ * the locale, the same instant renders "3:45 PM" in en/el/ar/ko but "15:45" in de/fr/ja/…, which
+ * reads as a different time when switching language. We therefore pin a 24-hour cycle; the
+ * surrounding words (weekday, month) stay fully localized.
+ * An explicit hourCycle/hour12 from the caller is always honoured.
+ */
+export function clockOptions(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormatOptions {
+  const showsHour = options.hour !== undefined || options.timeStyle !== undefined;
+  if (!showsHour || options.hourCycle !== undefined || options.hour12 !== undefined) return options;
+  return { ...options, hourCycle: "h23" };
+}
+
 /** A cached `Intl.DateTimeFormat` for `(locale, options)` — same instance across
  *  renders, so formatter construction happens once per unique combination. */
 export function dtf(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  // Keyed on the CALLER's (locale, options) — the normalisation below is deterministic, so the
+  // cache still hands back one shared formatter per combination (no extra construction cost).
   const key = `${locale}|${JSON.stringify(options)}`;
   let f = dtfCache.get(key);
   if (!f) {
-    f = new Intl.DateTimeFormat(latnDigits(locale), options);
+    f = new Intl.DateTimeFormat(stableCalendarTag(locale), clockOptions(options));
     dtfCache.set(key, f);
   }
   return f;

@@ -187,10 +187,14 @@ describe("fmtClock — naive-local wall-clock formatting", () => {
     expect(fmtClock("2026-06-19T00:00", "de")).toBe("00:00");
   });
 
-  it("respects a 12h locale's AM/PM convention", () => {
+  it("uses a 24-hour clock even for a 12h locale (en-US)", () => {
+    // POLICY CHANGE: a place's local time is data, so it must read identically in every UI
+    // language. Letting en-US render "10:00 PM" while de rendered "22:00" made the overview
+    // look like it reported a different local time per language. See lib/intl-cache.clockOptions
+    // and local-time-consistency.test.ts.
     const s = fmtClock("2026-06-19T22:00", "en-US");
-    expect(s).toMatch(/10[:.]00/);
-    expect(s.toUpperCase()).toContain("PM");
+    expect(s).toMatch(/22[:.]00/);
+    expect(s.toUpperCase()).not.toContain("PM");
   });
 
   it("renders Western digits for ar (RTL forced to latn)", () => {
