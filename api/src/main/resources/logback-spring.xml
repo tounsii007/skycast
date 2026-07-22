@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logging for the Spring backend. Three destinations, split by CONTEXT:
+
+    console                       → docker compose logs api  (unchanged behaviour)
+    ${LOG_DIR}/app-DATE.log       → everything at INFO+       (the full application log)
+    ${LOG_DIR}/error-DATE.log     → WARN/ERROR only           (exceptions + stack traces)
+    ${LOG_DIR}/http-errors-DATE.log → one line per NON-2xx response, written by
+                                    RequestOutcomeFilter via the dedicated "http.errors"
+                                    logger: method, LINK (uri+query), STATUS, duration and
+                                    the EXCEPTION that caused it (with stack trace).
+
+  DAILY FILES WITH THE DATE IN THE NAME: the appenders deliberately omit <file>, so logback
+  writes straight into the resolved <fileNamePattern> (…-2026-07-22.log) and switches to a
+  fresh file at midnight on its own — no logrotate, no restart.
+
+  LOG_DIR defaults to /logs/api (the ./logs bind mount from docker-compose); override with the
+  LOG_DIR env var. Outside the container the folder is simply created on first write.
+-->
+<configuration>
+  <property name="LOG_DIR" value="${LOG_DIR:-/logs/api}"/>
+  <property name="PATTERN"
+            value="%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{correlationId:-}] %logger{36} - %msg%n"/>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder><pattern>${PATTERN}</pattern></encoder>
+  </appender>
+
+  <!-- Full application log, one file per day. -->
+  <appender name="APP_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/app-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>30</maxHistory>
+      <totalSizeCap>5GB</totalSizeCap>
+      <cleanHistoryOnStart>false</cleanHistoryOnStart>
+    </rollingPolicy>
+    <encoder><pattern>${PATTERN}</pattern></encoder>
+  </appender>
+
+  <!-- Problems only: every WARN/ERROR, with the full stack trace. -->
+  <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>WARN</level>
+    </filter>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/error-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>60</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>${PATTERN}</pattern></encoder>
+  </appender>
+
+  <!-- Dedicated NON-2xx request log (link + status + causing exception). -->
+  <appender name="HTTP_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/http-errors-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>60</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>${PATTERN}</pattern></encoder>
+  </appender>
+
+  <!-- additivity=false: these lines go to their own file (+ console), NOT into app/error too. -->
+  <logger name="http.errors" level="INFO" additivity="false">
+    <appender-ref ref="HTTP_ERROR_FILE"/>
+    <appender-ref ref="CONSOLE"/>
+  </logger>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="APP_FILE"/>
+    <appender-ref ref="ERROR_FILE"/>
+  </root>
+</configuration>
