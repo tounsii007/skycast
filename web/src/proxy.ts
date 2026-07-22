@@ -40,7 +40,10 @@ export const SEO_NATIVE = new Set([
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
-const APP_VIEWS = new Set([
+// Exported ONLY for the drift test, which asserts deploy/nginx.conf's $wv_lang_sensitive
+// map lists exactly these paths — nginx must skip its HTML cache on precisely the URLs
+// whose response depends on the visitor's language, or the redirect gets cached away.
+export const APP_VIEWS = new Set([
   "about", "airport-weather", "aviation-weather", "weather-cities", "climate",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
   "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-news", "outdoor-weather", "weather-map-forecast",
@@ -55,21 +58,91 @@ const COOKIE = "weathervio.locale";
 // Every internal link, the sitemap and hreflang emit the new URLs directly; the old
 // paths simply 404. (If the app were live, we'd reinstate a RENAMED 301 map here.)
 
-/** Best language for a request with no URL prefix: saved cookie → Accept-Language → en. */
-function pick(req: NextRequest): string {
-  const c = req.cookies.get(COOKIE)?.value;
-  if (c && LOCALES.has(c)) return c;
-  for (const part of (req.headers.get("accept-language") ?? "").split(",")) {
-    const tag = part.split(";")[0].trim();
-    if (!tag) continue;
-    if (LOCALES.has(tag)) return tag; // exact, e.g. en-US
-    const base = tag.split("-")[0].toLowerCase();
-    if (LOCALES.has(base)) return base; // base subtag, e.g. de
+/** Lower-cased tag → the canonical casing we serve it under (e.g. "en-us" → "en-US"). */
+const BY_LOWER = new Map<string, string>();
+for (const l of LOCALES) BY_LOWER.set(l.toLowerCase(), l);
+
+/** Guard against a pathological Accept-Language: parse at most this many entries. */
+const MAX_LANG_ENTRIES = 20;
+
+/**
+ * Resolve ONE language tag to a locale the app actually serves, or null.
+ * Case-insensitive, and falls back to the base subtag, so de-AT → de, zh-Hant-TW → zh,
+ * EN-GB → en. Anything we don't ship returns null (the caller then falls back to English).
+ */
+export function resolveLocale(tag: string | undefined | null): string | null {
+  if (typeof tag !== "string") return null;
+  const lower = tag.trim().toLowerCase();
+  if (!lower || lower === "*") return null;
+  const exact = BY_LOWER.get(lower);
+  if (exact) return exact; // e.g. en-US
+  const base = lower.split("-")[0];
+  return BY_LOWER.get(base) ?? null; // e.g. de-AT → de
+}
+
+/**
+ * Best supported language from an Accept-Language header, honouring QUALITY values.
+ * Browsers normally send their preference in descending q order, but the header is
+ * explicitly quality-ordered ("en;q=0.3, de;q=0.9" means German), so we sort rather than
+ * trusting position — ties keep the original order. Entries with q=0 mean "not acceptable"
+ * and are dropped, "*" is ignored, and malformed pieces are skipped instead of throwing.
+ * Returns null when the visitor asks for nothing we ship.
+ */
+export function pickFromAcceptLanguage(header: string | null | undefined): string | null {
+  if (typeof header !== "string" || !header) return null;
+  const parsed: Array<{ tag: string; q: number; order: number }> = [];
+  const parts = header.split(",");
+  for (let i = 0; i < parts.length && parsed.length < MAX_LANG_ENTRIES; i++) {
+    const [rawTag, ...params] = parts[i].split(";");
+    const tag = rawTag.trim();
+    if (!tag || tag === "*") continue;
+    let q = 1;
+    for (const p of params) {
+      const m = /^\s*q\s*=\s*(\d+(?:\.\d+)?)\s*$/i.exec(p);
+      if (m) {
+        const v = Number.parseFloat(m[1]);
+        q = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0;
+      }
+    }
+    if (q > 0) parsed.push({ tag, q, order: i });
   }
-  return "en";
+  parsed.sort((a, b) => b.q - a.q || a.order - b.order);
+  for (const e of parsed) {
+    const hit = resolveLocale(e.tag);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/**
+ * Best language for a request with no URL prefix, in strict priority order:
+ *   1. the saved `weathervio.locale` cookie — an explicit choice always wins,
+ *   2. the browser's Accept-Language (quality-ordered, base-subtag tolerant),
+ *   3. English.
+ * Only languages the app actually ships can be returned; anything else degrades to "en",
+ * so the worst case is always a served English page rather than a broken route.
+ */
+export function pick(req: NextRequest): string {
+  try {
+    const fromCookie = resolveLocale(req.cookies.get(COOKIE)?.value);
+    if (fromCookie) return fromCookie;
+    return pickFromAcceptLanguage(req.headers.get("accept-language")) ?? "en";
+  } catch {
+    return "en"; // never let language detection break a request
+  }
 }
 
 export function proxy(req: NextRequest): NextResponse {
+  // Belt and braces: language routing must never be able to 500 a page. Any unexpected
+  // failure falls through to serving the un-prefixed (English) route.
+  try {
+    return route(req);
+  } catch {
+    return NextResponse.next();
+  }
+}
+
+function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
   const seg1 = parts[1] ?? "";

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE } from "./proxy";
+import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE, APP_VIEWS } from "./proxy";
 import { SEO_LANGS as I18N_SEO_LANGS } from "./lib/seo/i18n-seo";
 
 // The proxy (Next middleware) keeps its OWN copies of the language + native-view lists because it
@@ -26,5 +26,25 @@ describe("proxy list drift guard", () => {
     // Every app/[lang]/<view> must be declared native in the proxy (so /<lang>/<view> routes to
     // its localized SSR), and the proxy must not claim a native view that has no [lang] directory.
     expect(sorted(PROXY_SEO_NATIVE)).toEqual(sorted(dirs));
+  });
+
+  // nginx caches SSR HTML for 5 minutes keyed on the URL. On the URLs where the middleware
+  // may LANGUAGE-REDIRECT (the un-prefixed root + app views), that cache must be skipped for
+  // non-English visitors — otherwise the first English 200 is replayed to everyone and the
+  // redirect silently disappears (exactly the bug this map was added to fix). If a new app
+  // view is added to proxy.APP_VIEWS but not to nginx's $wv_lang_sensitive map, that view
+  // starts serving cached English to German/French/… visitors. This guards that.
+  it("nginx $wv_lang_sensitive lists exactly proxy.APP_VIEWS", () => {
+    const conf = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8");
+    const map = /map \$uri \$wv_lang_sensitive \{([\s\S]*?)\n {2}\}/.exec(conf);
+    expect(map, "the $wv_lang_sensitive map is missing from deploy/nginx.conf").not.toBeNull();
+
+    const alternation = /"~\^\/\(([^)]+)\)/.exec(map![1]);
+    expect(alternation, "the app-view alternation is missing from the map").not.toBeNull();
+    const inNginx = alternation![1].split("|");
+
+    expect(sorted(inNginx)).toEqual(sorted(APP_VIEWS));
+    // The root must be language-sensitive too — it is the URL most visitors land on.
+    expect(map![1]).toMatch(/^\s*"\/"\s+1;\s*$/m);
   });
 });

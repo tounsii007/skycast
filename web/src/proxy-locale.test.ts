@@ -1,0 +1,204 @@
+import { describe, it, expect } from "vitest";
+import { NextRequest } from "next/server";
+import { pick, pickFromAcceptLanguage, resolveLocale, proxy } from "./proxy";
+
+// Language auto-detection for un-prefixed URLs. Contract:
+//   cookie (explicit choice) → Accept-Language (quality-ordered) → English.
+// Nothing the visitor sends may produce a language we don't ship, and nothing may throw:
+// the worst case must always be a served English page.
+
+const req = (
+  path = "/",
+  headers: Record<string, string> = {},
+  cookie?: string,
+): NextRequest =>
+  new NextRequest(`https://weathervio.com${path}`, {
+    headers: {
+      ...headers,
+      ...(cookie === undefined ? {} : { cookie: `weathervio.locale=${cookie}` }),
+    },
+  });
+
+const al = (v: string) => ({ "accept-language": v });
+
+describe("resolveLocale — is this tag one we ship?", () => {
+  it("accepts an exact supported tag", () => {
+    expect(resolveLocale("de")).toBe("de");
+    expect(resolveLocale("vi")).toBe("vi");
+  });
+
+  it("normalises casing to the form we serve", () => {
+    expect(resolveLocale("DE")).toBe("de");
+    expect(resolveLocale("en-us")).toBe("en-US");
+    expect(resolveLocale("EN-US")).toBe("en-US");
+  });
+
+  it("falls back to the base subtag for regional variants", () => {
+    expect(resolveLocale("de-AT")).toBe("de");
+    expect(resolveLocale("pt-BR")).toBe("pt");
+    expect(resolveLocale("zh-Hant-TW")).toBe("zh");
+    expect(resolveLocale("en-GB")).toBe("en");
+  });
+
+  it("rejects anything we don't ship", () => {
+    expect(resolveLocale("xx")).toBeNull();
+    expect(resolveLocale("klingon")).toBeNull();
+    expect(resolveLocale("de_AT")).toBeNull(); // underscore is not a valid tag separator
+  });
+
+  it("rejects junk without throwing", () => {
+    for (const junk of ["", "   ", "*", null, undefined, "-", "--"]) {
+      expect(resolveLocale(junk as string)).toBeNull();
+    }
+  });
+});
+
+describe("pickFromAcceptLanguage — quality-ordered selection", () => {
+  it("takes the first supported tag in a normal descending header", () => {
+    expect(pickFromAcceptLanguage("de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7")).toBe("de");
+  });
+
+  it("honours q values over position", () => {
+    // Explicitly quality-ordered: German is preferred even though English comes first.
+    expect(pickFromAcceptLanguage("en;q=0.3,de;q=0.9")).toBe("de");
+  });
+
+  it("keeps header order when qualities tie", () => {
+    expect(pickFromAcceptLanguage("fr;q=0.8,de;q=0.8")).toBe("fr");
+  });
+
+  it("skips q=0 (explicitly not acceptable)", () => {
+    expect(pickFromAcceptLanguage("de;q=0,fr;q=0.5")).toBe("fr");
+  });
+
+  it("skips languages we don't ship and takes the next best", () => {
+    expect(pickFromAcceptLanguage("xx-YY,sw;q=0.9,ja;q=0.8")).toBe("ja");
+  });
+
+  it("ignores the wildcard", () => {
+    expect(pickFromAcceptLanguage("*")).toBeNull();
+    expect(pickFromAcceptLanguage("*;q=1.0,ko;q=0.5")).toBe("ko");
+  });
+
+  it("returns null when nothing is supported", () => {
+    expect(pickFromAcceptLanguage("xx,yy;q=0.9")).toBeNull();
+  });
+
+  it("survives malformed input instead of throwing", () => {
+    for (const junk of ["", ";;;", ",,,", "de;q=", "de;q=abc", "de;;q=0.5;;", "   "]) {
+      expect(() => pickFromAcceptLanguage(junk)).not.toThrow();
+    }
+    expect(pickFromAcceptLanguage("de;q=abc")).toBe("de"); // unparseable q → treated as 0? no: dropped
+  });
+
+  it("ignores a pathologically long header without hanging", () => {
+    const huge = Array.from({ length: 5000 }, (_, i) => `x${i};q=0.5`).join(",");
+    expect(pickFromAcceptLanguage(huge)).toBeNull();
+  });
+
+  it("handles null/undefined", () => {
+    expect(pickFromAcceptLanguage(null)).toBeNull();
+    expect(pickFromAcceptLanguage(undefined)).toBeNull();
+  });
+});
+
+describe("pick — cookie beats header, English is the floor", () => {
+  it("uses a valid cookie over the browser language", () => {
+    expect(pick(req("/", al("de"), "fr"))).toBe("fr");
+  });
+
+  it("ignores an unsupported cookie and falls back to the header", () => {
+    expect(pick(req("/", al("de"), "xx"))).toBe("de");
+  });
+
+  it("ignores a junk cookie", () => {
+    expect(pick(req("/", al("ja"), "../../etc/passwd"))).toBe("ja");
+  });
+
+  it("normalises a cookie's casing", () => {
+    expect(pick(req("/", {}, "DE"))).toBe("de");
+  });
+
+  it("uses the header when there is no cookie", () => {
+    expect(pick(req("/", al("it-IT,it;q=0.9")))).toBe("it");
+  });
+
+  it("falls back to English with no signals at all", () => {
+    expect(pick(req("/"))).toBe("en");
+  });
+
+  it("falls back to English for an unsupported language", () => {
+    expect(pick(req("/", al("xx-YY")))).toBe("en");
+  });
+
+  it("keeps en-US distinct", () => {
+    expect(pick(req("/", al("en-US,en;q=0.9")))).toBe("en-US");
+  });
+});
+
+describe("proxy — routing decisions for un-prefixed URLs", () => {
+  const statusOf = (r: NextRequest) => proxy(r).status;
+  const locationOf = (r: NextRequest) => proxy(r).headers.get("location");
+
+  it("redirects a German visitor from the root to /de", () => {
+    const res = proxy(req("/", al("de")));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("https://weathervio.com/de");
+  });
+
+  it("keeps English on the un-prefixed root (canonical must stay 200)", () => {
+    expect(statusOf(req("/", al("en-US,en;q=0.9")))).toBe(200);
+    expect(locationOf(req("/", al("en-US,en;q=0.9")))).toBeNull();
+  });
+
+  it("keeps an UNSUPPORTED language on the English root — the worst case is English", () => {
+    expect(statusOf(req("/", al("xx-YY")))).toBe(200);
+  });
+
+  it("redirects an app view and preserves the path", () => {
+    const res = proxy(req("/climate", al("fr")));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/climate");
+  });
+
+  it("never redirects the SEO tree — it is the English x-default", () => {
+    for (const p of ["/weather/berlin", "/country/germany", "/air-quality/paris", "/pollen/rome"]) {
+      expect(statusOf(req(p, al("de")))).toBe(200);
+    }
+  });
+
+  it("follows an explicit cookie choice over the browser language", () => {
+    const res = proxy(req("/", al("de"), "ja"));
+    expect(res.headers.get("location")).toBe("https://weathervio.com/ja");
+  });
+
+  it("a cookie of 'en' keeps the visitor on the English root", () => {
+    expect(statusOf(req("/", al("de"), "en"))).toBe(200);
+  });
+
+  it("leaves an already-prefixed URL alone (no redirect loop)", () => {
+    expect(statusOf(req("/de", al("de")))).toBe(200);
+    expect(statusOf(req("/de/climate", al("de")))).toBe(200);
+  });
+
+  it("sets the locale cookie when serving a prefixed URL", () => {
+    const res = proxy(req("/de/climate", al("de")));
+    expect(res.cookies.get("weathervio.locale")?.value).toBe("de");
+  });
+
+  it("does not redirect an unknown top-level path", () => {
+    expect(statusOf(req("/some-unknown-thing", al("de")))).toBe(200);
+  });
+
+  it("never throws, whatever the visitor sends", () => {
+    const nasty = ["/", "/climate", "/weather/x", "//", "/%2e%2e/", "/de"];
+    // (An empty / NUL / whitespace-only value is rejected by Headers itself, so such a
+    // request can never arrive over the wire — no point asserting the unconstructable.)
+    const headers = ["*", ";;;", "de;q=nope", "de,,,;;;", "a".repeat(5000)];
+    for (const p of nasty) {
+      for (const h of headers) {
+        expect(() => proxy(req(p, al(h)))).not.toThrow();
+      }
+    }
+  });
+});
