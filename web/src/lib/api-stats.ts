@@ -23,10 +23,20 @@
 import {
   recordApiStats,
   recordViewStats,
+  recordPageStats,
+  recordDimStats,
   getApiStats,
   getViewStats as getViewStatsApi,
+  getPageStats as getPageStatsApi,
+  getCategoryStats as getCategoryStatsApi,
+  getDimStats as getDimStatsApi,
   type ApiDeltaJson,
   type ViewDeltaJson,
+  type PageDeltaJson,
+  type DimDeltaJson,
+  type PageStatsJson,
+  type CategoryStatsJson,
+  type DimStatsJson,
 } from "./api/stats";
 
 type Delta = { calls: bigint; errs: bigint; totalMs: number; last: number };
@@ -38,6 +48,14 @@ const SEP = "\t";
 /** Frontend view hits — `view` is a normalized screen name (e.g. "weather", "map"). */
 type ViewDelta = { hits: bigint; last: number };
 const pendingViews = new Map<string, ViewDelta>();
+
+/** Frontend per-PAGE hits — key = normalized page path; carries its category for the rollup. */
+type PageDelta = { category: string; hits: bigint; last: number };
+const pendingPages = new Map<string, PageDelta>();
+
+/** Per-DIMENSION hits — key = `${dim}\t${value}` (dim ∈ country|lang|device|engine|source). */
+type DimDelta = { hits: bigint; last: number };
+const pendingDims = new Map<string, DimDelta>();
 
 const FLUSH_MS = 10_000; // background flush cadence
 const FLUSH_THRESHOLD = BigInt(500); // flush early if any single bucket gets this hot between ticks
@@ -92,6 +110,37 @@ export function recordView(view: string): void {
   if (d.hits >= FLUSH_THRESHOLD) void flush();
 }
 
+/**
+ * Record one per-PAGE hit (aggregated, anonymous). `path` is the canonical, locale-stripped,
+ * query-free page path; `category` is its first segment. Hot path — synchronous, never throws.
+ */
+export function recordPage(path: string, category: string): void {
+  let d = pendingPages.get(path);
+  if (!d) {
+    d = { category, hits: BigInt(0), last: 0 };
+    pendingPages.set(path, d);
+  }
+  d.category = category;
+  d.hits += BigInt(1);
+  d.last = Date.now();
+  ensureTimer();
+  if (d.hits >= FLUSH_THRESHOLD) void flush();
+}
+
+/** Record one per-DIMENSION hit (country/lang/device/engine/source). Hot path — never throws. */
+export function recordDim(dim: string, value: string): void {
+  const k = dim + SEP + value;
+  let d = pendingDims.get(k);
+  if (!d) {
+    d = { hits: BigInt(0), last: 0 };
+    pendingDims.set(k, d);
+  }
+  d.hits += BigInt(1);
+  d.last = Date.now();
+  ensureTimer();
+  if (d.hits >= FLUSH_THRESHOLD) void flush();
+}
+
 /** Merge a failed api snapshot back into `pending` (additive), so no counts are lost. */
 function restoreApi(snapshot: Array<[string, Delta]>): void {
   for (const [k, d] of snapshot) {
@@ -120,21 +169,54 @@ function restoreViews(snapshot: Array<[string, ViewDelta]>): void {
   }
 }
 
+/** Merge a failed page snapshot back into `pendingPages` (additive). */
+function restorePages(snapshot: Array<[string, PageDelta]>): void {
+  for (const [path, d] of snapshot) {
+    const cur = pendingPages.get(path);
+    if (cur) {
+      cur.hits += d.hits;
+      cur.last = Math.max(cur.last, d.last);
+      cur.category = d.category;
+    } else {
+      pendingPages.set(path, d);
+    }
+  }
+}
+
+/** Merge a failed dim snapshot back into `pendingDims` (additive). */
+function restoreDims(snapshot: Array<[string, DimDelta]>): void {
+  for (const [k, d] of snapshot) {
+    const cur = pendingDims.get(k);
+    if (cur) {
+      cur.hits += d.hits;
+      cur.last = Math.max(cur.last, d.last);
+    } else {
+      pendingDims.set(k, d);
+    }
+  }
+}
+
 /**
  * Fold all in-memory deltas into the Java telemetry store with an additive UPSERT, then
  * clear them. Safe to call concurrently (guarded) and on demand. On failure the deltas are
  * restored so the next tick retries them — flushing is best-effort and never throws.
  */
 export async function flush(): Promise<void> {
-  if (flushing || (pending.size === 0 && pendingViews.size === 0)) return;
+  if (flushing || (pending.size === 0 && pendingViews.size === 0 && pendingPages.size === 0 && pendingDims.size === 0)) return;
   flushing = true;
   // Snapshot then clear, so increments arriving mid-flush accumulate into a fresh map.
   const snapshot = [...pending.entries()];
   const viewSnapshot = [...pendingViews.entries()];
+  const pageSnapshot = [...pendingPages.entries()];
+  const dimSnapshot = [...pendingDims.entries()];
   pending.clear();
   pendingViews.clear();
+  pendingPages.clear();
+  pendingDims.clear();
   let apiOk = true;
   let viewOk = true;
+  let pageOk = true;
+  let dimOk = true;
   try {
     if (snapshot.length) {
       const rows: ApiDeltaJson[] = snapshot.map(([k, d]) => {
@@ -154,14 +236,29 @@ export async function flush(): Promise<void> {
       const rows: ViewDeltaJson[] = viewSnapshot.map(([view, d]) => ({ view, hits: Number(d.hits), last: d.last }));
       viewOk = await recordViewStats(rows);
     }
+    if (pageSnapshot.length) {
+      const rows: PageDeltaJson[] = pageSnapshot.map(([path, d]) => ({ path, category: d.category, hits: Number(d.hits), last: d.last }));
+      pageOk = await recordPageStats(rows);
+    }
+    if (dimSnapshot.length) {
+      const rows: DimDeltaJson[] = dimSnapshot.map(([k, d]) => {
+        const i = k.indexOf(SEP);
+        return { dim: k.slice(0, i), value: k.slice(i + 1), hits: Number(d.hits), last: d.last };
+      });
+      dimOk = await recordDimStats(rows);
+    }
   } catch {
     apiOk = false;
     viewOk = false;
+    pageOk = false;
+    dimOk = false;
   } finally {
     // Backend unavailable — merge each unsent snapshot back so no counts are lost; retry next tick.
     if (!apiOk) restoreApi(snapshot);
     if (!viewOk) restoreViews(viewSnapshot);
-    if (!apiOk || !viewOk) console.warn("[api-stats] flush deferred: telemetry backend unavailable");
+    if (!pageOk) restorePages(pageSnapshot);
+    if (!dimOk) restoreDims(dimSnapshot);
+    if (!apiOk || !viewOk || !pageOk || !dimOk) console.warn("[api-stats] flush deferred: telemetry backend unavailable");
     flushing = false;
   }
 }
@@ -236,6 +333,30 @@ export async function getViewStats(): Promise<{
 }> {
   await flush().catch(() => {});
   const j = await getViewStatsApi();
+  if (!j) throw new Error("telemetry backend unavailable");
+  return j;
+}
+
+/** Top pages by hit volume (per-page report). Force-flushes first. Java-only; throws on outage. */
+export async function getPageStats(limit = 200): Promise<PageStatsJson> {
+  await flush().catch(() => {});
+  const j = await getPageStatsApi(limit);
+  if (!j) throw new Error("telemetry backend unavailable");
+  return j;
+}
+
+/** Per-category rollup (first path segment). Force-flushes first. Java-only; throws on outage. */
+export async function getCategoryStats(): Promise<CategoryStatsJson> {
+  await flush().catch(() => {});
+  const j = await getCategoryStatsApi();
+  if (!j) throw new Error("telemetry backend unavailable");
+  return j;
+}
+
+/** Per-dimension breakdown (country/lang/device/engine/source). Force-flushes first; throws on outage. */
+export async function getDimStats(): Promise<DimStatsJson> {
+  await flush().catch(() => {});
+  const j = await getDimStatsApi();
   if (!j) throw new Error("telemetry backend unavailable");
   return j;
 }

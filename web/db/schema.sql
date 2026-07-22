@@ -132,3 +132,27 @@ CREATE TABLE IF NOT EXISTS view_stats (
   first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
   last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Per-PAGE hit counters (aggregated, anonymous — no IP, no per-visit rows). `path` is the
+-- canonical, locale-stripped, query-free page path (e.g. /weather/germany/berlin); `category`
+-- is its first segment for dashboard rollups. Bounded by the page count (~232k). See
+-- src/lib/api-stats.ts + src/app/api/views. Also created lazily by the Java StatsRepository.
+CREATE TABLE IF NOT EXISTS page_stats (
+  path       TEXT        PRIMARY KEY,
+  category   TEXT        NOT NULL DEFAULT '',
+  hit_count  BIGINT      NOT NULL DEFAULT 0,
+  first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS page_stats_cat_idx ON page_stats (category);
+
+-- Per-DIMENSION hit counters (country/lang/device/engine/source × low-cardinality bucket).
+-- Global breakdowns only (no path×dim explosion) — a few hundred rows total. Anonymous.
+CREATE TABLE IF NOT EXISTS dim_stats (
+  dim        TEXT        NOT NULL,
+  value      TEXT        NOT NULL,
+  hit_count  BIGINT      NOT NULL DEFAULT 0,
+  first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_seen  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (dim, value)
+);

@@ -21,9 +21,19 @@ public final class StatsDtos {
     /** One view delta since the last flush ({@code last} = epoch millis of the last hit). */
     public record ViewDelta(String view, long hits, long last) {}
 
+    /** One PAGE delta — {@code path} is the canonical, locale-stripped, query-free page path
+     *  (e.g. {@code /weather/germany/berlin}); {@code category} is its first segment for rollups. */
+    public record PageDelta(String path, String category, long hits, long last) {}
+
+    /** One DIMENSION delta — {@code dim} is the facet (country|lang|device|engine|source),
+     *  {@code value} a low-cardinality bucket (e.g. {@code DE}, {@code mobile}, {@code google}). */
+    public record DimDelta(String dim, String value, long hits, long last) {}
+
     /** Batched flush bodies. */
     public record RecordApiBody(List<ApiDelta> rows) {}
     public record RecordViewBody(List<ViewDelta> rows) {}
+    public record RecordPageBody(List<PageDelta> rows) {}
+    public record RecordDimBody(List<DimDelta> rows) {}
 
     /** {count} wrapper for a flush result (rows folded in). */
     public record Recorded(int count) {}
@@ -43,4 +53,24 @@ public final class StatsDtos {
 
     public record ViewTotals(String hits, int views) {}
     public record ViewStatsResponse(String generatedAt, ViewTotals totals, List<ViewStat> views) {}
+
+    /** Per-PAGE hit stats (top pages by volume). {@code hits} is BIGINT-as-string. */
+    @Schema(description = "Per-page hit statistics (top pages).")
+    public record PageStat(String path, String category, String hits, double share,
+                           String firstSeen, String lastSeen) {}
+
+    public record PageTotals(String hits, int pages) {}
+    public record PageStatsResponse(String generatedAt, PageTotals totals, List<PageStat> pages) {}
+
+    /** Per-CATEGORY rollup (first path segment). */
+    @Schema(description = "Per-category hit rollup.")
+    public record CategoryStat(String category, String hits, double share, int pages) {}
+
+    public record CategoryStatsResponse(String generatedAt, PageTotals totals, List<CategoryStat> categories) {}
+
+    /** One dimension bucket's hit count (e.g. {@code country=DE → 12345}). */
+    @Schema(description = "Per-dimension hit statistics (country/lang/device/engine/source).")
+    public record DimStat(String dim, String value, String hits, double share, String lastSeen) {}
+
+    public record DimStatsResponse(String generatedAt, List<DimStat> dims) {}
 }

@@ -3,7 +3,12 @@ package com.weathervio.api.controller;
 import com.weathervio.api.ApiPaths;
 import com.weathervio.api.config.StandardErrorResponses;
 import com.weathervio.api.dto.StatsDtos.ApiStatsResponse;
+import com.weathervio.api.dto.StatsDtos.CategoryStatsResponse;
+import com.weathervio.api.dto.StatsDtos.DimStatsResponse;
+import com.weathervio.api.dto.StatsDtos.PageStatsResponse;
 import com.weathervio.api.dto.StatsDtos.RecordApiBody;
+import com.weathervio.api.dto.StatsDtos.RecordDimBody;
+import com.weathervio.api.dto.StatsDtos.RecordPageBody;
 import com.weathervio.api.dto.StatsDtos.RecordViewBody;
 import com.weathervio.api.dto.StatsDtos.Recorded;
 import com.weathervio.api.dto.StatsDtos.ViewStatsResponse;
@@ -16,6 +21,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -48,6 +54,18 @@ public class StatsController {
         return new Recorded(store.recordView(b.rows()));
     }
 
+    @PostMapping("/page")
+    @Operation(summary = "Fold a flush batch of per-page deltas into the counters")
+    public Recorded recordPage(@RequestBody RecordPageBody b) {
+        return new Recorded(store.recordPage(b.rows()));
+    }
+
+    @PostMapping("/dim")
+    @Operation(summary = "Fold a flush batch of per-dimension deltas into the counters")
+    public Recorded recordDim(@RequestBody RecordDimBody b) {
+        return new Recorded(store.recordDim(b.rows()));
+    }
+
     // ── Reads (dashboard) ─────────────────────────────────────────────────────────
     @GetMapping("/api")
     @Operation(summary = "Per-endpoint API statistics + aggregate totals")
@@ -59,5 +77,23 @@ public class StatsController {
     @Operation(summary = "Per-view hit statistics + totals")
     public ViewStatsResponse viewStats() {
         return store.viewStats();
+    }
+
+    @GetMapping("/page")
+    @Operation(summary = "Top pages by hit volume (+ grand total)")
+    public PageStatsResponse pageStats(@RequestParam(defaultValue = "200") int limit) {
+        return store.pageStats(limit);
+    }
+
+    @GetMapping("/category")
+    @Operation(summary = "Per-category hit rollup (first path segment)")
+    public CategoryStatsResponse categoryStats() {
+        return store.categoryStats();
+    }
+
+    @GetMapping("/dim")
+    @Operation(summary = "Per-dimension hit statistics (country/lang/device/engine/source)")
+    public DimStatsResponse dimStats() {
+        return store.dimStats();
     }
 }

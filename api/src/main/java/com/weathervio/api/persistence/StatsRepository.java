@@ -3,7 +3,16 @@ package com.weathervio.api.persistence;
 import com.weathervio.api.dto.StatsDtos.ApiDelta;
 import com.weathervio.api.dto.StatsDtos.ApiStatsResponse;
 import com.weathervio.api.dto.StatsDtos.ApiTotals;
+import com.weathervio.api.dto.StatsDtos.CategoryStat;
+import com.weathervio.api.dto.StatsDtos.CategoryStatsResponse;
+import com.weathervio.api.dto.StatsDtos.DimDelta;
+import com.weathervio.api.dto.StatsDtos.DimStat;
+import com.weathervio.api.dto.StatsDtos.DimStatsResponse;
 import com.weathervio.api.dto.StatsDtos.EndpointStat;
+import com.weathervio.api.dto.StatsDtos.PageDelta;
+import com.weathervio.api.dto.StatsDtos.PageStat;
+import com.weathervio.api.dto.StatsDtos.PageStatsResponse;
+import com.weathervio.api.dto.StatsDtos.PageTotals;
 import com.weathervio.api.dto.StatsDtos.ViewDelta;
 import com.weathervio.api.dto.StatsDtos.ViewStat;
 import com.weathervio.api.dto.StatsDtos.ViewStatsResponse;
@@ -59,6 +68,29 @@ public class StatsRepository {
               first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
               last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
             )""");
+        // Per-PAGE hit counters (aggregated, anonymous — no IP, no per-visit rows). `path` is the
+        // canonical, locale-stripped, query-free page path; `category` is its first segment so the
+        // dashboard can roll up to categories without re-parsing. Bounded by the page count (~232k).
+        jdbc.execute("""
+            CREATE TABLE IF NOT EXISTS page_stats (
+              path       TEXT        PRIMARY KEY,
+              category   TEXT        NOT NULL DEFAULT '',
+              hit_count  BIGINT      NOT NULL DEFAULT 0,
+              first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+              last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
+            )""");
+        jdbc.execute("CREATE INDEX IF NOT EXISTS page_stats_cat_idx ON page_stats (category)");
+        // Per-DIMENSION hit counters (country/lang/device/engine/source × low-cardinality bucket).
+        // Global breakdowns only (no path×dim explosion) — a few hundred rows total.
+        jdbc.execute("""
+            CREATE TABLE IF NOT EXISTS dim_stats (
+              dim        TEXT        NOT NULL,
+              value      TEXT        NOT NULL,
+              hit_count  BIGINT      NOT NULL DEFAULT 0,
+              first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+              last_seen  TIMESTAMPTZ NOT NULL DEFAULT now(),
+              PRIMARY KEY (dim, value)
+            )""");
         tablesReady = true;
     }
 
@@ -92,6 +124,35 @@ public class StatsRepository {
                         + "   hit_count = view_stats.hit_count + EXCLUDED.hit_count,"
                         + "   last_seen = GREATEST(view_stats.last_seen, EXCLUDED.last_seen)",
                 rows.stream().map(d -> new Object[]{d.view(), d.hits(), d.last()}).toList());
+        return rows.size();
+    }
+
+    /** Fold a flush batch of PAGE deltas into {@code page_stats}. Returns the row count folded. */
+    public int recordPage(List<PageDelta> rows) {
+        ensureTables();
+        if (rows == null || rows.isEmpty()) return 0;
+        jdbc.batchUpdate(
+                "INSERT INTO page_stats (path, category, hit_count, last_seen)"
+                        + " VALUES (?, ?, ?, to_timestamp(? / 1000.0))"
+                        + " ON CONFLICT (path) DO UPDATE SET"
+                        + "   hit_count = page_stats.hit_count + EXCLUDED.hit_count,"
+                        + "   category  = EXCLUDED.category,"
+                        + "   last_seen = GREATEST(page_stats.last_seen, EXCLUDED.last_seen)",
+                rows.stream().map(d -> new Object[]{d.path(), d.category(), d.hits(), d.last()}).toList());
+        return rows.size();
+    }
+
+    /** Fold a flush batch of DIMENSION deltas into {@code dim_stats}. Returns the row count folded. */
+    public int recordDim(List<DimDelta> rows) {
+        ensureTables();
+        if (rows == null || rows.isEmpty()) return 0;
+        jdbc.batchUpdate(
+                "INSERT INTO dim_stats (dim, value, hit_count, last_seen)"
+                        + " VALUES (?, ?, ?, to_timestamp(? / 1000.0))"
+                        + " ON CONFLICT (dim, value) DO UPDATE SET"
+                        + "   hit_count = dim_stats.hit_count + EXCLUDED.hit_count,"
+                        + "   last_seen = GREATEST(dim_stats.last_seen, EXCLUDED.last_seen)",
+                rows.stream().map(d -> new Object[]{d.dim(), d.value(), d.hits(), d.last()}).toList());
         return rows.size();
     }
 
@@ -153,5 +214,75 @@ public class StatsRepository {
                 Instant.now().toString(),
                 new ViewTotals(total.toString(), views.size()),
                 views);
+    }
+
+    /** Top-N pages by hit volume + grand total. {@code share} is each page's fraction of ALL hits. */
+    public PageStatsResponse pageStats(int limit) {
+        ensureTables();
+        int n = Math.max(1, Math.min(5000, limit));
+        Long grand = jdbc.queryForObject("SELECT COALESCE(SUM(hit_count), 0) FROM page_stats", Long.class);
+        Integer pages = jdbc.queryForObject("SELECT COUNT(*) FROM page_stats", Integer.class);
+        double totalD = grand == null ? 0.0 : grand.doubleValue();
+        record Raw(String path, String category, long hits, String firstSeen, String lastSeen) {}
+        List<Raw> raw = jdbc.query(
+                "SELECT path, category, hit_count,"
+                        + " to_char(first_seen AT TIME ZONE 'UTC', '" + ISO + "') AS first_seen,"
+                        + " to_char(last_seen  AT TIME ZONE 'UTC', '" + ISO + "') AS last_seen"
+                        + " FROM page_stats ORDER BY hit_count DESC, path ASC LIMIT ?",
+                (rs, i) -> new Raw(rs.getString("path"), rs.getString("category"), rs.getLong("hit_count"),
+                        rs.getString("first_seen"), rs.getString("last_seen")),
+                n);
+        List<PageStat> out = raw.stream()
+                .map(r -> new PageStat(r.path(), r.category(), Long.toString(r.hits()),
+                        totalD > 0 ? r.hits() / totalD : 0.0, r.firstSeen(), r.lastSeen()))
+                .toList();
+        return new PageStatsResponse(
+                Instant.now().toString(),
+                new PageTotals(grand == null ? "0" : grand.toString(), pages == null ? 0 : pages),
+                out);
+    }
+
+    /** Per-category rollup (first path segment) — hits + distinct pages, ordered by volume. */
+    public CategoryStatsResponse categoryStats() {
+        ensureTables();
+        Long grand = jdbc.queryForObject("SELECT COALESCE(SUM(hit_count), 0) FROM page_stats", Long.class);
+        Integer pages = jdbc.queryForObject("SELECT COUNT(*) FROM page_stats", Integer.class);
+        double totalD = grand == null ? 0.0 : grand.doubleValue();
+        record Raw(String category, long hits, int pages) {}
+        List<Raw> raw = jdbc.query(
+                "SELECT category, SUM(hit_count) AS hits, COUNT(*) AS pages"
+                        + " FROM page_stats GROUP BY category ORDER BY hits DESC, category ASC",
+                (rs, i) -> new Raw(rs.getString("category"), rs.getLong("hits"), rs.getInt("pages")));
+        List<CategoryStat> out = raw.stream()
+                .map(r -> new CategoryStat(r.category(), Long.toString(r.hits()),
+                        totalD > 0 ? r.hits() / totalD : 0.0, r.pages()))
+                .toList();
+        return new CategoryStatsResponse(
+                Instant.now().toString(),
+                new PageTotals(grand == null ? "0" : grand.toString(), pages == null ? 0 : pages),
+                out);
+    }
+
+    /** Per-dimension buckets (country/lang/device/engine/source), ordered by dim then volume.
+     *  {@code share} is each value's fraction WITHIN its own dimension. */
+    public DimStatsResponse dimStats() {
+        ensureTables();
+        record Raw(String dim, String value, long hits, String lastSeen) {}
+        List<Raw> raw = jdbc.query(
+                "SELECT dim, value, hit_count,"
+                        + " to_char(last_seen AT TIME ZONE 'UTC', '" + ISO + "') AS last_seen"
+                        + " FROM dim_stats ORDER BY dim ASC, hit_count DESC, value ASC",
+                (rs, i) -> new Raw(rs.getString("dim"), rs.getString("value"), rs.getLong("hit_count"),
+                        rs.getString("last_seen")));
+        java.util.Map<String, Long> perDim = new java.util.HashMap<>();
+        for (Raw r : raw) perDim.merge(r.dim(), r.hits(), Long::sum);
+        List<DimStat> out = raw.stream()
+                .map(r -> {
+                    long dt = perDim.getOrDefault(r.dim(), 0L);
+                    return new DimStat(r.dim(), r.value(), Long.toString(r.hits()),
+                            dt > 0 ? (double) r.hits() / (double) dt : 0.0, r.lastSeen());
+                })
+                .toList();
+        return new DimStatsResponse(Instant.now().toString(), out);
     }
 }

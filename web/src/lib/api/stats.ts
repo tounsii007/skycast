@@ -44,12 +44,20 @@ async function get<T>(path: string): Promise<T | null> {
  *  because a per-flush delta is always small (accumulated totals stay BIGINT in Postgres). */
 export interface ApiDeltaJson { endpoint: string; method: string; calls: number; errs: number; totalMs: number; last: number; }
 export interface ViewDeltaJson { view: string; hits: number; last: number; }
+export interface PageDeltaJson { path: string; category: string; hits: number; last: number; }
+export interface DimDeltaJson { dim: string; value: string; hits: number; last: number; }
 
 export function recordApiStats(rows: ApiDeltaJson[]): Promise<boolean> {
   return post("/api", { rows });
 }
 export function recordViewStats(rows: ViewDeltaJson[]): Promise<boolean> {
   return post("/view", { rows });
+}
+export function recordPageStats(rows: PageDeltaJson[]): Promise<boolean> {
+  return post("/page", { rows });
+}
+export function recordDimStats(rows: DimDeltaJson[]): Promise<boolean> {
+  return post("/dim", { rows });
 }
 
 // ── Read shapes (mirror the Java StatsDtos; BIGINT counts arrive as decimal strings) ──
@@ -69,9 +77,25 @@ export interface ViewStatsJson {
   views: ViewStatJson[];
 }
 
+export interface PageStatJson { path: string; category: string; hits: string; share: number; firstSeen: string | null; lastSeen: string | null; }
+export interface PageStatsJson { generatedAt: string; totals: { hits: string; pages: number }; pages: PageStatJson[]; }
+export interface CategoryStatJson { category: string; hits: string; share: number; pages: number; }
+export interface CategoryStatsJson { generatedAt: string; totals: { hits: string; pages: number }; categories: CategoryStatJson[]; }
+export interface DimStatJson { dim: string; value: string; hits: string; share: number; lastSeen: string | null; }
+export interface DimStatsJson { generatedAt: string; dims: DimStatJson[]; }
+
 export function getApiStats(): Promise<ApiStatsJson | null> {
   return get<ApiStatsJson>("/api");
 }
 export function getViewStats(): Promise<ViewStatsJson | null> {
   return get<ViewStatsJson>("/view");
+}
+export function getPageStats(limit = 200): Promise<PageStatsJson | null> {
+  return get<PageStatsJson>(`/page?limit=${encodeURIComponent(String(limit))}`);
+}
+export function getCategoryStats(): Promise<CategoryStatsJson | null> {
+  return get<CategoryStatsJson>("/category");
+}
+export function getDimStats(): Promise<DimStatsJson | null> {
+  return get<DimStatsJson>("/dim");
 }

@@ -33,9 +33,14 @@ export function ViewTracker(): null {
 
   useEffect(() => {
     if (!pathname || pathname === lastPath.current) return;
+    // `entry` = the first beacon of this SPA session (initial page load), vs a later client
+    // navigation. The server records the acquisition dimensions (country/lang/device/engine/
+    // source) only on entry, so they count sessions — document.referrer is fixed for the session.
+    const entry = lastPath.current === null;
     lastPath.current = pathname;
     const view = viewFromPath(pathname);
-    const body = JSON.stringify({ view });
+    const ref = entry && typeof document !== "undefined" ? document.referrer || "" : "";
+    const body = JSON.stringify({ view, path: pathname, ref, entry });
     try {
       if (typeof navigator !== "undefined" && navigator.sendBeacon) {
         navigator.sendBeacon("/api/views", new Blob([body], { type: "application/json" }));

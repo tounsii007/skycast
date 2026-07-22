@@ -1,12 +1,18 @@
-// Frontend view-hit collector. The client beacons here on every view load (any
-// session), so we can learn which screens are most visited. Fire-and-forget:
-// returns 204 and records one in-memory increment (folded into view_stats by the
-// batched flush in lib/api-stats) — no per-hit DB write on the request path.
-//
-// Accepts either JSON `{ "view": "weather" }` or a bare string body (navigator
-// .sendBeacon sends text); the view name is normalized + length-capped so untrusted
-// clients can't blow up the table's cardinality.
-import { recordView, withApiCounter } from "@/lib/api-stats";
+// Frontend view-hit collector (aggregated, anonymous — no IP, no per-visit row). The client
+// beacons here on every view load with { view, path, ref, entry }. We fold three things into the
+// bounded telemetry counters via the batched flush in lib/api-stats:
+//   • view_stats  — legacy per-screen total (first path segment), unchanged.
+//   • page_stats  — per-PAGE total (canonical, locale-stripped, query-free path) → the "which page"
+//                   report; category (first segment) rides along for the rollup.
+//   • dim_stats   — country/lang/device/engine/source, recorded ONCE per session (on `entry`) so the
+//                   acquisition breakdown counts SESSIONS, not pageviews (document.referrer is fixed
+//                   for the whole SPA session). country/lang/device are session-stable anyway.
+// Everything is derived SERVER-SIDE (spoof-resistant) and best-effort — analytics never 5xx.
+import { recordView, recordPage, recordDim, withApiCounter } from "@/lib/api-stats";
+import {
+  normalizePagePath, categoryOf, langFromPath, deviceFromUa,
+  engineFromHost, sourceFromRef, countryFromHeaders, hostOf,
+} from "@/lib/analytics-dims";
 
 export const dynamic = "force-dynamic";
 
@@ -14,29 +20,54 @@ function normalizeView(raw: unknown): string | null {
   let v = typeof raw === "string" ? raw : "";
   v = v.trim().toLowerCase();
   if (v.startsWith("/")) v = v.slice(1);
-  // keep only safe url-ish chars; collapse the rest
   v = v.replace(/[^a-z0-9/_-]+/g, "").replace(/\/+/g, "/").replace(/^\/|\/$/g, "");
   if (!v) return null;
   return v.slice(0, 64);
 }
 
 async function handlePost(req: Request): Promise<Response> {
-  let view: string | null = null;
+  let body: { view?: unknown; path?: unknown; ref?: unknown; entry?: unknown } = {};
   try {
     const text = await req.text();
     if (text) {
       try {
-        const body = JSON.parse(text);
-        view = normalizeView(typeof body === "string" ? body : body?.view);
+        const parsed = JSON.parse(text);
+        body = typeof parsed === "string" ? { view: parsed } : (parsed ?? {});
       } catch {
-        view = normalizeView(text); // bare-string beacon
+        body = { view: text }; // bare-string beacon (legacy)
       }
     }
   } catch {
     /* ignore unreadable body */
   }
-  if (!view) return new Response(null, { status: 204 }); // nothing valid to record
-  recordView(view);
+
+  const rawPath = typeof body.path === "string" ? body.path : "";
+  const view = normalizeView(body.view ?? (rawPath ? rawPath.split("/").filter(Boolean).slice(-1)[0] : ""))
+    ?? (rawPath ? normalizeView(categoryOf(normalizePagePath(rawPath))) : null);
+  if (view) recordView(view); // legacy per-screen total
+
+  // Per-page + dimensions need a path. Derive device first so we can skip bots entirely.
+  if (rawPath) {
+    const device = deviceFromUa(req.headers.get("user-agent") || "");
+    if (device !== "bot") {
+      const path = normalizePagePath(rawPath);
+      recordPage(path, categoryOf(path));
+
+      if (body.entry === true) {
+        // Session attribution — recorded once per landing, so dims count sessions not pageviews.
+        const ref = typeof body.ref === "string" ? body.ref : "";
+        const refHost = hostOf(ref);
+        const ownHost = hostOf(req.headers.get("origin") || `https://${req.headers.get("host") || ""}`) || (req.headers.get("host") || "");
+        recordDim("country", countryFromHeaders((n) => req.headers.get(n)));
+        recordDim("lang", langFromPath(rawPath));
+        recordDim("device", device);
+        recordDim("source", sourceFromRef(refHost, ownHost));
+        const engine = engineFromHost(refHost);
+        if (engine) recordDim("engine", engine);
+      }
+    }
+  }
+
   return new Response(null, { status: 204 });
 }
 
