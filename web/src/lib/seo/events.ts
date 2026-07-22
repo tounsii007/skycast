@@ -8646,6 +8646,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "the Sunday of Memorial Day weekend (late May)",
     blurb: "'the Greatest Spectacle in Racing' — the Indy 500 at the Indianapolis Motor Speedway",
+    context: "Run at the Indianapolis Motor Speedway over Memorial Day weekend since 1911, it covers 200 laps of the 2.5-mile oval for a total of 500 miles.",
     // The Sunday before Memorial Day (the last Monday of May): anchor the last Monday, the
     // race day is the day before it.
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 5, weekday: 1, nth: -1, durationDays: 1, anchor: "end" } },
@@ -8659,6 +8660,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "the nine days ending on Labor Day",
     blurb: "the temporary Black Rock City in the Nevada desert, ending on Labor Day",
+    context: "Held in Nevada's Black Rock Desert, it builds a temporary Black Rock City each year and culminates in the burning of a large wooden effigy, ending on Labor Day.",
     // Ends on Labor Day (the first Monday of September); runs the eight days before.
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 9, weekday: 1, nth: 1, durationDays: 8, anchor: "end" } },
     eventType: "Festival",
@@ -8671,6 +8673,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "Thanksgiving (fourth Thursday of November)",
     blurb: "the giant-balloon parade through Manhattan on Thanksgiving morning",
+    context: "Held in Manhattan on Thanksgiving morning since 1924, it is known for its giant character balloons and ends at Macy's flagship store in Herald Square.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 11, weekday: 4, nth: 4, durationDays: 0 } },
     eventType: "Festival",
     primary: { city: "New York City", lat: 40.758, lon: -73.9855 },
@@ -8682,6 +8685,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "1 January",
     blurb: "the Tournament of Roses flower-float parade in Pasadena on New Year's Day",
+    context: "Staged in Pasadena on New Year's Day since 1890, the Tournament of Roses features floats covered in flowers; when January 1 falls on a Sunday, it moves to January 2.",
     // 1 January, but moved to 2 January whenever the 1st is a Sunday ('Never on Sunday'), so
     // the fixed date is an inexact fallback.
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 1, startDay: 1, durationDays: 0 }, ruleExact: false },
@@ -8712,6 +8716,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "mid-March",
     blurb: "the music, film and tech festival that takes over Austin, Texas each March",
+    context: "Held in Austin each March since 1987, it combines music, film and technology conferences and festivals across the city.",
     schedule: {
       kind: "annual",
       rule: { type: "fixed", startMonth: 3, startDay: 7, durationDays: 9 },
@@ -8728,6 +8733,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "US",
     when: "late July",
     blurb: "the world's biggest pop-culture convention, at the San Diego Convention Center",
+    context: "Held at the San Diego Convention Center each summer since 1970, it is one of the world's largest pop-culture and comics conventions.",
     schedule: {
       kind: "annual",
       rule: { type: "nthWeekday", month: 7, weekday: 4, nth: 4, durationDays: 3 },
