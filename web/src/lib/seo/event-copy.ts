@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "exit-festival": {
+    context: {
+      "ar": "مهرجان موسيقي حائز على جوائز يُقام كل صيف داخل قلعة بتروفارادين المطلة على نهر الدانوب في نوفي ساد بصربيا.",
+      "bg": "Отличаван с награди музикален фестивал, който се провежда всяко лято в Петроварадинската крепост, извисяваща се над Дунав в Нови Сад, Сърбия.",
+      "ca": "Un premiat festival de música que se celebra cada estiu a la fortalesa de Petrovaradin, amb vistes al Danubi, a Novi Sad, Sèrbia.",
+      "cs": "Oceňovaný hudební festival, který se každé léto koná v areálu pevnosti Petrovaradín tyčící se nad Dunajem v Novim Sadu v Srbsku.",
+      "da": "En prisvindende musikfestival, der afholdes hver sommer i Petrovaradin-fæstningen med udsigt over Donau i Novi Sad, Serbien.",
+      "de": "Ein preisgekröntes Musikfestival, das jeden Sommer in der Festung Petrovaradin hoch über der Donau in Novi Sad, Serbien, stattfindet.",
+      "el": "Ένα βραβευμένο μουσικό φεστιβάλ που διεξάγεται κάθε καλοκαίρι στο φρούριο του Πετροβαράντιν, το οποίο δεσπόζει πάνω από τον Δούναβη στο Νόβι Σαντ της Σερβίας.",
+      "es": "Un galardonado festival de música que se celebra cada verano en la fortaleza de Petrovaradin, con vistas al Danubio, en Novi Sad, Serbia.",
+      "et": "Auhinnatud muusikafestival, mis toimub igal suvel Petrovaradini kindluses, mis kõrgub Doonau kohal Serbias Novi Sadis.",
+      "fa": "جشنواره‌ای موسیقایی و برنده جایزه که هر تابستان درون قلعه پتروارادین مشرف به رود دانوب در نووی ساد صربستان برگزار می‌شود.",
+      "fi": "Palkittu musiikkifestivaali, joka järjestetään joka kesä Tonavan yllä kohoavassa Petrovaradinin linnoituksessa Novi Sadissa, Serbiassa.",
+      "fr": "Un festival de musique primé qui se tient chaque été dans la forteresse de Petrovaradin surplombant le Danube à Novi Sad, en Serbie.",
+      "hr": "Nagrađivani glazbeni festival koji se svakog ljeta održava unutar Petrovaradinske tvrđave koja se uzdiže nad Dunavom u Novom Sadu u Srbiji.",
+      "hu": "Díjnyertes zenei fesztivál, amelyet minden nyáron a Duna fölé magasodó Petrovaradini erődben rendeznek meg a szerbiai Újvidéken.",
+      "is": "Verðlaunuð tónlistarhátíð sem haldin er á hverju sumri í Petrovaradin-virkinu sem gnæfir yfir Dóná í Novi Sad, Serbíu.",
+      "it": "Un pluripremiato festival musicale che si tiene ogni estate nella fortezza di Petrovaradin, affacciata sul Danubio, a Novi Sad, in Serbia.",
+      "ja": "セルビアのノヴィ・サドでドナウ川を見下ろすペトロヴァラディン要塞を舞台に、毎年夏に開催される受賞歴のある音楽フェスティバル。",
+      "ko": "세르비아 노비사드에서 도나우강을 내려다보는 페트로바라딘 요새에서 매년 여름 열리는 수상 경력의 음악 페스티벌.",
+      "lt": "Apdovanojimų pelnęs muzikos festivalis, kasmet vasarą rengiamas Petrovaradino tvirtovėje, iškilusioje virš Dunojaus Novi Sade, Serbijoje.",
+      "lv": "Godalgots mūzikas festivāls, kas katru vasaru notiek Petrovaradinas cietoksnī, kurš paceļas pār Donavu Novisadā, Serbijā.",
+      "nb": "En prisbelønt musikkfestival som holdes hver sommer i Petrovaradin-festningen med utsikt over Donau i Novi Sad, Serbia.",
+      "nl": "Een bekroond muziekfestival dat elke zomer plaatsvindt in de vesting Petrovaradin met uitzicht op de Donau in Novi Sad, Servië.",
+      "pl": "Nagradzany festiwal muzyczny odbywający się każdego lata na terenie twierdzy Petrovaradin górującej nad Dunajem w Novim Sadzie w Serbii.",
+      "pt": "Um premiado festival de música realizado todos os verões na fortaleza de Petrovaradin, com vista para o Danúbio, em Novi Sad, na Sérvia.",
+      "ro": "Un festival de muzică premiat care are loc în fiecare vară în cetatea Petrovaradin, cu vedere spre Dunăre, în Novi Sad, Serbia.",
+      "ru": "Отмеченный наградами музыкальный фестиваль, который проходит каждое лето на территории Петроварадинской крепости, возвышающейся над Дунаем в Нови-Саде, Сербия.",
+      "sk": "Oceňovaný hudobný festival, ktorý sa každé leto koná v areáli pevnosti Petrovaradín týčiacej sa nad Dunajom v Novom Sade v Srbsku.",
+      "sl": "Nagrajeni glasbeni festival, ki vsako poletje poteka znotraj Petrovaradinske trdnjave, ki se dviga nad Donavo v Novem Sadu v Srbiji.",
+      "sv": "En prisbelönt musikfestival som hålls varje sommar i Petrovaradins fästning med utsikt över Donau i Novi Sad, Serbien.",
+      "tr": "Sırbistan'ın Novi Sad kentinde Tuna'ya bakan Petrovaradin Kalesi'nin içinde her yaz düzenlenen, ödüllü bir müzik festivali.",
+      "uk": "Відзначений нагородами музичний фестиваль, що проходить щоліта на території Петроварадинської фортеці, яка височіє над Дунаєм у Нови-Саді, Сербія.",
+      "vi": "Một lễ hội âm nhạc từng đoạt giải thưởng được tổ chức vào mỗi mùa hè bên trong pháo đài Petrovaradin nhìn ra sông Danube ở Novi Sad, Serbia.",
+      "zh": "每年夏季在塞尔维亚诺维萨德俯瞰多瑙河的彼得罗瓦拉丁要塞内举办的屡获殊荣的音乐节。",
+    },
+  },
   "pohoda-festival": {
     context: {
       "ar": "واحد من أكبر مهرجانات الموسيقى والفنون في سلوفاكيا، يُقام كل صيف في مطار ترينتشين في غرب سلوفاكيا.",

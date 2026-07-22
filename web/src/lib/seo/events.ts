@@ -5014,6 +5014,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "RS",
     when: "early to mid-July",
     blurb: "an award-winning festival inside the Petrovaradin Fortress above the Danube in Novi Sad",
+    context: "An award-winning music festival held each summer inside the Petrovaradin Fortress overlooking the Danube in Novi Sad, Serbia.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 4, nth: 1, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
