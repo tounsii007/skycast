@@ -274,6 +274,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CZ",
     when: "late November to early January",
     blurb: "the markets on Old Town Square and Wenceslas Square, beneath a giant tree",
+    context: "Advent markets on Old Town Square and Wenceslas Square, running from late November to early January around a giant decorated Christmas tree in the Czech capital.",
     // Opens the Saturday before Advent and runs into early January (6 Jan) — the January close
     // rolls into the following year automatically.
     schedule: { kind: "annual", rule: { type: "advent", openOffset: -1, closeMonth: 1, closeDay: 6 }, ruleExact: false },
@@ -503,6 +504,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CZ",
     when: "early May",
     blurb: "a fast spring marathon across the bridges and cobbles of old Prague",
+    context: "A fast spring marathon, first run in 1995, crossing the Vltava bridges and cobbled streets of the historic centre of Prague.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 5, weekday: 0, nth: 1, durationDays: 0 }, ruleExact: false, known: { 2026: ["2026-05-03", "2026-05-03"] } },
     eventType: "SportsEvent",
     primary: { city: "Prague", lat: 50.0755, lon: 14.4378 },
@@ -4920,6 +4922,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CZ",
     when: "mid-July",
     blurb: "a music and arts festival set among the old ironworks of Dolní Vítkovice in Ostrava",
+    context: "A multi-genre music and arts festival held in July among the former ironworks of the Dolní Vítkovice complex in Ostrava.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 3, nth: 2, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
@@ -4932,6 +4935,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "CZ",
     when: "mid-June",
     blurb: "a big rock festival at the airport in Hradec Králové",
+    context: "A large rock festival held in June at the former airport in Hradec Králové in eastern Bohemia.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 3, nth: 2, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
