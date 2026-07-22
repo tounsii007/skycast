@@ -136,6 +136,74 @@ describe("multi-timezone countries — the clock follows the PLACE, not the coun
   });
 });
 
+// A worldwide sweep across all inhabited continents, weighted towards the offsets that break
+// naive implementations: 45-minute zones (Nepal), half-hour zones (India/Iran/Afghanistan/
+// Myanmar/Adelaide), a country that spans 5 geographic zones but officially uses ONE (China),
+// the DST hold-outs and the countries that abolished DST (Brazil 2019, Mexico 2022, Turkey
+// 2016), a southern-hemisphere DST country (Chile), and a three-segment zone name
+// (America/Argentina/Buenos_Aires). Values computed from the IANA database.
+const WORLDWIDE = [
+  { continent: "Asia", name: "Kathmandu (+5:45)", tz: "Asia/Kathmandu", expected: "19:30", day: 22 },
+  { continent: "Asia", name: "Mumbai (+5:30)", tz: "Asia/Kolkata", expected: "19:15", day: 22 },
+  { continent: "Asia", name: "Tehran (+3:30)", tz: "Asia/Tehran", expected: "17:15", day: 22 },
+  { continent: "Asia", name: "Kabul (+4:30)", tz: "Asia/Kabul", expected: "18:15", day: 22 },
+  { continent: "Asia", name: "Yangon (+6:30)", tz: "Asia/Yangon", expected: "20:15", day: 22 },
+  { continent: "Asia", name: "Urumqi (+6, local Xinjiang time)", tz: "Asia/Urumqi", expected: "19:45", day: 22 },
+  { continent: "Asia", name: "Shanghai (+8, official China-wide)", tz: "Asia/Shanghai", expected: "21:45", day: 22 },
+  { continent: "Asia", name: "Tokyo", tz: "Asia/Tokyo", expected: "22:45", day: 22 },
+  { continent: "Oceania", name: "Adelaide (+9:30)", tz: "Australia/Adelaide", expected: "23:15", day: 22 },
+  { continent: "Oceania", name: "Sydney", tz: "Australia/Sydney", expected: "23:45", day: 22 },
+  { continent: "Oceania", name: "Perth", tz: "Australia/Perth", expected: "21:45", day: 22 },
+  { continent: "Oceania", name: "Auckland (next day)", tz: "Pacific/Auckland", expected: "01:45", day: 23 },
+  { continent: "Africa", name: "Lagos", tz: "Africa/Lagos", expected: "14:45", day: 22 },
+  { continent: "Africa", name: "Nairobi", tz: "Africa/Nairobi", expected: "16:45", day: 22 },
+  { continent: "Africa", name: "Cairo (DST since 2023)", tz: "Africa/Cairo", expected: "16:45", day: 22 },
+  { continent: "Africa", name: "Casablanca (DST paused in Ramadan)", tz: "Africa/Casablanca", expected: "14:45", day: 22 },
+  { continent: "Africa", name: "Johannesburg", tz: "Africa/Johannesburg", expected: "15:45", day: 22 },
+  { continent: "South America", name: "Sao Paulo (no DST since 2019)", tz: "America/Sao_Paulo", expected: "10:45", day: 22 },
+  { continent: "South America", name: "Santiago (southern DST)", tz: "America/Santiago", expected: "09:45", day: 22 },
+  { continent: "South America", name: "Buenos Aires (3-segment zone)", tz: "America/Argentina/Buenos_Aires", expected: "10:45", day: 22 },
+  { continent: "South America", name: "Lima", tz: "America/Lima", expected: "08:45", day: 22 },
+  { continent: "South America", name: "Caracas (was -4:30 until 2016)", tz: "America/Caracas", expected: "09:45", day: 22 },
+  { continent: "Europe", name: "London", tz: "Europe/London", expected: "14:45", day: 22 },
+  { continent: "Europe", name: "Lisbon", tz: "Europe/Lisbon", expected: "14:45", day: 22 },
+  { continent: "Europe", name: "Athens", tz: "Europe/Athens", expected: "16:45", day: 22 },
+  { continent: "Europe", name: "Istanbul (no DST since 2016)", tz: "Europe/Istanbul", expected: "16:45", day: 22 },
+  { continent: "Europe", name: "Reykjavik (UTC+0, no DST)", tz: "Atlantic/Reykjavik", expected: "13:45", day: 22 },
+  { continent: "North America", name: "Mexico City (no DST since 2022)", tz: "America/Mexico_City", expected: "07:45", day: 22 },
+  { continent: "North America", name: "Anchorage", tz: "America/Anchorage", expected: "05:45", day: 22 },
+];
+
+describe("worldwide — every continent, incl. 45-minute and half-hour zones", () => {
+  it.each(WORLDWIDE)("$continent / $name reads $expected in all 35 languages", ({ tz, expected }) => {
+    const rendered = TAGS.map((tag) => dtf(tag, { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(INSTANT));
+    for (const text of rendered) expect(digits(text), `rendered "${text}"`).toBe(digits(expected));
+    expect(new Set(rendered.map(digits)).size).toBe(1);
+  });
+
+  it.each(WORLDWIDE)("$continent / $name is on calendar day $day", ({ tz, day }) => {
+    for (const tag of TAGS) {
+      const parts = dtf(tag, { day: "numeric", timeZone: tz }).formatToParts(INSTANT);
+      expect(+(parts.find((p) => p.type === "day")?.value ?? "0"), `${tag} @ ${tz}`).toBe(day);
+    }
+  });
+
+  it("keeps the sub-hour offsets genuinely distinct (not rounded to a whole hour)", () => {
+    const mins = (tz: string) =>
+      dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(INSTANT).replace(/[^\d]/g, "").slice(-2);
+    expect(mins("Asia/Kathmandu")).toBe("30"); // +5:45 → :30 against a :45 instant
+    expect(mins("Asia/Kolkata")).toBe("15"); // +5:30
+    expect(mins("Australia/Adelaide")).toBe("15"); // +9:30
+    expect(mins("Europe/Berlin")).toBe("45"); // whole hour → unchanged
+  });
+
+  it("China's single official zone differs from its own geographic west", () => {
+    // Asia/Urumqi (+6) exists precisely because Xinjiang locally rejects Beijing time (+8).
+    const clock = (tz: string) => digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(INSTANT));
+    expect(clock("Asia/Urumqi")).not.toBe(clock("Asia/Shanghai"));
+  });
+});
+
 describe("dates stay on the Gregorian calendar in every language", () => {
   it.each(TAGS)("%s puts the 22nd of the 7th month on 2026-07-22", (tag) => {
     const parts = dtf(tag, { year: "numeric", month: "numeric", day: "numeric", timeZone: "Europe/Berlin" })
