@@ -16,6 +16,8 @@
 //   --top           how many top-population cities to warm (default 300)
 //   --concurrency   parallel in-flight requests (default 6 — deliberately gentle on upstream)
 //   --paths         comma list of page templates to warm per city (default: the heavy ones)
+//   --skip-verticals  don't warm the event/beach/ski pages (default: warm them)
+//   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
 //
 // Cron example (every 6 h):
 //   0 */6 * * *  SITE_ORIGIN=https://weathervio.example node /app/scripts/warm-cache.mjs --top=500
@@ -77,6 +79,22 @@ async function topCitySlugs(n) {
     .filter(Boolean);
 }
 
+/** Pull the event / beach / ski slug lists from the Next app (/api/warm-targets). These
+ *  verticals live in the app (events.ts + curated.ts), not in the Java city tier, so this
+ *  is the warmer's only way to enumerate them. Returns empty arrays on any failure. */
+async function verticalTargets() {
+  const url = `${SITE}/api/warm-targets`;
+  try {
+    const res = await fetch(url, { headers: INTERNAL_HEADERS, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) { log(`warm-targets ${res.status} from ${url} — skipping verticals`); return { events: [], beaches: [], ski: [] }; }
+    const j = await res.json();
+    return { events: j.events || [], beaches: j.beaches || [], ski: j.ski || [] };
+  } catch (e) {
+    log(`warm-targets failed (${e?.name || e}) — skipping verticals`);
+    return { events: [], beaches: [], ski: [] };
+  }
+}
+
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
 async function warm(url) {
   const t0 = Date.now();
@@ -117,6 +135,21 @@ async function main() {
   if (!("skip-destinations" in args)) {
     for (const d of BEST_TIME_DESTINATIONS) urls.push(`${SITE}/best-time-to-visit/${d}`);
     log(`+ ${BEST_TIME_DESTINATIONS.length} best-time destinations`);
+  }
+  // Warm the event / beach / ski verticals — their slugs come from the Next app
+  // (/api/warm-targets), not the Java city tier. These pages were previously never warmed, so
+  // their first visitor always paid the cold render. Each vertical is capped to the top
+  // `--vertical-limit` slugs (default 300), mirroring the top-N city approach so one cycle
+  // stays bounded even though there are thousands of beach slugs. `--skip-verticals` disables
+  // this leg; raise the cap (e.g. --vertical-limit=99999) to warm every slug.
+  if (!("skip-verticals" in args)) {
+    const { events, beaches, ski } = await verticalTargets();
+    const cap = Math.max(1, Number(args["vertical-limit"]) || 300);
+    const ev = events.slice(0, cap), be = beaches.slice(0, cap), sk = ski.slice(0, cap);
+    for (const s of ev) urls.push(`${SITE}/event-weather/${s}`);
+    for (const s of be) urls.push(`${SITE}/beach-weather/${s}`);
+    for (const s of sk) urls.push(`${SITE}/ski-weather/${s}`);
+    log(`+ verticals: ${ev.length}/${events.length} events, ${be.length}/${beaches.length} beaches, ${sk.length}/${ski.length} ski`);
   }
 
   let ok = 0;

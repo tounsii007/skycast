@@ -55,25 +55,16 @@ function archiveSpan(year: number, dates: string[]): { start: string; end: strin
 }
 
 /**
- * Build a per-day weather series for an event edition: the climatological "typical" reading
- * for every event day, with the live forecast overlaid on any day within the 16-day window.
- * `year` is the edition year (drives the archive decade); `dates` are the edition's ISO days.
+ * Climatology leg: one contiguous ERA5 archive pull over the last YEARS years, bucketed by
+ * mm-dd. Never throws — a dead/throttled archive resolves to an empty map so the cards render
+ * as null (the structure still shows). Runs independently of the live overlay.
  */
-export async function getEventDays(
+async function fetchClimatology(
   year: number,
-  dates: string[],
+  capped: string[],
   lat: number,
   lon: number,
-  revalidate = 21_600,
-): Promise<EventDay[]> {
-  const capped = dates.slice(0, MAX_DAYS);
-  if (!capped.length) return [];
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year},${capped[0]},${capped[capped.length - 1]}`;
-  const now = Date.now();
-  const hit = cache.get(key);
-  if (hit && hit.expires > now) return hit.days;
-
-  // --- Climatology: one contiguous archive pull over the last YEARS years ---
+): Promise<Map<string, DayBucket>> {
   const { start, end } = archiveSpan(year, capped);
   const byDay = new Map<string, DayBucket>();
   try {
@@ -107,8 +98,61 @@ export async function getEventDays(
       }
     }
   } catch {
-    /* dead archive → cards render as null (structure still shows) */
+    /* dead archive → empty map → cards render as null (structure still shows) */
   }
+  return byDay;
+}
+
+/**
+ * Live-overlay leg: the 16-day forecast + hourly strip, keyed by date. Never throws — on failure
+ * it resolves to null so every card stays climatological (the correct evergreen state). Runs
+ * independently of the climatology pull.
+ */
+async function fetchOverlay(lat: number, lon: number, revalidate: number) {
+  try {
+    const f = await getForecastDirect(lat, lon, revalidate);
+    const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
+    const hoursByDate = new Map<string, EventDay["hours"]>();
+    for (const h of f.hourly ?? []) {
+      const date = h.time.slice(0, 10);
+      let arr = hoursByDate.get(date);
+      if (!arr) { arr = []; hoursByDate.set(date, arr); }
+      arr!.push({ t: h.time, temp: Math.round(h.temperature), precipProb: Math.round(h.precipitationProbability ?? 0), weatherCode: h.weatherCode });
+    }
+    return { liveByDate, hoursByDate };
+  } catch {
+    /* no live overlay → all cards stay climatological (the correct evergreen state) */
+    return null;
+  }
+}
+
+/**
+ * Build a per-day weather series for an event edition: the climatological "typical" reading
+ * for every event day, with the live forecast overlaid on any day within the 16-day window.
+ * `year` is the edition year (drives the archive decade); `dates` are the edition's ISO days.
+ */
+export async function getEventDays(
+  year: number,
+  dates: string[],
+  lat: number,
+  lon: number,
+  revalidate = 21_600,
+): Promise<EventDay[]> {
+  const capped = dates.slice(0, MAX_DAYS);
+  if (!capped.length) return [];
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year},${capped[0]},${capped[capped.length - 1]}`;
+  const now = Date.now();
+  const hit = cache.get(key);
+  if (hit && hit.expires > now) return hit.days;
+
+  // Climatology (ERA5 archive) and the live 16-day overlay are INDEPENDENT upstream calls —
+  // fetch them CONCURRENTLY so a cold event page waits max(archive, forecast), not their sum
+  // (the old sequential path). Each leg catches internally and degrades gracefully (empty
+  // climatology / no overlay), so this Promise.all never rejects.
+  const [byDay, overlay] = await Promise.all([
+    fetchClimatology(year, capped, lat, lon),
+    fetchOverlay(lat, lon, revalidate),
+  ]);
 
   const days: EventDay[] = capped.map((date) => {
     const b = byDay.get(mmdd(date)) ?? emptyBucket();
@@ -130,18 +174,9 @@ export async function getEventDays(
   });
 
   // --- Live overlay: replace any event day within the 16-day forecast window ---
-  try {
-    const f = await getForecastDirect(lat, lon, revalidate);
-    const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
-    const hoursByDate = new Map<string, EventDay["hours"]>();
-    for (const h of f.hourly ?? []) {
-      const date = h.time.slice(0, 10);
-      let arr = hoursByDate.get(date);
-      if (!arr) { arr = []; hoursByDate.set(date, arr); }
-      arr!.push({ t: h.time, temp: Math.round(h.temperature), precipProb: Math.round(h.precipitationProbability ?? 0), weatherCode: h.weatherCode });
-    }
+  if (overlay) {
     for (const day of days) {
-      const live = liveByDate.get(day.date);
+      const live = overlay.liveByDate.get(day.date);
       if (!live) continue;
       day.source = "forecast";
       day.tempMax = round(live.tempMax);
@@ -152,11 +187,9 @@ export async function getEventDays(
       day.windGustMax = round(live.windGustsMax) || day.windGustMax;
       day.weatherCode = live.weatherCode;
       // Daytime hours every 2h for the expandable strip.
-      const hrs = (hoursByDate.get(day.date) ?? []).filter((x) => { const hr = Number(x.t.slice(11, 13)); return hr >= 8 && hr <= 22 && hr % 2 === 0; });
+      const hrs = (overlay.hoursByDate.get(day.date) ?? []).filter((x) => { const hr = Number(x.t.slice(11, 13)); return hr >= 8 && hr <= 22 && hr % 2 === 0; });
       if (hrs.length) day.hours = hrs;
     }
-  } catch {
-    /* no live overlay → all cards stay climatological (the correct evergreen state) */
   }
 
   if (cache.size > 300) { const oldest = cache.keys().next().value; if (oldest !== undefined) cache.delete(oldest); }
