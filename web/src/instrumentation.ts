@@ -7,10 +7,12 @@ import type { Instrumentation } from "next";
 // failures never block startup.
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { logApp, logError } = await import("@/lib/server-logger");
   try {
     await import("@/lib/nearby"); // builds the worldwide "Nearby" travel pool at module load
+    logApp("server instance started", { role: process.env.APP_ROLE ?? "web" });
   } catch (e) {
-    console.warn(`[instrumentation] nearby pre-warm skipped: ${(e as Error).message}`);
+    logError("nearby pre-warm skipped", e, { role: process.env.APP_ROLE ?? "web" });
   }
 }
 

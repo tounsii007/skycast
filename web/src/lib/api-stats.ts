@@ -20,7 +20,7 @@
 // /api/v1/stats/*). The Next.js tier holds NO Postgres connection. SERVER-ONLY — never
 // import from a "use client" module.
 // ─────────────────────────────────────────────────────────────────────────────
-import { logHttpError } from "./server-logger";
+import { logError, logHttpError } from "./server-logger";
 import {
   recordApiStats,
   recordViewStats,
@@ -268,7 +268,11 @@ export async function flush(): Promise<void> {
     if (!viewOk) restoreViews(viewSnapshot);
     if (!pageOk) restorePages(pageSnapshot);
     if (!dimOk) restoreDims(dimSnapshot);
-    if (!apiOk || !viewOk || !pageOk || !dimOk) console.warn("[api-stats] flush deferred: telemetry backend unavailable");
+    if (!apiOk || !viewOk || !pageOk || !dimOk) {
+      logError("[api-stats] flush deferred: telemetry backend unavailable", undefined, {
+        api: apiOk, views: viewOk, pages: pageOk, dims: dimOk,
+      });
+    }
     flushing = false;
   }
 }

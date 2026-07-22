@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
@@ -56,16 +57,42 @@ public class RequestOutcomeFilter extends OncePerRequestFilter {
                 }
                 long ms = (System.nanoTime() - startNanos) / 1_000_000L;
                 String link = link(request);
-                if (failure != null) {
-                    // Trailing Throwable → SLF4J appends the stack trace after the message.
-                    HTTP_ERRORS.warn("{} {} -> {} ({} ms) client={} exception={}",
-                            request.getMethod(), link, status, ms, clientIp(request), failure.toString(), failure);
-                } else {
+                if (failure == null) {
                     HTTP_ERRORS.warn("{} {} -> {} ({} ms) client={}",
                             request.getMethod(), link, status, ms, clientIp(request));
+                } else if (isUpstreamStatus(failure)) {
+                    // EXPECTED external condition (e.g. the provider throttling us with 429). The
+                    // message already names the cause; a stack trace here is pure noise and, when a
+                    // provider limit is hit, repeats thousands of times per minute.
+                    HTTP_ERRORS.warn("{} {} -> {} ({} ms) client={} upstream={}",
+                            request.getMethod(), link, status, ms, clientIp(request), oneLine(failure));
+                } else {
+                    // Unexpected — a real defect. Trailing Throwable → SLF4J appends the stack trace.
+                    HTTP_ERRORS.warn("{} {} -> {} ({} ms) client={} exception={}",
+                            request.getMethod(), link, status, ms, clientIp(request), failure.toString(), failure);
                 }
             }
         }
+    }
+
+    /**
+     * True when the failure is just an upstream provider answering with an error status
+     * (anywhere in the cause chain) — an external, expected condition rather than a bug here.
+     */
+    private static boolean isUpstreamStatus(Throwable failure) {
+        for (Throwable t = failure; t != null && t != t.getCause(); t = t.getCause()) {
+            if (t instanceof RestClientResponseException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Exception rendered as ONE line — newlines in a provider's body would break the log format. */
+    private static String oneLine(Throwable failure) {
+        String s = failure.toString();
+        return s.length() > 400 ? s.substring(0, 400).replaceAll("\\s+", " ") + "…"
+                                : s.replaceAll("\\s+", " ");
     }
 
     private static Throwable firstThrowable(Object... candidates) {
