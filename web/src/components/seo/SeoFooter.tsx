@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
@@ -167,13 +168,13 @@ export function SeoFooter() {
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
-        <Link href="/weather-countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
-        <Link href="/weather-cities" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
-        <Link href="/weather-compare" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
-        <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
-        <Link href="/imprint" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
-        <Link href="/privacy" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>
-        <Link href="/contact" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.contact")}</Link>
+        <Link href={localePath("/weather-countries", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
+        <Link href={localePath("/weather-cities", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
+        <Link href={localePath("/weather-compare", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
+        <Link href={localePath("/about", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
+        <Link href={localePath("/imprint", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
+        <Link href={localePath("/privacy", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>
+        <Link href={localePath("/contact", code)} className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.contact")}</Link>
       </div>
     </footer>
   );

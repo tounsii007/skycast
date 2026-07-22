@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { useAirQuality } from "@/lib/hooks";
 import { summarize } from "@/lib/copilot-engine";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -58,7 +59,7 @@ export function AiCard() {
       </div>
 
       <Link
-        href="/weather-copilot"
+        href={localePath("/weather-copilot", code)}
         className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-brand/15 px-3 py-2.5 text-sm font-medium text-brand transition hover:bg-brand/25"
       >
         {t("cop.open")} <ArrowRight className="size-4 rtl:-scale-x-100" />

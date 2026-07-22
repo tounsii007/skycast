@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { hotCls, hotStyle } from "@/lib/hot";
 import {
   AFRICA,
@@ -279,7 +280,7 @@ export function TravelCard() {
       </div>
 
       <Link
-        href="/travel-weather"
+        href={localePath("/travel-weather", code)}
         className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-white/[0.05] px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-white/[0.1] hover:text-ink"
       >
         {t("sec.exploreTravel")} <ArrowRight className="size-4 rtl:-scale-x-100" />
