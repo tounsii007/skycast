@@ -252,14 +252,20 @@ function sameOriginOk(req: Request): boolean {
     }
     return true; // no browser context (or same-origin browser) → allow
   }
-  const self =
-    req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
-  let statedHost: string;
-  try {
-    statedHost = new URL(stated).host;
-  } catch {
-    return false; // malformed Origin/Referer → reject
-  }
+  // Compare HOST NAMES only (ignore port). nginx forwards Host via $host (no port), but a
+  // browser Origin carries the port on non-standard-port deploys (e.g. :8080), so a
+  // host:port comparison would always mismatch and 403 legitimate same-origin calls.
+  const selfRaw =
+    (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").split(",")[0].trim();
+  const toHost = (v: string): string => {
+    try {
+      return new URL(v.includes("://") ? v : `http://${v}`).hostname.toLowerCase();
+    } catch {
+      return "";
+    }
+  };
+  const self = toHost(selfRaw);
+  const statedHost = toHost(stated);
   return !!self && statedHost === self;
 }
 

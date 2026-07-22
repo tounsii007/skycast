@@ -20,6 +20,12 @@ describe("guardPaidRoute — same-origin gate", () => {
     expect(res).toBeNull();
   });
 
+  it("allows a same-host Origin that carries a port the forwarded Host lacks (:8080 deploy)", async () => {
+    // Browser Origin includes the port; nginx forwards Host via $host without it.
+    const res = await guardPaidRoute(req({ origin: "https://localhost:8080", "x-forwarded-host": "localhost" }, "{}"));
+    expect(res).toBeNull();
+  });
+
   it("rejects a cross-origin Origin with 403", async () => {
     const res = await guardPaidRoute(req({ origin: "https://evil.example", "x-forwarded-host": "weathervio.com" }, "{}"));
     expect(res?.status).toBe(403);

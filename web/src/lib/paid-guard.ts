@@ -80,14 +80,22 @@ function sameOriginOk(req: Request): boolean {
     if (sfs && sfs !== "same-origin" && sfs !== "same-site") return false;
     return true;
   }
-  const self = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
-  let statedHost: string;
+  // Compare HOST NAMES only (ignore port). nginx forwards Host via $host (no port), but a
+  // browser's Origin carries the port on non-standard-port deploys (e.g. :8080), so a
+  // host:port comparison would always mismatch and 403 legitimate same-origin calls.
+  const selfRaw = (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").split(",")[0].trim();
+  const selfHost = hostname(selfRaw);
+  const statedHost = hostname(stated);
+  return !!selfHost && statedHost === selfHost;
+}
+
+/** Extract the lowercased host name (no port) from an origin/referer/host string. */
+function hostname(v: string): string {
   try {
-    statedHost = new URL(stated).host;
+    return new URL(v.includes("://") ? v : `http://${v}`).hostname.toLowerCase();
   } catch {
-    return false;
+    return "";
   }
-  return !!self && statedHost === self;
 }
 
 /**
