@@ -718,6 +718,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "MC",
     when: "mid-April",
     blurb: "the clay-court Monte-Carlo Masters overlooking the Mediterranean",
+    context: "An ATP Masters 1000 clay-court tennis tournament held each April at the Monte-Carlo Country Club, on terraces overlooking the Mediterranean.",
     schedule: { kind: "annual", rule: { type: "fixed", startMonth: 4, startDay: 11, durationDays: 8 }, ruleExact: false },
     eventType: "SportsEvent",
     primary: { city: "Monte Carlo", lat: 43.759, lon: 7.44 },

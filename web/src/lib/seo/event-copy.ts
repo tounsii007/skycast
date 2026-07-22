@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "monte-carlo-masters": {
+    context: {
+      "ar": "بطولة تنس من فئة ATP Masters 1000 تُقام على الملاعب الترابية كل أبريل في Monte-Carlo Country Club، على مصاطب تطل على البحر الأبيض المتوسط.",
+      "bg": "Тенис турнир ATP Masters 1000 на клей корт, който се провежда всеки април в Monte-Carlo Country Club, на тераси с изглед към Средиземно море.",
+      "ca": "Un torneig de tennis ATP Masters 1000 sobre terra batuda que se celebra cada any a l’abril al Monte-Carlo Country Club, en terrasses amb vistes al Mediterrani.",
+      "cs": "Tenisový turnaj ATP Masters 1000 na antuce, který se každoročně koná v dubnu v Monte-Carlo Country Club, na terasách s výhledem na Středozemní moře.",
+      "da": "En ATP Masters 1000-tennisturnering på grus, der afholdes hver april i Monte-Carlo Country Club, på terrasser med udsigt over Middelhavet.",
+      "de": "Ein ATP-Masters-1000-Tennisturnier auf Sandplatz, das jedes Jahr im April im Monte-Carlo Country Club auf Terrassen mit Blick über das Mittelmeer ausgetragen wird.",
+      "el": "Ένα τουρνουά τένις ATP Masters 1000 σε χωμάτινο γήπεδο που διεξάγεται κάθε Απρίλιο στο Monte-Carlo Country Club, σε ταράτσες με θέα στη Μεσόγειο.",
+      "es": "Un torneo de tenis ATP Masters 1000 sobre tierra batida que se celebra cada año en abril en el Monte-Carlo Country Club, en terrazas con vistas al Mediterráneo.",
+      "et": "ATP Masters 1000 liivaväljaku tenniseturniir, mida peetakse igal aastal aprillis Monte-Carlo Country Clubis Vahemerele avanevatel terrassidel.",
+      "fa": "یک تورنمنت تنیس ATP Masters 1000 روی زمین خاک رس که هر سال در آوریل در Monte-Carlo Country Club، روی تراس‌هایی مشرف به دریای مدیترانه برگزار می‌شود.",
+      "fi": "ATP Masters 1000 -savikenttätennisturnaus, joka järjestetään joka huhtikuu Monte-Carlo Country Clubilla Välimerelle avautuvilla terasseilla.",
+      "fr": "Un tournoi de tennis ATP Masters 1000 sur terre battue organisé chaque année en avril au Monte-Carlo Country Club, sur des terrasses surplombant la Méditerranée.",
+      "hr": "Teniski turnir ATP Masters 1000 na zemljanim terenima koji se svake godine održava u travnju u Monte-Carlo Country Clubu, na terasama s pogledom na Sredozemno more.",
+      "hu": "ATP Masters 1000 salakpályás tenisztorna, amelyet minden áprilisban a Monte-Carlo Country Clubban, a Földközi-tengerre néző teraszokon rendeznek.",
+      "is": "Tennismót í ATP Masters 1000 á leirvelli sem haldið er í apríl ár hvert í Monte-Carlo Country Club, á veröndum með útsýni yfir Miðjarðarhaf.",
+      "it": "Un torneo di tennis ATP Masters 1000 su terra rossa che si svolge ogni anno ad aprile al Monte-Carlo Country Club, su terrazze affacciate sul Mediterraneo.",
+      "ja": "毎年4月に地中海を見下ろすテラスに位置するモンテカルロ・カントリー・クラブで開催される、ATPマスターズ1000のクレーコートテニストーナメント。",
+      "ko": "매년 4월 지중해가 내려다보이는 테라스에 자리한 몬테카를로 컨트리클럽에서 열리는 ATP 마스터스 1000 클레이 코트 테니스 대회.",
+      "lt": "ATP Masters 1000 grunto aikštės teniso turnyras, kasmet balandį rengiamas Monte-Carlo Country Club terasose su vaizdu į Viduržemio jūrą.",
+      "lv": "ATP Masters 1000 māla korta tenisa turnīrs, kas katru gadu aprīlī notiek Monte-Carlo Country Club terasēs ar skatu uz Vidusjūru.",
+      "nb": "En ATP Masters 1000-tennisturnering på grus som spilles hver april i Monte-Carlo Country Club, på terrasser med utsikt over Middelhavet.",
+      "nl": "Een ATP Masters 1000-tennistoernooi op gravel dat elk jaar in april wordt gehouden op de Monte-Carlo Country Club, op terrassen met uitzicht over de Middellandse Zee.",
+      "pl": "Turniej tenisowy ATP Masters 1000 na kortach ziemnych rozgrywany co roku w kwietniu w Monte-Carlo Country Club, na tarasach z widokiem na Morze Śródziemne.",
+      "pt": "Um torneio de ténis ATP Masters 1000 em terra batida realizado todos os anos em abril no Monte-Carlo Country Club, em terraços com vista para o Mediterrâneo.",
+      "ro": "Un turneu de tenis ATP Masters 1000 pe zgură organizat în fiecare an în aprilie la Monte-Carlo Country Club, pe terase cu vedere spre Marea Mediterană.",
+      "ru": "Теннисный турнир ATP Masters 1000 на грунтовых кортах, проводимый каждый апрель в Monte-Carlo Country Club, на террасах с видом на Средиземное море.",
+      "sk": "Tenisový turnaj ATP Masters 1000 na antuke, ktorý sa každoročne koná v apríli v Monte-Carlo Country Club, na terasách s výhľadom na Stredozemné more.",
+      "sl": "Teniški turnir ATP Masters 1000 na peščeni podlagi, ki vsako leto aprila poteka v Monte-Carlo Country Clubu, na terasah s pogledom na Sredozemsko morje.",
+      "sv": "En ATP Masters 1000-tennisturnering på grus som spelas varje april på Monte-Carlo Country Club, på terrasser med utsikt över Medelhavet.",
+      "tr": "Her yıl Nisan ayında Monte-Carlo Country Club'da, Akdeniz'e bakan teraslarda düzenlenen bir ATP Masters 1000 toprak kort tenis turnuvası.",
+      "uk": "Тенісний турнір ATP Masters 1000 на ґрунтових кортах, що проводиться щороку у квітні в Monte-Carlo Country Club, на терасах з видом на Середземне море.",
+      "vi": "Giải quần vợt sân đất nện ATP Masters 1000 được tổ chức vào tháng Tư hằng năm tại Monte-Carlo Country Club, trên những bậc thềm nhìn ra Địa Trung Hải.",
+      "zh": "每年4月在俯瞰地中海的露台上的蒙特卡洛乡村俱乐部举办的ATP大师赛1000红土球场网球赛事。",
+    },
+  },
   "inmusic-festival": {
     context: {
       "ar": "واحد من أكبر مهرجانات الموسيقى في الهواء الطلق في كرواتيا، يُقام كل صيف على جزر بحيرة يارون في زغرب.",
