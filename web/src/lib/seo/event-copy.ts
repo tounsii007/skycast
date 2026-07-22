@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "pohoda-festival": {
+    context: {
+      "ar": "واحد من أكبر مهرجانات الموسيقى والفنون في سلوفاكيا، يُقام كل صيف في مطار ترينتشين في غرب سلوفاكيا.",
+      "bg": "Един от най-големите фестивали за музика и изкуство в Словакия, който се провежда всяко лято на летището в Тренчин в Западна Словакия.",
+      "ca": "Un dels festivals de música i arts més grans d’Eslovàquia, celebrat cada estiu a l’aeròdrom de Trenčín, a l’oest d’Eslovàquia.",
+      "cs": "Jeden z největších hudebních a uměleckých festivalů na Slovensku, který se koná každé léto na letišti v Trenčíně na západním Slovensku.",
+      "da": "En af Slovakiets største musik- og kunstfestivaler, der afholdes hver sommer på flyvepladsen i Trenčín i det vestlige Slovakiet.",
+      "de": "Eines der größten Musik- und Kunstfestivals der Slowakei, das jeden Sommer auf dem Flugplatz von Trenčín im Westen der Slowakei stattfindet.",
+      "el": "Ένα από τα μεγαλύτερα φεστιβάλ μουσικής και τεχνών της Σλοβακίας, που διεξάγεται κάθε καλοκαίρι στο αεροδρόμιο του Τρέντσιν στη δυτική Σλοβακία.",
+      "es": "Uno de los mayores festivales de música y artes de Eslovaquia, celebrado cada verano en el aeródromo de Trenčín, en el oeste de Eslovaquia.",
+      "et": "Üks Slovakkia suurimaid muusika- ja kunstifestivale, mis toimub igal suvel Trenčíni lennuväljal Lääne-Slovakkias.",
+      "fa": "یکی از بزرگ‌ترین جشنواره‌های موسیقی و هنر اسلواکی که هر تابستان در فرودگاه ترنچین در غرب اسلواکی برگزار می‌شود.",
+      "fi": "Yksi Slovakian suurimmista musiikki- ja taidefestivaaleista, joka järjestetään joka kesä Trenčínin lentokentällä Länsi-Slovakiassa.",
+      "fr": "L’un des plus grands festivals de musique et d’arts de Slovaquie, organisé chaque été sur l’aérodrome de Trenčín, dans l’ouest de la Slovaquie.",
+      "hr": "Jedan od najvećih glazbenih i umjetničkih festivala u Slovačkoj, koji se svakog ljeta održava na aerodromu u Trenčínu u zapadnoj Slovačkoj.",
+      "hu": "Szlovákia egyik legnagyobb zenei és művészeti fesztiválja, amelyet minden nyáron a nyugat-szlovákiai Trenčín repülőterén rendeznek.",
+      "is": "Ein af stærstu tónlistar- og listahátíðum Slóvakíu, haldin á hverju sumri á flugvellinum í Trenčín í vesturhluta Slóvakíu.",
+      "it": "Uno dei più grandi festival di musica e arti della Slovacchia, che si tiene ogni estate sull’aerodromo di Trenčín, nella Slovacchia occidentale.",
+      "ja": "スロバキア最大級の音楽・芸術フェスティバルのひとつで、毎年夏にスロバキア西部のトレンチーンにある飛行場で開催されます。",
+      "ko": "슬로바키아 최대 규모의 음악·예술 축제 중 하나로, 매년 여름 슬로바키아 서부 트렌친의 비행장에서 열립니다.",
+      "lt": "Vienas didžiausių Slovakijos muzikos ir menų festivalių, kasmet vasarą rengiamas Trenčíno aerodrome vakarų Slovakijoje.",
+      "lv": "Viens no lielākajiem Slovākijas mūzikas un mākslas festivāliem, kas ik vasaru notiek Trenčínas lidlaukā Slovākijas rietumos.",
+      "nb": "En av Slovakias største musikk- og kunstfestivaler, som holdes hver sommer på flyplassen i Trenčín i Vest-Slovakia.",
+      "nl": "Een van de grootste muziek- en kunstfestivals van Slowakije, dat elke zomer op het vliegveld van Trenčín in het westen van Slowakije plaatsvindt.",
+      "pl": "Jeden z największych festiwali muzyki i sztuki na Słowacji, odbywający się każdego lata na lotnisku w Trenczynie na zachodniej Słowacji.",
+      "pt": "Um dos maiores festivais de música e artes da Eslováquia, realizado todos os verões no aeródromo de Trenčín, no oeste da Eslováquia.",
+      "ro": "Unul dintre cele mai mari festivaluri de muzică și arte din Slovacia, organizat în fiecare vară pe aerodromul din Trenčín, în vestul Slovaciei.",
+      "ru": "Один из крупнейших фестивалей музыки и искусства в Словакии, который проходит каждое лето на аэродроме в Тренчине на западе Словакии.",
+      "sk": "Jeden z najväčších hudobných a umeleckých festivalov na Slovensku, ktorý sa každé leto koná na letisku v Trenčíne na západnom Slovensku.",
+      "sl": "Eden največjih glasbenih in umetniških festivalov v Slovaški, ki vsako poletje poteka na letališču v Trenčínu v zahodni Slovaški.",
+      "sv": "En av Slovakiens största musik- och konstfestivaler, som hålls varje sommar på flygfältet i Trenčín i västra Slovakien.",
+      "tr": "Slovakya'nın en büyük müzik ve sanat festivallerinden biri; her yaz Slovakya'nın batısındaki Trenčín havaalanında düzenlenir.",
+      "uk": "Один із найбільших фестивалів музики та мистецтва у Словаччині, що відбувається щоліта на аеродромі в Тренчині на заході Словаччини.",
+      "vi": "Một trong những lễ hội âm nhạc và nghệ thuật lớn nhất của Slovakia, được tổ chức mỗi mùa hè tại sân bay ở Trenčín thuộc miền tây Slovakia.",
+      "zh": "斯洛伐克规模最大的音乐与艺术节之一，每年夏季在斯洛伐克西部特伦钦的机场举办。",
+    },
+  },
   "positivus-festival": {
     context: {
       "ar": "واحد من أكبر مهرجانات الموسيقى في دول البلطيق، يُقام منذ سنوات طويلة كل صيف على الساحل في سالاتسغريفا بشمال لاتفيا.",

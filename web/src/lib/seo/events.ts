@@ -4962,6 +4962,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "SK",
     when: "early to mid-July",
     blurb: "Slovakia's leading music festival, on the airfield at Trenčín",
+    context: "One of Slovakia's biggest music and arts festivals, held each summer on the airfield at Trenčín in western Slovakia.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 4, nth: 1, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",
