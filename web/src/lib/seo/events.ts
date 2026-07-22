@@ -3985,6 +3985,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "IS",
     when: "early November",
     blurb: "a showcase music festival across venues in downtown Reykjavík",
+    context: "A showcase music festival for new Icelandic and international artists, held each November across venues in downtown Reykjavík.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 11, weekday: 3, nth: 1, durationDays: 3 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",

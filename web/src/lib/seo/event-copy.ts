@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "iceland-airwaves": {
+    context: {
+      "ar": "مهرجان موسيقي استعراضي يقدّم الفنانين الأيسلنديين والدوليين الجدد، يُقام كل نوفمبر في أماكن متعددة بوسط مدينة ريكيافيك.",
+      "bg": "Витринен музикален фестивал за нови исландски и международни изпълнители, който се провежда всеки ноември на сцени в центъра на Рейкявик.",
+      "ca": "Un festival aparador per a nous artistes islandesos i internacionals, celebrat cada novembre en diverses sales del centre de Reykjavík.",
+      "cs": "Přehlídkový hudební festival nových islandských a mezinárodních umělců, který se koná každý listopad na scénách v centru Reykjavíku.",
+      "da": "En showcase-musikfestival for nye islandske og internationale kunstnere, der afholdes hver november på forskellige spillesteder i det centrale Reykjavík.",
+      "de": "Ein Showcase-Musikfestival für neue isländische und internationale Künstler, das jeden November in der Innenstadt von Reykjavík an verschiedenen Veranstaltungsorten stattfindet.",
+      "el": "Ένα μουσικό φεστιβάλ ανάδειξης νέων Ισλανδών και διεθνών καλλιτεχνών, που διεξάγεται κάθε Νοέμβριο σε διάφορους χώρους στο κέντρο του Ρέικιαβικ.",
+      "es": "Un festival escaparate para nuevos artistas islandeses e internacionales, celebrado cada noviembre en distintas salas del centro de Reikiavik.",
+      "et": "Uute Islandi ja rahvusvaheliste artistide tutvustusfestival, mis toimub igal aastal novembris Reykjavíki kesklinna eri kohtades.",
+      "fa": "یک جشنواره موسیقی معرفی‌کننده برای هنرمندان تازه ایسلندی و بین‌المللی که هر سال در نوامبر در مکان‌های مختلف مرکز شهر ریکیاویک برگزار می‌شود.",
+      "fi": "Uusien islantilaisten ja kansainvälisten artistien esittelyfestivaali, joka järjestetään joka marraskuu eri paikoissa Reykjavíkin keskustassa.",
+      "fr": "Un festival vitrine pour les nouveaux artistes islandais et internationaux, organisé chaque novembre dans divers lieux du centre de Reykjavik.",
+      "hr": "Revijalni glazbeni festival novih islandskih i međunarodnih izvođača koji se održava svakog studenoga na pozornicama u središtu Reykjavíka.",
+      "hu": "Új izlandi és nemzetközi előadókat bemutató zenei fesztivál, amelyet minden novemberben Reykjavík belvárosának különböző helyszínein rendeznek meg.",
+      "is": "Kynningartónlistarhátíð fyrir nýja íslenska og alþjóðlega listamenn, haldin á hverju ári í nóvember á ýmsum tónleikastöðum í miðborg Reykjavíkur.",
+      "it": "Un festival vetrina per nuovi artisti islandesi e internazionali, che si tiene ogni novembre in vari locali del centro di Reykjavík.",
+      "ja": "新進のアイスランドおよび国際的なアーティストを紹介するショーケース型音楽フェスティバル。毎年11月にレイキャヴィク中心部の各会場で開催されます。",
+      "ko": "신예 아이슬란드 및 국제 아티스트를 소개하는 쇼케이스 음악 페스티벌로, 매년 11월 레이캬비크 도심의 여러 공연장에서 열립니다.",
+      "lt": "Naujų islandų ir tarptautinių atlikėjų pristatymo muzikos festivalis, kasmet lapkritį rengiamas įvairiose Reikjaviko centro erdvėse.",
+      "lv": "Jaunu islandiešu un starptautisku mākslinieku prezentācijas mūzikas festivāls, kas ik gadu novembrī notiek dažādās Reikjavīkas centra norises vietās.",
+      "nb": "En showcase-musikkfestival for nye islandske og internasjonale artister, som holdes hver november på ulike spillesteder i sentrum av Reykjavík.",
+      "nl": "Een showcase-muziekfestival voor nieuwe IJslandse en internationale artiesten, dat elke november op verschillende locaties in het centrum van Reykjavik wordt gehouden.",
+      "pl": "Prezentacyjny festiwal muzyczny dla nowych islandzkich i międzynarodowych artystów, odbywający się co roku w listopadzie w klubach i salach koncertowych w centrum Reykjaviku.",
+      "pt": "Um festival montra para novos artistas islandeses e internacionais, realizado todos os anos em novembro em vários espaços no centro de Reiquiavique.",
+      "ro": "Un festival-vitrină pentru noi artiști islandezi și internaționali, organizat în fiecare an în noiembrie în diverse locații din centrul orașului Reykjavík.",
+      "ru": "Смотровой музыкальный фестиваль новых исландских и зарубежных исполнителей, который проходит каждый ноябрь на площадках в центре Рейкьявика.",
+      "sk": "Prehliadkový hudobný festival nových islandských a medzinárodných umelcov, ktorý sa koná každý november na scénach v centre Reykjavíku.",
+      "sl": "Predstavitveni glasbeni festival novih islandskih in mednarodnih izvajalcev, ki poteka vsak november na prizoriščih v središču Reykjavíka.",
+      "sv": "En showcase-musikfestival för nya isländska och internationella artister, som hålls varje november på olika scener i centrala Reykjavík.",
+      "tr": "Reykjavík şehir merkezindeki mekânlarda her yıl Kasım ayında düzenlenen, yeni İzlandalı ve uluslararası sanatçıları tanıtan bir showcase müzik festivali.",
+      "uk": "Оглядовий музичний фестиваль нових ісландських та зарубіжних виконавців, що відбувається щороку в листопаді на майданчиках у центрі Рейк'явіка.",
+      "vi": "Một lễ hội âm nhạc giới thiệu các nghệ sĩ Iceland và quốc tế mới nổi, được tổ chức vào tháng Mười Một hằng năm tại các địa điểm ở trung tâm Reykjavík.",
+      "zh": "一场展示冰岛及国际新锐艺术家的音乐节，每年11月在雷克雅未克市中心的各个场馆举行。",
+    },
+  },
   "monte-carlo-masters": {
     context: {
       "ar": "بطولة تنس من فئة ATP Masters 1000 تُقام على الملاعب الترابية كل أبريل في Monte-Carlo Country Club، على مصاطب تطل على البحر الأبيض المتوسط.",
