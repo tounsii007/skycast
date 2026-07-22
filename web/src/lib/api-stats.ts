@@ -20,6 +20,7 @@
 // /api/v1/stats/*). The Next.js tier holds NO Postgres connection. SERVER-ONLY — never
 // import from a "use client" module.
 // ─────────────────────────────────────────────────────────────────────────────
+import { logHttpError } from "./server-logger";
 import {
   recordApiStats,
   recordViewStats,
@@ -287,12 +288,31 @@ export function withApiCounter<A extends unknown[]>(
     try {
       const res = await handler(...args);
       recordApiCall(endpoint, method, res.status < 500, Date.now() - t0);
+      // Non-2xx also goes to the dedicated http-errors-DATE.log (link + status).
+      if (res.status >= 400) {
+        logHttpError({ method, link: linkOf(args[0], endpoint), status: res.status, ms: Date.now() - t0 });
+      }
       return res;
     } catch (err) {
       recordApiCall(endpoint, method, false, Date.now() - t0);
+      // A thrown handler becomes a 500 — record the EXCEPTION that caused it, then rethrow.
+      logHttpError({ method, link: linkOf(args[0], endpoint), status: 500, ms: Date.now() - t0, err });
       throw err;
     }
   };
+}
+
+/** The request's path+query when the handler was called with a Request; else the route name. */
+function linkOf(first: unknown, endpoint: string): string {
+  if (first instanceof Request) {
+    try {
+      const u = new URL(first.url);
+      return u.pathname + u.search;
+    } catch {
+      /* malformed URL → fall back below */
+    }
+  }
+  return `/api/${endpoint}`;
 }
 
 export interface EndpointStat {
