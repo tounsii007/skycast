@@ -38,16 +38,32 @@ const WEATHERVIO_API_ORIGIN = (() => {
 })();
 
 /** Build the Content-Security-Policy. A wrong value silently breaks the maps, so
- *  the map/data origins are enumerated explicitly. `'unsafe-inline'` is required
- *  for Next's inlined hydration scripts + Tailwind/framer-motion/MapLibre inline
- *  styles; `'unsafe-eval'` and the HMR websocket are dev-only. */
+ *  the map/data origins are enumerated explicitly. `'unsafe-eval'` and the HMR
+ *  websocket are dev-only.
+ *
+ *  script-src 'unsafe-inline' — ACCEPTED, ARCHITECTURE-CONSTRAINED RISK (audit L5).
+ *  It stays because Next's App Router streams per-page inline bootstrap/RSC scripts
+ *  (`self.__next_f.push(...)`) whose content varies per response, so they can't be
+ *  covered by static hashes; the only alternative is a per-request nonce. A nonce is
+ *  infeasible here: SSR HTML is served from a SHARED nginx micro-cache (one cached
+ *  body reused for many visitors), so a per-request nonce baked into the HTML would
+ *  mismatch a freshly-generated CSP header and blank every page. There are NO external
+ *  ad/script origins (AdSense is used only for revenue REPORTING, not on-page), so
+ *  'unsafe-inline' does not widen script loading to any third party. Compensating
+ *  controls keep residual XSS risk low: all ~50 inline JSON-LD blocks escape `<`
+ *  (jsonld.ts, unit-tested), every data/img/connect origin collapses to 'self'
+ *  (all upstreams proxied server-side), and object-src/base-uri/frame-src/
+ *  frame-ancestors are locked down below. Revisit if the HTML edge-cache strategy
+ *  changes (then a middleware nonce becomes viable). style-src 'unsafe-inline' is
+ *  required for Tailwind/framer-motion/MapLibre inline styles. */
 function contentSecurityPolicy(): string {
   const dev = process.env.NODE_ENV !== "production";
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "base-uri": ["'self'"],
     "object-src": ["'none'"],
-    "frame-ancestors": ["'none'"], // mirrors X-Frame-Options: DENY
+    "frame-ancestors": ["'none'"], // mirrors X-Frame-Options: DENY (who may embed US)
+    "frame-src": ["'none'"], // the app embeds no iframes → block any injected one
     "form-action": ["'self'"],
     "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
