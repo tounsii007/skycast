@@ -8,9 +8,15 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { coordCached } from "@/lib/server/api-cache";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
+import { guardPaidRoute } from "@/lib/paid-guard";
 import { proForecastQuery } from "@/lib/pro-forecast";
 
 async function __GET(req: Request): Promise<Response> {
+  // Cache-miss-only (coordCached wraps this) denial-of-wallet gate — the paid
+  // Open-Meteo path random coordinates target.
+  const denied = await guardPaidRoute(req);
+  if (denied) return denied;
+
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));

@@ -5,6 +5,7 @@
 // (MAX_COORDS / MAX_BODY_BYTES, CWE-770/1284; fixed variable set, no client param injection).
 import { withApiCounter } from "@/lib/api-stats";
 import { jsonError } from "../_upstream";
+import { guardPaidRoute, readBodyCapped } from "@/lib/paid-guard";
 import { getAirBriefs } from "@/lib/forecast-server";
 
 const MAX_COORDS = 100;
@@ -27,12 +28,19 @@ function numArray(v: unknown): number[] | null {
 }
 
 async function __POST(req: Request): Promise<Response> {
+  // Denial-of-wallet gate (paid Open-Meteo upstream when OPEN_METEO_API_KEY is set).
+  const denied = await guardPaidRoute(req);
+  if (denied) return denied;
+
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) return jsonError("payload_too_large", 413);
+  // Streaming cap so a chunked (Content-Length-less) body can't bypass the header check.
+  const raw = await readBodyCapped(req, MAX_BODY_BYTES);
+  if (raw === null) return jsonError("payload_too_large", 413);
 
   let body: Body;
   try {
-    body = (await req.json()) as Body;
+    body = JSON.parse(raw) as Body;
   } catch {
     return jsonError("bad_request", 400);
   }

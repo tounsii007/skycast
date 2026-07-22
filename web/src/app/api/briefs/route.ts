@@ -12,6 +12,7 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
 import { fetchMetNoBriefs } from "../_metno";
+import { guardPaidRoute, readBodyCapped } from "@/lib/paid-guard";
 import { BRIEF_CURRENT_VARS as CURRENT_VARS, BRIEF_DAILY_VARS as DAILY_VARS } from "@/lib/open-meteo-fields";
 
 // MET Norway has no batch API, so the cold-throttle fallback is fetched per point
@@ -47,15 +48,25 @@ function numArray(v: unknown): number[] | null {
 }
 
 async function __POST(req: Request): Promise<Response> {
-  // Reject oversized bodies up front via content-length (CWE-1284/770).
+  // Denial-of-wallet gate: same-origin + per-IP + opt-in global/daily spend caps.
+  // The upstream is the PAID Open-Meteo host when OPEN_METEO_API_KEY is set, and
+  // random coordinates miss the cache, so an unthrottled flood would run up spend.
+  const denied = await guardPaidRoute(req);
+  if (denied) return denied;
+
+  // Reject oversized bodies up front via content-length (CWE-1284/770), then read the
+  // body with a hard streaming cap so a chunked request (no Content-Length) can't slip
+  // an unbounded body past the header check.
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
     return jsonError("payload_too_large", 413);
   }
+  const raw = await readBodyCapped(req, MAX_BODY_BYTES);
+  if (raw === null) return jsonError("payload_too_large", 413);
 
   let body: Body;
   try {
-    body = (await req.json()) as Body;
+    body = JSON.parse(raw) as Body;
   } catch {
     return jsonError("bad_request", 400);
   }

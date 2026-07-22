@@ -50,16 +50,19 @@ export type BudgetResult = "ok" | "minute" | "daily";
  * Increment the shared per-minute + per-day counters and compare to the caps.
  * @param rpm      global upstream requests allowed per minute across all instances
  * @param dailyMax hard daily ceiling across all instances
+ * @param keyPrefix Redis key namespace, so independent budgets don't collide. Defaults
+ *   to "cp" (copilot's LLM budget); the paid Open-Meteo data proxies pass "om" so their
+ *   spend ceiling is counted separately from the LLM ceiling.
  * Returns "minute"/"daily" when the respective cap is exceeded, else "ok".
  * Returns "ok" (no-op) when REDIS_URL is unset or on any Redis error (fail-open).
  */
-export async function distributedBudget(rpm: number, dailyMax: number): Promise<BudgetResult> {
+export async function distributedBudget(rpm: number, dailyMax: number, keyPrefix = "cp"): Promise<BudgetResult> {
   const r = getClient();
   if (!r) return "ok";
   try {
     const now = Date.now();
-    const minKey = `cp:rpm:${Math.floor(now / 60_000)}`;
-    const dayKey = `cp:day:${Math.floor(now / 86_400_000)}`;
+    const minKey = `${keyPrefix}:rpm:${Math.floor(now / 60_000)}`;
+    const dayKey = `${keyPrefix}:day:${Math.floor(now / 86_400_000)}`;
     const [minCount, dayCount] = await Promise.all([
       r.incr(minKey).then(async (v) => {
         if (v === 1) await r.expire(minKey, 120);

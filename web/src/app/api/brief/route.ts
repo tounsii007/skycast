@@ -22,6 +22,7 @@ import {
   jsonError,
 } from "../_upstream";
 import { fetchMetNoForecast } from "../_metno";
+import { guardPaidRoute } from "@/lib/paid-guard";
 import { BRIEF_CURRENT_VARS, BRIEF_DAILY_VARS } from "@/lib/open-meteo-fields";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 
@@ -69,6 +70,12 @@ async function fetchOpenMeteo(url: string, signal: AbortSignal | undefined): Pro
 }
 
 async function __GET(req: Request): Promise<Response> {
+  // Runs only on a cache MISS (coordCached wraps this) — i.e. the paid-upstream path
+  // that random coordinates target — so the denial-of-wallet gate protects spend
+  // without throttling legitimate cached hits.
+  const denied = await guardPaidRoute(req);
+  if (denied) return denied;
+
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
