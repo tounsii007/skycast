@@ -54,6 +54,88 @@ describe("the place's local time never changes with the UI language", () => {
   });
 });
 
+// Countries that span SEVERAL zones are the real stress test: the clock must come from the
+// PLACE's own timezone, never from a country-level default or the viewer's browser. These also
+// cover the awkward cases — Newfoundland's half-hour offset, the US/Canada regions that skip DST
+// while their neighbours observe it, and Russian zones far enough east to already be on the NEXT
+// DAY at the same instant. `expected` values were computed from the IANA database, not by hand.
+const MULTI_ZONE = [
+  // USA — 6 distinct clocks at one instant
+  { country: "USA", name: "New York", tz: "America/New_York", expected: "09:45", day: 22 },
+  { country: "USA", name: "Chicago", tz: "America/Chicago", expected: "08:45", day: 22 },
+  { country: "USA", name: "Denver", tz: "America/Denver", expected: "07:45", day: 22 },
+  { country: "USA", name: "Phoenix (no DST)", tz: "America/Phoenix", expected: "06:45", day: 22 },
+  { country: "USA", name: "Los Angeles", tz: "America/Los_Angeles", expected: "06:45", day: 22 },
+  { country: "USA", name: "Anchorage", tz: "America/Anchorage", expected: "05:45", day: 22 },
+  { country: "USA", name: "Honolulu (no DST)", tz: "Pacific/Honolulu", expected: "03:45", day: 22 },
+  // Canada — incl. Newfoundland's UTC-2:30 and Saskatchewan's DST opt-out
+  { country: "Canada", name: "St. John's (-2:30)", tz: "America/St_Johns", expected: "11:15", day: 22 },
+  { country: "Canada", name: "Halifax", tz: "America/Halifax", expected: "10:45", day: 22 },
+  { country: "Canada", name: "Toronto", tz: "America/Toronto", expected: "09:45", day: 22 },
+  { country: "Canada", name: "Winnipeg", tz: "America/Winnipeg", expected: "08:45", day: 22 },
+  { country: "Canada", name: "Regina (no DST)", tz: "America/Regina", expected: "07:45", day: 22 },
+  { country: "Canada", name: "Edmonton", tz: "America/Edmonton", expected: "07:45", day: 22 },
+  { country: "Canada", name: "Vancouver", tz: "America/Vancouver", expected: "06:45", day: 22 },
+  // Russia — 11 zones, no DST anywhere; the eastern ones have already rolled over the date
+  { country: "Russia", name: "Kaliningrad", tz: "Europe/Kaliningrad", expected: "15:45", day: 22 },
+  { country: "Russia", name: "Moscow", tz: "Europe/Moscow", expected: "16:45", day: 22 },
+  { country: "Russia", name: "Samara", tz: "Europe/Samara", expected: "17:45", day: 22 },
+  { country: "Russia", name: "Yekaterinburg", tz: "Asia/Yekaterinburg", expected: "18:45", day: 22 },
+  { country: "Russia", name: "Omsk", tz: "Asia/Omsk", expected: "19:45", day: 22 },
+  { country: "Russia", name: "Krasnoyarsk", tz: "Asia/Krasnoyarsk", expected: "20:45", day: 22 },
+  { country: "Russia", name: "Irkutsk", tz: "Asia/Irkutsk", expected: "21:45", day: 22 },
+  { country: "Russia", name: "Yakutsk", tz: "Asia/Yakutsk", expected: "22:45", day: 22 },
+  { country: "Russia", name: "Vladivostok", tz: "Asia/Vladivostok", expected: "23:45", day: 22 },
+  { country: "Russia", name: "Magadan", tz: "Asia/Magadan", expected: "00:45", day: 23 },
+  { country: "Russia", name: "Kamchatka", tz: "Asia/Kamchatka", expected: "01:45", day: 23 },
+];
+
+describe("multi-timezone countries — the clock follows the PLACE, not the country", () => {
+  it.each(MULTI_ZONE)("$country / $name reads $expected in all 35 languages", ({ tz, expected }) => {
+    const rendered = TAGS.map((tag) => ({
+      tag,
+      text: dtf(tag, { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(INSTANT),
+    }));
+    for (const { tag, text } of rendered) {
+      expect(digits(text), `${tag} rendered "${text}"`).toBe(digits(expected));
+    }
+    expect(new Set(rendered.map((r) => digits(r.text))).size).toBe(1);
+  });
+
+  it.each(MULTI_ZONE)("$country / $name is on calendar day $day in all 35 languages", ({ tz, day }) => {
+    // An eastern Russian zone is already on the next date at the same instant — the day label
+    // has to follow the place's zone too, or the forecast would be attributed to the wrong day.
+    for (const tag of TAGS) {
+      const parts = dtf(tag, { day: "numeric", month: "numeric", timeZone: tz }).formatToParts(INSTANT);
+      const d = +(parts.find((p) => p.type === "day")?.value ?? "0");
+      expect(d, `${tag} @ ${tz}`).toBe(day);
+    }
+  });
+
+  it.each(["USA", "Canada", "Russia"])("%s really does render several DIFFERENT clocks", (country) => {
+    // Guards the inverse mistake: if every place fell back to one zone (the country's "capital"
+    // zone, UTC, or the viewer's browser) all of these would collapse to a single value.
+    const inCountry = MULTI_ZONE.filter((p) => p.country === country);
+    const clocks = new Set(
+      inCountry.map((p) => digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: p.tz }).format(INSTANT))),
+    );
+    expect(clocks.size, `${country} collapsed to ${[...clocks].join(", ")}`).toBeGreaterThan(3);
+  });
+
+  it("keeps the half-hour and no-DST oddities distinct from their neighbours", () => {
+    const clock = (tz: string) => digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(INSTANT));
+    // Newfoundland sits 30 minutes off Atlantic time.
+    expect(clock("America/St_Johns")).not.toBe(clock("America/Halifax"));
+    expect(clock("America/St_Johns").slice(-2)).toBe("15");
+    // Phoenix skips DST, so in July it matches Pacific rather than its own Mountain neighbours.
+    expect(clock("America/Phoenix")).toBe(clock("America/Los_Angeles"));
+    expect(clock("America/Phoenix")).not.toBe(clock("America/Denver"));
+    // Saskatchewan skips DST, so it matches Mountain rather than its Central neighbours.
+    expect(clock("America/Regina")).toBe(clock("America/Edmonton"));
+    expect(clock("America/Regina")).not.toBe(clock("America/Winnipeg"));
+  });
+});
+
 describe("dates stay on the Gregorian calendar in every language", () => {
   it.each(TAGS)("%s puts the 22nd of the 7th month on 2026-07-22", (tag) => {
     const parts = dtf(tag, { year: "numeric", month: "numeric", day: "numeric", timeZone: "Europe/Berlin" })
