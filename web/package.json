@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.9.72",
+  "version": "1.9.73",
   "private": true,
   "scripts": {
     "predev": "node scripts/clean-next.mjs",
@@ -29,6 +29,7 @@
     "next": "16.2.10",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "sharp": "^0.35.3",
     "web-push": "^3.6.7"
   },
   "devDependencies": {
@@ -52,6 +53,7 @@
     "vitest": "^4.1.9"
   },
   "overrides": {
-    "postcss": ">=8.5.10"
+    "postcss": ">=8.5.10",
+    "sharp": "^0.35.3"
   }
 }
