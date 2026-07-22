@@ -16,11 +16,16 @@ const LOCALES = new Set([
  *  SEPARATE dimension). Returns "/" for the home page. Bounded to keep table cardinality sane. */
 export function normalizePagePath(raw: string): string {
   let p = (raw || "/").split("?")[0].split("#")[0].trim().toLowerCase();
+  // Restrict to URL-path-safe characters (the app's canonical routes are ASCII
+  // slugs). Without this an unauthenticated beacon could persist ARBITRARY strings
+  // into the bounded page_stats store — table bloat + dashboard pollution (CWE-770).
+  // Mirrors normalizeView's charset guard; collapses repeated slashes.
+  p = p.replace(/[^a-z0-9/_.-]+/g, "").replace(/\/{2,}/g, "/");
   if (!p.startsWith("/")) p = "/" + p;
   const segs = p.split("/").filter(Boolean);
   if (segs.length && LOCALES.has(segs[0])) segs.shift();
   const path = "/" + segs.join("/");
-  return (path === "/" ? "/" : path.replace(/\/+$/, "")).slice(0, 300);
+  return (path === "/" ? "/" : path.replace(/\/+$/, "")).slice(0, 128);
 }
 
 /** Category = first path segment of the normalized path (or "home"). */

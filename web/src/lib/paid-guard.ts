@@ -1,6 +1,10 @@
 import "server-only";
 import { SlidingWindowLimiter, GlobalRateLimiter, GlobalDailyCounter, clientIp } from "./rate-limit";
 import { distributedBudget } from "./copilot-distributed-budget";
+import { readBodyCapped } from "./http-body";
+
+// Re-exported so callers can pull the guard + body cap from one place.
+export { readBodyCapped };
 
 // Shared abuse controls for the PUBLIC, unauthenticated routes that proxy a PAID
 // upstream — the batched/single Open-Meteo weather proxies (/api/briefs,
@@ -123,47 +127,6 @@ export async function guardPaidRoute(req: Request): Promise<Response | null> {
   }
 
   return null;
-}
-
-/**
- * Stream a request body with a hard byte cap, returning the text or null if the cap
- * is exceeded. Closes the content-length-only gap: a chunked request omits
- * Content-Length, so a header check alone (`Number.isFinite(declaredLen)`) is skipped
- * and an unbounded body would otherwise stream into memory. Mirrors copilot's
- * readBodyCapped. Combine with an up-front content-length reject for a fast path.
- */
-export async function readBodyCapped(req: Request, maxBytes: number): Promise<string | null> {
-  const stream = req.body;
-  if (!stream) {
-    const t = await req.text();
-    return new TextEncoder().encode(t).byteLength > maxBytes ? null : t;
-  }
-  const reader = stream.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-      total += value.byteLength;
-      if (total > maxBytes) {
-        try {
-          await reader.cancel();
-        } catch {}
-        return null;
-      }
-      chunks.push(value);
-    }
-  } finally {
-    try {
-      reader.releaseLock();
-    } catch {}
-  }
-  const dec = new TextDecoder();
-  let out = "";
-  for (const c of chunks) out += dec.decode(c, { stream: true });
-  return out + dec.decode();
 }
 
 /** Test helper — reset the per-instance limiter state between cases. */

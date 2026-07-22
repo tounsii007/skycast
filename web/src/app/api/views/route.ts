@@ -9,12 +9,17 @@
 //                   for the whole SPA session). country/lang/device are session-stable anyway.
 // Everything is derived SERVER-SIDE (spoof-resistant) and best-effort — analytics never 5xx.
 import { recordView, recordPage, recordDim, withApiCounter } from "@/lib/api-stats";
+import { readBodyCapped } from "@/lib/http-body";
 import {
   normalizePagePath, categoryOf, langFromPath, deviceFromUa,
   engineFromHost, sourceFromRef, countryFromHeaders, hostOf,
 } from "@/lib/analytics-dims";
 
 export const dynamic = "force-dynamic";
+
+// The beacon body is a tiny JSON ({ view, path, ref, entry }); cap it so an
+// unauthenticated caller can't stream an unbounded body into memory (CWE-770/1284).
+const MAX_BEACON_BYTES = 8 * 1024;
 
 function normalizeView(raw: unknown): string | null {
   let v = typeof raw === "string" ? raw : "";
@@ -28,7 +33,11 @@ function normalizeView(raw: unknown): string | null {
 async function handlePost(req: Request): Promise<Response> {
   let body: { view?: unknown; path?: unknown; ref?: unknown; entry?: unknown } = {};
   try {
-    const text = await req.text();
+    const declaredLen = Number(req.headers.get("content-length"));
+    if (Number.isFinite(declaredLen) && declaredLen > MAX_BEACON_BYTES) {
+      return new Response(null, { status: 204 }); // oversized beacon → ignore
+    }
+    const text = await readBodyCapped(req, MAX_BEACON_BYTES);
     if (text) {
       try {
         const parsed = JSON.parse(text);

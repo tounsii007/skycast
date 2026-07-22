@@ -59,6 +59,12 @@ const pendingDims = new Map<string, DimDelta>();
 
 const FLUSH_MS = 10_000; // background flush cadence
 const FLUSH_THRESHOLD = BigInt(500); // flush early if any single bucket gets this hot between ticks
+// Hard ceiling on DISTINCT keys held between flushes, per counter map. The /api/views
+// beacon is unauthenticated, so an attacker sending endlessly-varied paths/views could
+// otherwise grow these maps without bound (single event-loop heap) and inject unbounded
+// distinct rows downstream. Once a map is at capacity, hits on NEW keys are dropped
+// (existing keys still count); legit cardinality (a few thousand pages) stays far under.
+const MAX_DISTINCT_KEYS = 50_000;
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushing = false;
@@ -101,6 +107,7 @@ export function recordApiCall(endpoint: string, method: string, ok: boolean, ms:
 export function recordView(view: string): void {
   let d = pendingViews.get(view);
   if (!d) {
+    if (pendingViews.size >= MAX_DISTINCT_KEYS) return; // cardinality cap (CWE-770)
     d = { hits: BigInt(0), last: 0 };
     pendingViews.set(view, d);
   }
@@ -117,6 +124,7 @@ export function recordView(view: string): void {
 export function recordPage(path: string, category: string): void {
   let d = pendingPages.get(path);
   if (!d) {
+    if (pendingPages.size >= MAX_DISTINCT_KEYS) return; // cardinality cap (CWE-770)
     d = { category, hits: BigInt(0), last: 0 };
     pendingPages.set(path, d);
   }
@@ -132,6 +140,7 @@ export function recordDim(dim: string, value: string): void {
   const k = dim + SEP + value;
   let d = pendingDims.get(k);
   if (!d) {
+    if (pendingDims.size >= MAX_DISTINCT_KEYS) return; // cardinality cap (CWE-770)
     d = { hits: BigInt(0), last: 0 };
     pendingDims.set(k, d);
   }
