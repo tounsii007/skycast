@@ -3998,6 +3998,7 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "LV",
     when: "mid-July",
     blurb: "the largest music festival in the Baltics, on the coast at Salacgrīva",
+    context: "One of the largest music festivals in the Baltic states, long held each summer on the coast at Salacgrīva in northern Latvia.",
     schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 2, durationDays: 2 }, ruleExact: false },
     eventType: "Festival",
     theme: "music",

@@ -22,6 +22,43 @@ export interface EventCopy {
 }
 
 export const EVENT_COPY: Record<string, EventCopy> = {
+  "positivus-festival": {
+    context: {
+      "ar": "واحد من أكبر مهرجانات الموسيقى في دول البلطيق، يُقام منذ سنوات طويلة كل صيف على الساحل في سالاتسغريفا بشمال لاتفيا.",
+      "bg": "Един от най-големите музикални фестивали в балтийските страни, който от години се провежда всяко лято на крайбрежието в Салацгрива в северна Латвия.",
+      "ca": "Un dels festivals de música més grans dels països bàltics, celebrat des de fa temps cada estiu a la costa, a Salacgrīva, al nord de Letònia.",
+      "cs": "Jeden z největších hudebních festivalů v pobaltských státech, který se již dlouho koná každé léto na pobřeží v Salacgrīvě na severu Lotyšska.",
+      "da": "En af de største musikfestivaler i Baltikum, der gennem lang tid har fundet sted hver sommer ved kysten i Salacgrīva i det nordlige Letland.",
+      "de": "Eines der größten Musikfestivals im Baltikum, das seit Langem jeden Sommer an der Küste in Salacgrīva im Norden Lettlands stattfindet.",
+      "el": "Ένα από τα μεγαλύτερα μουσικά φεστιβάλ στις χώρες της Βαλτικής, που διοργανώνεται εδώ και πολλά χρόνια κάθε καλοκαίρι στην ακτή της Σαλατσγρίβα, στη βόρεια Λετονία.",
+      "es": "Uno de los mayores festivales de música de los países bálticos, celebrado desde hace mucho cada verano en la costa, en Salacgrīva, en el norte de Letonia.",
+      "et": "Üks suuremaid muusikafestivale Balti riikides, mida on juba aastaid igal suvel korraldatud rannikul Salacgrīvas Läti põhjaosas.",
+      "fa": "یکی از بزرگ‌ترین جشنواره‌های موسیقی در کشورهای بالتیک که سال‌هاست هر تابستان در ساحل سالاتسگریوا در شمال لتونی برگزار می‌شود.",
+      "fi": "Yksi Baltian maiden suurimmista musiikkifestivaaleista, jota on jo vuosia järjestetty joka kesä rannikolla Salacgrīvassa Pohjois-Latviassa.",
+      "fr": "L’un des plus grands festivals de musique des pays baltes, organisé depuis longtemps chaque été sur la côte, à Salacgrīva, dans le nord de la Lettonie.",
+      "hr": "Jedan od najvećih glazbenih festivala u baltičkim zemljama, koji se već dugo održava svakog ljeta na obali u Salacgrīvi na sjeveru Latvije.",
+      "hu": "A balti államok egyik legnagyobb zenei fesztiválja, amelyet évek óta minden nyáron a tengerparton, az észak-lettországi Salacgrīvában rendeznek meg.",
+      "is": "Ein af stærstu tónlistarhátíðum Eystrasaltsríkjanna, sem lengi hefur verið haldin á hverju sumri við ströndina í Salacgrīva á Norður-Lettlandi.",
+      "it": "Uno dei più grandi festival musicali dei paesi baltici, ospitato da tempo ogni estate sulla costa, a Salacgrīva, nel nord della Lettonia.",
+      "ja": "バルト三国最大級の音楽フェスティバルの一つで、長年にわたり毎年夏にラトビア北部のサラツグリーヴァの海岸で開催されています。",
+      "ko": "발트 3국 최대 규모의 음악 축제 중 하나로, 오랜 세월 매년 여름 라트비아 북부 살라츠그리바의 해안에서 열려 왔습니다.",
+      "lt": "Vienas didžiausių muzikos festivalių Baltijos šalyse, jau daugelį metų kasvasarį rengiamas pajūryje Salacgrīvoje, Latvijos šiaurėje.",
+      "lv": "Viens no lielākajiem mūzikas festivāliem Baltijas valstīs, ko jau ilgus gadus katru vasaru rīko jūras piekrastē Salacgrīvā, Latvijas ziemeļos.",
+      "nb": "En av de største musikkfestivalene i Baltikum, lenge holdt hver sommer ved kysten i Salacgrīva nord i Latvia.",
+      "nl": "Een van de grootste muziekfestivals in de Baltische staten, dat al lange tijd elke zomer plaatsvindt aan de kust bij Salacgrīva in het noorden van Letland.",
+      "pl": "Jeden z największych festiwali muzycznych w krajach bałtyckich, od lat odbywający się każdego lata na wybrzeżu w Salacgrīvie na północy Łotwy.",
+      "pt": "Um dos maiores festivais de música dos países bálticos, realizado há muito tempo todos os verões na costa, em Salacgrīva, no norte da Letónia.",
+      "ro": "Unul dintre cele mai mari festivaluri de muzică din țările baltice, organizat de mult timp în fiecare vară pe coastă, la Salacgrīva, în nordul Letoniei.",
+      "ru": "Один из крупнейших музыкальных фестивалей в странах Балтии, уже много лет проводимый каждое лето на побережье в Салацгриве на севере Латвии.",
+      "sk": "Jeden z najväčších hudobných festivalov v pobaltských štátoch, ktorý sa už dlho koná každé leto na pobreží v Salacgrīve na severe Lotyšska.",
+      "sl": "Eden največjih glasbenih festivalov v baltskih državah, ki že vrsto let vsako poletje poteka na obali v Salacgrīvi na severu Latvije.",
+      "sv": "En av de största musikfestivalerna i Baltikum, sedan länge hållen varje sommar vid kusten i Salacgrīva i norra Lettland.",
+      "tr": "Baltık ülkelerinin en büyük müzik festivallerinden biri; uzun yıllardır her yaz Letonya'nın kuzeyinde, Salacgrīva'daki sahilde düzenleniyor.",
+      "uk": "Один із найбільших музичних фестивалів у країнах Балтії, який уже багато років проводиться щоліта на узбережжі в Салацгриві на півночі Латвії.",
+      "vi": "Một trong những lễ hội âm nhạc lớn nhất ở các nước Baltic, được tổ chức từ lâu vào mỗi mùa hè trên bờ biển tại Salacgrīva ở miền bắc Latvia.",
+      "zh": "波罗的海国家最大的音乐节之一，多年来每年夏季在拉脱维亚北部萨拉茨格里瓦的海岸举办。",
+    },
+  },
   "iceland-airwaves": {
     context: {
       "ar": "مهرجان موسيقي استعراضي يقدّم الفنانين الأيسلنديين والدوليين الجدد، يُقام كل نوفمبر في أماكن متعددة بوسط مدينة ريكيافيك.",
