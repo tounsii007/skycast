@@ -1,0 +1,12 @@
+# Runtime log files (date-stamped, daily). Keep the folders, ignore the contents.
+*
+!.gitignore
+!nginx/
+!api/
+!web/
+nginx/*
+api/*
+web/*
+!nginx/.gitkeep
+!api/.gitkeep
+!web/.gitkeep

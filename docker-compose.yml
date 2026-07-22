@@ -26,10 +26,23 @@
 #   open https://localhost:${FRONTEND_PORT:-8080}            # Weathervio
 #   open https://wettergetter.localhost:${FRONTEND_PORT:-8080}  # WetterGetter
 #   docker compose up -d --scale backend=2 --scale frontend=2   # scale any tier
+
+# Shared container-log policy (stdout/stderr → Docker json-file). Every service references
+# this so a busy container can't fill the disk: up to 20 rotated files of 300 MB each.
+# This is SEPARATE from the on-disk, date-stamped app/access/error log FILES that nginx and
+# the app tiers write into the ./logs bind mount (see each service's volumes + deploy/nginx.conf,
+# logback-spring.xml, web/src/lib/server-logger.ts).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "300m"
+    max-file: "20"
+
 services:
   postgres:
     image: postgres:17-alpine
     container_name: skycast-postgres
+    logging: *default-logging
     # Performance tuning for the 7.4M-row place search — the stock postgres:alpine
     # defaults (shared_buffers 128MB, work_mem 4MB, jit on) leave the search CPU-bound:
     # the search query's sorts/DISTINCT/window steps spill to disk at 4MB, and JIT
@@ -78,6 +91,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: skycast-redis
+    logging: *default-logging
     command: ["redis-server", "--maxmemory", "${REDIS_MAXMEMORY:-512mb}", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -99,6 +113,9 @@ services:
       context: ./api
       dockerfile: Dockerfile
     image: skycast-api:latest
+    logging: *default-logging
+    volumes:
+      - ./logs:/logs
     environment:
       SERVER_PORT: "8080"
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
@@ -131,6 +148,9 @@ services:
   # It therefore depends_on `api` (service_healthy) and needs no `internal` network.
   backend:
     # container_name removed to allow --scale (backend)
+    logging: *default-logging
+    volumes:
+      - ./logs:/logs
     build:
       context: .
       dockerfile: Dockerfile
@@ -175,6 +195,9 @@ services:
     # container_name removed to allow --scale (frontend)
     image: skycast-app:latest
     pull_policy: never
+    logging: *default-logging
+    volumes:
+      - ./logs:/logs
     # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
     # A blocked event loop (any CPU-bound stall) makes even this static route time out, so the
     # probe reliably catches a wedged process. Tightened to ~30 s detection (10 s × 3) so the
@@ -228,6 +251,9 @@ services:
   warmer:
     image: skycast-app:latest
     pull_policy: never
+    logging: *default-logging
+    volumes:
+      - ./logs:/logs
     # The warmer runs a warm-loop, NOT the Next server — so disable the image's inherited HTTP
     # healthcheck (it would forever report "unhealthy" against a port nothing is listening on).
     healthcheck:
@@ -263,6 +289,7 @@ services:
       context: ./wetter-getter-frontend
       dockerfile: Dockerfile
     image: wetter-getter:latest
+    logging: *default-logging
     environment:
       NODE_ENV: production
       PORT: "3000"
@@ -289,6 +316,7 @@ services:
   proxy:
     container_name: skycast-proxy
     image: nginx:1.27-alpine
+    logging: *default-logging
     # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
     # HTTP on it is redirected to HTTPS. Generate the local cert first:
     #   bash deploy/gen-cert.sh   (deploy/certs/ is gitignored; mount real certs in prod)
@@ -303,6 +331,8 @@ services:
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./deploy/certs:/etc/nginx/certs:ro
+      # Date-stamped daily access + non-2xx error logs (see deploy/nginx.conf).
+      - ./logs:/logs
     depends_on:
       - frontend
       - backend
@@ -321,6 +351,7 @@ services:
   autoheal:
     image: willfarrell/autoheal:latest
     container_name: skycast-autoheal
+    logging: *default-logging
     restart: unless-stopped
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal
