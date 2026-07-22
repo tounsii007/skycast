@@ -38,9 +38,12 @@ public class PlaceRepository {
 
     private final JdbcTemplate jdbc;
 
-    // name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed → PlaceDto.
+    // name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,
+    // timezone → PlaceDto. (placeCols() derives the aliased form from this, so both paths
+    // stay in sync automatically.)
     private static final String COLS =
-            "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed";
+            "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,"
+            + " timezone";
 
     private static final RowMapper<PlaceDto> PLACE = (rs, i) -> {
         String region = rs.getString("region_slug");
@@ -52,7 +55,8 @@ public class PlaceRepository {
                 rs.getLong("population"),
                 (region == null || region.isEmpty()) ? null : region,
                 rs.getString("slug"),
-                rs.getBoolean("is_shadowed"));
+                rs.getBoolean("is_shadowed"),
+                emptyToNull(rs.getString("timezone")));
     };
 
     // Radians-per-degree + great-circle distance (mirrors db/seo.ts haversine) for the
@@ -480,6 +484,12 @@ public class PlaceRepository {
     }
 
     // COLS with a table alias prefix (for the place_aliases JOINs).
+    /** Blank DB values are the same as "unknown" here — collapse them so the DTO omits the field
+     *  (NON_NULL) instead of shipping "" and defeating the caller's `tz ? … : …` checks. */
+    private static String emptyToNull(String s) {
+        return (s == null || s.isBlank()) ? null : s;
+    }
+
     private static String placeCols(String alias) {
         String[] parts = COLS.split(", ");
         StringBuilder sb = new StringBuilder();

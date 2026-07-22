@@ -77,7 +77,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // coords, so they run CONCURRENTLY with the place-pool DB queries below instead of waiting
   // behind them (latency-audit rec.: fetch the forecast in parallel with resolve, not
   // sequentially). Promises are awaited together further down.
-  const fcP = getForecastCached(city.lat, city.lon);
+  const fcP = getForecastCached(city.lat, city.lon, city.timezone);
   const airP = getAirQualityDirect(city.lat, city.lon);
   // Mark as handled so a rejection during the DB await below can't surface as an
   // unhandledRejection before Promise.allSettled attaches its handler (it still sees the rejection).

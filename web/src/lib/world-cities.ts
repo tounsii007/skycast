@@ -16,6 +16,13 @@ export interface City {
   /** True for a non-primary same-(country,slug) place (DB is_shadowed) — cityPath emits a
    *  region-qualified 3-level canonical for these. Absent ⇒ treated as primary (2-level). */
   shadowed?: boolean;
+  /** The place's IANA time zone from the DB (e.g. "Asia/Vladivostok"). AUTHORITATIVE for the
+   *  local clock: when Open-Meteo is throttled the forecast falls back to MET Norway, whose
+   *  compact product carries no zone, so the aggregator stamps a longitude-derived FIXED offset
+   *  ("Etc/GMT-9") that can't express a half-hour zone (Newfoundland) and ignores DST. Passing
+   *  this through to getForecast() lets preferTz() override that. Absent for live-geocoded
+   *  places and for the ~2.2M DB rows that have no zone. */
+  timezone?: string;
 }
 
 // NOTE: the place DATA no longer lives in this file. The worldwide set is in Postgres

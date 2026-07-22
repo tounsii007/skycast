@@ -19,7 +19,19 @@ async function __GET(req: Request): Promise<Response> {
     if (!city) return Response.json({ place: null }, { headers: { "cache-control": "public, max-age=3600" } });
     const admin1 = city.region ? await regionDisplayName(city.countryCode, city.region) : null;
     return Response.json(
-      { place: { name: city.name, admin1, countryCode: city.countryCode, lat: city.lat, lon: city.lon } },
+      {
+        place: {
+          name: city.name,
+          admin1,
+          countryCode: city.countryCode,
+          lat: city.lat,
+          lon: city.lon,
+          // The DB's IANA zone — the client feeds it back into getForecast() so the local clock
+          // survives a MET Norway fallback (which otherwise gets a longitude-guessed fixed
+          // offset: no half-hour zones, no DST). Omitted when the row has none.
+          ...(city.timezone ? { timezone: city.timezone } : {}),
+        },
+      },
       { headers: { "cache-control": "public, max-age=3600, s-maxage=86400" } },
     );
   } catch (err) {

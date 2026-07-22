@@ -20,12 +20,24 @@ import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, typ
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import { ssrFetch } from "@/lib/server/upstream";
+import { isIanaZone } from "@/lib/intl-cache";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
  *  `revalidate` seconds. Throws on a non-ok upstream so the page can render a
  *  graceful fallback / 404. */
-export async function getForecastDirect(lat: number, lon: number, revalidate = 1800): Promise<Forecast> {
+export async function getForecastDirect(
+  lat: number,
+  lon: number,
+  revalidate = 1800,
+  /** The place's IANA zone from the DB. Open-Meteo's `timezone=auto` already returns the right
+   *  one, but the MET Norway fallback below carries NO zone and gets stamped with a
+   *  longitude-derived fixed offset ("Etc/GMT-9") — no half-hour zones, no DST, so the local
+   *  clock reads up to 1.5 h wrong. Passing the real zone lets us override that. */
+  tz?: string,
+): Promise<Forecast> {
+  // Only a real geographic zone may override — "Etc/GMT-9" is exactly the guess we're fixing.
+  const withTz = (fc: Forecast): Forecast => (isIanaZone(tz) ? { ...fc, timezone: tz! } : fc);
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
       `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
@@ -35,7 +47,7 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
   try {
     const res = await ssrFetch(url, { revalidate });
     // Collapse per-model keys → blended base keys before the (unchanged) mapper.
-    if (res.ok) return mapRawForecast(blendForecastBody(await res.json()) as RawForecast);
+    if (res.ok) return withTz(mapRawForecast(blendForecastBody(await res.json()) as RawForecast));
   } catch {
     /* circuit open / timeout / network → MET Norway below */
   }
@@ -56,7 +68,7 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
       // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
       // early under burst-concurrency queueing (the "only the title renders" root cause).
       const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS));
-      return mapRawForecast(metno as unknown as RawForecast);
+      return withTz(mapRawForecast(metno as unknown as RawForecast));
     } catch (e) {
       lastErr = e;
     }

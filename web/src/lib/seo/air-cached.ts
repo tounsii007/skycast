@@ -17,9 +17,11 @@ export const getAirExtCached = cache(async (lat: number, lon: number) => {
 });
 
 /** Live forecast (airport / faq / outdoor pages), null on failure. */
-export const getForecastCached = cache(async (lat: number, lon: number) => {
+export const getForecastCached = cache(async (lat: number, lon: number, tz?: string) => {
   try {
-    return await getForecastDirect(lat, lon);
+    // tz = the place's IANA zone; keeps the local clock right when the MET Norway fallback
+    // (which has no zone of its own) stands in for a throttled Open-Meteo.
+    return await getForecastDirect(lat, lon, 1800, tz);
   } catch {
     return null;
   }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { dtf, stableCalendarTag, clockOptions, latnDigits } from "./intl-cache";
+import { dtf, stableCalendarTag, clockOptions, latnDigits, isIanaZone } from "./intl-cache";
 import { fmtZoned, fmtClock } from "./units";
 import { LOCALES, localeTag } from "./i18n";
 
@@ -164,6 +164,40 @@ describe("fmtZoned agrees with dtf (both formatting paths share one policy)", ()
     // "…T14:00" is ALREADY the place's wall clock — it must never be re-projected.
     expect(digits(fmtZoned("2026-07-22T14:00", tag, { hour: "2-digit", minute: "2-digit" }, "Asia/Tokyo"))).toBe("1400");
     expect(digits(fmtClock("2026-07-22T14:00", tag))).toBe("1400");
+  });
+});
+
+describe("isIanaZone — keeps a guessed fixed offset from posing as authoritative", () => {
+  it("accepts real geographic zones, including the awkward ones", () => {
+    for (const tz of ["Europe/Berlin", "America/St_Johns", "Asia/Vladivostok", "Pacific/Honolulu", "America/Argentina/Buenos_Aires"]) {
+      expect(isIanaZone(tz), tz).toBe(true);
+    }
+  });
+
+  it("rejects the longitude-derived fixed offsets the MET Norway fallback stamps on", () => {
+    // These are what a naive `tz.includes("/")` check wrongly accepted — the exact reason the
+    // local clock was off by an hour (and by 1.5 h for Newfoundland).
+    for (const tz of ["Etc/GMT-9", "Etc/GMT+5", "etc/gmt+11", "Etc/UTC"]) {
+      expect(isIanaZone(tz), tz).toBe(false);
+    }
+  });
+
+  it("rejects non-zones and junk without throwing", () => {
+    for (const tz of ["UTC", "GMT", "", "   ", "Berlin", null, undefined]) {
+      expect(isIanaZone(tz as string), String(tz)).toBe(false);
+    }
+  });
+
+  it("a fixed offset really would misreport these places (why the guard exists)", () => {
+    // Newfoundland cannot be expressed as a whole-hour offset at all…
+    const real = digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: "America/St_Johns" }).format(INSTANT));
+    const guessed = digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: "Etc/GMT+4" }).format(INSTANT));
+    expect(real).toBe("1115");
+    expect(guessed).toBe("0945");
+    expect(real).not.toBe(guessed);
+    // …and a fixed offset has no DST, so New York drifts by an hour in summer.
+    expect(digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: "America/New_York" }).format(INSTANT))).toBe("0945");
+    expect(digits(dtf("de", { hour: "2-digit", minute: "2-digit", timeZone: "Etc/GMT+5" }).format(INSTANT))).toBe("0845");
   });
 });
 

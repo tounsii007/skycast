@@ -45,6 +45,24 @@ export function stableCalendarTag(locale: string): string {
 }
 
 /**
+ * Whether `tz` is a REAL geographic IANA zone ("Europe/Berlin", "America/St_Johns") as opposed
+ * to a fixed-offset placeholder ("Etc/GMT-9", "UTC", "GMT").
+ *
+ * The distinction matters because a fixed offset cannot express a half-hour zone (Newfoundland
+ * is UTC-2:30) and has no DST rules, so it silently misreports the local clock by up to 1.5 h.
+ * The MET Norway fallback carries no zone and gets stamped with a longitude-derived `Etc/GMT±N`,
+ * which a naive `tz.includes("/")` check happily accepts as authoritative — this is the guard
+ * that keeps that guess from overriding the place's real zone.
+ */
+export function isIanaZone(tz: string | null | undefined): boolean {
+  if (typeof tz !== "string") return false;
+  const t = tz.trim();
+  if (!t.includes("/")) return false; // "UTC", "GMT", "" → not a geographic zone
+  if (/^Etc\//i.test(t)) return false; // fixed-offset placeholder
+  return true;
+}
+
+/**
  * Options for a CLOCK readout (anything showing an hour). The place's local time is DATA — like
  * the temperature — so it must read identically no matter which UI language is selected. Left to
  * the locale, the same instant renders "3:45 PM" in en/el/ar/ko but "15:45" in de/fr/ja/…, which

@@ -1,4 +1,5 @@
 import { backendAirQuality, backendForecast, num } from "./weathervio-api";
+import { isIanaZone } from "./intl-cache";
 import type {
   AirQuality,
   CurrentWeather,
@@ -250,7 +251,9 @@ export async function getForecast(
   // fixes the clock in EVERY path (it only touches the absolute-instant formatting; the naive
   // hourly labels are wall-clock strings and are unaffected). No-op when the upstream already
   // returned the same IANA zone (the normal Open-Meteo timezone=auto case).
-  const preferTz = (fc: Forecast): Forecast => (tz && tz.includes("/") ? { ...fc, timezone: tz } : fc);
+  // isIanaZone (not a bare "/" test): "Etc/GMT-9" contains a slash and would otherwise be
+  // accepted as authoritative, which is exactly the longitude-derived guess we are overriding.
+  const preferTz = (fc: Forecast): Forecast => (isIanaZone(tz) ? { ...fc, timezone: tz! } : fc);
 
   const viaBackend = await backendForecast(lat, lon, signal, tz);
   if (viaBackend) return preferTz(viaBackend);

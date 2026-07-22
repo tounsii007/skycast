@@ -23,5 +23,10 @@ public record PlaceDto(
         // slugify(name)="munchen"). The front-end builds /weather/<country>/<slug> from THIS,
         // never by re-slugifying the name, so major-city URLs stay exact.
         String slug,
-        Boolean shadowed
+        Boolean shadowed,
+        // The place's IANA time zone from the DB (e.g. "Asia/Vladivostok"). Authoritative: the
+        // MET Norway fallback carries no zone of its own and otherwise gets stamped with a
+        // longitude-derived FIXED offset ("Etc/GMT-9"), which cannot express a half-hour zone
+        // (Newfoundland) and ignores DST — so the local clock read up to 1.5 h wrong.
+        String timezone
 ) {}
