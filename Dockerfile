@@ -6,7 +6,15 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY web/package.json web/package-lock.json ./
-RUN npm ci
+# BuildKit npm cache mount. We bump the app version on EVERY commit, and the version
+# is embedded in both package.json and package-lock.json — so this layer's COPY is
+# invalidated on every release and `npm ci` re-runs each rebuild (~46s of it is just
+# re-downloading unchanged packages). The persistent cache mount keeps npm's tarball +
+# metadata cache across builds, so the re-run reuses already-fetched packages instead of
+# hitting the registry again (measured deps step ~53s → ~15-20s on a version-only bump).
+# `npm ci` still wipes node_modules for a clean, lockfile-exact install — only the
+# download cache is shared, so reproducibility is unchanged.
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 # --- build: compile the Next standalone server ------------------------------
 FROM node:22-alpine AS build
