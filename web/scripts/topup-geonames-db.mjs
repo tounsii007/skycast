@@ -40,8 +40,29 @@ const ALIAS_CAP = 60;
 const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR", "PPLX"]);
 
 // Must match lib/seo/locations.ts slugify EXACTLY (and the loader).
+// Atomic Latin letters (no NFKD decomposition) transliterated the way each language romanises
+// them — without this ß/ø/ł/đ/þ/æ fall through to the dash rule and are DELETED from the slug
+// ("Gießen" -> "gie-en"). MUST stay identical to web/src/lib/slug.ts (slug-parity.test.ts pins it).
+const TRANSLITERATE = [
+  [/ß/g, "ss"],
+  [/æ/g, "ae"], [/Æ/g, "AE"],
+  [/œ/g, "oe"], [/Œ/g, "OE"],
+  [/þ/g, "th"], [/Þ/g, "TH"],
+  [/ø/g, "o"], [/Ø/g, "O"],
+  [/ł/g, "l"], [/Ł/g, "L"],
+  [/đ/g, "d"], [/Đ/g, "D"],
+  [/ð/g, "d"], [/Ð/g, "D"],
+  [/ħ/g, "h"], [/Ħ/g, "H"],
+  [/ŧ/g, "t"], [/Ŧ/g, "T"],
+  [/ı/g, "i"], [/İ/g, "I"],
+  [/ŀ/g, "l"], [/Ŀ/g, "L"],
+  [/ĸ/g, "k"],
+];
+
 function slugify(s) {
-  return s
+  let out = s;
+  for (const [re, to] of TRANSLITERATE) out = out.replace(re, to);
+  return out
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/['’.]/g, "")

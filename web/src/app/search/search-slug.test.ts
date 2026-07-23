@@ -37,10 +37,10 @@ describe("native spellings fold to the stored slug", () => {
     ["Brasília", "brasilia"],
     ["Córdoba", "cordoba"],
     ["Bogotá", "bogota"],
-    ["Tromsø", "troms"],    // ø has no decomposition — see the known-gap test below
+    ["Tromsø", "tromso"],
     ["Reykjavík", "reykjavik"],
     ["Kraków", "krakow"],
-    ["Łódź", "odz"],        // Ł likewise
+    ["Łódź", "lodz"],
     ["Timișoara", "timisoara"],
     ["İstanbul", "istanbul"],
     ["Düsseldorf", "dusseldorf"],
@@ -74,18 +74,20 @@ describe("native spellings fold to the stored slug", () => {
   });
 });
 
-describe("known gaps (documented, not fixed here)", () => {
-  // NFKD decomposes accents, but a handful of Latin letters are atomic glyphs with no combining
-  // form: ø, ł, đ, ħ, ß. They fall through to the non-alphanumeric rule and become a dash, which
-  // is then trimmed or collapsed. SEARCH still works — the stored slugs come from this very
-  // function, so both sides agree — but the resulting URLs are mangled (/weather/poland/odz for
-  // Łódź). Pinned here so that transliterating them later is a deliberate, visible change.
+describe("atomic Latin letters are transliterated, not dropped", () => {
+  // ß, ø, ł, đ, þ, æ have no NFKD decomposition. They used to fall through to the
+  // "non-alphanumeric → dash" rule and vanish, taking the searched-for keyword with them and
+  // leaving URLs like /weather/poland/odz. slugify now romanises them; the stored slugs were
+  // migrated to match (scripts/fix-atomic-letter-slugs.mjs), and the old spellings live on in
+  // place_aliases so indexed URLs keep resolving.
   it.each([
-    ["Tromsø", "troms"],
-    ["Łódź", "odz"],
-    ["Gießen", "gie-en"],
-    ["Landstraße", "landstra-e"],
-  ])("%s currently slugs to %s", (typed, current) => {
-    expect(slugify(typed)).toBe(current);
+    ["Tromsø", "tromso"],
+    ["Łódź", "lodz"],
+    ["Gießen", "giessen"],
+    ["Landstraße", "landstrasse"],
+    ["Đà Nẵng", "da-nang"],
+    ["Þórshöfn", "thorshofn"],
+  ])("%s → %s", (typed, want) => {
+    expect(slugify(typed)).toBe(want);
   });
 });

@@ -1,13 +1,48 @@
 /**
- * URL-safe slug: diacritics folded, lowercased, non-alphanumerics → single dash.
+ * Latin letters that are ATOMIC glyphs, not a base letter plus a combining mark.
+ *
+ * NFKD decomposition handles é → e, ü → u, å → a. It does nothing for ß, ø, ł, đ, þ, æ — those
+ * have no decomposition, so they fell through to the "non-alphanumeric → dash" rule and were
+ * DELETED from the slug: Gießen became "gie-en", Landstraße "landstra-e", Tromsø "troms",
+ * Łódź "odz". The resulting URLs were unreadable and lost the very keyword people search for.
+ * Transliterating them the way each language actually romanises them fixes that.
+ *
+ * Applied BEFORE NFKD so a letter that is both accented and atomic still works.
+ */
+const TRANSLITERATE: Array<[RegExp, string]> = [
+  [/ß/g, "ss"],
+  [/æ/g, "ae"], [/Æ/g, "AE"],
+  [/œ/g, "oe"], [/Œ/g, "OE"],
+  [/þ/g, "th"], [/Þ/g, "TH"],
+  [/ø/g, "o"], [/Ø/g, "O"],
+  [/ł/g, "l"], [/Ł/g, "L"],
+  [/đ/g, "d"], [/Đ/g, "D"],
+  [/ð/g, "d"], [/Ð/g, "D"],
+  [/ħ/g, "h"], [/Ħ/g, "H"],
+  [/ŧ/g, "t"], [/Ŧ/g, "T"],
+  [/ı/g, "i"], [/İ/g, "I"],
+  [/ŀ/g, "l"], [/Ŀ/g, "L"],
+  [/ĸ/g, "k"],
+];
+
+/**
+ * URL-safe slug: atomic Latin letters transliterated, diacritics folded, lowercased,
+ * non-alphanumerics → single dash.
+ *
  * Kept here (pure, dependency-free) so CLIENT code can build SEO paths (e.g. the
  * "air quality / pollen / best weather for my location" menu redirects) without
  * importing lib/seo/locations, which pulls the server-only 50 MB world-places
  * dataset into the bundle. lib/seo/locations re-exports this so there is one
  * canonical implementation shared by client and server.
+ *
+ * IMPORTANT: the place store's `slug` column is produced by the SAME rule (see
+ * scripts/load-geonames-db.mjs, pinned by slug-parity.test.ts). Changing one without the
+ * other silently breaks resolution for every affected place.
  */
 export function slugify(s: string): string {
-  return s
+  let out = s;
+  for (const [re, to] of TRANSLITERATE) out = out.replace(re, to);
+  return out
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’'.]/g, "")
