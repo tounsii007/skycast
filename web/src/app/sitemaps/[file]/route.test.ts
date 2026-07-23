@@ -1,0 +1,71 @@
+import { describe, it, expect, vi } from "vitest";
+
+// Same small fixtures as sitemap-source.test.ts — these tests are about what the ROUTE writes,
+// not about the data source.
+vi.mock("@/lib/db/seo", () => ({
+  allCountrySlugs: async () => ["germany", "france"],
+  cityCounts: async () => ({ DE: 100, FR: 100 }),
+  topCityPaths: async (n: number) =>
+    Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
+  cityPathsAbovePop: async (_minPop: number, cap: number) =>
+    Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`),
+  topWorldCities: async (n: number) =>
+    Array.from({ length: Math.min(n, 30) }, (_, i) => ({
+      name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: i === 0 ? 1_000 : 100_000 - i, slug: `city${i}`,
+    })),
+  primaryCityPerCountry: async () =>
+    [{ name: "Berlin", countryCode: "DE", lat: 52, lon: 13, pop: 3_000_000, slug: "berlin" }],
+  topCitiesOf: async (cc: string, n: number) =>
+    Array.from({ length: Math.min(n, 20) }, (_, i) => ({
+      name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
+    })),
+  cityChunkBoundaries: async () => [],
+  indexableCityPathsAfter: async () => ({ paths: [] }),
+}));
+
+import { GET } from "./route";
+import { COUNTRY_CODES } from "@/lib/country-geo";
+
+const body = async (file: string) => {
+  const res = await GET(new Request(`https://weathervio.com/sitemaps/${file}`), {
+    params: Promise.resolve({ file }),
+  });
+  return { status: res.status, xml: await res.text() };
+};
+
+describe("sitemap chunk route", () => {
+  // The alternates were silently absent for every localized URL in every chunk: the writer
+  // called the ASYNC sitemapHreflang without awaiting it, so it always saw a Promise —
+  // truthy, and Object.entries(promise) is []. The XML looked well-formed, declared the
+  // xhtml namespace, and carried not one <xhtml:link>. Pin the actual output.
+  it("emits hreflang alternates for a localizable URL", async () => {
+    const { status, xml } = await body("maps-0.xml");
+    expect(status).toBe(200);
+    const cc = COUNTRY_CODES[0].toLowerCase();
+    expect(xml).toContain(`<loc>https://weathervio.com/weather-map-forecast/${cc}</loc>`);
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="de" href="https://weathervio.com/de/weather-map-forecast/${cc}"/>`,
+    );
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="x-default" href="https://weathervio.com/weather-map-forecast/${cc}"/>`,
+    );
+  });
+
+  it("lists every renderable country outlook in the maps chunk", async () => {
+    const { xml } = await body("maps-0.xml");
+    for (const cc of COUNTRY_CODES) {
+      expect(xml).toContain(`<loc>https://weathervio.com/weather-map-forecast/${cc.toLowerCase()}</loc>`);
+    }
+  });
+
+  it("leaves a non-localizable URL without alternates", async () => {
+    const { xml } = await body("news-0.xml");
+    expect(xml).toContain("<loc>");
+    expect(xml).not.toContain("<xhtml:link");
+  });
+
+  it("404s an unknown category", async () => {
+    expect((await body("not-a-category-0.xml")).status).toBe(404);
+    expect((await body("garbage.xml")).status).toBe(404);
+  });
+});

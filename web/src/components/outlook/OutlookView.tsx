@@ -31,6 +31,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
 import { StaleBadge } from "@/components/ui/StaleBadge";
 import { lkgGet, lkgSet } from "@/lib/lkg";
+import { DAY_SLUGS } from "@/lib/seo/outlook-route";
 
 // The full derived panel payload — cached as last-known-good so a rate-limited
 // upstream serves the previous country snapshot (flagged stale) instead of blanking.
@@ -57,7 +58,9 @@ const LAYER_ICON: Record<OutlookLayer, typeof CloudRain> = {
 
 // URL day segment ↔ selected-day index. The map shows 3 days (today / tomorrow /
 // +2), so the route reads /16-day-forecast/<cc>/<day> e.g. /16-day-forecast/tn/tomorrow.
-export const DAY_SLUGS = ["today", "tomorrow", "in-2-days"] as const;
+// Defined in lib/seo/outlook-route so the server routes can 404 an invalid day without
+// pulling this client module in; re-exported here for the existing call sites.
+export { DAY_SLUGS } from "@/lib/seo/outlook-route";
 function daySlugToIndex(slug: string | undefined): number {
   const i = (DAY_SLUGS as readonly string[]).indexOf((slug ?? "").toLowerCase());
   return i >= 0 ? i : 0;

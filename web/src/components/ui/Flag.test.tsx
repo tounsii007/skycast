@@ -27,9 +27,14 @@ describe("Flag", () => {
     expect(img()?.getAttribute("src")).toBe("/flags/de.svg");
   });
 
-  it("loads eagerly (not lazy) so every flag is present on open", () => {
+  // React 19 emits a <link rel="preload" as="image"> for every SSR <img> that is not
+  // loading="lazy" / fetchPriority="low". With ~250 flags on /weather-countries that put
+  // 1.4 MB of icons at LCP priority in <head>. Lazy keeps on-screen flags immediate and
+  // drops both the preloads and the off-screen fetches — so this attribute is load-bearing.
+  it("marks the flag lazy so it never becomes a head preload", () => {
     render(<Flag code="fr" />);
-    expect(img()?.getAttribute("loading")).not.toBe("lazy");
+    expect(img()?.getAttribute("loading")).toBe("lazy");
+    expect(img()?.getAttribute("decoding")).toBe("async");
   });
 
   it("shows the ISO-code chip (no img) for an invalid / missing code", () => {

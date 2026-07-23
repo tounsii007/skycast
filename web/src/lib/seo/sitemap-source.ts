@@ -24,6 +24,7 @@ import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
+import { COUNTRY_CODES } from "@/lib/country-geo";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
 export const CHUNK = 25000;
@@ -142,6 +143,15 @@ async function computeCategories(): Promise<SitemapCategory[]> {
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
   const maps = MAP_LAYERS.map((m) => `/weather-maps/${m}`);
+  // Country outlooks (⭐⭐⭐⭐) — /weather-map-forecast/<cc> carries its own title, H1 and
+  // self-canonical, but shipped in NO sitemap and with no crawlable link anywhere on the site
+  // (the country switcher is a client combobox), so all of them were unreachable. COUNTRY_CODES,
+  // not the 248 country slugs: it is the set the map can actually draw, and the rest now 404.
+  for (const cc of COUNTRY_CODES) {
+    const p = `/weather-map-forecast/${cc.toLowerCase()}`;
+    maps.push(p);
+    localizable.add(p); // localized twins exist → hreflang alternates on ONE entry, not N URLs
+  }
   const news = NEWS_TOPICS.map((t) => `/weather-news/${t}`);
   const events = ["/event-weather", ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`)];
 

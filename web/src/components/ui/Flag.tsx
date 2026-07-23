@@ -94,8 +94,17 @@ export function Flag({
       key={`${cc}-${stage}-${attempt}`}
       src={src}
       alt={label ?? ""}
-      // Eager: the flags are tiny same-origin static SVGs (~1 KB each), so loading the whole
-      // list up front is cheap and every flag is present the moment the page opens.
+      // Lazy — NOT because the flags are expensive, but because React 19 emits a
+      // <link rel="preload" as="image"> into <head> for every SSR-rendered <img> that is
+      // neither loading="lazy" nor fetchPriority="low" (react-dom-server, case "img").
+      // On /weather-countries that meant 248 preloads and 1.4 MB of flag data requested at
+      // the priority meant for the LCP element, before the browser knew what the LCP element
+      // was; /beach-weather did the same with 176. A flag that IS on screen still loads right
+      // away — lazy only removes the head preload and skips the ones below the fold. The
+      // median flag is 592 B, but the tail is heavy (sv.svg alone is 249 KB), so the ones
+      // nobody scrolls to are exactly the ones worth not fetching.
+      loading="lazy"
+      decoding="async"
       onError={handleError}
       className={`inline-block shrink-0 rounded-[3px] object-cover align-middle ring-1 ring-white/15 ${className}`}
       style={{ width: "1.36em", height: "1.02em" }}

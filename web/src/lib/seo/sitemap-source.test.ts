@@ -31,6 +31,7 @@ import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
 import { hasHubLocale } from "./hub-i18n";
+import { COUNTRY_CODES } from "@/lib/country-geo";
 
 const URL = "https://weathervio.com";
 
@@ -109,6 +110,18 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
 
   it("never advertises the permanently noindex generic news shell", async () => {
     expect(await nonCityPaths()).not.toContain("/weather-news/weather");
+  });
+
+  // The country outlooks were indexable, self-canonical and listed nowhere — the client-side
+  // country picker was their only "link". A missing sitemap entry is invisible in every test
+  // that only checks maths, so pin the URLs themselves.
+  it("lists a country outlook per renderable country, with hreflang alternates", async () => {
+    const paths = await nonCityPaths();
+    for (const cc of COUNTRY_CODES) expect(paths).toContain(`/weather-map-forecast/${cc.toLowerCase()}`);
+    // Localizable → ONE entry carrying xhtml:link alternates, not 35 separate URLs.
+    const h = await sitemapHreflang(`/weather-map-forecast/${COUNTRY_CODES[0].toLowerCase()}`, URL);
+    expect(h).not.toBeNull();
+    expect(h!["x-default"]).toBe(`${URL}/weather-map-forecast/${COUNTRY_CODES[0].toLowerCase()}`);
   });
 
   it("keeps sub-threshold editorial cities out of secondary sitemaps", async () => {

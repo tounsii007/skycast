@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { OutlookView } from "@/components/outlook/OutlookView";
+import { OutlookCountryLinks } from "@/components/outlook/OutlookCountryLinks";
+import { outlookCc, isServableOutlookSlug } from "@/lib/seo/outlook-route";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
@@ -14,12 +17,10 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
-/** A valid 2-letter slug[0] → its English country name, else "" (bare /16-day-forecast or junk). */
+/** The renderable country name for slug[0], else "" (bare hub). Gate lives in lib/seo/outlook-route. */
 function outlookCountry(slug?: string[]): string {
-  const cc = (slug?.[0] || "").toUpperCase();
-  if (cc.length !== 2) return "";
-  const name = countryName(cc);
-  return name && name.toUpperCase() !== cc ? name : "";
+  const cc = outlookCc(slug);
+  return cc ? countryName(cc) : "";
 }
 
 // Per-country metadata: /16-day-forecast/<cc> gets a sharp, country-specific title + its own
@@ -59,6 +60,7 @@ export default async function OutlookPage({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
+  if (!isServableOutlookSlug(slug)) notFound();
   const country = outlookCountry(slug);
   return (
     <div className="pb-6">
@@ -80,6 +82,8 @@ export default async function OutlookPage({
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="outlook" />
+      {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
+      <OutlookCountryLinks current={slug?.[0]} />
       <ViewExplore view="outlook" />
     </div>
   );

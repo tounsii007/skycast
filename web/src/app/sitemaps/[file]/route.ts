@@ -45,10 +45,15 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function urlset(entries: Entry[], lastmod: string, changefreq: string): string {
+async function urlset(entries: Entry[], lastmod: string, changefreq: string): Promise<string> {
+  // sitemapHreflang is async. It used to be called WITHOUT await, so `hl` was a Promise —
+  // always truthy, and Object.entries(promise) is [] — which meant every chunk shipped with
+  // zero <xhtml:link> alternates while looking like it emitted them. The xmlns is declared
+  // below and the tests assert the cluster, so nothing pointed at the gap.
+  const clusters = await Promise.all(entries.map((e) => sitemapHreflang(e.path, SITE_URL)));
   const rows = entries
-    .map((e) => {
-      const hl = sitemapHreflang(e.path, SITE_URL);
+    .map((e, i) => {
+      const hl = clusters[i];
       const alts = hl
         ? Object.entries(hl)
             .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`)
@@ -106,7 +111,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).
   const { lastmod, changefreq } = categorySitemapMeta(category, now);
-  const body = urlset(entries, lastmod, changefreq);
+  const body = await urlset(entries, lastmod, changefreq);
   warnIfNearLimit(file, body, entries.length);
   return new Response(body, { headers });
 }

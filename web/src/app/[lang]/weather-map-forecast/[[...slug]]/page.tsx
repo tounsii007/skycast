@@ -6,6 +6,8 @@ import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { OutlookView } from "@/components/outlook/OutlookView";
+import { OutlookCountryLinks } from "@/components/outlook/OutlookCountryLinks";
+import { outlookCc, isServableOutlookSlug } from "@/lib/seo/outlook-route";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
@@ -15,12 +17,6 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
-
-/** Valid 2-letter cc from slug[0], else "" (bare /16-day-forecast). Mirrors the top-level route. */
-function outlookCc(slug?: string[]): string {
-  const cc = (slug?.[0] || "").toUpperCase();
-  return cc.length === 2 && countryName(cc).toUpperCase() !== cc ? cc : "";
-}
 
 // Localized twin of /16-day-forecast/[[...slug]]. Bare /<lang>/16-day-forecast = localized hub; the
 // per-country /<lang>/16-day-forecast/<cc> gets a localized title/H1 (localizedCountry + the
@@ -46,6 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function LocalizedOutlookPage({ params }: { params: Promise<{ lang: string; slug?: string[] }> }) {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) notFound();
+  if (!isServableOutlookSlug(slug)) notFound();
   const cc = outlookCc(slug);
   const cname = cc ? localizedCountry(cc, lang, countryName(cc)) : "";
   return (
@@ -65,6 +62,8 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="outlook" lang={lang} />
+      {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
+      <OutlookCountryLinks lang={lang} current={slug?.[0]} />
       <ViewExplore view="outlook" />
     </div>
   );
