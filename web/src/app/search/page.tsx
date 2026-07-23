@@ -7,6 +7,8 @@ import type { Metadata } from "next";
 import { cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { SearchView } from "@/components/seo/SearchView";
+import { searchAliasSlug } from "@/lib/seo/search-aliases";
+import { slugify } from "@/lib/slug";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,13 +23,19 @@ const POPULAR = [
   "Madrid", "Rome", "Singapore", "Sydney", "Los Angeles", "Istanbul",
 ];
 
-const toSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "");
+// Use the SHARED slugifier, not a local one. A private copy here silently dropped diacritics
+// instead of folding them: "Zürich" became "z-rich" and matched nothing, so every user who typed
+// their own city's native spelling — Zürich, Köln, München, Malmö, Å… — got "no city matched",
+// while the ASCII spelling worked. The place slugs in the store are themselves produced by
+// slugify(), so this is also the only way the two sides stay in agreement.
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
   const query = (q ?? "").trim();
   if (query) {
-    const slug = toSlug(query);
+    // Local spellings first: the store keys cities under their ENGLISH exonym, so "Roma" would
+    // otherwise fall through to "most populous place slugged roma" — a village in Lesotho.
+    const slug = searchAliasSlug(query);
     const r = slug ? await resolveCityLoose([slug]) : null;
     if (r) redirect(cityPath(r.city)); // NEXT_REDIRECT — never wrap in try/catch
   }
@@ -36,7 +44,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const popular = (
     await Promise.all(
       POPULAR.map(async (name) => {
-        const r = await resolveCityLoose([toSlug(name)]);
+        const r = await resolveCityLoose([slugify(name)]);
         return r ? { name, href: cityPath(r.city) } : null;
       }),
     )
