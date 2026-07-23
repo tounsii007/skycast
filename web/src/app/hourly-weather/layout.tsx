@@ -9,6 +9,7 @@ export const metadata: Metadata = localizedViewMetadata({
   view: "hourly",
   lang: "en",
   titleKey: "page.hourlyTitle",
+  metaTitleView: "hourly",
   descKey: "page.hourlyDesc",
   path: "/hourly-weather",
   ogEyebrow: "Hourly Forecast",

@@ -9,7 +9,7 @@ import { ImprintView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 export const metadata: Metadata = {
-  title: "Imprint — Weathervio",
+  title: "Imprint & Legal Notice — Operator and Contact",
   description: "Provider identification and legal notice for Weathervio (§ 5 TMG): operator, contact and liability information.",
   alternates: { canonical: `${SITE_URL}/imprint`, languages: selfHreflang(`${SITE_URL}/imprint`, SITE_URL) },
   openGraph: { title: "Imprint — Weathervio", description: "Provider identification and legal notice for Weathervio.", url: `${SITE_URL}/imprint`, siteName: "Weathervio", type: "website" },

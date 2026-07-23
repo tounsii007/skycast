@@ -8,6 +8,7 @@ export const metadata: Metadata = localizedViewMetadata({
   view: "aviation",
   lang: "en",
   titleKey: "page.flightTitle",
+  metaTitleView: "flight",
   descKey: "page.flightDesc",
   path: "/aviation-weather",
   ogEyebrow: "Aviation Weather",

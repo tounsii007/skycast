@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     view: "hourly",
     lang,
     titleKey: "page.hourlyTitle",
+    metaTitleView: "hourly",
     descKey: "page.hourlyDesc",
     path: "/hourly-weather",
     ogEyebrow: "Hourly Forecast",

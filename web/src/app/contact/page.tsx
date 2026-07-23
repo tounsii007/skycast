@@ -11,7 +11,7 @@ import { LegalLinks } from "@/components/seo/LegalLinks";
 const CONTACT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Contact")}&title=${encodeURIComponent("Get in touch")}&subtitle=${encodeURIComponent("Questions · feedback · data-protection requests")}`;
 
 export const metadata: Metadata = {
-  title: "Contact — Weathervio",
+  title: "Contact & Support — Questions and Feedback",
   description: "Get in touch with Weathervio: questions, feedback, data-protection requests or corrections to a place.",
   alternates: { canonical: `${SITE_URL}/contact`, languages: selfHreflang(`${SITE_URL}/contact`, SITE_URL) },
   openGraph: { title: "Contact — Weathervio", description: "Get in touch with Weathervio.", url: `${SITE_URL}/contact`, siteName: "Weathervio", type: "website", images: [{ url: CONTACT_OG, width: 1200, height: 630, alt: "Contact Weathervio" }] },

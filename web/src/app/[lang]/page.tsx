@@ -39,7 +39,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
   ];
   return {
-    title,
+    // The title already opens with the brand; the root layout's template would append it
+    // a second time, which it did on all 33 localized home pages until now.
+    title: { absolute: title },
     description,
     // Self-canonical: this IS the language's home page, not a variant of the English one.
     // hasLocale: every SEO language now has a native home page, so the cluster is complete.

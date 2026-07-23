@@ -3,6 +3,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { SEO_LANGS, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
 import { tstr } from "@/lib/i18n-server";
+import { viewMetaTitle } from "@/lib/seo/view-meta-titles";
 
 /**
  * Metadata for a LOCALIZED app-view route (/<lang>/<view>) and its English x-default
@@ -34,6 +35,14 @@ export function localizedViewMetadata(opts: {
    *  Takes precedence over titleKey/descKey. */
   titleFor?: (effLang: string) => string;
   descFor?: (effLang: string) => string;
+  /**
+   * Use the longer `<title>` from VIEW_META_TITLES for this view — the heading keeps `titleKey`.
+   *
+   * An H1 reading "Hourly Forecast" is right on the page but wastes half of Google's ~60-character
+   * window as a result. A language with no entry keeps its own translated title, so this never
+   * leaks English into a localized route.
+   */
+  metaTitleView?: string;
 }): Metadata {
   const { view, lang, titleKey, descKey, path } = opts;
   const nativelyTranslated = opts.isTranslated ?? ((l: string) => isViewTranslated(view, l));
@@ -58,8 +67,11 @@ export function localizedViewMetadata(opts: {
       ]
     : undefined;
 
+  // Snippet title where this language has one; otherwise the view's own translated title.
+  const metaTitle = (opts.metaTitleView ? viewMetaTitle(effLang, opts.metaTitleView) : null) ?? title;
+
   return {
-    title,
+    title: metaTitle,
     description,
     alternates: { canonical, languages },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: ogLocale, images },

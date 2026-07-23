@@ -8,6 +8,7 @@ export const metadata: Metadata = localizedViewMetadata({
   view: "copilot",
   lang: "en",
   titleKey: "page.copilotTitle",
+  metaTitleView: "copilot",
   descKey: "page.copilotDesc",
   path: "/weather-copilot",
   ogEyebrow: "Weather Copilot",

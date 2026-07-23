@@ -14,7 +14,8 @@ import { LegalLinks } from "@/components/seo/LegalLinks";
 const ABOUT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("About")}&title=${encodeURIComponent("How Weathervio works")}&subtitle=${encodeURIComponent("Forecasting approach · sources · scoring methodology")}`;
 
 export const metadata: Metadata = {
-  title: "About Weathervio — How It Works & Methodology",
+  // The brand already leads this title, so the layout template would repeat it.
+  title: { absolute: "About Weathervio — Data Sources, Models & Methodology" },
   description:
     `How Weathervio works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in ${LANGUAGE_CLAIM}, and how the activity and comfort scores are calculated.`,
   alternates: { canonical: `${SITE_URL}/about`, languages: selfHreflang(`${SITE_URL}/about`, SITE_URL) },

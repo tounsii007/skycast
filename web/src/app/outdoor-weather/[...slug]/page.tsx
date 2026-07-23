@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await resolveCityLoose(slug);
   if (!r) return { title: "Outdoor weather — location not found" };
   const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ`;
+  const title = `${r.city.name} Outdoor Score — Hiking, Running & Cycling`;
   const description = `Is it good weather to be outside in ${r.city.name}, ${country}? Live outdoor activity scores for hiking, running, cycling, camping and grilling, plus the best day this week.`;
   const path = cityPath(r.city).replace("/weather/", "/outdoor-weather/");
   const canonical = `${SITE_URL}${path}`;

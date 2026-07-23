@@ -36,7 +36,7 @@ const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number; cc: string 
 
 type Topic = "weather" | "heatwave-europe" | "storm-germany";
 const TOPICS: Record<Topic, { title: string; desc: string }> = {
-  weather: { title: "Weather News & Live Conditions", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio." },
+  weather: { title: "Weather News — Live Conditions & Global Extremes", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio." },
   "heatwave-europe": { title: "Heatwave in Europe — Live Temperatures", desc: "Tracking the current heat across Europe: the hottest cities right now, live and updated hourly." },
   "storm-germany": { title: "Storms in Germany — Live Wind & Rain", desc: "Tracking stormy weather across Germany: the windiest and wettest cities right now, live and updated hourly." },
 };

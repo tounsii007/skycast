@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     view: "pro",
     lang,
     titleKey: "page.proTitle",
+    metaTitleView: "pro",
     descKey: "page.proDesc",
     path: "/professional-weather",
     ogEyebrow: "Weathervio Pro",

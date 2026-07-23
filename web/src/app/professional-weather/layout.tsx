@@ -9,6 +9,7 @@ export const metadata: Metadata = localizedViewMetadata({
   view: "pro",
   lang: "en",
   titleKey: "page.proTitle",
+  metaTitleView: "pro",
   descKey: "page.proDesc",
   path: "/professional-weather",
   ogEyebrow: "Weathervio Pro",

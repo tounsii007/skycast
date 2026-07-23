@@ -9,7 +9,7 @@ import { PrivacyView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Weathervio",
+  title: "Privacy Policy — Your Data and GDPR Rights",
   description: "How Weathervio processes personal data: minimal data, no accounts, server logs, cookies, advertising (Google AdSense) and your GDPR rights.",
   alternates: { canonical: `${SITE_URL}/privacy`, languages: selfHreflang(`${SITE_URL}/privacy`, SITE_URL) },
   openGraph: { title: "Privacy Policy — Weathervio", description: "How Weathervio processes personal data and your GDPR rights.", url: `${SITE_URL}/privacy`, siteName: "Weathervio", type: "website" },

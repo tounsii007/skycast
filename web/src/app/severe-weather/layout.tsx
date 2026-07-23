@@ -8,6 +8,7 @@ export const metadata: Metadata = localizedViewMetadata({
   view: "severe",
   lang: "en",
   titleKey: "page.severeTitle",
+  metaTitleView: "severe",
   descKey: "page.severeDesc",
   path: "/severe-weather",
   ogEyebrow: "Severe Weather",

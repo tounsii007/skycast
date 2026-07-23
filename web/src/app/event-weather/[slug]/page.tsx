@@ -60,7 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const fmt = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const fmtShort = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const title = `Oktoberfest ${y} Weather — Daily Forecast & What to Pack`;
-    const description = `Day-by-day weather for Oktoberfest ${y} on Munich's Theresienwiese (${fmt(ed.start)} – ${fmt(ed.end)}): typical temperature, rain, wind and cloud for every day of the fest, upgraded to a live forecast as it nears.`;
+    // ~160 characters: the previous wording ran to 223 and Google cut it mid-sentence.
+    const description = `Oktoberfest ${y} weather, day by day on Munich's Theresienwiese (${fmt(ed.start)} – ${fmt(ed.end)}): temperature, rain and wind for every day of the fest.`;
     const canonical = `${SITE_URL}${OKTOBERFEST_PATH}`;
     // Fest-specific Bavarian OG card (dates + venue) instead of the generic city card.
     const ogParams = new URLSearchParams({ y: String(y), d: `${fmtShort(ed.start)} – ${fmt(ed.end)}`, v: "Theresienwiese · Munich, Germany" });

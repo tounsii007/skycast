@@ -19,7 +19,7 @@ const REGION_KEY: Record<Continent, string> = {
   "S.America": "southAmerica", Asia: "asia", Oceania: "oceania", Other: "other",
 };
 
-const TITLE = "Event Weather — Forecasts & Climate for the World's Biggest Events";
+const TITLE = "Event Weather — Oktoberfest, Wimbledon & 200 More";
 const DESC =
   "Weather for the world's biggest recurring events — Oktoberfest, the World Cup, marathons, Grands Prix and more. Exact dates, the climate to expect, and a live forecast as each one nears.";
 
