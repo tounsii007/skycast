@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { translate, LOCALES, STRINGS } from "./i18n";
+// translate is an alias of i18n-server's tstr — one implementation, two names.
 import { EXTRA } from "./i18n-extra";
 
 describe("translate(): SSR-safe, language-explicit lookup", () => {

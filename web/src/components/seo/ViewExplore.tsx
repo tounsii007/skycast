@@ -11,7 +11,7 @@ import { topWorldCities } from "@/lib/db/seo";
 import { VIEW_RELATED, viewCityTarget, LINK_LABEL_KEY } from "@/lib/seo/internal-links";
 import { legalT } from "@/lib/legal-i18n";
 import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
-import { translate } from "@/lib/i18n-translate";
+import { tstr as translate } from "@/lib/i18n-server";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";

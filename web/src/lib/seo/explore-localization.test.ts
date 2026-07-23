@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { VIEW_RELATED, HOME_HUBS, LEGAL_TRUST, LINK_LABEL_KEY } from "./internal-links";
-import { translate } from "../i18n-translate";
+import { translate } from "../i18n-server";
 import { hubStrings } from "./hub-i18n";
 import { legalT } from "../legal-i18n";
 import { SEO_LANGS } from "./i18n-seo";
@@ -93,7 +93,7 @@ describe("the components use the language they are given", () => {
   it("translate() lives outside the client module so servers can call it", () => {
     // A function exported from a "use client" module is a client reference on the server;
     // calling it from a server component throws at render time.
-    expect(read("src/lib/i18n-translate.ts")).not.toMatch(/^"use client"/m);
-    expect(read("src/components/seo/ViewExplore.tsx")).toMatch(/from "@\/lib\/i18n-translate"/);
+    expect(read("src/lib/i18n-server.ts")).not.toMatch(/^"use client"/m);
+    expect(read("src/components/seo/ViewExplore.tsx")).toMatch(/from "@\/lib\/i18n-server"/);
   });
 });

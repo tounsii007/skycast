@@ -285,10 +285,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-// translate()/tFor() live in ./i18n-translate — a module WITHOUT "use client", so server
+// translate()/tFor() are aliases of tstr() in ./i18n-server — a module WITHOUT "use client", so server
 // components can call them too (a function exported from a client module cannot be invoked on
 // the server). Re-exported here so existing `from "@/lib/i18n"` imports keep working.
-export { translate, tFor } from "./i18n-translate";
+export { translate, tFor } from "./i18n-server";
 
 export function useLocale(): LocaleState {
   const ctx = useContext(Ctx);
