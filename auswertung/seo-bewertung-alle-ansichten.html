@@ -494,7 +494,11 @@ gehoben. Karten-Layer, Ski-Hub, Reisewetter und Flugwetter warten noch auf dense
     die Übereinstimmung, die ein Vergleichs-Keyword braucht.</p>
   </div>
   <div class="card">
-    <h4>Neu gefunden: 248 Länderseiten des Ausblicks sind verwaist</h4>
+    <h4>Neu gefunden — und behoben: die Länderseiten des Ausblicks waren verwaist</h4>
+    <p class="u" style="color:var(--good)"><strong>Behoben in Commit 7cebe6e.</strong> 221 Seiten
+    stehen jetzt in <code>maps-0.xml</code> (mit hreflang-Alternates), jede Ansicht rendert eine
+    serverseitige Länderliste, Fantasie-Slugs antworten mit 404, und der Title trägt wieder den
+    Markennamen (30 → 43 Zeichen). Der Befund unten beschreibt den Zustand davor.</p>
     <p class="u">/weather-map-forecast/&lt;cc&gt; · indexierbar · eigenes H1 · eigenes Canonical · in keiner Sitemap · null interne Links</p>
     <p><span class="tag minus">Kritik</span> Die Länderseiten des 16-Tage-Ausblicks sind vollwertige
     Seiten: eigener Title, eigene H1 („Germany — 16-Day Weather Outlook"), Selbst-Canonical,
@@ -503,15 +507,25 @@ gehoben. Karten-Layer, Ski-Hub, Reisewetter und Flugwetter warten noch auf dense
     geprüft auf Startseite, Karte, Karten-Layer, Länderseite, Länder-Verzeichnis und dem Hub selbst,
     überall null Treffer. Der Länderumschalter läuft clientseitig über den Router.</p>
     <p><span class="tag rank">Ranking</span> Nicht auffindbar heißt nicht indexiert. 248 fertige
-    Seiten liegen brach; sie in die Sitemap aufzunehmen und vom Hub aus zu verlinken ist Arbeit von
-    Minuten.</p>
+    Seiten lagen brach.</p>
+    <p><span class="tag plus">Korrektur beim Beheben</span> Es sind <strong>221</strong>, nicht 248:
+    <code>COUNTRY_CODES</code> ist die Menge, die die Karte zeichnen kann. Die übrigen 27 rendern
+    eine Länderseite um eine leere Karte — sie sind jetzt ebenfalls 404 und stehen nicht in der
+    Sitemap. Beim Eintragen fiel außerdem auf, dass <em>kein einziger</em> Sitemap-Block je einen
+    hreflang-Alternate ausgeliefert hat: der Schreiber rief das asynchrone
+    <code>sitemapHreflang</code> ohne <code>await</code>, sah also immer ein Promise —
+    wahrheitswertig, und <code>Object.entries(Promise)</code> ist leer. Das XML war
+    wohlgeformt, deklarierte den xhtml-Namensraum und enthielt nichts. Ebenfalls behoben.</p>
     <p><span class="tag minus">Nebenbefund</span> Jeder beliebige Slug — <code>/weather-map-forecast/xyz123</code>
     — antwortet mit 200, <code>index, follow</code> und dem Inhalt des Hubs. Das Canonical zeigt
     korrekt auf den Hub, es entsteht also kein Duplikat im Index, aber es ist ein Soft-404: eine
     404 wäre das richtige Signal.</p>
   </div>
   <div class="card">
-    <h4>Neu gefunden: der Länder-Hub lädt 1,4 MB Flaggen mit hoher Priorität vor</h4>
+    <h4>Neu gefunden — und behoben: der Länder-Hub lud 1,4 MB Flaggen mit hoher Priorität vor</h4>
+    <p class="u" style="color:var(--good)"><strong>Behoben in Commit 7cebe6e.</strong> Gemessen
+    248 → <strong>0</strong> Preloads auf dem Länder-Hub und 176 → <strong>0</strong> auf dem
+    Strand-Hub; alle 248 Flaggen werden weiterhin gerendert.</p>
     <p class="u">/weather-countries: 248 <code>&lt;link rel="preload" as="image"&gt;</code> · 1.372 KB komprimiert · /beach-weather: 176 Preloads</p>
     <p><span class="tag minus">Kritik</span> Im <code>&lt;head&gt;</code> des Länder-Verzeichnisses
     stehen 251 Preload-Verweise, 248 davon Flaggen. Preload heißt <em>höchste</em> Priorität: der
@@ -519,9 +533,13 @@ gehoben. Karten-Layer, Ski-Hub, Reisewetter und Flugwetter warten noch auf dense
     Flagge liegt bei 592 Byte, aber der Rand ist schwer — <code>sv.svg</code> allein wiegt 249 KB
     unkomprimiert. Auf dem Strand-Hub dasselbe Muster mit 176 Preloads.</p>
     <p><span class="tag rank">Ranking</span> Core Web Vitals sind ein bestätigter Rankingfaktor,
-    und das trifft genau die zwei Hubs, die als stärkste Verteiler gelobt werden. Die Flaggen sind
-    zu Recht lokal gebündelt; sie gehören nur nicht alle in den Vorlade-Kopf. <code>loading="lazy"</code>
-    plus <code>fetchpriority="low"</code> unterhalb des ersten Bildschirms löst es.</p>
+    und das traf genau die zwei Hubs, die als stärkste Verteiler gelobt werden.</p>
+    <p><span class="tag plus">Ursache</span> Nichts im Projektcode fordert diese Preloads an:
+    React 19 gibt für <em>jedes</em> serverseitig gerenderte <code>&lt;img&gt;</code> ohne
+    <code>loading="lazy"</code> bzw. <code>fetchPriority="low"</code> automatisch einen Preload aus
+    (<code>react-dom-server</code>, <code>case "img"</code>). Die Flaggen sind zu Recht lokal
+    gebündelt — sie gehörten nur nicht alle in den Vorlade-Kopf. <code>Flag</code> ist jetzt lazy:
+    sichtbare Flaggen laden unverändert sofort, die unsichtbaren gar nicht.</p>
   </div>
   <div class="card">
     <h4>Dünne Verteiler</h4>
@@ -862,14 +880,11 @@ von „kann nicht ranken" auf „konkurrenzfähig" hebt, und sie beendet zugleic
 Wandern und Radfahren zwischen indexierbar und noindex. Kein Code nötig — Betreiber-Entscheidung.
 Unverändert der größte Hebel im Katalog.</p>
 
-<p><strong>2. Die 248 Länderseiten des Ausblicks auffindbar machen.</strong> Sie sind fertig,
-indexierbar und vollständig verwaist: in keiner Sitemap, von keiner Seite verlinkt. Sitemap-Eintrag
-plus eine crawlbare Länderliste auf dem Hub — der billigste Zugewinn in dieser Liste. Denselben
-Handgriff sollte der 30-Zeichen-Title mitnehmen.</p>
-
-<p><strong>3. Flaggen-Preloads auf den beiden großen Hubs abstellen.</strong> 248 bzw. 176
-<code>preload</code>-Bilder im <code>&lt;head&gt;</code>, 1,4 MB davon auf dem Länder-Hub, gehen
-direkt gegen die Core Web Vitals der zwei stärksten Verteiler.</p>
+<p style="color:var(--good)"><strong>2. und 3. sind erledigt</strong> (Commit 7cebe6e): die
+221 Länderseiten des Ausblicks stehen in der Sitemap, werden von jeder Ausblick-Ansicht verlinkt,
+unbekannte Slugs antworten mit 404 und der Title trägt wieder die Marke; die Flaggen-Preloads sind
+auf beiden Hubs auf 0 gemessen. Als Nebenbefund kam heraus, dass gar kein Sitemap-Block je
+hreflang-Alternates ausgeliefert hat — auch behoben.</p>
 
 <p><strong>4. Beispieldaten der App-Ansichten lokalisieren.</strong> v1.11.3 hat das große Problem
 gelöst; die Tabelle ist aber englisch und zeigt in allen 34 Sprachen London. Übersetzte
