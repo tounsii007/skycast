@@ -478,6 +478,21 @@ export function mapMetNoToOpenMeteo(
     if (typeof wc === "number") acc.code = Math.max(acc.code, wc);
   }
 
+  // Open-Meteo's `daily` always starts at TODAY in the place's zone. met.no's timeseries
+  // instead starts at its ISSUE time, which lags the wall clock by an hour or more — so in
+  // the first hour after local midnight the leading bucket is YESTERDAY, and the overview
+  // labels yesterday "today". Drop the buckets that lie before the local current day so the
+  // fallback's day strip lines up with the primary source. (Without nowMs — unit-test
+  // fixtures — curIdx is 0 and nothing is dropped, keeping those deterministic.)
+  {
+    const anchorMs = nowMs ?? Date.parse(series[curIdx]?.time ?? "");
+    if (Number.isFinite(anchorMs)) {
+      const todayLocal = dayOf(new Date(anchorMs).toISOString());
+      const firstIdx = dayOrder.findIndex((d) => d >= todayLocal);
+      if (firstIdx > 0) dayOrder.splice(0, firstIdx);
+    }
+  }
+
   const dTime: string[] = [];
   const dCode: Array<number | null> = [];
   const dMax: Array<number | null> = [];
