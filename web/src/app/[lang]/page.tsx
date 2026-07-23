@@ -30,12 +30,24 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const title = ps(l, "home.metaTitle");
   const description = ps(l, "home.metaDesc");
   const url = `${SITE_URL}/${lang}`;
+  const images = [
+    {
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(title)}`,
+      width: 1200,
+      height: 630,
+      alt: title,
+    },
+  ];
   return {
     title,
     description,
     // Self-canonical: this IS the language's home page, not a variant of the English one.
     // hasLocale: every SEO language now has a native home page, so the cluster is complete.
     alternates: { canonical: url, languages: localizedHreflang("", SITE_URL, () => true) },
+    // Declaring `openGraph` here OVERRIDES the app/opengraph-image.tsx file convention, so the
+    // localized twins shipped with no share image at all while `/` had one. Build the card
+    // explicitly, in the route's own language — same /og/view endpoint the other localized views
+    // use, so every language shares one rendering path.
     openGraph: {
       title,
       description,
@@ -43,8 +55,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: SITE_NAME,
       type: "website",
       locale: OG_LOCALE[l],
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
