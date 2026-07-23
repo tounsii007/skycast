@@ -285,34 +285,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/**
- * Translate for an EXPLICIT language, outside React state.
- *
- * The provider resolves the visitor's language in a layout effect, so `useLocale()` returns "en"
- * during SSR — which is invisible in the app (the client re-renders before paint) but decisive for
- * SEO: a crawler only ever sees that first, English render. A localized /<lang>/ route knows its
- * language from the URL and can hand it down, so the SSR HTML is already in the right language.
- *
- * Same resolution order as the provider's `t`: exact code, then the extra table, then English,
- * then the raw key. A base subtag is tried too, so "de-AT" still finds the German strings.
- */
-export function translate(code: string, key: string): string {
-  const base = code.split("-")[0];
-  return (
-    STRINGS[code]?.[key] ??
-    EXTRA[code]?.[key] ??
-    STRINGS[base]?.[key] ??
-    EXTRA[base]?.[key] ??
-    STRINGS.en[key] ??
-    EXTRA.en[key] ??
-    key
-  );
-}
-
-/** Curried `translate` — drop-in for the `t` a component gets from `useLocale()`. */
-export function tFor(code: string): (key: string) => string {
-  return (key) => translate(code, key);
-}
+// translate()/tFor() live in ./i18n-translate — a module WITHOUT "use client", so server
+// components can call them too (a function exported from a client module cannot be invoked on
+// the server). Re-exported here so existing `from "@/lib/i18n"` imports keep working.
+export { translate, tFor } from "./i18n-translate";
 
 export function useLocale(): LocaleState {
   const ctx = useContext(Ctx);

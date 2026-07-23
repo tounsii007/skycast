@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -104,8 +104,19 @@ function rotate<T>(pool: T[], n: number, off: number): T[] {
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
 export function SeoFooter() {
-  const { t, code } = useLocale();
+  const loc = useLocale();
   const pathname = usePathname();
+
+  // On a localized route the URL's language wins over the app locale — the same rule the
+  // LocaleProvider already applies to <html lang>. Without it this footer, which sits in the ROOT
+  // layout and therefore renders on every page of the site, shipped its SSR HTML in English on
+  // every /<lang>/ URL: the provider resolves the language in a layout effect, so useLocale()
+  // returns "en" during SSR. A visitor never sees that render (the client re-renders before
+  // paint); a crawler sees nothing else — across ~1.15M localized URLs.
+  const seg = (pathname ?? "").split("/")[1] ?? "";
+  const code = (SEO_LANGS as readonly string[]).includes(seg) ? seg : loc.code;
+  const t = code === loc.code ? loc.t : tFor(code);
+
   // Localized routes exist only for the SEO languages; otherwise link the EN route.
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
 

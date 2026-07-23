@@ -30,7 +30,7 @@ export default async function LocalizedSeverePage({ params }: { params: Promise<
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="severe" lang={lang} />
-      <ViewExplore view="severe" />
+      <ViewExplore view="severe" lang={lang} />
     </div>
   );
 }

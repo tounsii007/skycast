@@ -61,7 +61,7 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       <ViewIntro view="map" lang={lang} />
       <MajorCitiesTable rows={cityRows} lang={lang} caption="Current weather in major cities" />
       <ViewFaq view="map" lang={lang} />
-      <ViewExplore view="map" />
+      <ViewExplore view="map" lang={lang} />
     </div>
   );
 }

@@ -5,34 +5,65 @@
 // /weather canonical tree) plus a few view-relevant cross-links to sibling views/hubs.
 // Server component (pulls the server-only place dataset) — the app-view pages are
 // server components, so it renders straight into the SSR HTML at zero client cost.
-// English is the canonical, indexable surface for app-views (they self-canonicalise to
-// the un-prefixed /<view>), so the copy here is intentionally English.
 import Link from "next/link";
 import { cityPath, countryName } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
-import { VIEW_RELATED, viewCityTarget } from "@/lib/seo/internal-links";
+import { VIEW_RELATED, viewCityTarget, LINK_LABEL_KEY } from "@/lib/seo/internal-links";
+import { legalT } from "@/lib/legal-i18n";
 import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
+import { translate } from "@/lib/i18n-translate";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
-export async function ViewExplore({ view }: { view: string }) {
+// `lang` (optional): the un-prefixed app-views self-canonicalise to the English URL, so English
+// is right for them and this stays their default. But the same component also renders on the 11
+// /<lang>/<view> twins, where it was shipping an English heading, English country names and
+// English cross-link labels under an hreflang claiming otherwise. Every label below resolves
+// through keys that already exist in all 34 languages — no new strings were needed.
+export async function ViewExplore({ view, lang }: { view: string; lang?: string }) {
   // Deterministic, view-specific slice of a larger pool so different app-views surface
   // different (stable, cacheable) cities instead of the same 24 everywhere.
   const cities = discoveryCitiesFor(view, await topWorldCities(72), 24);
   const related = VIEW_RELATED[view] ?? [];
+
+  const l = lang && (SEO_LANGS as readonly string[]).includes(lang) ? lang : "en";
+  const hub = hubStrings(l);
+  const prefix = l === "en" ? "" : `/${l}`;
+  const heading = translate(l, "foot.popularCities");
+  // The three string tables are separate by design (the legal copy is filled in per language
+  // independently of the gated UI table), and the key prefix does not say which one owns a key —
+  // "foot.about" is a UI string, "foot.imprint" a legal one. So try each in turn, and fall back
+  // to the English label rather than ever rendering a raw key.
+  const labelOf = (href: string, fallback: string) => {
+    const key = LINK_LABEL_KEY[href];
+    if (!key) return fallback;
+    for (const resolve of [() => translate(l, key), () => hub(key), () => legalT(l, key)]) {
+      const out = resolve();
+      if (out && out !== key) return out;
+    }
+    return fallback;
+  };
+
   return (
     <section aria-labelledby={`explore-${view}`} className="mt-6 grid gap-4">
-      <nav aria-label="Popular cities" className="grid gap-2">
+      <nav aria-label={heading} className="grid gap-2">
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
-          Popular cities
+          {heading}
         </h2>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
           {cities.map((c) => (
             <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
               <Link
-                href={viewCityTarget(view, cityPath(c))}
+                // viewCityTarget only ever returns /weather/…, /pollen/… or /air-quality/… —
+                // all three have app/[lang]/…/[...slug] twins, so the prefix always resolves.
+                href={`${prefix}${viewCityTarget(view, cityPath(c))}`}
                 className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
               >
-                <span className="truncate font-medium text-ink group-hover:underline">{c.name}</span>
-                <span className="shrink-0 text-xs text-muted">{countryName(c.countryCode)}</span>
+                <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
+                <span className="shrink-0 text-xs text-muted">
+                  {localizedCountry(c.countryCode, l, countryName(c.countryCode))}
+                </span>
               </Link>
             </li>
           ))}
@@ -40,14 +71,16 @@ export async function ViewExplore({ view }: { view: string }) {
       </nav>
 
       {related.length > 0 && (
-        <nav aria-label="Related views" className="flex flex-wrap gap-2">
+        <nav aria-label={heading} className="flex flex-wrap gap-2">
           {related.map((r) => (
             <Link
               key={r.href}
-              href={r.href}
+              // A localized page must link on to localized pages; sending a German visitor to the
+              // English twin is what makes a language cluster leak.
+              href={`${prefix}${r.href}`}
               className="rounded-full glass px-3 py-1 text-xs font-medium text-ink transition hover:bg-veil"
             >
-              {r.label}
+              {labelOf(r.href, r.label)}
             </Link>
           ))}
         </nav>

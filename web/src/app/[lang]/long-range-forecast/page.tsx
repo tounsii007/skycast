@@ -32,7 +32,7 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="longrange" lang={lang} />
-      <ViewExplore view="longrange" />
+      <ViewExplore view="longrange" lang={lang} />
     </div>
   );
 }

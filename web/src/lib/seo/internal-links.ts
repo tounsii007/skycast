@@ -181,3 +181,51 @@ export async function homeExploreCities() {
     return true;
   });
 }
+
+/**
+ * i18n key for each internal-link destination, so the SSR link lists can render in the route's
+ * language instead of the English label baked in above.
+ *
+ * Every key here already ships in all 34 languages — `nav.*` from the sidebar, `foot.*` from the
+ * footer, `bt./beach./ski./dir./cmp.*` from the hub tables — so localizing these lists needed no
+ * new strings at all. The English `label` stays the fallback for anything unmapped, and for the
+ * un-prefixed English routes which are their own canonical surface.
+ *
+ * The consuming component resolves a key by trying the UI strings, the hub tables and the legal
+ * table in turn — the prefix is not a reliable discriminator. This module stays React-free.
+ */
+export const LINK_LABEL_KEY: Record<string, string> = {
+  "/": "nav.overview",
+  "/air-quality": "nav.airQuality",
+  "/aviation-weather": "nav.flight",
+  "/climate": "nav.climate",
+  "/hourly-weather": "nav.hourly",
+  "/long-range-forecast": "nav.longrange",
+  "/pollen": "nav.pollen",
+  "/professional-weather": "nav.pro",
+  "/severe-weather": "nav.severe",
+  "/travel-weather": "nav.travel",
+  "/weather-compare": "cmp.crumb",
+  "/weather-copilot": "nav.ai",
+  "/weather-countries": "nav.countries",
+  "/weather-history": "nav.trends",
+  "/weather-map": "nav.map",
+  "/weather-map-forecast": "nav.outlook",
+  "/event-weather": "evh.heading",
+  // Hub tables (hubStrings) — no nav entry exists for these.
+  "/beach-weather": "beach.crumb",
+  "/ski-weather": "ski.crumb",
+  "/best-time-to-visit": "bt.crumb",
+  "/weather-cities": "dir.crumb",
+  // Footer/legal copy.
+  "/about": "foot.about",
+  "/best-weather-for-hiking": "foot.bestHiking",
+  "/best-weather-for-cycling": "foot.bestCycling",
+  "/contact": "foot.contact",
+  "/imprint": "foot.imprint",
+  "/privacy": "foot.privacy",
+};
+
+// NOTE: the prefix does NOT identify the table — "foot.about" lives in the UI strings while
+// "foot.imprint" lives in the separate legal table. Consumers resolve by trying each table in
+// turn (see labelOf in ViewExplore) rather than by guessing from the prefix.

@@ -81,7 +81,7 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
         </div>
       </DashboardGate>
       <ViewFaq view="hourly" lang={lang} />
-      <ViewExplore view="hourly" />
+      <ViewExplore view="hourly" lang={lang} />
     </div>
   );
 }

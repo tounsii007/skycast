@@ -62,7 +62,7 @@ export default async function LocalizedProPage({ params }: { params: Promise<{ l
       <ProIntro lang={lang} />
       <ProBoard />
       <ProFaq lang={lang} />
-      <ViewExplore view="pro" />
+      <ViewExplore view="pro" lang={lang} />
     </div>
   );
 }

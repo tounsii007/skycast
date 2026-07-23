@@ -51,7 +51,7 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="pollen" lang={lang} />
-      <ViewExplore view="pollen" />
+      <ViewExplore view="pollen" lang={lang} />
     </div>
   );
 }

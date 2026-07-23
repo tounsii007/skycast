@@ -40,7 +40,7 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
           Sits between the listing and the closing block, separating sections rather than
           interrupting one. */}
       <AdMobileBanner />
-      <ViewExplore view="copilot" />
+      <ViewExplore view="copilot" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

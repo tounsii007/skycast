@@ -48,7 +48,7 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="air-quality" lang={lang} />
-      <ViewExplore view="air-quality" />
+      <ViewExplore view="air-quality" lang={lang} />
     </div>
   );
 }

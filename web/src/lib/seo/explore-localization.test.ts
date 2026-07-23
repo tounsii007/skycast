@@ -1,0 +1,99 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { VIEW_RELATED, HOME_HUBS, LEGAL_TRUST, LINK_LABEL_KEY } from "./internal-links";
+import { translate } from "../i18n-translate";
+import { hubStrings } from "./hub-i18n";
+import { legalT } from "../legal-i18n";
+import { SEO_LANGS } from "./i18n-seo";
+
+// The SSR link furniture — the explore grid under every app-view and the site-wide SEO footer —
+// rendered in English on every /<lang>/ URL. Both are localized now; these tests keep them that
+// way, because the failure is invisible: the page still works, still links correctly, and only a
+// crawler ever sees the English version.
+
+const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const e of readdirSync(dir)) {
+    const p = join(dir, e);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (e === "page.tsx") out.push(p);
+  }
+  return out;
+}
+
+describe("every localized route hands ViewExplore its language", () => {
+  const pages = walk(resolve(process.cwd(), "src/app/[lang]")).filter((p) =>
+    readFileSync(p, "utf8").includes("<ViewExplore"),
+  );
+
+  it("finds the localized app-view routes", () => {
+    expect(pages.length).toBeGreaterThanOrEqual(11);
+  });
+
+  it.each(pages.map((p) => p.replace(/.*[\\/]src[\\/]/, "src/")))("%s passes lang", (rel) => {
+    const src = readFileSync(resolve(process.cwd(), rel), "utf8");
+    const tags = src.match(/<ViewExplore[^/]*\/>/g) ?? [];
+    expect(tags.length, `${rel} has no <ViewExplore/>`).toBeGreaterThan(0);
+    for (const tag of tags) expect(tag, rel).toMatch(/lang=\{lang\}/);
+  });
+});
+
+describe("every internal-link destination has a localizable label", () => {
+  const hrefs = [
+    ...Object.values(VIEW_RELATED).flat().map((l) => l.href),
+    ...HOME_HUBS.map((h) => h.href),
+    ...LEGAL_TRUST.map((l) => l.href),
+  ];
+  const unique = [...new Set(hrefs)];
+
+  it("covers every href the link lists render", () => {
+    const unmapped = unique.filter((h) => !LINK_LABEL_KEY[h]);
+    expect(unmapped, "add these to LINK_LABEL_KEY or they stay English").toEqual([]);
+  });
+
+  it.each(unique)("%s resolves to real copy in German", (href) => {
+    const key = LINK_LABEL_KEY[href];
+    // Same chain the component uses: UI strings, then hub tables, then the legal table.
+    const out = [translate("de", key), hubStrings("de")(key), legalT("de", key)].find((v) => v && v !== key) ?? key;
+    // A key that resolves to itself means the table has no such entry — the chip would render
+    // the raw key if the English fallback were ever dropped.
+    expect(out, `${href} → ${key}`).not.toBe(key);
+    expect(out.length, `${href} → ${key}`).toBeGreaterThan(2);
+  });
+
+  it.each([...SEO_LANGS])("%s has the explore heading", (lang) => {
+    const h = translate(lang, "foot.popularCities");
+    expect(h, lang).not.toBe("foot.popularCities");
+    // SEO_LANGS excludes English, so every one of these must differ from the English heading.
+    expect(h, lang).not.toBe(translate("en", "foot.popularCities"));
+  });
+});
+
+describe("the components use the language they are given", () => {
+  it("ViewExplore resolves heading, city, country and chip labels per language", () => {
+    const src = read("src/components/seo/ViewExplore.tsx");
+    expect(src).toMatch(/translate\(l, "foot\.popularCities"\)/);
+    expect(src).toMatch(/localizedCity\(c\.name, l\)/);
+    expect(src).toMatch(/localizedCountry\(c\.countryCode, l/);
+    expect(src).toMatch(/LINK_LABEL_KEY/);
+    // A localized page linking to English twins is what makes an hreflang cluster leak.
+    expect(src).toMatch(/\$\{prefix\}\$\{viewCityTarget/);
+  });
+
+  it("SeoFooter takes its language from the URL, not the app locale", () => {
+    // It sits in the ROOT layout, so this one line decides the language of the crawlable link
+    // furniture on ~1.15M localized URLs.
+    const src = read("src/components/seo/SeoFooter.tsx");
+    expect(src).toMatch(/const seg = \(pathname \?\? ""\)\.split\("\/"\)\[1\]/);
+    expect(src).toMatch(/SEO_LANGS as readonly string\[\]\)\.includes\(seg\)/);
+  });
+
+  it("translate() lives outside the client module so servers can call it", () => {
+    // A function exported from a "use client" module is a client reference on the server;
+    // calling it from a server component throws at render time.
+    expect(read("src/lib/i18n-translate.ts")).not.toMatch(/^"use client"/m);
+    expect(read("src/components/seo/ViewExplore.tsx")).toMatch(/from "@\/lib\/i18n-translate"/);
+  });
+});

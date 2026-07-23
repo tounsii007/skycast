@@ -64,7 +64,7 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       <ViewFaq view="outlook" lang={lang} />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks lang={lang} current={slug?.[0]} />
-      <ViewExplore view="outlook" />
+      <ViewExplore view="outlook" lang={lang} />
     </div>
   );
 }
