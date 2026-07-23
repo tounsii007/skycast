@@ -39,6 +39,7 @@ import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdRectangle } from "@/components/ads";
 import { BRAND, ACCENTS, tint } from "@/lib/colors";
+import { useLocationGate } from "@/lib/location-gate";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
 // MVFR, IFR, LIFR) — not translated, but their color comes from the shared ramp.
@@ -74,7 +75,14 @@ export function ProBoard() {
   const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
 
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
+
   useEffect(() => {
+
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
       if (ctrl.signal.aborted) return;
@@ -96,7 +104,7 @@ export function ProBoard() {
         .finally(() => setLoading(false));
     });
     return () => ctrl.abort();
-  }, [place.latitude, place.longitude, nonce]);
+  }, [deferred, place.latitude, place.longitude, nonce]);
 
   if (error && !data) {
     return <ErrorState onRetry={() => setNonce((x) => x + 1)} />;

@@ -44,6 +44,7 @@ function recentYears(): number[] {
  *  30 s so the relative time stays fresh. */
 function Freshness({ iso, t, tag }: { iso: string; t: T; tag: string }) {
   const [now, setNow] = useState<number | null>(null);
+
   useEffect(() => {
     const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 30_000);

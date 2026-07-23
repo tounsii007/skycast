@@ -13,6 +13,7 @@ import {
 import type { GeoPlace, UnitSystem } from "./types";
 import { reverseLocalizePlace } from "./geo-relocalize";
 import { detectIpLocation, IP_FALLBACK_NAME } from "./geo-ip";
+import { settleLocation } from "./location-gate";
 import { useLocale } from "./i18n";
 
 const DEFAULT_PLACE: GeoPlace = {
@@ -62,6 +63,11 @@ const FAVORITES_KEY = "weathervio.favorites";
 // The three regions that use US-customary/imperial units for weather: the
 // United States, Liberia and Myanmar. Everywhere else defaults to metric.
 const IMPERIAL_REGIONS = new Set(["US", "LR", "MM"]);
+
+// How long the coordinate hooks may wait for a real location before falling back to fetching for
+// DEFAULT_PLACE. The device-geolocation prompt itself times out at 10 s, but the coarse IP fix
+// normally lands in well under a second, and that is enough to unblock the hooks.
+const LOCATION_SETTLE_DEADLINE_MS = 4000;
 
 /**
  * Pick the default unit system from the runtime locale's region — used only when
@@ -123,6 +129,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       if (p) {
         setPlaceState(JSON.parse(p));
         setResolved(true); // a saved place is a real place → reveal it immediately
+        settleLocation(); // …and release the coordinate hooks: no placeholder fetch at all
       }
       // The user's saved choice is authoritative; only when there is none do we
       // derive the initial default from the locale/region (US, LR, MM →
@@ -149,6 +156,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
       setPlaceState(p);
       setResolved(true); // IP / device geolocation is a real place → reveal it
+      settleLocation(); // the coordinate hooks may fetch now — for THIS place, not the default
       try {
         localStorage.setItem(PLACE_KEY, JSON.stringify(p));
       } catch {
@@ -204,9 +212,15 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    // Nothing may resolve at all: no saved place, IP lookup down, geolocation denied. Release the
+    // coordinate hooks on a deadline so the app still renders the San-Francisco default instead of
+    // spinning forever. Generous enough that the normal IP/device path always wins the race.
+    const deadline = setTimeout(settleLocation, LOCATION_SETTLE_DEADLINE_MS);
+
     return () => {
       cancelled = true;
       ctrl.abort();
+      clearTimeout(deadline);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

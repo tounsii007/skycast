@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { AdUnit } from "@/components/ads";
 import { isAdFormatConfigured } from "@/lib/ads/shouldShowAds";
 import { usePremium } from "@/lib/ads/usePremium";
+import { useLocationGate } from "@/lib/location-gate";
 
 const IS_DEV = process.env.NODE_ENV !== "production";
 
@@ -36,7 +37,11 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   // Real official government warnings (NWS for the US, Meteoalarm for Europe),
   // merged ahead of the locally-derived advisories.
   const [official, setOfficial] = useState<WeatherAlert[]>([]);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
+    if (deferred) return;
     const ctrl = new AbortController();
     fetchOfficialWarnings(place, code, ctrl.signal)
       .then(setOfficial)

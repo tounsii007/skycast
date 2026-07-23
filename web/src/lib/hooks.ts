@@ -8,6 +8,7 @@ import { getSevere, type Severe } from "./severe";
 import { type Climate } from "./climate";
 import { getLongrange, type Longrange } from "./longrange";
 import { lkgGet, lkgSet } from "./lkg";
+import { useLocationGate } from "./location-gate";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -176,7 +177,10 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
   const memKey = `forecast:${key}`;
   const lastKey = useRef("");
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -216,7 +220,7 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, nonce]);
+  }, [deferred, key, nonce]);
 
   const retry = useCallback(() => {
     // Drop any cached entry so the re-run fetches fresh data, not the stale hit.
@@ -309,7 +313,10 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `history:${key}:${days}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -335,7 +342,7 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [memKey, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
@@ -365,7 +372,10 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `flugwetter:${key}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -401,7 +411,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [memKey, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
@@ -423,7 +433,10 @@ export function useSevere(lat: number, lon: number): SevereResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `severe:${key}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -455,7 +468,7 @@ export function useSevere(lat: number, lon: number): SevereResult {
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [memKey, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
@@ -488,7 +501,10 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `climate:${key}:${refYear}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -568,7 +584,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [memKey, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
@@ -594,7 +610,10 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `longrange:${key}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -626,7 +645,7 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [memKey, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
@@ -649,7 +668,10 @@ export function useAirQuality(lat: number, lon: number): AirQualityResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `air:${key}`;
 
+  const deferred = useLocationGate(lat, lon);
   useEffect(() => {
+    // Wait for the real location — never fetch for the placeholder (see useLocationGate).
+    if (deferred) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -685,7 +707,7 @@ export function useAirQuality(lat: number, lon: number): AirQualityResult {
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, nonce]);
+  }, [deferred, key, nonce]);
 
   const retry = useCallback(() => {
     memCache.delete(memKey);

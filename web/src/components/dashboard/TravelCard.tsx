@@ -30,6 +30,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useLocationGate } from "@/lib/location-gate";
 
 const SHOW = 18; // size of the ranked/diversified pool (round-robin across continents/countries)
 const SHOW_ROWS = 7; // rows actually rendered in the sidebar card (always show up to 7)
@@ -106,7 +107,11 @@ export function TravelCard() {
 
   const nearbyKey = `${place.latitude},${place.longitude}`;
   const [nearby, setNearby] = useState<{ key: string; pool: Destination[] } | null>(null);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
+    if (deferred) return;
     if (tab !== "nearby" || nearby?.key === nearbyKey) return;
     const ctrl = new AbortController();
     fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)

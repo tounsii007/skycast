@@ -29,6 +29,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
+import { useLocationGate } from "@/lib/location-gate";
 
 type T = (k: string) => string;
 
@@ -82,7 +83,11 @@ export function SevereView() {
 
   // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
   const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
+    if (deferred) return;
     const ctrl = new AbortController();
     fetchOfficialWarnings(place, code, ctrl.signal)
       .then((w) => { if (!ctrl.signal.aborted) setWarnings(w); })

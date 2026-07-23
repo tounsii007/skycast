@@ -20,6 +20,7 @@ import { seoDict, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { useLocationGate } from "@/lib/location-gate";
 
 export interface DirCity {
   name: string;
@@ -99,7 +100,11 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   // Deterministic SSR + first paint (English names, no geo/localStorage); enhance after mount.
   const [mounted, setMounted] = useState(false);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
+    if (deferred) return;
     const frame = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(frame);
   }, []);

@@ -54,6 +54,7 @@ const RANK_WORD: Record<string, string> = {
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
+import { useLocationGate } from "@/lib/location-gate";
 
 type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "warnings" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
@@ -129,6 +130,7 @@ const NEARBY_RADII_MI = [30, 60, 90, 125];
 /** Live local wall clock (with seconds) for a destination's timezone. */
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
   const [now, setNow] = useState<number | null>(null);
+
   useEffect(() => {
     // Tick only while the tab is visible — a board of N destination cards would
     // otherwise keep N 1-second intervals running in a backgrounded tab. Resumes
@@ -257,6 +259,9 @@ export function TravelExplorer() {
   // order. "Nearby" always leads (the location-based default); only the themed
   // categories below it are shuffled.
   const [catShuffle, setCatShuffle] = useState<number[] | null>(null);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const idx = CATS.map((_, i) => i);
@@ -288,6 +293,7 @@ export function TravelExplorer() {
   // = not loaded yet (drives the skeleton on the Nearby tab); [] = loaded but empty.
   const [nearbyCands, setNearbyCands] = useState<NearbyCandidate[] | null>(null);
   useEffect(() => {
+    if (deferred) return;
     const frame = requestAnimationFrame(() => setNearbyCands(null));
     const ctrl = new AbortController();
     fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
@@ -299,7 +305,7 @@ export function TravelExplorer() {
       cancelAnimationFrame(frame);
       ctrl.abort();
     };
-  }, [place.latitude, place.longitude]);
+  }, [deferred, place.latitude, place.longitude]);
   const nearbyList = useMemo(
     () => sliceNearby(nearbyCands ?? [], nearbyKm, { minKm: nearbyMinKm }),
     [nearbyCands, nearbyKm, nearbyMinKm],

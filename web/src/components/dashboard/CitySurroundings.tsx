@@ -31,6 +31,7 @@ import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
+import { useLocationGate } from "@/lib/location-gate";
 
 // How many closest places the surroundings list shows — and, in NearbyCities, how
 // many nearest places to SKIP so the two lists don't overlap.
@@ -92,7 +93,14 @@ export function CitySurroundings() {
   const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
   const [data, setData] = useState<{ key: string; cands: NearbyCandidate[] } | null>(null);
 
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
+
   useEffect(() => {
+
+    if (deferred) return;
     if (data?.key === key) return;
     const ctrl = new AbortController();
     fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)

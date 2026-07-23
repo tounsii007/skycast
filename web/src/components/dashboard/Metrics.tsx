@@ -273,6 +273,7 @@ export function SunriseSunsetCard() {
   // client render emit identical markup (no hydration mismatch). `null` is the
   // neutral server / pre-hydration state; refresh the live position each minute.
   const [now, setNow] = useState<number | null>(null);
+
   useEffect(() => {
     const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 60_000);

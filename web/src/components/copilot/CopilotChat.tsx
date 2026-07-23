@@ -13,6 +13,7 @@ import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
 import { orderIntroPrompts } from "@/lib/copilot-prompts";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
+import { useLocationGate } from "@/lib/location-gate";
 
 interface Msg {
   id: number;
@@ -275,7 +276,11 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   // the row so a chip never changes under the pointer).
   const [chipPage, setChipPage] = useState(0);
   const [chipsPaused, setChipsPaused] = useState(false);
+  // Never fetch for the San-Francisco placeholder — wait for the real place.
+  const deferred = useLocationGate(place.latitude, place.longitude);
+
   useEffect(() => {
+    if (deferred) return;
     if (cooldownUntil == null) return;
     const id = setInterval(() => {
       const left = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
