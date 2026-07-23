@@ -79,6 +79,11 @@ async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
+  // The caller's IANA zone, if it knows one. met.no returns absolute instants and the mapper
+  // buckets them into the daily min/max BY LOCAL DAY — without a zone it falls back to a
+  // longitude-derived solar offset, which puts places like Kiritimati (+14 at longitude -157°)
+  // a full day off. Mirrors /api/forecast.
+  const tz = url.searchParams.get("tz") ?? undefined;
   if (lat == null || lon == null) return jsonError("bad_coords", 400);
 
   const upstream =
@@ -114,12 +119,13 @@ async function __GET(req: Request): Promise<Response> {
   }
 
   // --- fallback: MET Norway, mapped into the Open-Meteo brief shape ---
-  // getCurrentBrief reads current.* and daily.*[0]; the full mapped payload (with
-  // a longitude-derived local-day for the daily min/max) satisfies that exactly.
+  // getCurrentBrief reads current.* and daily.*[0]. The daily min/max is bucketed by LOCAL
+  // day, so `tz` is threaded through when the caller knows it; only without one does the
+  // mapper fall back to a longitude-derived solar offset.
   try {
     const fbTimeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
     const fbSignal = req.signal ? anySignal([req.signal, fbTimeout]) : fbTimeout;
-    const mapped = await fetchMetNoForecast(lat, lon, fbSignal);
+    const mapped = await fetchMetNoForecast(lat, lon, fbSignal, tz);
     return new Response(JSON.stringify(mapped), {
       status: 200,
       headers: {

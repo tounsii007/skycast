@@ -396,8 +396,11 @@ export async function getCurrentBrief(
   lat: number,
   lon: number,
   signal?: AbortSignal,
+  /** The place's IANA zone. Forwarded so a met.no fallback buckets the daily min/max by the
+   *  place's LOCAL day instead of a longitude-derived solar offset (see /api/brief). */
+  tz?: string,
 ): Promise<CurrentBrief> {
-  const url = `${API_BRIEF}?lat=${lat}&lon=${lon}`;
+  const url = `${API_BRIEF}?lat=${lat}&lon=${lon}${isIanaZone(tz) ? `&tz=${encodeURIComponent(tz!)}` : ""}`;
   return mapBrief(await getJSON<RawForecast>(url, signal));
 }
 

@@ -67,7 +67,12 @@ export async function getForecastDirect(
       // 4.5 s interactive cap is right for a live user call, but here a 30-min-cached EMPTY
       // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
       // early under burst-concurrency queueing (the "only the title renders" root cause).
-      const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS));
+      // Pass the real zone INTO the mapper, not just onto the result: met.no returns absolute
+      // instants, and the mapper buckets them into daily min/max by local day. Given no zone it
+      // falls back to a longitude-derived solar offset — which put Kiritimati (+14, but at
+      // longitude -157°) and Tonga (+13, at -175°) a full DAY behind their real local date.
+      // withTz() below only relabels the timezone field; by then the buckets are already wrong.
+      const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS), tz);
       return withTz(mapRawForecast(metno as unknown as RawForecast));
     } catch (e) {
       lastErr = e;

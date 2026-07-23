@@ -30,10 +30,10 @@ const CALLERS = [
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 
-/** Every `getForecastDirect(...)` / `getForecastCached(...)` call in `src`, arguments included. */
-function forecastCalls(src: string): string[] {
+/** Every call to `name(...)` in `src`, arguments included — balanced-paren matched, so a
+ *  nested call like AbortSignal.timeout(...) does not truncate the argument list. */
+function callsOf(src: string, re: RegExp): string[] {
   const out: string[] = [];
-  const re = /getForecast(?:Direct|Cached)\s*\(/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(src))) {
     // Walk to the matching ")" so nested calls (await timezoneForCoords(...)) stay intact.
@@ -48,6 +48,24 @@ function forecastCalls(src: string): string[] {
   return out;
 }
 
+const forecastCalls = (src: string) => callsOf(src, /getForecast(?:Direct|Cached)\s*\(/g);
+const metnoCalls = (src: string) => callsOf(src, /fetchMetNoForecast\s*\(/g);
+
+/** Split a captured call's arguments on TOP-LEVEL commas (ignoring nested parens). */
+function topLevelArgs(call: string): string[] {
+  const inner = call.slice(call.indexOf("(") + 1, call.lastIndexOf(")"));
+  const args: string[] = [];
+  let depth = 0, cur = "";
+  for (const ch of inner) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (ch === "," && depth === 0) { args.push(cur.trim()); cur = ""; continue; }
+    cur += ch;
+  }
+  if (cur.trim()) args.push(cur.trim());
+  return args;
+}
+
 /** A call carries a zone if it passes a `.timezone` field or resolves one from coordinates. */
 const hasZone = (call: string) => /\.timezone\b/.test(call) || /timezoneForCoords\s*\(/.test(call);
 
@@ -57,6 +75,25 @@ describe("forecast calls carry the place's real time zone", () => {
     expect(calls.length, `${rel} no longer calls getForecast* — remove it from CALLERS`).toBeGreaterThan(0);
     const missing = calls.filter((c) => !hasZone(c)).map((c) => c.replace(/\s+/g, " ").slice(0, 110));
     expect(missing, `${rel} would inherit the longitude-guessed Etc/GMT±N zone`).toEqual([]);
+  });
+
+  // The zone must reach the MAPPER, not just the result. met.no returns absolute instants and
+  // buckets them into daily min/max BY LOCAL DAY; given no zone it falls back to a
+  // longitude-derived solar offset. That is not cosmetic: Kiritimati is UTC+14 but sits at
+  // longitude -157°, and Tonga is UTC+13 at -175°, so the guessed offset put their daily
+  // buckets a FULL DAY behind the real local date. Relabelling forecast.timezone afterwards
+  // cannot repair buckets that were already built wrong.
+  it.each([
+    "src/lib/forecast-server.ts",
+    "src/app/api/forecast/route.ts",
+    "src/app/api/brief/route.ts",
+  ])("%s passes the zone into fetchMetNoForecast", (rel) => {
+    const src = read(rel);
+    const calls = metnoCalls(src);
+    expect(calls.length, `${rel} no longer calls fetchMetNoForecast`).toBeGreaterThan(0);
+    // 4 arguments = lat, lon, signal, tz. Without the 4th the mapper guesses from longitude.
+    const missing = calls.filter((c) => topLevelArgs(c).length < 4);
+    expect(missing, `${rel} lets the mapper guess the day boundary from longitude`).toEqual([]);
   });
 
   it("the declared caller list is exhaustive (a new view can't slip past this guard)", () => {
