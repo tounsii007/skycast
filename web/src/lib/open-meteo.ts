@@ -81,6 +81,13 @@ async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, max
       continue;
     }
     if (res.ok) return (await res.json()) as T;
+    // The server's circuit breaker has already established that the upstream is refusing us.
+    // Backing off and asking again would spend the whole retry ladder to be told the same thing —
+    // exactly the seconds the breaker exists to save. Fail now so the view drops to
+    // last-known-good immediately.
+    if (res.status === 429 && res.headers.get("x-circuit-open")) {
+      throw new Error("Request failed (429, upstream cooling down)");
+    }
     if (RETRYABLE.has(res.status) && attempt < maxRetries) {
       await sleep(retryAfterMs(res.headers.get("retry-after")) ?? backoffMs(attempt), signal);
       continue;

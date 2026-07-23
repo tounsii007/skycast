@@ -6,6 +6,7 @@
 // passes the client's AbortSignal, and maps upstream failure to a clean status.
 
 import type { ErrorResponse } from "@/lib/api-types";
+import { breakerHeaders, noteUpstreamOk, noteUpstreamThrottled, upstreamBlockedMs } from "@/lib/upstream-breaker";
 
 // Upstream Open-Meteo origins. These appear ONLY here and in the other server-side
 // route files — never in client code.
@@ -157,6 +158,16 @@ export async function proxyJson(
   const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
   const composed = signal ? anySignal([signal, timeout]) : timeout;
 
+  // While the circuit is open the upstream has told us, repeatedly, that it will refuse us.
+  // Answering instantly beats spending the round-trip to hear it again.
+  const blocked = upstreamBlockedMs();
+  if (blocked > 0) {
+    return new Response(errBody("rate_limited"), {
+      status: 429,
+      headers: { "content-type": "application/json", "cache-control": "no-store", ...breakerHeaders(blocked) },
+    });
+  }
+
   let res: Response;
   try {
     res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
@@ -168,7 +179,9 @@ export async function proxyJson(
     return jsonError("upstream_unreachable", 502);
   }
 
+  if (res.ok) noteUpstreamOk();
   if (res.status === 429) {
+    noteUpstreamThrottled(Number(res.headers.get("retry-after")));
     // Surface the throttle (and any Retry-After) so the client's existing
     // backoff-retry treats it exactly as it did the direct call.
     const ra = res.headers.get("retry-after");
@@ -297,12 +310,19 @@ export async function proxyJsonResilient(
 
   let res: Response | undefined;
   let errName: string | undefined;
-  try {
-    res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
-  } catch (e) {
-    errName = (e as { name?: string })?.name;
-    // A real client cancel: the caller is gone, so there's nothing to serve.
-    if (errName === "AbortError" && signal?.aborted) return jsonError("aborted", 504);
+  // Circuit open → don't spend the round-trip. Fall straight through to the stale net below,
+  // which is exactly what we would have done after the upstream refused us anyway.
+  const blocked = upstreamBlockedMs();
+  if (blocked === 0) {
+    try {
+      res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
+    } catch (e) {
+      errName = (e as { name?: string })?.name;
+      // A real client cancel: the caller is gone, so there's nothing to serve.
+      if (errName === "AbortError" && signal?.aborted) return jsonError("aborted", 504);
+    }
+    if (res?.ok) noteUpstreamOk();
+    else if (res?.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")));
   }
 
   // --- success: cache + return live ---
@@ -327,6 +347,14 @@ export async function proxyJsonResilient(
   }
 
   // --- no usable cache: identical to proxyJson's mapping ---
+  // The circuit was open and nothing was cached: tell the client not to retry, so the view drops
+  // to last-known-good immediately instead of spending its backoff ladder on a certain refusal.
+  if (blocked > 0) {
+    return new Response(errBody("rate_limited"), {
+      status: 429,
+      headers: { "content-type": "application/json", "cache-control": "no-store", ...breakerHeaders(blocked) },
+    });
+  }
   if (res) {
     if (res.status === 429) {
       const ra = res.headers.get("retry-after");

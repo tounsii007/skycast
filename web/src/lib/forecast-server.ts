@@ -22,6 +22,7 @@ import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import { ssrFetch } from "@/lib/server/upstream";
 import { isIanaZone } from "@/lib/intl-cache";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
+import { noteUpstreamOk, noteUpstreamThrottled, upstreamBlockedMs } from "./upstream-breaker";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
  *  `revalidate` seconds. Throws on a non-ok upstream so the page can render a
@@ -44,12 +45,21 @@ export async function getForecastDirect(
       `&models=${FORECAST_MODELS}` + // multi-model blend (collapsed below) — also for SEO pages
       `&timezone=auto&forecast_days=15`,
   );
-  try {
-    const res = await ssrFetch(url, { revalidate });
-    // Collapse per-model keys → blended base keys before the (unchanged) mapper.
-    if (res.ok) return withTz(mapRawForecast(blendForecastBody(await res.json()) as RawForecast));
-  } catch {
-    /* circuit open / timeout / network → MET Norway below */
+  // Skip Open-Meteo entirely while the circuit is open: it has already refused us repeatedly, and
+  // the attempt costs a full upstream round-trip (up to the 12 s timeout) before we reach the
+  // MET Norway fallback that was going to serve this page anyway.
+  if (upstreamBlockedMs() === 0) {
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      // Collapse per-model keys → blended base keys before the (unchanged) mapper.
+      if (res.ok) {
+        noteUpstreamOk();
+        return withTz(mapRawForecast(blendForecastBody(await res.json()) as RawForecast));
+      }
+      if (res.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+    } catch {
+      /* circuit open / timeout / network → MET Norway below */
+    }
   }
   // Open-Meteo down/throttled (429 — its keyless daily quota is easily exhausted) → MET Norway,
   // mapped into the same shape. This is the SOLE source for the whole city page, so a single
@@ -173,13 +183,27 @@ const AIR_FETCH_TRIES = Number(process.env.AIR_FETCH_TRIES) > 0 ? Number(process
  *  OR a transient throw (circuit/timeout) with a short jittered backoff; throws `${label}_${status}`
  *  only once every attempt is exhausted (the caller then degrades to its "unavailable" UI). */
 async function ssrFetchRetry(url: string, revalidate: number, label = "upstream", tries = AIR_FETCH_TRIES): Promise<Response> {
+  // The retry ladder is worth walking for a per-minute burst limit. It is worth nothing once the
+  // upstream has cut us off for the day — then every attempt, and every backoff between them, is
+  // spent to be refused again. This is the SSR half of the same circuit the /api routes use, and
+  // it is where the seconds actually went: a cold city page took 10.5 s, a compare page 13.3 s.
+  if (upstreamBlockedMs() > 0) throw new Error(`${label}_cooldown`);
+
   let lastStatus = "unreachable";
   for (let attempt = 0; attempt < tries; attempt++) {
     if (attempt > 0) await sleep(220 * attempt + Math.floor(Math.random() * 120));
     try {
       const res = await ssrFetch(url, { revalidate });
-      if (res.ok) return res;
+      if (res.ok) {
+        noteUpstreamOk();
+        return res;
+      }
       lastStatus = String(res.status);
+      if (res.status === 429) {
+        noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+        // Re-check: this throttle may have been the one that tripped the circuit.
+        if (upstreamBlockedMs() > 0) break;
+      }
     } catch {
       /* circuit_open / timeout → retry */
     }
