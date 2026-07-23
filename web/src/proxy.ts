@@ -150,7 +150,11 @@ function route(req: NextRequest): NextResponse {
 
   if (LOCALES.has(seg1)) {
     // Already prefixed. A /<seoLang>/<seoRoute> path renders natively under app/[lang]/.
-    if (SEO_LANGS.has(seg1) && SEO_NATIVE.has(seg2)) {
+    // seg2 === "" is the bare /<lang> ROOT. It used to fall through to the rewrite below and
+    // render `/`, which served the ENGLISH title, description and H1 on every localized home URL
+    // — the exact text a search result shows, on the site's most authoritative page. It now has a
+    // native twin (app/[lang]/page.tsx) with its own metadata and hreflang cluster.
+    if (SEO_LANGS.has(seg1) && (SEO_NATIVE.has(seg2) || seg2 === "")) {
       const res = NextResponse.next();
       res.cookies.set(COOKIE, seg1, { path: "/", maxAge: 31536000, sameSite: "lax" });
       return res;

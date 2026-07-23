@@ -3,6 +3,7 @@
 // per-language tables stay compact and a missing key/locale falls back to English.
 // City-page strings live in i18n-seo.ts; this is everything else.
 import type { PageLang } from "./i18n-seo";
+import { HOME_LOCALES } from "./home-locales";
 import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
@@ -10,6 +11,10 @@ import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 
 const EN: Record<string, string> = {
+  "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
+  "home.metaDesc": "Fast, ad-light weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
+  "home.h1": "Weathervio — live weather, radar, air quality and climate worldwide",
+  "home.intro": "Fast, ad-light weather forecasts for over a million places: current conditions, an hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
   "common.weatherForecast": "Weather forecast",
   "common.breadcrumb": "Breadcrumb",
   "common.pollenForecast": "Pollen forecast",
@@ -2002,5 +2007,11 @@ Object.assign(LOCALES, { ja: jaPs, zh: zhPs, ko: koPs, vi: viPs });
 // source). Merged per language AFTER the ja/zh/ko/vi assign so it augments every locale
 // without touching the large inline blocks. EN + DE keep their inline copy.
 for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Home-page hero (title / description / H1 / intro) per language. These were English in all 34
+// non-English locales — the very text a search result shows. See home-locales.ts.
+for (const [lang, m] of Object.entries(HOME_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
