@@ -13,6 +13,7 @@ import { safeEqual } from "@/lib/safe-equal";
 import webpush, { type PushSubscription as WebPushSubscription } from "web-push";
 import { allPushSubscriptions, deletePushSubscription, markPushSent } from "@/lib/db/push";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { deriveAlerts, type Severity, type WeatherAlert } from "@/lib/alerts";
 import type { UnitSystem } from "@/lib/types";
 
@@ -37,7 +38,7 @@ function ensureVapid(): boolean {
 async function topAlert(lat: number, lon: number, lang: string, units: UnitSystem): Promise<WeatherAlert | null> {
   try {
     const [f, air] = await Promise.all([
-      getForecastDirect(lat, lon),
+      getForecastDirect(lat, lon, 1800, await timezoneForCoords(lat, lon)),
       getAirQualityDirect(lat, lon).catch(() => null),
     ]);
     return deriveAlerts(f, air, lang, units).find((a) => PUSHABLE.has(a.severity)) ?? null;

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
 import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
-import { getForecastCached } from "@/lib/seo/air-cached";
+import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
@@ -70,7 +70,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // "unavailable" placeholder (below) — noindex,follow it so that thin body never enters the
   // index (self-heals on the next revalidation). Reuses the SAME getForecastCached the render
   // awaits (React-cache shared per request → no extra upstream fetch).
-  const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon));
+  const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)));
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const baseDesc = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
@@ -103,7 +103,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const name = localizedCity(r.name, lang);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
-  const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastCached(r.lat, r.lon), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
+  const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
   const marine = marRes.status === "fulfilled" ? marRes.value : null;
   const marineHourly = marHRes.status === "fulfilled" ? marHRes.value : null;

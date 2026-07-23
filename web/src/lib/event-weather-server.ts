@@ -7,6 +7,7 @@
 // "forecast" as the event nears — with no layout change. Never throws.
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { getForecastDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { finite, mean, round, modal, meanDir } from "@/lib/oktoberfest-server";
 import type { FestDay } from "@/lib/seo/oktoberfest";
 
@@ -110,7 +111,7 @@ async function fetchClimatology(
  */
 async function fetchOverlay(lat: number, lon: number, revalidate: number) {
   try {
-    const f = await getForecastDirect(lat, lon, revalidate);
+    const f = await getForecastDirect(lat, lon, revalidate, await timezoneForCoords(lat, lon));
     const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
     const hoursByDate = new Map<string, EventDay["hours"]>();
     for (const h of f.hourly ?? []) {

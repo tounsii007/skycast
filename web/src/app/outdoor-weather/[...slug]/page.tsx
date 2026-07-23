@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${path}`;
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback),
   // on top of the population gate. Shared per-request fetch, reused by the page below.
-  const fc = await getForecastCached(r.city.lat, r.city.lon);
+  const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobots(r.city, hasForecastData(fc));
   return {
     robots,
@@ -66,7 +66,7 @@ export default async function OutdoorPage({ params }: Props) {
   const country = countryName(city.countryCode);
 
   // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
-  const fc = await getForecastCached(city.lat, city.lon);
+  const fc = await getForecastCached(city.lat, city.lon, city.timezone);
 
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([

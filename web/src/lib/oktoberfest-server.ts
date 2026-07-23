@@ -7,6 +7,7 @@
 // upgrades from "typical" to "forecast" without any layout change.
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { getForecastDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import type { OktoberfestEdition, FestDay } from "@/lib/seo/oktoberfest";
 
 export type { FestDay };
@@ -142,7 +143,7 @@ export async function getFestWeather(
 
   // --- Live overlay: replace any fest day that falls within the 15-day forecast window ---
   try {
-    const f = await getForecastDirect(lat, lon, revalidate);
+    const f = await getForecastDirect(lat, lon, revalidate, await timezoneForCoords(lat, lon));
     const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
     // Bucket the hourly series by local date so each live day gets its own hour list.
     const hoursByDate = new Map<string, FestDay["hours"]>();

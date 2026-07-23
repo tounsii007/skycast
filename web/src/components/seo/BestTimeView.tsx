@@ -13,6 +13,7 @@ import { skiStrings } from "@/lib/seo/ski-i18n";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { getForecastDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { seasonOf, type Season } from "@/lib/climate";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
@@ -193,7 +194,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const year = new Date().getUTCFullYear();
   const [clim, forecast] = await Promise.all([
     getClimateDirectCached(p.lat, p.lon, year),
-    getForecastDirect(p.lat, p.lon).catch(() => null),
+    getForecastDirect(p.lat, p.lon, 1800, await timezoneForCoords(p.lat, p.lon)).catch(() => null),
   ]);
 
   if (!clim || !hasClimateData(clim)) {

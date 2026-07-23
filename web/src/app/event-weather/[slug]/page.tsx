@@ -6,6 +6,7 @@ import { currentEdition as currentEventEdition, editionPhase, editionMonths, edi
 import { getEventDays, type EventDay } from "@/lib/event-weather-server";
 import { resolveEventTheme, THEME_ACCENT } from "@/lib/seo/event-theme";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { getClimateCoreCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { weatherKind } from "@/lib/weather-codes";
@@ -177,7 +178,7 @@ export default async function EventWeatherPage({ params }: Props) {
     }
   } else if (inWindow) {
     try {
-      const f = await getForecastDirect(e.primary.lat, e.primary.lon);
+      const f = await getForecastDirect(e.primary.lat, e.primary.lon, 1800, await timezoneForCoords(e.primary.lat, e.primary.lon));
       if (f) {
         const c = f.current;
         const today = f.daily[0];

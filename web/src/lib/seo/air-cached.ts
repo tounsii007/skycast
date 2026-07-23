@@ -16,6 +16,27 @@ export const getAirExtCached = cache(async (lat: number, lon: number) => {
   }
 });
 
+/**
+ * The IANA time zone for a bare COORDINATE, taken from the nearest known place.
+ *
+ * Views built on a place object can pass `city.timezone` straight through, but several are
+ * keyed only by lat/lon — airports (airports.json carries no zone), events, the hourly anchor,
+ * push subscriptions. Without a zone they inherit the MET Norway fallback's longitude-derived
+ * `Etc/GMT±N`, which cannot express a half-hour zone and ignores DST (up to 1.5 h wrong).
+ *
+ * React-cached, so several components on one page resolving the same coordinate share a single
+ * DB round-trip. Returns undefined on any failure — the caller then simply behaves as before.
+ */
+export const timezoneForCoords = cache(async (lat: number, lon: number): Promise<string | undefined> => {
+  try {
+    const { nearestNamedPlace } = await import("@/lib/db/seo");
+    const place = await nearestNamedPlace(lat, lon);
+    return place?.timezone || undefined;
+  } catch {
+    return undefined;
+  }
+});
+
 /** Live forecast (airport / faq / outdoor pages), null on failure. */
 export const getForecastCached = cache(async (lat: number, lon: number, tz?: string) => {
   try {

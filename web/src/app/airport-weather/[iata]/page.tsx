@@ -7,6 +7,7 @@ import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // is unavailable the page renders a bare H1 + "unavailable" line — noindex,follow it so a
   // transient upstream failure never indexes a thin page. Shared per-request fetch (the page
   // below reuses this result, no extra upstream call).
-  const fc = await getForecastCached(a.lat, a.lon);
+  const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
   const hasData = hasForecastData(fc);
   return {
     title,
@@ -78,7 +79,7 @@ export default async function AirportWeatherPage({ params }: Props) {
 
   // Shared per-request fetch (see air-cached) — generateMetadata already probed this and
   // noindexed the page if null; no second upstream call here.
-  const fc = await getForecastCached(a.lat, a.lon);
+  const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
 
   if (!fc || !hasForecastData(fc)) {
     return (

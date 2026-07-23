@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = vs ? vs.metaDesc[variant!](r.city.name, country) : t.metaDesc(r.city.name, country);
     const path = cityPath(r.city);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
-    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const title = vs ? vs.metaTitle[variant!](fb.name) : t.metaTitle(fb.name);
     const description = vs ? vs.metaDesc[variant!](fb.name, country) : t.metaDesc(fb.name, country);
-    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,

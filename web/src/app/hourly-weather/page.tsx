@@ -10,6 +10,7 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getForecastDirect } from "@/lib/forecast-server";
+import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
 import { hourlyRows } from "@/lib/weather/table-rows";
 import { AccessibleForecastTable } from "@/components/weather/AccessibleForecastTable";
@@ -30,7 +31,7 @@ export default async function HourlyPage() {
   // if the upstream is throttled we simply omit the example, never break the page.
   let exampleRows: ReturnType<typeof hourlyRows> = [];
   try {
-    const fc = await getForecastDirect(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon);
+    const fc = await getForecastDirect(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon, 1800, await timezoneForCoords(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon));
     exampleRows = hourlyRows(fc, 24);
   } catch {
     /* upstream throttled → omit example */
