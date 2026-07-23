@@ -190,24 +190,38 @@ tr.year td{border-bottom:1px solid var(--ink-3)}
   <p class="eyebrow">Weathervio · Vollaudit</p>
   <h1>SEO-Bewertung aller 50 Ansichten</h1>
   <p class="lede">Jede Ansicht und jeder Menüpunkt einzeln gemessen und beurteilt: Kann diese Seite
-  mit diesem Inhalt auf Seite 1 ranken? Erhoben am laufenden System nach allen Änderungen dieser
-  Sitzung — nicht aus dem Quelltext geschätzt.</p>
+  mit diesem Inhalt auf Seite 1 ranken? Erhoben am laufenden System — nicht aus dem Quelltext
+  geschätzt. Diese Fassung ist die <strong>Nachmessung gegen v1.11.3</strong>; jede Zahl der
+  Erstfassung wurde neu erhoben, nicht übernommen.</p>
   <p class="meta">
-    <span>Stand 23.07.2026</span><span>Version 1.10.8</span>
-    <span>50 Ansichten · 34.317 Wörter</span><span>Median-Auslieferung 0,26 s</span>
+    <span>Stand 23.07.2026, 23:10</span><span>Version 1.11.3</span>
+    <span>50 Ansichten · 34.301 Wörter</span><span>Median warm 0,03 s · nach Deploy 0,30 s</span>
   </p>
 </header>
 
+<div class="warnbox" style="border-color:var(--accent);background:var(--card)">
+  <strong>Was sich gegenüber der Erstfassung geändert hat — und warum</strong>
+  Die Erstfassung wurde gegen v1.10.8 erhoben. Seither sind v1.11.2 (Titles) und v1.11.3
+  (serverseitige Beispieldaten in den App-Ansichten) ausgeliefert; beide entwerten Befunde, die
+  darin noch als offen standen. Zusätzlich waren <strong>drei Messgrößen der Erstfassung
+  fehlerhaft</strong>: Titles wurden mit der Windows-Codepage statt UTF-8 gezählt (jeder
+  Gedankenstrich zählte dreifach), die Werte-Erkennung übersah jede blanke Gradangabe
+  („24°") und jede Tabelle mit der Einheit in der Spaltenüberschrift, und die Zeile
+  „Karten-Prognose Land" maß <code>/weather-map-forecast/germany</code> — eine URL, die es gar
+  nicht gibt: der Pfad erwartet den Ländercode (<code>/de</code>), der Rest fällt auf den Hub
+  zurück. Gemessen wurde also der Hub, beurteilt wurde die Länderseite.
+</div>
+
 <div class="kpis four">
-  <div class="kpi"><span class="n" style="color:var(--good)">14</span><span class="l">ranken realistisch</span></div>
-  <div class="kpi"><span class="n" style="color:var(--warn)">17</span><span class="l">nur mit Zusatzarbeit</span></div>
-  <div class="kpi"><span class="n" style="color:var(--crit)">14</span><span class="l">so nicht rankfähig</span></div>
-  <div class="kpi"><span class="n dim">5</span><span class="l">sollen nicht ranken</span></div>
+  <div class="kpi"><span class="n" style="color:var(--good)">21</span><span class="l">ranken realistisch</span></div>
+  <div class="kpi"><span class="n" style="color:var(--warn)">10</span><span class="l">nur mit Zusatzarbeit</span></div>
+  <div class="kpi"><span class="n" style="color:var(--crit)">12</span><span class="l">so nicht rankfähig</span></div>
+  <div class="kpi"><span class="n dim">7</span><span class="l">sollen nicht ranken</span></div>
 </div>
 <div class="kpis">
   <div class="kpi"><span class="n">39</span><span class="l">indexierbar</span></div>
   <div class="kpi"><span class="n">11</span><span class="l">noindex</span></div>
-  <div class="kpi"><span class="n">6</span><span class="l">inhaltlich leer</span></div>
+  <div class="kpi"><span class="n">8</span><span class="l">Datenkern fehlt</span></div>
   <div class="kpi"><span class="n">23</span><span class="l">voll lokalisiert</span></div>
   <div class="kpi"><span class="n">16</span><span class="l">nur englisch</span></div>
   <div class="kpi"><span class="n">50/50</span><span class="l">genau ein H1</span></div>
@@ -216,27 +230,41 @@ tr.year td{border-bottom:1px solid var(--ink-3)}
 <h2><span class="num">Befund</span>Das Gesamturteil in drei Sätzen</h2>
 
 <p>Die <strong>technische Grundlage ist ausgezeichnet</strong> und über alle 50 Ansichten hinweg
-konsistent: jede Seite hat genau ein H1, ein Canonical, strukturierte Daten und liefert im Median
-in 0,26 Sekunden aus. Das ist keine Selbstverständlichkeit und der Hauptgrund, warum die
-Ortsseiten realistisch ranken können.</p>
+konsistent: jede Seite hat genau ein H1, ein Canonical, strukturierte Daten und liefert aus dem
+warmen Cache im Median in 0,03 Sekunden aus (0,30 s im ersten Durchgang nach einem Deploy). Das
+ist keine Selbstverständlichkeit und der Hauptgrund, warum die Ortsseiten realistisch ranken
+können.</p>
 
-<p>Der <strong>Bruch verläuft zwischen zwei Seitentypen</strong>. Ortsbezogene Seiten
-(Stadt, Land, Strand, Event, Beste-Städte) haben echten, einzigartigen Inhalt — 500 bis 12.000
-Wörter mit Messwerten — und sind wettbewerbsfähig. Die interaktiven App-Ansichten (Stundenwetter,
-Karte, Copilot, Langfrist) liefern serverseitig <em>null Messwerte</em>, weil sie hinter der
-Standortfreigabe liegen: für Google sind das Beschreibungstexte ohne Daten.</p>
+<p>Der <strong>Bruch zwischen App-Ansichten und Ortsseiten ist geschlossen</strong>. In der
+Erstfassung lieferten Karte, Langfrist, Unwetter und Copilot serverseitig null Messwerte; seit
+v1.11.3 rendert jede von ihnen eine Beispielprognose für einen Ankerort — gemessen 30 bis 66
+Werte je Seite, plus 81 bis 108 zusätzliche Wörter. Die Stundenansicht hatte diese Tabelle
+schon immer; die Erstfassung hat sie nur nicht gezählt, weil ihre Einheiten in der
+Spaltenüberschrift stehen („Temp (°C)") statt neben der Zahl. Aus vier „Beschreibungstexten"
+sind damit Datenseiten geworden, und das Urteil steigt für alle vier von <em>mittel</em> auf
+<em>gut</em>.</p>
 
-<p>Die <strong>schwerwiegendste Einschränkung ist nicht technisch, sondern betrieblich</strong>:
-sechs Ansichten sind leer, weil der Open-Meteo-Schlüssel fehlt. Das Gating arbeitet korrekt und
-setzt sie auf <code>noindex</code>, es entsteht also kein Schaden — aber sechs Ansichten können
-schlicht nicht ranken.</p>
+<p>Die <strong>schwerwiegendste Einschränkung ist nicht technisch, sondern betrieblich</strong> —
+und sie ist größer als berichtet: <strong>acht</strong> statt sechs Ansichten haben keinen
+Datenkern, weil das Open-Meteo-Tageskontingent erschöpft ist und kein API-Schlüssel gesetzt ist
+(nachgeprüft: der Endpunkt antwortet gerade mit <code>429 · Daily API request limit exceeded</code>,
+und <code>OPEN_METEO_API_KEY</code> ist in <code>.env</code> nicht gesetzt). Übersehen worden
+waren Pollen-Ort und Beste-Reisezeit-Ort; beide sind datengesteuert ausgeblendet, nicht bewusst.
+Das Gating arbeitet korrekt und setzt alle acht auf <code>noindex</code> — es entsteht kein
+Schaden, aber acht Ansichten können nicht ranken.</p>
 
 <h2><span class="num">Messwerte</span>Alle Ansichten im Überblick</h2>
 
 <p class="note">Sortiert nach Gruppen. <strong>Wörter</strong> = serverseitig gerenderter Text im
-<code>&lt;main&gt;</code>. <strong>Werte</strong> = konkrete Messgrößen mit Einheit (°, %, km/h …) —
-der Unterschied zwischen einer Datenseite und einem Beschreibungstext. <strong>hrefl</strong> =
-Einträge im hreflang-Cluster; 35 = voll lokalisiert, 2 = nur Englisch.</p>
+<code>&lt;main&gt;</code> (Tokenzahl). <strong>Werte</strong> = konkrete Messgrößen mit Einheit
+(°, %, km/h, hPa, mm …) <em>plus</em> Zahlen in Tabellen, deren Einheit in der Spaltenüberschrift
+steht — der Unterschied zwischen einer Datenseite und einem Beschreibungstext. <strong>Links</strong>
+= Anker im <code>&lt;body&gt;</code> (die Erstfassung zählte auch die 176–259 Preload-Verweise im
+<code>&lt;head&gt;</code> mit, weshalb Strand- und Länder-Hub dort zu hoch standen). Nicht gezählt
+werden Score-Notationen wie „94/100" — sie tragen keine physikalische Einheit; wo sie das Bild
+verändern (Outdoor-Score, Beste-Städte, Stadtseite), steht es im Text.
+<strong>hrefl</strong> = Einträge im hreflang-Cluster; 35 = voll lokalisiert, 2 = nur Englisch,
+0 = noindex (kein Cluster). <strong>Zeit</strong> = warme Auslieferung.</p>
 
 <div class="scroll">
 <table>
@@ -249,18 +277,93 @@ Einträge im hreflang-Cluster; 35 = voll lokalisiert, 2 = nur Englisch.</p>
 </div>
 <p class="note" style="font-size:13px">Urteil: <span class="v a">gut</span> realistische Chance auf
 Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbeit ·
-<span class="v c">nein</span> kann so nicht ranken · <span class="v n">n/a</span> soll nicht ranken (Rechtsseiten, Suche).</p>
+<span class="v c">nein</span> kann so nicht ranken · <span class="v n">n/a</span> soll nicht ranken
+(Rechtsseiten, Suche, bewusst ausgenommene Varianten). Schwelle für <em>gut</em>: ≥ 450 Wörter
+<em>oder</em> ≥ 20 Messwerte; für <em>mittel</em>: ≥ 250 Wörter.</p>
+
+<h2><span class="num">Urteile</span>Jedes „mittel" und jedes „nein" einzeln begründet</h2>
+
+<p class="note">22 der 50 Ansichten stehen unter <em>gut</em>. Die Sammelaussagen weiter unten
+erklären die Muster; hier steht für jede einzelne Ansicht, woran es konkret liegt — und ob die
+Ursache im Inhalt, in der Architektur oder im fehlenden Upstream-Kontingent liegt.</p>
+
+<h3>Zehn Ansichten: <span class="v b">mittel</span> — indexierbar, aber ohne Argument gegen die Konkurrenz</h3>
+
+<p class="note" style="font-size:13px">Gemeinsamer Nenner: 250–450 Wörter Erklärungstext und
+<strong>null bis neun Messwerte</strong>. Das reicht, um nicht als dünn zu gelten, aber nicht,
+um gegen eine Seite zu gewinnen, die die Zahl zeigt, nach der gesucht wurde.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Ansicht</th><th>Pfad</th><th>W.</th><th>Werte</th><th>hrefl</th><th style="text-align:left">Warum nur mittel</th></tr></thead>
+<tbody>
+<tr><td>Startseite (EN)</td><td>/</td><td>278</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Die Startseite zeigt Suche, Einstiege und Verweise — aber serverseitig <strong>keinen einzigen Wetterwert</strong>, weil das Dashboard hinter der Standortfreigabe liegt. Für „Wetter" als Kopfbegriff ist das chancenlos; sie trägt den Markennamen und verteilt Autorität. Das ist eine legitime Rolle, nur keine Ranking-Rolle.</td></tr>
+<tr><td>Startseite (DE)</td><td>/de</td><td>347</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Wie oben, mit 69 Wörtern mehr durch die längere deutsche Fassung. Seit v1.10.7 vollständig lokalisiert und mit <code>og:image</code> — die Substanz fehlt trotzdem, nicht die Übersetzung.</td></tr>
+<tr><td>Startseite (JA)</td><td>/ja</td><td>321</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Zusätzlich der kürzeste Title (36 Zeichen) und die kürzeste Description (73) im Katalog. Für Japanisch ist das <em>kein</em> Fehler — CJK-Zeichen sind doppelt breit, Google zeigt rund 35 davon. Die automatische „zu kurz"-Markierung der Tabelle ist hier ein Falschalarm und darf nicht nachgebessert werden.</td></tr>
+<tr><td>Karten-Layer Regen</td><td>/weather-maps/rain</td><td>315</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Erklärt den Radar-Layer in sieben Abschnitten, zeigt aber nichts davon: das Radar ist ein Client-Canvas, im HTML steht kein Niederschlagswert, kein Zeitstempel, kein Ort. „Regenradar" gewinnt, wer eine Karte <em>plus</em> Ortstext ausliefert.</td></tr>
+<tr><td>Karten-Prognose Land</td><td>/weather-map-forecast/de</td><td>324</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Doppelt benachteiligt: die Heatmap ist clientseitig (null Werte im HTML), und die Seite ist <strong>verwaist</strong> — nicht in der Sitemap, von keiner Seite verlinkt. Dazu ein 30-Zeichen-Title. Inhaltlich wäre sie mit dem Ausblick als SSR-Tabelle sofort „gut"; so ist sie für Google praktisch nicht existent. Betrifft 248 Länder.</td></tr>
+<tr><td>Reisewetter</td><td>/travel-weather</td><td>311</td><td>4</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Vier Messwerte auf 311 Wörtern. Zehn Zielorte sind serverseitig verlinkt — das ist die richtige Struktur, aber zu keinem davon steht eine Zahl. Für „Reisewetter Ziel X" entscheidet die Temperatur, nicht der Link.</td></tr>
+<tr><td>Ski Hub</td><td>/ski-weather</td><td>364</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">36 Abschnitte und 182 Links — als Verteiler stark. Aber kein einziger Schneewert im HTML, obwohl „Schneehöhe" genau der Begriff ist, nach dem gesucht wird. Erschwerend: die verlinkten Ski-Ortsseiten sind derzeit leer (siehe unten), der Hub führt also ins Nichts.</td></tr>
+<tr><td>Vergleich Hub</td><td>/weather-compare</td><td>323</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Erklärt das Vergleichsprinzip, zeigt kein Vergleichsergebnis. Zusätzlich nur 2 hreflang-Einträge — englischer Text für ein Format, das in jedem Markt funktioniert.</td></tr>
+<tr><td>Flugwetter</td><td>/aviation-weather</td><td>411</td><td>0</td><td>35</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Mit 411 Wörtern der reichste Text dieser Gruppe: METAR siebenmal, TAF dreimal, die Flugkategorien zwölfmal genannt und sauber definiert — und trotzdem null Werte. Definiert wird, was ein METAR ist; ausgeliefert wird keiner. Für eine Fachnische, in der nach dem konkreten Report gesucht wird, ist die Definition das schwächste Angebot.</td></tr>
+<tr><td>Flughafen</td><td>/airport-weather/&lt;IATA&gt;</td><td>265</td><td>9</td><td>2</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Nur 15 Wörter über der Schwelle, mit neun echten Werten. Der eigentliche Bremsklotz ist die Sprache: 8.606 Flughafenseiten existieren ausschließlich auf Englisch, obwohl Flughäfen weltweit gesucht werden. Sauber gelöst dagegen die Schreibweise — <code>/airport-weather/FRA</code> kanonisiert auf die Kleinschreibung, und die Sitemap führt bereits die kanonische Form.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Zwölf Ansichten: <span class="v c">nein</span> — zwei völlig verschiedene Ursachen</h3>
+
+<p class="note" style="font-size:13px">Acht davon sind <strong>nicht schlecht gebaut, sondern
+leer</strong>: das Seitengerüst inklusive Schema-Markup steht, es fehlen die Daten. Vier sind
+<strong>indexierbar und trotzdem zu dünn</strong> — das sind die einzigen vier, bei denen der
+Inhalt selbst das Problem ist.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Ansicht</th><th>Pfad</th><th>W.</th><th>Werte</th><th>Ursache</th><th style="text-align:left">Warum nein</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="6">Datenkern fehlt — Open-Meteo-Tageskontingent erschöpft, kein API-Schlüssel</td></tr>
+<tr><td>Luftqualität Ort</td><td>/air-quality/&lt;ort&gt;</td><td>16</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Sechzehn Wörter Fallback-Hinweis. Der teuerste Einzelposten: nach Sitemap 49.941 Seiten, fertiges <code>Dataset</code>-Markup, EU-AQI-Skala — alles vorhanden, nichts davon ausgeliefert.</td></tr>
+<tr><td>Pollen Ort</td><td>/pollen/&lt;ort&gt;</td><td>143</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">143 Wörter Rahmen ohne eine einzige Pollenzahl. In der Erstfassung fälschlich als „bewusst ausgenommen" geführt — tatsächlich entscheidet <code>cityDataRobots</code>, und Berlin (3,6 Mio. Einwohner) fällt allein an den fehlenden Daten heraus. „Pollenflug" ist ein Saisonbegriff mit erheblichem Volumen.</td></tr>
+<tr><td>Klima Ort</td><td>/climate/&lt;ort&gt;</td><td>33</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Klimanormale ändern sich kaum — das wäre die stabilste, am leichtesten zu cachende Datenseite der ganzen Site. Sie liefert 33 Wörter.</td></tr>
+<tr><td>Wetter-Historie</td><td>/weather-history/&lt;ort&gt;</td><td>13</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Dünnste Seite im Katalog. Dazu der zweitkürzeste Title (37 Zeichen) — beides folgenlos, solange <code>noindex</code> steht.</td></tr>
+<tr><td>Beste Reisezeit Ort</td><td>/best-time-to-visit/&lt;ort&gt;</td><td>18</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Ebenfalls in der Erstfassung fehlklassifiziert. 4.157 Seiten mit hoher kommerzieller Absicht („beste Reisezeit Bali") liefern 18 Wörter. Der Klimaabruf schlägt fehl, die Seite gated sich korrekt selbst aus.</td></tr>
+<tr><td>Ski Ort</td><td>/ski-weather/&lt;ort&gt;</td><td>14</td><td>0</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">14 Wörter. 112 Skigebiete; der Ski-Hub verlinkt sie prominent und schickt Autorität auf leere Seiten.</td></tr>
+<tr><td>Aktivität Wandern</td><td>/best-weather-for-hiking</td><td>260</td><td>2</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Hier ist es <strong>schlimmer als „leer"</strong>: während dieser Messreihe stand die Seite zwischenzeitlich mit 815 Wörtern, 32 Werten und <code>index, follow</code> — und war nach dem nächsten Cache-Ablauf wieder auf <code>noindex</code>. Eine Seite, die zwischen indexierbar und ausgeschlossen springt, sendet ein unzuverlässiges Signal; das ist ungünstiger als eine dauerhaft ausgeschlossene Seite.</td></tr>
+<tr><td>Aktivität Radfahren</td><td>/best-weather-for-cycling</td><td>256</td><td>2</td><td>leer</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Identisches Bild, identische Ursache: das Ranking braucht Prognosen für viele Städte auf einmal und ist damit als erstes vom Kontingent betroffen.</td></tr>
+<tr class="grp"><td colspan="6">Indexierbar, aber inhaltlich zu dünn — hier ist der Inhalt selbst die Ursache</td></tr>
+<tr><td>Städte-Verzeichnis</td><td>/weather-cities</td><td>165</td><td>0</td><td>dünn</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Der schwächste Hub der Site: 165 Wörter, 71 Links, 0 Werte, nur englisch. Das Länder-Verzeichnis zeigt am selben Muster, wie es geht — 1.827 Wörter, 319 Links, 496 Messwerte. Ein Städteverzeichnis ohne Temperaturspalte ist eine Linkliste, und Linklisten ranken nicht.</td></tr>
+<tr><td>Beste Reisezeit Hub</td><td>/best-time-to-visit</td><td>202</td><td>0</td><td>dünn</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">112 Links auf 202 Wörter eigenen Text. Das Verhältnis kippt die Seite in Richtung Verteiler — zumal die verlinkten Ortsseiten derzeit leer sind. Zwei Ebenen ohne Substanz übereinander.</td></tr>
+<tr><td>Outdoor-Score Ort</td><td>/outdoor-weather/&lt;ort&gt;</td><td>206</td><td>0</td><td>dünn</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Die Seite liefert durchaus Daten — fünf Aktivitätsscores („94/100") stehen serverseitig im HTML; die Werte-Spalte zählt Score-Notationen bewusst nicht mit, weil sie keine physikalische Einheit tragen. Das Problem ist die Substanz drumherum: 206 Wörter, davon der größte Teil Kartenbeschriftung, kein Text zur Einordnung — und nur 2 hreflang-Einträge bei 4.157 Seiten. Zwei Absätze Methodik und die Lokalisierung heben sie über die Linie.</td></tr>
+<tr><td>FAQ Ort</td><td>/faq/&lt;ort&gt;</td><td>229</td><td>9</td><td>dünn</td><td style="text-align:left;white-space:normal;font-family:var(--sans)">Neu abgerutscht: in der Erstfassung 242 Wörter (mittel), jetzt 229 (nein). Eine Seite, deren Urteil an zwölf Wörtern hängt, ist nicht abgesichert — beide Messungen liegen im Rauschen um die Schwelle. Mit <code>FAQPage</code>-Markup und neun echten Werten wäre sie mit zwei zusätzlichen Fragen dauerhaft über der Linie.</td></tr>
+</tbody>
+</table>
+</div>
+
+<blockquote><strong>Die Trennlinie ist wichtig für die Priorisierung.</strong> Von 22 Ansichten
+unter „gut" sind nur <strong>vier</strong> ein Inhaltsproblem, das Schreiben erfordert. Acht sind
+ein Betriebsproblem mit genau einer Ursache (ein fehlender API-Schlüssel), und die zehn „mittel"
+teilen fast alle dasselbe architektonische Muster: die Daten liegen hinter der Standortfreigabe
+oder in einem Client-Canvas. Für dieses Muster existiert seit v1.11.3 die Lösung —
+<code>ViewExampleForecast</code> hat vier Ansichten damit von <em>mittel</em> auf <em>gut</em>
+gehoben. Karten-Layer, Ski-Hub, Reisewetter und Flugwetter warten noch auf denselben Handgriff.</blockquote>
 
 <h2><span class="num">Lob</span>Was wirklich gut ist</h2>
 
 <div class="cards">
   <div class="card">
     <h4>Stadt-Wetter — die stärkste Ansicht der Site</h4>
-    <p class="u">/weather/&lt;land&gt;/&lt;stadt&gt; · 859 Wörter · 63 Messwerte · 17 Schema-Typen · 35 Sprachen</p>
+    <p class="u">/weather/&lt;land&gt;/&lt;stadt&gt; · 712–804 Wörter · 108–138 Messwerte · 17 Schema-Typen · 35 Sprachen</p>
     <p><span class="tag plus">Lob</span> Das ist eine mustergültige Programmatic-SEO-Seite. Sie hat
-    echte Daten statt Beschreibungen, einen FAQ-Block mit <code>FAQPage</code>-Markup, 109 interne
-    Links, den vollen Sprachcluster und lädt in 0,26 s. Die Kombination aus Datentiefe und
+    echte Daten statt Beschreibungen, einen FAQ-Block mit <code>FAQPage</code>-Markup, rund 105 interne
+    Links, den vollen Sprachcluster und lädt warm in 0,03 s. Die Kombination aus Datentiefe und
     Lokalisierung findet man bei den wenigsten Wettbewerbern.</p>
+    <p><span class="tag minus">Kritik</span> Die Wortzahl schwankt: derselbe Ort lieferte in vier
+    Messungen 610 bis 863 Wörter, weil einzelne Datenblöcke ausfallen, wenn der Upstream nicht
+    antwortet. Beim ersten Abruf nach einem Deploy fiel Berlin sogar auf den Thin-Fallback zurück
+    und kam mit <code>noindex</code> — ein Zustand, den ein Crawler treffen kann. Der
+    Selbstheilungspfad greift danach, aber die Seite ist nicht so stabil, wie eine einzelne
+    Messung suggeriert.</p>
     <p><span class="tag rank">Ranking</span> Für Long-Tail-Anfragen („Wetter Gießen 16 Tage",
     kleinere Orte, fremdsprachige Ortsnamen) ist Seite 1 realistisch. Für Kopfbegriffe wie „Wetter
     Berlin" nicht — dort stehen wetter.com, wetter.de und der DWD mit Jahrzehnten an Domain-Autorität.
@@ -268,9 +371,11 @@ Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbe
   </div>
   <div class="card">
     <h4>Event-Wetter — inhaltlich die reichste Seite</h4>
-    <p class="u">/event-weather · 12.219 Wörter · 790 interne Links</p>
-    <p><span class="tag plus">Lob</span> 12.000 Wörter faktentreuer Kontext zu 215 Veranstaltungen
-    sind ein echter Wettbewerbsvorteil. „Wetter Oktoberfest" oder „Wimbledon Regen" sind Nischen mit
+    <p class="u">/event-weather · 12.217 Wörter · 799 interne Links · 723 verlinkte Veranstaltungen</p>
+    <p><span class="tag plus">Lob</span> 12.000 Wörter faktentreuer Kontext zu 723 Veranstaltungen
+    sind ein echter Wettbewerbsvorteil. (Die Erstfassung nannte 215 — das ist die Zahl der Events
+    mit redaktionellem Kontexttext, nicht die des Bestands; nachgezählt sind es 723 verlinkte
+    Event-Seiten.) „Wetter Oktoberfest" oder „Wimbledon Regen" sind Nischen mit
     Suchvolumen und schwacher Konkurrenz — hier kann die Seite gewinnen, nicht nur mithalten.</p>
     <p><span class="tag minus">Kritik</span> Nur 2 hreflang-Einträge: der gesamte Bestand existiert
     ausschließlich auf Englisch. Bei Veranstaltungen mit klar nationalem Publikum — Oktoberfest,
@@ -278,15 +383,19 @@ Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbe
   </div>
   <div class="card">
     <h4>Länder-Verzeichnis und Land — saubere Hub-Architektur</h4>
-    <p class="u">/weather-countries 1.827 Wörter · 554 Links · /country/&lt;land&gt; 589 Wörter · 148 Links</p>
+    <p class="u">/weather-countries 1.827 Wörter · 496 Messwerte · 319 Links · /country/&lt;land&gt; 566 Wörter · 120 Messwerte · 154 Links</p>
     <p><span class="tag plus">Lob</span> Die Verteiler leisten genau das, was ein Hub leisten muss:
     viele Links auf tiefere Seiten, dabei selbst genug eigener Text, um nicht als Linkliste zu
     gelten. Die Länderseite trägt zusätzlich den vollen Sprachcluster.</p>
+    <p><span class="tag plus">Korrektur nach oben</span> Die Erstfassung wies beide mit
+    <em>0 Messwerten</em> aus — tatsächlich zeigt das Länder-Verzeichnis für jedes der 248 Länder
+    Höchst- und Tiefstwert (496 Werte), die Länderseite 120. Beide sind Datenseiten, keine
+    Linklisten; der Zähler hatte nur jede blanke Gradangabe übersehen.</p>
   </div>
   <div class="card">
     <h4>Strand-Hub — Verlinkungsdichte auf Spitzenniveau</h4>
-    <p class="u">/beach-weather · 4.376 Wörter · 180 Abschnitte · 2.297 interne Links</p>
-    <p><span class="tag plus">Lob</span> 2.297 Links machen diesen Hub zum stärksten Verteiler der
+    <p class="u">/beach-weather · 4.373 Wörter · 180 Abschnitte · 2.125 interne Links</p>
+    <p><span class="tag plus">Lob</span> 2.125 Anker machen diesen Hub zum stärksten Verteiler der
     Site. Die Strand-Detailseiten profitieren unmittelbar davon.</p>
     <p><span class="tag minus">Kritik</span> 167 KB komprimiert sind vertretbar, die DOM-Größe ist es
     weniger — auf schwachen Telefonen kostet das Parsen Interaktivität. Kein akuter Handlungsbedarf,
@@ -298,44 +407,70 @@ Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbe
 
 <div class="cards">
   <div class="card">
-    <h4>Sechs Ansichten sind leer — und das ist der teuerste Posten</h4>
-    <p class="u">/air-quality/&lt;ort&gt; · /climate/&lt;ort&gt; · /weather-history/&lt;ort&gt; · /ski-weather/&lt;ort&gt; · /best-weather-for-hiking · /best-weather-for-cycling</p>
-    <p><span class="tag minus">Kritik</span> Diese Seiten liefern 13 bis 33 Wörter — nur den
+    <h4>Acht Ansichten haben keinen Datenkern — und das ist der teuerste Posten</h4>
+    <p class="u">/air-quality/&lt;ort&gt; · /pollen/&lt;ort&gt; · /climate/&lt;ort&gt; · /weather-history/&lt;ort&gt; · /best-time-to-visit/&lt;ort&gt; · /ski-weather/&lt;ort&gt; · /best-weather-for-hiking · /best-weather-for-cycling</p>
+    <p><span class="tag minus">Kritik</span> Sechs davon liefern 13 bis 143 Wörter — nur den
     Fallback-Hinweis. Ursache ist das erschöpfte Open-Meteo-Tageskontingent, weil kein API-Schlüssel
-    gesetzt ist. Betroffen sind genau die Ansichten ohne Ersatzquelle.</p>
-    <p><span class="tag plus">Lob</span> Das Thin-Content-Gating funktioniert einwandfrei: alle sechs
+    gesetzt ist; direkt gegen den Anbieter geprüft antwortet er mit
+    <code>429 · Daily API request limit exceeded</code>. Betroffen sind genau die Ansichten ohne
+    Ersatzquelle: die Stadtprognose überlebt, weil sie auf MET Norway ausweichen kann.</p>
+    <p><span class="tag minus">Zwei mehr als berichtet</span> Die Erstfassung zählte sechs.
+    <strong>Pollen-Ort</strong> und <strong>Beste-Reisezeit-Ort</strong> fehlten und wurden im
+    Ertragsteil sogar als „bewusst vom Index ausgenommen" geführt. Das stimmt nicht: beide laufen
+    über <code>cityDataRobots</code>, also über dieselbe Datenprüfung — Berlin hat 3,6 Mio.
+    Einwohner und fällt nur deshalb heraus, weil die Pollendaten fehlen. Bewusst ausgenommen sind
+    ausschließlich die Vergleichs-Variante und das Wetter-News-Sammelthema.</p>
+    <p><span class="tag minus">Flackernd, nicht dauerhaft leer</span> Wandern und Radfahren waren
+    während dieser Messreihe zwischenzeitlich <em>voll</em> — 815 Wörter, 32 Messwerte,
+    <code>index, follow</code>, 35 Sprachen — und nach dem nächsten Cache-Ablauf wieder leer. Eine
+    Seite, die zwischen indexierbar und noindex hin- und herspringt, ist für Google schlechter als
+    eine dauerhaft ausgeschlossene: das Signal ist unzuverlässig.</p>
+    <p><span class="tag plus">Lob</span> Das Thin-Content-Gating funktioniert einwandfrei: alle acht
     stehen auf <code>noindex</code>. Es entsteht also <em>kein</em> Ranking-Schaden — Google sieht
     keine dünnen Seiten. Der Verlust ist entgangene Chance, nicht Abstrafung.</p>
     <p><span class="tag rank">Ranking</span> Aktuell unmöglich. Mit Schlüssel wären Luftqualität und
     Klima sofort konkurrenzfähig, weil die Seitengerüste inklusive Schema-Markup fertig stehen.</p>
   </div>
   <div class="card">
-    <h4>App-Ansichten liefern Google keine Daten</h4>
-    <p class="u">/hourly-weather · /weather-map · /long-range-forecast · /weather-copilot · /severe-weather</p>
-    <p><span class="tag minus">Kritik</span> Diese fünf haben 274 bis 402 Wörter, aber
-    <strong>null Messwerte</strong> im serverseitigen HTML. Der Crawler liest eine Erklärung, wie
-    die Ansicht funktioniert — nicht die Ansicht selbst. Sie liegen hinter der Standortfreigabe,
-    was für Nutzer richtig, für Suchmaschinen aber ein leeres Blatt ist.</p>
-    <p><span class="tag rank">Ranking</span> Für generische Begriffe („stündliches Wetter",
-    „Wetterkarte") chancenlos gegen Seiten, die echte Werte zeigen. Der Ausweg wäre ein
-    serverseitig gerendertes Beispiel für einen Ankerort — das Muster existiert bereits in
-    <code>ExampleUntilLocated</code> auf der Stundenansicht und müsste nur auf die übrigen
-    übertragen werden.</p>
+    <h4>App-Ansichten liefern Google jetzt Daten — behoben in v1.11.3</h4>
+    <p class="u">/weather-map 476 W./66 Werte · /severe-weather 491/30 · /long-range-forecast 362/33 · /weather-copilot 362/30 · /hourly-weather 402/96</p>
+    <p><span class="tag plus">Behoben</span> Der Befund der Erstfassung — fünf Ansichten mit
+    <strong>null Messwerten</strong> — gilt nicht mehr. <code>ViewExampleForecast</code> rendert
+    serverseitig eine Beispielprognose für einen Ankerort und blendet sie clientseitig aus, sobald
+    der echte Standort steht. Karte und Copilot bekommen einen Tagesstreifen, Langfrist den
+    Zwei-Wochen-Ausblick, Unwetter die Wind-, Böen- und UV-Spalten. Alle vier steigen von
+    <em>mittel</em> auf <em>gut</em>.</p>
+    <p><span class="tag minus">Fehler der Erstfassung</span> Die Stundenansicht stand dort
+    ebenfalls mit 0 Werten — falsch. Sie rendert seit jeher eine 24-Zeilen-Tabelle; deren Einheiten
+    stehen nur in der Spaltenüberschrift („Temp (°C)"), und der Zähler suchte die Einheit neben der
+    Zahl. Gemessen sind es 96 Werte.</p>
+    <p><span class="tag minus">Bleibende Grenze</span> Die Beispieltabelle ist <em>englisch</em> —
+    Spaltenköpfe, Wochentage, Wetterlagen — und steht so auch auf den 34 lokalisierten Zwillingen.
+    Der Ankerort ist fest London. Für den deutschen Markt zeigt <code>/de/weather-map</code> damit
+    eine englische Tabelle für eine britische Stadt. Das ist besser als keine Daten, aber es ist
+    nicht die Seite, die in Deutschland gewinnt.</p>
   </div>
   <div class="card">
-    <h4>Zu kurze Titles verschenken Fläche im Suchergebnis</h4>
-    <p class="u">Suche 29 · Stundenwetter 30 · Flugwetter 31 · Copilot 33 · Profi-Wetter 37 · Kontakt 37</p>
-    <p><span class="tag minus">Kritik</span> Google zeigt rund 55–60 Zeichen. Ein Title mit 30
-    Zeichen lässt die Hälfte ungenutzt — Platz, der für Suchbegriffe zur Verfügung stünde.
-    „Flugwetter — Weathervio" nennt weder METAR noch TAF noch Flugplatz.</p>
-    <p><span class="tag minus">Kritik</span> Umgekehrt ist die Description des Oktoberfests mit 223
-    Zeichen zu lang und wird mitten im Satz abgeschnitten.</p>
-    <p><span class="tag plus">Lob</span> Die Ortsseiten liegen mit 69–82 Zeichen im Title und
-    142–183 im Text genau richtig.</p>
+    <h4>Titles: behoben in v1.11.2 — bis auf die Länderseiten des Ausblicks</h4>
+    <p class="u">Erstfassung: Suche 29 · Stundenwetter 30 · Flugwetter 31 · Copilot 33 → jetzt 61 · 59 · 60 · 60</p>
+    <p><span class="tag plus">Behoben</span> Die sechs beanstandeten Titles liegen jetzt zwischen
+    55 und 61 Zeichen; keiner verdoppelt mehr den Markennamen. Die Oktoberfest-Description ist von
+    223 auf 157 Zeichen gekürzt. Über alle 50 Ansichten liegt kein Title mehr über 69 Zeichen.</p>
+    <p><span class="tag minus">Offen</span> Drei bleiben zu kurz — und der wichtigste war in der
+    Erstfassung gar nicht sichtbar: <strong>die Länderseite des 16-Tage-Ausblicks</strong>
+    (<code>/weather-map-forecast/de</code>) trägt „Germany 16-Day Weather Outlook" = 30 Zeichen ohne
+    Markenzusatz. Das betrifft 248 Seiten. Dazu Wetter-Historie 37 und Luftqualität-Ort 40 — beide
+    allerdings ohnehin auf <code>noindex</code>. Die japanische Startseite steht mit 36 Zeichen
+    ebenfalls in der Tabelle als „zu kurz": das ist ein Falschalarm der Schwelle, denn CJK-Zeichen
+    sind doppelt breit und Google zeigt davon rund 35.</p>
+    <p><span class="tag plus">Messkorrektur</span> Die Erstfassung hat alle Titles 4–6 Zeichen zu
+    lang gemeldet: die Ausgabe wurde mit der Windows-Codepage statt UTF-8 dekodiert, wodurch jeder
+    Gedankenstrich als drei und jeder Umlaut als zwei Zeichen zählte. Die dort gelobten „69–82
+    Zeichen" der Ortsseiten sind in Wahrheit 61–65 — ebenfalls gut, aber anders.</p>
   </div>
   <div class="card">
     <h4>16 Ansichten existieren nur auf Englisch</h4>
-    <p class="u">Luftqualität-, Pollen-, Klima-, Event-, Vergleichs-Hub · Städte-/Länder-Verzeichnis · Flughafen · FAQ · Rechtsseiten</p>
+    <p class="u">Luftqualität-, Pollen-, Klima-, Event-, Vergleichs-Hub · Oktoberfest · Wetter-Rekorde · Outdoor-Score · Städte-/Länder-Verzeichnis · Flughafen · Orts-FAQ · vier Rechtsseiten</p>
     <p><span class="tag minus">Kritik</span> Diese Seiten haben 2 hreflang-Einträge statt 35, sind
     also für keinen nicht-englischen Markt aufgestellt. Beim Luftqualitäts-Hub (572 Wörter) und
     Pollen-Hub (550 Wörter) ist das schade, weil der Inhalt gut ist — „Pollenflug" ist im
@@ -345,19 +480,60 @@ Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbe
     konsolidiert, nicht versehentlich doppelt.</p>
   </div>
   <div class="card">
-    <h4>Vergleichsseite: Canonical zeigt auf eine andere URL</h4>
-    <p class="u">/weather-compare/berlin-vs-munich → canonical /weather-compare/berlin-vs-munchen</p>
-    <p><span class="tag minus">Kritik</span> Aufgerufen wird <code>berlin-vs-munich</code>, das
-    Canonical nennt <code>berlin-vs-munchen</code> — den Slug der Null-Einwohner-Zeile von München.
-    Die H1 sagt korrekt „Berlin vs Munich". Da die Seite ohnehin <code>noindex</code> ist, entsteht
-    kein unmittelbarer Schaden, aber es ist ein Widerspruch im eigenen Signal.</p>
+    <h4>Vergleichsseite: die indexierbare Variante steht auf der falschen Zeile</h4>
+    <p class="u">/weather-compare/berlin-vs-munich (noindex) → canonical /weather-compare/berlin-vs-munchen (indexierbar)</p>
+    <p><span class="tag minus">Kritik</span> In der Datenbank nachgeprüft: <code>munich</code> ist
+    der Slug von München mit <strong>1.505.005</strong> Einwohnern (ID 2867714),
+    <code>munchen</code> der einer zweiten München-Zeile mit <strong>0</strong> Einwohnern
+    (ID 2867711). Kanonisiert wird auf die Null-Zeile — und <em>diese</em> Seite ist die
+    indexierbare. Die Erstfassung nannte den Befund richtig, unterschätzte ihn aber: nicht die
+    aufgerufene Seite ist das Problem, sondern dass die Seite, die in den Index geht, auf einem
+    Dubletteneintrag beruht.</p>
+    <p><span class="tag minus">Folge</span> Auf der Zielseite sagt der Title „Berlin vs München",
+    die H1 „Berlin vs Munich". Uneinheitliche Ortsnamen in Title und Überschrift schwächen genau
+    die Übereinstimmung, die ein Vergleichs-Keyword braucht.</p>
+  </div>
+  <div class="card">
+    <h4>Neu gefunden: 248 Länderseiten des Ausblicks sind verwaist</h4>
+    <p class="u">/weather-map-forecast/&lt;cc&gt; · indexierbar · eigenes H1 · eigenes Canonical · in keiner Sitemap · null interne Links</p>
+    <p><span class="tag minus">Kritik</span> Die Länderseiten des 16-Tage-Ausblicks sind vollwertige
+    Seiten: eigener Title, eigene H1 („Germany — 16-Day Weather Outlook"), Selbst-Canonical,
+    <code>index, follow</code>, voller Sprachcluster. Trotzdem stehen sie in <em>keiner</em>
+    Sitemap — die Sitemap kennt nur den Hub — und <em>keine</em> Seite der Site verlinkt sie:
+    geprüft auf Startseite, Karte, Karten-Layer, Länderseite, Länder-Verzeichnis und dem Hub selbst,
+    überall null Treffer. Der Länderumschalter läuft clientseitig über den Router.</p>
+    <p><span class="tag rank">Ranking</span> Nicht auffindbar heißt nicht indexiert. 248 fertige
+    Seiten liegen brach; sie in die Sitemap aufzunehmen und vom Hub aus zu verlinken ist Arbeit von
+    Minuten.</p>
+    <p><span class="tag minus">Nebenbefund</span> Jeder beliebige Slug — <code>/weather-map-forecast/xyz123</code>
+    — antwortet mit 200, <code>index, follow</code> und dem Inhalt des Hubs. Das Canonical zeigt
+    korrekt auf den Hub, es entsteht also kein Duplikat im Index, aber es ist ein Soft-404: eine
+    404 wäre das richtige Signal.</p>
+  </div>
+  <div class="card">
+    <h4>Neu gefunden: der Länder-Hub lädt 1,4 MB Flaggen mit hoher Priorität vor</h4>
+    <p class="u">/weather-countries: 248 <code>&lt;link rel="preload" as="image"&gt;</code> · 1.372 KB komprimiert · /beach-weather: 176 Preloads</p>
+    <p><span class="tag minus">Kritik</span> Im <code>&lt;head&gt;</code> des Länder-Verzeichnisses
+    stehen 251 Preload-Verweise, 248 davon Flaggen. Preload heißt <em>höchste</em> Priorität: der
+    Browser zieht 1,4 MB Bilddaten los, bevor er weiß, was das LCP-Element ist. Der Median einer
+    Flagge liegt bei 592 Byte, aber der Rand ist schwer — <code>sv.svg</code> allein wiegt 249 KB
+    unkomprimiert. Auf dem Strand-Hub dasselbe Muster mit 176 Preloads.</p>
+    <p><span class="tag rank">Ranking</span> Core Web Vitals sind ein bestätigter Rankingfaktor,
+    und das trifft genau die zwei Hubs, die als stärkste Verteiler gelobt werden. Die Flaggen sind
+    zu Recht lokal gebündelt; sie gehören nur nicht alle in den Vorlade-Kopf. <code>loading="lazy"</code>
+    plus <code>fetchpriority="low"</code> unterhalb des ersten Bildschirms löst es.</p>
   </div>
   <div class="card">
     <h4>Dünne Verteiler</h4>
-    <p class="u">/weather-cities 165 Wörter · /best-time-to-visit 202 Wörter · /outdoor-weather/&lt;ort&gt; 206 Wörter</p>
-    <p><span class="tag minus">Kritik</span> Das Städte-Verzeichnis hat mit 165 Wörtern und 68 Links
-    zu wenig Substanz für einen Hub — zum Vergleich: das Länder-Verzeichnis kommt auf 1.827 Wörter
-    und 554 Links. Der Beste-Reisezeit-Hub hat zwar 132 Links, aber nur 202 Wörter eigenen Text.</p>
+    <p class="u">/weather-cities 165 Wörter · /best-time-to-visit 202 Wörter · /outdoor-weather/&lt;ort&gt; 206 Wörter · /faq/&lt;ort&gt; 229 Wörter</p>
+    <p><span class="tag minus">Kritik</span> Das Städte-Verzeichnis hat mit 165 Wörtern und 71 Links
+    zu wenig Substanz für einen Hub — zum Vergleich: das Länder-Verzeichnis kommt auf 1.827 Wörter,
+    319 Links und 496 Messwerte. Der Beste-Reisezeit-Hub hat zwar 112 Links, aber nur 202 Wörter
+    eigenen Text.</p>
+    <p><span class="tag minus">Neu in dieser Fassung</span> Die Orts-FAQ rutscht mit 229 Wörtern
+    unter die 250er-Schwelle und damit von <em>mittel</em> auf <em>nein</em>. Sie lag schon in der
+    Erstfassung mit 242 Wörtern nur knapp darüber — eine Seite, deren Urteil von zwölf Wörtern
+    abhängt, ist inhaltlich nicht abgesichert.</p>
     <p><span class="tag rank">Ranking</span> Solche Seiten ranken selten selbst; sie leiten Autorität
     weiter. Das ist legitim — sie sollten dann aber nicht mit generischen Begriffen konkurrieren
     wollen.</p>
@@ -366,7 +542,7 @@ Seite 1 im Long-Tail · <span class="v b">mittel</span> rankt nur mit Zusatzarbe
 
 <h2><span class="num">Vergleich</span>Inhaltstiefe je Ansicht</h2>
 <p class="note">Serverseitig gerenderte Wörter, <strong>Wurzelskala</strong> — linear würde der
-Event-Hub mit 12.219 Wörtern alles andere zu Splittern zusammendrücken. Die Schwelle, ab der eine
+Event-Hub mit 12.217 Wörtern alles andere zu Splittern zusammendrücken. Die Schwelle, ab der eine
 Seite als eigenständiger Inhalt durchgeht, liegt erfahrungsgemäß bei etwa 300 Wörtern.</p>
 <div class="bars" id="bars"></div>
 
@@ -409,6 +585,27 @@ gemessen); und die gemeldeten 2,3 MB Seitengewicht sind komprimiert 167 KB. Beim
 Auswertung fiel zudem eine Regression aus meiner eigenen Arbeit auf — die lokalisierten Startseiten
 hatten kein <code>og:image</code> mehr; das ist in v1.10.8 behoben.</blockquote>
 
+<h3>Und was die Nachmessung gegen v1.11.3 ergeben hat</h3>
+
+<div class="delta">
+  <div class="d"><span class="k">App-Ansichten mit Messwerten</span>
+    <span class="from">0 / 5</span><span class="arrow">→</span><span class="to">5 / 5</span>
+    <p class="note" style="font-size:12.5px;margin:8px 0 0">Karte 66, Unwetter 30, Langfrist 33,
+    Copilot 30 Werte durch v1.11.3 — die Stundenansicht hatte ihre 96 schon immer.</p></div>
+  <div class="d"><span class="k">Urteil „gut"</span>
+    <span class="from">14</span><span class="arrow">→</span><span class="to">21</span>
+    <p class="note" style="font-size:12.5px;margin:8px 0 0">Vier App-Ansichten durch echte Daten,
+    drei Hubs durch die korrigierte Werte-Zählung.</p></div>
+  <div class="d"><span class="k">Kürzester Title</span>
+    <span class="from">29</span><span class="arrow">→</span><span class="to">30</span>
+    <p class="note" style="font-size:12.5px;margin:8px 0 0">Die sechs gemeldeten sind behoben; die
+    Länderseite des Ausblicks trat an ihre Stelle — sie war zuvor nie gemessen worden.</p></div>
+  <div class="d"><span class="k">Ansichten ohne Datenkern</span>
+    <span class="from">6</span><span class="arrow">→</span><span class="to">8</span>
+    <p class="note" style="font-size:12.5px;margin:8px 0 0">Pollen-Ort und Beste-Reisezeit-Ort
+    kommen dazu; sie waren als bewusste Entscheidung fehlklassifiziert.</p></div>
+</div>
+
 <h2><span class="num">Ertrag</span>Was jede Ansicht verdienen kann</h2>
 
 <div class="warnbox">
@@ -433,9 +630,10 @@ tatsächlich erhoben und den Rest modelliert:</p>
       mit den echten Breakpoints aus <code>AD_FORMAT</code>: Banner ab 640 px, Rechteck ab 768 px,
       Sidebar ab 1024 px, Mobil-Banner unter 640 px, In-Article überall.</li>
       <li><strong>Seitenmengen je Familie</strong> — 128.662 indexierbare Städte aus der Datenbank,
-      der Rest aus den Sitemap-Dateien: 8.606 Flughäfen, 4.157 Reiseziele, 2.055 Strände,
-      1.976 Klimaseiten, 1.024 Vergleiche, 723 Events, 461 Regionen, 309 Pollen, 248 Länder,
-      112 Skigebiete.</li>
+      der Rest aus den Sitemap-Dateien: 49.941 Luftqualitätsseiten, 8.606 Flughäfen, 4.157 Reiseziele,
+      2.055 Strände, 1.976 Klimaseiten, 1.024 Vergleichs-Empfehlungen, 725 Events, 461 Regionen,
+      309 Pollen, 248 Länder, 112 Skigebiete. Nicht im Modell: 377.475 Variantenseiten und 12.289
+      weitere Vergleiche — beide überwiegend noindex.</li>
     </ul>
   </div>
   <div class="col">
@@ -577,7 +775,7 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
 <div class="cards">
   <div class="card">
     <h4>Event-Hub: von null auf die dichteste Nicht-Städteseite</h4>
-    <p class="u">/event-weather · 12.219 Wörter · 723 Karten · jetzt 3 Plätze mobil, 2 Desktop</p>
+    <p class="u">/event-weather · 12.217 Wörter · 723 Karten · jetzt 3 Plätze mobil, 2 Desktop</p>
     <p><span class="tag plus">Behoben</span> Die längste Seite der Site trug keine einzige
     Anzeige. Jetzt sitzen zwei In-Article-Einheiten <em>zwischen</em> den Regionsabschnitten —
     nie innerhalb eines Karten-Gitters — plus ein mobiler Banner nach der ersten Region.</p>
@@ -599,7 +797,7 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
   <div class="card">
     <h4>Die Städteseite trägt das Geschäft — allein durch ihre Menge</h4>
     <p class="u">128.662 indexierbare Seiten · 4 Plätze mobil · 6 Plätze Desktop · höchster RPM</p>
-    <p><span class="tag plus">Lob</span> Sechs Plätze bei 859 Wörtern ist eine vertretbare Dichte,
+    <p><span class="tag plus">Lob</span> Sechs Plätze bei 712–804 Wörtern ist eine vertretbare Dichte,
     und sie sitzen zwischen den Blöcken statt über den Wetterdaten. Mit dem höchsten RPM des
     Katalogs und der größten Seitenmenge kommt aus dieser Familie der Großteil des Ertrags.</p>
     <p><span class="tag minus">Kritik</span> Genau das ist das Risiko: fällt sie im Ranking
@@ -619,18 +817,18 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
     aber sie ist bezahlt.</p>
   </div>
   <div class="card">
-    <h4>Die sechs leeren Ansichten kosten weiterhin doppelt</h4>
-    <p class="u">Luftqualität, Klima, Historie, Ski-Ort, Wandern, Radfahren</p>
+    <h4>Die acht leeren Ansichten kosten weiterhin doppelt</h4>
+    <p class="u">Luftqualität, Pollen, Klima, Historie, Beste-Reisezeit, Ski-Ort, Wandern, Radfahren · zusammen 15 mobile Plätze</p>
     <p><span class="tag minus">Kritik</span> Sie sind <code>noindex</code>, ziehen also keinen
-    Besuch — und tragen zusammen Anzeigenplätze, die nie ausgeliefert werden. Der Ski-Ort hat
-    durch diese Runde sogar einen Platz dazubekommen, der bis zum API-Schlüssel wirkungslos
-    bleibt. Die Luftqualitätsfamilie umfasst rund 34.000 Seiten.</p>
+    Besuch — und tragen zusammen 15 mobile Anzeigenplätze, die nie ausgeliefert werden. Der Ski-Ort
+    hat durch diese Runde sogar einen Platz dazubekommen, der bis zum API-Schlüssel wirkungslos
+    bleibt. Die Luftqualitätsfamilie umfasst nach Sitemap 49.941 Seiten — die Erstfassung rechnete mit 34.000.</p>
     <p><span class="tag rank">Wirkung</span> Der Open-Meteo-Schlüssel bleibt die größte
     Einzelentscheidung: er schaltet Reichweite <em>und</em> Fläche gleichzeitig frei.</p>
   </div>
   <div class="card">
     <h4>Eine Ansicht ohne Ertrag hat fast nie „keine Anzeigen"</h4>
-    <p class="u">13 Ansichten mit 0 € · davon tragen 12 sehr wohl Anzeigenplätze</p>
+    <p class="u">17 Ansichten mit 0 € · davon tragen 12 sehr wohl Anzeigenplätze</p>
     <p><span class="tag minus">Darstellungsfehler</span> Die Matrix zeigte für all diese Zeilen
     denselben Strich und verschwieg damit drei völlig verschiedene Ursachen. Sie sind jetzt
     ausgewiesen, zusammen mit der tatsächlichen Zahl der Plätze.</p>
@@ -638,11 +836,12 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
     Suche — bewusst so. <strong>Stadt-Wetter (klein)</strong> und <strong>(DE)</strong> tragen 4
     mobile und 6 Desktop-Plätze; sie stehen nur deshalb auf 0, weil sie zur selben Familie gehören
     wie die Hauptzeile und sonst dreifach gezählt würden.</p>
-    <p><span class="tag minus">Der teure Fall</span> Sechs Ansichten — Luftqualität, Klima,
-    Historie, Ski-Ort, Wandern, Radfahren — tragen zusammen 10 Plätze und stehen trotzdem auf 0,
-    weil sie mangels Open-Meteo-Schlüssel leer und damit <code>noindex</code> sind. Fünf weitere
-    (Pollen-Ort, Beste-Reisezeit-Ort, Vergleich, Wetter-News) sind bewusst vom Index ausgenommen.
-    In beiden Fällen ist die Fläche da — es fehlt der Besuch.</p>
+    <p><span class="tag minus">Der teure Fall</span> Acht Ansichten — Luftqualität, Pollen, Klima,
+    Historie, Beste-Reisezeit, Ski-Ort, Wandern, Radfahren — tragen zusammen 15 mobile Plätze und
+    stehen trotzdem auf 0, weil sie mangels Open-Meteo-Schlüssel leer und damit <code>noindex</code>
+    sind. Nur zwei weitere (Vergleichs-Variante, Wetter-News) sind wirklich bewusst vom Index
+    ausgenommen — Pollen-Ort und Beste-Reisezeit-Ort standen hier zu Unrecht in dieser Spalte, sie
+    gehören zum teuren Fall. In beiden Fällen ist die Fläche da — es fehlt der Besuch.</p>
   </div>
   <div class="card">
     <h4>Eine Korrektur an der ersten Fassung</h4>
@@ -658,35 +857,52 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
 
 <h2><span class="num">Empfehlung</span>Reihenfolge nach Wirkung</h2>
 
-<p><strong>1. Open-Meteo-Schlüssel setzen.</strong> Einzige Maßnahme, die sechs Ansichten von
-„kann nicht ranken" auf „konkurrenzfähig" hebt. Kein Code nötig — Betreiber-Entscheidung.</p>
+<p><strong>1. Open-Meteo-Schlüssel setzen.</strong> Einzige Maßnahme, die <em>acht</em> Ansichten
+von „kann nicht ranken" auf „konkurrenzfähig" hebt, und sie beendet zugleich das Flackern von
+Wandern und Radfahren zwischen indexierbar und noindex. Kein Code nötig — Betreiber-Entscheidung.
+Unverändert der größte Hebel im Katalog.</p>
 
-<p><strong>2. Serverseitige Beispieldaten für die App-Ansichten.</strong> Das Muster existiert
-(<code>ExampleUntilLocated</code>); es auf Karte, Langfrist, Unwetter und Copilot zu übertragen
-verwandelt fünf Beschreibungstexte in Datenseiten.</p>
+<p><strong>2. Die 248 Länderseiten des Ausblicks auffindbar machen.</strong> Sie sind fertig,
+indexierbar und vollständig verwaist: in keiner Sitemap, von keiner Seite verlinkt. Sitemap-Eintrag
+plus eine crawlbare Länderliste auf dem Hub — der billigste Zugewinn in dieser Liste. Denselben
+Handgriff sollte der 30-Zeichen-Title mitnehmen.</p>
 
-<p><strong>3. Titles auf 55–60 Zeichen bringen.</strong> Sechs Seiten verschenken derzeit die Hälfte
-ihrer Fläche im Suchergebnis. Geringster Aufwand im ganzen Katalog.</p>
+<p><strong>3. Flaggen-Preloads auf den beiden großen Hubs abstellen.</strong> 248 bzw. 176
+<code>preload</code>-Bilder im <code>&lt;head&gt;</code>, 1,4 MB davon auf dem Länder-Hub, gehen
+direkt gegen die Core Web Vitals der zwei stärksten Verteiler.</p>
 
-<p><strong>4. Luftqualitäts-, Pollen- und Event-Hub lokalisieren.</strong> Guter Inhalt, der in 33
+<p><strong>4. Beispieldaten der App-Ansichten lokalisieren.</strong> v1.11.3 hat das große Problem
+gelöst; die Tabelle ist aber englisch und zeigt in allen 34 Sprachen London. Übersetzte
+Spaltenköpfe und ein Ankerort je Sprachraum machen aus einer Krücke ein Argument.</p>
+
+<p><strong>5. Luftqualitäts-, Pollen- und Event-Hub lokalisieren.</strong> Guter Inhalt, der in 33
 Märkten nicht ankommt. „Pollenflug" allein rechtfertigt den Aufwand im deutschsprachigen Raum.</p>
 
-<p><strong>5. Städte-Verzeichnis und Beste-Reisezeit-Hub inhaltlich aufwerten</strong> — oder
-bewusst als reine Verteiler akzeptieren und nicht mehr für generische Begriffe optimieren.</p>
+<p><strong>6. Städte-Verzeichnis, Beste-Reisezeit-Hub und Orts-FAQ inhaltlich aufwerten</strong> —
+oder bewusst als reine Verteiler akzeptieren und nicht mehr für generische Begriffe optimieren.</p>
+
+<p><strong>7. Den Vergleichs-Canonical auf die bewohnte München-Zeile umhängen.</strong> Derzeit
+geht die Null-Einwohner-Dublette in den Index, und Title und H1 nennen die Stadt unterschiedlich.</p>
 
 <footer>
-Erhoben am laufenden System (localhost:8081) am 23.07.2026, Version 1.10.8 · 50 Ansichten,
-je ein Abruf mit Kompression · Alle Zahlen gemessen, nicht geschätzt
+Erhoben am laufenden System (localhost:8081) am 23.07.2026, <strong>Version 1.11.3</strong> ·
+50 Ansichten, vier vollständige Durchgänge (kalt nach Deploy und warm), UTF-8-dekodiert ·
+Anzeigenflächen aus dem Komponentenbaum, gegen v1.11.0 stichprobenhaft nachgeprüft ·
+Alle Zahlen gemessen, nicht geschätzt — Ertragsmodell ausgenommen, dessen Annahmen oben offen liegen
 </footer>
 </div>
 
 <script>
-const DATA = [{"group": "Kern", "label": "Startseite (EN)", "path": "/", "time": 0.23, "kb": 23, "titleLen": 66, "descLen": 180, "h2": 5, "words": 278, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91, "ads": {"banner": 2, "rectangle": 2, "sidebar": 1, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 5}, {"group": "Kern", "label": "Startseite (DE)", "path": "/de", "time": 0.35, "kb": 33, "titleLen": 82, "descLen": 197, "h2": 5, "words": 347, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116, "ads": {"banner": 2, "rectangle": 2, "sidebar": 1, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 5}, {"group": "Kern", "label": "Startseite (JA)", "path": "/ja", "time": 0.3, "kb": 33, "titleLen": 95, "descLen": 195, "h2": 5, "words": 323, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116, "ads": {"banner": 2, "rectangle": 2, "sidebar": 1, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 5}, {"group": "Wetterdaten", "label": "Stadt-Wetter", "path": "/weather/germany/berlin", "time": 2.06, "kb": 37, "titleLen": 69, "descLen": 142, "h2": 13, "words": 846, "robots": "", "hreflang": 35, "values": 62, "empty": false, "links": 109, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stadt-Wetter (klein)", "path": "/weather/germany/giessen", "time": 2.66, "kb": 37, "titleLen": 70, "descLen": 143, "h2": 13, "words": 863, "robots": "", "hreflang": 35, "values": 61, "empty": false, "links": 109, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stadt-Wetter (DE)", "path": "/de/weather/germany/berlin", "time": 1.72, "kb": 38, "titleLen": 74, "descLen": 183, "h2": 13, "words": 830, "robots": "", "hreflang": 35, "values": 62, "empty": false, "links": 107, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stündliches Wetter", "path": "/hourly-weather", "time": 0.24, "kb": 18, "titleLen": 30, "descLen": 111, "h2": 5, "words": 402, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Stündlich (DE)", "path": "/de/hourly-weather", "time": 0.48, "kb": 24, "titleLen": 37, "descLen": 132, "h2": 5, "words": 436, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 92, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Langfristprognose", "path": "/long-range-forecast", "time": 0.24, "kb": 17, "titleLen": 52, "descLen": 137, "h2": 5, "words": 281, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Unwetter & Warnungen", "path": "/severe-weather", "time": 0.24, "kb": 18, "titleLen": 44, "descLen": 138, "h2": 5, "words": 383, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Profi-Wetter", "path": "/professional-weather", "time": 0.23, "kb": 18, "titleLen": 37, "descLen": 118, "h2": 5, "words": 502, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 71, "ads": {"banner": 0, "rectangle": 2, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 3, "adsTablet": 2, "adsDesktop": 2}, {"group": "Vorhersage", "label": "Wetterkarte", "path": "/weather-map", "time": 0.24, "kb": 18, "titleLen": 65, "descLen": 103, "h2": 5, "words": 391, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 76, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Vorhersage", "label": "Karten-Layer Regen", "path": "/weather-maps/rain", "time": 0.24, "kb": 18, "titleLen": 52, "descLen": 122, "h2": 7, "words": 315, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Vorhersage", "label": "Karten-Prognose Land", "path": "/weather-map-forecast/germany", "time": 0.53, "kb": 22, "titleLen": 62, "descLen": 109, "h2": 5, "words": 329, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Luftqualität-Hub", "path": "/air-quality", "time": 0.24, "kb": 18, "titleLen": 71, "descLen": 161, "h2": 6, "words": 572, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Luftqualität Ort", "path": "/air-quality/germany/berlin", "time": 0.24, "kb": 13, "titleLen": 46, "descLen": 114, "h2": 3, "words": 16, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Luft", "label": "Pollen-Hub", "path": "/pollen", "time": 0.25, "kb": 18, "titleLen": 77, "descLen": 169, "h2": 6, "words": 550, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Pollen Ort", "path": "/pollen/germany/berlin", "time": 1.42, "kb": 20, "titleLen": 53, "descLen": 125, "h2": 8, "words": 143, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 93, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Klima-Hub", "path": "/climate", "time": 0.22, "kb": 19, "titleLen": 65, "descLen": 131, "h2": 6, "words": 570, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 70, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Klima", "label": "Klima Ort", "path": "/climate/berlin", "time": 0.26, "kb": 15, "titleLen": 57, "descLen": 155, "h2": 3, "words": 33, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 65, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Wetter-Historie", "path": "/weather-history/germany/berlin", "time": 0.25, "kb": 13, "titleLen": 39, "descLen": 147, "h2": 3, "words": 13, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Wetter-Rekorde", "path": "/weather-records/germany", "time": 2.12, "kb": 20, "titleLen": 72, "descLen": 131, "h2": 6, "words": 405, "robots": "", "hreflang": 2, "values": 4, "empty": false, "links": 99, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Reise", "label": "Reisewetter", "path": "/travel-weather", "time": 0.24, "kb": 19, "titleLen": 55, "descLen": 128, "h2": 6, "words": 311, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Reise", "label": "Beste Reisezeit Hub", "path": "/best-time-to-visit", "time": 0.23, "kb": 19, "titleLen": 81, "descLen": 145, "h2": 4, "words": 202, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 132, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Reise", "label": "Beste Reisezeit Ort", "path": "/best-time-to-visit/thailand/bangkok", "time": 2.0, "kb": 27, "titleLen": 68, "descLen": 158, "h2": 6, "words": 18, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 96, "ads": {"banner": 1, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 1}, "adsMobile": 3, "adsTablet": 3, "adsDesktop": 3}, {"group": "Reise", "label": "Strände Hub", "path": "/beach-weather", "time": 0.33, "kb": 167, "titleLen": 75, "descLen": 146, "h2": 180, "words": 4376, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 2297, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Reise", "label": "Strand", "path": "/beach-weather/a-coruna", "time": 1.55, "kb": 26, "titleLen": 76, "descLen": 157, "h2": 9, "words": 468, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 77, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Reise", "label": "Ski Hub", "path": "/ski-weather", "time": 0.23, "kb": 26, "titleLen": 75, "descLen": 135, "h2": 36, "words": 364, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 211, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Reise", "label": "Ski Ort", "path": "/ski-weather/aspen", "time": 0.23, "kb": 12, "titleLen": 59, "descLen": 141, "h2": 3, "words": 14, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Events", "label": "Event-Hub", "path": "/event-weather", "time": 0.26, "kb": 115, "titleLen": 92, "descLen": 193, "h2": 9, "words": 12219, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 790, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 2}, "adsMobile": 3, "adsTablet": 2, "adsDesktop": 2}, {"group": "Events", "label": "Event Oktoberfest", "path": "/event-weather/oktoberfest", "time": 0.22, "kb": 21, "titleLen": 77, "descLen": 223, "h2": 8, "words": 690, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 67, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 2}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Beste", "label": "Beste Städte Land", "path": "/best-weather/germany", "time": 1.68, "kb": 25, "titleLen": 70, "descLen": 123, "h2": 4, "words": 545, "robots": "index, follow", "hreflang": 35, "values": 48, "empty": false, "links": 90, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Beste", "label": "Aktivität Wandern", "path": "/best-weather-for-hiking", "time": 0.24, "kb": 17, "titleLen": 70, "descLen": 146, "h2": 6, "words": 260, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Beste", "label": "Aktivität Radfahren", "path": "/best-weather-for-cycling", "time": 0.24, "kb": 17, "titleLen": 71, "descLen": 148, "h2": 6, "words": 256, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Beste", "label": "Outdoor-Score Ort", "path": "/outdoor-weather/germany/berlin", "time": 0.35, "kb": 17, "titleLen": 82, "descLen": 162, "h2": 5, "words": 206, "robots": "", "hreflang": 2, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "Städte-Verzeichnis", "path": "/weather-cities", "time": 0.23, "kb": 15, "titleLen": 67, "descLen": 155, "h2": 6, "words": 165, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 68, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Hubs", "label": "Länder-Verzeichnis", "path": "/weather-countries", "time": 0.23, "kb": 45, "titleLen": 61, "descLen": 128, "h2": 4, "words": 1827, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 554, "ads": {"banner": 1, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Hubs", "label": "Land", "path": "/country/germany", "time": 1.95, "kb": 25, "titleLen": 59, "descLen": 117, "h2": 8, "words": 589, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 148, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "Vergleich Hub", "path": "/weather-compare", "time": 0.22, "kb": 17, "titleLen": 74, "descLen": 149, "h2": 7, "words": 323, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 87, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Hubs", "label": "Vergleich", "path": "/weather-compare/berlin-vs-munich", "time": 9.47, "kb": 18, "titleLen": 69, "descLen": 153, "h2": 6, "words": 222, "robots": "noindex, follow", "hreflang": 0, "values": 6, "empty": false, "links": 163, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "FAQ Ort", "path": "/faq/germany/berlin", "time": 0.45, "kb": 16, "titleLen": 61, "descLen": 164, "h2": 4, "words": 242, "robots": "", "hreflang": 2, "values": 7, "empty": false, "links": 68, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luftfahrt", "label": "Flugwetter", "path": "/aviation-weather", "time": 0.24, "kb": 18, "titleLen": 31, "descLen": 145, "h2": 5, "words": 411, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luftfahrt", "label": "Flughafen", "path": "/airport-weather/FRA", "time": 0.86, "kb": 17, "titleLen": 68, "descLen": 144, "h2": 6, "words": 266, "robots": "", "hreflang": 2, "values": 5, "empty": false, "links": 74, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Sonstige", "label": "Wetter-Copilot", "path": "/weather-copilot", "time": 0.22, "kb": 17, "titleLen": 33, "descLen": 120, "h2": 5, "words": 274, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 3}, {"group": "Sonstige", "label": "Wetter-News", "path": "/weather-news/weather", "time": 0.24, "kb": 13, "titleLen": 49, "descLen": 109, "h2": 5, "words": 51, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 69, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Sonstige", "label": "Suche", "path": "/search", "time": 0.26, "kb": 14, "titleLen": 29, "descLen": 81, "h2": 4, "words": 31, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 67, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Über uns", "path": "/about", "time": 0.25, "kb": 15, "titleLen": 66, "descLen": 188, "h2": 8, "words": 346, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Kontakt", "path": "/contact", "time": 0.23, "kb": 14, "titleLen": 37, "descLen": 102, "h2": 7, "words": 115, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Impressum", "path": "/imprint", "time": 0.23, "kb": 14, "titleLen": 37, "descLen": 112, "h2": 10, "words": 193, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Datenschutz", "path": "/privacy", "time": 0.23, "kb": 15, "titleLen": 44, "descLen": 139, "h2": 16, "words": 501, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}];
+const DATA = [{"group":"Kern","label":"Startseite (EN)","path":"/","time":0.24,"kb":22,"titleLen":60,"descLen":178,"h2":5,"words":278,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":99,"ldTypes":11,"ads":{"banner":2,"rectangle":2,"sidebar":1,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":3,"adsDesktop":5}, {"group":"Kern","label":"Startseite (DE)","path":"/de","time":0.17,"kb":32,"titleLen":61,"descLen":191,"h2":5,"words":347,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":131,"ldTypes":11,"ads":{"banner":2,"rectangle":2,"sidebar":1,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":3,"adsDesktop":5}, {"group":"Kern","label":"Startseite (JA)","path":"/ja","time":0.12,"kb":33,"titleLen":36,"descLen":73,"h2":5,"words":321,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":131,"ldTypes":11,"ads":{"banner":2,"rectangle":2,"sidebar":1,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":3,"adsDesktop":5}, {"group":"Wetterdaten","label":"Stadt-Wetter","path":"/weather/germany/berlin","time":0.1,"kb":35,"titleLen":61,"descLen":142,"h2":12,"words":712,"robots":"","hreflang":35,"values":108,"empty":false,"off":false,"links":105,"ldTypes":17,"ads":{"banner":4,"rectangle":0,"sidebar":0,"mobile":2,"inArticle":2},"adsMobile":4,"adsTablet":6,"adsDesktop":6}, {"group":"Wetterdaten","label":"Stadt-Wetter (klein)","path":"/weather/germany/giessen","time":0.04,"kb":37,"titleLen":61,"descLen":142,"h2":12,"words":718,"robots":"","hreflang":35,"values":108,"empty":false,"off":false,"links":105,"ldTypes":17,"ads":{"banner":4,"rectangle":0,"sidebar":0,"mobile":2,"inArticle":2},"adsMobile":4,"adsTablet":6,"adsDesktop":6}, {"group":"Wetterdaten","label":"Stadt-Wetter (DE)","path":"/de/weather/germany/berlin","time":0.04,"kb":35,"titleLen":65,"descLen":179,"h2":13,"words":804,"robots":"","hreflang":35,"values":138,"empty":false,"off":false,"links":116,"ldTypes":17,"ads":{"banner":4,"rectangle":0,"sidebar":0,"mobile":2,"inArticle":2},"adsMobile":4,"adsTablet":6,"adsDesktop":6}, {"group":"Wetterdaten","label":"Stündliches Wetter","path":"/hourly-weather","time":0.03,"kb":17,"titleLen":59,"descLen":109,"h2":5,"words":402,"robots":"index, follow","hreflang":35,"values":96,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Wetterdaten","label":"Stündlich (DE)","path":"/de/hourly-weather","time":1.36,"kb":23,"titleLen":57,"descLen":127,"h2":5,"words":436,"robots":"index, follow","hreflang":35,"values":96,"empty":false,"off":false,"links":98,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Wetterdaten","label":"Langfristprognose","path":"/long-range-forecast","time":0.03,"kb":17,"titleLen":50,"descLen":135,"h2":6,"words":362,"robots":"index, follow","hreflang":35,"values":33,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Wetterdaten","label":"Unwetter & Warnungen","path":"/severe-weather","time":0.02,"kb":18,"titleLen":58,"descLen":136,"h2":6,"words":491,"robots":"index, follow","hreflang":35,"values":30,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Wetterdaten","label":"Profi-Wetter","path":"/professional-weather","time":0.03,"kb":18,"titleLen":58,"descLen":116,"h2":5,"words":502,"robots":"index, follow","hreflang":35,"values":3,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":0,"rectangle":2,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":3,"adsTablet":2,"adsDesktop":2}, {"group":"Vorhersage","label":"Wetterkarte","path":"/weather-map","time":0.02,"kb":19,"titleLen":57,"descLen":101,"h2":6,"words":476,"robots":"index, follow","hreflang":35,"values":66,"empty":false,"off":false,"links":85,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Vorhersage","label":"Karten-Layer Regen","path":"/weather-maps/rain","time":0.02,"kb":17,"titleLen":48,"descLen":120,"h2":7,"words":315,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":76,"ldTypes":12,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Vorhersage","label":"Karten-Prognose Land","path":"/weather-map-forecast/de","time":0.12,"kb":21,"titleLen":30,"descLen":126,"h2":5,"words":324,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":98,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Luft","label":"Luftqualität-Hub","path":"/air-quality","time":0.02,"kb":18,"titleLen":63,"descLen":155,"h2":6,"words":572,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Luft","label":"Luftqualität Ort","path":"/air-quality/germany/berlin","time":0.01,"kb":12,"titleLen":40,"descLen":112,"h2":3,"words":16,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":69,"ldTypes":6,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Luft","label":"Pollen-Hub","path":"/pollen","time":0.02,"kb":18,"titleLen":69,"descLen":164,"h2":6,"words":550,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Luft","label":"Pollen Ort","path":"/pollen/germany/berlin","time":0.03,"kb":19,"titleLen":47,"descLen":125,"h2":8,"words":143,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":98,"ldTypes":16,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Klima","label":"Klima-Hub","path":"/climate","time":0.02,"kb":18,"titleLen":57,"descLen":131,"h2":6,"words":570,"robots":"index, follow","hreflang":2,"values":5,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Klima","label":"Klima Ort","path":"/climate/berlin","time":0.09,"kb":15,"titleLen":51,"descLen":155,"h2":3,"words":33,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":73,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Klima","label":"Wetter-Historie","path":"/weather-history/germany/berlin","time":0.02,"kb":13,"titleLen":37,"descLen":147,"h2":3,"words":13,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":69,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Klima","label":"Wetter-Rekorde","path":"/weather-records/germany","time":0.03,"kb":20,"titleLen":64,"descLen":131,"h2":6,"words":401,"robots":"","hreflang":2,"values":32,"empty":false,"off":false,"links":103,"ldTypes":16,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Reise","label":"Reisewetter","path":"/travel-weather","time":0.02,"kb":18,"titleLen":51,"descLen":126,"h2":6,"words":311,"robots":"index, follow","hreflang":35,"values":4,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Reise","label":"Beste Reisezeit Hub","path":"/best-time-to-visit","time":0.02,"kb":18,"titleLen":62,"descLen":140,"h2":4,"words":202,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":112,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Reise","label":"Beste Reisezeit Ort","path":"/best-time-to-visit/thailand/bangkok","time":4.35,"kb":25,"titleLen":64,"descLen":158,"h2":6,"words":18,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":102,"ldTypes":13,"ads":{"banner":1,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":1},"adsMobile":3,"adsTablet":3,"adsDesktop":3}, {"group":"Reise","label":"Strände Hub","path":"/beach-weather","time":0.07,"kb":167,"titleLen":67,"descLen":141,"h2":180,"words":4373,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":2125,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Reise","label":"Strand","path":"/beach-weather/a-coruna","time":0.03,"kb":26,"titleLen":67,"descLen":154,"h2":8,"words":460,"robots":"index, follow","hreflang":35,"values":20,"empty":false,"off":false,"links":78,"ldTypes":16,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Reise","label":"Ski Hub","path":"/ski-weather","time":0.03,"kb":25,"titleLen":67,"descLen":130,"h2":36,"words":364,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":182,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Reise","label":"Ski Ort","path":"/ski-weather/aspen","time":0.02,"kb":12,"titleLen":53,"descLen":139,"h2":3,"words":14,"robots":"noindex, follow","hreflang":0,"values":0,"empty":true,"off":false,"links":69,"ldTypes":6,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Events","label":"Event-Hub","path":"/event-weather","time":0.06,"kb":115,"titleLen":62,"descLen":186,"h2":9,"words":12217,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":799,"ldTypes":10,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":2},"adsMobile":3,"adsTablet":2,"adsDesktop":2}, {"group":"Events","label":"Event Oktoberfest","path":"/event-weather/oktoberfest","time":0.02,"kb":21,"titleLen":69,"descLen":157,"h2":8,"words":690,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":71,"ldTypes":18,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":2},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Beste","label":"Beste Städte Land","path":"/best-weather/germany","time":0.04,"kb":24,"titleLen":66,"descLen":123,"h2":4,"words":537,"robots":"index, follow","hreflang":35,"values":96,"empty":false,"off":false,"links":95,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Beste","label":"Aktivität Wandern","path":"/best-weather-for-hiking","time":0.02,"kb":16,"titleLen":66,"descLen":144,"h2":6,"words":260,"robots":"noindex, follow","hreflang":0,"values":2,"empty":true,"off":false,"links":74,"ldTypes":13,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":1},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Beste","label":"Aktivität Radfahren","path":"/best-weather-for-cycling","time":0.02,"kb":16,"titleLen":67,"descLen":146,"h2":6,"words":256,"robots":"noindex, follow","hreflang":0,"values":2,"empty":true,"off":false,"links":74,"ldTypes":13,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":1},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Beste","label":"Outdoor-Score Ort","path":"/outdoor-weather/germany/berlin","time":0.03,"kb":17,"titleLen":61,"descLen":162,"h2":5,"words":206,"robots":"","hreflang":2,"values":0,"empty":false,"off":false,"links":73,"ldTypes":16,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Hubs","label":"Städte-Verzeichnis","path":"/weather-cities","time":0.01,"kb":14,"titleLen":63,"descLen":155,"h2":6,"words":165,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":71,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Hubs","label":"Länder-Verzeichnis","path":"/weather-countries","time":0.03,"kb":44,"titleLen":57,"descLen":126,"h2":4,"words":1827,"robots":"index, follow","hreflang":2,"values":496,"empty":false,"off":false,"links":319,"ldTypes":13,"ads":{"banner":1,"rectangle":1,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Hubs","label":"Land","path":"/country/germany","time":0.03,"kb":24,"titleLen":55,"descLen":117,"h2":7,"words":566,"robots":"index, follow","hreflang":35,"values":120,"empty":false,"off":false,"links":138,"ldTypes":14,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Hubs","label":"Vergleich Hub","path":"/weather-compare","time":0.02,"kb":16,"titleLen":54,"descLen":147,"h2":7,"words":323,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":92,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Hubs","label":"Vergleich","path":"/weather-compare/berlin-vs-munich","time":0.03,"kb":18,"titleLen":64,"descLen":150,"h2":6,"words":222,"robots":"noindex, follow","hreflang":0,"values":16,"empty":false,"off":true,"links":133,"ldTypes":12,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":2,"adsDesktop":2}, {"group":"Hubs","label":"FAQ Ort","path":"/faq/germany/berlin","time":0.03,"kb":15,"titleLen":57,"descLen":159,"h2":4,"words":229,"robots":"","hreflang":2,"values":9,"empty":false,"off":false,"links":73,"ldTypes":16,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":1},"adsMobile":2,"adsTablet":1,"adsDesktop":1}, {"group":"Luftfahrt","label":"Flugwetter","path":"/aviation-weather","time":0.03,"kb":17,"titleLen":60,"descLen":143,"h2":5,"words":411,"robots":"index, follow","hreflang":35,"values":0,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Luftfahrt","label":"Flughafen","path":"/airport-weather/FRA","time":0.08,"kb":16,"titleLen":62,"descLen":144,"h2":6,"words":265,"robots":"","hreflang":2,"values":9,"empty":false,"off":false,"links":79,"ldTypes":15,"ads":{"banner":1,"rectangle":0,"sidebar":0,"mobile":1,"inArticle":0},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Sonstige","label":"Wetter-Copilot","path":"/weather-copilot","time":0.1,"kb":17,"titleLen":60,"descLen":118,"h2":6,"words":362,"robots":"index, follow","hreflang":35,"values":30,"empty":false,"off":false,"links":74,"ldTypes":13,"ads":{"banner":2,"rectangle":1,"sidebar":0,"mobile":2,"inArticle":0},"adsMobile":2,"adsTablet":2,"adsDesktop":3}, {"group":"Sonstige","label":"Wetter-News","path":"/weather-news/weather","time":0.43,"kb":13,"titleLen":61,"descLen":107,"h2":5,"words":51,"robots":"noindex, follow","hreflang":0,"values":0,"empty":false,"off":true,"links":75,"ldTypes":9,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":1},"adsMobile":1,"adsTablet":1,"adsDesktop":1}, {"group":"Sonstige","label":"Suche","path":"/search","time":0.07,"kb":14,"titleLen":61,"descLen":81,"h2":4,"words":31,"robots":"noindex, follow","hreflang":0,"values":0,"empty":false,"off":true,"links":81,"ldTypes":6,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":0},"adsMobile":0,"adsTablet":0,"adsDesktop":0}, {"group":"Statisch","label":"Über uns","path":"/about","time":0.01,"kb":14,"titleLen":53,"descLen":188,"h2":8,"words":346,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":83,"ldTypes":9,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":0},"adsMobile":0,"adsTablet":0,"adsDesktop":0}, {"group":"Statisch","label":"Kontakt","path":"/contact","time":0.02,"kb":14,"titleLen":55,"descLen":102,"h2":7,"words":115,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":81,"ldTypes":9,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":0},"adsMobile":0,"adsTablet":0,"adsDesktop":0}, {"group":"Statisch","label":"Impressum","path":"/imprint","time":0.02,"kb":14,"titleLen":58,"descLen":111,"h2":10,"words":193,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":81,"ldTypes":9,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":0},"adsMobile":0,"adsTablet":0,"adsDesktop":0}, {"group":"Statisch","label":"Datenschutz","path":"/privacy","time":0.03,"kb":15,"titleLen":55,"descLen":139,"h2":16,"words":501,"robots":"index, follow","hreflang":2,"values":0,"empty":false,"off":false,"links":81,"ldTypes":9,"ads":{"banner":0,"rectangle":0,"sidebar":0,"mobile":0,"inArticle":0},"adsMobile":0,"adsTablet":0,"adsDesktop":0}];
 
 function verdict(r){
-  // Rechtsseiten und die Suche sollen NICHT ranken — sie tragen Vertrauen bzw. Funktion.
-  // Sie an Ranking-Kriterien zu messen wäre ein falscher Maßstab, nicht ein schlechtes Ergebnis.
-  if (r.group === "Statisch" || r.path === "/search") return ["n","n/a"];
+  // Rechtsseiten, Suche und die bewusst ausgenommenen Seiten (Vergleichs-Variante,
+  // Wetter-News-Sammelthema) sollen NICHT ranken. Sie an Ranking-Kriterien zu messen wäre ein
+  // falscher Maßstab, nicht ein schlechtes Ergebnis — deshalb n/a statt „nein". Die erste
+  // Fassung warf beides in denselben Topf und zählte vier bewusste Entscheidungen als Mangel.
+  if (r.group === "Statisch" || r.off) return ["n","n/a"];
+  // „leer" heißt: der Datenkern der Ansicht fehlt (Upstream-Kontingent), nicht dass die Seite
+  // schlecht gebaut wäre. Für die Rankingfrage ist das Ergebnis dasselbe.
   const noindex = (r.robots||"").includes("noindex");
   if (noindex || r.empty) return ["c","nein"];
   // "Reich" heißt: eigenständiger Text ODER echte Messwerte — beides trägt eine Seite.
@@ -727,7 +943,7 @@ const show = [...sorted.slice(0,12), ...sorted.slice(-6)];
 const max = Math.max(...show.map(r=>r.words));
 const bars = document.getElementById("bars");
 for (const r of show){
-  // Wurzelskala: linear wuerde der Event-Hub (12.219) alles andere auf Splitter druecken;
+  // Wurzelskala: linear wuerde der Event-Hub (12.217) alles andere auf Splitter druecken;
   // die Entscheidungen fallen aber im Bereich 200-900 Woerter, und der muss lesbar bleiben.
   const pct = Math.max(1.2, Math.sqrt(r.words/max)*100);
   const cls = r.words >= 450 ? "g" : r.words >= 250 ? "w" : "c";
@@ -761,13 +977,13 @@ const FAMILY = {
   "/weather/germany/berlin":            { pages: 128662, demand: 1.00 },
   "/weather/germany/giessen":           { pages: 0,      demand: 0 },     // dieselbe Familie
   "/de/weather/germany/berlin":         { pages: 0,      demand: 0 },     // dieselbe Familie
-  "/air-quality/germany/berlin":        { pages: 34000,  demand: 0.30 },
+  "/air-quality/germany/berlin":        { pages: 49941,  demand: 0.30 },
   "/airport-weather/FRA":               { pages: 8606,   demand: 0.18 },
   "/best-time-to-visit/thailand/bangkok": { pages: 4157, demand: 0.45 },
   "/beach-weather/a-coruna":            { pages: 2055,   demand: 0.55 },
   "/climate/berlin":                    { pages: 1976,   demand: 0.40 },
   "/weather-compare/berlin-vs-munich":  { pages: 1024,   demand: 0.35 },
-  "/event-weather/oktoberfest":         { pages: 723,    demand: 0.70 },
+  "/event-weather/oktoberfest":         { pages: 725,    demand: 0.70 },
   "/best-weather/germany":              { pages: 461,    demand: 0.50 },
   "/pollen/germany/berlin":             { pages: 309,    demand: 0.60 },
   "/country/germany":                   { pages: 248,    demand: 0.65 },
