@@ -169,6 +169,12 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
              letter-spacing:0}
 .ctrl select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 tr.year td{border-bottom:1px solid var(--ink-3)}
+.why{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;
+     letter-spacing:.05em;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.why.fam{background:var(--rule-2);color:var(--ink-3)}
+.why.leer{background:var(--crit-bg);color:var(--crit)}
+.why.nidx{background:var(--warn-bg);color:var(--warn)}
+.why.keine{background:var(--rule-2);color:var(--ink-3)}
 #matrix{min-width:1100px}
 #matrix td:first-child{min-width:180px}
 
@@ -527,6 +533,14 @@ Monate; waagerecht scrollbar bis Monat 48.</p>
   </select>
 </div>
 
+<p class="note" style="font-size:13px"><strong>Plätze m/d</strong> = Anzeigenplätze mobil /
+Desktop. Eine Ansicht ohne Ertrag hat fast nie <em>keine</em> Anzeigen — die letzte Spalte nennt
+den tatsächlichen Grund: <span class="why fam">in Familie</span> die Seiten sind in der Zeile
+ihrer Familie mitgezählt (sonst dreifach) · <span class="why leer">leer→noindex</span> die
+Ansicht ist leer, weil das Open-Meteo-Kontingent fehlt, und damit auf noindex ·
+<span class="why nidx">noindex</span> bewusst vom Index ausgenommen (dünn oder Variante) ·
+<span class="why keine">keine Plätze</span> trägt tatsächlich keine Anzeige.</p>
+
 <div class="scroll">
 <table id="matrix">
 <thead><tr id="mx-head"></tr></thead>
@@ -613,6 +627,22 @@ geschlossen; die Zahlen oben rechnen bereits mit der neuen Fläche.</p>
     bleibt. Die Luftqualitätsfamilie umfasst rund 34.000 Seiten.</p>
     <p><span class="tag rank">Wirkung</span> Der Open-Meteo-Schlüssel bleibt die größte
     Einzelentscheidung: er schaltet Reichweite <em>und</em> Fläche gleichzeitig frei.</p>
+  </div>
+  <div class="card">
+    <h4>Eine Ansicht ohne Ertrag hat fast nie „keine Anzeigen"</h4>
+    <p class="u">13 Ansichten mit 0 € · davon tragen 12 sehr wohl Anzeigenplätze</p>
+    <p><span class="tag minus">Darstellungsfehler</span> Die Matrix zeigte für all diese Zeilen
+    denselben Strich und verschwieg damit drei völlig verschiedene Ursachen. Sie sind jetzt
+    ausgewiesen, zusammen mit der tatsächlichen Zahl der Plätze.</p>
+    <p><span class="tag rank">Wirklich ohne Anzeige</span> sind nur die vier Rechtsseiten und die
+    Suche — bewusst so. <strong>Stadt-Wetter (klein)</strong> und <strong>(DE)</strong> tragen 4
+    mobile und 6 Desktop-Plätze; sie stehen nur deshalb auf 0, weil sie zur selben Familie gehören
+    wie die Hauptzeile und sonst dreifach gezählt würden.</p>
+    <p><span class="tag minus">Der teure Fall</span> Sechs Ansichten — Luftqualität, Klima,
+    Historie, Ski-Ort, Wandern, Radfahren — tragen zusammen 10 Plätze und stehen trotzdem auf 0,
+    weil sie mangels Open-Meteo-Schlüssel leer und damit <code>noindex</code> sind. Fünf weitere
+    (Pollen-Ort, Beste-Reisezeit-Ort, Vergleich, Wetter-News) sind bewusst vom Index ausgenommen.
+    In beiden Fällen ist die Fläche da — es fehlt der Besuch.</p>
   </div>
   <div class="card">
     <h4>Eine Korrektur an der ersten Fassung</h4>
@@ -906,7 +936,7 @@ function renderMatrix() {
   for (let m = step; m <= MONTHS; m += step) months.push(m);
 
   const head = document.getElementById("mx-head");
-  head.innerHTML = '<th style="text-align:left">Ansicht</th>'
+  head.innerHTML = '<th style="text-align:left">Ansicht</th><th>Plätze m/d</th>'
     + months.map((m) => `<th>M${m}</th>`).join("") + "<th>Σ 48 Mon.</th>";
 
   const rows = DATA
@@ -915,13 +945,28 @@ function renderMatrix() {
                           .reduce((a, b) => a + b, 0) }))
     .sort((a, b) => b.sum - a.sum);
 
+  // WHY a row earns nothing matters, and a bare dash hid it. Three quite different cases were
+  // rendered identically: a page counted under its family's row, a page with ad slots that simply
+  // gets no traffic, and a page that genuinely carries no ad at all. Only the last is "no ads".
+  const reasonOf = (r) => {
+    const fam = FAMILY[r.path];
+    if (fam && fam.pages === 0) return ["fam", "in Familie"];
+    if (r.empty) return ["leer", "leer→noindex"];
+    if ((r.robots || "").includes("noindex")) return ["nidx", "noindex"];
+    if (r.adsMobile === 0 && r.adsDesktop === 0) return ["keine", "keine Plätze"];
+    return null;
+  };
+
   const tb = document.getElementById("mx-tb");
   tb.innerHTML = "";
   for (const { r, vals, sum } of rows) {
+    const why = reasonOf(r);
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${r.label}</td>`
-      + vals.map((v) => `<td${v === 0 ? ' class="dim"' : ""}>${v === 0 ? "—" : eur(v)}</td>`).join("")
-      + `<td><strong>${sum === 0 ? "—" : eur(sum)}</strong></td>`;
+      + `<td class="${r.adsMobile || r.adsDesktop ? "" : "dim"}">${r.adsMobile}/${r.adsDesktop}</td>`
+      + vals.map((v) => `<td${v === 0 ? ' class="dim"' : ""}>${v === 0 ? "·" : eur(v)}</td>`).join("")
+      + (why ? `<td><span class="why ${why[0]}">${why[1]}</span></td>`
+             : `<td><strong>${eur(sum)}</strong></td>`);
     tb.appendChild(tr);
   }
 }
