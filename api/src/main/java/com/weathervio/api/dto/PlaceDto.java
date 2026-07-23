@@ -28,5 +28,11 @@ public record PlaceDto(
         // MET Norway fallback carries no zone of its own and otherwise gets stamped with a
         // longitude-derived FIXED offset ("Etc/GMT-9"), which cannot express a half-hour zone
         // (Newfoundland) and ignores DST — so the local clock read up to 1.5 h wrong.
-        String timezone
+        String timezone,
+        // GeoNames feature code (PPLC = national capital, PPLA/PPLA2/PPLA3 = seat of a first-,
+        // second- or third-order administrative division, PPL = ordinary populated place, PPLX =
+        // section of a city). Carried because an ADMINISTRATIVE SEAT is notable by definition: for
+        // 12,048 of them GeoNames records no population at all, and gating indexability on
+        // population alone therefore hid every one of those district capitals from search.
+        String featureCode
 ) {}

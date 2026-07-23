@@ -53,9 +53,38 @@ export function cityPath(c: PlaceLike): string {
  * enough demand and content depth to justify a standalone landing page. */
 export const PRIMARY_CITY_MIN_POP = 2_000;
 
+/**
+ * GeoNames feature codes for places that are the SEAT of an administrative division: a national
+ * capital, or the capital of a first-, second- or third-order division (district, county, commune).
+ */
+const ADMIN_SEAT_CODES = new Set(["PPLC", "PPLA", "PPLA2", "PPLA3"]);
+
+/**
+ * Is this place an administrative seat — a capital, county town or district centre?
+ *
+ * Such a place is notable regardless of what the gazetteer knows about its size. That matters
+ * because GeoNames records NO population for 12,048 of them: gating indexability on population
+ * alone silently hid every one of those district capitals from search, even though their pages
+ * carry the same full forecast as any other city.
+ */
+export function isAdminSeat(featureCode?: string | null): boolean {
+  return !!featureCode && ADMIN_SEAT_CODES.has(featureCode);
+}
+
 /** A primary city page may be indexed only when it clears the population floor and is the
  * canonical, non-shadowed place for its country/slug. Region-qualified same-name twins remain
- * accessible but noindex, which prevents thousands of near-identical pages competing in search. */
-export function cityIsIndexable(_countryCode: string, pop: number, shadowed = false): boolean {
-  return !shadowed && Number.isFinite(pop) && pop >= PRIMARY_CITY_MIN_POP;
+ * accessible but noindex, which prevents thousands of near-identical pages competing in search.
+ *
+ * An administrative seat clears the floor by status rather than by size — see isAdminSeat. The
+ * shadow rule still applies to it: a same-name twin must never compete with the canonical page,
+ * whatever its rank. */
+export function cityIsIndexable(
+  _countryCode: string,
+  pop: number,
+  shadowed = false,
+  featureCode?: string | null,
+): boolean {
+  if (shadowed) return false;
+  if (isAdminSeat(featureCode)) return true;
+  return Number.isFinite(pop) && pop >= PRIMARY_CITY_MIN_POP;
 }

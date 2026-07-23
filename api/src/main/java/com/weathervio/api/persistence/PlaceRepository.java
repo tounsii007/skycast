@@ -43,7 +43,7 @@ public class PlaceRepository {
     // stay in sync automatically.)
     private static final String COLS =
             "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,"
-            + " timezone";
+            + " timezone, feature_code";
 
     private static final RowMapper<PlaceDto> PLACE = (rs, i) -> {
         String region = rs.getString("region_slug");
@@ -56,7 +56,8 @@ public class PlaceRepository {
                 (region == null || region.isEmpty()) ? null : region,
                 rs.getString("slug"),
                 rs.getBoolean("is_shadowed"),
-                emptyToNull(rs.getString("timezone")));
+                emptyToNull(rs.getString("timezone")),
+                emptyToNull(rs.getString("feature_code")));
     };
 
     // Radians-per-degree + great-circle distance (mirrors db/seo.ts haversine) for the
@@ -327,11 +328,25 @@ public class PlaceRepository {
     // canonical country slug (== the front-end's countrySlugFromCode), verified equal. All
     // streams are keyed off the places_indexable / places_pop partial indexes.
 
+    // Sitemap / index eligibility. A place earns an entry when it clears the population floor OR
+    // is the SEAT of an administrative division. GeoNames records no population at all for 12,048
+    // district capitals, so a size-only rule silently kept every one of them out of the sitemap and
+    // out of the index — although their pages carry the same full forecast as any other city. The
+    // parameter count is unchanged (still one `?`), so every caller passes the floor exactly as
+    // before. Mirrors cityIsIndexable / isAdminSeat on the web side.
+    private static final String ADMIN_SEATS = "('PPLC','PPLA','PPLA2','PPLA3')";
+    private static final String ELIGIBLE_P =
+            "(p.population >= ? OR p.feature_code IN " + ADMIN_SEATS + ")";
+    private static final String ELIGIBLE_P2 =
+            "(p2.population >= ? OR p2.feature_code IN " + ADMIN_SEATS + ")";
+    private static final String ELIGIBLE =
+            "(population >= ? OR feature_code IN " + ADMIN_SEATS + ")";
+
     // The dedupe predicate shared by count / keyset / boundaries: keep only the lowest-id
     // primary row of each (country_code, slug) group at/above the floor — so the three agree.
     private static final String DEDUP =
             " AND NOT EXISTS (SELECT 1 FROM places p2 WHERE p2.country_code = p.country_code"
-                    + " AND p2.slug = p.slug AND NOT p2.is_shadowed AND p2.population >= ? AND p2.id < p.id)";
+                    + " AND p2.slug = p.slug AND NOT p2.is_shadowed AND " + ELIGIBLE_P2 + " AND p2.id < p.id)";
 
     /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place. Mirrors allRegionPaths. */
     public List<String> allRegionPaths() {
@@ -366,7 +381,7 @@ public class PlaceRepository {
         return jdbc.query(
                 "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
                         + " JOIN countries c ON c.code = p.country_code"
-                        + " WHERE NOT p.is_shadowed AND p.population >= ? ORDER BY p.population DESC, p.id LIMIT ?",
+                        + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + " ORDER BY p.population DESC, p.id LIMIT ?",
                 (rs, i) -> rs.getString("path"), minPop, cap);
     }
 
@@ -382,7 +397,7 @@ public class PlaceRepository {
     /** Count of distinct INDEXABLE city pages (primary, population >= floor). Mirrors indexableCityPathCount. */
     public long indexableCityPathCount(long floor) {
         Long n = jdbc.queryForObject(
-                "SELECT count(*) FROM places p WHERE NOT p.is_shadowed AND p.population >= ?" + DEDUP,
+                "SELECT count(*) FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + DEDUP,
                 Long.class, floor, floor);
         return n == null ? 0 : n;
     }
@@ -392,7 +407,7 @@ public class PlaceRepository {
     public CityPage indexableCityPathsAfter(CityCursor cursor, int limit, long floor) {
         String sql = "SELECT '/weather/' || c.slug || '/' || p.slug AS path, p.population AS pop, p.id AS id"
                 + " FROM places p JOIN countries c ON c.code = p.country_code"
-                + " WHERE NOT p.is_shadowed AND p.population >= ?"
+                + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P
                 + (cursor != null ? " AND (p.population < ? OR (p.population = ? AND p.id > ?))" : "")
                 + DEDUP
                 + " ORDER BY p.population DESC, p.id LIMIT ?";
@@ -419,7 +434,7 @@ public class PlaceRepository {
         return boundaryCache.computeIfAbsent(chunkSize + ":" + floor, k -> jdbc.query(
                 "SELECT population, id FROM ("
                         + "  SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn"
-                        + "    FROM places p WHERE NOT p.is_shadowed AND p.population >= ?" + DEDUP
+                        + "    FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + DEDUP
                         + " ) t WHERE rn % ? = 0 ORDER BY rn",
                 (rs, i) -> new CityCursor(rs.getLong("population"), rs.getLong("id")),
                 floor, floor, chunkSize));
@@ -467,7 +482,7 @@ public class PlaceRepository {
         return jdbc.query(
                 "SELECT p.country_code AS cc, c.slug AS slug, c.name AS name, count(*)::bigint AS n"
                         + " FROM places p JOIN countries c ON c.code = p.country_code"
-                        + " WHERE NOT p.is_shadowed AND p.population >= ?"
+                        + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P
                         + " GROUP BY p.country_code, c.slug, c.name"
                         + " ORDER BY n DESC LIMIT ?",
                 (rs, i) -> new CountryCoverageDto(rs.getString("cc"), rs.getString("slug"),
@@ -478,7 +493,7 @@ public class PlaceRepository {
     /** Distinct countries with ≥1 indexable place (the coverage denominator's total). */
     public int distinctIndexableCountries(long minPop) {
         Integer n = jdbc.queryForObject(
-                "SELECT count(DISTINCT country_code)::int FROM places WHERE NOT is_shadowed AND population >= ?",
+                "SELECT count(DISTINCT country_code)::int FROM places WHERE NOT is_shadowed AND " + ELIGIBLE,
                 Integer.class, minPop);
         return n == null ? 0 : n;
     }

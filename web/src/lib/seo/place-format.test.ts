@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countryName, countrySlug, citySlug, cityPath, cityIsIndexable, PRIMARY_CITY_MIN_POP } from "./place-format";
+import { countryName, countrySlug, citySlug, cityPath, cityIsIndexable, isAdminSeat, PRIMARY_CITY_MIN_POP } from "./place-format";
 import type { City } from "@/lib/world-cities";
 
 // Pure SEO formatting (no dataset). The place RESOLUTION/ranking behaviour it used to sit next
@@ -47,5 +47,41 @@ describe("place-format — indexability gate", () => {
   it("never indexes shadowed same-name twins", () => {
     expect(cityIsIndexable("DE", 50_000, true)).toBe(false);
     expect(cityIsIndexable("DE", 50_000, false)).toBe(true);
+  });
+});
+
+// ── Administrative seats ────────────────────────────────────────────────────
+// GeoNames records NO population for 12,048 places that are the seat of an administrative
+// division — district capitals, county towns, two national capitals. Gating indexability on
+// population alone hid every one of them from search, although their pages carry the same full
+// forecast as any other city. Status now clears the floor where size cannot.
+describe("administrative seats are notable by status", () => {
+  it("recognises the seat feature codes and nothing else", () => {
+    for (const code of ["PPLC", "PPLA", "PPLA2", "PPLA3"]) expect(isAdminSeat(code)).toBe(true);
+    for (const code of ["PPL", "PPLX", "PPLL", "PPLS", "PPLF", "", undefined, null]) {
+      expect(isAdminSeat(code), String(code)).toBe(false);
+    }
+  });
+
+  it("indexes a seat that the gazetteer gives no population at all", () => {
+    expect(cityIsIndexable("AF", 0, false, "PPLA2")).toBe(true);
+    expect(cityIsIndexable("AF", 0, false, "PPL")).toBe(false); // ordinary place: unchanged
+  });
+
+  it("indexes a seat below the population floor", () => {
+    expect(cityIsIndexable("FR", 500, false, "PPLA3")).toBe(true);
+    expect(cityIsIndexable("FR", 500, false, undefined)).toBe(false);
+  });
+
+  it("does NOT override the shadow rule — a same-name twin must never compete", () => {
+    expect(cityIsIndexable("DE", 0, true, "PPLA2")).toBe(false);
+    expect(cityIsIndexable("DE", 500_000, true, "PPLC")).toBe(false);
+  });
+
+  it("leaves ordinary places exactly as they were", () => {
+    expect(cityIsIndexable("XX", 1_999)).toBe(false);
+    expect(cityIsIndexable("XX", 2_000)).toBe(true);
+    expect(cityIsIndexable("XX", 1_999, false, "PPL")).toBe(false);
+    expect(cityIsIndexable("XX", 2_000, false, "PPL")).toBe(true);
   });
 });

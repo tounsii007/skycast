@@ -23,6 +23,12 @@ export interface City {
    *  this through to getForecast() lets preferTz() override that. Absent for live-geocoded
    *  places and for the ~2.2M DB rows that have no zone. */
   timezone?: string;
+  /** GeoNames feature code: PPLC = national capital, PPLA/PPLA2/PPLA3 = seat of a first-, second-
+   *  or third-order administrative division, PPL = ordinary populated place, PPLX = section of a
+   *  city. Carried because an administrative seat is NOTABLE BY DEFINITION — GeoNames records no
+   *  population at all for 12,048 of them, and gating indexability on population alone therefore
+   *  hid every one of those district capitals from search. Absent for live-geocoded places. */
+  featureCode?: string;
 }
 
 // NOTE: the place DATA no longer lives in this file. The worldwide set is in Postgres

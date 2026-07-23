@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
-import { PRIMARY_CITY_MIN_POP } from "./place-format";
+import { PRIMARY_CITY_MIN_POP, isAdminSeat } from "./place-format";
 
 /**
  * Population-aware index gate (noindex,follow below the threshold — kept out of the
@@ -35,9 +35,15 @@ export const SECONDARY_CITY_MIN_POP = 50_000;
  * store + cron and is wired separately; this gate uses only the hard, safe shadow signal.
  */
 export function cityIndexRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   threshold = SECONDARY_CITY_MIN_POP,
 ): Metadata["robots"] {
+  // An administrative seat clears the floor by STATUS, and must be judged BEFORE the value score:
+  // that score is driven by population, and GeoNames records none at all for 12,048 district
+  // capitals, so every one of them lands in tier D and would be dropped here — despite carrying
+  // the same full forecast as any other city. The shadow rule still applies: a same-name twin must
+  // never compete with the canonical page, whatever its administrative rank.
+  if (!city.shadowed && isAdminSeat(city.featureCode)) return undefined;
   const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
   if (decision.tier === "D") return { index: false, follow: true };
   return seoRobots(city.pop, threshold);
@@ -46,7 +52,7 @@ export function cityIndexRobots(
 /** Combines the stable city-value gate with a page-specific data-availability gate. A route
  * that can only render an unavailable/empty fallback must not remain indexable. */
 export function cityDataRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   hasData: boolean,
   threshold = SECONDARY_CITY_MIN_POP,
 ): Metadata["robots"] {

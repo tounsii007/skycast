@@ -71,6 +71,21 @@ CREATE INDEX IF NOT EXISTS places_cc_pop          ON places (country_code, popul
 -- ordered for KEYSET pagination (population DESC, id). Makes the indexable count and
 -- each deep sitemap chunk O(limit) instead of O(offset)/seq-scan (see lib/db/seo.ts).
 CREATE INDEX IF NOT EXISTS places_indexable ON places (population DESC, id) WHERE (NOT is_shadowed AND population >= 1);
+
+-- An ADMINISTRATIVE SEAT is indexable by status, not by size: GeoNames records no population at
+-- all for 12,048 district capitals, so the population-only rule above kept every one of them out
+-- of the index and out of the sitemap. These two indexes make that rule affordable.
+CREATE INDEX IF NOT EXISTS places_admin_seat ON places (population DESC, id)
+  WHERE NOT is_shadowed AND feature_code IN ('PPLC','PPLA','PPLA2','PPLA3');
+
+-- The sitemap count/keyset/boundaries filter by eligibility and then anti-join on
+-- (country_code, slug, id) to keep one row per group. Nothing indexed that combination, so each
+-- pass sorted ~130k rows: a cold count took 3.6 s and the first request after a cache flush ran
+-- into nginx's timeout. With this index it is 0.16 s. NOTE the 2000 literal is
+-- PRIMARY_CITY_MIN_POP — a partial index cannot take a parameter, so raising that floor means
+-- rebuilding this index.
+CREATE INDEX IF NOT EXISTS places_sitemap_dedup ON places (country_code, slug, id)
+  WHERE NOT is_shadowed AND (population >= 2000 OR feature_code IN ('PPLC','PPLA','PPLA2','PPLA3'));
 CREATE INDEX IF NOT EXISTS regions_country       ON regions (country_code);
 CREATE INDEX IF NOT EXISTS aliases_lookup        ON place_aliases (country_code, alias_slug);
 
