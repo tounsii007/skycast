@@ -79,6 +79,24 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
         </div>
       </section>
 
+      {/* Methodology — the hub was a 96-link grid with an intro sentence: plenty of crawl paths,
+          nothing that answered "best time to visit" on the page itself. This states how the
+          recommendation is computed (and, just as importantly, what it leaves out), which is the
+          one thing this page can say that a list of destinations cannot. */}
+      <section className="rounded-3xl glass p-5" aria-labelledby="bt-method">
+        <h2 id="bt-method" className="text-base font-semibold text-ink">{t("bt.methodTitle")}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{t("bt.method")}</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+          {[["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => (
+            <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
+              <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{t(l)}</span>
+              <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{t(x)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 max-w-3xl text-[13px] leading-relaxed text-ink-dim">{t("bt.limits")}</p>
+      </section>
+
       {/* Ad zone 2 — tablet/desktop rectangle between the destinations grid and the FAQ. */}
       <AdRectangle />
 
@@ -92,7 +110,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       <section className="rounded-3xl glass p-5" aria-label={t("bt.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("bt.faqTitle")}</h2>
         <div className="mt-2 divide-y divide-white/[0.06]">
-          {[["bt.faqQ1", "bt.faqA1"], ["bt.faqQ2", "bt.faqA2"], ["bt.faqQ3", "bt.faqA3"]].map(([q, a]) => (
+          {[["bt.faqQ1", "bt.faqA1"], ["bt.faqQ2", "bt.faqA2"], ["bt.faqQ3", "bt.faqA3"], ["bt.faqQ4", "bt.faqA4"], ["bt.faqQ5", "bt.faqA5"]].map(([q, a]) => (
             <details key={q} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>

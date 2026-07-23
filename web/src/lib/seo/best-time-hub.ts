@@ -43,6 +43,8 @@ export async function bestTimeHubLd(lang: string): Promise<string> {
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("bt.crumb"), url: `${prefix}/best-time-to-visit` }]),
     itemListLd(t("bt.h1"), allItems),
     webPageLd({ path: `${prefix}/best-time-to-visit`, name: t("bt.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
-    faqLd([1, 2, 3].map((n) => ({ q: t(`bt.faqQ${n}`), a: t(`bt.faqA${n}`) }))),
+    // Must stay in step with the FAQ the view RENDERS — FAQ structured data that describes
+    // questions the page does not show is a rich-result violation, not a bonus.
+    faqLd([1, 2, 3, 4, 5].map((n) => ({ q: t(`bt.faqQ${n}`), a: t(`bt.faqA${n}`) }))),
   ]);
 }

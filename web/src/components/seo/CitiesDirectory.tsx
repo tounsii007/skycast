@@ -8,6 +8,7 @@
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tint } from "@/lib/colors";
+import { fmtNum } from "@/lib/units";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
@@ -379,11 +380,40 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
             </div>
           </section>
 
+          {/* What this directory covers — the page was a link grid with a one-line intro, which
+              left the obvious question ("why isn't my town here?") unanswered and gave the URL
+              nothing of its own to rank for. The counts are derived from the groups already
+              rendered, so this costs no extra query. */}
+          <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
+            <h2 id="dir-about" className="text-base font-semibold text-ink">{h("dir.aboutTitle")}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
+            <dl className="mt-4 grid grid-cols-3 gap-2">
+              {[
+                [h("dir.statCountries"), fmtNum(groups.length, tag)],
+                [h("dir.statCities"), fmtNum(groups.reduce((n, g) => n + g.cities.length, 0), tag)],
+                [h("dir.statSearch"), fmtNum(groups.reduce((n, g) => n + g.count, 0), tag)],
+              ].map(([label, value]) => (
+                <div key={label} className="inset-surface rounded-2xl px-3.5 py-3">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">{label}</dt>
+                  <dd className="mt-0.5 text-lg font-semibold tabular-nums text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+              {[["dir.pick1L", "dir.pick1"], ["dir.pick2L", "dir.pick2"], ["dir.pick3L", "dir.pick3"]].map(([l, x]) => (
+                <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{h(l)}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{h(x)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* FAQ */}
           <section className="rounded-3xl glass p-5" aria-label={h("dir.faqTitle")}>
             <h2 className="text-sm font-semibold text-ink">{h("dir.faqTitle")}</h2>
             <div className="mt-2 divide-y divide-white/[0.06]">
-              {[["dir.faqQ1", "dir.faqA1"], ["dir.faqQ2", "dir.faqA2"], ["dir.faqQ3", "dir.faqA3"]].map(([qk, ak]) => (
+              {[["dir.faqQ1", "dir.faqA1"], ["dir.faqQ2", "dir.faqA2"], ["dir.faqQ3", "dir.faqA3"], ["dir.faqQ4", "dir.faqA4"], ["dir.faqQ5", "dir.faqA5"]].map(([qk, ak]) => (
                 <details key={qk} className="group py-3 first:pt-0 last:pb-0">
                   <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{h(qk)}</summary>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{h(ak)}</p>

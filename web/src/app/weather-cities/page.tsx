@@ -68,11 +68,9 @@ export default async function CitiesDirectoryPage() {
     // duplicating them here made the two hubs' structured data identical. This list now matches
     // the visible page and gives search engines a distinct city-level entry point.
     itemListLd(t("dir.h1"), groups.flatMap((g) => g.cities.map((c) => ({ name: c.name, url: c.path })))),
-    faqLd([
-      { q: t("dir.faqQ1"), a: t("dir.faqA1") },
-      { q: t("dir.faqQ2"), a: t("dir.faqA2") },
-      { q: t("dir.faqQ3"), a: t("dir.faqA3") },
-    ]),
+    // Mirrors the FAQ the directory RENDERS — structured data that describes questions the page
+    // doesn't show is a rich-result violation, so these two lists move together.
+    faqLd([1, 2, 3, 4, 5].map((n) => ({ q: t(`dir.faqQ${n}`), a: t(`dir.faqA${n}`) }))),
   ]);
   return (
     <>

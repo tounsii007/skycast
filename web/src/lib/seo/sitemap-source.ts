@@ -153,7 +153,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     localizable.add(p); // localized twins exist → hreflang alternates on ONE entry, not N URLs
   }
   const news = NEWS_TOPICS.map((t) => `/weather-news/${t}`);
+  // Events: the hub AND every detail page now have a /<lang>/ twin for all 33 languages, with a
+  // reciprocal hreflang cluster on the page. Declaring them localizable makes the sitemap say the
+  // same thing — one <url> entry per event carrying its 34 alternates.
   const events = ["/event-weather", ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`)];
+  for (const p of events) localizable.add(p);
 
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
   // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.

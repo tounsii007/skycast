@@ -112,12 +112,18 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
   // stays sorted). Only regions that actually have events get a section + a jump-nav chip.
   const groups = REGION_ORDER.map((r) => ({ region: r, items: visible.filter((c) => c.region === r) })).filter((g) => g.items.length > 0);
 
+  // Send visitors to the detail page in THEIR language. Every event now has a /<lang>/ twin, and
+  // the un-prefixed URL is the English x-default — so without a prefix a German visitor would
+  // land on the English page. `code` is a locale from LOCALES, and en/en-US are the two that
+  // have no prefixed route.
+  const langPrefix = code === "en" || code === "en-US" ? "" : `/${code}`;
+
   const renderCard = (c: HubCard) => {
     const ui = THEME_UI[c.theme] ?? THEME_UI.default;
     return (
       <motion.li key={c.slug} variants={item}>
         <Link
-          href={`/event-weather/${c.slug}`}
+          href={`${langPrefix}/event-weather/${c.slug}`}
           className="group flex h-full items-center gap-3 overflow-hidden rounded-2xl glass py-3.5 pl-0 pr-4 transition hover:ring-1 hover:ring-brand/30"
         >
           {/* Accent bar + themed icon chip */}
