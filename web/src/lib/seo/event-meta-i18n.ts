@@ -42,7 +42,11 @@ const EN: EventMetaStrings = {
     "Oktoberfest {year} weather, day by day on Munich's Theresienwiese ({dates}): temperature, rain and wind for every day of the fest.",
 };
 
-const L10N: Record<string, EventMetaStrings> = {};
+// The 33 native versions are generated from content/event-meta/<lang>.json by
+// scripts/apply-event-meta.ts — authored by native speakers, one language per file.
+import { EVENT_META_TRANSLATIONS } from "./event-meta-l10n";
+
+const L10N: Record<string, EventMetaStrings> = EVENT_META_TRANSLATIONS;
 
 /** Event-detail meta copy for a language, falling back to English. */
 export function eventMetaStrings(lang: string): EventMetaStrings {

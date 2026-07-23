@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} – pogoda: prognoza i klimat",
+  "descTpl": "Pogoda na {name} w {city} ({country}), {dates}: prognoza na żywo, gdy termin jest w zasięgu, a poza tym typowy klimat na te dni.",
+  "crumbTpl": "{name} – pogoda",
+  "datasetTpl": "Pogoda dzień po dniu: {name}",
+  "datasetDescTpl": "Typowe i prognozowane wartości pogodowe (temperatura maksymalna i minimalna, opady, wiatr i zachmurzenie) dla każdego dnia wydarzenia {name} w {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year} – prognoza dzienna i co spakować",
+  "oktDescTpl": "Pogoda na Oktoberfest {year} dzień po dniu na monachijskiej Theresienwiese ({dates}): temperatura, deszcz i wiatr na każdy dzień święta."
+}

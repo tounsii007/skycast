@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} laika prognoze un klimats",
+  "descTpl": "Laikapstākļi {name} ({city}, {country}, {dates}): prognoze, tiklīdz datumi ir redzeslokā, un tipiskais klimats pārējā laikā.",
+  "crumbTpl": "{name} laikapstākļi",
+  "datasetTpl": "{name} laikapstākļi pa dienām",
+  "datasetDescTpl": "Tipiskie un prognozētie laikapstākļi (maksimālā un minimālā temperatūra, nokrišņi, vējš un mākoņainība) katrai {name} dienai ({city}, {country}).",
+  "oktTitleTpl": "Oktoberfest {year}: prognoze pa dienām un ko ņemt līdzi",
+  "oktDescTpl": "Oktoberfest {year} laikapstākļi dienu pa dienai Minhenes Terēzes pļavā ({dates}): temperatūra, lietus un vējš katrai svētku dienai."
+}

@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: predpoveď počasia a čo čakať",
+  "descTpl": "Počasie na {name} v meste {city}, {country} ({dates}): živá predpoveď, len čo bude termín v dosahu, inak typická klíma pre toto obdobie.",
+  "crumbTpl": "{name} – počasie",
+  "datasetTpl": "Počasie deň po dni: {name}",
+  "datasetDescTpl": "Typické a predpovedané počasie (maximálna a minimálna teplota, zrážky, vietor a oblačnosť) pre každý deň podujatia {name} v meste {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year}: denná predpoveď a čo si zbaliť",
+  "oktDescTpl": "Počasie na Oktoberfeste {year} deň po dni na mníchovskej Theresienwiese ({dates}): teplota, dážď a vietor na každý deň slávností."
+}

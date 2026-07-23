@@ -1,0 +1,9 @@
+{
+  "titleTpl": "Meteo {name}: previsioni e clima",
+  "descTpl": "Meteo di {name} a {city}, {country} ({dates}): previsioni quando l’evento si avvicina, clima tipico nel frattempo.",
+  "crumbTpl": "Meteo {name}",
+  "datasetTpl": "{name}: meteo giornaliero",
+  "datasetDescTpl": "Meteo tipico e previsto, giorno per giorno, per {name} a {city}, {country}: temperatura massima e minima, precipitazioni, vento e copertura nuvolosa.",
+  "oktTitleTpl": "Meteo Oktoberfest {year}: previsioni e cosa portare",
+  "oktDescTpl": "Meteo dell’Oktoberfest {year} giorno per giorno sulla Theresienwiese di Monaco ({dates}): temperatura, pioggia e vento per ogni giornata di festa."
+}

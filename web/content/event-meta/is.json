@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: veðurspá og hvers má vænta",
+  "descTpl": "Veðrið á {name} í {city}, {country} ({dates}): lifandi spá innan spátíma, annars dæmigert veðurfar.",
+  "crumbTpl": "Veður á {name}",
+  "datasetTpl": "Daglegt veður á {name}",
+  "datasetDescTpl": "Dæmigert og spáð veður dag fyrir dag (hámarks- og lágmarkshiti, úrkoma, vindur og skýjahula) fyrir hvern einasta dag á {name} í {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year}: dagleg veðurspá og hvað á að taka með",
+  "oktDescTpl": "Veðrið á Oktoberfest {year} dag fyrir dag á Theresienwiese í München ({dates}): hiti, regn og vindur alla daga hátíðarinnar."
+}

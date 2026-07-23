@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: weer, verwachting en klimaat",
+  "descTpl": "Weer voor {name} in {city}, {country} ({dates}): live verwachting zodra het binnen bereik is, en anders het gebruikelijke klimaat.",
+  "crumbTpl": "Weer {name}",
+  "datasetTpl": "Dagelijks weer voor {name}",
+  "datasetDescTpl": "Het gebruikelijke en verwachte weer per dag (max./min. temperatuur, neerslag, wind en bewolking) voor elke dag van {name} in {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year}: weer per dag en wat je meeneemt",
+  "oktDescTpl": "Het weer op het Oktoberfest {year}, dag voor dag op de Theresienwiese in München ({dates}): temperatuur, regen en wind voor elke dag van de Wiesn."
+}

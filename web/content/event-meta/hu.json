@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} időjárás – előrejelzés és klíma",
+  "descTpl": "{name} időjárása – {city}, {country} ({dates}): élő előrejelzés, amint közeledik az időpont, addig pedig a jellemző klíma.",
+  "crumbTpl": "{name} időjárása",
+  "datasetTpl": "{name} napi időjárási adatai",
+  "datasetDescTpl": "Napi jellemző és előrejelzett időjárási adatok (maximum- és minimumhőmérséklet, csapadék, szél és felhőzet) a(z) {name} minden napjára itt: {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year} időjárás – napi előrejelzés, csomaglista",
+  "oktDescTpl": "Oktoberfest {year} időjárása napról napra a müncheni Theresienwiesén ({dates}): hőmérséklet, eső és szél a fesztivál minden napjára."
+}

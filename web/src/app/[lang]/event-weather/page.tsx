@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isSeoLang, localizedHreflang, OG_LOCALE, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { isSeoLang, localizedHreflang, OG_LOCALE, BCP47, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { EVENTS } from "@/lib/seo/events";
 import { continentOf } from "@/lib/continents";
@@ -10,7 +10,7 @@ import { resolveEventTheme } from "@/lib/seo/event-theme";
 import { collectionPageLd, itemListLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EventsHubView, type HubCard } from "@/components/seo/EventsHubView";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
-import { eventHubStrings } from "@/lib/seo/event-hub-i18n";
+import { eventHubStrings, EVENT_HUB_EN } from "@/lib/seo/event-hub-i18n";
 
 // Localized event hub — the /<lang>/ twin of /event-weather.
 //
@@ -36,12 +36,16 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const l = lang as PageLang;
   const t = eventHubStrings(l);
   const url = `${SITE_URL}/${lang}/event-weather`;
+  // The social card is rendered by satori, whose shaper cannot join Arabic/Persian script — it
+  // throws and the route 500s, leaving a broken image on every RTL page. Those two get the
+  // English card; every other script shapes correctly and keeps its own.
+  const cardTitle = RTL_LANGS.has(l) ? EVENT_HUB_EN.metaTitle : t.metaTitle;
   const images = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(t.metaTitle)}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(cardTitle)}`,
       width: 1200,
       height: 630,
-      alt: t.metaTitle,
+      alt: cardTitle,
     },
   ];
   return {

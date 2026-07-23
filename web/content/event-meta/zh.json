@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}天气：预报与往年气候参考",
+  "descTpl": "{name}（{city}，{country}，{dates}）天气：进入预报范围后提供实时逐日预报，此前则展示往年同期的典型气候，助你提前规划行程与穿着。",
+  "crumbTpl": "{name}天气",
+  "datasetTpl": "{name}每日天气",
+  "datasetDescTpl": "{name}（{city}，{country}）活动期间每一天的典型天气与预报数据：最高气温、最低气温、降水量、风力和云量。",
+  "oktTitleTpl": "{year}年慕尼黑啤酒节天气：逐日预报与行装建议",
+  "oktDescTpl": "{year}年慕尼黑啤酒节天气（{dates}）：慕尼黑特蕾西娅草坪逐日气温、降雨与风力，节庆每一天的天气一目了然，助你挑好出行日。"
+}

@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: el temps i què esperar",
+  "descTpl": "{name} a {city}, {country} ({dates}): previsió real tan bon punt s'acosti i, mentrestant, el clima típic d'aquesta època.",
+  "crumbTpl": "{name}: el temps",
+  "datasetTpl": "{name}: el temps dia a dia",
+  "datasetDescTpl": "{name} a {city}, {country}: temps típic i previst de cada dia — temperatura màxima i mínima, precipitació, vent i nuvolositat.",
+  "oktTitleTpl": "Oktoberfest {year}: previsió diària i què endur-se",
+  "oktDescTpl": "El temps a l'Oktoberfest {year}, dia a dia a la Theresienwiese de Munic ({dates}): temperatura, pluja i vent per a cada jornada de la festa."
+}

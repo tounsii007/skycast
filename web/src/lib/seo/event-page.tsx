@@ -25,7 +25,7 @@ import { getClimateCoreCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { BCP47, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, localizedHreflang, OG_LOCALE, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { eventMetaStrings } from "@/lib/seo/event-meta-i18n";
 import { eventCopy } from "@/lib/seo/event-copy";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, eventLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -69,6 +69,16 @@ function editionLabel(ed: Edition, lang: PageLang): string {
   return ed.start === ed.end ? e : `${s} – ${e}`;
 }
 
+/**
+ * The language to render the SOCIAL CARD in.
+ *
+ * The OG image is rendered by satori, whose text shaper cannot do Arabic/Persian joining
+ * ("lookupType: 5 - substFormat: 3 is not yet supported") — it throws, and the route 500s, which
+ * turns the card into a broken image on every RTL page. Latin, Cyrillic, Greek and CJK all shape
+ * correctly. So RTL languages get an English card; every other language gets its own.
+ */
+const ogLangFor = (lang: PageLang): PageLang => (RTL_LANGS.has(lang) ? "en" : lang);
+
 /** Name with the edition year appended, unless the name already carries one
  *  (e.g. "FIFA World Cup 2026"). */
 const titleName = (name: string, year: number) => (/\b\d{4}\b/.test(name) ? name : `${name} ${year}`);
@@ -89,9 +99,11 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
     const dates = editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, lang);
     const title = interp(m.oktTitleTpl, { year: String(ed.year), dates });
     const description = interp(m.oktDescTpl, { year: String(ed.year), dates });
-    const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[lang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-    const venue = `Theresienwiese · ${localizedCity("Munich", lang)}, ${localizedCountry("DE", lang, "Germany")}`;
-    const ogParams = new URLSearchParams({ y: String(ed.year), d: `${fmtShort(ed.start)} – ${dates}`, v: venue });
+    const ogLang = ogLangFor(lang);
+    const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+    const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
+    const venue = `Theresienwiese · ${localizedCity("Munich", ogLang)}, ${localizedCountry("DE", ogLang, "Germany")}`;
+    const ogParams = new URLSearchParams({ y: String(ed.year), d: `${fmtShort(ed.start)} – ${ogDates}`, v: venue });
     const images = [{ url: `${SITE_URL}/og/oktoberfest?${ogParams.toString()}`, width: 1200, height: 630, alt: title }];
     return {
       title,
@@ -106,7 +118,10 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   // as a stale or year-less event page. A concluded one-time event redirects before this
   // metadata matters, so we don't special-case it here.
   const ed = currentEventEdition(e.schedule);
-  const name = titleName(e.name, ed.year);
+  // The event's own name in this language, where one is established (e.g. "Cologne Carnival" →
+  // "Kölner Karneval"). Most events are proper nouns and keep the English name.
+  const { name: nativeName } = await eventCopy(slug, lang, e.name, e.blurb, e.context ?? null);
+  const name = titleName(nativeName, ed.year);
   const city = localizedCity(e.primary.city, lang);
   const country = localizedCountry(e.countryCode, lang, e.country);
   const dates = editionLabel(ed, lang);
@@ -114,8 +129,13 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   const description = interp(m.descTpl, { name, city, country, dates });
 
   const ogTheme = resolveEventTheme(e.name, e.eventType, e.theme);
-  const ogCat = e.eventType === "SportsEvent" ? tr(lang, "evh.filterSports") : ogTheme === "music" ? tr(lang, "evh.filterMusic") : tr(lang, "evh.filterFestivals");
-  const ogQuery = new URLSearchParams({ n: name, d: dates, v: `${city}, ${country}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${city}` });
+  const ogLang = ogLangFor(lang);
+  const ogCat = e.eventType === "SportsEvent" ? tr(ogLang, "evh.filterSports") : ogTheme === "music" ? tr(ogLang, "evh.filterMusic") : tr(ogLang, "evh.filterFestivals");
+  const ogName = ogLang === lang ? name : titleName(e.name, ed.year);
+  const ogCity = ogLang === lang ? city : e.primary.city;
+  const ogCountry = ogLang === lang ? country : e.country;
+  const ogDates = ogLang === lang ? dates : editionLabel(ed, "en");
+  const ogQuery = new URLSearchParams({ n: ogName, d: ogDates, v: `${ogCity}, ${ogCountry}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${ogCity}` });
   const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
 
   // Thin-content gate: climate normals are the stable, year-round weather substance of every
@@ -229,7 +249,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
 
   // Per-event prose, resolved on the SERVER for this route's language (never in the client
   // bundle — see lib/seo/event-copy).
-  const copy = await eventCopy(slug, lang, e.blurb, e.context ?? null);
+  const copy = await eventCopy(slug, lang, e.name, e.blurb, e.context ?? null);
 
   // The JSON-LD is built from the SAME templates the page renders in THIS language, so the
   // structured data always matches the visible text a crawler sees at this URL.
@@ -237,7 +257,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
   const path = eventPath(slug, lang);
   const lCity = localizedCity(e.primary.city, lang);
   const lCountry = localizedCountry(e.countryCode, lang, e.country);
-  const name = titleName(e.name, edition.year);
+  const name = titleName(copy.name, edition.year);
   const monthsLabel = months.map((mo) => monthName(mo, lang)).join("–");
   const dates = editionLabel(edition, lang);
   const cTemps = climate.map((c) => c.temp).filter((x): x is number => x != null);
@@ -249,7 +269,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
   const wet = dRainProbs.length ? Math.round(dRainProbs.reduce((s, x) => s + x, 0) / 100) : 0;
   const rainProb = dRainProbs.length ? Math.round(dRainProbs.reduce((s, x) => s + x, 0) / dRainProbs.length) : 0;
   const fp = {
-    name: e.name,
+    name,
     city: lCity,
     country: lCountry,
     months: monthsLabel,
@@ -285,7 +305,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
       lat: e.primary.lat,
       lon: e.primary.lon,
     }),
-    geoPlaceLd({ type: "Place", name: e.name, path, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
+    geoPlaceLd({ type: "Place", name: copy.name, path, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
     webPageLd({ path, name: interp(m.crumbTpl, { name }), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
     // Per-day weather series → a Dataset node, so the day-by-day data is machine-readable.
     // Only when the series is actually present.
@@ -310,6 +330,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
       <EventView
         slug={e.slug}
         name={e.name}
+        displayName={copy.name}
         blurb={e.blurb}
         copy={copy}
         city={e.primary.city}
@@ -396,7 +417,11 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const dates = `${fmtDayY(ed.start)} – ${fmtDayY(ed.end)}`;
   const name = `Oktoberfest ${ed.year}`;
   const description = interp(m.oktDescTpl, { year: String(ed.year), dates });
-  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: `${fmtDay(ed.start)} – ${fmtDayY(ed.end)}`, v: `${venueName} · ${lCity}, ${lCountry}` }).toString()}`;
+  const ogLang = ogLangFor(lang);
+  const ogTag = BCP47[ogLang];
+  const ogDay = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const ogDayY = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: `${ogDay(ed.start)} – ${ogDayY(ed.end)}`, v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
   const ld = jsonLdScript([
     trailLd([
       { name: tr(lang, "ev.home"), url: lang === "en" ? "" : `/${lang}` },

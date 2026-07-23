@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} – vrijeme i prognoza po danima",
+  "descTpl": "Vrijeme za {name} – {city}, {country} ({dates}): prognoza uživo čim se termin približi, inače tipična klima za te dane.",
+  "crumbTpl": "{name} – vrijeme",
+  "datasetTpl": "Vrijeme po danima: {name}",
+  "datasetDescTpl": "Tipično i prognozirano vrijeme (najviša i najniža temperatura, oborine, vjetar i naoblaka) za svaki dan događanja {name} – {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year} – vrijeme po danima i što ponijeti",
+  "oktDescTpl": "Vrijeme na Oktoberfestu {year} iz dana u dan na münchenskoj Theresienwiese ({dates}): temperatura, kiša i vjetar za svaki dan festivala."
+}

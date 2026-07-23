@@ -19,7 +19,8 @@ const CALLERS = [
   "src/app/airport-weather/[iata]/page.tsx",
   "src/app/faq/[...slug]/page.tsx",
   "src/app/outdoor-weather/[...slug]/page.tsx",
-  "src/app/event-weather/[slug]/page.tsx",
+  // The event detail page's data fetching moved into the module both its routes share.
+  "src/lib/seo/event-page.tsx",
   "src/app/hourly-weather/page.tsx",
   "src/app/[lang]/hourly-weather/page.tsx",
   "src/app/weather/[...slug]/page.tsx",

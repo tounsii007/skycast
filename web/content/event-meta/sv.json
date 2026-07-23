@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: väder, prognos och klimat",
+  "descTpl": "Vädret under {name} i {city}, {country} ({dates}): liveprognos så snart datumen ligger inom prognosfönstret, annars det normala klimatet.",
+  "crumbTpl": "Vädret under {name}",
+  "datasetTpl": "Dagligt väder under {name}",
+  "datasetDescTpl": "Typiskt och prognostiserat väder dag för dag (högsta och lägsta temperatur, nederbörd, vind och molnighet) för varje dag under {name} i {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year}: väder dag för dag och packlista",
+  "oktDescTpl": "Vädret på Oktoberfest {year} dag för dag på Theresienwiese i München ({dates}): temperatur, regn och vind för varje dag av festen."
+}

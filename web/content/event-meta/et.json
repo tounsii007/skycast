@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} ilm — prognoos ja mida oodata",
+  "descTpl": "{name} ilm — {city}, {country} ({dates}): otseprognoos, kui sündmus on prognoosiaknas, muul ajal tavapärane kliima.",
+  "crumbTpl": "{name} ilm",
+  "datasetTpl": "{name} ilm päeva kaupa",
+  "datasetDescTpl": "Tavapärane ja prognoositav ilm (maksimum- ja miinimumtemperatuur, sademed, tuul ja pilvisus) sündmuse {name} iga päeva kohta ({city}, {country}).",
+  "oktTitleTpl": "Oktoberfest {year} ilm — prognoos ja mida kaasa võtta",
+  "oktDescTpl": "Oktoberfest {year} ilm päev-päevalt Müncheni Theresienwiesel ({dates}): temperatuur, vihm ja tuul festivali iga päeva kohta."
+}

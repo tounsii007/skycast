@@ -39,6 +39,7 @@ function loadLang(lang) {
       // than render as a blank paragraph.
       if (typeof entry.blurb === "string" && entry.blurb.trim()) target.blurb = entry.blurb.trim();
       if (typeof entry.context === "string" && entry.context.trim()) target.context = entry.context.trim();
+      if (typeof entry.name === "string" && entry.name.trim()) target.name = entry.name.trim();
     }
   }
   return merged;
@@ -56,6 +57,7 @@ for (const lang of LANGS) {
       const parts = [];
       if (e.blurb) parts.push(`b: ${JSON.stringify(e.blurb)}`);
       if (e.context) parts.push(`c: ${JSON.stringify(e.context)}`);
+      if (e.name) parts.push(`n: ${JSON.stringify(e.name)}`);
       return `  ${JSON.stringify(s)}: { ${parts.join(", ")} },`;
     })
     .join("\n");

@@ -1,0 +1,9 @@
+{
+  "titleTpl": "Vremea la {name}: prognoză și climă",
+  "descTpl": "Vremea la {name} în {city}, {country} ({dates}): prognoză actualizată când evenimentul se apropie, iar până atunci clima obișnuită.",
+  "crumbTpl": "Vremea la {name}",
+  "datasetTpl": "{name}: vremea zilnică",
+  "datasetDescTpl": "Vremea tipică și prognozată pentru fiecare zi din {name} la {city}, {country}: temperaturi maxime și minime, precipitații, vânt și nebulozitate.",
+  "oktTitleTpl": "Vremea la Oktoberfest {year}: prognoză și ce să porți",
+  "oktDescTpl": "Vremea la Oktoberfest {year}, zi cu zi pe Theresienwiese din München ({dates}): temperatură, ploaie și vânt pentru fiecare zi de festival."
+}

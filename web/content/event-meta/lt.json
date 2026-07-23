@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name} orai: prognozė ir ko tikėtis",
+  "descTpl": "{name} orai ({city}, {country}, {dates}): tiksli prognozė, kai datos priartėja, ir tipiškas klimatas iki tol.",
+  "crumbTpl": "{name} orai",
+  "datasetTpl": "{name} orai diena po dienos",
+  "datasetDescTpl": "Tipiški ir prognozuojami orai kiekvienai {name} dienai ({city}, {country}): aukščiausia ir žemiausia temperatūra, krituliai, vėjas ir debesuotumas.",
+  "oktTitleTpl": "Oktoberfest {year} orai: dienų prognozė ir ką pasiimti",
+  "oktDescTpl": "Oktoberfest {year} orai diena po dienos Miuncheno Terezės pievoje ({dates}): temperatūra, lietus ir vėjas kiekvieną šventės dieną."
+}

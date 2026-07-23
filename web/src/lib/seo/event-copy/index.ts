@@ -71,13 +71,16 @@ async function shard(lang: string): Promise<EventCopyShard> {
 export interface ResolvedEventCopy {
   blurb: string;
   context: string | null;
+  /** The name to DISPLAY — the native form where one is established, else the English name. */
+  name: string;
 }
 
-/** Resolve an event's blurb + context in `lang`, falling back to the English base per FIELD
- *  (a translated blurb with an untranslated context is a normal, valid state). */
+/** Resolve an event's display name, blurb and context in `lang`, falling back to the English
+ *  base per FIELD (a translated blurb with an untranslated context is a normal, valid state). */
 export async function eventCopy(
   slug: string,
   lang: string,
+  baseName: string,
   baseBlurb: string,
   baseContext?: string | null,
 ): Promise<ResolvedEventCopy> {
@@ -85,6 +88,7 @@ export async function eventCopy(
   return {
     blurb: entry?.b || baseBlurb,
     context: entry?.c || baseContext || null,
+    name: entry?.n || baseName,
   };
 }
 

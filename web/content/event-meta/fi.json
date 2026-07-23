@@ -1,0 +1,9 @@
+{
+  "titleTpl": "{name}: sää ja ennuste päivä päivältä",
+  "descTpl": "Tapahtuman {name} sää: {city}, {country} ({dates}). Live-ennuste ennustejakson aikana, muulloin tyypillinen ilmasto.",
+  "crumbTpl": "{name}: sää",
+  "datasetTpl": "{name}: päivittäinen sää",
+  "datasetDescTpl": "Päiväkohtainen tyypillinen sää ja ennuste (ylin ja alin lämpötila, sademäärä, tuuli ja pilvisyys) jokaiselle tapahtuman {name} päivälle kaupungissa {city}, {country}.",
+  "oktTitleTpl": "Oktoberfest {year}: sää päivittäin ja pakkausvinkit",
+  "oktDescTpl": "Oktoberfestin {year} sää päivä päivältä Münchenin Theresienwiesellä ({dates}): lämpötila, sademäärä ja tuuli jokaiselle juhlan päivälle."
+}

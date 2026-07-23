@@ -51,6 +51,9 @@ export interface EventViewProps {
   /** ENGLISH base blurb. Not rendered — it only feeds the genre inference below, which must
    *  pick the same "why weather matters" line in every language. */
   blurb: string;
+  /** The name to DISPLAY: the established native form where one exists, else `name`. Resolved
+   *  on the server with the rest of the copy. */
+  displayName: string;
   /** The two unique-per-event prose fields, already resolved to the ROUTE's language on the
    *  server (see lib/seo/event-copy). Resolving them here would mean shipping all 33 languages
    *  of all 724 events to the browser. */
@@ -89,7 +92,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ slug, name, blurb, copy, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
+export function EventView({ slug, name, displayName, blurb, copy, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -165,11 +168,11 @@ export function EventView({ slug, name, blurb, copy, city, countryCode, country,
     }
   }
 
-  const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
+  const lead = interp(t("ev.datedLead"), { name: displayName, dates: datesLabel, city: lCity, country: lCountry });
   // Genre-specific "why weather matters" line (music → jazz/classical/rock/electronic/folk),
   // inferred from the English name + blurb so two same-city events don't read identically.
   const mattersKey = mattersKeyFor(category, theme, name, blurb);
-  const matters = interp(t(mattersKey), { name });
+  const matters = interp(t(mattersKey), { name: displayName });
 
   // Per-event UNIQUE prose (the differentiators beyond the templated sentences above): the
   // descriptive blurb + an optional venue/character/history context line. Already native for
@@ -196,12 +199,12 @@ export function EventView({ slug, name, blurb, copy, city, countryCode, country,
     : interp(t("ev.climateNote"), { city: lCity, days: fmtNum(Math.max(daysUntil, 0), tag) });
 
   const faqs = [
-    { q: interp(t("ev.faqQ1"), { name }), a: interp(t("ev.faqA1"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }) },
-    { q: interp(t("ev.faqQ2"), { name }), a: interp(t("ev.faqA2"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }) },
+    { q: interp(t("ev.faqQ1"), { name: displayName }), a: interp(t("ev.faqA1"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }) },
+    { q: interp(t("ev.faqQ2"), { name: displayName }), a: interp(t("ev.faqA2"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }) },
   ];
   // Data-driven rain FAQ — unique numbers per event, so it's substance not boilerplate.
   if (days.length > 0 && avgRainProb != null) {
-    faqs.push({ q: interp(t("ev.faqQ3"), { name }), a: interp(t("ev.faqA3"), { name, wet: fmtNum(wetDays, tag), total: fmtNum(days.length, tag), rainProb: fmtNum(round(avgRainProb), tag) }) });
+    faqs.push({ q: interp(t("ev.faqQ3"), { name: displayName }), a: interp(t("ev.faqA3"), { name: displayName, wet: fmtNum(wetDays, tag), total: fmtNum(days.length, tag), rainProb: fmtNum(round(avgRainProb), tag) }) });
   }
 
   return (
@@ -211,7 +214,7 @@ export function EventView({ slug, name, blurb, copy, city, countryCode, country,
         <span className="mx-1.5 opacity-40">/</span>
         <Link href="/event-weather" className="transition hover:text-ink">{t("evh.heading")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{name}</span>
+        <span className="text-ink-soft">{displayName}</span>
       </motion.nav>
 
       {/* Decorative animated hero — a themed scene (like Oktoberfest's Bavarian one) chosen
@@ -221,7 +224,7 @@ export function EventView({ slug, name, blurb, copy, city, countryCode, country,
       <motion.header variants={item}>
         <div className="flex flex-wrap items-center gap-2">
           {/* Append the edition year unless the name already carries one (e.g. "FIFA World Cup 2026"). */}
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(name) ? name : `${name} ${edition.year}`}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(displayName) ? displayName : `${displayName} ${edition.year}`}</h1>
           <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
         </div>
         {blurbSentence && <p className="mt-2 max-w-3xl text-sm font-medium text-ink-soft">{blurbSentence}</p>}

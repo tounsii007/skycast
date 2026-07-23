@@ -34,8 +34,8 @@ function loadShard(lang: string): Shard {
   return JSON.parse(
     src
       .slice(open, close + 1)
-      // `{ b: "…", c: "…" }` → JSON keys.
-      .replace(/([{,])\s*([bc]):/g, '$1"$2":')
+      // `{ b: "…", c: "…", n: "…" }` → JSON keys.
+      .replace(/([{,])\s*([bcn]):/g, '$1"$2":')
       // Drop the trailing comma before each closing brace.
       .replace(/,(\s*[}\]])/g, "$1"),
   );

@@ -40,3 +40,7 @@ screeshots/
 
 # Postgres-Dumps (lokal, nie committen)
 *.dump
+
+# Regenerated from events.ts by scripts/event-source-chunks.ts — the translators' input, not a source.
+web/content/event-source/
+web/content/event-copy-report.json
