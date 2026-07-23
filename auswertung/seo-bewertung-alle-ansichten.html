@@ -137,6 +137,42 @@ blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid var(--accent);
 blockquote strong{color:var(--ink)}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
        font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* ── Ertragsteil ──────────────────────────────────────────────────────── */
+.warnbox{border:1px solid var(--crit);background:var(--crit-bg);color:var(--ink);
+         padding:16px 18px;margin:22px 0;font-size:14.5px;max-width:84ch}
+.warnbox strong{display:block;margin-bottom:6px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;
+       background:var(--rule);border:1px solid var(--rule);margin:20px 0}
+.split .col{background:var(--card);padding:18px 20px}
+.colhead{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+         color:var(--accent);margin:0 0 10px;font-weight:700}
+.split ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.split li{margin-bottom:8px}
+.scen{display:grid;grid-template-columns:1fr;gap:1px;
+      background:var(--rule);border:1px solid var(--rule);margin:20px 0}
+.scard{background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:3px}
+.scard .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+          color:var(--ink-3);font-weight:700}
+.scard .big{font-family:var(--mono);font-size:27px;font-weight:600;letter-spacing:-.02em;
+            font-variant-numeric:tabular-nums;line-height:1.2}
+.scard.s0 .big{color:var(--crit)} .scard.s1 .big{color:var(--accent)} .scard.s2 .big{color:var(--good)}
+.scard .sub{font-size:12px;color:var(--ink-3);line-height:1.5}
+.chartwrap{border:1px solid var(--rule);background:var(--card);padding:14px;margin:20px 0 6px;
+           overflow-x:auto}
+#chart{display:block;width:100%;min-width:640px;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:18px 0 4px;
+      font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;
+      color:var(--ink-3)}
+.ctrl select{font-family:var(--mono);font-size:12px;padding:5px 9px;background:var(--card);
+             color:var(--ink);border:1px solid var(--rule);border-radius:2px;text-transform:none;
+             letter-spacing:0}
+.ctrl select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+tr.year td{border-bottom:1px solid var(--ink-3)}
+#matrix{min-width:1100px}
+#matrix td:first-child{min-width:180px}
+
+@media (min-width:700px){.scen{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){
   .bar{grid-template-columns:120px 1fr 52px}
   .wrap{padding:0 16px 64px}
@@ -367,6 +403,195 @@ gemessen); und die gemeldeten 2,3 MB Seitengewicht sind komprimiert 167 KB. Beim
 Auswertung fiel zudem eine Regression aus meiner eigenen Arbeit auf — die lokalisierten Startseiten
 hatten kein <code>og:image</code> mehr; das ist in v1.10.8 behoben.</blockquote>
 
+<h2><span class="num">Ertrag</span>Was jede Ansicht verdienen kann</h2>
+
+<div class="warnbox">
+  <strong>Vor allen Zahlen: AdSense ist in dieser Installation nicht konfiguriert.</strong>
+  <code>NEXT_PUBLIC_ADSENSE_SLOT_*</code> und die Client-ID sind nicht gesetzt, deshalb liefert
+  <code>AdUnit</code> im Produktionsmodus <code>null</code> — im ausgelieferten HTML steht
+  <strong>kein einziger Anzeigenplatz</strong>. Der aktuelle Ertrag ist damit exakt 0 €,
+  unabhängig von jeder Reichweite. Alles Folgende beschreibt, was die <em>im Code angelegte</em>
+  Fläche einbringen würde, sobald die Slot-IDs hinterlegt sind.
+</div>
+
+<h3>Was gemessen ist und was angenommen</h3>
+
+<p>Die Trennung ist wichtig, weil sie bestimmt, wie belastbar eine Zahl ist. Ich habe zwei Dinge
+tatsächlich erhoben und den Rest modelliert:</p>
+
+<div class="split">
+  <div class="col">
+    <p class="colhead">Gemessen</p>
+    <ul>
+      <li><strong>Anzeigenplätze je Ansicht und Bildschirmgröße</strong> — aus dem Komponentenbaum,
+      mit den echten Breakpoints aus <code>AD_FORMAT</code>: Banner ab 640 px, Rechteck ab 768 px,
+      Sidebar ab 1024 px, Mobil-Banner unter 640 px, In-Article überall.</li>
+      <li><strong>Seitenmengen je Familie</strong> — 128.662 indexierbare Städte aus der Datenbank,
+      der Rest aus den Sitemap-Dateien: 8.606 Flughäfen, 4.157 Reiseziele, 2.055 Strände,
+      1.976 Klimaseiten, 1.024 Vergleiche, 723 Events, 461 Regionen, 309 Pollen, 248 Länder,
+      112 Skigebiete.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p class="colhead">Angenommen — hier liegt die Unsicherheit</p>
+    <ul>
+      <li><strong>Geräteverteilung</strong> 72 % mobil / 8 % Tablet / 20 % Desktop. Wetter wird
+      überwiegend am Telefon abgerufen; das drückt den Ertrag, weil mobil weniger Fläche hat.</li>
+      <li><strong>Sichtbarkeitsquote 62 %</strong> — Anteil der platzierten Slots, die tatsächlich
+      in den Sichtbereich scrollen. Untere Plätze werden oft nie erreicht.</li>
+      <li><strong>1,6 Seiten je Sitzung</strong> und <strong>eCPM je Format</strong> (1,10 € mobil
+      bis 2,00 € Sidebar, je 1000 sichtbare Impressionen) für einen weltweit gemischten
+      Besucherstrom.</li>
+      <li><strong>Nachfragefaktor</strong> je Familie — eine Städteseite wird weit häufiger gesucht
+      als eine Variantenseite. In der Tabelle offengelegt, damit er angreifbar ist.</li>
+    </ul>
+  </div>
+</div>
+
+<blockquote><strong>Das ist eine Modellrechnung, keine Prognose.</strong> Die Anzeigenfläche und
+die Seitenmengen sind hart; Reichweite und eCPM sind Annahmen, die um den Faktor 3 in beide
+Richtungen abweichen können. Die drei Szenarien spannen genau diesen Korridor auf — sie sind
+Bandbreite, nicht Vorhersage.</blockquote>
+
+<h3>Ertrag je 1000 Seitenaufrufe — nach Bildschirmgröße</h3>
+
+<p class="note">Der Seiten-RPM folgt direkt aus der gemessenen Fläche: wie viele Plätze auf welchem
+Gerät sichtbar sind, gewichtet mit Sichtbarkeit und eCPM. Ansichten ohne Plätze verdienen nichts,
+egal wie stark sie ranken.</p>
+
+<div class="scroll">
+<table>
+<thead><tr>
+  <th>Ansicht</th><th>Seiten</th><th>Mobil</th><th>Tablet</th><th>Desktop</th>
+  <th>Impr./Aufruf</th><th>RPM</th><th>je 10k Aufrufe</th>
+</tr></thead>
+<tbody id="rev-tb"></tbody>
+</table>
+</div>
+<p class="note" style="font-size:13px">Mobil/Tablet/Desktop = sichtbare Anzeigenplätze bei dieser
+Breite. <strong>Impr./Aufruf</strong> = gewichtet über die Geräteverteilung und die
+Sichtbarkeitsquote. <strong>RPM</strong> = Ertrag je 1000 Seitenaufrufe im Basisszenario.</p>
+
+<h3>48-Monats-Verlauf</h3>
+
+<p class="note">Drei Szenarien über vier Jahre. Sie unterscheiden sich in drei Größen: wie viel
+Prozent des Bestands Google überhaupt indexiert, wie viele Besuche eine indexierte Seite pro Monat
+zieht, und wie hoch der eCPM ausfällt.</p>
+
+<div class="scen" id="scen"></div>
+
+<div class="chartwrap">
+  <canvas id="chart" width="1100" height="340" aria-label="Monatlicher Ertrag über 48 Monate in drei Szenarien"></canvas>
+</div>
+<p class="note" style="font-size:13px" id="chart-legend"></p>
+
+<h3>Monat für Monat</h3>
+<p class="note">Alle 48 Monate im gewählten Szenario. <strong>Besuche</strong> sind Sitzungen,
+<strong>Impressionen</strong> sind sichtbare Anzeigenkontakte.</p>
+
+<div class="ctrl">
+  <label for="scen-sel">Szenario</label>
+  <select id="scen-sel">
+    <option value="0">Konservativ</option>
+    <option value="1" selected>Basis</option>
+    <option value="2">Optimistisch</option>
+  </select>
+</div>
+
+<div class="scroll" style="max-height:520px;overflow-y:auto">
+<table>
+<thead><tr>
+  <th>Monat</th><th>Indexiert</th><th>Besuche</th><th>Seitenaufrufe</th>
+  <th>Impressionen</th><th>Ertrag Monat</th><th>Kumuliert</th>
+</tr></thead>
+<tbody id="mon-tb"></tbody>
+</table>
+</div>
+
+<h3>Ertrag je Ansicht, Monat für Monat</h3>
+<p class="note">Dieselbe Rechnung, aufgeschlüsselt auf die einzelnen Ansichten. Die Spalten sind
+Monate; waagerecht scrollbar bis Monat 48.</p>
+
+<div class="ctrl">
+  <label for="view-scen">Szenario</label>
+  <select id="view-scen">
+    <option value="0">Konservativ</option>
+    <option value="1" selected>Basis</option>
+    <option value="2">Optimistisch</option>
+  </select>
+  <label for="view-step">Schrittweite</label>
+  <select id="view-step">
+    <option value="1">jeder Monat</option>
+    <option value="3" selected>jedes Quartal</option>
+    <option value="6">halbjährlich</option>
+  </select>
+</div>
+
+<div class="scroll">
+<table id="matrix">
+<thead><tr id="mx-head"></tr></thead>
+<tbody id="mx-tb"></tbody>
+</table>
+</div>
+
+<h3>Was die Zahlen bedeuten</h3>
+
+<div class="cards">
+  <div class="card">
+    <h4>Der Event-Hub verdient nichts — die reichste Seite der Site hat null Plätze</h4>
+    <p class="u">/event-weather · 12.219 Wörter · 790 Links · 0 Anzeigenplätze</p>
+    <p><span class="tag minus">Kritik</span> Die inhaltsstärkste Ansicht der gesamten Site trägt
+    keine einzige Anzeige. Bei 12.219 Wörtern wäre Platz für zwei bis drei In-Article-Einheiten,
+    ohne dass die Seite überladen wirkt — das ist genau das Format, das für lange Textseiten
+    gedacht ist.</p>
+    <p><span class="tag rank">Wirkung</span> Zwei In-Article-Plätze heben den Seiten-RPM dieser
+    Ansicht von 0 auf rund 2,10 €. Bei den 723 Event-Detailseiten dahinter ist das der am
+    schnellsten realisierbare Zuwachs im ganzen Katalog.</p>
+  </div>
+  <div class="card">
+    <h4>Die Städteseite trägt das Geschäft — allein durch ihre Menge</h4>
+    <p class="u">128.662 indexierbare Seiten · 4 Plätze mobil · 6 Plätze Desktop</p>
+    <p><span class="tag plus">Lob</span> Sechs Plätze auf dem Desktop bei 859 Wörtern Inhalt ist
+    eine vertretbare Dichte — die Plätze sitzen zwischen den Blöcken, nicht über den Wetterdaten.
+    Mit dem höchsten RPM des Katalogs und der mit Abstand größten Seitenmenge kommt aus dieser
+    einen Familie im Basisszenario der Großteil des Ertrags.</p>
+    <p><span class="tag minus">Kritik</span> Genau deshalb ist die Abhängigkeit ein Risiko: fällt
+    diese Familie im Ranking zurück, bricht das Modell zusammen. Zweitgrößter Beitrag sind die
+    Varianten- und Luftqualitätsseiten, und die sind derzeit teils leer.</p>
+  </div>
+  <div class="card">
+    <h4>Mobil ist die Mehrheit und die schwächste Fläche</h4>
+    <p class="u">72 % der Besuche · im Schnitt 1,34 Plätze mobil gegenüber 1,94 auf dem Desktop</p>
+    <p><span class="tag plus">Lob</span> Die Zurückhaltung ist bewusst und richtig: der Mobil-Banner
+    ist ausdrücklich nicht klebend, damit er die untere Navigation nie überdeckt. Nutzererlebnis
+    und Core Web Vitals danken es.</p>
+    <p><span class="tag minus">Kritik</span> Sie kostet aber real Geld, weil drei von vier Besuchen
+    mobil sind. Die Ansichten mit <em>null</em> mobilen Plätzen — Profi-Wetter, Strand, Ski,
+    FAQ — verdienen bei der Mehrheit ihrer Besucher gar nichts.</p>
+  </div>
+  <div class="card">
+    <h4>Kein einziger Sidebar-Platz im gesamten Katalog</h4>
+    <p class="u">AdSidebar · 300×600 · Desktop ab 1024 px · 0 Verwendungen</p>
+    <p><span class="tag minus">Kritik</span> Das Format existiert, ist konfiguriert und wird
+    nirgends eingesetzt. Sidebar-Einheiten tragen den höchsten eCPM (2,00 € gegenüber 1,10 € mobil).
+    Die Startseite und die Städteseite haben eine echte rechte Spalte — dort wäre Platz.</p>
+    <p><span class="tag rank">Wirkung</span> Ein Sidebar-Platz auf der Städteseite hebt deren
+    Desktop-Ertrag um etwa ein Fünftel. Bei 20 % Desktop-Anteil ist der Gesamteffekt moderat, aber
+    er kostet nichts außer der Platzierung.</p>
+  </div>
+  <div class="card">
+    <h4>Die sechs leeren Ansichten kosten doppelt</h4>
+    <p class="u">Luftqualität, Klima, Historie, Ski, Wandern, Radfahren</p>
+    <p><span class="tag minus">Kritik</span> Sie sind <code>noindex</code>, ziehen also keinen
+    Besuch — und sie tragen zusammen 9 Anzeigenplätze, die dadurch nie ausgeliefert werden. Die
+    Luftqualitätsfamilie allein umfasst rund 34.000 Seiten; im Basisszenario entgeht damit der
+    zweitgrößte Einzelbeitrag des Modells.</p>
+    <p><span class="tag rank">Wirkung</span> Der Open-Meteo-Schlüssel ist damit nicht nur eine
+    SEO-, sondern die größte Ertragsentscheidung: er schaltet Reichweite <em>und</em> Fläche
+    gleichzeitig frei.</p>
+  </div>
+</div>
+
 <h2><span class="num">Empfehlung</span>Reihenfolge nach Wirkung</h2>
 
 <p><strong>1. Open-Meteo-Schlüssel setzen.</strong> Einzige Maßnahme, die sechs Ansichten von
@@ -392,7 +617,7 @@ je ein Abruf mit Kompression · Alle Zahlen gemessen, nicht geschätzt
 </div>
 
 <script>
-const DATA = [{"group": "Kern", "label": "Startseite (EN)", "path": "/", "time": 0.27, "kb": 23, "titleLen": 66, "descLen": 180, "h2": 5, "words": 278, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91}, {"group": "Kern", "label": "Startseite (DE)", "path": "/de", "time": 0.54, "kb": 32, "titleLen": 82, "descLen": 197, "h2": 5, "words": 347, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116}, {"group": "Kern", "label": "Startseite (JA)", "path": "/ja", "time": 0.45, "kb": 33, "titleLen": 95, "descLen": 195, "h2": 5, "words": 323, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116}, {"group": "Wetterdaten", "label": "Stadt-Wetter", "path": "/weather/germany/berlin", "time": 0.26, "kb": 37, "titleLen": 69, "descLen": 142, "h2": 13, "words": 859, "robots": "", "hreflang": 35, "values": 63, "empty": false, "links": 109}, {"group": "Wetterdaten", "label": "Stadt-Wetter (klein)", "path": "/weather/germany/giessen", "time": 0.28, "kb": 38, "titleLen": 70, "descLen": 143, "h2": 13, "words": 865, "robots": "", "hreflang": 35, "values": 61, "empty": false, "links": 109}, {"group": "Wetterdaten", "label": "Stadt-Wetter (DE)", "path": "/de/weather/germany/berlin", "time": 0.27, "kb": 38, "titleLen": 74, "descLen": 183, "h2": 13, "words": 841, "robots": "", "hreflang": 35, "values": 63, "empty": false, "links": 107}, {"group": "Wetterdaten", "label": "Stündliches Wetter", "path": "/hourly-weather", "time": 0.25, "kb": 18, "titleLen": 30, "descLen": 111, "h2": 5, "words": 402, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71}, {"group": "Wetterdaten", "label": "Stündlich (DE)", "path": "/de/hourly-weather", "time": 0.6, "kb": 24, "titleLen": 37, "descLen": 132, "h2": 5, "words": 436, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 92}, {"group": "Wetterdaten", "label": "Langfristprognose", "path": "/long-range-forecast", "time": 0.24, "kb": 17, "titleLen": 52, "descLen": 137, "h2": 5, "words": 281, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71}, {"group": "Wetterdaten", "label": "Unwetter & Warnungen", "path": "/severe-weather", "time": 0.25, "kb": 18, "titleLen": 44, "descLen": 138, "h2": 5, "words": 383, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71}, {"group": "Wetterdaten", "label": "Profi-Wetter", "path": "/professional-weather", "time": 0.23, "kb": 18, "titleLen": 37, "descLen": 118, "h2": 5, "words": 502, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 71}, {"group": "Vorhersage", "label": "Wetterkarte", "path": "/weather-map", "time": 0.24, "kb": 18, "titleLen": 65, "descLen": 103, "h2": 5, "words": 389, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 76}, {"group": "Vorhersage", "label": "Karten-Layer Regen", "path": "/weather-maps/rain", "time": 0.25, "kb": 18, "titleLen": 52, "descLen": 122, "h2": 7, "words": 315, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68}, {"group": "Vorhersage", "label": "Karten-Prognose Land", "path": "/weather-map-forecast/germany", "time": 0.85, "kb": 22, "titleLen": 62, "descLen": 109, "h2": 5, "words": 329, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91}, {"group": "Luft", "label": "Luftqualität-Hub", "path": "/air-quality", "time": 0.36, "kb": 18, "titleLen": 71, "descLen": 161, "h2": 6, "words": 572, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71}, {"group": "Luft", "label": "Luftqualität Ort", "path": "/air-quality/germany/berlin", "time": 0.22, "kb": 13, "titleLen": 46, "descLen": 114, "h2": 3, "words": 16, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66}, {"group": "Luft", "label": "Pollen-Hub", "path": "/pollen", "time": 0.23, "kb": 18, "titleLen": 77, "descLen": 169, "h2": 6, "words": 550, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71}, {"group": "Luft", "label": "Pollen Ort", "path": "/pollen/germany/berlin", "time": 1.53, "kb": 20, "titleLen": 53, "descLen": 125, "h2": 8, "words": 143, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 93}, {"group": "Klima", "label": "Klima-Hub", "path": "/climate", "time": 0.26, "kb": 19, "titleLen": 65, "descLen": 131, "h2": 6, "words": 570, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 70}, {"group": "Klima", "label": "Klima Ort", "path": "/climate/berlin", "time": 0.32, "kb": 15, "titleLen": 57, "descLen": 155, "h2": 3, "words": 33, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 65}, {"group": "Klima", "label": "Wetter-Historie", "path": "/weather-history/germany/berlin", "time": 0.29, "kb": 13, "titleLen": 39, "descLen": 147, "h2": 3, "words": 13, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66}, {"group": "Klima", "label": "Wetter-Rekorde", "path": "/weather-records/germany", "time": 0.25, "kb": 20, "titleLen": 72, "descLen": 131, "h2": 6, "words": 401, "robots": "", "hreflang": 2, "values": 4, "empty": false, "links": 99}, {"group": "Reise", "label": "Reisewetter", "path": "/travel-weather", "time": 0.26, "kb": 19, "titleLen": 55, "descLen": 128, "h2": 6, "words": 311, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68}, {"group": "Reise", "label": "Beste Reisezeit Hub", "path": "/best-time-to-visit", "time": 0.24, "kb": 19, "titleLen": 81, "descLen": 145, "h2": 4, "words": 202, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 132}, {"group": "Reise", "label": "Beste Reisezeit Ort", "path": "/best-time-to-visit/thailand/bangkok", "time": 4.78, "kb": 27, "titleLen": 68, "descLen": 158, "h2": 6, "words": 18, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 96}, {"group": "Reise", "label": "Strände Hub", "path": "/beach-weather", "time": 0.38, "kb": 167, "titleLen": 75, "descLen": 146, "h2": 180, "words": 4376, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 2297}, {"group": "Reise", "label": "Strand", "path": "/beach-weather/a-coruna", "time": 0.25, "kb": 26, "titleLen": 76, "descLen": 157, "h2": 9, "words": 468, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 77}, {"group": "Reise", "label": "Ski Hub", "path": "/ski-weather", "time": 0.26, "kb": 26, "titleLen": 75, "descLen": 135, "h2": 36, "words": 364, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 211}, {"group": "Reise", "label": "Ski Ort", "path": "/ski-weather/aspen", "time": 0.26, "kb": 12, "titleLen": 59, "descLen": 141, "h2": 3, "words": 14, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66}, {"group": "Events", "label": "Event-Hub", "path": "/event-weather", "time": 0.3, "kb": 115, "titleLen": 92, "descLen": 193, "h2": 9, "words": 12219, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 790}, {"group": "Events", "label": "Event Oktoberfest", "path": "/event-weather/oktoberfest", "time": 0.24, "kb": 21, "titleLen": 77, "descLen": 223, "h2": 8, "words": 690, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 67}, {"group": "Beste", "label": "Beste Städte Land", "path": "/best-weather/germany", "time": 0.25, "kb": 25, "titleLen": 70, "descLen": 123, "h2": 4, "words": 529, "robots": "index, follow", "hreflang": 35, "values": 48, "empty": false, "links": 90}, {"group": "Beste", "label": "Aktivität Wandern", "path": "/best-weather-for-hiking", "time": 0.23, "kb": 17, "titleLen": 70, "descLen": 146, "h2": 6, "words": 260, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70}, {"group": "Beste", "label": "Aktivität Radfahren", "path": "/best-weather-for-cycling", "time": 0.24, "kb": 17, "titleLen": 71, "descLen": 148, "h2": 6, "words": 256, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70}, {"group": "Beste", "label": "Outdoor-Score Ort", "path": "/outdoor-weather/germany/berlin", "time": 0.23, "kb": 17, "titleLen": 82, "descLen": 162, "h2": 5, "words": 206, "robots": "", "hreflang": 2, "values": 0, "empty": false, "links": 68}, {"group": "Hubs", "label": "Städte-Verzeichnis", "path": "/weather-cities", "time": 0.25, "kb": 15, "titleLen": 67, "descLen": 155, "h2": 6, "words": 165, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 68}, {"group": "Hubs", "label": "Länder-Verzeichnis", "path": "/weather-countries", "time": 0.28, "kb": 45, "titleLen": 61, "descLen": 128, "h2": 4, "words": 1827, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 554}, {"group": "Hubs", "label": "Land", "path": "/country/germany", "time": 0.25, "kb": 25, "titleLen": 59, "descLen": 117, "h2": 8, "words": 589, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 148}, {"group": "Hubs", "label": "Vergleich Hub", "path": "/weather-compare", "time": 0.27, "kb": 17, "titleLen": 74, "descLen": 149, "h2": 7, "words": 323, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 87}, {"group": "Hubs", "label": "Vergleich", "path": "/weather-compare/berlin-vs-munich", "time": 20.39, "kb": 18, "titleLen": 69, "descLen": 153, "h2": 6, "words": 222, "robots": "noindex, follow", "hreflang": 0, "values": 6, "empty": false, "links": 163}, {"group": "Hubs", "label": "FAQ Ort", "path": "/faq/germany/berlin", "time": 0.67, "kb": 16, "titleLen": 61, "descLen": 164, "h2": 4, "words": 242, "robots": "", "hreflang": 2, "values": 7, "empty": false, "links": 68}, {"group": "Luftfahrt", "label": "Flugwetter", "path": "/aviation-weather", "time": 0.25, "kb": 18, "titleLen": 31, "descLen": 145, "h2": 5, "words": 411, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71}, {"group": "Luftfahrt", "label": "Flughafen", "path": "/airport-weather/FRA", "time": 0.23, "kb": 17, "titleLen": 68, "descLen": 144, "h2": 6, "words": 266, "robots": "", "hreflang": 2, "values": 5, "empty": false, "links": 74}, {"group": "Sonstige", "label": "Wetter-Copilot", "path": "/weather-copilot", "time": 0.25, "kb": 17, "titleLen": 33, "descLen": 120, "h2": 5, "words": 274, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71}, {"group": "Sonstige", "label": "Wetter-News", "path": "/weather-news/weather", "time": 0.24, "kb": 13, "titleLen": 49, "descLen": 109, "h2": 5, "words": 51, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 69}, {"group": "Sonstige", "label": "Suche", "path": "/search", "time": 0.31, "kb": 14, "titleLen": 29, "descLen": 81, "h2": 4, "words": 31, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 67}, {"group": "Statisch", "label": "Über uns", "path": "/about", "time": 0.26, "kb": 15, "titleLen": 66, "descLen": 188, "h2": 8, "words": 346, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75}, {"group": "Statisch", "label": "Kontakt", "path": "/contact", "time": 0.3, "kb": 14, "titleLen": 37, "descLen": 102, "h2": 7, "words": 115, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75}, {"group": "Statisch", "label": "Impressum", "path": "/imprint", "time": 0.25, "kb": 14, "titleLen": 37, "descLen": 112, "h2": 10, "words": 193, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75}, {"group": "Statisch", "label": "Datenschutz", "path": "/privacy", "time": 0.27, "kb": 15, "titleLen": 44, "descLen": 139, "h2": 16, "words": 501, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75}];
+const DATA = [{"group": "Kern", "label": "Startseite (EN)", "path": "/", "time": 0.27, "kb": 23, "titleLen": 66, "descLen": 180, "h2": 5, "words": 278, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91, "ads": {"banner": 2, "rectangle": 2, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 4}, {"group": "Kern", "label": "Startseite (DE)", "path": "/de", "time": 0.54, "kb": 32, "titleLen": 82, "descLen": 197, "h2": 5, "words": 347, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116, "ads": {"banner": 2, "rectangle": 2, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 4}, {"group": "Kern", "label": "Startseite (JA)", "path": "/ja", "time": 0.45, "kb": 33, "titleLen": 95, "descLen": 195, "h2": 5, "words": 323, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 116, "ads": {"banner": 2, "rectangle": 2, "sidebar": 0, "mobile": 2, "inArticle": 0}, "adsMobile": 2, "adsTablet": 3, "adsDesktop": 4}, {"group": "Wetterdaten", "label": "Stadt-Wetter", "path": "/weather/germany/berlin", "time": 0.26, "kb": 37, "titleLen": 69, "descLen": 142, "h2": 13, "words": 859, "robots": "", "hreflang": 35, "values": 63, "empty": false, "links": 109, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stadt-Wetter (klein)", "path": "/weather/germany/giessen", "time": 0.28, "kb": 38, "titleLen": 70, "descLen": 143, "h2": 13, "words": 865, "robots": "", "hreflang": 35, "values": 61, "empty": false, "links": 109, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stadt-Wetter (DE)", "path": "/de/weather/germany/berlin", "time": 0.27, "kb": 38, "titleLen": 74, "descLen": 183, "h2": 13, "words": 841, "robots": "", "hreflang": 35, "values": 63, "empty": false, "links": 107, "ads": {"banner": 4, "rectangle": 0, "sidebar": 0, "mobile": 2, "inArticle": 2}, "adsMobile": 4, "adsTablet": 6, "adsDesktop": 6}, {"group": "Wetterdaten", "label": "Stündliches Wetter", "path": "/hourly-weather", "time": 0.25, "kb": 18, "titleLen": 30, "descLen": 111, "h2": 5, "words": 402, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Stündlich (DE)", "path": "/de/hourly-weather", "time": 0.6, "kb": 24, "titleLen": 37, "descLen": 132, "h2": 5, "words": 436, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 92, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Langfristprognose", "path": "/long-range-forecast", "time": 0.24, "kb": 17, "titleLen": 52, "descLen": 137, "h2": 5, "words": 281, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Unwetter & Warnungen", "path": "/severe-weather", "time": 0.25, "kb": 18, "titleLen": 44, "descLen": 138, "h2": 5, "words": 383, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Wetterdaten", "label": "Profi-Wetter", "path": "/professional-weather", "time": 0.23, "kb": 18, "titleLen": 37, "descLen": 118, "h2": 5, "words": 502, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 71, "ads": {"banner": 0, "rectangle": 2, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 2, "adsDesktop": 2}, {"group": "Vorhersage", "label": "Wetterkarte", "path": "/weather-map", "time": 0.24, "kb": 18, "titleLen": 65, "descLen": 103, "h2": 5, "words": 389, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 76, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Vorhersage", "label": "Karten-Layer Regen", "path": "/weather-maps/rain", "time": 0.25, "kb": 18, "titleLen": 52, "descLen": 122, "h2": 7, "words": 315, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Vorhersage", "label": "Karten-Prognose Land", "path": "/weather-map-forecast/germany", "time": 0.85, "kb": 22, "titleLen": 62, "descLen": 109, "h2": 5, "words": 329, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 91, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Luftqualität-Hub", "path": "/air-quality", "time": 0.36, "kb": 18, "titleLen": 71, "descLen": 161, "h2": 6, "words": 572, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Luftqualität Ort", "path": "/air-quality/germany/berlin", "time": 0.22, "kb": 13, "titleLen": 46, "descLen": 114, "h2": 3, "words": 16, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Luft", "label": "Pollen-Hub", "path": "/pollen", "time": 0.23, "kb": 18, "titleLen": 77, "descLen": 169, "h2": 6, "words": 550, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luft", "label": "Pollen Ort", "path": "/pollen/germany/berlin", "time": 1.53, "kb": 20, "titleLen": 53, "descLen": 125, "h2": 8, "words": 143, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 93, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Klima-Hub", "path": "/climate", "time": 0.26, "kb": 19, "titleLen": 65, "descLen": 131, "h2": 6, "words": 570, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 70, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Klima", "label": "Klima Ort", "path": "/climate/berlin", "time": 0.32, "kb": 15, "titleLen": 57, "descLen": 155, "h2": 3, "words": 33, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 65, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Wetter-Historie", "path": "/weather-history/germany/berlin", "time": 0.29, "kb": 13, "titleLen": 39, "descLen": 147, "h2": 3, "words": 13, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Klima", "label": "Wetter-Rekorde", "path": "/weather-records/germany", "time": 0.25, "kb": 20, "titleLen": 72, "descLen": 131, "h2": 6, "words": 401, "robots": "", "hreflang": 2, "values": 4, "empty": false, "links": 99, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Reise", "label": "Reisewetter", "path": "/travel-weather", "time": 0.26, "kb": 19, "titleLen": 55, "descLen": 128, "h2": 6, "words": 311, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Reise", "label": "Beste Reisezeit Hub", "path": "/best-time-to-visit", "time": 0.24, "kb": 19, "titleLen": 81, "descLen": 145, "h2": 4, "words": 202, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 132, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Reise", "label": "Beste Reisezeit Ort", "path": "/best-time-to-visit/thailand/bangkok", "time": 4.78, "kb": 27, "titleLen": 68, "descLen": 158, "h2": 6, "words": 18, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 96, "ads": {"banner": 1, "rectangle": 1, "sidebar": 0, "mobile": 2, "inArticle": 1}, "adsMobile": 3, "adsTablet": 3, "adsDesktop": 3}, {"group": "Reise", "label": "Strände Hub", "path": "/beach-weather", "time": 0.38, "kb": 167, "titleLen": 75, "descLen": 146, "h2": 180, "words": 4376, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 2297, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Reise", "label": "Strand", "path": "/beach-weather/a-coruna", "time": 0.25, "kb": 26, "titleLen": 76, "descLen": 157, "h2": 9, "words": 468, "robots": "index, follow", "hreflang": 35, "values": 2, "empty": false, "links": 77, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Reise", "label": "Ski Hub", "path": "/ski-weather", "time": 0.26, "kb": 26, "titleLen": 75, "descLen": 135, "h2": 36, "words": 364, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 211, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Reise", "label": "Ski Ort", "path": "/ski-weather/aspen", "time": 0.26, "kb": 12, "titleLen": 59, "descLen": 141, "h2": 3, "words": 14, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 66, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Events", "label": "Event-Hub", "path": "/event-weather", "time": 0.3, "kb": 115, "titleLen": 92, "descLen": 193, "h2": 9, "words": 12219, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 790, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Events", "label": "Event Oktoberfest", "path": "/event-weather/oktoberfest", "time": 0.24, "kb": 21, "titleLen": 77, "descLen": 223, "h2": 8, "words": 690, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 67, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 2}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Beste", "label": "Beste Städte Land", "path": "/best-weather/germany", "time": 0.25, "kb": 25, "titleLen": 70, "descLen": 123, "h2": 4, "words": 529, "robots": "index, follow", "hreflang": 35, "values": 48, "empty": false, "links": 90, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Beste", "label": "Aktivität Wandern", "path": "/best-weather-for-hiking", "time": 0.23, "kb": 17, "titleLen": 70, "descLen": 146, "h2": 6, "words": 260, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Beste", "label": "Aktivität Radfahren", "path": "/best-weather-for-cycling", "time": 0.24, "kb": 17, "titleLen": 71, "descLen": 148, "h2": 6, "words": 256, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": true, "links": 70, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Beste", "label": "Outdoor-Score Ort", "path": "/outdoor-weather/germany/berlin", "time": 0.23, "kb": 17, "titleLen": 82, "descLen": 162, "h2": 5, "words": 206, "robots": "", "hreflang": 2, "values": 0, "empty": false, "links": 68, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "Städte-Verzeichnis", "path": "/weather-cities", "time": 0.25, "kb": 15, "titleLen": 67, "descLen": 155, "h2": 6, "words": 165, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 68, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Hubs", "label": "Länder-Verzeichnis", "path": "/weather-countries", "time": 0.28, "kb": 45, "titleLen": 61, "descLen": 128, "h2": 4, "words": 1827, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 554, "ads": {"banner": 1, "rectangle": 1, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Hubs", "label": "Land", "path": "/country/germany", "time": 0.25, "kb": 25, "titleLen": 59, "descLen": 117, "h2": 8, "words": 589, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 148, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "Vergleich Hub", "path": "/weather-compare", "time": 0.27, "kb": 17, "titleLen": 74, "descLen": 149, "h2": 7, "words": 323, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 87, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Hubs", "label": "Vergleich", "path": "/weather-compare/berlin-vs-munich", "time": 20.39, "kb": 18, "titleLen": 69, "descLen": 153, "h2": 6, "words": 222, "robots": "noindex, follow", "hreflang": 0, "values": 6, "empty": false, "links": 163, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 1}, "adsMobile": 2, "adsTablet": 2, "adsDesktop": 2}, {"group": "Hubs", "label": "FAQ Ort", "path": "/faq/germany/berlin", "time": 0.67, "kb": 16, "titleLen": 61, "descLen": 164, "h2": 4, "words": 242, "robots": "", "hreflang": 2, "values": 7, "empty": false, "links": 68, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luftfahrt", "label": "Flugwetter", "path": "/aviation-weather", "time": 0.25, "kb": 18, "titleLen": 31, "descLen": 145, "h2": 5, "words": 411, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Luftfahrt", "label": "Flughafen", "path": "/airport-weather/FRA", "time": 0.23, "kb": 17, "titleLen": 68, "descLen": 144, "h2": 6, "words": 266, "robots": "", "hreflang": 2, "values": 5, "empty": false, "links": 74, "ads": {"banner": 1, "rectangle": 0, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Sonstige", "label": "Wetter-Copilot", "path": "/weather-copilot", "time": 0.25, "kb": 17, "titleLen": 33, "descLen": 120, "h2": 5, "words": 274, "robots": "index, follow", "hreflang": 35, "values": 0, "empty": false, "links": 71, "ads": {"banner": 2, "rectangle": 1, "sidebar": 0, "mobile": 1, "inArticle": 0}, "adsMobile": 1, "adsTablet": 3, "adsDesktop": 3}, {"group": "Sonstige", "label": "Wetter-News", "path": "/weather-news/weather", "time": 0.24, "kb": 13, "titleLen": 49, "descLen": 109, "h2": 5, "words": 51, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 69, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 1}, "adsMobile": 1, "adsTablet": 1, "adsDesktop": 1}, {"group": "Sonstige", "label": "Suche", "path": "/search", "time": 0.31, "kb": 14, "titleLen": 29, "descLen": 81, "h2": 4, "words": 31, "robots": "noindex, follow", "hreflang": 0, "values": 0, "empty": false, "links": 67, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Über uns", "path": "/about", "time": 0.26, "kb": 15, "titleLen": 66, "descLen": 188, "h2": 8, "words": 346, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Kontakt", "path": "/contact", "time": 0.3, "kb": 14, "titleLen": 37, "descLen": 102, "h2": 7, "words": 115, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Impressum", "path": "/imprint", "time": 0.25, "kb": 14, "titleLen": 37, "descLen": 112, "h2": 10, "words": 193, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}, {"group": "Statisch", "label": "Datenschutz", "path": "/privacy", "time": 0.27, "kb": 15, "titleLen": 44, "descLen": 139, "h2": 16, "words": 501, "robots": "index, follow", "hreflang": 2, "values": 0, "empty": false, "links": 75, "ads": {"banner": 0, "rectangle": 0, "sidebar": 0, "mobile": 0, "inArticle": 0}, "adsMobile": 0, "adsTablet": 0, "adsDesktop": 0}];
 
 function verdict(r){
   // Rechtsseiten und die Suche sollen NICHT ranken — sie tragen Vertrauen bzw. Funktion.
@@ -449,4 +674,225 @@ for (const r of show){
     + `<span class="n">${r.words.toLocaleString("de-DE")}</span>`;
   bars.appendChild(d);
 }
+
+/* ── Ertragsmodell ────────────────────────────────────────────────────────────
+   Zwei Ebenen, bewusst getrennt:
+   GEMESSEN   Anzeigenplätze je Ansicht und Breakpoint (aus dem Komponentenbaum),
+              Seitenmengen je Familie (Datenbank + Sitemaps).
+   ANNAHME    Geräteverteilung, Sichtbarkeitsquote, Seiten je Sitzung, eCPM,
+              Nachfragefaktor, Indexierungs- und Reichweitenverlauf.
+   Alles unter ANNAHME steht im Bericht offen und ist über die Szenarien variierbar. */
+
+const MIX = { mobil: 0.72, tablet: 0.08, desktop: 0.20 }; // Wetter wird überwiegend mobil gelesen
+const VIEWABILITY = 0.62;      // Anteil platzierter Slots, der wirklich in den Sichtbereich scrollt
+const PAGES_PER_SESSION = 1.6;
+
+// eCPM je 1000 sichtbaren Impressionen, € — weltweit gemischter Besucherstrom.
+const ECPM = { banner: 1.30, rectangle: 1.60, sidebar: 2.00, mobile: 1.10, inArticle: 1.70 };
+
+// Seitenmenge und Nachfragefaktor je Ansichtsfamilie. Die Menge ist gemessen; der Faktor
+// gewichtet, wie stark eine Seite dieser Familie nachgefragt wird — eine Städteseite weit
+// häufiger als eine Variantenseite. Offen ausgewiesen, damit er angreifbar bleibt.
+const FAMILY = {
+  "/weather/germany/berlin":            { pages: 128662, demand: 1.00 },
+  "/weather/germany/giessen":           { pages: 0,      demand: 0 },     // dieselbe Familie
+  "/de/weather/germany/berlin":         { pages: 0,      demand: 0 },     // dieselbe Familie
+  "/air-quality/germany/berlin":        { pages: 34000,  demand: 0.30 },
+  "/airport-weather/FRA":               { pages: 8606,   demand: 0.18 },
+  "/best-time-to-visit/thailand/bangkok": { pages: 4157, demand: 0.45 },
+  "/beach-weather/a-coruna":            { pages: 2055,   demand: 0.55 },
+  "/climate/berlin":                    { pages: 1976,   demand: 0.40 },
+  "/weather-compare/berlin-vs-munich":  { pages: 1024,   demand: 0.35 },
+  "/event-weather/oktoberfest":         { pages: 723,    demand: 0.70 },
+  "/best-weather/germany":              { pages: 461,    demand: 0.50 },
+  "/pollen/germany/berlin":             { pages: 309,    demand: 0.60 },
+  "/country/germany":                   { pages: 248,    demand: 0.65 },
+  "/ski-weather/aspen":                 { pages: 112,    demand: 0.55 },
+  "/weather-history/germany/berlin":    { pages: 1976,   demand: 0.20 },
+  "/outdoor-weather/germany/berlin":    { pages: 4157,   demand: 0.15 },
+  "/faq/germany/berlin":                { pages: 4157,   demand: 0.12 },
+  "/weather-records/germany":           { pages: 248,    demand: 0.30 },
+};
+const SINGLE_DEMAND = 1400; // Besuche/Monat, die eine EINZELNE Hub- oder App-Seite reif zieht
+
+const SCEN = [
+  { name: "Konservativ", idxCeil: 0.35, idxK: 0.16, idxM0: 22, visits: 0.35, tau: 20, rpm: 0.55 },
+  { name: "Basis",       idxCeil: 0.55, idxK: 0.20, idxM0: 18, visits: 0.90, tau: 15, rpm: 1.00 },
+  { name: "Optimistisch",idxCeil: 0.75, idxK: 0.25, idxM0: 14, visits: 2.00, tau: 11, rpm: 1.70 },
+];
+const MONTHS = 48;
+
+const eur = (n) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const eur2 = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n) => Math.round(n).toLocaleString("de-DE");
+
+/** Sichtbare Impressionen je Seitenaufruf, gewichtet über Geräte und Sichtbarkeit. */
+function impressionsPerView(a) {
+  const mob = (a.mobile + a.inArticle) * MIX.mobil;
+  const tab = (a.banner + a.rectangle + a.inArticle) * MIX.tablet;
+  const desk = (a.banner + a.rectangle + a.sidebar + a.inArticle) * MIX.desktop;
+  return (mob + tab + desk) * VIEWABILITY;
+}
+
+/** Seiten-RPM in €/1000 Aufrufe — folgt direkt aus der gemessenen Fläche. */
+function pageRpm(a) {
+  const per = (formats, share) =>
+    share * VIEWABILITY * formats.reduce((s, [n, k]) => s + a[n] * ECPM[k], 0);
+  return per([["mobile", "mobile"], ["inArticle", "inArticle"]], MIX.mobil)
+       + per([["banner", "banner"], ["rectangle", "rectangle"], ["inArticle", "inArticle"]], MIX.tablet)
+       + per([["banner", "banner"], ["rectangle", "rectangle"], ["sidebar", "sidebar"],
+              ["inArticle", "inArticle"]], MIX.desktop);
+}
+
+/** Besuche einer Ansicht im Monat m. Familien skalieren mit ihrer Seitenmenge, Einzelseiten nicht. */
+function sessionsOf(r, m, s) {
+  const fam = FAMILY[r.path];
+  const indexed = s.idxCeil / (1 + Math.exp(-s.idxK * (m - s.idxM0)));
+  const perPage = s.visits * (1 - Math.exp(-m / s.tau));
+  if (fam && fam.pages > 0) return fam.pages * indexed * perPage * fam.demand;
+  if (fam) return 0;                       // bewusst derselben Familie zugeschlagen
+  if ((r.robots || "").includes("noindex")) return 0;
+  return SINGLE_DEMAND * (1 - Math.exp(-m / s.tau)) * (s.visits / SCEN[1].visits);
+}
+
+/** Monatsertrag einer Ansicht. Leere/noindex-Ansichten tragen nichts. */
+function revenueOf(r, m, s) {
+  if (r.empty || (r.robots || "").includes("noindex")) return 0;
+  const pv = sessionsOf(r, m, s) * PAGES_PER_SESSION;
+  return pv / 1000 * pageRpm(r.ads) * s.rpm;
+}
+
+const totalAt = (m, s) => DATA.reduce((t, r) => t + revenueOf(r, m, s), 0);
+
+/* ── Tabelle: Ertrag je 1000 Aufrufe ─────────────────────────────────────── */
+{
+  const tb = document.getElementById("rev-tb");
+  const rows = DATA
+    .map((r) => ({ r, rpm: pageRpm(r.ads), imp: impressionsPerView(r.ads),
+                   pages: (FAMILY[r.path]?.pages ?? 1) }))
+    .sort((a, b) => b.rpm - a.rpm);
+  for (const { r, rpm, imp, pages } of rows) {
+    const tr = document.createElement("tr");
+    const zero = rpm === 0 ? ' class="dim"' : "";
+    tr.innerHTML = `<td>${r.label}</td><td>${pages > 1 ? num(pages) : "1"}</td>`
+      + `<td${r.adsMobile ? "" : ' class="dim"'}>${r.adsMobile}</td>`
+      + `<td${r.adsTablet ? "" : ' class="dim"'}>${r.adsTablet}</td>`
+      + `<td${r.adsDesktop ? "" : ' class="dim"'}>${r.adsDesktop}</td>`
+      + `<td${zero}>${eur2(imp)}</td><td${zero}>${eur2(rpm)} €</td>`
+      + `<td${zero}>${eur(rpm * 10)}</td>`;
+    tb.appendChild(tr);
+  }
+}
+
+/* ── Szenario-Karten ─────────────────────────────────────────────────────── */
+{
+  const box = document.getElementById("scen");
+  SCEN.forEach((s, i) => {
+    const y4 = Array.from({ length: 12 }, (_, k) => totalAt(37 + k, s)).reduce((a, b) => a + b, 0);
+    const cum = Array.from({ length: MONTHS }, (_, k) => totalAt(k + 1, s)).reduce((a, b) => a + b, 0);
+    const d = document.createElement("div");
+    d.className = "scard s" + i;
+    d.innerHTML = `<span class="k">${s.name}</span>`
+      + `<span class="big">${eur(y4)}</span><span class="sub">Jahr 4, gesamt</span>`
+      + `<span class="sub">Kumuliert 48 Mon.: <strong>${eur(cum)}</strong></span>`
+      + `<span class="sub">Index-Decke ${Math.round(s.idxCeil * 100)} % · `
+      + `${eur2(s.visits)} Besuche/Seite/Mon. · eCPM ×${eur2(s.rpm)}</span>`;
+    box.appendChild(d);
+  });
+}
+
+/* ── Verlaufsdiagramm ────────────────────────────────────────────────────── */
+{
+  const cv = document.getElementById("chart");
+  const ctx = cv.getContext("2d");
+  const css = getComputedStyle(document.documentElement);
+  const colors = ["--crit", "--accent", "--good"].map((v) => css.getPropertyValue(v).trim());
+  const ink3 = css.getPropertyValue("--ink-3").trim();
+  const rule = css.getPropertyValue("--rule").trim();
+
+  const series = SCEN.map((s) => Array.from({ length: MONTHS }, (_, i) => totalAt(i + 1, s)));
+  const max = Math.max(...series.flat()) * 1.08;
+  const W = cv.width, H = cv.height, PAD = { l: 74, r: 14, t: 14, b: 30 };
+  const x = (i) => PAD.l + (i / (MONTHS - 1)) * (W - PAD.l - PAD.r);
+  const y = (v) => H - PAD.b - (v / max) * (H - PAD.t - PAD.b);
+
+  ctx.font = "11px ui-monospace, monospace";
+  ctx.strokeStyle = rule; ctx.fillStyle = ink3; ctx.lineWidth = 1;
+  for (let g = 0; g <= 4; g++) {                       // waagerechte Hilfslinien + Beschriftung
+    const v = (max / 4) * g;
+    ctx.beginPath(); ctx.moveTo(PAD.l, y(v)); ctx.lineTo(W - PAD.r, y(v)); ctx.stroke();
+    ctx.textAlign = "right"; ctx.fillText(eur(v), PAD.l - 8, y(v) + 4);
+  }
+  ctx.textAlign = "center";
+  for (let m = 0; m < MONTHS; m += 6) ctx.fillText("M" + (m + 1), x(m), H - 10);
+
+  series.forEach((sr, i) => {
+    ctx.beginPath();
+    sr.forEach((v, k) => (k ? ctx.lineTo(x(k), y(v)) : ctx.moveTo(x(k), y(v))));
+    ctx.strokeStyle = colors[i]; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x(MONTHS - 1), y(sr[MONTHS - 1]), 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = colors[i]; ctx.fill();             // Endpunkt betonen
+  });
+
+  document.getElementById("chart-legend").innerHTML = SCEN.map((s, i) =>
+    `<span style="color:${colors[i]};font-weight:700">■</span> ${s.name} — Monat 48: `
+    + `<strong>${eur(series[i][MONTHS - 1])}</strong>`).join(" &nbsp;·&nbsp; ");
+}
+
+/* ── Monatstabelle ───────────────────────────────────────────────────────── */
+function renderMonths(si) {
+  const s = SCEN[si], tb = document.getElementById("mon-tb");
+  tb.innerHTML = "";
+  let cum = 0;
+  for (let m = 1; m <= MONTHS; m++) {
+    const rev = totalAt(m, s);
+    cum += rev;
+    const sess = DATA.reduce((t, r) =>
+      t + (r.empty || (r.robots || "").includes("noindex") ? 0 : sessionsOf(r, m, s)), 0);
+    const idx = s.idxCeil / (1 + Math.exp(-s.idxK * (m - s.idxM0)));
+    const tr = document.createElement("tr");
+    if (m % 12 === 0) tr.className = "year";
+    tr.innerHTML = `<td>${m}</td><td>${(idx * 100).toFixed(1)} %</td><td>${num(sess)}</td>`
+      + `<td>${num(sess * PAGES_PER_SESSION)}</td>`
+      + `<td>${num(DATA.reduce((t, r) => t + (r.empty || (r.robots || "").includes("noindex") ? 0
+          : sessionsOf(r, m, s) * PAGES_PER_SESSION * impressionsPerView(r.ads)), 0))}</td>`
+      + `<td>${eur(rev)}</td><td><strong>${eur(cum)}</strong></td>`;
+    tb.appendChild(tr);
+  }
+}
+document.getElementById("scen-sel").addEventListener("change", (e) => renderMonths(+e.target.value));
+renderMonths(1);
+
+/* ── Matrix: Ansicht × Monat ─────────────────────────────────────────────── */
+function renderMatrix() {
+  const si = +document.getElementById("view-scen").value;
+  const step = +document.getElementById("view-step").value;
+  const s = SCEN[si];
+  const months = [];
+  for (let m = step; m <= MONTHS; m += step) months.push(m);
+
+  const head = document.getElementById("mx-head");
+  head.innerHTML = '<th style="text-align:left">Ansicht</th>'
+    + months.map((m) => `<th>M${m}</th>`).join("") + "<th>Σ 48 Mon.</th>";
+
+  const rows = DATA
+    .map((r) => ({ r, vals: months.map((m) => revenueOf(r, m, s)),
+                   sum: Array.from({ length: MONTHS }, (_, k) => revenueOf(r, k + 1, s))
+                          .reduce((a, b) => a + b, 0) }))
+    .sort((a, b) => b.sum - a.sum);
+
+  const tb = document.getElementById("mx-tb");
+  tb.innerHTML = "";
+  for (const { r, vals, sum } of rows) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${r.label}</td>`
+      + vals.map((v) => `<td${v === 0 ? ' class="dim"' : ""}>${v === 0 ? "—" : eur(v)}</td>`).join("")
+      + `<td><strong>${sum === 0 ? "—" : eur(sum)}</strong></td>`;
+    tb.appendChild(tr);
+  }
+}
+document.getElementById("view-scen").addEventListener("change", renderMatrix);
+document.getElementById("view-step").addEventListener("change", renderMatrix);
+renderMatrix();
+
 </script>
