@@ -34,6 +34,12 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       <AdMobileBanner />
       <ViewFaq view="copilot" lang={lang} />
       <AdRectangle />
+
+      {/* Second mobile unit — the rectangle above is tablet/desktop only, so without this the
+          page went from 3 units on wide screens to 1 on phones, where most of the traffic is.
+          Sits between the listing and the closing block, separating sections rather than
+          interrupting one. */}
+      <AdMobileBanner />
       <ViewExplore view="copilot" />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>

@@ -28,6 +28,12 @@ export default function CopilotPage() {
       <ViewFaq view="copilot" />
       {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
       <AdRectangle />
+
+      {/* Second mobile unit — the rectangle above is tablet/desktop only, so without this the
+          page went from 3 units on wide screens to 1 on phones, where most of the traffic is.
+          Sits between the listing and the closing block, separating sections rather than
+          interrupting one. */}
+      <AdMobileBanner />
       <ViewExplore view="copilot" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit large screens get). */}
       <AdBanner visibilityClassName="hidden lg:block" />

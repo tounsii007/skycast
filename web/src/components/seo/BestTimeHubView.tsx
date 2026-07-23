@@ -82,6 +82,12 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       {/* Ad zone 2 — tablet/desktop rectangle between the destinations grid and the FAQ. */}
       <AdRectangle />
 
+      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
+          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
+          three quarters of the visits are. Placed between the listing and the FAQ, so it
+          separates two sections instead of interrupting either. */}
+      <AdMobileBanner />
+
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
       <section className="rounded-3xl glass p-5" aria-label={t("bt.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("bt.faqTitle")}</h2>

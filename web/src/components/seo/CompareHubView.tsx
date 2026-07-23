@@ -114,6 +114,12 @@ export function CompareHubView() {
       {/* Ad zone 2 — tablet/desktop rectangle between the dimensions and the popular list. */}
       <AdRectangle />
 
+      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
+          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
+          three quarters of the visits are. Placed between the listing and the FAQ, so it
+          separates two sections instead of interrupting either. */}
+      <AdMobileBanner />
+
       {/* Popular comparisons, grouped */}
       <section aria-label={t("cmp.popularTitle")} className="space-y-4">
         <h2 className="text-sm font-semibold text-ink">{t("cmp.popularTitle")}</h2>

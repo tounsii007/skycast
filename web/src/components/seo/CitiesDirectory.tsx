@@ -295,6 +295,12 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
           {/* Ad zone 2 — tablet/desktop rectangle between the popular cities and the A–Z list. */}
           <AdRectangle />
 
+      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
+          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
+          three quarters of the visits are. Placed between the listing and the FAQ, so it
+          separates two sections instead of interrupting either. */}
+      <AdMobileBanner />
+
           {/* Browse by country — the main crawl bridge */}
           <section aria-label={h("dir.byCountry")} className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">

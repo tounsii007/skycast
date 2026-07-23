@@ -19,7 +19,7 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
 import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
-import { AdInArticle, AdRectangle, AdBanner } from "@/components/ads";
+import { AdInArticle, AdRectangle, AdBanner, AdMobileBanner } from "@/components/ads";
 
 interface Country {
   slug: string;
@@ -284,6 +284,12 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
           desktop adds a before-footer leaderboard (1 · 2 · 3). Never over the grid data. */}
       <AdInArticle />
       <AdRectangle />
+
+      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
+          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
+          three quarters of the visits are. Placed between the country list and the FAQ, so it
+          separates two sections instead of interrupting either. */}
+      <AdMobileBanner />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

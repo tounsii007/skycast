@@ -29,7 +29,7 @@ import { SkiScene } from "@/components/seo/SkiScene";
 import { AltitudeProfile } from "@/components/seo/AltitudeProfile";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { AdInArticle } from "@/components/ads";
+import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -304,6 +304,12 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </div>
         <p className="mt-3 text-[11px] text-ink-dim">{t("liftNote")}</p>
       </section>
+
+      {/* Second unit after the score breakdown — the last data block, so the snow report is
+          complete before an ad appears. Mirrors the beach page: inline banner on phones, a
+          leaderboard from tablet up. */}
+      <AdMobileBanner />
+      <AdBanner />
 
       <DestinationSuggestions kind="ski" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
       <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />

@@ -30,7 +30,7 @@ import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { AdInArticle } from "@/components/ads";
+import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
@@ -321,6 +321,13 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           ))}
         </div>
       </section>
+
+      {/* Second unit, placed AFTER the score breakdown — the page's last data block, so nothing is
+          pushed down and the reader has already had the whole beach report. Phones get an inline
+          banner and tablet/desktop a leaderboard, which makes this page carry 2 units on mobile
+          against 2 on desktop: the traffic is ~72 % phones, and a beach page is a long scroll. */}
+      <AdMobileBanner />
+      <AdBanner />
 
       <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
       <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />

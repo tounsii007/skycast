@@ -23,7 +23,7 @@ import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendati
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
-import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 
 /**
  * The homepage dashboard, shared by `/` (English x-default) and `/<lang>` (localized twin).
@@ -107,11 +107,16 @@ export function HomeBody({ lang }: { lang: PageLang }) {
         <WeatherAlertsOptIn />
         <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
+        {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
+            objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards
+            the column now measures ~2680 px on a 1440-wide desktop — as tall as the main column,
+            367 px wide. It sits mid-column rather than at the end so it is inside the reading
+            path, and it carries the highest eCPM of any format we place. */}
+        <AdSidebar />
         <TravelCard />
-        {/* Fills the sidebar's spare space below the travel card with a compact
-            300×250 rectangle (not the tall 300×600 skyscraper, which overhung far
-            below the short sidebar content). Desktop only (hidden lg:block), so it
-            never appears on mobile/tablet where the columns stack. */}
+        {/* Fills the sidebar's remaining space below the travel card with a compact 300×250.
+            Desktop only (hidden lg:block), so neither unit appears on mobile/tablet where the
+            columns stack — there the inline mobile banners below carry the load instead. */}
         <AdRectangle visibilityClassName="hidden lg:block" />
       </div>
     </div>

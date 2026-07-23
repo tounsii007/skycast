@@ -14,7 +14,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
-import { AdInArticle } from "@/components/ads";
+import { AdInArticle, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 1800;
 
@@ -98,6 +98,12 @@ export default async function FaqPage({ params }: Props) {
       </header>
 
       <FaqAccordion items={faqs} />
+
+      {/* Phones only. A Q&A page is a short scroll, so it stays at ONE unit on tablet/desktop —
+          but nearly three quarters of the traffic is mobile, and there the accordion pushes the
+          in-article unit at the foot of the page well below the fold. This one sits directly
+          after the answers, giving 2 units on mobile against 1 on wider screens. */}
+      <AdMobileBanner />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>

@@ -7,6 +7,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { proFaq } from "@/lib/pro-faq";
 import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
+import { AdMobileBanner } from "@/components/ads";
 
 export default function ProPage() {
   // The ProBoard itself is client + geolocation-gated (no crawlable data in SSR),
@@ -45,6 +46,11 @@ export default function ProPage() {
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes to the app language on the
           client). Moved out of ProBoard so it is never hidden behind the load gate. */}
       <ProFaq />
+      {/* Phones only. The board's two rectangles already show on every width, so desktop stays at
+          2 units; this third one appears solely on mobile, after the FAQ. The pro board is a very
+          long scroll on a phone — 16 specialist values across five themes — so a reader who gets
+          this far has passed a lot of content with a single ad behind them. */}
+      <AdMobileBanner />
       {/* Internal-link backbone (popular-city deep links + sibling views) — /professional-weather was the
           only gated view without one, leaving its live board sitemap-only for crawlers. */}
       <ViewExplore view="pro" />

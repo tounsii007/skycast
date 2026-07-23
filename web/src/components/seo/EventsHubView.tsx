@@ -4,7 +4,7 @@
 // dates, lifecycle phase, countdown) and emits English JSON-LD; this view renders the cards
 // in the app locale. Events are pre-sorted by the server (soonest first), so the hub always
 // leads with what's happening now or next.
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal } from "lucide-react";
@@ -14,6 +14,7 @@ import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { EventTheme } from "@/lib/seo/event-theme";
+import { AdInArticle, AdMobileBanner } from "@/components/ads";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -172,13 +173,29 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
         </motion.nav>
       )}
 
-      {groups.map((g) => (
-        <motion.section key={g.region} id={`reg-${g.region}`} variants={item} className="scroll-mt-20" aria-label={t(`evh.reg.${g.region}`)}>
-          <h2 className="mb-2.5 text-sm font-semibold text-ink">{t(`evh.reg.${g.region}`)}</h2>
-          <motion.ul variants={container} className="grid gap-2.5 sm:grid-cols-2">
-            {g.items.map(renderCard)}
-          </motion.ul>
-        </motion.section>
+      {/* This hub carried NO ad at all — the longest page on the site (~12,000 words across every
+          region) earned nothing. Two units now sit BETWEEN region sections, never inside one, so
+          no event list is ever interrupted mid-grid. Phones additionally get an inline banner
+          after the first region: the page is an extremely long scroll on a phone, so mobile ends
+          up with 3 units against 2 on desktop — deliberately, since ~72 % of visits are phones. */}
+      {groups.map((g, i) => (
+        <Fragment key={g.region}>
+          <motion.section id={`reg-${g.region}`} variants={item} className="scroll-mt-20" aria-label={t(`evh.reg.${g.region}`)}>
+            <h2 className="mb-2.5 text-sm font-semibold text-ink">{t(`evh.reg.${g.region}`)}</h2>
+            <motion.ul variants={container} className="grid gap-2.5 sm:grid-cols-2">
+              {g.items.map(renderCard)}
+            </motion.ul>
+          </motion.section>
+          {i === 0 && groups.length > 1 && (
+            <motion.div variants={item}>
+              <AdMobileBanner />
+              <AdInArticle />
+            </motion.div>
+          )}
+          {i === 2 && groups.length > 3 && (
+            <motion.div variants={item}><AdInArticle /></motion.div>
+          )}
+        </Fragment>
       ))}
 
       {children && <motion.div variants={item}>{children}</motion.div>}
