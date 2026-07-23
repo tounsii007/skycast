@@ -8,7 +8,7 @@ import { Fragment, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -65,8 +65,16 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 
-export function EventsHubView({ cards, children }: { cards: HubCard[]; children?: React.ReactNode }) {
-  const { t, tag, code } = useLocale();
+// `lang` (optional): passed by the localized /<lang>/event-weather route. The provider resolves
+// the visitor's language in a layout effect, so useLocale() returns "en" during SSR — which a
+// visitor never sees but a crawler only ever sees. With an explicit lang the ~12,000 words of
+// SSR HTML are already in the route's language. The un-prefixed /event-weather omits it and keeps
+// the client-localized behaviour unchanged.
+export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; children?: React.ReactNode; lang?: string }) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const t = lang ? tFor(lang) : loc.t;
+  const tag = lang ? localeTag(lang) : loc.tag;
   const reduce = useReducedMotion() ?? false;
   const item = {
     hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 10 },

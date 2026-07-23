@@ -1,0 +1,204 @@
+/**
+ * Title, meta description and heading for the localized event hub (/<lang>/event-weather).
+ *
+ * The hub's CARD LIST already renders in the app locale — EventsHubView is a client component
+ * reading useLocale. What was missing is the SSR layer a crawler and a search result actually
+ * show: the title, the description and the H1. Those lived only in English, on the richest page
+ * of the site, in markets where the events themselves are national institutions.
+ *
+ * Kept separate from the UI string table on purpose: that table's coverage gate requires every
+ * English key in all 34 languages, which is right for interface text but wrong for page copy —
+ * a language with no entry here should keep falling back to English rather than block the gate.
+ *
+ * Titles target ~48 characters so the layout's " — Weathervio" suffix lands inside Google's
+ * ~60-character window; descriptions target ~150.
+ */
+interface EventHubStrings {
+  metaTitle: string;
+  metaDesc: string;
+  heading: string;
+}
+
+const EN: EventHubStrings = {
+  metaTitle: "Event Weather — Oktoberfest, Wimbledon & More",
+  metaDesc:
+    "Weather for the world's biggest recurring events: exact dates, the climate to expect and a live forecast as each one nears.",
+  heading: "Event weather",
+};
+
+const L10N: Record<string, EventHubStrings> = {
+  de: {
+    metaTitle: "Event-Wetter — von Oktoberfest bis Wimbledon",
+    metaDesc: "Wetter für die größten wiederkehrenden Veranstaltungen der Welt: genaue Termine, das zu erwartende Klima und eine Live-Prognose, sobald der Termin näher rückt.",
+    heading: "Event-Wetter",
+  },
+  fr: {
+    metaTitle: "Météo des événements — Oktoberfest, Wimbledon…",
+    metaDesc: "La météo des plus grands événements récurrents du monde : dates exactes, climat à prévoir et prévision en direct à l'approche de chaque édition.",
+    heading: "Météo des événements",
+  },
+  es: {
+    metaTitle: "El tiempo en eventos — Oktoberfest, Wimbledon…",
+    metaDesc: "El tiempo en los mayores eventos recurrentes del mundo: fechas exactas, el clima que cabe esperar y una previsión en directo según se acerca cada edición.",
+    heading: "El tiempo en los eventos",
+  },
+  it: {
+    metaTitle: "Meteo eventi — Oktoberfest, Wimbledon e altri",
+    metaDesc: "Il meteo dei più grandi eventi ricorrenti al mondo: date esatte, il clima da attendersi e una previsione in tempo reale all'avvicinarsi di ogni edizione.",
+    heading: "Meteo eventi",
+  },
+  pt: {
+    metaTitle: "Tempo em eventos — Oktoberfest, Wimbledon…",
+    metaDesc: "O tempo nos maiores eventos recorrentes do mundo: datas exactas, o clima a esperar e uma previsão em directo à medida que cada edição se aproxima.",
+    heading: "Tempo em eventos",
+  },
+  nl: {
+    metaTitle: "Evenementenweer — Oktoberfest, Wimbledon…",
+    metaDesc: "Het weer bij de grootste terugkerende evenementen ter wereld: exacte data, het te verwachten klimaat en een live verwachting zodra de editie nadert.",
+    heading: "Evenementenweer",
+  },
+  pl: {
+    metaTitle: "Pogoda na wydarzeniach — Oktoberfest, Wimbledon",
+    metaDesc: "Pogoda na największych cyklicznych wydarzeniach świata: dokładne terminy, spodziewany klimat i prognoza na żywo, gdy zbliża się dana edycja.",
+    heading: "Pogoda na wydarzeniach",
+  },
+  cs: {
+    metaTitle: "Počasí na akcích — Oktoberfest, Wimbledon",
+    metaDesc: "Počasí na největších pravidelných akcích světa: přesné termíny, očekávané klima a živá předpověď, jakmile se termín blíží.",
+    heading: "Počasí na akcích",
+  },
+  sk: {
+    metaTitle: "Počasie na podujatiach — Oktoberfest, Wimbledon",
+    metaDesc: "Počasie na najväčších pravidelných podujatiach sveta: presné termíny, očakávané podnebie a živá predpoveď, len čo sa termín priblíži.",
+    heading: "Počasie na podujatiach",
+  },
+  sl: {
+    metaTitle: "Vreme na dogodkih — Oktoberfest, Wimbledon…",
+    metaDesc: "Vreme na največjih ponavljajočih se dogodkih na svetu: točni datumi, pričakovano podnebje in napoved v živo, ko se termin približa.",
+    heading: "Vreme na dogodkih",
+  },
+  hr: {
+    metaTitle: "Vrijeme na događajima — Oktoberfest, Wimbledon",
+    metaDesc: "Vrijeme na najvećim ponavljajućim događajima svijeta: točni datumi, klima koju treba očekivati i prognoza uživo kako se termin bliži.",
+    heading: "Vrijeme na događajima",
+  },
+  ru: {
+    metaTitle: "Погода на событиях — Октоберфест, Уимблдон",
+    metaDesc: "Погода на крупнейших регулярных событиях мира: точные даты, ожидаемый климат и прогноз в реальном времени по мере приближения даты.",
+    heading: "Погода на событиях",
+  },
+  uk: {
+    metaTitle: "Погода на подіях — Октоберфест, Вімблдон",
+    metaDesc: "Погода на найбільших регулярних подіях світу: точні дати, очікуваний клімат і прогноз у реальному часі, коли дата наближається.",
+    heading: "Погода на подіях",
+  },
+  bg: {
+    metaTitle: "Времето на събития — Октоберфест, Уимбълдън",
+    metaDesc: "Времето на най-големите повтарящи се събития в света: точни дати, очакваният климат и прогноза на живо, щом датата наближи.",
+    heading: "Времето на събития",
+  },
+  ro: {
+    metaTitle: "Vremea la evenimente — Oktoberfest, Wimbledon",
+    metaDesc: "Vremea la cele mai mari evenimente recurente din lume: date exacte, clima la care să vă așteptați și o prognoză live pe măsură ce se apropie fiecare ediție.",
+    heading: "Vremea la evenimente",
+  },
+  el: {
+    metaTitle: "Καιρός εκδηλώσεων — Oktoberfest, Wimbledon",
+    metaDesc: "Ο καιρός στις μεγαλύτερες επαναλαμβανόμενες εκδηλώσεις του κόσμου: ακριβείς ημερομηνίες, το αναμενόμενο κλίμα και ζωντανή πρόγνωση καθώς πλησιάζει.",
+    heading: "Καιρός εκδηλώσεων",
+  },
+  hu: {
+    metaTitle: "Rendezvényidőjárás — Oktoberfest, Wimbledon",
+    metaDesc: "A világ legnagyobb visszatérő rendezvényeinek időjárása: pontos időpontok, a várható éghajlat és élő előrejelzés, ahogy közeledik az esemény.",
+    heading: "Rendezvényidőjárás",
+  },
+  sv: {
+    metaTitle: "Evenemangsväder — Oktoberfest, Wimbledon m.fl.",
+    metaDesc: "Vädret vid världens största återkommande evenemang: exakta datum, klimatet att vänta sig och en live-prognos när tillfället närmar sig.",
+    heading: "Evenemangsväder",
+  },
+  da: {
+    metaTitle: "Begivenhedsvejr — Oktoberfest, Wimbledon m.fl.",
+    metaDesc: "Vejret ved verdens største tilbagevendende begivenheder: præcise datoer, det klima man kan forvente, og en live-prognose når datoen nærmer sig.",
+    heading: "Begivenhedsvejr",
+  },
+  nb: {
+    metaTitle: "Arrangementsvær — Oktoberfest, Wimbledon m.fl.",
+    metaDesc: "Været ved verdens største tilbakevendende arrangementer: nøyaktige datoer, klimaet du kan vente deg, og et live varsel når datoen nærmer seg.",
+    heading: "Arrangementsvær",
+  },
+  fi: {
+    metaTitle: "Tapahtumasää — Oktoberfest, Wimbledon ja muut",
+    metaDesc: "Sää maailman suurimmissa toistuvissa tapahtumissa: tarkat päivämäärät, odotettavissa oleva ilmasto ja reaaliaikainen ennuste ajankohdan lähestyessä.",
+    heading: "Tapahtumasää",
+  },
+  et: {
+    metaTitle: "Ürituste ilm — Oktoberfest, Wimbledon ja teised",
+    metaDesc: "Ilm maailma suurimatel korduvatel üritustel: täpsed kuupäevad, oodatav kliima ja reaalajas prognoos, kui kuupäev läheneb.",
+    heading: "Ürituste ilm",
+  },
+  lv: {
+    metaTitle: "Pasākumu laikapstākļi — Oktoberfest, Vimbldona",
+    metaDesc: "Laikapstākļi pasaules lielākajos regulārajos pasākumos: precīzi datumi, sagaidāmais klimats un tiešraides prognoze, tuvojoties norisei.",
+    heading: "Pasākumu laikapstākļi",
+  },
+  lt: {
+    metaTitle: "Renginių orai — Oktoberfest, Vimbldonas ir kt.",
+    metaDesc: "Orai didžiausiuose pasaulio pasikartojančiuose renginiuose: tikslios datos, laukiamas klimatas ir tiesioginė prognozė artėjant datai.",
+    heading: "Renginių orai",
+  },
+  ca: {
+    metaTitle: "El temps als esdeveniments — Oktoberfest…",
+    metaDesc: "El temps als esdeveniments recurrents més grans del món: dates exactes, el clima que cal esperar i una previsió en directe a mesura que s'acosta cada edició.",
+    heading: "El temps als esdeveniments",
+  },
+  is: {
+    metaTitle: "Viðburðaveður — Oktoberfest, Wimbledon o.fl.",
+    metaDesc: "Veðrið á stærstu endurteknu viðburðum heims: nákvæmar dagsetningar, væntanlegt veðurfar og bein spá þegar nær dregur.",
+    heading: "Viðburðaveður",
+  },
+  tr: {
+    // "Etkinlik havası" would read as the mood of the event, not its weather — "hava durumu".
+    metaTitle: "Etkinlik hava durumu — Oktoberfest, Wimbledon",
+    metaDesc: "Dünyanın en büyük düzenli etkinliklerinde hava durumu: kesin tarihler, beklenen iklim ve tarih yaklaştıkça canlı tahmin.",
+    heading: "Etkinlik hava durumu",
+  },
+  vi: {
+    metaTitle: "Thời tiết sự kiện — Oktoberfest, Wimbledon…",
+    metaDesc: "Thời tiết tại những sự kiện định kỳ lớn nhất thế giới: ngày chính xác, khí hậu cần lường trước và dự báo trực tiếp khi ngày diễn ra đến gần.",
+    heading: "Thời tiết sự kiện",
+  },
+  ja: {
+    metaTitle: "イベントの天気 — オクトーバーフェスト、ウィンブルドンほか",
+    metaDesc: "世界の主要な定期イベントの天気。正確な開催日、想定される気候、そして開催が近づくと切り替わるライブ予報をまとめています。",
+    heading: "イベントの天気",
+  },
+  zh: {
+    metaTitle: "活动天气 — 慕尼黑啤酒节、温布尔登等",
+    metaDesc: "全球主要周期性活动的天气：确切日期、可预期的气候，以及临近举办时切换的实时预报。",
+    heading: "活动天气",
+  },
+  ko: {
+    metaTitle: "행사 날씨 — 옥토버페스트, 윔블던 외",
+    metaDesc: "세계 주요 정기 행사의 날씨: 정확한 날짜, 예상되는 기후, 그리고 개최가 가까워지면 전환되는 실시간 예보.",
+    heading: "행사 날씨",
+  },
+  ar: {
+    metaTitle: "طقس الفعاليات — أكتوبرفست وويمبلدون وغيرهما",
+    metaDesc: "الطقس في أكبر الفعاليات المتكررة حول العالم: مواعيد دقيقة، والمناخ المتوقع، وتوقعات مباشرة كلما اقترب الموعد.",
+    heading: "طقس الفعاليات",
+  },
+  fa: {
+    metaTitle: "آب‌وهوای رویدادها — اکتبرفست، ویمبلدون و…",
+    metaDesc: "آب‌وهوای بزرگ‌ترین رویدادهای تکرارشوندهٔ جهان: تاریخ‌های دقیق، اقلیم مورد انتظار و پیش‌بینی زنده هرچه به زمان برگزاری نزدیک‌تر می‌شویم.",
+    heading: "آب‌وهوای رویدادها",
+  },
+};
+
+/** Event-hub copy for a language, falling back to English where a language has no entry. */
+export function eventHubStrings(lang: string): EventHubStrings {
+  return L10N[lang] ?? L10N[lang.split("-")[0]] ?? EN;
+}
+
+export const EVENT_HUB_L10N = L10N;
+export const EVENT_HUB_EN = EN;

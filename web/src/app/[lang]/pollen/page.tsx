@@ -1,16 +1,57 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
-import { LocationRedirect } from "@/components/seo/LocationRedirect";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-// Localized menu entry (/<lang>/pollen) → redirects to the pollen page for the user's current
-// city, in the active language. The proxy routes /<seoLang>/pollen here natively (SEO_NATIVE),
-// so without this landing the sidebar's locale-prefixed "Pollen" link 404s — the /<lang>/ twin
-// of the bare /pollen index shell. noindex: a personal redirect, not a canonical SEO URL.
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+// Localized pollen hub — the /<lang>/ twin of /pollen.
+//
+// This URL used to hold a noindex LocationRedirect shell: the menu entry that bounced a visitor
+// to their own city's pollen page. That left every non-English market without a hub at all, while
+// the English /pollen had already been converted into a real landing page. "Pollenflug",
+// "taux de pollen" and "pollini" are the terms people actually search, and none of them had a
+// page that could rank.
+//
+// It now mirrors the English hub: SSR intro + guide + FAQ, self-canonical, reciprocal hreflang,
+// and the visitor's own city one tap away through LocalCityCta — a LINK, not an auto-redirect,
+// because the redirect is precisely what made this URL unindexable.
+export const revalidate = 3600;
 
-export default async function LocalizedPollenIndexPage({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return localizedViewMetadata({
+    view: "pollen",
+    lang,
+    titleKey: "page.pollenTitle",
+    descKey: "page.pollenDesc",
+    path: "/pollen",
+    ogEyebrow: "Pollen & Allergy",
+    ogSubtitle: "Grass · birch · ragweed · risk & outlook",
+  });
+}
+
+export default async function LocalizedPollenHubPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
-  return <LocationRedirect kind="pollen" />;
+
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="pollen" lang={lang} />
+      <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" lang={lang} />
+      <PageHeading titleKey="page.pollenTitle" descKey="page.pollenDesc" lang={lang} />
+      <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
+      <ViewIntro view="pollen" lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="pollen" lang={lang} />
+      <ViewExplore view="pollen" />
+    </div>
+  );
 }

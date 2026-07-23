@@ -1,17 +1,54 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
-import { LocationRedirect } from "@/components/seo/LocationRedirect";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-// Localized menu entry (/<lang>/air-quality) → redirects to the air-quality page for the
-// user's current city, in the active language. The proxy routes /<seoLang>/air-quality here
-// natively (SEO_NATIVE), so without this landing the sidebar's locale-prefixed "Air quality"
-// link 404s — this is the /<lang>/ twin of the bare /air-quality index shell. noindex: a
-// personal redirect, not a canonical SEO URL (those live at /<lang>/air-quality/<country>/<city>).
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+// Localized air-quality hub — the /<lang>/ twin of /air-quality.
+//
+// Like /<lang>/pollen this URL held a noindex LocationRedirect shell, so no non-English market
+// had a hub for "Luftqualität", "qualité de l'air" or "calidad del aire" while the English one
+// had already been converted into a real landing page.
+//
+// Same shape as the English hub: SSR intro + guide + FAQ, self-canonical, reciprocal hreflang,
+// and the visitor's own city reachable through LocalCityCta as a LINK rather than a redirect.
+export const revalidate = 3600;
 
-export default async function LocalizedAirQualityIndexPage({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return localizedViewMetadata({
+    view: "air-quality",
+    lang,
+    titleKey: "page.airQualityTitle",
+    descKey: "page.airQualityDesc",
+    path: "/air-quality",
+    ogEyebrow: "Air Quality",
+    ogSubtitle: "EAQI · PM2.5 · health read · 24-h trend",
+  });
+}
+
+export default async function LocalizedAirQualityHubPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
-  return <LocationRedirect kind="air-quality" />;
+
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="air-quality" lang={lang} />
+      <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" lang={lang} />
+      <PageHeading titleKey="page.airQualityTitle" descKey="page.airQualityDesc" lang={lang} />
+      <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
+      <ViewIntro view="air-quality" lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="air-quality" lang={lang} />
+      <ViewExplore view="air-quality" />
+    </div>
+  );
 }

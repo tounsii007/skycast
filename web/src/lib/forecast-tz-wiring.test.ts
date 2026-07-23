@@ -13,6 +13,7 @@ import { resolve } from "node:path";
 /** Files that call getForecastDirect / getForecastCached for something the user SEES. */
 const CALLERS = [
   "src/components/seo/CityWeather.tsx",
+  "src/components/seo/ViewExampleForecast.tsx",
   "src/components/seo/BeachView.tsx",
   "src/components/seo/BestTimeView.tsx",
   "src/app/airport-weather/[iata]/page.tsx",
@@ -66,14 +67,24 @@ function topLevelArgs(call: string): string[] {
   return args;
 }
 
-/** A call carries a zone if it passes a `.timezone` field or resolves one from coordinates. */
-const hasZone = (call: string) => /\.timezone\b/.test(call) || /timezoneForCoords\s*\(/.test(call);
+/**
+ * A call carries a zone if it passes a `.timezone` field, resolves one inline from coordinates,
+ * or passes a local variable that the same file assigned from timezoneForCoords — resolving the
+ * zone once and threading the variable through is the preferred shape, not a gap.
+ */
+function hasZone(call: string, src: string): boolean {
+  if (/\.timezone\b/.test(call) || /timezoneForCoords\s*\(/.test(call)) return true;
+  const last = topLevelArgs(call).at(-1) ?? "";
+  if (!/^[A-Za-z_$][\w$]*$/.test(last)) return false;
+  return new RegExp(`\\b(?:const|let|var)\\s+${last}\\s*=\\s*await\\s+timezoneForCoords\\s*\\(`).test(src);
+}
 
 describe("forecast calls carry the place's real time zone", () => {
   it.each(CALLERS)("%s", (rel) => {
-    const calls = forecastCalls(read(rel));
+    const src = read(rel);
+    const calls = forecastCalls(src);
     expect(calls.length, `${rel} no longer calls getForecast* — remove it from CALLERS`).toBeGreaterThan(0);
-    const missing = calls.filter((c) => !hasZone(c)).map((c) => c.replace(/\s+/g, " ").slice(0, 110));
+    const missing = calls.filter((c) => !hasZone(c, src)).map((c) => c.replace(/\s+/g, " ").slice(0, 110));
     expect(missing, `${rel} would inherit the longitude-guessed Etc/GMT±N zone`).toEqual([]);
   });
 

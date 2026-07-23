@@ -36,6 +36,9 @@ export const SEO_NATIVE = new Set([
   // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
   // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
   "hourly-weather", "long-range-forecast", "severe-weather", "aviation-weather", "travel-weather", "weather-copilot", "weather-map", "professional-weather", "weather-map-forecast",
+  // The event hub: its card list was already client-localized, but the URL was rewritten to
+  // the English page, so the title, description and H1 a search result shows stayed English.
+  "event-weather",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the

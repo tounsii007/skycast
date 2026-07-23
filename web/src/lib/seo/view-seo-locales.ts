@@ -8,6 +8,22 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 
 export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> = {
   fr: {
+    "air-quality": {
+      lead: "La vue qualité de l'air transforme des mesures brutes de polluants en un indice unique orienté santé, pour décider d'un coup d'œil s'il faut aérer, aller courir ou garder à l'intérieur les personnes sensibles. Elle affiche d'abord l'indice global, puis le polluant qui le détermine. Trois points à vérifier :",
+      groups: [
+        { label: "L'indice global", text: "L'indice européen de qualité de l'air classe l'air de bon à extrêmement mauvais, en combinant les principaux polluants en un seul chiffre exploitable." },
+        { label: "Le polluant dominant", text: "Le polluant qui tire l'indice vers le haut — le plus souvent les PM2,5, l'ozone ou le dioxyde d'azote — pour savoir ce que vous respirez réellement." },
+        { label: "La tendance sur 24 h", text: "L'évolution de l'air sur la dernière journée, pour distinguer une amélioration d'une dégradation en cours." },
+      ],
+    },
+    pollen: {
+      lead: "Le taux de pollen indique la quantité de pollen des principales plantes allergisantes présente dans l'air, afin que les personnes souffrant de rhume des foins organisent leur journée en fonction des concentrations plutôt que d'être prises au dépourvu. La couverture porte sur l'Europe via le modèle de qualité de l'air CAMS. Trois points à vérifier :",
+      groups: [
+        { label: "Quel pollen est élevé", text: "Les pollens de graminées, bouleau, aulne, armoise, ambroisie et olivier sont suivis séparément : vous voyez précisément quel allergène déclenche vos symptômes aujourd'hui." },
+        { label: "Le niveau de risque du jour", text: "Chaque type de pollen est classé de faible à très élevé, ce qui transforme des concentrations brutes en un risque allergique immédiatement exploitable." },
+        { label: "Les jours à venir", text: "Une prévision sur plusieurs jours montre si les concentrations montent ou refluent, de quoi planifier traitement, lessive et sorties." },
+      ],
+    },
     aviation: {
       lead: "La vue météo aviation condense la prévision pour un aérodrome ou n'importe quelle coordonnée en signaux qu'un pilote consulte avant un vol : la catégorie de vol, ce qui la détermine et le vent dans lequel vous vous poserez réellement. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en trois thèmes :",
       groups: [
@@ -90,6 +106,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   es: {
+    "air-quality": {
+      lead: "La vista de calidad del aire convierte lecturas brutas de contaminantes en un único índice orientado a la salud, para decidir de un vistazo si conviene ventilar, salir a correr o mantener dentro a las personas sensibles. Encabeza con el índice global y después con el contaminante que lo determina. Tres cosas que comprobar:",
+      groups: [
+        { label: "El índice global", text: "El Índice Europeo de Calidad del Aire clasifica el aire de bueno a extremadamente malo, combinando los principales contaminantes en una sola cifra accionable." },
+        { label: "El contaminante dominante", text: "El contaminante que más eleva el índice —normalmente PM2,5, ozono o dióxido de nitrógeno— para saber qué estás respirando en realidad." },
+        { label: "La tendencia de 24 horas", text: "Cómo ha cambiado el aire en el último día, para distinguir si la situación mejora o empeora." },
+      ],
+    },
+    pollen: {
+      lead: "El nivel de polen muestra cuánto polen de las principales plantas alergénicas hay en el aire, para que quienes sufren fiebre del heno planifiquen el día según las concentraciones en lugar de llevarse una sorpresa. Cubre Europa mediante el modelo de calidad del aire CAMS. Tres cosas que comprobar:",
+      groups: [
+        { label: "Qué polen está alto", text: "Los pólenes de gramíneas, abedul, aliso, artemisa, ambrosía y olivo se registran por separado, así que ves exactamente qué alérgeno provoca tus síntomas hoy." },
+        { label: "El nivel de riesgo de hoy", text: "Cada tipo de polen se clasifica de bajo a muy alto, convirtiendo recuentos brutos en un riesgo alérgico que puedes usar de inmediato." },
+        { label: "Los próximos días", text: "Una previsión de varios días indica si las concentraciones suben o remiten, útil para ajustar la medicación, la colada y los planes al aire libre." },
+      ],
+    },
     aviation: {
       lead: "La vista de meteorología aeronáutica resume el pronóstico para un aeródromo o cualquier coordenada en las señales que un piloto consulta antes de volar: la categoría de vuelo, qué la determina y el viento con el que realmente aterrizará. Cada valor se calcula en directo a partir de la última pasada del modelo vía Open-Meteo y se agrupa en tres temas:",
       groups: [
@@ -172,6 +204,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   it: {
+    "air-quality": {
+      lead: "La vista qualità dell'aria trasforma le misure grezze degli inquinanti in un unico indice orientato alla salute, per decidere a colpo d'occhio se arieggiare, andare a correre o tenere in casa le persone sensibili. Apre con l'indice complessivo, poi con l'inquinante che lo determina. Tre cose da controllare:",
+      groups: [
+        { label: "L'indice complessivo", text: "L'Indice europeo di qualità dell'aria classifica l'aria da buona a estremamente scadente, combinando i principali inquinanti in un solo numero utilizzabile." },
+        { label: "L'inquinante dominante", text: "L'inquinante che spinge più in alto l'indice — di solito PM2,5, ozono o biossido di azoto — così sai davvero cosa stai respirando." },
+        { label: "L'andamento nelle 24 ore", text: "Come è cambiata l'aria nell'ultimo giorno, per capire se la situazione sta migliorando o peggiorando." },
+      ],
+    },
+    pollen: {
+      lead: "Le previsioni pollini mostrano quanto polline delle principali piante allergeniche è presente nell'aria, così chi soffre di raffreddore da fieno organizza la giornata in base alle concentrazioni invece di essere colto di sorpresa. La copertura riguarda l'Europa tramite il modello di qualità dell'aria CAMS. Tre cose da controllare:",
+      groups: [
+        { label: "Quale polline è alto", text: "Graminacee, betulla, ontano, artemisia, ambrosia e olivo sono rilevati separatamente: vedi esattamente quale allergene sta causando i sintomi di oggi." },
+        { label: "Il livello di rischio odierno", text: "Ogni tipo di polline è classificato da basso a molto alto, trasformando conteggi grezzi in un rischio allergico immediatamente utilizzabile." },
+        { label: "I prossimi giorni", text: "Una previsione su più giorni indica se le concentrazioni sono in aumento o in calo, utile per dosare farmaci, bucato e attività all'aperto." },
+      ],
+    },
     aviation: {
       lead: "La vista meteo aviazione condensa le previsioni per un aeroporto o qualsiasi coordinata nei segnali che un pilota consulta prima di un volo: la categoria di volo, ciò che la determina e il vento con cui atterrerà davvero. Ogni valore è calcolato in tempo reale dall'ultima corsa del modello via Open-Meteo e raggruppato in tre temi:",
       groups: [
@@ -254,6 +302,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   pt: {
+    "air-quality": {
+      lead: "A vista de qualidade do ar transforma leituras brutas de poluentes num único índice orientado para a saúde, para decidir num relance se deve arejar, ir correr ou manter pessoas sensíveis dentro de casa. Começa pelo índice global e depois pelo poluente que o determina. Três coisas a verificar:",
+      groups: [
+        { label: "O índice global", text: "O Índice Europeu de Qualidade do Ar classifica o ar de bom a extremamente mau, combinando os principais poluentes num único número accionável." },
+        { label: "O poluente dominante", text: "O poluente que mais eleva o índice — normalmente PM2,5, ozono ou dióxido de azoto — para saber o que está realmente a respirar." },
+        { label: "A tendência de 24 horas", text: "Como o ar mudou no último dia, para perceber se a situação está a melhorar ou a piorar." },
+      ],
+    },
+    pollen: {
+      lead: "A previsão de pólen mostra quanto pólen das principais plantas alergénicas está no ar, para que quem sofre de febre dos fenos planeie o dia pelas concentrações em vez de ser apanhado desprevenido. Abrange a Europa através do modelo de qualidade do ar CAMS. Três coisas a verificar:",
+      groups: [
+        { label: "Que pólen está alto", text: "Gramíneas, bétula, amieiro, artemísia, ambrósia e oliveira são registados em separado, por isso vê exactamente que alergénio está a causar os sintomas de hoje." },
+        { label: "O nível de risco de hoje", text: "Cada tipo de pólen é classificado de baixo a muito alto, transformando contagens brutas num risco alérgico imediatamente utilizável." },
+        { label: "Os próximos dias", text: "Uma previsão de vários dias mostra se as concentrações sobem ou aliviam, útil para acertar medicação, roupa lavada e planos ao ar livre." },
+      ],
+    },
     aviation: {
       lead: "A vista de meteorologia de aviação condensa a previsão para um aeródromo ou qualquer coordenada nos sinais que um piloto consulta antes de um voo: a categoria de voo, o que a determina e o vento com que vai realmente aterrar. Cada valor é calculado em direto a partir da última execução do modelo via Open-Meteo e agrupado em três temas:",
       groups: [
@@ -336,6 +400,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   nl: {
+    "air-quality": {
+      lead: "De luchtkwaliteitsweergave maakt van ruwe stofmetingen één gezondheidsgerichte index, zodat je in één oogopslag beslist of je gaat luchten, hardlopen of gevoelige gezinsleden binnenhoudt. Ze begint met de totaalindex en daarna met de bepalende stof. Drie dingen om te checken:",
+      groups: [
+        { label: "De totaalindex", text: "De Europese luchtkwaliteitsindex deelt de lucht in van goed tot extreem slecht en vat de belangrijkste stoffen samen in één bruikbaar getal." },
+        { label: "De dominante stof", text: "De stof die de index het hoogst duwt — meestal PM2,5, ozon of stikstofdioxide — zodat je weet wat je werkelijk inademt." },
+        { label: "De trend over 24 uur", text: "Hoe de lucht in het afgelopen etmaal is veranderd, zodat je ziet of het opklaart of juist verslechtert." },
+      ],
+    },
+    pollen: {
+      lead: "De pollenverwachting laat zien hoeveel pollen van de belangrijkste allergene planten in de lucht zit, zodat hooikoortspatiënten hun dag op de concentraties afstemmen in plaats van overvallen te worden. De dekking betreft Europa via het CAMS-luchtkwaliteitsmodel. Drie dingen om te checken:",
+      groups: [
+        { label: "Welke pollen hoog is", text: "Gras-, berken-, elzen-, bijvoet-, ambrosia- en olijfpollen worden apart bijgehouden, zodat je precies ziet welk allergeen vandaag je klachten veroorzaakt." },
+        { label: "Het risiconiveau van vandaag", text: "Elk pollentype wordt ingedeeld van laag tot zeer hoog, waarmee ruwe tellingen een direct bruikbaar allergierisico worden." },
+        { label: "De komende dagen", text: "Een meerdaagse vooruitblik toont of de concentraties oplopen of afnemen — handig voor medicatie, was buiten hangen en buitenplannen." },
+      ],
+    },
     aviation: {
       lead: "De luchtvaartweer-weergave verdicht de verwachting voor een vliegveld of willekeurige coördinaat tot de signalen die een piloot vóór een vlucht doorneemt: de vluchtcategorie, wat die bepaalt en de wind waarin je daadwerkelijk landt. Elke waarde wordt live berekend uit de nieuwste modelrun via Open-Meteo en gegroepeerd in drie thema's:",
       groups: [
@@ -418,6 +498,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   pl: {
+    "air-quality": {
+      lead: "Widok jakości powietrza zamienia surowe odczyty zanieczyszczeń w jeden wskaźnik zorientowany na zdrowie, aby jednym rzutem oka zdecydować, czy wietrzyć, iść pobiegać, czy zatrzymać w domu osoby wrażliwe. Zaczyna od wskaźnika ogólnego, potem od zanieczyszczenia, które go wyznacza. Trzy rzeczy do sprawdzenia:",
+      groups: [
+        { label: "Wskaźnik ogólny", text: "Europejski Indeks Jakości Powietrza klasyfikuje powietrze od dobrego do skrajnie złego, łącząc główne zanieczyszczenia w jedną liczbę, na której można polegać." },
+        { label: "Dominujące zanieczyszczenie", text: "Zanieczyszczenie, które najbardziej podnosi wskaźnik — zwykle PM2,5, ozon lub dwutlenek azotu — abyś wiedział, czym naprawdę oddychasz." },
+        { label: "Trend 24-godzinny", text: "Jak powietrze zmieniło się w ciągu ostatniej doby, aby odróżnić poprawę od pogarszającej się sytuacji." },
+      ],
+    },
+    pollen: {
+      lead: "Prognoza pyłkowa pokazuje, ile pyłku głównych roślin alergennych znajduje się w powietrzu, aby osoby z katarem siennym planowały dzień według stężeń, a nie były zaskakiwane. Obejmuje Europę dzięki modelowi jakości powietrza CAMS. Trzy rzeczy do sprawdzenia:",
+      groups: [
+        { label: "Który pyłek jest wysoki", text: "Pyłki traw, brzozy, olszy, bylicy, ambrozji i oliwki są śledzone osobno, więc widzisz dokładnie, który alergen wywołuje dziś objawy." },
+        { label: "Dzisiejszy poziom ryzyka", text: "Każdy rodzaj pyłku ma skalę od niskiego do bardzo wysokiego, co zamienia surowe liczby ziaren w ryzyko alergiczne gotowe do działania." },
+        { label: "Najbliższe dni", text: "Kilkudniowa prognoza pokazuje, czy stężenia rosną, czy słabną — pomaga zaplanować leki, pranie i zajęcia na zewnątrz." },
+      ],
+    },
     aviation: {
       lead: "Widok pogody lotniczej sprowadza prognozę dla lotniska lub dowolnych współrzędnych do sygnałów, które pilot sprawdza przed lotem: kategorii lotu, tego, co ją wyznacza, oraz wiatru, w którym faktycznie wylądujesz. Każda wartość jest obliczana na żywo z najnowszego przebiegu modelu przez Open-Meteo i pogrupowana w trzy tematy:",
       groups: [
@@ -500,6 +596,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ru: {
+    "air-quality": {
+      lead: "Раздел качества воздуха превращает сырые показатели загрязнителей в единый индекс, ориентированный на здоровье, чтобы с одного взгляда решить, стоит ли проветривать, идти на пробежку или оставить дома тех, кто чувствителен. Сначала общий индекс, затем определяющий его загрязнитель. Три вещи, которые стоит проверить:",
+      groups: [
+        { label: "Общий индекс", text: "Европейский индекс качества воздуха делит воздух от хорошего до крайне плохого, объединяя основные загрязнители в одно понятное значение." },
+        { label: "Преобладающий загрязнитель", text: "Загрязнитель, который сильнее всего поднимает индекс — обычно PM2,5, озон или диоксид азота — чтобы понимать, чем вы действительно дышите." },
+        { label: "Динамика за 24 часа", text: "Как воздух изменился за сутки: становится ли чище или наоборот." },
+      ],
+    },
+    pollen: {
+      lead: "Прогноз пыльцы показывает, сколько пыльцы основных аллергенных растений содержится в воздухе, чтобы людям с поллинозом планировать день по концентрации, а не сталкиваться с обострением врасплох. Охватывает Европу на основе модели качества воздуха CAMS. Три вещи, которые стоит проверить:",
+      groups: [
+        { label: "Какая пыльца высока", text: "Пыльца злаков, берёзы, ольхи, полыни, амброзии и оливы отслеживается отдельно, поэтому видно, какой именно аллерген вызывает симптомы сегодня." },
+        { label: "Уровень риска на сегодня", text: "Каждый тип пыльцы разбит на уровни от низкого до очень высокого — сырые значения превращаются в понятный аллергический риск." },
+        { label: "Ближайшие дни", text: "Многодневный прогноз показывает, растёт концентрация или спадает: удобно планировать приём лекарств, стирку и занятия на улице." },
+      ],
+    },
     aviation: {
       lead: "Представление авиапогоды сводит прогноз для аэродрома или любых координат к сигналам, которые пилот просматривает перед вылетом: категория полёта, что её определяет и ветер, в котором вы действительно приземлитесь. Каждое значение рассчитывается в реальном времени по последнему прогону модели через Open-Meteo и сгруппировано в три темы:",
       groups: [
@@ -582,6 +694,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   uk: {
+    "air-quality": {
+      lead: "Розділ якості повітря перетворює сирі показники забруднювачів на єдиний індекс, орієнтований на здоров'я, щоб одним поглядом вирішити, чи провітрювати, чи йти на пробіжку, чи залишити вдома чутливих людей. Спершу загальний індекс, потім забруднювач, що його визначає. Три речі, які варто перевірити:",
+      groups: [
+        { label: "Загальний індекс", text: "Європейський індекс якості повітря поділяє повітря від доброго до вкрай поганого, поєднуючи основні забруднювачі в одне зрозуміле значення." },
+        { label: "Переважний забруднювач", text: "Забруднювач, що найбільше піднімає індекс — зазвичай PM2,5, озон або діоксид азоту — щоб розуміти, чим ви справді дихаєте." },
+        { label: "Динаміка за 24 години", text: "Як повітря змінилося за добу: стає чистішим чи навпаки." },
+      ],
+    },
+    pollen: {
+      lead: "Прогноз пилку показує, скільки пилку основних алергенних рослин у повітрі, щоб людям з полінозом планувати день за концентрацією, а не стикатися із загостренням зненацька. Охоплює Європу на основі моделі якості повітря CAMS. Три речі, які варто перевірити:",
+      groups: [
+        { label: "Який пилок високий", text: "Пилок злаків, берези, вільхи, полину, амброзії та оливи відстежується окремо, тож видно, який саме алерген спричиняє симптоми сьогодні." },
+        { label: "Рівень ризику на сьогодні", text: "Кожен тип пилку поділено на рівні від низького до дуже високого — сирі значення стають зрозумілим алергічним ризиком." },
+        { label: "Найближчі дні", text: "Багатоденний прогноз показує, зростає концентрація чи спадає: зручно планувати ліки, прання та справи надворі." },
+      ],
+    },
     aviation: {
       lead: "Подання авіапогоди зводить прогноз для аеродрому чи будь-яких координат до сигналів, які пілот переглядає перед вильотом: категорія польоту, що її визначає та вітер, у якому ви справді сядете. Кожне значення обчислюється в реальному часі за останнім прогоном моделі через Open-Meteo і згруповане у три теми:",
       groups: [
@@ -664,6 +792,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ro: {
+    "air-quality": {
+      lead: "Vizualizarea calității aerului transformă valorile brute ale poluanților într-un singur indice orientat spre sănătate, ca să decideți dintr-o privire dacă aerisiți, ieșiți la alergat sau țineți în casă persoanele sensibile. Începe cu indicele general, apoi cu poluantul care îl determină. Trei lucruri de verificat:",
+      groups: [
+        { label: "Indicele general", text: "Indicele European al Calității Aerului încadrează aerul de la bun la extrem de slab, combinând principalii poluanți într-un singur număr util." },
+        { label: "Poluantul dominant", text: "Poluantul care ridică cel mai mult indicele — de obicei PM2,5, ozon sau dioxid de azot — ca să știți ce respirați cu adevărat." },
+        { label: "Tendința pe 24 de ore", text: "Cum s-a schimbat aerul în ultima zi, ca să distingeți o ameliorare de o înrăutățire." },
+      ],
+    },
+    pollen: {
+      lead: "Prognoza de polen arată cât polen provenit de la principalele plante alergene se află în aer, ca persoanele cu febra fânului să își planifice ziua după concentrații, nu să fie luate prin surprindere. Acoperă Europa prin modelul de calitate a aerului CAMS. Trei lucruri de verificat:",
+      groups: [
+        { label: "Ce polen este ridicat", text: "Polenul de graminee, mesteacăn, arin, pelin, ambrozie și măslin este urmărit separat, așa că vedeți exact ce alergen vă provoacă simptomele astăzi." },
+        { label: "Nivelul de risc de azi", text: "Fiecare tip de polen este încadrat de la scăzut la foarte ridicat — numărătorile brute devin un risc alergic pe care îl puteți folosi." },
+        { label: "Zilele următoare", text: "O prognoză pe mai multe zile arată dacă valorile cresc sau scad — utilă pentru medicație, rufe și planuri în aer liber." },
+      ],
+    },
     aviation: {
       lead: "Vederea meteo pentru aviație condensează prognoza pentru un aerodrom sau orice coordonată în semnalele pe care un pilot le verifică înainte de zbor: categoria de zbor, ce o determină și vântul în care vei ateriza de fapt. Fiecare valoare este calculată în timp real din cea mai recentă rulare a modelului prin Open-Meteo și grupată în trei teme:",
       groups: [
@@ -746,6 +890,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   sv: {
+    "air-quality": {
+      lead: "Luftkvalitetsvyn gör om råa föroreningsmätningar till ett enda hälsoinriktat index, så att du med en blick avgör om du ska vädra, springa ut eller hålla känsliga familjemedlemmar inomhus. Den inleder med det samlade indexet och sedan det ämne som styr det. Tre saker att kolla:",
+      groups: [
+        { label: "Det samlade indexet", text: "Det europeiska luftkvalitetsindexet graderar luften från god till extremt dålig och väger samman de viktigaste föroreningarna till ett användbart tal." },
+        { label: "Det dominerande ämnet", text: "Ämnet som driver indexet högst — oftast PM2,5, ozon eller kvävedioxid — så att du vet vad du faktiskt andas." },
+        { label: "Trenden senaste dygnet", text: "Hur luften har förändrats det senaste dygnet, så du ser om läget klarnar eller försämras." },
+      ],
+    },
+    pollen: {
+      lead: "Pollenprognosen visar hur mycket pollen från de viktigaste allergiframkallande växterna som finns i luften, så att den som har hösnuva kan planera dagen efter halterna i stället för att bli överraskad. Den täcker Europa via luftkvalitetsmodellen CAMS. Tre saker att kolla:",
+      groups: [
+        { label: "Vilket pollen är högt", text: "Gräs-, björk-, al-, gråbo-, ambrosia- och olivpollen följs var för sig, så du ser exakt vilket allergen som ger besvär i dag." },
+        { label: "Dagens risknivå", text: "Varje pollentyp graderas från låg till mycket hög, vilket gör råa haltvärden till en risk du kan agera på." },
+        { label: "Dagarna framöver", text: "En flerdagarsprognos visar om halterna stiger eller avtar — bra för att tajma medicin, tvätt och utomhusplaner." },
+      ],
+    },
     aviation: {
       lead: "Flygvädervyn kokar ner prognosen för ett flygfält eller vilken koordinat som helst till de signaler en pilot går igenom före en flygning: flygkategorin, vad som styr den och vinden du faktiskt landar i. Varje värde beräknas i realtid från den senaste modellkörningen via Open-Meteo och grupperas i tre teman:",
       groups: [
@@ -828,6 +988,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   el: {
+    "air-quality": {
+      lead: "Η προβολή ποιότητας αέρα μετατρέπει τις ακατέργαστες μετρήσεις ρύπων σε έναν ενιαίο δείκτη με έμφαση στην υγεία, ώστε να αποφασίζετε με μια ματιά αν θα αερίσετε, θα βγείτε για τρέξιμο ή θα κρατήσετε μέσα τα ευαίσθητα μέλη. Ξεκινά από τον συνολικό δείκτη και μετά από τον ρύπο που τον καθορίζει. Τρία πράγματα να ελέγξετε:",
+      groups: [
+        { label: "Ο συνολικός δείκτης", text: "Ο Ευρωπαϊκός Δείκτης Ποιότητας Αέρα κατατάσσει τον αέρα από καλό έως εξαιρετικά κακό, συνδυάζοντας τους κύριους ρύπους σε έναν αξιοποιήσιμο αριθμό." },
+        { label: "Ο κυρίαρχος ρύπος", text: "Ο ρύπος που ανεβάζει περισσότερο τον δείκτη — συνήθως PM2,5, όζον ή διοξείδιο του αζώτου — για να ξέρετε τι αναπνέετε στην πραγματικότητα." },
+        { label: "Η τάση 24 ωρών", text: "Πώς άλλαξε ο αέρας το τελευταίο εικοσιτετράωρο, ώστε να ξεχωρίσετε τη βελτίωση από την επιδείνωση." },
+      ],
+    },
+    pollen: {
+      lead: "Η πρόγνωση γύρης δείχνει πόση γύρη από τα βασικά αλλεργιογόνα φυτά υπάρχει στον αέρα, ώστε όσοι έχουν αλλεργική ρινίτιδα να οργανώνουν τη μέρα τους με βάση τις συγκεντρώσεις αντί να αιφνιδιάζονται. Καλύπτει την Ευρώπη μέσω του μοντέλου ποιότητας αέρα CAMS. Τρία πράγματα να ελέγξετε:",
+      groups: [
+        { label: "Ποια γύρη είναι υψηλή", text: "Η γύρη από αγρωστώδη, σημύδα, σκλήθρα, αρτεμισία, αμβροσία και ελιά καταγράφεται ξεχωριστά, ώστε να βλέπετε ακριβώς ποιο αλλεργιογόνο προκαλεί τα συμπτώματά σας σήμερα." },
+        { label: "Το σημερινό επίπεδο κινδύνου", text: "Κάθε είδος γύρης κατατάσσεται από χαμηλό έως πολύ υψηλό, μετατρέποντας τις ακατέργαστες μετρήσεις σε αξιοποιήσιμο αλλεργικό κίνδυνο." },
+        { label: "Οι επόμενες ημέρες", text: "Η πολυήμερη πρόγνωση δείχνει αν οι συγκεντρώσεις ανεβαίνουν ή υποχωρούν — χρήσιμο για φάρμακα, μπουγάδα και υπαίθρια σχέδια." },
+      ],
+    },
     aviation: {
       lead: "Η προβολή αεροπορικού καιρού συμπυκνώνει την πρόγνωση για ένα αεροδρόμιο ή οποιαδήποτε συντεταγμένη στα σήματα που ελέγχει ένας πιλότος πριν από μια πτήση: την κατηγορία πτήσης, τι την καθορίζει και τον άνεμο στον οποίο θα προσγειωθείτε πραγματικά. Κάθε τιμή υπολογίζεται ζωντανά από την πιο πρόσφατη εκτέλεση του μοντέλου μέσω Open-Meteo και ομαδοποιείται σε τρία θέματα:",
       groups: [
@@ -910,6 +1086,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   sk: {
+    "air-quality": {
+      lead: "Pohľad na kvalitu ovzdušia mení surové hodnoty znečisťujúcich látok na jediný index zameraný na zdravie, aby ste sa na prvý pohľad rozhodli, či vetrať, ísť behať, alebo nechať citlivých členov rodiny doma. Najprv celkový index, potom látka, ktorá ho určuje. Tri veci na kontrolu:",
+      groups: [
+        { label: "Celkový index", text: "Európsky index kvality ovzdušia radí vzduch od dobrého po extrémne zlý a spája hlavné znečisťujúce látky do jedného použiteľného čísla." },
+        { label: "Prevládajúca látka", text: "Látka, ktorá index dvíha najvyššie — zvyčajne PM2,5, ozón alebo oxid dusičitý — aby ste vedeli, čo naozaj dýchate." },
+        { label: "Trend za 24 hodín", text: "Ako sa vzduch zmenil za posledný deň, aby bolo vidieť, či sa situácia zlepšuje, alebo zhoršuje." },
+      ],
+    },
+    pollen: {
+      lead: "Peľová predpoveď ukazuje, koľko peľu hlavných alergénnych rastlín je vo vzduchu, aby si ľudia so sennou nádchou naplánovali deň podľa koncentrácií a neboli zaskočení. Pokrýva Európu cez model kvality ovzdušia CAMS. Tri veci na kontrolu:",
+      groups: [
+        { label: "Ktorý peľ je vysoko", text: "Peľ tráv, brezy, jelše, paliny, ambrózie a olivovníka sa sleduje zvlášť, takže presne vidíte, ktorý alergén dnes spôsobuje vaše ťažkosti." },
+        { label: "Dnešná úroveň rizika", text: "Každý druh peľu je zaradený od nízkeho po veľmi vysoký — surové počty zŕn sa menia na použiteľné alergické riziko." },
+        { label: "Nasledujúce dni", text: "Viacdňový výhľad ukazuje, či koncentrácie stúpajú, alebo poľavujú — vhodné na načasovanie liekov, prania aj plánov vonku." },
+      ],
+    },
     aviation: {
       lead: "Zobrazenie leteckého počasia zhusťuje predpoveď pre letisko alebo ľubovoľné súradnice na signály, ktoré pilot kontroluje pred letom: kategóriu letu, čo ju určuje a vietor, v ktorom skutočne pristanete. Každá hodnota sa počíta naživo z najnovšieho behu modelu cez Open-Meteo a je zoskupená do troch tém:",
       groups: [
@@ -992,6 +1184,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   cs: {
+    "air-quality": {
+      lead: "Pohled na kvalitu ovzduší mění surové hodnoty znečišťujících látek v jediný index zaměřený na zdraví, abyste se na první pohled rozhodli, zda větrat, jít běhat, nebo nechat citlivé členy rodiny doma. Nejprve celkový index, poté látka, která ho určuje. Tři věci ke kontrole:",
+      groups: [
+        { label: "Celkový index", text: "Evropský index kvality ovzduší řadí vzduch od dobrého po extrémně špatný a spojuje hlavní znečišťující látky do jednoho použitelného čísla." },
+        { label: "Převládající látka", text: "Látka, která index zvedá nejvýše — obvykle PM2,5, ozon nebo oxid dusičitý — abyste věděli, co skutečně dýcháte." },
+        { label: "Trend za 24 hodin", text: "Jak se vzduch změnil za poslední den, aby bylo poznat, zda se situace lepší, nebo zhoršuje." },
+      ],
+    },
+    pollen: {
+      lead: "Pylová předpověď ukazuje, kolik pylu hlavních alergenních rostlin je ve vzduchu, aby si lidé se sennou rýmou naplánovali den podle koncentrací a nebyli zaskočeni. Pokrývá Evropu prostřednictvím modelu kvality ovzduší CAMS. Tři věci ke kontrole:",
+      groups: [
+        { label: "Který pyl je vysoko", text: "Pyl trav, břízy, olše, pelyňku, ambrózie a olivovníku se sleduje zvlášť, takže přesně vidíte, který alergen dnes vyvolává vaše potíže." },
+        { label: "Dnešní úroveň rizika", text: "Každý druh pylu je zařazen od nízkého po velmi vysoký — surové počty zrn se mění v použitelné alergické riziko." },
+        { label: "Nadcházející dny", text: "Vícedenní výhled ukazuje, zda koncentrace stoupají, nebo polevují — hodí se pro načasování léků, prádla i venkovních plánů." },
+      ],
+    },
     aviation: {
       lead: "Zobrazení leteckého počasí zhušťuje předpověď pro letiště nebo libovolné souřadnice na signály, které pilot kontroluje před letem: kategorii letu, co ji určuje a vítr, ve kterém skutečně přistanete. Každá hodnota se počítá naživo z nejnovějšího běhu modelu přes Open-Meteo a je seskupena do tří témat:",
       groups: [
@@ -1074,6 +1282,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   da: {
+    "air-quality": {
+      lead: "Luftkvalitetsvisningen laver rå målinger af forurenende stoffer om til ét sundhedsrettet indeks, så du med et blik afgør, om du skal lufte ud, løbe en tur eller holde følsomme familiemedlemmer indendørs. Den starter med det samlede indeks og derefter det stof, der driver det. Tre ting at tjekke:",
+      groups: [
+        { label: "Det samlede indeks", text: "Det europæiske luftkvalitetsindeks inddeler luften fra god til ekstremt dårlig og samler de vigtigste stoffer i ét brugbart tal." },
+        { label: "Det dominerende stof", text: "Stoffet, der trækker indekset højest — typisk PM2,5, ozon eller kvælstofdioxid — så du ved, hvad du faktisk indånder." },
+        { label: "Tendensen over 24 timer", text: "Hvordan luften har ændret sig det seneste døgn, så du kan se, om det klarer op eller forværres." },
+      ],
+    },
+    pollen: {
+      lead: "Pollenprognosen viser, hvor meget pollen fra de vigtigste allergifremkaldende planter der er i luften, så høfebersyge kan planlægge dagen efter tallene i stedet for at blive overrumplet. Den dækker Europa via luftkvalitetsmodellen CAMS. Tre ting at tjekke:",
+      groups: [
+        { label: "Hvilket pollen er højt", text: "Græs-, birke-, elle-, bynke-, ambrosia- og olivenpollen følges hver for sig, så du ser præcis, hvilket allergen der giver gener i dag." },
+        { label: "Dagens risikoniveau", text: "Hver pollentype inddeles fra lav til meget høj, så rå kornkoncentrationer bliver til en risiko, du kan handle på." },
+        { label: "De kommende dage", text: "En flerdagsprognose viser, om niveauet stiger eller aftager — nyttigt til at time medicin, vasketøj og udendørsplaner." },
+      ],
+    },
     aviation: {
       lead: "Flyvevejr-visningen koger prognosen for en flyveplads eller en vilkårlig koordinat ned til de signaler, en pilot gennemgår før en flyvning: flyvekategorien, hvad der styrer den, og vinden du faktisk lander i. Hver værdi beregnes live fra den nyeste modelkørsel via Open-Meteo og grupperes i tre temaer:",
       groups: [
@@ -1156,6 +1380,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   nb: {
+    "air-quality": {
+      lead: "Luftkvalitetsvisningen gjør rå målinger av forurensende stoffer om til én helserettet indeks, slik at du med et blikk avgjør om du skal lufte, løpe en tur eller holde følsomme familiemedlemmer inne. Den starter med samleindeksen og deretter stoffet som styrer den. Tre ting å sjekke:",
+      groups: [
+        { label: "Samleindeksen", text: "Den europeiske luftkvalitetsindeksen graderer lufta fra god til ekstremt dårlig og samler de viktigste stoffene i ett brukbart tall." },
+        { label: "Det dominerende stoffet", text: "Stoffet som drar indeksen høyest — som regel PM2,5, ozon eller nitrogendioksid — så du vet hva du faktisk puster inn." },
+        { label: "Trenden siste døgn", text: "Hvordan lufta har endret seg det siste døgnet, så du ser om det klarner eller forverres." },
+      ],
+    },
+    pollen: {
+      lead: "Pollenvarselet viser hvor mye pollen fra de viktigste allergifremkallende plantene som er i lufta, slik at de med høysnue kan planlegge dagen etter nivåene i stedet for å bli tatt på senga. Det dekker Europa via luftkvalitetsmodellen CAMS. Tre ting å sjekke:",
+      groups: [
+        { label: "Hvilket pollen er høyt", text: "Gress-, bjørke-, or-, burot-, ambrosia- og olivenpollen følges hver for seg, så du ser nøyaktig hvilket allergen som gir plager i dag." },
+        { label: "Dagens risikonivå", text: "Hver pollentype graderes fra lav til svært høy, slik at rå konsentrasjoner blir en risiko du kan handle etter." },
+        { label: "Dagene framover", text: "Et flerdagersvarsel viser om nivåene stiger eller avtar — nyttig for å tidfeste medisin, klesvask og planer ute." },
+      ],
+    },
     aviation: {
       lead: "Flyværvisningen koker ned prognosen for en flyplass eller en vilkårlig koordinat til signalene en pilot går gjennom før en flyging: flykategorien, hva som styrer den, og vinden du faktisk lander i. Hver verdi beregnes live fra den nyeste modellkjøringen via Open-Meteo og grupperes i tre temaer:",
       groups: [
@@ -1238,6 +1478,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   fi: {
+    "air-quality": {
+      lead: "Ilmanlaatunäkymä muuttaa raa'at epäpuhtauslukemat yhdeksi terveyteen keskittyväksi indeksiksi, jotta päätät yhdellä silmäyksellä, kannattaako tuulettaa, lähteä lenkille vai pitää herkät perheenjäsenet sisällä. Se aloittaa kokonaisindeksistä ja sen jälkeen sitä ajavasta epäpuhtaudesta. Kolme tarkistettavaa asiaa:",
+      groups: [
+        { label: "Kokonaisindeksi", text: "Euroopan ilmanlaatuindeksi luokittelee ilman hyvästä erittäin huonoon ja yhdistää tärkeimmät epäpuhtaudet yhdeksi käyttökelpoiseksi luvuksi." },
+        { label: "Hallitseva epäpuhtaus", text: "Epäpuhtaus, joka nostaa indeksiä eniten — yleensä PM2,5, otsoni tai typpidioksidi — jotta tiedät, mitä todella hengität." },
+        { label: "24 tunnin kehitys", text: "Miten ilma on muuttunut viimeisen vuorokauden aikana, jotta erotat selkenemisen huononemisesta." },
+      ],
+    },
+    pollen: {
+      lead: "Siitepölyennuste kertoo, kuinka paljon tärkeimpien allergiaa aiheuttavien kasvien siitepölyä on ilmassa, jotta heinänuhaa poteva voi suunnitella päivänsä pitoisuuksien mukaan eikä joudu yllätetyksi. Se kattaa Euroopan CAMS-ilmanlaatumallin avulla. Kolme tarkistettavaa asiaa:",
+      groups: [
+        { label: "Mikä siitepöly on korkealla", text: "Heinän, koivun, lepän, pujon, tuoksukin ja oliivin siitepölyä seurataan erikseen, joten näet tarkalleen, mikä allergeeni oireilee tänään." },
+        { label: "Tämän päivän riskitaso", text: "Kukin siitepölytyyppi luokitellaan matalasta erittäin korkeaan, jolloin raa'oista pitoisuuksista tulee käyttökelpoinen allergiariski." },
+        { label: "Tulevat päivät", text: "Usean päivän ennuste näyttää, nousevatko vai laskevatko pitoisuudet — kätevä lääkityksen, pyykin ja ulkoilun ajoittamiseen." },
+      ],
+    },
     aviation: {
       lead: "Lentosäänäkymä tiivistää ennusteen lentokentälle tai mille tahansa koordinaatille signaaleiksi, jotka lentäjä käy läpi ennen lentoa: lentoluokan, mikä sen määrää, ja tuulen, johon todella lasket. Jokainen arvo lasketaan reaaliaikaisesti uusimmasta malliajosta Open-Meteon kautta ja ryhmitellään kolmeen teemaan:",
       groups: [
@@ -1320,6 +1576,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   hu: {
+    "air-quality": {
+      lead: "A levegőminőségi nézet a nyers szennyezőanyag-értékeket egyetlen, egészségre szabott indexszé alakítja, hogy egy pillantással eldönthesse, szellőztet-e, elmegy-e futni, vagy bent tartja-e az érzékeny családtagokat. Az összesített indexszel kezd, majd a meghatározó szennyezővel folytatja. Három dolog, amit érdemes megnézni:",
+      groups: [
+        { label: "Az összesített index", text: "Az Európai Levegőminőségi Index jótól rendkívül rosszig sorolja be a levegőt, a fő szennyezőket egyetlen használható számba vonva össze." },
+        { label: "A meghatározó szennyező", text: "Az a szennyező, amely a leginkább felviszi az indexet — általában PM2,5, ózon vagy nitrogén-dioxid —, hogy tudja, mit lélegzik be valójában." },
+        { label: "A 24 órás trend", text: "Hogyan változott a levegő az elmúlt napban, hogy megkülönböztesse a javulást a romlástól." },
+      ],
+    },
+    pollen: {
+      lead: "A pollenelőrejelzés megmutatja, mennyi pollen van a levegőben a fő allergén növényekből, hogy a szénanáthások a koncentrációk szerint tervezhessék a napot, ne pedig váratlanul érje őket. Európát fedi le a CAMS levegőminőségi modell alapján. Három dolog, amit érdemes megnézni:",
+      groups: [
+        { label: "Melyik pollen magas", text: "A fűfélék, nyír, éger, üröm, parlagfű és olajfa pollenjét külön követjük, így pontosan látja, melyik allergén okozza ma a tüneteit." },
+        { label: "A mai kockázati szint", text: "Minden pollenfajta alacsonytól nagyon magasig van besorolva, így a nyers szemszámból használható allergiakockázat lesz." },
+        { label: "A következő napok", text: "A többnapos kitekintés megmutatja, emelkedik vagy csökken-e a terhelés — hasznos a gyógyszer, a mosás és a szabadtéri tervek időzítéséhez." },
+      ],
+    },
     aviation: {
       lead: "A repülési időjárás nézet egy repülőtérre vagy bármely koordinátára szóló előrejelzést azokká a jelzésekké sűríti, amelyeket egy pilóta repülés előtt átnéz: a repülési kategóriává, azzá, ami meghatározza, és a széllé, amelyben ténylegesen landolni fog. Minden érték élőben, a legfrissebb modellfutásból, az Open-Meteón keresztül számítódik, és három témába csoportosul:",
       groups: [
@@ -1402,6 +1674,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   bg: {
+    "air-quality": {
+      lead: "Изгледът за качество на въздуха превръща суровите стойности на замърсителите в един-единствен индекс, ориентиран към здравето, за да решите с един поглед дали да проветрите, да отидете да тичате или да задържите вкъщи чувствителните близки. Първо общият индекс, после замърсителят, който го определя. Три неща за проверка:",
+      groups: [
+        { label: "Общият индекс", text: "Европейският индекс за качество на въздуха степенува въздуха от добър до изключително лош, като обединява основните замърсители в едно приложимо число." },
+        { label: "Преобладаващият замърсител", text: "Замърсителят, който вдига индекса най-високо — обикновено ФПЧ2,5, озон или азотен диоксид — за да знаете какво наистина дишате." },
+        { label: "Тенденцията за 24 часа", text: "Как се е променил въздухът през последното денонощие, за да различите подобрение от влошаване." },
+      ],
+    },
+    pollen: {
+      lead: "Прогнозата за полени показва колко полен от основните алергенни растения има във въздуха, за да могат хората със сенна хрема да планират деня според концентрациите, вместо да бъдат изненадани. Покрива Европа чрез модела за качество на въздуха CAMS. Три неща за проверка:",
+      groups: [
+        { label: "Кой полен е висок", text: "Поленът от треви, бреза, елша, пелин, амброзия и маслина се следи поотделно, така че виждате точно кой алерген предизвиква оплакванията ви днес." },
+        { label: "Днешното ниво на риск", text: "Всеки вид полен е степенуван от нисък до много висок — суровите стойности се превръщат в приложим алергичен риск." },
+        { label: "Следващите дни", text: "Многодневната прогноза показва дали концентрациите се повишават, или отслабват — удобно за планиране на лекарства, пране и занимания навън." },
+      ],
+    },
     aviation: {
       lead: "Изгледът за авиационно време свежда прогнозата за летище или произволни координати до сигналите, които пилотът преглежда преди полет: категорията на полета, какво я определя и вятъра, в който наистина ще кацнете. Всяка стойност се изчислява на живо от най-новото изпълнение на модела през Open-Meteo и е групирана в три теми:",
       groups: [
@@ -1484,6 +1772,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   hr: {
+    "air-quality": {
+      lead: "Prikaz kvalitete zraka sirova očitanja onečišćujućih tvari pretvara u jedan indeks usmjeren na zdravlje, da na prvi pogled odlučite hoćete li prozračiti, otići trčati ili osjetljive članove obitelji zadržati unutra. Prvo ukupni indeks, zatim tvar koja ga određuje. Tri stvari za provjeru:",
+      groups: [
+        { label: "Ukupni indeks", text: "Europski indeks kvalitete zraka razvrstava zrak od dobrog do iznimno lošeg, spajajući glavne onečišćujuće tvari u jedan upotrebljiv broj." },
+        { label: "Prevladavajuća tvar", text: "Tvar koja indeks diže najviše — obično PM2,5, ozon ili dušikov dioksid — da znate što zapravo udišete." },
+        { label: "Trend u 24 sata", text: "Kako se zrak promijenio u posljednjem danu, da vidite popravlja li se stanje ili se pogoršava." },
+      ],
+    },
+    pollen: {
+      lead: "Peludna prognoza pokazuje koliko peluda glavnih alergenih biljaka ima u zraku, kako bi osobe s peludnom groznicom dan planirale prema koncentracijama umjesto da ih zatekne. Pokriva Europu putem modela kvalitete zraka CAMS. Tri stvari za provjeru:",
+      groups: [
+        { label: "Koji je pelud visok", text: "Pelud trava, breze, johe, pelina, ambrozije i masline prati se zasebno, pa točno vidite koji alergen danas izaziva vaše tegobe." },
+        { label: "Današnja razina rizika", text: "Svaka vrsta peluda razvrstana je od niske do vrlo visoke — sirovi broj zrnaca postaje upotrebljiv alergijski rizik." },
+        { label: "Nadolazeći dani", text: "Višednevna prognoza pokazuje rastu li koncentracije ili popuštaju — zgodno za planiranje lijekova, rublja i aktivnosti na otvorenom." },
+      ],
+    },
     aviation: {
       lead: "Prikaz zrakoplovnog vremena sažima prognozu za zračnu luku ili bilo koje koordinate u signale koje pilot pregledava prije leta: kategoriju leta, što je određuje i vjetar u kojem ćete zaista sletjeti. Svaka se vrijednost izračunava uživo iz najnovijeg izvođenja modela putem Open-Meteo i grupirana je u tri teme:",
       groups: [
@@ -1566,6 +1870,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   sl: {
+    "air-quality": {
+      lead: "Pogled na kakovost zraka surove meritve onesnaževal spremeni v en sam, zdravju namenjen indeks, da se na prvi pogled odločite, ali prezračiti, iti na tek ali občutljive družinske člane obdržati doma. Najprej skupni indeks, nato onesnaževalo, ki ga določa. Tri stvari za pregled:",
+      groups: [
+        { label: "Skupni indeks", text: "Evropski indeks kakovosti zraka razvršča zrak od dobrega do izjemno slabega in glavna onesnaževala združi v eno uporabno število." },
+        { label: "Prevladujoče onesnaževalo", text: "Onesnaževalo, ki indeks dvigne najvišje — običajno PM2,5, ozon ali dušikov dioksid — da veste, kaj v resnici vdihavate." },
+        { label: "Trend zadnjih 24 ur", text: "Kako se je zrak spremenil v zadnjem dnevu, da vidite, ali se razmere izboljšujejo ali slabšajo." },
+      ],
+    },
+    pollen: {
+      lead: "Napoved cvetnega prahu pokaže, koliko peloda glavnih alergenih rastlin je v zraku, da lahko ljudje s senenim nahodom dan načrtujejo po koncentracijah in jih ta ne preseneti. Pokriva Evropo prek modela kakovosti zraka CAMS. Tri stvari za pregled:",
+      groups: [
+        { label: "Kateri pelod je visok", text: "Pelod trav, breze, jelše, pelina, ambrozije in oljke se spremlja ločeno, zato natančno vidite, kateri alergen danes povzroča vaše težave." },
+        { label: "Današnja stopnja tveganja", text: "Vsaka vrsta peloda je razvrščena od nizke do zelo visoke — surovo število zrn postane uporabno alergijsko tveganje." },
+        { label: "Prihodnji dnevi", text: "Večdnevna napoved pokaže, ali koncentracije naraščajo ali popuščajo — priročno za načrtovanje zdravil, perila in dejavnosti na prostem." },
+      ],
+    },
     aviation: {
       lead: "Prikaz letalskega vremena strne napoved za letališče ali poljubne koordinate v signale, ki jih pilot pregleda pred letom: kategorijo leta, kaj jo določa in veter, v katerem boste dejansko pristali. Vsaka vrednost se izračuna v živo iz najnovejšega zagona modela prek Open-Meteo in je razvrščena v tri teme:",
       groups: [
@@ -1648,6 +1968,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   et: {
+    "air-quality": {
+      lead: "Õhukvaliteedi vaade muudab saasteainete toornäidud üheks tervisele suunatud indeksiks, et otsustaksid ühe pilguga, kas tuulutada, minna jooksma või hoida tundlikud pereliikmed toas. Alustab koondindeksist ja seejärel seda kujundavast saasteainest. Kolm asja, mida vaadata:",
+      groups: [
+        { label: "Koondindeks", text: "Euroopa õhukvaliteedi indeks liigitab õhu heast äärmiselt halvani, koondades peamised saasteained üheks kasutatavaks numbriks." },
+        { label: "Valdav saasteaine", text: "Saasteaine, mis tõstab indeksit kõige rohkem — tavaliselt PM2,5, osoon või lämmastikdioksiid — et teaksid, mida tegelikult hingad." },
+        { label: "24 tunni suundumus", text: "Kuidas õhk on viimase ööpäevaga muutunud, et eristada paranemist halvenemisest." },
+      ],
+    },
+    pollen: {
+      lead: "Õietolmu prognoos näitab, kui palju peamiste allergeensete taimede õietolmu on õhus, et heinapalavikuga inimesed saaksid päeva sisustada kontsentratsioonide järgi, mitte üllatusena. Katab Euroopat CAMS-i õhukvaliteedi mudeli abil. Kolm asja, mida vaadata:",
+      groups: [
+        { label: "Milline õietolm on kõrge", text: "Kõrreliste, kase, lepa, puju, ambroosia ja oliivi õietolmu jälgitakse eraldi, nii et näed täpselt, milline allergeen täna vaevusi tekitab." },
+        { label: "Tänane riskitase", text: "Iga õietolmuliik jaotatakse madalast väga kõrgeni, muutes toored terade arvud kasutatavaks allergiariskiks." },
+        { label: "Lähipäevad", text: "Mitmepäevane prognoos näitab, kas sisaldus kasvab või taandub — mugav ravimite, pesu ja välitegevuste ajastamiseks." },
+      ],
+    },
     aviation: {
       lead: "Lennuilma vaade koondab prognoosi lennuvälja või mis tahes koordinaadi kohta signaalideks, mida piloot enne lendu üle vaatab: lennukategooria, mis seda määrab, ja tuul, milles te tegelikult maandute. Iga väärtus arvutatakse reaalajas uusimast mudelijooksust Open-Meteo kaudu ja rühmitatakse kolme teemasse:",
       groups: [
@@ -1730,6 +2066,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   lv: {
+    "air-quality": {
+      lead: "Gaisa kvalitātes skats pārvērš neapstrādātus piesārņotāju rādījumus vienā uz veselību vērstā indeksā, lai ar vienu skatienu izlemtu, vai vēdināt, doties skriet vai paturēt mājās jutīgos ģimenes locekļus. Vispirms kopējais indekss, tad piesārņotājs, kas to nosaka. Trīs lietas, ko pārbaudīt:",
+      groups: [
+        { label: "Kopējais indekss", text: "Eiropas gaisa kvalitātes indekss iedala gaisu no laba līdz ārkārtīgi sliktam, apvienojot galvenos piesārņotājus vienā izmantojamā skaitlī." },
+        { label: "Dominējošais piesārņotājs", text: "Piesārņotājs, kas indeksu ceļ visaugstāk — parasti PM2,5, ozons vai slāpekļa dioksīds —, lai zinātu, ko patiesībā ieelpojat." },
+        { label: "24 stundu tendence", text: "Kā gaiss mainījies pēdējā diennaktī, lai atšķirtu uzlabošanos no pasliktināšanās." },
+      ],
+    },
+    pollen: {
+      lead: "Putekšņu prognoze rāda, cik daudz galveno alergēno augu putekšņu ir gaisā, lai siena drudža slimnieki dienu plānotu pēc koncentrācijas, nevis tiktu pārsteigti. Tā aptver Eiropu, izmantojot CAMS gaisa kvalitātes modeli. Trīs lietas, ko pārbaudīt:",
+      groups: [
+        { label: "Kuri putekšņi ir augsti", text: "Graudzāļu, bērza, alkšņa, vērmeles, ambrozijas un olīvkoka putekšņus seko atsevišķi, tāpēc redzat, tieši kurš alergēns šodien izraisa simptomus." },
+        { label: "Šodienas riska līmenis", text: "Katrs putekšņu veids tiek iedalīts no zema līdz ļoti augstam, pārvēršot neapstrādātus skaitļus izmantojamā alerģijas riskā." },
+        { label: "Tuvākās dienas", text: "Vairāku dienu prognoze rāda, vai koncentrācija pieaug vai mazinās — noderīgi zāļu, veļas un āra plānu laikam." },
+      ],
+    },
     aviation: {
       lead: "Aviācijas laika skats saspiež prognozi lidostai vai jebkurām koordinātām signālos, kurus pilots pārskata pirms lidojuma: lidojuma kategorijā, kas to nosaka, un vējā, kurā jūs patiešām nolaidīsieties. Katra vērtība tiek aprēķināta reāllaikā no jaunākā modeļa palaidiena, izmantojot Open-Meteo, un ir sagrupēta trīs tēmās:",
       groups: [
@@ -1812,6 +2164,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   lt: {
+    "air-quality": {
+      lead: "Oro kokybės rodinys neapdorotus teršalų duomenis paverčia vienu sveikatai skirtu indeksu, kad iš karto nuspręstumėte, ar vėdinti, eiti bėgioti, ar palikti namie jautrius šeimos narius. Pirmiausia bendras indeksas, tada jį lemiantis teršalas. Trys dalykai, kuriuos verta patikrinti:",
+      groups: [
+        { label: "Bendras indeksas", text: "Europos oro kokybės indeksas skirsto orą nuo gero iki itin blogo, sujungdamas pagrindinius teršalus į vieną naudingą skaičių." },
+        { label: "Vyraujantis teršalas", text: "Teršalas, labiausiai keliantis indeksą — dažniausiai KD2,5, ozonas arba azoto dioksidas —, kad žinotumėte, kuo iš tikrųjų kvėpuojate." },
+        { label: "24 valandų tendencija", text: "Kaip oras pasikeitė per pastarąją parą, kad atskirtumėte gerėjimą nuo blogėjimo." },
+      ],
+    },
+    pollen: {
+      lead: "Žiedadulkių prognozė rodo, kiek pagrindinių alergenų augalų žiedadulkių yra ore, kad šienlige sergantys dieną planuotų pagal koncentracijas, o ne būtų užklupti netikėtai. Ji apima Europą per CAMS oro kokybės modelį. Trys dalykai, kuriuos verta patikrinti:",
+      groups: [
+        { label: "Kurių žiedadulkių daug", text: "Varpinių, beržo, alksnio, kiečio, ambrozijos ir alyvmedžio žiedadulkės stebimos atskirai, todėl matote, kuris alergenas šiandien kelia simptomus." },
+        { label: "Šiandienos rizikos lygis", text: "Kiekviena žiedadulkių rūšis skirstoma nuo mažos iki labai didelės, todėl neapdoroti skaičiai virsta naudinga alergijos rizika." },
+        { label: "Artimiausios dienos", text: "Kelių dienų prognozė rodo, ar koncentracija auga, ar slūgsta — patogu planuoti vaistus, skalbinius ir veiklą lauke." },
+      ],
+    },
     aviation: {
       lead: "Aviacijos oro vaizdas sutraukia prognozę oro uostui ar bet kurioms koordinatėms į signalus, kuriuos pilotas peržiūri prieš skrydį: skrydžio kategoriją, kas ją lemia, ir vėją, kuriame iš tikrųjų nusileisite. Kiekviena vertė apskaičiuojama tikruoju laiku iš naujausio modelio paleidimo per Open-Meteo ir sugrupuota į tris temas:",
       groups: [
@@ -1894,6 +2262,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ca: {
+    "air-quality": {
+      lead: "La vista de qualitat de l'aire converteix lectures brutes de contaminants en un únic índex orientat a la salut, per decidir d'un cop d'ull si convé ventilar, sortir a córrer o mantenir a dins les persones sensibles. Comença per l'índex global i després pel contaminant que el determina. Tres coses a comprovar:",
+      groups: [
+        { label: "L'índex global", text: "L'Índex Europeu de Qualitat de l'Aire classifica l'aire de bo a extremament dolent, combinant els principals contaminants en una sola xifra útil." },
+        { label: "El contaminant dominant", text: "El contaminant que més eleva l'índex —normalment PM2,5, ozó o diòxid de nitrogen— per saber què respires realment." },
+        { label: "La tendència de 24 hores", text: "Com ha canviat l'aire l'últim dia, per distingir si la situació millora o empitjora." },
+      ],
+    },
+    pollen: {
+      lead: "La previsió de pol·len mostra quant pol·len de les principals plantes al·lergògenes hi ha a l'aire, perquè qui pateix febre del fenc planifiqui el dia segons les concentracions en lloc de trobar-s'hi de sobte. Cobreix Europa mitjançant el model de qualitat de l'aire CAMS. Tres coses a comprovar:",
+      groups: [
+        { label: "Quin pol·len és alt", text: "El pol·len de gramínies, bedoll, vern, artemisa, ambrosia i olivera es registra per separat, així veus exactament quin al·lergen et provoca els símptomes avui." },
+        { label: "El nivell de risc d'avui", text: "Cada tipus de pol·len es classifica de baix a molt alt, convertint recomptes bruts en un risc al·lèrgic que pots fer servir de seguida." },
+        { label: "Els dies vinents", text: "Una previsió de diversos dies indica si les concentracions pugen o afluixen — útil per ajustar la medicació, la bugada i els plans a l'aire lliure." },
+      ],
+    },
     aviation: {
       lead: "La vista de meteorologia aeronàutica condensa la previsió per a un aeròdrom o qualsevol coordenada en els senyals que un pilot revisa abans d'un vol: la categoria de vol, què la determina i el vent en què realment aterrarà. Cada valor es calcula en directe a partir de l'última execució del model mitjançant Open-Meteo i s'agrupa en tres temes:",
       groups: [
@@ -1976,6 +2360,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   is: {
+    "air-quality": {
+      lead: "Loftgæðasýnin breytir hráum mengunarmælingum í eina heilsumiðaða vísitölu, svo þú ákveður með einu augnabliki hvort þú lofttir út, ferð að hlaupa eða heldur viðkvæmum fjölskyldumeðlimum inni. Hún byrjar á heildarvísitölunni og síðan á menguninni sem ræður henni. Þrennt til að athuga:",
+      groups: [
+        { label: "Heildarvísitalan", text: "Evrópska loftgæðavísitalan flokkar loftið frá góðu í afar slæmt og sameinar helstu mengunarefnin í eina nothæfa tölu." },
+        { label: "Ráðandi mengunarefni", text: "Efnið sem lyftir vísitölunni hæst — yfirleitt PM2,5, óson eða köfnunarefnisdíoxíð — svo þú vitir hvað þú andar raunverulega að þér." },
+        { label: "Þróun síðasta sólarhrings", text: "Hvernig loftið hefur breyst síðasta sólarhringinn, svo þú sjáir hvort það er að batna eða versna." },
+      ],
+    },
+    pollen: {
+      lead: "Frjókornaspáin sýnir hversu mikið frjó helstu ofnæmisvaldandi plantna er í loftinu, svo að þeir sem eru með frjóofnæmi geti skipulagt daginn eftir styrknum í stað þess að vera teknir í bólinu. Hún nær yfir Evrópu með CAMS-loftgæðalíkaninu. Þrennt til að athuga:",
+      groups: [
+        { label: "Hvaða frjó er hátt", text: "Frjó frá grösum, birki, elri, malurt, ambrósíu og ólífu er rakið hvert fyrir sig, svo þú sérð nákvæmlega hvaða ofnæmisvaldur veldur einkennunum í dag." },
+        { label: "Áhættustig dagsins", text: "Hver frjótegund er flokkuð frá lágu upp í mjög hátt, sem breytir hráum kornatölum í nothæfa ofnæmisáhættu." },
+        { label: "Næstu dagar", text: "Fjölda daga spá sýnir hvort styrkurinn eykst eða minnkar — hentugt til að tímasetja lyf, þvott og útiplön." },
+      ],
+    },
     aviation: {
       lead: "Flugveðurssýnin þéttir spána fyrir flugvöll eða hvaða hnit sem er í þau merki sem flugmaður fer yfir fyrir flug: flugflokkinn, hvað ræður honum og vindinn sem þú lendir raunverulega í. Hvert gildi er reiknað í rauntíma úr nýjustu líkankeyrslu gegnum Open-Meteo og flokkað í þrjú þemu:",
       groups: [
@@ -2058,6 +2458,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   tr: {
+    "air-quality": {
+      lead: "Hava kalitesi görünümü, ham kirletici ölçümlerini sağlığa odaklı tek bir endekse dönüştürür; böylece tek bakışta havalandırmaya, koşuya çıkmaya ya da hassas aile bireylerini içeride tutmaya karar verirsiniz. Önce genel endeks, sonra onu belirleyen kirletici gelir. Kontrol edilecek üç şey:",
+      groups: [
+        { label: "Genel endeks", text: "Avrupa Hava Kalitesi Endeksi havayı iyiden aşırı kötüye kadar derecelendirir ve başlıca kirleticileri tek bir kullanışlı sayıda birleştirir." },
+        { label: "Baskın kirletici", text: "Endeksi en çok yükselten kirletici — genellikle PM2,5, ozon veya azot dioksit — böylece gerçekte ne soluduğunuzu bilirsiniz." },
+        { label: "24 saatlik eğilim", text: "Havanın son gün içinde nasıl değiştiği; iyileşmeyi kötüleşmeden ayırt etmenizi sağlar." },
+      ],
+    },
+    pollen: {
+      lead: "Polen tahmini, başlıca alerjen bitkilerin havadaki polen miktarını gösterir; böylece saman nezlesi olanlar günü yoğunluğa göre planlar, hazırlıksız yakalanmaz. CAMS hava kalitesi modeliyle Avrupa'yı kapsar. Kontrol edilecek üç şey:",
+      groups: [
+        { label: "Hangi polen yüksek", text: "Çayır, huş, kızılağaç, pelin, ambrozya ve zeytin poleni ayrı ayrı izlenir; böylece bugün hangi alerjenin şikâyetlerinize yol açtığını tam olarak görürsünüz." },
+        { label: "Bugünkü risk düzeyi", text: "Her polen türü düşükten çok yükseğe kadar derecelendirilir; ham tane sayıları uygulanabilir bir alerji riskine dönüşür." },
+        { label: "Önümüzdeki günler", text: "Çok günlü görünüm yoğunluğun arttığını mı azaldığını mı gösterir — ilaç, çamaşır ve dışarıdaki planların zamanlaması için elverişli." },
+      ],
+    },
     aviation: {
       lead: "Havacılık hava durumu görünümü, bir havaalanı veya herhangi bir koordinat için tahmini, pilotun uçuştan önce gözden geçirdiği sinyallere yoğunlaştırır: uçuş kategorisi, onu neyin belirlediği ve gerçekte ineceğiniz rüzgâr. Her değer, Open-Meteo aracılığıyla en son model çalıştırmasından canlı olarak hesaplanır ve üç temada gruplanır:",
       groups: [
@@ -2140,6 +2556,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   vi: {
+    "air-quality": {
+      lead: "Mục chất lượng không khí biến các số đo ô nhiễm thô thành một chỉ số duy nhất hướng đến sức khỏe, để bạn quyết định ngay có nên mở cửa thông gió, đi chạy bộ hay giữ người nhạy cảm ở trong nhà. Bắt đầu bằng chỉ số tổng, rồi đến chất gây ô nhiễm quyết định nó. Ba điều cần xem:",
+      groups: [
+        { label: "Chỉ số tổng", text: "Chỉ số Chất lượng Không khí châu Âu xếp không khí từ tốt đến cực kém, gộp các chất ô nhiễm chính thành một con số dùng được." },
+        { label: "Chất ô nhiễm chủ đạo", text: "Chất đẩy chỉ số lên cao nhất — thường là PM2,5, ozon hoặc nitơ dioxit — để bạn biết mình thực sự đang hít thở gì." },
+        { label: "Xu hướng 24 giờ", text: "Không khí đã thay đổi thế nào trong ngày qua, để phân biệt đang cải thiện hay xấu đi." },
+      ],
+    },
+    pollen: {
+      lead: "Dự báo phấn hoa cho biết lượng phấn của các loài cây gây dị ứng chính có trong không khí, để người bị viêm mũi dị ứng sắp xếp ngày theo nồng độ thay vì bị bất ngờ. Phạm vi là châu Âu, dựa trên mô hình chất lượng không khí CAMS. Ba điều cần xem:",
+      groups: [
+        { label: "Loại phấn nào đang cao", text: "Phấn cỏ, bạch dương, tổng quán sủi, ngải cứu, cỏ phấn hương và ô liu được theo dõi riêng, nên bạn thấy chính xác dị nguyên nào gây triệu chứng hôm nay." },
+        { label: "Mức rủi ro hôm nay", text: "Mỗi loại phấn được xếp từ thấp đến rất cao, biến số đếm thô thành mức rủi ro dị ứng có thể hành động." },
+        { label: "Những ngày tới", text: "Dự báo nhiều ngày cho thấy nồng độ đang tăng hay giảm — tiện để canh thuốc, phơi đồ và kế hoạch ngoài trời." },
+      ],
+    },
     aviation: {
       lead: "Chế độ xem thời tiết hàng không cô đọng dự báo cho một sân bay hoặc bất kỳ tọa độ nào thành những tín hiệu mà phi công xem xét trước chuyến bay: hạng bay, điều gì quyết định nó và gió mà bạn thực sự sẽ hạ cánh. Mỗi giá trị được tính trực tiếp từ lần chạy mô hình mới nhất qua Open-Meteo và được nhóm thành ba chủ đề:",
       groups: [
@@ -2222,6 +2654,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ja: {
+    "air-quality": {
+      lead: "大気質ビューは、汚染物質の生の測定値を健康重視のひとつの指数にまとめ、換気するか、ランニングに出るか、敏感な家族を屋内に留めるかを一目で判断できるようにします。まず総合指数、次にそれを左右する物質を示します。確認したい3点：",
+      groups: [
+        { label: "総合指数", text: "欧州大気質指数は空気を「良い」から「極めて悪い」まで段階分けし、主要な汚染物質をひとつの使える数値にまとめます。" },
+        { label: "支配的な汚染物質", text: "指数を最も押し上げている物質——多くはPM2.5、オゾン、二酸化窒素——が分かり、実際に何を吸っているかを把握できます。" },
+        { label: "24時間の推移", text: "この1日で空気がどう変わったかを示し、改善か悪化かを見分けられます。" },
+      ],
+    },
+    pollen: {
+      lead: "花粉予報は、主なアレルギー植物の花粉がどれだけ空気中にあるかを示します。花粉症の方が不意を突かれず、飛散量に合わせて一日を組み立てられます。CAMS大気質モデルにより欧州を対象としています。確認したい3点：",
+      groups: [
+        { label: "どの花粉が多いか", text: "イネ科、シラカバ、ハンノキ、ヨモギ、ブタクサ、オリーブの花粉を個別に追跡するため、今日どのアレルゲンが症状を引き起こしているかが正確に分かります。" },
+        { label: "今日のリスク水準", text: "花粉ごとに低〜非常に高いまで段階分けし、生の飛散数を行動に移せるアレルギーリスクに変換します。" },
+        { label: "この先の数日", text: "複数日の見通しで飛散量が増えるか収まるかが分かり、服薬・洗濯・外出の計画を立てやすくなります。" },
+      ],
+    },
     aviation: {
       lead: "航空気象ビューは、空港や任意の座標の予報を、パイロットが飛行前に確認するシグナルに凝縮します。飛行区分、それを左右する要素、そして実際に着陸する風です。各値は Open-Meteo 経由の最新のモデル実行からリアルタイムで計算され、3 つのテーマに分類されます。",
       groups: [
@@ -2304,6 +2752,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   zh: {
+    "air-quality": {
+      lead: "空气质量视图把原始污染物读数汇成一个以健康为导向的指数，让你一眼判断该开窗通风、出门跑步，还是让敏感家人留在室内。先给出综合指数，再给出决定它的污染物。三项要点：",
+      groups: [
+        { label: "综合指数", text: "欧洲空气质量指数把空气从良好分级到极差，将主要污染物合并为一个可用数值。" },
+        { label: "主导污染物", text: "把指数推得最高的污染物——通常是 PM2.5、臭氧或二氧化氮——让你知道自己真正吸入的是什么。" },
+        { label: "24 小时趋势", text: "过去一天空气如何变化，用以区分正在好转还是恶化。" },
+      ],
+    },
+    pollen: {
+      lead: "花粉预报显示空气中主要致敏植物的花粉量，让花粉症患者按浓度安排一天，而不是措手不及。基于 CAMS 空气质量模型覆盖欧洲。三项要点：",
+      groups: [
+        { label: "哪种花粉偏高", text: "禾本科、桦树、赤杨、艾蒿、豚草和橄榄花粉分别监测，因此你能准确看出今天是哪种过敏原引发症状。" },
+        { label: "今天的风险等级", text: "每种花粉从低到极高分级，把原始颗粒数转化为可据以行动的过敏风险。" },
+        { label: "未来几天", text: "多日展望显示浓度是上升还是回落，便于安排用药、晾晒和户外计划。" },
+      ],
+    },
     aviation: {
       lead: "航空气象视图将机场或任意坐标的预报凝练为飞行员起飞前查看的信号：飞行类别、决定它的因素，以及你实际着陆时的风。每个数值都通过 Open-Meteo 从最新的模式运行实时计算，并归为三个主题：",
       groups: [
@@ -2386,6 +2850,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ko: {
+    "air-quality": {
+      lead: "대기질 화면은 오염물질의 원시 측정값을 건강 중심의 단일 지수로 바꿔, 환기할지, 달리러 나갈지, 민감한 가족을 실내에 둘지 한눈에 판단하게 합니다. 먼저 종합 지수, 다음으로 이를 좌우하는 오염물질을 보여 줍니다. 확인할 세 가지:",
+      groups: [
+        { label: "종합 지수", text: "유럽 대기질 지수는 공기를 좋음에서 매우 나쁨까지 나누고, 주요 오염물질을 하나의 실용적인 수치로 묶습니다." },
+        { label: "지배적인 오염물질", text: "지수를 가장 크게 끌어올리는 물질 — 보통 PM2.5, 오존, 이산화질소 — 을 알려 주어 실제로 무엇을 마시는지 알 수 있습니다." },
+        { label: "24시간 추이", text: "지난 하루 공기가 어떻게 변했는지 보여 주어 나아지는지 나빠지는지 구분할 수 있습니다." },
+      ],
+    },
+    pollen: {
+      lead: "꽃가루 예보는 주요 알레르기 유발 식물의 꽃가루가 공기 중에 얼마나 있는지 보여 줍니다. 꽃가루 알레르기가 있는 사람이 불시에 당하지 않고 농도에 맞춰 하루를 계획할 수 있습니다. CAMS 대기질 모델로 유럽을 다룹니다. 확인할 세 가지:",
+      groups: [
+        { label: "어떤 꽃가루가 높은지", text: "벼과, 자작나무, 오리나무, 쑥, 돼지풀, 올리브 꽃가루를 따로 추적하므로 오늘 어떤 알레르겐이 증상을 일으키는지 정확히 알 수 있습니다." },
+        { label: "오늘의 위험 수준", text: "꽃가루 종류마다 낮음에서 매우 높음까지 등급을 매겨, 원시 수치를 실제로 활용할 수 있는 알레르기 위험으로 바꿉니다." },
+        { label: "앞으로 며칠", text: "여러 날 전망으로 농도가 오르는지 잦아드는지 알 수 있어 약, 빨래, 야외 일정을 맞추기 좋습니다." },
+      ],
+    },
     aviation: {
       lead: "항공 기상 보기는 공항이나 임의의 좌표에 대한 예보를 조종사가 비행 전 확인하는 신호로 압축합니다. 비행 범주, 그것을 좌우하는 요소, 그리고 실제로 착륙하게 될 바람입니다. 각 값은 Open-Meteo를 통해 최신 모델 실행에서 실시간으로 계산되어 세 가지 주제로 묶입니다.",
       groups: [
@@ -2468,6 +2948,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   ar: {
+    "air-quality": {
+      lead: "يحوّل عرض جودة الهواء قراءات الملوثات الخام إلى مؤشر واحد موجَّه نحو الصحة، لتقرر بنظرة واحدة إن كنت ستُهوّي المكان أو تخرج للجري أو تُبقي الأفراد الحساسين في الداخل. يبدأ بالمؤشر العام ثم بالملوث الذي يحدده. ثلاثة أمور يجدر التحقق منها:",
+      groups: [
+        { label: "المؤشر العام", text: "يصنّف المؤشر الأوروبي لجودة الهواء الهواء من جيد إلى سيئ للغاية، جامعًا الملوثات الرئيسية في رقم واحد قابل للاستخدام." },
+        { label: "الملوث المهيمن", text: "الملوث الذي يرفع المؤشر أكثر من غيره — غالبًا الجسيمات الدقيقة PM2.5 أو الأوزون أو ثاني أكسيد النيتروجين — لتعرف ما تتنفسه فعلًا." },
+        { label: "اتجاه 24 ساعة", text: "كيف تغيّر الهواء خلال اليوم الماضي، لتميّز التحسن من التدهور." },
+      ],
+    },
+    pollen: {
+      lead: "تعرض توقعات حبوب اللقاح كمية اللقاح المنبعث من أبرز النباتات المسببة للحساسية في الهواء، ليخطط المصابون بحمى القش يومهم وفق التركيزات بدل أن تفاجئهم. تغطي أوروبا عبر نموذج جودة الهواء CAMS. ثلاثة أمور يجدر التحقق منها:",
+      groups: [
+        { label: "أي لقاح مرتفع", text: "يُرصد لقاح الأعشاب والبتولا والجار والشيح والأمبروزيا والزيتون كل على حدة، فترى تحديدًا أي مسبب للحساسية وراء أعراضك اليوم." },
+        { label: "مستوى الخطر اليوم", text: "يُصنَّف كل نوع من اللقاح من منخفض إلى مرتفع جدًا، فتتحول الأعداد الخام إلى خطر تحسسي قابل للتصرف بناءً عليه." },
+        { label: "الأيام المقبلة", text: "تُظهر التوقعات متعددة الأيام ما إذا كانت التركيزات ترتفع أو تنحسر، وهو مفيد لتوقيت الدواء والغسيل والخطط في الخارج." },
+      ],
+    },
     aviation: {
       lead: "يكثّف عرض طقس الطيران التوقعات لمطار أو أي إحداثيات إلى الإشارات التي يراجعها الطيار قبل الرحلة: فئة الطيران، وما يحددها، والرياح التي ستهبط فيها فعليًا. تُحسب كل قيمة مباشرةً من أحدث تشغيل للنموذج عبر Open-Meteo وتُجمَّع في ثلاثة محاور:",
       groups: [
@@ -2550,6 +3046,22 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     },
   },
   fa: {
+    "air-quality": {
+      lead: "نمای کیفیت هوا اندازه‌های خام آلاینده‌ها را به یک شاخص واحد سلامت‌محور تبدیل می‌کند تا با یک نگاه تصمیم بگیرید هوا دهید، به دویدن بروید یا افراد حساس را داخل نگه دارید. نخست شاخص کلی و سپس آلاینده‌ای که آن را تعیین می‌کند. سه نکته برای بررسی:",
+      groups: [
+        { label: "شاخص کلی", text: "شاخص کیفیت هوای اروپا هوا را از خوب تا بسیار ناسالم رده‌بندی می‌کند و آلاینده‌های اصلی را در یک عدد کاربردی گرد می‌آورد." },
+        { label: "آلایندهٔ غالب", text: "آلاینده‌ای که شاخص را بیش از همه بالا می‌برد — معمولاً PM2.5، ازن یا دی‌اکسید نیتروژن — تا بدانید در واقع چه چیزی تنفس می‌کنید." },
+        { label: "روند ۲۴ ساعته", text: "هوا در شبانه‌روز گذشته چگونه تغییر کرده تا بهبود را از بدترشدن تشخیص دهید." },
+      ],
+    },
+    pollen: {
+      lead: "پیش‌بینی گرده نشان می‌دهد چه مقدار گرده از گیاهان حساسیت‌زای اصلی در هواست تا مبتلایان به تب یونجه روزشان را بر پایهٔ غلظت برنامه‌ریزی کنند و غافلگیر نشوند. با مدل کیفیت هوای CAMS اروپا را پوشش می‌دهد. سه نکته برای بررسی:",
+      groups: [
+        { label: "کدام گرده بالاست", text: "گردهٔ گندمیان، توس، توسکا، درمنه، آمبروزیا و زیتون جداگانه پایش می‌شود، پس دقیقاً می‌بینید امروز کدام آلرژن علائم شما را برانگیخته است." },
+        { label: "سطح خطر امروز", text: "هر نوع گرده از کم تا بسیار زیاد رده‌بندی می‌شود و شمارش خام به خطری تبدیل می‌شود که می‌توان بر پایه‌اش تصمیم گرفت." },
+        { label: "روزهای پیش رو", text: "چشم‌انداز چندروزه نشان می‌دهد غلظت رو به افزایش است یا کاهش — مناسب برای زمان‌بندی دارو، شست‌وشو و برنامه‌های بیرون." },
+      ],
+    },
     aviation: {
       lead: "نمای هواشناسی هوانوردی پیش‌بینی یک فرودگاه یا هر مختصاتی را به سیگنال‌هایی فشرده می‌کند که خلبان پیش از پرواز مرور می‌کند: رده پرواز، آنچه آن را تعیین می‌کند، و بادی که واقعاً در آن فرود می‌آیید. هر مقدار به‌صورت زنده از آخرین اجرای مدل از طریق Open-Meteo محاسبه و در سه محور دسته‌بندی می‌شود:",
       groups: [
@@ -2635,6 +3147,16 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
   fr: {
+    "air-quality": [
+      { q: "Que signifie l'indice européen de qualité de l'air ?", a: "Il combine les principaux polluants en une seule échelle allant de bon à extrêmement mauvais, afin de traduire plusieurs concentrations en un seul niveau sanitaire lisible." },
+      { q: "Quels polluants pèsent le plus sur la qualité de l'air ?", a: "Les particules fines (PM2,5), l'ozone de basse altitude et le dioxyde d'azote sont généralement les principaux facteurs. La vue affiche chacun d'eux et met en évidence le polluant dominant qui fixe l'indice global." },
+      { q: "D'où proviennent les données de qualité de l'air ?", a: "Elles sont issues du modèle européen de qualité de l'air CAMS via Open-Meteo, qui fournit des estimations globales et cohérentes plutôt que de dépendre d'une unique station de mesure proche." },
+    ],
+    pollen: [
+      { q: "Quels types de pollen la prévision couvre-t-elle ?", a: "Elle suit les principaux pollens allergisants — graminées, bouleau, aulne, armoise, ambroisie et olivier — chacun avec sa concentration et son niveau de risque, car les réactions varient d'une personne et d'une plante à l'autre." },
+      { q: "Comment le niveau de risque pollinique est-il déterminé ?", a: "Les concentrations de grains issues du modèle européen CAMS sont classées en faible, modéré, élevé et très élevé, pour obtenir un risque exploitable plutôt qu'un chiffre brut difficile à interpréter." },
+      { q: "Où la prévision pollinique est-elle disponible ?", a: "Les données proviennent de l'ensemble européen CAMS : la couverture est donc la meilleure en Europe ; en dehors de ce domaine, la prévision n'est pas affichée plutôt que devinée." },
+    ],
     aviation: [
       { q: "Que signifient les catégories de vol VFR, MVFR, IFR et LIFR ?", a: "Elles classent les conditions de vol d'après le plafond nuageux estimé et la visibilité : VFR est dégagé, MVFR marginal, IFR exige les instruments et LIFR est le plus restrictif. Le tableau affiche toujours la plus contraignante des deux." },
       { q: "Comment le plafond et la visibilité sont-ils estimés ?", a: "Ils proviennent des sorties de modèles météo numériques via Open-Meteo — hauteur de la base des nuages et visibilité horizontale pour votre position exacte. Ce sont des estimations de modèle destinées à la planification, pas un METAR observé à l'aérodrome." },
@@ -2688,6 +3210,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   es: {
+    "air-quality": [
+      { q: "¿Qué significa el Índice Europeo de Calidad del Aire?", a: "Combina los principales contaminantes en una única escala que va de buena a extremadamente mala, para traducir varias concentraciones en un solo nivel sanitario legible." },
+      { q: "¿Qué contaminantes afectan más a la calidad del aire?", a: "Las partículas finas (PM2,5), el ozono troposférico y el dióxido de nitrógeno suelen ser los principales factores. La vista muestra cada uno y destaca el contaminante dominante que fija el índice global." },
+      { q: "¿De dónde proceden los datos de calidad del aire?", a: "Del modelo europeo de calidad del aire CAMS a través de Open-Meteo, que ofrece estimaciones globales y coherentes en lugar de depender de una única estación de medición cercana." },
+    ],
+    pollen: [
+      { q: "¿Qué tipos de polen cubre la previsión?", a: "Sigue los principales pólenes alergénicos —gramíneas, abedul, aliso, artemisa, ambrosía y olivo—, cada uno con su concentración y nivel de riesgo, porque cada persona reacciona a plantas distintas." },
+      { q: "¿Cómo se calcula el nivel de riesgo del polen?", a: "Las concentraciones de granos del modelo europeo CAMS se agrupan en bajo, moderado, alto y muy alto, de modo que obtienes un riesgo accionable en vez de una cifra difícil de interpretar." },
+      { q: "¿Dónde está disponible la previsión de polen?", a: "Los datos proceden del conjunto europeo CAMS, así que la cobertura es más sólida en Europa; fuera de ese dominio la previsión no se muestra en lugar de estimarse." },
+    ],
     aviation: [
       { q: "¿Qué significan las categorías de vuelo VFR, MVFR, IFR y LIFR?", a: "Clasifican las condiciones de vuelo según el techo de nubes estimado y la visibilidad: VFR es despejado, MVFR marginal, IFR exige instrumentos y LIFR es el más restrictivo. El panel muestra siempre la más limitante de las dos." },
       { q: "¿Cómo se estiman el techo y la visibilidad?", a: "Proceden de las salidas de modelos meteorológicos numéricos vía Open-Meteo: altura de la base de las nubes y visibilidad horizontal para tu ubicación exacta. Son estimaciones de modelo para planificar, no un METAR observado en el aeródromo." },
@@ -2741,6 +3273,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   it: {
+    "air-quality": [
+      { q: "Che cosa significa l'Indice europeo di qualità dell'aria?", a: "Combina i principali inquinanti in un'unica scala da buona a estremamente scadente, per tradurre più concentrazioni in un solo livello sanitario leggibile." },
+      { q: "Quali inquinanti incidono di più sulla qualità dell'aria?", a: "Il particolato fine (PM2,5), l'ozono troposferico e il biossido di azoto sono di solito i fattori principali. La vista mostra ciascuno di essi ed evidenzia l'inquinante dominante che fissa l'indice complessivo." },
+      { q: "Da dove provengono i dati sulla qualità dell'aria?", a: "Dal modello europeo di qualità dell'aria CAMS tramite Open-Meteo, che fornisce stime globali e coerenti invece di dipendere da una singola centralina vicina." },
+    ],
+    pollen: [
+      { q: "Quali tipi di polline copre la previsione?", a: "Segue i principali pollini allergenici — graminacee, betulla, ontano, artemisia, ambrosia e olivo — ciascuno con la propria concentrazione e il proprio livello di rischio, perché ogni persona reagisce a piante diverse." },
+      { q: "Come si calcola il livello di rischio pollinico?", a: "Le concentrazioni di granuli del modello europeo CAMS vengono raggruppate in basso, moderato, alto e molto alto, così ottieni un rischio utilizzabile invece di un numero grezzo difficile da interpretare." },
+      { q: "Dove è disponibile la previsione pollinica?", a: "I dati provengono dall'ensemble europeo CAMS, quindi la copertura è più solida in Europa; fuori da quel dominio la previsione non viene mostrata anziché essere stimata." },
+    ],
     aviation: [
       { q: "Cosa significano le categorie di volo VFR, MVFR, IFR e LIFR?", a: "Classificano le condizioni di volo in base al ceiling nuvoloso stimato e alla visibilità: VFR è sereno, MVFR marginale, IFR richiede la strumentazione e LIFR è il più restrittivo. Il pannello mostra sempre la più limitante delle due." },
       { q: "Come vengono stimati ceiling e visibilità?", a: "Provengono dalle uscite dei modelli meteo numerici via Open-Meteo: altezza della base delle nubi e visibilità orizzontale per la tua posizione esatta. Sono stime di modello per la pianificazione, non un METAR osservato all'aeroporto." },
@@ -2794,6 +3336,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   pt: {
+    "air-quality": [
+      { q: "O que significa o Índice Europeu de Qualidade do Ar?", a: "Combina os principais poluentes numa única escala de boa a extremamente má, traduzindo várias concentrações num só nível de saúde legível." },
+      { q: "Que poluentes afectam mais a qualidade do ar?", a: "As partículas finas (PM2,5), o ozono troposférico e o dióxido de azoto são normalmente os principais factores. A vista mostra cada um e destaca o poluente dominante que define o índice global." },
+      { q: "De onde vêm os dados de qualidade do ar?", a: "Do modelo europeu de qualidade do ar CAMS através do Open-Meteo, que fornece estimativas globais e coerentes em vez de depender de uma única estação de medição próxima." },
+    ],
+    pollen: [
+      { q: "Que tipos de pólen cobre a previsão?", a: "Acompanha os principais pólenes alergénicos — gramíneas, bétula, amieiro, artemísia, ambrósia e oliveira — cada um com a sua concentração e nível de risco, porque cada pessoa reage a plantas diferentes." },
+      { q: "Como é calculado o nível de risco do pólen?", a: "As concentrações de grãos do modelo europeu CAMS são agrupadas em baixo, moderado, alto e muito alto, para obter um risco accionável em vez de um número bruto difícil de interpretar." },
+      { q: "Onde está disponível a previsão de pólen?", a: "Os dados vêm do conjunto europeu CAMS, pelo que a cobertura é mais forte na Europa; fora desse domínio a previsão não é mostrada em vez de ser adivinhada." },
+    ],
     aviation: [
       { q: "O que significam as categorias de voo VFR, MVFR, IFR e LIFR?", a: "Classificam as condições de voo consoante o teto de nuvens estimado e a visibilidade: VFR é limpo, MVFR marginal, IFR exige instrumentos e LIFR é o mais restritivo. O painel mostra sempre a mais limitativa das duas." },
       { q: "Como são estimados o teto e a visibilidade?", a: "Provêm das saídas de modelos meteorológicos numéricos via Open-Meteo: altura da base das nuvens e visibilidade horizontal para a sua localização exata. São estimativas de modelo para planeamento, não um METAR observado no aeródromo." },
@@ -2847,6 +3399,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   nl: {
+    "air-quality": [
+      { q: "Wat betekent de Europese luchtkwaliteitsindex?", a: "Hij combineert de belangrijkste stoffen tot één schaal van goed tot extreem slecht, zodat meerdere concentraties één leesbaar gezondheidsniveau worden." },
+      { q: "Welke stoffen bepalen de luchtkwaliteit het sterkst?", a: "Fijnstof (PM2,5), ozon op leefniveau en stikstofdioxide zijn meestal de grootste factoren. De weergave toont elke stof en markeert de dominante stof die de totaalindex bepaalt." },
+      { q: "Waar komen de luchtkwaliteitsgegevens vandaan?", a: "Uit het Europese CAMS-luchtkwaliteitsmodel via Open-Meteo, dat consistente, wereldwijde modelschattingen levert in plaats van te steunen op één meetstation in de buurt." },
+    ],
+    pollen: [
+      { q: "Welke pollentypes dekt de verwachting?", a: "Ze volgt de belangrijkste allergene pollen — gras, berk, els, bijvoet, ambrosia en olijf — elk met een eigen concentratie en risiconiveau, omdat mensen op verschillende planten reageren." },
+      { q: "Hoe wordt het pollenrisico bepaald?", a: "Korrelconcentraties uit het Europese CAMS-model worden ingedeeld in laag, matig, hoog en zeer hoog, zodat je een bruikbaar risico krijgt in plaats van een moeilijk te duiden ruw getal." },
+      { q: "Waar is de pollenverwachting beschikbaar?", a: "De gegevens komen uit het Europese CAMS-ensemble, dus de dekking is het sterkst in Europa; buiten dat gebied wordt de verwachting niet getoond in plaats van geraden." },
+    ],
     aviation: [
       { q: "Wat betekenen de vluchtcategorieën VFR, MVFR, IFR en LIFR?", a: "Ze delen de vliegomstandigheden in op basis van het geschatte wolkenplafond en het zicht: VFR is helder, MVFR marginaal, IFR vereist instrumenten en LIFR is het meest beperkend. Het board toont altijd de meest beperkende van de twee." },
       { q: "Hoe worden het plafond en het zicht geschat?", a: "Ze komen uit de uitvoer van numerieke weermodellen via Open-Meteo: wolkenbasishoogte en horizontaal zicht voor jouw exacte locatie. Het zijn modelschattingen voor planning, geen waargenomen METAR van het vliegveld." },
@@ -2900,6 +3462,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   pl: {
+    "air-quality": [
+      { q: "Co oznacza Europejski Indeks Jakości Powietrza?", a: "Łączy główne zanieczyszczenia w jedną skalę od dobrej do skrajnie złej, przekładając wiele stężeń na jeden czytelny poziom zdrowotny." },
+      { q: "Które zanieczyszczenia najbardziej wpływają na jakość powietrza?", a: "Pył zawieszony (PM2,5), ozon przy powierzchni i dwutlenek azotu są zwykle głównymi czynnikami. Widok pokazuje każdy z nich i wyróżnia zanieczyszczenie dominujące, które wyznacza indeks ogólny." },
+      { q: "Skąd pochodzą dane o jakości powietrza?", a: "Z europejskiego modelu jakości powietrza CAMS poprzez Open-Meteo, który dostarcza spójne, globalne oszacowania modelowe zamiast polegać na jednej pobliskiej stacji pomiarowej." },
+    ],
+    pollen: [
+      { q: "Jakie rodzaje pyłku obejmuje prognoza?", a: "Śledzi główne pyłki alergenne — traw, brzozy, olszy, bylicy, ambrozji i oliwki — każdy z własnym stężeniem i poziomem ryzyka, ponieważ różne osoby reagują na różne rośliny." },
+      { q: "Jak wyznaczany jest poziom ryzyka pyłkowego?", a: "Stężenia ziaren z europejskiego modelu CAMS są dzielone na niskie, umiarkowane, wysokie i bardzo wysokie, dzięki czemu otrzymujesz ryzyko gotowe do działania zamiast trudnej do odczytania liczby." },
+      { q: "Gdzie prognoza pyłkowa jest dostępna?", a: "Dane pochodzą z europejskiego zespołu CAMS, więc pokrycie jest najlepsze w Europie; poza tym obszarem prognoza nie jest pokazywana zamiast być zgadywana." },
+    ],
     aviation: [
       { q: "Co oznaczają kategorie lotu VFR, MVFR, IFR i LIFR?", a: "Klasyfikują warunki lotu na podstawie szacowanej podstawy chmur i widzialności: VFR to warunki dobre, MVFR graniczne, IFR wymaga przyrządów, a LIFR jest najbardziej restrykcyjny. Tablica zawsze pokazuje bardziej ograniczającą z dwóch." },
       { q: "Jak szacowane są podstawa chmur i widzialność?", a: "Pochodzą z wyników numerycznych modeli pogody przez Open-Meteo: wysokość podstawy chmur i widzialność pozioma dla twojej dokładnej lokalizacji. To szacunki modelu do planowania, a nie obserwowany METAR z lotniska." },
@@ -2953,6 +3525,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ru: {
+    "air-quality": [
+      { q: "Что означает Европейский индекс качества воздуха?", a: "Он объединяет основные загрязнители в одну шкалу от хорошего до крайне плохого, переводя несколько концентраций в один понятный уровень для здоровья." },
+      { q: "Какие загрязнители сильнее всего влияют на качество воздуха?", a: "Мелкие частицы (PM2,5), приземный озон и диоксид азота обычно являются главными факторами. Раздел показывает каждый из них и выделяет преобладающий загрязнитель, задающий общий индекс." },
+      { q: "Откуда берутся данные о качестве воздуха?", a: "Из европейской модели качества воздуха CAMS через Open-Meteo, которая даёт согласованные глобальные модельные оценки вместо опоры на одну ближайшую станцию наблюдения." },
+    ],
+    pollen: [
+      { q: "Какие виды пыльцы охватывает прогноз?", a: "Отслеживаются основные аллергенные виды пыльцы — злаки, берёза, ольха, полынь, амброзия и олива — каждый со своей концентрацией и уровнем риска, поскольку люди реагируют на разные растения." },
+      { q: "Как определяется уровень риска пыльцы?", a: "Концентрации зёрен из европейской модели CAMS разбиваются на низкий, умеренный, высокий и очень высокий, поэтому вы получаете применимый риск, а не сырое число, которое трудно истолковать." },
+      { q: "Где доступен прогноз пыльцы?", a: "Данные поступают из европейского ансамбля CAMS, поэтому покрытие сильнее всего в Европе; за пределами этой области прогноз не показывается, а не додумывается." },
+    ],
     aviation: [
       { q: "Что означают категории полёта VFR, MVFR, IFR и LIFR?", a: "Они классифицируют условия полёта по оценённой нижней границе облаков и видимости: VFR — ясно, MVFR — предельно, IFR требует приборов, а LIFR наиболее ограничен. Панель всегда показывает более ограничивающее из двух значений." },
       { q: "Как оцениваются нижняя граница облаков и видимость?", a: "Они берутся из выходных данных численных моделей погоды через Open-Meteo: высота нижней границы облаков и горизонтальная видимость для вашего точного местоположения. Это модельные оценки для планирования, а не наблюдённый METAR аэродрома." },
@@ -3006,6 +3588,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   uk: {
+    "air-quality": [
+      { q: "Що означає Європейський індекс якості повітря?", a: "Він поєднує основні забруднювачі в одну шкалу від доброго до вкрай поганого, переводячи кілька концентрацій в один зрозумілий рівень для здоров'я." },
+      { q: "Які забруднювачі найбільше впливають на якість повітря?", a: "Дрібні частинки (PM2,5), приземний озон і діоксид азоту зазвичай є головними чинниками. Розділ показує кожен з них і виділяє переважний забруднювач, що задає загальний індекс." },
+      { q: "Звідки беруться дані про якість повітря?", a: "З європейської моделі якості повітря CAMS через Open-Meteo, яка дає узгоджені глобальні модельні оцінки замість опори на одну найближчу станцію спостереження." },
+    ],
+    pollen: [
+      { q: "Які види пилку охоплює прогноз?", a: "Відстежуються основні алергенні види пилку — злаки, береза, вільха, полин, амброзія та олива — кожен зі своєю концентрацією та рівнем ризику, адже люди реагують на різні рослини." },
+      { q: "Як визначається рівень ризику пилку?", a: "Концентрації зерен з європейської моделі CAMS поділяються на низький, помірний, високий і дуже високий, тож ви отримуєте застосовний ризик, а не сире число, яке важко тлумачити." },
+      { q: "Де доступний прогноз пилку?", a: "Дані надходять з європейського ансамблю CAMS, тому покриття найсильніше в Європі; поза цією областю прогноз не показується, а не вигадується." },
+    ],
     aviation: [
       { q: "Що означають категорії польоту VFR, MVFR, IFR і LIFR?", a: "Вони класифікують умови польоту за оціненою нижньою межею хмар і видимістю: VFR — ясно, MVFR — межово, IFR потребує приладів, а LIFR найбільш обмежений. Панель завжди показує більш обмежувальне з двох значень." },
       { q: "Як оцінюються нижня межа хмар і видимість?", a: "Вони беруться з вихідних даних чисельних моделей погоди через Open-Meteo: висота нижньої межі хмар і горизонтальна видимість для вашого точного розташування. Це модельні оцінки для планування, а не спостережений METAR аеродрому." },
@@ -3059,6 +3651,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ro: {
+    "air-quality": [
+      { q: "Ce înseamnă Indicele European al Calității Aerului?", a: "Combină principalii poluanți într-o singură scală, de la bun la extrem de slab, transformând mai multe concentrații într-un singur nivel de sănătate ușor de citit." },
+      { q: "Ce poluanți afectează cel mai mult calitatea aerului?", a: "Particulele fine (PM2,5), ozonul de la nivelul solului și dioxidul de azot sunt de obicei principalii factori. Vizualizarea le arată pe fiecare și evidențiază poluantul dominant care stabilește indicele general." },
+      { q: "De unde provin datele privind calitatea aerului?", a: "Din modelul european de calitate a aerului CAMS prin Open-Meteo, care oferă estimări globale coerente în loc să depindă de o singură stație de măsurare din apropiere." },
+    ],
+    pollen: [
+      { q: "Ce tipuri de polen acoperă prognoza?", a: "Urmărește principalele polenuri alergene — graminee, mesteacăn, arin, pelin, ambrozie și măslin — fiecare cu propria concentrație și nivel de risc, pentru că oamenii reacționează la plante diferite." },
+      { q: "Cum se calculează nivelul de risc al polenului?", a: "Concentrațiile de grăunciori din modelul european CAMS sunt încadrate în scăzut, moderat, ridicat și foarte ridicat, astfel încât primiți un risc utilizabil, nu o cifră brută greu de interpretat." },
+      { q: "Unde este disponibilă prognoza de polen?", a: "Datele provin din ansamblul european CAMS, deci acoperirea este cea mai puternică în Europa; în afara acestui domeniu prognoza nu este afișată, în loc să fie ghicită." },
+    ],
     aviation: [
       { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul afișează întotdeauna pe cea mai restrictivă dintre cele două." },
       { q: "Cum se estimează plafonul și vizibilitatea?", a: "Provin din ieșirile modelelor meteo numerice prin Open-Meteo: înălțimea bazei norilor și vizibilitatea orizontală pentru locația ta exactă. Sunt estimări de model pentru planificare, nu un METAR observat la aerodrom." },
@@ -3112,6 +3714,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   sv: {
+    "air-quality": [
+      { q: "Vad betyder det europeiska luftkvalitetsindexet?", a: "Det väger samman de viktigaste föroreningarna till en enda skala från god till extremt dålig och gör flera halter till en läsbar hälsonivå." },
+      { q: "Vilka föroreningar påverkar luftkvaliteten mest?", a: "Fina partiklar (PM2,5), marknära ozon och kvävedioxid är oftast de största faktorerna. Vyn visar var och en och lyfter fram det dominerande ämnet som sätter det samlade indexet." },
+      { q: "Var kommer luftkvalitetsdata ifrån?", a: "Från den europeiska luftkvalitetsmodellen CAMS via Open-Meteo, som ger konsekventa globala modellskattningar i stället för att förlita sig på en enda närliggande mätstation." },
+    ],
+    pollen: [
+      { q: "Vilka pollentyper täcker prognosen?", a: "Den följer de viktigaste allergiframkallande pollen — gräs, björk, al, gråbo, ambrosia och oliv — var och en med egen halt och risknivå, eftersom människor reagerar på olika växter." },
+      { q: "Hur räknas pollenrisken fram?", a: "Halterna från den europeiska CAMS-modellen delas in i låg, måttlig, hög och mycket hög, så du får en risk du kan agera på i stället för ett rått tal som är svårt att tolka." },
+      { q: "Var finns pollenprognosen?", a: "Data kommer från den europeiska CAMS-ensemblen, så täckningen är starkast i Europa; utanför det området visas prognosen inte i stället för att gissas." },
+    ],
     aviation: [
       { q: "Vad betyder flygkategorierna VFR, MVFR, IFR och LIFR?", a: "De klassar flygförhållandena utifrån uppskattad molnbas och sikt: VFR är klart, MVFR marginellt, IFR kräver instrument och LIFR är mest begränsande. Tavlan visar alltid den mest begränsande av de två." },
       { q: "Hur uppskattas molnbas och sikt?", a: "De kommer från utdata ur numeriska vädermodeller via Open-Meteo: molnbasens höjd och horisontell sikt för din exakta plats. Det är modelluppskattningar för planering, inte en observerad METAR från flygfältet." },
@@ -3165,6 +3777,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   el: {
+    "air-quality": [
+      { q: "Τι σημαίνει ο Ευρωπαϊκός Δείκτης Ποιότητας Αέρα;", a: "Συνδυάζει τους κύριους ρύπους σε μία κλίμακα από καλό έως εξαιρετικά κακό, μετατρέποντας πολλές συγκεντρώσεις σε ένα ευανάγνωστο επίπεδο υγείας." },
+      { q: "Ποιοι ρύποι επηρεάζουν περισσότερο την ποιότητα του αέρα;", a: "Τα αιωρούμενα σωματίδια (PM2,5), το όζον στο έδαφος και το διοξείδιο του αζώτου είναι συνήθως οι βασικοί παράγοντες. Η προβολή δείχνει καθέναν και αναδεικνύει τον κυρίαρχο ρύπο που καθορίζει τον συνολικό δείκτη." },
+      { q: "Από πού προέρχονται τα δεδομένα ποιότητας αέρα;", a: "Από το ευρωπαϊκό μοντέλο ποιότητας αέρα CAMS μέσω Open-Meteo, που δίνει συνεπείς παγκόσμιες εκτιμήσεις αντί να βασίζεται σε έναν μόνο κοντινό σταθμό μέτρησης." },
+    ],
+    pollen: [
+      { q: "Ποιους τύπους γύρης καλύπτει η πρόγνωση;", a: "Παρακολουθεί τις βασικές αλλεργιογόνες γύρεις — αγρωστώδη, σημύδα, σκλήθρα, αρτεμισία, αμβροσία και ελιά — καθεμία με δική της συγκέντρωση και επίπεδο κινδύνου, καθώς ο καθένας αντιδρά σε διαφορετικά φυτά." },
+      { q: "Πώς υπολογίζεται το επίπεδο κινδύνου γύρης;", a: "Οι συγκεντρώσεις κόκκων από το ευρωπαϊκό μοντέλο CAMS κατατάσσονται σε χαμηλό, μέτριο, υψηλό και πολύ υψηλό, ώστε να έχετε αξιοποιήσιμο κίνδυνο αντί για δυσνόητο ακατέργαστο αριθμό." },
+      { q: "Πού είναι διαθέσιμη η πρόγνωση γύρης;", a: "Τα δεδομένα προέρχονται από το ευρωπαϊκό σύνολο CAMS, οπότε η κάλυψη είναι ισχυρότερη στην Ευρώπη· εκτός αυτού του χώρου η πρόγνωση δεν εμφανίζεται αντί να εικάζεται." },
+    ],
     aviation: [
       { q: "Τι σημαίνουν οι κατηγορίες πτήσης VFR, MVFR, IFR και LIFR;", a: "Κατηγοριοποιούν τις συνθήκες πτήσης με βάση την εκτιμώμενη βάση των νεφών και την ορατότητα: VFR είναι καθαρά, MVFR οριακά, IFR απαιτεί όργανα και LIFR είναι το πιο περιοριστικό. Ο πίνακας δείχνει πάντα το πιο περιοριστικό από τα δύο." },
       { q: "Πώς εκτιμώνται η βάση των νεφών και η ορατότητα;", a: "Προέρχονται από τα αποτελέσματα αριθμητικών μοντέλων καιρού μέσω Open-Meteo: ύψος βάσης νεφών και οριζόντια ορατότητα για την ακριβή σας τοποθεσία. Είναι εκτιμήσεις μοντέλου για σχεδιασμό, όχι παρατηρημένο METAR του αεροδρομίου." },
@@ -3218,6 +3840,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   sk: {
+    "air-quality": [
+      { q: "Čo znamená Európsky index kvality ovzdušia?", a: "Spája hlavné znečisťujúce látky do jednej stupnice od dobrej po extrémne zlú a prevádza niekoľko koncentrácií na jedinú čitateľnú zdravotnú úroveň." },
+      { q: "Ktoré látky ovplyvňujú kvalitu ovzdušia najviac?", a: "Jemné častice (PM2,5), prízemný ozón a oxid dusičitý bývajú hlavnými faktormi. Pohľad ukazuje každú z nich a zvýrazňuje prevládajúcu látku, ktorá určuje celkový index." },
+      { q: "Odkiaľ pochádzajú dáta o kvalite ovzdušia?", a: "Z európskeho modelu kvality ovzdušia CAMS cez Open-Meteo, ktorý poskytuje konzistentné globálne modelové odhady namiesto spoliehania sa na jedinú blízku meraciu stanicu." },
+    ],
+    pollen: [
+      { q: "Ktoré druhy peľu predpoveď zahŕňa?", a: "Sleduje hlavné alergénne peľy — trávy, brezu, jelšu, palinu, ambróziu a olivovník — každý s vlastnou koncentráciou a úrovňou rizika, pretože ľudia reagujú na rôzne rastliny." },
+      { q: "Ako sa určuje úroveň peľového rizika?", a: "Koncentrácie zŕn z európskeho modelu CAMS sa delia na nízku, strednú, vysokú a veľmi vysokú, takže dostanete použiteľné riziko namiesto surového čísla, ktoré sa ťažko vykladá." },
+      { q: "Kde je peľová predpoveď dostupná?", a: "Dáta pochádzajú z európskeho ansámblu CAMS, takže pokrytie je najsilnejšie v Európe; mimo tejto oblasti sa predpoveď radšej nezobrazí, než aby sa odhadovala." },
+    ],
     aviation: [
       { q: "Čo znamenajú letové kategórie VFR, MVFR, IFR a LIFR?", a: "Klasifikujú letové podmienky podľa odhadovanej základne oblačnosti a dohľadnosti: VFR je jasno, MVFR hraničné, IFR vyžaduje prístroje a LIFR je najviac obmedzujúce. Panel vždy zobrazuje obmedzujúcejšiu z oboch." },
       { q: "Ako sa odhaduje základňa oblačnosti a dohľadnosť?", a: "Pochádzajú z výstupov numerických modelov počasia cez Open-Meteo: výška základne oblakov a horizontálna dohľadnosť pre vašu presnú polohu. Sú to modelové odhady na plánovanie, nie pozorovaný METAR z letiska." },
@@ -3271,6 +3903,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   cs: {
+    "air-quality": [
+      { q: "Co znamená Evropský index kvality ovzduší?", a: "Spojuje hlavní znečišťující látky do jedné stupnice od dobré po extrémně špatnou a převádí několik koncentrací na jedinou čitelnou zdravotní úroveň." },
+      { q: "Které látky ovlivňují kvalitu ovzduší nejvíce?", a: "Jemné částice (PM2,5), přízemní ozon a oxid dusičitý bývají hlavními faktory. Pohled ukazuje každou z nich a zvýrazňuje převládající látku, která určuje celkový index." },
+      { q: "Odkud pocházejí data o kvalitě ovzduší?", a: "Z evropského modelu kvality ovzduší CAMS přes Open-Meteo, který poskytuje konzistentní globální modelové odhady místo spoléhání na jedinou blízkou měřicí stanici." },
+    ],
+    pollen: [
+      { q: "Které druhy pylu předpověď zahrnuje?", a: "Sleduje hlavní alergenní pyly — trávy, břízu, olši, pelyněk, ambrózii a olivovník — každý s vlastní koncentrací a úrovní rizika, protože lidé reagují na různé rostliny." },
+      { q: "Jak se určuje úroveň pylového rizika?", a: "Koncentrace zrn z evropského modelu CAMS se dělí na nízkou, střední, vysokou a velmi vysokou, takže dostanete použitelné riziko místo surového čísla, které se těžko vykládá." },
+      { q: "Kde je pylová předpověď dostupná?", a: "Data pocházejí z evropského ansámblu CAMS, takže pokrytí je nejsilnější v Evropě; mimo tuto oblast se předpověď raději nezobrazí, než aby se odhadovala." },
+    ],
     aviation: [
       { q: "Co znamenají letové kategorie VFR, MVFR, IFR a LIFR?", a: "Klasifikují letové podmínky podle odhadnuté základny oblačnosti a dohlednosti: VFR je jasno, MVFR mezní, IFR vyžaduje přístroje a LIFR je nejvíce omezující. Panel vždy zobrazuje omezenější ze dvou." },
       { q: "Jak se odhaduje základna oblačnosti a dohlednost?", a: "Pocházejí z výstupů numerických modelů počasí přes Open-Meteo: výška základny oblaků a horizontální dohlednost pro vaši přesnou polohu. Jsou to modelové odhady pro plánování, ne pozorovaný METAR z letiště." },
@@ -3324,6 +3966,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   da: {
+    "air-quality": [
+      { q: "Hvad betyder det europæiske luftkvalitetsindeks?", a: "Det samler de vigtigste forurenende stoffer i én skala fra god til ekstremt dårlig og gør flere koncentrationer til ét læsbart sundhedsniveau." },
+      { q: "Hvilke stoffer påvirker luftkvaliteten mest?", a: "Fine partikler (PM2,5), jordnær ozon og kvælstofdioxid er typisk de største faktorer. Visningen viser hver enkelt og fremhæver det dominerende stof, der fastsætter det samlede indeks." },
+      { q: "Hvor kommer luftkvalitetsdata fra?", a: "Fra den europæiske luftkvalitetsmodel CAMS via Open-Meteo, der giver konsistente globale modelestimater i stedet for at bero på en enkelt nærliggende målestation." },
+    ],
+    pollen: [
+      { q: "Hvilke pollentyper dækker prognosen?", a: "Den følger de vigtigste allergifremkaldende pollen — græs, birk, el, bynke, ambrosia og oliven — hver med sin egen koncentration og risikoniveau, fordi folk reagerer på forskellige planter." },
+      { q: "Hvordan beregnes pollenrisikoen?", a: "Koncentrationerne fra den europæiske CAMS-model inddeles i lav, moderat, høj og meget høj, så du får en risiko, du kan handle på, i stedet for et råt tal, der er svært at tolke." },
+      { q: "Hvor er pollenprognosen tilgængelig?", a: "Data kommer fra det europæiske CAMS-ensemble, så dækningen er stærkest i Europa; uden for det område vises prognosen ikke i stedet for at blive gættet." },
+    ],
     aviation: [
       { q: "Hvad betyder flyvekategorierne VFR, MVFR, IFR og LIFR?", a: "De klassificerer flyveforholdene ud fra den anslåede skybase og sigtbarhed: VFR er klart, MVFR marginalt, IFR kræver instrumenter, og LIFR er mest begrænsende. Tavlen viser altid den mest begrænsende af de to." },
       { q: "Hvordan anslås skybase og sigtbarhed?", a: "De kommer fra output af numeriske vejrmodeller via Open-Meteo: skybasens højde og vandret sigtbarhed for din nøjagtige placering. Det er modelestimater til planlægning, ikke en observeret METAR fra flyvepladsen." },
@@ -3377,6 +4029,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   nb: {
+    "air-quality": [
+      { q: "Hva betyr den europeiske luftkvalitetsindeksen?", a: "Den samler de viktigste forurensende stoffene i én skala fra god til ekstremt dårlig og gjør flere konsentrasjoner om til ett lesbart helsenivå." },
+      { q: "Hvilke stoffer påvirker luftkvaliteten mest?", a: "Fine partikler (PM2,5), bakkenært ozon og nitrogendioksid er som regel de største faktorene. Visningen viser hvert av dem og framhever det dominerende stoffet som setter samleindeksen." },
+      { q: "Hvor kommer luftkvalitetsdataene fra?", a: "Fra den europeiske luftkvalitetsmodellen CAMS via Open-Meteo, som gir konsistente globale modellanslag i stedet for å basere seg på én nærliggende målestasjon." },
+    ],
+    pollen: [
+      { q: "Hvilke pollentyper dekker varselet?", a: "Det følger de viktigste allergifremkallende pollen — gress, bjørk, or, burot, ambrosia og oliven — hver med egen konsentrasjon og risikonivå, fordi folk reagerer på ulike planter." },
+      { q: "Hvordan beregnes pollenrisikoen?", a: "Konsentrasjonene fra den europeiske CAMS-modellen deles inn i lav, moderat, høy og svært høy, slik at du får en risiko du kan handle etter i stedet for et rått tall som er vanskelig å tolke." },
+      { q: "Hvor er pollenvarselet tilgjengelig?", a: "Dataene kommer fra det europeiske CAMS-ensemblet, så dekningen er sterkest i Europa; utenfor dette området vises varselet ikke i stedet for å bli gjettet." },
+    ],
     aviation: [
       { q: "Hva betyr flykategoriene VFR, MVFR, IFR og LIFR?", a: "De klassifiserer flyforholdene ut fra anslått skybase og sikt: VFR er klart, MVFR marginalt, IFR krever instrumenter, og LIFR er mest begrensende. Tavlen viser alltid den mest begrensende av de to." },
       { q: "Hvordan anslås skybase og sikt?", a: "De kommer fra utdata fra numeriske værmodeller via Open-Meteo: skybasens høyde og horisontal sikt for din nøyaktige plassering. Det er modellanslag for planlegging, ikke en observert METAR fra flyplassen." },
@@ -3430,6 +4092,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   fi: {
+    "air-quality": [
+      { q: "Mitä Euroopan ilmanlaatuindeksi tarkoittaa?", a: "Se yhdistää tärkeimmät epäpuhtaudet yhdeksi asteikoksi hyvästä erittäin huonoon ja muuttaa useat pitoisuudet yhdeksi luettavaksi terveystasoksi." },
+      { q: "Mitkä epäpuhtaudet vaikuttavat ilmanlaatuun eniten?", a: "Pienhiukkaset (PM2,5), alailmakehän otsoni ja typpidioksidi ovat yleensä suurimmat tekijät. Näkymä esittää kunkin ja korostaa hallitsevan epäpuhtauden, joka määrää kokonaisindeksin." },
+      { q: "Mistä ilmanlaatutiedot ovat peräisin?", a: "Euroopan CAMS-ilmanlaatumallista Open-Meteon kautta, joka antaa johdonmukaisia globaaleja malliarvioita sen sijaan että nojaisi yhteen lähellä olevaan mittausasemaan." },
+    ],
+    pollen: [
+      { q: "Mitä siitepölytyyppejä ennuste kattaa?", a: "Se seuraa tärkeimpiä allergiaa aiheuttavia siitepölyjä — heinä, koivu, leppä, pujo, tuoksukki ja oliivi — kutakin omalla pitoisuudellaan ja riskitasollaan, koska ihmiset reagoivat eri kasveihin." },
+      { q: "Miten siitepölyriski määritetään?", a: "Euroopan CAMS-mallin siitepölypitoisuudet luokitellaan matalaan, kohtalaiseen, korkeaan ja erittäin korkeaan, joten saat käyttökelpoisen riskin raa'an luvun sijaan." },
+      { q: "Missä siitepölyennuste on saatavilla?", a: "Tiedot tulevat Euroopan CAMS-ensemblestä, joten kattavuus on vahvin Euroopassa; sen ulkopuolella ennustetta ei näytetä sen sijaan että sitä arvattaisiin." },
+    ],
     aviation: [
       { q: "Mitä lentokategoriat VFR, MVFR, IFR ja LIFR tarkoittavat?", a: "Ne luokittelevat lento-olosuhteet arvioidun pilvikorkeuden ja näkyvyyden mukaan: VFR on selkeä, MVFR rajallinen, IFR vaatii mittareita ja LIFR on rajoittavin. Taulu näyttää aina näistä rajoittavamman." },
       { q: "Miten pilvikorkeus ja näkyvyys arvioidaan?", a: "Ne tulevat numeeristen säämallien tulosteista Open-Meteon kautta: pilvien alarajan korkeus ja vaakanäkyvyys tarkalle sijainnillesi. Ne ovat mallin arvioita suunnitteluun, eivät lentokentältä havaittu METAR." },
@@ -3483,6 +4155,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   hu: {
+    "air-quality": [
+      { q: "Mit jelent az Európai Levegőminőségi Index?", a: "A fő szennyezőket egyetlen, jótól rendkívül rosszig terjedő skálává vonja össze, több koncentrációt egyetlen olvasható egészségügyi szintté alakítva." },
+      { q: "Mely szennyezők hatnak leginkább a levegőminőségre?", a: "A finom por (PM2,5), a talajközeli ózon és a nitrogén-dioxid általában a legfőbb tényezők. A nézet mindegyiket megmutatja, és kiemeli a meghatározó szennyezőt, amely az összesített indexet adja." },
+      { q: "Honnan származnak a levegőminőségi adatok?", a: "Az európai CAMS levegőminőségi modellből az Open-Meteón keresztül, amely következetes, globális modellbecsléseket ad ahelyett, hogy egyetlen közeli mérőállomásra támaszkodna." },
+    ],
+    pollen: [
+      { q: "Mely pollentípusokat fedi le az előrejelzés?", a: "A fő allergén polleneket követi — fűfélék, nyír, éger, üröm, parlagfű és olajfa —, mindegyiket saját koncentrációval és kockázati szinttel, mert mindenki más növényre reagál." },
+      { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell szemkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázatot kap a nehezen értelmezhető nyers szám helyett." },
+      { q: "Hol érhető el a pollenelőrejelzés?", a: "Az adatok az európai CAMS-együttesből származnak, ezért a lefedettség Európában a legerősebb; azon kívül az előrejelzés inkább nem jelenik meg, mintsem hogy találgatnánk." },
+    ],
     aviation: [
       { q: "Mit jelentenek a VFR, MVFR, IFR és LIFR repülési kategóriák?", a: "A becsült felhőalap és a látótávolság alapján osztályozzák a repülési feltételeket: a VFR tiszta, az MVFR határeset, az IFR műszereket igényel, a LIFR a legkorlátozóbb. A tábla mindig a kettő közül a korlátozóbbat mutatja." },
       { q: "Hogyan becslik a felhőalapot és a látótávolságot?", a: "A numerikus időjárási modellek kimenetéből származnak az Open-Meteón keresztül: a felhőalap magassága és a vízszintes látótávolság a pontos helyedhez. Ezek tervezési célú modellbecslések, nem a repülőtérről megfigyelt METAR." },
@@ -3536,6 +4218,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   bg: {
+    "air-quality": [
+      { q: "Какво означава Европейският индекс за качество на въздуха?", a: "Той обединява основните замърсители в една скала от добър до изключително лош, превръщайки няколко концентрации в едно четимо ниво за здравето." },
+      { q: "Кои замърсители влияят най-много на качеството на въздуха?", a: "Фините прахови частици (ФПЧ2,5), приземният озон и азотният диоксид обикновено са основните фактори. Изгледът показва всеки от тях и откроява преобладаващия замърсител, който задава общия индекс." },
+      { q: "Откъде идват данните за качеството на въздуха?", a: "От европейския модел за качество на въздуха CAMS през Open-Meteo, който дава съгласувани глобални моделни оценки вместо да разчита на една близка измервателна станция." },
+    ],
+    pollen: [
+      { q: "Кои видове полен обхваща прогнозата?", a: "Проследяват се основните алергенни полени — треви, бреза, елша, пелин, амброзия и маслина — всеки със собствена концентрация и ниво на риск, защото хората реагират на различни растения." },
+      { q: "Как се определя нивото на поленов риск?", a: "Концентрациите на зърна от европейския модел CAMS се разделят на ниска, умерена, висока и много висока, така че получавате приложим риск вместо сурово число, което е трудно за тълкуване." },
+      { q: "Къде е достъпна прогнозата за полени?", a: "Данните идват от европейския ансамбъл CAMS, затова покритието е най-силно в Европа; извън тази област прогнозата не се показва, вместо да бъде предполагана." },
+    ],
     aviation: [
       { q: "Какво означават летателните категории VFR, MVFR, IFR и LIFR?", a: "Класифицират условията за полет според оценената долна граница на облаците и видимостта: VFR е ясно, MVFR гранично, IFR изисква прибори, а LIFR е най-ограничаващо. Таблото винаги показва по-ограничаващата от двете." },
       { q: "Как се оценяват долната граница на облаците и видимостта?", a: "Идват от изхода на числени метеорологични модели през Open-Meteo: височина на долната граница на облаците и хоризонтална видимост за точното ви местоположение. Това са оценки на модела за планиране, а не наблюдаван METAR от летището." },
@@ -3589,6 +4281,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   hr: {
+    "air-quality": [
+      { q: "Što znači Europski indeks kvalitete zraka?", a: "Glavne onečišćujuće tvari spaja u jednu ljestvicu od dobre do iznimno loše i više koncentracija pretvara u jednu čitljivu zdravstvenu razinu." },
+      { q: "Koje tvari najviše utječu na kvalitetu zraka?", a: "Sitne čestice (PM2,5), prizemni ozon i dušikov dioksid obično su glavni čimbenici. Prikaz pokazuje svaku od njih i ističe prevladavajuću tvar koja određuje ukupni indeks." },
+      { q: "Odakle dolaze podaci o kvaliteti zraka?", a: "Iz europskog modela kvalitete zraka CAMS putem Open-Meteo, koji daje dosljedne globalne modelske procjene umjesto oslanjanja na jednu obližnju mjernu postaju." },
+    ],
+    pollen: [
+      { q: "Koje vrste peluda prognoza obuhvaća?", a: "Prati glavne alergene peludi — trave, brezu, johu, pelin, ambroziju i maslinu — svaku s vlastitom koncentracijom i razinom rizika, jer ljudi reagiraju na različite biljke." },
+      { q: "Kako se određuje razina peludnog rizika?", a: "Koncentracije zrnaca iz europskog modela CAMS razvrstavaju se u nisku, umjerenu, visoku i vrlo visoku, pa dobivate upotrebljiv rizik umjesto sirovog broja koji je teško protumačiti." },
+      { q: "Gdje je peludna prognoza dostupna?", a: "Podaci dolaze iz europskog ansambla CAMS, pa je pokrivenost najjača u Europi; izvan tog područja prognoza se radije ne prikazuje nego da se nagađa." },
+    ],
     aviation: [
       { q: "Što znače kategorije leta VFR, MVFR, IFR i LIFR?", a: "Klasificiraju uvjete leta prema procijenjenoj bazi oblaka i vidljivosti: VFR je vedro, MVFR granično, IFR zahtijeva instrumente, a LIFR je najograničavajući. Ploča uvijek prikazuje ograničavajuću od dvije." },
       { q: "Kako se procjenjuju baza oblaka i vidljivost?", a: "Dolaze iz izlaza numeričkih vremenskih modela putem Open-Meteo: visina baze oblaka i horizontalna vidljivost za vašu točnu lokaciju. To su procjene modela za planiranje, a ne opaženi METAR sa zračne luke." },
@@ -3642,6 +4344,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   sl: {
+    "air-quality": [
+      { q: "Kaj pomeni Evropski indeks kakovosti zraka?", a: "Glavna onesnaževala združuje v eno lestvico od dobre do izjemno slabe in več koncentracij pretvori v eno berljivo zdravstveno raven." },
+      { q: "Katera onesnaževala najbolj vplivajo na kakovost zraka?", a: "Drobni delci (PM2,5), prizemni ozon in dušikov dioksid so običajno glavni dejavniki. Pogled prikaže vsakega in izpostavi prevladujoče onesnaževalo, ki določa skupni indeks." },
+      { q: "Od kod prihajajo podatki o kakovosti zraka?", a: "Iz evropskega modela kakovosti zraka CAMS prek Open-Meteo, ki daje dosledne globalne modelske ocene namesto zanašanja na eno bližnjo merilno postajo." },
+    ],
+    pollen: [
+      { q: "Katere vrste peloda napoved zajema?", a: "Spremlja glavne alergene pelode — trave, brezo, jelšo, pelin, ambrozijo in oljko — vsakega z lastno koncentracijo in stopnjo tveganja, saj se ljudje odzivajo na različne rastline." },
+      { q: "Kako se določi stopnja pelodnega tveganja?", a: "Koncentracije zrn iz evropskega modela CAMS se razvrstijo v nizko, zmerno, visoko in zelo visoko, tako da dobite uporabno tveganje namesto surove številke, ki jo je težko razbrati." },
+      { q: "Kje je pelodna napoved na voljo?", a: "Podatki prihajajo iz evropskega ansambla CAMS, zato je pokritost najmočnejša v Evropi; zunaj tega območja se napoved raje ne prikaže, kot da bi jo ugibali." },
+    ],
     aviation: [
       { q: "Kaj pomenijo letalske kategorije VFR, MVFR, IFR in LIFR?", a: "Razvrščajo pogoje leta glede na ocenjeno spodnjo mejo oblakov in vidljivost: VFR je jasno, MVFR mejno, IFR zahteva inštrumente, LIFR pa je najbolj omejujoč. Plošča vedno prikaže bolj omejujočo od obeh." },
       { q: "Kako se ocenita spodnja meja oblakov in vidljivost?", a: "Izhajata iz rezultatov numeričnih vremenskih modelov prek Open-Meteo: višina spodnje meje oblakov in vodoravna vidljivost za vašo natančno lokacijo. To so modelne ocene za načrtovanje, ne opaženi METAR z letališča." },
@@ -3695,6 +4407,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   et: {
+    "air-quality": [
+      { q: "Mida tähendab Euroopa õhukvaliteedi indeks?", a: "See ühendab peamised saasteained üheks skaalaks heast äärmiselt halvani ja muudab mitu sisaldust üheks loetavaks tervisetasemeks." },
+      { q: "Millised saasteained mõjutavad õhukvaliteeti kõige rohkem?", a: "Peened osakesed (PM2,5), maapinnalähedane osoon ja lämmastikdioksiid on tavaliselt suurimad tegurid. Vaade näitab igaüht ja toob esile valdava saasteaine, mis määrab koondindeksi." },
+      { q: "Kust pärinevad õhukvaliteedi andmed?", a: "Euroopa CAMS-i õhukvaliteedi mudelist Open-Meteo kaudu, mis annab järjepidevaid globaalseid mudelihinnanguid, selle asemel et tugineda ühele lähedalasuvale mõõtejaamale." },
+    ],
+    pollen: [
+      { q: "Milliseid õietolmu liike prognoos hõlmab?", a: "See jälgib peamisi allergeenseid õietolme — kõrrelised, kask, lepp, puju, ambroosia ja oliiv — igaüht oma sisalduse ja riskitasemega, sest inimesed reageerivad eri taimedele." },
+      { q: "Kuidas õietolmu riskitase määratakse?", a: "Euroopa CAMS-mudeli terade sisaldused jaotatakse madalaks, mõõdukaks, kõrgeks ja väga kõrgeks, nii et saad kasutatava riski, mitte raskesti tõlgendatava toornumbri." },
+      { q: "Kus on õietolmu prognoos saadaval?", a: "Andmed pärinevad Euroopa CAMS-ansamblist, seega on kaetus tugevaim Euroopas; väljaspool seda ala prognoosi pigem ei näidata, kui et see ära arvataks." },
+    ],
     aviation: [
       { q: "Mida tähendavad lennukategooriad VFR, MVFR, IFR ja LIFR?", a: "Need liigitavad lennutingimused hinnatud pilvede alumise piiri ja nähtavuse põhjal: VFR on selge, MVFR piiripealne, IFR nõuab instrumente ja LIFR on kõige piiravam. Tabel näitab alati kahest piiravamat." },
       { q: "Kuidas hinnatakse pilvede alumist piiri ja nähtavust?", a: "Need pärinevad numbriliste ilmamudelite väljunditest Open-Meteo kaudu: pilvede alumise piiri kõrgus ja horisontaalne nähtavus teie täpse asukoha jaoks. Need on mudeli hinnangud planeerimiseks, mitte lennuväljalt vaadeldud METAR." },
@@ -3748,6 +4470,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   lv: {
+    "air-quality": [
+      { q: "Ko nozīmē Eiropas gaisa kvalitātes indekss?", a: "Tas apvieno galvenos piesārņotājus vienā skalā no laba līdz ārkārtīgi sliktam, pārvēršot vairākas koncentrācijas vienā salasāmā veselības līmenī." },
+      { q: "Kuri piesārņotāji visvairāk ietekmē gaisa kvalitāti?", a: "Smalkās daļiņas (PM2,5), piezemes ozons un slāpekļa dioksīds parasti ir galvenie faktori. Skats rāda katru no tiem un izceļ dominējošo piesārņotāju, kas nosaka kopējo indeksu." },
+      { q: "No kurienes nāk gaisa kvalitātes dati?", a: "No Eiropas CAMS gaisa kvalitātes modeļa caur Open-Meteo, kas sniedz konsekventus globālus modeļa novērtējumus, nevis paļaujas uz vienu tuvējo mērstaciju." },
+    ],
+    pollen: [
+      { q: "Kādus putekšņu veidus prognoze aptver?", a: "Tā seko galvenajiem alergēnajiem putekšņiem — graudzālēm, bērzam, alksnim, vērmelei, ambrozijai un olīvkokam — katram ar savu koncentrāciju un riska līmeni, jo cilvēki reaģē uz dažādiem augiem." },
+      { q: "Kā tiek noteikts putekšņu riska līmenis?", a: "Eiropas CAMS modeļa graudu koncentrācijas iedala zemā, vidējā, augstā un ļoti augstā, tāpēc jūs saņemat izmantojamu risku, nevis grūti tulkojamu neapstrādātu skaitli." },
+      { q: "Kur putekšņu prognoze ir pieejama?", a: "Dati nāk no Eiropas CAMS ansambļa, tāpēc pārklājums ir spēcīgākais Eiropā; ārpus šī apgabala prognoze netiek rādīta, nevis minēta." },
+    ],
     aviation: [
       { q: "Ko nozīmē lidojuma kategorijas VFR, MVFR, IFR un LIFR?", a: "Tās klasificē lidojuma apstākļus pēc aplēstās mākoņu apakšējās robežas un redzamības: VFR ir skaidrs, MVFR robežlīmenī, IFR prasa instrumentus, un LIFR ir visierobežojošākais. Panelis vienmēr rāda ierobežojošāko no abām." },
       { q: "Kā tiek aplēsta mākoņu apakšējā robeža un redzamība?", a: "Tās nāk no skaitlisko laika modeļu izvades, izmantojot Open-Meteo: mākoņu apakšējās robežas augstums un horizontālā redzamība jūsu precīzajai atrašanās vietai. Tie ir modeļa novērtējumi plānošanai, nevis lidostā novērots METAR." },
@@ -3801,6 +4533,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   lt: {
+    "air-quality": [
+      { q: "Ką reiškia Europos oro kokybės indeksas?", a: "Jis sujungia pagrindinius teršalus į vieną skalę nuo gero iki itin blogo, kelias koncentracijas paversdamas vienu perskaitomu sveikatos lygiu." },
+      { q: "Kurie teršalai labiausiai veikia oro kokybę?", a: "Smulkios kietosios dalelės (KD2,5), pažemio ozonas ir azoto dioksidas paprastai yra pagrindiniai veiksniai. Rodinys parodo kiekvieną ir išryškina vyraujantį teršalą, lemiantį bendrą indeksą." },
+      { q: "Iš kur gaunami oro kokybės duomenys?", a: "Iš Europos CAMS oro kokybės modelio per Open-Meteo, kuris teikia nuoseklius pasaulinius modelio vertinimus, o ne remiasi viena netoliese esančia matavimo stotimi." },
+    ],
+    pollen: [
+      { q: "Kokius žiedadulkių tipus apima prognozė?", a: "Ji seka pagrindines alergenines žiedadulkes — varpines, beržą, alksnį, kietį, ambroziją ir alyvmedį — kiekvieną su sava koncentracija ir rizikos lygiu, nes žmonės reaguoja į skirtingus augalus." },
+      { q: "Kaip nustatomas žiedadulkių rizikos lygis?", a: "Europos CAMS modelio grūdelių koncentracijos skirstomos į mažą, vidutinę, didelę ir labai didelę, todėl gaunate naudingą riziką, o ne sunkiai suprantamą neapdorotą skaičių." },
+      { q: "Kur prieinama žiedadulkių prognozė?", a: "Duomenys gaunami iš Europos CAMS ansamblio, todėl aprėptis stipriausia Europoje; už šios srities prognozė nerodoma, o ne spėjama." },
+    ],
     aviation: [
       { q: "Ką reiškia skrydžio kategorijos VFR, MVFR, IFR ir LIFR?", a: "Jos klasifikuoja skrydžio sąlygas pagal įvertintą debesų apatinę ribą ir matomumą: VFR yra giedra, MVFR ribinė, IFR reikalauja prietaisų, o LIFR yra labiausiai ribojanti. Lenta visada rodo labiau ribojančią iš dviejų." },
       { q: "Kaip įvertinama debesų apatinė riba ir matomumas?", a: "Jie gaunami iš skaitinių orų modelių išvesties per Open-Meteo: debesų apatinės ribos aukštis ir horizontalus matomumas jūsų tiksliai vietai. Tai modelio įverčiai planavimui, o ne oro uoste stebimas METAR." },
@@ -3854,6 +4596,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ca: {
+    "air-quality": [
+      { q: "Què significa l'Índex Europeu de Qualitat de l'Aire?", a: "Combina els principals contaminants en una única escala de bo a extremament dolent, traduint diverses concentracions en un sol nivell sanitari llegible." },
+      { q: "Quins contaminants afecten més la qualitat de l'aire?", a: "Les partícules fines (PM2,5), l'ozó troposfèric i el diòxid de nitrogen solen ser els factors principals. La vista mostra cadascun i destaca el contaminant dominant que fixa l'índex global." },
+      { q: "D'on provenen les dades de qualitat de l'aire?", a: "Del model europeu de qualitat de l'aire CAMS a través d'Open-Meteo, que ofereix estimacions globals coherents en lloc de dependre d'una única estació de mesura propera." },
+    ],
+    pollen: [
+      { q: "Quins tipus de pol·len cobreix la previsió?", a: "Segueix els principals pol·lens al·lergògens —gramínies, bedoll, vern, artemisa, ambrosia i olivera—, cadascun amb la seva concentració i nivell de risc, perquè cada persona reacciona a plantes diferents." },
+      { q: "Com es calcula el nivell de risc del pol·len?", a: "Les concentracions de grans del model europeu CAMS s'agrupen en baix, moderat, alt i molt alt, de manera que obtens un risc utilitzable en lloc d'una xifra difícil d'interpretar." },
+      { q: "On està disponible la previsió de pol·len?", a: "Les dades provenen del conjunt europeu CAMS, així que la cobertura és més sòlida a Europa; fora d'aquest domini la previsió no es mostra en lloc d'estimar-se." },
+    ],
     aviation: [
       { q: "Què signifiquen les categories de vol VFR, MVFR, IFR i LIFR?", a: "Classifiquen les condicions de vol segons el sostre de núvols estimat i la visibilitat: VFR és clar, MVFR marginal, IFR requereix instruments i LIFR és el més restrictiu. El tauler mostra sempre la més limitant de les dues." },
       { q: "Com s'estimen el sostre i la visibilitat?", a: "Provenen de les sortides de models meteorològics numèrics mitjançant Open-Meteo: l'altura de la base dels núvols i la visibilitat horitzontal per a la teva ubicació exacta. Són estimacions de model per planificar, no un METAR observat a l'aeròdrom." },
@@ -3907,6 +4659,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   is: {
+    "air-quality": [
+      { q: "Hvað þýðir evrópska loftgæðavísitalan?", a: "Hún sameinar helstu mengunarefnin í einn kvarða frá góðu í afar slæmt og breytir mörgum styrkjum í eitt læsilegt heilsustig." },
+      { q: "Hvaða efni hafa mest áhrif á loftgæði?", a: "Fínt svifryk (PM2,5), óson við jörðu og köfnunarefnisdíoxíð eru yfirleitt stærstu þættirnir. Sýnin birtir hvert þeirra og dregur fram ráðandi efnið sem setur heildarvísitöluna." },
+      { q: "Hvaðan koma loftgæðagögnin?", a: "Úr evrópska CAMS-loftgæðalíkaninu gegnum Open-Meteo, sem gefur samræmt hnattrænt mat í stað þess að reiða sig á eina nálæga mælistöð." },
+    ],
+    pollen: [
+      { q: "Hvaða frjótegundir nær spáin til?", a: "Hún fylgist með helstu ofnæmisvaldandi frjóum — grösum, birki, elri, malurt, ambrósíu og ólífu — hverju með eigin styrk og áhættustigi, því fólk bregst við ólíkum plöntum." },
+      { q: "Hvernig er frjóáhættan reiknuð?", a: "Kornastyrkur úr evrópska CAMS-líkaninu er flokkaður í lágan, miðlungs, háan og mjög háan, svo þú færð nothæfa áhættu í stað hrárrar tölu sem erfitt er að túlka." },
+      { q: "Hvar er frjókornaspáin í boði?", a: "Gögnin koma úr evrópska CAMS-safninu, svo umfangið er sterkast í Evrópu; utan þess svæðis er spáin ekki sýnd fremur en að vera giskuð." },
+    ],
     aviation: [
       { q: "Hvað þýða flugflokkarnir VFR, MVFR, IFR og LIFR?", a: "Þeir flokka flugaðstæður út frá áætluðum skýjabotni og skyggni: VFR er heiðskírt, MVFR jaðar, IFR krefst tækja og LIFR er mest takmarkandi. Taflan sýnir alltaf það takmarkandi af tvennu." },
       { q: "Hvernig eru skýjabotn og skyggni áætluð?", a: "Þau koma úr útgögnum tölulegra veðurlíkana gegnum Open-Meteo: hæð skýjabotns og lárétt skyggni fyrir nákvæma staðsetningu þína. Þetta eru líkanmat til skipulagningar, ekki METAR sem sést á flugvellinum." },
@@ -3960,6 +4722,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   tr: {
+    "air-quality": [
+      { q: "Avrupa Hava Kalitesi Endeksi ne anlama gelir?", a: "Başlıca kirleticileri iyiden aşırı kötüye uzanan tek bir ölçeğe indirger ve birçok yoğunluğu tek bir okunabilir sağlık düzeyine çevirir." },
+      { q: "Hava kalitesini en çok hangi kirleticiler etkiler?", a: "İnce partikül madde (PM2,5), yer seviyesindeki ozon ve azot dioksit genellikle başlıca etkenlerdir. Görünüm her birini gösterir ve genel endeksi belirleyen baskın kirleticiyi öne çıkarır." },
+      { q: "Hava kalitesi verileri nereden geliyor?", a: "Open-Meteo üzerinden Avrupa CAMS hava kalitesi modelinden; tek bir yakın ölçüm istasyonuna dayanmak yerine tutarlı, küresel model tahminleri sunar." },
+    ],
+    pollen: [
+      { q: "Tahmin hangi polen türlerini kapsıyor?", a: "Başlıca alerjen polenleri izler — çayır, huş, kızılağaç, pelin, ambrozya ve zeytin —, her biri kendi yoğunluğu ve risk düzeyiyle; çünkü herkes farklı bitkilere tepki verir." },
+      { q: "Polen risk düzeyi nasıl belirlenir?", a: "Avrupa CAMS modelinden gelen tane yoğunlukları düşük, orta, yüksek ve çok yüksek olarak gruplanır; böylece yorumlaması zor ham sayı yerine uygulanabilir bir risk elde edersiniz." },
+      { q: "Polen tahmini nerede kullanılabilir?", a: "Veriler Avrupa CAMS topluluğundan gelir, bu yüzden kapsama Avrupa'da en güçlüdür; bu alan dışında tahmin tahmin edilmek yerine gösterilmez." },
+    ],
     aviation: [
       { q: "VFR, MVFR, IFR ve LIFR uçuş kategorileri ne anlama gelir?", a: "Uçuş koşullarını tahmini bulut tabanı ve görüşe göre sınıflandırır: VFR açık, MVFR sınırda, IFR alet gerektirir ve LIFR en kısıtlayıcıdır. Pano her zaman ikisinden daha kısıtlayıcı olanı gösterir." },
       { q: "Bulut tabanı ve görüş nasıl tahmin edilir?", a: "Open-Meteo aracılığıyla sayısal hava modeli çıktılarından gelir: tam konumunuz için bulut tabanının yüksekliği ve yatay görüş. Bunlar planlama için model tahminleridir, havaalanında gözlemlenen bir METAR değildir." },
@@ -4013,6 +4785,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   vi: {
+    "air-quality": [
+      { q: "Chỉ số Chất lượng Không khí châu Âu nghĩa là gì?", a: "Nó gộp các chất ô nhiễm chính vào một thang từ tốt đến cực kém, biến nhiều nồng độ thành một mức sức khỏe dễ đọc." },
+      { q: "Chất nào ảnh hưởng nhiều nhất đến chất lượng không khí?", a: "Bụi mịn (PM2,5), ozon tầng mặt đất và nitơ dioxit thường là các yếu tố lớn nhất. Mục này hiển thị từng chất và làm nổi bật chất chủ đạo quyết định chỉ số tổng." },
+      { q: "Dữ liệu chất lượng không khí lấy từ đâu?", a: "Từ mô hình chất lượng không khí CAMS châu Âu qua Open-Meteo, cung cấp ước tính mô hình toàn cầu nhất quán thay vì dựa vào một trạm đo gần đó." },
+    ],
+    pollen: [
+      { q: "Dự báo bao gồm những loại phấn hoa nào?", a: "Theo dõi các loại phấn gây dị ứng chính — cỏ, bạch dương, tổng quán sủi, ngải cứu, cỏ phấn hương và ô liu — mỗi loại có nồng độ và mức rủi ro riêng, vì mỗi người phản ứng với cây khác nhau." },
+      { q: "Mức rủi ro phấn hoa được tính thế nào?", a: "Nồng độ hạt từ mô hình CAMS châu Âu được chia thành thấp, trung bình, cao và rất cao, nên bạn nhận được mức rủi ro dùng được thay vì con số thô khó hiểu." },
+      { q: "Dự báo phấn hoa có ở đâu?", a: "Dữ liệu đến từ tổ hợp CAMS châu Âu nên độ phủ mạnh nhất ở châu Âu; ngoài phạm vi đó, dự báo không hiển thị thay vì phỏng đoán." },
+    ],
     aviation: [
       { q: "Các hạng bay VFR, MVFR, IFR và LIFR nghĩa là gì?", a: "Chúng phân loại điều kiện bay theo trần mây ước tính và tầm nhìn: VFR là quang đãng, MVFR giáp ranh, IFR cần thiết bị, còn LIFR hạn chế nhất. Bảng luôn hiển thị mức hạn chế hơn trong hai." },
       { q: "Trần mây và tầm nhìn được ước tính như thế nào?", a: "Chúng đến từ đầu ra của các mô hình thời tiết số qua Open-Meteo: độ cao trần mây và tầm nhìn ngang cho vị trí chính xác của bạn. Đó là ước tính của mô hình để lập kế hoạch, không phải METAR quan trắc tại sân bay." },
@@ -4066,6 +4848,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ja: {
+    "air-quality": [
+      { q: "欧州大気質指数とは何ですか？", a: "主要な汚染物質をひとつの尺度（良い〜極めて悪い）にまとめ、複数の濃度を読み取りやすい健康水準に変換します。" },
+      { q: "大気質に最も影響する物質は何ですか？", a: "微小粒子状物質（PM2.5）、地表オゾン、二酸化窒素が主な要因になることが多いです。各値を表示し、総合指数を決める支配的な物質を強調します。" },
+      { q: "大気質データの出典はどこですか？", a: "Open-Meteo経由の欧州CAMS大気質モデルです。近隣の1観測点に頼るのではなく、一貫した全球のモデル推定値を提供します。" },
+    ],
+    pollen: [
+      { q: "予報はどの花粉を対象にしていますか？", a: "イネ科、シラカバ、ハンノキ、ヨモギ、ブタクサ、オリーブという主要なアレルギー花粉を、それぞれの濃度とリスク水準とともに追跡します。反応する植物は人によって異なるためです。" },
+      { q: "花粉のリスク水準はどう決まりますか？", a: "欧州CAMSモデルの飛散濃度を低い・中程度・高い・非常に高いに区分し、解釈しにくい生の数値ではなく行動に移せるリスクとして示します。" },
+      { q: "花粉予報はどこで利用できますか？", a: "データは欧州CAMSアンサンブルに由来するため、対象範囲は欧州が最も充実しています。その範囲外では推測せず、予報を表示しません。" },
+    ],
     aviation: [
       { q: "飛行区分 VFR、MVFR、IFR、LIFR は何を意味しますか？", a: "推定される雲底と視程で飛行条件を分類します。VFR は良好、MVFR は限界、IFR は計器が必要、LIFR は最も制限的です。ボードは常に 2 つのうち制限の厳しい方を表示します。" },
       { q: "雲底と視程はどのように推定されますか？", a: "Open-Meteo 経由の数値気象モデルの出力から得られます。現在地の雲底の高さと水平視程です。これは計画用のモデル推定であり、空港で観測された METAR ではありません。" },
@@ -4119,6 +4911,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   zh: {
+    "air-quality": [
+      { q: "欧洲空气质量指数是什么意思？", a: "它把主要污染物合并为从良好到极差的单一等级，将多项浓度转化为一个易读的健康水平。" },
+      { q: "哪些污染物对空气质量影响最大？", a: "细颗粒物（PM2.5）、近地面臭氧和二氧化氮通常是最主要因素。视图会分别显示，并突出决定总指数的主导污染物。" },
+      { q: "空气质量数据来自哪里？", a: "来自通过 Open-Meteo 提供的欧洲 CAMS 空气质量模型，它给出一致的全球模型估算，而不是依赖某个附近的监测站。" },
+    ],
+    pollen: [
+      { q: "预报涵盖哪些花粉类型？", a: "跟踪主要致敏花粉——禾本科、桦树、赤杨、艾蒿、豚草和橄榄——各自有独立浓度与风险等级，因为不同人对不同植物反应不同。" },
+      { q: "花粉风险等级如何得出？", a: "欧洲 CAMS 模型的颗粒浓度被划分为低、中、高和极高，因此得到的是可据以行动的风险，而不是难以解读的原始数字。" },
+      { q: "哪些地区可以查看花粉预报？", a: "数据来自欧洲 CAMS 集合，因此欧洲覆盖最完整；超出该范围时不予显示，而非猜测。" },
+    ],
     aviation: [
       { q: "飞行类别 VFR、MVFR、IFR 和 LIFR 是什么意思？", a: "它们根据估算的云底和能见度对飞行条件分类：VFR 晴好，MVFR 临界，IFR 需要仪表，LIFR 限制最严。面板始终显示两者中限制更严的一个。" },
       { q: "云底和能见度是如何估算的？", a: "它们来自通过 Open-Meteo 的数值天气模式输出：你精确位置的云底高度和水平能见度。这些是用于规划的模式估算，而非机场观测到的 METAR。" },
@@ -4172,6 +4974,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ko: {
+    "air-quality": [
+      { q: "유럽 대기질 지수는 무엇인가요?", a: "주요 오염물질을 좋음에서 매우 나쁨까지의 단일 척도로 묶어, 여러 농도를 읽기 쉬운 하나의 건강 수준으로 바꿉니다." },
+      { q: "대기질에 가장 큰 영향을 주는 물질은 무엇인가요?", a: "초미세먼지(PM2.5), 지표 오존, 이산화질소가 대개 가장 큰 요인입니다. 화면은 각각을 보여 주고 종합 지수를 결정하는 지배적 물질을 강조합니다." },
+      { q: "대기질 데이터는 어디에서 오나요?", a: "Open-Meteo를 통한 유럽 CAMS 대기질 모델입니다. 인근의 단일 측정소에 의존하지 않고 일관된 전 지구 모델 추정치를 제공합니다." },
+    ],
+    pollen: [
+      { q: "예보는 어떤 꽃가루를 다루나요?", a: "벼과, 자작나무, 오리나무, 쑥, 돼지풀, 올리브 등 주요 알레르기 꽃가루를 각각의 농도와 위험 수준과 함께 추적합니다. 사람마다 반응하는 식물이 다르기 때문입니다." },
+      { q: "꽃가루 위험 수준은 어떻게 정해지나요?", a: "유럽 CAMS 모델의 입자 농도를 낮음, 보통, 높음, 매우 높음으로 나누어, 해석하기 어려운 원시 수치 대신 실제로 활용할 수 있는 위험으로 제공합니다." },
+      { q: "꽃가루 예보는 어디에서 제공되나요?", a: "데이터는 유럽 CAMS 앙상블에서 오기 때문에 유럽에서 가장 촘촘합니다. 그 범위 밖에서는 추정하지 않고 예보를 표시하지 않습니다." },
+    ],
     aviation: [
       { q: "비행 범주 VFR, MVFR, IFR, LIFR은 무엇을 의미하나요?", a: "추정 운저 고도와 시정으로 비행 조건을 분류합니다: VFR은 양호, MVFR은 경계, IFR은 계기 필요, LIFR은 가장 제한적입니다. 보드는 항상 둘 중 더 제한적인 값을 표시합니다." },
       { q: "운저 고도와 시정은 어떻게 추정되나요?", a: "Open-Meteo를 통한 수치예보모델 출력에서 나옵니다: 정확한 위치의 구름 밑면 높이와 수평 시정입니다. 이는 계획을 위한 모델 추정치이며, 공항에서 관측된 METAR가 아닙니다." },
@@ -4225,6 +5037,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   ar: {
+    "air-quality": [
+      { q: "ماذا يعني المؤشر الأوروبي لجودة الهواء؟", a: "يجمع الملوثات الرئيسية في مقياس واحد من جيد إلى سيئ للغاية، محوِّلًا عدة تركيزات إلى مستوى صحي واحد سهل القراءة." },
+      { q: "ما الملوثات الأكثر تأثيرًا في جودة الهواء؟", a: "الجسيمات الدقيقة (PM2.5) والأوزون السطحي وثاني أكسيد النيتروجين هي عادةً أكبر العوامل. يعرض القسم كلًّا منها ويبرز الملوث المهيمن الذي يحدد المؤشر العام." },
+      { q: "من أين تأتي بيانات جودة الهواء؟", a: "من نموذج CAMS الأوروبي لجودة الهواء عبر Open-Meteo، الذي يوفر تقديرات نموذجية عالمية متسقة بدل الاعتماد على محطة رصد واحدة قريبة." },
+    ],
+    pollen: [
+      { q: "ما أنواع حبوب اللقاح التي تشملها التوقعات؟", a: "ترصد أبرز أنواع اللقاح المسببة للحساسية — الأعشاب والبتولا والجار والشيح والأمبروزيا والزيتون — لكل منها تركيزه ومستوى خطره، لأن الناس يتفاعلون مع نباتات مختلفة." },
+      { q: "كيف يُحدَّد مستوى خطر اللقاح؟", a: "تُصنَّف تركيزات الحبوب من نموذج CAMS الأوروبي إلى منخفض ومتوسط ومرتفع ومرتفع جدًا، فتحصل على خطر قابل للتصرف بدل رقم خام يصعب تفسيره." },
+      { q: "أين تتوفر توقعات حبوب اللقاح؟", a: "تأتي البيانات من مجموعة CAMS الأوروبية، لذا فالتغطية أقوى ما تكون في أوروبا؛ وخارج هذا النطاق لا تُعرض التوقعات بدل أن تُخمَّن." },
+    ],
     aviation: [
       { q: "ماذا تعني فئات الطيران VFR وMVFR وIFR وLIFR؟", a: "تصنّف أحوال الطيران بناءً على قاعدة السحب المقدّرة ومدى الرؤية: VFR صافٍ، وMVFR حدّي، وIFR يتطلب الأجهزة، وLIFR الأكثر تقييدًا. تعرض اللوحة دائمًا الأكثر تقييدًا من الاثنين." },
       { q: "كيف تُقدَّر قاعدة السحب ومدى الرؤية؟", a: "تأتيان من مخرجات نماذج الطقس العددية عبر Open-Meteo: ارتفاع قاعدة السحب والرؤية الأفقية لموقعك الدقيق. هذه تقديرات نموذجية للتخطيط، لا METAR مرصود في المطار." },
@@ -4278,6 +5100,16 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
   },
   fa: {
+    "air-quality": [
+      { q: "شاخص کیفیت هوای اروپا یعنی چه؟", a: "آلاینده‌های اصلی را در یک مقیاس از خوب تا بسیار ناسالم گرد می‌آورد و چند غلظت را به یک سطح سلامت خوانا تبدیل می‌کند." },
+      { q: "کدام آلاینده‌ها بیشترین اثر را بر کیفیت هوا دارند؟", a: "ذرات معلق ریز (PM2.5)، ازن سطح زمین و دی‌اکسید نیتروژن معمولاً مهم‌ترین عامل‌ها هستند. این نما هر یک را نشان می‌دهد و آلایندهٔ غالب تعیین‌کنندهٔ شاخص کلی را برجسته می‌کند." },
+      { q: "داده‌های کیفیت هوا از کجا می‌آید؟", a: "از مدل کیفیت هوای اروپایی CAMS از طریق Open-Meteo که به‌جای تکیه بر یک ایستگاه سنجش نزدیک، برآوردهای مدلی جهانی و یکدست ارائه می‌کند." },
+    ],
+    pollen: [
+      { q: "پیش‌بینی چه نوع گرده‌هایی را پوشش می‌دهد؟", a: "گرده‌های اصلی حساسیت‌زا — گندمیان، توس، توسکا، درمنه، آمبروزیا و زیتون — را دنبال می‌کند؛ هرکدام با غلظت و سطح خطر خود، چون هر فرد به گیاه متفاوتی واکنش نشان می‌دهد." },
+      { q: "سطح خطر گرده چگونه تعیین می‌شود؟", a: "غلظت دانه‌ها از مدل اروپایی CAMS به کم، متوسط، زیاد و بسیار زیاد رده‌بندی می‌شود تا به‌جای عددی خام و دشوار، خطری کاربردی به دست آید." },
+      { q: "پیش‌بینی گرده در کجا در دسترس است؟", a: "داده‌ها از مجموعهٔ اروپایی CAMS می‌آید، بنابراین پوشش در اروپا قوی‌ترین است؛ بیرون از این گستره پیش‌بینی به‌جای حدس‌زدن نمایش داده نمی‌شود." },
+    ],
     aviation: [
       { q: "رده‌های پرواز VFR، MVFR، IFR و LIFR چه معنایی دارند؟", a: "شرایط پرواز را بر پایه کف ابر برآوردی و دید طبقه‌بندی می‌کنند: VFR صاف، MVFR مرزی، IFR نیازمند ابزار، و LIFR محدودکننده‌ترین است. تابلو همیشه محدودکننده‌تر از این دو را نشان می‌دهد." },
       { q: "کف ابر و دید چگونه برآورد می‌شوند؟", a: "از خروجی مدل‌های عددی هواشناسی از طریق Open-Meteo می‌آیند: ارتفاع کف ابر و دید افقی برای مکان دقیق شما. این‌ها برآوردهای مدل برای برنامه‌ریزی‌اند، نه METAR مشاهده‌شده در فرودگاه." },
