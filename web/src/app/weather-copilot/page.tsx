@@ -1,6 +1,7 @@
 import { CopilotClient } from "@/components/copilot/CopilotClient";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -18,6 +19,8 @@ export default function CopilotPage() {
       <ViewBreadcrumb titleKey="page.copilotTitle" className="mb-2" />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" />
       <ViewIntro view="copilot" />
+      {/* SSR daily conditions so the copilot page is not a data-free description. */}
+      <ViewExampleForecast variant="conditions" heading="Example conditions the copilot reads" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       <CopilotClient />
