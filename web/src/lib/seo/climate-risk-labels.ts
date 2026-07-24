@@ -68,3 +68,26 @@ export function senseBadge(sense: RiskSense): { label: string; cls: string } {
   if (sense === "benign") return { label: "Easing", cls: "text-emerald-300 bg-emerald-500/15 ring-emerald-400/25" };
   return { label: "Shifting", cls: "text-slate-300 bg-slate-400/10 ring-slate-300/20" };
 }
+
+/**
+ * Warming-stripes colour for a year's temperature anomaly (°C) versus the baseline mean —
+ * the Ed-Hawkins palette: deep blue (cool) through near-white to deep red (hot). Anomalies are
+ * clamped to a fixed span so a single hot outlier can't wash the whole band out.
+ */
+export function stripeColor(anomaly: number): string {
+  const COOL = ["#08306b", "#2171b5", "#6baed6", "#c6dbef"]; // coldest → mild-cool
+  const WARM = ["#fee0d2", "#fc9272", "#ef3b2c", "#a50f15"]; // mild-warm → hottest
+  if (anomaly <= 0) {
+    const t = Math.min(1, -anomaly / 2); // 0 … 1 over 0 to −2 °C
+    return COOL[Math.min(COOL.length - 1, Math.round((1 - t) * (COOL.length - 1)))];
+  }
+  const t = Math.min(1, anomaly / 3); // 0 … 1 over 0 to +3 °C
+  return WARM[Math.min(WARM.length - 1, Math.round(t * (WARM.length - 1)))];
+}
+
+/** Thematic grouping of the indicators for the profile layout (headline meanTemp excluded). */
+export const METRIC_GROUPS: { title: string; keys: MetricKey[] }[] = [
+  { title: "Heat & comfort", keys: ["heat", "tropicalNights", "cooling", "heating"] },
+  { title: "Water & drought", keys: ["drought", "soilMoisture", "precip", "heavyRain"] },
+  { title: "Frost & growing season", keys: ["frost", "growingSeason"] },
+];

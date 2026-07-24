@@ -54,6 +54,14 @@ export interface RiskMetric {
   sense: RiskSense;
   /** Unit suffix for display (e.g. "d/yr", "°C", "mm"). */
   unit: string;
+  /** Ensemble only: fraction of models (0–1) that agree with the mean direction of change. */
+  agreement?: number;
+}
+
+/** One year's annual-mean temperature — the raw material for the warming-stripes hero. */
+export interface YearTemp {
+  year: number;
+  temp: number;
 }
 
 export type MetricKey =
@@ -70,13 +78,17 @@ export type MetricKey =
   | "soilMoisture";
 
 export interface ClimateRiskProfile {
-  /** Regional climate model the projection is drawn from. */
+  /** Regional climate model (or "N-model ensemble") the projection is drawn from. */
   model: string;
+  /** Every model that contributed (1 entry for a single-model profile). */
+  models: string[];
   baselinePeriod: { start: number; end: number };
   futurePeriod: { start: number; end: number };
   /** Headline annual-mean warming between the two periods, °C. */
   warming: number;
   metrics: RiskMetric[];
+  /** Annual-mean temperature per year across both windows, for the warming-stripes hero. */
+  stripes: YearTemp[];
 }
 
 // ── period definitions ──────────────────────────────────────────────────────
@@ -99,25 +111,31 @@ export const CLIMATE_RISK_DAILY = [
 // ── per-year aggregation helpers ─────────────────────────────────────────────
 type Reducer = (dayValues: number[]) => number;
 
-/** Group a daily series by calendar year, apply `reduce` to each year's non-null values,
- *  and return the mean across years (ignoring years with no valid data). */
-function annualMean(times: string[], values: (number | null)[] | undefined, reduce: Reducer): number | null {
-  if (!values || values.length === 0) return null;
-  const byYear = new Map<string, number[]>();
+/** Group a daily series by calendar year and apply `reduce` to each near-complete year's
+ *  non-null values. Returns one {year, value} per qualifying year, ascending. */
+function annualValues(times: string[], values: (number | null)[] | undefined, reduce: Reducer): YearTemp[] {
+  if (!values || values.length === 0) return [];
+  const byYear = new Map<number, number[]>();
   for (let i = 0; i < times.length; i++) {
     const v = values[i];
     if (v == null || !Number.isFinite(v)) continue;
-    const y = times[i].slice(0, 4);
+    const y = Number(times[i].slice(0, 4));
     const arr = byYear.get(y);
     if (arr) arr.push(v);
     else byYear.set(y, [v]);
   }
-  const perYear: number[] = [];
-  for (const arr of byYear.values()) {
-    if (arr.length >= 300) perYear.push(reduce(arr)); // require a near-complete year
+  const out: YearTemp[] = [];
+  for (const [year, arr] of byYear) {
+    if (arr.length >= 300) out.push({ year, temp: reduce(arr) }); // require a near-complete year
   }
-  if (perYear.length === 0) return null;
-  return perYear.reduce((a, b) => a + b, 0) / perYear.length;
+  return out.sort((a, b) => a.year - b.year);
+}
+
+/** Mean across qualifying years (ignoring years with no valid data), or null. */
+function annualMean(times: string[], values: (number | null)[] | undefined, reduce: Reducer): number | null {
+  const per = annualValues(times, values, reduce);
+  if (per.length === 0) return null;
+  return per.reduce((a, b) => a + b.temp, 0) / per.length;
 }
 
 const countAtLeast = (t: number): Reducer => (vs) => vs.reduce((n, v) => (v >= t ? n + 1 : n), 0);
@@ -214,6 +232,14 @@ const SPECS: MetricSpec[] = [
   { key: "soilMoisture", field: "soil_moisture_0_to_10cm_mean", reduce: mean, unit: "m³/m³", absStep: 0.02, increaseSense: "benign" },
 ];
 
+/** Headline annual-mean spec (rendered separately from the grid, but shares the config path). */
+const MEAN_TEMP_SPEC: MetricSpec = { key: "meanTemp", field: "temperature_2m_mean", reduce: mean, unit: "°C", absStep: 0.3, increaseSense: "adverse" };
+const SPEC_BY_KEY = Object.fromEntries([MEAN_TEMP_SPEC, ...SPECS].map((s) => [s.key, s])) as Record<MetricKey, MetricSpec>;
+
+/** Curated high-resolution CMIP6 models for the consensus ensemble. Models that lack data at a
+ *  given cell simply drop out (buildRiskProfile → null for that model), so coverage stays global. */
+export const ENSEMBLE_MODELS = ["MRI_AGCM3_2_S", "EC_Earth3P_HR", "MPI_ESM1_2_XR", "CMCC_CM2_VHR4"] as const;
+
 /**
  * Build the full risk profile from the two API responses (baseline + future) for one model.
  * Returns null only when the essential temperature series is unusable in either period.
@@ -232,21 +258,102 @@ export function buildRiskProfile(
   const meanF = annualMean(f.time, f.temperature_2m_mean, mean);
   if (meanB == null || meanF == null) return null;
 
-  const metrics: RiskMetric[] = [];
-  metrics.push(makeMetric("meanTemp", meanB, meanF, "°C", 0.3, "adverse"));
+  const metrics: RiskMetric[] = [makeMetric("meanTemp", meanB, meanF, "°C", 0.3, "adverse")];
   for (const s of SPECS) {
     const bv = annualMean(b.time, b[s.field] as (number | null)[] | undefined, s.reduce);
     const fv = annualMean(f.time, f[s.field] as (number | null)[] | undefined, s.reduce);
     if (bv == null || fv == null) continue; // model lacks this variable at this cell — skip it
     metrics.push(makeMetric(s.key, bv, fv, s.unit, s.absStep, s.increaseSense));
   }
+  const stripes = [
+    ...annualValues(b.time, b.temperature_2m_mean, mean),
+    ...annualValues(f.time, f.temperature_2m_mean, mean),
+  ];
 
   return {
     model,
+    models: [model],
     baselinePeriod: { start: BASELINE_START, end: BASELINE_END },
     futurePeriod: { start: FUTURE_START, end: FUTURE_END },
     warming: meanF - meanB,
     metrics,
+    stripes,
+  };
+}
+
+/** Pull one model's series out of a multi-model climate-API response. Open-Meteo suffixes each
+ *  variable with `_<MODEL>` when several models are requested; a single-model response is
+ *  unsuffixed — so fall back to the bare field name for that case. */
+export function extractModelDaily(daily: ClimateApiDaily | undefined, model: string): ClimateApiDaily | undefined {
+  if (!daily) return undefined;
+  const rec = daily as unknown as Record<string, unknown>;
+  const pick = (field: string) => rec[`${field}_${model}`] ?? rec[field];
+  return {
+    time: daily.time,
+    temperature_2m_max: pick("temperature_2m_max") as (number | null)[] | undefined,
+    temperature_2m_min: pick("temperature_2m_min") as (number | null)[] | undefined,
+    temperature_2m_mean: pick("temperature_2m_mean") as (number | null)[] | undefined,
+    precipitation_sum: pick("precipitation_sum") as (number | null)[] | undefined,
+    soil_moisture_0_to_10cm_mean: pick("soil_moisture_0_to_10cm_mean") as (number | null)[] | undefined,
+  };
+}
+
+/**
+ * Build a MULTI-MODEL consensus profile from one multi-model baseline + future response. Each
+ * model is reduced independently, then per-metric baseline/future are averaged across the models
+ * that carry data, and the trend is re-graded from the averaged values. `agreement` records how
+ * many models moved the same way as the mean — a robustness signal shown in the UI. Falls back to
+ * the single-model profile when only one model has data, or null when none do.
+ */
+export function buildEnsembleProfile(
+  baseline: ClimateApiResponse,
+  future: ClimateApiResponse,
+  models: readonly string[],
+): ClimateRiskProfile | null {
+  const perModel = models
+    .map((m) => buildRiskProfile({ daily: extractModelDaily(baseline.daily, m) }, { daily: extractModelDaily(future.daily, m) }, m))
+    .filter((p): p is ClimateRiskProfile => hasRiskData(p));
+  if (perModel.length === 0) return null;
+  if (perModel.length === 1) return perModel[0];
+
+  const usedModels = perModel.map((p) => p.model);
+  // Union of metric keys, keeping the first-seen order (heat, tropicalNights, …).
+  const keys: MetricKey[] = [];
+  for (const p of perModel) for (const m of p.metrics) if (!keys.includes(m.key)) keys.push(m.key);
+
+  const metrics: RiskMetric[] = [];
+  for (const key of keys) {
+    const present = perModel.map((p) => p.metrics.find((m) => m.key === key)).filter((m): m is RiskMetric => !!m);
+    if (present.length === 0) continue;
+    const baseAvg = present.reduce((a, m) => a + m.baseline, 0) / present.length;
+    const futAvg = present.reduce((a, m) => a + m.future, 0) / present.length;
+    const spec = SPEC_BY_KEY[key];
+    const meanDir = Math.sign(futAvg - baseAvg);
+    const agree = present.filter((m) => trendDirection(m.trend) === meanDir).length / present.length;
+    metrics.push(makeMetric(key, baseAvg, futAvg, spec.unit, spec.absStep, spec.increaseSense, agree));
+  }
+
+  const warming = perModel.reduce((a, p) => a + p.warming, 0) / perModel.length;
+  // Warming stripes: average each year's mean across the models that reported it.
+  const stripeSum = new Map<number, { sum: number; n: number }>();
+  for (const p of perModel) {
+    for (const s of p.stripes) {
+      const e = stripeSum.get(s.year) ?? { sum: 0, n: 0 };
+      e.sum += s.temp;
+      e.n += 1;
+      stripeSum.set(s.year, e);
+    }
+  }
+  const stripes = [...stripeSum.entries()].map(([year, e]) => ({ year, temp: e.sum / e.n })).sort((a, b) => a.year - b.year);
+
+  return {
+    model: `${usedModels.length}-model ensemble`,
+    models: usedModels,
+    baselinePeriod: perModel[0].baselinePeriod,
+    futurePeriod: perModel[0].futurePeriod,
+    warming,
+    metrics,
+    stripes,
   };
 }
 
@@ -257,6 +364,7 @@ function makeMetric(
   unit: string,
   absStep: number,
   higher: "adverse" | "benign" | "neutral",
+  agreement?: number,
 ): RiskMetric {
   const deltaAbs = future - baseline;
   const trend = classifyTrend(baseline, future, absStep);
@@ -269,6 +377,7 @@ function makeMetric(
     trend,
     sense: riskSense(trend, higher),
     unit,
+    ...(agreement != null ? { agreement } : {}),
   };
 }
 

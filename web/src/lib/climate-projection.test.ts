@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   buildRiskProfile,
+  buildEnsembleProfile,
+  extractModelDaily,
   classifyTrend,
   trendDirection,
   trendMagnitude,
@@ -136,5 +138,72 @@ describe("buildRiskProfile", () => {
 
   it("returns null when the temperature series is missing", () => {
     expect(buildRiskProfile({ daily: { time: [] } }, future, "X")).toBeNull();
+  });
+
+  it("produces warming stripes for every qualifying year", () => {
+    expect(profile.stripes.length).toBe(4); // 2 baseline + 2 future years
+    expect(profile.stripes[0].year).toBe(1991);
+    expect(profile.stripes.at(-1)!.year).toBe(2022);
+    expect(profile.models).toEqual(["TEST_MODEL"]);
+  });
+});
+
+describe("buildEnsembleProfile", () => {
+  const yearsB = [1991, 1992];
+  const yearsF = [2021, 2022];
+  // Two models with a suffixed multi-model response; model A warms +3 °C, model B +1 °C.
+  function multiDaily(years: number[], meanA: (d: number) => number, meanB: (d: number) => number): ClimateApiResponse {
+    const { time } = series(years, () => 0);
+    const genMean = (fn: (d: number) => number) => series(years, (d) => fn(d)).vals;
+    const genMax = (fn: (d: number) => number) => series(years, (d) => fn(d) + 7).vals;
+    const genMin = (fn: (d: number) => number) => series(years, (d) => fn(d) - 6).vals;
+    const precip = series(years, (d) => (d % 5 === 0 ? 10 : 0)).vals;
+    const soil = series(years, () => 0.25).vals;
+    return {
+      daily: {
+        time,
+        temperature_2m_mean_MODEL_A: genMean(meanA),
+        temperature_2m_max_MODEL_A: genMax(meanA),
+        temperature_2m_min_MODEL_A: genMin(meanA),
+        precipitation_sum_MODEL_A: precip,
+        soil_moisture_0_to_10cm_mean_MODEL_A: soil,
+        temperature_2m_mean_MODEL_B: genMean(meanB),
+        temperature_2m_max_MODEL_B: genMax(meanB),
+        temperature_2m_min_MODEL_B: genMin(meanB),
+        precipitation_sum_MODEL_B: precip,
+        soil_moisture_0_to_10cm_mean_MODEL_B: soil,
+      } as unknown as ClimateApiResponse["daily"],
+    };
+  }
+  const wave = (base: number) => (d: number) => base + 8 * Math.sin((d / 365) * 2 * Math.PI);
+  const baseline = multiDaily(yearsB, wave(18), wave(18));
+  const future = multiDaily(yearsF, wave(21), wave(19)); // A +3, B +1
+
+  it("extractModelDaily pulls the right suffixed series", () => {
+    const a = extractModelDaily(baseline.daily, "MODEL_A")!;
+    const b = extractModelDaily(baseline.daily, "MODEL_B")!;
+    expect(a.temperature_2m_mean).toBeDefined();
+    expect(a.temperature_2m_mean).not.toBe(b.temperature_2m_mean);
+  });
+
+  it("averages warming across models (≈ +2 °C from +3 and +1)", () => {
+    const ens = buildEnsembleProfile(baseline, future, ["MODEL_A", "MODEL_B"])!;
+    expect(ens).not.toBeNull();
+    expect(ens.models).toEqual(["MODEL_A", "MODEL_B"]);
+    expect(ens.model).toBe("2-model ensemble");
+    expect(ens.warming).toBeGreaterThan(1.7);
+    expect(ens.warming).toBeLessThan(2.3);
+  });
+
+  it("reports agreement = 1 when both models move the same way (warming)", () => {
+    const ens = buildEnsembleProfile(baseline, future, ["MODEL_A", "MODEL_B"])!;
+    const heat = ens.metrics.find((m) => m.key === "heat")!;
+    expect(heat.agreement).toBe(1); // both models add hot days
+    expect(heat.sense).toBe("adverse");
+  });
+
+  it("falls back to a single-model profile when only one model has data", () => {
+    const onlyA = buildEnsembleProfile(baseline, future, ["MODEL_A", "MODEL_MISSING"])!;
+    expect(onlyA.models).toEqual(["MODEL_A"]);
   });
 });
