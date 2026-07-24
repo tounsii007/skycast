@@ -3,8 +3,10 @@
 // so the feature is complete and shippable on its own; add a language by dropping a table below
 // and listing it in AIR_HISTORY_TRANSLATED (which drives the reciprocal hreflang cluster).
 import type { PageLang } from "./i18n-seo";
+import { AIR_HISTORY_LOCALES } from "./air-history-locales";
 
-type Dict = Record<string, string>;
+export type AirHistoryDict = Record<string, string>;
+type Dict = AirHistoryDict;
 
 const EN: Dict = {
   metaTitle: "{city} Air Quality History — Trends, Seasons & PM2.5",
@@ -12,9 +14,17 @@ const EN: Dict = {
   h1: "Air Quality History for {city}, {country}",
   breadcrumb: "Air quality history",
   navMore: "Air quality history",
+  kicker: "Multi-year air-quality analysis",
   unavailable: "Historical air-quality data for this location is being prepared. The reanalysis record does not yet cover it with enough depth to publish an analysis.",
   summaryTpl: "Over {years} years of reanalysis data, {city} averaged {pm25} µg/m³ of PM2.5 — {whoTimes}× the WHO annual guideline. The air is typically cleanest in {cleanest} and most polluted in {worst}.",
   periodTpl: "Based on {years} years of hourly reanalysis data ({first}–{last}).",
+  coverageShort: "Global reanalysis begins around 2022; European cities reach back to 2013.",
+  lYearsData: "years of data",
+  verdictGood: "Clean air overall",
+  verdictFair: "Fair air quality",
+  verdictElevated: "Elevated pollution",
+  verdictHigh: "High pollution",
+  trendFit: "fit",
 
   hOverview: "The long-term picture",
   hSeason: "Cleanest & most polluted months",
@@ -70,76 +80,19 @@ const EN: Dict = {
   faqQ3: "How does {city} compare to WHO air-quality guidelines?",
 };
 
-const DE: Dict = {
-  metaTitle: "{city} Luftqualität – Verlauf, Jahreszeiten & PM2,5",
-  metaDesc: "Historische Luftqualität für {city}, {country}: mehrjährige PM2,5- und Schadstofftrends, sauberste und am stärksten belastete Monate, Tagesrhythmus der Belastung, Jahresvergleich und der Abgleich mit WHO- und EU-Grenzwerten.",
-  h1: "Luftqualität im Verlauf für {city}, {country}",
-  breadcrumb: "Luftqualitäts-Verlauf",
-  navMore: "Luftqualitäts-Verlauf",
-  unavailable: "Für diesen Ort werden historische Luftqualitätsdaten vorbereitet. Die Reanalyse deckt ihn noch nicht mit genügend Tiefe für eine Auswertung ab.",
-  summaryTpl: "Über {years} Jahre Reanalyse-Daten lag {city} im Mittel bei {pm25} µg/m³ PM2,5 — das {whoTimes}-Fache des WHO-Jahresrichtwerts. Am saubersten ist die Luft typischerweise im {cleanest}, am stärksten belastet im {worst}.",
-  periodTpl: "Basierend auf {years} Jahren stündlicher Reanalyse-Daten ({first}–{last}).",
-
-  hOverview: "Das langfristige Bild",
-  hSeason: "Sauberste & belastetste Monate",
-  hYear: "Jahresvergleich",
-  hTrend: "PM2,5-Trend",
-  hCycle: "Belastung im Tagesverlauf",
-  hGuide: "Abgleich mit WHO- & EU-Grenzwerten",
-  hCalendar: "Luftqualitäts-Kalender",
-  hCompare: "Im Vergleich zu anderen Städten",
-  hMethod: "Wie das berechnet wird",
-
-  lAnnualMean: "Langjähriges Jahresmittel",
-  lPm25: "PM2,5",
-  lCleanest: "Sauberster Monat",
-  lWorst: "Belastetster Monat",
-  lPeakHours: "Schlechteste Tageszeit",
-  lCleanHours: "Sauberste Tageszeit",
-  lWho: "WHO-Richtwert",
-  lEu: "EU-Grenzwert",
-  lEu2030: "EU 2030",
-  lTimesWho: "× WHO-Richtwert",
-  lYtd: "laufendes Jahr",
-  lYear: "Jahr",
-  lHour: "Stunde",
-  lAqiMean: "Ø US-AQI",
-  lSamples: "Stunden erfasst",
-  lDays: "Tage",
-
-  trendImproving: "sinkend",
-  trendWorsening: "steigend",
-  trendSteady: "weitgehend stabil",
-  trendTpl: "PM2,5 ist {dir}: {change} µg/m³ über {span} Jahre ({pct}).",
-
-  guideIntro: "Langjährige Jahresmittel im Abgleich mit den WHO-Luftgüteleitlinien 2021 und den EU-Grenzwerten. Grün heißt innerhalb des Richtwerts; Gelb oder Rot bedeutet darüber.",
-  guideWithin: "innerhalb Richtwert",
-  guideAbove: "über Richtwert",
-  guideNa: "kein Jahresrichtwert",
-
-  cycleIntro: "Durchschnittliches PM2,5 nach Tagesstunde über alle Jahre — der typische Tagesrhythmus der Belastung (Verkehrsspitzen, nächtliche Inversionen).",
-  calendarIntro: "Täglicher Durchschnitts-US-AQI im letzten Jahr — jede Zelle ist ein Tag, eingefärbt nach Luftgüte-Stufe.",
-  compareIntro: "Langjähriges PM2,5-Jahresmittel im Vergleich zu nahegelegenen Städten und weltweiten Referenzpunkten.",
-  compareThis: "diese Stadt",
-
-  methodText: "Die Werte werden aus der CAMS-Luftgüte-Reanalyse von Open-Meteo berechnet — stündliche Konzentrationen, aggregiert zu Monats-, Jahres- und Tagesstunden-Mitteln. Die europäische Domäne reicht bis 2013 zurück; andere Regionen haben einen kürzeren Zeitraum. WHO-Werte sind die Luftgüteleitlinien 2021 (Jahresmittel); EU-Werte sind die Grenzwerte der Luftqualitätsrichtlinie.",
-  source: "Quelle: Open-Meteo CAMS-Luftgüte-Reanalyse · WHO-Luftgüteleitlinien 2021 · EU-Luftqualitätsrichtlinie.",
-
-  moreForWeather: "Wettervorhersage",
-  moreForAir: "Aktuelle Luftqualität",
-  moreForPollen: "Pollenflug",
-
-  faqQ1: "Hat sich die Luftqualität in {city} verbessert?",
-  faqQ2: "Welcher Monat ist in {city} am stärksten belastet?",
-  faqQ3: "Wie schneidet {city} gegenüber den WHO-Luftgütewerten ab?",
-};
-
-const TABLES: Partial<Record<PageLang, Dict>> = { de: DE };
+/** Canonical English source above; every other language lives in air-history-locales.ts and is
+ *  merged in here. A locale needs only the keys it translates — the rest fall back to English. */
+const TABLES: Partial<Record<PageLang, Dict>> = AIR_HISTORY_LOCALES;
 
 /** Languages with an authored translation → drives the reciprocal hreflang cluster (plus en).
  *  Untranslated SEO languages render the English copy and canonicalise back to the English URL,
- *  exactly like the app-view isViewTranslated gate, so 31 duplicate English pages never appear. */
-export const AIR_HISTORY_TRANSLATED = new Set<PageLang>(["de"]);
+ *  exactly like the app-view isViewTranslated gate, so duplicate English pages never appear. */
+export const AIR_HISTORY_TRANSLATED = new Set<PageLang>(Object.keys(AIR_HISTORY_LOCALES) as PageLang[]);
+
+/** The canonical English dictionary + key set — exported so a coverage test can assert every
+ *  locale is complete and preserves the same {placeholders}. */
+export const AIR_HISTORY_EN = EN;
+export const AIR_HISTORY_EN_KEYS = Object.keys(EN);
 export const isAirHistoryTranslated = (lang: PageLang): boolean => lang === "en" || AIR_HISTORY_TRANSLATED.has(lang);
 
 /** hreflang cluster for an air-quality-history path: English (+ x-default) plus each authored

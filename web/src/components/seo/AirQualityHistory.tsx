@@ -1,7 +1,7 @@
 // Locale-aware historical air-quality analysis, rendered by /air-quality-history/<…> (en) and
 // /<lang>/air-quality-history/<…>. Server component, ISR. Aggregates a multi-year CAMS reanalysis
-// (getAirHistoryCached) into: the long-term picture, WHO/EU comparison, cleanest/worst months, a
-// year-by-year series + PM2.5 trend, the diurnal cycle, a daily air-quality calendar and a
+// (getAirHistoryCached) into: a headline verdict, WHO/EU comparison, cleanest/worst months, a
+// year-by-year series + PM2.5 trend curve, the diurnal cycle, a daily air-quality calendar and a
 // nearby-city comparison. Copy localises via aht(); the AQI band colours reuse the shared ramps.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -36,6 +36,14 @@ const GUIDE = [
 
 const pmColor = (v: number | null): string => (v == null ? "rgba(255,255,255,0.12)" : AQ_COLORS[pollutantLevel("pm25", v)]);
 
+/** Headline verdict from the long-run PM2.5 mean (WHO 5 / EU 25 anchors). */
+function verdict(pm25: number, lang: PageLang): { label: string; color: string } {
+  if (pm25 <= 10) return { label: aht(lang, "verdictGood"), color: ACCENTS.good };
+  if (pm25 <= 15) return { label: aht(lang, "verdictFair"), color: ACCENTS.mod };
+  if (pm25 <= 25) return { label: aht(lang, "verdictElevated"), color: ACCENTS.warn };
+  return { label: aht(lang, "verdictHigh"), color: ACCENTS.bad };
+}
+
 export async function AirQualityHistory({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
@@ -67,17 +75,25 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
 
   const pm25 = h.overall.pm25 as number; // guaranteed by hasAirHistoryData
   const whoTimes = round1(pm25 / GUIDE[0].who);
+  const vd = verdict(pm25, lang);
   const cleanest = h.cleanestMonth ? monthLong(h.cleanestMonth) : "—";
   const worst = h.worstMonth ? monthLong(h.worstMonth) : "—";
   const summary = aht(lang, "summaryTpl", { city: cityName, years: h.yearsWithData, pm25: fmtNum(round1(pm25), bcp), whoTimes: fmtNum(whoTimes, bcp), cleanest, worst });
+  const shortWindow = (h.firstYear ?? 0) >= 2022; // non-European / global short record
 
-  // ── Section: monthly climatology (cleanest / worst) ──
+  const trendDirKey = (d: AirTrendDir) => (d === "improving" ? "Improving" : d === "worsening" ? "Worsening" : "Steady");
+  const trendSentence = h.trend
+    ? aht(lang, "trendTpl", {
+        dir: aht(lang, `trend${trendDirKey(h.trend.direction)}`),
+        change: fmtNum(round1(Math.abs(h.trend.totalChange)), bcp),
+        span: (h.lastYear ?? 0) - (h.firstYear ?? 0),
+        pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtNum(round(h.trend.pctChange), bcp)}%`,
+      })
+    : null;
+
+  // ── monthly / yearly / diurnal series ──
   const monthlyBars: BarDatum[] = h.monthly.map((m) => ({ label: monthShort(m.month), value: m.pm25 ?? 0, color: pmColor(m.pm25) }));
-
-  // ── Section: year-by-year ──
   const yearlyBars: BarDatum[] = h.yearly.map((y) => ({ label: String(y.year).slice(2), value: y.pm25 ?? 0, color: pmColor(y.pm25) }));
-
-  // ── Section: diurnal cycle (hour-of-day) ──
   const hourMax = Math.max(1, ...h.hourOfDay.map((x) => x.pm25 ?? 0));
   const cycleBars: HourBar[] = h.hourOfDay.map((x) => ({
     t: `2021-01-01T${String(x.hour).padStart(2, "0")}:00`,
@@ -86,7 +102,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
     label: `${hourLabel(x.hour)} · ${aht(lang, "lPm25")} ${x.pm25 == null ? "—" : fmtNum(round1(x.pm25), bcp)} µg/m³`,
   }));
 
-  // ── Section: city comparison (nearby cities, last complete year) ──
+  // ── city comparison (nearby cities, last complete year) ──
   const compareYear = [...h.yearly].reverse().find((y) => y.complete)?.year ?? h.lastYear ?? null;
   const thisMean = (compareYear && h.yearly.find((y) => y.year === compareYear)?.pm25) || pm25;
   let compareRows: Array<{ name: string; value: number; self: boolean }> = [];
@@ -95,16 +111,12 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
     const means = await getAirAnnualMeans(nearby.map((c) => ({ lat: c.lat, lon: c.lon })), compareYear);
     const others = nearby.map((c, i) => ({ name: localizedCity(c.name, lang), value: means[i], self: false }))
       .filter((r): r is { name: string; value: number; self: false } => r.value != null);
-    if (others.length >= 2) {
-      compareRows = [...others, { name: cityName, value: thisMean, self: true }]
-        .sort((a, b) => a.value - b.value);
-    }
+    if (others.length >= 2) compareRows = [...others, { name: cityName, value: thisMean, self: true }].sort((a, b) => a.value - b.value);
   }
   const compareMax = Math.max(1, ...compareRows.map((r) => r.value));
 
   // ── JSON-LD ──
   const updatedIso = new Date().toISOString();
-  const temporalCoverage = `${h.startDate}/${h.endDate}`;
   const ld = jsonLdScript([
     trailLd([
       { name: aht(lang, "moreForWeather"), url: prefix || "/" },
@@ -117,27 +129,27 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       name: `${city.name} air-quality history — multi-year PM2.5 & pollutant climatology`,
       description: `Multi-year historical air quality for ${city.name}, ${countryName(city.countryCode)}: monthly and yearly means of PM2.5, PM10, NO₂ and O₃, the diurnal pollution cycle and long-term trend, from the CAMS reanalysis (${h.firstYear}–${h.lastYear}).`,
       path: `${prefix}${path}`,
-      temporalCoverage,
+      temporalCoverage: `${h.startDate}/${h.endDate}`,
       spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
       variables: ["PM2.5 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Monthly PM2.5 climatology", "Hour-of-day PM2.5 profile"],
       dateModified: updatedIso,
     }),
     faqLd([
-      { q: aht(lang, "faqQ1", { city: cityName }), a: h.trend ? aht(lang, "trendTpl", { dir: aht(lang, `trend${h.trend.direction === "improving" ? "Improving" : h.trend.direction === "worsening" ? "Worsening" : "Steady"}`), change: fmtNum(round1(Math.abs(h.trend.totalChange)), bcp), span: h.lastYear! - h.firstYear!, pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtNum(round(h.trend.pctChange), bcp)}%` }) : summary },
+      { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
       { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },
       { q: aht(lang, "faqQ3", { city: cityName }), a: `${fmtNum(round1(pm25), bcp)} µg/m³ — ${fmtNum(whoTimes, bcp)}× ${aht(lang, "lWho")} (5 µg/m³), ${pm25 <= GUIDE[0].eu ? aht(lang, "guideWithin") : aht(lang, "guideAbove")} ${aht(lang, "lEu")} (25 µg/m³).` },
     ]),
   ]);
 
-  const Tile = ({ label, value, unit, color }: { label: string; value: string; unit?: string; color?: string }) => (
-    <div className="metric-tile px-3.5 py-3">
+  const stat = (label: string, value: string, color?: string) => (
+    <div className="rounded-2xl bg-white/[0.04] px-3 py-2.5 ring-1 ring-white/[0.06]">
       <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
-      <div className="tnum mt-1 text-lg font-semibold" style={{ color: color ?? "var(--ink)" }}>{value}{unit && <span className="ms-1 text-[11px] font-normal text-ink-dim">{unit}</span>}</div>
+      <div className="mt-0.5 truncate text-sm font-semibold" style={{ color: color ?? "var(--ink)" }}>{value}</div>
     </div>
   );
 
   return (
-    <div dir={dir} className="space-y-5 pb-6">
+    <div dir={dir} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -149,35 +161,44 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         <span className="text-ink-soft">{aht(lang, "breadcrumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-        <p className="mt-1 text-xs text-ink-dim">{aht(lang, "periodTpl", { years: h.yearsWithData, first: h.firstYear ?? "", last: h.lastYear ?? "" })}</p>
-      </header>
-
-      {/* ── Overview ── */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="mb-4 text-sm font-semibold text-ink">{aht(lang, "hOverview")}</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="relative grid size-20 shrink-0 place-items-center">
-            <RingGauge value={Math.min(pm25, 50)} max={50} color={pmColor(pm25)} size={80} />
-            <span className="absolute flex flex-col items-center">
-              <span className="tnum text-xl font-bold tracking-tight" style={{ color: pmColor(pm25) }}>{fmtNum(round1(pm25), bcp)}</span>
-              <span className="text-[9px] text-ink-dim">µg/m³</span>
-            </span>
-          </span>
-          <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aht(lang, "lAnnualMean")} · {aht(lang, "lPm25")}</div>
-            <div className="text-lg font-semibold text-ink">{fmtNum(whoTimes, bcp)}{aht(lang, "lTimesWho")}</div>
+      {/* ── HERO ── */}
+      <header className="relative overflow-hidden rounded-3xl glass p-5 sm:p-6">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full opacity-25 blur-3xl" style={{ background: vd.color }} />
+        <div className="relative">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: vd.color }}>
+            <span className="inline-block size-1.5 rounded-full" style={{ background: vd.color }} />
+            {aht(lang, "kicker")} · {fmtNum(h.yearsWithData, bcp)} {aht(lang, "lYearsData")}
           </div>
-          <dl className="ms-auto grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <Tile label={aht(lang, "lCleanest")} value={cleanest} color={ACCENTS.good} />
-            <Tile label={aht(lang, "lWorst")} value={worst} color={ACCENTS.bad} />
-            <Tile label={aht(lang, "lPeakHours")} value={h.peakHour != null ? hourLabel(h.peakHour) : "—"} />
-            <Tile label={aht(lang, "lCleanHours")} value={h.cleanestHour != null ? hourLabel(h.cleanestHour) : "—"} />
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
+
+          <div className="mt-4 flex flex-wrap items-center gap-5">
+            <span className="relative grid size-24 shrink-0 place-items-center">
+              <RingGauge value={Math.min(pm25, 50)} max={50} color={vd.color} size={96} />
+              <span className="absolute flex flex-col items-center leading-none">
+                <span className="tnum text-2xl font-bold tracking-tight" style={{ color: vd.color }}>{fmtNum(round1(pm25), bcp)}</span>
+                <span className="mt-0.5 text-[9px] text-ink-dim">µg/m³ PM2.5</span>
+              </span>
+            </span>
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(vd.color, 15), color: vd.color }}>
+                {vd.label} · {fmtNum(whoTimes, bcp)}{aht(lang, "lTimesWho")}
+              </span>
+              <p className="mt-2 max-w-2xl text-sm text-ink-soft">{summary}</p>
+              <p className="mt-1 text-xs text-ink-dim">
+                {aht(lang, "periodTpl", { years: h.yearsWithData, first: h.firstYear ?? "", last: h.lastYear ?? "" })}
+                {shortWindow && <> {aht(lang, "coverageShort")}</>}
+              </p>
+            </div>
+          </div>
+
+          <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {stat(aht(lang, "lCleanest"), cleanest, ACCENTS.good)}
+            {stat(aht(lang, "lWorst"), worst, ACCENTS.bad)}
+            {stat(aht(lang, "lPeakHours"), h.peakHour != null ? hourLabel(h.peakHour) : "—")}
+            {stat(aht(lang, "lCleanHours"), h.cleanestHour != null ? hourLabel(h.cleanestHour) : "—")}
           </dl>
         </div>
-      </section>
+      </header>
 
       {/* ── WHO / EU comparison ── */}
       <section className="rounded-3xl glass p-5">
@@ -188,8 +209,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
             const v = h.overall[g.key];
             if (v == null) return null;
             const within = v <= g.eu;
-            const level = pollutantLevel(g.key === "pm25" ? "pm25" : g.key === "pm10" ? "pm10" : "no2", v);
-            const color = AQ_COLORS[level];
+            const color = AQ_COLORS[pollutantLevel(g.key, v)];
             const scaleMax = g.eu * 2;
             const pos = (x: number) => `${Math.max(0, Math.min(100, (x / scaleMax) * 100))}%`;
             return (
@@ -205,7 +225,6 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
                 </div>
                 <div className="relative h-2.5 rounded-full" dir="ltr" style={{ background: "rgba(255,255,255,0.06)" }}>
                   <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pos(v), background: color }} />
-                  {/* WHO + EU guideline ticks */}
                   {[{ x: g.who, c: ACCENTS.good, t: aht(lang, "lWho") }, { x: g.eu, c: ACCENTS.bad, t: aht(lang, "lEu") }].map((tick) => (
                     <span key={tick.t} className="absolute -top-0.5 bottom-[-2px] w-px" style={{ left: pos(tick.x), background: tick.c }} title={`${tick.t}: ${tick.x} µg/m³`} />
                   ))}
@@ -224,24 +243,25 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {/* ── Cleanest / worst months ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hSeason")}</h2>
-        <div className="mt-4"><AnimatedBars bars={monthlyBars} height={72} /></div>
+        <div className="mt-4"><AnimatedBars bars={monthlyBars} height={76} /></div>
       </section>
 
       <AdInArticle />
 
-      {/* ── Year-by-year + trend ── */}
+      {/* ── Year-by-year + trend curve ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hYear")}</h2>
-        {h.trend && (
+        {h.trend && trendSentence && (
           <div className="mt-2 flex items-center gap-2.5 rounded-2xl px-3 py-2.5" style={{ background: tint(h.trend.direction === "improving" ? ACCENTS.good : h.trend.direction === "worsening" ? ACCENTS.bad : ACCENTS.mod, 12) }}>
             <span className="text-lg" aria-hidden="true">{h.trend.direction === "improving" ? "↓" : h.trend.direction === "worsening" ? "↑" : "→"}</span>
             <span className="text-xs text-ink-soft">
-              <span className="font-semibold text-ink">{aht(lang, "hTrend")}</span>{" · "}
-              {aht(lang, "trendTpl", { dir: aht(lang, `trend${h.trend.direction === "improving" ? "Improving" : h.trend.direction === "worsening" ? "Worsening" : "Steady"}`), change: fmtNum(round1(Math.abs(h.trend.totalChange)), bcp), span: (h.lastYear ?? 0) - (h.firstYear ?? 0), pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtNum(round(h.trend.pctChange), bcp)}%` })}
+              <span className="font-semibold text-ink">{aht(lang, "hTrend")}</span>{" · "}{trendSentence}
+              {h.trend.r2 >= 0.3 && <span className="text-ink-dim"> · R²&nbsp;{fmtNum(round1(h.trend.r2), bcp)} {aht(lang, "trendFit")}</span>}
             </span>
           </div>
         )}
-        <div className="mt-4"><AnimatedBars bars={yearlyBars} height={72} unit="" /></div>
+        <div className="mt-4"><TrendSpark yearly={h.yearly} trend={h.trend} lang={lang} /></div>
+        <div className="mt-4"><AnimatedBars bars={yearlyBars} height={68} /></div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[22rem] text-xs">
             <thead>
@@ -300,7 +320,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         </section>
       )}
 
-      {/* ── More / method / FAQ ── */}
+      {/* ── Method / links / FAQ ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hMethod")}</h2>
         <p className="mt-2 max-w-3xl text-xs text-ink-soft">{aht(lang, "methodText")}</p>
@@ -312,7 +332,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       </section>
 
       <FaqList faqs={[
-        { q: aht(lang, "faqQ1", { city: cityName }), a: h.trend ? aht(lang, "trendTpl", { dir: aht(lang, `trend${h.trend.direction === "improving" ? "Improving" : h.trend.direction === "worsening" ? "Worsening" : "Steady"}`), change: fmtNum(round1(Math.abs(h.trend.totalChange)), bcp), span: (h.lastYear ?? 0) - (h.firstYear ?? 0), pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtNum(round(h.trend.pctChange), bcp)}%` }) : summary },
+        { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },
         { q: aht(lang, "faqQ3", { city: cityName }), a: `${fmtNum(round1(pm25), bcp)} µg/m³ — ${fmtNum(whoTimes, bcp)}× ${aht(lang, "lWho")} (5 µg/m³), ${pm25 <= GUIDE[0].eu ? aht(lang, "guideWithin") : aht(lang, "guideAbove")} ${aht(lang, "lEu")} (25 µg/m³).` },
       ]} lang={lang} />
@@ -323,32 +343,105 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   );
 }
 
-/** GitHub-style daily calendar: one cell per day of the last ~year, coloured by US-AQI band. */
+type AirTrendDir = NonNullable<AirHistory["trend"]>["direction"];
+
+/** Yearly PM2.5 means as a smooth SVG line + regression trend line + endpoint dots — a compact,
+ *  modern "at a glance" of the multi-year direction. Pure SSR SVG (no client JS). */
+function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; trend: AirHistory["trend"]; lang: PageLang }) {
+  const pts = yearly.filter((y) => y.pm25 != null).map((y) => ({ x: y.year, y: y.pm25 as number }));
+  if (pts.length < 2) return null;
+  const bcp = BCP47[lang];
+  const W = 320, H = 96, PAD = 14;
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const spanY = Math.max(1, maxY - minY);
+  const px = (x: number) => PAD + ((x - minX) / Math.max(1, maxX - minX)) * (W - 2 * PAD);
+  const py = (y: number) => H - PAD - ((y - minY) / spanY) * (H - 2 * PAD);
+  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join(" ");
+  const area = `${line} L${px(maxX).toFixed(1)},${(H - PAD).toFixed(1)} L${px(minX).toFixed(1)},${(H - PAD).toFixed(1)} Z`;
+  const dirColor = trend ? (trend.direction === "improving" ? ACCENTS.good : trend.direction === "worsening" ? ACCENTS.bad : ACCENTS.mod) : ACCENTS.mod;
+  // Regression line through (mean x, mean y) with the fitted slope.
+  let regEls: React.ReactNode = null;
+  if (trend) {
+    const mx = xs.reduce((s, v) => s + v, 0) / xs.length;
+    const my = ys.reduce((s, v) => s + v, 0) / ys.length;
+    const yAt = (x: number) => my + trend.slopePerYear * (x - mx);
+    regEls = <line x1={px(minX)} y1={py(yAt(minX))} x2={px(maxX)} y2={py(yAt(maxX))} stroke={dirColor} strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" />;
+  }
+  const gid = `aqhspark-${Math.round(minY)}-${maxX}`;
+  return (
+    <div dir="ltr">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-24 w-full" role="img" aria-label={`PM2.5 ${minX}–${maxX}`} preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={dirColor} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={dirColor} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill={`url(#${gid})`} />
+        <path d={line} fill="none" stroke={dirColor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        {regEls}
+        {pts.map((p) => (
+          <circle key={p.x} cx={px(p.x)} cy={py(p.y)} r="2.6" fill={pmColor(p.y)} stroke="var(--surface, #0b0f14)" strokeWidth="1" />
+        ))}
+      </svg>
+      <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum">
+        <span>{minX}</span>
+        <span>{fmtNum(Math.round(minY), bcp)}–{fmtNum(Math.round(maxY), bcp)} µg/m³</span>
+        <span>{maxX}</span>
+      </div>
+    </div>
+  );
+}
+
+/** GitHub-style daily calendar with a month axis: one cell per day of the last ~year, coloured by
+ *  US-AQI band. Leading blanks align the columns to weekday rows (Mon = row 0). */
 function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageLang }) {
   if (!days.length) return null;
-  const cell = (aqi: number | null): string => (aqi == null ? "rgba(255,255,255,0.06)" : aqiBand(aqi, lang).color);
-  // Pad the leading week so the columns line up on weekday rows (Mon = row 0).
-  const firstDow = (new Date(`${days[0].date}T00:00:00Z`).getUTCDay() + 6) % 7;
-  const blanks = Array.from({ length: firstDow }, (_, i) => <span key={`b${i}`} aria-hidden="true" className="size-2.5 rounded-sm" style={{ background: "transparent" }} />);
   const bcp = BCP47[lang];
+  const cellColor = (aqi: number | null): string => (aqi == null ? "rgba(255,255,255,0.06)" : aqiBand(aqi, lang).color);
+  const CELL = 10, GAP = 3, STEP = CELL + GAP;
+  const firstDow = (new Date(`${days[0].date}T00:00:00Z`).getUTCDay() + 6) % 7; // Mon = 0
+  const numCols = Math.ceil((firstDow + days.length) / 7);
+  const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m, 1)));
   const fmtDate = (d: string) => new Intl.DateTimeFormat(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+  // Month labels: place one where each new month first appears (at its column).
+  const labels: Array<{ col: number; text: string }> = [];
+  let prevMonth = -1;
+  days.forEach((d, i) => {
+    const m = Number(d.date.slice(5, 7)) - 1;
+    if (m !== prevMonth) {
+      const col = Math.floor((firstDow + i) / 7);
+      // avoid crowding: skip if the previous label is on an adjacent column
+      if (!labels.length || col - labels[labels.length - 1].col >= 3) labels.push({ col, text: monthShort(m) });
+      prevMonth = m;
+    }
+  });
+  const blanks = Array.from({ length: firstDow }, (_, i) => <span key={`b${i}`} aria-hidden="true" style={{ width: CELL, height: CELL }} />);
   return (
     <div className="mt-3 overflow-x-auto" dir="ltr">
-      <div className="grid grid-flow-col grid-rows-7 gap-[3px]" style={{ width: "max-content" }}>
-        {blanks}
-        {days.map((d) => (
-          <span
-            key={d.date}
-            className="size-2.5 rounded-sm"
-            style={{ background: cell(d.usAqi) }}
-            title={`${fmtDate(d.date)} · ${aht(lang, "lAqiMean")} ${d.usAqi == null ? "—" : fmtNum(Math.round(d.usAqi), bcp)}`}
-          />
-        ))}
+      <div style={{ width: numCols * STEP }}>
+        <div className="relative h-3.5 text-[9px] text-ink-dim">
+          {labels.map((l) => (
+            <span key={`${l.col}-${l.text}`} className="absolute top-0 tnum" style={{ left: l.col * STEP }}>{l.text}</span>
+          ))}
+        </div>
+        <div className="grid grid-flow-col grid-rows-7" style={{ gap: GAP }}>
+          {blanks}
+          {days.map((d) => (
+            <span
+              key={d.date}
+              className="rounded-sm"
+              style={{ width: CELL, height: CELL, background: cellColor(d.usAqi) }}
+              title={`${fmtDate(d.date)} · ${aht(lang, "lAqiMean")} ${d.usAqi == null ? "—" : fmtNum(Math.round(d.usAqi), bcp)}`}
+            />
+          ))}
+        </div>
       </div>
-      {/* Legend: AQI bands low → high */}
       <div className="mt-3 flex items-center gap-1.5 text-[9px] text-ink-dim">
         <span>{aqiBand(20, lang).label}</span>
-        {[20, 75, 125, 175, 250].map((a) => <span key={a} className="size-2.5 rounded-sm" style={{ background: aqiBand(a, lang).color }} aria-hidden="true" />)}
+        {[20, 75, 125, 175, 250].map((a) => <span key={a} className="rounded-sm" style={{ width: CELL, height: CELL, background: aqiBand(a, lang).color }} aria-hidden="true" />)}
         <span>{aqiBand(250, lang).label}</span>
       </div>
     </div>

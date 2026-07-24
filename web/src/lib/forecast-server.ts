@@ -385,7 +385,10 @@ export async function getAirHistoryDirect(lat: number, lon: number, revalidate =
   const startYear = Math.max(2013, curYear - 5); // European domain reaches 2013; global ~2022 (nulls dropped)
   const startDate = `${startYear}-01-01`;
   const endDate = new Date(now.getTime() - 864e5).toISOString().slice(0, 10); // yesterday (reanalysis latency)
-  const HOURLY = "pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,us_aqi";
+  // Only the pollutants the page actually renders (PM2.5/PM10/NO₂ for the WHO/EU panel, O₃ for the
+  // dataset, US AQI for the calendar) — dropping the unshown SO₂/CO trims the multi-year payload by
+  // ~30% (SO₂/CO simply aggregate to null). Keeps the response leaner for the fetch cache.
+  const HOURLY = "pm2_5,pm10,ozone,nitrogen_dioxide,us_aqi";
   const url = applyOpenMeteoKey(
     `${OM.air}?latitude=${lat}&longitude=${lon}&hourly=${HOURLY}&start_date=${startDate}&end_date=${endDate}&timezone=auto`,
   );
