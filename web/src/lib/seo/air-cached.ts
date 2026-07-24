@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { getAirQualityExtended, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
+import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -11,6 +11,16 @@ import { getAirQualityExtended, getForecastDirect, getHistoryDirect, getSnowDire
 export const getAirExtCached = cache(async (lat: number, lon: number) => {
   try {
     return await getAirQualityExtended(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** Multi-year historical air-quality climatology (/air-quality-history page). Long ISR window —
+ *  reanalysis data is effectively static — shared by generateMetadata (index gate) and render. */
+export const getAirHistoryCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getAirHistoryDirect(lat, lon);
   } catch {
     return null;
   }
