@@ -45,7 +45,17 @@ export const SEO_NATIVE = new Set([
   // The countries hub: title/description/heading + FAQ localized in all 33 languages
   // (countries-hub-i18n), so its twin is natively indexable too.
   "weather-countries",
+  // Hub-only native (see SEO_NATIVE_HUB_ONLY): the BARE /<lang>/<view> renders a localized twin,
+  // but the per-place sub-pages (/<lang>/<view>/<slug>) keep their EN-consolidated rewrite — they
+  // have no localized [slug] twin, so routing them natively would 404.
+  "climate", "weather-history", "weather-compare",
 ]);
+
+// SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/[lang]/<view>/page.tsx),
+// not the per-place sub-routes. For these, /<lang>/<view> renders the twin, but
+// /<lang>/<view>/<anything> falls through to the un-prefixed rewrite (the English sub-page, which
+// self-canonicalises). Everything else in SEO_NATIVE owns its whole /<lang>/<view>/… subtree.
+export const SEO_NATIVE_HUB_ONLY = new Set(["climate", "weather-history", "weather-compare"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -164,9 +174,15 @@ function route(req: NextRequest): NextResponse {
     // — the exact text a search result shows, on the site's most authoritative page. It now has a
     // native twin (app/[lang]/page.tsx) with its own metadata and hreflang cluster.
     if (SEO_LANGS.has(seg1) && (SEO_NATIVE.has(seg2) || seg2 === "")) {
-      const res = NextResponse.next();
-      res.cookies.set(COOKIE, seg1, { path: "/", maxAge: 31536000, sameSite: "lax" });
-      return res;
+      // Hub-only native views localize the BARE hub only; a sub-path (…/<view>/<slug>) has no
+      // localized twin, so let it fall through to the rewrite below (serves the English sub-page,
+      // which self-canonicalises) rather than 404 under app/[lang].
+      const hubOnlySubPath = SEO_NATIVE_HUB_ONLY.has(seg2) && parts.length > 3;
+      if (!hubOnlySubPath) {
+        const res = NextResponse.next();
+        res.cookies.set(COOKIE, seg1, { path: "/", maxAge: 31536000, sameSite: "lax" });
+        return res;
+      }
     }
     // App view (or /en[-US]/<seoRoute>, or the prefixed root): strip the prefix and
     // let the top-level route render. The URL bar keeps /<lang>/… — the client

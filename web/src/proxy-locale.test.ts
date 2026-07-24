@@ -163,6 +163,21 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(res.headers.get("location")).toBe("https://weathervio.com/fr/airport-weather");
   });
 
+  it("hub-only native: the bare /<lang>/climate renders the twin, /<lang>/climate/<city> rewrites", () => {
+    // The bare hub has a localized twin (200, no rewrite). A per-place sub-path has none, so it
+    // must fall through to the un-prefixed rewrite (the English sub-page) rather than 404.
+    const bare = proxy(req("/de/climate", al("de")));
+    expect(bare.status).toBe(200);
+    expect(bare.headers.get("x-middleware-rewrite")).toBeNull();
+
+    const sub = proxy(req("/de/climate/berlin", al("de")));
+    expect(sub.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/climate/berlin");
+
+    // A whole-subtree native view (weather, not hub-only) keeps its sub-paths native.
+    const weatherSub = proxy(req("/de/weather/germany/berlin", al("de")));
+    expect(weatherSub.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+
   it("never redirects the SEO tree — it is the English x-default", () => {
     for (const p of ["/weather/berlin", "/country/germany", "/air-quality/paris", "/pollen/rome"]) {
       expect(statusOf(req(p, al("de")))).toBe(200);

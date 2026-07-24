@@ -40,8 +40,11 @@ const CAT_LABEL: Record<string, string> = { rivals: "cmp.catRivals", holiday: "c
  *  what crawlers index); the client localizes every label to the app language via
  *  hubStrings — the same pattern as /about. The JSON-LD is emitted server-side by the
  *  page. A "Compare my city" CTA starts a live comparison from the user's location. */
-export function CompareHubView() {
-  const { code } = useLocale();
+// `lang` (optional): the localized /<lang>/weather-compare hub passes it so the SSR H1, intro
+// and pair list render in the route language (useLocale() returns "en" during SSR).
+export function CompareHubView({ lang }: { lang?: string } = {}) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
   const { place } = useLocation();
   const router = useRouter();
   const t = hubStrings(code);
