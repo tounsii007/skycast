@@ -9,6 +9,7 @@ import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
+import { SOLAR_PS_LOCALES } from "./solar-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -2129,5 +2130,12 @@ for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
 // Home-page hero (title / description / H1 / intro) per language. These were English in all 34
 // non-English locales — the very text a search result shows. See home-locales.ts.
 for (const [lang, m] of Object.entries(HOME_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native /solar-weather (solar PV) view strings per language (see solar-locales.ts). Merged last
+// so the dedicated file augments every locale; EN base + inline DE remain the fallback for any
+// language not yet filled.
+for (const [lang, m] of Object.entries(SOLAR_PS_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

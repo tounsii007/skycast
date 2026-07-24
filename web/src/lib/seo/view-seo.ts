@@ -627,6 +627,15 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
 // view-seo-locales.ts as one contiguous per-language block, so adding a language is a
 // single edit. The accessors below resolve inline → l10n → base language → English.
 import { VIEW_INTRO_L10N, VIEW_FAQ_L10N } from "./view-seo-locales";
+import { SOLAR_VIEW_LOCALES } from "./solar-view-locales";
+
+// The /solar-weather hub's native intro + FAQ per language live in their own dedicated file
+// (added in one pass); fold them into the shared l10n records so the accessors below resolve
+// them exactly like every other view. EN + DE stay inline in VIEW_SEO.solar above.
+for (const [lang, m] of Object.entries(SOLAR_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).solar = m.intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).solar = m.faq;
+}
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {

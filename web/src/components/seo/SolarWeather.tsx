@@ -14,7 +14,7 @@ import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
 import { analyzeSolar, co2AvoidedKg, type SkyClass, type SolarAnalysis } from "@/lib/solar";
-import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -98,18 +98,12 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     ? `${skyLabel} · ${ps(lang, "solar.specificYield")} ${n1(yieldToday)} kWh/kWp · ${ps(lang, "solar.cloudLoss")} ${loss}%`
     : `${ps(lang, "solar.night")} ${ps(lang, "solar.specificYield")} ${n1(yieldToday)} kWh/kWp.`;
 
-  // Today's output curve — one bar per daylight hour, height ∝ output, coloured by that hour's
-  // clear-sky index. Reuses the AQI page's interactive strip (client tooltip, SSR bars/labels).
-  const peakP = Math.max(0.001, a.today.peakPowerKwPerKwp);
-  const curveBars: HourBar[] = a.today.hours.map((h) => {
-    const hourKt = h.ghiClear > 0 ? Math.min(1, h.ghi / h.ghiClear) : 0;
-    const cls: SkyClass = hourKt >= 0.75 ? "clear" : hourKt >= 0.5 ? "partly" : hourKt >= 0.25 ? "cloudy" : "overcast";
-    return {
-      t: h.time,
-      pct: Math.max(4, Math.round((h.powerKwPerKwp / peakP) * 100)),
-      color: SKY_COLOR[cls],
-      label: `${hm(h.time)} · ${fmtNum(h.ghi, bcp)} W/m² · ${n1(h.powerKwPerKwp)} kW/kWp`,
-    };
+  // Today's output curve — the actual expected output as a gold area against the clear-sky
+  // envelope (the gap = the cloud loss, read directly). The clear-sky line is floored at the
+  // actual so the envelope always sits on or above the output (robust to GTI>GHI moments).
+  const curvePoints: SolarCurvePoint[] = a.today.hours.map((h) => {
+    const clearEst = (h.ghiClear / 1000) * sys.performanceRatio;
+    return { label: hm(h.time), actual: h.powerKwPerKwp, clear: Math.max(clearEst, h.powerKwPerKwp) };
   });
 
   // 7-day outlook bars.
@@ -260,8 +254,19 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
           </div>
         )}
 
-        {/* Today's hourly output curve. */}
-        {curveBars.length >= 2 && <HourlyBarStrip heading={ps(lang, "solar.curveHeading")} bars={curveBars} />}
+        {/* Today's output curve — actual vs clear-sky envelope. */}
+        {curvePoints.length >= 2 && (
+          <div className="mt-5">
+            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.curveHeading")}</div>
+            <SolarDayCurve
+              points={curvePoints}
+              bcp={bcp}
+              actualLegend={ps(lang, "solar.powerNow")}
+              clearLegend={ps(lang, "solar.clearSkyPotential")}
+              peakLabelText={`${ps(lang, "solar.peakPower")} · ${n1(a.today.peakPowerKwPerKwp)} kW/kWp`}
+            />
+          </div>
+        )}
       </section>
 
       {/* ── 7-day production outlook ─────────────────────────────────────────── */}
