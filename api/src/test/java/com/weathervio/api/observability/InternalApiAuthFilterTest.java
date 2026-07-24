@@ -100,6 +100,30 @@ class InternalApiAuthFilterTest {
         assertFalse(InternalApiAuthFilter.isProtectedPath("/api/v1/seoul;x=y"));
     }
 
+    @Test
+    void protectsPercentEncodedVariantsThatRouteToProtectedControllers() {
+        // getRequestURI() is NOT percent-decoded, but the DispatcherServlet routes on the decoded
+        // path — so an encoded character in a protected segment must NOT slip past the auth gate.
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/pu%73h/subscriptions")); // push
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/st%61ts/api"));           // stats
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/%70laces/top-world"));    // places
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/feed%62ack"));            // feedback
+        // Encoded matrix separator (%3B = ';') is stripped after decoding, too.
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/places%3Bx=y/top-world"));
+        // The bypass is closed end-to-end via shouldNotFilter (the servlet's own entry point).
+        assertFalse(new InternalApiAuthFilter(new ObjectMapper(), "t")
+                .shouldNotFilter(request("/api/v1/pu%73h/subscriptions")));
+    }
+
+    @Test
+    void decodingNeverInventsAProtectedPrefixForPublicRoutes() {
+        // A non-protected route stays non-protected after decoding (no over-blocking).
+        assertFalse(InternalApiAuthFilter.isProtectedPath("/api/v1/for%65cast")); // forecast
+        assertFalse(InternalApiAuthFilter.isProtectedPath("/api/v1/pu%73hy"));    // pushy (not push)
+        // A malformed trailing escape is kept literal, not mismatched into a protected root.
+        assertFalse(InternalApiAuthFilter.isProtectedPath("/api/v1/forecast%"));
+    }
+
     private static InternalApiAuthFilter filter(String token) {
         return new InternalApiAuthFilter(new ObjectMapper(), token);
     }

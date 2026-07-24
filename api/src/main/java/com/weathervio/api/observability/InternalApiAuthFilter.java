@@ -41,13 +41,51 @@ public class InternalApiAuthFilter extends OncePerRequestFilter {
     }
 
     static boolean isProtectedPath(String path) {
-        String normalizedPath = stripMatrixParameters(path);
+        // Match on the SAME view of the path the DispatcherServlet routes on: percent-decoded and
+        // matrix-parameter-stripped. getRequestURI() gives the RAW URI, so without decoding here a
+        // request to /api/v1/pu%73h/subscriptions would slip past this prefix check yet still be
+        // routed to the protected /api/v1/push controller — bypassing the internal-token gate.
+        String normalizedPath = stripMatrixParameters(decodePercentEncoding(path));
         for (String root : PROTECTED_ROOTS) {
             if (normalizedPath.equals(root) || normalizedPath.startsWith(root + "/")) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Percent-decode a raw request URI to the form the servlet container routes on, so the auth
+     * boundary can't be dodged by encoding an ordinary path character (e.g. {@code pu%73h} → push).
+     * Decodes {@code %XX} byte sequences as UTF-8; leaves everything else (including {@code +},
+     * which is literal in a path) untouched. Decoding is FAIL-SAFE for the boundary: it can only
+     * ever reveal MORE of the true path, never hide a protected prefix. Malformed escapes are kept
+     * literal. (Tomcat rejects an encoded slash {@code %2F} by default, so segment structure is
+     * preserved before this runs.)
+     */
+    static String decodePercentEncoding(String path) {
+        if (path == null) {
+            return "";
+        }
+        if (path.indexOf('%') < 0) {
+            return path;
+        }
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(path.length());
+        for (int i = 0; i < path.length(); i++) {
+            char ch = path.charAt(i);
+            if (ch == '%' && i + 2 < path.length()) {
+                int hi = Character.digit(path.charAt(i + 1), 16);
+                int lo = Character.digit(path.charAt(i + 2), 16);
+                if (hi >= 0 && lo >= 0) {
+                    out.write((hi << 4) + lo);
+                    i += 2;
+                    continue;
+                }
+            }
+            byte[] chBytes = String.valueOf(ch).getBytes(StandardCharsets.UTF_8);
+            out.write(chBytes, 0, chBytes.length);
+        }
+        return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 
     /**
