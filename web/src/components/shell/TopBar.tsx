@@ -329,19 +329,26 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
   return (
     <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
-      <div className="flex items-center gap-3">
+      {/* flex-wrap: on the narrowest phones the brand + control cluster can't share one line, so
+          the cluster wraps to its own full-width row (justify-end below) instead of the trailing
+          Info/legal menu being clipped off the right edge by body{overflow-x:hidden}. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       {/* Below lg the sidebar (which carries the wordmark) is hidden, so show the app
           icon + name here. On lg+ the sidebar owns the brand and this is hidden. */}
       <Link href={localePath("/", code)} aria-label="Weathervio" className="flex shrink-0 items-center gap-2 lg:hidden">
         <BrandMark id="topbar-logo" className="size-8 rounded-xl shadow-md shadow-brand/25" />
-        <span className="text-base font-bold tracking-tight text-ink">Weathervio</span>
+        {/* The wordmark is the biggest single space consumer in this row. Below md the brand +
+            five controls (incl. the Info/legal menu) overflowed the viewport on phones, and the
+            trailing Info menu got clipped by body{overflow-x:hidden}. Show the wordmark only from
+            md up (where it provably fits); the logo mark alone carries the brand on phones. */}
+        <span className="hidden text-base font-bold tracking-tight text-ink md:inline">Weathervio</span>
       </Link>
       {/* Desktop place label — lives in the top row; on mobile it moves to its own row below. */}
       <div className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
         {renderPlace()}
       </div>
 
-      <div className="ms-auto flex shrink-0 items-center gap-2">
+      <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
         {/* Inline search — only on wide (lg+) viewports. Below lg it drops to the
             full-width row beneath the bar (see end of header) so it never squeezes
             the place name out of the top bar. */}
@@ -392,13 +399,12 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <ThemeToggle />
 
-        {/* On ultra-narrow legacy phones (<360px, e.g. iPhone SE 1st gen) the four
-            controls squeeze the place name to zero width. The Info menu only holds
-            legal links that are ALSO in the footer, so hide it below 360px to give
-            the city name room; it returns from 360px up. */}
-        <div className="hidden min-[360px]:block">
-          <InfoMenu />
-        </div>
+        {/* The Info menu carries the legal pages (imprint / privacy / contact / about) — those
+            must be reachable at EVERY width. It used to be hidden below 360px to give the city
+            name room, but below lg the city name is on its own full-width row (see below), so it
+            never competed with this control row. With the wordmark now md-gated, all five controls
+            fit down to the narrowest phones, so the legal menu is always shown. */}
+        <InfoMenu />
       </div>
       </div>
 
