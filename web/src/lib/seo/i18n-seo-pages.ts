@@ -9,6 +9,7 @@ import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
+import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -2170,5 +2171,11 @@ for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
 // Home-page hero (title / description / H1 / intro) per language. These were English in all 34
 // non-English locales — the very text a search result shows. See home-locales.ts.
 for (const [lang, m] of Object.entries(HOME_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native flood/river (hydro.*, flood.*, river.*) translations for all SEO languages. EN + DE
+// keep their inline copy above; this merges the other 32 (any missing key falls back to EN).
+for (const [lang, m] of Object.entries(FLOOD_HYDRO_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

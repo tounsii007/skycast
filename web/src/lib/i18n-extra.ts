@@ -11,6 +11,7 @@
  */
 
 import { LOCALE_UI } from "./i18n-locales";
+import { FLOOD_PAGE_LOCALES } from "./flood-page-locales";
 
 type Dict = Record<string, string>;
 
@@ -24373,3 +24374,8 @@ EXTRA["en-US"] = EXTRA.en;
 // Languages added via the i18n-locales modules (ja, zh, ko, vi, …): merge their
 // machine-first UI strings so t() and the coverage gate resolve them like any locale.
 for (const [loc, dict] of Object.entries(LOCALE_UI)) EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+
+// Native flood/river HUB titles/descriptions (page.floodRisk*/page.riverWeather*) for all SEO
+// languages. EN + DE are inline above; this merges the other 32 so the hubs are natively
+// localized rather than English-fallback. Merged LAST so nothing overrides these keys.
+for (const [loc, dict] of Object.entries(FLOOD_PAGE_LOCALES)) EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };

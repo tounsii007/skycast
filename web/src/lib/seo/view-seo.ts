@@ -666,6 +666,17 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
 // view-seo-locales.ts as one contiguous per-language block, so adding a language is a
 // single edit. The accessors below resolve inline → l10n → base language → English.
 import { VIEW_INTRO_L10N, VIEW_FAQ_L10N } from "./view-seo-locales";
+import { FLOOD_VIEW_INTRO, FLOOD_VIEW_FAQ } from "./flood-view-locales";
+
+// Merge the native flood-risk / river-weather hub intro + FAQ translations (all 32 non-EN/DE
+// SEO languages) into the shared L10N tables so isViewTranslated() + viewIntro()/viewFaqItems()
+// resolve them like any other view. EN + DE live inline in VIEW_SEO above.
+for (const [lang, byView] of Object.entries(FLOOD_VIEW_INTRO)) {
+  VIEW_INTRO_L10N[lang] = { ...(VIEW_INTRO_L10N[lang] ?? {}), ...byView };
+}
+for (const [lang, byView] of Object.entries(FLOOD_VIEW_FAQ)) {
+  VIEW_FAQ_L10N[lang] = { ...(VIEW_FAQ_L10N[lang] ?? {}), ...byView };
+}
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {

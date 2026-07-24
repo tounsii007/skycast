@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { resolveRiverPlace } from "@/lib/flood-rivers";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -20,7 +21,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) return { title: "Flood risk — not found" };
-  const city = await resolveCityAny(slug);
+  const city = resolveRiverPlace(slug) ?? (await resolveCityAny(slug));
   if (!city) return { title: "Flood risk — location not found" };
   const country = countryName(city.countryCode);
   const title = ps(lang, "flood.metaTitle", { city: city.name });
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedFloodRiskPage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) notFound();
-  const city = await resolveCityAny(slug);
+  const city = resolveRiverPlace(slug) ?? (await resolveCityAny(slug));
   if (!city) notFound();
   return <RiverFlood city={city} lang={lang} slug={slug} variant="flood" />;
 }
