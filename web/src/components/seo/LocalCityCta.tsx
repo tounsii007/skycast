@@ -25,7 +25,7 @@ function countrySlugOf(cc: string): string {
   }
 }
 
-export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality"; labelKey: string }) {
+export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality" | "flood-risk" | "river-weather"; labelKey: string }) {
   const { place } = useLocation();
   const { code, t } = useLocale();
   const [target, setTarget] = useState<{ href: string; name: string } | null>(null);

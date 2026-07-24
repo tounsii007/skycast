@@ -5,7 +5,7 @@
 // hubs out of the "thin ~250-word template" tier. English (the hubs are self-canonical /en);
 // localize later alongside view-seo, consistent with the other hub copy.
 
-type HubView = "air-quality" | "pollen" | "climate";
+type HubView = "air-quality" | "pollen" | "climate" | "flood-risk" | "river-weather";
 
 interface Band {
   label: string;
@@ -102,6 +102,52 @@ const CONTENT: Record<HubView, GuideContent> = {
     ],
     sourceTitle: "Data & method",
     source: "Normals are derived from ECMWF ERA5 reanalysis. For short-range recent weather see the per-city history pages, and for what to expect on a trip see the best-time-to-visit pages, which score each month for comfort.",
+  },
+  "flood-risk": {
+    heading: "How to read the flood-risk view",
+    lead: [
+      "River flood risk here is derived from simulated river discharge — the volume of water passing a point each second, in cubic metres per second (m³/s). Each per-place page snaps to the nearest modelled river channel and reads its current flow, then compares it with the river’s own multi-decade history to judge whether it is low, normal or running high.",
+      "The risk band is the honest part: it compares a plausible near-term flow (the ensemble upper bound over the next month) against the river’s estimated 2-, 5- and 20-year flood levels. A river sitting low in summer reads “Low” even though its seven-month envelope always includes a high-flow winter tail. This is model guidance for early awareness — official warnings, shown separately, always take precedence.",
+    ],
+    scaleTitle: "How the flood-risk band is set",
+    bands: [
+      { label: "Low", range: "below the 2-year flood", note: "Flows are within the normal range; no flood signal in the next month." },
+      { label: "Elevated", range: "≥ 2-year flood", note: "A plausible near-term flow reaches the 2-year level — worth watching." },
+      { label: "High", range: "≥ 5-year flood", note: "The ensemble reaches the 5-year level within the month; follow official warnings closely." },
+      { label: "Very high", range: "≥ 20-year flood", note: "The ensemble reaches the 20-year level; act on official warnings and civil-protection guidance." },
+    ],
+    termsTitle: "Key terms",
+    terms: [
+      { term: "River discharge", def: "The volume of water passing a point each second (m³/s). It rises with rain and snowmelt and falls in dry spells." },
+      { term: "Return level", def: "A “2-year flood” is a flow exceeded on average once every two years, estimated from the annual peak flows in the model record. These are statistical estimates, not official design values." },
+      { term: "Ensemble spread", def: "The 50-member GloFAS forecast, shown as a min–max and 25th–75th-percentile band around the median — it widens as forecast uncertainty grows." },
+      { term: "Percentile", def: "Where today’s flow sits within the river’s full historical distribution; 100% would be the highest flow on record." },
+    ],
+    sourceTitle: "Data & method",
+    source: "River discharge is simulated by the Copernicus Emergency Management Service Global Flood Awareness System (GloFAS) via Open-Meteo — a reanalysis from the 1980s–1990s onward with an ensemble forecast to about seven months, updated daily. It is not an official flood forecast and does not replace warnings from your national flood authority.",
+  },
+  "river-weather": {
+    heading: "How to read the river-weather view",
+    lead: [
+      "River weather describes how full the river running through a place is flowing, and how that compares with its normal rhythm through the year. It reads the same GloFAS model as the flood view, but framed around everyday flow rather than flood risk — useful for paddlers, anglers, hydrologists and anyone who watches a local river.",
+      "Each per-place page shows the current discharge against the seasonal normal, a 7/30/90-day trend, the ensemble forecast, and a month-by-month flow pattern that reveals when the river’s high-water and low-water seasons fall.",
+    ],
+    scaleTitle: "What the flow figures tell you",
+    bands: [
+      { label: "Well below normal", range: "low percentile", note: "Drought or a dry spell; the river is running thin for the season." },
+      { label: "Near normal", range: "mid percentile", note: "Typical flow for this river at this time of year." },
+      { label: "Above normal", range: "high percentile", note: "Swollen by rain or snowmelt; running fuller than usual." },
+      { label: "High-water season", range: "seasonal peak", note: "The months when this particular river typically runs highest." },
+    ],
+    termsTitle: "Key terms",
+    terms: [
+      { term: "Discharge (m³/s)", def: "The volume of water passing each second — the standard measure of how full a river is running." },
+      { term: "Seasonal normal", def: "The average discharge for the current calendar month across the historical record, so “high” is judged against the right time of year." },
+      { term: "Trend", def: "The percent change in discharge over the last 7, 30 and 90 days — a rising, falling or steady river." },
+      { term: "Ensemble forecast", def: "The GloFAS ensemble outlook, with the near-term spread shown in detail and uncertainty widening with lead time." },
+    ],
+    sourceTitle: "Data & method",
+    source: "Discharge is simulated by the Copernicus Emergency Management Service GloFAS model via Open-Meteo, consistent worldwide and updated daily. These are model figures, not readings from a physical gauge; for official river levels consult your national hydrological service.",
   },
 };
 
