@@ -13,7 +13,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { fmtNum } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -145,40 +145,54 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
         </div>
       </aside>
 
-      {/* RISK / FLOW STATUS */}
-      <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
-        <div className="flex items-center gap-4">
-          <span className="relative grid size-16 shrink-0 place-items-center">
-            <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={64} />
-            <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: riskColor }}>{data.percentile != null ? `${round(data.percentile)}%` : "—"}</span>
-          </span>
+      {/* RISK / FLOW-STATUS HERO — the visual centrepiece: risk band + big current discharge. */}
+      <section className="relative overflow-hidden rounded-3xl p-6" aria-label={pv("riskSection")} style={{ background: `linear-gradient(135deg, ${tint(riskColor, 10)}, transparent 72%)`, border: `1px solid ${tint(riskColor, 22)}` }}>
+        <span className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full opacity-25 blur-3xl" style={{ background: riskColor }} aria-hidden="true" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pv("riskSection")}</div>
-            <div className="text-lg font-semibold" style={{ color: riskColor }}>{riskLabel}</div>
-            <div className="max-w-lg text-sm text-ink-dim">{riskLead}</div>
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-dim">{pv("riskSection")}</div>
+            <div className="mt-1.5">
+              <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-base font-bold" style={{ background: tint(riskColor, 14), color: riskColor }}>
+                <span className="size-2.5 rounded-full" style={{ background: riskColor }} aria-hidden="true" />
+                {riskLabel}
+              </span>
+            </div>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">{riskLead}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-5">
+            <div className="text-right">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("current")}</div>
+              <div className="tnum text-4xl font-bold leading-none text-ink">{dnum(data.current, bcp)}<span className="ml-1 text-sm font-normal text-ink-dim">{data.units}</span></div>
+              <div className="mt-1 text-xs font-medium" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>{stand}</div>
+            </div>
+            <span className="relative grid size-20 shrink-0 place-items-center">
+              <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={80} />
+              <span className="absolute flex flex-col items-center leading-none">
+                <span className="tnum text-lg font-bold" style={{ color: riskColor }}>{data.percentile != null ? round(data.percentile) : "—"}</span>
+                <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-wide text-ink-dim">pctl</span>
+              </span>
+            </span>
           </div>
         </div>
       </section>
 
-      {/* CURRENT LEVEL + SCALE */}
+      {/* RIVER LEVEL IN CONTEXT — scale with return-level markers + supporting stats. */}
       <section className="rounded-3xl glass p-5" aria-label={h("currentSection")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("current")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(data.current, bcp)} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("seasonalNormal")}</div>
+            <div className="tnum mt-1 text-xl font-semibold text-ink">{data.seasonalNormal != null ? dnum(data.seasonalNormal, bcp) : "—"} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("deviation")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
+            <div className="tnum mt-1 text-xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
               {dev == null ? "—" : `${dev > 0 ? "+" : ""}${round(dev)}%`}
             </div>
-            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}: {dnum(data.seasonalNormal, bcp)} {data.units}</div>}
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("percentile")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{data.percentile != null ? `${round(data.percentile)}%` : "—"}</div>
+            <div className="tnum mt-1 text-xl font-semibold text-ink">{data.percentile != null ? `${round(data.percentile)}%` : "—"}</div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{ref}</div>
           </div>
         </div>
