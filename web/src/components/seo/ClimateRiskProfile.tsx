@@ -1,44 +1,57 @@
-// Shared server-rendered body of a city climate-risk profile. Used by the per-city page
-// (/climate-risk/[slug]) and available to the localized twin. Renders fully in SSR HTML —
-// no client JS — so the warming-stripes hero, every figure and the diverging risk bars are
+// Shared server-rendered body of a city climate-risk profile — localizable. Used by the
+// per-city page (/climate-risk/[slug]) and its /<lang> twin. Renders fully in SSR HTML (no
+// client JS) so the warming-stripes hero, every figure and the diverging risk bars are
 // crawlable. Data: multi-model CMIP6 consensus (see climate-projection-server).
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { localizedCountry } from "@/lib/place-i18n";
 import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-projection";
 import type { ClimateRiskBrief } from "@/lib/climate-projection-server";
-import { METRIC_META, METRIC_GROUPS, TREND_PHRASE, TREND_WORD, riskColor, senseBadge, stripeColor } from "@/lib/seo/climate-risk-labels";
+import { crt, fillCr, type CrStrings } from "@/lib/seo/climate-risk-i18n";
+import { METRIC_GROUPS, fmtMetric, riskColor, senseBadgeClass, senseLabel, stripeColor } from "@/lib/seo/climate-risk-labels";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { BCP47 } from "@/lib/seo/i18n-seo";
+import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
+const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
+
+/** Localized "the X model" / "an N-model consensus" phrase, shared by prose + FAQ. */
+function modelPhrase(t: CrStrings, brief: ClimateRiskBrief): string {
+  return brief.models.length > 1 ? fillCr(t.modelMulti, { n: brief.models.length }) : fillCr(t.modelSingle, { model: brief.model });
+}
 
 /** Build the FAQ shown on the page — kept in sync with the FAQ JSON-LD (same array). */
-export function climateRiskFaqs(city: City, country: string, brief: ClimateRiskBrief) {
+export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: string) {
+  const t = crt(lang);
   const byKey = new Map(brief.metrics.map((m) => [m.key, m]));
   const heat = byKey.get("heat");
   const trop = byKey.get("tropicalNights");
   const cooling = byKey.get("cooling");
-  const modelText = brief.models.length > 1 ? `a ${brief.models.length}-model CMIP6 consensus` : `the ${brief.model} climate model`;
+  const model = modelPhrase(t, brief);
+  const base = { city: city.name, warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
   return [
-    { q: `How much will ${city.name} warm by 2050?`, a: `Downscaled CMIP6 projections put the annual-mean warming of ${city.name} at about ${signed(brief.warming, 1)}°C between the ${brief.baselinePeriod.start}–${brief.baselinePeriod.end} baseline and the ${brief.futurePeriod.start}–${brief.futurePeriod.end} period, from ${modelText}.` },
-    ...(heat ? [{ q: `Will ${city.name} get more hot days?`, a: `Hot days (daily maximum of 30 °C or more) are projected to go from about ${METRIC_META.heat.fmt(heat.baseline)} a year in the baseline to ${METRIC_META.heat.fmt(heat.future)} by mid-century — ${TREND_WORD[heat.trend]}.` }] : []),
-    ...(trop ? [{ q: `Are tropical nights increasing in ${city.name}?`, a: `Tropical nights (when the temperature stays at 20 °C or above) shift from about ${METRIC_META.tropicalNights.fmt(trop.baseline)} to ${METRIC_META.tropicalNights.fmt(trop.future)} a year — ${TREND_WORD[trop.trend]} — which matters for sleep, health and night-time cooling.` }] : []),
-    ...(cooling ? [{ q: `How does cooling energy demand change in ${city.name}?`, a: `Cooling degree-days (a proxy for air-conditioning demand) move from about ${METRIC_META.cooling.fmt(cooling.baseline)} to ${METRIC_META.cooling.fmt(cooling.future)} — ${TREND_WORD[cooling.trend]} — while heating demand falls.` }] : []),
-    { q: `Where does this climate-risk data come from?`, a: `It compares two 30-year windows from Open-Meteo's downscaled CMIP6 climate API (${modelText}, ~20 km resolution): a ${brief.baselinePeriod.start}–${brief.baselinePeriod.end} baseline and a ${brief.futurePeriod.start}–${brief.futurePeriod.end} projection. Indicators follow standard ETCCDI threshold-day and WMO degree-day definitions.` },
+    { q: fillCr(t.faqWarmQ, base), a: fillCr(t.faqWarmA, base) },
+    ...(heat ? [{ q: fillCr(t.faqHeatQ, base), a: fillCr(t.faqHeatA, { ...base, base: fmtMetric("heat", heat.baseline, lang), fut: fmtMetric("heat", heat.future, lang), word: t.trend[heat.trend].word }) }] : []),
+    ...(trop ? [{ q: fillCr(t.faqTropQ, base), a: fillCr(t.faqTropA, { ...base, base: fmtMetric("tropicalNights", trop.baseline, lang), fut: fmtMetric("tropicalNights", trop.future, lang), word: t.trend[trop.trend].word }) }] : []),
+    ...(cooling ? [{ q: fillCr(t.faqCoolQ, base), a: fillCr(t.faqCoolA, { ...base, base: fmtMetric("cooling", cooling.baseline, lang), fut: fmtMetric("cooling", cooling.future, lang), word: t.trend[cooling.trend].word }) }] : []),
+    { q: t.faqSrcQ, a: fillCr(t.faqSrcA, base) },
   ];
 }
 
-export function ClimateRiskProfile({ city, slug, brief }: { city: City; slug: string; brief: ClimateRiskBrief }) {
-  const country = countryName(city.countryCode);
+export function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: City; slug: string; brief: ClimateRiskBrief; lang?: string }) {
+  const t = crt(lang);
+  const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const byKey = new Map(brief.metrics.map((m) => [m.key, m]));
   const warming = brief.warming;
   const nModels = brief.models.length;
   const grid = brief.metrics.filter((m) => m.key !== "meanTemp");
 
-  // Risk summary — how many indicators read as a rising hazard vs easing.
   const nAdverse = grid.filter((m) => m.sense === "adverse").length;
   const nBenign = grid.filter((m) => m.sense === "benign").length;
 
@@ -46,24 +59,26 @@ export function ClimateRiskProfile({ city, slug, brief }: { city: City; slug: st
     .filter((m) => trendMagnitude(m.trend) >= 2)
     .sort((a, b) => trendMagnitude(b.trend) - trendMagnitude(a.trend))
     .slice(0, 3)
-    .map((m) => `${METRIC_META[m.key].label.toLowerCase()} ${TREND_WORD[m.trend]}`);
-  const modelPhrase = nModels > 1 ? `a ${nModels}-model regional-climate consensus` : `the ${brief.model} regional climate model`;
+    // Keep the indicator label verbatim (no lower-casing): German and many other languages
+    // capitalise common nouns, so an English-style lower-case transform would be ungrammatical.
+    .map((m) => `${t.metrics[m.key].label} ${t.trend[m.trend].word}`);
   const summary =
-    `By 2050, the climate of ${city.name}, ${country} is projected to warm by about ${signed(warming, 1)}°C in the annual mean, ` +
-    `comparing a ${brief.baselinePeriod.start}–${brief.baselinePeriod.end} baseline with a ${brief.futurePeriod.start}–${brief.futurePeriod.end} projection from ${modelPhrase}. ` +
-    (movers.length ? `The clearest shifts: ${movers.join(", ")}.` : "");
+    fillCr(t.summaryLead, { city: city.name, country, warming: signed(warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
+    (movers.length ? fillCr(t.summaryShifts, { movers: movers.join(", ") }) : "");
 
-  const faqs = climateRiskFaqs(city, country, brief);
+  const enCountry = countryName(city.countryCode);
+  const home = tstr(lang, "nav.home");
+  const faqs = climateRiskFaqs(city, brief, lang);
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate risk", url: `/climate-risk/${citySlug(city)}` }]),
-    placeLd(city),
-    webPageLd({ path: `/climate-risk/${citySlug(city)}`, name: `${city.name} climate risk to 2050`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    trailLd([{ name: home, url: `${prefix}/` }, { name: city.name, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
+    placeLd(city, prefix),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
     datasetLd({
       name: `${city.name} climate-change risk indicators to 2050`,
-      description: `Projected change in heat, tropical nights, frost, precipitation, drought, heavy rain, cooling and heating demand, growing season and soil moisture for ${city.name}, ${country}, from downscaled CMIP6 climate models (${brief.model}).`,
-      path: `/climate-risk/${citySlug(city)}`,
+      description: `Projected change in heat, tropical nights, frost, precipitation, drought, heavy rain, cooling and heating demand, growing season and soil moisture for ${city.name}, ${enCountry}, from downscaled CMIP6 climate models (${brief.model}).`,
+      path: `${prefix}/climate-risk/${citySlug(city)}`,
       temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
-      spatialPlace: `${city.name}, ${country}`,
+      spatialPlace: `${city.name}, ${enCountry}`,
       variables: ["Hot days (≥30°C)", "Tropical nights (≥20°C)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Topsoil moisture"],
       dateModified: new Date().toISOString(),
     }),
@@ -76,49 +91,56 @@ export function ClimateRiskProfile({ city, slug, brief }: { city: City; slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={cityPath(city)} className="transition hover:text-ink">{city.name}</Link>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{city.name}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">Climate risk</span>
+        <span className="text-ink-soft">{t.crumb}</span>
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Climate risk profile — {city.name}, {country}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{fillCr(t.h1, { city: city.name, country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
-      <WarmingHero brief={brief} nAdverse={nAdverse} nBenign={nBenign} cityName={city.name} />
+      <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={city.name} />
 
-      {/* Grouped risk indicators */}
       {METRIC_GROUPS.map((group) => {
         const items = group.keys.map((k) => byKey.get(k)).filter((m): m is RiskMetric => !!m);
         if (items.length === 0) return null;
         return (
-          <section key={group.title} className="rounded-3xl glass p-5" aria-label={group.title}>
-            <h2 className="text-sm font-semibold text-ink">{group.title}</h2>
+          <section key={group.titleKey} className="rounded-3xl glass p-5" aria-label={t[group.titleKey]}>
+            <h2 className="text-sm font-semibold text-ink">{t[group.titleKey]}</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {items.map((m) => (
-                <MetricCard key={m.key} m={m} nModels={nModels} />
+                <MetricCard key={m.key} m={m} t={t} lang={lang} nModels={nModels} />
               ))}
             </div>
           </section>
         );
       })}
 
-      <section className="rounded-3xl glass p-5" aria-label="How this is calculated">
-        <h2 className="text-sm font-semibold text-ink">How these figures are calculated</h2>
+      <section className="rounded-3xl glass p-5" aria-label={t.howTitle}>
+        <h2 className="text-sm font-semibold text-ink">{t.howTitle}</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">
-          Two 30-year windows are pulled for {city.name} from Open-Meteo&rsquo;s downscaled CMIP6 climate models{nModels > 1 ? ` (${brief.models.join(", ")})` : ` (${brief.model})`}, at about 20&#8201;km resolution: a {brief.baselinePeriod.start}&ndash;{brief.baselinePeriod.end} baseline and a {brief.futurePeriod.start}&ndash;{brief.futurePeriod.end}{" "}projection. Each indicator is computed per year and averaged over its window{nModels > 1 ? ", then averaged across the models to a consensus" : ""}{" "}— the threshold-day counts follow the standard ETCCDI definitions (a &ldquo;hot day&rdquo; is a daily maximum of 30&#8201;°C or more; a &ldquo;tropical night&rdquo; a daily minimum of 20&#8201;°C or more), and cooling / heating demand use degree-days about an 18&#8201;°C base. A climate projection is a plausible scenario, not a forecast: treat the direction and relative strength of each shift as the signal, not the exact figure.
+          {fillCr(t.howBody, {
+            city: city.name,
+            models: brief.models.join(", "),
+            b1: brief.baselinePeriod.start,
+            b2: brief.baselinePeriod.end,
+            f1: brief.futurePeriod.start,
+            f2: brief.futurePeriod.end,
+            consensus: nModels > 1 ? t.howConsensus : "",
+          })}
         </p>
       </section>
 
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: city.name })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
-          <Link href={`/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate averages</Link>
-          <Link href={`/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
+          <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
+          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>
         </div>
       </section>
 
@@ -126,51 +148,86 @@ export function ClimateRiskProfile({ city, slug, brief }: { city: City; slug: st
       <FaqList faqs={faqs} />
       <AdBanner />
       <AdMobileBanner />
-      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Climate-change indicators from downscaled CMIP6 models · Data: Open-Meteo climate API.</Link>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.footer}</Link>
+    </div>
+  );
+}
+
+/** Localized data-less fallback (climate API briefly unreachable) — structural LD + onward links,
+ *  never a 404 (a transient upstream failure must not 404 an otherwise-valid city). */
+export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; slug: string; lang?: string }) {
+  const t = crt(lang);
+  const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const home = tstr(lang, "nav.home");
+  const fbLd = jsonLdScript([
+    trailLd([{ name: home, url: `${prefix}/` }, { name: city.name, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
+    placeLd(city, prefix),
+    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: city.name, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+  ]);
+  return (
+    <div className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{city.name}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{t.crumb}</span>
+      </nav>
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{fillCr(t.h1, { city: city.name, country })}</h1>
+        <p className="mt-2 max-w-2xl text-sm text-ink-soft">{fillCr(t.fallbackLead, { city: city.name })}</p>
+      </header>
+      <div className="flex flex-wrap gap-2">
+        <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
+        <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
+      </div>
     </div>
   );
 }
 
 /** Hero: the warming-stripes band (Ed-Hawkins style) + headline warming + risk-summary chips. */
-function WarmingHero({ brief, nAdverse, nBenign, cityName }: { brief: ClimateRiskBrief; nAdverse: number; nBenign: number; cityName: string }) {
+function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: ClimateRiskBrief; t: CrStrings; lang: string; nAdverse: number; nBenign: number; cityName: string }) {
   const stripes = brief.stripes;
   const baselineStripes = stripes.filter((s) => s.year <= brief.baselinePeriod.end);
   const baseMean = baselineStripes.length ? baselineStripes.reduce((a, s) => a + s.temp, 0) / baselineStripes.length : 0;
   const meanTemp = brief.metrics.find((m) => m.key === "meanTemp");
 
   return (
-    <section className="overflow-hidden rounded-3xl glass" aria-label="Warming to 2050">
+    <section className="overflow-hidden rounded-3xl glass" aria-label={t.stripesCaption}>
       {stripes.length > 4 && (
         <div>
-          <div className="flex h-24 w-full" role="img" aria-label={`Annual mean temperature for ${cityName}, ${stripes[0].year} to ${stripes.at(-1)!.year}, cool blue to warm red`}>
+          <div className="flex h-24 w-full" role="img" aria-label={fillCr(t.stripesAria, { city: cityName, y1: stripes[0].year, y2: stripes.at(-1)!.year })}>
             {stripes.map((s) => (
               <div key={s.year} className="h-full flex-1" style={{ backgroundColor: stripeColor(s.temp - baseMean) }} title={`${s.year}: ${s.temp.toFixed(1)}°C`} />
             ))}
           </div>
           <div className="flex justify-between px-4 pt-1.5 text-[10px] text-ink-dim">
             <span>{stripes[0].year}</span>
-            <span className="uppercase tracking-wide">Annual mean temperature · warming stripes</span>
+            <span className="uppercase tracking-wide">{t.stripesCaption}</span>
             <span>{stripes.at(-1)!.year}</span>
           </div>
         </div>
       )}
       <div className="flex flex-wrap items-end justify-between gap-4 p-5">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">Projected warming by {brief.futurePeriod.end + 1}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{fillCr(t.heroEyebrow, { year: brief.futurePeriod.end + 1 })}</div>
           <div className="tnum mt-1 text-4xl font-bold tracking-tight" style={{ color: meanTemp ? riskColor(meanTemp) : "#e2593d" }}>
             {signed(brief.warming, 1)}°C
           </div>
           <div className="mt-1 text-xs text-ink-soft">
-            annual mean, {brief.baselinePeriod.start}–{brief.baselinePeriod.end} → {brief.futurePeriod.start}–{brief.futurePeriod.end}
-            {brief.models.length > 1 && <span className="ml-1 text-ink-dim">· {brief.models.length}-model consensus</span>}
+            {fillCr(t.heroSub, { b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end })}
+            {brief.models.length > 1 && <span className="ml-1 text-ink-dim">· {fillCr(t.consensusInline, { n: brief.models.length })}</span>}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
           {nAdverse > 0 && (
-            <span className="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300 ring-1 ring-rose-400/25">{nAdverse} rising {nAdverse === 1 ? "hazard" : "hazards"}</span>
+            <span className="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300 ring-1 ring-rose-400/25">{nAdverse} {t.hazardsChip}</span>
           )}
           {nBenign > 0 && (
-            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/25">{nBenign} easing</span>
+            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/25">{nBenign} {t.easingChip}</span>
           )}
         </div>
       </div>
@@ -180,46 +237,41 @@ function WarmingHero({ brief, nAdverse, nBenign, cityName }: { brief: ClimateRis
 
 /** One risk indicator: baseline → future values, a diverging strength bar, sense badge and
  *  (for the ensemble) a model-agreement confidence dot row. */
-function MetricCard({ m, nModels }: { m: RiskMetric; nModels: number }) {
-  const meta = METRIC_META[m.key];
+function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang: string; nModels: number }) {
   const color = riskColor(m);
-  const badge = senseBadge(m.sense);
   const dir = trendDirection(m.trend);
-  const mag = trendMagnitude(m.trend); // 0..4
-  const pct = (mag / 4) * 50; // half-track for the strongest shift
+  const mag = trendMagnitude(m.trend);
+  const pct = (mag / 4) * 50;
   const agreeN = m.agreement != null ? Math.round(m.agreement * nModels) : null;
+  const phrase = t.trend[m.trend].phrase;
 
   return (
     <div className="inset-surface rounded-2xl p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-ink">{meta.label}</div>
-          <div className="text-[11px] text-ink-dim">{meta.sub}</div>
+          <div className="text-sm font-semibold text-ink">{t.metrics[m.key].label}</div>
+          <div className="text-[11px] text-ink-dim">{t.metrics[m.key].sub}</div>
         </div>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ${badge.cls}`}>{badge.label}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ${senseBadgeClass(m.sense)}`}>{senseLabel(m.sense, t)}</span>
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="tnum text-lg font-bold text-ink" style={{ color }}>{meta.fmt(m.future)}</span>
-        <span className="text-[11px] text-ink-dim">from {meta.fmt(m.baseline)}</span>
+        <span className="tnum text-lg font-bold text-ink" style={{ color }}>{fmtMetric(m.key, m.future, lang)}</span>
+        <span className="text-[11px] text-ink-dim">{fillCr(t.fromLabel, { v: fmtMetric(m.key, m.baseline, lang) })}</span>
         {m.deltaPct != null && Math.abs(m.deltaPct) >= 1 && (
           <span className="tnum ml-auto text-[11px] font-medium" style={{ color }}>{signed(m.deltaPct, 0)}%</span>
         )}
       </div>
 
-      {/* Diverging strength bar: centre line, fill grows left (falling) or right (rising). */}
-      <div className="relative mt-2.5 h-2 rounded-full bg-white/5" role="img" aria-label={`${meta.label}: ${TREND_PHRASE[m.trend]}`}>
+      <div className="relative mt-2.5 h-2 rounded-full bg-white/5" role="img" aria-label={`${t.metrics[m.key].label}: ${phrase}`}>
         <div className="absolute inset-y-0 left-1/2 w-px bg-white/25" />
-        <div
-          className="absolute inset-y-0 rounded-full"
-          style={{ backgroundColor: color, width: `${pct}%`, left: dir >= 0 ? "50%" : undefined, right: dir < 0 ? "50%" : undefined }}
-        />
+        <div className="absolute inset-y-0 rounded-full" style={{ backgroundColor: color, width: `${pct}%`, left: dir >= 0 ? "50%" : undefined, right: dir < 0 ? "50%" : undefined }} />
       </div>
 
       <div className="mt-1.5 flex items-center justify-between gap-2">
-        <span className="text-[11px] capitalize text-ink-soft">{TREND_PHRASE[m.trend]}</span>
+        <span className="text-[11px] text-ink-soft">{phrase}</span>
         {agreeN != null && nModels > 1 && (
-          <span className="flex items-center gap-1 text-[10px] text-ink-dim" title={`${agreeN} of ${nModels} models agree on the direction`}>
+          <span className="flex items-center gap-1 text-[10px] text-ink-dim" title={fillCr(t.agreeLabel, { n: agreeN, m: nModels })}>
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: nModels }).map((_, i) => (
                 <span key={i} className={`h-1.5 w-1.5 rounded-full ${i < agreeN ? "bg-ink-soft" : "bg-white/15"}`} />

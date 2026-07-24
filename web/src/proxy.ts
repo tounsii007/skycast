@@ -49,6 +49,9 @@ export const SEO_NATIVE = new Set([
   // but the per-place sub-pages (/<lang>/<view>/<slug>) keep their EN-consolidated rewrite — they
   // have no localized [slug] twin, so routing them natively would 404.
   "climate", "weather-history", "weather-compare",
+  // Full native (hub + per-city): /<lang>/climate-risk AND /<lang>/climate-risk/<city> render
+  // localized SSR with reciprocal hreflang (per-city twin under app/[lang]/climate-risk/[slug]).
+  "climate-risk",
   // Info/legal single pages (no sub-routes) — their title + intro already ship in all 33
   // languages, so the twins are natively indexable. /search stays noindex, so it is NOT here.
   "about", "contact", "imprint", "privacy",
@@ -66,7 +69,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set(["climate", "weather-history", "weath
 // map lists exactly these paths — nginx must skip its HTML cache on precisely the URLs
 // whose response depends on the visitor's language, or the redirect gets cached away.
 export const APP_VIEWS = new Set([
-  "about", "airport-weather", "aviation-weather", "weather-cities", "climate",
+  "about", "airport-weather", "aviation-weather", "weather-cities", "climate", "climate-risk",
   "weather-compare", "contact", "weather-copilot", "weather-countries", "event-weather", "faq", "weather-history",
   "hourly-weather", "imprint", "long-range-forecast", "weather-map", "weather-news", "outdoor-weather", "weather-map-forecast",
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",

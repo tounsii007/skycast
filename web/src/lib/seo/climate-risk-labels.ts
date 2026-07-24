@@ -1,58 +1,32 @@
-// Display metadata for the /climate-risk metrics — labels, sub-captions, value formatters,
-// trend phrasing and the risk colour scale. Kept free of server-only imports so both the SSR
-// page and any future client risk component share ONE source of truth. English is canonical
-// (native translations are layered on later, like the rest of the app-view SEO copy).
-import type { MetricKey, RiskMetric, RiskSense, TrendClass } from "@/lib/climate-projection";
+// Non-localizable presentation for the /climate-risk metrics — risk colours, the warming-
+// stripes palette, badge CSS classes, indicator grouping and locale-aware number formatting.
+// All human-readable TEXT (labels, sub-captions, trend phrases, badge labels) lives in
+// climate-risk-i18n.ts; this module holds only what does not change between languages.
+import type { MetricKey, RiskMetric, RiskSense } from "@/lib/climate-projection";
 import { trendMagnitude } from "@/lib/climate-projection";
+import type { CrStrings } from "@/lib/seo/climate-risk-i18n";
 
-export interface MetricMeta {
-  label: string;
-  sub: string;
-  /** Format a value in the metric's own unit for display. */
-  fmt: (n: number) => string;
+/** Unit + decimal precision per indicator (units are international abbreviations). */
+const METRIC_FMT: Record<MetricKey, { unit: string; decimals: number }> = {
+  meanTemp: { unit: "°C", decimals: 1 },
+  heat: { unit: "d", decimals: 0 },
+  tropicalNights: { unit: "d", decimals: 0 },
+  frost: { unit: "d", decimals: 0 },
+  precip: { unit: "mm", decimals: 0 },
+  drought: { unit: "d", decimals: 0 },
+  heavyRain: { unit: "d", decimals: 0 },
+  cooling: { unit: "", decimals: 0 },
+  heating: { unit: "", decimals: 0 },
+  growingSeason: { unit: "d", decimals: 0 },
+  soilMoisture: { unit: "", decimals: 3 },
+};
+
+/** Format an indicator value in the viewer's language (native digit grouping + decimals). */
+export function fmtMetric(key: MetricKey, v: number, lang: string): string {
+  const f = METRIC_FMT[key];
+  const n = v.toLocaleString(lang || "en", { minimumFractionDigits: f.decimals, maximumFractionDigits: f.decimals });
+  return f.unit ? `${n} ${f.unit}` : n;
 }
-
-const round = (n: number) => Math.round(n).toLocaleString("en-US");
-
-export const METRIC_META: Record<MetricKey, MetricMeta> = {
-  meanTemp: { label: "Annual mean temperature", sub: "yearly average", fmt: (n) => `${n.toFixed(1)}°C` },
-  heat: { label: "Hot days", sub: "daily max ≥ 30 °C", fmt: (n) => `${round(n)} d` },
-  tropicalNights: { label: "Tropical nights", sub: "daily min ≥ 20 °C", fmt: (n) => `${round(n)} d` },
-  frost: { label: "Frost days", sub: "daily min < 0 °C", fmt: (n) => `${round(n)} d` },
-  precip: { label: "Annual precipitation", sub: "total rainfall", fmt: (n) => `${round(n)} mm` },
-  drought: { label: "Longest dry spell", sub: "consecutive days < 1 mm", fmt: (n) => `${round(n)} d` },
-  heavyRain: { label: "Heavy-rain days", sub: "daily total ≥ 20 mm", fmt: (n) => `${round(n)} d` },
-  cooling: { label: "Cooling demand", sub: "degree-days above 18 °C", fmt: (n) => `${round(n)}` },
-  heating: { label: "Heating demand", sub: "degree-days below 18 °C", fmt: (n) => `${round(n)}` },
-  growingSeason: { label: "Growing season", sub: "days above 5 °C", fmt: (n) => `${round(n)} d` },
-  soilMoisture: { label: "Topsoil moisture", sub: "0–10 cm volumetric mean", fmt: (n) => n.toFixed(3) },
-};
-
-/** Short human phrase for a trend (of the quantity itself, direction + strength). */
-export const TREND_PHRASE: Record<TrendClass, string> = {
-  "very-strong-increase": "very strongly rising",
-  "strong-increase": "strongly rising",
-  increase: "rising",
-  "slight-increase": "slightly rising",
-  stable: "little change",
-  "slight-decrease": "slightly falling",
-  decrease: "falling",
-  "strong-decrease": "strongly falling",
-  "very-strong-decrease": "very strongly falling",
-};
-
-/** One-word intensity label used in compact summaries (e.g. the Tunis-style rundown). */
-export const TREND_WORD: Record<TrendClass, string> = {
-  "very-strong-increase": "very strongly increasing",
-  "strong-increase": "strongly increasing",
-  increase: "increasing",
-  "slight-increase": "slightly increasing",
-  stable: "stable",
-  "slight-decrease": "slightly decreasing",
-  decrease: "decreasing",
-  "strong-decrease": "strongly decreasing",
-  "very-strong-decrease": "very strongly decreasing",
-};
 
 /** Risk colour: adverse shifts warm from amber→red with strength; benign go green; neutral slate. */
 export function riskColor(m: RiskMetric): string {
@@ -62,11 +36,18 @@ export function riskColor(m: RiskMetric): string {
   return "#7f8aa0"; // neutral
 }
 
-/** Accessible text badge classes for the three risk senses (glass chips). */
-export function senseBadge(sense: RiskSense): { label: string; cls: string } {
-  if (sense === "adverse") return { label: "Rising hazard", cls: "text-rose-300 bg-rose-500/15 ring-rose-400/25" };
-  if (sense === "benign") return { label: "Easing", cls: "text-emerald-300 bg-emerald-500/15 ring-emerald-400/25" };
-  return { label: "Shifting", cls: "text-slate-300 bg-slate-400/10 ring-slate-300/20" };
+/** CSS ring/chip classes per risk sense (the label text comes from the i18n dict). */
+export function senseBadgeClass(sense: RiskSense): string {
+  if (sense === "adverse") return "text-rose-300 bg-rose-500/15 ring-rose-400/25";
+  if (sense === "benign") return "text-emerald-300 bg-emerald-500/15 ring-emerald-400/25";
+  return "text-slate-300 bg-slate-400/10 ring-slate-300/20";
+}
+
+/** Localized badge label for a risk sense. */
+export function senseLabel(sense: RiskSense, t: CrStrings): string {
+  if (sense === "adverse") return t.senseAdverse;
+  if (sense === "benign") return t.senseBenign;
+  return t.senseNeutral;
 }
 
 /**
@@ -78,16 +59,16 @@ export function stripeColor(anomaly: number): string {
   const COOL = ["#08306b", "#2171b5", "#6baed6", "#c6dbef"]; // coldest → mild-cool
   const WARM = ["#fee0d2", "#fc9272", "#ef3b2c", "#a50f15"]; // mild-warm → hottest
   if (anomaly <= 0) {
-    const t = Math.min(1, -anomaly / 2); // 0 … 1 over 0 to −2 °C
+    const t = Math.min(1, -anomaly / 2);
     return COOL[Math.min(COOL.length - 1, Math.round((1 - t) * (COOL.length - 1)))];
   }
-  const t = Math.min(1, anomaly / 3); // 0 … 1 over 0 to +3 °C
+  const t = Math.min(1, anomaly / 3);
   return WARM[Math.min(WARM.length - 1, Math.round(t * (WARM.length - 1)))];
 }
 
-/** Thematic grouping of the indicators for the profile layout (headline meanTemp excluded). */
-export const METRIC_GROUPS: { title: string; keys: MetricKey[] }[] = [
-  { title: "Heat & comfort", keys: ["heat", "tropicalNights", "cooling", "heating"] },
-  { title: "Water & drought", keys: ["drought", "soilMoisture", "precip", "heavyRain"] },
-  { title: "Frost & growing season", keys: ["frost", "growingSeason"] },
+/** Thematic grouping of the indicators (title comes from the i18n dict via `titleKey`). */
+export const METRIC_GROUPS: { titleKey: "groupHeat" | "groupWater" | "groupFrost"; keys: MetricKey[] }[] = [
+  { titleKey: "groupHeat", keys: ["heat", "tropicalNights", "cooling", "heating"] },
+  { titleKey: "groupWater", keys: ["drought", "soilMoisture", "precip", "heavyRain"] },
+  { titleKey: "groupFrost", keys: ["frost", "growingSeason"] },
 ];
