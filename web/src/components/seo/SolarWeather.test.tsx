@@ -1,0 +1,118 @@
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { SolarData, SolarHour } from "@/lib/solar";
+
+// Server-render the whole solar city page (an async server component) with mocked upstream data,
+// so a rendering regression in the page composition — not just the pure engine — is caught without
+// a browser. We assert the key sections appear (headline yield, cloud loss, best-window, output
+// curve, 7-day outlook, components, satellite panel, city-link mesh, FAQ) and that the graceful
+// "unavailable" fallback renders when there is no data.
+
+// ── Mocks: keep the render pure + offline ──────────────────────────────────────────
+const getSolarCached = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/seo/solar-cached", () => ({ getSolarCached }));
+vi.mock("@/lib/db/seo", () => ({
+  topCitiesOf: vi.fn(async () => [
+    { name: "Hamburg", countryCode: "DE", lat: 53.55, lon: 10.0, slug: "hamburg", pop: 1_800_000 },
+    { name: "Munich", countryCode: "DE", lat: 48.14, lon: 11.58, slug: "munich", pop: 1_500_000 },
+  ]),
+}));
+vi.mock("@/lib/place-i18n", () => ({
+  localizedCity: (n: string) => n,
+  localizedCountry: (_cc: string, _l: string, fb: string) => fb,
+}));
+vi.mock("@/lib/seo/jsonld", () => ({
+  trailLd: () => ({}), placeLd: () => ({}), webPageLd: () => ({}), datasetLd: () => ({}), faqLd: () => ({}),
+  jsonLdScript: () => "{}",
+}));
+vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
+vi.mock("@/components/dashboard/MetricViz", () => ({ RingGauge: () => null }));
+vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
+vi.mock("@/components/seo/FaqList", () => ({
+  FaqList: ({ faqs }: { faqs: Array<{ q: string; a: string }> }) => (
+    <div data-faq>{faqs.map((f) => <h3 key={f.q}>{f.q}</h3>)}</div>
+  ),
+}));
+
+const { SolarWeather } = await import("./SolarWeather");
+
+const city = { name: "Berlin", countryCode: "DE", lat: 52.52, lon: 13.4, pop: 3_600_000 };
+
+function bellDay(date: string, peak: number, cloud = 1): SolarHour[] {
+  return Array.from({ length: 24 }, (_, hr) => {
+    const x = (hr - 12) / 6;
+    const clear = Math.max(0, peak * (1 - x * x));
+    const day = clear > 0;
+    return {
+      time: `${date}T${String(hr).padStart(2, "0")}:00`,
+      ghi: day ? clear * cloud : 0, ghiClear: day ? clear : 0,
+      dni: day ? clear * cloud * 0.7 : 0, dhi: day ? clear * cloud * 0.3 : 0, gti: day ? clear * cloud * 1.05 : 0,
+      cloudCover: (1 - cloud) * 100, temperature: 20, isDay: day,
+    };
+  });
+}
+
+function data(withSatellite: boolean): SolarData {
+  const dates = ["2026-07-25", "2026-07-26", "2026-07-27", "2026-07-28"];
+  const hours = dates.flatMap((d, i) => bellDay(d, 900, i === 1 ? 0.5 : 0.85));
+  return {
+    latitude: 52.52, longitude: 13.4, timezone: "Europe/Berlin", elevationM: 34, hours,
+    days: dates.map((date) => ({ date, shortwaveSumMj: 18, sunshineSeconds: 8 * 3600, daylightSeconds: 15 * 3600 })),
+    satellite: withSatellite
+      ? [
+          { time: "2026-07-25T11:00", ghi: 700, ghiClear: 820, forecastGhi: 560 },
+          { time: "2026-07-25T12:00", ghi: 760, ghiClear: 900, forecastGhi: 620 },
+          { time: "2026-07-25T13:00", ghi: 740, ghiClear: 880, forecastGhi: 600 },
+        ]
+      : null,
+  };
+}
+
+async function render(props: { withSatellite?: boolean; lang?: "en" | "de" }) {
+  getSolarCached.mockResolvedValue(data(props.withSatellite ?? true));
+  const el = await SolarWeather({ city, lang: props.lang ?? "en", slug: ["germany", "berlin"] });
+  return renderToStaticMarkup(el);
+}
+
+describe("SolarWeather page (SSR)", () => {
+  it("renders all the key sections for a covered city", async () => {
+    const html = await render({ withSatellite: true });
+    expect(html).toContain("Solar Forecast for Berlin"); // H1
+    expect(html).toContain("kWh/kWp"); // specific-yield headline unit
+    expect(html).toContain("Cloud loss");
+    expect(html).toContain("Best window for self-consumption");
+    expect(html).toContain("<svg"); // the output curve
+    expect(html).toContain("7-day production outlook");
+    expect(html).toContain("Irradiance components now");
+    expect(html).toContain("Satellite nowcast"); // covered → panel present
+    expect(html).toContain("Solar power in Germany"); // country city-link mesh
+    expect(html).toContain("Hamburg");
+    expect(html).toContain("Solar power worldwide");
+    expect(html).toContain("How much solar power will Berlin generate today?"); // FAQ
+    expect(html).not.toContain("NaN");
+    expect(html).not.toContain("{city}"); // no unresolved placeholders
+    expect(html).not.toContain("solar."); // no raw i18n keys leaked
+  });
+
+  it("omits the satellite panel where there is no coverage", async () => {
+    const html = await render({ withSatellite: false });
+    expect(html).not.toContain("Satellite nowcast");
+    expect(html).toContain("kWh/kWp"); // rest of the page still renders
+  });
+
+  it("renders localized German copy end to end", async () => {
+    const html = await render({ withSatellite: true, lang: "de" });
+    expect(html).toContain("Solar-Prognose für Berlin");
+    expect(html).toContain("Wolkenverlust");
+    expect(html).toContain("Bestes Fenster für Eigenverbrauch");
+    expect(html).not.toContain("solar.");
+  });
+
+  it("shows the graceful fallback when data is unavailable", async () => {
+    getSolarCached.mockResolvedValue(null);
+    const el = await SolarWeather({ city, lang: "en", slug: ["germany", "berlin"] });
+    const html = renderToStaticMarkup(el);
+    expect(html).toContain("temporarily unavailable");
+    expect(html).not.toContain("<svg");
+  });
+});
