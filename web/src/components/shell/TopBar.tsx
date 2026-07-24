@@ -337,11 +337,11 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           icon + name here. On lg+ the sidebar owns the brand and this is hidden. */}
       <Link href={localePath("/", code)} aria-label="Weathervio" className="flex shrink-0 items-center gap-2 lg:hidden">
         <BrandMark id="topbar-logo" className="size-8 rounded-xl shadow-md shadow-brand/25" />
-        {/* The wordmark is the biggest single space consumer in this row. Below md the brand +
-            five controls (incl. the Info/legal menu) overflowed the viewport on phones, and the
-            trailing Info menu got clipped by body{overflow-x:hidden}. Show the wordmark only from
-            md up (where it provably fits); the logo mark alone carries the brand on phones. */}
-        <span className="hidden text-base font-bold tracking-tight text-ink md:inline">Weathervio</span>
+        {/* The wordmark stays next to the icon at EVERY width (per request). It no longer forces
+            the trailing Info/legal menu off-screen: the control row is flex-wrap (below), so when
+            the brand + controls don't fit one line the controls wrap to their own right-aligned
+            row instead of being clipped. */}
+        <span className="text-base font-bold tracking-tight text-ink">Weathervio</span>
       </Link>
       {/* Desktop place label — lives in the top row; on mobile it moves to its own row below. */}
       <div className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
