@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: veðurspá og hvers má vænta",
-  "descTpl": "Veðrið á {name} í {city}, {country} ({dates}): lifandi spá innan spátíma, annars dæmigert veðurfar.",
+  "descTpl": "{name} í {city}, {country} ({dates}): lifandi spá innan spátíma, annars dæmigert veðurfar.",
   "crumbTpl": "Veður á {name}",
   "datasetTpl": "Daglegt veður á {name}",
   "datasetDescTpl": "Dæmigert og spáð veður dag fyrir dag (hámarks- og lágmarkshiti, úrkoma, vindur og skýjahula) fyrir hvern einasta dag á {name} í {city}, {country}.",

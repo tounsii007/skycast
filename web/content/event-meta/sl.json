@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: vremenska napoved po dnevih",
-  "descTpl": "Vreme za {name} v mestu {city}, {country} ({dates}): sprotna napoved, brž ko je dogodek v dosegu, sicer pa tipično podnebje za te dneve.",
+  "descTpl": "Vreme za {name}, {city}, {country} ({dates}): napoved, ko je dogodek v dosegu, sicer tipično podnebje teh dni.",
   "crumbTpl": "{name} – vreme",
   "datasetTpl": "Vreme po dnevih: {name}",
   "datasetDescTpl": "Tipično in napovedano vreme (najvišja in najnižja temperatura, padavine, veter in oblačnost) za vsak dan dogodka {name} v mestu {city}, {country}.",

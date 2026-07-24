@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} laika prognoze un klimats",
-  "descTpl": "Laikapstākļi {name} ({city}, {country}, {dates}): prognoze, tiklīdz datumi ir redzeslokā, un tipiskais klimats pārējā laikā.",
+  "descTpl": "{name} laikapstākļi ({city}, {country}, {dates}): prognoze, kad datumi ir tuvu, citādi tipiskais klimats.",
   "crumbTpl": "{name} laikapstākļi",
   "datasetTpl": "{name} laikapstākļi pa dienām",
   "datasetDescTpl": "Tipiskie un prognozētie laikapstākļi (maksimālā un minimālā temperatūra, nokrišņi, vējš un mākoņainība) katrai {name} dienai ({city}, {country}).",

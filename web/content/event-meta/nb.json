@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: vær, varsel og klima",
-  "descTpl": "Været under {name} i {city}, {country} ({dates}): ferskt varsel så snart datoene er innenfor rekkevidde, ellers det typiske klimaet.",
+  "descTpl": "Været under {name} i {city}, {country} ({dates}): varsel når datoene nærmer seg, ellers typisk klima.",
   "crumbTpl": "Været under {name}",
   "datasetTpl": "Daglig vær under {name}",
   "datasetDescTpl": "Typisk og varslet vær dag for dag (høyeste og laveste temperatur, nedbør, vind og skydekke) for hver dag under {name} i {city}, {country}.",

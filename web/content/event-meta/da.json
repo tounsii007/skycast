@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: vejr, prognose og klima",
-  "descTpl": "Vejret under {name} i {city}, {country} ({dates}): live-prognose når datoerne nærmer sig, ellers det typiske klima.",
+  "descTpl": "Vejret under {name} i {city}, {country} ({dates}): live-prognose tæt på datoerne, ellers det typiske klima.",
   "crumbTpl": "Vejret under {name}",
   "datasetTpl": "Dagligt vejr under {name}",
   "datasetDescTpl": "Typisk og forventet vejr dag for dag (højeste og laveste temperatur, nedbør, vind og skydække) for hver dag under {name} i {city}, {country}.",

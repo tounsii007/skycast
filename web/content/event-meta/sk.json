@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: predpoveď počasia a čo čakať",
-  "descTpl": "Počasie na {name} v meste {city}, {country} ({dates}): živá predpoveď, len čo bude termín v dosahu, inak typická klíma pre toto obdobie.",
+  "descTpl": "{name}, {city}, {country} ({dates}): živá predpoveď počasia blízko termínu, inak typická sezónna klíma.",
   "crumbTpl": "{name} – počasie",
   "datasetTpl": "Počasie deň po dni: {name}",
   "datasetDescTpl": "Typické a predpovedané počasie (maximálna a minimálna teplota, zrážky, vietor a oblačnosť) pre každý deň podujatia {name} v meste {city}, {country}.",

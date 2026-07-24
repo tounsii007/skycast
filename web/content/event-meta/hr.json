@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} – vrijeme i prognoza po danima",
-  "descTpl": "Vrijeme za {name} – {city}, {country} ({dates}): prognoza uživo čim se termin približi, inače tipična klima za te dane.",
+  "descTpl": "Vrijeme za {name} – {city}, {country} ({dates}): prognoza uživo blizu termina, inače tipična klima za te dane.",
   "crumbTpl": "{name} – vrijeme",
   "datasetTpl": "Vrijeme po danima: {name}",
   "datasetDescTpl": "Tipično i prognozirano vrijeme (najviša i najniža temperatura, oborine, vjetar i naoblaka) za svaki dan događanja {name} – {city}, {country}.",

@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} 날씨 — 예보와 평년 기후",
-  "descTpl": "{country} {city}에서 열리는 {name}의 날씨 정보입니다({dates}). 행사 날짜가 예보 범위에 들어오면 실시간 예보를, 그전까지는 해마다 반복되는 평년 기후를 날짜별로 확인하세요. 기온, 강수량, 바람까지 한눈에 확인할 수 있습니다.",
+  "descTpl": "{country} {city} {name}({dates}) 날씨: 실시간 예보·평년 기후",
   "crumbTpl": "{name} 날씨",
   "datasetTpl": "{name} 일별 날씨",
   "datasetDescTpl": "{country} {city}에서 열리는 {name}의 전 일정에 대한 날짜별 평년 및 예보 날씨(최고·최저 기온, 강수량, 바람, 구름양).",

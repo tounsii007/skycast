@@ -1,6 +1,6 @@
 {
   "titleTpl": "Vremea la {name}: prognoză și climă",
-  "descTpl": "Vremea la {name} în {city}, {country} ({dates}): prognoză actualizată când evenimentul se apropie, iar până atunci clima obișnuită.",
+  "descTpl": "Vremea la {name} din {city}, {country} ({dates}): prognoză când se apropie, altfel clima obișnuită.",
   "crumbTpl": "Vremea la {name}",
   "datasetTpl": "{name}: vremea zilnică",
   "datasetDescTpl": "Vremea tipică și prognozată pentru fiecare zi din {name} la {city}, {country}: temperaturi maxime și minime, precipitații, vânt și nebulozitate.",

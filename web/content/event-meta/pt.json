@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: previsão do tempo dia a dia",
-  "descTpl": "{name}, em {city}, {country} ({dates}): previsão do tempo em direto quando a data se aproximar e, até lá, o clima típico desta época.",
+  "descTpl": "{name}, {city} ({country}), {dates}: previsão em direto perto da data; até lá, o clima típico da época.",
   "crumbTpl": "{name}: previsão do tempo",
   "datasetTpl": "{name}: tempo diário",
   "datasetDescTpl": "Tempo típico e previsto para cada dia de {name}, em {city}, {country}: temperatura máxima e mínima, precipitação, vento e nebulosidade.",

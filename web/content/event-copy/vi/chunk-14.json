@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "lễ hội nhạc điện tử tại công viên Gunnersbury, phía tây London"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "lễ hội văn hóa gothic và dark lớn nhất thế giới, diễn ra tại nhiều địa điểm ở Leipzig"
+ },
+ "way-out-west": {
+  "blurb": "lễ hội âm nhạc đô thị tại công viên Slottsskogen, Gothenburg"
+ },
+ "weekend-festival": {
+  "blurb": "lễ hội nhạc dance điện tử quy mô lớn ở khu vực Helsinki"
+ },
+ "wide-awake-festival": {
+  "blurb": "lễ hội nhạc indie, post-punk và điện tử tại công viên Brockwell, phía nam London"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "một trong những lễ hội đường phố lớn nhất nước Đức, với nhiều sân khấu âm nhạc dọc phố Wilhelmstraße ở Wiesbaden"
+ },
+ "wimbledon": {
+  "name": "Giải Wimbledon",
+  "blurb": "giải quần vợt lâu đời nhất thế giới, thi đấu trên mặt sân cỏ tại All England Club",
+  "context": "Khu thi đấu nằm trên đường Church Road thuộc quận Wimbledon ở phía tây nam London, là nơi đặt trụ sở của câu lạc bộ từ năm 1922; kỳ giải kéo dài hai tuần bắt đầu vào thứ Hai cuối cùng của tháng Sáu hoặc thứ Hai đầu tiên của tháng Bảy, và Sân Trung tâm đã có mái che thu vào được từ năm 2009."
+ },
+ "winter-at-tantora": {
+  "blurb": "lễ hội di sản và âm nhạc tại AlUla, với các buổi hòa nhạc của những ngôi sao tại hội trường gương Maraya",
+  "context": "Lễ hội khai mạc ngày 20 tháng 12 năm 2018 và lấy tên từ một chiếc đồng hồ mặt trời ở khu phố cổ AlUla dùng để đánh dấu sự chuyển mùa; các buổi hòa nhạc được tổ chức tại Maraya, công trình được chứng nhận năm 2019 là tòa nhà ốp gương lớn nhất thế giới."
+ },
+ "wireless-festival": {
+  "blurb": "lễ hội hip-hop và R&B quy mô lớn tại công viên Finsbury, London"
+ },
+ "wonderfruit": {
+  "blurb": "lễ hội nghệ thuật, âm nhạc và phát triển bền vững tại The Fields gần Pattaya",
+  "context": "Ra mắt vào tháng 12 năm 2014 ở tỉnh Chonburi nằm sâu trong đất liền phía bắc Pattaya, lễ hội đặt âm nhạc bên cạnh các tác phẩm sắp đặt nghệ thuật và kiến trúc, các buổi trò chuyện, hội thảo và những bữa tiệc từ nông trại đến bàn ăn; kỳ tổ chức vào tháng 12 từng bị gián đoạn vì quốc tang năm 2016 và sau đó vì đại dịch."
+ },
+ "woodstaco": {
+  "blurb": "lễ hội âm nhạc Chile miễn phí ngoài trời ở vùng Maule gần Talca",
+  "context": "Khởi đầu gần Curicó năm 2008 như một buổi tụ họp bạn bè, lễ hội nhạc rock mùa hè kéo dài ba ngày này đã di chuyển qua nhiều địa điểm nông thôn khắp vùng Maule và nay đóng trại tại khu Trapiche San Manuel ở Catillo, gần Parral."
+ },
+ "world-club-dome": {
+  "blurb": "lễ hội nhạc điện tử khổng lồ trong và quanh sân vận động ở Frankfurt"
+ },
+ "world-cup": {
+  "name": "World Cup 2026",
+  "blurb": "Giải vô địch bóng đá thế giới FIFA, đồng đăng cai khắp Bắc Mỹ"
+ },
+ "world-cup-2030": {
+  "name": "World Cup 2030",
+  "blurb": "kỳ World Cup kỷ niệm một trăm năm, đồng đăng cai khắp Tây Ban Nha, Bồ Đào Nha và Maroc (với các trận khai mạc ở Nam Mỹ)"
+ },
+ "xjazz-festival": {
+  "blurb": "lễ hội nhạc jazz thế hệ mới trải khắp các câu lạc bộ ở Kreuzberg, Berlin"
+ },
+ "yamor-festival": {
+  "blurb": "lễ hội thu hoạch của Otavalo, với âm nhạc, vũ điệu Andes và thức uống yamor truyền thống",
+  "context": "Otavalo nằm dưới chân núi lửa Imbabura gần hồ San Pablo; lễ hội phát triển từ một sáng kiến của thanh niên địa phương vào đầu thập niên 1950, và bản thân yamor là một loại chicha lên men từ bảy giống ngô, trong đó có chulpi, canguil, morocho và jora nảy mầm."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "lễ hội âm nhạc và vũ điệu sôi động với cặp phách gỗ naruko rộn ràng khắp các con phố Kōchi",
+  "context": "Bắt đầu năm 1954 do phòng thương mại Kōchi tổ chức nhằm cạnh tranh với lễ hội Awa Odori của Tokushima, lễ hội diễn ra từ ngày 9 đến 12 tháng 8, thu hút khoảng hai trăm đội mà mỗi vũ công đều cầm naruko, loại phách gỗ từng dùng để đuổi chim khỏi ruộng lúa."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "lễ hội âm nhạc trong những chiếc lều lớn bên hồ Kemnader See ở Bochum"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "lễ hội nhạc rock lớn nhất Thổ Nhĩ Kỳ, bên bờ biển Aegean tại Zeytinli gần Edremit",
+  "context": "Lần đầu tổ chức năm 2005 trên bờ biển Aegean tại Edremit, đây là một lễ hội cắm trại kéo dài vài ngày vào cuối tháng 8; lễ hội gián đoạn từ năm 2009 đến 2013, được hồi sinh năm 2014, và bị chính quyền huyện cấm tổ chức năm 2022."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "lễ hội nhạc rock trên thảo nguyên bao la của Zhangbei thuộc Hà Bắc, phía bắc Bắc Kinh",
+  "context": "Lần đầu tổ chức trong ba ngày vào tháng 8 năm 2009 trên thảo nguyên Bashang thuộc huyện Zhangbei, một phần của Trương Gia Khẩu ở phía bắc Hà Bắc và tây bắc Bắc Kinh, địa điểm này nằm ở độ cao gần 1.400 mét, đủ cao để có những đêm lạnh giữa mùa hè."
+ },
+ "ziro-festival": {
+  "blurb": "lễ hội âm nhạc ngoài trời trong thung lũng xanh Ziro thuộc Arunachal Pradesh",
+  "context": "Được Bobby Hano và nhạc sĩ Anup Kutty sáng lập năm 2012, lễ hội diễn ra trong thung lũng Apatani thuộc huyện Lower Subansiri ở độ cao khoảng 1.700 mét, giữa những ngọn đồi phủ thông và các thửa ruộng bậc thang hàng trăm năm tuổi."
+ },
+ "zissel-kassel": {
+  "blurb": "lễ hội dân gian và lễ hội nước truyền thống trên sông Fulda ở Kassel, với âm nhạc và các đoàn diễu hành"
+ },
+ "zurich-openair": {
+  "blurb": "lễ hội ngoài trời nhạc indie, điện tử và pop ở ngoại ô Zürich"
+ },
+ "zwarte-cross": {
+  "blurb": "lễ hội lớn nhất Hà Lan — đua motocross, biểu diễn và âm nhạc ở vùng Achterhoek tại Lichtenvoorde"
+ }
+}

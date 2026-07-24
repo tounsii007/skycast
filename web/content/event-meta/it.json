@@ -1,6 +1,6 @@
 {
   "titleTpl": "Meteo {name}: previsioni e clima",
-  "descTpl": "Meteo di {name} a {city}, {country} ({dates}): previsioni quando l’evento si avvicina, clima tipico nel frattempo.",
+  "descTpl": "Meteo {name} a {city}, {country} ({dates}): previsioni all’avvicinarsi dell’evento, clima tipico prima.",
   "crumbTpl": "Meteo {name}",
   "datasetTpl": "{name}: meteo giornaliero",
   "datasetDescTpl": "Meteo tipico e previsto, giorno per giorno, per {name} a {city}, {country}: temperatura massima e minima, precipitazioni, vento e copertura nuvolosa.",

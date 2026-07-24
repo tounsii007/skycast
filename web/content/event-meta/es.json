@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: el tiempo y qué esperar",
-  "descTpl": "{name} en {city}, {country} ({dates}): pronóstico cuando se acerque la fecha y, hasta entonces, el clima típico.",
+  "descTpl": "{name} en {city}, {country} ({dates}): pronóstico al acercarse la fecha; hasta entonces, clima típico.",
   "crumbTpl": "Tiempo en {name}",
   "datasetTpl": "Tiempo diario en {name}",
   "datasetDescTpl": "Tiempo típico y previsto de cada día de {name} en {city}, {country}: temperatura máxima y mínima, precipitaciones, viento y nubosidad.",

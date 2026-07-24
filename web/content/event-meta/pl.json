@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} – pogoda: prognoza i klimat",
-  "descTpl": "Pogoda na {name} w {city} ({country}), {dates}: prognoza na żywo, gdy termin jest w zasięgu, a poza tym typowy klimat na te dni.",
+  "descTpl": "Pogoda na {name} w {city} ({country}), {dates}: prognoza na żywo blisko terminu, poza tym typowy klimat.",
   "crumbTpl": "{name} – pogoda",
   "datasetTpl": "Pogoda dzień po dniu: {name}",
   "datasetDescTpl": "Typowe i prognozowane wartości pogodowe (temperatura maksymalna i minimalna, opady, wiatr i zachmurzenie) dla każdego dnia wydarzenia {name} w {city}, {country}.",

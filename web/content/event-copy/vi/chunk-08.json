@@ -1,0 +1,173 @@
+{
+ "mayday-dortmund": {
+  "blurb": "một sự kiện nhạc điện tử lâu đời diễn ra vào đêm trước ngày Quốc tế Lao động ở Dortmund"
+ },
+ "mdlbeast-soundstorm": {
+  "blurb": "một lễ hội nhạc điện tử khổng lồ ở rìa Riyadh",
+  "context": "Được tổ chức lần đầu vào tháng 12 năm 2019, lễ hội chủ lực của MDLBEAST diễn ra trên vùng sa mạc trống trải ở Banban, phía bắc Riyadh, và nay nằm trong khuôn khổ Riyadh Season; phiên năm 2023 kéo dài từ ngày 14 đến ngày 16 tháng 12."
+ },
+ "mdlbeast-xp": {
+  "blurb": "hội nghị và sân khấu giới thiệu của ngành công nghiệp âm nhạc, mở màn cho tuần lễ hội của MDLBEAST ở Riyadh",
+  "context": "Hội nghị ngành của MDLBEAST diễn ra tại JAX District ở Diriyah, một dãy nhà kho được cải tạo ở ngoại ô phía tây bắc Riyadh vốn cũng là nơi đặt các phòng trưng bày nghệ thuật; các phiên tọa đàm và workshop diễn ra bên cạnh những màn trình diễn giới thiệu trước khi Soundstorm khai màn."
+ },
+ "medusa-festival": {
+  "blurb": "một lễ hội nhạc dance điện tử khổng lồ trên bãi biển Cullera gần Valencia"
+ },
+ "meltdown-festival": {
+  "blurb": "một lễ hội âm nhạc do nghệ sĩ tuyển chọn chương trình, tại Southbank Centre bên bờ sông Thames ở London"
+ },
+ "meo-sudoeste": {
+  "blurb": "một lễ hội bãi biển và cắm trại lớn tại Zambujeira do Mar trên bờ biển Alentejo"
+ },
+ "mera-luna": {
+  "blurb": "một trong những lễ hội gothic và dark-wave lớn nhất thế giới, tại sân bay ở Hildesheim"
+ },
+ "mersin-music-festival": {
+  "blurb": "một lễ hội nhạc cổ điển trên bờ Địa Trung Hải ở Mersin",
+  "context": "Được tổ chức tại thành phố cảng bên Địa Trung Hải này từ đầu những năm 2000, đây là sự kiện lớn nhất diễn ra tại Trung tâm Văn hóa Mersin và cũng đưa các buổi hòa nhạc đến những di chỉ cổ lân cận, trong đó có Kanlıdivane, nơi phế tích được đánh giá cao về âm học."
+ },
+ "metrock": {
+  "blurb": "một lễ hội nhạc rock đô thị bên bờ nước Tokyo",
+  "context": "Được tổ chức lần đầu năm 2013 tại công viên Wakasu ở quận Kōtō, nơi lễ hội trụ lại đến năm 2024 trước khi chuyển đến công viên Sea Forest bên vịnh Tokyo; một phiên bản ở Osaka được bổ sung vào năm 2016, và cả hai đều diễn ra vào một dịp cuối tuần tháng 5."
+ },
+ "mexico-city-marathon": {
+  "blurb": "một giải marathon cuối hè trên vùng cao, chạy qua Thành phố México và về đích tại Zócalo",
+  "context": "Được tổ chức lần đầu năm 1983, đường chạy đã được đảo chiều từ năm 2019 để xuất phát tại Ciudad Universitaria ở phía nam rồi chạy lên phía bắc dọc theo Insurgentes và Paseo de la Reforma đến Zócalo, suốt chặng đều ở độ cao trên 2.200 mét."
+ },
+ "meyouzik": {
+  "blurb": "một lễ hội world music đường phố trên quảng trường Place Guillaume II ở Thành phố Luxembourg"
+ },
+ "miami-open": {
+  "blurb": "giải Miami Open tại Hard Rock Stadium — quần vợt mùa xuân cận nhiệt đới ẩm"
+ },
+ "midi-music-festival": {
+  "blurb": "lễ hội nhạc rock lâu đời và nổi tiếng nhất Trung Quốc, ra đời tại trường nhạc Midi ở Bắc Kinh",
+  "context": "Phiên đầu tiên diễn ra vào ngày 30 tháng 4 và 1 tháng 5 năm 2000 trong hội trường của Trường Nhạc Midi ở Bắc Kinh, phần lớn do chính các ban nhạc của trường trình diễn; lễ hội chuyển ra ngoài trời tại Công viên Điêu khắc Quốc tế Bắc Kinh vào năm 2004."
+ },
+ "mighty-hoopla": {
+  "blurb": "một lễ hội nhạc pop rộn ràng trong công viên Brockwell Park, phía nam London"
+ },
+ "milan-san-remo": {
+  "blurb": "«La Primavera», giải Monument một ngày dài nhất, từ Milano đến bờ biển Liguria ở San Remo"
+ },
+ "milkshake-festival": {
+  "blurb": "một lễ hội âm nhạc rực rỡ và phóng khoáng trong công viên Westerpark ở Amsterdam"
+ },
+ "millerntor-gallery": {
+  "blurb": "một lễ hội nghệ thuật và âm nhạc trong sân vận động của FC St. Pauli tại Millerntor ở Hamburg"
+ },
+ "misiones-de-chiquitos": {
+  "blurb": "một lễ hội danh tiếng về nhạc Phục Hưng và Baroque châu Mỹ tại các thị trấn truyền giáo Dòng Tên ở Chiquitos",
+  "context": "Được tổ chức hai năm một lần kể từ năm 1996, lễ hội diễn ra trong những nhà thờ truyền giáo Dòng Tên đã được trùng tu ở vùng đất thấp Chiquitania và khai thác kho tư liệu tìm thấy trong đợt trùng tu ấy: hàng nghìn trang nhạc thánh được chép lại tại đây vào thế kỷ 17 và 18."
+ },
+ "modern-sky-festival": {
+  "blurb": "lễ hội mùa thu chủ lực của hãng đĩa Modern Sky, với sân khấu chính ở Bắc Kinh",
+  "context": "Phiên đầu tiên kéo dài ba ngày tại Công viên Hải Điến vào tháng 10 năm 2007, với bốn sân khấu, hơn một trăm ban nhạc và Yeah Yeah Yeahs làm nghệ sĩ đinh; đây vẫn là sân khấu giới thiệu riêng của hãng đĩa, tách biệt với thương hiệu Strawberry lớn hơn của họ."
+ },
+ "moga-festival": {
+  "blurb": "một lễ hội nhạc điện tử và nghệ thuật bên bờ Đại Tây Dương ở Essaouira",
+  "context": "Được sáng lập năm 2016 bởi Matthieu Corosine, Abdeslam Alaoui và Benoit Geli, lễ hội kéo dài năm ngày mỗi mùa thu ở Essaouira, đặt các nhà sản xuất nhạc điện tử quốc tế bên cạnh những nhạc công Gnawa, với các workshop và nghệ thuật số song hành cùng âm nhạc."
+ },
+ "moldejazz": {
+  "blurb": "Lễ hội Nhạc Jazz Quốc tế Molde, một trong những lễ hội lâu đời nhất châu Âu, bên vịnh hẹp Romsdal"
+ },
+ "monegros-desert-festival": {
+  "blurb": "một lễ hội techno suốt ngày đêm giữa sa mạc Monegros gần Fraga, Aragón"
+ },
+ "monsoon-music-festival": {
+  "name": "Gió Mùa",
+  "blurb": "lễ hội âm nhạc quốc tế của Hà Nội (Gió Mùa), do nhạc sĩ Quốc Trung sáng lập",
+  "context": "Được tổ chức lần đầu vào ngày 2 tháng 10 năm 2014 trong khuôn viên Hoàng thành Thăng Long, khu di tích cung điện được UNESCO công nhận ở trung tâm Hà Nội, lễ hội lấy tên tiếng Việt từ ngọn gió mùa và vẫn giữ nếp diễn ra vào mùa thu."
+ },
+ "monte-carlo-masters": {
+  "blurb": "giải Monte-Carlo Masters trên sân đất nện nhìn ra Địa Trung Hải"
+ },
+ "montreux-jazz-festival": {
+  "blurb": "một lễ hội lừng danh thế giới bên bờ hồ Geneva ở Montreux",
+  "context": "Được sáng lập năm 1967 bởi Claude Nobs, lễ hội đã lớn lên từ một sự kiện thuần jazz thành lễ hội hai tuần dành cho mọi thể loại, với những sân khấu ấm cúng bên hồ từng đón các huyền thoại từ Miles Davis đến Prince."
+ },
+ "moon-and-stars-locarno": {
+  "blurb": "những buổi hòa nhạc ngoài trời trên quảng trường Piazza Grande ở Locarno bên hồ Maggiore"
+ },
+ "ms-dockville": {
+  "blurb": "một lễ hội âm nhạc và nghệ thuật ở khu bến cảng Wilhelmsburg thuộc Hamburg"
+ },
+ "mundial-de-tango": {
+  "blurb": "lễ hội tango vĩ đại và giải vô địch thế giới của Buenos Aires — âm nhạc, những sàn milonga và điệu nhảy",
+  "context": "Do chính quyền thành phố tổ chức vào tháng 8 hằng năm kể từ năm 2003 tại hàng chục địa điểm, giải vô địch tranh hai danh hiệu — tango de pista, nhảy trong thế ôm sát kiểu xã giao, và tango escenario được biên đạo — với những cặp đôi đến từ nhiều quốc gia."
+ },
+ "munich-marathon": {
+  "blurb": "một giải marathon mùa thu về đích tại Sân vận động Olympic của Munich"
+ },
+ "museumsuferfest-frankfurt": {
+  "blurb": "một lễ hội văn hóa và âm nhạc khổng lồ dọc hai bờ sông Main ở Frankfurt"
+ },
+ "musica-contemporanea-habana": {
+  "blurb": "một lễ hội nhạc cổ điển đương đại trải khắp các phòng hòa nhạc ở Havana",
+  "context": "Được UNEAC tổ chức từ năm 1984, lễ hội quy tụ các nhà soạn nhạc và nhóm hòa tấu Cuba lẫn nước ngoài cho một tuần công diễn lần đầu và các buổi hòa nhạc mới trong những phòng hòa nhạc của Havana, với nhà soạn nhạc Harold Gramatges là một trong những gương mặt định hình các phiên đầu tiên."
+ },
+ "musica-sacra-quito": {
+  "blurb": "nhạc thánh trong những nhà thờ thời thuộc địa ở Quito vào Tuần Thánh",
+  "context": "Fundación Teatro Nacional Sucre đã tổ chức lễ hội từ đầu những năm 2000, nay đã qua phiên thứ hai mươi; các buổi hòa nhạc phủ kín những nhà thờ di sản, tu viện và hội trường ở trung tâm thời thuộc địa của Quito, nơi được UNESCO ghi danh năm 1978."
+ },
+ "musikfest-berlin": {
+  "blurb": "một lễ hội nhạc giao hưởng và cổ điển tại Philharmonie ở Berlin"
+ },
+ "musikfest-hamburg": {
+  "blurb": "một lễ hội nhạc giao hưởng và cổ điển lấy Elbphilharmonie ở Hamburg làm trung tâm"
+ },
+ "mysteryland": {
+  "blurb": "lễ hội nhạc điện tử lâu đời nhất vẫn còn hoạt động, tại Haarlemmermeer gần Amsterdam"
+ },
+ "naadam-mongolia": {
+  "blurb": "lễ hội quốc gia của Mông Cổ về «ba môn thi tài của đàn ông» — vật, đua ngựa và bắn cung",
+  "context": "Diễn ra từ ngày 11 đến ngày 13 tháng 7, lễ hội mở màn bằng một buổi lễ tại Sân vận động Thể thao Quốc gia ở Ulaanbaatar, nơi 512 đô vật thi đấu theo thể thức loại trực tiếp; các cuộc đua ngựa được tổ chức băng đồng bên ngoài thành phố với những kỵ sĩ nhỏ tuổi."
+ },
+ "nameless-music-festival": {
+  "blurb": "một lễ hội nhạc điện tử giữa những ngọn đồi Brianza ở Lombardia"
+ },
+ "nanning-folk-song-festival": {
+  "blurb": "một lễ hội dân ca và world music ở Nam Ninh, vùng người Choang thuộc Quảng Tây",
+  "context": "Lễ hội khởi đầu vào tháng 3 năm 1993 với tên Lễ hội Dân ca Quốc tế Quảng Tây và được đổi tên vào năm 1999 với sự chuẩn thuận của chính quyền trung ương lẫn địa phương; nay lễ hội diễn ra vào tháng 10 hoặc tháng 11 ở Nam Ninh, thủ phủ của Khu tự trị dân tộc Choang Quảng Tây."
+ },
+ "nature-one": {
+  "blurb": "một trong những lễ hội techno lớn nhất thế giới, trên một căn cứ tên lửa cũ gần Kastellaun"
+ },
+ "neopop-festival": {
+  "blurb": "một lễ hội nhạc điện tử bên bờ biển Đại Tây Dương ở Viana do Castelo"
+ },
+ "neversea-festival": {
+  "blurb": "một lễ hội âm nhạc bãi biển trên bờ Biển Đen ở Constanța"
+ },
+ "new-fall-festival": {
+  "blurb": "một lễ hội nhạc indie và singer-songwriter ấm cúng trong các phòng hòa nhạc ở Düsseldorf"
+ },
+ "new-orleans-jazz-fest": {
+  "blurb": "giải Jazz Fest lừng danh tại trường đua Fair Grounds ở New Orleans"
+ },
+ "new-years-eve-berlin": {
+  "blurb": "một trong những bữa tiệc đón Giao thừa ngoài trời lớn nhất thế giới, trên đại lộ Straße des 17. Juni"
+ },
+ "new-years-eve-london": {
+  "blurb": "màn pháo hoa nửa đêm của London trên sông Thames và vòng quay London Eye"
+ },
+ "new-years-eve-nyc": {
+  "blurb": "màn thả quả cầu ở Quảng trường Thời Đại, được khoảng một triệu người theo dõi trực tiếp"
+ },
+ "new-years-eve-sydney": {
+  "blurb": "màn pháo hoa trên vịnh bên cầu cảng Sydney Harbour Bridge — một trong những thành phố lớn đầu tiên chào đón năm mới",
+  "context": "Do chính quyền thành phố Sydney tổ chức quanh vịnh Port Jackson, sự kiện mở màn bằng màn trình diễn lúc chín giờ trước màn nửa đêm; cả hai được bắn từ các sà lan, Nhà hát Opera và cây cầu, nơi mặt dưới tuôn xuống một thác khoảng 1.100 quả pháo hoa vàng óng."
+ },
+ "new-york-marathon": {
+  "blurb": "giải marathon lớn nhất thế giới, chạy qua cả năm quận của Thành phố New York"
+ },
+ "nh7-weekender": {
+  "blurb": "«lễ hội âm nhạc hạnh phúc nhất» — một lễ hội indie đa thể loại với phiên bản quê nhà ở Pune",
+  "context": "Được tổ chức lần đầu trong ba ngày tại Koregaon Park ở Pune vào tháng 12 năm 2010 và do công ty Only Much Louder ở Mumbai sản xuất, kể từ đó lễ hội đã đi đến Delhi, Bengaluru, Shillong và các thành phố khác trong khi vẫn giữ Pune làm quê nhà."
+ },
+ "nha-trang-sea-festival": {
+  "name": "Festival Biển Nha Trang",
+  "blurb": "một lễ hội văn hóa biển tổ chức hai năm một lần với các buổi hòa nhạc và nhạc đường phố ở Nha Trang",
+  "context": "Nha Trang nằm bên một vịnh kín gió của vùng duyên hải Nam Trung Bộ thuộc tỉnh Khánh Hòa; chương trình hai năm một lần gồm các cuộc diễu hành và sân khấu ngoài trời lấy quảng trường 2 Tháng 4 và con đường ven biển dọc phố Trần Phú làm trung tâm, thường vào đầu mùa hè."
+ }
+}

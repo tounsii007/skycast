@@ -1,6 +1,6 @@
 {
   "titleTpl": "Thời tiết {name} — Dự báo và khí hậu",
-  "descTpl": "Thời tiết {name} tại {city}, {country} ({dates}): dự báo trực tiếp khi sự kiện vào tầm dự báo, còn lại là khí hậu điển hình hằng năm.",
+  "descTpl": "Thời tiết {name} ({city}, {country}, {dates}): dự báo khi tới gần, còn lại là khí hậu điển hình.",
   "crumbTpl": "Thời tiết {name}",
   "datasetTpl": "Thời tiết từng ngày của {name}",
   "datasetDescTpl": "Giá trị thời tiết điển hình và dự báo theo từng ngày (nhiệt độ cao nhất/thấp nhất, lượng mưa, gió và lượng mây) cho mọi ngày diễn ra {name} tại {city}, {country}.",

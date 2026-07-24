@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} ilm — prognoos ja mida oodata",
-  "descTpl": "{name} ilm — {city}, {country} ({dates}): otseprognoos, kui sündmus on prognoosiaknas, muul ajal tavapärane kliima.",
+  "descTpl": "{name} ilm — {city}, {country} ({dates}): otseprognoos prognoosiaknas, muidu tavapärane kliima.",
   "crumbTpl": "{name} ilm",
   "datasetTpl": "{name} ilm päeva kaupa",
   "datasetDescTpl": "Tavapärane ja prognoositav ilm (maksimum- ja miinimumtemperatuur, sademed, tuul ja pilvisus) sündmuse {name} iga päeva kohta ({city}, {country}).",

@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}: väder, prognos och klimat",
-  "descTpl": "Vädret under {name} i {city}, {country} ({dates}): liveprognos så snart datumen ligger inom prognosfönstret, annars det normala klimatet.",
+  "descTpl": "Väder under {name} i {city}, {country} ({dates}): liveprognos när datumen närmar sig, annars normalt klimat.",
   "crumbTpl": "Vädret under {name}",
   "datasetTpl": "Dagligt väder under {name}",
   "datasetDescTpl": "Typiskt och prognostiserat väder dag för dag (högsta och lägsta temperatur, nederbörd, vind och molnighet) för varje dag under {name} i {city}, {country}.",

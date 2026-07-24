@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} Wetter – Prognose & Aussichten",
-  "descTpl": "Wetter für {name} in {city}, {country} ({dates}): Live-Prognose, sobald der Termin näher rückt, sonst typisches Klima.",
+  "descTpl": "Wetter für {name} in {city}, {country} ({dates}): Live-Prognose im Vorhersagefenster, sonst das typische Klima.",
   "crumbTpl": "{name} Wetter",
   "datasetTpl": "Tageswetter für {name}",
   "datasetDescTpl": "Typische und prognostizierte Wetterwerte (Höchst- und Tiefsttemperatur, Niederschlag, Wind und Bewölkung) für jeden Tag von {name} in {city}, {country}.",

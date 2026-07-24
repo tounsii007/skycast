@@ -5,7 +5,7 @@ import type { EventMetaStrings } from "./event-meta-i18n";
 export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   ar: {
     titleTpl: "طقس {name} — التوقعات وما ينتظرك",
-    descTpl: "طقس {name} في {city}، {country} ({dates}): توقعات مباشرة فور اقتراب الموعد من نطاق التنبؤ، وقبل ذلك المناخ المعتاد الذي يمكن توقّعه.",
+    descTpl: "طقس {name} في {city}، {country} ({dates}): توقعات مباشرة قرب الموعد، والمناخ المعتاد المتوقَّع في غير ذلك.",
     crumbTpl: "طقس {name}",
     datasetTpl: "الطقس اليومي لـ{name}",
     datasetDescTpl: "بيانات الطقس المعتاد والمتوقَّع لكل يوم (درجة الحرارة العظمى والصغرى، والأمطار، والرياح، والغيوم) طوال أيام {name} في {city}، {country}.",
@@ -14,7 +14,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   bg: {
     titleTpl: "Времето на {name} — прогноза и климат",
-    descTpl: "Времето на {name} в {city}, {country} ({dates}): актуална прогноза, щом събитието наближи, а дотогава — типичният климат за периода.",
+    descTpl: "Времето на {name} в {city}, {country} ({dates}): прогноза при наближаване, иначе — типичният климат за периода.",
     crumbTpl: "Времето на {name}",
     datasetTpl: "Времето по дни на {name}",
     datasetDescTpl: "Типични и прогнозни стойности за времето (максимална и минимална температура, валежи, вятър и облачност) за всеки ден от {name} в {city}, {country}.",
@@ -32,7 +32,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   cs: {
     titleTpl: "{name}: předpověď počasí a co čekat",
-    descTpl: "Počasí na {name} ve městě {city} ({country}), {dates}: živá předpověď, jakmile bude termín v dosahu, jinak typické klima pro tyto dny.",
+    descTpl: "{name} ({city}, {country}) {dates}: živá předpověď, je-li termín v dosahu, jinak typické klima těchto dnů.",
     crumbTpl: "{name} – počasí",
     datasetTpl: "Počasí den po dni: {name}",
     datasetDescTpl: "Typické a předpovídané počasí (maximální a minimální teplota, srážky, vítr a oblačnost) pro každý den akce {name} ve městě {city}, {country}.",
@@ -41,7 +41,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   da: {
     titleTpl: "{name}: vejr, prognose og klima",
-    descTpl: "Vejret under {name} i {city}, {country} ({dates}): live-prognose så snart datoerne er inden for rækkevidde, ellers det typiske klima.",
+    descTpl: "Vejret under {name} i {city}, {country} ({dates}): live-prognose tæt på datoerne, ellers det typiske klima.",
     crumbTpl: "Vejret under {name}",
     datasetTpl: "Dagligt vejr under {name}",
     datasetDescTpl: "Typisk og forventet vejr dag for dag (højeste og laveste temperatur, nedbør, vind og skydække) for hver dag under {name} i {city}, {country}.",
@@ -50,7 +50,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   de: {
     titleTpl: "{name} Wetter – Prognose & Aussichten",
-    descTpl: "Wetter für {name} in {city}, {country} ({dates}): Live-Vorhersage, sobald der Termin in Reichweite ist – sonst das typische Klima.",
+    descTpl: "Wetter für {name} in {city}, {country} ({dates}): Live-Prognose im Vorhersagefenster, sonst das typische Klima.",
     crumbTpl: "{name} Wetter",
     datasetTpl: "Tageswetter für {name}",
     datasetDescTpl: "Typische und prognostizierte Wetterwerte (Höchst- und Tiefsttemperatur, Niederschlag, Wind und Bewölkung) für jeden Tag von {name} in {city}, {country}.",
@@ -59,7 +59,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   el: {
     titleTpl: "{name}: καιρός & τι να περιμένετε",
-    descTpl: "Καιρός για {name} — {city}, {country} ({dates}): ζωντανή πρόγνωση μόλις πλησιάσει η εκδήλωση και, μέχρι τότε, το τυπικό κλίμα.",
+    descTpl: "Καιρός για {name}, {city} ({country}, {dates}): ζωντανή πρόγνωση μόλις πλησιάσει, αλλιώς το τυπικό κλίμα.",
     crumbTpl: "Καιρός {name}",
     datasetTpl: "{name}: ημερήσιος καιρός",
     datasetDescTpl: "Τυπικός και προβλεπόμενος καιρός για κάθε ημέρα της εκδήλωσης {name} στην πόλη {city} ({country}): μέγιστη και ελάχιστη θερμοκρασία, βροχόπτωση, άνεμος και νέφωση.",
@@ -68,7 +68,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   es: {
     titleTpl: "{name}: el tiempo y qué esperar",
-    descTpl: "{name} en {city}, {country} ({dates}): pronóstico real en cuanto se acerque y, hasta entonces, el clima típico que cabe esperar.",
+    descTpl: "{name} en {city}, {country} ({dates}): pronóstico al acercarse la fecha; hasta entonces, clima típico.",
     crumbTpl: "Tiempo en {name}",
     datasetTpl: "Tiempo diario en {name}",
     datasetDescTpl: "Tiempo típico y previsto de cada día de {name} en {city}, {country}: temperatura máxima y mínima, precipitaciones, viento y nubosidad.",
@@ -77,7 +77,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   et: {
     titleTpl: "{name} ilm — prognoos ja mida oodata",
-    descTpl: "{name} ilm — {city}, {country} ({dates}): otseprognoos, niipea kui sündmus jõuab prognoosiaknasse, ja muul ajal tavapärane kliima, mida oodata.",
+    descTpl: "{name} ilm — {city}, {country} ({dates}): otseprognoos prognoosiaknas, muidu tavapärane kliima.",
     crumbTpl: "{name} ilm",
     datasetTpl: "{name} ilm päeva kaupa",
     datasetDescTpl: "Tavapärane ja prognoositav ilm (maksimum- ja miinimumtemperatuur, sademed, tuul ja pilvisus) sündmuse {name} iga päeva kohta ({city}, {country}).",
@@ -86,7 +86,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   fa: {
     titleTpl: "آب‌وهوای {name} — پیش‌بینی و اقلیم",
-    descTpl: "آب‌وهوای {name} در {city}، {country} ({dates}): به‌محض ورود به بازهٔ پیش‌بینی، پیش‌بینی زنده؛ و تا آن زمان، اقلیم معمول این روزها.",
+    descTpl: "آب‌وهوای {name} در {city}، {country} ({dates}): نزدیک رویداد پیش‌بینی زنده، پیش از آن اقلیم معمول این روزها.",
     crumbTpl: "آب‌وهوای {name}",
     datasetTpl: "آب‌وهوای روزانهٔ {name}",
     datasetDescTpl: "آب‌وهوای معمول و پیش‌بینی‌شده برای هر روز از {name} در {city}، {country} — بیشینه و کمینهٔ دما، بارش، باد و ابرناکی.",
@@ -95,7 +95,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   fi: {
     titleTpl: "{name}: sää ja ennuste päivä päivältä",
-    descTpl: "Tapahtuman {name} sää kaupungissa {city}, {country} ({dates}): live-ennuste heti kun päivät ovat ennustejaksolla, muuten tyypillinen ilmasto.",
+    descTpl: "{name} sää: {city}, {country} ({dates}). Live-ennuste ennustejaksolla, muulloin tyypillinen ilmasto.",
     crumbTpl: "{name}: sää",
     datasetTpl: "{name}: päivittäinen sää",
     datasetDescTpl: "Päiväkohtainen tyypillinen sää ja ennuste (ylin ja alin lämpötila, sademäärä, tuuli ja pilvisyys) jokaiselle tapahtuman {name} päivälle kaupungissa {city}, {country}.",
@@ -104,7 +104,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   fr: {
     titleTpl: "Météo {name} — prévisions et climat",
-    descTpl: "Météo {name} à {city}, {country} ({dates}) : prévisions en direct dès que la date approche, et le climat habituel le reste du temps.",
+    descTpl: "Météo {name} à {city}, {country} ({dates}) : prévisions en direct à l'approche, sinon le climat habituel.",
     crumbTpl: "Météo {name}",
     datasetTpl: "{name} : météo quotidienne",
     datasetDescTpl: "Météo typique et prévue jour par jour (températures maximale et minimale, précipitations, vent et nébulosité) pour chaque journée de l'événement {name} à {city}, {country}.",
@@ -113,7 +113,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   hr: {
     titleTpl: "{name} – vrijeme i prognoza po danima",
-    descTpl: "Vrijeme za {name} – {city}, {country} ({dates}): prognoza uživo čim se termin dovoljno približi, a do tada tipična klima za te dane.",
+    descTpl: "Vrijeme za {name} – {city}, {country} ({dates}): prognoza uživo blizu termina, inače tipična klima za te dane.",
     crumbTpl: "{name} – vrijeme",
     datasetTpl: "Vrijeme po danima: {name}",
     datasetDescTpl: "Tipično i prognozirano vrijeme (najviša i najniža temperatura, oborine, vjetar i naoblaka) za svaki dan događanja {name} – {city}, {country}.",
@@ -131,7 +131,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   is: {
     titleTpl: "{name}: veðurspá og hvers má vænta",
-    descTpl: "Veðrið á {name} í {city}, {country} ({dates}): lifandi spá um leið og dagarnir eru komnir innan spátíma, annars dæmigert veðurfar.",
+    descTpl: "{name} í {city}, {country} ({dates}): lifandi spá innan spátíma, annars dæmigert veðurfar.",
     crumbTpl: "Veður á {name}",
     datasetTpl: "Daglegt veður á {name}",
     datasetDescTpl: "Dæmigert og spáð veður dag fyrir dag (hámarks- og lágmarkshiti, úrkoma, vindur og skýjahula) fyrir hvern einasta dag á {name} í {city}, {country}.",
@@ -140,7 +140,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   it: {
     titleTpl: "Meteo {name}: previsioni e clima",
-    descTpl: "Meteo di {name} a {city}, {country} ({dates}): previsioni aggiornate quando l’evento si avvicina, il clima tipico nel frattempo.",
+    descTpl: "Meteo {name} a {city}, {country} ({dates}): previsioni all’avvicinarsi dell’evento, clima tipico prima.",
     crumbTpl: "Meteo {name}",
     datasetTpl: "{name}: meteo giornaliero",
     datasetDescTpl: "Meteo tipico e previsto, giorno per giorno, per {name} a {city}, {country}: temperatura massima e minima, precipitazioni, vento e copertura nuvolosa.",
@@ -149,7 +149,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ja: {
     titleTpl: "{name}の天気 — 予報と例年の傾向",
-    descTpl: "{city}（{country}）で開催される{name}の天気。開催期間は{dates}です。日程が予報期間に入り次第リアルタイムの予報を、それまでは過去データにもとづく例年の気候から気温・降水・風の傾向をお伝えします。",
+    descTpl: "{name}（{city}・{country}）{dates}の予報。期間外は例年の気候。",
     crumbTpl: "{name}の天気",
     datasetTpl: "{name}の日別天気",
     datasetDescTpl: "{city}（{country}）で開催される{name}の全日程について、日ごとの例年値と予報値（最高・最低気温、降水量、風、雲量）をまとめたデータ。",
@@ -158,7 +158,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ko: {
     titleTpl: "{name} 날씨 — 예보와 평년 기후",
-    descTpl: "{country} {city}에서 열리는 {name}의 날씨 정보입니다({dates}). 행사 날짜가 예보 범위에 들어오면 실시간 예보를, 그전까지는 해마다 반복되는 평년 기후를 날짜별로 확인하세요. 기온, 강수량, 바람까지 한눈에 확인할 수 있습니다.",
+    descTpl: "{country} {city} {name}({dates}) 날씨: 실시간 예보·평년 기후",
     crumbTpl: "{name} 날씨",
     datasetTpl: "{name} 일별 날씨",
     datasetDescTpl: "{country} {city}에서 열리는 {name}의 전 일정에 대한 날짜별 평년 및 예보 날씨(최고·최저 기온, 강수량, 바람, 구름양).",
@@ -176,7 +176,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   lv: {
     titleTpl: "{name} laika prognoze un klimats",
-    descTpl: "Laikapstākļi {name} ({city}, {country}, {dates}): prognoze, tiklīdz datumi ir redzeslokā, un tipiskais klimats pārējā laikā.",
+    descTpl: "{name} laikapstākļi ({city}, {country}, {dates}): prognoze, kad datumi ir tuvu, citādi tipiskais klimats.",
     crumbTpl: "{name} laikapstākļi",
     datasetTpl: "{name} laikapstākļi pa dienām",
     datasetDescTpl: "Tipiskie un prognozētie laikapstākļi (maksimālā un minimālā temperatūra, nokrišņi, vējš un mākoņainība) katrai {name} dienai ({city}, {country}).",
@@ -185,7 +185,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   nb: {
     titleTpl: "{name}: vær, varsel og klima",
-    descTpl: "Været under {name} i {city}, {country} ({dates}): ferskt varsel så snart datoene er innenfor rekkevidde, ellers det typiske klimaet.",
+    descTpl: "Været under {name} i {city}, {country} ({dates}): varsel når datoene nærmer seg, ellers typisk klima.",
     crumbTpl: "Været under {name}",
     datasetTpl: "Daglig vær under {name}",
     datasetDescTpl: "Typisk og varslet vær dag for dag (høyeste og laveste temperatur, nedbør, vind og skydekke) for hver dag under {name} i {city}, {country}.",
@@ -194,7 +194,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   nl: {
     titleTpl: "{name}: weer, verwachting en klimaat",
-    descTpl: "Weer voor {name} in {city}, {country} ({dates}): live verwachting zodra het binnen bereik is, en anders het gebruikelijke klimaat.",
+    descTpl: "Weer voor {name} in {city}, {country} ({dates}): live verwachting binnen bereik, anders het gebruikelijke klimaat.",
     crumbTpl: "Weer {name}",
     datasetTpl: "Dagelijks weer voor {name}",
     datasetDescTpl: "Het gebruikelijke en verwachte weer per dag (max./min. temperatuur, neerslag, wind en bewolking) voor elke dag van {name} in {city}, {country}.",
@@ -203,7 +203,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   pl: {
     titleTpl: "{name} – pogoda: prognoza i klimat",
-    descTpl: "Pogoda na {name} w {city} ({country}), {dates}: prognoza na żywo, gdy termin jest w zasięgu, a poza tym typowy klimat na te dni.",
+    descTpl: "Pogoda na {name} w {city} ({country}), {dates}: prognoza na żywo blisko terminu, poza tym typowy klimat.",
     crumbTpl: "{name} – pogoda",
     datasetTpl: "Pogoda dzień po dniu: {name}",
     datasetDescTpl: "Typowe i prognozowane wartości pogodowe (temperatura maksymalna i minimalna, opady, wiatr i zachmurzenie) dla każdego dnia wydarzenia {name} w {city}, {country}.",
@@ -212,7 +212,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   pt: {
     titleTpl: "{name}: previsão do tempo dia a dia",
-    descTpl: "{name}, em {city}, {country} ({dates}): previsão do tempo em direto quando a data se aproximar e, até lá, o clima típico desta época.",
+    descTpl: "{name}, {city} ({country}), {dates}: previsão em direto perto da data; até lá, o clima típico da época.",
     crumbTpl: "{name}: previsão do tempo",
     datasetTpl: "{name}: tempo diário",
     datasetDescTpl: "Tempo típico e previsto para cada dia de {name}, em {city}, {country}: temperatura máxima e mínima, precipitação, vento e nebulosidade.",
@@ -221,7 +221,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ro: {
     titleTpl: "Vremea la {name}: prognoză și climă",
-    descTpl: "Vremea la {name} în {city}, {country} ({dates}): prognoză actualizată când evenimentul se apropie, iar până atunci clima obișnuită.",
+    descTpl: "Vremea la {name} din {city}, {country} ({dates}): prognoză când se apropie, altfel clima obișnuită.",
     crumbTpl: "Vremea la {name}",
     datasetTpl: "{name}: vremea zilnică",
     datasetDescTpl: "Vremea tipică și prognozată pentru fiecare zi din {name} la {city}, {country}: temperaturi maxime și minime, precipitații, vânt și nebulozitate.",
@@ -230,7 +230,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ru: {
     titleTpl: "Погода на {name}: прогноз и чего ждать",
-    descTpl: "Погода на {name} ({city}, {country}, {dates}): живой прогноз, как только даты войдут в горизонт прогноза, а до тех пор — типичный климат.",
+    descTpl: "Погода на {name} ({city}, {country}), {dates}: прогноз, когда даты близко, иначе — типичный климат.",
     crumbTpl: "Погода на {name}",
     datasetTpl: "Ежедневная погода на {name}",
     datasetDescTpl: "Типичные и прогнозные показатели погоды (максимальная и минимальная температура, осадки, ветер и облачность) на каждый день {name} ({city}, {country}).",
@@ -239,7 +239,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   sk: {
     titleTpl: "{name}: predpoveď počasia a čo čakať",
-    descTpl: "Počasie na {name} v meste {city}, {country} ({dates}): živá predpoveď, len čo bude termín v dosahu, inak typická klíma pre toto obdobie.",
+    descTpl: "{name}, {city}, {country} ({dates}): živá predpoveď počasia blízko termínu, inak typická sezónna klíma.",
     crumbTpl: "{name} – počasie",
     datasetTpl: "Počasie deň po dni: {name}",
     datasetDescTpl: "Typické a predpovedané počasie (maximálna a minimálna teplota, zrážky, vietor a oblačnosť) pre každý deň podujatia {name} v meste {city}, {country}.",
@@ -248,7 +248,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   sl: {
     titleTpl: "{name}: vremenska napoved po dnevih",
-    descTpl: "Vreme za {name} v mestu {city}, {country} ({dates}): sprotna napoved, brž ko je dogodek v dosegu, sicer pa tipično podnebje za te dneve.",
+    descTpl: "Vreme za {name}, {city}, {country} ({dates}): napoved, ko je dogodek v dosegu, sicer tipično podnebje teh dni.",
     crumbTpl: "{name} – vreme",
     datasetTpl: "Vreme po dnevih: {name}",
     datasetDescTpl: "Tipično in napovedano vreme (najvišja in najnižja temperatura, padavine, veter in oblačnost) za vsak dan dogodka {name} v mestu {city}, {country}.",
@@ -257,7 +257,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   sv: {
     titleTpl: "{name}: väder, prognos och klimat",
-    descTpl: "Vädret under {name} i {city}, {country} ({dates}): liveprognos så snart datumen ligger inom prognosfönstret, annars det normala klimatet.",
+    descTpl: "Väder under {name} i {city}, {country} ({dates}): liveprognos när datumen närmar sig, annars normalt klimat.",
     crumbTpl: "Vädret under {name}",
     datasetTpl: "Dagligt väder under {name}",
     datasetDescTpl: "Typiskt och prognostiserat väder dag för dag (högsta och lägsta temperatur, nederbörd, vind och molnighet) för varje dag under {name} i {city}, {country}.",
@@ -266,7 +266,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   tr: {
     titleTpl: "{name} Hava Durumu — Tahmin ve İklim",
-    descTpl: "{name} hava durumu — {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde ise beklenen tipik iklim değerleri.",
+    descTpl: "{name} hava durumu — {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde tipik iklim.",
     crumbTpl: "{name} hava durumu",
     datasetTpl: "{name} günlük hava durumu",
     datasetDescTpl: "{city}, {country} şehrindeki {name} etkinliğinin her günü için tipik ve tahmini hava durumu değerleri (en yüksek/en düşük sıcaklık, yağış, rüzgâr ve bulutluluk).",
@@ -275,7 +275,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   uk: {
     titleTpl: "{name}: прогноз погоди та чого чекати",
-    descTpl: "{name}, {city}, {country} ({dates}): актуальний прогноз, щойно дати входять у прогнозне вікно, а решту часу — типовий клімат сезону.",
+    descTpl: "{name}, {city}, {country} ({dates}): прогноз у межах вікна, поза ним — типовий клімат сезону.",
     crumbTpl: "{name} — погода",
     datasetTpl: "{name} — погода по днях",
     datasetDescTpl: "Погода на кожен день події {name} — {city}, {country}: типові та прогнозовані значення максимальної й мінімальної температури, опадів, вітру та хмарності.",
@@ -284,7 +284,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   vi: {
     titleTpl: "Thời tiết {name} — Dự báo và khí hậu",
-    descTpl: "Thời tiết {name} tại {city}, {country} ({dates}): dự báo trực tiếp khi sự kiện vào tầm dự báo, còn lại là khí hậu điển hình hằng năm.",
+    descTpl: "Thời tiết {name} ({city}, {country}, {dates}): dự báo khi tới gần, còn lại là khí hậu điển hình.",
     crumbTpl: "Thời tiết {name}",
     datasetTpl: "Thời tiết từng ngày của {name}",
     datasetDescTpl: "Giá trị thời tiết điển hình và dự báo theo từng ngày (nhiệt độ cao nhất/thấp nhất, lượng mưa, gió và lượng mây) cho mọi ngày diễn ra {name} tại {city}, {country}.",
@@ -293,7 +293,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   zh: {
     titleTpl: "{name}天气：预报与往年气候参考",
-    descTpl: "{name}（{city}，{country}，{dates}）天气：进入预报范围后提供实时逐日预报，此前则展示往年同期的典型气候，助你提前规划行程与穿着。",
+    descTpl: "{name}（{city}，{country}）{dates}天气：临近看预报，其余看往年气候。",
     crumbTpl: "{name}天气",
     datasetTpl: "{name}每日天气",
     datasetDescTpl: "{name}（{city}，{country}）活动期间每一天的典型天气与预报数据：最高气温、最低气温、降水量、风力和云量。",

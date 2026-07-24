@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name}の天気 — 予報と例年の傾向",
-  "descTpl": "{city}（{country}）で開催される{name}の天気。開催期間は{dates}です。日程が予報期間に入り次第リアルタイムの予報を、それまでは過去データにもとづく例年の気候から気温・降水・風の傾向をお伝えします。",
+  "descTpl": "{name}（{city}・{country}）{dates}の予報。期間外は例年の気候。",
   "crumbTpl": "{name}の天気",
   "datasetTpl": "{name}の日別天気",
   "datasetDescTpl": "{city}（{country}）で開催される{name}の全日程について、日ごとの例年値と予報値（最高・最低気温、降水量、風、雲量）をまとめたデータ。",

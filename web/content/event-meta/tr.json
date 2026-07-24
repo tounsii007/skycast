@@ -1,6 +1,6 @@
 {
   "titleTpl": "{name} Hava Durumu — Tahmin ve İklim",
-  "descTpl": "{name} hava durumu — {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde ise beklenen tipik iklim değerleri.",
+  "descTpl": "{name} hava durumu — {city}, {country} ({dates}): tarih yaklaşınca canlı tahmin, öncesinde tipik iklim.",
   "crumbTpl": "{name} hava durumu",
   "datasetTpl": "{name} günlük hava durumu",
   "datasetDescTpl": "{city}, {country} şehrindeki {name} etkinliğinin her günü için tipik ve tahmini hava durumu değerleri (en yüksek/en düşük sıcaklık, yağış, rüzgâr ve bulutluluk).",
