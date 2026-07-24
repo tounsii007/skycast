@@ -51,7 +51,7 @@ export default async function RainfallChangePage({ params }: Props) {
   const ld = projectionLd("rainfall-change", city, lead, faqs, ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days per year", "Wettest-day precipitation (mm)"]);
 
   return (
-    <ClimateChangeShell city={city} country={country} active="rainfall-change" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
+    <ClimateChangeShell city={city} active="rainfall-change" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

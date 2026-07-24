@@ -51,7 +51,7 @@ export default async function TemperatureChangePage({ params }: Props) {
   const ld = projectionLd("temperature-change", city, lead, faqs, ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"]);
 
   return (
-    <ClimateChangeShell city={city} country={country} active="temperature-change" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
+    <ClimateChangeShell city={city} active="temperature-change" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -70,7 +70,7 @@ export default async function TemperatureChangePage({ params }: Props) {
       </section>
 
       <Panel title="Annual temperature, 1991 → 2050" aside={<span className="text-[11px] text-ink-dim">ensemble mean</span>}>
-        <TrajectoryChart trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} futureMean={proj.meanTemp.future} baselineLabel={proj.baselineLabel} futureLabel={proj.futureLabel} />
+        <TrajectoryChart trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} futureMean={proj.meanTemp.future} />
       </Panel>
 
       <Panel title="Warming by season" aside={<span className="text-[11px] text-ink-dim">°C change</span>}>

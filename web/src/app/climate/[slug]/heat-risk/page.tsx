@@ -58,7 +58,7 @@ export default async function HeatRiskPage({ params }: Props) {
   const ld = projectionLd("heat-risk", city, lead, faqs, ["Hot days per year", "Tropical nights per year", "Cooling degree-days change (%)"]);
 
   return (
-    <ClimateChangeShell city={city} country={country} active="heat-risk" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
+    <ClimateChangeShell city={city} active="heat-risk" h1={h1} lead={lead} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

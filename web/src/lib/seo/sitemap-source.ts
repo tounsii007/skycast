@@ -162,6 +162,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
   // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.
   const climate: string[] = [];
+  // Climate-CHANGE sub-pages (⭐⭐⭐⭐⭐) — the per-city CMIP6 projection dashboard + its three
+  // deep pages. Own named sitemap so Search Console tracks these high-value projection pages
+  // separately; page-level robots still gate any city whose projection can't be computed yet.
+  const climateChange: string[] = [];
+  const CLIMATE_CHANGE_SEGS = ["future", "temperature-change", "heat-risk", "rainfall-change"];
   const travel: string[] = [];
   const climSeen = new Set<string>();
   for (const c of editorialCities) {
@@ -169,6 +174,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     if (climSeen.has(s)) continue;
     climSeen.add(s);
     climate.push(`/climate/${s}`);
+    for (const seg of CLIMATE_CHANGE_SEGS) climateChange.push(`/climate/${s}/${seg}`);
     travel.push(`/best-time-to-visit/${s}`);
   }
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
@@ -200,6 +206,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
+    ["climate-change", 0.8, climateChange],
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["pollen", 0.8, pollen],

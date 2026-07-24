@@ -58,7 +58,6 @@ export function ClimateChangeFallback({ city, country, active, h1 }: { city: Cit
 
 export function ClimateChangeShell({
   city,
-  country,
   active,
   h1,
   lead,
@@ -69,7 +68,6 @@ export function ClimateChangeShell({
   children,
 }: {
   city: City;
-  country: string;
   active: SubSeg;
   h1: string;
   lead: string;

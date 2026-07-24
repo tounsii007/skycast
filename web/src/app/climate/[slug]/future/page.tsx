@@ -52,7 +52,7 @@ export default async function ClimateFuturePage({ params }: Props) {
   const ld = projectionLd("future", city, summary, faqs, ["Mean temperature change (°C)", "Hot days per year", "Tropical nights per year", "Annual precipitation change (%)"]);
 
   return (
-    <ClimateChangeShell city={city} country={country} active="future" h1={h1} lead={summary} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
+    <ClimateChangeShell city={city} active="future" h1={h1} lead={summary} modelCount={models} computedAt={proj.computedAt} ld={ld} faqs={faqs}>
       {/* Headline */}
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -85,13 +85,7 @@ export default async function ClimateFuturePage({ params }: Props) {
 
       {/* Trajectory */}
       <Panel title="Annual temperature, 1991 → 2050" aside={<span className="text-[11px] text-ink-dim">ensemble mean</span>}>
-        <TrajectoryChart
-          trajectory={proj.trajectory}
-          baselineMean={proj.meanTemp.baseline}
-          futureMean={proj.meanTemp.future}
-          baselineLabel={proj.baselineLabel}
-          futureLabel={proj.futureLabel}
-        />
+        <TrajectoryChart trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} futureMean={proj.meanTemp.future} />
         <p className="mt-2 text-xs text-ink-soft">
           Dashed lines mark the {proj.baselineLabel} baseline mean ({oneDp(proj.meanTemp.baseline)}°C) and the {proj.futureLabel} projected mean ({oneDp(proj.meanTemp.future)}°C). The 2021–2030 decade is
           omitted so the comparison is a clean baseline-vs-future contrast.

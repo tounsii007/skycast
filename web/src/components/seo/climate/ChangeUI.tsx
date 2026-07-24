@@ -129,15 +129,11 @@ export function TrajectoryChart({
   trajectory,
   baselineMean,
   futureMean,
-  baselineLabel,
-  futureLabel,
   height = 220,
 }: {
   trajectory: Array<{ year: number; temp: number }>;
   baselineMean: number;
   futureMean: number;
-  baselineLabel: string;
-  futureLabel: string;
   height?: number;
 }) {
   if (trajectory.length < 2) return null;
