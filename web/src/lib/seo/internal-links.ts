@@ -211,6 +211,8 @@ export async function homeExploreCities() {
 export const LINK_LABEL_KEY: Record<string, string> = {
   "/": "nav.overview",
   "/air-quality": "nav.airQuality",
+  "/flood-risk": "page.floodRiskTitle",
+  "/river-weather": "page.riverWeatherTitle",
   "/aviation-weather": "nav.flight",
   "/climate": "nav.climate",
   "/hourly-weather": "nav.hourly",
