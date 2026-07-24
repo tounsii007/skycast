@@ -1,6 +1,7 @@
 // Privacy Policy (GDPR). Single English route for crawlers; the visible body
 // (PrivacyView) localizes to the app language. Required for ad-network approval.
 import type { Metadata } from "next";
+import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
@@ -8,12 +9,7 @@ import { LEGAL_UPDATED } from "@/lib/legal-i18n";
 import { PrivacyView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Your Data and GDPR Rights",
-  description: "How Weathervio processes personal data: minimal data, no accounts, server logs, cookies, advertising (Google AdSense) and your GDPR rights.",
-  alternates: { canonical: `${SITE_URL}/privacy`, languages: selfHreflang(`${SITE_URL}/privacy`, SITE_URL) },
-  openGraph: { title: "Privacy Policy — Weathervio", description: "How Weathervio processes personal data and your GDPR rights.", url: `${SITE_URL}/privacy`, siteName: "Weathervio", type: "website" },
-};
+export const metadata: Metadata = legalHubMetadata("privacy", "en");
 
 export default function PrivacyPage() {
   const ld = jsonLdScript([

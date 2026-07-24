@@ -3,6 +3,7 @@
 // the client AboutView (localized to all UI languages); the <head> + JSON-LD stay English
 // for crawlers (this is a single English route).
 import type { Metadata } from "next";
+import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang, LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
@@ -13,22 +14,7 @@ import { LegalLinks } from "@/components/seo/LegalLinks";
 // Page-specific branded OG card (was the generic site card) via the /og/view generator.
 const ABOUT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("About")}&title=${encodeURIComponent("How Weathervio works")}&subtitle=${encodeURIComponent("Forecasting approach · sources · scoring methodology")}`;
 
-export const metadata: Metadata = {
-  // The brand already leads this title, so the layout template would repeat it.
-  title: { absolute: "About Weathervio — Data Sources, Models & Methodology" },
-  description:
-    `How Weathervio works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in ${LANGUAGE_CLAIM}, and how the activity and comfort scores are calculated.`,
-  alternates: { canonical: `${SITE_URL}/about`, languages: selfHreflang(`${SITE_URL}/about`, SITE_URL) },
-  openGraph: {
-    title: "About Weathervio — How It Works & Methodology",
-    description: "The forecasting approach, update cadence, coverage and scoring methodology behind Weathervio.",
-    url: `${SITE_URL}/about`,
-    siteName: "Weathervio",
-    type: "website",
-    images: [{ url: ABOUT_OG, width: 1200, height: 630, alt: "About Weathervio — how it works" }],
-  },
-  twitter: { card: "summary_large_image", images: [ABOUT_OG] },
-};
+export const metadata: Metadata = legalHubMetadata("about", "en");
 
 export default function AboutPage() {
   const ld = jsonLdScript([

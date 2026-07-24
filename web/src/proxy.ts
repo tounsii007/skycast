@@ -49,6 +49,9 @@ export const SEO_NATIVE = new Set([
   // but the per-place sub-pages (/<lang>/<view>/<slug>) keep their EN-consolidated rewrite — they
   // have no localized [slug] twin, so routing them natively would 404.
   "climate", "weather-history", "weather-compare",
+  // Info/legal single pages (no sub-routes) — their title + intro already ship in all 33
+  // languages, so the twins are natively indexable. /search stays noindex, so it is NOT here.
+  "about", "contact", "imprint", "privacy",
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/[lang]/<view>/page.tsx),
