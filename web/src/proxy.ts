@@ -42,6 +42,9 @@ export const SEO_NATIVE = new Set([
   // The cities directory: dir.* hub strings ship in all 33 languages, so the localized twin
   // gets a native title + self-canonical instead of the EN-consolidated one.
   "weather-cities",
+  // The countries hub: title/description/heading + FAQ localized in all 33 languages
+  // (countries-hub-i18n), so its twin is natively indexable too.
+  "weather-countries",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the

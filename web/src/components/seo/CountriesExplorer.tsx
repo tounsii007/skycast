@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
@@ -75,8 +75,14 @@ function shuffleKey(cc: string, seed: number): number {
 // snapshot keyed here.
 const COUNTRIES_CACHE_KEY = "countries:snapshot:v1";
 
-export function CountriesExplorer({ countries, temps }: { countries: Country[]; temps?: Record<string, Temp> }) {
-  const { t, code, tag } = useLocale();
+// `lang` (optional): passed by the localized /<lang>/weather-countries route so the SSR H1, intro
+// and breadcrumb render in the route language — useLocale() returns "en" during SSR, so without it
+// a crawler saw an English hub under a localized hreflang. The un-prefixed route omits it.
+export function CountriesExplorer({ countries, temps, lang }: { countries: Country[]; temps?: Record<string, Temp>; lang?: string }) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const tag = lang ? localeTag(lang) : loc.tag;
+  const t = lang ? tFor(lang) : loc.t;
   const { units } = useLocation();
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [query, setQuery] = useState("");
