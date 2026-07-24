@@ -1,0 +1,85 @@
+{
+ "waterworks-festival": {
+  "blurb": "elektronikus zenei fesztivál a nyugat-londoni Gunnersbury Parkban"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "a világ legnagyobb gótikus és dark szubkulturális fesztiválja Lipcse különböző helyszínein"
+ },
+ "way-out-west": {
+  "blurb": "városi zenei fesztivál a göteborgi Slottsskogen parkban"
+ },
+ "weekend-festival": {
+  "blurb": "nagyszabású elektronikus tánczenei fesztivál a Helsinki környéki régióban"
+ },
+ "wide-awake-festival": {
+  "blurb": "indie-, post-punk- és elektronikus zenei fesztivál a dél-londoni Brockwell Parkban"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "Németország egyik legnagyobb utcai fesztiválja, számos zenei színpaddal a wiesbadeni Wilhelmstraße mentén"
+ },
+ "wimbledon": {
+  "blurb": "a világ legrégebbi tenisztornája, amelyet füves pályán, az All England Clubban rendeznek",
+  "context": "A pályák a délnyugat-londoni Wimbledon városrész Church Road nevű utcáján fekszenek, amely 1922 óta a klub otthona; a kéthetes torna június utolsó vagy július első hétfőjén kezdődik, a Centre Court pedig 2009 óta visszahúzható tetővel rendelkezik."
+ },
+ "winter-at-tantora": {
+  "blurb": "örökség- és zenei fesztivál AlUlában, sztárkoncertekkel a tükörrel borított Maraya csarnokban",
+  "context": "A 2018. december 20-án megnyílt fesztivál nevét egy napóráról kapta AlUla óvárosában, amely az évszakok váltakozását jelezte; a koncerteknek a Maraya ad otthont, amelyet 2019-ben a világ legnagyobb tükörborítású épületeként hitelesítettek."
+ },
+ "wireless-festival": {
+  "blurb": "nagyszabású hiphop- és R&B-fesztivál a londoni Finsbury Parkban"
+ },
+ "wonderfruit": {
+  "blurb": "művészeti, zenei és fenntarthatósági fesztivál a Pattaya melletti Fieldsben",
+  "context": "A 2014 decemberében, a Pattayától a szárazföld belseje felé fekvő Chonburi tartományban indult fesztivál a zene mellett művészeti és építészeti installációkat, előadásokat, workshopokat és a termelőtől az asztalig szemléletű lakomákat vonultat fel; a decemberi rendezvényt 2016-ban a királyi gyász, később a járvány szakította meg."
+ },
+ "woodstaco": {
+  "blurb": "ingyenes, chilei zenét felvonultató szabadtéri fesztivál a Talca környéki Maule régióban",
+  "context": "A 2008-ban Curicó közelében baráti összejövetelként indult, háromnapos nyári rockfesztivál a Maule régió több vidéki helyszíne között vándorolt, és ma a Parral melletti Catillóban, a Trapiche San Manuel területén ver tábort."
+ },
+ "world-club-dome": {
+  "blurb": "hatalmas elektronikus zenei fesztivál a frankfurti stadionban és annak környékén"
+ },
+ "world-cup": {
+  "name": "2026-os labdarúgó-világbajnokság",
+  "blurb": "a labdarúgó-világbajnokság, amelyet Észak-Amerika-szerte közösen rendeznek"
+ },
+ "world-cup-2030": {
+  "name": "2030-as labdarúgó-világbajnokság",
+  "blurb": "a centenáriumi világbajnokság, amelyet Spanyolország, Portugália és Marokkó közösen rendez (a nyitómérkőzésekkel Dél-Amerikában)"
+ },
+ "xjazz-festival": {
+  "blurb": "az új generációs jazz fesztiválja a berlini Kreuzberg klubjaiban"
+ },
+ "yamor-festival": {
+  "blurb": "Otavalo aratóünnepe, andoki zenével, tánccal és a hagyományos yamor itallal",
+  "context": "Otavalo az Imbabura vulkán lábánál, a San Pabló-tó közelében fekszik; a fesztivál egy helyi ifjúsági kezdeményezésből nőtt ki az 1950-es évek elején, maga a yamor pedig hétféle kukoricából — köztük chulpiból, canguilból, morochóból és csíráztatott jorából — erjesztett chicha."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "lendületes zenés-táncos fesztivál naruko kereplőkkel Kōchi utcáin",
+  "context": "Az 1954-ben a Kōchi kereskedelmi kamara által, a tokushimai Awa Odori riválisaként létrehozott fesztivál augusztus 9. és 12. között zajlik, és mintegy kétszáz csapatot vonz, amelyek táncosai mind narukót — egykor a rizsföldekről madarakat elriasztó fakereplőt — tartanak a kezükben."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "zenei fesztivál nagy sátrakban a bochumi Kemnader See tó partján"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "Törökország legnagyobb rockfesztiválja az Égei-tenger partján, az Edremit melletti Zeytinliben",
+  "context": "A 2005-ben az Égei-tenger partján, Edremitben először megrendezett fesztivál augusztus végén több napon át tartó, kempingezős esemény; 2009 és 2013 között szünetelt, 2014-ben újraindult, 2022-ben pedig a járási elöljáróság megtiltotta a megrendezését."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rockfesztivál a Pekingtől északra fekvő, Hebei tartománybeli Zhangbei nyílt füves pusztáin",
+  "context": "Az először 2009 augusztusában, három napon át megrendezett fesztivál helyszíne a Pekingtől északnyugatra, Hebei tartomány északi részén, Zhangjiakou városhoz tartozó Zhangbei megye Bashang nevű füves pusztája, amely közel 1400 méteres magasságban fekszik — elég magasan ahhoz, hogy nyár közepén is hidegek legyenek az éjszakák."
+ },
+ "ziro-festival": {
+  "blurb": "szabadtéri zenei fesztivál Arunácsal Prades zöldellő Ziro-völgyében",
+  "context": "A 2012-ben Bobby Hano és Anup Kutty zenész által alapított fesztivál Lower Subansiri körzet Apatani-völgyében, mintegy 1700 méteres magasságban zajlik, fenyővel borított dombok és évszázados teraszos rizsföldek között."
+ },
+ "zissel-kassel": {
+  "blurb": "hagyományos nép- és vízi ünnep a kasseli Fulda folyón, zenével és felvonulásokkal"
+ },
+ "zurich-openair": {
+  "blurb": "indie-, elektronikus és popzenei szabadtéri fesztivál Zürich szélén"
+ },
+ "zwarte-cross": {
+  "blurb": "Hollandia legnagyobb fesztiválja — motocross, látványosság és zene az Achterhoek vidékén, Lichtenvoordéban"
+ }
+}

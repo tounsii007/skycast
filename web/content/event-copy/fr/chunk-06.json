@@ -1,0 +1,181 @@
+{
+ "hessentag": {
+  "blurb": "la fête régionale de la Hesse, accueillie chaque année par une ville différente, avec de grands concerts en plein air"
+ },
+ "highfield-festival": {
+  "blurb": "un festival indie et alternatif au bord du Störmthaler See, près de Leipzig"
+ },
+ "hogmanay-edinburgh": {
+  "blurb": "la fête écossaise du Nouvel An, trois jours durant — retraite aux flambeaux, fête de rue et Loony Dook"
+ },
+ "honolulu-marathon": {
+  "name": "Marathon d’Honolulu",
+  "blurb": "un marathon chaud et humide, couru à l’aube le long de Waikiki et de Diamond Head, à Honolulu"
+ },
+ "hornbill-festival": {
+  "blurb": "le « festival des festivals » du Nagaland, à Kisama, riche en chants, en danses et en percussions naga",
+  "context": "Le village patrimonial de Kisama se trouve à une douzaine de kilomètres de Kohima ; des morungs bâtis dans le style des différentes tribus du Nagaland y entourent une arène centrale. Le festival s’est tenu pour la première fois en décembre 2000 et court aujourd’hui du 1er au 10."
+ },
+ "hozo-festival": {
+  "blurb": "un festival international de musique gratuit, sur la rue piétonne Nguyễn Huệ, à Hô Chi Minh-Ville",
+  "context": "Les scènes s’installent sur le boulevard de 670 mètres qui descend de l’hôtel de ville jusqu’à la rivière Saïgon, dans le district 1, piétonnisé en 2015. La programmation de décembre place la pop et le hip-hop vietnamiens aux côtés d’artistes invités de l’étranger."
+ },
+ "hue-festival": {
+  "blurb": "un festival culturel dans la cité impériale de Huế, riche en musiques de cour et en musiques populaires vietnamiennes",
+  "context": "Il est né d’une manifestation culturelle vietnamo-française organisée pour la première fois en 1992 et a pris son nom actuel en 2000. Longtemps tenu les années paires, il emplit la citadelle fortifiée de la dynastie Nguyễn de nuits au palais, d’un défilé d’áo dài et de cérémonies de cour reconstituées."
+ },
+ "hurricane-festival": {
+  "blurb": "un grand festival de rock et d’indie sur l’Eichenring de Scheeßel, dans le nord de l’Allemagne"
+ },
+ "i-days-milano": {
+  "blurb": "un grand festival de pop et de rock à Milan"
+ },
+ "iceland-airwaves": {
+  "blurb": "un festival de découvertes musicales réparti dans les salles du centre de Reykjavík"
+ },
+ "ilosaarirock": {
+  "blurb": "l’un des festivals de rock les plus anciens et les plus appréciés de Finlande, à Joensuu, en Carélie du Nord"
+ },
+ "indian-wells-open": {
+  "name": "Open d’Indian Wells",
+  "blurb": "le BNP Paribas Open d’Indian Wells — du tennis dans le désert, des journées chaudes et des nuits froides"
+ },
+ "indianapolis-500": {
+  "name": "500 miles d’Indianapolis",
+  "blurb": "« le plus grand spectacle de la course automobile » — l’Indy 500 sur l’Indianapolis Motor Speedway"
+ },
+ "inmusic-festival": {
+  "blurb": "le plus grand festival en plein air de Croatie, sur les îles du lac Jarun, à Zagreb"
+ },
+ "inti-raymi-cusco": {
+  "blurb": "la grande fête inca du Soleil, reconstituée en musique et en danses à Sacsayhuamán, au-dessus de Cusco",
+  "context": "La reconstitution moderne remonte à 1944, à l’initiative de Humberto Vidal Unda, sur un texte en quechua de Faustino Espinoza Navarro tiré de la chronique de Garcilaso de la Vega. Elle se déroule chaque 24 juin, du Qorikancha jusqu’à l’esplanade de Sacsayhuamán."
+ },
+ "inti-raymi-ecuador": {
+  "blurb": "la fête andine du soleil et des récoltes des hautes terres du Nord, célébrée en musique et en danses à Otavalo et à Cotacachi",
+  "context": "Célébrée autour du solstice de juin dans la province d’Imbabura, elle s’ouvre par des bains rituels à la cascade de Peguche, près d’Otavalo ; des groupes costumés dansent ensuite de communauté en communauté jusqu’à la toma de la plaza de Cotacachi, dans les jours qui entourent le 24 juin."
+ },
+ "into-the-great-wide-open": {
+  "blurb": "un festival intimiste de musique indie et d’arts sur l’île de Vlieland, dans la mer des Wadden"
+ },
+ "intro-electronic-festival": {
+  "blurb": "le festival pionnier de la musique électronique en plein air en Chine, à Pékin",
+  "context": "Organisée pour la première fois le 23 mai 2009 au 751 D-Park, à côté du quartier d’art 798, et présentée par le label pékinois Acupuncture Records, l’édition inaugurale a réuni quelque 10 000 personnes pour une longue journée de DJ et d’artistes visuels."
+ },
+ "inverno-campos-do-jordao": {
+  "blurb": "le plus grand festival de musique classique d’Amérique latine, dans la ville de montagne de Campos do Jordão",
+  "context": "Créé en 1970 et centré sur l’Auditório Cláudio Santoro, le festival occupe tout le mois de juillet dans une station de la Serra da Mantiqueira perchée à quelque 1 600 mètres, où l’architecture d’inspiration alpine et les nuits froides de l’hiver attirent les foules de la saison."
+ },
+ "isle-of-wight-festival": {
+  "name": "Festival de l’île de Wight",
+  "blurb": "un festival de rock et de pop devenu un classique, à Seaclose Park, à Newport, sur l’île de Wight"
+ },
+ "istanbul-jazz-festival": {
+  "name": "Festival de jazz d’Istanbul",
+  "blurb": "le célèbre festival de jazz de l’İKSV, dans des lieux répartis dans tout Istanbul",
+  "context": "Organisé chaque mois de juillet depuis 1994 par l’İKSV, il déborde largement du jazz vers le rock, la pop, le blues et le reggae ; parmi ses lieux figurent le théâtre de plein air de Harbiye, le palais d’Esma Sultan, l’embarcadère de Kabataş et des jardins de consulats."
+ },
+ "istanbul-music-festival": {
+  "name": "Festival de musique d’Istanbul",
+  "blurb": "le festival international de musique classique de l’İKSV, dans les lieux historiques d’Istanbul",
+  "context": "L’İKSV l’organise depuis 1973, lorsqu’il a vu le jour sous la forme plus large du Festival d’Istanbul, avant de prendre son nom actuel en 1994 ; la programmation classique passe des églises byzantines aux palais et demeures ottomans et aux salles de concert traditionnelles, et suscite des créations."
+ },
+ "italian-open-rome": {
+  "name": "Internationaux d’Italie",
+  "blurb": "les Internazionali d’Italia sur la terre battue du Foro Italico, à Rome"
+ },
+ "izmir-international-festival": {
+  "name": "Festival international d’İzmir",
+  "blurb": "un festival de musique classique et de musiques du monde à Éphèse, Çeşme et İzmir, sur la mer Égée",
+  "context": "Organisé depuis 1987 par la fondation İKSEV, il court de juin à juillet, avec des concerts dans les salles d’İzmir et sur des sites de plein air des environs, parmi lesquels le théâtre antique et la bibliothèque de Celsus à Éphèse ainsi que le château de Çeşme."
+ },
+ "jahan-e-khusrau": {
+  "blurb": "un festival de musique soufie en l’honneur d’Amir Khusrau, à New Delhi",
+  "context": "Lancé en 2001 par le cinéaste Muzaffar Ali, ce rendez-vous de trois jours consacré à la musique soufie commémore l’anniversaire de la mort du poète Amir Khusrau ; longtemps accueilli à l’Arab ki Sarai, près du tombeau de Humayun, il s’est récemment déplacé à Sunder Nursery."
+ },
+ "janadriyah-festival": {
+  "blurb": "le festival national du patrimoine et de la culture, près de Riyad, avec ses musiques populaires et sa danse du sabre, l’ardah",
+  "context": "Fondé en 1985 et organisé pendant des décennies par la Garde nationale saoudienne, jusqu’à sa reprise par le ministère de la Culture en 2019, il faisait vivre le village patrimonial de Janadriyah, au nord-est de Riyad, pendant deux semaines de courses de chameaux, d’artisanat et de danses folkloriques."
+ },
+ "jazz-a-carthage": {
+  "blurb": "un festival printanier de jazz et de musiques du monde, à Tunis"
+ },
+ "jazz-a-juan": {
+  "blurb": "un festival de jazz de légende, sous les pins de Juan-les-Pins, sur la Côte d’Azur"
+ },
+ "jazz-ascona": {
+  "blurb": "un festival de jazz Nouvelle-Orléans et de jazz classique, au bord du lac, à Ascona, au Tessin"
+ },
+ "jazz-em-agosto": {
+  "blurb": "un festival de jazz d’avant-garde dans les jardins Gulbenkian, à Lisbonne"
+ },
+ "jazz-lima": {
+  "blurb": "un festival international de jazz réparti dans plusieurs lieux de Lima",
+  "context": "Les musiciens péruviens mêlent volontiers le jazz aux rythmes locaux : le festejo et le landó afro-péruviens, portés par le cajón, un tambour en forme de caisse que les Africains réduits en esclavage sur la côte fabriquaient à partir de caisses d’expédition au début du XIXe siècle."
+ },
+ "jazz-plaza": {
+  "blurb": "le festival international de jazz de La Havane, l’un des plus importants d’Amérique latine",
+  "context": "Né en 1980 et baptisé d’après la Casa de la Cultura de Plaza, dans le Vedado, où se sont tenues les premières éditions, il se déroule aujourd’hui chaque mois de janvier dans des lieux de toute La Havane, sous la direction artistique du pianiste Chucho Valdés."
+ },
+ "jazzablanca": {
+  "blurb": "un festival de jazz et de musiques du monde à Casablanca",
+  "context": "Organisé depuis 2006 et désormais installé à Anfa Park, à l’ouest du centre, il se tient au début du mois de juillet, avec une grande scène payante, la plus modeste Stage 21 réservée aux artistes émergents et des concerts gratuits dans toute la ville."
+ },
+ "jazzfest-berlin": {
+  "blurb": "l’un des plus anciens festivals de jazz d’Europe, à la Haus der Berliner Festspiele"
+ },
+ "jazzfest-bonn": {
+  "blurb": "un festival international de jazz réparti dans plusieurs lieux de Bonn, l’ancienne capitale"
+ },
+ "jazzopen-stuttgart": {
+  "blurb": "un festival de jazz, de soul et de pop sur la Schlossplatz et dans tout Stuttgart"
+ },
+ "jeddah-world-fest": {
+  "blurb": "un grand festival international de pop sur la côte de la mer Rouge, à Djeddah",
+  "context": "Organisé en juillet 2019 en soirée de clôture de la Jeddah Season de cette année-là, il s’est tenu à la King Abdullah Sports City, stade de 62 000 places situé à une trentaine de kilomètres au nord du centre de Djeddah et le plus grand du royaume."
+ },
+ "jerash-festival": {
+  "blurb": "un festival de culture et de musique parmi les ruines romaines de Jerash",
+  "context": "Fondé en 1981 par la reine Noor, il anime les ruines de la Gérasa romaine, à 48 km au nord d’Amman, pendant onze nuits environ, de la fin juillet au début du mois d’août, les théâtres sud et nord lui servant de scènes principales."
+ },
+ "joao-rock": {
+  "blurb": "un festival consacré au rock et à la pop brésiliens, à Ribeirão Preto",
+  "context": "Organisé depuis 2002 à Ribeirão Preto et accueilli depuis 2008 par le Parque Permanente de Exposições, il tient en une seule longue journée de juin, ses scènes étant réservées au rock, au rap et aux styles régionaux brésiliens."
+ },
+ "jodhpur-riff": {
+  "blurb": "le Rajasthan International Folk Festival, sur les remparts du fort de Mehrangarh, à Jodhpur",
+  "context": "Créé en octobre 2007 dans le cadre d’un partenariat entre le Mehrangarh Museum Trust et la Jaipur Virasat Foundation, il est calé sur Sharad Purnima, la pleine lune d’automne, avec des concerts dans les cours du fort et sur ses remparts."
+ },
+ "jornada-cucalambeana": {
+  "blurb": "la grande fête du punto guajiro et de la décima — le chant paysan cubain — à El Cornito, à Las Tunas",
+  "context": "Organisée depuis 1966 et centrée sur El Cornito, la ferme de Las Tunas liée au poète du XIXe siècle Juan Cristóbal Nápoles Fajardo, elle tourne autour de la décima, strophe de dix vers, avec des concours d’improvisateurs chanteurs et le couronnement de la Flor de Birama."
+ },
+ "journees-musicales-carthage": {
+  "blurb": "un festival et un concours de musique arabe et africaine, à Tunis et à Carthage"
+ },
+ "juicy-beats": {
+  "blurb": "un festival de pop, de hip-hop et de musique électronique dans le Westfalenpark, à Dortmund"
+ },
+ "junction-2": {
+  "blurb": "un festival techno sous les voies aériennes de Boston Manor Park, dans l’ouest de Londres"
+ },
+ "jz-festival": {
+  "blurb": "le premier festival de jazz de Chine, à Shanghai",
+  "context": "Fondé en 2005 par Ren Yuqing, qui dirige le JZ Club, il est né de la petite scène des clubs de jazz de Shanghai et occupe aujourd’hui les week-ends d’octobre sur des scènes de plein air dans les parcs de Pudong, tandis que les concerts en club se poursuivent dans toute la ville."
+ },
+ "kaleidoscope-festival": {
+  "blurb": "un festival de musique et d’arts d’une journée, dans le parc d’Alexandra Palace, au nord de Londres"
+ },
+ "kalorama-festival": {
+  "blurb": "un festival urbain dans le parc de Bela Vista, à Lisbonne"
+ },
+ "kampnagel-sommerfestival": {
+  "blurb": "un festival d’été international de performance et de musique, à Kampnagel, à Hambourg"
+ },
+ "kappa-futurfestival": {
+  "blurb": "un festival techno et house en plein air, dans le Parco Dora, à Turin"
+ },
+ "karneval-der-kulturen": {
+  "blurb": "l’immense fête de rue multiculturelle de Berlin et son défilé, le week-end de la Pentecôte"
+ }
+}

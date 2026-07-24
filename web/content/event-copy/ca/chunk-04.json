@@ -1,0 +1,191 @@
+{
+ "festival-del-danzon": {
+  "blurb": "un festival del danzón, la solemne dansa nacional de Cuba, a Matanzas, la ciutat on va néixer",
+  "context": "A Matanzas és on es va tocar «Las Alturas de Simpson», de Miguel Faílde, tinguda pel primer danzón, l'1 de gener de 1879 al Liceo Artístico y Literario, avui Sala de Conciertos José White; a les sales de la ciutat encara s'hi balla en parella."
+ },
+ "festival-due-mondi-spoleto": {
+  "blurb": "el festival de música, òpera, dansa i teatre de Spoleto, als turons d'Úmbria"
+ },
+ "festival-f-faro": {
+  "blurb": "un festival gratuït repartit pel nucli antic de Faro, a l'Algarve"
+ },
+ "festival-guitarra-cordoba": {
+  "blurb": "un festival internacional de guitarra —flamenca, clàssica i molt més— a la ciutat andalusa de Còrdova"
+ },
+ "festival-huaso-olmue": {
+  "blurb": "un festival molt estimat de música folklòrica i popular xilena al poble rural d'Olmué",
+  "context": "Celebrat per primera vegada entre el 29 de gener i l'1 de febrer de 1970, omple l'amfiteatre d'El Patagual, a Olmué, prop del Parc Nacional La Campana, i combina música folklòrica i popular amb payadores de la tradició del vers improvisat."
+ },
+ "festival-internacional-cultura": {
+  "blurb": "un festival de música i arts repartit entre Sucre i Potosí",
+  "context": "Celebrat per primera vegada a Sucre durant nou dies del setembre de 1990, més tard es va institucionalitzar com a esdeveniment biennal amb Sucre i Potosí com a seus, i combina intèrprets bolivians amb companyies de teatre, dansa i música de fora."
+ },
+ "festival-jazz-la-paz": {
+  "blurb": "un festival internacional de jazz a la capital boliviana d'alta muntanya",
+  "context": "Conegut com a Festijazz, va començar el 1987 i se celebra cada setembre: aplega músics bolivians amb convidats d'Amèrica, Europa, Àsia i Àfrica; des del 2009 s'ha estès a Cochabamba i a altres ciutats bolivianes."
+ },
+ "festival-josone": {
+  "blurb": "un festival de rumba, jazz i son al parc Josone, a la ciutat balneària de Varadero",
+  "context": "Celebrat per primera vegada el 2018 amb el cantant Issac Delgado com a director artístic, se situa al Parque Josone, el jardí amb llac que queda rere el front de platja de Varadero, amb concerts de rumba, jazz i son que s'allarguen fins ben entrada la nit."
+ },
+ "festival-longina": {
+  "blurb": "un festival de trova en honor del compositor Manuel Corona, a Santa Clara",
+  "context": "Se celebra a Santa Clara cada gener des del 1996, pren el nom de la cançó «Longina» de Corona i s'obre amb una peregrinació, el 9 de gener, al cementiri de Caibarién, on són enterrats el compositor i Longina O'Farrill."
+ },
+ "festival-marvin": {
+  "blurb": "un festival aparador repartit per sales dels barris de la Roma i la Condesa, a Ciutat de Mèxic",
+  "context": "Nascut el 2011 de la mà de la revista musical Marvin, funciona amb un únic abonament de maig: els grups toquen des de la tarda i durant la nit en bars, clubs i sales petites separats per uns quants carrers, i el públic hi va a peu."
+ },
+ "festival-medina-tunis": {
+  "blurb": "nits de malouf i música araboandalusa als palaus històrics de la medina de Tunis durant el Ramadà"
+ },
+ "festival-nabeul": {
+  "blurb": "el festival d'estiu de Nabeul, al Cap Bon, amb concerts vora el Mediterrani"
+ },
+ "festival-nuevas-bandas": {
+  "blurb": "el festival més important de Veneçuela per als grups emergents de rock i música alternativa, a Caracas",
+  "context": "Fundat a Caracas el 1991 com a aparador dels grups de pop de la ciutat, el porta la Fundación Nuevas Bandas amb Félix Allueva al capdavant; hi han passat Los Amigos Invisibles, Zapato 3, Caramelos de Cianuro i Rawayana."
+ },
+ "festival-pina-colada": {
+  "blurb": "un festival de trova i música popular a Ciego de Ávila, al centre de Cuba",
+  "context": "Creat i presidit pel director d'orquestra Arnaldo Rodríguez, del grup Arnaldo y su Talismán, s'escampa per la província de Ciego de Ávila, Morón inclòs, i combina concerts amb teatre, dansa i taules rodones."
+ },
+ "festival-rai-oran": {
+  "blurb": "un festival de raï, la música nascuda a Orà, celebrat a la seva ciutat d'origen",
+  "context": "Els concerts es fan al Théâtre de verdure, a l'aire lliure, que porta el nom de Cheb Hasni, nascut Hasni Chakroun, el cantant de raï mort a trets a Orà el 1994; el primer festival de raï de la ciutat es va celebrar el 1985."
+ },
+ "festival-sfax": {
+  "blurb": "el festival d'estiu de música i arts de Sfax, la segona ciutat de Tunísia"
+ },
+ "festival-vendimia-ica": {
+  "blurb": "la festa de la verema d'Ica, amb música criolla, pisco i ball al desert del sud",
+  "context": "La idea va sortir d'un diari local el 1958 i des del 1965 el festival es presenta com a internacional. Se celebra al març, a la vall desèrtica al sud de Lima, i gira entorn del trepig del raïm, els tasts de pisco i una reina de la verema."
+ },
+ "fete-de-la-musique": {
+  "name": "Festa de la Música",
+  "blurb": "la jornada mundial de música gratuïta a l'aire lliure del solstici d'estiu, nascuda a França"
+ },
+ "fete-de-la-musique-amman": {
+  "blurb": "l'edició d'Amman de la jornada musical mundial de mig estiu, amb concerts gratuïts arreu de la ciutat",
+  "context": "Organitzada per l'Institut français del Jordània amb l'ambaixada de França i Friends of Jordan Festivals, l'edició d'Amman concentra cinc hores de programació gratuïta al vespre al parc Salah Al-Din, amb escenari obert inclòs; la jornada mundial va néixer a París el 1982."
+ },
+ "fete-de-la-musique-berlin": {
+  "blurb": "l'edició de Berlín de la jornada musical mundial de mig estiu, amb concerts gratuïts arreu de la ciutat"
+ },
+ "fib-benicassim": {
+  "blurb": "un festival indie i pop a peu de platja, a la Costa del Azahar, a Benicàssim"
+ },
+ "field-day-london": {
+  "blurb": "un festival de música electrònica de llarga trajectòria en un parc del sud de Londres"
+ },
+ "fiesta-de-la-candelaria": {
+  "blurb": "una festa reconeguda per la UNESCO, amb música i milers de balladors a Puno, al llac Titicaca",
+  "context": "La UNESCO va inscriure la festivitat de Puno a la llista del patrimoni immaterial el 2014. Els seus dos concursos de febrer —primer les danses autòctones i després les comparses mestisses vestides de gala— omplen l'Estadio Enrique Torres Belón, que s'alça a 3.823 metres vora el llac Titicaca."
+ },
+ "fiesta-de-la-musica-lima": {
+  "blurb": "l'edició peruana de la jornada mundial de música gratuïta, el 21 de juny a Lima",
+  "context": "Segueix la Fête de la Musique, celebrada per primera vegada a França el 21 de juny de 1982, amb concerts gratuïts a l'aire lliure pels districtes de Lima. A l'hemisferi sud la data cau al ple hivern, sota la garúa grisa que tapa la costa."
+ },
+ "fiesta-de-la-musica-quito": {
+  "blurb": "l'edició equatoriana de la jornada mundial de música gratuïta, el 21 de juny",
+  "context": "L'edició de Quito l'organitza l'Alianza Francesa, que fa més de vint-i-cinc anys que se'n cuida; els concerts, tallers i xerrades gratuïts s'escampen per uns quants dies de juny al voltant del 21, seguint la Fête de la Musique iniciada a França el 1982."
+ },
+ "fiesta-de-la-tirana": {
+  "blurb": "una gran festa de música i balls de diablada al poble desèrtic de La Tirana, a l'extrem nord",
+  "context": "El poble s'aixeca a la Pampa del Tamarugal, terra endins d'Iquique, i les celebracions van si fa no fa del 10 al 20 de juliol, amb el punt culminant el dia 16, festa de la Mare de Déu del Carme; les diablades emmascarades ballen a la plaça, davant l'església del santuari."
+ },
+ "fiesta-de-la-vendimia": {
+  "blurb": "l'espectacular festa de la verema de Mendoza, amb música, dansa i llum en un amfiteatre al vessant d'un turó",
+  "context": "La celebració data del 1936 i s'estén al llarg de diversos dies: les desfilades de carrosses guarnides de la Vía Blanca i el Carrousel pels carrers i, després, l'acte central al Parque General San Martín, que es clou amb la coronació de la reina de la verema."
+ },
+ "fiesta-de-san-benito": {
+  "blurb": "la festa dels tambors chimbángeles en honor de sant Benet, als pobles del sud del llac de Maracaibo",
+  "context": "Bobures és a la riba sud del llac de Maracaibo, on els tambors chimbángueles davallen de tradicions africanes portades per persones esclavitzades. Els dies patronals van del 27 de desembre al 6 de gener, i la imatge passa per Bobures, El Batey, Las Dolores i Ceuta."
+ },
+ "fiesta-de-san-juan": {
+  "blurb": "la festa afroveneçolana de tambors de la costa de Barlovento, reconeguda per la UNESCO i centrada a Curiepe",
+  "context": "Curiepe, a Barlovento, a l'est de Caracas, va ser fundada cap al 1721 per negres lliures. Dels tambors del 23 de juny la vetlla s'allarga fins a la processó del dia 25; la mina i la curbata es percudeixen amb uns bastons anomenats laures."
+ },
+ "fiesta-de-san-juan-iquitos": {
+  "blurb": "la gran festa de l'Amazònia peruana, amb música amazònica i ball a Iquitos",
+  "context": "El 24 de juny, festa de sant Joan Baptista, els amazònics es banyen als rius en el baño bendito, convençuts que el sant beneeix l'aigua. Els balladors giren al voltant de la humisha, una palmera guarnida de regals, i tothom menja juane, arròs amb pollastre bullit en fulles de bijao."
+ },
+ "fiesta-de-san-roque": {
+  "blurb": "la gran festa de Tarija, amb els balladors chunchos i la seva música característica",
+  "context": "Els chunchos són promesants que ballen per complir una prometença feta per la salut d'algú; amb tocats de plomes velats de seda i una llarga fletxa emplomada a la mà, acompanyen el sant per Tarija durant l'agost i el setembre."
+ },
+ "fiesta-del-chamame": {
+  "blurb": "un festival de chamamé, la música del litoral argentí reconeguda per la UNESCO, a Corrientes",
+  "context": "Deu nits de gener a l'Anfiteatro Mario del Tránsito Cocomarola, que porta el nom del bandoneonista que va donar forma al gènere, reuneixen músics i balladors de Corrientes i de les províncies veïnes, i també delegacions del Paraguai, l'Uruguai i el Brasil."
+ },
+ "fiesta-del-fuego": {
+  "blurb": "el Festival del Carib de música, dansa i cultura a Santiago de Cuba",
+  "context": "Celebrat per primera vegada l'abril del 1981 i organitzat pel centre d'investigació Casa del Caribe amb el Ministeri de Cultura, avui omple Santiago la primera setmana de juliol i es clou amb la Quema del Diablo, cremada vora el mar."
+ },
+ "fiesta-del-gran-poder": {
+  "blurb": "la desfilada folklòrica més gran de La Paz —morenada, caporales i bandes de metall pels carrers de la ciutat",
+  "context": "L'entrada folklòrica data del 1974, quan les fraternitats del barri de Ch'ijini, damunt del centre, en van formar l'associació; el 1975 va arribar per primera vegada a El Prado i avui el recorregut supera els sis quilòmetres."
+ },
+ "fiesta-del-tambor": {
+  "blurb": "el festival de percussió afrocubana, rumba i dansa de l'Havana",
+  "context": "Fundat i dirigit pel bateria Giraldo Piloto, duu el subtítol «Guillermo Barreto in Memoriam» en record del percussionista i acull a l'Havana concursos de bateria, tumbadora, bongó, pailas i batá, a més de classes de ball i concerts."
+ },
+ "fiesta-mama-negra": {
+  "blurb": "l'exuberant desfilada de música, vestits i dansa de Latacunga en honor de la Mare de Déu de la Mercè",
+  "context": "Latacunga s'estén als peus del volcà Cotopaxi i la processó s'atribueix a una prometença feta després d'una erupció del segle XVIII; la mateixa Mama Negra, un home disfressat que va a cavall, encapçala la comitiva amb l'Ángel de la Estrella, el Rey Moro, l'Abanderado i el Capitán."
+ },
+ "fiestas-de-quito": {
+  "blurb": "les festes fundacionals de Quito —concerts, serenates i música al voltant del 6 de desembre",
+  "context": "La data recorda la fundació espanyola de la ciutat, el 6 de desembre de 1534; les orquestres recorren els carrers als autobusos oberts anomenats chivas, es ven canelazo a les cantonades, es juguen tornejos de cuarenta i el carrer colonial de La Ronda s'omple cada nit."
+ },
+ "fifty-first-state": {
+  "blurb": "un festival de house i música de ball a Trent Park, al nord de Londres"
+ },
+ "firenze-rocks": {
+  "blurb": "el festival de rock més gran d'Itàlia, a la Visarno Arena del parc de les Cascine de Florència"
+ },
+ "fl1-life": {
+  "blurb": "el festival de pop i rock més gran de Liechtenstein, a l'estadi Rheinpark de Vaduz"
+ },
+ "flow-fest": {
+  "blurb": "un festival de reggaeton i música urbana a l'Autódromo Hermanos Rodríguez de Ciutat de Mèxic",
+  "context": "Celebrat per primera vegada el 2019 a la Curva 4 de l'Autódromo Hermanos Rodríguez, dins el complex esportiu de la Magdalena Mixhuca, a Iztacalco, a l'est del centre; aplega artistes urbans llatins durant un cap de setmana de final d'any."
+ },
+ "flow-festival": {
+  "blurb": "un festival de música urbana i arts al recinte d'una antiga central elèctrica de Hèlsinki"
+ },
+ "fm4-frequency": {
+  "blurb": "un festival de rock i pop al Green Park de St. Pölten"
+ },
+ "food-for-your-senses": {
+  "blurb": "un festival alternatiu gratuït a l'aire lliure a Roeser, prop de la ciutat de Luxemburg"
+ },
+ "formula-1-abu-dhabi": {
+  "name": "Gran Premi d'Abu Dhabi de Fórmula 1",
+  "blurb": "el Gran Premi d'Abu Dhabi, que tanca la temporada, al circuit de Yas Marina",
+  "context": "Es disputa des del 2009 al circuit de Yas Marina, dissenyat per Hermann Tilke a l'illa de Yas: comença amb llum de dia i acaba sota els focus; el traçat passa per sota de l'hotel W Abu Dhabi i la sortida de boxes discorre per un túnel sota el circuit."
+ },
+ "formula-1-australia": {
+  "name": "Gran Premi d'Austràlia de Fórmula 1",
+  "blurb": "el Gran Premi d'Austràlia, que obre la temporada, al voltant de l'Albert Park de Melbourne",
+  "context": "La Fórmula 1 hi corre des del 1996 en un circuit provisional que segueix carrers públics al voltant del llac de l'Albert Park, just al sud del centre de la ciutat; les tanques, les passarel·les i les graderies es comencen a muntar uns dos mesos abans i es triga unes sis setmanes a desmuntar-ho tot."
+ },
+ "formula-1-austria": {
+  "name": "Gran Premi d'Àustria de Fórmula 1",
+  "blurb": "el Gran Premi d'Àustria al Red Bull Ring, als turons d'Estíria, a Spielberg"
+ },
+ "formula-1-azerbaijan": {
+  "name": "Gran Premi de l'Azerbaidjan de Fórmula 1",
+  "blurb": "el Gran Premi de l'Azerbaidjan al circuit urbà de Bakú, arran del front marítim del Caspi",
+  "context": "Disputat per primera vegada el 2016 com a Gran Premi d'Europa, el circuit urbà de 6,003 km s'estreny fins als 7,6 m al tram en pujada que voreja les muralles medievals de la Ciutat Vella i tot seguit s'obre a una recta de 2,2 km per l'avinguda Neftchilar fins a la línia de sortida."
+ },
+ "formula-1-bahrain": {
+  "name": "Gran Premi de Bahrain de Fórmula 1",
+  "blurb": "el Gran Premi de Bahrain al Circuit Internacional de Bahrain, al desert prop de Sakhir",
+  "context": "Disputat per primera vegada el 2004 com la primera cursa de Fórmula 1 a l'Orient Mitjà, el circuit dissenyat per Tilke s'aixeca en ple desert al sud de Manama, on la sorra del voltant es ruixa amb un adhesiu perquè no arribi a l'asfalt; des del 2014 la cursa es corre sota els focus."
+ },
+ "formula-1-belgium": {
+  "name": "Gran Premi de Bèlgica de Fórmula 1",
+  "blurb": "el Gran Premi de Bèlgica a Spa-Francorchamps, famós per la velocitat i per les pluges sobtades"
+ }
+}

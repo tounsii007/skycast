@@ -1,0 +1,172 @@
+{
+ "nilufer-music-festival": {
+  "blurb": "maksuton kunnallinen rock- ja maailmanmusiikkifestivaali Bursan Nilüferissä",
+  "context": "Nilüferin piirikunnan järjestämä tapahtuma täyttää Bursan keskustan länsipuolisella tasangolla useita syyskuun päiviä turkkilaisella rockilla ja maailmanmusiikilla ulkoilmalavoilla, ja sisäänpääsy on maksuton."
+ },
+ "north-sea-jazz": {
+  "blurb": "yksi maailman merkittävimmistä jazzfestivaaleista, joka järjestetään sisätiloissa Rotterdamin Ahoy-areenalla",
+  "context": "Siirryttyään Haagista Rotterdamin Ahoy-areenalle festivaali on pakannut toistakymmentä sisälavallista jazzia, soulia, funkia ja bluesia yhteen heinäkuiseen viikonloppuun – sää ei sitä haittaa, mutta se vetää puoleensa koko kaupungin."
+ },
+ "northside-festival": {
+  "blurb": "moderni musiikkifestivaali Aarhusissa, Tanskan toiseksi suurimmassa kaupungissa"
+ },
+ "nos-alive": {
+  "blurb": "musiikkifestivaali meren rannalla Passeio Marítimo de Algésilla lähellä Lissabonia"
+ },
+ "notodden-blues-festival": {
+  "blurb": "Norjan suurin bluesfestivaali teollisuusperinnöstään tunnetussa Notoddenin kaupungissa"
+ },
+ "notte-della-taranta": {
+  "blurb": "valtava salentolaisen pizzica-kansanmusiikin festivaali, joka huipentuu suurkonserttiin Melpignanossa"
+ },
+ "notting-hill-carnival": {
+  "name": "Notting Hillin karnevaalit",
+  "blurb": "Euroopan suurin katukarnevaali, elokuun lopun yleisen vapaapäivän sunnuntaina ja maanantaina"
+ },
+ "nova-rock": {
+  "blurb": "Itävallan suurin rockfestivaali Nickelsdorfissa lähellä Unkarin rajaa"
+ },
+ "nuits-de-fourviere": {
+  "blurb": "konsertteja ja teatteria antiikin roomalaisessa amfiteatterissa Lyonin yläpuolella"
+ },
+ "oasis-festival-marrakech": {
+  "blurb": "elektronisen musiikin festivaali lomakeskuksessa Marrakechin laidalla",
+  "context": "Vuonna 2015 alkanut festivaali valtaa syyskuisen viikonlopun ajaksi lomakeskuksen Marrakechin ulkopuolisella maaseudulla; house- ja techno-pääesiintyjät soittavat päivällä uima-altaan äärellä ja pimeän tultua ulkoilmalavoilla, ja ohjelmaa jakavat myös marokkolaiset artistit."
+ },
+ "obon-japan": {
+  "blurb": "buddhalainen esi-isien muistojuhla, joka päättyy Kioton vuorenrinteiden kokkoihin",
+  "context": "Elokuun 16. päivänä Obonin päätteeksi Kiotoa ympäröiville rinteille sytytetään kello 20 alkaen vuorotellen viisi kokkoa: kahteen niistä merkki dai, lisäksi sanat myō ja hō, vene ja torii-portti, jotka saattavat vierailleet henget takaisin kotiin."
+ },
+ "octobre-musical-carthage": {
+  "blurb": "klassisen ja hengellisen musiikin festivaali Karthagon Acropoliumissa eli Saint-Louis'n katedraalissa"
+ },
+ "oktoberfest": {
+  "blurb": "maailman suurin kansanjuhla, joka järjestetään vuosittain Münchenin Theresienwiesellä",
+  "context": "Se sai alkunsa vuonna 1810 kruununprinssi Ludwigin ja prinsessa Theresen hääjuhlallisuuksista, ja niitty on nimetty Theresen mukaan; pormestari avaa juhlan lyömällä ensimmäisen tynnyrin auki Schottenhamel-teltassa, ja olutteltojen välissä pyörivät tivolilaitteet."
+ },
+ "oktoberfest-blumenau": {
+  "blurb": "Amerikan mantereiden suurin saksalaisperäinen olutjuhla Santa Catarinan Vale Europeussa",
+  "context": "Se perustettiin vuonna 1984 nostamaan jaloilleen Itajaí-Açun tulvien runtelemaa kaupunkia, ja se kestää läpi lokakuun Parque Vila Germânicassa; puvustetut kulkueet etenevät Rua XV de Novembroa pitkin ristikkorakenteisessa keskustassa."
+ },
+ "one-love-festival-istanbul": {
+  "blurb": "suuri pop- ja rockfestivaali Istanbulin KüçükÇiftlik Parkissa",
+  "context": "Pozitifin järjestämä ja pitkään sponsorinsa Efes Pilsenin nimeä kantanut festivaali on vaihdellut ulkoilmapaikkaa eri puolilla kaupunkia, muun muassa Parkormanissa ja KüçükÇiftlik Parkissa, ja se yhdistää kansainväliset pääesiintyjät turkkilaiseen rockiin ja poppiin."
+ },
+ "open-flair": {
+  "blurb": "pitkäikäinen ulkoilmafestivaali Eschwegessä Pohjois-Hessenissä"
+ },
+ "open-source-festival": {
+  "blurb": "indie- ja elektronisen musiikin festivaali Düsseldorfin Galopprennbahn-laukkaradalla"
+ },
+ "openair-frauenfeld": {
+  "blurb": "Euroopan suurin hiphop-festivaali Frauenfeldin Grosse Allmendilla"
+ },
+ "openair-gampel": {
+  "blurb": "rockin ja popin ulkoilmafestivaali Valais'n vuoristossa Gampelissa"
+ },
+ "openair-st-gallen": {
+  "blurb": "yksi Euroopan vanhimmista ulkoilmafestivaaleista Sitterin laaksossa lähellä St. Gallenia"
+ },
+ "opener-festival": {
+  "blurb": "Puolan suurin musiikkifestivaali Gdynia-Kosakowon lentokentällä Itämeren rannalla"
+ },
+ "opernplatzfest-frankfurt": {
+  "blurb": "elävän musiikin ulkoilmafestivaali Opernplatzin aukiolla Frankfurtin Alte Operin edustalla"
+ },
+ "osaka-marathon": {
+  "name": "Osakan maraton",
+  "blurb": "viileä myöhäistalven maraton halki Osakan, maalina Osakan linnan kupeessa",
+  "context": "Ensimmäisen kerran vuonna 2011 juostu maraton on lähtenyt ja päättynyt Osakan linnanpuistossa vuodesta 2019, ja reitti kiertää keskustan kaupunginosien kautta; vuonna 2022 siihen sulautui pitkäikäinen Biwa-järven Mainichi-maraton, joka tuo tapahtumaan miesten huippukentän."
+ },
+ "osheaga": {
+  "blurb": "Montréalin suurin musiikkifestivaali Parc Jean-Drapeaun saarilla",
+  "context": "Ensimmäisen kerran syyskuisena viikonloppuna vuonna 2006 järjestetty ja evenkon tuottama festivaali pidetään nykyään heinäkuun lopussa tai elokuun alussa Île Sainte-Hélènellä Parc Jean-Drapeaussa, yhden keltaisen metrolinjan pysäkin päässä keskustasta."
+ },
+ "ottawa-bluesfest": {
+  "blurb": "merkittävä musiikkifestivaali Ottawajoen rannalla Kanadan pääkaupungissa",
+  "context": "Vuonna 1994 bluesfestivaalina Major's Hill Parkissa alkanut tapahtuma on järjestetty vuodesta 2007 LeBreton Flatsilla, Parlamenttikukkulan länsipuolisella avoimella alueella Kanadan sotamuseon vieressä, ja sen viisi lavaa soivat läpi heinäkuun."
+ },
+ "outside-lands": {
+  "blurb": "musiikin, ruoan ja viinin festivaali San Franciscon Golden Gate Parkissa – usein viileä ja sumuinen"
+ },
+ "oya-festival": {
+  "blurb": "Oslon suurin musiikkifestivaali Tøyenin puistossa"
+ },
+ "paaspop": {
+  "blurb": "pitkäikäinen pop- ja rockfestivaali Schijndelissä Brabantissa pääsiäisviikonloppuna"
+ },
+ "pacific-music-festival": {
+  "blurb": "kansainvälinen klassisen musiikin akatemia ja festivaali Sapporossa, Leonard Bernsteinin perustama",
+  "context": "Leonard Bernstein perusti sen vuonna 1990 kesäakatemiaksi eri puolilta maailmaa kutsutuille nuorille soittajille; harjoitukset ja konsertit jakautuvat Sapporon Kitara-konserttitalon ja Sapporo Art Parkin ulkoilmalavan kesken."
+ },
+ "paleo-festival": {
+  "blurb": "Sveitsin suurin ulkoilmafestivaali Nyonissa Genevenjärven rannalla"
+ },
+ "palio-di-siena": {
+  "blurb": "satulaton hevoskilpailu Sienan Piazza del Campon ympäri – 2. heinäkuuta ajettava Palio di Provenzano"
+ },
+ "palmesus": {
+  "blurb": "Skandinavian suurin rantajuhla Kristiansandin Bystrandan hiekalla"
+ },
+ "paredes-de-coura": {
+  "blurb": "rakastettu indiefestivaali jokirannan uimapaikalla Portugalin vehreässä pohjoisosassa"
+ },
+ "parintins-folklore-festival": {
+  "blurb": "Garantidon ja Caprichoson välinen Boi-Bumbá-kilpa Amazonjoen saarella",
+  "context": "Kilpailu käydään kolmena yönä kesäkuun lopulla Bumbódromossa, sitä varten rakennetussa noin 35 000 katsojan areenassa, jossa yleisö jakautuu Garantidoa kannattavaan punaiseen ja Caprichosoa kannattavaan siniseen puoliskoon."
+ },
+ "paris-marathon": {
+  "name": "Pariisin maraton",
+  "blurb": "nopea kevätmaraton Champs-Élysées'tä alas ja Seinen vartta pitkin"
+ },
+ "paris-masters": {
+  "blurb": "sisähallissa pelattava Paris Masters, kauden viimeinen Masters 1000 -turnaus"
+ },
+ "paris-nice": {
+  "blurb": "viikon mittainen etappiajo Pariisin seudulta Côte d'Azurille, lempinimeltään ”kilpa kohti aurinkoa”"
+ },
+ "paris-roubaix": {
+  "blurb": "armottomia mukulakiviä Roubaix'n velodromille, pölyssä tai mudassa päivästä riippuen – lempinimeltään ”pohjoisen helvetti”"
+ },
+ "parookaville": {
+  "blurb": "valtava elektronisen musiikin festivaali ja ”kaupunki” Weezen lentokentällä Alankomaiden rajalla"
+ },
+ "parranda-de-san-pedro": {
+  "blurb": "Unescon listaama Guarenasin ja Guatiren musiikki- ja tanssiperinne pyhän Pietarin kunniaksi",
+  "context": "Kesäkuun 29. päivänä Guatiren ja naapurikaupungin Guarenasin parranderot kulkevat kaduilla kasvot mustattuina, hännystakeissa ja hatuissa lyöden yhteen cotizoja eli nahkasandaaleja; yksi miehistä esittää María Ignaciaa ja kantaa nukkea, joka on hänen tyttärensä Rosa Ignacia."
+ },
+ "parrandas-de-remedios": {
+  "blurb": "jouluaaton ilotulitus- ja musiikkijuhla Remediosin kilpailevien kaupunginosien kesken",
+  "context": "Kaupunki jakautuu kahteen barrioon, San Salvadoriin ja El Carmeniin, jotka kilpailevat 16.–24. joulukuuta ilotulituksilla, pääaukiolle pystytetyillä valaistuilla trabajos de plaza -rakennelmilla ja koristeellisilla kulkuevaunuilla. Perinteen juuret ulottuvat noin vuoteen 1820."
+ },
+ "party-san": {
+  "blurb": "death- ja black metal -festivaali Schlotheimin lentokentällä Thüringenissä"
+ },
+ "pentaport-rock-festival": {
+  "blurb": "Etelä-Korean suurin rockfestivaali Songdossa Incheonissa",
+  "context": "Se polveutuu Tri-port Rock Festivalista, vuoden 1999 Songdon tapahtumasta, joka jouduttiin perumaan heti ensimmäisenä vuonnaan; nykyisellä nimellään vuonna 2006 elvytetty festivaali kestää nykyään kolme päivää Incheonin ulkoilmapaikoilla heinäkuun lopulla tai elokuun alussa."
+ },
+ "personal-fest": {
+  "blurb": "pitkäikäinen pop- ja rockfestivaali Buenos Airesissa",
+  "context": "Ensimmäisen kerran vuonna 2004 Club Ciudad de Buenos Airesissa Núñezin kaupunginosassa järjestetty festivaali sai nimensä sitä tukeneelta matkapuhelinyhtiöltä, ja sen ohjelmassa ovat pysyneet kiertävät kansainväliset nimet argentiinalaisten esiintyjien rinnalla; illat jatkuvat pitkälle yöhön."
+ },
+ "pinkpop-festival": {
+  "blurb": "yksi maailman vanhimmista vuosittaisista popfestivaaleista Landgraafissa Alankomaiden eteläosassa"
+ },
+ "planeta-atlantida": {
+  "blurb": "suuri rannan kesäfestivaali Rio Grande do Sulin rannikolla",
+  "context": "Ensimmäisen kerran vuonna 1996 järjestetty ja Rede Atlântida -radioverkon pyörittämä festivaali valtaa SABAn alueen Atlântidan rannan takana Xangri-lássa kahdeksi yöksi tammi- tai helmikuussa, gaúcho-kesän ollessa kuumimmillaan."
+ },
+ "pohoda-festival": {
+  "blurb": "Slovakian johtava musiikkifestivaali Trenčínin lentokentällä"
+ },
+ "poland-rock-festival": {
+  "blurb": "valtava maksuton festivaali (entinen Przystanek Woodstock) Kostrzynissa Saksan rajalla"
+ },
+ "pop-kultur": {
+  "blurb": "pop- ja indiefestivaali sekä showcase-tapahtuma Berliinin Kulturbrauerei-kulttuurikeskuksessa"
+ },
+ "popaganda": {
+  "blurb": "pop- ja indiefestivaali Eriksdalsbadetin rannoilla Tukholmassa"
+ }
+}

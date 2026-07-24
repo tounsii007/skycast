@@ -1,0 +1,175 @@
+{
+ "pori-jazz": {
+  "blurb": "eden najuglednejših jazzovskih festivalov v Evropi, na otoku Kirjurinluoto v Poriju"
+ },
+ "positivus-festival": {
+  "blurb": "največji glasbeni festival na Baltiku, na obali v Salacgrīvi"
+ },
+ "prague-marathon": {
+  "blurb": "hiter pomladni maraton čez mostove in tlakovce starega jedra Prage",
+  "name": "Praški maraton"
+ },
+ "primavera-habana": {
+  "blurb": "mednarodni festival elektroakustične glasbe v Havani",
+  "context": "Skladatelj Juan Blanco ga je leta 1981 ustanovil kot »Primavera en Varadero«, mednarodni festival elektroakustične glasbe pa se je pozneje preselil v prestolnico, kjer ga zdaj vsaki dve leti prirejajo v koncertnih dvoranah Havane."
+ },
+ "primavera-sound": {
+  "blurb": "izjemno vpliven glasbeni festival v parku Parc del Fòrum ob barcelonski obali"
+ },
+ "primavera-sound-porto": {
+  "blurb": "portska izvedba festivala Primavera Sound v parku Parque da Cidade"
+ },
+ "providencia-jazz": {
+  "blurb": "brezplačen jazzovski festival v parku Inés de Suárez v Santiagu",
+  "context": "Občina Providencia ga prireja od leta 2002; do leta 2019 je napolnjeval obrežni park Parque de las Esculturas, od leta 2022 pa svoje brezplačne januarske koncerte prireja v večjem parku Parque Inés de Suárez."
+ },
+ "provinssi": {
+  "blurb": "dolgoletni rock festival v Törnäväju v Seinäjokiju"
+ },
+ "pstereo": {
+  "blurb": "mestni glasbeni festival na zelenici Marinen ob reki v Trondheimu"
+ },
+ "puccini-festival": {
+  "blurb": "operne predstave na prostem ob jezeru v Torre del Lagu, kjer je živel in ustvarjal Giacomo Puccini",
+  "name": "Puccinijev festival"
+ },
+ "pujllay-tarabuco": {
+  "blurb": "andski festival glasbe in plesa v Tarabucu, blizu Sucreja",
+  "context": "Poteka tretjo nedeljo v marcu in obeležuje zmago ljudstva Yampara nad rojalističnimi četami pri Jumbateju 12. marca 1816; v vasi postavijo pukaro, lesen stolp, okrašen s kruhom, sadjem in mesom, in okoli njega plešejo."
+ },
+ "pukkelpop": {
+  "blurb": "festival alternativne glasbe v Kiewitu blizu Hasselta"
+ },
+ "pulso-gnp": {
+  "blurb": "rock in pop festival na območju Corregidora v Querétaru",
+  "context": "Prva izvedba je junija 2018 potekala na območju nekdanjega letališča v Querétaru, od leta 2023 pa se je festival preselil na dirkališče Autódromo de Querétaro v El Marquésu, kjer se na sporedu mešata mehiški rock in mednarodni izvajalci."
+ },
+ "putte-i-parken": {
+  "blurb": "brezplačen glasbeni festival v parku Mariebergsskogen v Karlstadu"
+ },
+ "qatar-national-day": {
+  "blurb": "državni praznik z ljudsko glasbo, plesom z meči ardah in festivalom Darb Al Saai v Dohi",
+  "context": "Zakon št. 11 iz leta 2007 je državni praznik prestavil na 18. december, v spomin na nasledstvo Jassima bin Mohammeda Al Thanija leta 1878; prizorišče Darb Al Saai se je iz Al Sadda preselilo na 150.000 kvadratnih metrov veliko območje v kraju Umm Salal Mohammed."
+ },
+ "qstock": {
+  "blurb": "največji rock festival na severu Finske, v Ouluju"
+ },
+ "quest-festival": {
+  "blurb": "največji vietnamski festival umetnosti in glasbe na prostem, v hribih zahodno od Hanoja",
+  "context": "Prizorišče je Sơn Tinh Camp, kraj ob jezeru v gozdnatih hribih zahodno od Hanoja; za tri dni postavijo šotore, program pa si poleg več odrov delijo z delavnicami, filmskimi projekcijami in velikimi umetniškimi instalacijami, običajno novembra."
+ },
+ "quilmes-rock": {
+  "blurb": "velik rock festival v Buenos Airesu",
+  "context": "Festival, poimenovan po pivovarni, ki ga sponzorira, se je začel leta 2003 na pomožnem igrišču ob stadionu Monumental kluba River Plate; po dolgem premoru se je leta 2022 vrnil na prizorišče Tecnópolis v Villi Martelli, severno od mesta."
+ },
+ "quitofest": {
+  "blurb": "največji ekvadorski brezplačni festival rocka in neodvisne glasbe, v Quitu",
+  "context": "Prvič je bil leta 2003 v parku Parque La Carolina, pozneje se je ustalil v parku Parque Itchimbía nad starim mestnim jedrom, uporabil pa je tudi park Parque Bicentenario na območju nekdanjega letališča; vstop je bil običajno, čeprav ne vedno, brezplačen."
+ },
+ "raconte-arts-kabylie": {
+  "blurb": "potujoči festival umetnosti in glasbe, ki vsako leto napolni drugo kabilsko vas",
+  "context": "Slikar Denis Martinez ga je skupaj s Hacènom Metrefom in Salahom Silemom leta 2004 začel v kraju Ath Yenni; vsako poletje se ustali v drugi kabilski vasi in njene uličice ter trge napolni z gledališčem, glasbo in pripovedovanjem zgodb."
+ },
+ "rave-the-planet": {
+  "blurb": "techno ulična parada skozi Berlin, ki nadaljuje duh Love Parade"
+ },
+ "ravello-festival": {
+  "blurb": "koncerti na odru nad morjem v vrtovih vile Villa Rufolo na Amalfijski obali"
+ },
+ "ravolution-festival": {
+  "blurb": "velik EDM festival, ki poteka v mestu Ho Chi Minh City",
+  "context": "Gre za domačo vietnamsko znamko plesne glasbe, ki obstaja že več kot desetletje; zadnje izvedbe niso potekale v središču, temveč na stadionskih površinah na prostem v okrožju Thủ Đức, na drugi strani reke Saigon, vzhodno od središča okrožja District 1."
+ },
+ "reading-festival": {
+  "blurb": "festival rocka, indieja in popa na bregovih Temze v Readingu"
+ },
+ "redfestdxb": {
+  "blurb": "velik pop festival radia Virgin Radio v amfiteatru Dubai Media City Amphitheatre",
+  "context": "Promotor Done Events ga je leta 2013 začel v sodelovanju z radiem Virgin Radio Dubai 104,4; za dva februarska večera prevzame amfiteater Dubai Media City Amphitheatre, med njegovimi glavnimi nastopajočimi pa so bili Jessie J, Rita Ora in Sean Paul."
+ },
+ "reeperbahn-festival": {
+  "blurb": "največji klubski in predstavitveni festival v Evropi, po prizoriščih četrti St. Pauli v Hamburgu",
+  "context": "Vsak september klube, gledališča in bare okoli Reeperbahna spremeni v odre za več sto obetavnih izvajalcev, s čimer hamburško zabaviščno četrt spremeni v izložbo glasbe prihodnosti."
+ },
+ "release-athens": {
+  "blurb": "poletni niz koncertov na trgu Plateia Nerou ob atenski obali"
+ },
+ "reload-festival": {
+  "blurb": "metal in rock festival v Sulingenu na Spodnjem Saškem"
+ },
+ "resurrection-fest": {
+  "blurb": "največji španski metal in hardcore festival, v galicijskem obalnem mestu Viveiro"
+ },
+ "reveillon-rio": {
+  "blurb": "riojski Réveillon na plaži Copacabana – ena največjih novoletnih slovesnosti na svetu",
+  "context": "Množica se zbere vzdolž celotnega loka plaže Copacabana, večinoma oblečena v belo, medtem ko z barž, zasidranih pred obalo, izstreljujejo ognjemet; mnogi opolnoči zabredejo v valove, da bi boginji Iemanji pustili cvetje."
+ },
+ "rheingau-musik-festival": {
+  "blurb": "vse poletje trajajoč festival klasične glasbe v cerkvah, gradovih in vinogradih pokrajine Rheingau"
+ },
+ "rhythm-and-vines": {
+  "blurb": "novoletni festival v vinogradih Gisborna – med prvimi na svetu, ki pozdravijo novo leto",
+  "context": "Trije prijatelji z Univerze Otago so ga 31. decembra 2003 začeli kot enodnevno zabavo za približno 1800 ljudi v vinogradu Waiohika Estate zunaj Gisborna; pozneje je prerasel v več dni trajajočo prireditev, ki privabi več deset tisoč ljudi."
+ },
+ "riddu-riddu": {
+  "blurb": "festival avtohtone samske in cirkumpolarne glasbe ter kulture v Manndalnu na skrajnem severu"
+ },
+ "rio-babel": {
+  "blurb": "festival rocka, popa in latinske glasbe na prizorišču IFEMA v Madridu"
+ },
+ "rio-carnival": {
+  "blurb": "največji karneval na svetu – parade v Sambadromu in ulične skupine blocos v Riu de Janeiru"
+ },
+ "rio-das-ostras-jazz": {
+  "blurb": "brezplačen jazzovski in bluesovski festival na plaži v Riu das Ostras v zvezni državi Rio de Janeiro",
+  "context": "Poteka od leta 2003 in zapolni junijski praznik svetega Rešnjega telesa; brezplačni odri stojijo na pesku plaže Costazul na severni obali zvezne države Rio de Janeiro, v mestu pa potekajo pozne jam sesije."
+ },
+ "rising-sun-rock-festival": {
+  "blurb": "vso noč trajajoč rock festival na prostem v Ishikariju blizu Sapora na Hokaidu",
+  "context": "Začel se je leta 1999 v pristanišču Ishikari Bay New Port severno od Sapora; poteka dva avgustovska dneva na obali Hokaida, njegovi odri pa ostajajo odprti vso noč, tako da sklepni nastopi dočakajo sončni vzhod."
+ },
+ "riyadh-season": {
+  "blurb": "velikanska zabaviščna sezona prestolnice s koncerti svetovnih zvezd",
+  "context": "Splošni urad za zabavo jo je začel 11. oktobra 2019; traja od oktobra do marca v ločenih conah, razpršenih po prestolnici, med njimi Boulevard City, Boulevard World, Riyadh Winter Wonderland in VIA Riyadh."
+ },
+ "rock-al-parque": {
+  "blurb": "eden največjih brezplačnih rock festivalov v Latinski Ameriki, v parku Parque Simón Bolívar v Bogoti",
+  "context": "Začel se je 26.–29. maja 1995 na prizoriščih, med drugim La Media Torta in Plaza de Toros; organizira ga mestni zavod za umetnost Idartes, zdaj pa poteka tri dni na odrih, kjer se z rockom mešajo metal, punk, ska in reggae."
+ },
+ "rock-am-ring": {
+  "blurb": "velikanski rock festival na dirkališču Nürburgring, med binkoštnim koncem tedna"
+ },
+ "rock-en-seine": {
+  "blurb": "rock in pop festival v parku Domaine national de Saint-Cloud blizu Pariza"
+ },
+ "rock-for-people": {
+  "blurb": "velik rock festival na letališču v Hradcu Králové"
+ },
+ "rock-harz": {
+  "blurb": "metal in rock festival ob vznožju gorovja Harz blizu Ballenstedta"
+ },
+ "rock-im-park": {
+  "blurb": "dvojček festivala Rock am Ring na nürnberškem Zeppelinfeldu, isti binkoštni konec tedna"
+ },
+ "rock-in-japan-festival": {
+  "blurb": "eden največjih japonskih domačih rock festivalov, v športnem parku Soga Sport Park v Chibi",
+  "context": "Organizira ga založnik Rockin'On; od leta 2000 je dve desetletji potekal v parku Hitachi Seaside Park v prefekturi Ibaraki, nato pa se je leta 2022 preselil v Soga Sport Park, mestno športno prizorišče v okrožju Chūō v mestu Chiba."
+ },
+ "rock-in-rio": {
+  "blurb": "eden največjih glasbenih festivalov na svetu, v parku Parque Olímpico v Riu de Janeiru",
+  "context": "Ustvaril ga je Roberto Medina in prvič priredil leta 1985 na posebej zgrajenem prizorišču v zahodnem Riu; od leta 2017 poteka v parku Parque Olímpico, zadnji izvedbi v Riu pa sta bili leta 2022 in 2024, vsakič med dvema septembrskima koncema tedna."
+ },
+ "rock-in-rio-lisboa": {
+  "blurb": "lizbonska izvedba festivala Rock in Rio v parku Parque Tejo – poteka v sodih letih"
+ },
+ "rock-in-roma": {
+  "blurb": "poletna koncertna sezona na hipodromu Ippodromo delle Capannelle v Rimu"
+ },
+ "rock-the-mountain": {
+  "blurb": "glasbeni festival v gorah v Petrópolisu blizu Ria de Janeira",
+  "context": "Od leta 2013 poteka v mestnem parku v četrti Itaipava v Petrópolisu, v zadnjih letih novembra; leži visoko v pogorju Serra dos Órgãos, kjer so noči občutno hladnejše kot na obali spodaj."
+ },
+ "rock-werchter": {
+  "blurb": "eden najbolj cenjenih rock festivalov v Evropi, na poljih Werchtra"
+ }
+}

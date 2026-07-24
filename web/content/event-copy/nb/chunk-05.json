@@ -1,0 +1,183 @@
+{
+ "formula-1-brazil": {
+  "blurb": "São Paulo Grand Prix på Interlagos, en kort bane beryktet for omskiftelig vær",
+  "context": "Autódromo José Carlos Pace ligger helt sør i São Paulo, en kort runde på 4,309 kilometer som kjøres mot klokken. Banen faller bratt fra depotrettstrekningen gjennom Senna S, og regnet kommer ofte midt i løpet."
+ },
+ "formula-1-canada": {
+  "name": "Canadas Grand Prix",
+  "blurb": "Canadas Grand Prix på Circuit Gilles Villeneuve i Montréal",
+  "context": "Banen ligger på Île Notre-Dame, en øy som ble bygd opp i Saint Lawrence-elven til Expo 67, og har vært løpsarena siden 1978; i 1982 fikk den navn etter Gilles Villeneuve. Muren ved den siste chikanen kalles Wall of Champions."
+ },
+ "formula-1-china": {
+  "name": "Kinas Grand Prix",
+  "blurb": "Kinas Grand Prix på Shanghai International Circuit",
+  "context": "Shanghai International Circuit ligger på bløt, gjenvunnet myrgrunn i Jiading-distriktet nordvest for sentrum. Banen ble tegnet av Hermann Tilke og åpnet i 2004, og traseen følger tegnet 上; svingene 1 til 3 snirkler seg trangt innover."
+ },
+ "formula-1-hungary": {
+  "name": "Ungarns Grand Prix",
+  "blurb": "Ungarns Grand Prix på Hungaroring utenfor Budapest, ofte årets varmeste løp"
+ },
+ "formula-1-japan": {
+  "name": "Japans Grand Prix",
+  "blurb": "Japans Grand Prix på Suzuka, en klassisk bane formet som et åttetall",
+  "context": "Suzuka åpnet i 1962 som testbane for Honda og ble tegnet av den nederlandske banearkitekten John Hugenholtz; banen krysser seg selv på en bro. Den har huset Japans Grand Prix siden 1987, med unntak av 2007 og 2008, da løpet gikk på Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "blurb": "Las Vegas Grand Prix, et kaldt gateløp sent på natten langs the Strip"
+ },
+ "formula-1-madrid": {
+  "blurb": "det nye Madrid Grand Prix på Madring-banen rundt IFEMA, med debut i 2026"
+ },
+ "formula-1-mexico": {
+  "blurb": "Mexico City Grand Prix på det høytliggende Autódromo Hermanos Rodríguez",
+  "context": "Banen ligger rundt 2240 meter over havet, høyest på kalenderen, og den tynne luften koster motorene effekt. Runden snor seg gjennom baseballstadionet som før het Foro Sol, før den kommer inn igjen på gamle Peraltada. Løpene kom tilbake i 2015."
+ },
+ "formula-1-miami": {
+  "blurb": "Miami Grand Prix rundt Hard Rock Stadium i Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Monacos Grand Prix",
+  "blurb": "det mest prestisjetunge løpet på Formel 1-kalenderen, kjørt gjennom gatene i Monte Carlo"
+ },
+ "formula-1-monza": {
+  "name": "Italias Grand Prix",
+  "blurb": "Italias Grand Prix på Monza – «hastighetens tempel», den raskeste banen i Formel 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Nederlands Grand Prix",
+  "blurb": "Nederlands Grand Prix på sanddynebanen ved havet i Zandvoort"
+ },
+ "formula-1-qatar": {
+  "name": "Qatars Grand Prix",
+  "blurb": "Qatars Grand Prix under flomlyset på Lusail International Circuit",
+  "context": "Lusail-banen åpnet 30. september 2004 som arena for motorsykkelløp og fikk fast flomlysanlegg i 2007. Formel 1 kom i 2021 og kjører etter mørkets frembrudd på en runde med 16 svinger og en lengde på rundt 5,4 kilometer."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Saudi-Arabias Grand Prix",
+  "blurb": "Saudi-Arabias Grand Prix på den raske gatebanen Jeddah Corniche",
+  "context": "Jeddah Corniche Circuit ble kjørt for første gang 5. desember 2021, er 6,174 kilometer lang med 27 svinger og er den raskeste gatebanen i Formel 1. Løpet er siden flyttet til våren og kjøres om natten under flomlys."
+ },
+ "formula-1-silverstone": {
+  "name": "Storbritannias Grand Prix",
+  "blurb": "Storbritannias Grand Prix på Silverstone, en av de raskeste og mest historiske banene i Formel 1"
+ },
+ "formula-1-singapore": {
+  "name": "Singapores Grand Prix",
+  "blurb": "Singapores Grand Prix, et fuktig nattløp på gatebanen ved Marina Bay",
+  "context": "Formel 1 kjørte her for første gang i 2008, sportens første nattløp, på en flomlyst gatebane forbi Padang og over Anderson Bridge. En omlegging i 2023 fjernet fire svinger og kortet ned runden."
+ },
+ "formula-1-spain": {
+  "name": "Spanias Grand Prix",
+  "blurb": "Spanias Grand Prix på Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "USAs Grand Prix",
+  "blurb": "USAs Grand Prix på Circuit of the Americas utenfor Austin i Texas"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "en festival for franskspråklig musikk i havnebyen La Rochelle ved Atlanterhavet"
+ },
+ "frankfurt-marathon": {
+  "blurb": "et raskt høstmaraton i Frankfurt som avsluttes med spurt på rød løper inne på stadion"
+ },
+ "frontera-festival": {
+  "blurb": "en festival for elektronisk musikk i Santiago",
+  "context": "Festivalen ble startet i 2013 av Santiago-arrangøren Transistor som et panlatinamerikansk treffsted, og den første utgaven samlet 28 band på tre scener på veddeløpsbanen Club Hípico. I 2017 hadde den flyttet til La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Japans største utendørsfestival, i fjellene ved skianlegget Naeba – ofte regnfull",
+  "context": "Festivalen ligger mellom skogen og skibakkene i Naeba i Niigata og har ord på seg for å være en av verdens vakreste – og våteste – festivaler, der regntøy og støvler betyr like mye som programmet."
+ },
+ "full-force": {
+  "blurb": "en metal-, hardcore- og punkfestival på Ferropolis ved Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "en jazzfestival i Santa Catarina-parken med utsikt over bukten ved Funchal på Madeira"
+ },
+ "fusion-festival": {
+  "blurb": "en antikommersiell elektronika- og kunstfestival på en nedlagt flyplass ved Lärz"
+ },
+ "gala-festival": {
+  "blurb": "en house- og discofestival i Peckham Rye Park i Sør-London"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "den årlige jødiske pilegrimsferden til El Ghriba-synagogen i Erriadh på Djerba – en av Afrikas eldste"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kyotos månedslange festival, kronet av festvognprosesjonene Yamaboko Junkō",
+  "context": "Festivalen hører til Yasaka-helligdommen, føres tilbake til et pestritual i 869 og fyller hele juli. De høye hoko-vognene og de mindre yama-vognene trekkes gjennom gatene i sentrum 17. og 24. juli, etter yoiyama-kveldene da trafikken stenges ute."
+ },
+ "giro-ditalia": {
+  "blurb": "Giroen – tre uker rundt Italia, fra vårvarme til snø på de høye fjellovergangene"
+ },
+ "glastonbury-festival": {
+  "blurb": "den legendariske festivalen på Worthy Farm i Somerset – gjørme, musikk og Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "en festival for gnaoua- og verdensmusikk innenfor bymurene i kystbyen Essaouira"
+ },
+ "golden-leaves-festival": {
+  "blurb": "en indie- og alternativfestival i Reinheim nær Darmstadt i sørlige Hessen"
+ },
+ "governors-ball": {
+  "blurb": "New Yorks største musikkfestival"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "en stor heavy metal-festival i Dessel i belgiske Kempen"
+ },
+ "greenfield-festival": {
+  "blurb": "Sveits' største rock- og metal-open-air, på flyplassen i Interlaken"
+ },
+ "greenroom-festival": {
+  "blurb": "en musikkfestival med røtter i surfekulturen ved sjøen, ved Red Brick Warehouse i Yokohama",
+  "context": "Festivalen har vært holdt siden 2005 ved Red Brick Warehouse på havnefronten i Yokohama, vokste ut av surfekulturen og setter musikk side om side med film og kunst gjennom en helg i mai, med parolen «Save The Ocean» som gjennomgangstema."
+ },
+ "groove-on-the-grass": {
+  "blurb": "en utendørs dagsfestival med elektronisk og livespilt musikk på gressplenen ved Emirates Golf Club",
+  "context": "Festivalen holdes på plenene ved Emirates Golf Club og nådde sin tolvte utgave i oktober 2024. Den heller mot house og techno på to scener, portene åpner sent på ettermiddagen og musikken varer utover natten."
+ },
+ "guitarra-habana": {
+  "blurb": "en internasjonal festival og konkurranse for klassisk gitar i Havanna",
+  "context": "Festivalen har vært arrangert i Havanna siden 1982 og står nær komponisten Leo Brouwer og den cubanske gitarskolen. Den kombinerer konserter og mesterklasser med tilreisende gitarister og en internasjonal konkurranse for unge utøvere."
+ },
+ "gurtenfestival": {
+  "blurb": "en festival på høyden Gurten med utsikt over Bern"
+ },
+ "haldern-pop": {
+  "blurb": "en høyt elsket indiefestival i landsbyen Haldern nær den nederlandske grensen ved Nedre Rhinen"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "verdens største havnefest, med musikkscener langs havnefronten i Hamburg"
+ },
+ "hamburg-marathon": {
+  "blurb": "Tysklands største vårmaraton, en flat runde gjennom havnebyen Hamburg"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "en metalfestival i Markthalle sentralt i Hamburg"
+ },
+ "hamburger-dom": {
+  "blurb": "Nord-Tysklands største tivoli, på Heiligengeistfeld, med musikk, karuseller og fyrverkeri"
+ },
+ "hammamet-international-festival": {
+  "blurb": "konserter og teaterforestillinger i friluftsteateret i hagene ved det internasjonale kultursenteret"
+ },
+ "harbin-ice-festival": {
+  "blurb": "verdens største isfestival – opplyste isslott i det frosne nordøstlige Kina",
+  "context": "Festivalen ble offisielt startet i januar 1985 og vokste ut av islyktutstillingene i Zhaolin-parken. Den brer seg over Sun Island og Ice and Snow World, der opplyste bygninger i full størrelse reises av blokker skåret ut av den frosne Songhua-elven."
+ },
+ "havana-rap-festival": {
+  "blurb": "den historiske hiphopfestivalen i bydelen Alamar i Havanna",
+  "context": "Festivalen ble holdt for første gang i 1995, arrangert av Rodolfo Rensoli i Alamar, betongdrabantbyen øst for Havanna. Fra 1996 gikk den i bydelens friluftsamfi og ga cubanske rappegrupper deres første offentlige scene under spesialperioden."
+ },
+ "havana-world-music": {
+  "blurb": "en verdensmusikkfestival som fører artister fra hele verden sammen med cubanske i Havanna",
+  "context": "Festivalen ble grunnlagt i 2014 av den cubanske sangeren Eme Alfonso og setter cubanske band side om side med grupper fra Afrika, Karibia og Europa på friluftsscener i Havanna, med workshoper og samarbeid mellom de tilreisende musikerne og lokale utøvere."
+ },
+ "hellfest": {
+  "blurb": "en av verdens største metalfestivaler, i Clisson nær Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "en festival for elektronisk og urban musikk i Monterrey",
+  "context": "Festivalen ble grunnlagt i 2008 som Hellow Fest og har flyttet mellom steder i Monterrey, fra canyonparken La Huasteca til baseballstadionet og, siden 2015, Parque Fundidora. Programmet i august heller nå mot elektronika og hiphop."
+ }
+}

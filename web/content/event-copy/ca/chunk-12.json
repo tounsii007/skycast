@@ -1,0 +1,178 @@
+{
+ "sonic-visions": {
+  "blurb": "un festival de música i un congrés en sala a la Rockhal d'Esch-Belval"
+ },
+ "sonicmania": {
+  "blurb": "la festa electrònica en sala que dura tota la nit al Makuhari Messe, la vigília del Summer Sonic",
+  "context": "Se celebra des del 2011 als pavellons del Makuhari Messe la nit del divendres previ al Summer Sonic, té entrada a part i s'inclina cap als noms de l'electrònica i la música de ball fins que es fa de dia."
+ },
+ "sonnemondsterne": {
+  "blurb": "un festival de música electrònica a la vora de l'embassament de Bleiloch, a Saalburg"
+ },
+ "sonorama-ribera": {
+  "blurb": "un festival indie a la vila vinícola d'Aranda de Duero, a Castella i Lleó"
+ },
+ "soudah-season": {
+  "blurb": "un festival de muntanya amb concerts a les altures d'Abha, a les verdes terres altes de l'Asir",
+  "context": "La Soudah Season és un programa d'estiu al Jabal Soudah, damunt d'Abha, oficialment el punt més alt de l'Aràbia Saudita amb 3.015 m, tot i que un aixecament del 2018 el va situar una mica per sota del veí Jabal Ferwa; els núvols embolcallen sovint els vessants de ginebres."
+ },
+ "south-facing-festival": {
+  "blurb": "un cicle de concerts d'estiu al Crystal Palace Bowl, al sud de Londres"
+ },
+ "southside-festival": {
+  "blurb": "el bessó meridional del Hurricane, a Neuhausen ob Eck, el mateix cap de setmana de finals de juny"
+ },
+ "splash-festival": {
+  "blurb": "el festival de hip-hop i reggae més gran d'Alemanya, a Ferropolis, prop de Gräfenhainichen"
+ },
+ "splendour-in-the-grass": {
+  "blurb": "el festival de música d'hivern més gran d'Austràlia, al North Byron Parklands, prop de Byron Bay",
+  "context": "Va néixer el 2001 prop de Byron Bay i es va fer a Woodford, a Queensland, els anys 2010 i 2011, fins que el 2013 es va establir al North Byron Parklands, a Yelgun; la data de finals de juliol cau en ple hivern subtropical i l'edició del 2024 es va anul·lar."
+ },
+ "spring-of-culture": {
+  "blurb": "un festival de música i arts de llarga trajectòria repartit per diversos espais de Manama",
+  "context": "L'organitza l'Autoritat de Cultura i Antiguitats de Bahrain durant les setmanes suaus que van del final de l'hivern a la primavera, i escampa concerts, recitals i exposicions per Manama i per la veïna Muharraq, la vila perlera de l'altra banda de l'aigua."
+ },
+ "st-patricks-day-dublin": {
+  "name": "Dia de Sant Patrici a Dublín",
+  "blurb": "la diada nacional d'Irlanda — la desfilada i el festival de Dublín el 17 de març i els dies del voltant"
+ },
+ "staatsfeiertag-liechtenstein": {
+  "name": "Diada Nacional de Liechtenstein (Fürstenfest)",
+  "blurb": "la festa nacional, amb una celebració popular de música i concerts al prat que hi ha sota el castell de Vaduz"
+ },
+ "stagecoach": {
+  "blurb": "un gran festival de música country a Indio, el cap de setmana següent al Coachella"
+ },
+ "starlite-marbella": {
+  "blurb": "un cicle de concerts boutique que dura tot l'estiu en una antiga pedrera damunt de Marbella"
+ },
+ "stockholm-marathon": {
+  "name": "Marató d'Estocolm",
+  "blurb": "una marató de començament d'estiu, de recorregut escènic per les illes d'Estocolm, que es disputa en dissabte"
+ },
+ "stockholm-music-and-arts": {
+  "blurb": "un festival de música a l'illa de Skeppsholmen, al centre d'Estocolm"
+ },
+ "storm-music-festival": {
+  "blurb": "un dels festivals d'EDM més grans de la Xina, que se celebra a Xangai i a altres ciutats",
+  "context": "El va fundar la promotora A2LiVE i es va estrenar el novembre del 2013 a la zona verda del passeig fluvial de Xuhui, arran del Huangpu, amb Zedd i Axwell al cartell inaugural; d'aleshores ençà s'ha traslladat a recintes més grans i s'ha estès a altres ciutats."
+ },
+ "storsjoyran": {
+  "blurb": "el festival urbà més antic de Suècia, a la ciutat insular d'Östersund, vora el llac Storsjön"
+ },
+ "strade-bianche": {
+  "blurb": "els camins de grava blanca de la Toscana, amb arribada a la Piazza del Campo de Siena"
+ },
+ "strawberry-music-festival": {
+  "blurb": "el gran festival de pop i indie de Modern Sky, que se celebra a Pequín, Xangai i altres ciutats",
+  "context": "Va arrencar a Pequín el 2009 com a segona marca de festival de Modern Sky, dos anys després de l'esdeveniment propi del segell; el 2010 va arribar a Xi'an i el 2012 a Xangai, i ara recorre desenes de ciutats xineses cada any."
+ },
+ "street-parade-zurich": {
+  "blurb": "una de les desfilades tecno de carrer més grans del món, al voltant del llac de Zuric"
+ },
+ "summer-breeze": {
+  "blurb": "un gran festival de metal a Dinkelsbühl, a Baviera"
+ },
+ "summer-olympics-2028": {
+  "name": "Jocs Olímpics d'Estiu de Los Angeles 2028",
+  "blurb": "els Jocs de la XXXIV Olimpíada, repartits per tot Los Angeles"
+ },
+ "summer-sonic": {
+  "blurb": "un festival urbà que se celebra alhora a Tòquio (Chiba) i a Osaka",
+  "context": "La meitat de Tòquio ocupa l'estadi Zozo Marine i els pavellons contigus del Makuhari Messe, a Chiba; des del 2002 coincideix amb una edició a Osaka, i la majoria de grups toquen en una ciutat el dissabte i a l'altra el diumenge."
+ },
+ "summerjam": {
+  "blurb": "un dels festivals de reggae i dancehall més grans d'Europa, al llac Fühlinger See, a Colònia",
+  "context": "Se celebra des del 1986 als prats que envolten el llac Fühlinger See i aplega aficionats al reggae, el dancehall i l'afrobeat de tot Europa durant tres dies de juliol amarats de sol (o de pluja)."
+ },
+ "sumol-summer-fest": {
+  "blurb": "un festival de platja de reggae, hip-hop i cultura del surf a Ericeira"
+ },
+ "sunburn-festival": {
+  "blurb": "el festival de música electrònica de ball més gran d'Àsia, a les platges de Goa",
+  "context": "La primera edició es va fer a la platja de Candolim els dies 28 i 29 de desembre del 2007; després de tres anys a Pune, el festival va tornar a Goa, i les darreres edicions han omplert l'esplanada que domina la platja de Vagator els últims dies de desembre."
+ },
+ "super-bock-super-rock": {
+  "blurb": "un festival de rock de llarga trajectòria a les platges de la península de Setúbal, prop de Lisboa"
+ },
+ "sweden-rock-festival": {
+  "blurb": "un gran festival de rock i metal a Sölvesborg, al sud de Suècia"
+ },
+ "sxsw-austin": {
+  "blurb": "el festival de música, cinema i tecnologia que pren Austin, a Texas, cada mes de març"
+ },
+ "sydney-marathon": {
+  "name": "Marató de Sydney",
+  "blurb": "la incorporació més recent als World Marathon Majors, amb arribada a l'Òpera de Sydney",
+  "context": "Es va córrer per primera vegada l'abril del 2000 com a prova pilot dels Jocs Olímpics de Sydney; el recorregut, de punt a punt, surt de North Sydney, travessa el Harbour Bridge i acaba a l'Òpera; el 2025 la data va passar de mitjan setembre a finals d'agost."
+ },
+ "symphonique-alger": {
+  "blurb": "un festival internacional de música simfònica a l'Òpera d'Alger",
+  "context": "Dura aproximadament una setmana cada primavera a l'Opéra d'Alger Boualem Bessaïh, a Ouled Fayet, una sala de 1.400 places finançada per la Xina i inaugurada el 2016, i hi acudeixen orquestres d'una vintena de països, una de les quals és convidada d'honor."
+ },
+ "syndicate-dortmund": {
+  "blurb": "un dels festivals de hardstyle més grans del món, als Westfalenhallen de Dortmund"
+ },
+ "sziget-festival": {
+  "blurb": "un festival gegantí d'una setmana en una illa del Danubi, a Budapest"
+ },
+ "tabarka-jazz-festival": {
+  "blurb": "jazz vora el mar a la ciutat costanera de Tabarka, al nord del país"
+ },
+ "taif-season": {
+  "blurb": "un festival d'estiu de concerts i cultura a la fresca ciutat d'altiplà de Taif",
+  "context": "Taif s'alça a 1.879 m a les muntanyes Sarat i fa temps que és el refugi estival del regne; entre els escenaris de la temporada hi ha el parc d'Al-Rudaf, entre els afloraments de granit del sud de la ciutat, i el recinte històric de Souq Okaz, al nord."
+ },
+ "tamunangue": {
+  "blurb": "una devoció popular de música i dansa a sant Antoni a l'estat de Lara, centrada a El Tocuyo",
+  "context": "Es balla per sant Antoni els dies 12 i 13 de juny a El Tocuyo i als pobles de Lara; comença amb La Batalla, un duel amb bastons de combat, i després recorre set sones — la bella, la juruminga, el galerón i la resta."
+ },
+ "tanjazz": {
+  "blurb": "un festival de jazz a la ciutat blanca de Tànger, a l'estret de Gibraltar",
+  "context": "El va fundar Philippe Lorin l'any 2000 i té el centre al Palais des Institutions Italiennes, on diversos escenaris omplen els patis i els jardins durant uns quants dies de setembre, amb concerts gratuïts i música de carrer per la resta de Tànger."
+ },
+ "taragalte-festival": {
+  "blurb": "un festival de música nòmada sahariana a les dunes de M'Hamid El Ghizlane",
+  "context": "Se celebra a les dunes de fora de M'Hamid El Ghizlane, el darrer poble de la vall del Draa; aquesta trobada de tres dies adopta cada any un tema nou i combina música i poesia del desert amb curses de camells, hoquei nòmada i conferències."
+ },
+ "taubertal-festival": {
+  "blurb": "un festival de rock i pop a la vall del Tauber, als peus de la Rothenburg ob der Tauber medieval"
+ },
+ "tecate-live-out": {
+  "blurb": "un festival de rock, pop i música urbana al Parque Fundidora de Monterrey",
+  "context": "La primera edició es va fer el 12 de desembre del 2015 al Parque Fundidora, amb The Strokes encapçalant el cartell; des d'aleshores el festival s'ha instal·lat a la tardor, sempre molt decantat cap als noms internacionals del rock i el pop."
+ },
+ "tecate-pal-norte": {
+  "blurb": "un dels festivals més grans de Mèxic, al Parque Fundidora de Monterrey",
+  "context": "Va començar el 2012 com un festival de rock d'un sol dia al Parque Diego Rivera i el 2013 es va traslladar al Parque Fundidora, on un alt forn conservat de l'antiga siderúrgia s'alça damunt del recinte; ara s'estén al llarg de tres dies de primavera."
+ },
+ "testour-malouf-festival": {
+  "blurb": "el festival de malouf, la música arabigoandalusa, a la vila andalusina de Testour"
+ },
+ "the-town": {
+  "blurb": "el festival germà de Rock in Rio a São Paulo, a l'autòdrom d'Interlagos",
+  "context": "El van crear els organitzadors del Rock in Rio i es va estrenar el setembre del 2023; ocupa l'autòdrom d'Interlagos els anys senars, alternant-se amb el festival de Rio, en jornades repartides en dos caps de setmana."
+ },
+ "time-in-jazz": {
+  "blurb": "el festival de jazz de Paolo Fresu al camp que envolta Berchidda, a Sardenya"
+ },
+ "time-warp": {
+  "blurb": "un festival de tecno en sala de referència a Mannheim, que s'allarga tota la nit"
+ },
+ "timgad-festival": {
+  "blurb": "un festival de música que se celebra a l'antic teatre romà de Timgad, a l'Aurès",
+  "context": "Va començar el 1967 i va quedar interromput del 1986 al 1996; ja no fa servir el teatre romà, sinó un de modern de 6.000 places aixecat al costat del jaciment el 2010, i el cartell de juliol va de la cançó chaoui i el raï fins al rap i el reggae."
+ },
+ "timitar-festival": {
+  "blurb": "un festival de música amaziga (berber) i del món a la ciutat turística atlàntica d'Agadir",
+  "context": "Creat el 2004 i d'accés gratuït, cada juliol omple escenaris a l'aire lliure d'Agadir, sobretot l'immensa Place Al Amal i el més petit Théâtre de Verdure, i aparella artistes amazics amb noms marroquins i internacionals."
+ },
+ "timkat-gondar": {
+  "name": "Timkat (Epifania etíop)",
+  "blurb": "l'Epifania ortodoxa d'Etiòpia — processons de colors i benediccions de l'aigua, amb la celebració més imponent a Gondar"
+ },
+ "tinderbox-festival": {
+  "blurb": "un festival de música d'estiu a Odense, a l'illa de Fionia"
+ }
+}

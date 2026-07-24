@@ -1,0 +1,190 @@
+{
+ "formula-1-brazil": {
+  "name": "Formula 1 Gran Premio di San Paolo",
+  "blurb": "il Gran Premio di San Paolo a Interlagos, un giro breve e famigerato per il meteo capriccioso",
+  "context": "L'Autódromo José Carlos Pace sorge nell'estrema zona sud di San Paolo: un giro breve di 4,309 chilometri percorso in senso antiorario; dopo il rettilineo dei box la pista scende verso l'esse di Senna e la pioggia arriva spesso a gara in corso."
+ },
+ "formula-1-canada": {
+  "name": "Formula 1 Gran Premio del Canada",
+  "blurb": "il Gran Premio del Canada sul circuito Gilles Villeneuve di Montreal",
+  "context": "Ricavato sull'Île Notre-Dame, un'isola creata nel San Lorenzo per l'Expo 67, ospita la gara dal 1978 e nel 1982 è stato intitolato a Gilles Villeneuve; le barriere dell'ultima chicane sono note come Muro dei Campioni."
+ },
+ "formula-1-china": {
+  "name": "Formula 1 Gran Premio della Cina",
+  "blurb": "il Gran Premio della Cina sul circuito internazionale di Shanghai",
+  "context": "Il circuito internazionale di Shanghai sorge su un terreno paludoso bonificato e cedevole nel distretto di Jiading, a nord-ovest del centro; progettato da Hermann Tilke e inaugurato nel 2004, il suo tracciato ricalca il carattere 上 e le curve da uno a tre si avvitano strette verso l'interno."
+ },
+ "formula-1-hungary": {
+  "name": "Formula 1 Gran Premio d'Ungheria",
+  "blurb": "il Gran Premio d'Ungheria all'Hungaroring, vicino a Budapest, spesso la gara più calda dell'anno"
+ },
+ "formula-1-japan": {
+  "name": "Formula 1 Gran Premio del Giappone",
+  "blurb": "il Gran Premio del Giappone a Suzuka, classico circuito a forma di otto",
+  "context": "Inaugurato nel 1962 come pista di collaudo della Honda e disegnato dall'olandese John Hugenholtz, Suzuka si incrocia con sé stesso su un cavalcavia; ospita il Gran Premio del Giappone dal 1987, tranne nel 2007 e nel 2008, disputati al Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Formula 1 Gran Premio di Las Vegas",
+  "blurb": "il Gran Premio di Las Vegas, una fredda gara cittadina a tarda notte lungo la Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Formula 1 Gran Premio di Madrid",
+  "blurb": "il nuovo Gran Premio di Madrid sul circuito Madring intorno all'IFEMA, al debutto nel 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Formula 1 Gran Premio di Città del Messico",
+  "blurb": "il Gran Premio di Città del Messico sull'Autódromo Hermanos Rodríguez, in quota",
+  "context": "Il circuito si trova a circa 2.240 metri di altitudine, il più alto del calendario, e l'aria rarefatta toglie potenza ai motori; il giro attraversa lo stadio di baseball un tempo chiamato Foro Sol prima di riprendere la vecchia Peraltada. Le corse sono tornate nel 2015."
+ },
+ "formula-1-miami": {
+  "name": "Formula 1 Gran Premio di Miami",
+  "blurb": "il Gran Premio di Miami intorno all'Hard Rock Stadium di Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Formula 1 Gran Premio di Monaco",
+  "blurb": "la gara più prestigiosa del calendario di Formula 1, disputata tra le strade di Monte Carlo"
+ },
+ "formula-1-monza": {
+  "name": "Formula 1 Gran Premio d'Italia",
+  "blurb": "il Gran Premio d'Italia a Monza, il «Tempio della Velocità», il circuito più veloce della Formula 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Formula 1 Gran Premio d'Olanda",
+  "blurb": "il Gran Premio d'Olanda sul circuito tra le dune di Zandvoort, in riva al mare"
+ },
+ "formula-1-qatar": {
+  "name": "Formula 1 Gran Premio del Qatar",
+  "blurb": "il Gran Premio del Qatar in notturna sul circuito internazionale di Lusail",
+  "context": "Il circuito di Lusail è stato inaugurato il 30 settembre 2004 come impianto motociclistico e nel 2007 è stato dotato di illuminazione permanente; la Formula 1 è arrivata nel 2021 e corre dopo il tramonto su un giro di circa 5,4 chilometri con 16 curve."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Formula 1 Gran Premio dell'Arabia Saudita",
+  "blurb": "il Gran Premio dell'Arabia Saudita sul velocissimo circuito cittadino della Jeddah Corniche",
+  "context": "Disputato per la prima volta il 5 dicembre 2021, il Jeddah Corniche Circuit misura 6,174 km, conta 27 curve ed è il tracciato cittadino più veloce della Formula 1; la gara si è poi spostata in primavera e si corre di notte sotto i riflettori."
+ },
+ "formula-1-silverstone": {
+  "name": "Formula 1 Gran Premio di Gran Bretagna",
+  "blurb": "il Gran Premio di Gran Bretagna a Silverstone, uno dei circuiti più veloci e ricchi di storia della Formula 1"
+ },
+ "formula-1-singapore": {
+  "name": "Formula 1 Gran Premio di Singapore",
+  "blurb": "il Gran Premio di Singapore, una gara notturna e umidissima sul circuito cittadino di Marina Bay",
+  "context": "La Formula 1 ha corso qui per la prima volta nel 2008, prima gara in notturna della categoria, su un circuito cittadino illuminato che passa davanti al Padang e sull'Anderson Bridge; una revisione del tracciato nel 2023 ha eliminato quattro curve e accorciato il giro."
+ },
+ "formula-1-spain": {
+  "name": "Formula 1 Gran Premio di Spagna",
+  "blurb": "il Gran Premio di Spagna sul Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Formula 1 Gran Premio degli Stati Uniti",
+  "blurb": "il Gran Premio degli Stati Uniti al Circuit of the Americas, vicino ad Austin, in Texas"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "un festival di musica in lingua francese nel porto atlantico di La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "name": "Maratona di Francoforte",
+  "blurb": "una veloce maratona autunnale che si chiude con una volata sul tappeto rosso dentro lo stadio di Francoforte"
+ },
+ "frontera-festival": {
+  "blurb": "un festival di musica elettronica a Santiago del Cile",
+  "context": "Nato nel 2013 per iniziativa dell'organizzatore Transistor di Santiago come raduno panlatinoamericano, alla prima edizione schierò 28 gruppi su tre palchi all'ippodromo del Club Hípico; nel 2017 si era ormai trasferito a La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "il più grande festival all'aperto del Giappone, tra le montagne della stazione sciistica di Naeba — spesso piovoso",
+  "context": "Ambientato tra i boschi e le piste da sci di Naeba, nella prefettura di Niigata, è considerato uno dei festival più belli — e più piovosi — del mondo, dove impermeabili e stivali contano quanto il cartellone."
+ },
+ "full-force": {
+  "blurb": "un festival metal, hardcore e punk a Ferropolis, vicino a Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "un festival jazz nel parco di Santa Catarina, affacciato sulla baia di Funchal, a Madeira"
+ },
+ "fusion-festival": {
+  "blurb": "un festival anticommerciale di musica elettronica e arti su un ex campo d'aviazione a Lärz"
+ },
+ "gala-festival": {
+  "blurb": "un festival house e disco al Peckham Rye Park, nel sud di Londra"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "il pellegrinaggio ebraico annuale alla sinagoga della Ghriba di Erriadh, a Djerba — uno dei più antichi d'Africa"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "la festa di Kyoto lunga un mese, culminante nelle processioni di carri Yamaboko Junkō",
+  "context": "La festa del santuario Yasaka, che si fa risalire a un rito contro la peste dell'869, occupa l'intero mese di luglio; gli alti carri hoko e i più piccoli yama vengono trainati per le vie del centro il 17 e il 24 luglio, dopo le serate yoiyama in cui il traffico viene chiuso."
+ },
+ "giro-ditalia": {
+  "blurb": "il Giro — tre settimane lungo l'Italia, dal tepore primaverile alla neve sui passi d'alta quota"
+ },
+ "glastonbury-festival": {
+  "blurb": "il leggendario festival di Worthy Farm, nel Somerset — fango, musica e il Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "un festival di musica gnaoua e world music tra le mura sul mare di Essaouira"
+ },
+ "golden-leaves-festival": {
+  "blurb": "un festival di musica indie e alternativa a Reinheim, vicino a Darmstadt, nel sud dell'Assia"
+ },
+ "governors-ball": {
+  "blurb": "il più grande festival musicale di New York"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "un grande festival heavy metal a Dessel, nella Campine belga"
+ },
+ "greenfield-festival": {
+  "blurb": "il più grande open air rock e metal della Svizzera, sul campo d'aviazione di Interlaken"
+ },
+ "greenroom-festival": {
+  "blurb": "un festival musicale di cultura surf in riva al mare, al Red Brick Warehouse di Yokohama",
+  "context": "Ospitato dal 2005 al Red Brick Warehouse sul lungomare di Yokohama, è nato dalla cultura del surf e affianca alla musica cinema e arte nell'arco di un fine settimana di maggio, portando avanti per tutta la manifestazione la campagna «Save The Ocean»."
+ },
+ "groove-on-the-grass": {
+  "blurb": "un festival diurno all'aperto di musica elettronica e dal vivo sull'erba dell'Emirates Golf Club",
+  "context": "Ospitato sui prati dell'Emirates Golf Club e giunto alla dodicesima edizione nell'ottobre 2024, predilige house e techno su due palchi, con l'apertura dei cancelli nel tardo pomeriggio e la musica che prosegue fino a notte."
+ },
+ "guitarra-habana": {
+  "blurb": "un festival e concorso internazionale di chitarra classica all'Avana",
+  "context": "Organizzato all'Avana dal 1982 e strettamente legato al compositore Leo Brouwer e alla scuola chitarristica cubana, affianca recital e masterclass di chitarristi ospiti a un concorso internazionale per giovani interpreti."
+ },
+ "gurtenfestival": {
+  "blurb": "un festival sulla collina del Gurten, che domina Berna"
+ },
+ "haldern-pop": {
+  "blurb": "un amatissimo festival indie nel villaggio di Haldern, sul Basso Reno vicino al confine olandese"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "la più grande festa portuale del mondo, con palchi musicali lungo le rive del porto di Amburgo"
+ },
+ "hamburg-marathon": {
+  "name": "Maratona di Amburgo",
+  "blurb": "la più grande maratona primaverile della Germania, un anello pianeggiante attraverso la città portuale di Amburgo"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "un festival metal alla Markthalle, nel centro di Amburgo"
+ },
+ "hamburger-dom": {
+  "blurb": "il più grande luna park della Germania settentrionale, sull'Heiligengeistfeld, con musica, giostre e fuochi d'artificio"
+ },
+ "hammamet-international-festival": {
+  "blurb": "concerti e spettacoli teatrali nel teatro all'aperto dei giardini del Centro culturale internazionale"
+ },
+ "harbin-ice-festival": {
+  "blurb": "il più grande festival del ghiaccio del mondo — castelli di ghiaccio illuminati nel gelido nord-est della Cina",
+  "context": "Inaugurato ufficialmente nel gennaio 1985 e nato dalle esposizioni di lanterne di ghiaccio del parco Zhaolin, si estende tra l'Isola del Sole e l'Ice and Snow World, dove edifici illuminati a grandezza naturale vengono innalzati con blocchi tagliati dal fiume Songhua ghiacciato."
+ },
+ "havana-rap-festival": {
+  "blurb": "lo storico festival hip-hop del quartiere di Alamar, all'Avana",
+  "context": "Si tenne per la prima volta nel 1995, organizzato da Rodolfo Rensoli ad Alamar, il quartiere di palazzoni in cemento a est dell'Avana; dal 1996 si svolse nell'anfiteatro all'aperto del quartiere e offrì ai gruppi rap cubani il primo palco pubblico durante il Periodo Speciale."
+ },
+ "havana-world-music": {
+  "blurb": "un festival di world music che riunisce all'Avana artisti cubani e internazionali",
+  "context": "Fondato nel 2014 dalla cantante cubana Eme Alfonso, affianca gruppi cubani a formazioni africane, caraibiche ed europee sui palchi all'aperto dell'Avana, con laboratori e collaborazioni tra i musicisti ospiti e gli artisti locali."
+ },
+ "hellfest": {
+  "blurb": "uno dei più grandi festival metal del mondo, a Clisson vicino a Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "un festival di musica elettronica e urban a Monterrey",
+  "context": "Nato nel 2008 come Hellow Fest, ha cambiato più sedi a Monterrey, dal parco del canyon La Huasteca allo stadio di baseball e, dal 2015, al Parque Fundidora; i cartelloni di agosto puntano ormai sull'elettronica e sull'hip-hop."
+ }
+}

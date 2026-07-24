@@ -1,0 +1,191 @@
+{
+ "formula-1-brazil": {
+  "name": "Formula 1 São Paulo Grand Prix’si",
+  "blurb": "Interlagos’ta koşulan, değişken havasıyla ün salmış kısa turlu São Paulo Grand Prix’si",
+  "context": "Autódromo José Carlos Pace, São Paulo’nun en güneydeki kesiminde yer alır; 4,309 kilometrelik kısa tur saat yönünün tersine koşulur. Pist, pit düzlüğünün ardından Senna S’inde aşağı doğru iner ve yağmur çoğu kez yarışın ortasında bastırır."
+ },
+ "formula-1-canada": {
+  "name": "Formula 1 Kanada Grand Prix’si",
+  "blurb": "Montréal’deki Circuit Gilles Villeneuve’de koşulan Kanada Grand Prix’si",
+  "context": "Expo 67 için St. Lawrence’ta toprak doldurularak oluşturulan Île Notre-Dame üzerine kurulan pist, 1978’den bu yana yarışa ev sahipliği yapıyor ve 1982’de Gilles Villeneuve’ün adını aldı. Son şikandaki bariyer Şampiyonlar Duvarı olarak bilinir."
+ },
+ "formula-1-china": {
+  "name": "Formula 1 Çin Grand Prix’si",
+  "blurb": "Şanghay Uluslararası Pisti’nde koşulan Çin Grand Prix’si",
+  "context": "Şanghay Uluslararası Pisti, kent merkezinin kuzeybatısındaki Jiading ilçesinde, denizden kazanılmış yumuşak bataklık zemin üzerinde yükselir. Hermann Tilke’nin tasarladığı ve 2004’te açılan pistin çizgisi 上 karakterini izler; birinciden üçüncüye kadar olan virajlar giderek daralan bir sarmal çizer."
+ },
+ "formula-1-hungary": {
+  "name": "Formula 1 Macaristan Grand Prix’si",
+  "blurb": "Budapeşte yakınındaki Hungaroring’de koşulan ve çoğu kez yılın en sıcak yarışı olan Macaristan Grand Prix’si"
+ },
+ "formula-1-japan": {
+  "name": "Formula 1 Japonya Grand Prix’si",
+  "blurb": "sekiz şeklindeki klasik Suzuka pistinde koşulan Japonya Grand Prix’si",
+  "context": "1962’de Honda’nın test pisti olarak açılan ve Hollandalı tasarımcı John Hugenholtz’un çizdiği Suzuka, bir üst geçitte kendi üzerinden geçer. Pist, 2007 ve 2008 yarışlarının koşulduğu Fuji Speedway dışında 1987’den bu yana Japonya Grand Prix’sine ev sahipliği yapıyor."
+ },
+ "formula-1-las-vegas": {
+  "name": "Formula 1 Las Vegas Grand Prix’si",
+  "blurb": "Strip boyunca gece geç saatlerde soğukta koşulan sokak yarışı Las Vegas Grand Prix’si"
+ },
+ "formula-1-madrid": {
+  "name": "Formula 1 Madrid Grand Prix’si",
+  "blurb": "IFEMA çevresindeki Madring pistinde 2026’da ilk kez koşulacak yeni Madrid Grand Prix’si"
+ },
+ "formula-1-mexico": {
+  "name": "Formula 1 Meksiko Grand Prix’si",
+  "blurb": "yüksek rakımlı Autódromo Hermanos Rodríguez’de koşulan Meksiko Grand Prix’si",
+  "context": "Yaklaşık 2.240 metre yükseklikteki pist takvimin en yükseğidir ve seyrek hava motorların gücünü düşürür; tur, bir zamanlar Foro Sol adıyla anılan beyzbol stadyumunun içinden geçtikten sonra eski Peraltada’ya bağlanır. Yarışlar 2015’te geri döndü."
+ },
+ "formula-1-miami": {
+  "name": "Formula 1 Miami Grand Prix’si",
+  "blurb": "Miami Gardens’taki Hard Rock Stadyumu’nun çevresinde koşulan Miami Grand Prix’si"
+ },
+ "formula-1-monaco": {
+  "name": "Formula 1 Monako Grand Prix’si",
+  "blurb": "Monte Carlo sokaklarında koşulan, Formula 1 takviminin en prestijli yarışı"
+ },
+ "formula-1-monza": {
+  "name": "Formula 1 İtalya Grand Prix’si",
+  "blurb": "Monza’da koşulan İtalya Grand Prix’si — Formula 1’in en hızlı pisti olan “Hız Tapınağı”"
+ },
+ "formula-1-netherlands": {
+  "name": "Formula 1 Hollanda Grand Prix’si",
+  "blurb": "Zandvoort’ta deniz kıyısındaki kum tepelerine kurulu pistte koşulan Hollanda Grand Prix’si"
+ },
+ "formula-1-qatar": {
+  "name": "Formula 1 Katar Grand Prix’si",
+  "blurb": "Lusail Uluslararası Pisti’nde ışıklar altında koşulan Katar Grand Prix’si",
+  "context": "Lusail pisti 30 Eylül 2004’te motosiklet yarışları için açıldı ve 2007’de kalıcı aydınlatmaya kavuştu. Formula 1 buraya 2021’de geldi; yarış, 16 virajlı ve yaklaşık 5,4 kilometrelik turda hava karardıktan sonra koşuluyor."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Formula 1 Suudi Arabistan Grand Prix’si",
+  "blurb": "hızlı Cidde Corniche sokak pistinde koşulan Suudi Arabistan Grand Prix’si",
+  "context": "İlk kez 5 Aralık 2021’de koşulan 6,174 kilometrelik Cidde Corniche Pisti’nde 27 viraj bulunur ve burası Formula 1’in en hızlı sokak parkurudur. Yarış o tarihten sonra ilkbahara alındı; geceleri, ışıklar altında düzenleniyor."
+ },
+ "formula-1-silverstone": {
+  "name": "Formula 1 Britanya Grand Prix’si",
+  "blurb": "Formula 1’in en hızlı ve en köklü pistlerinden Silverstone’da koşulan Britanya Grand Prix’si"
+ },
+ "formula-1-singapore": {
+  "name": "Formula 1 Singapur Grand Prix’si",
+  "blurb": "Marina Bay sokak pistinde nemli havada koşulan gece yarışı Singapur Grand Prix’si",
+  "context": "Formula 1 buraya ilk kez 2008’de geldi; bu, sporun ilk gece yarışıydı ve Padang’ın önünden geçip Anderson Köprüsü’nün üzerinden aşan, ışıklandırılmış bir sokak pistinde koşuldu. 2023’teki yeni düzenleme dört virajı kaldırarak turu kısalttı."
+ },
+ "formula-1-spain": {
+  "name": "Formula 1 İspanya Grand Prix’si",
+  "blurb": "Circuit de Barcelona-Catalunya’da koşulan İspanya Grand Prix’si"
+ },
+ "formula-1-united-states": {
+  "name": "Formula 1 Amerika Birleşik Devletleri Grand Prix’si",
+  "blurb": "Teksas’ın Austin kenti yakınındaki Circuit of the Americas’ta koşulan Amerika Birleşik Devletleri Grand Prix’si"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "Atlantik kıyısındaki liman kenti La Rochelle’de düzenlenen Fransızca müzik festivali"
+ },
+ "frankfurt-marathon": {
+  "name": "Frankfurt Maratonu",
+  "blurb": "Frankfurt’ta kırmızı halı serilmiş stadyumdaki son bir sprintle biten hızlı bir sonbahar maratonu"
+ },
+ "frontera-festival": {
+  "blurb": "Santiago’da düzenlenen bir elektronik müzik festivali",
+  "context": "Santiagolu organizatör Transistor’un 2013’te tüm Latin Amerika’yı buluşturmak üzere başlattığı festivalin ilk edisyonunda, Club Hípico hipodromundaki üç sahnede 28 grup çaldı. 2017’ye gelindiğinde etkinlik La Florida’ya taşınmıştı."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Naeba kayak merkezinin dağları arasında düzenlenen, Japonya’nın en büyük açık hava festivali — çoğu zaman yağmurlu",
+  "context": "Niigata’daki Naeba’nın ormanları ve kayak pistleri arasına kurulan festival, dünyanın en güzel — ve en yağmurlu — festivallerinden biri sayılır; burada yağmurluk ve bot, sahne alacak isimler kadar önemlidir."
+ },
+ "full-force": {
+  "blurb": "Gräfenhainichen yakınındaki Ferropolis’te düzenlenen bir metal, hardcore ve punk festivali"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "Madeira’da Funchal koyuna bakan Santa Catarina parkında düzenlenen bir caz festivali"
+ },
+ "fusion-festival": {
+  "blurb": "Lärz’deki eski bir havaalanında düzenlenen, ticarete sırtını dönmüş bir elektronik müzik ve sanat festivali"
+ },
+ "gala-festival": {
+  "blurb": "Güney Londra’daki Peckham Rye Park’ta düzenlenen bir house ve disko festivali"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "Cerbe’de, Erriadh’daki El Ghriba Sinagogu’na her yıl yapılan Yahudi hac ziyareti — Afrika’nın en eskilerinden biri"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kyoto’nun bir ay süren, doruğunu Yamaboko Junkō araba alaylarının oluşturduğu festivali",
+  "context": "Kökeni 869 yılındaki bir veba ayinine dayanan Yasaka Tapınağı festivali temmuz ayının tamamına yayılır. Yüksek hoko ve daha küçük yama arabaları, trafiğe kapatılan yoiyama akşamlarının ardından 17 ve 24 Temmuz’da kent merkezinin sokaklarında çekilerek dolaştırılır."
+ },
+ "giro-ditalia": {
+  "blurb": "Giro — İtalya’yı dolaşan üç hafta, ilkbahar sıcağından yüksek dağ geçitlerindeki kara uzanan"
+ },
+ "glastonbury-festival": {
+  "blurb": "Somerset’teki Worthy Farm’da düzenlenen efsanevi festival — çamur, müzik ve Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "Essaouira’nın deniz kıyısındaki surları arasında düzenlenen bir Gnaoua ve dünya müziği festivali"
+ },
+ "golden-leaves-festival": {
+  "blurb": "Hessen’in güneyinde, Darmstadt yakınındaki Reinheim’da düzenlenen bir indie ve alternatif müzik festivali"
+ },
+ "governors-ball": {
+  "blurb": "New York’un en büyük müzik festivali"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "Belçika’nın Kempen bölgesindeki Dessel’de düzenlenen büyük bir heavy metal festivali"
+ },
+ "greenfield-festival": {
+  "blurb": "Interlaken’deki havaalanında düzenlenen, İsviçre’nin en büyük rock ve metal açık hava festivali"
+ },
+ "greenroom-festival": {
+  "blurb": "Yokohama’daki Red Brick Warehouse’ta deniz kıyısında düzenlenen, sörf kültüründen doğmuş bir müzik festivali",
+  "context": "2005’ten bu yana Yokohama sahilindeki Red Brick Warehouse’ta düzenlenen festival sörf kültüründen doğdu ve mayıs ayındaki bir hafta sonu boyunca müziğin yanına sinemayı ve sanatı da katıyor; etkinlik baştan sona “Save The Ocean” pankartı altında yürütülüyor."
+ },
+ "groove-on-the-grass": {
+  "blurb": "Emirates Golf Club’ın çimenlerinde gündüz düzenlenen, elektronik ve canlı müzikten oluşan bir açık hava festivali",
+  "context": "Emirates Golf Club’ın çimenlerinde düzenlenen ve Ekim 2024’te on ikinci edisyonuna ulaşan festival, iki sahnede ağırlıklı olarak house ve tekno sunuyor; kapılar öğleden sonranın geç saatlerinde açılıyor, müzik ise gece boyunca sürüyor."
+ },
+ "guitarra-habana": {
+  "blurb": "Havana’da düzenlenen uluslararası bir klasik gitar festivali ve yarışması",
+  "context": "1982’den bu yana Havana’da düzenlenen ve besteci Leo Brouwer ile Küba gitar okuluna sıkı sıkıya bağlı olan festival, konuk gitaristlerin resitallerini ve ustalık derslerini genç icracılara yönelik uluslararası bir yarışmayla bir araya getiriyor."
+ },
+ "gurtenfestival": {
+  "blurb": "Bern’e tepeden bakan Gurten Tepesi’nde düzenlenen bir festival"
+ },
+ "haldern-pop": {
+  "blurb": "Aşağı Ren’de, Hollanda sınırına yakın Haldern köyünde düzenlenen çok sevilen bir indie festivali"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "Hamburg rıhtımı boyunca kurulan müzik sahneleriyle dünyanın en büyük liman festivali"
+ },
+ "hamburg-marathon": {
+  "name": "Hamburg Maratonu",
+  "blurb": "liman kenti Hamburg’u dolaşan düz bir parkurda koşulan, Almanya’nın en büyük ilkbahar maratonu"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "Hamburg’un merkezindeki Markthalle’de düzenlenen bir metal festivali"
+ },
+ "hamburger-dom": {
+  "blurb": "Heiligengeistfeld’de kurulan, müziği, lunapark eğlenceleri ve havai fişekleriyle Kuzey Almanya’nın en büyük panayırı"
+ },
+ "hammamet-international-festival": {
+  "blurb": "Uluslararası Kültür Merkezi’nin bahçelerindeki açık hava tiyatrosunda verilen konserler ve sahnelenen oyunlar"
+ },
+ "harbin-ice-festival": {
+  "name": "Harbin Buz ve Kar Festivali",
+  "blurb": "dünyanın en büyük buz festivali — Çin’in donmuş kuzeydoğusunda ışıklandırılmış buz şatoları",
+  "context": "Resmî olarak Ocak 1985’te başlatılan ve Zhaolin Parkı’ndaki buz feneri gösterilerinden doğan festival, Güneş Adası ile Buz ve Kar Dünyası’na yayılır; burada donmuş Songhua Nehri’nden kesilen bloklarla gerçek boyutta, ışıklandırılmış yapılar yükseltilir."
+ },
+ "havana-rap-festival": {
+  "blurb": "Havana’nın Alamar semtinin tarihî hip-hop festivali",
+  "context": "İlk kez 1995’te, Havana’nın doğusundaki beton toplu konut semti Alamar’da Rodolfo Rensoli’nin düzenlemesiyle yapıldı. 1996’dan itibaren semtin açık hava amfi tiyatrosunda gerçekleşti ve Özel Dönem boyunca Kübalı rap gruplarına ilk kez halka açık bir sahne verdi."
+ },
+ "havana-world-music": {
+  "blurb": "Havana’da dünyanın dört bir yanından gelen sanatçılarla Kübalı sanatçıları buluşturan bir dünya müziği festivali",
+  "context": "Kübalı şarkıcı Eme Alfonso’nun 2014’te kurduğu festival, Havana’nın açık hava sahnelerinde Kübalı grupları Afrika, Karayipler ve Avrupa’dan gelen topluluklarla yan yana getiriyor; program, konuk müzisyenlerle yerel icracıların atölyelerini ve ortak çalışmalarını da kapsıyor."
+ },
+ "hellfest": {
+  "blurb": "Nantes yakınındaki Clisson’da düzenlenen, dünyanın en büyük metal festivallerinden biri"
+ },
+ "hellow-festival": {
+  "blurb": "Monterrey’de düzenlenen bir elektronik ve urban müzik festivali",
+  "context": "2008’de Hellow Fest adıyla kurulan festival Monterrey içinde mekân değiştirip durdu: La Huasteca kanyon parkından beyzbol stadyumuna, 2015’ten bu yana da Parque Fundidora’ya taşındı. Ağustos ayındaki programlar artık ağırlıklı olarak elektronik ve hip-hop’a yöneliyor."
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "festival-del-danzon": {
+  "blurb": "danzónin, Kuuban arvokkaan kansallistanssin, juhla Matanzasissa, jossa se sai alkunsa",
+  "context": "Matanzasissa soitettiin 1. tammikuuta 1879 Liceo Artístico y Literariossa Miguel Faílden ”Las Alturas de Simpson”, jota pidetään ensimmäisenä danzónina; sali tunnetaan nykyään nimellä Sala de Conciertos José White, ja kaupungin saleissa tanssitaan danzónia yhä pareittain."
+ },
+ "festival-due-mondi-spoleto": {
+  "blurb": "Spoleton musiikin, oopperan, tanssin ja teatterin festivaali Umbrian kukkuloilla"
+ },
+ "festival-f-faro": {
+  "blurb": "maksuton festivaali eri puolilla Faron vanhaakaupunkia Algarvessa"
+ },
+ "festival-guitarra-cordoba": {
+  "blurb": "kansainvälinen kitarafestivaali – flamencoa, klassista ja paljon muuta – andalusialaisessa Córdoban kaupungissa"
+ },
+ "festival-huaso-olmue": {
+  "blurb": "chileläisen kansan- ja populaarimusiikin rakastettu festivaali maalaiskaupunki Olmuéssa",
+  "context": "Ensimmäisen kerran se järjestettiin 29. tammikuuta – 1. helmikuuta 1970, ja se täyttää El Patagualin amfiteatterin Olmuéssa lähellä La Campanan kansallispuistoa; kansan- ja populaarimusiikin rinnalla esiintyvät payadorit, improvisoidun runolaulun perinteen taitajat."
+ },
+ "festival-internacional-cultura": {
+  "blurb": "musiikin ja taiteiden festivaali, joka jakautuu Sucren ja Potosín kesken",
+  "context": "Se järjestettiin ensimmäisen kerran Sucressa yhdeksän päivän ajan syyskuussa 1990, ja myöhemmin se vakiinnutettiin joka toinen vuosi pidettäväksi tapahtumaksi, jonka kahtena kotipaikkana ovat Sucre ja Potosí; bolivialaisten esiintyjien rinnalla nähdään ulkomaisia teatteri-, tanssi- ja musiikkiryhmiä."
+ },
+ "festival-jazz-la-paz": {
+  "blurb": "kansainvälinen jazzfestivaali korkealla vuoristossa sijaitsevassa Bolivian pääkaupungissa",
+  "context": "Festijazzin nimellä tunnettu tapahtuma alkoi vuonna 1987 ja järjestetään joka syyskuu; bolivialaisten soittajien rinnalla esiintyy vierailevia muusikoita Amerikoista, Euroopasta, Aasiasta ja Afrikasta, ja vuodesta 2009 se on levinnyt Cochabambaan ja muihin Bolivian kaupunkeihin."
+ },
+ "festival-josone": {
+  "blurb": "rumban, jazzin ja sonin festivaali Josonen puistossa rantalomakohde Varaderossa",
+  "context": "Se järjestettiin ensimmäisen kerran vuonna 2018 laulaja Issac Delgado taiteellisena johtajanaan, ja sen näyttämönä on Parque Josone, järven rannalla hieman Varaderon rantakadun takana sijaitseva puutarha, jossa rumba-, jazz- ja son-konsertit jatkuvat myöhään yöhön."
+ },
+ "festival-longina": {
+  "blurb": "säveltäjä Manuel Coronan kunniaksi järjestettävä trova-festivaali Santa Clarassa",
+  "context": "Santa Clarassa vuodesta 1996 joka tammikuu järjestettävä festivaali on saanut nimensä Coronan laulusta ”Longina”, ja se alkaa 9. tammikuuta pyhiinvaelluksella Caibariénin hautausmaalle, jonne säveltäjä ja Longina O’Farrill on haudattu."
+ },
+ "festival-marvin": {
+  "blurb": "uusia artisteja esittelevä kaupunkifestivaali Mexico Cityn Roman ja Condesan kaupunginosien esiintymispaikoissa",
+  "context": "Musiikkilehti Marvinin vuonna 2011 aloittama tapahtuma toimii yhdellä toukokuisella festivaalipassilla: artistit soittavat iltapäivästä yöhön baareissa, klubeilla ja pienissä saleissa muutaman korttelin päässä toisistaan, ja yleisö kävelee paikasta toiseen."
+ },
+ "festival-medina-tunis": {
+  "blurb": "maloufin ja arabialais-andalusialaisen musiikin iltoja Tunisin medinan historiallisissa palatseissa ramadanin aikaan"
+ },
+ "festival-nabeul": {
+  "blurb": "Cap Bonin Nabeulin kesäfestivaali konsertteineen Välimeren äärellä"
+ },
+ "festival-nuevas-bandas": {
+  "blurb": "Venezuelan tärkein nousevien rock- ja vaihtoehtobändien festivaali Caracasissa",
+  "context": "Se perustettiin Caracasissa vuonna 1991 kaupungin popbändien esittelyfoorumiksi, ja siitä vastaa Félix Alluevan johtama Fundación Nuevas Bandas; Los Amigos Invisibles, Zapato 3, Caramelos de Cianuro ja Rawayana ovat kaikki nousseet sen kautta."
+ },
+ "festival-pina-colada": {
+  "blurb": "trovan ja populaarimusiikin festivaali Ciego de Ávilassa Keski-Kuubassa",
+  "context": "Arnaldo y su Talismán -yhtyeen johtajan Arnaldo Rodríguezin luoma ja johtama festivaali levittäytyy koko Ciego de Ávilan provinssiin Morónia myöten, ja konserttien lomassa nähdään teatteria, tanssia ja paneelikeskusteluja."
+ },
+ "festival-rai-oran": {
+  "blurb": "Oranissa syntyneen raï-musiikin festivaali sen kotikaupungissa",
+  "context": "Konsertit soitetaan ulkoilmateatterissa Théâtre de verdure, joka on nimetty Cheb Hasnin mukaan; oikealta nimeltään Hasni Chakroun ollut raï-laulaja ammuttiin Oranissa vuonna 1994. Ensimmäinen raï-festivaali pidettiin kaupungissa vuonna 1985."
+ },
+ "festival-sfax": {
+  "blurb": "Tunisian toiseksi suurimman kaupungin Sfaxin kesäinen musiikki- ja taidefestivaali"
+ },
+ "festival-vendimia-ica": {
+  "blurb": "Ican rypäleensadon juhla – música criollaa, piscoa ja tanssia eteläisessä autiomaassa",
+  "context": "Ajatus syntyi paikallisessa sanomalehdessä vuonna 1958, ja vuodesta 1965 festivaalia on markkinoitu kansainvälisenä. Maaliskuussa Liman eteläpuolisessa autiomaalaaksossa vietettävän juhlan ytimessä ovat rypäleiden poljenta, piscon maistelu ja sadonkorjuun kuningatar."
+ },
+ "fete-de-la-musique": {
+  "blurb": "maailmanlaajuinen maksuttoman ulkoilmamusiikin päivä kesäpäivänseisauksena, alkujaan Ranskasta"
+ },
+ "fete-de-la-musique-amman": {
+  "blurb": "Ammanin versio maailmanlaajuisesta keskikesän musiikkipäivästä, maksuttomine konsertteineen eri puolilla kaupunkia",
+  "context": "Jordanian Institut français järjestää sen yhdessä Ranskan suurlähetystön ja Friends of Jordan Festivals -järjestön kanssa, ja Ammanin versio kokoaa Salah Al-Dinin puistoon viisituntisen maksuttoman iltaohjelman, johon kuuluu myös avoin lava; maailmanlaajuinen juhlapäivä sai alkunsa Pariisissa vuonna 1982."
+ },
+ "fete-de-la-musique-berlin": {
+  "blurb": "Berliinin versio maailmanlaajuisesta keskikesän musiikkipäivästä, maksuttomine konsertteineen eri puolilla kaupunkia"
+ },
+ "fib-benicassim": {
+  "blurb": "rannan tuntumassa järjestettävä indie- ja popfestivaali Costa del Azaharilla Benicàssimissa"
+ },
+ "field-day-london": {
+  "blurb": "pitkäikäinen elektronisen musiikin festivaali eteläisen Lontoon puistossa"
+ },
+ "fiesta-de-la-candelaria": {
+  "blurb": "Unescon listaama musiikin ja tuhansien tanssijoiden juhla Punossa Titicacajärven rannalla",
+  "context": "Unesco lisäsi Punon juhlan aineettoman kulttuuriperinnön luetteloonsa vuonna 2014. Sen kaksi helmikuista kilpailua – ensin alkuperäiskansojen tanssit, sitten puvustetut mestitsiryhmät – täyttävät Estadio Enrique Torres Belónin, joka sijaitsee 3 823 metrin korkeudessa Titicacajärven rannalla."
+ },
+ "fiesta-de-la-musica-lima": {
+  "blurb": "maailmanlaajuisen maksuttoman musiikin päivän perulainen versio 21. kesäkuuta Limassa",
+  "context": "Se seuraa Fête de la Musiquen esikuvaa – juhla vietettiin ensimmäisen kerran Ranskassa 21. kesäkuuta 1982 – ja tuo maksuttomia ulkoilmakonsertteja eri puolille Liman kaupunginosia. Eteläisellä pallonpuoliskolla päivä osuu keskitalveen, rannikon harmaan garúa-pilviverhon alle."
+ },
+ "fiesta-de-la-musica-quito": {
+  "blurb": "maailmanlaajuisen maksuttoman musiikin päivän ecuadorilainen versio 21. kesäkuuta",
+  "context": "Quiton version järjestää Alianza Francesa, joka on vastannut siitä yli kahdenkymmenenviiden vuoden ajan; maksuttomat konsertit, työpajat ja luennot jakautuvat usealle kesäkuun päivälle 21. päivän ympärille, ja esikuvana on Ranskassa vuonna 1982 alkanut Fête de la Musique."
+ },
+ "fiesta-de-la-tirana": {
+  "blurb": "valtava musiikin ja diablada-tanssin juhla autiomaakylässä La Tiranassa maan pohjoisimmilla seuduilla",
+  "context": "Kylä sijaitsee Pampa del Tamarugalissa sisämaassa Iquiquesta, ja juhlat kestävät noin 10.–20. heinäkuuta huipentuen 16. päivään, Virgen del Carmenin juhlaan; naamioidut diablada-ryhmät tanssivat aukiolla pyhäkkökirkon edessä."
+ },
+ "fiesta-de-la-vendimia": {
+  "blurb": "Mendozan näyttävä viininkorjuujuhla musiikkeineen, tansseineen ja valoineen rinteeseen rakennetussa amfiteatterissa",
+  "context": "Juhla juontaa vuoteen 1936 ja kestää useita päiviä: ensin Vía Blanca- ja Carrousel-kulkueet koristeltuine vaunuineen kaduilla, sitten pääjuhla Parque General San Martínissa, joka päättyy sadonkorjuun kuningattaren kruunaukseen."
+ },
+ "fiesta-de-san-benito": {
+  "blurb": "pyhälle Benedictukselle omistettu chimbángeles-rumpujuhla Maracaibonjärven eteläpuolisissa kaupungeissa",
+  "context": "Bobures sijaitsee Maracaibonjärven etelärannalla, ja chimbángueles-rummut polveutuvat orjuutettujen ihmisten mukanaan tuomista afrikkalaisista perinteistä. Suojeluspyhimyksen päivät kestävät 27. joulukuuta – 6. tammikuuta, ja pyhimyksen kuvaa kannetaan Boburesin, El Bateyn, Las Doloresin ja Ceutan halki."
+ },
+ "fiesta-de-san-juan": {
+  "blurb": "Unescon listaama afrovenezuelalainen rumpujuhla Barloventon rannikolla, keskuksenaan Curiepe",
+  "context": "Curiepen, joka sijaitsee Barloventossa Caracasin itäpuolella, perustivat vapaat mustat noin vuonna 1721. Rummutus alkaa 23. kesäkuuta, ja valvojaisyö jatkuu 25. päivän kulkueeseen asti; minaa ja curbataa lyödään laures-nimisillä kapuloilla."
+ },
+ "fiesta-de-san-juan-iquitos": {
+  "blurb": "Perun Amazonian suuri juhla música amazónicoineen ja tansseineen Iquitosissa",
+  "context": "Johannes Kastajan päivänä 24. kesäkuuta amazonialaiset kylpevät joissa baño bendito -rituaalissa uskoen pyhimyksen siunaavan veden. Tanssijat kiertävät humishaa, lahjoilla koristeltua palmua, ja kaikki syövät juanea eli bijao-lehdissä keitettyä riisiä ja kanaa."
+ },
+ "fiesta-de-san-roque": {
+  "blurb": "Tarijan suuri juhla, jossa chunchosit tanssivat oman omaleimaisen musiikkinsa tahtiin",
+  "context": "Chunchosit ovat promesanteja, jotka tanssivat täyttääkseen jonkun terveyden puolesta annetun lupauksen; silkkihuntujen peittämissä sulkapäähineissä ja pitkä sulitettu nuoli kädessään he saattavat pyhimystä Tarijan halki elo- ja syyskuun ajan."
+ },
+ "fiesta-del-chamame": {
+  "blurb": "chamamén, Argentiinan Litoralin Unescon listaaman musiikin, juhla Corrientesissa",
+  "context": "Kymmenen tammikuista yötä Anfiteatro Mario del Tránsito Cocomarolassa – nimensä se on saanut bandoneonistilta, joka muovasi koko lajityypin – kokoavat yhteen soittajia ja tanssijoita Corrientesista ja naapuriprovinsseista sekä lähetystöjä Paraguaysta, Uruguaysta ja Brasiliasta."
+ },
+ "fiesta-del-fuego": {
+  "blurb": "Karibian musiikin, tanssin ja kulttuurin festivaali Santiago de Cubassa",
+  "context": "Ensimmäisen kerran huhtikuussa 1981 järjestetty ja tutkimuskeskus Casa del Cariben sekä kulttuuriministeriön luotsaama festivaali täyttää nykyään Santiagon heinäkuun ensimmäisellä viikolla ja päättyy meren rannalla poltettavaan Quema del Diabloon."
+ },
+ "fiesta-del-gran-poder": {
+  "blurb": "La Pazin suurin kansanperinnekulkue – morenadaa, caporalesia ja puhallinorkestereita halki kaupungin",
+  "context": "Kansanperinteinen entrada juontaa vuoteen 1974, jolloin keskustan yläpuolisen Ch’ijinin kaupunginosan veljeskunnat perustivat yhdistyksensä; vuonna 1975 kulkue saapui ensi kertaa El Pradolle, ja reitti on nykyään yli kuusi kilometriä pitkä."
+ },
+ "fiesta-del-tambor": {
+  "blurb": "Havannan afrokuubalaisen lyömäsoitinmusiikin, rumban ja tanssin festivaali",
+  "context": "Rumpali Giraldo Piloton perustama ja johtama festivaali kantaa lyömäsoittajan mukaan alaotsikkoa ”Guillermo Barreto in Memoriam”, ja Havannassa kilpaillaan rumpusetin, tumbadoran, bongón, pailas-rumpujen ja batán soitossa tanssikurssien ja konserttien ohella."
+ },
+ "fiesta-mama-negra": {
+  "blurb": "Latacungan riehakas musiikin, pukujen ja tanssin kulkue Armon Neitsyen kunniaksi",
+  "context": "Latacunga sijaitsee Cotopaxin tulivuoren juurella, ja kulkueen juuret johdetaan lupaukseen, joka annettiin 1700-luvun tulivuorenpurkauksen jälkeen; kulkuetta johtaa Mama Negra itse, pukuun sonnustautunut mies hevosen selässä, ja hänen rinnallaan kulkevat Ángel de la Estrella, Rey Moro, Abanderado ja Capitán."
+ },
+ "fiestas-de-quito": {
+  "blurb": "Quiton perustamisjuhlat – konsertteja, serenadeja ja musiikkia 6. joulukuun tienoilla",
+  "context": "Päivämäärä muistuttaa kaupungin espanjalaisesta perustamisesta 6. joulukuuta 1534; orkesterit ajavat kaduilla avokylkisissä chiva-busseissa, kadunkulmissa myydään canelazoa, cuarenta-korttiturnauksia pelataan ja siirtomaa-ajan La Ronda -katu täyttyy joka ilta."
+ },
+ "fifty-first-state": {
+  "blurb": "house- ja tanssimusiikkifestivaali Trent Parkissa Pohjois-Lontoossa"
+ },
+ "firenze-rocks": {
+  "blurb": "Italian suurin rockfestivaali Visarno Arenalla Firenzen Cascine-puistossa"
+ },
+ "fl1-life": {
+  "blurb": "Liechtensteinin suurin pop- ja rockfestivaali Rheinpark Stadionilla Vaduzissa"
+ },
+ "flow-fest": {
+  "blurb": "reggaetonin ja urbaanin musiikin festivaali Autódromo Hermanos Rodríguezilla Mexico Cityssä",
+  "context": "Se järjestettiin ensimmäisen kerran vuonna 2019 Autódromo Hermanos Rodríguezin Curva 4:llä Magdalena Mixhucan urheilukeskuksessa Iztacalcossa keskustan itäpuolella, ja se kokoaa latinalaisen urbaanin musiikin tekijöitä yhdeksi viikonlopuksi loppuvuodesta."
+ },
+ "flow-festival": {
+  "blurb": "urbaani musiikki- ja taidefestivaali entisellä voimalaitosalueella Helsingissä"
+ },
+ "fm4-frequency": {
+  "blurb": "rock- ja popfestivaali St. Pöltenin Green Parkissa"
+ },
+ "food-for-your-senses": {
+  "blurb": "maksuton vaihtoehtoinen ulkoilmafestivaali Roeserissa lähellä Luxemburgin kaupunkia"
+ },
+ "formula-1-abu-dhabi": {
+  "name": "Abu Dhabin Grand Prix",
+  "blurb": "kauden päättävä Abu Dhabin Grand Prix Yas Marinan radalla",
+  "context": "Kisa on ajettu vuodesta 2009 Hermann Tilken suunnittelemalla Yas Marinan radalla Yas-saarella; se alkaa päivänvalossa ja päättyy valonheittimien alla. Rata kulkee W Abu Dhabi -hotellin alitse, ja varikkopoistuminen kiertää tunnelissa radan ali."
+ },
+ "formula-1-australia": {
+  "name": "Australian Grand Prix",
+  "blurb": "kauden avaava Australian Grand Prix Albert Parkin ympärillä Melbournessa",
+  "context": "Formula 1 on ajanut täällä vuodesta 1996 väliaikaisella radalla, joka noudattelee yleisiä teitä Albert Park -järven ympärillä aivan keskustan eteläpuolella; aidat, ylikulkusillat ja katsomot pystytetään noin kaksi kuukautta etukäteen, ja niiden purkamiseen menee jälkeenpäin noin kuusi viikkoa."
+ },
+ "formula-1-austria": {
+  "name": "Itävallan Grand Prix",
+  "blurb": "Itävallan Grand Prix Red Bull Ringillä Steiermarkin kukkuloilla Spielbergissä"
+ },
+ "formula-1-azerbaijan": {
+  "name": "Azerbaidžanin Grand Prix",
+  "blurb": "Azerbaidžanin Grand Prix Bakun katuradalla Kaspianmeren rannalla",
+  "context": "Ensimmäisen kerran vuonna 2016 Euroopan Grand Prix’nä ajettu 6,003 kilometrin katurata kapenee 7,6 metriin ylämäkiosuudella keskiaikaisen vanhankaupungin muurien vierellä ja avautuu sitten 2,2 kilometrin suoraksi Neftchilar-katua pitkin takaisin lähtöviivalle."
+ },
+ "formula-1-bahrain": {
+  "name": "Bahrainin Grand Prix",
+  "blurb": "Bahrainin Grand Prix Bahrain International Circuitilla autiomaassa lähellä Sakhiria",
+  "context": "Ensimmäisen kerran vuonna 2004 ajettu kisa oli formula 1:n ensimmäinen Lähi-idässä; Tilken suunnittelema rata sijaitsee avoimessa autiomaassa Manaman eteläpuolella, ja ympäröivälle hiekalle ruiskutettava liima-aine pitää sen poissa asfaltilta. Kisa on ajettu valonheittimien valossa vuodesta 2014."
+ },
+ "formula-1-belgium": {
+  "name": "Belgian Grand Prix",
+  "blurb": "Belgian Grand Prix Spa-Francorchampsissa, joka on kuuluisan nopea ja altis äkillisille sateille"
+ }
+}

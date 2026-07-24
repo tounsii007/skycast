@@ -1,0 +1,178 @@
+{
+ "tokyo-idol-festival": {
+  "blurb": "cel mai mare festival de muzică idol din lume, pe faleza Odaiba din Tokyo",
+  "context": "Organizat prima dată în 2010, în Shinagawa, de televiziunea Fuji TV, festivalul s-a mutat în anul următor pe insulele artificiale Odaiba și Aomi, unde peste două sute de trupe susțin recitaluri scurte pe parcursul unui weekend din august."
+ },
+ "tokyo-jazz-festival": {
+  "blurb": "principalul festival internațional de jazz al Japoniei, la Tokyo",
+  "context": "Lansat în 2002 pe Tokyo Stadium și organizat de postul NHK împreună cu ziarul Nikkei, festivalul s-a mutat de atunci în sală – un deceniu la Tokyo International Forum, în Yūrakuchō, iar mai târziu în jurul NHK Hall, în Shibuya."
+ },
+ "tokyo-marathon": {
+  "blurb": "una dintre cursele World Marathon Majors, prin inima orașului Tokyo, de regulă pe vreme rece și uscată",
+  "name": "Maratonul de la Tokyo"
+ },
+ "tomavistas": {
+  "blurb": "un festival indie în parcul Tierno Galván din Madrid"
+ },
+ "tomorrowland-boom": {
+  "blurb": "cel mai mare festival de muzică electronică din lume, organizat la Boom, lângă Anvers"
+ },
+ "tomorrowland-brasil": {
+  "blurb": "ediția braziliană a festivalului Tomorrowland, la Itu, lângă São Paulo",
+  "context": "Se desfășoară în Parque Maeda, o fermă și un domeniu de agrement din afara orașului Itu, la circa 100 de kilometri de São Paulo; după edițiile din 2015 și 2016 a fost întrerupt, a revenit în octombrie 2023 și are loc de atunci în fiecare octombrie."
+ },
+ "tons-of-rock": {
+  "blurb": "cel mai mare festival de rock și metal din Norvegia, la Ekebergsletta, în Oslo"
+ },
+ "torino-jazz-festival": {
+  "blurb": "un festival de jazz de primăvară, răspândit prin centrul istoric al orașului Torino"
+ },
+ "tour-de-france": {
+  "blurb": "cea mai mare cursă din ciclism – trei săptămâni prin Franța, cu final pe Champs-Élysées, la Paris",
+  "name": "Turul Franței"
+ },
+ "tour-de-suisse": {
+  "blurb": "o cursă alpină pe etape prin Elveția, cealaltă mare repetiție înaintea Turului Franței",
+  "name": "Turul Elveției"
+ },
+ "tour-of-flanders": {
+  "blurb": "Ronde van Vlaanderen – urcușuri pavate cu piatră cubică și vreme flamandă de primăvară, cu sosire la Oudenaarde",
+  "name": "Turul Flandrei"
+ },
+ "traumzeit-festival": {
+  "blurb": "un festival de indie, jazz și world music în Landschaftspark Duisburg-Nord"
+ },
+ "trena-festival": {
+  "blurb": "un festival de muzică pe micuțele insule Træna, în largul mării, la Cercul Polar"
+ },
+ "trnsmt-festival": {
+  "blurb": "un festival de muzică în centrul orașului Glasgow, pe Glasgow Green"
+ },
+ "tropico-festival": {
+  "blurb": "un festival de muzică de mici dimensiuni, pe plajele Pacificului, la Acapulco",
+  "context": "Are loc în fiecare decembrie din 2013 la Pierre Mundo Imperial, un complex hotelier de pe Playa Revolcadero, în cartierul Diamante, la sud-est de vechiul Acapulco, cu scene amenajate pe plajă și în incinta hotelului."
+ },
+ "tunisia-independence-day": {
+  "blurb": "ziua națională a Tunisiei, care marchează independența față de Franța, obținută în 1956",
+  "name": "Ziua Independenței Tunisiei"
+ },
+ "tunisia-republic-day": {
+  "blurb": "aniversarea proclamării Republicii Tunisiene, în 1957",
+  "name": "Ziua Republicii"
+ },
+ "tuska-open-air": {
+  "blurb": "cel mai mare festival de heavy metal din Finlanda, la Suvilahti, în Helsinki"
+ },
+ "twiza-tlemcen": {
+  "blurb": "un festival al muzicilor și culturilor mediteraneene și amazighe, la Tlemcen",
+  "context": "Twiza este cuvântul amazigh pentru munca în clacă, satul care iese la lucru ca unul singur ca să construiască sau să strângă recolta. Tlemcen, capitala sultanilor zayyanizi începând din secolul al XIII-lea, se întinde la poalele munților săi, aproape de granița cu Marocul."
+ },
+ "uberjazz": {
+  "blurb": "un festival de jazz îndrăzneț, la centrul cultural Kampnagel din Hamburg"
+ },
+ "ultra-europe": {
+  "blurb": "ediția europeană a festivalului Ultra, muzică electronică pe coasta Dalmației, la Split"
+ },
+ "ultra-japan": {
+  "blurb": "ediția japoneză a festivalului Ultra, pe faleza Odaiba din Tokyo",
+  "context": "Ramura japoneză a festivalului Ultra Music Festival din Miami a debutat în septembrie 2014 pe terenurile câștigate asupra mării de la Odaiba, unde, lângă golful Tokyo, se amenajează pentru un weekend de muzică dance un spațiu temporar numit Ultra Park."
+ },
+ "ultra-korea": {
+  "blurb": "ediția coreeană a festivalului Ultra, pe Stadionul Olimpic din Seul",
+  "context": "Ediția coreeană a debutat pe parcursul a două zile, în august 2012, s-a mutat în iunie anul următor și a ajuns la trei zile din 2016; se desfășoară în complexul sportiv Jamsil, al cărui Stadion Olimpic a fost arena principală a Jocurilor din 1988."
+ },
+ "ultra-miami": {
+  "blurb": "festivalul de muzică electronică Ultra în forma sa originară, în Bayfront Park, în centrul orașului Miami"
+ },
+ "umbria-jazz": {
+  "blurb": "unul dintre cele mai importante festivaluri de jazz din lume, în orașul de pe colină Perugia"
+ },
+ "universo-paralello": {
+  "blurb": "un festival de psytrance de Anul Nou, pe o plajă izolată din sudul statului Bahia",
+  "context": "Se desfășoară pe Praia de Pratigi, în Ituberá, peste Anul Nou, pe o fâșie retrasă a coastei din sudul statului Bahia, mărginită de plantații de cocotieri, cu seturi care se întind peste noapte aproape o săptămână la rând."
+ },
+ "untold-dubai": {
+  "blurb": "ediția din Dubai a uriașului festival de muzică electronică UNTOLD, la Expo City Dubai",
+  "context": "Festivalul românesc, organizat la Cluj-Napoca din 2015, și-a deschis ediția de la Dubai pe parcursul a patru zile, în februarie 2024, la Expo City, fostul sit al Expo 2020, unde ar fi atras 185.000 de oameni la scenele sale."
+ },
+ "untold-festival": {
+  "blurb": "un mare festival de muzică electronică, pe Cluj Arena, în Cluj-Napoca"
+ },
+ "urkult": {
+  "blurb": "un festival de world music și folk lângă gravurile rupestre de la Nämforsen, la Näsåker, în nordul țării"
+ },
+ "us-open-tennis": {
+  "blurb": "ultimul turneu de Grand Slam din tenis, la Flushing Meadows, în New York – cald, umed, uneori cu furtuni"
+ },
+ "vaduz-classic": {
+  "blurb": "un festival de muzică clasică în aer liber, pe promenada Städtle, sub Castelul Vaduz"
+ },
+ "vainstream-rockfest": {
+  "blurb": "un open-air de punk, hardcore și metal, pe Hawerkamp, în Münster"
+ },
+ "valencia-marathon": {
+  "blurb": "unul dintre cele mai rapide trasee de maraton din lume, în Valencia blândă de la începutul lui decembrie",
+  "name": "Maratonul de la Valencia"
+ },
+ "venice-carnival": {
+  "blurb": "Carnevale di Venezia – baluri mascate și costume în tot orașul, până în Marțea Grasă",
+  "name": "Carnavalul de la Veneția"
+ },
+ "verbier-festival": {
+  "blurb": "un festival de muzică clasică sus, în Alpii valezani, la Verbier"
+ },
+ "vh1-supersonic": {
+  "blurb": "un mare festival de muzică electronică și pop, la Pune",
+  "context": "Cofondat de DJ-ul Nikhil Chinapa, a început în 2013 în Goa, ca eveniment de muzică dance, și s-a mutat mai târziu la Pune, unde se desfășoară pe parcursul a trei zile în februarie și s-a deschis dinspre afișele electronice către hip-hop, indie și pop."
+ },
+ "vida-festival": {
+  "blurb": "un festival indie printre pini, la Vilanova i la Geltrú, pe coasta catalană"
+ },
+ "vieilles-charrues": {
+  "blurb": "cel mai mare festival de muzică din Franța, în orașul breton Carhaix"
+ },
+ "vienna-marathon": {
+  "blurb": "un maraton de primăvară de-a lungul Dunării și pe lângă arhitectura imperială a Vienei",
+  "name": "Maratonul de la Viena"
+ },
+ "vienna-new-year-concert": {
+  "blurb": "concertul de Anul Nou al Filarmonicii din Viena, la Musikverein, transmis în toată lumea",
+  "name": "Concertul de Anul Nou de la Viena"
+ },
+ "vilar-de-mouros": {
+  "blurb": "cel mai vechi festival de muzică din Portugalia, într-un sat de lângă granița cu Spania"
+ },
+ "vina-del-mar": {
+  "blurb": "cel mai mare festival al cântecului din America Latină, la Quinta Vergara, în Viña del Mar",
+  "context": "Desfășurat prima dată între 21 și 28 februarie 1960, are loc într-un amfiteatru cu 15.000 de locuri din parcul Quinta Vergara, al cărui public este poreclit „el monstruo” pentru puterea de a cere bisuri sau de a huidui un artist până îl alungă de pe scenă."
+ },
+ "vinjerock": {
+  "blurb": "un festival de muzică sus, în munții Jotunheimen, la Eidsbugarden"
+ },
+ "virada-cultural-sp": {
+  "blurb": "un festival gratuit de muzică și cultură, timp de 24 de ore, în tot São Paulo",
+  "context": "Inspirat de festivalurile nopții albe de la Paris și organizat prima dată în 2005, ține douăzeci și patru de ore fără pauză, concentrat în centrul istoric și prelungit la scene din cartierele periferice."
+ },
+ "visa-for-music": {
+  "blurb": "o vitrină și un târg al muzicii africane și din Orientul Mijlociu, la Rabat",
+  "context": "Creat în 2014 de Brahim El Mazned și de agenția Anya, umple patru zile de noiembrie în cartierul Hassan din Rabat cu aproximativ patruzeci de showcase-uri și cu un târg profesional de conferințe, întâlniri și standuri pentru programatori și case de discuri."
+ },
+ "vive-latino": {
+  "blurb": "marele festival al rockului iberoamerican, la Foro Sol, în Ciudad de México",
+  "context": "Prima ediție s-a desfășurat pe parcursul a două zile, în noiembrie 1998, la Foro Sol, stadionul din incinta Autódromo, cu 42 de formații pe afiș; de atunci s-a fixat într-un weekend din martie și adună trupe din toată America Latină și din Spania."
+ },
+ "vivo-x-el-rock": {
+  "blurb": "cel mai mare festival de rock din Peru, la Lima",
+  "context": "Prima ediție a avut loc pe 25 mai 2013 la Plaza Norte, în Lima, doar cu formații peruviene; artiștii internaționali au venit mai târziu, odată cu spații mai mari, precum Estadio San Marcos, și cu până la patru scene într-o singură zi."
+ },
+ "volt-festival": {
+  "blurb": "un mare festival de rock și pop la Sopron, lângă granița cu Austria"
+ },
+ "vuelta-espana": {
+  "blurb": "Vuelta – trei săptămâni prin Spania, în arșița de la sfârșitul verii, cu final la Madrid",
+  "name": "Turul Spaniei"
+ },
+ "wacken-open-air": {
+  "blurb": "cel mai mare festival de heavy metal din lume, în micuțul sat Wacken – celebru pentru noroiul său"
+ }
+}

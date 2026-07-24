@@ -1,0 +1,174 @@
+{
+ "christmas-market-prague": {
+  "name": "Vianočné trhy v Prahe",
+  "blurb": "trhy na Staromestskom a Václavskom námestí pod obrovským stromom"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "„hlavné mesto Vianoc“ – jeden z najstarších vianočných trhov v Európe, od roku 1570"
+ },
+ "christmas-market-vienna": {
+  "blurb": "veľkolepý trh na námestí Rathausplatz pred viedenskou radnicou"
+ },
+ "cincinnati-open": {
+  "blurb": "Cincinnati Open neďaleko Masonu v Ohiu – tenis na tvrdom povrchu v horúcom a vlhkom počasí Stredozápadu"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "jedna z najväčších katolíckych procesií na svete, ktorá Belémom vedie milióny ľudí",
+  "context": "Procesia sa koná od roku 1793 vždy druhú októbrovú nedeľu a nesie podobizeň Panny Márie Nazaretskej z katedrály Sé v štvrti Cidade Velha do baziliky; ťahá ju povraz dlhý asi 400 metrov."
+ },
+ "city-splash": {
+  "blurb": "festival reggae, dancehallu a afrobeatu v Brockwell Parku na juhu Londýna"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "koncerty klasickej a crossoverovej hudby pod holým nebom na berlínskom námestí Gendarmenmarkt"
+ },
+ "clockenflap": {
+  "blurb": "najväčší hongkonský festival hudby a umenia na nábreží Central Harbourfront",
+  "context": "Festival sa prvý raz konal v januári 2008 v Cyberporte, v rokoch 2011 až 2015 sa presunul na nábrežie West Kowloon a odvtedy využíva priestor Central Harbourfront Event Space. Popri hudbe ponúka aj filmové projekcie, umelecké inštalácie a vlastnú detskú zónu."
+ },
+ "coachella": {
+  "blurb": "púštny festival hudby a umenia v kalifornskom meste Indio, rozdelený do dvoch víkendov"
+ },
+ "cologne-carnival": {
+  "name": "Karneval v Kolíne nad Rýnom",
+  "blurb": "najväčší pouličný karneval v Nemecku – „piata ročná doba“ vrcholí počas karnevalových dní Karnevalstage v Kolíne nad Rýnom"
+ },
+ "colours-of-ostrava": {
+  "blurb": "festival hudby a umenia v areáli bývalých železiarní Dolní Vítkovice v Ostrave"
+ },
+ "comic-con-san-diego": {
+  "blurb": "najväčší zraz popkultúry na svete v San Diego Convention Center"
+ },
+ "commonwealth-games-2026": {
+  "name": "Hry Commonwealthu 2026 v Glasgowe",
+  "blurb": "zoštíhlené Hry Commonwealthu na štyroch športoviskách v Glasgowe"
+ },
+ "concert-at-sea": {
+  "blurb": "holandský popový a rockový festival na hrádzi Brouwersdam pri mori v Zeelande"
+ },
+ "concrete-and-grass": {
+  "blurb": "festival indie a alternatívnej hudby v Šanghaji",
+  "context": "Založila ho v roku 2015 šanghajská agentúra Split Works a koná sa na ihriskách klubu Shanghai Rugby Football Club. Dvojdňový program spája čínske kapely ako Carsick Cars so zahraničnými hosťami typu Thurstona Moora či Stephena Malkmusa."
+ },
+ "conges-annules": {
+  "blurb": "mesiac alternatívnych koncertov v Rotondes v meste Luxemburg"
+ },
+ "copenhagen-marathon": {
+  "blurb": "rovinatý maratón cez dánsku metropolu na sklonku jari"
+ },
+ "corona-capital": {
+  "blurb": "najväčší mexický festival rocku, popu a indie na okruhu Autódromo Hermanos Rodríguez",
+  "context": "Prvý ročník sa odohral počas jediného dňa v októbri 2010 v zákrute Curva 4 okruhu Autódromo Hermanos Rodríguez; odvtedy sa rozrástol na novembrový víkend s viacerými pódiami, ktorý stavia najmä na britských a amerických gitarových kapelách."
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "guadalajarská edícia festivalu Corona Capital",
+  "context": "Vznikol v roku 2018 ako májový náprotivok festivalu v Mexico City a ťaží z rovnakého indie a popového okruhu; od roku 2022 sa konal vo Valle VFG, otvorenom areáli v Tlajomulco de Zúñiga južne od mesta."
+ },
+ "cosquin-folklore": {
+  "blurb": "najvýznamnejší argentínsky festival ľudovej hudby – deväť nocí na námestí Plaza Próspero Molina v Cosquíne",
+  "context": "Prvý ročník sa konal v januári 1961, keď pódium postavili priamo cez štátnu cestu vedúcu mestom; dnes sa odohráva na námestí, ktorého hlavné pódium nesie meno Atahualpu Yupanquiho, a v peñas v údolí Punilla sa hrá ďalej aj po skončení každého večerného programu."
+ },
+ "cosquin-rock": {
+  "blurb": "veľký argentínsky rockový festival neďaleko Córdoby",
+  "context": "Zrodil sa v roku 2001 na námestí Plaza Próspero Molina v Cosquíne, mestu však odrástol a od roku 2011 zaberá letisko v Santa María de Punilla pár kilometrov na juh, kde súbežne beží viacero pódií."
+ },
+ "countdown-japan": {
+  "blurb": "obrovský koncoročný rockový festival v komplexe Makuhari Messe v Chibe, ktorý odpočítava príchod nového roka",
+  "context": "Od roku 2003 ho organizuje vydavateľstvo časopisov Rockin'On a zapĺňa prepojené výstavné haly komplexu Makuhari Messe v Chibe. Od roku 2007 trvá štyri dni od 28. decembra, pričom záverečné vystúpenia prechádzajú polnocou do nového roka."
+ },
+ "creamfields": {
+  "blurb": "obrovský festival tanečnej hudby v Daresbury v grófstve Cheshire"
+ },
+ "creamfields-ba": {
+  "blurb": "argentínska edícia festivalu elektronickej hudby Creamfields v Buenos Aires",
+  "context": "Prvý ročník sa v novembri 2001 odohral na dostihovej dráhe v San Isidre; neskoršie ročníky sa presunuli na okruh Autódromo Oscar y Juan Gálvez a potom do parku Parque de la Ciudad vo štvrti Villa Soldati na juhu metropoly."
+ },
+ "criterium-du-dauphine": {
+  "blurb": "týždňové horské preteky francúzskymi Alpami, ktoré slúžia ako príprava na Tour de France"
+ },
+ "cross-the-tracks": {
+  "blurb": "festival jazzu, funku a soulu v Brockwell Parku na juhu Londýna"
+ },
+ "cruilla-festival": {
+  "blurb": "žánrovo pestrý hudobný festival v barcelonskom Parc del Fòrum"
+ },
+ "ctm-festival": {
+  "blurb": "festival objavnej elektronickej a experimentálnej hudby v berlínskych kluboch a koncertných sálach"
+ },
+ "cubadisco": {
+  "blurb": "kubánsky medzinárodný hudobný veľtrh s cenami a koncertmi po celej Havane",
+  "context": "Koná sa od roku 1997 a spája májový veľtrh kubánskeho nahrávacieho priemyslu s udeľovaním cien Premio Cubadisco. Každý ročník je venovaný hosťujúcej krajine a jednému hudobnému žánru, koncerty sa pritom rozprestierajú po celej Havane."
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "festival, ktorý v Santiagu predstavuje to najlepšie z čilského rocku",
+  "context": "Prvý ročník sa konal v roku 2007 na štadióne Estadio Nacional, neskôr festival využil aj dostihovú dráhu Club Hípico a park Parque Bicentenario v Cerrillose. Z čisto rockovej prehliadky sa rozšíril o reggae, hip hop, punk a elektronické projekty."
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "svetoznáme letné kurzy a festival súčasnej a novej hudby v Darmstadte"
+ },
+ "dcode-festival": {
+  "blurb": "jednodňový festival indie a rocku v areáli Complutenskej univerzity v Madride"
+ },
+ "defqon-1": {
+  "blurb": "najväčší hardstylový festival na svete v Biddinghuizene v provincii Flevoland"
+ },
+ "deichbrand-festival": {
+  "blurb": "festival rocku, popu a elektroniky neďaleko pobrežia Severného mora pri Cuxhavene"
+ },
+ "dekmantel": {
+  "blurb": "vplyvný undergroundový festival elektronickej hudby v Amsterdamse Bos"
+ },
+ "dgtl-festival": {
+  "blurb": "progresívny technový a housový festival na amsterdamskom nábreží NDSM počas Veľkej noci"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "bujará novoročná hudobno-tanečná tradícia čertov v uliciach Píllara",
+  "context": "Píllaro leží v provincii Tungurahua severovýchodne od Ambata; od 1. do 6. januára do mesta vtancujú skupiny z okolitých štvrtí v rohatých čertovských maskách vymodelovaných z papiera a lepidla. Ekvádor vyhlásil túto tradíciu v roku 2009 za národné nehmotné dedičstvo."
+ },
+ "dimajazz-constantine": {
+  "blurb": "medzinárodný jazzový festival v Constantine, meste na skalnom brale",
+  "context": "Založili ho v roku 2003 hudobné združenie Limma a bubeník Aziz Djemame; začínal v regionálnom divadle v Constantine a v roku 2011 sa presťahoval do Paláca kultúry, popri koncertoch bežia aj bezplatné vystúpenia pod holým nebom a majstrovské kurzy."
+ },
+ "distant-heat": {
+  "blurb": "festival elektronickej hudby pod holým nebom a hviezdami v púšti Wadi Rum",
+  "context": "Celonočná elektronická tanečná párty sa konala vo štvrtok koncom júla a v prvej dekáde 21. storočia sa odohrávala medzi pieskovcovými útvarmi asi 60 km východne od Akaby; lákala trance DJov, ako bol Armin van Buuren. Ročník 2010 sa presunul priamo do Akaby."
+ },
+ "diwan-bechar": {
+  "blurb": "festival tranzovej hudby diwan (gnawa) v Béchare, meste na prahu Sahary",
+  "context": "Prvý raz sa konal v roku 2007 a sídli v Béchare v regióne Saoura; jeho májové ročníky preverujú súbory v celoštátnej súťaži. Celonočné obrady derdba, ktoré tvoria jadro diwanu, poháňa lutna goumbri a železné kastanety qraqeb."
+ },
+ "djemila-festival": {
+  "blurb": "letný hudobný festival medzi rímskymi ruinami Djémily",
+  "context": "Augustové večery arabskej a alžírskej piesne sa dlho odohrávali na námestí Place des Sévères vo vnútri rímskeho mesta Cuicul, no od roku 2012 ich kvôli ochrane ruín presunuli na plochu vedľa múzea lokality."
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "kultúrny festival Džerby, ktorý pripomína homérsku legendu o ostrove ako krajine Lotofágov"
+ },
+ "doha-jazz-festival": {
+  "blurb": "medzinárodný jazzový festival v amfiteátri Katara v Dauhe",
+  "context": "Amfiteáter Katara je mramorová misa pod holým nebom s rozlohou približne 3 275 štvorcových metrov a kapacitou až 5 000 divákov, ktorá stojí na východnom pobreží Dauhy medzi štvrťami West Bay a The Pearl. Keďže nemá strechu, koncertná sezóna pripadá na chladnejšie zimné mesiace, nie na neľútostné dauhské leto."
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "festival gaučovského jazdeckého umenia a ľudovej hudby v Jesús María v provincii Córdoba",
+  "context": "Od januára 1966 sa koná v amfiteátri Anfiteatro José Hernández a trvá desať po sebe idúcich nocí v prvej polovici mesiaca, pričom kolá jineteady – gaučovia na neskrotených koňoch – sa striedajú s vystúpeniami ľudovej hudby na pódiu."
+ },
+ "dougga-festival": {
+  "blurb": "klasická a tuniská hudba v rímskom divadle antického mesta Dougga"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "prestížny celonočný festival hindustánskej klasickej hudby v Kalkate",
+  "context": "Vznikol v roku 1952 a nesie meno ulice na juhu Kalkaty, kde sa pod patronátom Narendru Singha Singhiho konal prvý raz; dnes zapĺňa sálu Nazrul Mancha s 2 400 miestami, pričom recitály plynú celou nocou až do svitania."
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "komorný festival hudby a umenia v Beuningene neďaleko Nijmegenu"
+ },
+ "download-festival": {
+  "blurb": "najväčší britský rockový a metalový festival v Donington Parku"
+ },
+ "download-madrid": {
+  "blurb": "španielska edícia rockového a metalového festivalu Download v Madride"
+ },
+ "dreambeach": {
+  "blurb": "festival elektronickej hudby na pobreží provincie Almería vo Villaricose"
+ }
+}

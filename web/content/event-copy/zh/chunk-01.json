@@ -1,0 +1,181 @@
+{
+ "bienal-flamenco-sevilla": {
+  "blurb": "全球首屈一指的弗拉门戈艺术节，遍及塞维利亚各处舞台——逢偶数年举办"
+ },
+ "bilbao-bbk-live": {
+  "blurb": "在俯瞰毕尔巴鄂的 Kobetamendi 山坡上举办的音乐节"
+ },
+ "blended-festival-dubai": {
+  "blurb": "迪拜的一场 R&B 与嘻哈音乐节",
+  "context": "首届于2014年5月1日至2日在迪拜传媒城露天剧场连办两天，融合了布鲁斯、爵士、灵魂乐与民谣；Aloe Blacc、Elvis Costello、Lemar、Mel C 与后街男孩等都在早期的演出阵容之列。"
+ },
+ "blockfest": {
+  "blurb": "北欧规模最大的嘻哈音乐节，位于坦佩雷的 Ratina 体育场一带"
+ },
+ "blues-express": {
+  "blurb": "一场需搭乘蒸汽火车前往的布鲁斯音乐节，位于南部的 Fond-de-Gras 与 Lasauvage"
+ },
+ "blues-n-jazz-rallye": {
+  "blurb": "在卢森堡市 Grund 与 Clausen 街区举办的大型布鲁斯与爵士街头音乐节"
+ },
+ "bluesfest-byron-bay": {
+  "blurb": "复活节长周末期间在拜伦湾附近举办的布鲁斯与根源音乐节",
+  "context": "音乐节1990年始创于拜伦湾的 Arts Factory，自2010年起改在小镇以北约11公里的 Tyagarah 一处占地120公顷的茶树农场举办，从周四持续到复活节星期一，共五天。"
+ },
+ "bochum-total": {
+  "blurb": "在波鸿 Bermuda3eck 区举办的大型免费摇滚与独立音乐节"
+ },
+ "bodrum-ballet-festival": {
+  "blurb": "在爱琴海畔中世纪博德鲁姆城堡的庭院中上演的芭蕾与古典音乐会",
+  "context": "自2000年代初起，土耳其国家歌剧与芭蕾舞团每年夏天在博德鲁姆举办这一活动，场地设于博德鲁姆城堡内——这座圣彼得城堡由医院骑士团于1402年动工兴建，高踞港口与爱琴海之上。"
+ },
+ "boleros-de-oro": {
+  "blurb": "一场在哈瓦那举办、专注于博莱罗（古巴伟大的浪漫歌曲形式）的音乐节",
+  "context": "音乐节由作曲家兼长笛演奏家 José Loyola 提议、于1987年创办，并由 UNEAC 音乐家协会主办；每年六月在哈瓦那的剧院与文化中心举办音乐会，同时举行有关博莱罗的学术研讨会。"
+ },
+ "bonnaroo": {
+  "blurb": "在田纳西州曼彻斯特一处农场举办的露营音乐节——天气炎热潮湿"
+ },
+ "bons-sons": {
+  "blurb": "一场完全专注于葡萄牙音乐的音乐节，位于 Cem Soldos 村"
+ },
+ "boom-festival": {
+  "blurb": "在 Idanha-a-Nova 湖畔举办的迷幻电子与艺术节——逢奇数年举办"
+ },
+ "boryeong-mud-festival": {
+  "blurb": "韩国西海岸一场泼撒泥浆的夏季海滩节庆",
+  "context": "自1998年起在首尔以南约200公里的大川海滩举办，取用周边滩涂的灰色泥浆——这种泥浆也被制成化妆品出售；每年七月，海滨沿岸摆开泥浆池、滑梯和一座泥浆监狱。"
+ },
+ "boston-marathon": {
+  "name": "波士顿马拉松",
+  "blurb": "全球历史最悠久的年度马拉松，于爱国者日从霍普金顿跑向波士顿"
+ },
+ "british-summer-time": {
+  "blurb": "British Summer Time——连续两个周末在伦敦海德公园举办的重量级露天演唱会"
+ },
+ "buenos-aires-jazz": {
+  "blurb": "布宜诺斯艾利斯市的国际爵士音乐节",
+  "context": "音乐节由市文化部门统筹，每年十一月举办四天，以 La Boca 区的 Usina del Arte 为主会场，音乐会、讲习课与即兴合奏还延伸到其他街区的各家文化中心。"
+ },
+ "buenos-aires-marathon": {
+  "blurb": "一场穿越布宜诺斯艾利斯、路线平坦而快速的春季马拉松（南半球）",
+  "context": "赛事始于1984年，起点与终点都设在 Figueroa Alcorta 大道与 Dorrego 街交口的天文馆旁，途经 Núñez、Recoleta、Retiro、Puerto Madero 与 La Boca；自2021年起获得世界田径联合会的标牌认证。"
+ },
+ "burning-man": {
+  "name": "火人节",
+  "blurb": "在内华达沙漠中临时建起的黑石城，于劳动节落幕"
+ },
+ "c-o-pop": {
+  "blurb": "在科隆多处场馆举办的流行与电子音乐节及行业大会"
+ },
+ "cairo-jazz-festival": {
+  "blurb": "在埃及首都举办的国际爵士音乐节",
+  "context": "音乐节由埃及爵士钢琴家 Amro Salah 于2009年创办，主舞台设在开罗美国大学的解放广场校区，另有音乐会在开罗与亚历山大的其他场馆举行，在十月末至十一月初持续约九天。"
+ },
+ "canadian-open-tennis": {
+  "blurb": "加拿大国家银行公开赛，在多伦多与蒙特利尔之间轮流举办",
+  "context": "赛事可追溯至1881年，多伦多一侧在城市北部约克大学校园内的 Sobeys 体育场硬地球场上进行；自2021年起，女子赛事逢偶数年在多伦多举办，男子赛事则逢奇数年。"
+ },
+ "canela-party": {
+  "blurb": "在太阳海岸 Torremolinos 海滩举办的独立流行音乐节"
+ },
+ "cap-roig-festival": {
+  "blurb": "在布拉瓦海岸 Calella de Palafrugell 高处的植物园中举办的音乐会"
+ },
+ "cape-town-cycle-tour": {
+  "blurb": "全球规模最大的计时自行车赛，绕开普半岛一圈全长109公里"
+ },
+ "cape-town-jazz-festival": {
+  "blurb": "被誉为“非洲最盛大的聚会”，开普敦一场重要的爵士音乐节"
+ },
+ "cape-town-marathon": {
+  "blurb": "一场在桌山脚下举办的快速春季马拉松（南半球）",
+  "context": "赛道从开普敦体育场附近起跑，穿过市中心、Woodstock、Salt River 与 Mowbray 进入南郊，再折返至 Green Point 冲线；其起源可追溯到1994年由 Pinelands 的 Mutual Park 出发的一场赛事。"
+ },
+ "cappadox": {
+  "blurb": "在卡帕多奇亚的精灵烟囱之间举办的音乐、当代艺术与自然节庆",
+  "context": "音乐节于2015年5月首次举办，由伊斯坦布尔的演出公司 Pozitif 创办，以山顶村庄 Uçhisar 为据点，将卡帕多奇亚山谷中的音乐会与向导徒步、一项在2015至2018年间策划的当代艺术项目以及美食活动结合在一起。"
+ },
+ "caribana-festival": {
+  "blurb": "在日内瓦湖畔 Crans-près-Céligny 举办的露天流行与摇滚音乐节"
+ },
+ "carnaval-andino-arica": {
+  "blurb": "智利规模最大的安第斯狂欢节——数千名乐手与舞者齐聚阿里卡",
+  "context": "狂欢节自2002年起于每年一月或二月举办，为期三天，数十支 comparsa 舞队穿行阿里卡市中心，表演 morenada、caporales、tinku、diablada 以及 Azapa 山谷的非洲裔智利 tumbe 舞。"
+ },
+ "carnaval-de-bahidora": {
+  "blurb": "在莫雷洛斯州 Las Estacas 天然泉水旁举办的精品音乐节",
+  "context": "自2013年起每年二月在 Las Estacas 举办，那是莫雷洛斯州温暖低地上的一座私人自然公园，一条由泉水汇成的河流清澈得足以让人在演出间隙下水畅游；就地露营也是活动形式的一部分。"
+ },
+ "carnaval-de-cajamarca": {
+  "blurb": "被称为“秘鲁最盛大的狂欢节”——安第斯城市卡哈马卡的对唱短诗、音乐与舞蹈",
+  "context": "卡哈马卡自称秘鲁狂欢节之都。各街区的队伍抬着讽刺性的 Ño Carnavalón 假人巡游街道与武器广场，向路人泼水泼颜料，直到圣灰星期三将它葬于 Baños del Inca。"
+ },
+ "carnaval-de-el-callao": {
+  "blurb": "被联合国教科文组织列入名录的狂欢节，融合卡利普索音乐与矿镇文化，在玻利瓦尔州的 El Callao 举办",
+  "context": "El Callao 依托玻利瓦尔州的金矿发展起来，来自特立尼达、格林纳达与库拉索的安的列斯家族带来了驱动其巡游的卡利普索音乐。身着鲜艳长裙的 madama、满身煤灰的 medio pinto、矿工与魔鬼走在队伍前列。"
+ },
+ "carnaval-de-guaranda": {
+  "blurb": "厄瓜多尔最著名的狂欢节，在安第斯小镇 Guaranda 以传统对唱短诗歌唱",
+  "context": "Guaranda 是玻利瓦尔省的首府，位于钦博拉索以西的安第斯山中；数周前便会宣布一位 Taita Carnaval，周日的巡游满是 comparsa 舞队与花车，人们在抛撒的面粉与水以及甘蔗酒 pájaro azul 之中吟唱对唱短诗。"
+ },
+ "carnaval-de-la-habana": {
+  "blurb": "哈瓦那的夏季狂欢节，沿 Malecón 海滨大道展开音乐、comparsa 舞队与舞蹈",
+  "context": "哈瓦那的狂欢节早已从大斋期前的数周移到夏季，如今在八月举办：身着盛装的 comparsa 舞队沿 Malecón 走在装饰花车之前起舞，海堤旁还搭起了收费看台。"
+ },
+ "carnaval-de-oruro": {
+  "blurb": "被联合国教科文组织列为“人类杰作”——矿业城市奥鲁罗盛大的 diablada 魔鬼舞与音乐巡游",
+  "context": "舞者沿四公里的巡游路线行进，连续二十小时不间断地反复走完全程——人数超过28,000名，另有约10,000名乐手——最后跪着进入 Santuario del Socavón 圣殿。"
+ },
+ "carnaval-de-santiago": {
+  "blurb": "古巴最热烈奔放的狂欢节——康加舞队与音乐穿行于圣地亚哥的街道",
+  "context": "狂欢节通常于7月21日至27日举办，以 Conga de Los Hoyos 队伍进行传统的 invasión 巡行拉开序幕，让鼓声、金属刮器与尖锐的 corneta china 唢呐响彻 Paseo Martí 与 Avenida Garzón。"
+ },
+ "carnaval-de-tarija": {
+  "blurb": "南部山谷的 chapaco 狂欢节——塔里哈的对唱短诗、erke 与小提琴音乐",
+  "context": "Compadres 在狂欢节前两个星期四，comadres 则在其后一个星期四，两者都以互赠装饰着水果、面包与罗勒的花篮为标志；随后 comparsa 舞队穿行城市与周边山谷的村庄起舞。"
+ },
+ "carnival-recife-olinda": {
+  "blurb": "累西腓与奥林达的弗雷沃与马拉卡图狂欢节，由 Galo da Madrugada 领衔",
+  "context": "创立于1978年的 Galo da Madrugada 在狂欢节星期六从 São José 区出发，它那只巨型公鸡竖立在 Duarte Coelho 桥畔；奥林达则以两米高的巨型人偶回应，由 O Homem da Meia-Noite 领着沿坡道而上。"
+ },
+ "carnival-salvador": {
+  "blurb": "巴伊亚盛大的街头狂欢节——电声花车与 axé 音乐穿行萨尔瓦多，为全球规模最大的狂欢节之一",
+  "context": "狂欢节由三条线路承载：Dodô 线，在 Barra 与 Ondina 之间四公里的电声花车路段；Osmar 线，从 Campo Grande 到 Praça Castro Alves、更为古老的五公里路线；以及历史中心的 Batatinha 线，不允许配备扩音设备的花车进入。"
+ },
+ "carnival-sao-paulo": {
+  "blurb": "圣保罗的桑巴学校在 Anhembi 桑巴大道上的巡游以及街头 bloco 队伍",
+  "context": "桑巴学校沿 Santana 区 Anhembi 桑巴大道530米长的赛道巡游——该场馆由奥斯卡·尼迈耶设计、于1991年启用——与此同时，街头 bloco 队伍占据老城区与全城各个街区。"
+ },
+ "carthage-film-festival": {
+  "blurb": "迦太基电影节（Journées Cinématographiques de Carthage）——非洲与阿拉伯世界历史最悠久的电影节，在突尼斯市举办"
+ },
+ "carthage-international-festival": {
+  "blurb": "突尼斯的旗舰夏季艺术节——在迦太基的罗马露天剧场上演音乐与戏剧"
+ },
+ "ceremonia-festival": {
+  "blurb": "在墨西哥城附近举办的另类与电子音乐节",
+  "context": "首届于2013年9月在 Centro Dinámico Pegaso 举办，那是墨西哥州托卢卡郊外的一处活动场地；自2022年起，音乐节每年春天在墨西哥城的 Parque Bicentenario 举办。"
+ },
+ "chicago-marathon": {
+  "name": "芝加哥马拉松",
+  "blurb": "一场路线平坦而快速的世界马拉松大满贯赛事，穿行芝加哥各个街区，从格兰特公园起跑"
+ },
+ "chill-out-festival": {
+  "blurb": "在伊斯坦布尔 Life Park 举办的电子与独立音乐节",
+  "context": "这是一项露天的电子与独立音乐活动，自2000年代中期起由主办人 Birol Giray 运营，他同时也举办 Electronica Festival，如今活动在伊斯坦布尔北郊 Life Park 的多个舞台上举行。"
+ },
+ "chinese-new-year-beijing": {
+  "name": "春节",
+  "blurb": "春节——中国最重要的节日，欢庆持续一周"
+ },
+ "christmas-market-cologne": {
+  "blurb": "聚集在大教堂旁及整个老城的一片圣诞市集，属德国参观人数最多的市集之列"
+ },
+ "christmas-market-dresden": {
+  "blurb": "德国有记载最古老的圣诞市集（自1434年起），位于德累斯顿的 Altmarkt 广场"
+ },
+ "christmas-market-nuremberg": {
+  "blurb": "全球历史最悠久、最著名的圣诞市集之一，位于纽伦堡的 Hauptmarkt 广场"
+ }
+}

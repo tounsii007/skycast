@@ -1,0 +1,188 @@
+{
+ "formula-1-brazil": {
+  "name": "Formulės 1 San Paulo Grand Prix",
+  "blurb": "San Paulo Grand Prix Interlagoso trasoje – trumpame rate, pagarsėjusiame permainingu oru",
+  "context": "Autódromo José Carlos Pace trasa įsikūrusi tolimojoje pietinėje San Paulo dalyje – tai trumpas 4,309 kilometro ratas, važiuojamas prieš laikrodžio rodyklę; nuo starto tiesiosios kelias leidžiasi žemyn per Senos S posūkius, o lietus dažnai užklumpa lenktynių viduryje."
+ },
+ "formula-1-canada": {
+  "name": "Formulės 1 Kanados Grand Prix",
+  "blurb": "Kanados Grand Prix Gilles'io Villeneuve'o trasoje Monrealyje",
+  "context": "Nutiesta Île Notre-Dame saloje – sausumoje, supiltoje Šv. Lauryno upėje „Expo 67“ parodai, – trasa lenktynes rengia nuo 1978 metų, o 1982-aisiais buvo pavadinta Gilles'io Villeneuve'o vardu; paskutinės šikanos atitvaras vadinamas Čempionų siena."
+ },
+ "formula-1-china": {
+  "name": "Formulės 1 Kinijos Grand Prix",
+  "blurb": "Kinijos Grand Prix Šanchajaus tarptautinėje trasoje",
+  "context": "Šanchajaus tarptautinė trasa įrengta ant minkštos, iš pelkių atkovotos žemės Jiadingo rajone į šiaurės vakarus nuo centro; suprojektuota Hermanno Tilke's ir atidaryta 2004 metais, savo išplanavimu ji atkartoja hieroglifą 上, o pirmasis–trečiasis posūkiai sraigtu suka į vidų."
+ },
+ "formula-1-hungary": {
+  "name": "Formulės 1 Vengrijos Grand Prix",
+  "blurb": "Vengrijos Grand Prix Hungaroringo trasoje netoli Budapešto – dažnai karščiausios metų lenktynės"
+ },
+ "formula-1-japan": {
+  "name": "Formulės 1 Japonijos Grand Prix",
+  "blurb": "Japonijos Grand Prix Sudzukos trasoje – klasikinėje aštuoniuko formos trasoje",
+  "context": "1962 metais atidaryta kaip „Honda“ bandymų trasa ir suplanuota olandų dizainerio Johno Hugenholtzo, Sudzuka viaduku kerta pati save; Japonijos Grand Prix čia rengiamas nuo 1987-ųjų, išskyrus 2007 ir 2008 metus, kai lenktynės vyko „Fuji Speedway“ trasoje."
+ },
+ "formula-1-las-vegas": {
+  "name": "Formulės 1 Las Vegaso Grand Prix",
+  "blurb": "Las Vegaso Grand Prix – šaltos naktinės gatvių lenktynės Stripo bulvaru"
+ },
+ "formula-1-madrid": {
+  "name": "Formulės 1 Madrido Grand Prix",
+  "blurb": "naujasis Madrido Grand Prix Madring trasoje aplink IFEMA, pirmą kartą rengiamas 2026-aisiais"
+ },
+ "formula-1-mexico": {
+  "name": "Formulės 1 Meksiko Grand Prix",
+  "blurb": "Meksiko Grand Prix aukštai virš jūros lygio esančioje Autódromo Hermanos Rodríguez trasoje",
+  "context": "Trasa yra maždaug 2 240 metrų aukštyje – aukščiausiai iš visų kalendoriaus trasų, – o retas oras atima varikliams galios; ratas veriasi pro beisbolo stadioną, kadaise vadintą „Foro Sol“, ir vėl išsilieja į senąją Peraltados kreivę. Lenktynės čia sugrįžo 2015 metais."
+ },
+ "formula-1-miami": {
+  "name": "Formulės 1 Majamio Grand Prix",
+  "blurb": "Majamio Grand Prix aplink „Hard Rock“ stadioną Miami Gardense"
+ },
+ "formula-1-monaco": {
+  "name": "Formulės 1 Monako Grand Prix",
+  "blurb": "prestižiškiausios Formulės 1 kalendoriaus lenktynės, vykstančios Monte Karlo gatvėse"
+ },
+ "formula-1-monza": {
+  "name": "Formulės 1 Italijos Grand Prix",
+  "blurb": "Italijos Grand Prix Monzoje – „greičio šventovėje“, greičiausioje Formulės 1 trasoje"
+ },
+ "formula-1-netherlands": {
+  "name": "Formulės 1 Nyderlandų Grand Prix",
+  "blurb": "Nyderlandų Grand Prix pajūrio kopų trasoje Zandvorte"
+ },
+ "formula-1-qatar": {
+  "name": "Formulės 1 Kataro Grand Prix",
+  "blurb": "Kataro Grand Prix prožektorių šviesoje Lusailio tarptautinėje trasoje",
+  "context": "Lusailio trasa atidaryta 2004 metų rugsėjo 30 dieną kaip motociklų lenktynių vieta, o 2007-aisiais įrengti nuolatiniai prožektoriai; Formulė 1 čia atvyko 2021 metais ir lenktyniauja sutemus maždaug 5,4 kilometro ilgio, 16 posūkių turinčiu ratu."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Formulės 1 Saudo Arabijos Grand Prix",
+  "blurb": "Saudo Arabijos Grand Prix greitoje Džidos „Corniche“ gatvių trasoje",
+  "context": "Pirmą kartą surengta 2021 metų gruodžio 5 dieną, 6,174 km ilgio Džidos „Corniche“ trasa turi 27 posūkius ir yra greičiausia gatvių trasa Formulėje 1; vėliau lenktynės perkeltos į pavasarį ir vyksta naktį, prožektorių šviesoje."
+ },
+ "formula-1-silverstone": {
+  "name": "Formulės 1 Didžiosios Britanijos Grand Prix",
+  "blurb": "Didžiosios Britanijos Grand Prix Silverstono trasoje – vienoje greičiausių ir daugiausiai istorijos menančių Formulės 1 trasų"
+ },
+ "formula-1-singapore": {
+  "name": "Formulės 1 Singapūro Grand Prix",
+  "blurb": "Singapūro Grand Prix – drėgnos naktinės lenktynės Marina Bay gatvių trasoje",
+  "context": "Formulė 1 čia pirmą kartą lenktyniavo 2008 metais – tai buvo pirmosios naktinės sporto šakos lenktynės – prožektoriais apšviesta gatvių trasa pro Padangą ir per Andersono tiltą; 2023 metų pertvarka panaikino keturis posūkius ir sutrumpino ratą."
+ },
+ "formula-1-spain": {
+  "name": "Formulės 1 Ispanijos Grand Prix",
+  "blurb": "Ispanijos Grand Prix Barselonos-Katalonijos trasoje"
+ },
+ "formula-1-united-states": {
+  "name": "Formulės 1 JAV Grand Prix",
+  "blurb": "JAV Grand Prix „Circuit of the Americas“ trasoje netoli Ostino Teksase"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "prancūziškos muzikos festivalis Atlanto uostamiestyje La Rošelyje"
+ },
+ "frankfurt-marathon": {
+  "blurb": "greitas rudens maratonas Frankfurte, finišuojantis spurtu raudonu kilimu stadione"
+ },
+ "frontera-festival": {
+  "blurb": "elektroninės muzikos festivalis Santjage",
+  "context": "2013 metais Santjago organizatorių „Transistor“ įkurtas kaip visos Lotynų Amerikos susibūrimas, pirmasis festivalis ant trijų scenų Club Hípico hipodrome sutelkė 28 grupes; iki 2017-ųjų jis persikėlė į La Floridą."
+ },
+ "fuji-rock-festival": {
+  "blurb": "didžiausias Japonijos atviro dangaus festivalis kalnuose, Naebos slidinėjimo kurorte – dažnai lietingas",
+  "context": "Įsikūręs tarp Naebos miškų ir slidinėjimo trasų Nigatoje, jis garsėja kaip vienas gražiausių – ir lietingiausių – pasaulio festivalių, kur neperšlampami drabužiai ir guminiai batai svarbūs ne mažiau nei atlikėjų sąrašas."
+ },
+ "full-force": {
+  "blurb": "metalo, hardcore ir pankroko festivalis Ferropolyje netoli Grėfenhainicheno"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "džiazo festivalis Santa Katarinos parke, iš kurio atsiveria Funšalio įlanka, Madeiroje"
+ },
+ "fusion-festival": {
+  "blurb": "antikomercinis elektroninės muzikos ir menų festivalis buvusiame Lärco aerodrome"
+ },
+ "gala-festival": {
+  "blurb": "house ir disco muzikos festivalis Peckham Rye parke pietų Londone"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "kasmetinė žydų piligrimystė į El Ghribos sinagogą Erriadh gyvenvietėje Džerboje – viena seniausių Afrikoje"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "mėnesį trunkanti Kioto šventė, kurios kulminacija – Yamaboko Junkō platformų eitynės",
+  "context": "Jasakos šventyklos šventė, kildinama iš 869 metų maro ritualo, užima visą liepą; aukštos hoko ir mažesnės yama platformos traukiamos miesto centro gatvėmis liepos 17 ir 24 dienomis, po yoiyama vakarų, kai eismas uždaromas."
+ },
+ "giro-ditalia": {
+  "blurb": "„Giro“ – trys savaitės aplink Italiją, nuo pavasario šilumos iki sniego aukštuose kalnų perėjose"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendinis festivalis Worthy Farm sodyboje Somersete – purvas, muzika ir Piramidės scena"
+ },
+ "gnaoua-festival": {
+  "blurb": "Gnaoua ir pasaulio muzikos festivalis pajūrio Esaviros gynybinėse sienose"
+ },
+ "golden-leaves-festival": {
+  "blurb": "indie ir alternatyviosios muzikos festivalis Reinheime netoli Darmštato pietų Hesene"
+ },
+ "governors-ball": {
+  "blurb": "didžiausias Niujorko muzikos festivalis"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "stambus sunkiojo metalo festivalis Deselyje, belgiškajame Kempeno krašte"
+ },
+ "greenfield-festival": {
+  "blurb": "didžiausias Šveicarijos roko ir metalo atviro dangaus festivalis Interlakeno aerodrome"
+ },
+ "greenroom-festival": {
+  "blurb": "banglenčių kultūros muzikos festivalis prie jūros, Jokohamos Raudonų plytų sandėlyje",
+  "context": "Nuo 2005 metų rengiamas Raudonų plytų sandėlyje prie Jokohamos krantinės, jis išaugo iš banglenčių kultūros ir per gegužės savaitgalį muziką sugretina su kinu bei menu, visą laiką propaguodamas šūkį „Save The Ocean“."
+ },
+ "groove-on-the-grass": {
+  "blurb": "elektroninės ir gyvos muzikos dieninis atviro dangaus festivalis ant „Emirates Golf Club“ vejos",
+  "context": "Rengiamas „Emirates Golf Club“ vejose ir 2024 metų spalį sulaukęs dvyliktojo karto, jis linksta į house ir techno muziką ant dviejų scenų; vartai atsiveria vėlyvą popietę, o muzika skamba iki nakties."
+ },
+ "guitarra-habana": {
+  "blurb": "tarptautinis klasikinės gitaros festivalis ir konkursas Havanoje",
+  "context": "Havanoje rengiamas nuo 1982 metų ir glaudžiai susijęs su kompozitoriumi Leo Brouweriu bei Kubos gitaros mokykla, jis sujungia atvykstančių gitaristų rečitalius ir meistriškumo pamokas su tarptautiniu jaunųjų atlikėjų konkursu."
+ },
+ "gurtenfestival": {
+  "blurb": "festivalis ant Gurteno kalvos, nuo kurios atsiveria Berno vaizdas"
+ },
+ "haldern-pop": {
+  "blurb": "mėgstamas indie festivalis Halderno kaime prie Nyderlandų sienos, Žemutiniame Reine"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "didžiausia pasaulyje uosto šventė su muzikos scenomis palei Hamburgo krantinę"
+ },
+ "hamburg-marathon": {
+  "blurb": "didžiausias Vokietijos pavasario maratonas – lygi kilpa per uostamiestį Hamburgą"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metalo festivalis „Markthalle“ salėje Hamburgo centre"
+ },
+ "hamburger-dom": {
+  "blurb": "didžiausia šiaurės Vokietijos pramogų mugė Heiligengeistfeldo aikštėje su muzika, atrakcionais ir fejerverkais"
+ },
+ "hammamet-international-festival": {
+  "blurb": "koncertai ir spektakliai atviro dangaus teatre Tarptautinio kultūros centro soduose"
+ },
+ "harbin-ice-festival": {
+  "blurb": "didžiausias pasaulyje ledo festivalis – apšviestos ledo pilys sušalusioje šiaurės rytų Kinijoje",
+  "context": "Oficialiai pradėtas 1985 metų sausį ir išaugęs iš ledo žibintų parodų Zhaolino parke, jis nusidriekia po Saulės salą ir „Ice and Snow World“ parką, kur natūralaus dydžio apšviesti pastatai statomi iš luitų, iškirstų iš užšalusios Sunghua upės."
+ },
+ "havana-rap-festival": {
+  "blurb": "istorinis hiphopo festivalis Havanos Alamaro rajone",
+  "context": "Pirmą kartą surengtas 1995 metais, organizuotas Rodolfo Rensoli Alamare – betoninių daugiabučių rajone į rytus nuo Havanos; nuo 1996-ųjų jis vyko rajono atviro dangaus amfiteatre ir Ypatingojo laikotarpio metais suteikė Kubos repo grupėms pirmąją viešą sceną."
+ },
+ "havana-world-music": {
+  "blurb": "pasaulio muzikos festivalis, suvedantis viso pasaulio ir Kubos atlikėjus Havanoje",
+  "context": "2014 metais įkurtas kubiečių dainininkės Eme Alfonso, jis ant atviro dangaus Havanos scenų kubiečių grupes sugretina su kolektyvais iš Afrikos, Karibų ir Europos, o atvykę muzikantai ir vietiniai atlikėjai rengia dirbtuves bei bendrus projektus."
+ },
+ "hellfest": {
+  "blurb": "vienas didžiausių pasaulio metalo festivalių Klisone netoli Nanto"
+ },
+ "hellow-festival": {
+  "blurb": "elektroninės ir urbanistinės muzikos festivalis Monterėjuje",
+  "context": "2008 metais įkurtas kaip „Hellow Fest“, jis keliavo po įvairias Monterėjaus vietas – nuo La Huastecos kanjono parko iki beisbolo stadiono ir, nuo 2015-ųjų, Parque Fundidora; rugpjūčio programose dabar vyrauja elektroninė muzika ir hiphopas."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "nilufer-music-festival": {
+  "blurb": "ein kostenloses städtisches Festival für Rock und Weltmusik in Nilüfer, Bursa",
+  "context": "Ausgerichtet von der Bezirksverwaltung Nilüfer in der Ebene westlich der Innenstadt von Bursa, füllt es mehrere Septembertage mit türkischem Rock und Weltmusik auf Freiluftbühnen; der Eintritt ist frei."
+ },
+ "north-sea-jazz": {
+  "blurb": "eines der größten Jazzfestivals der Welt, das in der Halle Ahoy in Rotterdam stattfindet",
+  "context": "Seit dem Umzug von Den Haag in die Arena Ahoy in Rotterdam drängt es ein Dutzend Hallenbühnen mit Jazz, Soul, Funk und Blues in ein einziges Juli-Wochenende — wettersicher, aber ein Magnet für die ganze Stadt."
+ },
+ "northside-festival": {
+  "blurb": "ein modernes Musikfestival in Aarhus, der zweitgrößten Stadt Dänemarks"
+ },
+ "nos-alive": {
+  "blurb": "ein Musikfestival am Meer auf dem Passeio Marítimo de Algés bei Lissabon"
+ },
+ "notodden-blues-festival": {
+  "blurb": "Norwegens größtes Bluesfestival, in der vom Industrieerbe geprägten Stadt Notodden"
+ },
+ "notte-della-taranta": {
+  "blurb": "ein riesiges Festival der salentinischen Pizzica-Volksmusik, das mit einem großen Abschlusskonzert in Melpignano endet"
+ },
+ "notting-hill-carnival": {
+  "blurb": "Europas größter Straßenkarneval, am Sonntag und Montag des Bank-Holiday-Wochenendes Ende August"
+ },
+ "nova-rock": {
+  "blurb": "Österreichs größtes Rockfestival, in Nickelsdorf nahe der ungarischen Grenze"
+ },
+ "nuits-de-fourviere": {
+  "blurb": "Konzerte und Theater im antiken römischen Amphitheater über Lyon"
+ },
+ "oasis-festival-marrakech": {
+  "blurb": "ein Festival für elektronische Musik in einem Resort am Rand von Marrakesch",
+  "context": "2015 ins Leben gerufen, belegt es an einem Septemberwochenende ein Resort im Umland von Marrakesch; House- und Techno-Headliner spielen tagsüber am Pool und nach Einbruch der Dunkelheit auf Freiluftbühnen, marokkanische Künstler stehen mit auf dem Programm."
+ },
+ "obon-japan": {
+  "blurb": "das buddhistische Fest zu Ehren der Ahnen, das mit den Bergfeuern von Kyoto endet",
+  "context": "Am 16. August, zum Abschluss von Obon, werden ab 20 Uhr nacheinander fünf Feuer an den Hängen rund um Kyoto entzündet: auf zweien das Schriftzeichen dai, dazu die Worte myō und hō, ein Boot und ein Torii-Tor, die die zu Besuch gekommenen Geister wieder heimgeleiten."
+ },
+ "octobre-musical-carthage": {
+  "blurb": "ein Festival für klassische und geistliche Musik im Acropolium (der Saint-Louis-Kathedrale) von Karthago"
+ },
+ "oktoberfest": {
+  "blurb": "das größte Volksfest der Welt, das jedes Jahr auf der Münchner Theresienwiese stattfindet",
+  "context": "Es geht auf die Hochzeitsfeier von Kronprinz Ludwig und Prinzessin Therese im Jahr 1810 zurück, nach der die Wiese benannt ist; zur Eröffnung sticht der Oberbürgermeister im Schottenhamel-Zelt das erste Fass an, und zwischen den Bierzelten stehen Fahrgeschäfte."
+ },
+ "oktoberfest-blumenau": {
+  "blurb": "Amerikas größtes Bierfest deutscher Prägung, im Vale Europeu in Santa Catarina",
+  "context": "1984 gegründet, um eine von den Hochwassern des Itajaí-Açu gebeutelte Stadt wieder aufzurichten, läuft es den ganzen Oktober über im Parque Vila Germânica, mit Umzügen in Tracht über die Rua XV de Novembro im Fachwerkzentrum."
+ },
+ "one-love-festival-istanbul": {
+  "blurb": "ein großes Pop- und Rockfestival im KüçükÇiftlik Park in Istanbul",
+  "context": "Veranstaltet von Pozitif und lange nach seinem Sponsor Efes Pilsen benannt, ist es zwischen Freiluftgeländen in der ganzen Stadt gewandert, darunter Parkorman und der KüçükÇiftlik Park, und stellt internationalen Headlinern türkische Rock- und Popacts zur Seite."
+ },
+ "open-flair": {
+  "blurb": "ein traditionsreiches Open-Air-Festival in Eschwege in Nordhessen"
+ },
+ "open-source-festival": {
+  "blurb": "ein Indie- und Elektronikfestival auf der Galopprennbahn in Düsseldorf"
+ },
+ "openair-frauenfeld": {
+  "blurb": "Europas größtes Hip-Hop-Festival, auf der Grossen Allmend in Frauenfeld"
+ },
+ "openair-gampel": {
+  "blurb": "ein Rock- und Pop-Open-Air in den Walliser Bergen bei Gampel"
+ },
+ "openair-st-gallen": {
+  "blurb": "eines der ältesten Open-Air-Festivals Europas, im Sittertal bei St. Gallen"
+ },
+ "opener-festival": {
+  "blurb": "Polens größtes Musikfestival, auf dem Flugplatz Gdynia-Kosakowo an der Ostsee"
+ },
+ "opernplatzfest-frankfurt": {
+  "blurb": "ein Open-Air-Festival mit Livemusik auf dem Opernplatz vor der Frankfurter Alten Oper"
+ },
+ "osaka-marathon": {
+  "name": "Osaka-Marathon",
+  "blurb": "ein kühler Spätwintermarathon durch Osaka mit Ziel an der Burg Osaka",
+  "context": "Erstmals 2011 ausgetragen, startet und endet der Kurs seit 2019 im Burgpark von Osaka und führt in einer Schleife durch die zentralen Stadtbezirke; 2022 ging der traditionsreiche Lake Biwa Mainichi Marathon darin auf, der das Elitefeld der Männer stellt."
+ },
+ "osheaga": {
+  "blurb": "Montreals größtes Musikfestival, auf den Inseln des Parc Jean-Drapeau",
+  "context": "Erstmals an einem Septemberwochenende 2006 ausgerichtet und von evenko produziert, findet es heute Ende Juli oder Anfang August auf der Île Sainte-Hélène im Parc Jean-Drapeau statt, eine Metrostation der gelben Linie von der Innenstadt entfernt."
+ },
+ "ottawa-bluesfest": {
+  "blurb": "ein großes Musikfestival am Ottawa River in Kanadas Hauptstadt",
+  "context": "1994 als Bluesfestival im Major's Hill Park begonnen, wird es seit 2007 auf den LeBreton Flats ausgetragen, dem offenen Gelände westlich des Parliament Hill neben dem Canadian War Museum, mit fünf Bühnen den ganzen Juli über."
+ },
+ "outside-lands": {
+  "blurb": "ein Musik-, Food- und Weinfestival im Golden Gate Park in San Francisco — oft kühl und neblig"
+ },
+ "oya-festival": {
+  "blurb": "Oslos größtes Musikfestival, im Tøyen-Park"
+ },
+ "paaspop": {
+  "blurb": "ein traditionsreiches Pop- und Rockfestival in Schijndel in Brabant am Osterwochenende"
+ },
+ "pacific-music-festival": {
+  "blurb": "eine internationale Akademie und ein Festival für klassische Musik in Sapporo, gegründet von Leonard Bernstein",
+  "context": "Leonard Bernstein gründete es 1990 als Sommerakademie für junge Musiker aus aller Welt; Proben und Konzerte verteilen sich auf die Konzerthalle Kitara in Sapporo und die Freiluftbühne im Sapporo Art Park."
+ },
+ "paleo-festival": {
+  "blurb": "das größte Open-Air-Festival der Schweiz, in Nyon am Genfersee"
+ },
+ "palio-di-siena": {
+  "blurb": "das Pferderennen ohne Sattel rund um die Piazza del Campo in Siena — der Palio di Provenzano am 2. Juli"
+ },
+ "palmesus": {
+  "blurb": "Skandinaviens größte Strandparty, am Sandstrand Bystranda in Kristiansand"
+ },
+ "paredes-de-coura": {
+  "blurb": "ein beliebtes Indie-Festival an einem Flussstrand im grünen Norden Portugals"
+ },
+ "parintins-folklore-festival": {
+  "blurb": "der Boi-Bumbá-Wettstreit zwischen Garantido und Caprichoso auf einer Insel im Amazonas",
+  "context": "Der Wettstreit läuft Ende Juni über drei Nächte im Bumbódromo, einer eigens errichteten Arena für rund 35.000 Zuschauer; das Publikum teilt sich in die rote Hälfte für Garantido und die blaue für Caprichoso."
+ },
+ "paris-marathon": {
+  "name": "Paris-Marathon",
+  "blurb": "ein schneller Frühjahrsmarathon über die Champs-Élysées und am Seine-Ufer entlang"
+ },
+ "paris-masters": {
+  "blurb": "das Hallenturnier von Paris, das letzte Masters 1000 der Saison"
+ },
+ "paris-nice": {
+  "blurb": "das „Rennen zur Sonne“, ein einwöchiges Etappenrennen aus der Region Paris an die Côte d’Azur"
+ },
+ "paris-roubaix": {
+  "blurb": "die „Hölle des Nordens“ — brutales Kopfsteinpflaster bis ins Velodrom von Roubaix, je nach Tag Staub oder Schlamm"
+ },
+ "parookaville": {
+  "blurb": "ein riesiges Festival für elektronische Musik und eine eigene „Stadt“ auf dem Flugplatz Weeze an der niederländischen Grenze"
+ },
+ "parranda-de-san-pedro": {
+  "blurb": "eine von der UNESCO gelistete Musik- und Tanztradition aus Guarenas und Guatire zu Ehren des heiligen Petrus",
+  "context": "Am 29. Juni ziehen die Parranderos aus Guatire und dem benachbarten Guarenas mit geschwärzten Gesichtern, in Gehröcken und mit Hüten durch die Straßen und schlagen dabei Cotizas — Ledersandalen — gegeneinander; ein Mann verkörpert María Ignacia und trägt eine Puppe für deren Tochter Rosa Ignacia."
+ },
+ "parrandas-de-remedios": {
+  "blurb": "ein Fest an Heiligabend mit Feuerwerk und Música zwischen rivalisierenden Vierteln in Remedios",
+  "context": "Die Stadt teilt sich in zwei Barrios — San Salvador und El Carmen —, die vom 16. bis 24. Dezember mit Feuerwerk, beleuchteten Trabajos de plaza auf dem Hauptplatz und aufwendigen Festwagen gegeneinander antreten. Der Brauch lässt sich bis etwa 1820 zurückverfolgen."
+ },
+ "party-san": {
+  "blurb": "ein Death- und Black-Metal-Festival auf dem Flugplatz in Schlotheim in Thüringen"
+ },
+ "pentaport-rock-festival": {
+  "blurb": "Südkoreas größtes Rockfestival, in Songdo in Incheon",
+  "context": "Es geht auf das Tri-port Rock Festival zurück, eine Veranstaltung von 1999 in Songdo, die schon in ihrem ersten Jahr abgesagt wurde; 2006 unter dem heutigen Namen wiederbelebt, läuft es nun Ende Juli oder Anfang August drei Tage lang auf Freiluftgeländen in Incheon."
+ },
+ "personal-fest": {
+  "blurb": "ein traditionsreiches Pop- und Rockfestival in Buenos Aires",
+  "context": "Erstmals 2004 im Club Ciudad de Buenos Aires im Stadtteil Núñez ausgerichtet und nach dem Mobilfunkunternehmen benannt, das es unterstützte, hält das Festival an einem Programm aus tourenden internationalen und argentinischen Acts fest, das bis tief in die Nacht reicht."
+ },
+ "pinkpop-festival": {
+  "blurb": "eines der ältesten jährlichen Popfestivals der Welt, in Landgraaf im Süden der Niederlande"
+ },
+ "planeta-atlantida": {
+  "blurb": "ein großes sommerliches Strandfestival an der Küste von Rio Grande do Sul",
+  "context": "Erstmals 1996 ausgerichtet und vom Radionetz Rede Atlântida veranstaltet, belegt es im Januar oder Februar zwei Nächte lang das SABA-Gelände hinter dem Strand von Atlântida in Xangri-lá, auf dem Höhepunkt des Sommers im Gaúcho-Land."
+ },
+ "pohoda-festival": {
+  "blurb": "das führende Musikfestival der Slowakei, auf dem Flugplatz von Trenčín"
+ },
+ "poland-rock-festival": {
+  "blurb": "ein riesiges kostenloses Festival (das frühere Przystanek Woodstock) in Kostrzyn an der deutschen Grenze"
+ },
+ "pop-kultur": {
+  "blurb": "ein Pop- und Indie-Festival mit Showcases in der Kulturbrauerei in Berlin"
+ },
+ "popaganda": {
+  "blurb": "ein Pop- und Indie-Festival am Ufer beim Eriksdalsbadet in Stockholm"
+ }
+}

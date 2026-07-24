@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "festival elektronickej hudby v parku Gunnersbury na západe Londýna"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "najväčší festival gotickej a temnej kultúry na svete, rozložený do viacerých miest v Lipsku"
+ },
+ "way-out-west": {
+  "blurb": "mestský hudobný festival v göteborskom parku Slottsskogen"
+ },
+ "weekend-festival": {
+  "blurb": "veľký festival elektronickej tanečnej hudby v helsinskom regióne"
+ },
+ "wide-awake-festival": {
+  "blurb": "festival indie, post-punku a elektronickej hudby v parku Brockwell na juhu Londýna"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "jeden z najväčších pouličných festivalov v Nemecku, s množstvom hudobných pódií pozdĺž wiesbadenskej Wilhelmstraße"
+ },
+ "wimbledon": {
+  "name": "Wimbledonský turnaj",
+  "blurb": "najstarší tenisový turnaj na svete, ktorý sa hrá na tráve v areáli All England Clubu",
+  "context": "Areál leží na Church Road v londýnskej štvrti Wimbledon na juhozápade mesta a klub tu sídli od roku 1922; dvojtýždňový turnaj sa začína posledný júnový alebo prvý júlový pondelok a centrálny kurt má od roku 2009 zaťahovaciu strechu."
+ },
+ "winter-at-tantora": {
+  "blurb": "festival kultúrneho dedičstva a hudby v AlUle, s koncertmi hviezd v zrkadlovej hale Maraya",
+  "context": "Otvorili ho 20. decembra 2018 a názov prevzal od slnečných hodín v starom meste AlUly, ktoré označovali striedanie ročných období; koncerty sa konajú v Maraye, certifikovanej v roku 2019 ako najväčšia zrkadlová budova sveta."
+ },
+ "wireless-festival": {
+  "blurb": "veľký hip-hopový a R&B festival v londýnskom parku Finsbury Park"
+ },
+ "wonderfruit": {
+  "blurb": "festival umenia, hudby a udržateľnosti v areáli The Fields neďaleko Pattaye",
+  "context": "Vznikol v decembri 2014 v provincii Chonburi vo vnútrozemí za Pattayou a k hudbe pridáva umelecké a architektonické inštalácie, prednášky, workshopy aj hostiny z lokálnych surovín; decembrový termín narušil v roku 2016 kráľovský smútok a neskôr pandémia."
+ },
+ "woodstaco": {
+  "blurb": "bezplatný open-air festival chilskej hudby v regióne Maule neďaleko Talcy",
+  "context": "Tento trojdňový letný rockový festival sa zrodil v roku 2008 pri Curicó ako stretnutie priateľov, striedal vidiecke miesta po celom regióne Maule a dnes táborí v areáli Trapiche San Manuel v Catille neďaleko Parralu."
+ },
+ "world-club-dome": {
+  "blurb": "obrovský festival elektronickej hudby na frankfurtskom štadióne a v jeho okolí"
+ },
+ "world-cup": {
+  "name": "Majstrovstvá sveta vo futbale 2026",
+  "blurb": "majstrovstvá sveta vo futbale, ktoré spoločne hostí Severná Amerika"
+ },
+ "world-cup-2030": {
+  "name": "Majstrovstvá sveta vo futbale 2030",
+  "blurb": "majstrovstvá sveta k storočnici turnaja, ktoré spoločne hostia Španielsko, Portugalsko a Maroko (s úvodnými zápasmi v Južnej Amerike)"
+ },
+ "xjazz-festival": {
+  "blurb": "festival jazzu novej generácie v kluboch berlínskeho Kreuzbergu"
+ },
+ "yamor-festival": {
+  "blurb": "slávnosť úrody v Otavale s andskou hudbou, tancom a tradičným nápojom yamor",
+  "context": "Otavalo leží pod sopkou Imbabura neďaleko jazera San Pablo; festival vyrástol zo začiatku 50. rokov 20. storočia z iniciatívy miestnej mládeže a samotný yamor je chicha kvasená zo siedmich druhov kukurice, medzi nimi chulpi, canguil, morocho a naklíčenej jory."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "temperamentný hudobno-tanečný festival s klepáčmi naruko, ktorý prechádza ulicami mesta Kóči",
+  "context": "Založila ho v roku 1954 obchodná komora v Kóči ako konkurenciu tokušimského Awa odori; koná sa od 9. do 12. augusta a schádza sa naň asi dvesto tímov, ktorých tanečníci nesú naruko, drevené klepáče, akými sa kedysi plašili vtáky z ryžových polí."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "hudobný festival vo veľkých stanoch pri jazere Kemnader See v Bochume"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "najväčší turecký rockový festival pri Egejskom mori v Zeytinli neďaleko Edremitu",
+  "context": "Prvý raz sa konal v roku 2005 na egejskom pobreží pri Edremite a je to niekoľkodňový kempingový festival na konci augusta; v rokoch 2009 až 2013 sa nekonal, v roku 2014 ho obnovili a v roku 2022 ho zakázal okresný úrad."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rockový festival na šírych trávnatých stepiach Zhangbei v provincii Hebei severne od Pekingu",
+  "context": "Prvý, trojdňový ročník sa konal v auguste 2009 na stepiach Bashang v okrese Zhangbei, ktorý patrí k mestu Zhangjiakou na severe provincie Hebei severozápadne od Pekingu; areál leží blízko 1 400 metrov nad morom, teda dosť vysoko na chladné noci uprostred leta."
+ },
+ "ziro-festival": {
+  "blurb": "hudobný festival pod holým nebom v zelenom údolí Ziro v Arunáčalpradéši",
+  "context": "Založili ho v roku 2012 Bobby Hano a hudobník Anup Kutty; koná sa v údolí Apataniov v okrese Lower Subansiri vo výške približne 1 700 metrov, medzi borovicami porastenými kopcami a stáročnými terasovitými ryžovými poľami."
+ },
+ "zissel-kassel": {
+  "blurb": "tradičná ľudová a vodná slávnosť na rieke Fulde v Kasseli, s hudbou a sprievodmi"
+ },
+ "zurich-openair": {
+  "blurb": "indie, elektronický a popový open-air na okraji Zürichu"
+ },
+ "zwarte-cross": {
+  "blurb": "najväčší holandský festival – motokros, šou a hudba v regióne Achterhoek pri Lichtenvoorde"
+ }
+}

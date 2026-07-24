@@ -1,0 +1,177 @@
+{
+ "sonic-visions": {
+  "blurb": "siseruumides toimuv muusikafestival ja konverents Esch-Belvali Rockhalis"
+ },
+ "sonicmania": {
+  "blurb": "ööläbi kestev elektroonilise muusika pidu Makuhari Messe hallides Summer Sonicu eelõhtul",
+  "context": "Alates 2011. aastast Makuhari Messe hallides Summer Sonicule eelneval reedeõhtul peetaval peol on eraldi piletid ja valdavalt elektroonilise ning tantsumuusika esinejad; tegevus kestab hommikuni."
+ },
+ "sonnemondsterne": {
+  "blurb": "elektroonilise muusika festival Bleilochi veehoidla kaldal Saalburgi juures"
+ },
+ "sonorama-ribera": {
+  "blurb": "indie-festival Castilla y Leóni veinilinnas Aranda de Dueros"
+ },
+ "soudah-season": {
+  "blurb": "mäestikufestival, mille kontserdid kõlavad kõrgel Abha kohal rohelisel Asiri kõrgustikul",
+  "context": "Soudah Season on suvine kava Abha kohal kõrguval Jabal Soudah'l, mis on 3015 meetriga ametlikult Saudi Araabia kõrgeim paik, kuigi 2018. aasta mõõdistus näitas seda lähedasest Jabal Ferwast veidi madalamana; kadakaseid nõlvu mähib sageli pilv."
+ },
+ "south-facing-festival": {
+  "blurb": "suvine kontserdisari Crystal Palace Bowlis Lõuna-Londonis"
+ },
+ "southside-festival": {
+  "blurb": "Hurricane'i lõunapoolne kaksikfestival Neuhausen ob Eckis, samal juunilõpu nädalavahetusel"
+ },
+ "splash-festival": {
+  "blurb": "Saksamaa suurim hiphopi- ja reggaefestival Ferropolises Gräfenhainicheni lähedal"
+ },
+ "splendour-in-the-grass": {
+  "blurb": "Austraalia suurim talvine muusikafestival North Byron Parklandsis Byron Bay lähedal",
+  "context": "Esimest korda peeti seda 2001. aastal Byron Bay lähistel ning 2010. ja 2011. aastal Queenslandis Woodfordis; 2013. aastal jäi kohaks Yelguni North Byron Parklands. Juulilõpu kuupäev langeb subtroopilisse talve ja 2024. aasta festival jäeti ära."
+ },
+ "spring-of-culture": {
+  "blurb": "pika ajalooga muusika- ja kunstifestival Manama eri paigus",
+  "context": "Bahreini kultuuri- ja muinsusameti korraldatav festival toimub talve lõpust kevadesse ulatuvatel pehmetel nädalatel ning jagab kontserdid, soolokavad ja näitused Manama ja naabruses asuva Muharraqi vahel, mis on teisel pool vett paiknev pärlipüügilinn."
+ },
+ "st-patricks-day-dublin": {
+  "name": "Püha Patricku päev Dublinis",
+  "blurb": "Iirimaa rahvuspüha – paraad ja festival Dublinis 17. märtsil ja selle ümber"
+ },
+ "staatsfeiertag-liechtenstein": {
+  "name": "Liechtensteini riigipüha (Fürstenfest)",
+  "blurb": "riigipüha, mille puhul peetakse Vaduzi lossi all aasal avalikku muusika- ja kontserdipidu"
+ },
+ "stagecoach": {
+  "blurb": "suur kantrimuusikafestival Indios, Coachellale järgneval nädalavahetusel"
+ },
+ "starlite-marbella": {
+  "blurb": "terve suve kestev butiikkontserdisari endises karjääris Marbella kohal"
+ },
+ "stockholm-marathon": {
+  "name": "Stockholmi maraton",
+  "blurb": "maaliline varasuvine maraton üle Stockholmi saarte, mida joostakse laupäeval"
+ },
+ "stockholm-music-and-arts": {
+  "blurb": "muusikafestival Skeppsholmeni saarel Stockholmi kesklinnas"
+ },
+ "storm-music-festival": {
+  "blurb": "üks Hiina suurimaid elektroonilise tantsumuusika festivale, mida peetakse Shanghais ja teistes linnades",
+  "context": "Korraldaja A2LiVE asutatud festival peeti esimest korda 2013. aasta novembris Huangpu jõe ääres Xuhui kaldahaljasalal ning avakavas esinesid muu hulgas Zedd ja Axwell; hiljem on see laienenud suurematele platsidele ja teistesse linnadesse."
+ },
+ "storsjoyran": {
+  "blurb": "Rootsi vanim linnafestival saarelinnas Östersundis Storsjöni järve ääres"
+ },
+ "strade-bianche": {
+  "blurb": "Toscana valged kruusateed, mis lõpevad Siena Piazza del Campo väljakul"
+ },
+ "strawberry-music-festival": {
+  "blurb": "plaadifirma Modern Sky suur pop- ja indie-festival, mida peetakse Pekingis, Shanghais ja teistes linnades",
+  "context": "2009. aastal Pekingis Modern Sky teise festivalibrändina alustanud üritus sündis kaks aastat pärast plaadifirma omanimelist festivali; 2010. aastal jõudis see Xi'ani ja 2012. aastal Shanghaisse ning tänaseks rändab igal aastal kümnetesse Hiina linnadesse."
+ },
+ "street-parade-zurich": {
+  "blurb": "üks maailma suurimaid tehnotänavaparaade, mis kulgeb mööda Zürichi järve kallast"
+ },
+ "summer-breeze": {
+  "blurb": "suur metal-festival Baieris Dinkelsbühlis"
+ },
+ "summer-olympics-2028": {
+  "name": "Los Angelese 2028. aasta suveolümpiamängud",
+  "blurb": "XXXIV olümpiaadi mängud, mis peetakse eri paigus üle Los Angelese"
+ },
+ "summer-sonic": {
+  "blurb": "linnafestival, mis toimub üheaegselt Tokyos (Chibas) ja Osakas",
+  "context": "Tokyo pool täidab Chibas Zozo Marine'i staadioni ja sellega külgnevad Makuhari Messe hallid; alates 2002. aastast toimub sellega üheaegselt Osaka festival ning enamik esinejaid astub laupäeval üles ühes ja pühapäeval teises linnas."
+ },
+ "summerjam": {
+  "blurb": "üks Euroopa suurimaid reggae- ja dancehall-festivale Fühlinger See järve ääres Kölnis",
+  "context": "Alates 1986. aastast Fühlinger See järve ümbruse aasadel peetav festival toob igal juulil kolmeks päikeses – või vihmas – leotatud päevaks kokku reggae-, dancehall- ja afrobeat-sõpru üle kogu Euroopa."
+ },
+ "sumol-summer-fest": {
+  "blurb": "reggae't, hiphoppi ja surfikultuuri ühendav rannafestival Ericeiras"
+ },
+ "sunburn-festival": {
+  "blurb": "Aasia suurim elektroonilise tantsumuusika festival Goa randades",
+  "context": "Esimene festival peeti 28. ja 29. detsembril 2007 Candolimi rannas; pärast kolme aastat Punes naasis see Goasse ning viimaste aastate festivalid on täitnud detsembri viimastel päevadel Vagatori ranna kohal laiuva lageda platsi."
+ },
+ "super-bock-super-rock": {
+  "blurb": "pika ajalooga rokifestival Setúbali poolsaare randades Lissaboni lähedal"
+ },
+ "sweden-rock-festival": {
+  "blurb": "suur roki- ja metal-festival Sölvesborgis Lõuna-Rootsis"
+ },
+ "sxsw-austin": {
+  "blurb": "muusika-, filmi- ja tehnoloogiafestival, mis vallutab igal märtsil Texases Austini"
+ },
+ "sydney-marathon": {
+  "name": "Sydney maraton",
+  "blurb": "World Marathon Majorsi sarja uusim maraton, mille finiš on Sydney ooperimaja juures",
+  "context": "Esimest korda joosti seda 2000. aasta aprillis Sydney olümpiamängude prooviüritusena; rada algab North Sydneys, ületab Harbour Bridge'i ja lõpeb ooperimaja juures. 2025. aastal nihkus toimumisaeg septembri keskpaigast augusti lõppu."
+ },
+ "symphonique-alger": {
+  "blurb": "rahvusvaheline sümfoonilise muusika festival Alžiiri ooperimajas",
+  "context": "Festival kestab igal kevadel umbes nädala Ouled Fayet's asuvas Boualem Bessaïhi nimelises Alžiiri ooperimajas, mille Hiina rahastatud 1400-kohaline hoone avati 2016. aastal, ning toob kokku orkestreid ligikaudu kahekümnest riigist, kellest üks kuulutatakse aukülaliseks."
+ },
+ "syndicate-dortmund": {
+  "blurb": "üks maailma suurimaid hardstyle-festivale Dortmundi Westfalenhalleni hallides"
+ },
+ "sziget-festival": {
+  "blurb": "hiiglaslik nädalapikkune festival Doonau saarel Budapestis"
+ },
+ "tabarka-jazz-festival": {
+  "blurb": "džäss mere ääres põhjaranniku linnas Tabarkas"
+ },
+ "taif-season": {
+  "blurb": "suvine kontserdi- ja kultuurifestival jahedas mäestikulinnas Taifis",
+  "context": "Taif asub Sarati mäestikus 1879 meetri kõrgusel ja on ammu olnud kuningriigi suvine puhkepaik; hooaja toimumiskohtade hulka kuuluvad linnast lõuna pool graniidipaljandite vahel laiuv Al-Rudafi park ja põhja pool asuv ajalooline Souq Okazi paik."
+ },
+ "tamunangue": {
+  "blurb": "püha Antoniusele pühendatud rahvamuusika- ja tantsupalvus Lara osariigis, mille keskus on El Tocuyo",
+  "context": "Püha Antoniuse auks tantsitakse seda 12. ja 13. juunil El Tocuyos ja teistes Lara linnades; kava avab kepiduell La Batalla, millele järgneb seitse sone't – la bella, la juruminga, el galerón ja ülejäänud."
+ },
+ "tanjazz": {
+  "blurb": "džässifestival valges linnas Tangeris Gibraltari väina ääres",
+  "context": "Philippe Lorini 2000. aastal asutatud festivali süda on Palais des Institutions Italiennes, mille sisehoovid ja aiad täituvad septembris mitmeks päevaks lavadega, samal ajal kui mujal Tangeris kõlavad tasuta kontserdid ja tänavamuusika."
+ },
+ "taragalte-festival": {
+  "blurb": "Sahara nomaadimuusika festival M'Hamid El Ghizlane luidetes",
+  "context": "Draa oru viimase küla M'Hamid El Ghizlane taguste luidete vahel peetav kolmepäevane kokkutulek saab igal aastal uue teema ning põimib kõrbemuusika ja luule kaamlivõidusõidu, nomaadihoki ja konverentsidega."
+ },
+ "taubertal-festival": {
+  "blurb": "roki- ja popifestival Tauberi orus keskaegse Rothenburg ob der Tauberi jalamil"
+ },
+ "tecate-live-out": {
+  "blurb": "roki-, popi- ja urban-muusika festival Parque Fundidoras Monterreys",
+  "context": "Esimene festival peeti 12. detsembril 2015 Parque Fundidoras ja kava tipuks oli The Strokes; hiljem on festival paigutunud sügisesse, toetudes endiselt suuresti rahvusvahelistele roki- ja popiesinejatele."
+ },
+ "tecate-pal-norte": {
+  "blurb": "üks Mehhiko suurimaid festivale Parque Fundidoras Monterreys",
+  "context": "Festival sai alguse 2012. aastal ühepäevase rokifestivalina Parque Diego Riveras ja kolis 2013. aastal Parque Fundidorasse, kus platsi kohal kõrgub vana terasetehase säilitatud kõrgahi; tänapäeval kestab see kevadel kolm päeva."
+ },
+ "testour-malouf-festival": {
+  "blurb": "araabia-andaluusia malouf-muusika festival andaluusiapärases linnas Testouris"
+ },
+ "the-town": {
+  "blurb": "Rock in Rio São Paulo sõsarfestival Interlagose autodroomil",
+  "context": "Rock in Rio korraldajate loodud ja esimest korda 2023. aasta septembris peetud festival hõivab paaritutel aastatel Interlagose autodroomi, vaheldudes Rio festivaliga, ning selle päevad jagunevad kahe nädalavahetuse peale."
+ },
+ "time-in-jazz": {
+  "blurb": "Paolo Fresu džässifestival Berchidda ümbruse maapiirkonnas Sardiinias"
+ },
+ "time-warp": {
+  "blurb": "tehnomuusika teetähiseks saanud siseruumides toimuv festival Mannheimis, mis kestab läbi öö"
+ },
+ "timgad-festival": {
+  "blurb": "muusikafestival Timgadi antiikses Rooma teatris Aurèsi mägedes",
+  "context": "1967. aastal alanud ja aastatel 1986–1996 katkenud festival ei kasuta enam Rooma teatrit, vaid 2010. aastal muistise kõrvale ehitatud 6000-kohalist kaasaegset teatrit; juulikuine kava ulatub chaoui laulust ja raïst räpi ja reggaeni."
+ },
+ "timitar-festival": {
+  "blurb": "amazighi (berberi) ja maailmamuusika festival Atlandi-äärses kuurortlinnas Agadiris",
+  "context": "2004. aastal loodud ja tasuta festival täidab igal juulil Agadiri vabaõhulavad, neist tähtsaimad avar Place Al Amal ja väiksem Théâtre de Verdure, kõrvutades amazighi esinejaid Maroko ja rahvusvaheliste artistidega."
+ },
+ "timkat-gondar": {
+  "blurb": "Etioopia õigeusu kolmekuningapäev – värvikad rongkäigud ja vee õnnistamine, uhkeim Gondaris"
+ },
+ "tinderbox-festival": {
+  "blurb": "suvine muusikafestival Odenses Fyni saarel"
+ }
+}

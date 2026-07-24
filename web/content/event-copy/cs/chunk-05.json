@@ -1,0 +1,188 @@
+{
+ "formula-1-brazil": {
+  "name": "Velká cena São Paula",
+  "blurb": "Velká cena São Paula na okruhu Interlagos, krátké kolo proslulé proměnlivým počasím",
+  "context": "Autódromo José Carlos Pace leží v nejjižnější části São Paula a jeho krátké kolo měří 4,309 kilometru a jede se proti směru hodinových ručiček; trať se od roviny u boxů propadá do esíčka Senna a déšť často přichází uprostřed závodu."
+ },
+ "formula-1-canada": {
+  "name": "Velká cena Kanady",
+  "blurb": "Velká cena Kanady na okruhu Gillese Villeneuva v Montrealu",
+  "context": "Okruh vede po ostrově Île Notre-Dame, navršeném v řece svatého Vavřince pro Expo 67; závod hostí od roku 1978 a v roce 1982 byl přejmenován po Gillesi Villeneuvovi, přičemž svodidlo v poslední šikaně je známé jako Zeď šampionů."
+ },
+ "formula-1-china": {
+  "name": "Velká cena Číny",
+  "blurb": "Velká cena Číny na Šanghajském mezinárodním okruhu",
+  "context": "Šanghajský mezinárodní okruh stojí na měkké vysušené bažině v obvodu Ťia-ting severozápadně od centra; navrhl jej Hermann Tilke a otevřen byl v roce 2004, jeho půdorys obkresluje znak 上 a zatáčky jedna až tři se těsně stáčejí dovnitř."
+ },
+ "formula-1-hungary": {
+  "name": "Velká cena Maďarska",
+  "blurb": "Velká cena Maďarska na okruhu Hungaroring u Budapešti, často nejteplejší závod roku"
+ },
+ "formula-1-japan": {
+  "name": "Velká cena Japonska",
+  "blurb": "Velká cena Japonska v Suzuce, klasickém okruhu ve tvaru osmičky",
+  "context": "Suzuka byla otevřena v roce 1962 jako testovací dráha Hondy a navrhl ji nizozemský projektant John Hugenholtz; okruh se kříží sám se sebou po nadjezdu a Velkou cenu Japonska hostí od roku 1987 s výjimkou let 2007 a 2008, kdy se jela na okruhu Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Velká cena Las Vegas",
+  "blurb": "Velká cena Las Vegas, chladný noční městský závod po bulváru Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Velká cena Madridu",
+  "blurb": "nová Velká cena Madridu na okruhu Madring kolem areálu IFEMA, s premiérou v roce 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Velká cena Mexika",
+  "blurb": "Velká cena Mexika na vysoko položeném okruhu Autódromo Hermanos Rodríguez",
+  "context": "Okruh leží zhruba 2 240 metrů nad mořem, nejvýše z celého kalendáře, a řídký vzduch připravuje motory o výkon; kolo se proplétá baseballovým stadionem, kdysi zvaným Foro Sol, než se vrátí do staré zatáčky Peraltada. Závody se sem vrátily v roce 2015."
+ },
+ "formula-1-miami": {
+  "name": "Velká cena Miami",
+  "blurb": "Velká cena Miami kolem stadionu Hard Rock v Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Velká cena Monaka",
+  "blurb": "nejprestižnější závod kalendáře formule 1, který se jede v ulicích Monte Carla"
+ },
+ "formula-1-monza": {
+  "name": "Velká cena Itálie",
+  "blurb": "Velká cena Itálie v Monze — „chrám rychlosti“, nejrychlejší okruh formule 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Velká cena Nizozemska",
+  "blurb": "Velká cena Nizozemska na přímořském dunovém okruhu v Zandvoortu"
+ },
+ "formula-1-qatar": {
+  "name": "Velká cena Kataru",
+  "blurb": "Velká cena Kataru pod umělým osvětlením na Lusailském mezinárodním okruhu",
+  "context": "Okruh v Lusailu byl otevřen 30. září 2004 jako dějiště motocyklových závodů a stálé osvětlení získal v roce 2007; formule 1 sem dorazila v roce 2021 a jede se po setmění na kole s šestnácti zatáčkami dlouhém zhruba 5,4 kilometru."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Velká cena Saúdské Arábie",
+  "blurb": "Velká cena Saúdské Arábie na rychlém městském okruhu Jeddah Corniche",
+  "context": "Okruh Jeddah Corniche o délce 6,174 km, poprvé použitý 5. prosince 2021, má 27 zatáček a je nejrychlejším městským okruhem formule 1; závod se od té doby přesunul na jaro a jede se v noci pod umělým osvětlením."
+ },
+ "formula-1-silverstone": {
+  "name": "Velká cena Velké Británie",
+  "blurb": "Velká cena Velké Británie v Silverstone, jednom z nejrychlejších a nejtradičnějších okruhů formule 1"
+ },
+ "formula-1-singapore": {
+  "name": "Velká cena Singapuru",
+  "blurb": "Velká cena Singapuru, vlhký noční závod na městském okruhu Marina Bay",
+  "context": "Formule 1 zde poprvé závodila v roce 2008 při vůbec prvním nočním podniku tohoto sportu na osvětleném městském okruhu vedoucím kolem esplanády Padang a přes Andersonův most; přestavba v roce 2023 ubrala čtyři zatáčky a kolo zkrátila."
+ },
+ "formula-1-spain": {
+  "name": "Velká cena Španělska",
+  "blurb": "Velká cena Španělska na okruhu Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Velká cena USA",
+  "blurb": "Velká cena USA na okruhu Circuit of the Americas u Austinu v Texasu"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "festival frankofonní hudby v atlantském přístavu La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "blurb": "rychlý podzimní maraton zakončený finišem po červeném koberci na stadionu ve Frankfurtu"
+ },
+ "frontera-festival": {
+  "blurb": "festival elektronické hudby v Santiagu",
+  "context": "Festival založil v roce 2013 santiagský pořadatel Transistor jako celolatinskoamerické setkání; první ročník představil 28 kapel na třech pódiích na dostihové dráze Club Hípico a do roku 2017 se přesunul do čtvrti La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "největší japonský festival pod širým nebem, v horách u lyžařského střediska Naeba — často deštivý",
+  "context": "Koná se mezi lesy a sjezdovkami Naeby v prefektuře Niigata a proslul jako jeden z nejkrásnějších — a nejdeštivějších — festivalů světa, kde nepromokavé oblečení a holínky znamenají stejně jako program."
+ },
+ "full-force": {
+  "blurb": "metalový, hardcorový a punkový festival ve Ferropolisu u Gräfenhainichenu"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "jazzový festival v parku Santa Catarina s výhledem na záliv Funchalu na Madeiře"
+ },
+ "fusion-festival": {
+  "blurb": "antikomerční festival elektronické hudby a umění na bývalém letišti u Lärzu"
+ },
+ "gala-festival": {
+  "blurb": "house a disco festival v parku Peckham Rye na jihu Londýna"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "každoroční židovská pouť k synagoze El Ghriba v Erriadhu na ostrově Džerba — jedna z nejstarších v Africe"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "měsíc trvající kjótský festival, vrcholící průvody alegorických vozů Jamaboko Džunkó",
+  "context": "Festival svatyně Jasaka, jehož počátky sahají k rituálu proti moru z roku 869, zabírá celý červenec; vysoké vozy hoko a menší jama se ulicemi centra táhnou 17. a 24. července po večerech joijama, kdy je uzavřena doprava."
+ },
+ "giro-ditalia": {
+  "blurb": "Giro — tři týdny napříč Itálií, od jarního tepla po sníh na vysokých horských průsmycích"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendární festival na farmě Worthy Farm v hrabství Somerset — bláto, hudba a pódium Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "festival hudby gnawa a world music v pobřežních hradbách Essaouiry"
+ },
+ "golden-leaves-festival": {
+  "blurb": "festival indie a alternativní hudby v Reinheimu u Darmstadtu na jihu Hesenska"
+ },
+ "governors-ball": {
+  "blurb": "největší hudební festival New Yorku"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "významný heavymetalový festival v Desselu v belgickém Kempenu"
+ },
+ "greenfield-festival": {
+  "blurb": "největší švýcarský rockový a metalový open air, na letišti v Interlakenu"
+ },
+ "greenroom-festival": {
+  "blurb": "hudební festival surfařské kultury u moře u jokohamského skladiště Red Brick Warehouse",
+  "context": "Koná se od roku 2005 u skladiště Red Brick Warehouse na jokohamském nábřeží; vyrostl ze surfařské kultury a během květnového víkendu staví hudbu vedle filmu a umění, přičemž se celou dobu nese v duchu hesla „Save The Ocean“."
+ },
+ "groove-on-the-grass": {
+  "blurb": "denní open-air festival elektronické a živé hudby na trávníku klubu Emirates Golf Club",
+  "context": "Koná se na trávnících klubu Emirates Golf Club a v říjnu 2024 dosáhl dvanáctého ročníku; na dvou pódiích inklinuje k house a techno, brány se otevírají v pozdním odpoledni a hudba hraje do noci."
+ },
+ "guitarra-habana": {
+  "blurb": "mezinárodní festival a soutěž klasické kytary v Havaně",
+  "context": "Koná se v Havaně od roku 1982 a je úzce spjat se skladatelem Leem Brouwerem a kubánskou kytarovou školou; spojuje recitály a mistrovské kurzy hostujících kytaristů s mezinárodní soutěží mladých hráčů."
+ },
+ "gurtenfestival": {
+  "blurb": "festival na vrchu Gurten s výhledem na Bern"
+ },
+ "haldern-pop": {
+  "blurb": "oblíbený indie festival ve vesnici Haldern u nizozemských hranic na Dolním Rýně"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "největší přístavní slavnost na světě s hudebními pódii podél hamburského nábřeží"
+ },
+ "hamburg-marathon": {
+  "blurb": "největší německý jarní maraton, rovinatý okruh přístavním městem Hamburk"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metalový festival v hale Markthalle v centru Hamburku"
+ },
+ "hamburger-dom": {
+  "blurb": "největší lidová pouť severního Německa na náměstí Heiligengeistfeld s hudbou, atrakcemi a ohňostroji"
+ },
+ "hammamet-international-festival": {
+  "blurb": "koncerty a divadelní představení v amfiteátru v zahradách Mezinárodního kulturního centra"
+ },
+ "harbin-ice-festival": {
+  "blurb": "největší festival ledu na světě — nasvícené ledové hrady v zamrzlém severovýchodě Číny",
+  "context": "Oficiálně byl zahájen v lednu 1985 a vyrostl z přehlídek ledových lampionů v parku Čao-lin; rozkládá se na Slunečním ostrově a v areálu Ice and Snow World, kde se z bloků vyřezaných ze zamrzlé řeky Sung-chua zvedají nasvícené budovy v životní velikosti."
+ },
+ "havana-rap-festival": {
+  "blurb": "historický hip-hopový festival havanské čtvrti Alamar",
+  "context": "Poprvé se konal v roce 1995 v režii Rodolfa Rensoliho v Alamaru, panelovém sídlišti východně od Havany; od roku 1996 probíhal v místním amfiteátru pod širým nebem a během zvláštního období dal kubánským rapovým skupinám první veřejné pódium."
+ },
+ "havana-world-music": {
+  "blurb": "world-music festival, který v Havaně spojuje světové a kubánské umělce",
+  "context": "Založila jej v roce 2014 kubánská zpěvačka Eme Alfonso; na havanských pódiích pod širým nebem staví kubánské kapely vedle skupin z Afriky, Karibiku a Evropy a přináší workshopy i spolupráci mezi hostujícími hudebníky a místními hráči."
+ },
+ "hellfest": {
+  "blurb": "jeden z největších metalových festivalů na světě, v Clissonu u Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "festival elektronické a urban hudby v Monterrey",
+  "context": "Založen byl v roce 2008 jako Hellow Fest a v Monterrey se stěhoval mezi různými místy, od kaňonového parku La Huasteca přes baseballový stadion až po Parque Fundidora od roku 2015; srpnové programy nyní inklinují k elektronice a hip-hopu."
+ }
+}

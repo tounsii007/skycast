@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "elektronisen musiikin festivaali Gunnersbury Parkissa Länsi-Lontoossa"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "maailman suurin gootti- ja pimeän kulttuurin festivaali, joka täyttää tapahtumapaikat eri puolilla Leipzigia"
+ },
+ "way-out-west": {
+  "blurb": "kaupunkifestivaali Göteborgin Slottsskogenin puistossa"
+ },
+ "weekend-festival": {
+  "blurb": "suuri elektronisen tanssimusiikin festivaali Helsingin seudulla"
+ },
+ "wide-awake-festival": {
+  "blurb": "indien, post-punkin ja elektronisen musiikin festivaali Brockwell Parkissa Etelä-Lontoossa"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "yksi Saksan suurimmista katujuhlista, jonka lukuisat musiikkilavat reunustavat Wiesbadenin Wilhelmstraßea"
+ },
+ "wimbledon": {
+  "name": "Wimbledonin tennisturnaus",
+  "blurb": "maailman vanhin tennisturnaus, joka pelataan nurmella All England Clubilla",
+  "context": "Alue sijaitsee Church Roadin varrella Wimbledonin kaupunginosassa Lounais-Lontoossa, ja seura on toiminut siellä vuodesta 1922; kaksiviikkoinen turnaus alkaa kesäkuun viimeisenä tai heinäkuun ensimmäisenä maanantaina, ja Centre Courtilla on ollut avattava katto vuodesta 2009."
+ },
+ "winter-at-tantora": {
+  "blurb": "kulttuuriperinnön ja musiikin festivaali AlUlassa, jonka tähtikonsertit soivat peilipintaisessa Maraya-salissa",
+  "context": "Tapahtuma avattiin 20. joulukuuta 2018, ja se on saanut nimensä AlUlan vanhankaupungin aurinkokellosta, joka merkitsi vuodenaikojen vaihtumista; konsertit pidetään Marayassa, joka sertifioitiin vuonna 2019 maailman suurimmaksi peilipintaiseksi rakennukseksi."
+ },
+ "wireless-festival": {
+  "blurb": "suuri hiphopin ja R&B:n festivaali Finsbury Parkissa Lontoossa"
+ },
+ "wonderfruit": {
+  "blurb": "taiteen, musiikin ja kestävyyden festivaali the Fieldsin alueella lähellä Pattayaa",
+  "context": "Joulukuussa 2014 käynnistynyt tapahtuma järjestetään Chonburin maakunnassa sisämaassa Pattayan takana, ja se asettaa musiikin rinnalle taide- ja arkkitehtuuri-installaatioita, keskusteluja, työpajoja sekä lähiruokajuhlia; joulukuinen tapahtuma keskeytyi vuonna 2016 kuninkaallisen suruajan ja myöhemmin pandemian vuoksi."
+ },
+ "woodstaco": {
+  "blurb": "maksuton chileläisen musiikin ulkoilmafestivaali Maulen alueella lähellä Talcaa",
+  "context": "Vuonna 2008 Curicón lähellä ystäväjoukon kokoontumisena alkanut kolmipäiväinen kesäinen rockfestivaali on siirtynyt maaseutupaikasta toiseen eri puolilla Maulen aluetta ja leiriytyy nykyään Trapiche San Manuelin alueelle Catilloon lähelle Parralia."
+ },
+ "world-club-dome": {
+  "blurb": "valtava elektronisen musiikin festivaali Frankfurtin stadionilla ja sen ympäristössä"
+ },
+ "world-cup": {
+  "name": "Jalkapallon MM-kisat 2026",
+  "blurb": "jalkapallon MM-kisat, jotka järjestetään yhteisvoimin eri puolilla Pohjois-Amerikkaa"
+ },
+ "world-cup-2030": {
+  "name": "Jalkapallon MM-kisat 2030",
+  "blurb": "satavuotisjuhlan MM-kisat, jotka Espanja, Portugali ja Marokko järjestävät yhdessä (avausottelut pelataan Etelä-Amerikassa)"
+ },
+ "xjazz-festival": {
+  "blurb": "uuden jazzsukupolven festivaali Berliinin Kreuzbergin klubeilla"
+ },
+ "yamor-festival": {
+  "blurb": "Otavalon sadonkorjuujuhla, jossa kuullaan andilaista musiikkia, tanssitaan ja juodaan perinteistä yamor-juomaa",
+  "context": "Otavalo sijaitsee Imbaburan tulivuoren juurella lähellä San Pablon järveä; juhla kasvoi paikallisesta nuorisoaloitteesta 1950-luvun alussa, ja yamor itse on chicha, joka käytetään seitsemästä maissilajikkeesta, muun muassa chulpista, canguilista, morochosta ja idätetystä jorasta."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "vauhdikas musiikin ja tanssin juhla, jossa naruko-kalistimet kolisevat pitkin Kōchin katuja",
+  "context": "Kōchin kauppakamarin vuonna 1954 Tokushiman Awa Odorin kilpailijaksi perustama tapahtuma järjestetään 9.–12. elokuuta, ja se kokoaa noin kaksisataa ryhmää, joiden tanssijat kantavat kaikki narukoja eli puisia kalistimia, joilla aikoinaan pelotettiin linnut pois riisipelloilta."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "musiikkifestivaali suurissa teltoissa Kemnader Seen rannalla Bochumissa"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "Turkin suurin rockfestivaali Egeanmeren rannalla Zeytinlissä lähellä Edremitiä",
+  "context": "Ensimmäisen kerran vuonna 2005 Egeanmeren rannalla Edremitissä järjestetty tapahtuma on useita päiviä kestävä leirintäfestivaali elokuun lopussa; se oli tauolla vuosina 2009–2013, heräsi uudelleen henkiin vuonna 2014, ja piirikunnan kuvernöörinvirasto esti sen vuonna 2022."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rockfestivaali Zhangbein avoimilla ruohotasangoilla Hebeissä Pekingin pohjoispuolella",
+  "context": "Ensimmäisen kerran elokuussa 2009 kolmipäiväisenä järjestetty festivaali pidetään Bashangin ruohotasangoilla Zhangbein piirikunnassa, joka kuuluu Zhangjiakouhun Pohjois-Hebeissä Pekingistä luoteeseen; paikka sijaitsee lähes 1 400 metrin korkeudessa, mikä riittää tekemään öistä kylmiä keskikesälläkin."
+ },
+ "ziro-festival": {
+  "blurb": "ulkoilmafestivaali Arunachal Pradeshin vehreässä Ziron laaksossa",
+  "context": "Bobby Hanon ja muusikko Anup Kuttyn vuonna 2012 perustama festivaali järjestetään Apatanien laaksossa Lower Subansirin piirikunnassa noin 1 700 metrin korkeudessa, mäntyjen peittämien kukkuloiden ja vuosisatoja vanhojen riisiterassien keskellä."
+ },
+ "zissel-kassel": {
+  "blurb": "perinteinen kansan- ja vesijuhla Fulda-joella Kasselissa, ohjelmassa musiikkia ja kulkueita"
+ },
+ "zurich-openair": {
+  "blurb": "indien, elektronisen musiikin ja popin ulkoilmafestivaali Zürichin laidalla"
+ },
+ "zwarte-cross": {
+  "blurb": "Alankomaiden suurin festivaali – motocrossia, spektaakkelia ja musiikkia Achterhoekissa Lichtenvoordessa"
+ }
+}

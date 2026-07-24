@@ -1,0 +1,174 @@
+{
+ "hessentag": {
+  "blurb": "festivalul landului Hesse, găzduit în fiecare an de un alt oraș, cu mari concerte în aer liber"
+ },
+ "highfield-festival": {
+  "blurb": "festival de muzică indie și alternativă pe malul lacului Störmthaler See, lângă Leipzig"
+ },
+ "hogmanay-edinburgh": {
+  "blurb": "festivalul scoțian de Anul Nou, întins pe trei zile — procesiune cu torțe, petrecere în stradă și Loony Dook"
+ },
+ "honolulu-marathon": {
+  "name": "Maratonul de la Honolulu",
+  "blurb": "maraton cald și umed, alergat în zori de-a lungul plajei Waikiki și al promontoriului Diamond Head, în Honolulu"
+ },
+ "hornbill-festival": {
+  "blurb": "sărbătoarea numită „festivalul festivalurilor” a statului Nagaland, la Kisama, bogată în cântece populare, dansuri și tobe naga",
+  "context": "Satul patrimonial Kisama se află la aproximativ doisprezece kilometri de Kohima, unde morung-uri ridicate în stilurile triburilor din Nagaland înconjoară o arenă centrală; festivalul s-a ținut prima oară în decembrie 2000, iar acum se desfășoară între 1 și 10 ale lunii."
+ },
+ "hozo-festival": {
+  "blurb": "festival internațional de muzică cu intrare liberă, pe strada pietonală Nguyễn Huệ din Ho Chi Minh",
+  "context": "Scenele se ridică pe bulevardul de 670 de metri care coboară de la primărie până la râul Saigon, în Districtul 1, pietonalizat în 2015; programul din decembrie așază muzica pop și hip-hopul vietnamez alături de artiști invitați din străinătate."
+ },
+ "hue-festival": {
+  "blurb": "festival cultural în orașul imperial Huế, bogat în muzică de curte și muzică populară vietnameză",
+  "context": "S-a născut dintr-o manifestare culturală vietnamezo-franceză organizată pentru prima dată în 1992 și și-a luat numele actual în 2000; ținut multă vreme în anii pari, umple citadela împrejmuită de ziduri a dinastiei Nguyễn cu nopți în palate, o paradă de áo dài și ceremonii de curte reconstituite."
+ },
+ "hurricane-festival": {
+  "blurb": "mare festival de rock și indie pe Eichenring, la Scheeßel, în nordul Germaniei"
+ },
+ "i-days-milano": {
+  "blurb": "mare festival de muzică pop și rock la Milano"
+ },
+ "iceland-airwaves": {
+  "blurb": "festival-vitrină de muzică, răspândit prin sălile și cluburile din centrul Reykjavíkului"
+ },
+ "ilosaarirock": {
+  "blurb": "unul dintre cele mai vechi și mai îndrăgite festivaluri de rock din Finlanda, la Joensuu, în Carelia de Nord"
+ },
+ "indian-wells-open": {
+  "blurb": "turneul BNP Paribas Open de la Indian Wells — tenis în deșert, zile calde și nopți reci"
+ },
+ "indianapolis-500": {
+  "blurb": "cursa supranumită „cel mai mare spectacol din automobilism” — Indy 500, pe circuitul Indianapolis Motor Speedway"
+ },
+ "inmusic-festival": {
+  "blurb": "cel mai mare festival în aer liber din Croația, pe insulele lacului Jarun din Zagreb"
+ },
+ "inti-raymi-cusco": {
+  "blurb": "marea sărbătoare incașă a Soarelui, reconstituită cu muzică și dans la Sacsayhuamán, deasupra orașului Cusco",
+  "context": "Spectacolul modern datează din 1944, promovat de Humberto Vidal Unda, cu un scenariu în quechua semnat de Faustino Espinoza Navarro după cronica lui Garcilaso de la Vega. Se desfășoară în fiecare 24 iunie, de la Qorikancha până pe esplanada de la Sacsayhuamán."
+ },
+ "inti-raymi-ecuador": {
+  "blurb": "sărbătoarea andină a soarelui și a recoltei din podișurile nordice, cu muzică și dans la Otavalo și Cotacachi",
+  "context": "Ținută în jurul solstițiului din iunie, în provincia Imbabura, începe cu băi rituale la cascada Peguche, lângă Otavalo; grupuri costumate dansează apoi din comunitate în comunitate, până la toma de la plaza din Cotacachi, în zilele din preajma datei de 24 iunie."
+ },
+ "into-the-great-wide-open": {
+  "blurb": "festival intim de muzică indie și arte pe insula Vlieland, din Marea Wadden"
+ },
+ "intro-electronic-festival": {
+  "blurb": "festivalul care a deschis drumul muzicii electronice în aer liber din China, la Beijing",
+  "context": "Prima ediție a avut loc la 23 mai 2009 în 751 D-Park, lângă zona artistică 798, și a fost prezentată de casa de discuri Acupuncture Records din Beijing; a adunat circa 10.000 de oameni la o zi lungă de DJ-i și artiști vizuali."
+ },
+ "inverno-campos-do-jordao": {
+  "blurb": "cel mai mare festival de muzică clasică din America Latină, în orașul de munte Campos do Jordão",
+  "context": "Creat în 1970 și găzduit în principal de Auditório Cláudio Santoro, festivalul umple luna iulie într-o stațiune din Serra da Mantiqueira, aflată la circa 1.600 de metri altitudine, unde arhitectura în stil alpin și nopțile reci de iarnă atrag mulțimile sezonului."
+ },
+ "isle-of-wight-festival": {
+  "blurb": "festival clasic de rock și pop în Seaclose Park, la Newport, pe insula Wight"
+ },
+ "istanbul-jazz-festival": {
+  "blurb": "renumitul festival de jazz al fundației İKSV, în săli din tot Istanbulul",
+  "context": "Organizat în fiecare iulie din 1994 de İKSV, trece cu programul mult dincolo de jazz, spre rock, pop, blues și reggae, iar printre locurile de desfășurare s-au numărat teatrul în aer liber din Harbiye, conacul Esma Sultan, debarcaderul Kabataş și grădini ale consulatelor."
+ },
+ "istanbul-music-festival": {
+  "blurb": "festivalul internațional de muzică clasică al fundației İKSV, în locurile istorice ale Istanbulului",
+  "context": "İKSV îl organizează din 1973, când a pornit ca Festivalul Istanbul, mai cuprinzător, și abia în 1994 și-a luat numele actual; programul clasic se mută între biserici bizantine, palate și conace otomane și săli obișnuite de concert, iar festivalul comandă și lucrări noi."
+ },
+ "italian-open-rome": {
+  "blurb": "turneul Internazionali d'Italia, pe zgură, la Foro Italico din Roma"
+ },
+ "izmir-international-festival": {
+  "blurb": "festival de muzică clasică și world music la Efes, Çeşme și İzmir, pe coasta Mării Egee",
+  "context": "Organizat din 1987 de fundația İKSEV, se întinde din iunie până în iulie, cu concerte în sălile din İzmir și în locuri în aer liber din apropiere, între care teatrul antic și Biblioteca lui Celsus de la Efes și cetatea de la Çeşme."
+ },
+ "jahan-e-khusrau": {
+  "blurb": "festival de muzică sufită în cinstea lui Amir Khusrau, la New Delhi",
+  "context": "Inițiat în 2001 de cineastul Muzaffar Ali, acest festival de muzică sufită de trei zile marchează aniversarea morții poetului Amir Khusrau; ținut multă vreme la Arab ki Sarai, lângă mausoleul lui Humayun, s-a mutat de curând la Sunder Nursery."
+ },
+ "janadriyah-festival": {
+  "blurb": "festivalul național al patrimoniului și culturii, lângă Riad, cu muzică populară și dansul cu săbii ardah",
+  "context": "Înființat în 1985 și condus timp de decenii de Garda Națională Saudită, până când Ministerul Culturii a preluat organizarea în 2019, satul patrimonial de la Janadriyah, la nord-est de Riad, găzduia două săptămâni de curse de cămile, meșteșuguri și dansuri populare."
+ },
+ "jazz-a-carthage": {
+  "blurb": "festival de jazz și world music ținut primăvara, la Tunis"
+ },
+ "jazz-a-juan": {
+  "blurb": "festival de jazz cu istorie, sub pinii de la Juan-les-Pins, pe Coasta de Azur"
+ },
+ "jazz-ascona": {
+  "blurb": "festival de jazz clasic și de New Orleans, pe malul lacului, la Ascona, în Ticino"
+ },
+ "jazz-em-agosto": {
+  "blurb": "festival de jazz de avangardă în grădinile Gulbenkian din Lisabona"
+ },
+ "jazz-lima": {
+  "blurb": "festival internațional de jazz, în săli din toată Lima",
+  "context": "Muzicienii peruani obișnuiesc să împletească jazzul cu ritmuri locale: festejo și landó afro-peruane, purtate de cajón, toba-cutie pe care africanii înrobiți de pe coastă au construit-o din lăzi de transport la începutul secolului al XIX-lea."
+ },
+ "jazz-plaza": {
+  "blurb": "Festivalul Internațional de Jazz al Havanei, unul dintre cele mai importante din America Latină",
+  "context": "Pornit în 1980 și numit după Casa de la Cultura de Plaza din cartierul Vedado, unde s-au ținut primele ediții, se desfășoară acum în fiecare ianuarie în săli din toată Havana, sub direcția artistică a pianistului Chucho Valdés."
+ },
+ "jazzablanca": {
+  "blurb": "festival de jazz și world music la Casablanca",
+  "context": "Organizat din 2006 și găzduit acum de Anfa Park, la vest de centru, se ține la începutul lui iulie, cu o scenă principală cu bilet, scena mai mică Stage 21 pentru artiștii în ascensiune și concerte gratuite prin oraș."
+ },
+ "jazzfest-berlin": {
+  "blurb": "unul dintre festivalurile de jazz cu cea mai lungă tradiție din Europa, la Haus der Berliner Festspiele"
+ },
+ "jazzfest-bonn": {
+  "blurb": "festival internațional de jazz, în săli din Bonn, fosta capitală"
+ },
+ "jazzopen-stuttgart": {
+  "blurb": "festival de jazz, soul și pop în Schlossplatz și în alte locuri din Stuttgart"
+ },
+ "jeddah-world-fest": {
+  "blurb": "mare festival internațional de muzică pop pe coasta Mării Roșii, la Jeddah",
+  "context": "Ținut în iulie 2019, ca seară de închidere a Sezonului Jeddah din acel an, s-a desfășurat la King Abdullah Sports City, stadionul de 62.000 de locuri aflat la circa 30 km nord de centrul orașului Jeddah și cel mai mare din regat."
+ },
+ "jerash-festival": {
+  "blurb": "festival de cultură și muzică între ruinele romane de la Jerash",
+  "context": "Înființat în 1981 de regina Noor, umple ruinele Gerasei romane, la 48 km nord de Amman, vreme de circa unsprezece nopți, de la sfârșitul lui iulie până la începutul lui august, iar Teatrul de Sud și Teatrul de Nord îi sunt scenele principale."
+ },
+ "joao-rock": {
+  "blurb": "festival dedicat rockului și popului brazilian, la Ribeirão Preto",
+  "context": "Ținut din 2002 la Ribeirão Preto, iar din 2008 în Parque Permanente de Exposições, este strâns într-o singură zi lungă de iunie, cu scene rezervate rockului, rapului și stilurilor regionale braziliene."
+ },
+ "jodhpur-riff": {
+  "blurb": "festivalul internațional de muzică populară din Rajasthan, pe zidurile fortului Mehrangarh din Jodhpur",
+  "context": "Ținut prima oară în octombrie 2007, ca parteneriat între Mehrangarh Museum Trust și Jaipur Virasat Foundation, este potrivit cu Sharad Purnima, luna plină de toamnă, iar spectacolele au loc în curțile fortului și pe zidurile lui."
+ },
+ "jornada-cucalambeana": {
+  "blurb": "marea sărbătoare a genului punto guajiro și a décimei — cântecul țărănesc cubanez — la El Cornito, în Las Tunas",
+  "context": "Organizată din 1966 și legată de El Cornito, ferma din Las Tunas a poetului Juan Cristóbal Nápoles Fajardo, din secolul al XIX-lea, se învârte în jurul décimei, strofa de zece versuri, cu întreceri între improvizatori cântăreți și încoronarea Florii de Birama."
+ },
+ "journees-musicales-carthage": {
+  "blurb": "festival și concurs de muzică arabă și africană, la Tunis și Cartagina"
+ },
+ "juicy-beats": {
+  "blurb": "festival de pop, hip-hop și muzică electronică în Westfalenpark din Dortmund"
+ },
+ "junction-2": {
+  "blurb": "festival de techno sub pasajele suspendate din Boston Manor Park, în vestul Londrei"
+ },
+ "jz-festival": {
+  "blurb": "cel mai important festival de jazz din China, la Shanghai",
+  "context": "Înființat în 2005 de Ren Yuqing, cel care conduce JZ Club, a crescut din mica scenă a cluburilor de jazz din Shanghai și ocupă acum weekendurile din octombrie, pe scene în aer liber din parcurile Pudongului, în timp ce concertele de club continuă prin tot orașul."
+ },
+ "kaleidoscope-festival": {
+  "blurb": "festival de muzică și arte de o singură zi, în parcul de la Alexandra Palace, în nordul Londrei"
+ },
+ "kalorama-festival": {
+  "blurb": "festival urban în parcul Bela Vista din Lisabona"
+ },
+ "kampnagel-sommerfestival": {
+  "blurb": "festival internațional de vară, de spectacol și muzică, la Kampnagel, în Hamburg"
+ },
+ "kappa-futurfestival": {
+  "blurb": "festival de techno și house în aer liber, în Parco Dora din Torino"
+ },
+ "karneval-der-kulturen": {
+  "blurb": "uriașul festival stradal multicultural al Berlinului, cu paradă, în weekendul de Rusalii"
+ }
+}

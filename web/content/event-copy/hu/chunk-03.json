@@ -1,0 +1,176 @@
+{
+ "drei-tage-marburg": {
+  "blurb": "ingyenes, háromnapos szabadtéri zenei fesztivál Marburg óvárosának terein"
+ },
+ "dubai-jazz-festival": {
+  "blurb": "jazz- és popfesztivál a Dubai Media Cityben",
+  "context": "A 2003-ban először megrendezett fesztivál fő helyszíne a szabadtéri Dubai Media City Amphitheatre, egy időre a Dubai Festival City is otthont adott neki, és már régóta túllépett a jazzen: több estén át pop-, rock- és soulsztárok lépnek fel rajta."
+ },
+ "dubai-marathon": {
+  "blurb": "sík, gyors téli maraton Dubaj partja mentén – a hűvös évszakban is meleg",
+  "context": "Az 1998 novemberében először megrendezett, azóta többnyire januári futam rajtja és célja a Madinat Jumeirah közelében, az Umm Suqeim Streeten van; a pálya oda-vissza szakaszai a Palm Jumeirah és a Jumeirah Beach Road mentén vezetnek."
+ },
+ "dubai-shopping-festival": {
+  "blurb": "az egész várost betöltő téli fesztivál esténkénti koncertekkel, tűzijátékkal és élő műsorokkal",
+  "context": "Az 1996. február 16-án Deira bevásárlóközpontjai, például az Al Ghurair Centre és a Deira City Centre környékén indult rendezvény ma az egész városban zajlik, december elejétől mintegy öt héten át, napi autó- és aranysorsolásokkal."
+ },
+ "duckstein-festival": {
+  "blurb": "élő zene, művészet és gasztronómia nyári fesztiválja a hamburgi vízparton"
+ },
+ "duesseldorf-jazz-rally": {
+  "blurb": "nagyszabású, ingyenes jazzfesztivál Düsseldorf óvárosában, a pünkösdi hétvégén"
+ },
+ "durban-july": {
+  "blurb": "Dél-Afrika legnagyobb lóversenye és divateseménye a durbani Greyville Racecourse-on"
+ },
+ "e-lake-festival": {
+  "blurb": "ingyenes szabadtéri fesztivál az echternachi tóparton"
+ },
+ "earth-celebration-sado": {
+  "blurb": "a Kodo taikódobos együttes világzenei fesztiválja Sado szigetén",
+  "context": "A Kodo taikóegyüttes 1988 óta rendezi meg a Niigata partjai előtt fekvő Sadón; az augusztusi hétvége központjában az Ogi kikötőváros fölötti domboldali koncertek állnak, workshopokkal, kézműves standokkal és külföldről meghívott vendégjátékosokkal."
+ },
+ "echoes-of-earth": {
+  "blurb": "India legzöldebb zenei fesztiválja, környezettudatos rendezvény Bengaluru közelében",
+  "context": "A 2016-os bemutatkozása óta Bengaluru közelében megrendezett fesztivál a színpadait, művészeti installációit és építményeit újrahasznosított és felújított anyagokból – fémhulladékból, eldobott textilből és elektronikai hulladékból – készíti, és szigorúan műanyagmentes, napenergiával segített helyszínként működik."
+ },
+ "echternach-festival": {
+  "blurb": "klasszikus zenei fesztivál Echternach, Luxemburg legrégebbi városának apátságában és templomaiban"
+ },
+ "ecuador-jazz": {
+  "blurb": "nemzetközi jazzfesztivál Quito különböző helyszínein",
+  "context": "A Fundación Teatro Nacional Sucre által szervezett program fő helyszíne a gyarmati óvárosban álló Teatro Sucre, és kiterjed az alapítvány többi termére is; a vendégként érkező nemzetközi előadókat ecuadori együttesekkel, jam sessionökkel és workshopokkal párosítja."
+ },
+ "edc-las-vegas": {
+  "blurb": "hatalmas, éjszakai elektronikus zenei fesztivál a Las Vegas Motor Speedwayen"
+ },
+ "edc-mexico": {
+  "blurb": "a mexikói Electric Daisy Carnival, hatalmas éjszakai EDM-fesztivál az Autódromón",
+  "context": "Az Insomniac 2014. március 15–16-án hozta el először az Electric Daisy Carnivalt az Autódromo Hermanos Rodríguezre; a rendezvényt ma február és március fordulója táján tartják, a fellépések alkonyattól a hajnali órákig tartanak a vidámparki hinták között."
+ },
+ "edinburgh-festival-fringe": {
+  "blurb": "a világ legnagyobb művészeti fesztiválja, amely augusztuson át betölti Edinburgh-t"
+ },
+ "edp-cooljazz": {
+  "blurb": "nyári jazz-, soul- és popkoncertsorozat a Lisszabon melletti Cascais kertjeiben"
+ },
+ "efes-blues-festival": {
+  "blurb": "régóta futó, vándorló bluesfesztivál, fő estéivel Isztambulban",
+  "context": "A Pozitif isztambuli szervező által az 1990-es évek eleje óta rendezett és sokáig az Efes Pilsen sörgyár által támogatott fesztivál vendég bluesmuzsikusok közös felállásával járja be ősszel a török városokat; ennek középpontjában az isztambuli esték állnak."
+ },
+ "el-jem-symphonic-festival": {
+  "blurb": "szimfonikus zenekarok El Jem hatalmas római amfiteátrumának ívei alatt"
+ },
+ "elbjazz": {
+  "blurb": "jazzfesztivál Hamburg kikötőjében"
+ },
+ "electric-castle": {
+  "blurb": "fesztivál a Kolozsvár melletti Bonchida Bánffy-kastélyának területén"
+ },
+ "electric-love-festival": {
+  "blurb": "nagyszabású elektronikus zenei fesztivál a Salzburgring versenypályán"
+ },
+ "electric-picnic": {
+  "blurb": "Írország legnagyobb zenei és művészeti fesztiválja a Laois megyei Stradbally Hallban"
+ },
+ "electric-zoo": {
+  "blurb": "elektronikus zenei fesztivál a New York-i Randall's Islanden"
+ },
+ "emmabodafestivalen": {
+  "blurb": "alternatív és elektronikus fesztivál a smålandi Emmaboda környéki erdőkben"
+ },
+ "enkutatash-ethiopian-new-year": {
+  "blurb": "az etióp újév, amely virágokkal és énekkel jelzi a hosszú esőzések végét",
+  "context": "A Meszkerem hónap 1-jére, a legtöbb évben szeptember 11-re, a Gergely-naptár szökőévei előtt szeptember 12-re eső ünnep hívőket vonz az Addisz-Abeba fölötti Entoto-hegyen álló Raguel-templomba; a családok doro watot fogyasztanak, az új ruhába öltözött lányok pedig sárga adej abeba margarétákat osztogatnak."
+ },
+ "entrada-universitaria": {
+  "blurb": "hatalmas egyetemista folklórtánc-felvonulás La Pazon át, rézfúvós zenekarokkal és hagyományos zenével",
+  "context": "A Universidad Mayor de San Andrés diákjai által szervezett, 1988-ban először megrendezett esemény ma július végén egy egész szombatot betölt, amikor több tucat kari diákszövetség morenadát, diabladát és auqui auquit táncolva vonul végig a városon."
+ },
+ "epizode-festival": {
+  "blurb": "hosszan tartó elektronikus zenei fesztivál Phú Quốc szigetének strandjain",
+  "context": "Phú Quốc a Thai-öbölben fekszik, közelebb a kambodzsai parthoz, mint a vietnami szárazföldhöz; a fesztivál a fő város, Dương Đông déli részén, a Bãi Trường mentén sorakozó strandklubokat foglalja el, és tizenegy-tizenkét napon át tart az óév és az újév fordulóján."
+ },
+ "estereo-picnic": {
+  "blurb": "Kolumbia legnagyobb zenei fesztiválja Bogotában",
+  "context": "A 2010. április 24-én egyetlen napos rendezvényként először megtartott fesztivál három-négy naposra bővült, 2019 és 2023 közötti kiadásait a fővárostól északra fekvő Sopóban, a Club Briceño 18-ban tartotta, majd 2024-ben a Parque Simón Bolívarba költözött."
+ },
+ "estival-jazz-lugano": {
+  "blurb": "ingyenes szabadtéri jazzfesztivál Lugano terein"
+ },
+ "euro-2028": {
+  "name": "2028-as labdarúgó-Európa-bajnokság",
+  "blurb": "az UEFA-labdarúgó-Európa-bajnokság, amelynek az Egyesült Királyság és Írország közösen ad otthont"
+ },
+ "eurockeennes": {
+  "blurb": "tóparti rockfesztivál a Belfort melletti Malsaucy-félszigeten"
+ },
+ "exit-festival": {
+  "blurb": "díjnyertes fesztivál a Duna fölé magasodó újvidéki Péterváradi erődben"
+ },
+ "extrema-outdoor": {
+  "blurb": "régóta létező elektronikus zenei fesztivál az Eindhoven melletti Aquabestben"
+ },
+ "fauna-primavera": {
+  "blurb": "vezető indie- és popfesztivál a santiagói Parque Bicentenario de Cerrillosban",
+  "context": "A Fauna Producciones által 2011 óta szervezett, november végi fesztivál hét kiadását a pudahueli Espacio Broadwayben tartotta, mielőtt a Santiago északi szélén, Huechurabában fekvő Parque Ciudad Empresarialba költözött."
+ },
+ "felabration": {
+  "blurb": "egyhetes fesztivál Lagosban, az afrobeat úttörője, Fela Kuti tiszteletére"
+ },
+ "feria-de-abril-sevilla": {
+  "blurb": "Sevilla áprilisi vására – caseták, flamenco és lovak, a nagyhét után két héttel"
+ },
+ "feria-de-la-chinita": {
+  "blurb": "Maracaibo nagy vására november 18. körül – a gaita zuliana zene otthona",
+  "context": "A november 18. előtti napokban, a chiquinquirái Szűz ünnepén tartják, akinek képe a hagyomány szerint egy kis fatáblán jelent meg, amelyet egy asszony 1709-ben a tóparton vett fel; a táblát a bazilika őrzi."
+ },
+ "feria-del-sol-merida": {
+  "blurb": "Mérida nagy andoki vására, sztárkoncertekkel a farsangi időszakban",
+  "context": "Mérida mintegy 1600 méteres magasságban fekszik a venezuelai Andokban. Az először 1968 decemberében megrendezett vásárt 1969-ben a farsangi hétre helyezték át, hogy elkerüljék az esőzéseket; a bikaviadalok megtöltik a Plaza Monumental Román Eduardo Sandiát, és királynőt is koronáznak."
+ },
+ "fes-sacred-music": {
+  "blurb": "spirituális és világzenei fesztivál a középkori Fez városában"
+ },
+ "festa-de-sao-joao-campina-grande": {
+  "blurb": "„a világ legnagyobb São Joãója” – forró, quadrilha és máglyák Campina Grandéban",
+  "context": "A Parque do Povóban egy erre a célra épített díszletfalu és szabadtéri színpadok adnak otthont a forrónak és a quadrilhának egész júniusban, ebben a Paraíba állambeli városban, amely mintegy 550 méteres magasságban fekszik a Borborema-fennsíkon."
+ },
+ "festa-do-peao-barretos": {
+  "blurb": "óriási rodeó- és sertanejózenei fesztivál a São Paulo állambeli Barretosban",
+  "context": "Az augusztus második felében, São Paulo állam északi részének marhatenyésztő vidékén tartott rodeó egy Oscar Niemeyer tervezte, 1989-ben megnyitott, mintegy 35 000 fő befogadására alkalmas arénában zajlik, amelyet később sertanejókoncertek követnek."
+ },
+ "festival-bizerte": {
+  "blurb": "az északi kikötőváros, Bizerte nyári művészeti és zenei fesztiválja"
+ },
+ "festival-cervantino": {
+  "blurb": "Latin-Amerika legjelentősebb művészeti és zenei fesztiválja a gyarmati Guanajuato városában",
+  "context": "Az entremesesekből nőtt ki – ezek rövid Cervantes-darabok, amelyeket 1953-tól Enrique Ruelas vezetésével adtak elő Guanajuato terein –, majd 1972-ben nemzetközi fesztivállá bővült; minden októberben színház, tánc és zene tölti meg a tereket, sikátorokat és gyarmati színházakat."
+ },
+ "festival-de-coros-santiago": {
+  "blurb": "nemzetközi kórusfesztivál Santiago de Cubában",
+  "context": "Az Orfeón Santiago köré épül, amelyet Electo Silva 1960-ban alapított és több mint negyven éven át vezetett; a kétévente megrendezett fesztivál kubai és vendégkórusokat hoz a város termeibe és templomaiba."
+ },
+ "festival-de-jerez": {
+  "blurb": "vezető flamencofesztivál az andalúziai Jerez de la Fronterában"
+ },
+ "festival-de-la-trova": {
+  "blurb": "a kubai trova dal fesztiválja Santiago de Cubában, a műfaj szülőhelyén",
+  "context": "Az 1964 óta megrendezett fesztivál március 15. és 19. között zajlik, és Pepe Sánchez születésnapján zárul, amelyet Kuba a trubadúrok napjaként tart számon. Az énekesek a Calle Heredián álló Casa de la Trovában, a Plaza Aguilerán és a Balcón de Velázquezen lépnek fel."
+ },
+ "festival-de-verao-salvador": {
+  "blurb": "nagyszabású nyári zenei fesztivál Salvador da Bahiában",
+  "context": "Az először 1999 februárjában megrendezett fesztivált egy hétvégén át a város szélén fekvő Parque de Exposiçõesben tartják, ahol az axé és más bahiai fellépők a brazil poppal keverednek a déli félteke nyarának csúcspontján."
+ },
+ "festival-de-wiltz": {
+  "blurb": "szabadtéri zenei és színházi fesztivál a wiltzi kastély területén"
+ },
+ "festival-del-changui": {
+  "blurb": "a changüí, a son kelet-kubai gyökere fesztiválja Guantánamóban",
+  "context": "A Guantánamóban kétévente, december 21. és 25. között megrendezett fesztivál Yateras és Manuel Tames vidéki együtteseit gyűjti össze a Casa del Changüí köré, jam sessionökre, táncra és a sont tápláló műfajról szóló workshopokra."
+ },
+ "festival-del-charango": {
+  "blurb": "a charango, a kis andoki húros hangszer fesztiválja Aiquilében",
+  "context": "A vásárt 1984 óta rendezik meg Aiquilében, egy Cochabambától mintegy 200 kilométerre délkeletre fekvő városban, október vége és november eleje között; a játékkategóriák mellett külön versenyt is bírálnak a hangszer készítői számára."
+ }
+}

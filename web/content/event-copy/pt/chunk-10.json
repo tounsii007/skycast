@@ -1,0 +1,176 @@
+{
+ "pori-jazz": {
+  "blurb": "um dos festivais de jazz mais conceituados da Europa, na ilha de Kirjurinluoto, em Pori"
+ },
+ "positivus-festival": {
+  "blurb": "o maior festival de música dos países bálticos, na costa de Salacgrīva"
+ },
+ "prague-marathon": {
+  "name": "Maratona de Praga",
+  "blurb": "uma maratona rápida de primavera pelas pontes e calçadas da velha Praga"
+ },
+ "primavera-habana": {
+  "blurb": "um festival internacional de música eletroacústica em Havana",
+  "context": "Fundado em 1981 pelo compositor Juan Blanco com o nome «Primavera en Varadero», o festival internacional de música eletroacústica mudou-se mais tarde para a capital, onde é hoje realizado de dois em dois anos nas salas de concerto de Havana."
+ },
+ "primavera-sound": {
+  "blurb": "um festival de música de enorme influência no Parc del Fòrum, na frente marítima de Barcelona"
+ },
+ "primavera-sound-porto": {
+  "blurb": "a edição portuense do Primavera Sound, no Parque da Cidade"
+ },
+ "providencia-jazz": {
+  "blurb": "um festival de jazz gratuito no parque Inés de Suárez, em Santiago",
+  "context": "Organizado pelo município de Providencia desde 2002, ocupou o Parque de las Esculturas, junto ao rio, até 2019 e, desde 2022, dá os seus concertos gratuitos de janeiro no maior Parque Inés de Suárez."
+ },
+ "provinssi": {
+  "blurb": "um festival de rock de longa data em Törnävä, em Seinäjoki"
+ },
+ "pstereo": {
+  "blurb": "um festival de música urbana no relvado do Marinen, à beira-rio, em Trondheim"
+ },
+ "puccini-festival": {
+  "blurb": "ópera ao ar livre junto ao lago, em Torre del Lago, onde Giacomo Puccini viveu e compôs"
+ },
+ "pujllay-tarabuco": {
+  "blurb": "uma festa andina de música e dança em Tarabuco, perto de Sucre",
+  "context": "Celebrada no terceiro domingo de março, assinala a vitória yampara sobre as tropas realistas em Jumbate, a 12 de março de 1816; na aldeia ergue-se uma pukara, uma torre de madeira carregada de pão, fruta e carne, à volta da qual se dança."
+ },
+ "pukkelpop": {
+  "blurb": "um festival de música alternativa em Kiewit, perto de Hasselt"
+ },
+ "pulso-gnp": {
+  "blurb": "um festival de rock e pop na zona do Corregidora, em Querétaro",
+  "context": "A primeira edição realizou-se em junho de 2018 nos terrenos do antigo aeroporto de Querétaro e, a partir de 2023, o festival mudou-se para o Autódromo de Querétaro, em El Marqués, com cartazes que juntam rock mexicano e nomes internacionais."
+ },
+ "putte-i-parken": {
+  "blurb": "um festival de música gratuito no parque Mariebergsskogen, em Karlstad"
+ },
+ "qatar-national-day": {
+  "name": "Dia Nacional do Qatar (Darb Al Saai)",
+  "blurb": "a celebração nacional, com música tradicional, a dança das espadas ardah e o festival Darb Al Saai, em Doha",
+  "context": "A Lei n.º 11 de 2007 passou o dia nacional para 18 de dezembro, data em que Jassim bin Mohammed Al Thani assumiu o poder, em 1878; o recinto de Darb Al Saai deixou Al Sadd por um espaço de 150 000 metros quadrados em Umm Salal Mohammed."
+ },
+ "qstock": {
+  "blurb": "o maior festival de rock do norte da Finlândia, em Oulu"
+ },
+ "quest-festival": {
+  "blurb": "o maior festival de artes e música ao ar livre do Vietname, nas colinas a oeste de Hanói",
+  "context": "O recinto é o Sơn Tinh Camp, um lugar à beira de um lago nas colinas arborizadas a oeste de Hanói; as tendas ficam montadas durante três dias e vários palcos partilham o programa com oficinas, projeções de filmes e grandes instalações de arte, normalmente em novembro."
+ },
+ "quilmes-rock": {
+  "blurb": "um grande festival de rock em Buenos Aires",
+  "context": "Batizado com o nome da cervejeira que o patrocina, o festival começou em 2003 num campo auxiliar do Monumental do River Plate; depois de uma longa interrupção, regressou em 2022 no recinto de Tecnópolis, em Villa Martelli, a norte da cidade."
+ },
+ "quitofest": {
+  "blurb": "o maior festival gratuito de rock e música independente do Equador, em Quito",
+  "context": "Realizado pela primeira vez em 2003 no Parque La Carolina, fixou-se mais tarde no Parque Itchimbía, acima do centro histórico, e ocupou também o Parque Bicentenario, no terreno do antigo aeroporto; a entrada tem sido habitualmente gratuita, ainda que nem sempre."
+ },
+ "raconte-arts-kabylie": {
+  "blurb": "um festival itinerante de artes e música que enche todos os anos uma aldeia cabila diferente",
+  "context": "Iniciado em 2004 em Ath Yenni pelo pintor Denis Martinez, com Hacène Metref e Salah Silem, instala-se cada verão numa aldeia cabila diferente, enchendo ruelas e largos de teatro, música e contos."
+ },
+ "rave-the-planet": {
+  "blurb": "o desfile techno de rua por Berlim que dá continuidade ao espírito da Love Parade"
+ },
+ "ravello-festival": {
+  "blurb": "concertos num palco debruçado sobre o mar, nos jardins da Villa Rufolo, na Costa Amalfitana"
+ },
+ "ravolution-festival": {
+  "blurb": "um grande festival de EDM realizado em Ho Chi Minh",
+  "context": "É uma marca vietnamita de música de dança, nascida no país, com mais de uma década de existência; as edições recentes decorreram em recintos desportivos ao ar livre em Thủ Đức, do outro lado do rio Saigão, a leste do centro do Distrito 1, e não na baixa."
+ },
+ "reading-festival": {
+  "blurb": "um festival de rock, indie e pop nas margens do Tamisa, em Reading"
+ },
+ "redfestdxb": {
+  "blurb": "o grande festival pop da Virgin Radio, no Dubai Media City Amphitheatre",
+  "context": "Criado em 2013 pela promotora Done Events em colaboração com a Virgin Radio Dubai 104.4, ocupa o Dubai Media City Amphitheatre durante duas noites de fevereiro; Jessie J, Rita Ora e Sean Paul já foram cabeças de cartaz."
+ },
+ "reeperbahn-festival": {
+  "blurb": "o maior festival de clubes e showcases da Europa, pelas salas de St. Pauli, em Hamburgo",
+  "context": "Todos os anos, em setembro, transforma os clubes, teatros e bares em redor da Reeperbahn em palcos para centenas de artistas emergentes, fazendo do bairro noturno de Hamburgo uma montra da música de amanhã."
+ },
+ "release-athens": {
+  "blurb": "um ciclo de concertos de verão na Plateia Nerou, junto à costa de Atenas"
+ },
+ "reload-festival": {
+  "blurb": "um festival de metal e rock em Sulingen, na Baixa Saxónia"
+ },
+ "resurrection-fest": {
+  "blurb": "o maior festival de metal e hardcore de Espanha, na vila costeira galega de Viveiro"
+ },
+ "reveillon-rio": {
+  "blurb": "o Réveillon do Rio na praia de Copacabana — uma das maiores celebrações de Ano Novo do mundo",
+  "context": "A multidão junta-se ao longo de todo o arco da praia de Copacabana, grande parte dela vestida de branco, enquanto o fogo de artifício é lançado de barcaças ancoradas ao largo; muitos entram na rebentação para deixar flores a Iemanjá à meia-noite."
+ },
+ "rheingau-musik-festival": {
+  "blurb": "um festival de música clássica que dura todo o verão, nas igrejas, palácios e vinhas do Rheingau"
+ },
+ "rhythm-and-vines": {
+  "blurb": "um festival de Ano Novo nas vinhas de Gisborne — dos primeiros do mundo a saudar o ano novo",
+  "context": "Três amigos da Universidade de Otago lançaram-no como uma festa de uma só noite para cerca de 1800 pessoas, a 31 de dezembro de 2003, na quinta vinícola Waiohika Estate, nos arredores de Gisborne; mais tarde tornou-se um evento de vários dias, com dezenas de milhares de participantes."
+ },
+ "riddu-riddu": {
+  "blurb": "um festival de música e cultura dos povos sámi e circumpolares em Manndalen, no extremo norte"
+ },
+ "rio-babel": {
+  "blurb": "um festival de rock, pop e música latina no recinto da IFEMA, em Madrid"
+ },
+ "rio-carnival": {
+  "name": "Carnaval do Rio",
+  "blurb": "o maior carnaval do mundo — os desfiles do Sambódromo e os blocos de rua do Rio de Janeiro"
+ },
+ "rio-das-ostras-jazz": {
+  "blurb": "um festival gratuito de jazz e blues na praia de Rio das Ostras, no estado do Rio de Janeiro",
+  "context": "A decorrer desde 2003, ocupa o feriado do Corpo de Deus, em junho, com palcos gratuitos montados na areia da praia de Costazul, no litoral norte do estado do Rio de Janeiro, e jam sessions pela noite dentro na cidade."
+ },
+ "rising-sun-rock-festival": {
+  "blurb": "um festival de rock ao ar livre que atravessa a noite, em Ishikari, perto de Sapporo, em Hokkaido",
+  "context": "Iniciado em 1999 no porto novo da baía de Ishikari, a norte de Sapporo, decorre ao longo de dois dias de agosto na costa de Hokkaido, com os palcos a manterem-se abertos toda a noite para que as atuações finais coincidam com o nascer do sol."
+ },
+ "riyadh-season": {
+  "blurb": "a gigantesca temporada de entretenimento da capital, com concertos de estrelas mundiais",
+  "context": "Lançada a 11 de outubro de 2019 pela Autoridade Geral do Entretenimento, decorre de outubro a março em zonas distintas espalhadas pela capital — entre elas Boulevard City, Boulevard World, Riyadh Winter Wonderland e VIA Riyadh."
+ },
+ "rock-al-parque": {
+  "blurb": "um dos maiores festivais de rock gratuitos da América Latina, no Parque Simón Bolívar, em Bogotá",
+  "context": "Lançado de 26 a 29 de maio de 1995 em espaços como La Media Torta e a Plaza de Toros, é organizado pelo instituto municipal das artes Idartes e ocupa hoje três dias de palcos que juntam metal, punk, ska e reggae ao rock."
+ },
+ "rock-am-ring": {
+  "blurb": "um festival de rock gigantesco no Nürburgring, no fim de semana de Pentecostes"
+ },
+ "rock-en-seine": {
+  "blurb": "um festival de rock e pop no Domaine national de Saint-Cloud, perto de Paris"
+ },
+ "rock-for-people": {
+  "blurb": "um grande festival de rock no aeroporto de Hradec Králové"
+ },
+ "rock-harz": {
+  "blurb": "um festival de metal e rock no sopé das montanhas do Harz, perto de Ballenstedt"
+ },
+ "rock-im-park": {
+  "blurb": "o festival gémeo do Rock am Ring, no Zeppelinfeld de Nuremberga, no mesmo fim de semana de Pentecostes"
+ },
+ "rock-in-japan-festival": {
+  "blurb": "um dos maiores festivais de rock nacionais do Japão, no Soga Sport Park, em Chiba",
+  "context": "Organizado pela editora Rockin'On, decorreu no Hitachi Seaside Park, em Ibaraki, durante duas décadas a partir de 2000, antes de se mudar em 2022 para o Soga Sport Park, um recinto desportivo municipal do bairro de Chūō, na cidade de Chiba."
+ },
+ "rock-in-rio": {
+  "blurb": "um dos maiores festivais de música do mundo, no Parque Olímpico do Rio de Janeiro",
+  "context": "Criado por Roberto Medina e realizado pela primeira vez em 1985 num terreno construído de raiz na zona oeste do Rio, decorre no Parque Olímpico desde 2017, com as edições cariocas mais recentes em 2022 e 2024, ao longo de dois fins de semana de setembro."
+ },
+ "rock-in-rio-lisboa": {
+  "blurb": "a edição lisboeta do Rock in Rio, no Parque Tejo — realizada nos anos pares"
+ },
+ "rock-in-roma": {
+  "blurb": "uma temporada de concertos de verão no Ippodromo delle Capannelle, em Roma"
+ },
+ "rock-the-mountain": {
+  "blurb": "um festival de música na serra, em Petrópolis, perto do Rio de Janeiro",
+  "context": "Realizado desde 2013 no parque municipal do distrito de Itaipava, em Petrópolis, e, nos últimos anos, em novembro, fica no alto da Serra dos Órgãos, onde as noites são bastante mais frescas do que no litoral lá em baixo."
+ },
+ "rock-werchter": {
+  "blurb": "um dos festivais de rock mais aclamados da Europa, nos campos de Werchter"
+ }
+}

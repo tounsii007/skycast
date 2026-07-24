@@ -1,0 +1,175 @@
+{
+ "christmas-market-prague": {
+  "name": "Târgurile de Crăciun din Praga",
+  "blurb": "târgurile din Piața Orașului Vechi și din Piața Wenceslas, la poalele unui brad uriaș"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "„Capitala Crăciunului” — unul dintre cele mai vechi târguri de Crăciun din Europa, din 1570"
+ },
+ "christmas-market-vienna": {
+  "blurb": "marele târg din Rathausplatz, în fața primăriei Vienei"
+ },
+ "cincinnati-open": {
+  "blurb": "turneul Cincinnati Open de lângă Mason, în Ohio — tenis pe hard în aerul cald și umed al Midwestului"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "una dintre cele mai mari procesiuni catolice din lume, care adună milioane de oameni pe străzile din Belém",
+  "context": "Desfășurată în a doua duminică din octombrie încă din 1793, procesiunea poartă chipul Maicii Domnului din Nazaret de la catedrala Sé, din Cidade Velha, până la bazilică, tras cu o frânghie lungă de circa 400 de metri."
+ },
+ "city-splash": {
+  "blurb": "un festival de reggae, dancehall și afrobeats în Brockwell Park, în sudul Londrei"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "concerte de muzică clasică și crossover în aer liber, în piața Gendarmenmarkt din Berlin"
+ },
+ "clockenflap": {
+  "blurb": "cel mai mare festival de muzică și arte din Hong Kong, pe faleza Central Harbourfront",
+  "context": "Festivalul a debutat la Cyberport în ianuarie 2008, s-a mutat pe faleza West Kowloon între 2011 și 2015, iar de atunci se ține în Central Harbourfront Event Space; pe lângă muzică, programul cuprinde proiecții de film, instalații de artă și o zonă dedicată copiilor."
+ },
+ "coachella": {
+  "blurb": "festivalul de muzică și arte din deșert, la Indio, în California, întins pe două weekenduri"
+ },
+ "cologne-carnival": {
+  "name": "Carnavalul din Köln",
+  "blurb": "cel mai mare carnaval stradal din Germania — „al cincilea anotimp” culminează în Karnevalstage, la Köln"
+ },
+ "colours-of-ostrava": {
+  "blurb": "un festival de muzică și arte găzduit printre vechile hale siderurgice de la Dolní Vítkovice, în Ostrava"
+ },
+ "comic-con-san-diego": {
+  "blurb": "cea mai mare convenție de cultură pop din lume, la San Diego Convention Center"
+ },
+ "commonwealth-games-2026": {
+  "name": "Jocurile Commonwealth-ului Glasgow 2026",
+  "blurb": "o ediție restrânsă a Jocurilor Commonwealth-ului, desfășurată în patru arene din Glasgow"
+ },
+ "concert-at-sea": {
+  "blurb": "un festival olandez de pop și rock pe digul Brouwersdam, la malul mării, în Zeelanda"
+ },
+ "concrete-and-grass": {
+  "blurb": "un festival de muzică indie și alternativă la Shanghai",
+  "context": "Înființat în 2015 de promotorul shanghaiez Split Works și găzduit pe terenurile clubului Shanghai Rugby Football Club, afișul celor două zile alătură trupe chineze precum Carsick Cars unor invitați străini ca Thurston Moore și Stephen Malkmus."
+ },
+ "conges-annules": {
+  "blurb": "o lună de concerte alternative la Rotondes, în orașul Luxemburg"
+ },
+ "copenhagen-marathon": {
+  "name": "Maratonul de la Copenhaga",
+  "blurb": "un maraton plat de la sfârșitul primăverii, prin capitala Danemarcei"
+ },
+ "corona-capital": {
+  "blurb": "cel mai mare festival de rock, pop și indie din Mexic, pe Autódromo Hermanos Rodríguez",
+  "context": "Prima ediție a durat o singură zi, în octombrie 2010, la Curva 4 a circuitului Autódromo Hermanos Rodríguez; de atunci a crescut până la un weekend de noiembrie cu mai multe scene, care mizează mai ales pe trupe de chitară britanice și americane."
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "ediția de la Guadalajara a festivalului Corona Capital",
+  "context": "Lansată în 2018 ca pandant de mai al festivalului din Ciudad de México, merge pe același circuit indie și pop; din 2022 se ține la Valle VFG, un teren deschis din Tlajomulco de Zúñiga, la sud de oraș."
+ },
+ "cosquin-folklore": {
+  "blurb": "cel mai important festival de muzică folclorică din Argentina, nouă nopți în Plaza Próspero Molina din Cosquín",
+  "context": "Prima ediție, din ianuarie 1961, a avut scena ridicată de-a curmezișul drumului național care traversează localitatea; astăzi festivalul se ține într-o piață a cărei scenă principală poartă numele lui Atahualpa Yupanqui, iar peñas din valea Punilla cântă mai departe după încheierea programului fiecărei nopți."
+ },
+ "cosquin-rock": {
+  "blurb": "un mare festival de rock argentinian, în apropiere de Córdoba",
+  "context": "Născut în 2001 în Plaza Próspero Molina din Cosquín, festivalul a depășit măsura orașului și din 2011 ocupă aerodromul de la Santa María de Punilla, la câțiva kilometri spre sud, cu mai multe scene care merg în paralel."
+ },
+ "countdown-japan": {
+  "blurb": "uriașul festival de rock de sfârșit de an de la Makuhari Messe, în Chiba, care numără invers până la Anul Nou",
+  "context": "Organizat din 2003 de editura de reviste Rockin'On, festivalul umple halele de expoziție legate între ele de la Makuhari Messe, în Chiba; din 2007 ține patru zile, începând cu 28 decembrie, iar concertele de final trec de miezul nopții, în anul nou."
+ },
+ "creamfields": {
+  "blurb": "un festival uriaș de muzică dance la Daresbury, în Cheshire"
+ },
+ "creamfields-ba": {
+  "blurb": "ediția argentiniană a festivalului de muzică electronică Creamfields, la Buenos Aires",
+  "context": "Prima ediție, din noiembrie 2001, s-a ținut pe hipodromul din San Isidro; anii următori s-au mutat pe Autódromo Oscar y Juan Gálvez, apoi în Parque de la Ciudad din Villa Soldati, în sudul capitalei."
+ },
+ "criterium-du-dauphine": {
+  "blurb": "o săptămână de etape montane prin Alpii francezi, în chip de încălzire pentru Turul Franței"
+ },
+ "cross-the-tracks": {
+  "blurb": "un festival de jazz, funk și soul în Brockwell Park, în sudul Londrei"
+ },
+ "cruilla-festival": {
+  "blurb": "un festival de muzică eclectic în Parc del Fòrum din Barcelona"
+ },
+ "ctm-festival": {
+  "blurb": "un festival de muzică electronică și experimentală îndrăzneață, răspândit prin cluburile și sălile Berlinului"
+ },
+ "cubadisco": {
+  "blurb": "târgul internațional de muzică și gala de premii a Cubei, cu concerte în toată Havana",
+  "context": "Organizat din 1997, îmbină un târg de mai al industriei discografice cubaneze cu premiile Premio Cubadisco; fiecare ediție este dedicată unei țări invitate și unui gen muzical, iar concertele se răspândesc prin toată Havana."
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "un festival care adună ce are mai bun rockul chilian, la Santiago",
+  "context": "Prima ediție, din 2007, s-a ținut pe Estadio Nacional; de atunci festivalul a mai folosit hipodromul Club Hípico și Parque Bicentenario din Cerrillos și s-a lărgit dincolo de rock, cuprinzând reggae, hip-hop, punk și muzică electronică."
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "vestitele cursuri de vară și festivalul de muzică contemporană și nouă de la Darmstadt"
+ },
+ "dcode-festival": {
+  "blurb": "un festival indie și rock de o zi, în campusul Complutense din Madrid"
+ },
+ "defqon-1": {
+  "blurb": "cel mai mare festival de hardstyle din lume, la Biddinghuizen, în Flevoland"
+ },
+ "deichbrand-festival": {
+  "blurb": "un festival de rock, pop și muzică electronică lângă coasta Mării Nordului, la Cuxhaven"
+ },
+ "dekmantel": {
+  "blurb": "un festival influent de muzică electronică underground în Amsterdamse Bos"
+ },
+ "dgtl-festival": {
+  "blurb": "un festival de techno și house cu un pas înaintea vremii, pe cheiul NDSM din Amsterdam, de Paște"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "o tradiție zgomotoasă de muzică și dans de Anul Nou, cu diavoli pe străzile din Píllaro",
+  "context": "Píllaro se află în provincia Tungurahua, la nord-est de Ambato; între 1 și 6 ianuarie, cete venite din barrios din jur intră dansând în oraș, cu măști de diavol cu coarne, modelate din hârtie și pastă. În 2009, Ecuadorul a declarat tradiția patrimoniu național imaterial."
+ },
+ "dimajazz-constantine": {
+  "blurb": "un festival internațional de jazz în orașul Constantine, cocoțat pe stânci",
+  "context": "Înființat în 2003 de asociația muzicală Limma și de bateristul Aziz Djemame, festivalul a pornit la teatrul regional din Constantine și s-a mutat în 2011 la Palatul Culturii, cu concerte gratuite în aer liber și masterclass-uri alături."
+ },
+ "distant-heat": {
+  "blurb": "un festival de muzică electronică în aer liber, sub cerul înstelat al deșertului Wadi Rum",
+  "context": "Petrecere de dans electronic care ținea toată noaptea, într-o joi de la sfârșitul lui iulie, s-a desfășurat de-a lungul anilor 2000 între formațiunile de gresie aflate la circa 60 km est de Aqaba și a adus DJ de trance precum Armin van Buuren; ediția din 2010 s-a mutat chiar în Aqaba."
+ },
+ "diwan-bechar": {
+  "blurb": "un festival de muzică de transă diwan (gnawa) la Béchar, orașul-poartă către Sahara",
+  "context": "Ținut din 2007 și găzduit la Béchar, în regiunea Saoura, festivalul își trece trupele printr-un concurs național în edițiile din mai; ceremoniile derdba ale muzicii diwan, care durează toată noaptea, sunt purtate de lăuta goumbri și de castanietele de fier qraqeb."
+ },
+ "djemila-festival": {
+  "blurb": "un festival de muzică de vară în mijlocul ruinelor romane de la Djémila",
+  "context": "Serile sale de cântec arab și algerian din august s-au ținut multă vreme în Place des Sévères, în interiorul orașului roman Cuicul, dar din 2012 au fost mutate pe un teren de lângă muzeul sitului, pentru a cruța ruinele."
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "festivalul cultural al Djerbei, care sărbătorește legenda homerică a insulei ca tărâm al lotofagilor"
+ },
+ "doha-jazz-festival": {
+  "blurb": "un festival internațional de jazz la amfiteatrul Katara din Doha",
+  "context": "Amfiteatrul Katara este o cupă de marmură sub cerul liber, de circa 3.275 de metri pătrați, cu până la 5.000 de locuri, pe coasta de est a orașului Doha, între West Bay și The Pearl; fiind lipsit de acoperiș, stagiunea sa de concerte cade în lunile mai răcoroase de iarnă, nu în vara necruțătoare de la Doha."
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "un festival de călărie gaucho și muzică folclorică la Jesús María, în Córdoba",
+  "context": "Ținut din ianuarie 1966 în Anfiteatro José Hernández, se întinde pe zece nopți consecutive în prima jumătate a lunii și alternează rundele de jineteada — gaucho care încalecă cai nedresați — cu recitaluri folclorice pe scenă."
+ },
+ "dougga-festival": {
+  "blurb": "muzică clasică și tunisiană în teatrul roman al vechiului oraș Dougga"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "un prestigios festival de muzică clasică hindustană, care ține toată noaptea, la Kolkata",
+  "context": "Înființat în 1952 și numit după strada din sudul orașului Kolkata unde s-a adunat prima oară, sub patronajul lui Narendra Singh Singhi, festivalul umple astăzi sala Nazrul Mancha, cu 2.400 de locuri, iar recitalurile se prelungesc peste noapte, până în zori."
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "un festival intim de muzică și arte la Beuningen, lângă Nijmegen"
+ },
+ "download-festival": {
+  "blurb": "cel mai mare festival de rock și metal din Regatul Unit, la Donington Park"
+ },
+ "download-madrid": {
+  "blurb": "ediția spaniolă a festivalului de rock și metal Download, la Madrid"
+ },
+ "dreambeach": {
+  "blurb": "un festival de muzică electronică pe litoralul Almeríei, la Villaricos"
+ }
+}

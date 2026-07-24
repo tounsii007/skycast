@@ -1,0 +1,190 @@
+{
+ "festival-del-danzon": {
+  "blurb": "Küba'nın ağırbaşlı ulusal dansı danzónun doğduğu Matanzas'ta düzenlenen bir danzón festivali",
+  "context": "İlk danzón sayılan “Las Alturas de Simpson”, Miguel Faílde'nin elinden 1 Ocak 1879'da Matanzas'taki Liceo Artístico y Literario'da, yani bugünkü Sala de Conciertos José White'ta çaldı; çiftler bu dansı şehrin salonlarında hâlâ oynuyor."
+ },
+ "festival-due-mondi-spoleto": {
+  "blurb": "Umbria tepelerindeki Spoleto'nun müzik, opera, dans ve tiyatro festivali"
+ },
+ "festival-f-faro": {
+  "blurb": "Algarve'deki Faro'nun eski şehrine yayılan ücretsiz bir festival"
+ },
+ "festival-guitarra-cordoba": {
+  "blurb": "Endülüs şehri Córdoba'da düzenlenen uluslararası bir gitar festivali – flamenko, klasik ve daha fazlası"
+ },
+ "festival-huaso-olmue": {
+  "blurb": "kırsal kasaba Olmué'de düzenlenen, sevilen bir Şili halk ve popüler müziği festivali",
+  "context": "İlk kez 29 Ocak – 1 Şubat 1970'te düzenlenen festival, La Campana Ulusal Parkı yakınındaki Olmué'de bulunan El Patagual amfitiyatrosunu doldurur; halk ve popüler müziği, doğaçlama dize geleneğini sürdüren payadorlarla buluşturur."
+ },
+ "festival-internacional-cultura": {
+  "blurb": "Sucre ile Potosí arasında düzenlenen bir müzik ve sanat festivali",
+  "context": "İlk kez Eylül 1990'da Sucre'de dokuz gün boyunca düzenlenen festival, sonradan Sucre ve Potosí'yi iki merkez edinen, iki yılda bir yinelenen bir etkinlik olarak kurumsallaştı; Bolivyalı sanatçıları yurt dışından gelen tiyatro, dans ve müzik topluluklarıyla bir araya getiriyor."
+ },
+ "festival-jazz-la-paz": {
+  "blurb": "yüksek rakımlı Bolivya başkentinde düzenlenen uluslararası bir caz festivali",
+  "context": "Festijazz adıyla bilinen festival 1987'de başladı ve her eylül ayında düzenleniyor; Bolivyalı müzisyenleri Amerika kıtasından, Avrupa'dan, Asya'dan ve Afrika'dan gelen konuklarla buluşturuyor, 2009'dan itibaren Cochabamba'ya ve başka Bolivya şehirlerine de yayıldı."
+ },
+ "festival-josone": {
+  "blurb": "sahil beldesi Varadero'daki Josone parkında düzenlenen bir rumba, caz ve son festivali",
+  "context": "İlk kez 2018'de, sanat yönetmenliğini şarkıcı Issac Delgado'nun üstlendiği festival, Varadero sahilinin biraz gerisinde kalan göl kıyısındaki bahçe Parque Josone'de düzenleniyor; rumba, caz ve son konserleri gece geç saatlere kadar sürüyor."
+ },
+ "festival-longina": {
+  "blurb": "Santa Clara'da besteci Manuel Corona onuruna düzenlenen bir trova festivali",
+  "context": "1996'dan bu yana her ocak ayında Santa Clara'da düzenlenen festival, adını Corona'nın “Longina” şarkısından alıyor ve 9 Ocak'ta, bestecinin ve Longina O'Farrill'in gömülü olduğu Caibarién mezarlığına yapılan bir ziyaretle açılıyor."
+ },
+ "festival-marvin": {
+  "blurb": "Meksiko'nun Roma ve Condesa mahallelerindeki mekânlara yayılan, yeni isimleri tanıtan bir kent festivali",
+  "context": "Müzik dergisi Marvin tarafından 2011'de başlatılan festival, mayısta tek bir biletle işliyor: gruplar öğleden sonradan geceye kadar birkaç sokak arayla dizilmiş barlarda, kulüplerde ve küçük salonlarda çalıyor, izleyiciler de mekân mekân yürüyor."
+ },
+ "festival-medina-tunis": {
+  "blurb": "ramazan ayı boyunca Tunus medinasının tarihî saraylarında malouf ve Arap-Endülüs müziği geceleri"
+ },
+ "festival-nabeul": {
+  "blurb": "Akdeniz kıyısında verilen konserleriyle Cap Bon kasabası Nabeul'ün yaz festivali"
+ },
+ "festival-nuevas-bandas": {
+  "blurb": "Karakas'ta düzenlenen, Venezuela'nın yükselen rock ve alternatif gruplarına açılan en önemli festivali",
+  "context": "1991'de Karakas'ta şehrin pop gruplarını tanıtmak amacıyla kurulan festivali, Félix Allueva'nın yönetimindeki Fundación Nuevas Bandas yürütüyor; Los Amigos Invisibles, Zapato 3, Caramelos de Cianuro ve Rawayana bu sahneden geçti."
+ },
+ "festival-pina-colada": {
+  "blurb": "orta Küba'daki Ciego de Ávila'da düzenlenen bir trova ve popüler müzik festivali",
+  "context": "Arnaldo y su Talismán grubunun lideri Arnaldo Rodríguez tarafından kurulan ve onun başkanlığında yürütülen festival, Morón'u da kapsayacak biçimde Ciego de Ávila eyaletine yayılıyor; konserlerin yanında tiyatro, dans ve panel tartışmalarına da yer veriyor."
+ },
+ "festival-rai-oran": {
+  "blurb": "Oran'da doğan müzik raï'nin kendi şehrinde düzenlenen festivali",
+  "context": "Konserler, 1994'te Oran'da vurularak öldürülen raï şarkıcısı Cheb Hasni'nin – asıl adıyla Hasni Chakroun'un – adını taşıyan açık hava mekânı Théâtre de verdure'de veriliyor; şehirdeki ilk raï festivali 1985'te düzenlenmişti."
+ },
+ "festival-sfax": {
+  "blurb": "Tunus'un ikinci büyük şehri Sfax'ın yaz müzik ve sanat festivali"
+ },
+ "festival-vendimia-ica": {
+  "blurb": "güneydeki çölde música criolla, pisco ve dansla kutlanan Ica bağbozumu festivali",
+  "context": "Fikir 1958'de yerel bir gazeteden çıktı, festival 1965'ten beri uluslararası olarak anılıyor. Lima'nın güneyindeki çöl vadisinde mart ayında düzenlenen etkinliğin merkezinde üzüm çiğneme, pisco tadımı ve bir bağbozumu kraliçesi yer alıyor."
+ },
+ "fete-de-la-musique": {
+  "blurb": "Fransa'da doğan, yaz gündönümünde kutlanan dünya çapındaki ücretsiz açık hava müziği günü"
+ },
+ "fete-de-la-musique-amman": {
+  "blurb": "dünya çapındaki yaz ortası müzik gününün Amman ayağı; şehrin dört bir yanında ücretsiz konserler",
+  "context": "Ürdün'deki Institut français'nin Fransa Büyükelçiliği ve Friends of Jordan Festivals ile birlikte düzenlediği Amman ayağı, Selahaddin Parkı'nda açık sahnenin de yer aldığı beş saatlik ücretsiz bir akşam programı sunuyor; dünya çapındaki gün 1982'de Paris'te başlamıştı."
+ },
+ "fete-de-la-musique-berlin": {
+  "blurb": "dünya çapındaki yaz ortası müzik gününün Berlin ayağı; şehrin dört bir yanında ücretsiz konserler"
+ },
+ "fib-benicassim": {
+  "blurb": "Costa del Azahar kıyısındaki Benicàssim'de, deniz kenarında düzenlenen bir indie ve pop festivali"
+ },
+ "field-day-london": {
+  "blurb": "Londra'nın güneyindeki bir parkta uzun yıllardır düzenlenen bir elektronik müzik festivali"
+ },
+ "fiesta-de-la-candelaria": {
+  "blurb": "Titicaca Gölü kıyısındaki Puno'da binlerce dansçıyla kutlanan, UNESCO listesindeki bir müzik festivali",
+  "context": "UNESCO, Puno şenliğini 2014'te somut olmayan kültürel miras listesine aldı. Şubat ayındaki iki yarışma – önce yerli danslar, ardından kostümlü mestizo toplulukları – Titicaca Gölü kıyısında 3.823 metre yükseklikte duran Estadio Enrique Torres Belón'u doldurur."
+ },
+ "fiesta-de-la-musica-lima": {
+  "blurb": "dünya çapındaki ücretsiz müzik gününün Peru ayağı; 21 Haziran'da Lima'da",
+  "context": "İlk kez 21 Haziran 1982'de Fransa'da düzenlenen Fête de la Musique'in izinde, Lima'nın ilçelerine yayılan ücretsiz açık hava konserleri veriliyor. Güney yarımkürede bu tarih kışın ortasına, kıyının garúa denen gri bulut örtüsünün altına denk geliyor."
+ },
+ "fiesta-de-la-musica-quito": {
+  "blurb": "dünya çapındaki ücretsiz müzik gününün 21 Haziran'da kutlanan Ekvador ayağı",
+  "context": "Quito ayağını, yirmi beş yılı aşkın süredir düzenleyen Alianza Francesa yürütüyor; 1982'de Fransa'da başlayan Fête de la Musique'in izinde, ücretsiz konserler, atölyeler ve söyleşiler haziranda 21'inin çevresindeki birkaç güne yayılıyor."
+ },
+ "fiesta-de-la-tirana": {
+  "blurb": "kuzeyin en ucundaki çöl köyü La Tirana'da müzik ve diablada danslarıyla kutlanan devasa bir festival",
+  "context": "Köy, Iquique'nin iç kesiminde Pampa del Tamarugal'da yer alır; kutlamalar yaklaşık 10–20 Temmuz arasında sürer ve Virgen del Carmen yortusuna denk gelen 16'sında doruğa çıkar. Maskeli diablada toplulukları, hac kilisesinin önündeki meydanda dans eder."
+ },
+ "fiesta-de-la-vendimia": {
+  "blurb": "yamaçtaki bir amfitiyatroda müzik, dans ve ışıkla kutlanan görkemli Mendoza bağbozumu festivali",
+  "context": "1936'ya uzanan kutlama birkaç güne yayılır: önce süslü platformların sokaklardan geçtiği Vía Blanca ve Carrousel geçit törenleri, ardından Parque General San Martín'deki ana gösteri gelir; gösteri, bağbozumu kraliçesinin taç giymesiyle sona erer."
+ },
+ "fiesta-de-san-benito": {
+  "blurb": "Maracaibo Gölü'nün güneyindeki kasabalarda Aziz Benedikt için düzenlenen chimbángeles davul festivali",
+  "context": "Bobures, Maracaibo Gölü'nün güney kıyısında yer alır; buradaki chimbángueles davulları, köleleştirilmiş insanların taşıdığı Afrika geleneklerinden gelir. Koruyucu aziz günleri 27 Aralık'tan 6 Ocak'a kadar sürer, aziz tasviri Bobures, El Batey, Las Dolores ve Ceuta'dan geçirilir."
+ },
+ "fiesta-de-san-juan": {
+  "blurb": "merkezi Curiepe olan, Barlovento kıyısının UNESCO listesindeki Afro-Venezuela davul festivali",
+  "context": "Karakas'ın doğusundaki Barlovento'da yer alan Curiepe, 1721 dolaylarında özgür siyahlar tarafından kuruldu. 23 Haziran'ın davullarıyla başlayan gece nöbeti, 25'indeki alaya kadar sürer; mina ve curbata davulları laures denen sopalarla çalınır."
+ },
+ "fiesta-de-san-juan-iquitos": {
+  "blurb": "Iquitos'ta música amazónica ve danslarla kutlanan, Peru Amazonu'nun büyük festivali",
+  "context": "Vaftizci Yahya'nın yortusu olan 24 Haziran'da Amazon halkı, azizin suyu kutsadığına inanarak baño bendito denen ayinle nehirlerde yıkanır. Dansçılar, hediyelerle donatılmış bir palmiye olan humisha'nın çevresinde döner; herkes bijao yaprakları içinde pişirilen pirinç ve tavuktan oluşan juane yer."
+ },
+ "fiesta-de-san-roque": {
+  "blurb": "chunchos dansçıları ve onların kendine özgü müziğiyle Tarija'nın büyük festivali",
+  "context": "Chunchos, birinin sağlığı için adanan bir adağı yerine getirmek üzere dans eden promesantelerdir; ipekle örtülü tüylü başlıklar altında, her biri uzun ve tüylü bir ok taşıyarak azize ağustos ve eylül boyunca Tarija sokaklarında eşlik eder."
+ },
+ "fiesta-del-chamame": {
+  "blurb": "Corrientes'te düzenlenen, Arjantin litoralinin UNESCO listesindeki müziği chamaméye adanmış bir festival",
+  "context": "Türe biçim veren bandoneon ustasının adını taşıyan Anfiteatro Mario del Tránsito Cocomarola'da geçen on ocak gecesi, Corrientes ile komşu eyaletlerden müzisyen ve dansçıları Paraguay, Uruguay ve Brezilya'dan gelen heyetlerle bir araya getirir."
+ },
+ "fiesta-del-fuego": {
+  "blurb": "Santiago de Cuba'da düzenlenen Karayip müziği, dansı ve kültürü festivali",
+  "context": "İlk kez Nisan 1981'de düzenlenen ve Casa del Caribe araştırma merkezi tarafından Kültür Bakanlığı ile birlikte yürütülen festival, bugün temmuzun ilk haftasında Santiago'yu doldurur ve deniz kıyısında yakılan Quema del Diablo ile sona erer."
+ },
+ "fiesta-del-gran-poder": {
+  "blurb": "La Paz'ın en büyük folklor geçidi – şehrin içinden geçen morenada, caporales ve bando takımları",
+  "context": "Folklorik entrada, merkezin yukarısındaki Ch'ijini semtinin kardeşlik topluluklarının derneklerini kurduğu 1974'e dayanır; 1975'te ilk kez El Prado'ya ulaştı, güzergâh bugün altı kilometreyi aşıyor."
+ },
+ "fiesta-del-tambor": {
+  "blurb": "Havana'nın Afro-Küba perküsyonu, rumbası ve dansı festivali",
+  "context": "Davulcu Giraldo Piloto tarafından kurulan ve yönetilen festival, perküsyoncunun anısına “Guillermo Barreto in Memoriam” alt başlığını taşıyor; Havana'da bateri, tumbadora, bongó, pailas ve batá dallarında yarışmaların yanı sıra dans dersleri ve konserler düzenleniyor."
+ },
+ "fiesta-mama-negra": {
+  "blurb": "Merhamet Meryem Ana onuruna düzenlenen, müzik, kostüm ve dans dolu coşkulu Latacunga geçidi",
+  "context": "Latacunga, Cotopaxi yanardağının eteğinde yer alır; alayın kökeni on sekizinci yüzyıldaki bir püskürmenin ardından adanan bir adağa dayandırılır. Kostümlü bir erkeğin at üstünde canlandırdığı Mama Negra'nın kendisi, Ángel de la Estrella, Rey Moro, Abanderado ve Capitán ile birlikte alayın başını çeker."
+ },
+ "fiestas-de-quito": {
+  "blurb": "Quito'nun kuruluş şenlikleri – 6 Aralık çevresinde konserler, serenatalar ve müzik",
+  "context": "Bu tarih, şehrin 6 Aralık 1534'te İspanyollarca kurulmasını anıyor; müzik grupları yanları açık chiva otobüsleriyle sokakları dolaşıyor, köşe başlarında canelazo satılıyor, cuarenta kâğıt turnuvaları oynanıyor ve sömürge döneminden kalma La Ronda sokağı her gece doluyor."
+ },
+ "fifty-first-state": {
+  "blurb": "Londra'nın kuzeyindeki Trent Park'ta düzenlenen bir house ve dans müziği festivali"
+ },
+ "firenze-rocks": {
+  "blurb": "Floransa'daki Cascine parkında yer alan Visarno Arena'da düzenlenen, İtalya'nın en büyük rock festivali"
+ },
+ "fl1-life": {
+  "blurb": "Vaduz'daki Rheinpark Stadion'da düzenlenen, Lihtenştayn'ın en büyük pop ve rock festivali"
+ },
+ "flow-fest": {
+  "blurb": "Meksiko'daki Autódromo Hermanos Rodríguez'de düzenlenen bir reggaeton ve şehir müziği festivali",
+  "context": "İlk kez 2019'da, merkezin doğusundaki Iztacalco'da bulunan Magdalena Mixhuca spor kompleksi içindeki Autódromo Hermanos Rodríguez'in Curva 4 bölümünde düzenlendi; yılın sonlarına doğru bir hafta sonu boyunca Latin şehir müziği sanatçılarını bir araya getiriyor."
+ },
+ "flow-festival": {
+  "blurb": "Helsinki'de eski bir elektrik santrali alanında düzenlenen bir şehir müziği ve sanat festivali"
+ },
+ "fm4-frequency": {
+  "blurb": "St. Pölten'deki Green Park'ta düzenlenen bir rock ve pop festivali"
+ },
+ "food-for-your-senses": {
+  "blurb": "Lüksemburg şehrinin yakınındaki Roeser'de düzenlenen ücretsiz, alternatif bir açık hava festivali"
+ },
+ "formula-1-abu-dhabi": {
+  "name": "Abu Dabi Grand Prix'si",
+  "blurb": "Yas Marina Pisti'nde koşulan, sezonu kapatan Abu Dabi Grand Prix'si",
+  "context": "2009'dan bu yana Yas Adası'nda, Hermann Tilke imzalı Yas Marina Pisti'nde koşulan yarış gün ışığında başlayıp ışıklandırma altında sona eriyor; pist W Abu Dhabi otelinin altından geçiyor, pit çıkışı ise pistin altındaki bir tünelden ilerliyor."
+ },
+ "formula-1-australia": {
+  "name": "Avustralya Grand Prix'si",
+  "blurb": "Melbourne'deki Albert Park çevresinde koşulan, sezonu açan Avustralya Grand Prix'si",
+  "context": "Formula 1, 1996'dan bu yana burada, şehir merkezinin hemen güneyindeki Albert Park Gölü'nün çevresinde kamuya açık yolları izleyen geçici bir pistte yarışıyor; bariyerler, üst geçitler ve tribünler yaklaşık iki ay önceden kuruluyor, sonrasında sökülmeleri de altı hafta kadar sürüyor."
+ },
+ "formula-1-austria": {
+  "name": "Avusturya Grand Prix'si",
+  "blurb": "Spielberg'de, Steiermark tepelerindeki Red Bull Ring'de koşulan Avusturya Grand Prix'si"
+ },
+ "formula-1-azerbaijan": {
+  "name": "Azerbaycan Grand Prix'si",
+  "blurb": "Hazar kıyısı boyunca uzanan Bakü Şehir Parkuru'nda koşulan Azerbaycan Grand Prix'si",
+  "context": "İlk kez 2016'da Avrupa Grand Prix'si adıyla koşulan 6,003 kilometrelik şehir parkuru, ortaçağdan kalma Eski Şehir surlarının yanındaki yokuşta 7,6 metreye kadar daralıyor, ardından Neftçiler Caddesi boyunca uzanan 2,2 kilometrelik düzlükle başlangıç çizgisine dönüyor."
+ },
+ "formula-1-bahrain": {
+  "name": "Bahreyn Grand Prix'si",
+  "blurb": "Sakhir yakınlarındaki çölde kurulu Bahreyn Uluslararası Pisti'nde koşulan Bahreyn Grand Prix'si",
+  "context": "İlk kez 2004'te, Formula 1'in Orta Doğu'daki ilk yarışı olarak koşuldu; Tilke imzalı pist Manama'nın güneyinde açık çölde yer alıyor ve çevredeki kuma püskürtülen yapıştırıcı, kumun asfalta savrulmasını önlüyor. Yarış 2014'ten bu yana ışıklandırma altında düzenleniyor."
+ },
+ "formula-1-belgium": {
+  "name": "Belçika Grand Prix'si",
+  "blurb": "Spa-Francorchamps'ta koşulan, hızıyla ve ani yağmurlarıyla ünlü Belçika Grand Prix'si"
+ }
+}

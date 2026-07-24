@@ -1,0 +1,177 @@
+{
+ "tokyo-idol-festival": {
+  "blurb": "el mayor festival de música idol del mundo, en el paseo marítimo de Odaiba, en Tokio",
+  "context": "Celebrado por primera vez en 2010 en Shinagawa y organizado por Fuji TV, al año siguiente se trasladó a las islas ganadas al mar de Odaiba y Aomi, donde más de doscientos grupos ofrecen actuaciones breves a lo largo de un fin de semana de agosto."
+ },
+ "tokyo-jazz-festival": {
+  "blurb": "el gran festival internacional de jazz de Japón, en Tokio",
+  "context": "Nacido en 2002 en el Estadio de Tokio y organizado por la cadena NHK junto con el diario Nikkei, desde entonces se celebra bajo techo: durante una década en el Tokyo International Forum de Yūrakuchō y más tarde en torno al NHK Hall de Shibuya."
+ },
+ "tokyo-marathon": {
+  "blurb": "un World Marathon Major por el corazón de Tokio, con un tiempo por lo general frío y seco",
+  "name": "Maratón de Tokio"
+ },
+ "tomavistas": {
+  "blurb": "un festival indie en el parque Tierno Galván de Madrid"
+ },
+ "tomorrowland-boom": {
+  "blurb": "el mayor festival de música electrónica del mundo, celebrado en Boom, cerca de Amberes"
+ },
+ "tomorrowland-brasil": {
+  "blurb": "la edición brasileña de Tomorrowland, en Itu, cerca de São Paulo",
+  "context": "Se celebra en el Parque Maeda, una finca agrícola y de ocio a las afueras de Itu, a unos 100 kilómetros de São Paulo; tras las ediciones de 2015 y 2016 quedó interrumpido, regresó en octubre de 2023 y desde entonces se repite cada octubre."
+ },
+ "tons-of-rock": {
+  "blurb": "el mayor festival de rock y metal de Noruega, en Ekebergsletta, en Oslo"
+ },
+ "torino-jazz-festival": {
+  "blurb": "un festival de jazz primaveral repartido por el centro histórico de Turín"
+ },
+ "tour-de-france": {
+  "blurb": "la mayor carrera del ciclismo — tres semanas alrededor de Francia, con final en los Campos Elíseos de París",
+  "name": "Tour de Francia"
+ },
+ "tour-de-suisse": {
+  "blurb": "una carrera por etapas alpina a través de Suiza, la otra gran prueba de preparación para el Tour de Francia",
+  "name": "Vuelta a Suiza"
+ },
+ "tour-of-flanders": {
+  "blurb": "el Ronde van Vlaanderen — repechos adoquinados y tiempo primaveral flamenco, con final en Oudenaarde",
+  "name": "Tour de Flandes"
+ },
+ "traumzeit-festival": {
+  "blurb": "un festival de indie, jazz y músicas del mundo en el Landschaftspark Duisburg-Nord"
+ },
+ "trena-festival": {
+  "blurb": "un festival de música en las diminutas islas de Træna, en pleno mar del círculo polar ártico"
+ },
+ "trnsmt-festival": {
+  "blurb": "un festival de música en pleno centro de Glasgow, en Glasgow Green"
+ },
+ "tropico-festival": {
+  "blurb": "un festival de música de formato reducido en las playas del Pacífico de Acapulco",
+  "context": "Se celebra cada diciembre desde 2013 en el Pierre Mundo Imperial, un complejo hotelero de Playa Revolcadero, en la zona Diamante, al sureste del viejo Acapulco, con escenarios montados en la playa y en los jardines del hotel."
+ },
+ "tunisia-independence-day": {
+  "blurb": "la fiesta nacional de Túnez, que conmemora la independencia de Francia en 1956",
+  "name": "Día de la Independencia de Túnez"
+ },
+ "tunisia-republic-day": {
+  "blurb": "el aniversario de la proclamación de la República Tunecina en 1957",
+  "name": "Día de la República de Túnez"
+ },
+ "tuska-open-air": {
+  "blurb": "el mayor festival de heavy metal de Finlandia, en Suvilahti, en Helsinki"
+ },
+ "twiza-tlemcen": {
+  "blurb": "un festival de músicas y culturas mediterráneas y amazigh en Tremecén",
+  "context": "Twiza es la palabra amazigh que designa el trabajo comunitario, la aldea entera saliendo a construir o a cosechar como un solo cuerpo. Tremecén, capital de los sultanes zayyánidas desde el siglo XIII, se extiende al pie de sus montañas, cerca de la frontera con Marruecos."
+ },
+ "uberjazz": {
+  "blurb": "un festival de jazz arriesgado en el centro artístico Kampnagel de Hamburgo"
+ },
+ "ultra-europe": {
+  "blurb": "la edición europea de Ultra, un festival de música electrónica en la costa dálmata, en Split"
+ },
+ "ultra-japan": {
+  "blurb": "la edición japonesa de Ultra, en el paseo marítimo de Odaiba, en Tokio",
+  "context": "La filial japonesa del Ultra Music Festival de Miami se estrenó en septiembre de 2014 en los terrenos ganados al mar de Odaiba, donde se levanta junto a la bahía de Tokio un recinto temporal llamado Ultra Park para un fin de semana de sesiones de baile."
+ },
+ "ultra-korea": {
+  "blurb": "la edición coreana de Ultra, en el Estadio Olímpico de Seúl",
+  "context": "La edición coreana se estrenó a lo largo de dos días en agosto de 2012, pasó a junio al año siguiente y creció hasta los tres días a partir de 2016; se celebra en el complejo deportivo de Jamsil, cuyo Estadio Olímpico fue el escenario principal de los Juegos de 1988."
+ },
+ "ultra-miami": {
+  "blurb": "el Ultra original, festival de música electrónica en el Bayfront Park del centro de Miami"
+ },
+ "umbria-jazz": {
+  "blurb": "uno de los festivales de jazz más importantes del mundo, en la ciudad de Perugia, encaramada en su colina"
+ },
+ "universo-paralello": {
+  "blurb": "un festival de psytrance de fin de año en una playa remota del sur de Bahía",
+  "context": "Se celebra en la Praia de Pratigi, en Ituberá, y transcurre durante el paso de año en un tramo aislado de la costa del sur de Bahía, respaldado por cocoteros, con sesiones que se prolongan toda la noche durante casi una semana."
+ },
+ "untold-dubai": {
+  "blurb": "la edición de Dubái del gigantesco festival de música electrónica UNTOLD, en Expo City Dubai",
+  "context": "El festival rumano, celebrado en Cluj-Napoca desde 2015, estrenó su edición de Dubái a lo largo de cuatro días en febrero de 2024 en Expo City, el antiguo recinto de la Expo 2020, con una asistencia declarada de 185.000 personas en el conjunto de sus escenarios."
+ },
+ "untold-festival": {
+  "blurb": "un gran festival de música electrónica en el Cluj Arena de Cluj-Napoca"
+ },
+ "urkult": {
+  "blurb": "un festival de folk y músicas del mundo junto a los grabados rupestres de Nämforsen, en Näsåker, en el norte del país"
+ },
+ "us-open-tennis": {
+  "blurb": "el último Grand Slam de tenis del año, en Flushing Meadows, en Nueva York — caluroso, húmedo y a veces tormentoso"
+ },
+ "vaduz-classic": {
+  "blurb": "un festival de música clásica al aire libre en el paseo del Städtle, a los pies del castillo de Vaduz"
+ },
+ "vainstream-rockfest": {
+  "blurb": "un open air de punk, hardcore y metal en el Hawerkamp de Münster"
+ },
+ "valencia-marathon": {
+  "blurb": "uno de los recorridos de maratón más rápidos del mundo, en una Valencia suave de comienzos de diciembre",
+  "name": "Maratón de Valencia"
+ },
+ "venice-carnival": {
+  "blurb": "el Carnevale di Venezia — bailes de máscaras y disfraces por toda la ciudad, hasta el Martes de Carnaval",
+  "name": "Carnaval de Venecia"
+ },
+ "verbier-festival": {
+  "blurb": "un festival de música clásica en lo alto de los Alpes del Valais, en Verbier"
+ },
+ "vh1-supersonic": {
+  "blurb": "un gran festival de música electrónica y pop en Pune",
+  "context": "Cofundado por el DJ Nikhil Chinapa, nació en Goa en 2013 como cita de música de baile y más tarde se trasladó a Pune, donde se celebra a lo largo de tres días de febrero y ha ampliado sus carteles desde la electrónica hacia el hip hop, el indie y el pop."
+ },
+ "vida-festival": {
+  "blurb": "un festival indie entre pinos en Vilanova i la Geltrú, en la costa catalana"
+ },
+ "vieilles-charrues": {
+  "blurb": "el mayor festival de música de Francia, en la localidad bretona de Carhaix"
+ },
+ "vienna-marathon": {
+  "blurb": "un maratón primaveral junto al Danubio y ante la arquitectura imperial de Viena",
+  "name": "Maratón de Viena"
+ },
+ "vienna-new-year-concert": {
+  "blurb": "el concierto de Año Nuevo de la Filarmónica de Viena en el Musikverein, retransmitido a todo el mundo",
+  "name": "Concierto de Año Nuevo de Viena"
+ },
+ "vilar-de-mouros": {
+  "blurb": "el festival de música más antiguo de Portugal, en una aldea cercana a la frontera española"
+ },
+ "vina-del-mar": {
+  "blurb": "el mayor festival de la canción de Latinoamérica, en la Quinta Vergara de Viña del Mar",
+  "context": "Celebrado por primera vez del 21 al 28 de febrero de 1960, se desarrolla en un anfiteatro de 15.000 localidades del parque de la Quinta Vergara, cuyo público recibe el apodo de «el monstruo» por su poder para exigir bises o echar a un artista del escenario a base de abucheos."
+ },
+ "vinjerock": {
+  "blurb": "un festival de música en lo alto de las montañas de Jotunheimen, en Eidsbugarden"
+ },
+ "virada-cultural-sp": {
+  "blurb": "un festival gratuito de música y cultura de 24 horas por todo São Paulo",
+  "context": "Inspirada en las noches blancas de París y celebrada por primera vez en 2005, se prolonga durante veinticuatro horas sin interrupción, concentrada en el centro histórico y ampliada con escenarios en los barrios periféricos."
+ },
+ "visa-for-music": {
+  "blurb": "un escaparate y mercado de la música africana y de Oriente Medio en Rabat",
+  "context": "Creado en 2014 por Brahim El Mazned y la agencia Anya, llena cuatro días de noviembre en el barrio Hassan de Rabat con una cuarentena de showcases y un mercado profesional de conferencias, encuentros y estands para programadores y sellos."
+ },
+ "vive-latino": {
+  "blurb": "el gran festival del rock iberoamericano, en el Foro Sol de Ciudad de México",
+  "context": "La primera edición se celebró a lo largo de dos días de noviembre de 1998 en el Foro Sol, el estadio situado dentro del recinto del Autódromo, con 42 grupos en cartel; desde entonces se ha asentado en un fin de semana de marzo que reúne a bandas de toda Latinoamérica y de España."
+ },
+ "vivo-x-el-rock": {
+  "blurb": "el mayor festival de rock de Perú, en Lima",
+  "context": "La primera edición se celebró el 25 de mayo de 2013 en Plaza Norte, en Lima, solo con bandas peruanas; los artistas internacionales llegaron después, junto con recintos mayores como el Estadio San Marcos y hasta cuatro escenarios en un mismo día."
+ },
+ "volt-festival": {
+  "blurb": "un gran festival de rock y pop en Sopron, cerca de la frontera austriaca"
+ },
+ "vuelta-espana": {
+  "blurb": "la Vuelta — tres semanas por España con el calor del final del verano, con meta en Madrid"
+ },
+ "wacken-open-air": {
+  "blurb": "el mayor festival de heavy metal del mundo, en la diminuta aldea de Wacken — célebre por su barro"
+ }
+}

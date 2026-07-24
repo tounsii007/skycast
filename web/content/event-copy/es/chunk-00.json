@@ -1,0 +1,182 @@
+{
+ "a-nation": {
+  "blurb": "un gran festival veraniego de J-pop celebrado en Tokio",
+  "context": "Organizada por el sello Avex desde 2002 como escaparate de los grupos de pop y dance de su catálogo, la serie ha ido pasando por grandes recintos de Tokio, entre ellos el Estadio Ajinomoto de Chōfu y el frente marítimo de Odaiba."
+ },
+ "a-summer-story": {
+  "blurb": "un festival de música electrónica en Arganda del Rey, cerca de Madrid"
+ },
+ "abu-simbel-sun-festival": {
+  "blurb": "el amanecer que dos veces al año lleva la luz del sol hasta el santuario interior del templo de Ramsés II",
+  "name": "Festival del Sol de Abu Simbel"
+ },
+ "afrikaburn": {
+  "blurb": "una cita de arte y música inspirada en el Burning Man, en el remoto Tankwa Karoo"
+ },
+ "afro-nation-portugal": {
+  "blurb": "el mayor festival de afrobeats del mundo, en la playa de Portimão, en el Algarve"
+ },
+ "ahellil-gourara": {
+  "blurb": "un festival de ahellil, el canto zenete de los oasis del Gourara inscrito por la UNESCO, en Timimoun",
+  "context": "Organizado por el Ministerio de Cultura en el oasis de Timimoun, en sus ediciones de diciembre reúne a una veintena de grupos locales; el ahellil lo canta un solista acompañado de una flauta de caña, al que responde un círculo de hombres que dan palmas y avanzan con paso lento."
+ },
+ "akbank-jazz-festival": {
+  "blurb": "uno de los festivales de jazz más veteranos de Turquía, en Estambul",
+  "context": "Se estrenó en 1991 con ocho conciertos a cargo de formaciones como el Max Roach Quartet y el Art Ensemble of Chicago, gira en torno al Akbank Sanat de Beyoğlu y desde 2006 lleva conciertos a los campus de Ankara, İzmir, Trabzon y otras ciudades."
+ },
+ "al-balad-music-festival": {
+  "blurb": "un festival de música árabe y del mundo en el casco histórico de Ammán",
+  "context": "Nacido en 2009 de la mano del Al Balad Theater, celebra sus conciertos en el centro de Ammán, en el teatro romano del siglo II levantado bajo Antonino Pío y en el Odeón más pequeño contiguo, con una programación volcada en artistas de la región árabe."
+ },
+ "albuquerque-balloon-fiesta": {
+  "blurb": "el mayor festival de globos aerostáticos del mundo, sobre el altiplano desértico de Nuevo México"
+ },
+ "all-points-east": {
+  "blurb": "un festival de música de varios días en Victoria Park, al este de Londres"
+ },
+ "amman-jazz-festival": {
+  "blurb": "un festival internacional de jazz en Ammán, la capital jordana",
+  "context": "Única cita jazzística de relieve en Jordania, fundada por Lama Hazboun y en marcha desde principios de la década de 2010, suele caer en septiembre u octubre; la edición de 2023 se abrió en la National Orthodox School de Shmaisani con músicos internacionales, regionales y jordanos."
+ },
+ "amman-summer-festival": {
+  "blurb": "una temporada de conciertos al aire libre y noches culturales por toda la capital jordana",
+  "context": "Organizado de forma gratuita por el Ayuntamiento del Gran Ammán, se extiende unas ocho noches de julio por los parques Al Hussein y el parque de Jubaiha, con veladas de folclore jordano, conciertos, exposiciones y actividades infantiles que van de las siete a las once."
+ },
+ "amphi-festival": {
+  "blurb": "un festival gótico y de dark electro a orillas del Rin, en Colonia"
+ },
+ "amstel-gold-race": {
+  "blurb": "la única clásica ciclista de estilo Monumento de los Países Bajos, por las cortas cotas del Limburgo"
+ },
+ "amsterdam-dance-event": {
+  "blurb": "el mayor congreso y festival de música electrónica del mundo, repartido por salas de toda Ámsterdam"
+ },
+ "amsterdam-marathon": {
+  "blurb": "un maratón otoñal rápido con salida y meta en el Estadio Olímpico de Ámsterdam",
+  "name": "Maratón de Ámsterdam"
+ },
+ "andalouse-alger": {
+  "blurb": "un festival de música andalusí y música antigua en la capital, Argel",
+  "context": "Se celebra a lo largo de unas seis noches de diciembre en la Ópera de Argel, en Ouled Fayet, y sitúa a las asociaciones argelinas junto a formaciones de entre ocho y catorce países, además de ofrecer clases magistrales para jóvenes intérpretes de rebab, kwitra y oud."
+ },
+ "andalouse-tlemcen": {
+  "blurb": "un festival de música andalusí gharnati en Tremecén, su bastión argelino",
+  "context": "El gharnati toma su nombre de Granada, cuyos refugiados llevaron el repertorio a la Tremecén zayyaní; el Palais de la Culture de la ciudad lleva el nombre de Abdelkrim Dali, nacido en Tremecén en 1914 y maestro tanto del gharnati como de la sanaa de Argel."
+ },
+ "ankara-music-festival": {
+  "blurb": "un festival de música clásica en Ankara, la capital turca",
+  "context": "Fundado en 1984 y organizado por la Fundación Musical Sevda-Cenap And, creada en 1973, llena de conciertos el mes de abril en la capital, en salas como la Bilkent Concert Hall, y pertenece a la Asociación Europea de Festivales."
+ },
+ "aoussou-carnival-sousse": {
+  "blurb": "el carnaval veraniego de Susa —carrozas y desfiles folclóricos por la corniche",
+  "name": "Carnaval de Aoussou"
+ },
+ "aquasella": {
+  "blurb": "un veterano festival de techno en un valle verde de Asturias, en Arriondas"
+ },
+ "arena-di-verona": {
+  "blurb": "ópera al aire libre a lo grande en el anfiteatro romano de Verona durante todo el verano"
+ },
+ "arenal-sound": {
+  "blurb": "un multitudinario festival de playa para público joven en Burriana, en la Costa del Azahar"
+ },
+ "aspendos-opera-ballet": {
+  "blurb": "ópera y ballet en el teatro romano de Aspendos, magníficamente conservado, cerca de Antalya",
+  "context": "La Ópera y Ballet Estatal de Turquía lo organiza desde 1994 en el teatro romano del siglo II de Aspendos, al este de Antalya y cerca de Serik; las funciones se dan de noche en el auditorio al aire libre, cuyas gradas de piedra se conservan casi intactas."
+ },
+ "athens-marathon": {
+  "blurb": "el Auténtico —de Maratón al Estadio Panatenaico, el recorrido original del maratón",
+  "name": "Maratón de Atenas"
+ },
+ "atp-finals-turin": {
+  "blurb": "el cierre de temporada en pista cubierta del circuito ATP, en el Inalpi Arena de Turín"
+ },
+ "austin-city-limits": {
+  "blurb": "un gran festival de música en el Zilker Park de Austin, Texas"
+ },
+ "australian-open": {
+  "blurb": "el primer Grand Slam de tenis del año, en Melbourne Park y a menudo con un calor brutal",
+  "name": "Abierto de Australia"
+ },
+ "awa-odori": {
+  "blurb": "el mayor festival de danza de Japón, cuando las agrupaciones bailan por Tokushima al son del shamisen, el taiko y la flauta",
+  "context": "Se celebra del 12 al 15 de agosto como parte del Obon y llena las calles del centro de Tokushima de grupos de baile llamados ren, cuyo canto dice que tan locos están los que bailan como los que miran, así que más vale bailar."
+ },
+ "awakenings": {
+  "blurb": "un festival de techno de referencia en Spaarnwoude, cerca de Ámsterdam"
+ },
+ "azimuth-alula": {
+  "blurb": "un festival de música electrónica y artes entre los cañones desérticos de AlUla",
+  "context": "Azimuth se celebró por primera vez durante tres días de marzo de 2020, con Jean-Michel Jarre y The Chainsmokers en el cartel; las ediciones posteriores se trasladaron a septiembre, con escenarios montados entre los farallones de arenisca del valle de AlUla."
+ },
+ "bachfest-leipzig": {
+  "blurb": "un festival dedicado a la música de Johann Sebastian Bach en Leipzig, la ciudad donde trabajó"
+ },
+ "bahrain-music-festival": {
+  "blurb": "un veterano festival de música clásica y del mundo en Manama",
+  "context": "Sus conciertos nocturnos recorren las salas de Manama, ante todo el Teatro Nacional inaugurado en 2012 junto al Museo Nacional de Baréin, cuya sala principal tiene 1001 butacas en guiño a Las mil y una noches."
+ },
+ "bahrain-national-day": {
+  "blurb": "la fiesta nacional, celebrada con conciertos, música popular y fuegos artificiales por todo el reino",
+  "context": "Cae el 16 de diciembre y conmemora el ascenso de Isa bin Salman Al Jalifa como gobernante en 1961, no la independencia que Baréin declaró en agosto de 1971; los edificios, las calles y los coches de Manama se engalanan con banderas y luces.",
+  "name": "Día Nacional de Baréin"
+ },
+ "bahrain-summer-festival": {
+  "blurb": "una temporada estival de conciertos, teatro y noches culturales por todo Baréin",
+  "context": "Se celebra en las semanas más duras del verano, cuando las temperaturas diurnas superan los 40 grados centígrados y la humedad del Golfo obliga a refugiarse bajo techo o a salir tras la puesta de sol, de modo que sus obras de teatro, proyecciones y talleres infantiles llenan salas climatizadas, museos y centros comerciales."
+ },
+ "balad-beast": {
+  "blurb": "un festival multigénero de música y artes en el barrio histórico de Al-Balad, en Yeda",
+  "context": "El festival ocupa las callejuelas y los patios de Al-Balad, el casco antiguo de Yeda inscrito por la UNESCO en 2014 como Yeda histórica, puerta de La Meca, donde las casas de piedra coralina lucen celosías de madera talladas llamadas roshan."
+ },
+ "balaton-sound": {
+  "blurb": "un festival de música electrónica a orillas del lago Balatón, en Zamárdi"
+ },
+ "baltic-sea-festival": {
+  "blurb": "un festival de música clásica en el Berwaldhallen de Estocolmo que reúne a las orquestas de la región báltica"
+ },
+ "baradero-musica-popular": {
+  "blurb": "un veterano festival de folclore y música popular en la localidad ribereña de Baradero",
+  "context": "Nacido en 1965, se desarrolla en sucesivas noches de febrero en el Anfiteatro Municipal Pedro Carossi de la localidad y resulta insólito entre los festivales folclóricos argentinos por subir al mismo escenario a cantantes de tango, conjuntos folclóricos y cuerpos de baile."
+ },
+ "barcelona-marathon": {
+  "blurb": "un maratón primaveral de bello recorrido por el frente marítimo mediterráneo y los edificios de Gaudí",
+  "name": "Maratón de Barcelona"
+ },
+ "bastille-day-paris": {
+  "blurb": "la fiesta nacional de Francia —el desfile militar de los Campos Elíseos y los fuegos artificiales nocturnos en la Torre Eiffel",
+  "name": "Día de la Bastilla"
+ },
+ "bayreuth-festival": {
+  "blurb": "el festival de ópera de Richard Wagner en el Festspielhaus de Bayreuth",
+  "name": "Festival de Bayreuth"
+ },
+ "bbc-proms": {
+  "blurb": "el mayor festival de música clásica del mundo, en el Royal Albert Hall de Londres"
+ },
+ "beethovenfest-bonn": {
+  "blurb": "un festival de música clásica en Bonn, la ciudad natal de Beethoven"
+ },
+ "benny-more-festival": {
+  "blurb": "un festival en honor del gran sonero Benny Moré, en Cienfuegos y Lajas",
+  "context": "Cienfuegos y la cercana Santa Isabel de las Lajas —el pueblo azucarero donde Moré nació en 1919 y donde está enterrado— se reparten un programa que combina conciertos de orquestas populares cubanas con concursos de baile y coreografía.",
+  "name": "Festival Internacional de Música Benny Moré"
+ },
+ "bergen-international-festival": {
+  "blurb": "Festspillene i Bergen —el principal festival de música clásica y artes de los países nórdicos",
+  "name": "Festival Internacional de Bergen"
+ },
+ "bergenfest": {
+  "blurb": "un festival de música en la histórica fortaleza de Bergenhus, en Bergen"
+ },
+ "berlin-atonal": {
+  "blurb": "un festival de música electrónica experimental y arte audiovisual en la antigua central eléctrica Kraftwerk"
+ },
+ "berlin-marathon": {
+  "blurb": "uno de los seis World Marathon Majors, célebre por su trazado llano y rápido por el corazón de Berlín",
+  "name": "Maratón de Berlín"
+ },
+ "best-kept-secret": {
+  "blurb": "un festival indie y alternativo junto a los lagos de Beekse Bergen, cerca de Hilvarenbeek"
+ }
+}

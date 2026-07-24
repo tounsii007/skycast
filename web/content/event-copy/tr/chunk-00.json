@@ -1,0 +1,182 @@
+{
+ "a-nation": {
+  "blurb": "Tokyo’da düzenlenen büyük bir yaz J-pop festivali",
+  "context": "2002’den bu yana Avex plak şirketinin kendi kadrosundaki pop ve dans sanatçılarını tanıtmak için düzenlediği seri, Tokyo’nun büyük mekânları arasında yer değiştirdi; bunların arasında Chōfu’daki Ajinomoto Stadyumu ve Odaiba sahili de var."
+ },
+ "a-summer-story": {
+  "blurb": "Madrid yakınlarındaki Arganda del Rey’de düzenlenen bir elektronik müzik festivali"
+ },
+ "abu-simbel-sun-festival": {
+  "name": "Abu Simbel Güneş Festivali",
+  "blurb": "güneş ışığının II. Ramses tapınağının en iç kutsal odasına ulaştığı, yılda iki kez yaşanan şafak"
+ },
+ "afrikaburn": {
+  "blurb": "ıssız Tankwa Karoo’da Burning Man’den esinlenen bir sanat ve müzik buluşması"
+ },
+ "afro-nation-portugal": {
+  "blurb": "Algarve’de, Portimão sahilinde düzenlenen, dünyanın en büyük afrobeats festivali"
+ },
+ "ahellil-gourara": {
+  "blurb": "Timimoun’da düzenlenen, Gourara vahalarının UNESCO listesindeki Zenete şarkı geleneği ahellil’e adanmış bir festival",
+  "context": "Kültür bakanlığının Timimoun vahasında düzenlediği festivalin aralık programı yaklaşık yirmi yerel topluluğu bir araya getirir; ahellil’i kamış flütlü bir solist okur, çevresinde halka olan erkekler el çırparak ve ağır adımlarla ilerleyerek ona karşılık verir."
+ },
+ "akbank-jazz-festival": {
+  "name": "Akbank Caz Festivali",
+  "blurb": "İstanbul’da düzenlenen, Türkiye’nin en köklü caz festivallerinden biri",
+  "context": "1991’de Max Roach Quartet ve Art Ensemble of Chicago gibi isimlerin verdiği sekiz konserle açıldı; merkezi Beyoğlu’ndaki Akbank Sanat’tır ve 2006’dan bu yana Ankara, İzmir, Trabzon ve başka kentlere kampüs konserleri götürüyor."
+ },
+ "al-balad-music-festival": {
+  "blurb": "Amman’ın tarihî şehir merkezinde düzenlenen bir Arap ve dünya müziği festivali",
+  "context": "2009’da Al Balad Tiyatrosu’nun başlattığı festival, konserlerini Amman’ın merkezinde, Antoninus Pius döneminde yapılan ikinci yüzyıl Roma Tiyatrosu’nda ve onun yanındaki daha küçük Odeon’da veriyor; program ağırlıklı olarak Arap bölgesinden sanatçılara ayrılıyor."
+ },
+ "albuquerque-balloon-fiesta": {
+  "blurb": "New Mexico’nun yüksek çölü üzerinde düzenlenen, dünyanın en büyük sıcak hava balonu festivali"
+ },
+ "all-points-east": {
+  "blurb": "Doğu Londra’daki Victoria Park’ta birkaç gün süren bir müzik festivali"
+ },
+ "amman-jazz-festival": {
+  "blurb": "Ürdün’ün başkenti Amman’da düzenlenen uluslararası bir caz festivali",
+  "context": "Lama Hazboun’un kurduğu ve 2010’ların başından beri süren festival, Ürdün’ün tek büyük caz etkinliğidir ve genellikle eylül ya da ekim ayına denk gelir; 2023 programı Shmaisani’deki Ulusal Ortodoks Okulu’nda uluslararası, bölgesel ve Ürdünlü müzisyenlerle açıldı."
+ },
+ "amman-summer-festival": {
+  "blurb": "Ürdün’ün başkentinin dört bir yanına yayılan açık hava konserleri ve kültür geceleri sezonu",
+  "context": "Büyük Amman Belediyesi’nin ücretsiz olarak düzenlediği festival, temmuzda Al Hussein Parkları ve Jubaiha Parkı’nda yaklaşık sekiz gece sürer; Ürdün folkloru, konserler, sergiler ve çocuk etkinliklerinden oluşan akşam programları yaklaşık yediden on bire kadar devam eder."
+ },
+ "amphi-festival": {
+  "blurb": "Köln’de, Ren kıyısında düzenlenen bir gotik ve dark-electro festivali"
+ },
+ "amstel-gold-race": {
+  "blurb": "Limburg’un kısa rampalarında koşulan, Hollanda’nın Monument ayarındaki tek bisiklet klasiği"
+ },
+ "amsterdam-dance-event": {
+  "blurb": "Amsterdam’ın dört bir yanındaki mekânlara yayılan, dünyanın en büyük elektronik müzik konferansı ve festivali"
+ },
+ "amsterdam-marathon": {
+  "name": "Amsterdam Maratonu",
+  "blurb": "Amsterdam Olimpiyat Stadı’nda başlayıp biten hızlı bir sonbahar maratonu"
+ },
+ "andalouse-alger": {
+  "blurb": "başkent Cezayir’de düzenlenen bir Endülüs müziği ve erken dönem müziği festivali",
+  "context": "Aralık ayında Ouled Fayet’teki Cezayir Opera Binası’nda yaklaşık altı gece süren festival, Cezayirli dernekleri sekiz ila on dört ülkeden gelen topluluklarla bir araya getirir; ayrıca genç icracılara rebap, kwitra ve ud üzerine ustalık dersleri verilir."
+ },
+ "andalouse-tlemcen": {
+  "blurb": "gharnati Endülüs müziğinin Cezayir’deki kalesi Tlemcen’de düzenlenen bir festival",
+  "context": "Gharnati adını Gırnata’dan alır; kentten kaçanlar bu repertuvarı Zeyyanî Tlemcen’e taşımıştır. Kentin Kültür Sarayı, 1914’te Tlemcen’de doğan, hem gharnati’nin hem de Cezayir sanaasının ustası Abdelkrim Dali’nin adını taşır."
+ },
+ "ankara-music-festival": {
+  "name": "Uluslararası Ankara Müzik Festivali",
+  "blurb": "Türkiye’nin başkenti Ankara’da düzenlenen bir klasik müzik festivali",
+  "context": "1984’te kurulan ve 1973’ten beri var olan Sevda-Cenap And Müzik Vakfı tarafından düzenlenen festival, Bilkent Konser Salonu gibi salonlardaki konserlerle başkentin nisan ayını doldurur; Avrupa Festivaller Birliği üyesidir."
+ },
+ "aoussou-carnival-sousse": {
+  "blurb": "Sousse’un yaz karnavalı – sahil yolu boyunca karnaval arabaları ve folklor geçitleri"
+ },
+ "aquasella": {
+  "blurb": "Asturias’ın yeşil bir vadisinde, Arriondas’ta uzun yıllardır düzenlenen bir tekno festivali"
+ },
+ "arena-di-verona": {
+  "blurb": "yaz boyunca Verona’nın Roma amfitiyatrosunda sahnelenen görkemli açık hava operası"
+ },
+ "arenal-sound": {
+  "blurb": "Costa del Azahar’daki Burriana’da genç kalabalıklar için düzenlenen dev bir sahil festivali"
+ },
+ "aspendos-opera-ballet": {
+  "name": "Aspendos Uluslararası Opera ve Bale Festivali",
+  "blurb": "Antalya yakınlarındaki, olağanüstü iyi korunmuş Aspendos Roma tiyatrosunda sahnelenen opera ve bale",
+  "context": "Devlet Opera ve Balesi festivali 1994’ten bu yana Antalya’nın doğusunda, Serik yakınlarındaki Aspendos’un ikinci yüzyıldan kalma Roma tiyatrosunda düzenliyor; temsiller, taş oturma sıraları neredeyse eksiksiz ayakta kalmış açık oditoryumda hava karardıktan sonra veriliyor."
+ },
+ "athens-marathon": {
+  "name": "Atina Maratonu",
+  "blurb": "Otantik Maraton – Maraton’dan Panathinaiko Stadı’na uzanan özgün maraton güzergâhı"
+ },
+ "atp-finals-turin": {
+  "name": "Nitto ATP Finalleri",
+  "blurb": "ATP Turu’nun Torino’daki Inalpi Arena’da oynanan kapalı salon sezon finali"
+ },
+ "austin-city-limits": {
+  "blurb": "Teksas’ın Austin kentindeki Zilker Park’ta düzenlenen büyük bir müzik festivali"
+ },
+ "australian-open": {
+  "name": "Avustralya Açık",
+  "blurb": "Melbourne Park’ta oynanan, çoğu zaman kavurucu sıcağa sahne olan yılın ilk tenis Grand Slam turnuvası"
+ },
+ "awa-odori": {
+  "blurb": "Japonya’nın en büyük dans festivali; toplulukların şamisen, taiko ve flüt eşliğinde Tokushima sokaklarını dans ederek geçtiği günler",
+  "context": "Obon kutlamalarının bir parçası olarak 12–15 Ağustos arasında yapılan festival, Tokushima’nın merkezindeki sokakları ren adı verilen dans topluluklarıyla doldurur; tekerlemelerine göre dans eden de seyreden de aptaldır, öyleyse dans etmek yeğdir."
+ },
+ "awakenings": {
+  "blurb": "Amsterdam yakınlarındaki Spaarnwoude’de düzenlenen önde gelen bir tekno festivali"
+ },
+ "azimuth-alula": {
+  "blurb": "AlUla’nın çöl kanyonları arasında düzenlenen bir elektronik müzik ve sanat festivali",
+  "context": "Azimuth ilk kez Mart 2020’de, Jean-Michel Jarre ve The Chainsmokers’ın yer aldığı bir programla üç gün boyunca düzenlendi; sonraki yıllarda eylül ayına kaydı ve sahneler AlUla vadisinin kumtaşı kayalıkları arasına kuruldu."
+ },
+ "bachfest-leipzig": {
+  "blurb": "Johann Sebastian Bach’ın çalıştığı kent Leipzig’de, onun müziğine adanmış bir festival"
+ },
+ "bahrain-music-festival": {
+  "blurb": "Manama’da uzun yıllardır düzenlenen bir klasik müzik ve dünya müziği festivali",
+  "context": "Akşam konserleri Manama’nın çeşitli salonlarında verilir; bunların başında 2012’de Bahreyn Ulusal Müzesi’nin yanında açılan Ulusal Tiyatro gelir ve buranın ana salonu, Binbir Gece Masalları’na gönderme olarak 1.001 kişiliktir."
+ },
+ "bahrain-national-day": {
+  "name": "Bahreyn Ulusal Günü",
+  "blurb": "krallığın dört bir yanında konserler, halk müziği ve havai fişeklerle kutlanan ulusal bayram",
+  "context": "16 Aralık’a denk gelen gün, Bahreyn’in Ağustos 1971’de ilan ettiği bağımsızlığı değil, Isa bin Salman Al Khalifa’nın 1961’de emirliğe geçişini anar; Manama’nın binaları, sokakları ve arabaları bayraklar ve ışıklarla donatılır."
+ },
+ "bahrain-summer-festival": {
+  "blurb": "Bahreyn’in dört bir yanında konserler, tiyatro ve kültür gecelerinden oluşan bir yaz sezonu",
+  "context": "Gündüz sıcaklıklarının 40 santigrat dereceyi aştığı ve Körfez neminin hayatı kapalı mekânlara ya da gün batımı sonrasına ittiği en koyu yaz haftalarında yapılır; oyunlar, film gösterimleri ve çocuk atölyeleri klimalı salonları, müzeleri ve alışveriş merkezlerini doldurur."
+ },
+ "balad-beast": {
+  "blurb": "Cidde’nin tarihî Al-Balad semtinde düzenlenen, çok türlü bir müzik ve sanat festivali",
+  "context": "Festival, UNESCO’nun 2014’te “Tarihî Cidde, Mekke’nin Kapısı” adıyla listeye aldığı eski Cidde semti Al-Balad’ın dar sokaklarını ve avlularını doldurur; buradaki mercan taşı evler oymalı ahşap roşan kafesleri taşır."
+ },
+ "balaton-sound": {
+  "blurb": "Balaton Gölü kıyısında, Zamárdi’de düzenlenen bir elektronik müzik festivali"
+ },
+ "baltic-sea-festival": {
+  "blurb": "Stockholm’daki Berwaldhallen’de düzenlenen, Baltık bölgesinin orkestralarını bir araya getiren bir klasik müzik festivali"
+ },
+ "baradero-musica-popular": {
+  "blurb": "nehir kıyısındaki Baradero kasabasında uzun yıllardır düzenlenen bir halk ve popüler müzik festivali",
+  "context": "1965’te doğan festival, şubat ayında birbirini izleyen gecelerde kasabanın Anfiteatro Municipal Pedro Carossi’sinde yapılır; tango şarkıcılarını halk müziği toplulukları ve dans ekipleriyle aynı sahneye çıkarması, onu Arjantin’in halk müziği festivalleri arasında sıra dışı kılar."
+ },
+ "barcelona-marathon": {
+  "name": "Barselona Maratonu",
+  "blurb": "Akdeniz sahili ve Gaudí’nin yapıları boyunca uzanan manzaralı bir ilkbahar maratonu"
+ },
+ "bastille-day-paris": {
+  "name": "Bastille Günü",
+  "blurb": "Fransa’nın ulusal bayramı – Champs-Élysées’deki askerî geçit töreni ve akşam Eyfel Kulesi’nde havai fişek gösterisi"
+ },
+ "bayreuth-festival": {
+  "blurb": "Bayreuth’taki Festspielhaus’ta düzenlenen Richard Wagner opera festivali"
+ },
+ "bbc-proms": {
+  "blurb": "Londra’daki Royal Albert Hall’da düzenlenen, dünyanın en büyük klasik müzik festivali"
+ },
+ "beethovenfest-bonn": {
+  "blurb": "Beethoven’ın doğduğu kent Bonn’da düzenlenen bir klasik müzik festivali"
+ },
+ "benny-more-festival": {
+  "blurb": "büyük sonero Benny Moré’yi anmak için Cienfuegos ve Lajas’ta düzenlenen bir festival",
+  "context": "Programı Cienfuegos ile yakınındaki Santa Isabel de las Lajas – Moré’nin 1919’da doğduğu ve mezarının bulunduğu şeker kasabası – paylaşır; popüler Küba orkestralarının konserleri, dans ve koreografi yarışmalarıyla yan yana yer alır."
+ },
+ "bergen-international-festival": {
+  "blurb": "Festspillene i Bergen – Kuzey ülkelerinin önde gelen klasik müzik ve sanat festivali"
+ },
+ "bergenfest": {
+  "blurb": "Bergen’deki tarihî Bergenhus Kalesi’nde düzenlenen bir müzik festivali"
+ },
+ "berlin-atonal": {
+  "blurb": "eski Kraftwerk elektrik santralinde düzenlenen bir deneysel elektronik müzik ve görsel-işitsel sanat festivali"
+ },
+ "berlin-marathon": {
+  "name": "Berlin Maratonu",
+  "blurb": "altı World Marathon Majors yarışından biri; Berlin’in göbeğinden geçen düz ve hızlı parkuruyla ünlü"
+ },
+ "best-kept-secret": {
+  "blurb": "Hilvarenbeek yakınlarındaki Beekse Bergen gölleri kıyısında düzenlenen bir indie ve alternatif müzik festivali"
+ }
+}

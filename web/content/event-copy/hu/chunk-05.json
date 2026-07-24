@@ -1,0 +1,188 @@
+{
+ "formula-1-brazil": {
+  "name": "Forma-1 São Pauló-i Nagydíj",
+  "blurb": "a São Pauló-i Nagydíj az Interlagos pályán, amelynek rövid körét a változékony időjárás teszi hírhedtté",
+  "context": "Az Autódromo José Carlos Pace São Paulo déli peremén fekszik; a rövid, 4,309 kilométeres kört az óramutató járásával ellentétes irányban futják, a pálya a boxutcai egyenesből a Senna S-en át lejt, és gyakran a verseny közepén ered el az eső."
+ },
+ "formula-1-canada": {
+  "name": "Forma-1 Kanadai Nagydíj",
+  "blurb": "a Kanadai Nagydíj a montréali Circuit Gilles Villeneuve pályán",
+  "context": "Az Île Notre-Dame szigetén húzódik, amelyet az Expo 67-re töltöttek fel a Szent Lőrinc-folyóban; 1978 óta ad otthont a versenynek, és 1982-ben nevezték el Gilles Villeneuve-ről, az utolsó sikán menti falat pedig a Bajnokok falaként ismerik."
+ },
+ "formula-1-china": {
+  "name": "Forma-1 Kínai Nagydíj",
+  "blurb": "a Kínai Nagydíj a Sanghaji Nemzetközi Versenypályán",
+  "context": "A Sanghaji Nemzetközi Versenypálya a városközponttól északnyugatra eső Jiading kerület puha, feltöltött mocsártalaján áll; Hermann Tilke tervezte, 2004-ben nyitották meg, nyomvonala a 上 írásjegyet rajzolja ki, első három kanyarja pedig szorosan befelé csavarodik."
+ },
+ "formula-1-hungary": {
+  "name": "Forma-1 Magyar Nagydíj",
+  "blurb": "a Magyar Nagydíj a Budapest melletti Hungaroringen, gyakran az év legmelegebb versenye"
+ },
+ "formula-1-japan": {
+  "name": "Forma-1 Japán Nagydíj",
+  "blurb": "a Japán Nagydíj Suzukában, a klasszikus, nyolcas alakú pályán",
+  "context": "1962-ben Honda-tesztpályaként nyitották meg, a holland John Hugenholtz tervezte, és Suzuka egy felüljárón keresztezi önmagát; 1987 óta ad otthont a Japán Nagydíjnak, a 2007-es és 2008-as Fuji Speedway-i futamokat leszámítva."
+ },
+ "formula-1-las-vegas": {
+  "name": "Forma-1 Las Vegas-i Nagydíj",
+  "blurb": "a Las Vegas-i Nagydíj, hideg, késő éjszakai utcai verseny a Stripen"
+ },
+ "formula-1-madrid": {
+  "name": "Forma-1 Madridi Nagydíj",
+  "blurb": "az új Madridi Nagydíj az IFEMA köré épített Madring pályán, amely 2026-ban debütál"
+ },
+ "formula-1-mexico": {
+  "name": "Forma-1 Mexikóvárosi Nagydíj",
+  "blurb": "a Mexikóvárosi Nagydíj a magasan fekvő Autódromo Hermanos Rodríguez pályán",
+  "context": "A pálya nagyjából 2240 méteres magasságban fekszik, ez a legmagasabban lévő a versenynaptárban, és a ritka levegő teljesítménytől fosztja meg a motorokat; a kör áthalad a korábban Foro Solnak nevezett baseballstadionon, mielőtt visszatérne a régi Peraltadához. A versenyzés 2015-ben tért vissza."
+ },
+ "formula-1-miami": {
+  "name": "Forma-1 Miami Nagydíj",
+  "blurb": "a Miami Nagydíj a Miami Gardensben álló Hard Rock Stadion körül"
+ },
+ "formula-1-monaco": {
+  "name": "Forma-1 Monacói Nagydíj",
+  "blurb": "a Forma-1 versenynaptárának legrangosabb futama, amelyet Monte-Carlo utcáin rendeznek"
+ },
+ "formula-1-monza": {
+  "name": "Forma-1 Olasz Nagydíj",
+  "blurb": "az Olasz Nagydíj Monzában – a „sebesség temploma”, a Forma-1 leggyorsabb pályája"
+ },
+ "formula-1-netherlands": {
+  "name": "Forma-1 Holland Nagydíj",
+  "blurb": "a Holland Nagydíj a zandvoorti tengerparti dűnék közötti pályán"
+ },
+ "formula-1-qatar": {
+  "name": "Forma-1 Katari Nagydíj",
+  "blurb": "a Katari Nagydíj reflektorfényben a Lusaili Nemzetközi Versenypályán",
+  "context": "A lusaili pálya 2004. szeptember 30-án nyílt meg motorversenyek helyszíneként, és 2007-ben kapott állandó fényszórókat; a Forma-1 2021-ben érkezett meg, sötétedés után, egy nagyjából 5,4 kilométeres, 16 kanyaros körön versenyezve."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Forma-1 Szaúd-arábiai Nagydíj",
+  "blurb": "a Szaúd-arábiai Nagydíj a gyors dzsiddai Corniche utcai pályán",
+  "context": "Az első futamot 2021. december 5-én rendezték; a 6,174 kilométeres dzsiddai Corniche pályának 27 kanyarja van, és ez a Forma-1 leggyorsabb utcai pályája; a versenyt azóta tavaszra helyezték át, és éjszaka, reflektorfényben futják."
+ },
+ "formula-1-silverstone": {
+  "name": "Forma-1 Brit Nagydíj",
+  "blurb": "a Brit Nagydíj Silverstone-ban, a Forma-1 egyik leggyorsabb és legpatinásabb pályáján"
+ },
+ "formula-1-singapore": {
+  "name": "Forma-1 Szingapúri Nagydíj",
+  "blurb": "a Szingapúri Nagydíj, párás éjszakai verseny a Marina Bay utcai pályán",
+  "context": "A Forma-1 először 2008-ban versenyzett itt, a sportág első éjszakai futamán, egy reflektorokkal megvilágított utcai pályán, amely a Padang mellett és az Anderson hídon át vezetett; egy 2023-as átalakítás négy kanyart megszüntetett, és lerövidítette a kört."
+ },
+ "formula-1-spain": {
+  "name": "Forma-1 Spanyol Nagydíj",
+  "blurb": "a Spanyol Nagydíj a Circuit de Barcelona-Catalunya pályán"
+ },
+ "formula-1-united-states": {
+  "name": "Forma-1 Amerikai Nagydíj",
+  "blurb": "az Amerikai Nagydíj a texasi Austin melletti Circuit of the Americas pályán"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "a francia nyelvű zene fesztiválja az atlanti-óceáni La Rochelle kikötőjében"
+ },
+ "frankfurt-marathon": {
+  "blurb": "gyors őszi maraton, amely Frankfurtban vörös szőnyeges stadionbeli hajrával zárul"
+ },
+ "frontera-festival": {
+  "blurb": "elektronikus zenei fesztivál Santiagóban",
+  "context": "A santiagói Transistor szervező 2013-ban indította útjára pánlatin-amerikai találkozóként; az első kiadás 28 zenekart állított három színpadra a Club Hípico lóversenypályán, 2017-re pedig átköltözött La Floridába."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Japán legnagyobb szabadtéri fesztiválja, a hegyekben, a naebai síparadicsomban – gyakran esős",
+  "context": "A Niigata megyei Naeba erdői és sípályái között rendezik, és a világ egyik legszebb – és legesősebb – fesztiváljaként tartják számon, ahol az esőkabát és a bakancs éppoly fontos, mint a fellépők névsora."
+ },
+ "full-force": {
+  "blurb": "metal-, hardcore- és punkfesztivál a Gräfenhainichen melletti Ferropolisban"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "jazzfesztivál a madeirai Funchal öblére néző Santa Catarina parkban"
+ },
+ "fusion-festival": {
+  "blurb": "kereskedelemellenes elektronikus és művészeti fesztivál egy egykori lärzi repülőtéren"
+ },
+ "gala-festival": {
+  "blurb": "house- és diszkófesztivál a dél-londoni Peckham Rye Parkban"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "az évenkénti zsidó zarándoklat a Djerba szigeti Erriadhban álló El Ghriba zsinagógához, amely Afrika egyik legrégebbi zsinagógája"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kiotó egy hónapon át tartó fesztiválja, amelynek csúcspontja a Yamaboko Junkō néven ismert kocsifelvonulás",
+  "context": "A Yasaka-szentély ünnepe, amelynek eredete egy 869-es pestisrituáléra vezethető vissza, az egész júliust betölti; a magas hoko és a kisebb yama kocsikat július 17-én és 24-én vontatják végig a belváros utcáin, a yoiyama estéket követően, amikor a forgalmat lezárják."
+ },
+ "giro-ditalia": {
+  "blurb": "a Giro – három hét Itália körül, a tavaszi melegtől a magas hegyi hágók haváig"
+ },
+ "glastonbury-festival": {
+  "blurb": "a legendás fesztivál a somerseti Worthy Farmon – sár, zene és a Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "a gnaoua- és világzene fesztiválja Essaouira tengerparti bástyái között"
+ },
+ "golden-leaves-festival": {
+  "blurb": "indie- és alternatív zenei fesztivál a dél-hesseni Darmstadt melletti Reinheimban"
+ },
+ "governors-ball": {
+  "blurb": "New York legnagyobb zenei fesztiválja"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "jelentős heavy metal fesztivál a belga Kempen vidékén fekvő Desselben"
+ },
+ "greenfield-festival": {
+  "blurb": "Svájc legnagyobb rock- és metal-szabadtéri fesztiválja az interlakeni repülőtéren"
+ },
+ "greenroom-festival": {
+  "blurb": "szörfkultúra ihlette zenei fesztivál a tengerparton, a jokohamai Red Brick Warehouse-nál",
+  "context": "2005 óta rendezik a jokohamai vízparton álló Red Brick Warehouse-nál; a szörfkultúrából nőtt ki, és egy májusi hétvégén a zene mellé filmet és művészetet is állít, végig a „Save The Ocean” jelszó jegyében."
+ },
+ "groove-on-the-grass": {
+  "blurb": "szabadtéri nappali fesztivál elektronikus és élő zenével az Emirates Golf Club gyepén",
+  "context": "Az Emirates Golf Club gyepén tartják, és 2024 októberében érte el tizenkettedik kiadását; két színpadon a house és a techno felé hajlik, a kapuk késő délután nyílnak, a zene pedig az éjszakába nyúlik."
+ },
+ "guitarra-habana": {
+  "blurb": "nemzetközi klasszikusgitár-fesztivál és -verseny Havannában",
+  "context": "1982 óta rendezik Havannában, és szorosan kötődik Leo Brouwer zeneszerzőhöz és a kubai gitáriskolához; a vendég gitárosok koncertjeit és mesterkurzusait egy fiatal előadóknak szóló nemzetközi versennyel párosítja."
+ },
+ "gurtenfestival": {
+  "blurb": "fesztivál a Bernre néző Gurten-hegyen"
+ },
+ "haldern-pop": {
+  "blurb": "közkedvelt indie fesztivál Haldern falujában, a holland határ közelében, az Alsó-Rajna vidékén"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "a világ legnagyobb kikötői ünnepe, zenei színpadokkal a hamburgi vízparton"
+ },
+ "hamburg-marathon": {
+  "blurb": "Németország legnagyobb tavaszi maratonja, sík kör a kikötőváros Hamburgon át"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metalfesztivál a hamburgi belvárosban lévő Markthalléban"
+ },
+ "hamburger-dom": {
+  "blurb": "Észak-Németország legnagyobb vidámparki vására a Heiligengeistfelden, zenével, körhintákkal és tűzijátékkal"
+ },
+ "hammamet-international-festival": {
+  "blurb": "koncertek és színielőadások a Nemzetközi Kulturális Központ kertjében álló szabadtéri színházban"
+ },
+ "harbin-ice-festival": {
+  "blurb": "a világ legnagyobb jégfesztiválja – kivilágított jégkastélyok Kína fagyos északkeletén",
+  "context": "Hivatalosan 1985 januárjában indították, és a Zhaolin park jéglampion-kiállításaiból nőtt ki; a Nap-szigetre és a Jég és Hó Világ területére terjed ki, ahol a befagyott Songhua folyóból kivágott tömbökből teljes méretű, kivilágított épületeket emelnek."
+ },
+ "havana-rap-festival": {
+  "blurb": "Havanna Alamar negyedének történelmi hiphopfesztiválja",
+  "context": "Először 1995-ben rendezték meg, Rodolfo Rensoli szervezésében, Alamarban, a Havannától keletre fekvő betonlakótelepen; 1996-tól a negyed szabadtéri amfiteátrumában zajlott, és a Különleges Időszakban a kubai rapcsapatoknak adta az első nyilvános színpadot."
+ },
+ "havana-world-music": {
+  "blurb": "világzenei fesztivál, amely globális és kubai előadókat hoz össze Havannában",
+  "context": "A kubai énekesnő, Eme Alfonso alapította 2014-ben; havannai szabadtéri színpadokon állítja a kubai zenekarokat afrikai, karibi és európai együttesek mellé, a vendég zenészek és a helyi előadók közötti műhelymunkákkal és közös produkciókkal."
+ },
+ "hellfest": {
+  "blurb": "a világ egyik legnagyobb metalfesztiválja a Nantes melletti Clissonban"
+ },
+ "hellow-festival": {
+  "blurb": "elektronikus és urban zenei fesztivál Monterreyben",
+  "context": "2008-ban Hellow Fest néven alapították, és több monterreyi helyszín között vándorolt: a La Huasteca kanyonparktól a baseballstadionon át 2015 óta a Parque Fundidoráig; az augusztusi felhozatal ma az elektronikus zene és a hiphop felé hajlik."
+ }
+}

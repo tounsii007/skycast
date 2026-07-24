@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "en festival for elektronisk musikk i Gunnersbury Park i Vest-London"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "verdens største festival for gotisk og mørk kultur, spredt over spillesteder i hele Leipzig"
+ },
+ "way-out-west": {
+  "blurb": "en urban musikkfestival i parken Slottsskogen i Göteborg"
+ },
+ "weekend-festival": {
+  "blurb": "en stor festival for elektronisk dansemusikk i Helsingfors-regionen"
+ },
+ "wide-awake-festival": {
+  "blurb": "en festival for indie, postpunk og elektronisk musikk i Brockwell Park i Sør-London"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "en av Tysklands største gatefester, med en rekke musikkscener langs Wilhelmstraße i Wiesbaden"
+ },
+ "wimbledon": {
+  "name": "Wimbledonmesterskapene",
+  "blurb": "verdens eldste tennisturnering, spilt på gress i All England Club",
+  "context": "Anlegget ligger i Church Road i bydelen Wimbledon sørvest i London, klubbens tilholdssted siden 1922. De to ukene starter siste mandag i juni eller første mandag i juli, og Centre Court har hatt uttrekkbart tak siden 2009."
+ },
+ "winter-at-tantora": {
+  "blurb": "en kulturarv- og musikkfestival i AlUla, med stjernekonserter i den speilkledde salen Maraya",
+  "context": "Festivalen åpnet 20. desember 2018 og har navnet sitt etter et solur i gamlebyen i AlUla som markerte årstidsskiftene. Konsertene holdes i Maraya, som i 2019 ble sertifisert som verdens største speilkledde bygning."
+ },
+ "wireless-festival": {
+  "blurb": "en stor hiphop- og R&B-festival i Finsbury Park i London"
+ },
+ "wonderfruit": {
+  "blurb": "en festival for kunst, musikk og bærekraft på the Fields nær Pattaya",
+  "context": "Festivalen ble startet i desember 2014 i provinsen Chonburi i innlandet ovenfor Pattaya, og stiller musikken side om side med kunst- og arkitekturinstallasjoner, foredrag, verksteder og måltider med råvarer rett fra gården. Desemberutgaven ble avbrutt av kongelig landesorg i 2016 og senere av pandemien."
+ },
+ "woodstaco": {
+  "blurb": "en gratis friluftsfestival for chilensk musikk i Maule-regionen nær Talca",
+  "context": "Den begynte nær Curicó i 2008 som en sammenkomst blant venner, og denne tre dager lange rockefestivalen om sommeren har flyttet mellom landlige steder rundt om i Maule-regionen. Nå slår den leir på Trapiche San Manuel ved Catillo, nær Parral."
+ },
+ "world-club-dome": {
+  "blurb": "en enorm festival for elektronisk musikk i og rundt stadion i Frankfurt"
+ },
+ "world-cup": {
+  "name": "Fotball-VM 2026",
+  "blurb": "fotball-VM, med felles vertskap over hele Nord-Amerika"
+ },
+ "world-cup-2030": {
+  "name": "Fotball-VM 2030",
+  "blurb": "hundreårsutgaven av fotball-VM, med felles vertskap i Spania, Portugal og Marokko (og åpningskamper i Sør-Amerika)"
+ },
+ "xjazz-festival": {
+  "blurb": "en festival for en ny generasjon jazz på klubbene i Kreuzberg i Berlin"
+ },
+ "yamor-festival": {
+  "blurb": "høstfesten i Otavalo, med andinsk musikk, dans og den tradisjonelle drikken yamor",
+  "context": "Otavalo ligger nedenfor vulkanen Imbabura ved innsjøen San Pablo. Festivalen vokste fram av et lokalt ungdomsinitiativ tidlig på 1950-tallet, og yamoren selv er en chicha gjæret på sju maissorter, blant dem chulpi, canguil, morocho og spiret jora."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "en energisk musikk- og dansefestival med naruko-klappere gjennom gatene i Kōchi",
+  "context": "Handelskammeret i Kōchi startet festivalen i 1954 som en motvekt til Awa Odori i Tokushima. Den varer fra 9. til 12. august og samler rundt to hundre lag der alle danserne bærer naruko, treklappere som før ble brukt til å skremme fugler bort fra risen."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "en musikkfestival i store telt ved innsjøen Kemnader See i Bochum"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "Tyrkias største rockefestival, ved Egeerhavet i Zeytinli nær Edremit",
+  "context": "Den ble arrangert for første gang i 2005 ved egeerhavskysten i Edremit og er en campingfestival over flere dager i slutten av august. Festivalen lå nede mellom 2009 og 2013, ble gjenopptatt i 2014 og ble stanset av distriktsguvernøren i 2022."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "en rockefestival på de åpne gresslettene i Zhangbei i Hebei, nord for Beijing",
+  "context": "Den ble holdt for første gang over tre dager i august 2009 på Bashang-gresslettene i Zhangbei fylke, en del av Zhangjiakou nord i Hebei nordvest for Beijing. Området ligger nær 1 400 meter, høyt nok til kalde netter midt på sommeren."
+ },
+ "ziro-festival": {
+  "blurb": "en musikkfestival under åpen himmel i den grønne Ziro-dalen i Arunachal Pradesh",
+  "context": "Bobby Hano og musikeren Anup Kutty grunnla festivalen i 2012, og den arrangeres i Apatani-dalen i distriktet Lower Subansiri på rundt 1 700 meters høyde, blant furukledde åser og hundreår gamle risterrasser."
+ },
+ "zissel-kassel": {
+  "blurb": "en tradisjonell folke- og vannfest på elva Fulda i Kassel, med musikk og opptog"
+ },
+ "zurich-openair": {
+  "blurb": "en open-air for indie, elektronisk musikk og pop i utkanten av Zürich"
+ },
+ "zwarte-cross": {
+  "blurb": "Nederlands største festival – motocross, show og musikk i Achterhoek ved Lichtenvoorde"
+ }
+}

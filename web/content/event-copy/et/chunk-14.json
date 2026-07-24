@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "elektroonilise muusika festival Lääne-Londonis Gunnersbury Parkis"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "maailma suurim gooti- ja tumekultuurifestival, mis toimub paljudes paikades üle Leipzigi"
+ },
+ "way-out-west": {
+  "blurb": "linnalik muusikafestival Göteborgi Slottsskogeni pargis"
+ },
+ "weekend-festival": {
+  "blurb": "elektroonilise tantsumuusika suurfestival Helsingi piirkonnas"
+ },
+ "wide-awake-festival": {
+  "blurb": "indie-, postpungi- ja elektroonilise muusika festival Lõuna-Londonis Brockwell Parkis"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "üks Saksamaa suurimaid tänavafestivale, mille arvukad muusikalavad reastuvad piki Wiesbadeni Wilhelmstraßet"
+ },
+ "wimbledon": {
+  "name": "Wimbledoni tenniseturniir",
+  "blurb": "maailma vanim tenniseturniir, mida peetakse All England Clubi muruväljakutel",
+  "context": "Väljakud asuvad Church Roadil Edela-Londoni Wimbledoni linnaosas, kus klubi on tegutsenud aastast 1922; kahenädalane turniir algab juuni viimasel või juuli esimesel esmaspäeval ning Centre Courtil on alates 2009. aastast sissetõmmatav katus."
+ },
+ "winter-at-tantora": {
+  "blurb": "pärandi- ja muusikafestival AlUlas, mille staarikontserdid toimuvad peeglitega kaetud Maraya saalis",
+  "context": "Festival avati 20. detsembril 2018 ja on saanud nime AlUla vanalinna päikesekella järgi, mis märkis aastaaegade vaheldumist; kontserdid peetakse Marayas, mis tunnistati 2019. aastal maailma suurimaks peegelpinnaga hooneks."
+ },
+ "wireless-festival": {
+  "blurb": "suur hiphopi- ja R&B-festival Londonis Finsbury Parkis"
+ },
+ "wonderfruit": {
+  "blurb": "kunsti-, muusika- ja kestlikkusefestival Pattaya lähedal Fieldsi alal",
+  "context": "Esimest korda peeti seda 2014. aasta detsembris Pattayast sisemaa poole jäävas Chonburi provintsis ning muusika kõrval on kavas kunsti- ja arhitektuuriinstallatsioonid, vestlusringid, töötoad ning talust taldrikule pidusöögid; detsembrikuise festivali katkestasid 2016. aastal kuninglik lein ja hiljem pandeemia."
+ },
+ "woodstaco": {
+  "blurb": "tasuta Tšiili muusika vabaõhufestival Maule piirkonnas Talca lähedal",
+  "context": "2008. aastal Curicó lähedal sõpruskonna kokkutulekuna alanud kolmepäevane suvine rokifestival on rännanud ühest Maule piirkonna maakohast teise ja peatub nüüd Trapiche San Manueli platsil Catillos Parrali lähedal."
+ },
+ "world-club-dome": {
+  "blurb": "hiiglaslik elektroonilise muusika festival Frankfurdi staadionil ja selle ümbruses"
+ },
+ "world-cup": {
+  "name": "Jalgpalli maailmameistrivõistlused 2026",
+  "blurb": "FIFA jalgpalli maailmameistrivõistlused, mida korraldatakse ühiselt üle Põhja-Ameerika"
+ },
+ "world-cup-2030": {
+  "name": "Jalgpalli maailmameistrivõistlused 2030",
+  "blurb": "saja aasta juubelit tähistavad maailmameistrivõistlused, mida korraldavad ühiselt Hispaania, Portugal ja Maroko (avamängud peetakse Lõuna-Ameerikas)"
+ },
+ "xjazz-festival": {
+  "blurb": "uue põlvkonna džässi festival Berliini Kreuzbergi klubides"
+ },
+ "yamor-festival": {
+  "blurb": "Otavalo lõikuspüha, kus kõlab Andide muusika, tantsitakse ja juuakse traditsioonilist yamorit",
+  "context": "Otavalo asub Imbabura vulkaani jalamil San Pablo järve lähedal; festival kasvas välja kohalike noorte ettevõtmisest 1950. aastate alguses ja yamor ise on chicha, mis kääritatakse seitsmest maisisordist, nende seas chulpi, canguil, morocho ja idandatud jora."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "hoogne muusika- ja tantsufestival, mis liigub naruko-kõristite saatel mööda Kōchi tänavaid",
+  "context": "Kōchi kaubanduskoda algatas selle 1954. aastal vastukaaluks Tokushima Awa Odorile; festival kestab 9.–12. augustini ja toob kokku umbes kakssada rühma, kelle tantsijatel on käes narukod – puust kõristid, millega kunagi peletati linde riisipõldudelt."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "muusikafestival suurtes telkides Kemnader See järve kaldal Bochumis"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "Türgi suurim rokifestival Egeuse mere ääres Zeytinlis Edremiti lähedal",
+  "context": "Esimest korda peeti seda 2005. aastal Egeuse mere rannikul Edremitis ja tegemist on mitmepäevase telkimisfestivaliga augusti lõpus; aastatel 2009–2013 jäi see ära, 2014. aastal äratati see uuesti ellu ning 2022. aastal keelas selle ringkonnavalitsus."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rokifestival Pekingist põhja jääva Hebei provintsi Zhangbei avaratel rohtlatel",
+  "context": "Esimest korda peeti seda kolmel päeval 2009. aasta augustis Zhangbei maakonna Bashangi rohtlatel, mis kuulub Pekingist loodesse jääva Põhja-Hebei Zhangjiakou linna alla; paik asub ligi 1400 meetri kõrgusel, mis toob kesksuvelgi külmad ööd."
+ },
+ "ziro-festival": {
+  "blurb": "vabaõhu-muusikafestival Arunachal Pradeshi rohelises Ziro orus",
+  "context": "Selle asutasid 2012. aastal Bobby Hano ja muusik Anup Kutty ning see toimub Lower Subansiri ringkonna Apatani orus umbes 1700 meetri kõrgusel, männimetsaga kaetud küngaste ja sajandeid vanade riisiterrasside keskel."
+ },
+ "zissel-kassel": {
+  "blurb": "traditsiooniline rahva- ja veepidu Fulda jõel Kasselis, muusika ja rongkäikudega"
+ },
+ "zurich-openair": {
+  "blurb": "indie-, elektroonilise ja popmuusika vabaõhufestival Zürichi serval"
+ },
+ "zwarte-cross": {
+  "blurb": "Madalmaade suurim festival – motokross, vaatemäng ja muusika Achterhoekis Lichtenvoordes"
+ }
+}

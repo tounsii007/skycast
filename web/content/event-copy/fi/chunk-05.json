@@ -1,0 +1,190 @@
+{
+ "formula-1-brazil": {
+  "name": "São Paulon GP",
+  "blurb": "São Paulon osakilpailu Interlagosissa, jonka lyhyt kierros on pahamaineinen vaihtelevasta säästään",
+  "context": "Autódromo José Carlos Pace sijaitsee São Paulon eteläisimmillä laitamilla, ja sen 4,309 kilometrin kierros ajetaan vastapäivään; rata laskeutuu varikkosuoralta alaspäin Senna S:n läpi, ja sade yllättää usein kesken kilpailun."
+ },
+ "formula-1-canada": {
+  "name": "Kanadan GP",
+  "blurb": "Kanadan osakilpailu Circuit Gilles Villeneuvella Montréalissa",
+  "context": "Rata kiertää Île Notre-Damea, saarta joka kohotettiin Saint Lawrence -virrasta Expo 67 -maailmannäyttelyä varten; kilpailu on ajettu siellä vuodesta 1978, ja rata nimettiin Gilles Villeneuven mukaan vuonna 1982. Viimeisen sikaanin muuri tunnetaan nimellä Wall of Champions."
+ },
+ "formula-1-china": {
+  "name": "Kiinan GP",
+  "blurb": "Kiinan osakilpailu Shanghain kansainvälisellä moottoriradalla",
+  "context": "Shanghain kansainvälinen moottorirata lepää pehmeällä, suolta vallatulla maaperällä Jiadingin piirissä keskustasta luoteeseen; Hermann Tilken suunnittelema ja vuonna 2004 avattu rata piirtää kirjoitusmerkin 上, ja mutkat yhdestä kolmeen kiertyvät tiukasti sisäänpäin."
+ },
+ "formula-1-hungary": {
+  "name": "Unkarin GP",
+  "blurb": "Unkarin osakilpailu Hungaroringillä lähellä Budapestia, usein kauden kuumin kisa"
+ },
+ "formula-1-japan": {
+  "name": "Japanin GP",
+  "blurb": "Japanin osakilpailu Suzukassa, klassisella kahdeksikon muotoisella radalla",
+  "context": "Vuonna 1962 Hondan koeradaksi avattu ja hollantilaisen suunnittelijan John Hugenholtzin piirtämä Suzuka risteää itsensä kanssa ylikulkusillalla; Japanin osakilpailu on ajettu siellä vuodesta 1987 lukuun ottamatta vuosia 2007 ja 2008, jolloin kisapaikkana oli Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Las Vegasin GP",
+  "blurb": "Las Vegasin osakilpailu, kylmä ja myöhään yöllä ajettava katukisa Stripiä pitkin"
+ },
+ "formula-1-madrid": {
+  "name": "Madridin GP",
+  "blurb": "uusi Madridin osakilpailu IFEMAn ympäri kiertävällä Madring-radalla, ensi kertaa vuonna 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Mexico Cityn GP",
+  "blurb": "Mexico Cityn osakilpailu korkealla sijaitsevalla Autódromo Hermanos Rodríguezilla",
+  "context": "Rata on noin 2 240 metrin korkeudessa, kalenterin korkeimmalla, ja ohut ilma vie moottoreilta tehoja; kierros pujottelee baseball-stadionin läpi, jota kutsuttiin aikoinaan nimellä Foro Sol, ennen kuin se palaa vanhalle Peraltadalle. Kilpailu palasi ohjelmaan vuonna 2015."
+ },
+ "formula-1-miami": {
+  "name": "Miamin GP",
+  "blurb": "Miamin osakilpailu Hard Rock Stadiumin ympärillä Miami Gardensissa"
+ },
+ "formula-1-monaco": {
+  "name": "Monacon GP",
+  "blurb": "formula 1 -kauden arvostetuin kilpailu, joka ajetaan Monte Carlon katuja pitkin"
+ },
+ "formula-1-monza": {
+  "name": "Italian GP",
+  "blurb": "Italian osakilpailu Monzassa – ”vauhdin temppeli”, formula 1:n nopein rata"
+ },
+ "formula-1-netherlands": {
+  "name": "Alankomaiden GP",
+  "blurb": "Alankomaiden osakilpailu Zandvoortin merenrantadyyneille rakennetulla radalla"
+ },
+ "formula-1-qatar": {
+  "name": "Qatarin GP",
+  "blurb": "Qatarin osakilpailu valonheittimien alla Lusailin kansainvälisellä moottoriradalla",
+  "context": "Lusailin rata avattiin 30. syyskuuta 2004 moottoripyöräkilpailujen näyttämöksi ja sai kiinteän valaistuksen vuonna 2007; formula 1 saapui paikalle 2021, ja kisa ajetaan pimeällä noin 5,4 kilometrin kierroksella, jossa on 16 mutkaa."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Saudi-Arabian GP",
+  "blurb": "Saudi-Arabian osakilpailu nopealla Jeddah Cornichen katuradalla",
+  "context": "Ensimmäisen kerran 5. joulukuuta 2021 ajetulla, 6,174 kilometrin mittaisella Jeddah Cornichen radalla on 27 mutkaa, ja se on formula 1:n nopein katurata; kilpailu on sittemmin siirtynyt keväälle ja ajetaan öisin valonheittimien valossa."
+ },
+ "formula-1-silverstone": {
+  "name": "Britannian GP",
+  "blurb": "Britannian osakilpailu Silverstonessa, yhdellä formula 1:n nopeimmista ja historiallisimmista radoista"
+ },
+ "formula-1-singapore": {
+  "name": "Singaporen GP",
+  "blurb": "Singaporen osakilpailu, kostea yökisa Marina Bayn katuradalla",
+  "context": "Formula 1 ajoi täällä ensi kerran vuonna 2008, lajin ensimmäisenä yökilpailuna, valaistulla katuradalla Padangin ohi ja Anderson Bridgen yli; vuoden 2023 uudistus poisti neljä mutkaa ja lyhensi kierrosta."
+ },
+ "formula-1-spain": {
+  "name": "Espanjan GP",
+  "blurb": "Espanjan osakilpailu Circuit de Barcelona-Catalunyalla"
+ },
+ "formula-1-united-states": {
+  "name": "Yhdysvaltain GP",
+  "blurb": "Yhdysvaltain osakilpailu Circuit of the Americasilla lähellä Austinia Texasissa"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "ranskankielisen musiikin festivaali Atlantin-rannikon satamakaupungissa La Rochellessa"
+ },
+ "frankfurt-marathon": {
+  "name": "Frankfurtin maraton",
+  "blurb": "nopea syysmaraton, joka päättyy punaisella matolla ajettuun loppukiriin stadionilla Frankfurtissa"
+ },
+ "frontera-festival": {
+  "blurb": "elektronisen musiikin festivaali Santiagossa",
+  "context": "Santiagolaisen promoottorin Transistorin vuonna 2013 perustama festivaali suunniteltiin koko Latinalaisen Amerikan kohtaamispaikaksi, ja ensimmäisellä kerralla kolmella lavalla esiintyi 28 yhtyettä Club Hípicon hevoskilparadalla; vuoteen 2017 mennessä tapahtuma oli siirtynyt La Floridaan."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Japanin suurin ulkoilmafestivaali vuorten keskellä Naeban hiihtokeskuksessa – usein sateinen",
+  "context": "Naeban metsien ja rinteiden keskellä Niigatassa järjestettävä festivaali tunnetaan yhtenä maailman kauneimmista – ja sateisimmista – festivaaleista, joilla sadevaatteilla ja saappailla on yhtä suuri merkitys kuin esiintyjäkaartilla."
+ },
+ "full-force": {
+  "blurb": "metallin, hardcoren ja punkin festivaali Ferropoliksessa lähellä Gräfenhainichenia"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "jazzfestivaali Santa Catarinan puistossa Funchalin lahden yllä Madeiralla"
+ },
+ "fusion-festival": {
+  "blurb": "kaupallisuutta kaihtava elektronisen musiikin ja taiteen festivaali entisellä lentokentällä Lärzissä"
+ },
+ "gala-festival": {
+  "blurb": "house- ja discofestivaali Peckham Rye Parkissa Etelä-Lontoossa"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "vuosittainen juutalaisten pyhiinvaellus El Ghriban synagogaan Erriadhiin Djerballa – yksi Afrikan vanhimmista"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kioton kuukauden mittainen juhla, jonka kruunaavat Yamaboko Junkō -vaunukulkueet",
+  "context": "Yasaka-pyhäkön juhla, jonka juuret johtavat vuoden 869 ruttorituaaliin, täyttää koko heinäkuun; korkeat hoko-vaunut ja pienemmät yama-vaunut vedetään keskustan katuja pitkin 17. ja 24. heinäkuuta, yoiyama-iltojen jälkeen, jolloin kadut suljetaan liikenteeltä."
+ },
+ "giro-ditalia": {
+  "blurb": "Giro – kolme viikkoa ympäri Italiaa, kevään lämmöstä korkeiden vuoristosolien lumeen"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendaarinen festivaali Worthy Farmilla Somersetissa – mutaa, musiikkia ja Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "gnaoua- ja maailmanmusiikin festivaali Essaouiran rannikkomuurien suojassa"
+ },
+ "golden-leaves-festival": {
+  "blurb": "indien ja vaihtoehtomusiikin festivaali Reinheimissä lähellä Darmstadtia Etelä-Hessenissä"
+ },
+ "governors-ball": {
+  "blurb": "New Yorkin suurin musiikkifestivaali"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "merkittävä heavy metal -festivaali Desselissä Belgian Kempenissä"
+ },
+ "greenfield-festival": {
+  "blurb": "Sveitsin suurin rockin ja metallin ulkoilmafestivaali Interlakenin lentokentällä"
+ },
+ "greenroom-festival": {
+  "blurb": "surffikulttuurin musiikkifestivaali meren äärellä Jokohaman Red Brick Warehousella",
+  "context": "Vuodesta 2005 Jokohaman rantamaisemissa Red Brick Warehousella järjestettävä tapahtuma kasvoi surffikulttuurista, ja se asettaa toukokuisen viikonlopun ajaksi musiikin elokuvan ja taiteen rinnalle kampanjoiden koko ajan tunnuksella ”Save The Ocean”."
+ },
+ "groove-on-the-grass": {
+  "blurb": "päivän mittainen elektronisen ja livemusiikin ulkoilmafestivaali Emirates Golf Clubin nurmella",
+  "context": "Emirates Golf Clubin nurmikentillä järjestettävä festivaali saavutti kahdennentoista kertansa lokakuussa 2024, ja se painottuu houseen ja technoon kahdella lavalla; portit avautuvat myöhään iltapäivällä ja musiikki jatkuu yöhön."
+ },
+ "guitarra-habana": {
+  "blurb": "kansainvälinen klassisen kitaran festivaali ja kilpailu Havannassa",
+  "context": "Havannassa vuodesta 1982 järjestetty festivaali liittyy läheisesti säveltäjä Leo Brouweriin ja kuubalaiseen kitarakouluun, ja se yhdistää vierailevien kitaristien konsertit ja mestarikurssit nuorten soittajien kansainväliseen kilpailuun."
+ },
+ "gurtenfestival": {
+  "blurb": "festivaali Gurtenin kukkulalla Bernin yläpuolella"
+ },
+ "haldern-pop": {
+  "blurb": "rakastettu indiefestivaali Haldernin kylässä Ala-Reinillä lähellä Alankomaiden rajaa"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "maailman suurin satamajuhla, jonka musiikkilavat reunustavat Hampurin rantoja"
+ },
+ "hamburg-marathon": {
+  "name": "Hampurin maraton",
+  "blurb": "Saksan suurin kevätmaraton, tasainen lenkki satamakaupunki Hampurin halki"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metallifestivaali Markthallessa Hampurin keskustassa"
+ },
+ "hamburger-dom": {
+  "blurb": "Pohjois-Saksan suurin tivoli Heiligengeistfeldillä, mukana musiikkia, laitteita ja ilotulituksia"
+ },
+ "hammamet-international-festival": {
+  "blurb": "konsertteja ja näytelmiä kansainvälisen kulttuurikeskuksen puutarhojen ulkoilmateatterissa"
+ },
+ "harbin-ice-festival": {
+  "blurb": "maailman suurin jäätapahtuma – valaistuja jäälinnoja Kiinan jäätyneessä koillisosassa",
+  "context": "Virallisesti tammikuussa 1985 käynnistetty ja Zhaolinin puiston jäälyhtynäyttelyistä kasvanut tapahtuma levittäytyy Sun Islandille ja Ice and Snow World -puistoon, jossa jäätyneestä Songhuajoesta sahatuista lohkareista pystytetään täysikokoisia valaistuja rakennuksia."
+ },
+ "havana-rap-festival": {
+  "blurb": "Havannan Alamarin kaupunginosan historiallinen hiphopfestivaali",
+  "context": "Festivaali järjestettiin ensi kerran vuonna 1995 Rodolfo Rensolin luotsaamana Alamarissa, Havannan itäpuolisessa betonilähiössä; vuodesta 1996 se kokoontui kaupunginosan ulkoilma-amfiteatterissa ja antoi kuubalaisille rap-ryhmille niiden ensimmäisen julkisen lavan erityiskauden aikana."
+ },
+ "havana-world-music": {
+  "blurb": "maailmanmusiikin festivaali, joka kokoaa yhteen kansainvälisiä ja kuubalaisia artisteja Havannassa",
+  "context": "Kuubalaisen laulajan Eme Alfonson vuonna 2014 perustama festivaali asettaa kuubalaiset yhtyeet afrikkalaisten, karibialaisten ja eurooppalaisten kokoonpanojen rinnalle Havannan ulkoilmalavoille, ja ohjelmaan kuuluu työpajoja sekä vierailevien ja paikallisten muusikoiden yhteisesityksiä."
+ },
+ "hellfest": {
+  "blurb": "yksi maailman suurimmista metallifestivaaleista Clissonissa lähellä Nantesia"
+ },
+ "hellow-festival": {
+  "blurb": "elektronisen ja urbaanin musiikin festivaali Monterreyssä",
+  "context": "Vuonna 2008 nimellä Hellow Fest perustettu festivaali on vaihtanut paikkaa Monterreyn sisällä La Huastecan kanjonipuistosta baseball-stadionille ja vuodesta 2015 Parque Fundidoraan; elokuisten esiintyjäkaartien painopiste on nykyään elektronisessa musiikissa ja hiphopissa."
+ }
+}

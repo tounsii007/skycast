@@ -1,0 +1,192 @@
+{
+ "formula-1-brazil": {
+  "name": "Gran Premi de São Paulo de Fórmula 1",
+  "blurb": "el Gran Premi de São Paulo a Interlagos, una volta curta amb mala fama pel temps canviant",
+  "context": "L'autòdrom José Carlos Pace es troba a l'extrem sud de São Paulo i té una volta curta de 4,309 quilòmetres que es recorre en sentit antihorari; el traçat baixa des de la recta de boxes cap a l'S de Senna i sovint la pluja arriba amb la cursa començada."
+ },
+ "formula-1-canada": {
+  "name": "Gran Premi del Canadà de Fórmula 1",
+  "blurb": "el Gran Premi del Canadà al circuit Gilles Villeneuve de Mont-real",
+  "context": "Traçat a l'illa Notre-Dame, un terreny guanyat al riu Sant Llorenç per a l'Expo 67, acull la cursa des del 1978 i el 1982 va rebre el nom de Gilles Villeneuve; el mur de l'última xicana es coneix com el Mur dels Campions."
+ },
+ "formula-1-china": {
+  "name": "Gran Premi de la Xina de Fórmula 1",
+  "blurb": "el Gran Premi de la Xina al circuit internacional de Xangai",
+  "context": "El circuit internacional de Xangai s'aixeca sobre un aiguamoll dessecat de terreny tou al districte de Jiading, al nord-oest del centre; dissenyat per Hermann Tilke i inaugurat el 2004, el traçat dibuixa el caràcter 上 i les corbes de la primera a la tercera s'enrosquen cap endins."
+ },
+ "formula-1-hungary": {
+  "name": "Gran Premi d'Hongria de Fórmula 1",
+  "blurb": "el Gran Premi d'Hongria a l'Hungaroring, prop de Budapest, sovint la cursa més calorosa de l'any"
+ },
+ "formula-1-japan": {
+  "name": "Gran Premi del Japó de Fórmula 1",
+  "blurb": "el Gran Premi del Japó a Suzuka, un circuit clàssic en forma de vuit",
+  "context": "Inaugurat el 1962 com a circuit de proves de Honda i traçat pel dissenyador neerlandès John Hugenholtz, Suzuka se sobrepassa a si mateix per un pas elevat; acull el Gran Premi del Japó des del 1987, tret del 2007 i el 2008, que es van córrer al Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Gran Premi de Las Vegas de Fórmula 1",
+  "blurb": "el Gran Premi de Las Vegas, una cursa urbana freda que es corre de matinada per l'Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Gran Premi de Madrid de Fórmula 1",
+  "blurb": "el nou Gran Premi de Madrid al circuit Madring, al voltant d'IFEMA, que debuta el 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Gran Premi de la Ciutat de Mèxic de Fórmula 1",
+  "blurb": "el Gran Premi de la Ciutat de Mèxic a l'autòdrom Hermanos Rodríguez, situat en altitud",
+  "context": "El circuit es troba a uns 2.240 metres d'altitud, el més alt del calendari, i l'aire enrarit resta potència als motors; la volta travessa l'estadi de beisbol que abans es deia Foro Sol abans de tornar a la vella Peraltada. Les curses hi van tornar el 2015."
+ },
+ "formula-1-miami": {
+  "name": "Gran Premi de Miami de Fórmula 1",
+  "blurb": "el Gran Premi de Miami al voltant de l'Hard Rock Stadium, a Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Gran Premi de Mònaco de Fórmula 1",
+  "blurb": "la cursa més prestigiosa del calendari de la Fórmula 1, que es disputa pels carrers de Montecarlo"
+ },
+ "formula-1-monza": {
+  "name": "Gran Premi d'Itàlia de Fórmula 1",
+  "blurb": "el Gran Premi d'Itàlia a Monza, el «temple de la velocitat» i el circuit més ràpid de la F1"
+ },
+ "formula-1-netherlands": {
+  "name": "Gran Premi dels Països Baixos de Fórmula 1",
+  "blurb": "el Gran Premi dels Països Baixos al circuit de dunes vora el mar de Zandvoort"
+ },
+ "formula-1-qatar": {
+  "name": "Gran Premi de Qatar de Fórmula 1",
+  "blurb": "el Gran Premi de Qatar sota els focus del circuit internacional de Lusail",
+  "context": "El circuit de Lusail es va inaugurar el 30 de setembre de 2004 com a seu de motociclisme i el 2007 hi van instal·lar focus permanents; la Fórmula 1 hi va arribar el 2021 i s'hi corre de nit sobre una volta de setze corbes i uns 5,4 quilòmetres."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Gran Premi de l'Aràbia Saudita de Fórmula 1",
+  "blurb": "el Gran Premi de l'Aràbia Saudita al ràpid circuit urbà de la Corniche de Jiddah",
+  "context": "Disputat per primera vegada el 5 de desembre de 2021, el circuit de la Corniche de Jiddah fa 6,174 km, té 27 corbes i és el traçat urbà més ràpid de la Fórmula 1; d'aleshores ençà la cursa s'ha traslladat a la primavera i es corre de nit sota els focus."
+ },
+ "formula-1-silverstone": {
+  "name": "Gran Premi de la Gran Bretanya de Fórmula 1",
+  "blurb": "el Gran Premi de la Gran Bretanya a Silverstone, un dels circuits més ràpids i històrics de la Fórmula 1"
+ },
+ "formula-1-singapore": {
+  "name": "Gran Premi de Singapur de Fórmula 1",
+  "blurb": "el Gran Premi de Singapur, una cursa nocturna i xafogosa al circuit urbà de Marina Bay",
+  "context": "La Fórmula 1 hi va córrer per primera vegada el 2008, en la primera cursa nocturna de l'especialitat, sobre un circuit urbà il·luminat amb focus que passa arran del Padang i creua el pont Anderson; una remodelació del 2023 va suprimir quatre corbes i va escurçar la volta."
+ },
+ "formula-1-spain": {
+  "name": "Gran Premi d'Espanya de Fórmula 1",
+  "blurb": "el Gran Premi d'Espanya al Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Gran Premi dels Estats Units de Fórmula 1",
+  "blurb": "el Gran Premi dels Estats Units al Circuit of the Americas, prop d'Austin, a Texas"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "un festival de música en llengua francesa al port atlàntic de La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "name": "Marató de Frankfurt",
+  "blurb": "una marató ràpida de tardor que acaba amb un esprint sobre catifa vermella dins l'estadi de Frankfurt"
+ },
+ "frontera-festival": {
+  "blurb": "un festival de música electrònica a Santiago",
+  "context": "Impulsat el 2013 per la promotora santiaguina Transistor com una cita panllatinoamericana, en la primera edició va reunir 28 grups en tres escenaris a l'hipòdrom del Club Hípico; el 2017 ja s'havia traslladat a La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "el festival a l'aire lliure més gran del Japó, a la muntanya, a l'estació d'esquí de Naeba, sovint sota la pluja",
+  "context": "Situat entre els boscos i les pistes d'esquí de Naeba, a Niigata, té fama de ser un dels festivals més bonics —i més plujosos— del món, on l'impermeable i les botes compten tant com el cartell."
+ },
+ "full-force": {
+  "blurb": "un festival de metal, hardcore i punk a Ferropolis, prop de Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "un festival de jazz al parc de Santa Catarina, amb vista sobre la badia de Funchal, a Madeira"
+ },
+ "fusion-festival": {
+  "blurb": "un festival anticomercial de música electrònica i arts en un antic aeròdrom a Lärz"
+ },
+ "gala-festival": {
+  "blurb": "un festival de house i disco al parc de Peckham Rye, al sud de Londres"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "el pelegrinatge jueu anual a la sinagoga de la Ghriba, a Erriadh (Gerba), un dels més antics d'Àfrica"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "la festa de tot un mes de Kyoto, coronada per les processons de carrosses del Yamaboko Junkō",
+  "context": "La festa del santuari de Yasaka, que es fa remuntar a un ritual contra la pesta de l'any 869, ocupa tot el mes de juliol; les altes carrosses hoko i les yama, més petites, es fan avançar pels carrers del centre el 17 i el 24 de juliol, després de les vetllades yoiyama, quan es talla el trànsit."
+ },
+ "giro-ditalia": {
+  "name": "Giro d'Itàlia",
+  "blurb": "el Giro: tres setmanes per Itàlia, de la tebior primaveral a la neu dels ports d'alta muntanya"
+ },
+ "glastonbury-festival": {
+  "blurb": "el festival llegendari de Worthy Farm, a Somerset: fang, música i el Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "un festival de música gnaoua i del món dins les muralles costaneres d'Essaouira"
+ },
+ "golden-leaves-festival": {
+  "blurb": "un festival de música indie i alternativa a Reinheim, prop de Darmstadt, al sud de Hessen"
+ },
+ "governors-ball": {
+  "blurb": "el festival de música més gran de Nova York"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "un gran festival de heavy metal a Dessel, a la Campine belga"
+ },
+ "greenfield-festival": {
+  "blurb": "el festival de rock i metal a l'aire lliure més gran de Suïssa, a l'aeròdrom d'Interlaken"
+ },
+ "greenroom-festival": {
+  "blurb": "un festival de música de cultura surfera vora el mar, als magatzems de maó vermell de Yokohama",
+  "context": "Celebrat des del 2005 als magatzems de maó vermell del front marítim de Yokohama, va néixer de la cultura del surf i, durant un cap de setmana de maig, posa la música al costat del cinema i l'art, amb el lema «Save The Ocean» present de cap a cap."
+ },
+ "groove-on-the-grass": {
+  "blurb": "un festival diürn a l'aire lliure de música electrònica i en directe sobre la gespa de l'Emirates Golf Club",
+  "context": "Celebrat a la gespa de l'Emirates Golf Club i arribat a la dotzena edició l'octubre del 2024, s'inclina cap al house i el techno en dos escenaris, amb obertura de portes a última hora de la tarda i música fins ben entrada la nit."
+ },
+ "guitarra-habana": {
+  "name": "Festival Internacional de Guitarra de l'Havana",
+  "blurb": "un festival i concurs internacional de guitarra clàssica a l'Havana",
+  "context": "Celebrat a l'Havana des del 1982 i estretament lligat al compositor Leo Brouwer i a l'escola cubana de guitarra, combina recitals i classes magistrals de guitarristes convidats amb un concurs internacional per a intèrprets joves."
+ },
+ "gurtenfestival": {
+  "blurb": "un festival al turó del Gurten, amb vista sobre Berna"
+ },
+ "haldern-pop": {
+  "blurb": "un festival indie molt estimat al poble de Haldern, prop de la frontera neerlandesa, al Baix Rin"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "la festa portuària més gran del món, amb escenaris de música al llarg del front marítim d'Hamburg"
+ },
+ "hamburg-marathon": {
+  "name": "Marató d'Hamburg",
+  "blurb": "la marató de primavera més gran d'Alemanya, un circuit pla per la ciutat portuària d'Hamburg"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "un festival de metal a la Markthalle, al centre d'Hamburg"
+ },
+ "hamburger-dom": {
+  "blurb": "la fira d'atraccions més gran del nord d'Alemanya, a l'Heiligengeistfeld, amb música, atraccions i focs artificials"
+ },
+ "hammamet-international-festival": {
+  "blurb": "concerts i obres de teatre al teatre a l'aire lliure dels jardins del Centre Cultural Internacional"
+ },
+ "harbin-ice-festival": {
+  "blurb": "el festival del gel més gran del món: castells de gel il·luminats al nord-est glaçat de la Xina",
+  "context": "Instituït oficialment el gener del 1985 i nascut de les exposicions de fanals de gel del parc Zhaolin, s'estén per l'illa del Sol i el Món de Gel i Neu, on s'aixequen edificis il·luminats de mida real amb blocs tallats del riu Songhua glaçat."
+ },
+ "havana-rap-festival": {
+  "blurb": "el festival històric de hip-hop del barri d'Alamar, a l'Havana",
+  "context": "Es va celebrar per primera vegada el 1995, organitzat per Rodolfo Rensoli a Alamar, el barri de blocs de formigó a l'est de l'Havana; des del 1996 es va fer a l'amfiteatre a l'aire lliure del barri i va donar als grups de rap cubans el seu primer escenari públic durant el Període Especial."
+ },
+ "havana-world-music": {
+  "blurb": "un festival de músiques del món que aplega artistes internacionals i cubans a l'Havana",
+  "context": "Fundat el 2014 per la cantant cubana Eme Alfonso, posa els grups cubans al costat de formacions d'Àfrica, el Carib i Europa en escenaris a l'aire lliure de l'Havana, amb tallers i col·laboracions entre els músics convidats i els intèrprets locals."
+ },
+ "hellfest": {
+  "blurb": "un dels festivals de metal més grans del món, a Clisson, prop de Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "un festival de música electrònica i urbana a Monterrey",
+  "context": "Fundat el 2008 amb el nom de Hellow Fest, ha anat canviant d'emplaçament dins de Monterrey: del parc del congost de La Huasteca a l'estadi de beisbol i, des del 2015, al Parque Fundidora; els cartells d'agost s'inclinen ara cap a l'electrònica i el hip-hop."
+ }
+}

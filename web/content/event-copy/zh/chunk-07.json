@@ -1,0 +1,176 @@
+{
+ "kasseler-musiktage": {
+  "blurb": "德国历史最悠久的音乐节之一，在卡塞尔举办的古典音乐节"
+ },
+ "katara-dhow-festival": {
+  "blurb": "在多哈卡塔拉举办的海洋文化遗产节，有船歌、民间音乐与舞蹈",
+  "context": "节庆占据卡塔拉文化村的海滩与滨海步道，该文化村于2010年10月试营业；木制单桅帆船沿岸停泊，沙滩上还有采珠与传统造船的展示。"
+ },
+ "kaustinen-folk-festival": {
+  "blurb": "北欧最大的民间音乐节，被联合国教科文组织列入名录的考斯蒂宁提琴传统的发源地"
+ },
+ "kentucky-derby": {
+  "name": "肯塔基德比",
+  "blurb": "被誉为「体育界最激动人心的两分钟」——在丘吉尔园马场举行的「玫瑰之赛」"
+ },
+ "kings-day-amsterdam": {
+  "name": "国王节",
+  "blurb": "全国民众身着橙色为荷兰国王庆生的节日，以阿姆斯特丹最为盛大"
+ },
+ "klavier-festival-ruhr": {
+  "blurb": "世界顶级钢琴节之一，遍及鲁尔区各座音乐厅"
+ },
+ "kobe-jazz-street": {
+  "blurb": "在神户北野的教堂与俱乐部举办的爵士乐节，北野是日本爵士乐的摇篮",
+  "context": "自1982年起举办，每年10月的一个周末占据山坡上北野地区约九处场地——教堂、酒店与会堂；1923年日本第一支职业爵士乐队正是在神户组建。"
+ },
+ "kongsberg-jazz": {
+  "blurb": "在古老的银矿城孔斯贝格举办的历史悠久的爵士乐节"
+ },
+ "ksour-festival-tataouine": {
+  "blurb": "在塔塔温地区设防粮仓（ksour）之间展现的撒哈拉文化遗产"
+ },
+ "la-tomatina-bunol": {
+  "name": "番茄大战",
+  "blurb": "世界最大的番茄大战，在瓦伦西亚附近的布尼奥尔镇举行"
+ },
+ "laneway-festival": {
+  "blurb": "南半球夏季巡回于澳大利亚与新西兰各城市的独立音乐节",
+  "context": "它于2005年2月始于墨尔本市中心一条狭窄的服务巷道卡利多尼安巷（Caledonian Lane），后因规模扩大而超出原有形式；悉尼站此后改用更大的开阔场地，包括罗兹尔的悉尼艺术学院、Domain 公园与百年纪念公园。"
+ },
+ "las-fallas-valencia": {
+  "name": "法雅节",
+  "blurb": "瓦伦西亚的火焰节，展出巨型讽刺造像，以3月19日的焚烧仪式（Cremà）收尾"
+ },
+ "lboulevard-festival": {
+  "blurb": "摩洛哥首屈一指的都市音乐节（嘻哈、摇滚、金属），在卡萨布兰卡举办",
+  "context": "由 Hicham Bahou 与 Mohamed Merhari 于1999年创办，由 EAC-L'Boulvart 协会运营，曾使用卡萨布兰卡的运动场与旧屠宰场；9月的节目将夜间的主打演出与日间的 Tremplin 相结合，后者是面向未签约的说唱、摇滚与融合乐队的比赛。"
+ },
+ "leeds-festival": {
+  "blurb": "雷丁音乐节在北方的孪生活动，于同一公共假日周末在利兹附近的布拉汉姆公园举办"
+ },
+ "leo-brouwer-festival": {
+  "blurb": "由吉他演奏家兼作曲家莱奥·布劳威尔创办的室内乐节，在哈瓦那举办",
+  "context": "自2009年起举办，由作曲家兼吉他演奏家莱奥·布劳威尔主持，从最初的几场音乐会发展为遍及哈瓦那各剧院与会堂的节目，将室内乐曲目与爵士乐、电影配乐及其他艺术并置。"
+ },
+ "les-dunes-electroniques": {
+  "blurb": "在撒哈拉沙漠举办的电子音乐节，地点毗邻内夫塔附近 Ong Jmel 的《星球大战》取景地"
+ },
+ "leyendas-del-rock": {
+  "blurb": "在阿利坎特省比列纳举办的重金属与摇滚音乐节"
+ },
+ "liege-bastogne-liege": {
+  "name": "列日-巴斯托涅-列日",
+  "blurb": "被称为「La Doyenne」（元老）的最古老「纪念碑」大赛——多山的阿登经典赛，常常寒冷潮湿"
+ },
+ "ligita-guitar-days": {
+  "blurb": "立足于瓦杜兹的国际古典吉他节暨比赛"
+ },
+ "lim-festival": {
+  "blurb": "官贺（Quan họ）的盛大节庆，官贺是北宁被联合国教科文组织列入名录的对唱民歌",
+  "context": "正日定在农历正月十三，正值越南春节（Tết）之后，地点在仙游的琳山一带：成对的男女歌手在池塘的船上互相对答，旁边还有摔跤、下棋与荡秋千。"
+ },
+ "little-big-one": {
+  "blurb": "在瓦杜兹市中心举办的露天夏季音乐节"
+ },
+ "live-at-heart": {
+  "blurb": "遍布厄勒布鲁各处场地的展演音乐节"
+ },
+ "locus-festival": {
+  "blurb": "在普利亚的圆顶石屋（trulli）之乡洛科罗通多举办的爵士、灵魂与世界音乐节"
+ },
+ "lollapalooza-argentina": {
+  "blurb": "在布宜诺斯艾利斯附近圣伊西德罗赛马场举办的阿根廷 Lollapalooza",
+  "context": "首届于2014年4月举办，至2017年为期两天，自2018年起延长至三天，多个舞台并列铺展在赛马场的草坪与场内区域，通常在3月下半月举行。"
+ },
+ "lollapalooza-berlin": {
+  "blurb": "Lollapalooza 的德国站，围绕柏林奥林匹克体育场举办"
+ },
+ "lollapalooza-brasil": {
+  "blurb": "在圣保罗因特拉戈斯赛车场举办的巴西 Lollapalooza",
+  "context": "巴西站于2012年始于赛马会（Jockey Club），2014年迁至因特拉戈斯赛道，舞台设在赛道内外；举办时间在3月或4月初，正值雨季渐歇。"
+ },
+ "lollapalooza-chicago": {
+  "blurb": "在芝加哥湖畔格兰特公园举办的 Lollapalooza 旗舰活动"
+ },
+ "lollapalooza-chile": {
+  "blurb": "在圣地亚哥奥希金斯公园举办的智利 Lollapalooza",
+  "context": "这是首个在美国以外举办的 Lollapalooza，于2011年4月2日在市中心以南的奥希金斯公园开幕；2022年至2025年曾在塞里略斯二百周年公园举办，之后又迁回原址。"
+ },
+ "lollapalooza-india": {
+  "blurb": "Lollapalooza 的印度站，在孟买举办",
+  "context": "该音乐节的首个亚洲站于2023年1月在南孟买的马哈拉克希米赛马场举办，为期两天，由 BookMyShow 参与承办；此后每一届都在1月回到同一片赛马场草坪。"
+ },
+ "lollapalooza-stockholm": {
+  "blurb": "Lollapalooza 的瑞典站，在斯德哥尔摩市中心的耶尔德举办"
+ },
+ "london-marathon": {
+  "name": "伦敦马拉松",
+  "blurb": "从格林尼治到林荫大道的世界马拉松大满贯赛事之一，也是全球规模最大的公路赛跑之一"
+ },
+ "longitude-festival": {
+  "blurb": "在都柏林马利公园举办的嘻哈与流行音乐节"
+ },
+ "low-festival": {
+  "blurb": "在海滨度假胜地贝尼多姆举办的独立流行音乐节"
+ },
+ "lowlands-festival": {
+  "blurb": "在弗莱福兰省比丁赫伊曾举办的兼收并蓄的音乐与文化节"
+ },
+ "lucca-summer-festival": {
+  "blurb": "在卢卡文艺复兴时期城墙内的广场上举办的露天音乐会"
+ },
+ "lucerne-festival": {
+  "blurb": "顶级古典音乐节之一，在琉森湖畔的 KKL 音乐厅举办"
+ },
+ "machaca-fest": {
+  "blurb": "在蒙特雷丰迪多拉公园举办的摇滚与拉丁音乐节",
+  "context": "首届于2011年在纪念性斗牛场举办，2013年迁至丰迪多拉公园——一座由旧钢铁厂改建的公共公园；如今于6月举行，其名取自墨西哥北部的手撕牛肉干。"
+ },
+ "macys-thanksgiving-parade": {
+  "name": "梅西感恩节大游行",
+  "blurb": "感恩节清晨穿越曼哈顿的巨型气球大游行"
+ },
+ "mad-cool-festival": {
+  "blurb": "在马德里举办的大型摇滚与流行音乐节——夏夜炎热干燥"
+ },
+ "madrid-open": {
+  "name": "马德里公开赛",
+  "blurb": "在魔术盒球场高海拔红土场上举办的马德里公开赛（Mutua Madrid Open）"
+ },
+ "magnetic-fields": {
+  "blurb": "在拉贾斯坦沙漠阿尔西萨尔宫（Alsisar Mahal）举办的精品电子与独立音乐节",
+  "context": "十年间，音乐节一直占据阿尔西萨尔宫——位于琼杜奴县谢卡瓦提地区一座由城堡改建的宫殿；从2026年起，它迁往附近的凯特里，那里晴朗的拉贾斯坦夜晚一旦日落便骤然转冷。"
+ },
+ "mallorca-live-festival": {
+  "blurb": "巴利阿里群岛马略卡岛上最大的音乐节，在卡尔维亚举办"
+ },
+ "malmofestivalen": {
+  "blurb": "在马尔默的街道与广场上举办的大型免费城市音乐、美食与文化节"
+ },
+ "malouf-constantine": {
+  "blurb": "malouf 音乐节，malouf 是君士坦丁的阿拉伯-安达卢斯音乐",
+  "context": "其9月的夜晚在自2017年起以穆罕默德·塔哈尔·费尔加尼命名的地区剧院上演，这位君士坦丁的 malouf 歌手于前一年去世；malouf 是阿尔及利亚安达卢斯传统的东部分支。"
+ },
+ "mardi-gras-new-orleans": {
+  "blurb": "新奥尔良的狂欢节游行与舞会，在忏悔星期二达到高潮"
+ },
+ "mares-vivas": {
+  "blurb": "在杜罗河南岸、波尔图对岸的加亚新城举办的音乐节"
+ },
+ "marinera-trujillo": {
+  "blurb": "玛丽内拉（marinera）全国大赛——玛丽内拉是秘鲁优雅的求爱舞蹈与音乐——在特鲁希略举办",
+  "context": "自1960年以来，特鲁希略每年1月最后一周举办全国玛丽内拉大赛，自1970年代起在大奇穆体育馆举行。参赛者按年龄分组成对竞技，女方赤足，双方都挥舞手帕。"
+ },
+ "marrakesh-marathon": {
+  "blurb": "穿越马拉喀什赭红色街道与棕榈林的平坦快速马拉松",
+  "context": "首届于1987年举办，在1月下旬的一个周日进行，起点与终点都在库图比亚清真寺旁，路线平坦，途经城墙、棕榈成荫的大道与橄榄林，同一上午还设有半程马拉松。"
+ },
+ "matamoros-son": {
+  "blurb": "在圣地亚哥-德古巴举办的古巴颂乐（son cubano）音乐节，以纪念马塔莫罗斯三重奏",
+  "context": "圣地亚哥正是米格尔·马塔莫罗斯、西罗·罗德里格斯与拉斐尔·奎托于1925年5月8日组建马塔莫罗斯三重奏的地方，音乐节以颂乐音乐会向他们致敬，演出遍及特罗瓦之家（Casa de la Trova）与埃雷迪亚街。"
+ },
+ "mawazine": {
+  "blurb": "世界最大的音乐节之一，以「世界节奏」为主题，遍及拉巴特"
+ }
+}

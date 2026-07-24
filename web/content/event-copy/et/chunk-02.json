@@ -1,0 +1,177 @@
+{
+ "christmas-market-prague": {
+  "name": "Praha jõuluturud",
+  "blurb": "turud Vanalinna väljakul ja Václavi väljakul hiiglasliku jõulupuu all"
+ },
+ "christmas-market-strasbourg": {
+  "name": "Strasbourgi jõuluturg",
+  "blurb": "„jõulude pealinn” – üks Euroopa vanimaid jõuluturge, mida on peetud 1570. aastast"
+ },
+ "christmas-market-vienna": {
+  "name": "Viini jõuluturg",
+  "blurb": "uhke turg Rathausplatzil Viini raekoja ees"
+ },
+ "cincinnati-open": {
+  "blurb": "Cincinnati Open Masoni lähedal Ohios – kuum ja niiske kõvakattetennis Kesk-Läänes"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "üks maailma suurimaid katoliku rongkäike, mis toob Belémi tänavatele miljoneid inimesi",
+  "context": "Alates 1793. aastast oktoobri teisel pühapäeval peetav rongkäik viib Nazaré Jumalaema kuju Cidade Velha Sé katedraalist basiilikasse ning kuju veetakse ligikaudu 400 meetri pikkuse köie otsas."
+ },
+ "city-splash": {
+  "blurb": "reggae-, dancehall- ja afrobeat'i festival Lõuna-Londonis Brockwell Parkis"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "klassikalise muusika ja crossover'i vabaõhukontserdid Berliini Gendarmenmarkti väljakul"
+ },
+ "clockenflap": {
+  "blurb": "Hongkongi suurim muusika- ja kunstifestival Central Harbourfrontil",
+  "context": "Festival sai alguse 2008. aasta jaanuaris Cyberportis, aastatel 2011–2015 toimus see West Kowlooni kaldapromenaadil ja on sellest ajast peale kasutanud Central Harbourfront Event Space'i; muusika kõrval on kavas ka filmilinastused, kunstiinstallatsioonid ja eraldi lastele mõeldud ala."
+ },
+ "coachella": {
+  "blurb": "kahel nädalavahetusel toimuv muusika- ja kunstifestival California kõrbes Indios"
+ },
+ "cologne-carnival": {
+  "name": "Kölni karneval",
+  "blurb": "Saksamaa suurim tänavakarneval – „viies aastaaeg” jõuab Kölnis haripunkti karnevalipäevil"
+ },
+ "colours-of-ostrava": {
+  "blurb": "muusika- ja kunstifestival Ostravas Dolní Vítkovice endise rauatehase alal"
+ },
+ "comic-con-san-diego": {
+  "blurb": "maailma suurim popkultuuri kokkutulek San Diego kongressikeskuses"
+ },
+ "commonwealth-games-2026": {
+  "name": "Glasgow' 2026. aasta Rahvaste Ühenduse mängud",
+  "blurb": "kokkutõmmatud kavaga Rahvaste Ühenduse mängud neljas Glasgow' võistluspaigas"
+ },
+ "concert-at-sea": {
+  "blurb": "Madalmaade popi- ja rokifestival mereäärsel Brouwersdami tammil Zeelandis"
+ },
+ "concrete-and-grass": {
+  "blurb": "indie- ja alternatiivmuusika festival Shanghais",
+  "context": "Festivali asutas 2015. aastal Shanghai kontserdikorraldaja Split Works ja see toimub Shanghai Rugby Football Clubi väljakutel; kahepäevases kavas segunevad Hiina bändid nagu Carsick Cars ning välismaised külalised nagu Thurston Moore ja Stephen Malkmus."
+ },
+ "conges-annules": {
+  "blurb": "kuu aega kestvad alternatiivkontserdid Luxembourgi linnas Rotondes'is"
+ },
+ "copenhagen-marathon": {
+  "name": "Kopenhaageni maraton",
+  "blurb": "tasase rajaga hiliskevadine maraton läbi Taani pealinna"
+ },
+ "corona-capital": {
+  "blurb": "Mehhiko suurim roki-, popi- ja indiefestival Autódromo Hermanos Rodríguezi ringrajal",
+  "context": "Esimest korda peeti seda ühel päeval 2010. aasta oktoobris Autódromo Hermanos Rodríguezi 4. kurvi juures; vahepeal on sellest kasvanud mitme lavaga novembrikuine nädalavahetus, mille kava toetub suuresti Briti ja Ameerika kitarribändidele."
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "Corona Capitali Guadalajara väljaanne",
+  "context": "Festival käivitati 2018. aastal Mexico festivali maikuise vastena ja see liigub samas indie- ja popimuusika ringkonnas; alates 2022. aastast peetakse seda Valle VFG-l, lahtisel platsil linnast lõunas Tlajomulco de Zúñigas."
+ },
+ "cosquin-folklore": {
+  "blurb": "Argentina tähtsaim rahvamuusikafestival, üheksa õhtut Cosquíni Plaza Próspero Molinal",
+  "context": "Esimest korda peeti festivali 1961. aasta jaanuaris, kui lava ehitati üle linna läbiva riigimaantee; tänapäeval toimub see väljakul, mille pealava kannab Atahualpa Yupanqui nime, ja pärast iga õhtu kava mängivad Punilla oru peña'd edasi."
+ },
+ "cosquin-rock": {
+  "blurb": "Argentina suur rokifestival Córdoba lähedal",
+  "context": "Festival sündis 2001. aastal Cosquíni Plaza Próspero Molinal, kasvas linnast välja ja on alates 2011. aastast toimunud mõne kilomeetri kaugusel lõuna pool Santa María de Punilla lennuväljal, kus mitu lava töötab korraga."
+ },
+ "countdown-japan": {
+  "blurb": "hiiglaslik aastalõpu rokifestival Chibas Makuhari Messes, kus loetakse maha uue aasta saabumist",
+  "context": "Alates 2003. aastast korraldab festivali ajakirjakirjastus Rockin'On ja see täidab Chibas Makuhari Messe omavahel ühendatud näitusehallid; 2007. aastast kestab see neli päeva alates 28. detsembrist ning lõpukontserdid ulatuvad üle kesköö uude aastasse."
+ },
+ "creamfields": {
+  "blurb": "hiiglaslik tantsumuusikafestival Cheshire'is Daresburys"
+ },
+ "creamfields-ba": {
+  "blurb": "elektroonilise muusika festivali Creamfields Argentina väljaanne Buenos Aireses",
+  "context": "Esimene festival peeti 2001. aasta novembris San Isidro hipodroomil; hilisematel aastatel koliti Autódromo Oscar y Juan Gálvezi ringrajale ja seejärel pealinna lõunaosas Villa Soldatis asuvasse Parque de la Ciudadi."
+ },
+ "criterium-du-dauphine": {
+  "blurb": "mägine nädalane Tour de France'i soojendusvõistlus läbi Prantsuse Alpide"
+ },
+ "cross-the-tracks": {
+  "blurb": "džässi-, funk- ja soulifestival Lõuna-Londonis Brockwell Parkis"
+ },
+ "cruilla-festival": {
+  "blurb": "eklektiline muusikafestival Barcelona Parc del Fòrumis"
+ },
+ "ctm-festival": {
+  "blurb": "julge elektroonilise ja eksperimentaalmuusika festival Berliini klubides ja kontserdipaikades"
+ },
+ "cubadisco": {
+  "blurb": "Kuuba rahvusvaheline muusikamess ja auhinnad, mille kontserdid täidavad Havannat",
+  "context": "Alates 1997. aastast toimuv sündmus ühendab Kuuba plaaditööstuse maikuise messi ja Premio Cubadisco auhinnad; iga väljaanne on pühendatud ühele külalisriigile ja ühele muusikažanrile ning kontserdid on laiali üle Havanna."
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "Tšiili roki paremikku esitlev festival Santiagos",
+  "context": "Esimest korda peeti seda 2007. aastal Estadio Nacionalil, hiljem on kasutatud ka Club Hípico hipodroomi ja Cerrillose Parque Bicentenariot ning rokile on lisandunud reggae, hiphopi, pungi ja elektroonilise muusika esinejaid."
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "maailmakuulsad nüüdis- ja uue muusika suvekursused ning festival Darmstadtis"
+ },
+ "dcode-festival": {
+  "blurb": "ühepäevane indie- ja rokifestival Madridi Complutense ülikoolilinnakus"
+ },
+ "defqon-1": {
+  "blurb": "maailma suurim hardstyle-festival Flevolandis Biddinghuizenis"
+ },
+ "deichbrand-festival": {
+  "blurb": "roki-, popi- ja elektroonilise muusika festival Põhjamere ranniku lähedal Cuxhavenis"
+ },
+ "dekmantel": {
+  "blurb": "mõjukas underground-elektroonikafestival Amsterdamse Bosis"
+ },
+ "dgtl-festival": {
+  "blurb": "uuenduslik tehno- ja house-festival Amsterdami NDSM-i kail ülestõusmispühade ajal"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "lärmakas aastavahetuse muusika- ja tantsutraditsioon, mille käigus kuradid täidavad Píllaro tänavad",
+  "context": "Píllaro asub Tungurahua provintsis Ambatost kirdes; 1.–6. jaanuarini tantsivad ümberkaudsete linnaosade rühmad linna paberist ja liimist vormitud sarvedega kuradimaskides. 2009. aastal kuulutas Ecuador traditsiooni riiklikuks vaimseks kultuuripärandiks."
+ },
+ "dimajazz-constantine": {
+  "blurb": "rahvusvaheline džässifestival kaljuservale rajatud Constantine'i linnas",
+  "context": "Festivali asutasid 2003. aastal muusikaühing Limma ja trummar Aziz Djemame; algul toimus see Constantine'i piirkondlikus teatris ja kolis 2011. aastal kultuuripaleesse, kus kavas on ka tasuta vabaõhukontserte ja meistrikursusi."
+ },
+ "distant-heat": {
+  "blurb": "elektroonilise muusika vabaõhufestival tähetaeva all Wadi Rumi kõrbes",
+  "context": "Juuli lõpu neljapäeval peetud öine elektroonilise tantsumuusika pidu toimus 2000. aastatel liivakivikaljude vahel umbes 60 km Aqabast ida pool ja tõi kohale trance-DJ-sid, näiteks Armin van Buureni; 2010. aasta väljaanne kolis Aqabasse endasse."
+ },
+ "diwan-bechar": {
+  "blurb": "diwani- ehk gnawa-transimuusika festival Sahara väravalinnas Bécharis",
+  "context": "Esimest korda 2007. aastal peetud ja Saoura piirkonnas Bécharis paiknev festival paneb maikuistel väljaannetel trupid üleriigilisse võistlusse; diwani öö läbi kestvaid derdba-tseremooniaid veavad goumbri-lauto ja raudsed qraqeb-kastanjetid."
+ },
+ "djemila-festival": {
+  "blurb": "suvine muusikafestival Djémila Rooma-aegsete varemete keskel",
+  "context": "Araabia ja Alžeeria laulu augustiõhtud toimusid kaua Rooma linna Cuiculi sisemuses Place des Sévères'il, kuid alates 2012. aastast viidi need varemete säästmiseks väljakule muuseumi kõrval."
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "Djerba kultuurifestival, mis tähistab saare Homerose-legendi lootosesööjate maana"
+ },
+ "doha-jazz-festival": {
+  "blurb": "rahvusvaheline džässifestival Doha Katara amfiteatris",
+  "context": "Katara amfiteater on ligikaudu 3275 ruutmeetri suurune lahtine marmorkauss kuni 5000 istekohaga Doha idarannikul West Bay ja The Pearli vahel; katust sellel ei ole, mistõttu jääb kontserdihooaeg jahedamatesse talvekuudesse, mitte Doha halastamatusse suvesse."
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "gauchode ratsutamiskunsti ja rahvamuusika festival Córdoba provintsis Jesús Márías",
+  "context": "Alates 1966. aasta jaanuarist Anfiteatro José Hernándezis peetav festival kestab kuu esimeses pooles kümme järjestikust õhtut, kus jineteada voorud – gauchod taltsutamata hobustel ratsutamas – vahelduvad rahvamuusikakavadega laval."
+ },
+ "dougga-festival": {
+  "blurb": "klassikaline ja Tuneesia muusika muistse Dougga linna Rooma teatris"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "mainekas öö läbi kestev hindustani klassikalise muusika festival Kolkatas",
+  "context": "1952. aastal asutatud festival sai nime Lõuna-Kolkata tänava järgi, kus see Narendra Singh Singhi eestkostel esimest korda kokku tuli; tänapäeval täidab see 2400 kohaga Nazrul Mancha saali ja kontserdid kestavad läbi öö koiduni."
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "õdus muusika- ja kunstifestival Beuningenis Nijmegeni lähedal"
+ },
+ "download-festival": {
+  "blurb": "Ühendkuningriigi suurim roki- ja metalfestival Donington Parkis"
+ },
+ "download-madrid": {
+  "blurb": "roki- ja metalfestivali Download Hispaania väljaanne Madridis"
+ },
+ "dreambeach": {
+  "blurb": "elektroonilise muusika festival Almería rannikul Villaricoses"
+ }
+}

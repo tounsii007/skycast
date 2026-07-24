@@ -27,11 +27,36 @@ interface Problem { lang: string; chunk: string; slug: string; field: string; is
 const problems: Problem[] = [];
 const needsRerun = new Set<string>();
 
-const latinShare = (s: string) => {
-  const letters = [...s].filter((c) => /\p{L}/u.test(c));
-  if (!letters.length) return 0;
-  return letters.filter((c) => /[A-Za-z]/.test(c)).length / letters.length;
+// The longest run of consecutive Latin-script words. A proper noun in a non-Latin sentence is a
+// few tokens ("British Summer Time", "Galo da Madrugada", "Figueroa Alcorta"); a whole English
+// clause leaking through is a long run. So a run threshold separates legitimate names — which are
+// correct and common in ja/zh/ko/etc. — from an untranslated or half-translated sentence, far more
+// reliably than a raw Latin-character share (which trips on any name-dense entry).
+const longestLatinRun = (s: string) => {
+  const words = s.split(/[\s,;:.!?()"'’“”—–]+/).filter(Boolean);
+  let run = 0;
+  let max = 0;
+  for (const w of words) {
+    if (/^[A-Za-z][A-Za-z.-]*$/.test(w)) {
+      run++;
+      if (run > max) max = run;
+    } else {
+      run = 0;
+    }
+  }
+  return max;
 };
+
+// English function words: their presence between Latin tokens is the tell that a run is a clause,
+// not a name. But "of"/"the" also appear inside proper names ("Sydney College of the Arts",
+// "Tournament of Roses"), so they are excluded — only stopwords that a real name would not string
+// together count, and a lower-case function word is the mark of running prose, not a title.
+const ENGLISH_STOPWORDS = /(^|[^A-Za-z])(and|in|on|at|to|for|with|from|is|are|was|were|by|as|its|their|held|runs|takes|over|through|each|year)([^A-Za-z]|$)/g;
+
+// A truncation floor as a fraction of the English character count. CJK and Korean pack the same
+// meaning into far fewer characters, so a Chinese blurb at 28% of the English length is normal,
+// not truncated — the floor there has to be much lower or every good translation trips it.
+const truncFloor = (lang: string) => (["zh", "ja", "ko"].includes(lang) ? 0.12 : 0.35);
 
 for (const chunkFile of chunks) {
   const chunk = chunkFile.replace(/\.json$/, "");
@@ -71,12 +96,19 @@ for (const chunkFile of chunks) {
           flag(slug, field, "identical to the English source");
           continue;
         }
-        if (NON_LATIN.has(lang) && latinShare(value) > 0.4) {
-          flag(slug, field, `${Math.round(latinShare(value) * 100)}% Latin letters — untranslated or contaminated`);
-          continue;
+        // Contamination = a real English clause left in place: a long run of Latin words, or
+        // several English function words. Either alone can be innocent (a long proper name; a
+        // stray Latin token), so both signals must fire.
+        if (NON_LATIN.has(lang)) {
+          const run = longestLatinRun(value);
+          const stops = (value.match(ENGLISH_STOPWORDS) || []).length;
+          if (run >= 5 && stops >= 2) {
+            flag(slug, field, `English clause left untranslated (run ${run}, ${stops} stopwords)`);
+            continue;
+          }
         }
         // A translation far shorter than the source has usually dropped half the sentence.
-        if (value.length < want.length * 0.35) {
+        if (value.length < want.length * truncFloor(lang)) {
           flag(slug, field, `only ${value.length} chars vs ${want.length} in English — truncated`);
           continue;
         }

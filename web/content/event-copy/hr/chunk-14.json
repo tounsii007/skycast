@@ -1,0 +1,85 @@
+{
+ "waterworks-festival": {
+  "blurb": "festival elektroničke glazbe u parku Gunnersbury na zapadu Londona"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "najveći svjetski festival gotičke i mračne kulture, raspoređen po brojnim lokacijama u Leipzigu"
+ },
+ "way-out-west": {
+  "blurb": "urbani glazbeni festival u göteborškom parku Slottsskogen"
+ },
+ "weekend-festival": {
+  "blurb": "velik festival elektroničke plesne glazbe u okolici Helsinkija"
+ },
+ "wide-awake-festival": {
+  "blurb": "festival indieja, post-punka i elektronike u parku Brockwell na jugu Londona"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "jedan od najvećih njemačkih uličnih festivala, s mnoštvom glazbenih pozornica duž wiesbadenske Wilhelmstraße"
+ },
+ "wimbledon": {
+  "blurb": "najstariji teniski turnir na svijetu, koji se igra na travi u All England Clubu",
+  "context": "Kompleks se nalazi u Church Roadu u londonskoj četvrti Wimbledon na jugozapadu grada, gdje je klub smješten od 1922.; dvotjedni turnir počinje posljednjeg ponedjeljka u lipnju ili prvoga u srpnju, a Centre Court od 2009. ima pomični krov."
+ },
+ "winter-at-tantora": {
+  "blurb": "festival baštine i glazbe u AlUli, sa zvjezdanim koncertima u zrcalnoj dvorani Maraya",
+  "context": "Prvi je put održan 20. prosinca 2018., a ime je dobio po sunčanom satu u starome dijelu AlUle koji je označavao izmjenu godišnjih doba; koncerti se održavaju u Marayi, koja je 2019. potvrđena kao najveća zrcalna građevina na svijetu."
+ },
+ "wireless-festival": {
+  "blurb": "velik hip-hop i R&B festival u londonskom parku Finsbury"
+ },
+ "wonderfruit": {
+  "blurb": "festival umjetnosti, glazbe i održivosti na prostoru the Fields nadomak Pattaye",
+  "context": "Pokrenut je u prosincu 2014. u pokrajini Chonburi u zaleđu Pattaye, a uz glazbu nudi umjetničke i arhitektonske instalacije, predavanja, radionice i gozbe od lokalnih namirnica; prosinačko izdanje prekinula je kraljevska žalost 2016., a poslije i pandemija."
+ },
+ "woodstaco": {
+  "blurb": "besplatan festival čileanske glazbe na otvorenome u regiji Maule nadomak Talce",
+  "context": "Započeo je 2008. kraj Curicóa kao okupljanje prijatelja, a taj se trodnevni ljetni rock-festival selio po seoskim lokacijama diljem regije Maule te se sada utaborio na imanju Trapiche San Manuel u Catillu kraj Parrala."
+ },
+ "world-club-dome": {
+  "blurb": "golem festival elektroničke glazbe na frankfurtskom stadionu i oko njega"
+ },
+ "world-cup": {
+  "name": "Svjetsko nogometno prvenstvo 2026.",
+  "blurb": "Svjetsko nogometno prvenstvo, koje zajednički ugošćuju zemlje Sjeverne Amerike"
+ },
+ "world-cup-2030": {
+  "name": "Svjetsko nogometno prvenstvo 2030.",
+  "blurb": "jubilarno Svjetsko prvenstvo o stotoj obljetnici, koje zajednički ugošćuju Španjolska, Portugal i Maroko (s uvodnim utakmicama u Južnoj Americi)"
+ },
+ "xjazz-festival": {
+  "blurb": "festival jazza nove generacije po klubovima berlinskog Kreuzberga"
+ },
+ "yamor-festival": {
+  "blurb": "žetvena svečanost Otavala, s andskom glazbom, plesom i tradicionalnim napitkom yamorom",
+  "context": "Otavalo leži podno vulkana Imbabure, nedaleko od jezera San Pablo; festival je izrastao iz inicijative mladih iz tog kraja s početka 1950-ih, a sam yamor je chicha fermentirana od sedam vrsta kukuruza, među kojima su chulpi, canguil, morocho i proklijala jora."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "energičan glazbeno-plesni festival s čegrtaljkama naruko na ulicama Kōchija",
+  "context": "Pokrenula ga je 1954. gospodarska komora Kōchija kao suparnika festivalu Awa Odori iz Tokushime, a traje od 9. do 12. kolovoza i okuplja dvjestotinjak skupina čiji plesači redom nose naruko, drvene čegrtaljke kojima su se nekoć ptice tjerale s rižinih polja."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "glazbeni festival u velikim šatorima uz jezero Kemnader See u Bochumu"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "najveći turski rock-festival, uz Egejsko more u Zeytinliju kraj Edremita",
+  "context": "Prvi je put održan 2005. na egejskoj obali kod Edremita, a riječ je o višednevnome kamperskom festivalu potkraj kolovoza; od 2009. do 2013. nije se održavao, obnovljen je 2014., a 2022. ga je zabranilo okružno poglavarstvo."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rock-festival na otvorenim travnjacima Zhangbeija u Hebeiju, sjeverno od Pekinga",
+  "context": "Prvi je put održan kroz tri dana u kolovozu 2009. na travnjacima Bashang u okrugu Zhangbei, dijelu Zhangjiakoua na sjeveru Hebeija sjeverozapadno od Pekinga; poprište leži na blizu 1400 metara, dovoljno visoko za hladne noći usred ljeta."
+ },
+ "ziro-festival": {
+  "blurb": "glazbeni festival na otvorenome u zelenoj dolini Ziro u Arunachal Pradeshu",
+  "context": "Osnovali su ga 2012. Bobby Hano i glazbenik Anup Kutty, a održava se u dolini Apatani u okrugu Lower Subansiri na oko 1700 metara, među borovima obraslim brežuljcima i stoljetnim terasastim rižinim poljima."
+ },
+ "zissel-kassel": {
+  "blurb": "tradicionalna pučka i vodena svečanost na rijeci Fuldi u Kasselu, s glazbom i povorkama"
+ },
+ "zurich-openair": {
+  "blurb": "open-air festival indieja, elektronike i popa na rubu Züricha"
+ },
+ "zwarte-cross": {
+  "blurb": "najveći nizozemski festival – motocross, spektakl i glazba u Achterhoeku kod Lichtenvoordea"
+ }
+}

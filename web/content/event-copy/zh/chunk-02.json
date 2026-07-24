@@ -1,0 +1,174 @@
+{
+ "christmas-market-prague": {
+  "blurb": "布拉格老城广场和瓦茨拉夫广场上、巨型圣诞树下的集市"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "有“圣诞之都”之称——自1570年起举办、欧洲最古老的圣诞集市之一"
+ },
+ "christmas-market-vienna": {
+  "blurb": "维也纳市政厅前拉特豪斯广场上的盛大集市"
+ },
+ "cincinnati-open": {
+  "blurb": "在俄亥俄州梅森附近举办的辛辛那提公开赛——中西部湿热天气下的硬地网球赛事"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "世界上规模最大的天主教游行之一，吸引数百万人穿行贝伦",
+  "context": "游行自1793年起于每年十月的第二个星期日举行，用一条约400米长的绳索牵引，将拿撒勒圣母像从老城区的塞主教座堂送往大教堂。"
+ },
+ "city-splash": {
+  "blurb": "在伦敦南部布罗克韦尔公园举办的雷鬼、舞厅和非洲节拍音乐节"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "在柏林御林广场举办的露天古典与跨界音乐会"
+ },
+ "clockenflap": {
+  "blurb": "香港规模最大的音乐与艺术节，在中环海滨举行",
+  "context": "音乐节于2008年1月在数码港首次举办，2011年至2015年移师西九龙海滨，此后一直使用中环海滨活动空间；除音乐外，还安排电影放映、艺术装置和专门的儿童活动区。"
+ },
+ "coachella": {
+  "name": "科切拉音乐节",
+  "blurb": "在加利福尼亚州因迪奥举办、横跨两个周末的沙漠音乐与艺术节"
+ },
+ "cologne-carnival": {
+  "name": "科隆狂欢节",
+  "blurb": "德国规模最大的街头狂欢节——这“第五季”在科隆的狂欢节庆日（Karnevalstage）达到高潮"
+ },
+ "colours-of-ostrava": {
+  "blurb": "在俄斯特拉发下维特科维采（Dolní Vítkovice）旧钢铁厂区中举办的音乐与艺术节"
+ },
+ "comic-con-san-diego": {
+  "blurb": "世界上规模最大的流行文化大会，在圣迭戈会议中心举行"
+ },
+ "commonwealth-games-2026": {
+  "name": "格拉斯哥2026英联邦运动会",
+  "blurb": "一届精简版的英联邦运动会，分设于格拉斯哥的四个场馆"
+ },
+ "concert-at-sea": {
+  "blurb": "在泽兰省海边布劳沃斯堤坝（Brouwersdam）举办的荷兰流行与摇滚音乐节"
+ },
+ "concrete-and-grass": {
+  "blurb": "在上海举办的独立与另类音乐节",
+  "context": "音乐节由上海演出推广机构Split Works于2015年创办，在上海橄榄球俱乐部的球场上举行，为期两天的阵容既有Carsick Cars等中国乐队，也有Thurston Moore、Stephen Malkmus等海外嘉宾。"
+ },
+ "conges-annules": {
+  "blurb": "在卢森堡市Rotondes文化中心举办、为期一个月的另类音乐会"
+ },
+ "copenhagen-marathon": {
+  "blurb": "一场在丹麦首都举行、赛道平坦的春末马拉松"
+ },
+ "corona-capital": {
+  "blurb": "墨西哥规模最大的摇滚、流行与独立音乐节，在埃尔曼诺斯·罗德里格斯赛道举行",
+  "context": "音乐节于2010年10月首次举办，当时仅一天，在埃尔曼诺斯·罗德里格斯赛道的四号弯举行；此后发展成十一月一个多舞台的周末活动，阵容以英美吉他乐队为主。"
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "Corona Capital音乐节的瓜达拉哈拉版",
+  "context": "作为墨西哥城音乐节的五月姊妹版于2018年创办，走同样的独立与流行路线；自2022年起在城市以南特拉霍穆尔科-德苏尼加的露天场地Valle VFG举办。"
+ },
+ "cosquin-folklore": {
+  "blurb": "阿根廷最重要的民间音乐节，在Cosquín的普罗斯佩罗·莫利纳广场连续举办九个夜晚",
+  "context": "音乐节于1961年1月首次举办，当时舞台就搭在穿镇而过的国道上；如今它在一座广场上举行，主舞台以阿塔瓦尔帕·尤潘基（Atahualpa Yupanqui）命名，每晚正式演出结束后，Punilla山谷的peñas民谣聚会还会继续。"
+ },
+ "cosquin-rock": {
+  "blurb": "在科尔多瓦附近举办的阿根廷大型摇滚音乐节",
+  "context": "音乐节2001年诞生于Cosquín的普罗斯佩罗·莫利纳广场，后来规模超出小镇承载，自2011年起迁至以南数公里的圣玛丽亚-德普尼利亚（Santa María de Punilla）机场，多个舞台同时演出。"
+ },
+ "countdown-japan": {
+  "blurb": "在千叶幕张展览馆举办的大型年终摇滚音乐节，倒数迎接新年",
+  "context": "音乐节自2003年起由杂志出版商Rockin'On主办，占据千叶幕张展览馆相互连通的展厅；自2007年起，活动从12月28日起持续四天，压轴演出跨过午夜进入新年。"
+ },
+ "creamfields": {
+  "blurb": "在柴郡Daresbury举办的大型电子舞曲音乐节"
+ },
+ "creamfields-ba": {
+  "blurb": "Creamfields电子音乐节的阿根廷版，在布宜诺斯艾利斯举行",
+  "context": "首届于2001年11月在圣伊西德罗赛马场举行；后来移师奥斯卡与胡安·加尔维斯赛道，再迁至首都南部Villa Soldati的城市公园（Parque de la Ciudad）。"
+ },
+ "criterium-du-dauphine": {
+  "blurb": "一场为期一周、穿越法国阿尔卑斯山的多山赛事，是环法自行车赛的热身赛"
+ },
+ "cross-the-tracks": {
+  "blurb": "在伦敦南部布罗克韦尔公园举办的爵士、放克与灵魂乐音乐节"
+ },
+ "cruilla-festival": {
+  "blurb": "在巴塞罗那论坛公园（Parc del Fòrum）举办的风格多元的音乐节"
+ },
+ "ctm-festival": {
+  "blurb": "一场大胆前卫的电子与实验音乐节，遍布柏林各家俱乐部和演出场地"
+ },
+ "cubadisco": {
+  "blurb": "古巴的国际音乐博览会与颁奖活动，音乐会遍布哈瓦那各处",
+  "context": "活动自1997年起每年举办，将古巴唱片业的五月贸易展会与Cubadisco大奖（Premio Cubadisco）结合在一起；每一届都以一个客座国家和一种音乐流派为主题，音乐会遍布哈瓦那各地。"
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "一场在圣地亚哥举办、展示智利顶尖摇滚乐的音乐节",
+  "context": "音乐节2007年首次在国家体育场举行，后来也曾使用赛马会赛马场（Club Hípico）和塞里略斯的二百周年公园，并从摇滚扩展到雷鬼、嘻哈、朋克和电子音乐。"
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "在达姆施塔特举办、举世闻名的当代与新音乐暑期课程与音乐节"
+ },
+ "dcode-festival": {
+  "blurb": "在马德里康普顿斯大学校园举办的为期一天的独立与摇滚音乐节"
+ },
+ "defqon-1": {
+  "blurb": "世界上规模最大的硬派电音（hardstyle）音乐节，在弗莱福兰省Biddinghuizen举行"
+ },
+ "deichbrand-festival": {
+  "blurb": "在库克斯港北海海岸附近举办的摇滚、流行与电子音乐节"
+ },
+ "dekmantel": {
+  "blurb": "在阿姆斯特丹森林公园举办的一场有影响力的地下电子音乐节"
+ },
+ "dgtl-festival": {
+  "blurb": "复活节期间在阿姆斯特丹NDSM码头举办的前卫Techno与House音乐节"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "Píllaro街头一项喧闹的新年传统，人们扮成魔鬼载歌载舞",
+  "context": "Píllaro位于通古拉瓦省，在安巴托东北方；每年1月1日至6日，周边各街区的队伍戴着用纸和浆糊塑成的带角魔鬼面具，舞入镇中。厄瓜多尔于2009年将这一传统列为国家级非物质文化遗产。"
+ },
+ "dimajazz-constantine": {
+  "blurb": "在悬崖之城君士坦丁举办的国际爵士音乐节",
+  "context": "音乐节由Limma音乐协会与鼓手Aziz Djemame于2003年创办，最初在君士坦丁的地区剧院举行，2011年迁至文化宫，同时设有免费的露天演出和大师班。"
+ },
+ "distant-heat": {
+  "blurb": "在瓦迪拉姆沙漠星空下举办的露天电子音乐节",
+  "context": "这是一场于七月下旬某个星期四通宵举行的电子舞曲派对，在整个2000年代都在亚喀巴以东约60公里的砂岩地貌间举办，吸引了Armin van Buuren等Trance DJ；2010年一届移至亚喀巴市内。"
+ },
+ "diwan-bechar": {
+  "blurb": "在撒哈拉门户城市贝沙尔举办的迪万（格纳瓦）迷幻音乐节",
+  "context": "音乐节于2007年首次举办，扎根于绍拉地区的贝沙尔，每年五月的各届都让各表演团队参加全国比赛；迪万通宵的derdba仪式由goumbri鲁特琴和铁制qraqeb响板驱动节奏。"
+ },
+ "djemila-festival": {
+  "blurb": "在杰米拉罗马遗址间举办的夏季音乐节",
+  "context": "长期以来，它八月夜晚的阿拉伯与阿尔及利亚歌曲演出都在罗马古城库伊库尔（Cuicul）内的塞维鲁广场（Place des Sévères）举行，但自2012年起，为保护遗址，演出改到遗址博物馆旁的场地。"
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "杰尔巴岛的文化节，纪念该岛作为荷马史诗中食莲者之地的传说"
+ },
+ "doha-jazz-festival": {
+  "blurb": "在多哈卡塔拉圆形剧场举办的国际爵士音乐节",
+  "context": "卡塔拉圆形剧场是一座露天的大理石碗形建筑，面积约3275平方米，最多可容纳5000人，坐落在多哈东海岸、西湾与珍珠岛之间；由于没有顶棚，其音乐会季安排在较为凉爽的冬季，而非酷热的多哈夏季。"
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "在科尔多瓦省Jesús María举办的高乔马术与民间音乐节",
+  "context": "活动自1966年1月起在何塞·埃尔南德斯露天剧场举行，于每月上半月连续举办十个夜晚，将jineteada（高乔骑手驯服烈马的比赛）与舞台上的民谣演出轮番上演。"
+ },
+ "dougga-festival": {
+  "blurb": "在古城杜加的罗马剧场演出的古典乐与突尼斯音乐"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "在加尔各答举办、享有盛誉的通宵印度斯坦古典音乐节",
+  "context": "音乐节于1952年创办，在纳伦德拉·辛格·辛吉的赞助下于南加尔各答一条街道上首次举行，并以该街道命名；如今它在拥有2400个座位的纳兹鲁尔剧场举行，演奏彻夜进行直至黎明。"
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "在奈梅亨附近Beuningen举办的一场规模亲切的音乐与艺术节"
+ },
+ "download-festival": {
+  "blurb": "英国规模最大的摇滚与金属音乐节，在唐宁顿园赛道举行"
+ },
+ "download-madrid": {
+  "blurb": "Download摇滚与金属音乐节的西班牙版，在马德里举行"
+ },
+ "dreambeach": {
+  "blurb": "在阿尔梅里亚海岸Villaricos举办的电子音乐节"
+ }
+}

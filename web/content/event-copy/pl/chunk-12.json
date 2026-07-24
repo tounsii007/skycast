@@ -1,0 +1,177 @@
+{
+ "sonic-visions": {
+  "blurb": "halowy festiwal muzyczny połączony z konferencją, organizowany w Rockhalu w Esch-Belval"
+ },
+ "sonicmania": {
+  "blurb": "całonocna halowa impreza elektroniczna w Makuhari Messe, w noc poprzedzającą Summer Sonic",
+  "context": "Odbywa się od 2011 roku w halach Makuhari Messe, w piątkową noc przed Summer Sonic; bilety sprzedawane są osobno, program skupia się na wykonawcach elektronicznych i tanecznych, a zabawa trwa aż do rana."
+ },
+ "sonnemondsterne": {
+  "blurb": "festiwal muzyki elektronicznej nad brzegiem zbiornika Bleiloch pod Saalburgiem"
+ },
+ "sonorama-ribera": {
+  "blurb": "festiwal muzyki niezależnej w winiarskim mieście Aranda de Duero w Kastylii i León"
+ },
+ "soudah-season": {
+  "blurb": "górski festiwal z koncertami wysoko nad Abhą, w zielonych wyżynach Asiru",
+  "context": "Soudah Season to letni program wydarzeń na Jabal Soudah nad Abhą, oficjalnie najwyższym punkcie Arabii Saudyjskiej o wysokości 3015 m, choć pomiary z 2018 roku wskazały, że jest ona nieco niższa od pobliskiego Jabal Ferwa; porośnięte jałowcem stoki często spowija chmura."
+ },
+ "south-facing-festival": {
+  "blurb": "letni cykl koncertów w Crystal Palace Bowl na południu Londynu"
+ },
+ "southside-festival": {
+  "blurb": "południowy bliźniak Hurricane w Neuhausen ob Eck, w ten sam weekend pod koniec czerwca"
+ },
+ "splash-festival": {
+  "blurb": "największy niemiecki festiwal hip-hopu i reggae, w Ferropolis pod Gräfenhainichen"
+ },
+ "splendour-in-the-grass": {
+  "blurb": "największy australijski zimowy festiwal muzyczny, w North Byron Parklands pod Byron Bay",
+  "context": "Po raz pierwszy odbył się w 2001 roku pod Byron Bay, a w latach 2010 i 2011 w Woodford w Queenslandzie; od 2013 roku ma stałe miejsce w North Byron Parklands w Yelgun. Termin pod koniec lipca wypada w podzwrotnikowej zimie, a edycję z 2024 roku odwołano."
+ },
+ "spring-of-culture": {
+  "blurb": "festiwal muzyki i sztuki o wieloletniej tradycji, rozpisany na wiele scen Manamy",
+  "context": "Organizowany przez Bahrain Authority for Culture and Antiquities w łagodnych tygodniach przełomu zimy i wiosny, rozstawia koncerty, recitale i wystawy w Manamie oraz w sąsiednim Muharraq, mieście poławiaczy pereł po drugiej stronie wody."
+ },
+ "st-patricks-day-dublin": {
+  "name": "Dzień Świętego Patryka w Dublinie",
+  "blurb": "święto narodowe Irlandii – parada i festiwal w Dublinie 17 marca i w dniach wokół tej daty"
+ },
+ "staatsfeiertag-liechtenstein": {
+  "name": "Święto Narodowe Liechtensteinu (Fürstenfest)",
+  "blurb": "święto państwowe połączone z ogólnodostępnym festynem muzycznym i koncertami na łące poniżej zamku w Vaduz"
+ },
+ "stagecoach": {
+  "blurb": "duży festiwal muzyki country w Indio, w weekend po Coachelli"
+ },
+ "starlite-marbella": {
+  "blurb": "kameralny cykl koncertów trwający całe lato, w dawnym kamieniołomie nad Marbellą"
+ },
+ "stockholm-marathon": {
+  "name": "Maraton Sztokholmski",
+  "blurb": "widokowy maraton wczesnym latem przez wyspy Sztokholmu, rozgrywany w sobotę"
+ },
+ "stockholm-music-and-arts": {
+  "blurb": "festiwal muzyczny na wyspie Skeppsholmen w centrum Sztokholmu"
+ },
+ "storm-music-festival": {
+  "blurb": "jeden z największych chińskich festiwali EDM, organizowany w Szanghaju i innych miastach",
+  "context": "Powołany przez agencję A2LiVE, po raz pierwszy odbył się w listopadzie 2013 roku na nadrzecznych terenach zielonych dzielnicy Xuhui nad Huangpu, a wśród gwiazd pierwszej edycji byli Zedd i Axwell; od tego czasu przeniósł się na większe tereny i dotarł do innych miast."
+ },
+ "storsjoyran": {
+  "blurb": "najstarszy szwedzki festiwal miejski, w wyspiarskim Östersund nad jeziorem Storsjön"
+ },
+ "strade-bianche": {
+  "blurb": "białe szutrowe drogi Toskanii, z metą na Piazza del Campo w Sienie"
+ },
+ "strawberry-music-festival": {
+  "blurb": "duży festiwal popu i muzyki niezależnej wytwórni Modern Sky, organizowany w Pekinie, Szanghaju i innych miastach",
+  "context": "Zainaugurowany w Pekinie w 2009 roku jako druga festiwalowa marka Modern Sky, dwa lata po własnej imprezie wytwórni, dotarł w 2010 roku do Xi'an, a w 2012 roku do Szanghaju; dziś co roku odwiedza kilkadziesiąt chińskich miast."
+ },
+ "street-parade-zurich": {
+  "blurb": "jedna z największych na świecie ulicznych parad techno, wokół Jeziora Zuryskiego"
+ },
+ "summer-breeze": {
+  "blurb": "duży festiwal metalowy w Dinkelsbühl w Bawarii"
+ },
+ "summer-olympics-2028": {
+  "name": "Letnie Igrzyska Olimpijskie 2028 w Los Angeles",
+  "blurb": "igrzyska XXXIV olimpiady, rozgrywane w całym Los Angeles"
+ },
+ "summer-sonic": {
+  "blurb": "festiwal miejski odbywający się równocześnie w Tokio (Chiba) i Osace",
+  "context": "Tokijska część zajmuje stadion Zozo Marine i przylegające do niego hale Makuhari Messe w Chibie; od 2002 roku odbywa się równolegle z edycją w Osace, a większość wykonawców gra w sobotę w jednym mieście, a w niedzielę w drugim."
+ },
+ "summerjam": {
+  "blurb": "jeden z największych w Europie festiwali reggae i dancehallu, nad jeziorem Fühlinger See w Kolonii",
+  "context": "Od 1986 roku odbywa się na łąkach wokół jeziora Fühlinger See i co lipca ściąga z całej Europy fanów reggae, dancehallu i afrobeatu na trzy dni skąpane w słońcu – albo w deszczu."
+ },
+ "sumol-summer-fest": {
+  "blurb": "plażowy festiwal reggae, hip-hopu i kultury surfingowej w Ericeirze"
+ },
+ "sunburn-festival": {
+  "blurb": "największy w Azji festiwal tanecznej muzyki elektronicznej, na plażach Goa",
+  "context": "Pierwsza edycja odbyła się na plaży Candolim 28 i 29 grudnia 2007 roku; po trzech latach w Pune festiwal wrócił do Goa, a ostatnie edycje wypełniały otwarty teren nad plażą Vagator w ostatnich dniach grudnia."
+ },
+ "super-bock-super-rock": {
+  "blurb": "festiwal rockowy o długiej tradycji, na plażach półwyspu Setúbal pod Lizboną"
+ },
+ "sweden-rock-festival": {
+  "blurb": "duży festiwal rocka i metalu w Sölvesborgu na południu Szwecji"
+ },
+ "sxsw-austin": {
+  "blurb": "festiwal muzyki, filmu i technologii, który każdego marca opanowuje Austin w Teksasie"
+ },
+ "sydney-marathon": {
+  "name": "Maraton w Sydney",
+  "blurb": "najmłodszy z maratonów World Marathon Majors, z metą przy Operze w Sydney",
+  "context": "Po raz pierwszy rozegrany w kwietniu 2000 roku jako impreza testowa przed igrzyskami olimpijskimi w Sydney; trasa prowadzi z North Sydney przez Harbour Bridge do gmachu Opery, a w 2025 roku termin przesunięto z połowy września na koniec sierpnia."
+ },
+ "symphonique-alger": {
+  "blurb": "międzynarodowy festiwal muzyki symfonicznej w Operze w Algierze",
+  "context": "Co wiosnę trwa około tygodnia w Opéra d'Alger Boualem Bessaïh w Ouled Fayet – liczącym 1400 miejsc gmachu sfinansowanym przez Chiny i otwartym w 2016 roku – i ściąga orkiestry z około dwudziestu krajów, z których jeden zostaje gościem honorowym."
+ },
+ "syndicate-dortmund": {
+  "blurb": "jeden z największych na świecie festiwali hardstyle, w halach Westfalenhallen w Dortmundzie"
+ },
+ "sziget-festival": {
+  "blurb": "gigantyczny, tygodniowy festiwal na wyspie na Dunaju w Budapeszcie"
+ },
+ "tabarka-jazz-festival": {
+  "blurb": "jazz nad morzem w Tabarce, nadmorskim miasteczku na północy kraju"
+ },
+ "taif-season": {
+  "blurb": "letni festiwal koncertów i kultury w chłodnym, wyżynnym mieście Taif",
+  "context": "Taif leży na wysokości 1879 m w górach Sarat i od dawna bywa letnim schronieniem królestwa; sezon rozgrywa się między innymi w parku Al-Rudaf wśród granitowych ostańców na południe od miasta oraz na historycznym terenie Souq Okaz na północy."
+ },
+ "tamunangue": {
+  "blurb": "ludowa muzyczno-taneczna forma kultu św. Antoniego w stanie Lara, skupiona wokół El Tocuyo",
+  "context": "Tańczony ku czci św. Antoniego 12 i 13 czerwca w El Tocuyo i miasteczkach stanu Lara, zaczyna się od La Batalla, pojedynku na kije, a potem przechodzi przez siedem sones – la bella, la juruminga, el galerón i pozostałe."
+ },
+ "tanjazz": {
+  "blurb": "festiwal jazzowy w białym mieście Tanger nad Cieśniną Gibraltarską",
+  "context": "Założony w 2000 roku przez Philippe'a Lorina, koncentruje się wokół Palais des Institutions Italiennes, gdzie przez kilka wrześniowych dni na dziedzińcach i w ogrodach działa kilka scen; w innych punktach Tangeru odbywają się darmowe koncerty i uliczne granie."
+ },
+ "taragalte-festival": {
+  "blurb": "festiwal muzyki koczowników Sahary na wydmach pod M'Hamid El Ghizlane",
+  "context": "To trzydniowe spotkanie odbywa się na wydmach za M'Hamid El Ghizlane, ostatnią wsią doliny Draa, co roku pod nowym hasłem, i łączy pustynną muzykę oraz poezję z wyścigami wielbłądów, koczowniczym hokejem i konferencjami."
+ },
+ "taubertal-festival": {
+  "blurb": "festiwal rocka i popu w dolinie Tauber, poniżej średniowiecznego Rothenburg ob der Tauber"
+ },
+ "tecate-live-out": {
+  "blurb": "festiwal rocka, popu i muzyki miejskiej w Parque Fundidora w Monterrey",
+  "context": "Pierwsza edycja odbyła się 12 grudnia 2015 roku w Parque Fundidora, a na czele składu stanęli The Strokes; od tego czasu festiwal zadomowił się jesienią i wciąż stawia przede wszystkim na międzynarodowych wykonawców rocka i popu."
+ },
+ "tecate-pal-norte": {
+  "blurb": "jeden z największych meksykańskich festiwali, w Parque Fundidora w Monterrey",
+  "context": "Zaczynał w 2012 roku jako jednodniowy festiwal rockowy w Parque Diego Rivera, a w 2013 roku przeniósł się do Parque Fundidora, nad którym góruje zachowany wielki piec dawnej huty; dziś trwa trzy dni na wiosnę."
+ },
+ "testour-malouf-festival": {
+  "blurb": "festiwal arabsko-andaluzyjskiej muzyki malouf w andaluzyjskim miasteczku Testour"
+ },
+ "the-town": {
+  "blurb": "siostrzany festiwal Rock in Rio w São Paulo, na torze Interlagos",
+  "context": "Stworzony przez organizatorów Rock in Rio i po raz pierwszy zorganizowany we wrześniu 2023 roku, zajmuje tor Interlagos w latach nieparzystych, na przemian z festiwalem w Rio, przez dni rozłożone na dwa weekendy."
+ },
+ "time-in-jazz": {
+  "blurb": "festiwal jazzowy Paola Fresu na wsi wokół Berchiddy na Sardynii"
+ },
+ "time-warp": {
+  "blurb": "kultowy halowy festiwal techno w Mannheim, trwający przez całą noc"
+ },
+ "timgad-festival": {
+  "blurb": "festiwal muzyczny w antycznym rzymskim teatrze w Timgadzie w Aurès",
+  "context": "Zapoczątkowany w 1967 roku i przerwany w latach 1986–1996, nie korzysta już z rzymskiego teatru, lecz z nowoczesnego obiektu na 6000 miejsc, wzniesionego obok stanowiska w 2010 roku; lipcowy program sięga od pieśni chaoui i raï po rap i reggae."
+ },
+ "timitar-festival": {
+  "blurb": "festiwal muzyki amazigskiej (berberyjskiej) i world music w atlantyckim kurorcie Agadir",
+  "context": "Powołany do życia w 2004 roku i bezpłatny, co lipca wypełnia plenerowe sceny Agadiru – przede wszystkim rozległy Place Al Amal i mniejszy Théâtre de Verdure – zestawiając wykonawców amazigskich z artystami marokańskimi i zagranicznymi."
+ },
+ "timkat-gondar": {
+  "blurb": "etiopskie prawosławne Objawienie Pańskie – barwne procesje i poświęcenie wody, najokazalsze w Gondarze"
+ },
+ "tinderbox-festival": {
+  "blurb": "letni festiwal muzyczny w Odense na wyspie Fionia"
+ }
+}

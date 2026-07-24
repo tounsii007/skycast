@@ -1,0 +1,177 @@
+{
+ "sonic-visions": {
+  "blurb": "fedett zenei fesztivál és konferencia az Esch-Belval-i Rockhalban"
+ },
+ "sonicmania": {
+  "blurb": "egész éjszakán át tartó fedett elektronikus party a Makuhari Messében, a Summer Sonicot megelőző éjjelen",
+  "context": "2011 óta rendezik a Makuhari Messe csarnokaiban, a Summer Sonicot megelőző péntek éjjel; külön jegy váltandó rá, jórészt elektronikus és tánczenei fellépőket vonultat fel, és reggelig tart."
+ },
+ "sonnemondsterne": {
+  "blurb": "elektronikuszene-fesztivál a Bleiloch-víztározó partján, Saalburgnál"
+ },
+ "sonorama-ribera": {
+  "blurb": "indie fesztivál a Kasztília és León-i borvárosban, Aranda de Dueróban"
+ },
+ "soudah-season": {
+  "blurb": "hegyi fesztivál koncertekkel, magasan Abha fölött, a zöldellő Aszír-felföldön",
+  "context": "A Soudah Season nyári programsorozat a Jabal Soudah hegyen, Abha fölött, amely hivatalosan 3015 méterrel Szaúd-Arábia legmagasabb pontja, bár egy 2018-as felmérés a közeli Jabal Ferwánál valamivel alacsonyabbra tette; a borókás lejtőket gyakran felhő burkolja."
+ },
+ "south-facing-festival": {
+  "blurb": "nyári koncertsorozat a dél-londoni Crystal Palace Bowlban"
+ },
+ "southside-festival": {
+  "blurb": "a Hurricane déli ikertestvére Neuhausen ob Eckben, ugyanazon a június végi hétvégén"
+ },
+ "splash-festival": {
+  "blurb": "Németország legnagyobb hiphop- és reggaefesztiválja a Gräfenhainichen melletti Ferropolisban"
+ },
+ "splendour-in-the-grass": {
+  "blurb": "Ausztrália legnagyobb téli zenei fesztiválja a Byron Bay melletti North Byron Parklandsben",
+  "context": "Először 2001-ben rendezték Byron Bay közelében, 2010-ben és 2011-ben pedig a queenslandi Woodfordban, majd 2013-ban a yelguni North Byron Parklandsben talált állandó helyet; a július végi időpont a szubtrópusi télre esik, a 2024-es kiadást pedig lemondták."
+ },
+ "spring-of-culture": {
+  "blurb": "régóta futó zenei és művészeti fesztivál Manáma több helyszínén",
+  "context": "A Bahreini Kulturális és Műemlékügyi Hatóság szervezi a késő téltől tavaszba nyúló enyhe heteken, koncertekkel, előadásokkal és kiállításokkal Manámában és a szomszédos Muharrakban, a víz túlpartján fekvő gyöngyhalász-városban."
+ },
+ "st-patricks-day-dublin": {
+  "blurb": "Írország nemzeti ünnepe – a dublini felvonulás és fesztivál március 17-én és környékén",
+  "name": "Szent Patrik-nap Dublinban"
+ },
+ "staatsfeiertag-liechtenstein": {
+  "blurb": "a nemzeti ünnep, nyilvános zenés fesztivállal és koncertekkel a vaduzi vár alatti réten"
+ },
+ "stagecoach": {
+  "blurb": "nagy countryzenei fesztivál Indióban, a Coachellát követő hétvégén"
+ },
+ "starlite-marbella": {
+  "blurb": "egész nyáron át tartó butik koncertsorozat egy egykori kőfejtőben, Marbella fölött"
+ },
+ "stockholm-marathon": {
+  "blurb": "festői kora nyári maraton Stockholm szigetein át, szombati napon",
+  "name": "Stockholmi maraton"
+ },
+ "stockholm-music-and-arts": {
+  "blurb": "zenei fesztivál a belvárosi stockholmi Skeppsholmen szigetén"
+ },
+ "storm-music-festival": {
+  "blurb": "Kína egyik legnagyobb EDM-fesztiválja, Sanghajban és más városokban",
+  "context": "Az A2LiVE promóter alapította, és először 2013 novemberében rendezték a Huangpu menti Xuhui folyóparti zöldterületen, a nyitó fellépők között Zeddel és Axwell-lel; azóta nagyobb helyszínekre és további városokba is kiterjedt."
+ },
+ "storsjoyran": {
+  "blurb": "Svédország legrégebbi városi fesztiválja a Storsjön-tó menti szigetvárosban, Östersundban"
+ },
+ "strade-bianche": {
+  "blurb": "Toszkána fehér murvás útjai, célban Siena Piazza del Campóján"
+ },
+ "strawberry-music-festival": {
+  "blurb": "a Modern Sky nagy pop- és indie fesztiválja, Pekingben, Sanghajban és más városokban",
+  "context": "2009-ben indították Pekingben a Modern Sky második fesztiválmárkájaként, két évvel a kiadó saját rendezvénye után; 2010-ben Hszianba, 2012-ben Sanghajba terjedt, ma pedig évente Kína tucatnyi városát járja be."
+ },
+ "street-parade-zurich": {
+  "blurb": "a világ egyik legnagyobb technó utcai felvonulása a Zürichi-tó körül"
+ },
+ "summer-breeze": {
+  "blurb": "jelentős metálfesztivál a bajorországi Dinkelsbühlben"
+ },
+ "summer-olympics-2028": {
+  "blurb": "a XXXIV. olimpia játékai, Los Angeles-szerte megrendezve",
+  "name": "2028-as Los Angeles-i nyári olimpiai játékok"
+ },
+ "summer-sonic": {
+  "blurb": "városi fesztivál, amelyet egyszerre rendeznek Tokióban (Csibában) és Oszakában",
+  "context": "A tokiói fele a csibai Zozo Marine Stadiont és a Makuhari Messe szomszédos csarnokait foglalja el; 2002 óta egyidejűleg zajlik egy oszakai kiadással, a fellépők többsége szombaton az egyik, vasárnap a másik városban játszik."
+ },
+ "summerjam": {
+  "blurb": "Európa egyik legnagyobb reggae- és dancehallfesztiválja a kölni Fühlinger See tónál",
+  "context": "1986 óta a Fühlinger See tó körüli réteken rendezik, és minden júliusban három napra – legyen az napsütötte vagy esőáztatta – egész Európából vonzza a reggae, a dancehall és az afrobeat rajongóit."
+ },
+ "sumol-summer-fest": {
+  "blurb": "a reggae, a hiphop és a szörfkultúra tengerparti fesztiválja Ericeirában"
+ },
+ "sunburn-festival": {
+  "blurb": "Ázsia legnagyobb elektronikus tánczenei fesztiválja Goa tengerpartjain",
+  "context": "Az első kiadást 2007. december 28-án és 29-én rendezték a Candolim-parton; három Puné-i év után a fesztivál visszatért Goába, és a legutóbbi kiadások december utolsó napjaiban a Vagator-part fölötti nyílt területet töltötték meg."
+ },
+ "super-bock-super-rock": {
+  "blurb": "régóta futó rockfesztivál a Lisszabon melletti Setúbal-félsziget tengerpartjain"
+ },
+ "sweden-rock-festival": {
+  "blurb": "jelentős rock- és metálfesztivál a dél-svédországi Sölvesborgban"
+ },
+ "sxsw-austin": {
+  "blurb": "a zenei, film- és technológiai fesztivál, amely minden márciusban elfoglalja a texasi Austint"
+ },
+ "sydney-marathon": {
+  "blurb": "a legújabb World Marathon Major, célban a Sydney-i Operaháznál",
+  "context": "Először 2000 áprilisában rendezték a Sydney-i olimpia tesztversenyeként; a pont-pont pálya North Sydneyben indul, átkel a Harbour Bridge-en, és az Operaháznál ér véget; az időpont 2025-ben szeptember közepéről augusztus végére tolódott.",
+  "name": "Sydney-i maraton"
+ },
+ "symphonique-alger": {
+  "blurb": "nemzetközi szimfonikuszene-fesztivál az algíri Operában",
+  "context": "Minden tavasszal mintegy egy héten át zajlik az Ouled Fayet-i Opéra d'Alger Boualem Bessaïh épületében, amely egy 1400 férőhelyes, Kína által finanszírozott, 2016-ban megnyílt ház, és mintegy húsz ország zenekarait vonultatja fel, közülük egy a díszvendég."
+ },
+ "syndicate-dortmund": {
+  "blurb": "a világ egyik legnagyobb hardstyle-fesztiválja a dortmundi Westfalenhallenben"
+ },
+ "sziget-festival": {
+  "blurb": "óriási, egy hétig tartó fesztivál egy budapesti Duna-szigeten",
+  "name": "Sziget Fesztivál"
+ },
+ "tabarka-jazz-festival": {
+  "blurb": "jazz a tengerparton, az északi tengerparti városban, Tabarkában"
+ },
+ "taif-season": {
+  "blurb": "koncertek és kultúra nyári fesztiválja a hűvös hegyvidéki városban, Taifban",
+  "context": "Taif 1879 méteren fekszik a Szarát-hegységben, és régóta a királyság nyári üdülőhelye; a szezon helyszínei közé tartozik az Al-Rudaf park a várostól délre emelkedő gránitsziklák között, és az északra fekvő történelmi Szuk Okaz."
+ },
+ "tamunangue": {
+  "blurb": "Szent Antalnak szentelt népzenei és néptáncos ájtatosság Lara államban, El Tocuyo központtal",
+  "context": "Szent Antal tiszteletére járják június 12-én és 13-án El Tocuyóban és Lara városaiban; a La Batallával, botokkal vívott párbajjal kezdődik, majd hét sonon halad végig – la bella, la juruminga, el galerón és a többi."
+ },
+ "tanjazz": {
+  "blurb": "jazzfesztivál a fehér városban, a Gibraltári-szoros menti Tangerben",
+  "context": "2000-ben alapította Philippe Lorin, és a Palais des Institutions Italiennes köré szerveződik, ahol szeptemberben több napon át számos színpad tölti be az udvarokat és a kerteket, miközben Tanger más pontjain ingyenes koncertek és utcazene szól."
+ },
+ "taragalte-festival": {
+  "blurb": "a szaharai nomád zene fesztiválja a dűnékben, M'Hamid El Ghizlane-nál",
+  "context": "A Draa-völgy utolsó falujának, M'Hamid El Ghizlane-nak a határában, a dűnékben rendezik; ez a háromnapos találkozó minden évben új témát választ, és a sivatagi zenét és költészetet tevefuttatással, nomád hokival és konferenciákkal ötvözi."
+ },
+ "taubertal-festival": {
+  "blurb": "rock- és popfesztivál a Tauber völgyében, a középkori Rothenburg ob der Tauber alatt"
+ },
+ "tecate-live-out": {
+  "blurb": "rock-, pop- és urban fesztivál a monterrey-i Parque Fundidorában",
+  "context": "Az első kiadást 2015. december 12-én rendezték a Parque Fundidorában, a fellépők élén a The Strokesszal; a fesztivál azóta az őszre állt be, továbbra is jócskán nemzetközi rock- és popfellépőkre építve."
+ },
+ "tecate-pal-norte": {
+  "blurb": "Mexikó egyik legnagyobb fesztiválja a monterrey-i Parque Fundidorában",
+  "context": "2012-ben egynapos rockfesztiválként indult a Parque Diego Riverában, majd 2013-ban a Parque Fundidorába költözött, ahol a régi acélmű megőrzött nagyolvasztója emelkedik a helyszín fölé; ma tavasszal három napon át tart."
+ },
+ "testour-malouf-festival": {
+  "blurb": "az arab-andalúz malúf zene fesztiválja az andalúz Testour városában"
+ },
+ "the-town": {
+  "blurb": "a Rock in Rio São Pauló-i testvérfesztiválja az Interlagos versenypályán",
+  "context": "A Rock in Rio szervezői hozták létre, és először 2023 szeptemberében rendezték; páratlan években foglalja el az Interlagos versenypályát, felváltva a riói fesztivállal, két hétvégére elosztott napokon."
+ },
+ "time-in-jazz": {
+  "blurb": "Paolo Fresu jazzfesztiválja a szardíniai Berchidda környéki vidéken"
+ },
+ "time-warp": {
+  "blurb": "meghatározó fedett technófesztivál Mannheimben, amely egész éjjel tart"
+ },
+ "timgad-festival": {
+  "blurb": "zenei fesztivál az ókori római timgadi színházban, az Aurès hegységben",
+  "context": "1967-ben indult, majd 1986 és 1996 között szünetelt; ma már nem a római színházat használja, hanem egy 6000 férőhelyes modernet, amelyet 2010-ben emeltek a helyszín mellé; a júliusi program a chaoui daloktól és a raítól a rapig és a reggae-ig terjed."
+ },
+ "timitar-festival": {
+  "blurb": "amazigh (berber) és világzenei fesztivál az atlanti-parti üdülővárosban, Agadirban",
+  "context": "2004-ben hozták létre, és ingyenesen látogatható; minden júliusban szabadtéri színpadokat tölt meg Agadirban, ezek közül a legnagyobb a hatalmas Place Al Amal és a kisebb Théâtre de Verdure, amazigh fellépőket párosítva marokkói és nemzetközi előadókkal."
+ },
+ "timkat-gondar": {
+  "blurb": "Etiópia ortodox vízkeresztje – színpompás felvonulások és vízszentelés, a legpompásabb Gondarban"
+ },
+ "tinderbox-festival": {
+  "blurb": "nyári zenei fesztivál Odensében, Fyn szigetén"
+ }
+}

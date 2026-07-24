@@ -1,0 +1,178 @@
+{
+ "drei-tage-marburg": {
+  "blurb": "um festival gratuito de música ao ar livre, ao longo de três dias, pelas praças do centro histórico de Marburg"
+ },
+ "dubai-jazz-festival": {
+  "blurb": "um festival de jazz e pop na Dubai Media City",
+  "context": "Realizado pela primeira vez em 2003 e sediado sobretudo no anfiteatro ao ar livre da Dubai Media City, com uma passagem por Dubai Festival City, há muito que alargou o cartaz para além do jazz, com cabeças de cartaz do pop, do rock e da soul ao longo de várias noites."
+ },
+ "dubai-marathon": {
+  "name": "Maratona do Dubai",
+  "blurb": "uma maratona de inverno plana e rápida ao longo da costa do Dubai — quente mesmo na estação fresca",
+  "context": "Disputada pela primeira vez em novembro de 1998 e realizada em janeiro na maioria dos anos seguintes, tem partida e chegada na Umm Suqeim Street, junto ao Madinat Jumeirah, com troços de ida e volta que passam pela Palm Jumeirah e seguem pela Jumeirah Beach Road."
+ },
+ "dubai-shopping-festival": {
+  "blurb": "o festival de inverno que toma conta de toda a cidade, com concertos, fogo de artifício e espetáculos ao vivo todas as noites",
+  "context": "Lançado a 16 de fevereiro de 1996 em torno dos centros comerciais de Deira, como o Al Ghurair Centre e o Deira City Centre, decorre hoje por toda a cidade durante cerca de cinco semanas a partir do início de dezembro, com sorteios diários de carros e ouro."
+ },
+ "duckstein-festival": {
+  "blurb": "um festival de verão de música ao vivo, arte e gastronomia à beira de água, em Hamburgo"
+ },
+ "duesseldorf-jazz-rally": {
+  "blurb": "um grande festival de jazz gratuito por todo o centro histórico de Düsseldorf, no fim de semana de Pentecostes"
+ },
+ "durban-july": {
+  "blurb": "a maior corrida de cavalos e o maior acontecimento de moda da África do Sul, no hipódromo de Greyville, em Durban"
+ },
+ "e-lake-festival": {
+  "blurb": "um festival gratuito ao ar livre à beira do lago de Echternach"
+ },
+ "earth-celebration-sado": {
+  "blurb": "o festival de músicas do mundo do grupo de tambores taiko Kodo, na ilha de Sado",
+  "context": "Organizado desde 1988 pelo grupo de taiko Kodo em Sado, ao largo da costa de Niigata, concentra o seu fim de semana de agosto em concertos na encosta acima da vila portuária de Ogi, com oficinas, bancas de artesanato e músicos convidados vindos do estrangeiro."
+ },
+ "echoes-of-earth": {
+  "blurb": "o festival de música mais ecológico da Índia, um acontecimento de consciência ambiental perto de Bengaluru",
+  "context": "Realizado perto de Bengaluru desde a estreia em 2016, constrói palcos, instalações artísticas e demais estruturas com material reciclado e reaproveitado, como sucata metálica, tecidos descartados e lixo eletrónico, e funciona como um recinto rigorosamente sem plástico e apoiado em energia solar."
+ },
+ "echternach-festival": {
+  "blurb": "um festival de música clássica na abadia e nas igrejas de Echternach, a mais antiga cidade do Luxemburgo"
+ },
+ "ecuador-jazz": {
+  "blurb": "um festival internacional de jazz em várias salas de Quito",
+  "context": "A cargo da Fundación Teatro Nacional Sucre, a programação assenta no Teatro Sucre, no centro colonial, e estende-se às restantes salas da fundação, juntando músicos internacionais em digressão a grupos equatorianos, jam sessions e oficinas."
+ },
+ "edc-las-vegas": {
+  "blurb": "um enorme festival noturno de música eletrónica no Las Vegas Motor Speedway"
+ },
+ "edc-mexico": {
+  "blurb": "a edição mexicana do Electric Daisy Carnival, um enorme festival noturno de música eletrónica no Autódromo",
+  "context": "A Insomniac levou o Electric Daisy Carnival ao Autódromo Hermanos Rodríguez pela primeira vez a 15 e 16 de março de 2014; as edições realizam-se agora na passagem de fevereiro para março, com atuações do anoitecer até à madrugada por entre divertimentos de feira."
+ },
+ "edinburgh-festival-fringe": {
+  "blurb": "o maior festival de artes do mundo, que enche Edimburgo ao longo de agosto"
+ },
+ "edp-cooljazz": {
+  "blurb": "um ciclo de concertos de verão de jazz, soul e pop nos jardins de Cascais, perto de Lisboa"
+ },
+ "efes-blues-festival": {
+  "blurb": "um festival itinerante de blues de longa data, com as noites principais em Istambul",
+  "context": "Organizado desde o início da década de 1990 pela promotora de Istambul Pozitif e durante muito tempo patrocinado pela cervejeira Efes Pilsen, leva um cartaz comum de músicos de blues estrangeiros numa digressão de outono por cidades turcas, tendo as noites de Istambul como ponto alto."
+ },
+ "el-jem-symphonic-festival": {
+  "blurb": "orquestras sinfónicas sob os arcos do vasto anfiteatro romano de El Jem"
+ },
+ "elbjazz": {
+  "blurb": "um festival de jazz no porto de Hamburgo"
+ },
+ "electric-castle": {
+  "blurb": "um festival nos terrenos do castelo Bánffy, em Bonțida, perto de Cluj"
+ },
+ "electric-love-festival": {
+  "blurb": "um grande festival de música eletrónica no circuito do Salzburgring"
+ },
+ "electric-picnic": {
+  "blurb": "o maior festival de música e artes da Irlanda, em Stradbally Hall, no condado de Laois"
+ },
+ "electric-zoo": {
+  "blurb": "um festival de música eletrónica em Randall's Island, em Nova Iorque"
+ },
+ "emmabodafestivalen": {
+  "blurb": "um festival de música alternativa e eletrónica nos bosques em redor de Emmaboda, na Småland"
+ },
+ "enkutatash-ethiopian-new-year": {
+  "name": "Enkutatash (Ano Novo etíope)",
+  "blurb": "o Ano Novo etíope, que assinala o fim das grandes chuvas com flores e cânticos",
+  "context": "Celebrado a 1 de Meskerem — 11 de setembro na maioria dos anos e 12 de setembro nos que antecedem os anos bissextos gregorianos —, leva os fiéis à igreja de Raguel, no monte Entoto, acima de Adis Abeba; as famílias partilham doro wat e as raparigas, de roupa nova, distribuem as margaridas amarelas adey abeba."
+ },
+ "entrada-universitaria": {
+  "blurb": "um enorme desfile estudantil de danças folclóricas por La Paz, com bandas de sopros e música tradicional",
+  "context": "Organizada pelos estudantes da Universidad Mayor de San Andrés, realizou-se pela primeira vez em 1988 e ocupa hoje um sábado de finais de julho com dezenas de fraternidades de faculdade a dançar morenada, diablada e auqui auqui pela cidade."
+ },
+ "epizode-festival": {
+  "blurb": "um longo festival de música eletrónica nas praias da ilha de Phú Quốc",
+  "context": "Phú Quốc fica no golfo da Tailândia, mais perto da costa cambojana do que do continente vietnamita; o festival ocupa os clubes de praia ao longo de Bãi Trường, a sul da localidade principal, Dương Đông, e dura onze ou doze dias na passagem de ano."
+ },
+ "estereo-picnic": {
+  "blurb": "o maior festival de música da Colômbia, em Bogotá",
+  "context": "Realizado pela primeira vez a 24 de abril de 2010 num único dia, cresceu para três ou quatro dias e teve as edições de 2019 a 2023 no Club Briceño 18, em Sopó, a norte da capital, antes de mudar em 2024 para o Parque Simón Bolívar."
+ },
+ "estival-jazz-lugano": {
+  "blurb": "um festival de jazz gratuito ao ar livre nas praças de Lugano"
+ },
+ "euro-2028": {
+  "name": "Euro 2028",
+  "blurb": "o Campeonato da Europa de futebol da UEFA, coorganizado pelo Reino Unido e pela Irlanda"
+ },
+ "eurockeennes": {
+  "blurb": "um festival de rock à beira-lago, na península de Malsaucy, perto de Belfort"
+ },
+ "exit-festival": {
+  "blurb": "um festival premiado no interior da fortaleza de Petrovaradin, sobre o Danúbio, em Novi Sad"
+ },
+ "extrema-outdoor": {
+  "blurb": "um festival de música eletrónica de longa data no Aquabest, perto de Eindhoven"
+ },
+ "fauna-primavera": {
+  "blurb": "um dos principais festivais de indie e pop, no Parque Bicentenario de Cerrillos, em Santiago",
+  "context": "Produzido pela Fauna Producciones desde 2011, o festival de finais de novembro realizou sete edições no Espacio Broadway, em Pudahuel, antes de mudar para o Parque Ciudad Empresarial, em Huechuraba, no limite norte de Santiago."
+ },
+ "felabration": {
+  "blurb": "um festival de uma semana em Lagos em honra de Fela Kuti, pioneiro do afrobeat"
+ },
+ "feria-de-abril-sevilla": {
+  "blurb": "a feira de abril de Sevilha — casetas, flamenco e cavalos, duas semanas depois da Semana Santa"
+ },
+ "feria-de-la-chinita": {
+  "blurb": "a grande feira de Maracaibo em torno de 18 de novembro — o berço da gaita zuliana",
+  "context": "Decorre nos dias que antecedem 18 de novembro, festa da Virgem de Chiquinquirá, cuja imagem, segundo a tradição, surgiu numa pequena tábua de madeira que uma mulher apanhara na margem do lago em 1709; é a basílica que a guarda."
+ },
+ "feria-del-sol-merida": {
+  "blurb": "a grande feira andina de Mérida, com concertos de cartaz na época de Carnaval",
+  "context": "Mérida situa-se a cerca de 1600 metros de altitude, nos Andes venezuelanos. Realizada pela primeira vez em dezembro de 1968, a feira passou em 1969 para a semana de Carnaval, para fugir às chuvas; as touradas enchem a Plaza Monumental Román Eduardo Sandia e é coroada uma rainha."
+ },
+ "fes-sacred-music": {
+  "blurb": "um festival de música espiritual e de músicas do mundo na cidade medieval de Fez"
+ },
+ "festa-de-sao-joao-campina-grande": {
+  "blurb": "«o maior São João do mundo» — forró, quadrilha e fogueiras em Campina Grande",
+  "context": "O Parque do Povo acolhe uma vila cenográfica construída de raiz e palcos ao ar livre para forró e quadrilha durante todo o mês de junho, numa cidade da Paraíba situada a cerca de 550 metros de altitude, no planalto da Borborema."
+ },
+ "festa-do-peao-barretos": {
+  "blurb": "um gigantesco rodeio e festival de música sertaneja em Barretos, no estado de São Paulo",
+  "context": "Realizado na segunda quinzena de agosto, na região pecuária do norte do estado de São Paulo, o rodeio decorre numa arena de Oscar Niemeyer inaugurada em 1989, com cerca de 35 000 lugares, seguindo-se concertos de música sertaneja."
+ },
+ "festival-bizerte": {
+  "blurb": "o festival de verão de artes e música de Bizerta, cidade portuária do norte do país"
+ },
+ "festival-cervantino": {
+  "blurb": "o principal festival de artes e música da América Latina, na cidade colonial de Guanajuato",
+  "context": "Nasceu dos entremeses, peças curtas de Cervantes encenadas nas praças de Guanajuato a partir de 1953 sob a direção de Enrique Ruelas, e foi alargado a festival internacional em 1972; todos os outubros o teatro, a dança e a música enchem as praças, as vielas e os teatros coloniais."
+ },
+ "festival-de-coros-santiago": {
+  "blurb": "um festival internacional de coros em Santiago de Cuba",
+  "context": "Assenta no Orfeón Santiago, o coro que Electo Silva fundou em 1960 e dirigiu durante mais de quarenta anos; de dois em dois anos, leva coros cubanos e estrangeiros às salas e igrejas da cidade."
+ },
+ "festival-de-jerez": {
+  "blurb": "um dos principais festivais de flamenco, em Jerez de la Frontera, na Andaluzia"
+ },
+ "festival-de-la-trova": {
+  "blurb": "um festival da trova cubana em Santiago de Cuba, o seu berço",
+  "context": "Realiza-se desde 1964 e ocupa os dias 15 a 19 de março, encerrando no aniversário de Pepe Sánchez, que Cuba assinala como Dia do Trovador. Os cantores atuam na Casa de la Trova, na Calle Heredia, na Plaza Aguilera e no Balcón de Velázquez."
+ },
+ "festival-de-verao-salvador": {
+  "blurb": "um grande festival de música de verão em Salvador da Bahia",
+  "context": "Realizado pela primeira vez em fevereiro de 1999, decorre durante um fim de semana no Parque de Exposições, nos arredores da cidade, e cruza o axé e outros artistas baianos com a pop brasileira no auge do verão austral."
+ },
+ "festival-de-wiltz": {
+  "blurb": "um festival ao ar livre de música e teatro nos terrenos do castelo de Wiltz"
+ },
+ "festival-del-changui": {
+  "blurb": "um festival de changüí, a raiz do son no leste de Cuba, em Guantánamo",
+  "context": "Realizado de dois em dois anos em Guantánamo, de 21 a 25 de dezembro, reúne os grupos rurais de Yateras e Manuel Tames em torno da Casa del Changüí para jam sessions, baile e oficinas sobre o género que deu origem ao son."
+ },
+ "festival-del-charango": {
+  "blurb": "um festival do charango, o pequeno instrumento de cordas andino, em Aiquile",
+  "context": "A feira realiza-se desde 1984 em Aiquile, localidade a cerca de 200 quilómetros a sudeste de Cochabamba, entre finais de outubro e princípios de novembro; a par das categorias de execução, avalia também um concurso próprio para os construtores do instrumento."
+ }
+}

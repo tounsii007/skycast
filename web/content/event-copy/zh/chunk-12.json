@@ -1,0 +1,180 @@
+{
+ "sonic-visions": {
+  "blurb": "在埃施-贝尔瓦勒 Rockhal 举办的室内音乐节暨大会"
+ },
+ "sonicmania": {
+  "blurb": "Summer Sonic 开幕前夜在幕张展览馆举办的通宵室内电子音乐派对",
+  "context": "自2011年起在 Summer Sonic 开幕前的周五夜晚于幕张展览馆的场馆内举办，单独售票，以电子和舞曲演出为主，一直持续到清晨。"
+ },
+ "sonnemondsterne": {
+  "blurb": "在萨尔堡 Bleiloch 水库岸边举办的电子音乐节"
+ },
+ "sonorama-ribera": {
+  "blurb": "在卡斯蒂利亚-莱昂葡萄酒小镇阿兰达德杜埃罗举办的独立音乐节"
+ },
+ "soudah-season": {
+  "blurb": "在阿西尔葱郁高地、俯瞰艾卜哈的山间举办音乐会的山地节庆",
+  "context": "苏达季是在艾卜哈之上的苏达山举办的夏季系列活动，该山官方海拔3,015米，是沙特阿拉伯的最高点，不过2018年的一次测量显示它略低于邻近的费尔瓦山；云雾常常笼罩着山上的刺柏坡地。"
+ },
+ "south-facing-festival": {
+  "blurb": "在伦敦南部 Crystal Palace Bowl 举办的夏季音乐会系列"
+ },
+ "southside-festival": {
+  "blurb": "Hurricane 音乐节在南部的孪生版，于 Neuhausen ob Eck 举办，与前者同在六月下旬的那个周末"
+ },
+ "splash-festival": {
+  "blurb": "德国最大的嘻哈与雷鬼音乐节，在格雷芬海尼兴附近的 Ferropolis 举办"
+ },
+ "splendour-in-the-grass": {
+  "blurb": "澳大利亚最大的冬季音乐节，在拜伦湾附近的 North Byron Parklands 举办",
+  "context": "首届于2001年在拜伦湾附近举办，2010和2011年移至昆士兰的伍德福德，2013年落户耶尔贡的 North Byron Parklands；七月下旬的举办日期正值亚热带的冬季，2024年那届被取消。"
+ },
+ "spring-of-culture": {
+  "blurb": "在麦纳麦多处场馆举办的历史悠久的音乐与艺术节",
+  "context": "由巴林文化与文物局在冬末至初春气候温和的数周内举办，将音乐会、独奏会和展览分布在麦纳麦以及水域彼岸的采珠古镇穆哈拉格。"
+ },
+ "st-patricks-day-dublin": {
+  "name": "圣帕特里克节",
+  "blurb": "爱尔兰的国庆日——在3月17日前后举办的都柏林游行与庆典"
+ },
+ "staatsfeiertag-liechtenstein": {
+  "name": "列支敦士登国庆节",
+  "blurb": "列支敦士登的国庆节，在瓦杜兹城堡下方的草地上举办面向公众的音乐庆典与音乐会"
+ },
+ "stagecoach": {
+  "blurb": "在因迪奥举办的大型乡村音乐节，时间在 Coachella 之后的那个周末"
+ },
+ "starlite-marbella": {
+  "blurb": "在马贝拉之上一座废弃采石场里举办、贯穿整个夏季的精品音乐会系列"
+ },
+ "stockholm-marathon": {
+  "name": "斯德哥尔摩马拉松",
+  "blurb": "一场穿越斯德哥尔摩诸岛、风景优美的初夏马拉松，在周六举行"
+ },
+ "stockholm-music-and-arts": {
+  "blurb": "在斯德哥尔摩市中心的 Skeppsholmen 岛上举办的音乐节"
+ },
+ "storm-music-festival": {
+  "name": "风暴电音节",
+  "blurb": "中国规模最大的电子舞曲音乐节之一，在上海等城市举办",
+  "context": "由主办方 A2LiVE 创办，2013年11月首次在黄浦江畔的徐汇滨江绿地举办，首届演出阵容包括 Zedd 和 Axwell，此后扩展到更大的场地和其他城市。"
+ },
+ "storsjoyran": {
+  "blurb": "瑞典历史最悠久的城市音乐节，在斯托尔湖畔的岛城厄斯特松德举办"
+ },
+ "strade-bianche": {
+  "blurb": "驶过托斯卡纳的白色砾石路，终点设在锡耶纳的坎波广场"
+ },
+ "strawberry-music-festival": {
+  "name": "草莓音乐节",
+  "blurb": "摩登天空旗下的大型流行与独立音乐节，在北京、上海等城市举办",
+  "context": "2009年在北京创办，是摩登天空继自有品牌活动两年之后推出的第二个音乐节品牌，2010年扩展到西安，2012年到上海，如今每年巡回中国数十座城市。"
+ },
+ "street-parade-zurich": {
+  "blurb": "世界上规模最大的铁克诺街头巡游之一，沿苏黎世湖举行"
+ },
+ "summer-breeze": {
+  "blurb": "在巴伐利亚 Dinkelsbühl 举办的大型金属音乐节"
+ },
+ "summer-olympics-2028": {
+  "name": "2028年洛杉矶夏季奥运会",
+  "blurb": "第三十四届奥林匹克运动会，在洛杉矶各地举办"
+ },
+ "summer-sonic": {
+  "blurb": "同时在东京（千叶）和大阪举办的都市音乐节",
+  "context": "东京部分设在千叶的 ZOZO 海洋球场以及毗邻的幕张展览馆场馆；自2002年起与大阪场同期举办，多数演出阵容在周六于一座城市演出、周日于另一座城市演出。"
+ },
+ "summerjam": {
+  "blurb": "欧洲最大的雷鬼与舞厅音乐节之一，在科隆的 Fühlinger See 湖畔举办",
+  "context": "自1986年起在 Fühlinger See 湖周边的草地上举办，每年七月吸引来自欧洲各地的雷鬼、舞厅和 afrobeat 乐迷，在或阳光普照或大雨滂沱中度过三天。"
+ },
+ "sumol-summer-fest": {
+  "blurb": "在 Ericeira 举办、融合雷鬼、嘻哈与冲浪文化的海滩音乐节"
+ },
+ "sunburn-festival": {
+  "blurb": "亚洲最大的电子舞曲音乐节，在果阿的海滩上举办",
+  "context": "首届于2007年12月28日和29日在坎多林海滩举办；在浦那举办三年后，音乐节重回果阿，近几届都在12月的最后几天占据瓦加托海滩之上的空地。"
+ },
+ "super-bock-super-rock": {
+  "blurb": "在里斯本附近塞图巴尔半岛海滩上举办的历史悠久的摇滚音乐节"
+ },
+ "sweden-rock-festival": {
+  "blurb": "在瑞典南部 Sölvesborg 举办的大型摇滚与金属音乐节"
+ },
+ "sxsw-austin": {
+  "name": "西南偏南",
+  "blurb": "每年三月席卷德克萨斯州奥斯汀的音乐、电影与科技节"
+ },
+ "sydney-marathon": {
+  "name": "悉尼马拉松",
+  "blurb": "最新加入的世界马拉松大满贯赛事，终点设在悉尼歌剧院",
+  "context": "作为悉尼奥运会的测试赛于2000年4月首次举办，其点对点赛道从北悉尼出发，跨越海港大桥，终于歌剧院；举办日期在2025年从九月中旬移至八月下旬。"
+ },
+ "symphonique-alger": {
+  "blurb": "在阿尔及尔歌剧院举办的国际交响音乐节",
+  "context": "每年春季在 Ouled Fayet 的阿尔及尔布阿莱姆·贝赛义赫歌剧院举办约一周，这座可容纳1,400人的剧院由中国出资兴建、2016年落成，吸引来自约二十个国家的乐团，其中一支被指定为荣誉嘉宾。"
+ },
+ "syndicate-dortmund": {
+  "blurb": "世界上规模最大的 hardstyle 音乐节之一，在多特蒙德的威斯特法伦大厅举办"
+ },
+ "sziget-festival": {
+  "blurb": "在布达佩斯多瑙河一座岛屿上举办、为期一周的大型音乐节"
+ },
+ "tabarka-jazz-festival": {
+  "blurb": "在北部海滨小镇塔巴尔卡的海边奏响的爵士乐"
+ },
+ "taif-season": {
+  "blurb": "在气候凉爽的高地城市塔伊夫举办的夏季音乐会与文化节庆",
+  "context": "塔伊夫位于萨拉特山脉、海拔1,879米，长久以来一直是沙特王国的避暑胜地；本季的场地包括城南花岗岩露头间的鲁达夫公园以及城北的历史遗址欧卡兹集市。"
+ },
+ "tamunangue": {
+  "blurb": "拉腊州一种敬奉圣安东尼的民间歌舞信仰活动，以埃尔托库约为中心",
+  "context": "每年6月12日和13日在埃尔托库约及拉腊州各镇为圣安东尼起舞，以持棍对决的 La Batalla 开场，随后依次表演七支 sones——la bella、la juruminga、el galerón 等等。"
+ },
+ "tanjazz": {
+  "blurb": "在直布罗陀海峡畔的白色之城丹吉尔举办的爵士音乐节",
+  "context": "由 Philippe Lorin 于2000年创办，以意大利机构宫为中心，九月的数天里数座舞台遍布其庭院与花园，丹吉尔其他各处还有免费音乐会和街头表演。"
+ },
+ "taragalte-festival": {
+  "blurb": "在 M'Hamid El Ghizlane 沙丘间举办的撒哈拉游牧音乐节",
+  "context": "在德拉河谷最后一个村庄 M'Hamid El Ghizlane 外的沙丘中举办，这场为期三天的聚会每年选取一个新主题，将沙漠音乐与诗歌同赛骆驼、游牧曲棍球和研讨会融为一体。"
+ },
+ "taubertal-festival": {
+  "blurb": "在中世纪古城 Rothenburg ob der Tauber 下方的陶伯河谷举办的摇滚与流行音乐节"
+ },
+ "tecate-live-out": {
+  "blurb": "在蒙特雷 Parque Fundidora 举办的摇滚、流行与都市音乐节",
+  "context": "首届于2015年12月12日在 Parque Fundidora 举办，The Strokes 领衔演出；此后音乐节固定在秋季，仍以国际摇滚与流行演出为主。"
+ },
+ "tecate-pal-norte": {
+  "blurb": "墨西哥规模最大的音乐节之一，在蒙特雷 Parque Fundidora 举办",
+  "context": "2012年作为一日制摇滚音乐节在 Parque Diego Rivera 起步，2013年迁至 Parque Fundidora，那里保存下来的旧钢厂高炉耸立于场地之上；如今在春季连办三天。"
+ },
+ "testour-malouf-festival": {
+  "blurb": "在安达卢西亚风格小镇泰斯图尔举办的阿拉伯-安达卢西亚 malouf 音乐节"
+ },
+ "the-town": {
+  "blurb": "Rock in Rio 在圣保罗的姊妹音乐节，在因特拉戈斯赛道举办",
+  "context": "由 Rock in Rio 的主办方创办，2023年9月首次举办，在奇数年占用因特拉戈斯赛道，与里约的音乐节交替进行，演出分布在两个周末的数天内。"
+ },
+ "time-in-jazz": {
+  "blurb": "保罗·弗雷苏在撒丁岛贝尔基达周边乡间举办的爵士音乐节"
+ },
+ "time-warp": {
+  "blurb": "在曼海姆举办的标志性室内铁克诺音乐节，通宵进行"
+ },
+ "timgad-festival": {
+  "blurb": "在奥雷斯地区提姆加德古罗马剧场举办的音乐节",
+  "context": "始于1967年，1986至1996年间中断，如今不再使用那座罗马剧场，而是2010年在遗址旁建起的一座可容纳6,000人的现代剧场；七月的演出阵容涵盖沙维歌曲、raï 直至说唱和雷鬼。"
+ },
+ "timitar-festival": {
+  "blurb": "在大西洋度假城市阿加迪尔举办的阿马齐格（柏柏尔）与世界音乐节",
+  "context": "创办于2004年、免费入场，每年七月在阿加迪尔的露天舞台上举办，其中以宽阔的 Place Al Amal 和较小的 Théâtre de Verdure 为主，让阿马齐格表演者与摩洛哥及国际演出同台。"
+ },
+ "timkat-gondar": {
+  "blurb": "埃塞俄比亚东正教的主显节——多彩的游行队伍与圣水祝福，以贡德尔的庆典最为盛大"
+ },
+ "tinderbox-festival": {
+  "blurb": "在菲英岛的欧登塞举办的夏季音乐节"
+ }
+}

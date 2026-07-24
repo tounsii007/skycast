@@ -1,0 +1,177 @@
+{
+ "christmas-market-prague": {
+  "name": "Jólamarkaðirnir í Prag",
+  "blurb": "markaðirnir á Gamla torginu og Wenceslas-torginu, undir risavöxnu tré"
+ },
+ "christmas-market-strasbourg": {
+  "name": "Jólamarkaðurinn í Strassborg",
+  "blurb": "„höfuðborg jólanna“ – einn elsti jólamarkaður Evrópu, haldinn frá 1570"
+ },
+ "christmas-market-vienna": {
+  "name": "Jólamarkaðurinn í Vín",
+  "blurb": "veglegi markaðurinn á Rathausplatz fyrir framan ráðhúsið í Vín"
+ },
+ "cincinnati-open": {
+  "blurb": "Cincinnati Open skammt frá Mason í Ohio – tennis á hörðum völlum í hita og raka Miðvesturríkjanna"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "ein fjölmennasta kaþólska skrúðganga heims, sem dregur milljónir manna um götur Belém",
+  "context": "Gangan hefur verið farin annan sunnudag í október frá 1793 og ber líkneski Maríu meyjar frá Nasaret úr dómkirkjunni Sé í Cidade Velha til basilíkunnar, dregið í um 400 metra löngum kaðli."
+ },
+ "city-splash": {
+  "blurb": "reggí-, dancehall- og afrobeats-hátíð í Brockwell Park í suðurhluta Lundúna"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "klassískir tónleikar og crossover-tónleikar undir berum himni á Gendarmenmarkt-torginu í Berlín"
+ },
+ "clockenflap": {
+  "blurb": "stærsta tónlistar- og listahátíð Hong Kong, við höfnina í Central-hverfinu",
+  "context": "Hátíðin hófst í Cyberport í janúar 2008, var haldin á hafnarbakkanum í Vestur-Kowloon frá 2011 til 2015 og hefur síðan farið fram á Central Harbourfront Event Space; auk tónlistar eru þar kvikmyndasýningar, listainnsetningar og sérstakt svæði fyrir börn."
+ },
+ "coachella": {
+  "blurb": "tónlistar- og listahátíðin í eyðimörkinni í Indio í Kaliforníu, haldin tvær helgar"
+ },
+ "cologne-carnival": {
+  "name": "Kjötkveðjuhátíðin í Köln",
+  "blurb": "stærsta kjötkveðjuhátíð Þýskalands á götum úti – „fimmta árstíðin“ nær hámarki á Karnevalstage í Köln"
+ },
+ "colours-of-ostrava": {
+  "blurb": "tónlistar- og listahátíð innan um gömlu járnverksmiðjurnar í Dolní Vítkovice í Ostrava"
+ },
+ "comic-con-san-diego": {
+  "blurb": "stærsta poppmenningarsamkoma heims, haldin í San Diego Convention Center"
+ },
+ "commonwealth-games-2026": {
+  "name": "Samveldisleikarnir í Glasgow 2026",
+  "blurb": "einfaldaðir Samveldisleikar á fjórum keppnisstöðum í Glasgow"
+ },
+ "concert-at-sea": {
+  "blurb": "hollensk popp- og rokkhátíð á Brouwersdam við sjóinn í Zeeland"
+ },
+ "concrete-and-grass": {
+  "blurb": "indí- og jaðartónlistarhátíð í Sjanghæ",
+  "context": "Tónleikahaldarinn Split Works í Sjanghæ stofnaði hátíðina árið 2015 og hún fer fram á völlum Shanghai Rugby Football Club; á tveggja daga dagskránni blandast kínverskar sveitir á borð við Carsick Cars saman við erlenda gesti eins og Thurston Moore og Stephen Malkmus."
+ },
+ "conges-annules": {
+  "blurb": "heill mánuður af jaðartónleikum í Rotondes í Lúxemborg"
+ },
+ "copenhagen-marathon": {
+  "name": "Kaupmannahafnarmaraþonið",
+  "blurb": "flatt maraþon um dönsku höfuðborgina síðla vors"
+ },
+ "corona-capital": {
+  "blurb": "stærsta rokk-, popp- og indíhátíð Mexíkó, haldin á Autódromo Hermanos Rodríguez",
+  "context": "Hátíðin var fyrst haldin einn dag í október 2010 við Curva 4 á Autódromo Hermanos Rodríguez en hefur síðan vaxið í heila helgi í nóvember með mörgum sviðum, þar sem breskar og bandarískar gítarsveitir eru í fyrirrúmi."
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "útgáfa Corona Capital í Guadalajara",
+  "context": "Hátíðin hófst árið 2018 sem maí-hliðstæða hátíðarinnar í Mexíkóborg og sækir í sama indí- og poppumhverfi; frá 2022 hefur hún verið haldin á Valle VFG, opnu svæði í Tlajomulco de Zúñiga sunnan við borgina."
+ },
+ "cosquin-folklore": {
+  "blurb": "mikilvægasta þjóðlagatónlistarhátíð Argentínu, níu kvöld á Plaza Próspero Molina í Cosquín",
+  "context": "Hún var fyrst haldin í janúar 1961, þegar sviðið var reist þvert yfir þjóðveginn gegnum bæinn, og fer nú fram á torgi þar sem aðalsviðið ber nafn Atahualpa Yupanqui; peñurnar í Punilla-dalnum halda svo áfram að leika eftir dagskrá hvers kvölds."
+ },
+ "cosquin-rock": {
+  "blurb": "stór argentínsk rokkhátíð skammt frá Córdoba",
+  "context": "Hátíðin varð til árið 2001 á Plaza Próspero Molina í Cosquín, óx bænum yfir höfuð og hefur frá 2011 verið haldin á flugvellinum við Santa María de Punilla, fáeinum kílómetrum sunnar, með mörg svið í gangi samtímis."
+ },
+ "countdown-japan": {
+  "blurb": "risavaxin rokkhátíð í Makuhari Messe í Chiba um áramótin, þar sem talið er niður að nýju ári",
+  "context": "Tímaritaútgáfan Rockin’On hefur staðið fyrir hátíðinni frá 2003 og hún fyllir samtengda sýningarsali Makuhari Messe í Chiba; frá 2007 stendur hún í fjóra daga frá 28. desember og lokaatriðin teygja sig yfir miðnætti inn í nýja árið."
+ },
+ "creamfields": {
+  "blurb": "risastór danstónlistarhátíð í Daresbury í Cheshire"
+ },
+ "creamfields-ba": {
+  "blurb": "argentínsk útgáfa raftónlistarhátíðarinnar Creamfields, haldin í Buenos Aires",
+  "context": "Fyrsta hátíðin, í nóvember 2001, fór fram á veðreiðavellinum í San Isidro; síðar færðist hún á Autódromo Oscar y Juan Gálvez og þaðan í Parque de la Ciudad í Villa Soldati í suðurhluta höfuðborgarinnar."
+ },
+ "criterium-du-dauphine": {
+  "blurb": "vikulöng fjallakeppni um frönsku Alpana sem er upphitun fyrir Tour de France"
+ },
+ "cross-the-tracks": {
+  "blurb": "djass-, fönk- og sálartónlistarhátíð í Brockwell Park í suðurhluta Lundúna"
+ },
+ "cruilla-festival": {
+  "blurb": "fjölbreytt tónlistarhátíð í Parc del Fòrum í Barcelona"
+ },
+ "ctm-festival": {
+  "blurb": "hátíð framsækinnar raf- og tilraunatónlistar á klúbbum og tónleikastöðum víðs vegar um Berlín"
+ },
+ "cubadisco": {
+  "blurb": "alþjóðleg tónlistarkaupstefna og verðlaunahátíð Kúbu, með tónleikum víðs vegar um Havana",
+  "context": "Hún hefur verið haldin frá 1997 og sameinar kaupstefnu kúbverska hljómplötuiðnaðarins í maí og Premio Cubadisco-verðlaunin; hver hátíð er helguð gestalandi og einni tónlistarstefnu, og tónleikar dreifast um alla Havana."
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "hátíð sem teflir fram því besta í sílesku rokki, haldin í Santiago",
+  "context": "Hún var fyrst haldin árið 2007 á Estadio Nacional og hefur einnig farið fram á veðreiðavellinum Club Hípico og í Parque Bicentenario í Cerrillos; frá rokkinu hefur hún víkkað út og tekið við reggí-, hipphopp-, pönk- og raftónlistaratriðum."
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "heimsþekkt sumarnámskeið og hátíð samtímatónlistar og nýrrar tónlistar í Darmstadt"
+ },
+ "dcode-festival": {
+  "blurb": "eins dags indí- og rokkhátíð á háskólasvæði Complutense í Madrid"
+ },
+ "defqon-1": {
+  "blurb": "stærsta hardstyle-hátíð heims, haldin í Biddinghuizen í Flevoland"
+ },
+ "deichbrand-festival": {
+  "blurb": "rokk-, popp- og raftónlistarhátíð nærri Norðursjávarströndinni við Cuxhaven"
+ },
+ "dekmantel": {
+  "blurb": "áhrifamikil neðanjarðarhátíð raftónlistar í Amsterdamse Bos"
+ },
+ "dgtl-festival": {
+  "blurb": "framsækin teknó- og house-hátíð á NDSM-hafnarbakkanum í Amsterdam um páskana"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "hávær áramótahefð tónlistar og dans þar sem djöflar fylla götur Píllaro",
+  "context": "Píllaro er í Tungurahua-héraði, norðaustan við Ambato; frá 1. til 6. janúar dansa hópar úr nærliggjandi hverfum inn í bæinn með hyrndar djöflagrímur mótaðar úr pappír og lími. Ekvador skilgreindi hefðina sem óefnislegan menningararf þjóðarinnar árið 2009."
+ },
+ "dimajazz-constantine": {
+  "blurb": "alþjóðleg djasshátíð í klettaborginni Constantine",
+  "context": "Tónlistarfélagið Limma og trommuleikarinn Aziz Djemame stofnuðu hátíðina árið 2003; hún hófst í héraðsleikhúsi Constantine en flutti árið 2011 í Menningarhöllina, og henni fylgja ókeypis tónleikar undir berum himni og meistaranámskeið."
+ },
+ "distant-heat": {
+  "blurb": "raftónlistarhátíð undir berum himni og stjörnum í Wadi Rum-eyðimörkinni",
+  "context": "Næturlöng raftónlistarveisla haldin á fimmtudegi síðla í júlí; hún fór fram allan fyrsta áratug aldarinnar innan um sandsteinsmyndanirnar um 60 km austan við Aqaba og laðaði að trance-plötusnúða á borð við Armin van Buuren, en árið 2010 var hún haldin í Aqaba sjálfri."
+ },
+ "diwan-bechar": {
+  "blurb": "hátíð diwan-transtónlistar (gnawa) í Béchar, hliðinu að Sahara",
+  "context": "Hátíðin var fyrst haldin árið 2007 og á heima í Béchar í Saoura; í maíútgáfum hennar keppa flokkarnir í landskeppni. Næturlangar derdba-athafnir diwan-tónlistarinnar eru knúnar áfram af goumbri-lútunni og járnkastaníettunum qraqeb."
+ },
+ "djemila-festival": {
+  "blurb": "sumartónlistarhátíð innan um rómversku rústirnar í Djémila",
+  "context": "Ágústkvöldin með arabískum og alsírskum söng fóru lengi fram á Place des Sévères inni í rómverska bænum Cuicul, en frá 2012 voru þau flutt á svæði við hlið safnsins til að hlífa rústunum."
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "menningarhátíð Djerba sem heldur á lofti sögn Hómers um eyjuna sem land lótusætanna"
+ },
+ "doha-jazz-festival": {
+  "blurb": "alþjóðleg djasshátíð í Katara-hringleikahúsinu í Doha",
+  "context": "Hringleikahúsið í Katara er marmaraskál undir berum himni, um 3.275 fermetrar að stærð með sæti fyrir allt að 5.000 manns, á austurströnd Doha milli West Bay og The Pearl; þar sem ekkert þak er yfir því liggur tónleikatímabilið í svalari vetrarmánuðunum fremur en í steikjandi sumarhita Doha."
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "hátíð gaucho-reiðmennsku og þjóðlagatónlistar í Jesús María í Córdoba",
+  "context": "Hún hefur verið haldin frá janúar 1966 í Anfiteatro José Hernández og stendur í tíu kvöld í röð í fyrri hluta mánaðarins, þar sem skiptast á umferðir í jineteada – gauchóar á ótömdum hestum – og þjóðlagatónlist á sviðinu."
+ },
+ "dougga-festival": {
+  "blurb": "klassísk og túnisk tónlist í rómverska leikhúsinu í fornborginni Dougga"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "virt næturlöng hátíð klassískrar hindústanskrar tónlistar í Kolkata",
+  "context": "Hún var stofnuð árið 1952 og heitir eftir götunni í suðurhluta Kolkata þar sem hún kom fyrst saman í skjóli Narendra Singh Singhi; nú fyllir hún Nazrul Mancha-salinn með 2.400 sætum og tónleikarnir standa alla nóttina fram í dögun."
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "notaleg og nálæg tónlistar- og listahátíð í Beuningen skammt frá Nijmegen"
+ },
+ "download-festival": {
+  "blurb": "stærsta rokk- og þungarokkshátíð Bretlands, haldin í Donington Park"
+ },
+ "download-madrid": {
+  "blurb": "spænsk útgáfa rokk- og þungarokkshátíðarinnar Download, haldin í Madrid"
+ },
+ "dreambeach": {
+  "blurb": "raftónlistarhátíð við strönd Almería í Villaricos"
+ }
+}

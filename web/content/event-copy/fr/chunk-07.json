@@ -1,0 +1,174 @@
+{
+ "kasseler-musiktage": {
+  "blurb": "l'un des plus anciens festivals de musique d'Allemagne, consacré à la musique classique, à Cassel"
+ },
+ "katara-dhow-festival": {
+  "blurb": "un festival du patrimoine maritime à Katara, à Doha, avec chants de marins, musiques et danses traditionnelles",
+  "context": "Le festival investit la plage et l'esplanade du village culturel de Katara, ouvert partiellement en octobre 2010 ; des boutres en bois viennent s'amarrer le long du rivage, et le sable accueille des démonstrations de pêche aux perles et de construction navale traditionnelle."
+ },
+ "kaustinen-folk-festival": {
+  "blurb": "le plus grand festival de musique folk des pays nordiques, berceau de la tradition du violon de Kaustinen inscrite à l'UNESCO"
+ },
+ "kentucky-derby": {
+  "blurb": "« les deux minutes les plus palpitantes du sport » — la Run for the Roses, à Churchill Downs"
+ },
+ "kings-day-amsterdam": {
+  "blurb": "l'anniversaire du roi des Pays-Bas, fêté en orange dans tout le pays et surtout à Amsterdam"
+ },
+ "klavier-festival-ruhr": {
+  "blurb": "l'un des grands festivals de piano du monde, réparti entre les salles de concert de la Ruhr"
+ },
+ "kobe-jazz-street": {
+  "blurb": "un festival de jazz dans les églises et les clubs de Kitano, berceau du jazz au Japon, à Kobe",
+  "context": "Organisé depuis 1982, il investit environ neuf lieux — églises, hôtels et salles — dans le quartier en pente de Kitano, le temps d'un week-end d'octobre, et rappelle que le premier orchestre de jazz professionnel du Japon s'est formé à Kobe en 1923."
+ },
+ "kongsberg-jazz": {
+  "blurb": "un festival de jazz de longue date dans l'ancienne ville des mines d'argent de Kongsberg"
+ },
+ "ksour-festival-tataouine": {
+  "name": "Festival des Ksour",
+  "blurb": "le patrimoine saharien au milieu des greniers fortifiés (ksour) de la région de Tataouine"
+ },
+ "la-tomatina-bunol": {
+  "blurb": "la plus grande bataille de tomates du monde, dans la petite ville de Buñol, près de Valence"
+ },
+ "laneway-festival": {
+  "blurb": "un festival indé itinérant, de ville en ville en Australie et en Nouvelle-Zélande pendant l'été austral",
+  "context": "Il est né en février 2005 dans Caledonian Lane, une étroite ruelle de service du centre de Melbourne, avant de devenir trop grand pour ce cadre ; l'étape de Sydney s'est depuis tenue sur de vastes sites en plein air, dont le Sydney College of the Arts à Rozelle, le Domain et les Centennial Parklands."
+ },
+ "las-fallas-valencia": {
+  "blurb": "la fête enflammée de Valence et de ses gigantesques monuments satiriques, qui s'achève par la Cremà le 19 mars"
+ },
+ "lboulevard-festival": {
+  "blurb": "le principal festival de musiques urbaines du Maroc (hip-hop, rock, metal), à Casablanca",
+  "context": "Fondé en 1999 par Hicham Bahou et Mohamed Merhari et porté par l'association EAC-L'Boulvart, il s'est tenu sur des terrains de sport casablancais et aux anciens abattoirs ; la programmation de septembre associe les têtes d'affiche du soir au Tremplin, un concours diurne ouvert aux groupes de rap, de rock et de fusion sans maison de disques."
+ },
+ "leeds-festival": {
+  "blurb": "le jumeau septentrional de Reading, à Bramham Park près de Leeds, le même week-end férié"
+ },
+ "leo-brouwer-festival": {
+  "blurb": "un festival de musique de chambre fondé par le guitariste et compositeur Leo Brouwer, à La Havane",
+  "context": "Organisé depuis 2009 et dirigé par le compositeur et guitariste Leo Brouwer, il est passé d'une poignée de concerts à une programmation répartie dans les théâtres et les salles de La Havane, où le répertoire de chambre côtoie le jazz, la musique de film et les autres arts."
+ },
+ "les-dunes-electroniques": {
+  "blurb": "un festival de musique électronique dans le Sahara, au pied du décor de tournage de Star Wars d'Ong Jmel, près de Nefta"
+ },
+ "leyendas-del-rock": {
+  "blurb": "un festival de heavy metal et de rock à Villena, dans la province d'Alicante"
+ },
+ "liege-bastogne-liege": {
+  "blurb": "« la Doyenne », le plus ancien des Monuments — une classique ardennaise accidentée, souvent froide et pluvieuse"
+ },
+ "ligita-guitar-days": {
+  "blurb": "un festival et concours international de guitare classique basé à Vaduz"
+ },
+ "lim-festival": {
+  "blurb": "la grande fête du quan họ, le chant populaire alterné de Bắc Ninh inscrit à l'UNESCO",
+  "context": "Son jour principal tombe le treizième jour du premier mois lunaire, juste après le Tết, sur la colline de Lim et ses abords, à Tiên Du : chanteurs et chanteuses se répondent deux à deux depuis une barque sur l'étang, tandis que se tiennent alentour des joutes de lutte, des parties d'échecs et des balançoires."
+ },
+ "little-big-one": {
+  "blurb": "un festival de musique estival en plein air, au centre de Vaduz"
+ },
+ "live-at-heart": {
+  "blurb": "un festival-vitrine réparti dans les salles d'Örebro"
+ },
+ "locus-festival": {
+  "blurb": "un festival de jazz, de soul et de musiques du monde à Locorotondo, au pays des trulli, dans les Pouilles"
+ },
+ "lollapalooza-argentina": {
+  "blurb": "le Lollapalooza argentin, à l'hippodrome de San Isidro, près de Buenos Aires",
+  "context": "Organisé pour la première fois en avril 2014, il a duré deux jours jusqu'en 2017 et trois depuis 2018, avec des scènes parallèles déployées sur la pelouse et à l'intérieur de la piste de l'hippodrome, généralement dans la seconde quinzaine de mars."
+ },
+ "lollapalooza-berlin": {
+  "blurb": "l'édition allemande de Lollapalooza, autour de l'Olympiastadion de Berlin"
+ },
+ "lollapalooza-brasil": {
+  "blurb": "le Lollapalooza brésilien, à l'autodrome d'Interlagos, à São Paulo",
+  "context": "L'édition brésilienne a débuté au Jockey Club en 2012 avant de gagner le circuit d'Interlagos en 2014, où les scènes s'installent à l'intérieur et autour de la piste ; elle a lieu en mars ou au début d'avril, lorsque la saison des pluies faiblit."
+ },
+ "lollapalooza-chicago": {
+  "blurb": "le Lollapalooza phare, à Grant Park, sur le front de lac de Chicago"
+ },
+ "lollapalooza-chile": {
+  "blurb": "le Lollapalooza chilien, au Parque O'Higgins, à Santiago",
+  "context": "Premier Lollapalooza organisé hors des États-Unis, il s'est ouvert le 2 avril 2011 au Parque O'Higgins, au sud du centre-ville ; il s'est tenu au Parque Bicentenario de Cerrillos de 2022 à 2025 avant d'y revenir."
+ },
+ "lollapalooza-india": {
+  "blurb": "l'édition indienne de Lollapalooza, à Bombay",
+  "context": "La première édition asiatique du festival s'est déroulée sur deux jours en janvier 2023 au Mahalaxmi Racecourse, dans le sud de Bombay, en collaboration avec BookMyShow ; toutes les éditions suivantes sont revenues en janvier sur la pelouse du même hippodrome."
+ },
+ "lollapalooza-stockholm": {
+  "blurb": "l'édition suédoise de Lollapalooza, à Gärdet, au centre de Stockholm"
+ },
+ "london-marathon": {
+  "name": "Marathon de Londres",
+  "blurb": "un World Marathon Major qui relie Greenwich au Mall, l'une des plus grandes courses sur route de la planète"
+ },
+ "longitude-festival": {
+  "blurb": "un festival de hip-hop et de pop à Marlay Park, à Dublin"
+ },
+ "low-festival": {
+  "blurb": "un festival d'indie pop dans la station balnéaire de Benidorm"
+ },
+ "lowlands-festival": {
+  "blurb": "un festival éclectique de musique et de culture à Biddinghuizen, dans le Flevoland"
+ },
+ "lucca-summer-festival": {
+  "blurb": "des concerts en plein air sur les places de Lucques, à l'intérieur des remparts Renaissance"
+ },
+ "lucerne-festival": {
+  "name": "Festival de Lucerne",
+  "blurb": "l'un des grands festivals de musique classique, dans la salle du KKL, au bord du lac des Quatre-Cantons"
+ },
+ "machaca-fest": {
+  "blurb": "un festival de rock et de musique latine au Parque Fundidora de Monterrey",
+  "context": "Créé en 2011 à la Plaza de Toros Monumental, il a déménagé en 2013 au Parque Fundidora, une ancienne aciérie devenue parc public ; il se tient désormais en juin et doit son nom au bœuf séché et effiloché du nord du Mexique."
+ },
+ "macys-thanksgiving-parade": {
+  "blurb": "la parade aux ballons géants qui traverse Manhattan le matin de Thanksgiving"
+ },
+ "mad-cool-festival": {
+  "blurb": "un grand festival de rock et de pop à Madrid — nuits d'été chaudes et sèches"
+ },
+ "madrid-open": {
+  "name": "Open de Madrid",
+  "blurb": "le Mutua Madrid Open, sur la terre battue d'altitude de la Caja Mágica"
+ },
+ "magnetic-fields": {
+  "blurb": "un festival électro et indé à taille humaine, au palais d'Alsisar Mahal, dans le désert du Rajasthan",
+  "context": "Dix années durant, le festival a occupé Alsisar Mahal, un fort-palais reconverti de la région du Shekhawati, dans le district de Jhunjhunu ; à partir de 2026, il s'installe à Khetri, tout près, où les nuits claires du Rajasthan deviennent très froides sitôt le soleil couché."
+ },
+ "mallorca-live-festival": {
+  "blurb": "le plus grand festival de musique de Majorque, île des Baléares, à Calvià"
+ },
+ "malmofestivalen": {
+  "blurb": "une grande fête de ville gratuite — musique, cuisine et culture — dans les rues et sur les places de Malmö"
+ },
+ "malouf-constantine": {
+  "blurb": "un festival de malouf, la musique arabo-andalouse de Constantine",
+  "context": "Ses nuits de septembre se déroulent au théâtre régional qui porte depuis 2017 le nom de Mohamed Tahar Fergani, un an après la mort de ce chanteur de malouf constantinois ; le malouf est la branche orientale de la tradition andalouse algérienne."
+ },
+ "mardi-gras-new-orleans": {
+  "name": "Mardi gras à La Nouvelle-Orléans",
+  "blurb": "les défilés et les bals du carnaval de La Nouvelle-Orléans, qui culminent le Mardi gras"
+ },
+ "mares-vivas": {
+  "blurb": "un festival de musique sur la rive sud du Douro, à Vila Nova de Gaia, face à Porto"
+ },
+ "marinera-trujillo": {
+  "blurb": "le concours national de marinera — l'élégante danse de séduction péruvienne et sa musique — à Trujillo",
+  "context": "Trujillo accueille chaque année depuis 1960 le concours national de marinera, la dernière semaine de janvier, et depuis les années 1970 au Coliseo Gran Chimú. Les couples concourent par catégories d'âge, les femmes pieds nus, chaque partenaire agitant un mouchoir."
+ },
+ "marrakesh-marathon": {
+  "name": "Marathon de Marrakech",
+  "blurb": "un marathon plat et rapide à travers les rues ocre et les palmeraies de Marrakech",
+  "context": "Couru pour la première fois en 1987 et disputé un dimanche de fin janvier, il part et arrive au pied de la Koutoubia et suit un parcours plat longeant les remparts, des avenues bordées de palmiers et des oliveraies ; un semi-marathon se tient le même matin."
+ },
+ "matamoros-son": {
+  "blurb": "un festival de son cubain en hommage au Trío Matamoros, à Santiago de Cuba",
+  "context": "C'est à Santiago que Miguel Matamoros, Siro Rodríguez et Rafael Cueto ont fondé le Trío Matamoros, le 8 mai 1925 ; le festival leur rend hommage par des concerts de son à la Casa de la Trova et tout au long de la Calle Heredia."
+ },
+ "mawazine": {
+  "blurb": "l'un des plus grands festivals de musique du monde, « Rythmes du monde », dans toute la ville de Rabat"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "formula-1-brazil": {
+  "name": "Vormel 1 São Paulo GP",
+  "blurb": "São Paulo GP Interlagose ringrajal, mille lühike ring on kurikuulus muutliku ilma poolest",
+  "context": "Autódromo José Carlos Pace asub São Paulo kaugemas lõunaosas ja selle 4,309 kilomeetri pikkust ringi sõidetakse vastupäeva; boksisirge järel langeb rada läbi Senna S-i allamäge ning vihm jõuab kohale sageli keset võistlust."
+ },
+ "formula-1-canada": {
+  "name": "Vormel 1 Kanada GP",
+  "blurb": "Kanada GP Montréali Gilles Villeneuve'i ringrajal",
+  "context": "Rada kulgeb Île Notre-Dame'il, maal, mis kuhjati Saint Lawrence'i jõkke Expo 67 tarvis; võistlust on seal peetud 1978. aastast ja 1982. aastal sai rada Gilles Villeneuve'i nime. Viimase šikaani piiret tuntakse tšempionide müürina."
+ },
+ "formula-1-china": {
+  "name": "Vormel 1 Hiina GP",
+  "blurb": "Hiina GP Shanghai rahvusvahelisel ringrajal",
+  "context": "Shanghai rahvusvaheline ringrada on rajatud pehmele kuivendatud soomaale kesklinnast loodes asuvas Jiadingi linnaosas; Hermann Tilke kavandatud ja 2004. aastal avatud raja kuju järgib kirjamärki 上 ning esimesest kolmanda kurvini keerdub rada tihedalt sissepoole."
+ },
+ "formula-1-hungary": {
+  "name": "Vormel 1 Ungari GP",
+  "blurb": "Ungari GP Budapesti lähedal asuval Hungaroringil, sageli aasta kuumim võistlus"
+ },
+ "formula-1-japan": {
+  "name": "Vormel 1 Jaapani GP",
+  "blurb": "Jaapani GP Suzukas, klassikalisel kaheksakujulisel ringrajal",
+  "context": "1962. aastal Honda katserajana avatud ja hollandlase John Hugenholtzi kavandatud Suzuka rada ristub viaduktil iseendaga; Jaapani GP-d on seal peetud 1987. aastast, välja arvatud 2007 ja 2008, mil sõideti Fuji Speedwayl."
+ },
+ "formula-1-las-vegas": {
+  "name": "Vormel 1 Las Vegase GP",
+  "blurb": "Las Vegase GP, külm hilisöine tänavasõit mööda Stripi"
+ },
+ "formula-1-madrid": {
+  "name": "Vormel 1 Madridi GP",
+  "blurb": "uus Madridi GP IFEMA ümber kulgeval Madringi ringrajal, mis sõidetakse esimest korda 2026. aastal"
+ },
+ "formula-1-mexico": {
+  "name": "Vormel 1 Mexico City GP",
+  "blurb": "Mexico City GP kõrgmäestikus asuval Autódromo Hermanos Rodríguezi ringrajal",
+  "context": "Rada asub ligikaudu 2240 meetri kõrgusel ja on hooaja kõrgeim, hõre õhk aga võtab mootoritelt võimsust; ring kulgeb läbi pesapallistaadioni, mida kunagi kutsuti Foro Soliks, ning suundub siis tagasi vanale Peraltadale. Võistlemine naasis siia 2015. aastal."
+ },
+ "formula-1-miami": {
+  "name": "Vormel 1 Miami GP",
+  "blurb": "Miami GP Hard Rock Stadiumi ümber Miami Gardensis"
+ },
+ "formula-1-monaco": {
+  "name": "Vormel 1 Monaco GP",
+  "blurb": "vormel 1 hooaja mainekaim etapp, mis sõidetakse Monte Carlo tänavatel"
+ },
+ "formula-1-monza": {
+  "name": "Vormel 1 Itaalia GP",
+  "blurb": "Itaalia GP Monzas – „kiiruse templis”, vormel 1 kiireimal ringrajal"
+ },
+ "formula-1-netherlands": {
+  "name": "Vormel 1 Hollandi GP",
+  "blurb": "Hollandi GP Zandvoorti mereäärsel luiteringrajal"
+ },
+ "formula-1-qatar": {
+  "name": "Vormel 1 Katari GP",
+  "blurb": "Katari GP prožektorite valgel Lusaili rahvusvahelisel ringrajal",
+  "context": "Lusaili rada avati 30. septembril 2004 mootorrattavõistluste paigana ja 2007. aastal said sinna püsivad prožektorid; vormel 1 jõudis kohale 2021. aastal ning sõidab pimeduses ligikaudu 5,4 kilomeetri pikkusel 16 kurviga ringil."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Vormel 1 Saudi Araabia GP",
+  "blurb": "Saudi Araabia GP kiirel Jeddah Corniche'i tänavaringrajal",
+  "context": "Esimest korda 5. detsembril 2021 sõidetud 6,174 kilomeetri pikkusel Jeddah Corniche'i ringrajal on 27 kurvi ja see on vormel 1 kiireim tänavarada; vahepeal on võistlus nihkunud kevadesse ning seda sõidetakse öösel prožektorite valgel."
+ },
+ "formula-1-silverstone": {
+  "name": "Vormel 1 Suurbritannia GP",
+  "blurb": "Suurbritannia GP Silverstone'is, ühel vormel 1 kiireimal ja ajaloorikkaimal ringrajal"
+ },
+ "formula-1-singapore": {
+  "name": "Vormel 1 Singapuri GP",
+  "blurb": "Singapuri GP, niiske öövõistlus Marina Bay tänavaringrajal",
+  "context": "Vormel 1 sõitis siin esimest korda 2008. aastal ja see oli sarja esimene öövõistlus – prožektoritega valgustatud tänavarada kulges mööda Padangi ja üle Andersoni silla; 2023. aasta ümberkujundus kaotas neli kurvi ja lühendas ringi."
+ },
+ "formula-1-spain": {
+  "name": "Vormel 1 Hispaania GP",
+  "blurb": "Hispaania GP Circuit de Barcelona-Catalunya ringrajal"
+ },
+ "formula-1-united-states": {
+  "name": "Vormel 1 USA GP",
+  "blurb": "USA GP Circuit of the Americase ringrajal Austini lähedal Texases"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "prantsuskeelse muusika festival Atlandi-äärses sadamalinnas La Rochelle'is"
+ },
+ "frankfurt-marathon": {
+  "name": "Frankfurdi maraton",
+  "blurb": "kiire sügismaraton, mille lõpuspurt joostakse Frankfurdis punasel vaibal staadionil"
+ },
+ "frontera-festival": {
+  "blurb": "elektroonilise muusika festival Santiagos",
+  "context": "Santiago korraldaja Transistor kutsus festivali 2013. aastal ellu üleladinaameerikalise kokkusaamisena ja esimesel korral astus Club Hípico hipodroomil kolmel laval üles 28 bändi; 2017. aastaks oli festival kolinud La Floridasse."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Jaapani suurim vabaõhufestival Naeba suusakuurordi mägedes – sageli vihmane",
+  "context": "Niigatas Naeba metsade ja suusanõlvade keskel peetavat festivali peetakse üheks maailma kaunimaks – ja vihmasemaks –, kus vihmakindlad riided ja saapad loevad sama palju kui esinejate nimekiri."
+ },
+ "full-force": {
+  "blurb": "metal-, hardcore- ja punkfestival Ferropolises Gräfenhainicheni lähedal"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "džässifestival Madeiral Funchali lahe kohal asuvas Santa Catarina pargis"
+ },
+ "fusion-festival": {
+  "blurb": "kommertsivastane elektroonilise muusika ja kunsti festival Lärzi endisel lennuväljal"
+ },
+ "gala-festival": {
+  "blurb": "house'i ja disko festival Lõuna-Londonis Peckham Rye pargis"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "iga-aastane juudi palverännak Djerbal Erriadhis asuvasse El Ghriba sünagoogi – ühte Aafrika vanimasse"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kyoto kuu aega kestev festival, mille tipphetk on Yamaboko Junkō vankrirongkäigud",
+  "context": "Yasaka pühamu festival, mille juured ulatuvad 869. aasta katkuriituseni, täidab kogu juulikuu; kõrgeid hoko- ja väiksemaid yama-vankreid veetakse kesklinna tänavatel 17. ja 24. juulil, pärast yoiyama-õhtuid, mil liiklus suletakse."
+ },
+ "giro-ditalia": {
+  "blurb": "Giro – kolm nädalat ümber Itaalia, kevadsoojusest kõrgete mäekurude lumeni"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendaarne festival Somerseti Worthy Farmis – muda, muusika ja Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "gnaoua ja maailmamuusika festival Essaouira rannikumüüride vahel"
+ },
+ "golden-leaves-festival": {
+  "blurb": "indie- ja alternatiivmuusika festival Reinheimis Darmstadti lähedal Lõuna-Hessenis"
+ },
+ "governors-ball": {
+  "blurb": "New Yorgi suurim muusikafestival"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "suur heavy metal'i festival Desselis Belgia Kempenis"
+ },
+ "greenfield-festival": {
+  "blurb": "Šveitsi suurim roki- ja metalifestival Interlakeni lennuväljal"
+ },
+ "greenroom-festival": {
+  "blurb": "surfikultuurist võrsunud muusikafestival mere ääres Yokohama punase tellise laohoonete juures",
+  "context": "Alates 2005. aastast Yokohama sadama-ala punase tellise laohoonete juures peetav festival on välja kasvanud surfikultuurist ja seab maikuisel nädalavahetusel muusika kõrvale filmi ja kunsti, kandes kogu aeg loosungit „Save The Ocean”."
+ },
+ "groove-on-the-grass": {
+  "blurb": "vabaõhune päevafestival elektroonilise ja live-muusikaga Emirates Golf Clubi murul",
+  "context": "Emirates Golf Clubi muruväljakutel peetav festival jõudis 2024. aasta oktoobris kaheteistkümnenda korrani; kahel laval kõlab peamiselt house ja tehno, väravad avatakse hilisel pärastlõunal ja muusika kestab öösse."
+ },
+ "guitarra-habana": {
+  "blurb": "rahvusvaheline klassikalise kitarri festival ja konkurss Havannas",
+  "context": "Havannas 1982. aastast korraldatav ja helilooja Leo Brouweri ning Kuuba kitarrikooliga tihedalt seotud festival ühendab külalismängijate kontserdid ja meistrikursused noorte kitarristide rahvusvahelise konkursiga."
+ },
+ "gurtenfestival": {
+  "blurb": "festival Berni kohal kõrguval Gurteni mäel"
+ },
+ "haldern-pop": {
+  "blurb": "armastatud indie-festival Hollandi piiri lähedal Alam-Reini Halderni külas"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "maailma suurim sadamapidu muusikalavadega piki Hamburgi kaldapealset"
+ },
+ "hamburg-marathon": {
+  "name": "Hamburgi maraton",
+  "blurb": "Saksamaa suurim kevadmaraton, tasane ring läbi sadamalinna Hamburgi"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metalifestival Hamburgi kesklinnas Markthalles"
+ },
+ "hamburger-dom": {
+  "blurb": "Põhja-Saksamaa suurim lõbustuslaat Heiligengeistfeldil, muusika, karussellide ja ilutulestikuga"
+ },
+ "hammamet-international-festival": {
+  "blurb": "kontserdid ja näidendid rahvusvahelise kultuurikeskuse aedades asuvas vabaõhuteatris"
+ },
+ "harbin-ice-festival": {
+  "blurb": "maailma suurim jääfestival – valgustatud jäälossid Hiina külmunud kirdeosas",
+  "context": "Ametlikult 1985. aasta jaanuaris alguse saanud ja Zhaolini pargi jäälaternanäitustest välja kasvanud festival laiub üle Sun Islandi ja Jää- ja Lumemaailma, kus külmunud Songhua jõest raiutud plokkidest püstitatakse täismõõdus valgustatud hooneid."
+ },
+ "havana-rap-festival": {
+  "blurb": "Havanna Alamari linnaosa ajalooline hiphopifestival",
+  "context": "Esimest korda peeti seda 1995. aastal Rodolfo Rensoli eestvedamisel Alamaris, Havannast ida poole jäävas betoonelamurajoonis; 1996. aastast toimus see linnaosa vabaõhuamfiteatris ja andis Kuuba räpirühmadele eriperioodi ajal esimese avaliku lava."
+ },
+ "havana-world-music": {
+  "blurb": "maailmamuusika festival, mis toob Havannas kokku maailma ja Kuuba artistid",
+  "context": "Kuuba laulja Eme Alfonso 2014. aastal asutatud festival seab Havanna vabaõhulavadel Kuuba bändide kõrvale ansambleid Aafrikast, Kariibi merelt ja Euroopast ning toob kaasa töötoad ja külalismuusikute ning kohalike mängijate ühised ettevõtmised."
+ },
+ "hellfest": {
+  "blurb": "üks maailma suurimaid metalifestivale Clissonis Nantes'i lähedal"
+ },
+ "hellow-festival": {
+  "blurb": "elektroonilise ja urban-muusika festival Monterreys",
+  "context": "2008. aastal Hellow Festi nime all alustanud festival on Monterreys kohta vahetanud: La Huasteca kanjonipargist pesapallistaadionile ja 2015. aastast Parque Fundidorasse; augustikuine kava kaldub nüüd elektroonika ja hiphopi poole."
+ }
+}

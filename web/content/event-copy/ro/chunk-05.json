@@ -1,0 +1,191 @@
+{
+ "formula-1-brazil": {
+  "name": "Marele Premiu de Formula 1 de la São Paulo",
+  "blurb": "Marele Premiu de la São Paulo, pe circuitul de la Interlagos, un tur scurt renumit pentru vremea schimbătoare",
+  "context": "Autódromo José Carlos Pace se află în extremitatea sudică a orașului São Paulo, un tur scurt de 4,309 kilometri parcurs în sens invers acelor de ceasornic; pista coboară de la linia boxelor prin curbele Senna S, iar ploaia sosește adesea în plină cursă."
+ },
+ "formula-1-canada": {
+  "name": "Marele Premiu de Formula 1 al Canadei",
+  "blurb": "Marele Premiu al Canadei, pe circuitul Gilles Villeneuve din Montréal",
+  "context": "Amenajat pe Île Notre-Dame, o insulă ridicată în fluviul Sfântul Laurențiu pentru Expo 67, circuitul găzduiește cursa din 1978 și a primit numele lui Gilles Villeneuve în 1982; zidul de la ultima șicană este cunoscut drept Zidul Campionilor."
+ },
+ "formula-1-china": {
+  "name": "Marele Premiu de Formula 1 al Chinei",
+  "blurb": "Marele Premiu al Chinei, pe Circuitul Internațional din Shanghai",
+  "context": "Circuitul Internațional din Shanghai este ridicat pe un teren mlăștinos desecat, în districtul Jiading, la nord-vest de centru; proiectat de Hermann Tilke și deschis în 2004, traseul său desenează caracterul 上, iar virajele unu–trei se strâng în spirală spre interior."
+ },
+ "formula-1-hungary": {
+  "name": "Marele Premiu de Formula 1 al Ungariei",
+  "blurb": "Marele Premiu al Ungariei, pe Hungaroring, lângă Budapesta, adesea cea mai fierbinte cursă a anului"
+ },
+ "formula-1-japan": {
+  "name": "Marele Premiu de Formula 1 al Japoniei",
+  "blurb": "Marele Premiu al Japoniei, la Suzuka, un circuit clasic în formă de opt",
+  "context": "Deschis în 1962 ca pistă de teste a mărcii Honda și proiectat de olandezul John Hugenholtz, circuitul de la Suzuka se intersectează cu el însuși printr-un pasaj suprateran; găzduiește Marele Premiu al Japoniei din 1987, cu excepția anilor 2007 și 2008, disputați pe Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Marele Premiu de Formula 1 de la Las Vegas",
+  "blurb": "Marele Premiu de la Las Vegas, o cursă urbană rece, disputată noaptea târziu pe bulevardul Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Marele Premiu de Formula 1 de la Madrid",
+  "blurb": "noul Mare Premiu de la Madrid, pe circuitul Madring din jurul complexului IFEMA, care debutează în 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Marele Premiu de Formula 1 de la Ciudad de México",
+  "blurb": "Marele Premiu de la Ciudad de México, pe Autódromo Hermanos Rodríguez, aflat la mare altitudine",
+  "context": "Circuitul se află la aproximativ 2.240 de metri altitudine, cel mai înalt din calendar, iar aerul rarefiat răpește din puterea motoarelor; turul trece prin stadionul de baseball numit odinioară Foro Sol, înainte de a reveni pe vechea curbă Peraltada. Cursele au revenit aici în 2015."
+ },
+ "formula-1-miami": {
+  "name": "Marele Premiu de Formula 1 de la Miami",
+  "blurb": "Marele Premiu de la Miami, disputat în jurul stadionului Hard Rock din Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Marele Premiu de Formula 1 de la Monaco",
+  "blurb": "cea mai prestigioasă cursă din calendarul Formulei 1, disputată pe străzile din Monte Carlo"
+ },
+ "formula-1-monza": {
+  "name": "Marele Premiu de Formula 1 al Italiei",
+  "blurb": "Marele Premiu al Italiei, la Monza — „Templul Vitezei”, cel mai rapid circuit din Formula 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Marele Premiu de Formula 1 al Olandei",
+  "blurb": "Marele Premiu al Olandei, pe circuitul dintre dunele de pe litoral, la Zandvoort"
+ },
+ "formula-1-qatar": {
+  "name": "Marele Premiu de Formula 1 al Qatarului",
+  "blurb": "Marele Premiu al Qatarului, disputat sub lumina reflectoarelor pe Circuitul Internațional Lusail",
+  "context": "Circuitul de la Lusail a fost inaugurat la 30 septembrie 2004 ca arenă de motociclism și a primit nocturnă permanentă în 2007; Formula 1 a ajuns aici în 2021, cu o cursă disputată după lăsarea întunericului, pe un tur cu 16 viraje și o lungime de circa 5,4 kilometri."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Marele Premiu de Formula 1 al Arabiei Saudite",
+  "blurb": "Marele Premiu al Arabiei Saudite, pe rapidul circuit urban Jeddah Corniche",
+  "context": "Disputat pentru prima dată la 5 decembrie 2021, circuitul Jeddah Corniche măsoară 6,174 km, are 27 de viraje și este cel mai rapid traseu urban din Formula 1; între timp, cursa s-a mutat primăvara și se desfășoară noaptea, sub lumina reflectoarelor."
+ },
+ "formula-1-silverstone": {
+  "name": "Marele Premiu de Formula 1 al Marii Britanii",
+  "blurb": "Marele Premiu al Marii Britanii, la Silverstone, unul dintre cele mai rapide și mai încărcate de istorie circuite din Formula 1"
+ },
+ "formula-1-singapore": {
+  "name": "Marele Premiu de Formula 1 din Singapore",
+  "blurb": "Marele Premiu din Singapore, o cursă nocturnă umedă pe circuitul urban de la Marina Bay",
+  "context": "Formula 1 a concurat aici pentru prima dată în 2008, în prima cursă nocturnă din istoria sportului, pe un circuit urban luminat de reflectoare, care trece pe lângă esplanada Padang și peste podul Anderson; o remodelare din 2023 a eliminat patru viraje și a scurtat turul."
+ },
+ "formula-1-spain": {
+  "name": "Marele Premiu de Formula 1 al Spaniei",
+  "blurb": "Marele Premiu al Spaniei, pe Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Marele Premiu de Formula 1 al Statelor Unite",
+  "blurb": "Marele Premiu al Statelor Unite, pe Circuit of the Americas, lângă Austin, Texas"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "un festival de muzică în limba franceză în portul atlantic La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "name": "Maratonul de la Frankfurt",
+  "blurb": "un maraton rapid de toamnă, care se încheie la Frankfurt cu un sprint pe covorul roșu din arenă"
+ },
+ "frontera-festival": {
+  "blurb": "un festival de muzică electronică din Santiago",
+  "context": "Lansat în 2013 de promotorul Transistor din Santiago ca întâlnire pan-latino-americană, festivalul a adus în prima ediție 28 de trupe pe trei scene, pe hipodromul Club Hípico; până în 2017 se mutase în La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "cel mai mare festival în aer liber din Japonia, la munte, în stațiunea de schi Naeba — adesea ploios",
+  "context": "Desfășurat printre pădurile și pârtiile de la Naeba, în Niigata, este renumit drept unul dintre cele mai frumoase — și mai ploioase — festivaluri din lume, unde pelerina de ploaie și bocancii contează la fel de mult ca afișul."
+ },
+ "full-force": {
+  "blurb": "un festival de metal, hardcore și punk la Ferropolis, lângă Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "un festival de jazz în parcul Santa Catarina, cu vedere spre golful orașului Funchal, în Madeira"
+ },
+ "fusion-festival": {
+  "blurb": "un festival anticomercial de muzică electronică și arte, pe un fost aerodrom de la Lärz"
+ },
+ "gala-festival": {
+  "blurb": "un festival de house și disco în parcul Peckham Rye, în sudul Londrei"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "pelerinajul evreiesc anual la sinagoga El Ghriba din Erriadh, în Djerba — una dintre cele mai vechi din Africa"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "festivalul care ține o lună întreagă la Kyoto, încununat de procesiunile de care alegorice Yamaboko Junkō",
+  "context": "Festivalul altarului Yasaka, ale cărui origini urcă până la un ritual împotriva ciumei din anul 869, ocupă întreaga lună iulie; carele înalte hoko și cele mai mici yama sunt trase pe străzile din centru pe 17 și 24 iulie, după serile yoiyama, când circulația este închisă."
+ },
+ "giro-ditalia": {
+  "name": "Turul Italiei",
+  "blurb": "Giro — trei săptămâni prin Italia, de la căldura primăverii la zăpada de pe trecătorile montane înalte"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendarul festival de la Worthy Farm, în Somerset — noroi, muzică și Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "un festival de muzică gnaoua și world music între metereze, în orașul de coastă Essaouira"
+ },
+ "golden-leaves-festival": {
+  "blurb": "un festival de muzică indie și alternativă la Reinheim, lângă Darmstadt, în sudul Hessei"
+ },
+ "governors-ball": {
+  "blurb": "cel mai mare festival de muzică din New York"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "un mare festival de heavy metal la Dessel, în regiunea belgiană Kempen"
+ },
+ "greenfield-festival": {
+  "blurb": "cel mai mare open-air de rock și metal din Elveția, pe aerodromul de la Interlaken"
+ },
+ "greenroom-festival": {
+  "blurb": "un festival de muzică născut din cultura surfului, pe malul mării, la Red Brick Warehouse din Yokohama",
+  "context": "Găzduit din 2005 de depozitele Red Brick Warehouse de pe faleza din Yokohama, festivalul a crescut din cultura surfului și așază muzica alături de film și artă pe parcursul unui weekend din mai, militând tot timpul sub deviza „Save The Ocean”."
+ },
+ "groove-on-the-grass": {
+  "blurb": "un festival de zi, în aer liber, cu muzică electronică și concerte live, pe iarba de la Emirates Golf Club",
+  "context": "Desfășurat pe peluzele clubului Emirates Golf Club și ajuns la a douăsprezecea ediție în octombrie 2024, festivalul înclină spre house și techno pe două scene, cu porțile deschise la sfârșitul după-amiezii și muzică până noaptea târziu."
+ },
+ "guitarra-habana": {
+  "blurb": "un festival și concurs internațional de chitară clasică la Havana",
+  "context": "Organizat la Havana din 1982 și strâns legat de compozitorul Leo Brouwer și de școala cubaneză de chitară, festivalul îmbină recitalurile și cursurile de măiestrie susținute de chitariști străini cu un concurs internațional pentru tineri interpreți."
+ },
+ "gurtenfestival": {
+  "blurb": "un festival pe dealul Gurten, care domină orașul Berna"
+ },
+ "haldern-pop": {
+  "blurb": "un festival indie îndrăgit, în satul Haldern, aproape de granița cu Țările de Jos, pe Rinul Inferior"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "cel mai mare festival portuar din lume, cu scene de muzică de-a lungul falezei din Hamburg"
+ },
+ "hamburg-marathon": {
+  "name": "Maratonul de la Hamburg",
+  "blurb": "cel mai mare maraton de primăvară din Germania, o buclă plată prin orașul-port Hamburg"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "un festival de metal la Markthalle, în centrul orașului Hamburg"
+ },
+ "hamburger-dom": {
+  "blurb": "cel mai mare bâlci din nordul Germaniei, în Heiligengeistfeld, cu muzică, carusele și artificii"
+ },
+ "hammamet-international-festival": {
+  "blurb": "concerte și spectacole de teatru pe scena în aer liber din grădinile Centrului Cultural Internațional"
+ },
+ "harbin-ice-festival": {
+  "blurb": "cel mai mare festival al gheții din lume — castele de gheață iluminate în nord-estul înghețat al Chinei",
+  "context": "Lansat oficial în ianuarie 1985 și crescut din expozițiile de felinare de gheață din parcul Zhaolin, festivalul se întinde peste Insula Soarelui și peste Lumea Gheții și Zăpezii, unde clădiri iluminate în mărime naturală sunt ridicate din blocuri tăiate din fluviul înghețat Songhua."
+ },
+ "havana-rap-festival": {
+  "blurb": "istoricul festival de hip-hop din cartierul Alamar al Havanei",
+  "context": "Prima ediție a avut loc în 1995, organizată de Rodolfo Rensoli în Alamar, cartierul de blocuri de beton de la est de Havana; din 1996 festivalul s-a desfășurat în amfiteatrul în aer liber al cartierului și a oferit grupurilor cubaneze de rap prima lor scenă publică, în anii Perioadei Speciale."
+ },
+ "havana-world-music": {
+  "blurb": "un festival de world music care aduce laolaltă la Havana artiști cubanezi și din întreaga lume",
+  "context": "Fondat în 2014 de cântăreața cubaneză Eme Alfonso, festivalul așază trupele cubaneze alături de formații din Africa, Caraibe și Europa pe scene în aer liber din Havana, cu ateliere și colaborări între muzicienii invitați și interpreții locali."
+ },
+ "hellfest": {
+  "blurb": "unul dintre cele mai mari festivaluri de metal din lume, la Clisson, lângă Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "un festival de muzică electronică și urbană la Monterrey",
+  "context": "Înființat în 2008 sub numele Hellow Fest, festivalul s-a mutat de la un loc la altul în Monterrey, de la parcul canionului La Huasteca la stadionul de baseball și, din 2015, la Parque Fundidora; afișele din august înclină acum spre muzică electronică și hip-hop."
+ }
+}

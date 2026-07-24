@@ -1,0 +1,178 @@
+{
+ "mayday-dortmund": {
+  "blurb": "un appuntamento di lunga data con la musica elettronica, a Dortmund alla vigilia del Primo Maggio"
+ },
+ "mdlbeast-soundstorm": {
+  "blurb": "un enorme festival di musica elettronica alle porte di Riad",
+  "context": "Nato nel dicembre 2019, il festival di punta di MDLBEAST si svolge in pieno deserto a Banban, a nord di Riad, ed è ormai inserito nella Riyadh Season; l'edizione 2023 si è tenuta dal 14 al 16 dicembre."
+ },
+ "mdlbeast-xp": {
+  "blurb": "la conferenza e la vetrina dell'industria musicale che apre la settimana di festival di MDLBEAST a Riad",
+  "context": "La conferenza di settore di MDLBEAST si tiene nel JAX District di Diriyah, una fila di magazzini riconvertiti alla periferia nord-occidentale di Riad che ospita anche gallerie d'arte; ai panel e ai laboratori si affiancano i set di presentazione che precedono Soundstorm."
+ },
+ "medusa-festival": {
+  "blurb": "un enorme festival di musica dance elettronica sulla spiaggia di Cullera, vicino a Valencia"
+ },
+ "meltdown-festival": {
+  "blurb": "un festival musicale con la direzione artistica affidata di volta in volta a un artista, al Southbank Centre sul Tamigi a Londra"
+ },
+ "meo-sudoeste": {
+  "blurb": "un grande festival con spiaggia e campeggio a Zambujeira do Mar, sulla costa dell'Alentejo"
+ },
+ "mera-luna": {
+  "blurb": "uno dei maggiori festival gothic e dark wave del mondo, sul campo d'aviazione di Hildesheim"
+ },
+ "mersin-music-festival": {
+  "blurb": "un festival di musica classica sulla costa mediterranea, a Mersin",
+  "context": "Ospitato dai primi anni Duemila nella città portuale sul Mediterraneo, è la manifestazione più grande del Centro culturale di Mersin e porta i concerti anche nei siti antichi dei dintorni, tra cui Kanlıdivane, le cui rovine sono apprezzate per l'acustica."
+ },
+ "metrock": {
+  "blurb": "un festival rock cittadino sul lungomare di Tokyo",
+  "context": "Nato nel 2013 al parco di Wakasu, nel quartiere di Kōtō, dove è rimasto fino al 2024 prima di trasferirsi al parco Sea Forest sulla baia di Tokyo; nel 2016 si è aggiunta un'edizione a Osaka, ed entrambe si svolgono in un fine settimana di maggio."
+ },
+ "mexico-city-marathon": {
+  "name": "Maratona di Città del Messico",
+  "blurb": "una maratona di fine estate in quota attraverso Città del Messico, con arrivo nello Zócalo",
+  "context": "Corsa per la prima volta nel 1983, dal 2019 segue il percorso invertito: parte dalla Ciudad Universitaria, a sud, e risale verso nord lungo Insurgentes e il Paseo de la Reforma fino allo Zócalo, sempre oltre i 2.200 metri di quota."
+ },
+ "meyouzik": {
+  "blurb": "un festival di strada dedicato alla musica dal mondo, in Place Guillaume II a Lussemburgo"
+ },
+ "miami-open": {
+  "blurb": "il Miami Open all'Hard Rock Stadium — tennis di primavera in clima subtropicale umido"
+ },
+ "midi-music-festival": {
+  "blurb": "il festival rock più antico e più celebre della Cina, nato nella scuola di musica Midi di Pechino",
+  "context": "La prima edizione si tenne il 30 aprile e il 1º maggio 2000 nella sala della Midi School of Music di Pechino, con in cartellone soprattutto le band della scuola stessa; nel 2004 si è spostato all'aperto, nel Parco internazionale della scultura di Pechino."
+ },
+ "mighty-hoopla": {
+  "blurb": "un gioioso festival pop a Brockwell Park, nel sud di Londra"
+ },
+ "milan-san-remo": {
+  "name": "Milano-Sanremo",
+  "blurb": "«La Primavera», il Monumento in linea più lungo, da Milano alla costa ligure di Sanremo"
+ },
+ "milkshake-festival": {
+  "blurb": "un festival musicale colorato e senza pregiudizi, nel Westerpark di Amsterdam"
+ },
+ "millerntor-gallery": {
+  "blurb": "un festival d'arte e musica nello stadio del FC St. Pauli, al Millerntor di Amburgo"
+ },
+ "misiones-de-chiquitos": {
+  "blurb": "un rinomato festival di musica rinascimentale e barocca americana nei paesi delle missioni gesuitiche di Chiquitos",
+  "context": "A cadenza biennale dal 1996, si svolge nelle chiese restaurate delle missioni gesuitiche della pianura della Chiquitania e attinge all'archivio ritrovato durante quel restauro: migliaia di pagine di musica sacra copiate sul posto tra il XVII e il XVIII secolo."
+ },
+ "modern-sky-festival": {
+  "blurb": "il festival autunnale di punta dell'etichetta Modern Sky, di scena a Pechino",
+  "context": "La prima edizione si svolse su tre giorni all'Haidian Park nell'ottobre 2007, con quattro palchi, più di cento band e gli Yeah Yeah Yeahs come headliner; resta la vetrina dell'etichetta, distinta dal marchio più grande Strawberry."
+ },
+ "moga-festival": {
+  "blurb": "un festival di musica elettronica e arti sull'Atlantico, a Essaouira",
+  "context": "Fondato nel 2016 da Matthieu Corosine, Abdeslam Alaoui e Benoit Geli, dura cinque giorni ogni autunno a Essaouira e affianca ai produttori elettronici internazionali i musicisti gnawa, con laboratori e arte digitale accanto alla musica."
+ },
+ "moldejazz": {
+  "blurb": "il festival jazz internazionale di Molde, uno dei più antichi d'Europa, sul fiordo di Romsdal"
+ },
+ "monegros-desert-festival": {
+  "blurb": "un festival techno che dura un giorno e una notte interi, nel deserto dei Monegros vicino a Fraga, in Aragona"
+ },
+ "monsoon-music-festival": {
+  "blurb": "il festival musicale internazionale di Hanoi (Gió Mùa), fondato dal musicista Quốc Trung",
+  "context": "Tenuto per la prima volta il 2 ottobre 2014 negli spazi della Cittadella imperiale di Thăng Long, il complesso palaziale del centro di Hanoi iscritto nella lista UNESCO, deve il nome vietnamita al vento stagionale e si è sempre mantenuto in autunno."
+ },
+ "monte-carlo-masters": {
+  "blurb": "il Monte-Carlo Masters sulla terra rossa, affacciato sul Mediterraneo"
+ },
+ "montreux-jazz-festival": {
+  "blurb": "un festival di fama mondiale sulle rive del Lago Lemano, a Montreux",
+  "context": "Fondato nel 1967 da Claude Nobs, da manifestazione di puro jazz è diventato una due settimane aperta a ogni genere, con palchi raccolti in riva al lago che hanno ospitato leggende da Miles Davis a Prince."
+ },
+ "moon-and-stars-locarno": {
+  "blurb": "concerti all'aperto in Piazza Grande a Locarno, sul Lago Maggiore"
+ },
+ "ms-dockville": {
+  "blurb": "un festival di musica e arte nel quartiere portuale di Wilhelmsburg, ad Amburgo"
+ },
+ "mundial-de-tango": {
+  "blurb": "il grande festival e campionato mondiale di tango di Buenos Aires — musica, milonghe e ballo",
+  "context": "Organizzato dal governo cittadino ogni agosto dal 2003 in decine di sedi, il campionato assegna due titoli — il tango de pista, ballato in un abbraccio stretto da sala, e il tango escenario coreografato — con coppie iscritte da molti Paesi."
+ },
+ "munich-marathon": {
+  "name": "Maratona di Monaco di Baviera",
+  "blurb": "una maratona autunnale con arrivo nello Stadio Olimpico di Monaco di Baviera"
+ },
+ "museumsuferfest-frankfurt": {
+  "blurb": "un enorme festival di cultura e musica lungo entrambe le rive del Meno, a Francoforte"
+ },
+ "musica-contemporanea-habana": {
+  "blurb": "un festival di musica classica contemporanea nelle sale da concerto dell'Avana",
+  "context": "Promosso dall'UNEAC dal 1984, riunisce compositori ed ensemble cubani e stranieri per una settimana di prime esecuzioni e concerti di musica nuova nelle sale dell'Avana; tra le figure che ne plasmarono le prime edizioni c'è il compositore Harold Gramatges."
+ },
+ "musica-sacra-quito": {
+  "blurb": "musica sacra nelle chiese coloniali di Quito durante la Settimana Santa",
+  "context": "La Fundación Teatro Nacional Sucre lo organizza dai primi anni Duemila e ha superato la ventesima edizione; i concerti riempiono le chiese storiche, i chiostri e le sale del centro coloniale di Quito, iscritto dall'UNESCO nel 1978."
+ },
+ "musikfest-berlin": {
+  "blurb": "un festival di musica orchestrale e classica alla Philharmonie di Berlino"
+ },
+ "musikfest-hamburg": {
+  "blurb": "un festival di musica orchestrale e classica incentrato sull'Elbphilharmonie di Amburgo"
+ },
+ "mysteryland": {
+  "blurb": "il più antico festival di musica elettronica ancora in attività, a Haarlemmermeer vicino ad Amsterdam"
+ },
+ "naadam-mongolia": {
+  "blurb": "la festa nazionale mongola dei «tre giochi virili» — lotta, corsa dei cavalli e tiro con l'arco",
+  "context": "Si tiene dall'11 al 13 luglio e si apre con una cerimonia allo Stadio nazionale di Ulan Bator, dove 512 lottatori si affrontano in un tabellone a eliminazione diretta; le corse dei cavalli si disputano in campagna, fuori città, con fantini bambini."
+ },
+ "nameless-music-festival": {
+  "blurb": "un festival di musica elettronica sulle colline della Brianza, in Lombardia"
+ },
+ "nanning-folk-song-festival": {
+  "blurb": "un festival di canto popolare e musiche dal mondo a Nanning, nella regione zhuang del Guangxi",
+  "context": "Nacque nel marzo 1993 come Festival internazionale del canto popolare del Guangxi e fu ribattezzato nel 1999 con l'approvazione del governo centrale e di quello regionale; oggi si svolge in ottobre o novembre a Nanning, capoluogo della Regione autonoma Zhuang del Guangxi."
+ },
+ "nature-one": {
+  "blurb": "uno dei maggiori festival techno del mondo, su un'ex base missilistica vicino a Kastellaun"
+ },
+ "neopop-festival": {
+  "blurb": "un festival di musica elettronica sul lungomare atlantico di Viana do Castelo"
+ },
+ "neversea-festival": {
+  "blurb": "un festival musicale sulla spiaggia della costa del Mar Nero, a Costanza"
+ },
+ "new-fall-festival": {
+  "blurb": "un raccolto festival di indie e cantautori nelle sale da concerto di Düsseldorf"
+ },
+ "new-orleans-jazz-fest": {
+  "blurb": "il celebre Jazz Fest al Fair Grounds Race Course di New Orleans"
+ },
+ "new-years-eve-berlin": {
+  "name": "Capodanno alla Porta di Brandeburgo",
+  "blurb": "una delle più grandi feste di Capodanno all'aperto del mondo, sulla Straße des 17. Juni"
+ },
+ "new-years-eve-london": {
+  "name": "Fuochi d'artificio di Capodanno a Londra",
+  "blurb": "i fuochi d'artificio di mezzanotte di Londra sopra il Tamigi e il London Eye"
+ },
+ "new-years-eve-nyc": {
+  "blurb": "la discesa della sfera a Times Square, seguita sul posto da circa un milione di persone"
+ },
+ "new-years-eve-sydney": {
+  "name": "Capodanno a Sydney",
+  "blurb": "i fuochi d'artificio sulla baia dall'Harbour Bridge di Sydney — tra le prime grandi città a salutare il nuovo anno",
+  "context": "Organizzato dal Comune di Sydney attorno a Port Jackson, si apre con uno spettacolo alle nove di sera prima di quello di mezzanotte; entrambi partono da chiatte, dall'Opera House e dal ponte, dalla cui parte inferiore scende una cascata di circa 1.100 fuochi dorati."
+ },
+ "new-york-marathon": {
+  "name": "Maratona di New York",
+  "blurb": "la maratona più grande del mondo, corsa attraverso tutti e cinque i distretti di New York"
+ },
+ "nh7-weekender": {
+  "blurb": "«il festival musicale più felice» — un festival indie multigenere la cui edizione di casa si tiene a Pune",
+  "context": "Nato nel dicembre 2010 su tre giorni al Koregaon Park di Pune e prodotto dalla società di Mumbai Only Much Louder, da allora ha toccato Delhi, Bengaluru, Shillong e altre città, mantenendo però Pune come sede di casa."
+ },
+ "nha-trang-sea-festival": {
+  "blurb": "un festival culturale biennale sul mare, con concerti e musica di strada a Nha Trang",
+  "context": "Nha Trang si affaccia su una baia riparata della costa centro-meridionale, nella provincia di Khánh Hòa; il programma biennale di sfilate e palchi all'aperto ruota attorno alla piazza 2 Tháng 4 e al lungomare di via Trần Phú, di norma all'inizio dell'estate."
+ }
+}

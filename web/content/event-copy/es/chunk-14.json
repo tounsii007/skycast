@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "un festival de música electrónica en Gunnersbury Park, al oeste de Londres"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "el mayor festival gótico y de cultura oscura del mundo, repartido por distintos recintos de Leipzig"
+ },
+ "way-out-west": {
+  "blurb": "un festival de música urbano en el parque Slottsskogen de Gotemburgo"
+ },
+ "weekend-festival": {
+  "blurb": "un gran festival de música electrónica de baile en la región de Helsinki"
+ },
+ "wide-awake-festival": {
+  "blurb": "un festival de indie, post-punk y electrónica en Brockwell Park, al sur de Londres"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "una de las mayores fiestas de calle de Alemania, con numerosos escenarios musicales a lo largo de la Wilhelmstraße de Wiesbaden"
+ },
+ "wimbledon": {
+  "name": "Campeonato de Wimbledon",
+  "blurb": "el torneo de tenis más antiguo del mundo, disputado sobre hierba en el All England Club",
+  "context": "El recinto se encuentra en Church Road, en el distrito de Wimbledon, al suroeste de Londres, sede del club desde 1922; las dos semanas de competición arrancan el último lunes de junio o el primero de julio, y la pista central cuenta con techo retráctil desde 2009."
+ },
+ "winter-at-tantora": {
+  "blurb": "un festival de patrimonio y música en AlUla, con conciertos de grandes estrellas en Maraya, la sala revestida de espejos",
+  "context": "Se inauguró el 20 de diciembre de 2018 y toma su nombre de un reloj de sol del casco antiguo de AlUla que marcaba el cambio de estación; los conciertos se celebran en Maraya, certificado en 2019 como el mayor edificio revestido de espejos del mundo."
+ },
+ "wireless-festival": {
+  "blurb": "un gran festival de hip-hop y R&B en Finsbury Park, en Londres"
+ },
+ "wonderfruit": {
+  "blurb": "un festival de arte, música y sostenibilidad en the Fields, cerca de Pattaya",
+  "context": "Nació en diciembre de 2014 en la provincia de Chonburi, tierra adentro desde Pattaya, y combina la música con instalaciones artísticas y arquitectónicas, charlas, talleres y banquetes de kilómetro cero; su cita de diciembre se interrumpió en 2016 por el luto real y más tarde por la pandemia."
+ },
+ "woodstaco": {
+  "blurb": "un festival gratuito al aire libre de música chilena en la región del Maule, cerca de Talca",
+  "context": "Surgió cerca de Curicó en 2008 como una reunión de amigos y este festival de rock de tres días en verano ha ido cambiando de emplazamiento rural por toda la región del Maule; hoy acampa en los terrenos de Trapiche San Manuel, en Catillo, cerca de Parral."
+ },
+ "world-club-dome": {
+  "blurb": "un enorme festival de música electrónica dentro y alrededor del estadio de Fráncfort"
+ },
+ "world-cup": {
+  "name": "Copa Mundial de la FIFA 2026",
+  "blurb": "la Copa Mundial de la FIFA, coorganizada en distintas sedes de Norteamérica"
+ },
+ "world-cup-2030": {
+  "name": "Copa Mundial de la FIFA 2030",
+  "blurb": "el Mundial del centenario, coorganizado por España, Portugal y Marruecos (con los partidos inaugurales en Sudamérica)"
+ },
+ "xjazz-festival": {
+  "blurb": "un festival del jazz de nueva generación por los clubes de Kreuzberg, en Berlín"
+ },
+ "yamor-festival": {
+  "blurb": "la fiesta de la cosecha de Otavalo, con música y danza andinas y la tradicional bebida de yamor",
+  "context": "Otavalo se asienta al pie del volcán Imbabura, cerca del lago San Pablo; la fiesta creció a partir de una iniciativa juvenil local a comienzos de los años cincuenta, y el yamor es una chicha fermentada con siete clases de maíz, entre ellas el chulpi, el canguil, el morocho y la jora germinada."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "un enérgico festival de música y danza que recorre las calles de Kōchi al son de las carracas naruko",
+  "context": "Creado en 1954 por la cámara de comercio de Kōchi como rival del Awa Odori de Tokushima, se celebra del 9 al 12 de agosto y reúne a unos doscientos equipos cuyos bailarines llevan naruko, unas carracas de madera que antaño servían para espantar a los pájaros de los arrozales."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "un festival de música en grandes carpas junto al lago Kemnader See, en Bochum"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "el mayor festival de rock de Turquía, junto al Egeo, en Zeytinli, cerca de Edremit",
+  "context": "Celebrado por primera vez en 2005 en la costa egea de Edremit, es un festival de acampada de varios días a finales de agosto; dejó de celebrarse entre 2009 y 2013, resurgió en 2014 y en 2022 fue prohibido por la subgobernación del distrito."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "un festival de rock en las praderas abiertas de Zhangbei, en Hebei, al norte de Pekín",
+  "context": "Celebrado por primera vez durante tres días en agosto de 2009 en las praderas de Bashang, en el distrito de Zhangbei, parte de Zhangjiakou, en el norte de Hebei y al noroeste de Pekín, el recinto se sitúa cerca de los 1.400 metros, altura suficiente para que las noches sean frías en pleno verano."
+ },
+ "ziro-festival": {
+  "blurb": "un festival de música al aire libre en el verde valle de Ziro, en Arunachal Pradesh",
+  "context": "Fundado en 2012 por Bobby Hano y el músico Anup Kutty, se celebra en el valle apatani del distrito de Lower Subansiri, a unos 1.700 metros, entre colinas cubiertas de pinos y arrozales en terrazas centenarios."
+ },
+ "zissel-kassel": {
+  "blurb": "una fiesta popular y acuática tradicional a orillas del Fulda, en Kassel, con música y desfiles"
+ },
+ "zurich-openair": {
+  "blurb": "un festival al aire libre de indie, electrónica y pop a las afueras de Zúrich"
+ },
+ "zwarte-cross": {
+  "blurb": "el mayor festival de los Países Bajos: motocross, espectáculo y música en el Achterhoek, en Lichtenvoorde"
+ }
+}

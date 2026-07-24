@@ -1,0 +1,188 @@
+{
+ "formula-1-brazil": {
+  "name": "Velika nagrada São Paula",
+  "blurb": "Velika nagrada São Paula na Interlagosu, kratak krug ozloglašen po promjenjivom vremenu",
+  "context": "Autódromo José Carlos Pace leži na krajnjem jugu São Paula, a njegov kratki krug od 4,309 kilometara vozi se suprotno od kazaljke na satu; staza se od ravnice pokraj boksova strmo spušta kroz Senninu esicu, a kiša često stigne usred utrke."
+ },
+ "formula-1-canada": {
+  "name": "Velika nagrada Kanade",
+  "blurb": "Velika nagrada Kanade na stazi Circuit Gilles Villeneuve u Montrealu",
+  "context": "Staza je položena na otoku Île Notre-Dame, nasutom u rijeci Svetom Lovri za Expo 67, utrku ugošćuje od 1978., a 1982. je preimenovana po Gillesu Villeneuveu; zid uz posljednju šikanu poznat je kao Zid prvaka."
+ },
+ "formula-1-china": {
+  "name": "Velika nagrada Kine",
+  "blurb": "Velika nagrada Kine na Šangajskoj međunarodnoj stazi",
+  "context": "Šangajska međunarodna staza podignuta je na mekom, isušenom močvarnom tlu u okrugu Jiading sjeverozapadno od središta grada; oblikovao ju je Hermann Tilke, otvorena je 2004., a tlocrt joj prati znak 上, pri čemu se zavoji od prvoga do trećega usko uvijaju prema unutra."
+ },
+ "formula-1-hungary": {
+  "name": "Velika nagrada Mađarske",
+  "blurb": "Velika nagrada Mađarske na Hungaroringu kraj Budimpešte, često najtoplija utrka godine"
+ },
+ "formula-1-japan": {
+  "name": "Velika nagrada Japana",
+  "blurb": "Velika nagrada Japana u Suzuki, klasičnoj stazi u obliku osmice",
+  "context": "Otvorena 1962. kao Hondino ispitno vozilište i oblikovana prema nacrtu nizozemskog projektanta Johna Hugenholtza, staza u Suzuki križa samu sebe preko nadvožnjaka; Veliku nagradu Japana ugošćuje od 1987., osim 2007. i 2008., kada se vozila na Fuji Speedwayu."
+ },
+ "formula-1-las-vegas": {
+  "name": "Velika nagrada Las Vegasa",
+  "blurb": "Velika nagrada Las Vegasa, hladna kasnonoćna gradska utrka niz Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Velika nagrada Madrida",
+  "blurb": "nova Velika nagrada Madrida na stazi Madring oko sajmišta IFEMA, koja se prvi put vozi 2026. godine"
+ },
+ "formula-1-mexico": {
+  "name": "Velika nagrada Mexico Cityja",
+  "blurb": "Velika nagrada Mexico Cityja na visinskom Autódromu Hermanos Rodríguez",
+  "context": "Staza leži na oko 2240 metara nadmorske visine, najviše u kalendaru, a razrijeđeni zrak motorima oduzima snagu; krug se provlači kroz bejzbolski stadion nekoć zvan Foro Sol prije nego što se vrati na staru Peraltadu. Utrke su se ovamo vratile 2015."
+ },
+ "formula-1-miami": {
+  "name": "Velika nagrada Miamija",
+  "blurb": "Velika nagrada Miamija oko stadiona Hard Rock u Miami Gardensu"
+ },
+ "formula-1-monaco": {
+  "name": "Velika nagrada Monaka",
+  "blurb": "najprestižnija utrka u kalendaru Formule 1, koja se vozi ulicama Monte Carla"
+ },
+ "formula-1-monza": {
+  "name": "Velika nagrada Italije",
+  "blurb": "Velika nagrada Italije u Monzi — „hram brzine”, najbrža staza u Formuli 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Velika nagrada Nizozemske",
+  "blurb": "Velika nagrada Nizozemske na stazi među primorskim dinama u Zandvoortu"
+ },
+ "formula-1-qatar": {
+  "name": "Velika nagrada Katara",
+  "blurb": "Velika nagrada Katara pod reflektorima na Međunarodnoj stazi Lusail",
+  "context": "Staza u Lusailu otvorena je 30. rujna 2004. kao motociklističko borilište i 2007. dobila stalnu rasvjetu; Formula 1 stigla je 2021. i vozi se po mraku, na krugu od otprilike 5,4 kilometra sa 16 zavoja."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Velika nagrada Saudijske Arabije",
+  "blurb": "Velika nagrada Saudijske Arabije na brzoj gradskoj stazi Jeddah Corniche",
+  "context": "Prvi put je vožena 5. prosinca 2021., a staza Jeddah Corniche duga 6,174 km ima 27 zavoja i najbrža je gradska staza u Formuli 1; utrka je otad pomaknuta u proljeće i vozi se noću pod reflektorima."
+ },
+ "formula-1-silverstone": {
+  "name": "Velika nagrada Velike Britanije",
+  "blurb": "Velika nagrada Velike Britanije u Silverstoneu, jednoj od najbržih i povijesno najvažnijih staza u Formuli 1"
+ },
+ "formula-1-singapore": {
+  "name": "Velika nagrada Singapura",
+  "blurb": "Velika nagrada Singapura, vlažna noćna utrka na gradskoj stazi Marina Bay",
+  "context": "Formula 1 ovdje se prvi put vozila 2008., na prvoj noćnoj priredbi u povijesti tog sporta, na osvijetljenoj gradskoj stazi pokraj Padanga i preko mosta Anderson; preinaka iz 2023. uklonila je četiri zavoja i skratila krug."
+ },
+ "formula-1-spain": {
+  "name": "Velika nagrada Španjolske",
+  "blurb": "Velika nagrada Španjolske na stazi Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Velika nagrada SAD-a",
+  "blurb": "Velika nagrada SAD-a na stazi Circuit of the Americas kraj Austina u Teksasu"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "festival glazbe na francuskom jeziku u atlantskoj luci La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "blurb": "brzi jesenski maraton koji u Frankfurtu završava sprintom po crvenom tepihu na stadionu"
+ },
+ "frontera-festival": {
+  "blurb": "festival elektroničke glazbe u Santiagu",
+  "context": "Pokrenuo ga je 2013. santiaški promotor Transistor kao okupljanje cijele Latinske Amerike, a na prvom je izdanju 28 sastava nastupilo na trima pozornicama hipodroma Club Hípico; do 2017. preselio se u La Floridu."
+ },
+ "fuji-rock-festival": {
+  "blurb": "najveći japanski festival na otvorenom, u planinama u skijalištu Naeba — često kišan",
+  "context": "Smješten među šumama i skijaškim stazama Naebe u prefekturi Niigati, na glasu je kao jedan od najljepših — i najkišnijih — festivala na svijetu, na kojem su kabanica i gojzerice jednako važne kao i popis izvođača."
+ },
+ "full-force": {
+  "blurb": "festival metala, hardcorea i punka u Ferropolisu kraj Gräfenhainichena"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "jazz-festival u parku Santa Catarina s pogledom na zaljev Funchala na Madeiri"
+ },
+ "fusion-festival": {
+  "blurb": "antikomercijalni festival elektroničke glazbe i umjetnosti na bivšem uzletištu u Lärzu"
+ },
+ "gala-festival": {
+  "blurb": "festival housea i disca u parku Peckham Rye na jugu Londona"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "godišnje židovsko hodočašće u sinagogu El Ghriba u Erriadhu na Djerbi — jednu od najstarijih u Africi"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "festival u Kyotu koji traje cijeli mjesec, a vrhunac su mu povorke kola Yamaboko Junkō",
+  "context": "Festival svetišta Yasaka, čiji se početak veže uz obred protiv kuge iz 869., ispunjava cijeli srpanj; visoka kola hoko i manja kola yama vuku se središnjim ulicama 17. i 24. srpnja, nakon večeri yoiyama kada je promet zatvoren."
+ },
+ "giro-ditalia": {
+  "blurb": "Giro — tri tjedna oko Italije, od proljetne topline do snijega na visokim planinskim prijevojima"
+ },
+ "glastonbury-festival": {
+  "blurb": "legendarni festival na imanju Worthy Farm u Somersetu — blato, glazba i Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "festival gnaoua i world glazbe unutar primorskih bedema Essaouire"
+ },
+ "golden-leaves-festival": {
+  "blurb": "festival indie i alternativne glazbe u Reinheimu kraj Darmstadta na jugu Hessena"
+ },
+ "governors-ball": {
+  "blurb": "najveći glazbeni festival u New Yorku"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "velik heavy metal festival u Desselu u belgijskom Kempenu"
+ },
+ "greenfield-festival": {
+  "blurb": "najveći švicarski rock i metal open air, na uzletištu u Interlakenu"
+ },
+ "greenroom-festival": {
+  "blurb": "glazbeni festival surferske kulture uz more, kod skladišta Red Brick Warehouse u Yokohami",
+  "context": "Održava se od 2005. u skladištima Red Brick Warehouse na jokohamskoj obali, izrastao je iz surferske kulture i tijekom jednog svibanjskog vikenda uz glazbu postavlja film i umjetnost, a cijelo vrijeme vodi kampanju pod geslom „Save The Ocean”."
+ },
+ "groove-on-the-grass": {
+  "blurb": "dnevni festival na otvorenom, s elektroničkom glazbom i izvedbama uživo na travnjaku kluba Emirates Golf Club",
+  "context": "Održava se na travnjacima kluba Emirates Golf Club i u listopadu 2024. doživio je dvanaesto izdanje; na dvjema pozornicama naginje houseu i technu, vrata se otvaraju u kasno poslijepodne, a glazba traje do duboko u noć."
+ },
+ "guitarra-habana": {
+  "blurb": "međunarodni festival i natjecanje klasične gitare u Havani",
+  "context": "Priređuje se u Havani od 1982. i usko je vezan uz skladatelja Lea Brouwera i kubansku gitarističku školu, a recitale i majstorske tečajeve gostujućih gitarista spaja s međunarodnim natjecanjem mladih izvođača."
+ },
+ "gurtenfestival": {
+  "blurb": "festival na brežuljku Gurten iznad Berna"
+ },
+ "haldern-pop": {
+  "blurb": "omiljeni indie festival u selu Haldern uz nizozemsku granicu na Donjoj Rajni"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "najveća lučka svečanost na svijetu, s glazbenim pozornicama uz hamburšku obalu"
+ },
+ "hamburg-marathon": {
+  "blurb": "najveći njemački proljetni maraton, ravna petlja kroz lučki grad Hamburg"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metal-festival u dvorani Markthalle u središtu Hamburga"
+ },
+ "hamburger-dom": {
+  "blurb": "najveći sajam zabave u sjevernoj Njemačkoj, na Heiligengeistfeldu, s glazbom, vožnjama i vatrometom"
+ },
+ "hammamet-international-festival": {
+  "blurb": "koncerti i kazališne predstave u kazalištu na otvorenom u vrtovima Međunarodnog kulturnog centra"
+ },
+ "harbin-ice-festival": {
+  "blurb": "najveći festival leda na svijetu — osvijetljeni ledeni dvorci na zaleđenom sjeveroistoku Kine",
+  "context": "Službeno je pokrenut u siječnju 1985. i izrastao je iz izložbi ledenih lampiona u parku Zhaolin, a prostire se Sunčevim otokom i Svijetom leda i snijega, gdje se od blokova izrezanih iz zaleđene rijeke Songhue dižu osvijetljene građevine u prirodnoj veličini."
+ },
+ "havana-rap-festival": {
+  "blurb": "povijesni hip-hop festival havanske četvrti Alamar",
+  "context": "Prvi put je održan 1995. u organizaciji Rodolfa Rensolija u Alamaru, betonskoj stambenoj četvrti istočno od Havane; od 1996. odvijao se u tamošnjem amfiteatru na otvorenom i kubanskim je rap sastavima tijekom Posebnog razdoblja dao prvu javnu pozornicu."
+ },
+ "havana-world-music": {
+  "blurb": "festival world glazbe koji u Havani spaja svjetske i kubanske izvođače",
+  "context": "Osnovala ga je 2014. kubanska pjevačica Eme Alfonso, a na havanskim pozornicama na otvorenom uz kubanske sastave postavlja skupine iz Afrike, s Kariba i iz Europe, uz radionice i suradnje gostujućih glazbenika s domaćim sviračima."
+ },
+ "hellfest": {
+  "blurb": "jedan od najvećih metal festivala na svijetu, u Clissonu kraj Nantesa"
+ },
+ "hellow-festival": {
+  "blurb": "festival elektroničke i urbane glazbe u Monterreyu",
+  "context": "Osnovan je 2008. kao Hellow Fest i selio se po Monterreyu, od kanjonskog parka La Huasteca do bejzbolskog stadiona te, od 2015., do Parque Fundidore; kolovoške postave danas naginju elektroničkoj glazbi i hip-hopu."
+ }
+}

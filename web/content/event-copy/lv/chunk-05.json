@@ -1,0 +1,191 @@
+{
+ "formula-1-brazil": {
+  "name": "Formula 1 Sanpaulu Grand Prix",
+  "blurb": "Sanpaulu Grand Prix Interlagosā – īss aplis, kas iemantojis slavu ar mainīgiem laikapstākļiem",
+  "context": "Autódromo José Carlos Pace atrodas Sanpaulu tālajā dienvidu daļā, un īsais, 4,309 kilometrus garais aplis tiek veikts pretēji pulksteņrādītāja virzienam; aiz boksu taisnes trase krīt lejup cauri Senna S līkumam, un lietus bieži uznāk brauciena vidū."
+ },
+ "formula-1-canada": {
+  "name": "Formula 1 Kanādas Grand Prix",
+  "blurb": "Kanādas Grand Prix Žila Vilnēva trasē Monreālā",
+  "context": "Trase izvijas pa Notrdamas salu, kas Svētā Laurenca upē uzbērta Expo 67 vajadzībām; sacīkstes te notiek kopš 1978. gada, un 1982. gadā trasi pārdēvēja par godu Žilam Vilnēvam. Barjeru pēdējā šikānā mēdz saukt par Čempionu sienu."
+ },
+ "formula-1-china": {
+  "name": "Formula 1 Ķīnas Grand Prix",
+  "blurb": "Ķīnas Grand Prix Šanhajas Starptautiskajā trasē",
+  "context": "Šanhajas Starptautiskā trase būvēta uz mīkstas, nosusinātas purva zemes Jiadingas rajonā uz ziemeļrietumiem no centra; Hermaņa Tilkes projektēto un 2004. gadā atklāto trasi veido hieroglifa 上 kontūras, bet pirmais līdz trešais pagrieziens cieši sarullējas uz iekšu."
+ },
+ "formula-1-hungary": {
+  "name": "Formula 1 Ungārijas Grand Prix",
+  "blurb": "Ungārijas Grand Prix Hungaroringā pie Budapeštas – bieži vien gada karstākais brauciens"
+ },
+ "formula-1-japan": {
+  "name": "Formula 1 Japānas Grand Prix",
+  "blurb": "Japānas Grand Prix Suzukā – klasiska astotnieka formas trase",
+  "context": "1962. gadā kā Honda izmēģinājumu trasi atklātā un nīderlandiešu projektētāja Džona Hugenholca izplānotā Suzuka pa pārvadu krusto pati sevi; Japānas Grand Prix te notiek kopš 1987. gada, izņemot 2007. un 2008. gadu, kad brauca Fuji Speedway."
+ },
+ "formula-1-las-vegas": {
+  "name": "Formula 1 Lasvegasas Grand Prix",
+  "blurb": "Lasvegasas Grand Prix – auksta, vēlā naktī rīkota ielu sacīkste pa Strip bulvāri"
+ },
+ "formula-1-madrid": {
+  "name": "Formula 1 Madrides Grand Prix",
+  "blurb": "jaunais Madrides Grand Prix Madring trasē ap IFEMA, kas debitē 2026. gadā"
+ },
+ "formula-1-mexico": {
+  "name": "Formula 1 Mehiko Grand Prix",
+  "blurb": "Mehiko Grand Prix augstkalnu trasē Autódromo Hermanos Rodríguez",
+  "context": "Trase atrodas aptuveni 2240 metru augstumā – augstāk par jebkuru citu kalendārā –, un retinātais gaiss atņem dzinējiem jaudu; aplis izlokās cauri beisbola stadionam, kas savulaik saucās Foro Sol, un tad atgriežas vecajā Peraltada līkumā. Sacīkstes te atgriezās 2015. gadā."
+ },
+ "formula-1-miami": {
+  "name": "Formula 1 Maiami Grand Prix",
+  "blurb": "Maiami Grand Prix ap Hard Rock stadionu Maiami Gārdensā"
+ },
+ "formula-1-monaco": {
+  "name": "Formula 1 Monako Grand Prix",
+  "blurb": "prestižākā Formula 1 kalendāra sacīkste, kas norit Montekarlo ielās"
+ },
+ "formula-1-monza": {
+  "name": "Formula 1 Itālijas Grand Prix",
+  "blurb": "Itālijas Grand Prix Moncā – „Ātruma templī“, F1 ātrākajā trasē"
+ },
+ "formula-1-netherlands": {
+  "name": "Formula 1 Nīderlandes Grand Prix",
+  "blurb": "Nīderlandes Grand Prix jūrmalas kāpu trasē Zandvortā"
+ },
+ "formula-1-qatar": {
+  "name": "Formula 1 Kataras Grand Prix",
+  "blurb": "Kataras Grand Prix prožektoru gaismā Lusailas Starptautiskajā trasē",
+  "context": "Lusailas trasi 2004. gada 30. septembrī atklāja kā motociklu sacīkšu norises vietu, bet 2007. gadā tā ieguva pastāvīgu prožektoru apgaismojumu; Formula 1 te ieradās 2021. gadā un brauc pēc tumsas iestāšanās aptuveni 5,4 kilometrus garā aplī ar 16 pagriezieniem."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Formula 1 Saūda Arābijas Grand Prix",
+  "blurb": "Saūda Arābijas Grand Prix ātrajā Džidas Korniša ielu trasē",
+  "context": "Pirmoreiz sacīkste te aizritēja 2021. gada 5. decembrī; 6,174 kilometrus garajā Džidas Korniša trasē ir 27 pagriezieni, un tā ir ātrākā ielu trase Formula 1. Kopš tā laika brauciens pārcelts uz pavasari un notiek naktī prožektoru gaismā."
+ },
+ "formula-1-silverstone": {
+  "name": "Formula 1 Lielbritānijas Grand Prix",
+  "blurb": "Lielbritānijas Grand Prix Silverstonā – vienā no Formula 1 ātrākajām un vēsturiskākajām trasēm"
+ },
+ "formula-1-singapore": {
+  "name": "Formula 1 Singapūras Grand Prix",
+  "blurb": "Singapūras Grand Prix – mitra nakts sacīkste Marina Bay ielu trasē",
+  "context": "Formula 1 te pirmoreiz brauca 2008. gadā – tas bija sporta veida pirmais nakts brauciens – prožektoru apgaismotā ielu trasē gar Padangu un pāri Andersona tiltam; 2023. gada pārbūve likvidēja četrus pagriezienus un saīsināja apli."
+ },
+ "formula-1-spain": {
+  "name": "Formula 1 Spānijas Grand Prix",
+  "blurb": "Spānijas Grand Prix Barselonas–Katalonijas trasē"
+ },
+ "formula-1-united-states": {
+  "name": "Formula 1 ASV Grand Prix",
+  "blurb": "ASV Grand Prix Amerikas trasē pie Ostinas Teksasā"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "franču valodā skanošas mūzikas festivāls Atlantijas okeāna ostas pilsētā Larošelā"
+ },
+ "frankfurt-marathon": {
+  "name": "Frankfurtes maratons",
+  "blurb": "ātrs rudens maratons Frankfurtē, kas noslēdzas ar spurtu pa sarkano paklāju stadionā"
+ },
+ "frontera-festival": {
+  "blurb": "elektroniskās mūzikas festivāls Santjago",
+  "context": "Santjago koncertu rīkotājs Transistor to 2013. gadā aizsāka kā visas Latīņamerikas saietu, un pirmajā izlaidumā uz trim skatuvēm Club Hípico hipodromā kāpa 28 grupas; līdz 2017. gadam festivāls bija pārcēlies uz La Floridu."
+ },
+ "fuji-rock-festival": {
+  "blurb": "Japānas lielākais brīvdabas festivāls kalnos, Naebas slēpošanas kūrortā – bieži lietains",
+  "context": "Norisinoties Naebas mežos un slēpošanas nogāzēs Niigatā, tas pazīstams kā viens no pasaules skaistākajiem – un lietainākajiem – festivāliem, kur ūdensnecaurlaidīgs apģērbs un zābaki nozīmē tikpat daudz, cik dalībnieku saraksts."
+ },
+ "full-force": {
+  "blurb": "metāla, hardkora un pankmūzikas festivāls Ferropolis pie Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "džeza festivāls Santa Katarinas parkā ar skatu uz Funšalas līci Madeirā"
+ },
+ "fusion-festival": {
+  "blurb": "antikomerciāls elektroniskās mūzikas un mākslas festivāls bijušajā lidlaukā Lärzā"
+ },
+ "gala-festival": {
+  "blurb": "house un disko mūzikas festivāls Peckham Rye parkā Londonas dienvidos"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "ikgadējais ebreju svētceļojums uz El Ghriba sinagogu Erriadā Džerbā – vienu no vecākajām Āfrikā"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "Kioto mēnesi ilgie svētki, kuru kulminācija ir Yamaboko Junkō platformu gājieni",
+  "context": "Jasakas svētnīcas svētki, kuru pirmsākumi meklējami 869. gada mēra rituālā, aizņem visu jūliju; augstās hoko un mazākās yama platformas pa pilsētas centra ielām velk 17. un 24. jūlijā – pēc yoiyama vakariem, kad satiksmi slēdz."
+ },
+ "giro-ditalia": {
+  "blurb": "Džiro – trīs nedēļas apkārt Itālijai, no pavasara siltuma līdz sniegam augstajās kalnu pārejās"
+ },
+ "glastonbury-festival": {
+  "blurb": "leģendārais festivāls Worthy Farm Somersetā – dubļi, mūzika un Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "gnaua un pasaules mūzikas festivāls Esavīras piekrastes mūru ielokā"
+ },
+ "golden-leaves-festival": {
+  "blurb": "indie un alternatīvās mūzikas festivāls Reinheimā pie Darmštates Hesenes dienvidos"
+ },
+ "governors-ball": {
+  "blurb": "Ņujorkas lielākais mūzikas festivāls"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "nozīmīgs metālmūzikas festivāls Deselā Beļģijas Kempenē"
+ },
+ "greenfield-festival": {
+  "blurb": "Šveices lielākais roka un metāla brīvdabas festivāls Interlākenes lidlaukā"
+ },
+ "greenroom-festival": {
+  "blurb": "sērfošanas kultūras mūzikas festivāls jūras malā pie Jokohamas Sarkano ķieģeļu noliktavām",
+  "context": "Kopš 2005. gada tas notiek Sarkano ķieģeļu noliktavās Jokohamas krastmalā; izaudzis no sērfošanas kultūras, tas kādā maija nedēļas nogalē mūzikai blakus liek kino un mākslu un visu laiku darbojas ar saukli „Save The Ocean“."
+ },
+ "groove-on-the-grass": {
+  "blurb": "brīvdabas dienas festivāls ar elektronisko un dzīvo mūziku uz Emirates Golf Club zāliena",
+  "context": "Tas notiek Emirates Golf Club zālājos un 2024. gada oktobrī piedzīvoja divpadsmito izlaidumu; uz divām skatuvēm dominē house un tehno, vārtus ver vēlā pēcpusdienā, un mūzika turpinās līdz pat naktij."
+ },
+ "guitarra-habana": {
+  "blurb": "starptautisks klasiskās ģitāras festivāls un konkurss Havanā",
+  "context": "Havanā tas notiek kopš 1982. gada un ir cieši saistīts ar komponistu Leo Brauveru un Kubas ģitārspēles skolu; viesģitāristu koncerti un meistarklases te mijas ar starptautisku konkursu jaunajiem izpildītājiem."
+ },
+ "gurtenfestival": {
+  "blurb": "festivāls Gurtenas kalnā virs Bernes"
+ },
+ "haldern-pop": {
+  "blurb": "iemīļots indie festivāls Halderna ciemā pie Nīderlandes robežas Lejasreinā"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "pasaules lielākie ostas svētki ar mūzikas skatuvēm gar Hamburgas krastmalu"
+ },
+ "hamburg-marathon": {
+  "name": "Hamburgas maratons",
+  "blurb": "Vācijas lielākais pavasara maratons – līdzens aplis cauri ostas pilsētai Hamburgai"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "metālmūzikas festivāls Markthalle Hamburgas centrā"
+ },
+ "hamburger-dom": {
+  "blurb": "Ziemeļvācijas lielākais atrakciju gadatirgus Heiligengeistfeldā ar mūziku, karuseļiem un uguņošanu"
+ },
+ "hammamet-international-festival": {
+  "blurb": "koncerti un izrādes brīvdabas teātrī Starptautiskā kultūras centra dārzos"
+ },
+ "harbin-ice-festival": {
+  "name": "Harbinas ledus un sniega festivāls",
+  "blurb": "pasaules lielākais ledus festivāls – izgaismotas ledus pilis Ķīnas sasalušajos ziemeļaustrumos",
+  "context": "Oficiāli aizsākts 1985. gada janvārī un izaudzis no ledus laternu izstādēm Zhaolin parkā, tas izplešas pār Saules salu un Ledus un sniega pasauli, kur pilna izmēra izgaismotas ēkas ceļ no sasalušajā Songhua upē izzāģētiem blokiem."
+ },
+ "havana-rap-festival": {
+  "blurb": "vēsturiskais hiphopa festivāls Havanas Alamaras rajonā",
+  "context": "Pirmoreiz to 1995. gadā sarīkoja Rodolfo Rensoli Alamarā – betona dzīvojamo namu rajonā uz austrumiem no Havanas; kopš 1996. gada tas norisinājās rajona brīvdabas amfiteātrī un Īpašā perioda laikā deva Kubas repa grupām pirmo publisko skatuvi."
+ },
+ "havana-world-music": {
+  "blurb": "pasaules mūzikas festivāls, kas Havanā satuvina pasaules un Kubas māksliniekus",
+  "context": "To 2014. gadā dibināja kubiešu dziedātāja Eme Alfonso, un uz Havanas brīvdabas skatuvēm tas Kubas grupas nostāda līdzās kolektīviem no Āfrikas, Karību jūras reģiona un Eiropas; notiek arī darbnīcas un viesmūziķu kopdarbi ar vietējiem spēlētājiem."
+ },
+ "hellfest": {
+  "blurb": "viens no pasaules lielākajiem metālmūzikas festivāliem Klisonā pie Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "elektroniskās un urbānās mūzikas festivāls Monterrejā",
+  "context": "2008. gadā tas dibināts kā Hellow Fest un ir mainījis norises vietas Monterrejā – no La Huastecas kanjona parka uz beisbola stadionu un kopš 2015. gada uz Parque Fundidora; augusta programmās tagad dominē elektroniskā mūzika un hiphops."
+ }
+}

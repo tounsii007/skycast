@@ -1,0 +1,188 @@
+{
+ "formula-1-brazil": {
+  "name": "Formule 1 Grand Prix van São Paulo",
+  "blurb": "de Grand Prix van São Paulo op Interlagos, een korte ronde die berucht is om het wisselvallige weer",
+  "context": "Het Autódromo José Carlos Pace ligt in het uiterste zuiden van São Paulo; de korte ronde van 4,309 kilometer wordt tegen de klok in gereden, vanaf het rechte stuk voor de pits duikt de baan omlaag door de Senna-S en halverwege de race valt er vaak regen."
+ },
+ "formula-1-canada": {
+  "name": "Formule 1 Grand Prix van Canada",
+  "blurb": "de Grand Prix van Canada op het Circuit Gilles Villeneuve in Montreal",
+  "context": "De baan ligt op Île Notre-Dame, land dat voor Expo 67 in de Saint Lawrence werd opgeworpen, en is sinds 1978 het toneel van de race; in 1982 werd het circuit naar Gilles Villeneuve vernoemd. De muur bij de laatste chicane staat bekend als de Wall of Champions."
+ },
+ "formula-1-china": {
+  "name": "Formule 1 Grand Prix van China",
+  "blurb": "de Grand Prix van China op het Shanghai International Circuit",
+  "context": "Het Shanghai International Circuit ligt op zacht, drooggelegd moerasland in het district Jiading ten noordwesten van het centrum; het werd ontworpen door Hermann Tilke, opende in 2004 en tekent in zijn lijnvoering het karakter 上 na, waarbij de bochten een tot en met drie strak naar binnen draaien."
+ },
+ "formula-1-hungary": {
+  "name": "Formule 1 Grand Prix van Hongarije",
+  "blurb": "de Grand Prix van Hongarije op de Hungaroring bij Boedapest, vaak de heetste race van het jaar"
+ },
+ "formula-1-japan": {
+  "name": "Formule 1 Grand Prix van Japan",
+  "blurb": "de Grand Prix van Japan op Suzuka, een klassiek circuit in de vorm van een acht",
+  "context": "Suzuka opende in 1962 als testbaan van Honda en werd uitgezet door de Nederlandse ontwerper John Hugenholtz; de baan kruist zichzelf via een viaduct. Sinds 1987 wordt hier de Grand Prix van Japan verreden, met uitzondering van 2007 en 2008, toen Fuji Speedway aan de beurt was."
+ },
+ "formula-1-las-vegas": {
+  "name": "Formule 1 Grand Prix van Las Vegas",
+  "blurb": "de Grand Prix van Las Vegas, een koude stratenrace diep in de nacht over de Strip"
+ },
+ "formula-1-madrid": {
+  "name": "Formule 1 Grand Prix van Madrid",
+  "blurb": "de nieuwe Grand Prix van Madrid op het Madring-circuit rond IFEMA, met een debuut in 2026"
+ },
+ "formula-1-mexico": {
+  "name": "Formule 1 Grand Prix van Mexico-Stad",
+  "blurb": "de Grand Prix van Mexico-Stad op het hooggelegen Autódromo Hermanos Rodríguez",
+  "context": "Het circuit ligt op ongeveer 2.240 meter hoogte, het hoogste van de kalender, en de ijle lucht kost de motoren vermogen; de ronde voert door het honkbalstadion dat vroeger Foro Sol heette en komt daarna weer uit op de oude Peraltada. In 2015 keerde de race terug."
+ },
+ "formula-1-miami": {
+  "name": "Formule 1 Grand Prix van Miami",
+  "blurb": "de Grand Prix van Miami rond het Hard Rock Stadium in Miami Gardens"
+ },
+ "formula-1-monaco": {
+  "name": "Formule 1 Grand Prix van Monaco",
+  "blurb": "de meest prestigieuze race op de Formule 1-kalender, verreden door de straten van Monte Carlo"
+ },
+ "formula-1-monza": {
+  "name": "Formule 1 Grand Prix van Italië",
+  "blurb": "de Grand Prix van Italië op Monza — de “Tempel van de Snelheid”, het snelste circuit van de Formule 1"
+ },
+ "formula-1-netherlands": {
+  "name": "Formule 1 Grand Prix van Nederland",
+  "blurb": "de Grand Prix van Nederland op het duinencircuit aan zee in Zandvoort"
+ },
+ "formula-1-qatar": {
+  "name": "Formule 1 Grand Prix van Qatar",
+  "blurb": "de Grand Prix van Qatar onder kunstlicht op het Lusail International Circuit",
+  "context": "Het circuit van Lusail opende op 30 september 2004 als motorbaan en kreeg in 2007 vaste lichtmasten; in 2021 kwam de Formule 1 er voor het eerst, met een race na zonsondergang over een ronde van ruwweg 5,4 kilometer met zestien bochten."
+ },
+ "formula-1-saudi-arabia": {
+  "name": "Formule 1 Grand Prix van Saoedi-Arabië",
+  "blurb": "de Grand Prix van Saoedi-Arabië op het snelle stratencircuit Jeddah Corniche",
+  "context": "Het 6,174 km lange Jeddah Corniche Circuit werd op 5 december 2021 voor het eerst bereden, telt 27 bochten en is het snelste stratencircuit van de Formule 1; de race is inmiddels naar het voorjaar verschoven en wordt ’s avonds onder kunstlicht verreden."
+ },
+ "formula-1-silverstone": {
+  "name": "Formule 1 Grand Prix van Groot-Brittannië",
+  "blurb": "de Grand Prix van Groot-Brittannië op Silverstone, een van de snelste en meest historische circuits van de Formule 1"
+ },
+ "formula-1-singapore": {
+  "name": "Formule 1 Grand Prix van Singapore",
+  "blurb": "de Grand Prix van Singapore, een broeierige nachtrace op het stratencircuit van Marina Bay",
+  "context": "In 2008 reed de Formule 1 hier voor het eerst, als eerste avondevenement in de sport, op een verlicht stratencircuit langs de Padang en over de Anderson Bridge; een herziening in 2023 schrapte vier bochten en maakte de ronde korter."
+ },
+ "formula-1-spain": {
+  "name": "Formule 1 Grand Prix van Spanje",
+  "blurb": "de Grand Prix van Spanje op het Circuit de Barcelona-Catalunya"
+ },
+ "formula-1-united-states": {
+  "name": "Formule 1 Grand Prix van de Verenigde Staten",
+  "blurb": "de Grand Prix van de Verenigde Staten op het Circuit of the Americas bij Austin, Texas"
+ },
+ "francofolies-la-rochelle": {
+  "blurb": "een festival van Franstalige muziek in de Atlantische havenstad La Rochelle"
+ },
+ "frankfurt-marathon": {
+  "blurb": "een snelle najaarsmarathon die in Frankfurt eindigt met een sprint over de rode loper in het stadion"
+ },
+ "frontera-festival": {
+  "blurb": "een festival voor elektronische muziek in Santiago",
+  "context": "Het werd in 2013 opgezet door de Santiagose organisator Transistor als een pan-Latijns-Amerikaanse ontmoeting; bij de eerste editie stonden 28 bands op drie podia op de renbaan Club Hípico. In 2017 was het festival verhuisd naar La Florida."
+ },
+ "fuji-rock-festival": {
+  "blurb": "het grootste openluchtfestival van Japan, in de bergen bij het skigebied Naeba — vaak regenachtig",
+  "context": "Het festival ligt tussen het bos en de skihellingen van Naeba in Niigata en geldt als een van de mooiste — en natste — festivals ter wereld, waar regenkleding en laarzen even zwaar wegen als de line-up."
+ },
+ "full-force": {
+  "blurb": "een festival voor metal, hardcore en punk op Ferropolis bij Gräfenhainichen"
+ },
+ "funchal-jazz-festival": {
+  "blurb": "een jazzfestival in het Santa Catarinapark met uitzicht op de baai van Funchal op Madeira"
+ },
+ "fusion-festival": {
+  "blurb": "een anticommercieel festival voor elektronische muziek en kunst op een voormalig vliegveld bij Lärz"
+ },
+ "gala-festival": {
+  "blurb": "een house- en discofestival in Peckham Rye Park in het zuiden van Londen"
+ },
+ "ghriba-pilgrimage-djerba": {
+  "blurb": "de jaarlijkse Joodse bedevaart naar de El Ghriba-synagoge in Erriadh op Djerba — een van de oudste van Afrika"
+ },
+ "gion-matsuri-kyoto": {
+  "blurb": "het festival dat in Kyoto een hele maand duurt, met als hoogtepunt de praalwagenoptochten van de Yamaboko Junkō",
+  "context": "Het festival van de Yasaka-schrijn gaat terug op een ritueel tegen de pest uit 869 en beslaat de hele maand juli; op 17 en 24 juli worden de hoge hoko en de kleinere yama door de straten van het centrum getrokken, na de yoiyama-avonden waarop het verkeer wordt geweerd."
+ },
+ "giro-ditalia": {
+  "blurb": "de Giro — drie weken rond Italië, van voorjaarswarmte tot sneeuw op de hoge bergpassen"
+ },
+ "glastonbury-festival": {
+  "blurb": "het legendarische festival op Worthy Farm in Somerset — modder, muziek en de Pyramid Stage"
+ },
+ "gnaoua-festival": {
+  "blurb": "een festival voor gnaoua- en wereldmuziek binnen de kustwallen van Essaouira"
+ },
+ "golden-leaves-festival": {
+  "blurb": "een festival voor indie en alternatieve muziek in Reinheim bij Darmstadt in het zuiden van Hessen"
+ },
+ "governors-ball": {
+  "blurb": "het grootste muziekfestival van New York City"
+ },
+ "graspop-metal-meeting": {
+  "blurb": "een groot heavymetalfestival in Dessel in de Belgische Kempen"
+ },
+ "greenfield-festival": {
+  "blurb": "het grootste rock- en metalopenair van Zwitserland, op het vliegveld van Interlaken"
+ },
+ "greenroom-festival": {
+  "blurb": "een muziekfestival rond de surfcultuur aan zee bij het Red Brick Warehouse in Yokohama",
+  "context": "Het festival wordt sinds 2005 gehouden bij het Red Brick Warehouse aan de waterkant van Yokohama; het is voortgekomen uit de surfcultuur en zet in een weekend in mei muziek naast film en kunst, terwijl het doorlopend campagne voert onder het motto “Save The Ocean”."
+ },
+ "groove-on-the-grass": {
+  "blurb": "een openluchtfestival overdag met elektronische en live muziek op het gras van de Emirates Golf Club",
+  "context": "Het festival vindt plaats op de gazons van de Emirates Golf Club en beleefde in oktober 2024 zijn twaalfde editie; op twee podia ligt de nadruk op house en techno, waarbij de poorten in de late namiddag opengaan en de muziek doorloopt tot in de nacht."
+ },
+ "guitarra-habana": {
+  "blurb": "een internationaal festival en concours voor klassieke gitaar in Havana",
+  "context": "Het festival wordt sinds 1982 in Havana gehouden en is nauw verbonden met de componist Leo Brouwer en de Cubaanse gitaarschool; recitals en masterclasses van gastgitaristen gaan er samen met een internationaal concours voor jonge spelers."
+ },
+ "gurtenfestival": {
+  "blurb": "een festival op de Gurten, de heuvel boven Bern"
+ },
+ "haldern-pop": {
+  "blurb": "een geliefd indiefestival in het dorp Haldern aan de Nederrijn, vlak bij de Nederlandse grens"
+ },
+ "hamburg-hafengeburtstag": {
+  "blurb": "het grootste havenfeest ter wereld, met muziekpodia langs de Hamburgse waterkant"
+ },
+ "hamburg-marathon": {
+  "blurb": "de grootste voorjaarsmarathon van Duitsland, een vlakke ronde door de havenstad Hamburg"
+ },
+ "hamburg-metal-dayz": {
+  "blurb": "een metalfestival in de Markthalle in het centrum van Hamburg"
+ },
+ "hamburger-dom": {
+  "blurb": "de grootste kermis van Noord-Duitsland, op het Heiligengeistfeld, met muziek, attracties en vuurwerk"
+ },
+ "hammamet-international-festival": {
+  "blurb": "concerten en toneelvoorstellingen in het openluchttheater in de tuinen van het Internationaal Cultureel Centrum"
+ },
+ "harbin-ice-festival": {
+  "blurb": "het grootste ijsfestival ter wereld — verlichte ijskastelen in het bevroren noordoosten van China",
+  "context": "Het festival ging in januari 1985 officieel van start en groeide uit de ijslantaarns in het Zhaolinpark; het strekt zich uit over Sun Island en de Ice and Snow World, waar uit blokken die uit de bevroren Songhua zijn gezaagd verlichte gebouwen op ware grootte verrijzen."
+ },
+ "havana-rap-festival": {
+  "blurb": "het historische hiphopfestival van de wijk Alamar in Havana",
+  "context": "Het festival vond voor het eerst plaats in 1995, georganiseerd door Rodolfo Rensoli in Alamar, de betonnen woonwijk ten oosten van Havana; vanaf 1996 streek het neer in het openluchtamfitheater van de wijk en gaf het Cubaanse rapgroepen tijdens de Speciale Periode hun eerste publieke podium."
+ },
+ "havana-world-music": {
+  "blurb": "een wereldmuziekfestival dat internationale en Cubaanse artiesten in Havana samenbrengt",
+  "context": "Het festival werd in 2014 opgericht door de Cubaanse zangeres Eme Alfonso en zet Cubaanse bands naast groepen uit Afrika, het Caribisch gebied en Europa op openluchtpodia in Havana, met workshops en samenwerkingen tussen de gastmuzikanten en lokale spelers."
+ },
+ "hellfest": {
+  "blurb": "een van de grootste metalfestivals ter wereld, in Clisson bij Nantes"
+ },
+ "hellow-festival": {
+  "blurb": "een festival voor elektronische en urban muziek in Monterrey",
+  "context": "Het werd in 2008 opgericht als Hellow Fest en verhuisde meermaals binnen Monterrey, van het canyonpark La Huasteca naar het honkbalstadion en sinds 2015 naar het Parque Fundidora; de line-ups in augustus neigen inmiddels naar elektronische muziek en hiphop."
+ }
+}

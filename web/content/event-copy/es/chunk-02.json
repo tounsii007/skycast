@@ -1,0 +1,175 @@
+{
+ "christmas-market-prague": {
+  "name": "Mercados navideños de Praga",
+  "blurb": "los mercados de la plaza de la Ciudad Vieja y la plaza de Wenceslao, bajo un árbol gigante"
+ },
+ "christmas-market-strasbourg": {
+  "blurb": "la «capital de la Navidad», uno de los mercados navideños más antiguos de Europa, celebrado desde 1570"
+ },
+ "christmas-market-vienna": {
+  "blurb": "el gran mercado de la Rathausplatz, ante el Ayuntamiento de Viena"
+ },
+ "cincinnati-open": {
+  "blurb": "el Cincinnati Open, cerca de Mason (Ohio): tenis en pista dura con el calor húmedo del Medio Oeste"
+ },
+ "cirio-de-nazare-belem": {
+  "blurb": "una de las mayores procesiones católicas del mundo, que arrastra a millones de personas por Belém",
+  "context": "Celebrada el segundo domingo de octubre desde 1793, la procesión traslada la imagen de Nuestra Señora de Nazaret desde la catedral de la Sé, en la Cidade Velha, hasta la basílica, arrastrada con una soga de unos 400 metros."
+ },
+ "city-splash": {
+  "blurb": "un festival de reggae, dancehall y afrobeats en Brockwell Park, al sur de Londres"
+ },
+ "classic-open-air-berlin": {
+  "blurb": "conciertos de música clásica y crossover al aire libre en la plaza Gendarmenmarkt de Berlín"
+ },
+ "clockenflap": {
+  "blurb": "el mayor festival de música y artes de Hong Kong, en el Central Harbourfront",
+  "context": "El festival nació en Cyberport en enero de 2008, se trasladó al paseo marítimo de West Kowloon entre 2011 y 2015 y desde entonces ocupa el Central Harbourfront Event Space; junto a la música programa proyecciones de cine, instalaciones artísticas y una zona propia para los niños."
+ },
+ "coachella": {
+  "blurb": "el festival de música y arte del desierto en Indio (California), repartido en dos fines de semana"
+ },
+ "cologne-carnival": {
+  "name": "Carnaval de Colonia",
+  "blurb": "el mayor carnaval callejero de Alemania: la «quinta estación» alcanza su punto álgido durante los Karnevalstage de Colonia"
+ },
+ "colours-of-ostrava": {
+  "blurb": "un festival de música y artes entre las antiguas acerías de Dolní Vítkovice, en Ostrava"
+ },
+ "comic-con-san-diego": {
+  "blurb": "la mayor convención de cultura pop del mundo, en el San Diego Convention Center"
+ },
+ "commonwealth-games-2026": {
+  "name": "Juegos de la Mancomunidad de Glasgow 2026",
+  "blurb": "unos Juegos de la Mancomunidad reducidos, repartidos en cuatro sedes de Glasgow"
+ },
+ "concert-at-sea": {
+  "blurb": "un festival neerlandés de pop y rock sobre el dique de Brouwersdam, junto al mar, en Zelanda"
+ },
+ "concrete-and-grass": {
+  "blurb": "un festival de música indie y alternativa en Shanghái",
+  "context": "Fundado en 2015 por la promotora shanghainesa Split Works y celebrado en los campos del Shanghai Rugby Football Club, su cartel de dos días combina grupos chinos como Carsick Cars con invitados extranjeros como Thurston Moore o Stephen Malkmus."
+ },
+ "conges-annules": {
+  "blurb": "un mes de conciertos alternativos en las Rotondes de la ciudad de Luxemburgo"
+ },
+ "copenhagen-marathon": {
+  "name": "Maratón de Copenhague",
+  "blurb": "un maratón llano de finales de primavera por la capital danesa"
+ },
+ "corona-capital": {
+  "blurb": "el mayor festival de rock, pop e indie de México, en el Autódromo Hermanos Rodríguez",
+  "context": "Nació como una jornada única en octubre de 2010 en la Curva 4 del Autódromo Hermanos Rodríguez y desde entonces ha crecido hasta ocupar un fin de semana de noviembre con varios escenarios, nutrido sobre todo de bandas de guitarras británicas y estadounidenses."
+ },
+ "corona-capital-guadalajara": {
+  "blurb": "la edición de Guadalajara del Corona Capital",
+  "context": "Nació en 2018 como réplica de mayo del festival de Ciudad de México y se mueve en el mismo circuito indie y pop; desde 2022 se celebra en Valle VFG, un recinto al aire libre en Tlajomulco de Zúñiga, al sur de la ciudad."
+ },
+ "cosquin-folklore": {
+  "blurb": "el festival de música folclórica más importante de Argentina, nueve noches en la plaza Próspero Molina de Cosquín",
+  "context": "Se celebró por primera vez en enero de 1961, cuando el escenario se levantó sobre la ruta nacional que atraviesa la localidad; hoy ocupa una plaza cuyo escenario principal lleva el nombre de Atahualpa Yupanqui, y las peñas del valle de Punilla siguen tocando cuando acaba el programa de cada noche."
+ },
+ "cosquin-rock": {
+  "blurb": "uno de los grandes festivales de rock de Argentina, cerca de Córdoba",
+  "context": "Nacido en 2001 en la plaza Próspero Molina de Cosquín, el festival se le quedó pequeño al pueblo y desde 2011 ocupa el aeródromo de Santa María de Punilla, unos kilómetros más al sur, con varios escenarios funcionando en paralelo."
+ },
+ "countdown-japan": {
+  "blurb": "el enorme festival de rock de fin de año en el Makuhari Messe de Chiba, con la cuenta atrás hacia el Año Nuevo",
+  "context": "Organizado desde 2003 por la editorial de la revista Rockin’On, llena los pabellones comunicados del Makuhari Messe de Chiba; desde 2007 se extiende cuatro días a partir del 28 de diciembre, y las actuaciones finales cruzan la medianoche hacia el año nuevo."
+ },
+ "creamfields": {
+  "blurb": "un enorme festival de música dance en Daresbury, en Cheshire"
+ },
+ "creamfields-ba": {
+  "blurb": "la edición argentina del festival de música electrónica Creamfields, en Buenos Aires",
+  "context": "La primera edición, en noviembre de 2001, se celebró en el hipódromo de San Isidro; después pasó al Autódromo Oscar y Juan Gálvez y más tarde al Parque de la Ciudad, en Villa Soldati, al sur de la capital."
+ },
+ "criterium-du-dauphine": {
+  "blurb": "una semana de montaña por los Alpes franceses como ensayo previo al Tour de Francia"
+ },
+ "cross-the-tracks": {
+  "blurb": "un festival de jazz, funk y soul en Brockwell Park, al sur de Londres"
+ },
+ "cruilla-festival": {
+  "blurb": "un festival de música ecléctico en el Parc del Fòrum de Barcelona"
+ },
+ "ctm-festival": {
+  "blurb": "un festival de música electrónica y experimental arriesgada por los clubes y salas de Berlín"
+ },
+ "cubadisco": {
+  "blurb": "la feria internacional de la música y los premios discográficos de Cuba, con conciertos por toda La Habana",
+  "context": "En marcha desde 1997, combina una feria comercial de mayo para la industria discográfica cubana con la entrega de los premios Cubadisco; cada edición se dedica a un país invitado y a un género musical, con conciertos repartidos por La Habana."
+ },
+ "cumbre-del-rock-chileno": {
+  "blurb": "un festival que reúne lo mejor del rock chileno, en Santiago",
+  "context": "Se celebró por primera vez en 2007 en el Estadio Nacional y ha pasado también por el hipódromo del Club Hípico y por el Parque Bicentenario de Cerrillos; con el tiempo se abrió del rock al reggae, el hip-hop, el punk y la electrónica."
+ },
+ "darmstadt-ferienkurse": {
+  "blurb": "los mundialmente célebres cursos de verano y el festival de música contemporánea y nueva de Darmstadt"
+ },
+ "dcode-festival": {
+  "blurb": "un festival de indie y rock de un solo día en el campus de la Complutense, en Madrid"
+ },
+ "defqon-1": {
+  "blurb": "el mayor festival de hardstyle del mundo, en Biddinghuizen, en Flevoland"
+ },
+ "deichbrand-festival": {
+  "blurb": "un festival de rock, pop y electrónica junto a la costa del mar del Norte, en Cuxhaven"
+ },
+ "dekmantel": {
+  "blurb": "un influyente festival de electrónica underground en el Amsterdamse Bos"
+ },
+ "dgtl-festival": {
+  "blurb": "un festival de techno y house de vanguardia en el muelle NDSM de Ámsterdam durante la Semana Santa"
+ },
+ "diablada-de-pillaro": {
+  "blurb": "una estruendosa tradición de música y danza de Año Nuevo con diablos por las calles de Píllaro",
+  "context": "Píllaro se encuentra en la provincia de Tungurahua, al noreste de Ambato; del 1 al 6 de enero, las comparsas de los barrios de los alrededores entran bailando en el pueblo con máscaras de diablo con cuernos modeladas en papel y engrudo. Ecuador declaró la tradición patrimonio cultural inmaterial de la nación en 2009."
+ },
+ "dimajazz-constantine": {
+  "blurb": "un festival internacional de jazz en Constantina, ciudad encaramada sobre los acantilados",
+  "context": "Fundado en 2003 por la asociación musical Limma y el batería Aziz Djemame, empezó en el teatro regional de Constantina y en 2011 se trasladó al Palacio de la Cultura, con actuaciones gratuitas al aire libre y clases magistrales en paralelo."
+ },
+ "distant-heat": {
+  "blurb": "un festival de música electrónica al aire libre, bajo las estrellas del desierto de Wadi Rum",
+  "context": "Fiesta de música electrónica de baile que se prolongaba toda la noche de un jueves de finales de julio, se celebró a lo largo de los años dos mil entre las formaciones de arenisca situadas unos 60 km al este de Aqaba y atrajo a DJ de trance como Armin van Buuren; la edición de 2010 se trasladó a la propia Aqaba."
+ },
+ "diwan-bechar": {
+  "blurb": "un festival de música de trance diwan (gnawa) en Béchar, ciudad puerta del Sáhara",
+  "context": "Celebrado por primera vez en 2007 y con sede en Béchar, en la Saoura, somete a las troupes a un concurso nacional en sus ediciones de mayo; las ceremonias derdba del diwan, que duran toda la noche, se sostienen sobre el laúd goumbri y las castañuelas de hierro qraqeb."
+ },
+ "djemila-festival": {
+  "blurb": "un festival de música veraniego entre las ruinas romanas de Djémila",
+  "context": "Sus veladas de agosto de canción árabe y argelina se celebraron durante años en la plaza de los Severos, dentro de la ciudad romana de Cuicul, pero desde 2012 se trasladaron a un terreno junto al museo del yacimiento para preservar las ruinas."
+ },
+ "djerba-ulysses-festival": {
+  "blurb": "el festival cultural de Djerba, que celebra la leyenda homérica de la isla como tierra de los lotófagos"
+ },
+ "doha-jazz-festival": {
+  "blurb": "un festival internacional de jazz en el anfiteatro de Katara, en Doha",
+  "context": "El anfiteatro de Katara es un graderío de mármol al aire libre de unos 3275 metros cuadrados y aforo para 5000 personas, en la costa oriental de Doha, entre West Bay y The Pearl; al carecer de cubierta, su temporada de conciertos se sitúa en los meses más frescos del invierno y no en el durísimo verano de Doha."
+ },
+ "doma-y-folklore-jesus-maria": {
+  "blurb": "un festival de doma gaucha y música folclórica en Jesús María, Córdoba",
+  "context": "Se celebra desde enero de 1966 en el Anfiteatro José Hernández y ocupa diez noches consecutivas de la primera quincena del mes, alternando las rondas de jineteada —gauchos que montan caballos sin domar— con las actuaciones folclóricas sobre el escenario."
+ },
+ "dougga-festival": {
+  "blurb": "música clásica y tunecina en el teatro romano de la antigua ciudad de Dougga"
+ },
+ "dover-lane-music-conference": {
+  "blurb": "un prestigioso festival nocturno de música clásica indostánica en Calcuta",
+  "context": "Fundado en 1952 y bautizado con el nombre de la calle del sur de Calcuta donde se reunió por primera vez bajo el mecenazgo de Narendra Singh Singhi, hoy llena el auditorio Nazrul Mancha, de 2400 localidades, con recitales que se prolongan durante toda la noche hasta el amanecer."
+ },
+ "down-the-rabbit-hole": {
+  "blurb": "un festival intimista de música y artes en Beuningen, cerca de Nimega"
+ },
+ "download-festival": {
+  "blurb": "el mayor festival de rock y metal del Reino Unido, en Donington Park"
+ },
+ "download-madrid": {
+  "blurb": "la edición española del festival de rock y metal Download, en Madrid"
+ },
+ "dreambeach": {
+  "blurb": "un festival de música electrónica en la costa almeriense, en Villaricos"
+ }
+}

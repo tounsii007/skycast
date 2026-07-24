@@ -1,0 +1,86 @@
+{
+ "waterworks-festival": {
+  "blurb": "raftónlistarhátíð í Gunnersbury Park í vesturhluta London"
+ },
+ "wave-gotik-treffen": {
+  "blurb": "stærsta hátíð heims um gotneska og myrka menningu, haldin á fjölmörgum stöðum í Leipzig"
+ },
+ "way-out-west": {
+  "blurb": "borgartónlistarhátíð í Slottsskogen-garðinum í Gautaborg"
+ },
+ "weekend-festival": {
+  "blurb": "stór raf- og danstónlistarhátíð á Helsinki-svæðinu"
+ },
+ "wide-awake-festival": {
+  "blurb": "hátíð indie-, post-pönk- og raftónlistar í Brockwell Park í suðurhluta London"
+ },
+ "wilhelmstrassenfest-wiesbaden": {
+  "blurb": "ein stærsta götuhátíð Þýskalands, með fjölda tónlistarsviða meðfram Wilhelmstraße í Wiesbaden"
+ },
+ "wimbledon": {
+  "name": "Wimbledon-mótið",
+  "blurb": "elsta tennismót heims, leikið á grasi hjá All England Club",
+  "context": "Vellirnir standa við Church Road í Wimbledon-hverfi í suðvesturhluta London og hafa verið heimkynni félagsins frá 1922. Mótið stendur í tvær vikur og hefst síðasta mánudag í júní eða þann fyrsta í júlí, og Centre Court hefur verið með opnanlegt þak frá 2009."
+ },
+ "winter-at-tantora": {
+  "blurb": "menningarminja- og tónlistarhátíð í AlUla, með tónleikum stórstjarna í spegilklædda Maraya-salnum",
+  "context": "Hátíðin var fyrst haldin 20. desember 2018 og dregur nafn sitt af sólúri í gamla bænum í AlUla sem markaði árstíðaskiptin. Tónleikarnir fara fram í Maraya, sem árið 2019 hlaut vottun sem stærsta spegilklædda bygging heims."
+ },
+ "wireless-festival": {
+  "blurb": "stór hipphopp- og R&B-hátíð í Finsbury Park í London"
+ },
+ "wonderfruit": {
+  "blurb": "list-, tónlistar- og sjálfbærnihátíð á hátíðarsvæðinu The Fields skammt frá Pattaya",
+  "context": "Hátíðin var fyrst haldin í desember 2014 í Chonburi-héraði inn af Pattaya og teflir tónlist fram við hlið list- og byggingarinnsetninga, erinda, vinnustofa og veisluborða beint frá bændum. Desemberhaldið féll niður vegna konunglegs sorgartíma árið 2016 og síðar vegna heimsfaraldursins."
+ },
+ "woodstaco": {
+  "blurb": "ókeypis útihátíð með síleskri tónlist í Maule-héraði skammt frá Talca",
+  "context": "Hátíðin hófst sem vinasamkoma nærri Curicó árið 2008 og er þriggja daga rokkhátíð að sumri. Hún hefur flakkað milli sveitasvæða víðs vegar um Maule-hérað og slær nú tjöldum á Trapiche San Manuel-svæðinu við Catillo, skammt frá Parral."
+ },
+ "world-club-dome": {
+  "blurb": "risavaxin raftónlistarhátíð á og við leikvanginn í Frankfurt"
+ },
+ "world-cup": {
+  "name": "Heimsmeistaramótið í knattspyrnu 2026",
+  "blurb": "heimsmeistaramót FIFA í knattspyrnu, haldið sameiginlega víðs vegar um Norður-Ameríku"
+ },
+ "world-cup-2030": {
+  "name": "Heimsmeistaramótið í knattspyrnu 2030",
+  "blurb": "aldarafmælismót heimsmeistarakeppninnar, haldið sameiginlega á Spáni, í Portúgal og Marokkó (með opnunarleikjum í Suður-Ameríku)"
+ },
+ "xjazz-festival": {
+  "blurb": "hátíð nýrrar kynslóðar djasstónlistar á klúbbum Kreuzberg-hverfis í Berlín"
+ },
+ "yamor-festival": {
+  "blurb": "uppskeruhátíð Otavalo, með tónlist og dansi frá Andesfjöllum og hinum hefðbundna yamor-drykk",
+  "context": "Otavalo stendur undir eldfjallinu Imbabura skammt frá San Pablo-vatni. Hátíðin spratt af frumkvæði ungmenna í bænum í upphafi sjötta áratugarins, og yamor er chicha sem gerjaður er úr sjö maístegundum, þar á meðal chulpi, canguil, morocho og spíruðu jora."
+ },
+ "yosakoi-matsuri": {
+  "blurb": "kraftmikil tónlistar- og danshátíð með naruko-skellum um götur Kōchi",
+  "context": "Verslunarráðið í Kōchi kom hátíðinni á fót árið 1954 sem mótvægi við Awa Odori í Tokushima. Hún stendur frá 9. til 12. ágúst og dregur að sér um tvö hundruð flokka þar sem allir dansarar halda á naruko, tréskellum sem áður voru notaðar til að fæla fugla frá hrísgrjónaökrunum."
+ },
+ "zeltfestival-ruhr": {
+  "blurb": "tónlistarhátíð í stórum tjöldum við vatnið Kemnader See í Bochum"
+ },
+ "zeytinli-rock-festival": {
+  "blurb": "stærsta rokkhátíð Tyrklands, við Eyjahaf í Zeytinli skammt frá Edremit",
+  "context": "Hátíðin var fyrst haldin árið 2005 við Eyjahafsströndina í Edremit og er nokkurra daga tjaldhátíð undir lok ágúst. Hún lá niðri á árunum 2009 til 2013, var endurvakin árið 2014 og héraðsstjórnin stöðvaði hana árið 2022."
+ },
+ "zhangbei-grassland-festival": {
+  "blurb": "rokkhátíð á opnu graslendi Zhangbei í Hebei, norður af Peking",
+  "context": "Hátíðin var fyrst haldin í þrjá daga í ágúst 2009 á Bashang-graslendinu í Zhangbei-sýslu, sem tilheyrir Zhangjiakou í norðurhluta Hebei norðvestur af Peking. Svæðið liggur í um 1.400 metra hæð, nógu hátt til að næturnar verði kaldar um hásumar."
+ },
+ "ziro-festival": {
+  "blurb": "útitónlistarhátíð í hinum græna Ziro-dal í Arunachal Pradesh",
+  "context": "Bobby Hano og tónlistarmaðurinn Anup Kutty stofnuðu hátíðina árið 2012 og hún fer fram í Apatani-dalnum í Lower Subansiri-héraði í um 1.700 metra hæð, innan um furuvaxnar hlíðar og aldagamla stallaða hrísgrjónaakra."
+ },
+ "zissel-kassel": {
+  "blurb": "hefðbundin þjóð- og vatnahátíð við ána Fulda í Kassel, með tónlist og skrúðgöngum"
+ },
+ "zurich-openair": {
+  "blurb": "útihátíð með indie-, raf- og popptónlist í útjaðri Zürich"
+ },
+ "zwarte-cross": {
+  "blurb": "stærsta hátíð Hollands – motokross, sjónarspil og tónlist í Achterhoek við Lichtenvoorde"
+ }
+}
