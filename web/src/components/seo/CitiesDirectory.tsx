@@ -11,7 +11,7 @@ import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -91,8 +91,16 @@ function CityChip({ city, code }: { city: DirCity; code: string }) {
   );
 }
 
-export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popular: DirCity[] }) {
-  const { t, code, tag } = useLocale();
+// `lang` (optional): passed by the localized /<lang>/weather-cities route so the SSR H1, intro,
+// coverage section and FAQ render in the route language — useLocale() returns "en" during SSR, so
+// without it a crawler saw an English directory under a localized hreflang. The un-prefixed route
+// omits it and keeps the client-localized behaviour. The personalized sections (nearby, recents)
+// stay mount-gated either way, so SSR stays deterministic.
+export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[]; popular: DirCity[]; lang?: string }) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const tag = lang ? localeTag(lang) : loc.tag;
+  const t = lang ? tFor(lang) : loc.t;
   const h = hubStrings(code); // dir.* + home copy (client-localized hub strings)
   const { place, resolved, recents, favorites } = useLocation();
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";

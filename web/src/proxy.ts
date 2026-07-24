@@ -39,6 +39,9 @@ export const SEO_NATIVE = new Set([
   // The event hub: its card list was already client-localized, but the URL was rewritten to
   // the English page, so the title, description and H1 a search result shows stayed English.
   "event-weather",
+  // The cities directory: dir.* hub strings ship in all 33 languages, so the localized twin
+  // gets a native title + self-canonical instead of the EN-consolidated one.
+  "weather-cities",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the

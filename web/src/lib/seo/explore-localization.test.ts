@@ -110,6 +110,17 @@ describe("the components use the language they are given", () => {
     }
   });
 
+  it("the weather-cities directory has a localized twin with a native title", () => {
+    // dir.* strings ship in all 33 languages; the twin serves them so /<lang>/weather-cities
+    // gets its own <title> + self-canonical instead of the EN-consolidated one.
+    expect(() => read("src/app/[lang]/weather-cities/page.tsx")).not.toThrow();
+    const twin = read("src/app/[lang]/weather-cities/page.tsx");
+    expect(twin).toMatch(/citiesHubMetadata\(lang\)/);
+    expect(twin).toMatch(/<CitiesDirectory[^>]*lang=\{seed\}/);
+    expect(read("src/components/seo/CitiesDirectory.tsx")).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(read("src/proxy.ts")).toMatch(/"weather-cities",/);
+  });
+
   it("SeoFooter takes its language from the URL, not the app locale", () => {
     // It sits in the ROOT layout, so this one line decides the language of the crawlable link
     // furniture on ~1.15M localized URLs.
