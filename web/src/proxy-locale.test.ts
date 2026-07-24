@@ -156,9 +156,11 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("redirects an app view and preserves the path", () => {
-    const res = proxy(req("/climate", al("fr")));
+    // airport-weather stays a redirect-only APP_VIEW (English, IATA-slug based) — climate moved
+    // into SEO_NATIVE when it got a localized twin, so it now stays 200 like the rest of that set.
+    const res = proxy(req("/airport-weather", al("fr")));
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/climate");
+    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/airport-weather");
   });
 
   it("never redirects the SEO tree — it is the English x-default", () => {

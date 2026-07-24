@@ -121,6 +121,21 @@ describe("the components use the language they are given", () => {
     expect(read("src/proxy.ts")).toMatch(/"weather-cities",/);
   });
 
+  it("climate and weather-history have localized twins (intro+FAQ already ship in 33 langs)", () => {
+    for (const [rel, view, canon] of [
+      ["src/app/[lang]/climate/page.tsx", "climate", "/climate"],
+      ["src/app/[lang]/weather-history/page.tsx", "history", "/weather-history"],
+    ] as const) {
+      expect(() => read(rel)).not.toThrow();
+      const src = read(rel);
+      expect(src, `${rel} metadata`).toMatch(new RegExp(`view: "${view}"`));
+      expect(src, `${rel} path`).toContain(`path: "${canon}"`);
+      expect(src, `${rel} lang props`).toMatch(/<ViewIntro view="[^"]+" lang=\{lang\}/);
+    }
+    const proxy = read("src/proxy.ts");
+    expect(proxy).toMatch(/"climate", "weather-history",/);
+  });
+
   it("SeoFooter takes its language from the URL, not the app locale", () => {
     // It sits in the ROOT layout, so this one line decides the language of the crawlable link
     // furniture on ~1.15M localized URLs.
