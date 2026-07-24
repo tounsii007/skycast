@@ -26,6 +26,8 @@ export const OM = BACKEND
       marine: `${BACKEND}/api/v1/om/marine`,
       archive: `${BACKEND}/api/v1/om/archive`,
       ensemble: `${BACKEND}/api/v1/om/ensemble`,
+      flood: `${BACKEND}/api/v1/om/flood`,
+      climate: `${BACKEND}/api/v1/om/climate`,
     }
   : {
       forecast: "https://api.open-meteo.com/v1/forecast",
@@ -39,6 +41,15 @@ export const OM = BACKEND
       // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
       // leaves it untouched) — verify sparingly.
       ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
+      // GloFAS river-discharge (flood) API — simulated river discharge, a 1984→ reanalysis
+      // plus ensemble forecasts out to ~7 months, for /flood-risk and /river-weather.
+      flood: "https://flood-api.open-meteo.com/v1/flood",
+      // CMIP6 climate-projection API — 7 high-resolution models statistically downscaled
+      // to ~10 km, daily series 1950→2050, for the per-city climate-change dashboard
+      // (/climate/<city>/future|temperature-change|heat-risk|rainfall-change). Heavy,
+      // slow-changing requests → computed once server-side and cached in Redis (see
+      // lib/climate-projection.ts), never hit on a hot render.
+      climate: "https://climate-api.open-meteo.com/v1/climate",
     };
 
 // Reverse-geocode (BigDataCloud) + radar tile index (RainViewer) — also routed through
@@ -69,6 +80,8 @@ const OM_CUSTOMER_HOST: Record<string, string> = {
   "marine-api.open-meteo.com": "customer-marine-api.open-meteo.com",
   "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
   "archive-api.open-meteo.com": "customer-archive-api.open-meteo.com",
+  "flood-api.open-meteo.com": "customer-flood-api.open-meteo.com",
+  "climate-api.open-meteo.com": "customer-climate-api.open-meteo.com",
 };
 
 /** If an Open-Meteo key is configured, rewrite an Open-Meteo data URL to the

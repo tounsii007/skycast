@@ -218,6 +218,9 @@ export default async function ClimateCityPage({ params }: Props) {
           <p className="mt-1 max-w-3xl text-sm text-ink-soft">
             Since {trend.firstYear}, the annual mean temperature in {city.name} has changed by about {trend.slopePerDecade >= 0 ? "+" : ""}{trend.slopePerDecade.toFixed(2)}°C per decade — roughly {trend.totalChange >= 0 ? "+" : ""}{trend.totalChange.toFixed(1)}°C across the {trend.lastYear - trend.firstYear} years to {trend.lastYear}, based on ERA5 reanalysis.
           </p>
+          <Link href={`/climate/${citySlug(city)}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-white/15 transition hover:bg-white/15">
+            See how {city.name}&rsquo;s climate is projected to change by 2050 →
+          </Link>
         </section>
       )}
 
@@ -231,6 +234,7 @@ export default async function ClimateCityPage({ params }: Props) {
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`/climate/${citySlug(city)}/future`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate change by 2050</Link>
           <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
           <Link href={`/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
         </div>
