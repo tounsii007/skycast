@@ -117,6 +117,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // (all gated) and the sitemap stays a sane size. Split into named categories.
   const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 50_000);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
+  // River-discharge (GloFAS) views — worldwide like air-quality; cells with no river are
+  // noindexed at page level via hasFloodData, so no per-city coverage filter here.
+  const floodRisk = topCities.map((p) => p.replace("/weather/", "/flood-risk/"));
+  const riverWeather = topCities.map((p) => p.replace("/weather/", "/river-weather/"));
   // The editorial climate/travel/pollen lists share the same secondary-city floor as their
   // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
   // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
@@ -203,6 +207,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["pollen", 0.8, pollen],
+    ["flood-risk", 0.7, floodRisk],
+    ["river-weather", 0.7, riverWeather],
     ["travel", 0.8, travel],
     ["maps", 0.7, maps],
     ["variants", 0.7, variants],

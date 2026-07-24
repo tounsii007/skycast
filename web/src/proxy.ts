@@ -30,6 +30,9 @@ export const SEO_LANGS = new Set([
 // Exported ONLY for the drift test, which asserts it equals the real app/[lang]/ directories.
 export const SEO_NATIVE = new Set([
   "weather", "country", "air-quality", "pollen", "best-weather",
+  // River-discharge (GloFAS) views — own their whole /<lang>/<view>/<slug> subtree like
+  // air-quality/pollen (localized SSR + reciprocal hreflang).
+  "flood-risk", "river-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
   "weather-maps",
