@@ -6,6 +6,7 @@
 // A language counts as TRANSLATED (→ self-canonical + reciprocal hreflang on its /<lang> route)
 // only when it has its own entry here; missing languages fall back to English via crt().
 import type { MetricKey, TrendClass } from "@/lib/climate-projection";
+import { CR_L10N } from "@/lib/seo/climate-risk-i18n-locales";
 
 export interface CrStrings {
   crumb: string;
@@ -221,6 +222,8 @@ export const CR_I18N: Record<string, CrStrings> = {
     faqSrcQ: "Woher stammen diese Klimarisiko-Daten?",
     faqSrcA: "Verglichen werden zwei 30-Jahres-Fenster aus der herunterskalierten CMIP6-Klima-API von Open-Meteo ({model}, ~20 km Auflösung): eine Referenzperiode {b1}–{b2} und eine Projektion {f1}–{f2}. Die Indikatoren folgen den etablierten ETCCDI-Schwellentag- und WMO-Gradtag-Definitionen.",
   },
+  // Native translations for every other SEO language (generated file).
+  ...CR_L10N,
 };
 
 /** Languages with a full native dict here (→ indexable self-canonical twin). */
