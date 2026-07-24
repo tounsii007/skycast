@@ -86,6 +86,8 @@ describe("the copy actually reaches the page", () => {
     // faqLd() listing fewer questions than the page shows is merely incomplete; listing MORE is a
     // rich-result violation. Both now iterate 1..5, matching their views.
     expect(read("src/lib/seo/best-time-hub.ts")).toMatch(/\[1, 2, 3, 4, 5\]/);
-    expect(read("src/app/weather-cities/page.tsx")).toMatch(/\[1, 2, 3, 4, 5\]/);
+    // The cities FAQ JSON-LD moved into the shared cities-hub module (citiesHubLd) when
+    // /weather-cities gained its localized twin, so both routes emit the same five entries.
+    expect(read("src/lib/seo/cities-hub.ts")).toMatch(/\[1, 2, 3, 4, 5\]/);
   });
 });
