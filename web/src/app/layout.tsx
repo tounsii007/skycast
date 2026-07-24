@@ -153,7 +153,7 @@ export default function RootLayout({
         {/* Field Core Web Vitals → GA (gtag already loaded); measurement only. */}
         <WebVitals />
         {/* Google AdSense loader — renders nothing unless ads are enabled AND a
-            publisher id is configured (NEXT_PUBLIC_ADSENSE_CLIENT_ID). */}
+            publisher id is configured (NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID). */}
         <AdSenseScript />
       </body>
     </html>

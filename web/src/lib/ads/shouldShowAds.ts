@@ -33,7 +33,7 @@ export function shouldShowAds(gate: AdGate = {}): boolean {
   // 1. Premium users: never (forward-compatible — see usePremium()).
   if (gate.isPremium) return false;
 
-  // 2. Master switch (NEXT_PUBLIC_ADS_ENABLED).
+  // 2. Master switch (NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED).
   if (!ADS_ENABLED) return false;
 
   // 3. Publisher id must be configured.

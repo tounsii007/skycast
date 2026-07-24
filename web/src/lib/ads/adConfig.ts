@@ -12,19 +12,25 @@
 
 const clean = (v: string | undefined): string => (v ?? "").trim();
 
+// The env vars are namespaced with WEATHERVIO so they never collide with — and are always
+// distinguishable from — the WetterGetter frontend's own AdSense config (which uses
+// NEXT_PUBLIC_WETTERGETTER_ADSENSE_*). Both apps are built and deployed from the same repo/host,
+// so a shared unprefixed name would silently serve one publisher's slots on the other's site.
+// Matches the existing WEATHERVIO_ convention (NEXT_PUBLIC_WEATHERVIO_API, WEATHERVIO_SITE_URL, …).
+
 /** Master on/off switch. Ads render ONLY when this is exactly "true". */
-export const ADS_ENABLED = clean(process.env.NEXT_PUBLIC_ADS_ENABLED) === "true";
+export const ADS_ENABLED = clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED) === "true";
 
 /** Publisher id, e.g. "ca-pub-1234567890123456". Empty until configured. */
-export const ADSENSE_CLIENT_ID = clean(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
+export const ADSENSE_CLIENT_ID = clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID);
 
 /** Per-format ad-unit slot ids (each a ~10-digit string from the AdSense UI). */
 export const ADSENSE_SLOTS = {
-  banner: clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BANNER),
-  rectangle: clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_RECTANGLE),
-  sidebar: clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR),
-  mobile: clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_MOBILE),
-  inArticle: clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE),
+  banner: clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_BANNER),
+  rectangle: clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_RECTANGLE),
+  sidebar: clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_SIDEBAR),
+  mobile: clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE),
+  inArticle: clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE),
 } as const;
 
 export type AdSlotKey = keyof typeof ADSENSE_SLOTS;

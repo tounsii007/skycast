@@ -161,6 +161,16 @@ services:
         # Presence at BUILD time bakes in the shared Redis ISR cacheHandler (value need not be
         # reachable during build). Same value set at runtime below, where `redis` IS reachable.
         REDIS_URL: redis://redis:6379
+        # WEATHERVIO AdSense (namespaced so it never collides with the WetterGetter frontend's
+        # own NEXT_PUBLIC_WETTERGETTER_ADSENSE_*). NEXT_PUBLIC_* is inlined at build time, so these
+        # must be build args. Empty (default) = ads off. Set them in the shell/.env before building.
+        NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED: ${NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_BANNER: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_BANNER:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_RECTANGLE: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_RECTANGLE:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_SIDEBAR: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_SIDEBAR:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE:-}
+        NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE:-}
     image: skycast-app:latest
     environment:
       NODE_ENV: production
@@ -288,6 +298,16 @@ services:
     build:
       context: ./wetter-getter-frontend
       dockerfile: Dockerfile
+      args:
+        # WETTERGETTER AdSense (namespaced so it never collides with the Weathervio frontend's
+        # own NEXT_PUBLIC_WEATHERVIO_ADSENSE_*). NEXT_PUBLIC_* is inlined at build time → build args.
+        NEXT_PUBLIC_WETTERGETTER_ADS_ENABLED: ${NEXT_PUBLIC_WETTERGETTER_ADS_ENABLED:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_CLIENT_ID: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_CLIENT_ID:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_BANNER: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_BANNER:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_RECTANGLE: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_RECTANGLE:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_SIDEBAR: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_SIDEBAR:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_MOBILE: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_MOBILE:-}
+        NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_IN_ARTICLE: ${NEXT_PUBLIC_WETTERGETTER_ADSENSE_SLOT_IN_ARTICLE:-}
     image: wetter-getter:latest
     logging: *default-logging
     environment:
