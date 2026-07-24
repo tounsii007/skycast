@@ -626,6 +626,12 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
 // view-seo-locales.ts as one contiguous per-language block, so adding a language is a
 // single edit. The accessors below resolve inline → l10n → base language → English.
 import { VIEW_INTRO_L10N, VIEW_FAQ_L10N } from "./view-seo-locales";
+import { CR_HUB_INTRO, CR_HUB_FAQ } from "./climate-risk-hub-l10n";
+
+// The climate-risk hub intro/faq are translated in their own generated file (32 langs); merge them
+// into the per-language L10N maps at load so isViewTranslated + the accessors treat them uniformly.
+for (const [lang, intro] of Object.entries(CR_HUB_INTRO)) (VIEW_INTRO_L10N[lang] ??= {})["climate-risk"] = intro;
+for (const [lang, faq] of Object.entries(CR_HUB_FAQ)) (VIEW_FAQ_L10N[lang] ??= {})["climate-risk"] = faq;
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {
