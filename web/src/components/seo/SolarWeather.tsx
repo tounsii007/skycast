@@ -8,9 +8,12 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { topCitiesOf } from "@/lib/db/seo";
+import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
+import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
-import { analyzeSolar, defaultSolarSystem, type SkyClass, type SolarAnalysis } from "@/lib/solar";
+import { analyzeSolar, co2AvoidedKg, type SkyClass, type SolarAnalysis } from "@/lib/solar";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
@@ -67,7 +70,28 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const clearSky = a.today.clearSkyKwhPerKwp;
   const loss = a.today.cloudLossPct;
   const home = yieldToday * HOME_KWP;
+  const co2 = co2AvoidedKg(home);
   const prPct = `${Math.round(sys.performanceRatio * 100)}%`;
+
+  // Crawlable "solar in other cities" mesh — this country's majors + a worldwide set, each a
+  // real <Link> into its /solar-weather page. Plain links (no live badge) keep it robust and
+  // add zero upstream load, while strengthening the internal-link graph across the worldwide
+  // solar pages. A dead backend degrades the country list to empty (never throws).
+  const linkFor = (weatherPath: string) => `${prefix}${weatherPath.replace("/weather/", "/solar-weather/")}`;
+  let countryCities: Array<{ name: string; href: string }> = [];
+  try {
+    const tops = await topCitiesOf(city.countryCode, 14);
+    countryCities = tops
+      .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
+      .slice(0, 12)
+      .map((c) => ({ name: localizedCity(c.name, lang), href: linkFor(cityPath(c)) }));
+  } catch {
+    countryCities = [];
+  }
+  const worldCities = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12).map((c) => ({
+    name: localizedCity(c.name, lang),
+    href: linkFor(cityWeatherPath(c.name, c.countryCode)),
+  }));
 
   // Header summary: sky + today's specific yield + cloud loss, factual and localized.
   const summary = a.current.isDay
@@ -197,6 +221,12 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
               {n1(yieldToday)} <span className="text-lg font-medium text-ink-dim">kWh/kWp</span>
             </div>
             <div className="mt-1 text-xs text-ink-dim">{ps(lang, "solar.householdNote", { kwp: HOME_KWP, kwh: n1(home) })}</div>
+            {co2 > 0 && (
+              <div className="mt-0.5 text-xs text-ink-dim">
+                <span aria-hidden="true">🌱 </span>{ps(lang, "solar.co2Avoided")}:{" "}
+                <span className="tnum font-medium text-ink">{n1(co2)} kg</span>
+              </div>
+            )}
           </div>
           <div className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-4">
             <Tile label={ps(lang, "solar.clearSkyPotential")} value={n1(clearSky)} unit="kWh/kWp" />
@@ -308,11 +338,36 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
         </div>
       </section>
 
+      {/* ── Solar in other cities (crawlable internal-link mesh, worldwide) ──── */}
+      {countryCities.length > 0 && (
+        <SolarCityLinks heading={ps(lang, "solar.inCountry", { country })} cities={countryCities} />
+      )}
+      <SolarCityLinks heading={ps(lang, "solar.worldwide")} cities={worldCities} />
+
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "solar.source", { pr: prPct })}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+  );
+}
+
+/** A crawlable chip list of other cities' /solar-weather pages (server-rendered plain links). */
+function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ name: string; href: string }> }) {
+  if (!cities.length) return null;
+  return (
+    <section className="rounded-3xl glass p-5">
+      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+      <ul className="flex flex-wrap gap-2">
+        {cities.map((c) => (
+          <li key={c.href}>
+            <Link href={c.href} className="inset-surface block rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              {c.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

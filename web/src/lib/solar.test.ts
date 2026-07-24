@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { analyzeSolar, bestWindow, defaultSolarSystem, mjToKwh, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
+import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, mjToKwh, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
 
 // Build a synthetic clear-ish day: a bell of GHI/GTI peaking at noon, clear-sky the same
 // shape but a touch higher, so cloud loss is small and positive.
@@ -159,5 +159,14 @@ describe("mjToKwh", () => {
   it("converts MJ/m² to kWh/m²", () => {
     expect(mjToKwh(3.6)).toBe(1);
     expect(mjToKwh(null)).toBeNull();
+  });
+});
+
+describe("co2AvoidedKg", () => {
+  it("scales linearly with kWh and is non-negative", () => {
+    expect(co2AvoidedKg(10)).toBeCloseTo(4.2, 1);
+    expect(co2AvoidedKg(0)).toBe(0);
+    expect(co2AvoidedKg(-5)).toBe(0);
+    expect(co2AvoidedKg(NaN)).toBe(0);
   });
 });

@@ -351,3 +351,14 @@ function summariseSatellite(obs: SolarSatelliteObs[] | null): SolarAnalysis["sat
 export function mjToKwh(mj: number | null): number | null {
   return mj == null ? null : round2(mj * MJ_TO_KWH);
 }
+
+/** Approximate world-average grid carbon intensity, kg CO₂ per kWh of grid electricity
+ *  displaced by self-generated solar. A round, defensible figure (real value varies widely
+ *  by country and time of day) used only for the indicative "CO₂ avoided" context. */
+export const GRID_CO2_KG_PER_KWH = 0.42;
+
+/** Indicative CO₂ (kg) avoided by generating `kwh` of solar instead of drawing from the grid. */
+export function co2AvoidedKg(kwh: number): number {
+  if (!Number.isFinite(kwh) || kwh <= 0) return 0;
+  return round1(kwh * GRID_CO2_KG_PER_KWH);
+}
