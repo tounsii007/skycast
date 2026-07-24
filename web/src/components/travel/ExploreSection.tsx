@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { tint } from "@/lib/colors";
 import { Building2, Umbrella, Snowflake, Loader2, ArrowUp, ArrowDown, Droplets } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { localizedCondition } from "@/lib/weather-codes";
 import { Flag } from "@/components/ui/Flag";
@@ -35,8 +35,15 @@ function scoreColor(s: number): string {
   return "#ef4444";
 }
 
-export function ExploreSection() {
-  const { code, t: tr } = useLocale();
+// `lang` (optional): passed by the localized /<lang>/travel-weather route. The provider resolves
+// the visitor's language in a layout effect, so useLocale() returns "en" during SSR — invisible
+// to a visitor (the client re-renders before paint) but the only version a crawler sees. With an
+// explicit lang the SSR heading, subtitle and tab labels are already in the route's language. The
+// un-prefixed /travel-weather omits it and keeps the client-localized behaviour unchanged.
+export function ExploreSection({ lang }: { lang?: string } = {}) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const tr = lang ? tFor(lang) : loc.t;
   const { units } = useLocation();
   const toDisp = (c: number) => (units === "imperial" ? Math.round((c * 9) / 5 + 32) : Math.round(c));
   const [category, setCategory] = useState<ExploreCategory>("cities");

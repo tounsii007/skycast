@@ -82,6 +82,26 @@ describe("the components use the language they are given", () => {
     expect(src).toMatch(/\$\{prefix\}\$\{viewCityTarget/);
   });
 
+  it("ExploreSection renders its heading in the language it is handed", () => {
+    // The travel hub's ranking heading/subtitle and tab labels are the only SSR-visible text
+    // this client component contributes; without a lang prop they shipped as English on
+    // /<lang>/travel-weather ("Best-weather destinations today" under a Spanish H1).
+    const src = read("src/components/travel/ExploreSection.tsx");
+    expect(src).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(read("src/app/[lang]/travel-weather/page.tsx")).toMatch(/<ExploreSection lang=\{lang\}/);
+  });
+
+  it("explore.title / explore.sub exist in every SEO language", () => {
+    // These live in the UI string table (not the hub tables), so translate() is the resolver.
+    for (const lang of SEO_LANGS) {
+      for (const key of ["explore.title", "explore.sub"]) {
+        const out = translate(lang, key);
+        expect(out, `${lang}/${key}`).not.toBe(key);
+        expect(out, `${lang}/${key} still English`).not.toBe(translate("en", key));
+      }
+    }
+  });
+
   it("SeoFooter takes its language from the URL, not the app locale", () => {
     // It sits in the ROOT layout, so this one line decides the language of the crawlable link
     // furniture on ~1.15M localized URLs.

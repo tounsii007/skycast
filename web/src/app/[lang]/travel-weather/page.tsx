@@ -27,7 +27,7 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" lang={lang} />
       <ViewIntro view="travel" lang={lang} />
-      <ExploreSection />
+      <ExploreSection lang={lang} />
       <TravelExplorer />
       <AdBanner />
       <AdMobileBanner />
