@@ -21,6 +21,7 @@ import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import { ssrFetch } from "@/lib/server/upstream";
 import { isIanaZone } from "@/lib/intl-cache";
+import { defaultSolarSystem, type SolarData, type SolarHour, type SolarDay, type SolarSatelliteObs } from "@/lib/solar";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 import { noteUpstreamOk, noteUpstreamThrottled, upstreamBlockedMs } from "./upstream-breaker";
 
@@ -597,4 +598,126 @@ export async function getHistoryDirect(lat: number, lon: number, days = 21, reva
   );
   const res = await ssrFetchRetry(url, revalidate, "history");
   return mapHistory((await res.json()) as RawHistory);
+}
+
+// ─── Solar / PV irradiance (the /solar-weather view) ────────────────────────────────
+// Forecast-model irradiance is worldwide (the global data layer); the Satellite Radiation
+// API is layered on top where covered (Europe/Africa/Asia/Oceania) for the observed nowcast.
+
+/** Open-Meteo Forecast API irradiance variables — hourly W/m² (mean of the preceding hour),
+ *  plus the CLEAR-SKY reference so the page can quantify the cloud-caused loss. */
+const SOLAR_HOURLY_VARS =
+  "shortwave_radiation,shortwave_radiation_clear_sky,direct_normal_irradiance,diffuse_radiation,global_tilted_irradiance,cloud_cover,temperature_2m,is_day";
+const SOLAR_DAILY_VARS = "shortwave_radiation_sum,sunshine_duration,daylight_duration";
+
+const arr = (o: Record<string, unknown>, k: string): Array<number | null> =>
+  Array.isArray(o[k]) ? (o[k] as Array<number | null>) : [];
+
+/** Solar irradiance + PV-relevant series for a coordinate, server-side and ISR-cached.
+ *  Requests the plane-of-array (tilted) irradiance for the location's optimally-oriented
+ *  reference array, so the page's yield estimate reflects a real fixed-tilt system rather
+ *  than bare horizontal irradiance. Throws on a non-ok upstream so the caller can noindex a
+ *  transient thin fallback (via getSolarCached). Satellite data is fetched separately and
+ *  merged in — a satellite miss never fails the whole page. */
+export async function getSolarDirect(lat: number, lon: number, revalidate = 1800, tz?: string): Promise<SolarData> {
+  const sys = defaultSolarSystem(lat);
+  const url = applyOpenMeteoKey(
+    `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
+      `&hourly=${SOLAR_HOURLY_VARS}&daily=${SOLAR_DAILY_VARS}` +
+      // Plane-of-array irradiance for the reference array; Open-Meteo azimuth is 0 = equator-facing.
+      `&tilt=${sys.tilt}&azimuth=${sys.azimuth}` +
+      `&timezone=auto&forecast_days=7`,
+  );
+  const res = await ssrFetchRetry(url, revalidate, "solar");
+  const d = (await res.json()) as {
+    elevation?: number;
+    timezone?: string;
+    hourly?: Record<string, unknown>;
+    daily?: Record<string, unknown>;
+  };
+  const h = d.hourly ?? {};
+  const dl = d.daily ?? {};
+  const times = Array.isArray(h.time) ? (h.time as string[]) : [];
+  const ghi = arr(h, "shortwave_radiation");
+  const ghiClear = arr(h, "shortwave_radiation_clear_sky");
+  const dni = arr(h, "direct_normal_irradiance");
+  const dhi = arr(h, "diffuse_radiation");
+  const gti = arr(h, "global_tilted_irradiance");
+  const cc = arr(h, "cloud_cover");
+  const temp = arr(h, "temperature_2m");
+  const isDay = arr(h, "is_day");
+  const hours: SolarHour[] = times.map((t, i) => ({
+    time: t,
+    ghi: ghi[i] ?? null,
+    ghiClear: ghiClear[i] ?? null,
+    dni: dni[i] ?? null,
+    dhi: dhi[i] ?? null,
+    gti: gti[i] ?? null,
+    cloudCover: cc[i] ?? null,
+    temperature: temp[i] ?? null,
+    isDay: isDay[i] === 1,
+  }));
+
+  const dTimes = Array.isArray(dl.time) ? (dl.time as string[]) : [];
+  const swSum = arr(dl, "shortwave_radiation_sum");
+  const sun = arr(dl, "sunshine_duration");
+  const daylt = arr(dl, "daylight_duration");
+  const days: SolarDay[] = dTimes.map((date, i) => ({
+    date,
+    shortwaveSumMj: swSum[i] ?? null,
+    sunshineSeconds: sun[i] ?? null,
+    daylightSeconds: daylt[i] ?? null,
+  }));
+
+  // Layer the observed satellite nowcast on top where the region is covered (never fatal).
+  const satellite = await getSatelliteRadiationDirect(lat, lon, hours, revalidate);
+
+  return {
+    latitude: lat,
+    longitude: lon,
+    timezone: d.timezone || tz || "UTC",
+    elevationM: Number.isFinite(d.elevation) ? Math.round(d.elevation as number) : null,
+    hours,
+    days,
+    satellite,
+  };
+}
+
+/** Recent satellite-OBSERVED irradiance (last ~24 h) merged against the forecast series at the
+ *  same timestamps, for the observed-vs-forecast nowcast. Returns null when the region has no
+ *  satellite coverage (e.g. North America) or the upstream is unavailable — the page then simply
+ *  shows the forecast-model reading without the observed panel. Never throws. */
+async function getSatelliteRadiationDirect(
+  lat: number,
+  lon: number,
+  forecastHours: SolarHour[],
+  revalidate = 1800,
+): Promise<SolarSatelliteObs[] | null> {
+  try {
+    const url = applyOpenMeteoKey(
+      `${OM.satellite}?latitude=${lat}&longitude=${lon}` +
+        `&hourly=shortwave_radiation,shortwave_radiation_clear_sky&models=satellite_radiation_seamless` +
+        `&past_days=1&forecast_days=1&timezone=auto`,
+    );
+    const res = await ssrFetch(url, { revalidate });
+    if (!res.ok) return null;
+    const d = (await res.json()) as { hourly?: Record<string, unknown> };
+    const h = d.hourly ?? {};
+    const times = Array.isArray(h.time) ? (h.time as string[]) : [];
+    if (!times.length) return null;
+    const ghi = arr(h, "shortwave_radiation");
+    const ghiClear = arr(h, "shortwave_radiation_clear_sky");
+    // Index the forecast GHI by timestamp so the observed/forecast overlap can be compared.
+    const fcByTime = new Map(forecastHours.map((x) => [x.time, x.ghi]));
+    const obs: SolarSatelliteObs[] = times.map((t, i) => ({
+      time: t,
+      ghi: ghi[i] ?? null,
+      ghiClear: ghiClear[i] ?? null,
+      forecastGhi: fcByTime.get(t) ?? null,
+    }));
+    // A satellite grid with no real irradiance anywhere (all-null) = effectively uncovered.
+    return obs.some((o) => typeof o.ghi === "number" && Number.isFinite(o.ghi)) ? obs : null;
+  } catch {
+    return null;
+  }
 }

@@ -26,6 +26,10 @@ export const OM = BACKEND
       marine: `${BACKEND}/api/v1/om/marine`,
       archive: `${BACKEND}/api/v1/om/archive`,
       ensemble: `${BACKEND}/api/v1/om/ensemble`,
+      // Satellite Radiation API (EUMETSAT/JMA-derived observed irradiance) for /solar-weather.
+      // The backend may not proxy this yet — the solar fetch treats any non-ok response as "no
+      // satellite coverage" and degrades to the forecast-model radiation, so pointing here is safe.
+      satellite: `${BACKEND}/api/v1/om/satellite`,
     }
   : {
       forecast: "https://api.open-meteo.com/v1/forecast",
@@ -34,6 +38,10 @@ export const OM = BACKEND
       // ERA5 reanalysis archive (1940→, ~5-day latency) for the /climate view.
       archive: "https://archive-api.open-meteo.com/v1/archive",
       marine: "https://marine-api.open-meteo.com/v1/marine",
+      // Satellite Radiation API: real observed shortwave/direct/diffuse irradiance at ~2.5–5 km,
+      // 10–15 min cadence over Europe/Africa/Asia/Oceania (no North-America coverage yet — the
+      // solar fetch degrades gracefully there). Powers the observed-vs-forecast nowcast.
+      satellite: "https://satellite-api.open-meteo.com/v1/archive",
       // Ensemble forecast (icon_seamless, ~35 days of members) for the /longrange
       // confidence cone. NOTE: ensemble-api has NO customer-* host, so a commercial
       // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
@@ -69,6 +77,7 @@ const OM_CUSTOMER_HOST: Record<string, string> = {
   "marine-api.open-meteo.com": "customer-marine-api.open-meteo.com",
   "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
   "archive-api.open-meteo.com": "customer-archive-api.open-meteo.com",
+  "satellite-api.open-meteo.com": "customer-satellite-api.open-meteo.com",
 };
 
 /** If an Open-Meteo key is configured, rewrite an Open-Meteo data URL to the

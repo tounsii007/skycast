@@ -49,6 +49,24 @@ export function hasHistoryData(value: unknown): boolean {
   }).length >= 7;
 }
 
+/** A solar (PV) page needs a real clear-sky reference plus a usable daytime irradiance series —
+ *  enough daylight hours carrying both observed and clear-sky GHI that the cloud-loss and
+ *  yield figures are meaningful, not a sliver of night-time zeros. Keyed on the raw SolarData
+ *  (from getSolarDirect) so metadata's index gate and the render agree. */
+export function hasSolarData(value: unknown): boolean {
+  const solar = record(value);
+  const hours = solar?.hours;
+  const days = solar?.days;
+  if (!Array.isArray(hours) || !Array.isArray(days) || days.length < 3) return false;
+  // Daytime hours that carry BOTH a clear-sky reference and an actual GHI reading.
+  const usableDaylight = hours.filter((item) => {
+    const h = record(item);
+    return !!h && h.isDay === true && finite(h.ghiClear) && finite(h.ghi);
+  }).length;
+  // A day's worth of daylight samples clears the bar (well over a single day's ~8–14 h).
+  return usableDaylight >= 6;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

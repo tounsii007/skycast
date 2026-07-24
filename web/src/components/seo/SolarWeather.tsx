@@ -1,0 +1,318 @@
+// Locale-aware solar / PV forecast page body — rendered by both /solar-weather/<…> (en) and
+// /<lang>/solar-weather/<…>. Server component, ISR. Turns Open-Meteo irradiance (forecast
+// models worldwide + EUMETSAT/JMA satellite where covered) into what a PV owner reads: today's
+// expected yield per kWp, the cloud-caused loss, the best self-consumption window, an hourly
+// output curve, a 7-day outlook and — where satellites reach — an observed-vs-forecast nowcast.
+// All numbers come from the pure analyzeSolar() so they stay testable and consistent.
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getSolarCached } from "@/lib/seo/solar-cached";
+import { hasSolarData } from "@/lib/seo/data-quality";
+import { analyzeSolar, defaultSolarSystem, type SkyClass, type SolarAnalysis } from "@/lib/solar";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { RingGauge } from "@/components/dashboard/MetricViz";
+import { fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+const HOME_KWP = 5; // the household example the copy multiplies the specific yield by
+
+// Sky-class → accent colour (a warm ramp from clear gold to overcast slate).
+const SKY_COLOR: Record<SkyClass, string> = {
+  clear: ACCENTS.hot,
+  partly: ACCENTS.warn,
+  cloudy: ACCENTS.info,
+  overcast: ACCENTS.cold,
+};
+
+const round = (n: number) => Math.round(n);
+const hm = (iso: string | null): string => (iso ? iso.slice(11, 16) : "—");
+
+export async function SolarWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const proHref = `${prefix}/professional-weather`;
+  const path = `${prefix}/solar-weather/${slug.join("/")}`;
+  const n1 = (v: number) => fmtNum(v, bcp, { maximumFractionDigits: 1 });
+
+  // Shared per-request fetch (see solar-cached) — generateMetadata already probed this and
+  // noindexed the page if it is null, so there is no second upstream call here.
+  const data = await getSolarCached(city.lat, city.lon);
+  if (!data || !hasSolarData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
+      </div>
+    );
+  }
+
+  const a: SolarAnalysis = analyzeSolar(data);
+  const sys = a.system;
+  const skyClass = a.current.skyClass;
+  const skyColor = skyClass ? SKY_COLOR[skyClass] : ACCENTS.info;
+  const skyLabel = skyClass ? ps(lang, `solar.sky.${skyClass}`) : "—";
+  const kt = a.current.clearSkyIndex; // 0–1
+  const yieldToday = a.today.productionKwhPerKwp;
+  const clearSky = a.today.clearSkyKwhPerKwp;
+  const loss = a.today.cloudLossPct;
+  const home = yieldToday * HOME_KWP;
+  const prPct = `${Math.round(sys.performanceRatio * 100)}%`;
+
+  // Header summary: sky + today's specific yield + cloud loss, factual and localized.
+  const summary = a.current.isDay
+    ? `${skyLabel} · ${ps(lang, "solar.specificYield")} ${n1(yieldToday)} kWh/kWp · ${ps(lang, "solar.cloudLoss")} ${loss}%`
+    : `${ps(lang, "solar.night")} ${ps(lang, "solar.specificYield")} ${n1(yieldToday)} kWh/kWp.`;
+
+  // Today's output curve — one bar per daylight hour, height ∝ output, coloured by that hour's
+  // clear-sky index. Reuses the AQI page's interactive strip (client tooltip, SSR bars/labels).
+  const peakP = Math.max(0.001, a.today.peakPowerKwPerKwp);
+  const curveBars: HourBar[] = a.today.hours.map((h) => {
+    const hourKt = h.ghiClear > 0 ? Math.min(1, h.ghi / h.ghiClear) : 0;
+    const cls: SkyClass = hourKt >= 0.75 ? "clear" : hourKt >= 0.5 ? "partly" : hourKt >= 0.25 ? "cloudy" : "overcast";
+    return {
+      t: h.time,
+      pct: Math.max(4, Math.round((h.powerKwPerKwp / peakP) * 100)),
+      color: SKY_COLOR[cls],
+      label: `${hm(h.time)} · ${fmtNum(h.ghi, bcp)} W/m² · ${n1(h.powerKwPerKwp)} kW/kWp`,
+    };
+  });
+
+  // 7-day outlook bars.
+  const maxProd = Math.max(0.001, ...a.daily.map((d) => d.productionKwhPerKwp));
+  const weekdayFmt = new Intl.DateTimeFormat(bcp, { weekday: "short" });
+  const dayName = (date: string) => weekdayFmt.format(new Date(`${date}T12:00:00`));
+
+  // Irradiance components (now).
+  const components: Array<{ key: string; value: number | null }> = [
+    { key: "solar.gti", value: a.current.gti },
+    { key: "solar.dni", value: a.current.dni },
+    { key: "solar.dhi", value: a.current.dhi },
+    { key: "solar.ghi", value: a.current.ghi },
+  ];
+
+  const faqs = [
+    {
+      q: ps(lang, "solar.faqQ1", { city: cityName }),
+      a: ps(lang, "solar.faqA1", { city: cityName, yield: n1(yieldToday), home: n1(home), kwp: HOME_KWP, loss }),
+    },
+    {
+      q: ps(lang, "solar.faqQ2", { city: cityName }),
+      a: a.today.bestWindow
+        ? ps(lang, "solar.bestWindowBody", { start: hm(a.today.bestWindow.startTime), end: hm(a.today.bestWindow.endTime), share: a.today.bestWindow.sharePct })
+        : ps(lang, "solar.night"),
+    },
+    { q: ps(lang, "solar.faqQ3"), a: ps(lang, "solar.faqA3") },
+  ];
+
+  const updatedIso = new Date().toISOString();
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: ps(lang, "solar.breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: `${city.name} Solar Forecast`, dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} solar irradiance & PV yield forecast`,
+      description: `Live solar irradiance (GHI, DNI, diffuse and plane-of-array) and modelled PV yield per kWp for ${city.name}, ${country}, with cloud losses, the best self-consumption window and a 7-day production outlook.`,
+      path,
+      temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 7 * 864e5).toISOString()}`,
+      spatialPlace: `${city.name}, ${country}`,
+      variables: ["Global horizontal irradiance GHI (W/m²)", "Direct normal irradiance DNI (W/m²)", "Diffuse horizontal irradiance (W/m²)", "Global tilted irradiance GTI (W/m²)", "PV specific yield (kWh/kWp)", "Sunshine duration (h)"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  const Tile = ({ label, value, unit, color, big }: { label: string; value: string; unit?: string; color?: string; big?: boolean }) => (
+    <div className="metric-tile px-3.5 py-3">
+      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className={`tnum mt-1 font-semibold ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
+        {value}
+        {unit && <span className="ms-1 text-[11px] font-normal text-ink-dim">{unit}</span>}
+      </div>
+    </div>
+  );
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{ps(lang, "solar.breadcrumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityName, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.nowHeading")}</h2>
+        <div className="flex flex-wrap items-center gap-4">
+          {/* Clear-sky index as a ring (how close to a clear sky the sun is right now). */}
+          <span className="relative grid size-16 shrink-0 place-items-center">
+            <RingGauge value={kt != null ? kt * 100 : 0} max={100} color={skyColor} size={64} />
+            <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: skyColor }}>
+              {kt != null ? `${round(kt * 100)}%` : "—"}
+            </span>
+          </span>
+          <div className="min-w-0">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.skyNow")}</div>
+            <div className="text-lg font-semibold text-ink">{skyLabel}</div>
+            <div className="text-xs text-ink-dim">{ps(lang, "solar.clearSkyIndex")} {kt != null ? n1(kt) : "—"}</div>
+          </div>
+          <div className="ms-auto grid grid-cols-2 gap-2.5">
+            <Tile label={ps(lang, "solar.irradiance")} value={a.current.ghi != null ? fmtNum(a.current.ghi, bcp) : "—"} unit="W/m²" color={skyColor} />
+            <Tile label={ps(lang, "solar.powerNow")} value={a.current.powerKwPerKwp != null ? n1(a.current.powerKwPerKwp) : "—"} unit="kW/kWp" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Today's expected production ──────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.productionHeading")}</h2>
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          <div>
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.specificYield")}</div>
+            <div className="tnum text-4xl font-bold tracking-tight" style={{ color: ACCENTS.hot }}>
+              {n1(yieldToday)} <span className="text-lg font-medium text-ink-dim">kWh/kWp</span>
+            </div>
+            <div className="mt-1 text-xs text-ink-dim">{ps(lang, "solar.householdNote", { kwp: HOME_KWP, kwh: n1(home) })}</div>
+          </div>
+          <div className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <Tile label={ps(lang, "solar.clearSkyPotential")} value={n1(clearSky)} unit="kWh/kWp" />
+            <Tile label={ps(lang, "solar.cloudLoss")} value={`${loss}%`} color={loss > 25 ? ACCENTS.warn : ACCENTS.good} />
+            <Tile label={ps(lang, "solar.sunshine")} value={n1(a.today.sunshineHours)} unit="h" />
+            <Tile label={ps(lang, "solar.peakPower")} value={n1(a.today.peakPowerKwPerKwp)} unit="kW/kWp" />
+          </div>
+        </div>
+
+        {/* Actual-vs-clear-sky potential bar (the "cloud loss" made visual). */}
+        {clearSky > 0 && (
+          <div className="mt-5" dir="ltr">
+            <div className="h-3 w-full overflow-hidden rounded-full" style={{ background: tint(ACCENTS.hot, 12) }}>
+              <div className="h-full rounded-full" style={{ width: `${Math.max(2, Math.min(100, (yieldToday / clearSky) * 100))}%`, background: `linear-gradient(to right, ${ACCENTS.warn}, ${ACCENTS.hot})` }} />
+            </div>
+            <div className="mt-1 flex justify-between text-[10px] tnum text-ink-dim">
+              <span>{n1(yieldToday)} kWh/kWp</span>
+              <span>{ps(lang, "solar.clearSkyPotential")} {n1(clearSky)}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Best self-consumption window callout. */}
+        {a.today.bestWindow && (
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl px-3.5 py-3" style={{ background: tint(ACCENTS.hot, 10) }}>
+            <span aria-hidden="true" className="mt-0.5 text-lg leading-none">☀️</span>
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-ink">{ps(lang, "solar.bestWindowHeading")}</div>
+              <div className="text-xs text-ink-soft">{ps(lang, "solar.bestWindowBody", { start: hm(a.today.bestWindow.startTime), end: hm(a.today.bestWindow.endTime), share: a.today.bestWindow.sharePct })}</div>
+            </div>
+          </div>
+        )}
+
+        {/* Today's hourly output curve. */}
+        {curveBars.length >= 2 && <HourlyBarStrip heading={ps(lang, "solar.curveHeading")} bars={curveBars} />}
+      </section>
+
+      {/* ── 7-day production outlook ─────────────────────────────────────────── */}
+      {a.daily.length >= 2 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
+          <div className="flex items-end justify-between gap-2" dir="ltr">
+            {a.daily.map((d, i) => (
+              <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                <span className="tnum text-[11px] font-semibold text-ink">{n1(d.productionKwhPerKwp)}</span>
+                <div className="flex h-28 w-full items-end justify-center">
+                  <div
+                    className="w-full max-w-[2.75rem] rounded-t-md"
+                    style={{ height: `${Math.max(6, (d.productionKwhPerKwp / maxProd) * 100)}%`, background: i === 0 ? `linear-gradient(to top, ${ACCENTS.warn}, ${ACCENTS.hot})` : tint(ACCENTS.hot, 45) }}
+                    title={`${dayName(d.date)} · ${n1(d.productionKwhPerKwp)} kWh/kWp · ${n1(d.sunshineHours)} h`}
+                  />
+                </div>
+                <span className="text-[10px] font-medium capitalize text-ink-soft">{dayName(d.date)}</span>
+                <span className="tnum text-[9px] text-ink-dim">{n1(d.sunshineHours)} h</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 text-[10px] text-ink-dim">kWh/kWp · {ps(lang, "solar.sunshine")}</div>
+        </section>
+      )}
+
+      <AdInArticle />
+
+      {/* ── Irradiance components now ────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "solar.componentsHeading")}</h2>
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {components.map((c) => (
+            <Tile key={c.key} label={ps(lang, c.key)} value={c.value != null ? fmtNum(c.value, bcp) : "—"} unit="W/m²" />
+          ))}
+        </dl>
+      </section>
+
+      {/* ── Satellite nowcast (where covered) ────────────────────────────────── */}
+      {a.satellite && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
+            <span aria-hidden="true">🛰️</span>{ps(lang, "solar.satelliteHeading")}
+          </h2>
+          <div className="flex flex-wrap items-center gap-4">
+            <Tile label={ps(lang, "solar.observed")} value={fmtNum(a.satellite.ghi, bcp)} unit="W/m²" color={SKY_COLOR[a.satellite.skyClass]} big />
+            <Tile label={ps(lang, "solar.clearSkyIndex")} value={n1(a.satellite.clearSkyIndex)} />
+            <div className="rounded-2xl px-3.5 py-2 text-sm font-medium" style={{ background: tint(a.satellite.forecastDeviationPct != null && a.satellite.forecastDeviationPct >= 0 ? ACCENTS.good : ACCENTS.warn, 12) }}>
+              {a.satellite.forecastDeviationPct == null
+                ? ps(lang, "solar.vsForecastOn")
+                : a.satellite.forecastDeviationPct >= 0
+                  ? ps(lang, "solar.vsForecastSunnier", { pct: a.satellite.forecastDeviationPct })
+                  : ps(lang, "solar.vsForecastCloudier", { pct: Math.abs(a.satellite.forecastDeviationPct) })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Modelled array + cross-links ─────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "solar.systemHeading")}</h2>
+        <dl className="grid grid-cols-3 gap-2.5">
+          <Tile label={ps(lang, "solar.tilt")} value={`${sys.tilt}°`} />
+          <Tile label={ps(lang, "solar.orientation")} value={ps(lang, sys.azimuth === 0 ? "solar.orientation.south" : "solar.orientation.north")} />
+          <Tile label="Performance ratio" value={prPct} />
+        </dl>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={proHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.proBoardLink")}</Link>
+        </div>
+      </section>
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "solar.source", { pr: prPct })}</p>
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}
