@@ -131,6 +131,52 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  "climate-risk": {
+    app: {
+      name: "Climate Risk Profile",
+      path: "/climate-risk",
+      description:
+        "City climate-change risk profile to 2050: how heat, tropical nights, drought, heavy rain, frost, cooling and heating demand, growing season and soil moisture are projected to shift, from downscaled CMIP6 climate models.",
+      features: [
+        "Heat & tropical-night trend to 2050",
+        "Drought, heavy-rain & precipitation outlook",
+        "Cooling vs heating energy demand",
+        "Growing season & soil-moisture shift",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The climate-risk view is a forward-looking profile for a city: instead of the last few decades, it shows how the everyday climate is projected to change by 2050. It compares a 1991–2020 baseline against a 2021–2050 projection from a downscaled CMIP6 climate model and grades each indicator — for travellers, home-buyers, gardeners, energy planning and city comparisons. Three themes:",
+        groups: [
+          { label: "Heat & comfort", text: "Hot days, tropical nights and cooling-versus-heating demand — how much hotter, and how the seasonal energy balance tips from heating toward cooling." },
+          { label: "Water & drought", text: "Annual precipitation, the longest dry spell, heavy-rain days and topsoil moisture — the swing between too little and too much water." },
+          { label: "Frost & growing season", text: "Frost days and the length of the growing season, the two shifts that most change gardening, agriculture and pests." },
+        ],
+      },
+      de: {
+        lead: "Die Klimarisiko-Ansicht ist ein vorausschauendes Profil für eine Stadt: nicht die letzten Jahrzehnte, sondern wie sich das Alltagsklima bis 2050 voraussichtlich verändert. Sie vergleicht eine Referenzperiode 1991–2020 mit einer Projektion 2021–2050 aus einem herunterskalierten CMIP6-Klimamodell und bewertet jeden Indikator — für Reisende, Immobilieninteressenten, Gartenbesitzer, Energieplanung und Städtevergleiche. Drei Themen:",
+        groups: [
+          { label: "Hitze & Komfort", text: "Hitzetage, Tropennächte und Kühl- gegenüber Heizbedarf — wie viel heißer es wird und wie die saisonale Energiebilanz vom Heizen zum Kühlen kippt." },
+          { label: "Wasser & Trockenheit", text: "Jahresniederschlag, längste Trockenperiode, Starkregentage und Bodenfeuchte — das Pendeln zwischen zu wenig und zu viel Wasser." },
+          { label: "Frost & Vegetation", text: "Frosttage und die Länge der Vegetationsperiode, die beiden Verschiebungen, die Garten, Landwirtschaft und Schädlinge am stärksten verändern." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What does the climate-risk profile show?", a: "It compares two 30-year climate windows for a place — a 1991–2020 baseline and a 2021–2050 projection — and grades how key indicators (heat, tropical nights, drought, heavy rain, frost, cooling and heating demand, growing season and soil moisture) are set to shift by mid-century." },
+        { q: "Is this a forecast?", a: "No. It is a climate projection, not a weather forecast. It shows a plausible mid-century scenario from a physical climate model; read the direction and relative strength of each shift as the signal, not the exact number for a given year." },
+        { q: "Where does the data come from?", a: "From Open-Meteo's downscaled CMIP6 climate API — high-resolution (~20 km) regional climate models running from 1950 to 2050. Indicators follow standard ETCCDI threshold-day and WMO degree-day definitions." },
+        { q: "Who is this useful for?", a: "Travellers weighing a destination's future summers, home-buyers and renters assessing a location, gardeners and growers planning for a longer season, and anyone sizing heating or cooling for the decades ahead." },
+      ],
+      de: [
+        { q: "Was zeigt das Klimarisiko-Profil?", a: "Es vergleicht zwei 30-Jahres-Klimafenster eines Orts — eine Referenzperiode 1991–2020 und eine Projektion 2021–2050 — und bewertet, wie sich zentrale Indikatoren (Hitze, Tropennächte, Trockenheit, Starkregen, Frost, Kühl- und Heizbedarf, Vegetationsperiode und Bodenfeuchte) bis zur Jahrhundertmitte verschieben." },
+        { q: "Ist das eine Vorhersage?", a: "Nein. Es ist eine Klimaprojektion, keine Wettervorhersage. Sie zeigt ein plausibles Szenario der Jahrhundertmitte aus einem physikalischen Klimamodell; lesen Sie Richtung und relative Stärke jeder Verschiebung als Signal, nicht die exakte Zahl eines einzelnen Jahres." },
+        { q: "Woher stammen die Daten?", a: "Aus der herunterskalierten CMIP6-Klima-API von Open-Meteo — hochauflösende (~20 km) regionale Klimamodelle von 1950 bis 2050. Die Indikatoren folgen den etablierten ETCCDI-Schwellentag- und WMO-Gradtag-Definitionen." },
+        { q: "Für wen ist das nützlich?", a: "Für Reisende, die die künftigen Sommer eines Ziels abwägen, für Immobilieninteressenten und Mieter zur Standortbewertung, für Gartenbesitzer, die mit einer längeren Saison planen, und für alle, die Heizung oder Kühlung für die kommenden Jahrzehnte dimensionieren." },
+      ],
+    },
+  },
   history: {
     app: {
       name: "Weather History",
