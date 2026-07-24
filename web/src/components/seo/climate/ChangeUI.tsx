@@ -220,6 +220,110 @@ export function SeasonWarmingBars({ seasons }: { seasons: SeasonChange[] }) {
   );
 }
 
+/* --------------------------- model-spread range ---------------------------- */
+
+/** Horizontal bar spanning the model range (deltaLow…deltaHigh) with the ensemble-mean
+ *  marker — a compact "how much do the models disagree" visual for the deep pages. */
+export function ModelRangeBar({ metric, unit }: { metric: ProjMetric; unit: string }) {
+  const lo = Math.min(metric.deltaLow, 0);
+  const hi = Math.max(metric.deltaHigh, 0);
+  const span = Math.max(0.001, hi - lo);
+  const pct = (v: number) => ((v - lo) / span) * 100;
+  return (
+    <div>
+      <div className="relative h-6 rounded-full bg-white/[0.05]">
+        {/* zero reference */}
+        <div className="absolute inset-y-0 w-px bg-white/20" style={{ left: `${pct(0)}%` }} />
+        {/* range */}
+        <div
+          className="absolute inset-y-1.5 rounded-full"
+          style={{ left: `${pct(metric.deltaLow)}%`, width: `${pct(metric.deltaHigh) - pct(metric.deltaLow)}%`, background: `color-mix(in srgb, ${toneColor.hot} 45%, transparent)` }}
+        />
+        {/* mean marker */}
+        <div className="absolute inset-y-0 flex items-center" style={{ left: `${pct(metric.delta)}%` }}>
+          <div className="h-4 w-1 -translate-x-1/2 rounded bg-[var(--color-hot)]" />
+        </div>
+      </div>
+      <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
+        <span className="tnum">{signed(metric.deltaLow)}{unit}</span>
+        <span className="tnum font-semibold text-ink-soft">mean {signed(metric.delta)}{unit}</span>
+        <span className="tnum">{signed(metric.deltaHigh)}{unit}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ compare bars ------------------------------- */
+
+export interface CompareItem {
+  label: string;
+  baseline: number;
+  future: number;
+  unit?: string;
+}
+
+/** Paired baseline-vs-future bars for a set of indicators, sharing one scale — the
+ *  "typical year now vs mid-century" comparison used on heat-risk / rainfall pages. */
+export function CompareBars({ items, tone = "hot" }: { items: CompareItem[]; tone?: Tone }) {
+  const max = Math.max(1, ...items.flatMap((i) => [i.baseline, i.future]));
+  const color = toneColor[tone];
+  return (
+    <div className="space-y-3">
+      {items.map((it) => (
+        <div key={it.label}>
+          <div className="flex items-baseline justify-between text-xs">
+            <span className="text-ink-soft">{it.label}</span>
+            <span className="tnum text-ink-dim">
+              {Math.round(it.baseline)}{it.unit ?? ""} <span className="opacity-50">→</span> <span className="font-semibold text-ink">{Math.round(it.future)}{it.unit ?? ""}</span>
+            </span>
+          </div>
+          <div className="mt-1 space-y-1">
+            <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.baseline / max) * 100)}%`, background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} title={`Baseline ${Math.round(it.baseline)}`} />
+            <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.future / max) * 100)}%`, background: color }} title={`Future ${Math.round(it.future)}`} />
+          </div>
+        </div>
+      ))}
+      <div className="flex gap-4 pt-1 text-[10px] text-ink-dim">
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} /> baseline</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: color }} /> 2031–2050</span>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------- seasonal precip bars -------------------------- */
+
+/** Per-season precipitation % change as diverging bars (green wetter / amber drier),
+ *  centred on a zero line — the seasonal-shift visual for the rainfall page. */
+export function SeasonPrecipBars({ seasons }: { seasons: SeasonChange[] }) {
+  const maxPct = Math.max(10, ...seasons.map((s) => Math.abs(s.precipPct ?? 0)));
+  return (
+    <div className="space-y-2">
+      {seasons.map((s) => {
+        const pct = s.precipPct ?? 0;
+        const wetter = pct >= 0;
+        return (
+          <div key={s.season} className="flex items-center gap-3">
+            <span className="w-16 shrink-0 text-[11px] text-ink-dim">{SEASON_LABEL[s.season]}</span>
+            <div className="relative h-5 flex-1">
+              <div className="absolute inset-y-0 left-1/2 w-px bg-white/20" />
+              <div
+                className="absolute inset-y-0.5 rounded"
+                style={{
+                  left: wetter ? "50%" : `${50 - (Math.abs(pct) / maxPct) * 50}%`,
+                  width: `${(Math.abs(pct) / maxPct) * 50}%`,
+                  background: wetter ? "var(--color-info)" : "var(--color-warn)",
+                }}
+              />
+            </div>
+            <span className="tnum w-12 shrink-0 text-right text-xs font-semibold text-ink">{pct > 0 ? "+" : ""}{pct}%</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* -------------------------------- section ---------------------------------- */
 
 /** Consistent glass section wrapper for the climate-change pages. */
