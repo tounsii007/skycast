@@ -28,7 +28,7 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" lang={lang} />
       <ViewIntro view="travel" lang={lang} />
       <ExploreSection lang={lang} />
-      <TravelExplorer />
+      <TravelExplorer lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="travel" lang={lang} />

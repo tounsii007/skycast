@@ -88,7 +88,15 @@ describe("the components use the language they are given", () => {
     // /<lang>/travel-weather ("Best-weather destinations today" under a Spanish H1).
     const src = read("src/components/travel/ExploreSection.tsx");
     expect(src).toMatch(/lang \? tFor\(lang\) : loc\.t/);
-    expect(read("src/app/[lang]/travel-weather/page.tsx")).toMatch(/<ExploreSection lang=\{lang\}/);
+    const route = read("src/app/[lang]/travel-weather/page.tsx");
+    expect(route).toMatch(/<ExploreSection lang=\{lang\}/);
+    // TravelExplorer's category tabs and filter chips render at SSR too (only the ranked grid is
+    // skeleton-gated), so it takes the same lang override — otherwise the tabs stayed English
+    // right below the localized heading.
+    const explorer = read("src/components/travel/TravelExplorer.tsx");
+    expect(explorer).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(explorer).toMatch(/lang \? localeTag\(lang\) : loc\.tag/);
+    expect(route).toMatch(/<TravelExplorer lang=\{lang\}/);
   });
 
   it("explore.title / explore.sub exist in every SEO language", () => {

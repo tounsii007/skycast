@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
@@ -241,9 +241,17 @@ const CAT_ICON_CLASS: Record<Cat, string> = {
   industrial: "text-[#9fb2d0]",
 };
 
-export function TravelExplorer() {
+// `lang` (optional): the localized /<lang>/travel-weather route passes it. The category tab bar
+// and the region/distance filter chips render unconditionally at SSR (only the ranked grid below
+// is skeleton-gated), so their labels leaked English on every /<lang>/ URL — useLocale() returns
+// "en" during SSR. Overriding t/tag/code once here localizes every SSR-visible label at the
+// source. The un-prefixed /travel-weather omits it and keeps the client-localized behaviour.
+export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const { units, setPlace, place, toggleFavorite, isFavorite } = useLocation();
-  const { t, tag, code } = useLocale();
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const t = lang ? tFor(lang) : loc.t;
+  const tag = lang ? localeTag(lang) : loc.tag;
   const router = useRouter();
   // One pointer handler shared across every ranked card (only one is hovered at
   // a time) — drives the spotlight edge's --mx/--my so the hotspot follows the
