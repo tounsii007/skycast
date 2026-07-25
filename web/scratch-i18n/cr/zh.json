@@ -1,0 +1,156 @@
+{
+  "crumb": "气候风险",
+  "hubTitle": "至 2050 年的气候风险概况",
+  "hubLead": "面向未来的气候概况，适用于世界上任何城市：高温、热带夜、干旱、强降水、霜冻、制冷与采暖需求、生长季和土壤湿度到本世纪中叶预计将如何变化——基于降尺度 CMIP6 气候模型。选择一个城市即可查看其风险概况。",
+  "hubCities": "主要城市",
+  "hubMetaTitle": "气候风险概况 — 各城市气候至 2050 年如何变化",
+  "hubMetaDesc": "逐城市的气候变化风险：至 2050 年预估的高温、热带夜、干旱、强降水、制冷与采暖需求、生长季和土壤湿度——基于降尺度 CMIP6 气候模型。",
+  "h1": "气候风险概况 — {city}，{country}",
+  "metaTitle": "{city}气候风险（至 2050 年）— 高温、干旱与降水展望",
+  "metaDesc": "{city}（{country}）的气候到 2050 年预计将如何变化：高温和热带夜趋势、干旱和强降水风险、制冷与采暖需求、生长季和土壤湿度——基于降尺度 CMIP6 气候模型。",
+  "summaryLead": "到 2050 年，{city}（{country}）的气候年均气温预计将升高约 {warming}°C，此为 {b1}–{b2} 年基准期与来自 {model} 的 {f1}–{f2} 年预估相比较的结果。",
+  "summaryShifts": " 最明显的变化：{movers}。",
+  "assessTitle": "这对{city}意味着什么",
+  "assessBody": "到本世纪中叶，{city}面临的最强烈的预估压力是{hazards}。{easing}",
+  "assessEasing": " 在同一时期，也有一些压力趋于缓和：{easing}。",
+  "heroEyebrow": "至 {year} 年的预估升温",
+  "heroSub": "年均值，{b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n} 个模型的共识",
+  "stripesCaption": "年均气温 · 变暖条纹",
+  "stripesAria": "{city}的年均气温，{y1} 至 {y2} 年，由冷蓝到暖红",
+  "hazardsChip": "项风险上升",
+  "easingChip": "项趋缓",
+  "groupHeat": "高温与舒适度",
+  "groupWater": "水分与干旱",
+  "groupFrost": "霜冻与生长季",
+  "metrics": {
+    "meanTemp": {
+      "label": "年均气温",
+      "sub": "全年平均"
+    },
+    "heat": {
+      "label": "高温日",
+      "sub": "日最高气温 ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "热带夜",
+      "sub": "日最低气温 ≥ 20 °C"
+    },
+    "frost": {
+      "label": "霜冻日",
+      "sub": "日最低气温 < 0 °C"
+    },
+    "precip": {
+      "label": "年降水量",
+      "sub": "总降雨量"
+    },
+    "drought": {
+      "label": "最长连续干旱期",
+      "sub": "连续日降水 < 1 mm"
+    },
+    "heavyRain": {
+      "label": "强降水日",
+      "sub": "日降水量 ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "制冷需求",
+      "sub": "高于 18 °C 的度日"
+    },
+    "heating": {
+      "label": "采暖需求",
+      "sub": "低于 18 °C 的度日"
+    },
+    "growingSeason": {
+      "label": "生长季",
+      "sub": "气温高于 5 °C 的天数"
+    },
+    "soilMoisture": {
+      "label": "表层土壤湿度",
+      "sub": "0–10 cm 体积含水量均值"
+    },
+    "veryHot": {
+      "label": "极端高温日",
+      "sub": "日最高气温 ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "热应激日",
+      "sub": "≥ 30 °C 且湿度 ≥ 60 %"
+    },
+    "aridity": {
+      "label": "水量平衡",
+      "sub": "年降水量 − 蒸发量"
+    },
+    "fireRisk": {
+      "label": "火险天气日",
+      "sub": "高温、干燥且多风"
+    },
+    "snow": {
+      "label": "年降雪量",
+      "sub": "总降雪量"
+    }
+  },
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "急剧上升",
+      "word": "急剧增加"
+    },
+    "strong-increase": {
+      "phrase": "大幅上升",
+      "word": "大幅增加"
+    },
+    "increase": {
+      "phrase": "上升",
+      "word": "增加"
+    },
+    "slight-increase": {
+      "phrase": "略有上升",
+      "word": "略有增加"
+    },
+    "stable": {
+      "phrase": "变化不大",
+      "word": "基本稳定"
+    },
+    "slight-decrease": {
+      "phrase": "略有下降",
+      "word": "略有减少"
+    },
+    "decrease": {
+      "phrase": "下降",
+      "word": "减少"
+    },
+    "strong-decrease": {
+      "phrase": "大幅下降",
+      "word": "大幅减少"
+    },
+    "very-strong-decrease": {
+      "phrase": "急剧下降",
+      "word": "急剧减少"
+    }
+  },
+  "senseAdverse": "风险上升",
+  "senseBenign": "趋缓",
+  "senseNeutral": "变动",
+  "fromLabel": "自 {v}",
+  "agreeLabel": "{m} 个模型中有 {n} 个在变化方向上一致",
+  "howTitle": "这些数据是如何计算的",
+  "howBody": "为 {city} 从 Open-Meteo 的降尺度 CMIP6 气候模型（{models}）中提取两个 30 年窗口，分辨率约为 20 km：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。每个指标按年计算，并在其窗口内取平均{consensus}——阈值日的计数遵循标准的 ETCCDI 定义（“高温日”指日最高气温达到 30 °C 或以上，“热带夜”指日最低气温达到 20 °C 或以上），制冷/采暖需求则采用以 18 °C 为基准的度日。气候预估是一种合理的情景，而非预报：应将每项变化的方向和相对强度视为信号，而非精确数值。",
+  "howConsensus": "，再对各模型取平均以得出共识值",
+  "moreTitle": "更多关于{city}的内容",
+  "linkForecast": "天气预报",
+  "linkClimate": "气候平均值",
+  "linkBestTime": "最佳出行时间",
+  "footer": "气候变化指标来自降尺度 CMIP6 模型 · 数据：Open-Meteo 气候 API。",
+  "fallbackLead": "{city}的 2050 年气候预估正在准备中——在此期间，请浏览实时预报和长期气候平均值。",
+  "modelSingle": "{model} 气候模型",
+  "modelMulti": "由 {n} 个模型组成的 CMIP6 共识",
+  "faqWarmQ": "到 2050 年{city}会升温多少？",
+  "faqWarmA": "降尺度 CMIP6 预估显示，{city}的年均升温在 {b1}–{b2} 年基准期与 {f1}–{f2} 年期间之间约为 {warming}°C，数据来自 {model}。",
+  "faqHeatQ": "{city}的高温日会增多吗？",
+  "faqHeatA": "高温日（日最高气温达到 30 °C 或以上）预计将从基准期每年约 {base} 天增加到本世纪中叶的 {fut} 天——{word}。",
+  "faqTropQ": "{city}的热带夜在增多吗？",
+  "faqTropA": "热带夜（气温保持在 20 °C 或以上）每年从约 {base} 天变为 {fut} 天——{word}——这对睡眠、健康和夜间降温都很重要。",
+  "faqCoolQ": "{city}的制冷能源需求如何变化？",
+  "faqCoolA": "制冷度日（空调需求的替代指标）从约 {base} 变为 {fut}——{word}——同时采暖需求下降。",
+  "faqSrcQ": "这些气候风险数据来自哪里？",
+  "faqSrcA": "它比较了来自 Open-Meteo 降尺度 CMIP6 气候 API（{model}，分辨率约 20 km）的两个 30 年窗口：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。各指标遵循标准的 ETCCDI 阈值日定义和 WMO 度日定义。"
+}

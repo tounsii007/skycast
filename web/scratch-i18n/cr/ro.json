@@ -1,0 +1,156 @@
+{
+  "crumb": "Risc climatic",
+  "hubTitle": "Profiluri de risc climatic până în 2050",
+  "hubLead": "Un profil climatic prospectiv pentru orice oraș din lume: cum se preconizează că se vor modifica până la mijlocul secolului canicula, nopțile tropicale, seceta, ploile abundente, înghețul, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului — pe baza modelelor climatice CMIP6 regionalizate. Alegeți un oraș pentru a-i vedea profilul de risc.",
+  "hubCities": "Orașe mari",
+  "hubMetaTitle": "Profiluri de risc climatic — Cum se schimbă clima oricărui oraș până în 2050",
+  "hubMetaDesc": "Riscul schimbărilor climatice, oraș cu oraș: canicula, nopțile tropicale, seceta, ploile abundente, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului preconizate până în 2050 — pe baza modelelor climatice CMIP6 regionalizate.",
+  "h1": "Profil de risc climatic — {city}, {country}",
+  "metaTitle": "Risc climatic {city} până în 2050 — Caniculă, secetă și precipitații",
+  "metaDesc": "Cum se preconizează că se va schimba clima orașului {city}, {country} până în 2050: tendințe privind canicula și nopțile tropicale, riscul de secetă și de ploi abundente, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului — pe baza modelelor climatice CMIP6 regionalizate.",
+  "summaryLead": "Până în 2050, clima orașului {city}, {country} se preconizează că se va încălzi cu circa {warming} °C în media anuală, comparând o perioadă de referință {b1}–{b2} cu o proiecție {f1}–{f2} din {model}.",
+  "summaryShifts": " Cele mai clare schimbări: {movers}.",
+  "heroEyebrow": "Încălzire preconizată până în {year}",
+  "heroSub": "media anuală, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "consens din {n} modele",
+  "stripesCaption": "Temperatura medie anuală · dungi de încălzire",
+  "stripesAria": "Temperatura medie anuală pentru {city}, din {y1} până în {y2}, de la albastru rece la roșu cald",
+  "hazardsChip": "riscuri în creștere",
+  "easingChip": "în atenuare",
+  "groupHeat": "Caniculă și confort",
+  "groupWater": "Apă și secetă",
+  "groupFrost": "Îngheț și perioada de vegetație",
+  "metrics": {
+    "meanTemp": {
+      "label": "Temperatura medie anuală",
+      "sub": "media anuală"
+    },
+    "heat": {
+      "label": "Zile caniculare",
+      "sub": "maxima zilnică ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Nopți tropicale",
+      "sub": "minima zilnică ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Zile de îngheț",
+      "sub": "minima zilnică < 0 °C"
+    },
+    "precip": {
+      "label": "Precipitații anuale",
+      "sub": "cantitatea totală"
+    },
+    "drought": {
+      "label": "Cea mai lungă perioadă secetoasă",
+      "sub": "zile consecutive < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Zile cu ploi abundente",
+      "sub": "cantitatea zilnică ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Necesar de răcire",
+      "sub": "grade-zile peste 18 °C"
+    },
+    "heating": {
+      "label": "Necesar de încălzire",
+      "sub": "grade-zile sub 18 °C"
+    },
+    "growingSeason": {
+      "label": "Perioada de vegetație",
+      "sub": "zile peste 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Umiditatea solului de suprafață",
+      "sub": "media volumetrică 0–10 cm"
+    },
+    "veryHot": {
+      "label": "Zile de căldură extremă",
+      "sub": "maxima zilnică ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Zile de stres termic",
+      "sub": "≥ 30 °C cu umiditate ≥ 60 %"
+    },
+    "aridity": {
+      "label": "Bilanț hidric",
+      "sub": "precipitații anuale − evaporație"
+    },
+    "fireRisk": {
+      "label": "Zile cu risc de incendiu",
+      "sub": "cald, uscat și cu vânt"
+    },
+    "snow": {
+      "label": "Ninsori anuale",
+      "sub": "zăpadă totală"
+    }
+  },
+  "assessTitle": "Ce înseamnă asta pentru {city}",
+  "assessBody": "Până la mijlocul secolului, cele mai puternice presiuni proiectate pentru {city} sunt {hazards}.{easing}",
+  "assessEasing": " Unele presiuni se atenuează în aceeași perioadă: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "în creștere foarte puternică",
+      "word": "în creștere foarte puternică"
+    },
+    "strong-increase": {
+      "phrase": "în creștere puternică",
+      "word": "în creștere puternică"
+    },
+    "increase": {
+      "phrase": "în creștere",
+      "word": "în creștere"
+    },
+    "slight-increase": {
+      "phrase": "în ușoară creștere",
+      "word": "în ușoară creștere"
+    },
+    "stable": {
+      "phrase": "aproape neschimbat",
+      "word": "fără schimbări notabile"
+    },
+    "slight-decrease": {
+      "phrase": "în ușoară scădere",
+      "word": "în ușoară scădere"
+    },
+    "decrease": {
+      "phrase": "în scădere",
+      "word": "în scădere"
+    },
+    "strong-decrease": {
+      "phrase": "în scădere puternică",
+      "word": "în scădere puternică"
+    },
+    "very-strong-decrease": {
+      "phrase": "în scădere foarte puternică",
+      "word": "în scădere foarte puternică"
+    }
+  },
+  "senseAdverse": "Risc în creștere",
+  "senseBenign": "În atenuare",
+  "senseNeutral": "În schimbare",
+  "fromLabel": "de la {v}",
+  "agreeLabel": "{n} din {m} modele sunt de acord asupra direcției",
+  "howTitle": "Cum sunt calculate aceste valori",
+  "howBody": "Pentru {city} sunt extrase două ferestre de 30 de ani din modelele climatice CMIP6 regionalizate ale Open-Meteo ({models}), la o rezoluție de circa 20 km: o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Fiecare indicator este calculat pentru fiecare an și mediat pe fereastra sa{consensus} — numărătorile zilelor-prag urmează definițiile standard ETCCDI (o „zi caniculară” este o maximă zilnică de 30 °C sau mai mult, o „noapte tropicală” o minimă zilnică de 20 °C sau mai mult), iar necesarul de răcire / încălzire folosește grade-zile raportate la o bază de 18 °C. O proiecție climatică este un scenariu plauzibil, nu o prognoză: interpretați direcția și intensitatea relativă a fiecărei schimbări ca semnal, nu cifra exactă.",
+  "howConsensus": ", apoi mediat între modele pentru a obține un consens",
+  "moreTitle": "Mai multe despre {city}",
+  "linkForecast": "Prognoza meteo",
+  "linkClimate": "Medii climatice",
+  "linkBestTime": "Cea mai bună perioadă pentru vizită",
+  "footer": "Indicatori ai schimbărilor climatice din modele CMIP6 regionalizate · Date: API-ul climatic Open-Meteo.",
+  "fallbackLead": "Proiecția climatică pentru anul 2050 pentru {city} este în pregătire — între timp, explorați prognoza în timp real și mediile climatice pe termen lung.",
+  "modelSingle": "modelul climatic {model}",
+  "modelMulti": "un consens CMIP6 din {n} modele",
+  "faqWarmQ": "Cu cât se va încălzi {city} până în 2050?",
+  "faqWarmA": "Proiecțiile CMIP6 regionalizate estimează încălzirea în media anuală a orașului {city} la circa {warming} °C între perioada de referință {b1}–{b2} și perioada {f1}–{f2}, din {model}.",
+  "faqHeatQ": "Va avea {city} mai multe zile caniculare?",
+  "faqHeatA": "Zilele caniculare (maximă zilnică de 30 °C sau mai mult) se preconizează că vor crește de la circa {base} pe an în perioada de referință la {fut} până la mijlocul secolului — {word}.",
+  "faqTropQ": "Cresc nopțile tropicale în {city}?",
+  "faqTropA": "Nopțile tropicale (când temperatura rămâne la 20 °C sau peste) se modifică de la circa {base} la {fut} pe an — {word} — ceea ce contează pentru somn, sănătate și răcirea din timpul nopții.",
+  "faqCoolQ": "Cum se schimbă necesarul de energie pentru răcire în {city}?",
+  "faqCoolA": "Grade-zilele de răcire (o aproximare a necesarului de aer condiționat) trec de la circa {base} la {fut} — {word} — în timp ce necesarul de încălzire scade.",
+  "faqSrcQ": "De unde provin aceste date privind riscul climatic?",
+  "faqSrcA": "Compară două ferestre de 30 de ani din API-ul climatic CMIP6 regionalizat al Open-Meteo ({model}, rezoluție ~20 km): o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Indicatorii urmează definițiile standard ETCCDI pentru zilele-prag și WMO pentru grade-zile."
+}

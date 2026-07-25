@@ -1,0 +1,156 @@
+{
+  "crumb": "気候リスク",
+  "hubTitle": "2050年までの気候リスクプロファイル",
+  "hubLead": "世界のあらゆる都市に対応する、先を見据えた気候プロファイル。暑熱、熱帯夜、干ばつ、大雨、霜、冷房・暖房需要、生育期間、土壌水分が今世紀半ばまでにどう変化すると予測されるかを、ダウンスケールしたCMIP6気候モデルから示します。都市を選ぶと、そのリスクプロファイルが表示されます。",
+  "hubCities": "主要都市",
+  "hubMetaTitle": "気候リスクプロファイル — 各都市の気候が2050年までにどう変わるか",
+  "hubMetaDesc": "都市ごとの気候変動リスク。ダウンスケールしたCMIP6気候モデルによる、2050年までの暑熱、熱帯夜、干ばつ、大雨、冷房・暖房需要、生育期間、土壌水分の予測。",
+  "h1": "気候リスクプロファイル — {city}、{country}",
+  "metaTitle": "{city}の2050年気候リスク — 暑熱・干ばつ・降水の見通し",
+  "metaDesc": "{city}（{country}）の気候が2050年までにどう変化すると予測されるか。暑熱と熱帯夜の傾向、干ばつと大雨のリスク、冷房・暖房需要、生育期間と土壌水分を、ダウンスケールしたCMIP6気候モデルから示します。",
+  "summaryLead": "2050年までに、{city}（{country}）の気候は年平均で約{warming}°C温暖化すると予測されています。{b1}〜{b2}年の基準期間と、{model}による{f1}〜{f2}年の予測を比較したものです。",
+  "summaryShifts": " 最も明確な変化：{movers}。",
+  "assessTitle": "{city}にとっての意味",
+  "assessBody": "今世紀半ばまでに、{city}にとって最も強く予測される負荷は{hazards}です。{easing}",
+  "assessEasing": " 同じ期間に和らぐ負荷もあります：{easing}。",
+  "heroEyebrow": "{year}年までの予測される温暖化",
+  "heroSub": "年平均、{b1}〜{b2} → {f1}〜{f2}",
+  "consensusInline": "{n}モデルの合意",
+  "stripesCaption": "年平均気温 · 温暖化ストライプ",
+  "stripesAria": "{city}の年平均気温、{y1}年から{y2}年、寒色の青から暖色の赤へ",
+  "hazardsChip": "件のリスク上昇",
+  "easingChip": "件の緩和",
+  "groupHeat": "暑熱と快適性",
+  "groupWater": "水と干ばつ",
+  "groupFrost": "霜と生育期間",
+  "metrics": {
+    "meanTemp": {
+      "label": "年平均気温",
+      "sub": "年間平均"
+    },
+    "heat": {
+      "label": "真夏日",
+      "sub": "日最高気温 ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "熱帯夜",
+      "sub": "日最低気温 ≥ 20 °C"
+    },
+    "frost": {
+      "label": "冬日",
+      "sub": "日最低気温 < 0 °C"
+    },
+    "precip": {
+      "label": "年降水量",
+      "sub": "総降水量"
+    },
+    "drought": {
+      "label": "最長無降水期間",
+      "sub": "1 mm未満が連続する日数"
+    },
+    "heavyRain": {
+      "label": "大雨日数",
+      "sub": "日合計 ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "冷房需要",
+      "sub": "18 °Cを上回る度日"
+    },
+    "heating": {
+      "label": "暖房需要",
+      "sub": "18 °Cを下回る度日"
+    },
+    "growingSeason": {
+      "label": "生育期間",
+      "sub": "5 °Cを上回る日数"
+    },
+    "soilMoisture": {
+      "label": "表層土壌水分",
+      "sub": "0〜10 cm の体積含水率の平均"
+    },
+    "veryHot": {
+      "label": "猛暑日",
+      "sub": "日最高気温 ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "熱ストレス日",
+      "sub": "≥ 30 °C かつ湿度 ≥ 60 %"
+    },
+    "aridity": {
+      "label": "水収支",
+      "sub": "年降水量 − 蒸発量"
+    },
+    "fireRisk": {
+      "label": "火災気象日",
+      "sub": "高温・乾燥・強風"
+    },
+    "snow": {
+      "label": "年間降雪量",
+      "sub": "総降雪量"
+    }
+  },
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "急上昇",
+      "word": "急増"
+    },
+    "strong-increase": {
+      "phrase": "大きく上昇",
+      "word": "大幅に増加"
+    },
+    "increase": {
+      "phrase": "上昇",
+      "word": "増加"
+    },
+    "slight-increase": {
+      "phrase": "やや上昇",
+      "word": "やや増加"
+    },
+    "stable": {
+      "phrase": "ほぼ横ばい",
+      "word": "ほぼ横ばい"
+    },
+    "slight-decrease": {
+      "phrase": "やや低下",
+      "word": "やや減少"
+    },
+    "decrease": {
+      "phrase": "低下",
+      "word": "減少"
+    },
+    "strong-decrease": {
+      "phrase": "大きく低下",
+      "word": "大幅に減少"
+    },
+    "very-strong-decrease": {
+      "phrase": "急低下",
+      "word": "急減"
+    }
+  },
+  "senseAdverse": "リスク上昇",
+  "senseBenign": "緩和",
+  "senseNeutral": "変化",
+  "fromLabel": "{v} から",
+  "agreeLabel": "{m} モデル中 {n} が方向性で一致",
+  "howTitle": "これらの数値の算出方法",
+  "howBody": "{city}について、Open-MeteoのダウンスケールされたCMIP6気候モデル（{models}）から、約20 km解像度で30年間のウィンドウを2つ取得します。{b1}〜{b2}年の基準期間と{f1}〜{f2}年の予測です。各指標は年ごとに計算し、その期間で平均します{consensus}。閾値日数の集計は標準的なETCCDIの定義に従い（「真夏日」は日最高気温が30 °C以上、「熱帯夜」は日最低気温が20 °C以上）、冷房・暖房需要は18 °Cを基準とする度日を用います。気候予測は妥当なシナリオであり、予報ではありません。各変化の方向と相対的な強さをシグナルとして捉え、正確な数値そのものではなく傾向を読み取ってください。",
+  "howConsensus": "、その後モデル間で平均して合意値とします",
+  "moreTitle": "{city}のその他の情報",
+  "linkForecast": "天気予報",
+  "linkClimate": "気候平年値",
+  "linkBestTime": "ベストシーズン",
+  "footer": "ダウンスケールされたCMIP6モデルによる気候変動指標 · データ：Open-Meteo気候API。",
+  "fallbackLead": "{city}の2050年気候予測を準備中です。その間、ライブ予報と長期の気候平年値をご覧ください。",
+  "modelSingle": "{model}気候モデル",
+  "modelMulti": "{n}モデルのCMIP6合意",
+  "faqWarmQ": "{city}は2050年までにどれくらい温暖化しますか？",
+  "faqWarmA": "ダウンスケールされたCMIP6予測では、{city}の年平均の温暖化は、{b1}〜{b2}年の基準期間と{f1}〜{f2}年の期間との間で約{warming}°Cとされています（{model}による）。",
+  "faqHeatQ": "{city}では真夏日が増えますか？",
+  "faqHeatA": "真夏日（日最高気温が30 °C以上）は、基準期間の年間約{base}日から今世紀半ばには{fut}日になると予測されています — {word}。",
+  "faqTropQ": "{city}で熱帯夜は増えていますか？",
+  "faqTropA": "熱帯夜（気温が20 °C以上にとどまる夜）は年間約{base}日から{fut}日へと変化し — {word} — 睡眠や健康、夜間の冷房にとって重要です。",
+  "faqCoolQ": "{city}では冷房エネルギー需要はどう変わりますか？",
+  "faqCoolA": "冷房度日（エアコン需要の代理指標）は約{base}から{fut}へと変化し — {word} — 一方で暖房需要は減少します。",
+  "faqSrcQ": "この気候リスクデータはどこから得られていますか？",
+  "faqSrcA": "Open-MeteoのダウンスケールされたCMIP6気候API（{model}、約20 km解像度）による30年間のウィンドウを2つ比較しています。{b1}〜{b2}年の基準期間と{f1}〜{f2}年の予測です。指標は標準的なETCCDIの閾値日数およびWMOの度日の定義に従います。"
+}

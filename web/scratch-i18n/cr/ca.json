@@ -1,0 +1,156 @@
+{
+  "crumb": "Risc climàtic",
+  "hubTitle": "Perfils de risc climàtic fins al 2050",
+  "hubLead": "Un perfil climàtic amb visió de futur per a qualsevol ciutat del món: com es preveu que canviïn la calor, les nits tropicals, la sequera, la pluja intensa, la gelada, la demanda de refrigeració i calefacció, el període vegetatiu i la humitat del sòl cap a mitjan segle — a partir de models climàtics CMIP6 reescalats. Trieu una ciutat per veure el seu perfil de risc.",
+  "hubCities": "Grans ciutats",
+  "hubMetaTitle": "Perfils de risc climàtic — Com canvia el clima de qualsevol ciutat fins al 2050",
+  "hubMetaDesc": "Risc de canvi climàtic ciutat per ciutat: projecció de calor, nits tropicals, sequera, pluja intensa, demanda de refrigeració i calefacció, període vegetatiu i humitat del sòl fins al 2050, a partir de models climàtics CMIP6 reescalats.",
+  "h1": "Perfil de risc climàtic — {city}, {country}",
+  "metaTitle": "Risc climàtic de {city} fins al 2050 — Calor, sequera i precipitació",
+  "metaDesc": "Com es preveu que canviï el clima de {city}, {country} de cara al 2050: tendències de calor i nits tropicals, risc de sequera i pluja intensa, demanda de refrigeració i calefacció, període vegetatiu i humitat del sòl — a partir de models climàtics CMIP6 reescalats.",
+  "summaryLead": "De cara al 2050, es preveu que el clima de {city}, {country} s'escalfi uns {warming} °C de mitjana anual, comparant un període de referència {b1}–{b2} amb una projecció {f1}–{f2} de {model}.",
+  "summaryShifts": " Els canvis més clars: {movers}.",
+  "heroEyebrow": "Escalfament previst per al {year}",
+  "heroSub": "mitjana anual, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "consens de {n} models",
+  "stripesCaption": "Temperatura mitjana anual · franges d'escalfament",
+  "stripesAria": "Temperatura mitjana anual de {city}, de {y1} a {y2}, del blau fred al vermell càlid",
+  "hazardsChip": "riscos a l'alça",
+  "easingChip": "en descens",
+  "groupHeat": "Calor i confort",
+  "groupWater": "Aigua i sequera",
+  "groupFrost": "Gelada i període vegetatiu",
+  "metrics": {
+    "meanTemp": {
+      "label": "Temperatura mitjana anual",
+      "sub": "mitjana anual"
+    },
+    "heat": {
+      "label": "Dies de calor",
+      "sub": "màx. diària ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Nits tropicals",
+      "sub": "mín. diària ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Dies de gelada",
+      "sub": "mín. diària < 0 °C"
+    },
+    "precip": {
+      "label": "Precipitació anual",
+      "sub": "precipitació total"
+    },
+    "drought": {
+      "label": "Ratxa seca més llarga",
+      "sub": "dies consecutius < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Dies de pluja intensa",
+      "sub": "total diari ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Demanda de refrigeració",
+      "sub": "graus-dia per sobre de 18 °C"
+    },
+    "heating": {
+      "label": "Demanda de calefacció",
+      "sub": "graus-dia per sota de 18 °C"
+    },
+    "growingSeason": {
+      "label": "Període vegetatiu",
+      "sub": "dies per sobre de 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Humitat del sòl superficial",
+      "sub": "mitjana volumètrica 0–10 cm"
+    },
+    "veryHot": {
+      "label": "Dies de calor extrema",
+      "sub": "màx. diària ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Dies d’estrès per calor",
+      "sub": "≥ 30 °C amb humitat ≥ 60 %"
+    },
+    "aridity": {
+      "label": "Balanç hídric",
+      "sub": "precipitació anual − evaporació"
+    },
+    "fireRisk": {
+      "label": "Dies de risc d’incendi",
+      "sub": "calorós, sec i ventós"
+    },
+    "snow": {
+      "label": "Nevada anual",
+      "sub": "neu total"
+    }
+  },
+  "assessTitle": "Què significa això per a {city}",
+  "assessBody": "A mitjan segle, les pressions projectades més fortes per a {city} són {hazards}.{easing}",
+  "assessEasing": " Algunes pressions s’atenuen en el mateix període: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "puja molt fortament",
+      "word": "en augment molt fort"
+    },
+    "strong-increase": {
+      "phrase": "puja fortament",
+      "word": "en fort augment"
+    },
+    "increase": {
+      "phrase": "puja",
+      "word": "en augment"
+    },
+    "slight-increase": {
+      "phrase": "puja lleugerament",
+      "word": "en lleuger augment"
+    },
+    "stable": {
+      "phrase": "gairebé sense canvis",
+      "word": "estables"
+    },
+    "slight-decrease": {
+      "phrase": "baixa lleugerament",
+      "word": "en lleugera davallada"
+    },
+    "decrease": {
+      "phrase": "baixa",
+      "word": "en davallada"
+    },
+    "strong-decrease": {
+      "phrase": "baixa fortament",
+      "word": "en forta davallada"
+    },
+    "very-strong-decrease": {
+      "phrase": "baixa molt fortament",
+      "word": "en davallada molt forta"
+    }
+  },
+  "senseAdverse": "Risc a l'alça",
+  "senseBenign": "En descens",
+  "senseNeutral": "En transició",
+  "fromLabel": "des de {v}",
+  "agreeLabel": "{n} de {m} models coincideixen en la direcció",
+  "howTitle": "Com es calculen aquestes xifres",
+  "howBody": "Per a {city} s'extreuen dues finestres de 30 anys dels models climàtics CMIP6 reescalats d'Open-Meteo ({models}), amb una resolució d'uns 20 km: un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Cada indicador es calcula any per any i se'n fa la mitjana al llarg de la seva finestra{consensus} — els recomptes de dies llindar segueixen les definicions estàndard de l'ETCCDI (un «dia de calor» és una màxima diària de 30 °C o més; una «nit tropical», una mínima diària de 20 °C o més), i la demanda de refrigeració i calefacció fa servir els graus-dia respecte a una base de 18 °C. Una projecció climàtica és un escenari plausible, no una predicció: interpreteu la direcció i la força relativa de cada canvi com el senyal, no la xifra exacta.",
+  "howConsensus": ", i després se'n fa la mitjana entre els models fins a obtenir un consens",
+  "moreTitle": "Més sobre {city}",
+  "linkForecast": "Previsió meteorològica",
+  "linkClimate": "Mitjanes climàtiques",
+  "linkBestTime": "Millor època per visitar",
+  "footer": "Indicadors de canvi climàtic a partir de models CMIP6 reescalats · Dades: API climàtica d'Open-Meteo.",
+  "fallbackLead": "La projecció climàtica del 2050 per a {city} s'està preparant; mentrestant, exploreu la previsió en directe i les mitjanes climàtiques a llarg termini.",
+  "modelSingle": "el model climàtic {model}",
+  "modelMulti": "un consens CMIP6 de {n} models",
+  "faqWarmQ": "Quant s'escalfarà {city} de cara al 2050?",
+  "faqWarmA": "Les projeccions CMIP6 reescalades situen l'escalfament de la mitjana anual de {city} en uns {warming} °C entre el període de referència {b1}–{b2} i el període {f1}–{f2}, a partir de {model}.",
+  "faqHeatQ": "Tindrà {city} més dies de calor?",
+  "faqHeatA": "Es preveu que els dies de calor (màxima diària de 30 °C o més) passin d'uns {base} l'any en el període de referència a {fut} cap a mitjan segle — {word}.",
+  "faqTropQ": "Augmenten les nits tropicals a {city}?",
+  "faqTropA": "Les nits tropicals (quan la temperatura es manté a 20 °C o per sobre) passen d'unes {base} a {fut} l'any — {word} —, cosa que afecta el son, la salut i la refrigeració nocturna.",
+  "faqCoolQ": "Com canvia la demanda d'energia de refrigeració a {city}?",
+  "faqCoolA": "Els graus-dia de refrigeració (un indicador aproximat de la demanda d'aire condicionat) passen d'uns {base} a {fut} — {word} —, mentre que la demanda de calefacció disminueix.",
+  "faqSrcQ": "D'on provenen aquestes dades de risc climàtic?",
+  "faqSrcA": "Compara dues finestres de 30 anys de l'API climàtica CMIP6 reescalada d'Open-Meteo ({model}, resolució d'uns 20 km): un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Els indicadors segueixen les definicions estàndard de dies llindar de l'ETCCDI i de graus-dia de la WMO."
+}

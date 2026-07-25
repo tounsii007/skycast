@@ -30,6 +30,7 @@ export const OM = BACKEND
       // The backend may not proxy this yet — the solar fetch treats any non-ok response as "no
       // satellite coverage" and degrades to the forecast-model radiation, so pointing here is safe.
       satellite: `${BACKEND}/api/v1/om/satellite`,
+      climate: `${BACKEND}/api/v1/om/climate`,
     }
   : {
       forecast: "https://api.open-meteo.com/v1/forecast",
@@ -47,6 +48,10 @@ export const OM = BACKEND
       // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
       // leaves it untouched) — verify sparingly.
       ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
+      // Downscaled CMIP6 climate-projection API (1950→2050, ~7 high-resolution regional
+      // models) for the /climate-risk view — the ONLY Open-Meteo product carrying a forward
+      // projection, so the city risk profile compares a 1991–2020 baseline against 2021–2050.
+      climate: "https://climate-api.open-meteo.com/v1/climate",
     };
 
 // Reverse-geocode (BigDataCloud) + radar tile index (RainViewer) — also routed through
@@ -78,6 +83,7 @@ const OM_CUSTOMER_HOST: Record<string, string> = {
   "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
   "archive-api.open-meteo.com": "customer-archive-api.open-meteo.com",
   "satellite-api.open-meteo.com": "customer-satellite-api.open-meteo.com",
+  "climate-api.open-meteo.com": "customer-climate-api.open-meteo.com",
 };
 
 /** If an Open-Meteo key is configured, rewrite an Open-Meteo data URL to the

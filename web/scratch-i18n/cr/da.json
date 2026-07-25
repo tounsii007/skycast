@@ -1,0 +1,156 @@
+{
+  "crumb": "Klimarisiko",
+  "hubTitle": "Klimarisikoprofiler frem mod 2050",
+  "hubLead": "En fremadskuende klimaprofil for enhver by i verden: hvordan varme, tropenætter, tørke, kraftig regn, frost, køle- og varmebehov, vækstsæsonen og jordfugtigheden ventes at ændre sig frem mod midten af århundredet — ud fra nedskalerede CMIP6-klimamodeller. Vælg en by for at se dens risikoprofil.",
+  "hubCities": "Større byer",
+  "hubMetaTitle": "Klimarisikoprofiler — Sådan ændrer enhver bys klima sig frem mod 2050",
+  "hubMetaDesc": "Klimaforandringsrisiko by for by: fremskrevet varme, tropenætter, tørke, kraftig regn, køle- og varmebehov, vækstsæson og jordfugtighed frem mod 2050 — ud fra nedskalerede CMIP6-klimamodeller.",
+  "h1": "Klimarisikoprofil — {city}, {country}",
+  "metaTitle": "Klimarisiko for {city} frem mod 2050 — Varme, tørke og nedbør",
+  "metaDesc": "Hvordan klimaet i {city}, {country} ventes at ændre sig frem mod 2050: tendenser for varme og tropenætter, tørke- og styrtregnsrisiko, køle- og varmebehov, vækstsæson og jordfugtighed — ud fra nedskalerede CMIP6-klimamodeller.",
+  "summaryLead": "Frem mod 2050 ventes klimaet i {city}, {country} at blive omkring {warming} °C varmere i årsmidlet, når en referenceperiode {b1}–{b2} sammenlignes med en fremskrivning {f1}–{f2} fra {model}.",
+  "summaryShifts": " De tydeligste forskydninger: {movers}.",
+  "heroEyebrow": "Fremskrevet opvarmning frem mod {year}",
+  "heroSub": "årsmiddel, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "konsensus på tværs af {n} modeller",
+  "stripesCaption": "Årsmiddeltemperatur · varmestriber",
+  "stripesAria": "Årsmiddeltemperatur for {city}, {y1} til {y2}, køligt blåt til varmt rødt",
+  "hazardsChip": "stigende risici",
+  "easingChip": "aftagende",
+  "groupHeat": "Varme og komfort",
+  "groupWater": "Vand og tørke",
+  "groupFrost": "Frost og vækstsæson",
+  "metrics": {
+    "meanTemp": {
+      "label": "Årsmiddeltemperatur",
+      "sub": "årsgennemsnit"
+    },
+    "heat": {
+      "label": "Varme dage",
+      "sub": "døgnmaks. ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Tropenætter",
+      "sub": "døgnmin. ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Frostdage",
+      "sub": "døgnmin. < 0 °C"
+    },
+    "precip": {
+      "label": "Årsnedbør",
+      "sub": "samlet nedbør"
+    },
+    "drought": {
+      "label": "Længste tørkeperiode",
+      "sub": "sammenhængende dage < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Dage med kraftig regn",
+      "sub": "døgnsum ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Kølebehov",
+      "sub": "graddage over 18 °C"
+    },
+    "heating": {
+      "label": "Varmebehov",
+      "sub": "graddage under 18 °C"
+    },
+    "growingSeason": {
+      "label": "Vækstsæson",
+      "sub": "dage over 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Jordfugtighed (øverste lag)",
+      "sub": "0–10 cm, volumetrisk middel"
+    },
+    "veryHot": {
+      "label": "Ekstreme varmedage",
+      "sub": "døgnmaks. ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Varmestress-dage",
+      "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
+    },
+    "aridity": {
+      "label": "Vandbalance",
+      "sub": "årsnedbør − fordampning"
+    },
+    "fireRisk": {
+      "label": "Brandvejrsdage",
+      "sub": "varmt, tørt og blæsende"
+    },
+    "snow": {
+      "label": "Årligt snefald",
+      "sub": "samlet sne"
+    }
+  },
+  "assessTitle": "Hvad dette betyder for {city}",
+  "assessBody": "Frem mod midten af århundredet er de kraftigste fremskrevne belastninger for {city}: {hazards}.{easing}",
+  "assessEasing": " Nogle belastninger aftager i samme periode: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "meget kraftigt stigende",
+      "word": "meget kraftigt stigende"
+    },
+    "strong-increase": {
+      "phrase": "kraftigt stigende",
+      "word": "kraftigt stigende"
+    },
+    "increase": {
+      "phrase": "stigende",
+      "word": "stigende"
+    },
+    "slight-increase": {
+      "phrase": "let stigende",
+      "word": "let stigende"
+    },
+    "stable": {
+      "phrase": "næsten uændret",
+      "word": "stabil"
+    },
+    "slight-decrease": {
+      "phrase": "let faldende",
+      "word": "let faldende"
+    },
+    "decrease": {
+      "phrase": "faldende",
+      "word": "faldende"
+    },
+    "strong-decrease": {
+      "phrase": "kraftigt faldende",
+      "word": "kraftigt faldende"
+    },
+    "very-strong-decrease": {
+      "phrase": "meget kraftigt faldende",
+      "word": "meget kraftigt faldende"
+    }
+  },
+  "senseAdverse": "Stigende risiko",
+  "senseBenign": "Aftagende",
+  "senseNeutral": "Forskydning",
+  "fromLabel": "fra {v}",
+  "agreeLabel": "{n} af {m} modeller er enige om retningen",
+  "howTitle": "Sådan beregnes disse tal",
+  "howBody": "For {city} hentes to 30-årige vinduer fra Open-Meteos nedskalerede CMIP6-klimamodeller ({models}) med omkring 20 km opløsning: en referenceperiode {b1}–{b2} og en fremskrivning {f1}–{f2}. Hver indikator beregnes for hvert år og midles over sit vindue{consensus} — optællingen af tærskeldage følger de etablerede ETCCDI-definitioner (en „varm dag“ er et døgnmaksimum på 30 °C eller mere, en „tropenat“ et døgnminimum på 20 °C eller mere), og køle- og varmebehov bruger graddage omkring en basis på 18 °C. En klimafremskrivning er et plausibelt scenarie, ikke en prognose: betragt retningen og den relative styrke af hver forskydning som signalet, ikke det nøjagtige tal.",
+  "howConsensus": ", og derefter midlet på tværs af modellerne til en konsensus",
+  "moreTitle": "Mere om {city}",
+  "linkForecast": "Vejrudsigt",
+  "linkClimate": "Klimanormaler",
+  "linkBestTime": "Bedste rejsetid",
+  "footer": "Klimaforandringsindikatorer fra nedskalerede CMIP6-modeller · Data: Open-Meteos klima-API.",
+  "fallbackLead": "2050-klimafremskrivningen for {city} er ved at blive udarbejdet — udforsk i mellemtiden den aktuelle vejrudsigt og de mangeårige klimanormaler.",
+  "modelSingle": "klimamodellen {model}",
+  "modelMulti": "en CMIP6-konsensus på tværs af {n} modeller",
+  "faqWarmQ": "Hvor meget bliver {city} varmere frem mod 2050?",
+  "faqWarmA": "Nedskalerede CMIP6-fremskrivninger anslår opvarmningen i årsmidlet for {city} til omkring {warming} °C mellem referenceperioden {b1}–{b2} og perioden {f1}–{f2}, fra {model}.",
+  "faqHeatQ": "Får {city} flere varme dage?",
+  "faqHeatA": "Varme dage (døgnmaksimum på 30 °C eller mere) ventes at stige fra omkring {base} om året i referenceperioden til {fut} frem mod midten af århundredet — {word}.",
+  "faqTropQ": "Stiger antallet af tropenætter i {city}?",
+  "faqTropA": "Tropenætter (når temperaturen forbliver på 20 °C eller derover) forskydes fra omkring {base} til {fut} om året — {word} — hvilket har betydning for søvn, sundhed og natlig afkøling.",
+  "faqCoolQ": "Hvordan ændrer energibehovet til køling sig i {city}?",
+  "faqCoolA": "Kølegraddage (et mål for behovet for aircondition) stiger fra omkring {base} til {fut} — {word} — mens varmebehovet falder.",
+  "faqSrcQ": "Hvor stammer disse klimarisikodata fra?",
+  "faqSrcA": "Der sammenlignes to 30-årige vinduer fra Open-Meteos nedskalerede CMIP6-klima-API ({model}, ~20 km opløsning): en referenceperiode {b1}–{b2} og en fremskrivning {f1}–{f2}. Indikatorerne følger de etablerede ETCCDI-tærskeldags- og WMO-graddagsdefinitioner."
+}

@@ -1,0 +1,156 @@
+{
+  "crumb": "Klímakockázat",
+  "hubTitle": "Klímakockázati profilok 2050-ig",
+  "hubLead": "Előretekintő éghajlati profil a világ bármely városához: hogyan tolódik el a század közepére a hőség, a trópusi éjszakák, az aszály, a heves eső, a fagy, a hűtési és fűtési igény, a tenyészidőszak és a talajnedvesség — leskálázott CMIP6-klímamodellek alapján. Válasszon egy várost a kockázati profil megtekintéséhez.",
+  "hubCities": "Nagyvárosok",
+  "hubMetaTitle": "Klímakockázati profilok — Hogyan változik bármely város éghajlata 2050-ig",
+  "hubMetaDesc": "Városról városra a klímaváltozás kockázata: előrejelzett hőség, trópusi éjszakák, aszály, heves eső, hűtési és fűtési igény, tenyészidőszak és talajnedvesség 2050-ig, leskálázott CMIP6-klímamodellekből.",
+  "h1": "Klímakockázati profil — {city}, {country}",
+  "metaTitle": "{city} klímakockázata 2050-ig — hőség, aszály és csapadék kilátásai",
+  "metaDesc": "Hogyan változik {city} ({country}) éghajlata 2050-ig: hőség- és trópusiéjszaka-trendek, aszály- és heveseső-kockázat, hűtési és fűtési igény, tenyészidőszak és talajnedvesség — leskálázott CMIP6-klímamodellekből.",
+  "summaryLead": "2050-re {city} ({country}) éghajlata az évi középhőmérsékletben várhatóan mintegy {warming} °C-kal melegszik, egy {b1}–{b2} referencia-időszakot összevetve egy {f1}–{f2} projekcióval; forrás: {model}.",
+  "summaryShifts": " A legmarkánsabb változások: {movers}.",
+  "heroEyebrow": "Előrejelzett felmelegedés {year}-re",
+  "heroSub": "évi átlag, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n} modell konszenzusa",
+  "stripesCaption": "Évi középhőmérséklet · melegedési csíkok",
+  "stripesAria": "{city} évi középhőmérséklete, {y1}–{y2}, a hűvös kéktől a meleg pirosig",
+  "hazardsChip": "növekvő veszély",
+  "easingChip": "enyhülő",
+  "groupHeat": "Hőség és komfort",
+  "groupWater": "Víz és aszály",
+  "groupFrost": "Fagy és tenyészidőszak",
+  "metrics": {
+    "meanTemp": {
+      "label": "Évi középhőmérséklet",
+      "sub": "évi átlag"
+    },
+    "heat": {
+      "label": "Hőségnapok",
+      "sub": "napi max. ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Trópusi éjszakák",
+      "sub": "napi min. ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Fagyos napok",
+      "sub": "napi min. < 0 °C"
+    },
+    "precip": {
+      "label": "Éves csapadék",
+      "sub": "teljes csapadékmennyiség"
+    },
+    "drought": {
+      "label": "Leghosszabb száraz időszak",
+      "sub": "egymást követő napok < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Heves esőzésű napok",
+      "sub": "napi összeg ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Hűtési igény",
+      "sub": "foknapok 18 °C felett"
+    },
+    "heating": {
+      "label": "Fűtési igény",
+      "sub": "foknapok 18 °C alatt"
+    },
+    "growingSeason": {
+      "label": "Tenyészidőszak",
+      "sub": "napok 5 °C felett"
+    },
+    "soilMoisture": {
+      "label": "Felső talajréteg nedvessége",
+      "sub": "0–10 cm, térfogati átlag"
+    },
+    "veryHot": {
+      "label": "Extrém hőségnapok",
+      "sub": "napi max. ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Hőterhelési napok",
+      "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
+    },
+    "aridity": {
+      "label": "Vízmérleg",
+      "sub": "éves csapadék − párolgás"
+    },
+    "fireRisk": {
+      "label": "Tűzveszélyes napok",
+      "sub": "forró, száraz és szeles"
+    },
+    "snow": {
+      "label": "Éves hóesés",
+      "sub": "teljes hómennyiség"
+    }
+  },
+  "assessTitle": "Mit jelent ez {city} számára",
+  "assessBody": "A század közepére {city} legélesebb előrejelzett terhelései: {hazards}.{easing}",
+  "assessEasing": " Egyes terhelések ugyanebben az időszakban enyhülnek: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "nagyon erősen emelkedő",
+      "word": "nagyon erősen növekvő"
+    },
+    "strong-increase": {
+      "phrase": "erősen emelkedő",
+      "word": "erősen növekvő"
+    },
+    "increase": {
+      "phrase": "emelkedő",
+      "word": "növekvő"
+    },
+    "slight-increase": {
+      "phrase": "enyhén emelkedő",
+      "word": "enyhén növekvő"
+    },
+    "stable": {
+      "phrase": "alig változik",
+      "word": "stabil"
+    },
+    "slight-decrease": {
+      "phrase": "enyhén csökkenő",
+      "word": "enyhén csökkenő"
+    },
+    "decrease": {
+      "phrase": "csökkenő",
+      "word": "csökkenő"
+    },
+    "strong-decrease": {
+      "phrase": "erősen csökkenő",
+      "word": "erősen csökkenő"
+    },
+    "very-strong-decrease": {
+      "phrase": "nagyon erősen csökkenő",
+      "word": "nagyon erősen csökkenő"
+    }
+  },
+  "senseAdverse": "Növekvő kockázat",
+  "senseBenign": "Enyhülő",
+  "senseNeutral": "Eltolódás",
+  "fromLabel": "kiindulás: {v}",
+  "agreeLabel": "{m} modellből {n} egyetért az irányban",
+  "howTitle": "Hogyan számítjuk ezeket az értékeket",
+  "howBody": "{city} esetében két 30 éves időablakot kérünk le az Open-Meteo leskálázott CMIP6-klímamodelljeiből ({models}), körülbelül 20 km-es felbontással: egy {b1}–{b2} referencia-időszakot és egy {f1}–{f2} projekciót. Minden mutatót évente számítunk ki, és az adott időablakra átlagolunk{consensus} — a küszöbnap-számlálások az ETCCDI szabványos definícióit követik (a „hőségnap” napi maximuma legalább 30 °C, a „trópusi éjszaka” napi minimuma legalább 20 °C), a hűtési, illetve fűtési igény pedig a 18 °C-os bázis körüli foknapokon alapul. A klímaprojekció egy elfogadható forgatókönyv, nem előrejelzés: az egyes eltolódások irányát és relatív erősségét tekintse jelzésnek, ne a pontos értéket.",
+  "howConsensus": ", majd a modellek között konszenzussá átlagolva",
+  "moreTitle": "Továbbiak: {city}",
+  "linkForecast": "Időjárás-előrejelzés",
+  "linkClimate": "Éghajlati átlagok",
+  "linkBestTime": "Legjobb utazási időszak",
+  "footer": "Klímaváltozási mutatók leskálázott CMIP6-modellekből · Adatok: Open-Meteo klíma-API.",
+  "fallbackLead": "{city} 2050-es klímaprojekciója még készül — addig is fedezze fel az élő előrejelzést és a hosszú távú éghajlati átlagokat.",
+  "modelSingle": "a {model} klímamodell",
+  "modelMulti": "{n} modellből álló CMIP6-konszenzus",
+  "faqWarmQ": "Mennyivel melegszik {city} 2050-ig?",
+  "faqWarmA": "A leskálázott CMIP6-projekciók {city} évi középhőmérsékletének emelkedését körülbelül {warming} °C-ra teszik a {b1}–{b2} referencia-időszak és a {f1}–{f2} időszak között; forrás: {model}.",
+  "faqHeatQ": "Több hőségnap lesz {city} városában?",
+  "faqHeatA": "A hőségnapok (napi maximum legalább 30 °C) várhatóan a referencia-időszaki évi mintegy {base} értékről {fut} értékre nőnek a század közepére — {word}.",
+  "faqTropQ": "Növekszik a trópusi éjszakák száma {city} városában?",
+  "faqTropA": "A trópusi éjszakák (amikor a hőmérséklet 20 °C-on vagy afelett marad) évente mintegy {base} értékről {fut} értékre tolódnak — {word} —, ami fontos az alvás, az egészség és az éjszakai lehűlés szempontjából.",
+  "faqCoolQ": "Hogyan változik a hűtési energiaigény {city} városában?",
+  "faqCoolA": "A hűtési foknapok (a légkondicionálási igény közelítő mutatója) mintegy {base} értékről {fut} értékre változnak — {word} —, miközben a fűtési igény csökken.",
+  "faqSrcQ": "Honnan származnak ezek a klímakockázati adatok?",
+  "faqSrcA": "Két 30 éves időablakot hasonlít össze az Open-Meteo leskálázott CMIP6 klíma-API-jából ({model}, ~20 km felbontás): egy {b1}–{b2} referencia-időszakot és egy {f1}–{f2} projekciót. A mutatók a szabványos ETCCDI küszöbnap- és WMO foknap-definíciókat követik."
+}

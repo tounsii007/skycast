@@ -37,6 +37,7 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/professional-weather", priority: 0.7 },
   { path: "/weather-copilot", priority: 0.7 },
   { path: "/climate", priority: 0.6 },
+  { path: "/climate-risk", priority: 0.6 },
   { path: "/weather-history", priority: 0.6 },
   { path: "/hourly-weather", priority: 0.6 },
   { path: "/aviation-weather", priority: 0.6 },
@@ -165,6 +166,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
   // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.
   const climate: string[] = [];
+  const climateRisk: string[] = [];
   const travel: string[] = [];
   const climSeen = new Set<string>();
   for (const c of editorialCities) {
@@ -172,6 +174,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     if (climSeen.has(s)) continue;
     climSeen.add(s);
     climate.push(`/climate/${s}`);
+    // climate-risk has full per-city /<lang> twins, so its URLs are localizable (hreflang
+    // alternates on ONE entry) — unlike /climate, which stays English-consolidated per city.
+    climateRisk.push(`/climate-risk/${s}`);
+    localizable.add(`/climate-risk/${s}`);
     travel.push(`/best-time-to-visit/${s}`);
   }
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
@@ -203,6 +209,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
+    ["climate-risk", 0.85, climateRisk],
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
