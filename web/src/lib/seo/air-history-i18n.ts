@@ -3,6 +3,7 @@
 // so the feature is complete and shippable on its own; add a language by dropping a table below
 // and listing it in AIR_HISTORY_TRANSLATED (which drives the reciprocal hreflang cluster).
 import type { PageLang } from "./i18n-seo";
+import { AIR_HISTORY_LOCALES } from "./air-history-locales";
 
 type Dict = Record<string, string>;
 
@@ -134,12 +135,19 @@ const DE: Dict = {
   faqQ3: "Wie schneidet {city} gegenüber den WHO-Luftgütewerten ab?",
 };
 
-const TABLES: Partial<Record<PageLang, Dict>> = { de: DE };
+// DE is authored inline (style reference for the agent translations); the other 32 SEO
+// languages are native translations merged from air-history-locales.ts (assembled via
+// scratchpad/flood-i18n). Any key missing in a locale still falls back to English in aht().
+const TABLES: Partial<Record<PageLang, Dict>> = { de: DE, ...AIR_HISTORY_LOCALES };
 
 /** Languages with an authored translation → drives the reciprocal hreflang cluster (plus en).
  *  Untranslated SEO languages render the English copy and canonicalise back to the English URL,
  *  exactly like the app-view isViewTranslated gate, so 31 duplicate English pages never appear. */
-export const AIR_HISTORY_TRANSLATED = new Set<PageLang>(["de"]);
+export const AIR_HISTORY_TRANSLATED = new Set<PageLang>([
+  "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "cs", "sk", "hu",
+  "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv", "et", "ca", "is", "tr", "ar",
+  "fa", "ja", "zh", "ko", "vi",
+]);
 export const isAirHistoryTranslated = (lang: PageLang): boolean => lang === "en" || AIR_HISTORY_TRANSLATED.has(lang);
 
 /** hreflang cluster for an air-quality-history path: English (+ x-default) plus each authored

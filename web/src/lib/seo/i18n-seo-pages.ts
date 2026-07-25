@@ -9,6 +9,7 @@ import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
+import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -2162,7 +2163,11 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
 // out of the index, untranslated languages canonicalise back to the English URL and only the
 // authored locales are advertised in hreflang — mirroring the air-quality-history gate. Add a
 // language by giving LOCALES[lang] the hydro/flood/river keys and listing it in FLOOD_TRANSLATED.
-export const FLOOD_TRANSLATED = new Set<PageLang>(["de"]);
+export const FLOOD_TRANSLATED = new Set<PageLang>([
+  "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "cs", "sk", "hu",
+  "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv", "et", "ca", "is", "tr", "ar",
+  "fa", "ja", "zh", "ko", "vi",
+]);
 export const isFloodTranslated = (lang: PageLang): boolean => lang === "en" || FLOOD_TRANSLATED.has(lang);
 
 /** hreflang cluster for a /flood-risk or /river-weather path: English (+ x-default) plus each
@@ -2188,5 +2193,12 @@ for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
 // Home-page hero (title / description / H1 / intro) per language. These were English in all 34
 // non-English locales — the very text a search result shows. See home-locales.ts.
 for (const [lang, m] of Object.entries(HOME_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Flood-risk / river-weather hydro.*/flood.*/river.* strings — native translations for the 32
+// non-EN SEO languages (DE keeps its inline copy). Merged (not replaced) so the ja/zh/ko/vi
+// blocks assigned above keep their existing keys. Drives FLOOD_TRANSLATED / floodLanguages.
+for (const [lang, m] of Object.entries(FLOOD_HYDRO_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
