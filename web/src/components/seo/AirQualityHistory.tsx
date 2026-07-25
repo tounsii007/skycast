@@ -13,6 +13,8 @@ import { getAirHistoryCached } from "@/lib/seo/air-cached";
 import { hasAirHistoryData } from "@/lib/seo/data-quality";
 import { AnimatedBars, type BarDatum } from "@/components/seo/AnimatedBars";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { pollutantLevel, AQ_COLORS } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -172,13 +174,17 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-5">
-            <span className="relative grid size-24 shrink-0 place-items-center">
+            <HoverTip
+              className="grid size-24 shrink-0 place-items-center"
+              ariaLabel={`${aht(lang, "lPm25")} ${fmtNum(round1(pm25), bcp)} µg/m³`}
+              tip={{ label: aht(lang, "lPm25"), value: `${fmtNum(round1(pm25), bcp)} µg/m³`, sub: vd.label, accent: vd.color }}
+            >
               <RingGauge value={Math.min(pm25, 50)} max={50} color={vd.color} size={96} />
               <span className="absolute flex flex-col items-center leading-none">
                 <span className="tnum text-2xl font-bold tracking-tight" style={{ color: vd.color }}>{fmtNum(round1(pm25), bcp)}</span>
                 <span className="mt-0.5 text-[9px] text-ink-dim">µg/m³ PM2.5</span>
               </span>
-            </span>
+            </HoverTip>
             <div className="min-w-0 flex-1">
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(vd.color, 15), color: vd.color }}>
                 {vd.label} · {fmtNum(whoTimes, bcp)}{aht(lang, "lTimesWho")}
@@ -223,12 +229,18 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
                     </span>
                   </span>
                 </div>
+                <HoverTip
+                  className="block"
+                  ariaLabel={`${g.label} ${fmtNum(round1(v), bcp)} µg/m³`}
+                  tip={{ label: g.label, value: `${fmtNum(round1(v), bcp)} µg/m³`, sub: `${aht(lang, "lWho")} ${g.who} · ${aht(lang, "lEu")} ${g.eu} µg/m³`, accent: color }}
+                >
                 <div className="relative h-2.5 rounded-full" dir="ltr" style={{ background: "rgba(255,255,255,0.06)" }}>
                   <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pos(v), background: color }} />
                   {[{ x: g.who, c: ACCENTS.good, t: aht(lang, "lWho") }, { x: g.eu, c: ACCENTS.bad, t: aht(lang, "lEu") }].map((tick) => (
-                    <span key={tick.t} className="absolute -top-0.5 bottom-[-2px] w-px" style={{ left: pos(tick.x), background: tick.c }} title={`${tick.t}: ${tick.x} µg/m³`} />
+                    <span key={tick.t} className="absolute -top-0.5 bottom-[-2px] w-px" style={{ left: pos(tick.x), background: tick.c }} />
                   ))}
                 </div>
+                </HoverTip>
                 <div className="mt-1 flex gap-4 text-[9px] text-ink-dim tnum">
                   <span><span className="me-1 inline-block size-2 rounded-full align-middle" style={{ background: ACCENTS.good }} />{aht(lang, "lWho")} {g.who}</span>
                   <span><span className="me-1 inline-block size-2 rounded-full align-middle" style={{ background: ACCENTS.bad }} />{aht(lang, "lEu")} {g.eu}</span>
@@ -243,7 +255,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {/* ── Cleanest / worst months ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hSeason")}</h2>
-        <div className="mt-4"><AnimatedBars bars={monthlyBars} height={76} /></div>
+        <div className="mt-4"><AnimatedBars bars={monthlyBars} height={76} tipUnit="µg/m³" /></div>
       </section>
 
       <AdInArticle />
@@ -261,7 +273,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
           </div>
         )}
         <div className="mt-4"><TrendSpark yearly={h.yearly} trend={h.trend} lang={lang} /></div>
-        <div className="mt-4"><AnimatedBars bars={yearlyBars} height={68} /></div>
+        <div className="mt-4"><AnimatedBars bars={yearlyBars} height={68} tipUnit="µg/m³" /></div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[22rem] text-xs">
             <thead>
@@ -309,9 +321,15 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
             {compareRows.map((r) => (
               <div key={r.name + (r.self ? "-self" : "")} className="flex items-center gap-3">
                 <span className={`w-28 shrink-0 truncate text-xs ${r.self ? "font-semibold text-ink" : "text-ink-soft"}`}>{r.name}</span>
-                <span className="relative h-5 flex-1 overflow-hidden rounded-md" style={{ background: "rgba(255,255,255,0.05)" }}>
-                  <span className="absolute inset-y-0 left-0 rounded-md" style={{ width: `${Math.max(4, (r.value / compareMax) * 100)}%`, background: pmColor(r.value), opacity: r.self ? 1 : 0.62 }} />
-                </span>
+                <HoverTip
+                  className="flex-1"
+                  ariaLabel={`${r.name} ${fmtNum(round1(r.value), bcp)} µg/m³`}
+                  tip={{ label: r.name, value: `${fmtNum(round1(r.value), bcp)} µg/m³`, accent: pmColor(r.value) }}
+                >
+                  <span className="relative block h-5 w-full overflow-hidden rounded-md" style={{ background: "rgba(255,255,255,0.05)" }}>
+                    <span className="absolute inset-y-0 left-0 rounded-md" style={{ width: `${Math.max(4, (r.value / compareMax) * 100)}%`, background: pmColor(r.value), opacity: r.self ? 1 : 0.62 }} />
+                  </span>
+                </HoverTip>
                 <span className="tnum w-12 shrink-0 text-end text-xs font-medium" style={{ color: pmColor(r.value) }}>{fmtNum(round1(r.value), bcp)}</span>
               </div>
             ))}
@@ -370,9 +388,24 @@ function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; tre
     regEls = <line x1={px(minX)} y1={py(yAt(minX))} x2={px(maxX)} y2={py(yAt(maxX))} stroke={dirColor} strokeWidth="1.5" strokeDasharray="4 3" opacity="0.7" />;
   }
   const gid = `aqhspark-${Math.round(minY)}-${maxX}`;
+  // One hover column per year — a tracking dot rides the PM2.5 line (yPct at the datum), the tip
+  // carries the year, its mean and the overall trend direction.
+  const dirLabel = trend ? aht(lang, trend.direction === "improving" ? "trendImproving" : trend.direction === "worsening" ? "trendWorsening" : "trendSteady") : undefined;
+  const cols: ScrubCol[] = pts.map((p) => ({
+    xPct: (px(p.x) / W) * 100,
+    yPct: (py(p.y) / H) * 100,
+    accent: pmColor(p.y),
+    content: {
+      label: String(p.x),
+      value: `${fmtNum(round1(p.y), bcp)} µg/m³`,
+      sub: dirLabel,
+      accent: pmColor(p.y),
+    },
+  }));
   return (
     <div dir="ltr">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-24 w-full" role="img" aria-label={`PM2.5 ${minX}–${maxX}`} preserveAspectRatio="none">
+      <ScrubOverlay cols={cols} ariaLabel={`PM2.5 ${minX}–${maxX}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-24 w-full" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={dirColor} stopOpacity="0.28" />
@@ -386,6 +419,7 @@ function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; tre
           <circle key={p.x} cx={px(p.x)} cy={py(p.y)} r="2.6" fill={pmColor(p.y)} stroke="var(--surface, #0b0f14)" strokeWidth="1" />
         ))}
       </svg>
+      </ScrubOverlay>
       <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum">
         <span>{minX}</span>
         <span>{fmtNum(Math.round(minY), bcp)}–{fmtNum(Math.round(maxY), bcp)} µg/m³</span>
@@ -429,14 +463,23 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
         </div>
         <div className="grid grid-flow-col grid-rows-7" style={{ gap: GAP }}>
           {blanks}
-          {days.map((d) => (
-            <span
-              key={d.date}
-              className="rounded-sm"
-              style={{ width: CELL, height: CELL, background: cellColor(d.usAqi) }}
-              title={`${fmtDate(d.date)} · ${aht(lang, "lAqiMean")} ${d.usAqi == null ? "—" : fmtNum(Math.round(d.usAqi), bcp)}`}
-            />
-          ))}
+          {days.map((d) => {
+            const band = d.usAqi == null ? null : aqiBand(d.usAqi, lang);
+            const aqiTxt = d.usAqi == null ? "—" : fmtNum(Math.round(d.usAqi), bcp);
+            return (
+              <HoverTip
+                key={d.date}
+                focusable={false}
+                ariaLabel={`${fmtDate(d.date)} · ${aht(lang, "lAqiMean")} ${aqiTxt}`}
+                tip={{ label: fmtDate(d.date), value: `${aht(lang, "lAqiMean")} ${aqiTxt}`, sub: band?.label, accent: band?.color ?? cellColor(d.usAqi) }}
+              >
+                <span
+                  className="block rounded-sm"
+                  style={{ width: CELL, height: CELL, background: cellColor(d.usAqi) }}
+                />
+              </HoverTip>
+            );
+          })}
         </div>
       </div>
       <div className="mt-3 flex items-center gap-1.5 text-[9px] text-ink-dim">

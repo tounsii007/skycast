@@ -3,6 +3,8 @@
 // container. Colours come from the shared --color-* tokens via ACCENTS so light/dark both work.
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 import type { FloodForecastDay } from "@/lib/flood-server";
 
 const num = (v: number, bcp: string) =>
@@ -91,8 +93,34 @@ export function EnsembleChart({
   });
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
 
+  // One hover column per forecast day — the median, its IQR (p25–p75) and, where present, the
+  // full min–max envelope. No yPct: the shaded band has no single point, so a full-height
+  // crosshair reads the day's whole spread.
+  const dayFmt = new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
+  const cols: ScrubCol[] = rows.map((d, i) => {
+    const m = d.median ?? d.discharge;
+    const p25 = typeof d.p25 === "number" ? d.p25 : null;
+    const p75 = typeof d.p75 === "number" ? d.p75 : null;
+    const lo = typeof d.min === "number" ? d.min : null;
+    const up = typeof d.max === "number" ? d.max : null;
+    const subParts: string[] = [];
+    if (p25 != null && p75 != null) subParts.push(`${num(p25, bcp)}–${num(p75, bcp)} ${unit}`);
+    if (lo != null && up != null) subParts.push(`${rangeLabel} ${num(lo, bcp)}–${num(up, bcp)}`);
+    return {
+      xPct: (x(i) / W) * 100,
+      accent: ACCENTS.info,
+      content: {
+        label: dayFmt.format(new Date(`${d.date}T00:00:00Z`)),
+        value: m != null ? `${medianLabel} ${num(m, bcp)} ${unit}` : "—",
+        sub: subParts.length ? subParts.join(" · ") : undefined,
+        accent: ACCENTS.info,
+      },
+    };
+  });
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="max-w-full" style={{ height: "auto" }} aria-label={`${rangeLabel} · ${medianLabel}`}>
+    <ScrubOverlay cols={cols} ariaLabel={`${rangeLabel} · ${medianLabel}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
       {yTicks.map((t) => (
         <g key={t.v}>
           <line x1={padL} x2={W - padR} y1={t.yy} y2={t.yy} stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} />
@@ -107,6 +135,7 @@ export function EnsembleChart({
       ))}
       <text x={padL} y={padT + 8} fontSize={10} fill="currentColor" fillOpacity={0.55}>{unit}</text>
     </svg>
+    </ScrubOverlay>
   );
 }
 
@@ -116,6 +145,7 @@ export function MonthlyFlowChart({
   monthlyHigh,
   currentMonth,
   bcp,
+  unit,
   meanLabel,
   highLabel,
 }: {
@@ -123,6 +153,7 @@ export function MonthlyFlowChart({
   monthlyHigh: (number | null)[];
   currentMonth: number;
   bcp: string;
+  unit: string;
   meanLabel: string;
   highLabel: string;
 }) {
@@ -139,10 +170,28 @@ export function MonthlyFlowChart({
   const bw = iw / 12;
   const y = (v: number) => padT + ih - (Math.max(0, Math.min(yMax, v)) / yMax) * ih;
   const months = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(bcp, { month: "narrow" }).format(new Date(2021, m, 1)));
+  const monthsLong = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(bcp, { month: "long" }).format(new Date(2021, m, 1)));
   const yTicks = [0, 0.5, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
 
+  // One hover column per calendar month — the monthly-mean discharge with the high-water (90th
+  // percentile) cap as context. Bars, so no yPct → a full-height crosshair over the month.
+  const cols: ScrubCol[] = monthlyNormal.map((mean, m) => {
+    const high = monthlyHigh[m];
+    return {
+      xPct: ((m + 0.5) / 12) * 100,
+      accent: ACCENTS.info,
+      content: {
+        label: monthsLong[m],
+        value: mean != null ? `${meanLabel} ${num(mean, bcp)} ${unit}` : "—",
+        sub: high != null ? `${highLabel} ${num(high, bcp)} ${unit}` : undefined,
+        accent: ACCENTS.info,
+      },
+    };
+  });
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="max-w-full" style={{ height: "auto" }} aria-label={`${meanLabel} · ${highLabel}`}>
+    <ScrubOverlay cols={cols} ariaLabel={`${meanLabel} · ${highLabel}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
       {yTicks.map((t) => (
         <g key={t.v}>
           <line x1={padL} x2={W - padR} y1={t.yy} y2={t.yy} stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} />
@@ -168,6 +217,7 @@ export function MonthlyFlowChart({
         );
       })}
     </svg>
+    </ScrubOverlay>
   );
 }
 
@@ -183,6 +233,8 @@ export function DischargeScale({
   unit,
   currentLabel,
   labels,
+  percentile,
+  percentileLabel,
 }: {
   current: number;
   min: number;
@@ -194,6 +246,8 @@ export function DischargeScale({
   unit: string;
   currentLabel: string;
   labels: { r2: string; r5: string; r20: string };
+  percentile?: number | null;
+  percentileLabel?: string;
 }) {
   // Log scale so a river spanning 500 → 10,000 m³/s reads clearly. Floor at max(min, 1).
   const lo = Math.max(1, min * 0.9);
@@ -213,17 +267,34 @@ export function DischargeScale({
       <div className="relative">
         {/* current marker */}
         <div className="absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${curPos}%` }}>
-          <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-md" style={{ background: ACCENTS.info }}>
-            {num(current, bcp)}
-          </span>
-          <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: ACCENTS.info }} aria-hidden="true" />
+          <HoverTip
+            className="flex flex-col items-center"
+            ariaLabel={`${currentLabel} ${num(current, bcp)} ${unit}`}
+            tip={{
+              label: currentLabel,
+              value: `${num(current, bcp)} ${unit}`,
+              sub: percentile != null && percentileLabel ? `${percentileLabel} ${Math.round(percentile)}%` : undefined,
+              accent: ACCENTS.info,
+            }}
+          >
+            <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-md" style={{ background: ACCENTS.info }}>
+              {num(current, bcp)}
+            </span>
+            <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: ACCENTS.info }} aria-hidden="true" />
+          </HoverTip>
         </div>
         <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${tint(ACCENTS.good, 20)}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad})` }} />
         {/* return-level ticks */}
         {marks.map((m) => (
           <div key={m.label} className="absolute top-full mt-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${posOf(m.v)}%` }}>
-            <span className="size-0 border-x-[4px] border-b-[5px] border-x-transparent" style={{ borderBottomColor: m.color }} aria-hidden="true" />
-            <span className="mt-0.5 whitespace-nowrap text-[9px] font-medium" style={{ color: m.color }}>{m.label}</span>
+            <HoverTip
+              className="flex flex-col items-center"
+              ariaLabel={`${m.label} ${num(m.v, bcp)} ${unit}`}
+              tip={{ label: m.label, value: `${num(m.v, bcp)} ${unit}`, accent: m.color }}
+            >
+              <span className="size-0 border-x-[4px] border-b-[5px] border-x-transparent" style={{ borderBottomColor: m.color }} aria-hidden="true" />
+              <span className="mt-0.5 whitespace-nowrap text-[9px] font-medium" style={{ color: m.color }}>{m.label}</span>
+            </HoverTip>
           </div>
         ))}
       </div>
@@ -237,7 +308,7 @@ export function DischargeScale({
 }
 
 /* ── Compact past-90-day sparkline ────────────────────────────────────────────── */
-export function DischargeSparkline({ values, bcp, label }: { values: number[]; bcp: string; label: string }) {
+export function DischargeSparkline({ values, bcp, label, unit, dates }: { values: number[]; bcp: string; label: string; unit: string; dates?: string[] }) {
   const clean = values.filter((v) => Number.isFinite(v));
   if (clean.length < 3) return null;
   const W = 320;
@@ -249,13 +320,28 @@ export function DischargeSparkline({ values, bcp, label }: { values: number[]; b
   const y = (v: number) => H - 4 - ((v - lo) / span) * (H - 8);
   const d = `M${clean.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" L")}`;
   const area = `${d} L${W},${H} L0,${H} Z`;
+
+  // One hover column per day — the discharge value (and, where dates align with the values,
+  // the day) with a dot riding the line.
+  const dayFmt = dates ? new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
+  const cols: ScrubCol[] = clean.map((v, i) => ({
+    xPct: (x(i) / W) * 100,
+    yPct: (y(v) / H) * 100,
+    accent: ACCENTS.info,
+    content: {
+      label: dates && dates[i] && dayFmt ? dayFmt.format(new Date(`${dates[i]}T00:00:00Z`)) : undefined,
+      value: `${num(v, bcp)} ${unit}`,
+      accent: ACCENTS.info,
+    },
+  }));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="max-w-full" style={{ height: "auto" }} aria-label={label}>
+    <ScrubOverlay cols={cols} ariaLabel={label}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
       <path d={area} fill={ACCENTS.info} fillOpacity={0.12} />
       <path d={d} fill="none" stroke={ACCENTS.info} strokeWidth={1.6} />
       <circle cx={x(clean.length - 1)} cy={y(clean[clean.length - 1])} r={2.6} fill={ACCENTS.info} />
-      <title>{`${num(lo, bcp)}–${num(hi, bcp)}`}</title>
     </svg>
+    </ScrubOverlay>
   );
 }
 
@@ -268,6 +354,7 @@ export function EnsembleFanChart({
   maxDays = 120,
   medianLabel,
   membersLabel,
+  rangeLabel,
 }: {
   dates: string[];
   members: number[][];
@@ -276,6 +363,7 @@ export function EnsembleFanChart({
   maxDays?: number;
   medianLabel: string;
   membersLabel: string;
+  rangeLabel: string;
 }) {
   const n = Math.min(maxDays, dates.length);
   if (n < 3 || members.length < 5) return null;
@@ -331,9 +419,32 @@ export function EnsembleFanChart({
   }
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
 
+  // One hover column per forecast day, anchored at the median thread — the median value plus the
+  // day's min–max spread across the members. Days whose members are all missing are skipped.
+  const dayFmt = new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
+  const cols: ScrubCol[] = [];
+  for (let i = 0; i < n; i++) {
+    if (!Number.isFinite(med[i])) continue;
+    const parts: string[] = [];
+    if (Number.isFinite(lo[i]) && Number.isFinite(hi[i])) parts.push(`${rangeLabel} ${num(lo[i], bcp)}–${num(hi[i], bcp)}`);
+    parts.push(membersLabel);
+    cols.push({
+      xPct: (x(i) / W) * 100,
+      yPct: (y(med[i]) / H) * 100,
+      accent: ACCENTS.info,
+      content: {
+        label: dayFmt.format(new Date(`${dates[i]}T00:00:00Z`)),
+        value: `${medianLabel} ${num(med[i], bcp)} ${unit}`,
+        sub: parts.join(" · "),
+        accent: ACCENTS.info,
+      },
+    });
+  }
+
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="max-w-full" style={{ height: "auto" }} aria-label={`${membersLabel} · ${medianLabel}`}>
+      <ScrubOverlay cols={cols} ariaLabel={`${membersLabel} · ${medianLabel}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
         <defs>
           <linearGradient id="fan-env" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={ACCENTS.info} stopOpacity={0.12} />
@@ -359,6 +470,7 @@ export function EnsembleFanChart({
         ))}
         <text x={padL} y={padT + 6} fontSize={10} fill="currentColor" fillOpacity={0.5}>{unit}</text>
       </svg>
+      </ScrubOverlay>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <LegendItem color={ACCENTS.info} label={medianLabel} />
         <LegendItem color={ACCENTS.info} label={membersLabel} faint />

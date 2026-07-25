@@ -8,6 +8,8 @@
 import type { ReactNode } from "react";
 import { anomalyColor, type ProjMetric, type SeasonChange, type Season } from "@/lib/climate-change-projection";
 import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 
 export { anomalyColor };
 
@@ -44,15 +46,20 @@ export function DeltaChip({ metric, unit, tone, pct = false }: { metric: ProjMet
 export function AgreementMeter({ agreement, models, d = EN_DICT }: { agreement: number; models: number; d?: ClimateChangeDict }) {
   const filled = Math.round(agreement * 5);
   const pct = Math.round(agreement * 100);
+  const consensus = fmt(d.ui.agreeTitle, { n: Math.round(agreement * models), total: models });
   return (
-    <span className="inline-flex items-center gap-1" title={fmt(d.ui.agreeTitle, { n: Math.round(agreement * models), total: models })}>
+    <HoverTip
+      className="inline-flex items-center gap-1"
+      ariaLabel={consensus}
+      tip={{ label: fmt(d.ui.agree, { pct }), value: consensus, accent: "var(--color-good)" }}
+    >
       <span className="flex gap-0.5" aria-hidden>
         {Array.from({ length: 5 }, (_, i) => (
           <span key={i} className="h-1.5 w-1.5 rounded-full" style={{ background: i < filled ? "var(--color-good)" : "color-mix(in srgb, var(--color-m-neutral) 30%, transparent)" }} />
         ))}
       </span>
       <span className="text-[10px] text-ink-dim">{fmt(d.ui.agree, { pct })}</span>
-    </span>
+    </HoverTip>
   );
 }
 
@@ -111,12 +118,25 @@ export function WarmingStripes({ trajectory, baselineMean, height = 56 }: { traj
   const span = Math.max(1, last - first);
   const w = 1000;
   const bw = w / (span + 1);
+  // One hover column per year — the year, its annual-mean temperature and the anomaly
+  // versus the baseline mean (the exact quantity the stripe's colour encodes).
+  const cols: ScrubCol[] = trajectory.map((d) => {
+    const anom = d.temp - baselineMean;
+    const accent = anomalyColor(anom);
+    return {
+      xPct: ((d.year - first + 0.5) / (span + 1)) * 100,
+      accent,
+      content: { label: String(d.year), value: `${num1(d.temp)} °C`, delta: `${signed(anom)}°`, deltaColor: accent, accent },
+    };
+  });
   return (
-    <svg viewBox={`0 0 ${w} ${height}`} preserveAspectRatio="none" className="h-14 w-full rounded-lg" role="img" aria-label={`Annual temperature anomaly stripes, ${first} to ${last}`}>
-      {trajectory.map((d) => (
-        <rect key={d.year} x={((d.year - first) / (span + 1)) * w} y={0} width={bw + 0.5} height={height} fill={anomalyColor(d.temp - baselineMean)} />
-      ))}
-    </svg>
+    <ScrubOverlay cols={cols} ariaLabel={`Annual temperature anomaly stripes, ${first} to ${last}`}>
+      <svg viewBox={`0 0 ${w} ${height}`} preserveAspectRatio="none" className="h-14 w-full rounded-lg" aria-hidden="true">
+        {trajectory.map((d) => (
+          <rect key={d.year} x={((d.year - first) / (span + 1)) * w} y={0} width={bw + 0.5} height={height} fill={anomalyColor(d.temp - baselineMean)} />
+        ))}
+      </svg>
+    </ScrubOverlay>
   );
 }
 
@@ -159,8 +179,22 @@ export function TrajectoryChart({
   if (cur.length) segments.push(cur);
 
   const ticks = [minY, Math.round((minY + maxY) / 2), maxY];
+
+  // One hover column per plotted year — a tracking dot rides the curve (yPct) and the
+  // chip reads the ensemble-mean temperature for that year.
+  const cols: ScrubCol[] = trajectory.map((dp) => {
+    const accent = anomalyColor(dp.temp - baselineMean);
+    return {
+      xPct: (sx(dp.year) / w) * 100,
+      yPct: (sy(dp.temp) / height) * 100,
+      accent,
+      content: { label: String(dp.year), value: `${num1(dp.temp)} °C`, accent },
+    };
+  });
+
   return (
-    <svg viewBox={`0 0 ${w} ${height}`} className="w-full" role="img" aria-label={fmt(d.ui.trajektorieAria, { from: x0, to: x1, a: baselineMean.toFixed(1), b: futureMean.toFixed(1) })}>
+    <ScrubOverlay cols={cols} ariaLabel={fmt(d.ui.trajektorieAria, { from: x0, to: x1, a: baselineMean.toFixed(1), b: futureMean.toFixed(1) })}>
+    <svg viewBox={`0 0 ${w} ${height}`} className="w-full" aria-hidden="true">
       {/* baseline & future reference bands */}
       <line x1={padL} x2={w - padR} y1={sy(baselineMean)} y2={sy(baselineMean)} stroke="var(--color-cold)" strokeWidth={1} strokeDasharray="4 4" opacity={0.7} />
       <line x1={padL} x2={w - padR} y1={sy(futureMean)} y2={sy(futureMean)} stroke="var(--color-hot)" strokeWidth={1} strokeDasharray="4 4" opacity={0.7} />
@@ -190,6 +224,7 @@ export function TrajectoryChart({
         </linearGradient>
       </defs>
     </svg>
+    </ScrubOverlay>
   );
 }
 
@@ -211,12 +246,16 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
       {seasons.map((s) => (
         <div key={s.season} className="flex items-center gap-3">
           <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
-          <div className="relative h-5 flex-1 overflow-hidden rounded bg-white/[0.05]">
+          <HoverTip
+            className="relative h-5 flex-1 overflow-hidden rounded bg-white/[0.05]"
+            ariaLabel={`${labels[s.season]} ${signed(s.tempDelta)}°`}
+            tip={{ label: labels[s.season], value: `${signed(s.tempDelta)} °C`, accent: anomalyColor(s.tempDelta) }}
+          >
             <div
               className="absolute inset-y-0 start-0 rounded"
               style={{ width: `${(Math.abs(s.tempDelta) / maxDelta) * 100}%`, background: anomalyColor(s.tempDelta) }}
             />
-          </div>
+          </HoverTip>
           <span className="tnum w-12 shrink-0 text-right text-xs font-semibold text-ink">{signed(s.tempDelta)}°</span>
         </div>
       ))}
@@ -235,7 +274,15 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
   const pct = (v: number) => ((v - lo) / span) * 100;
   return (
     <div dir="ltr">
-      <div className="relative h-6 rounded-full bg-white/[0.05]">
+      <HoverTip
+        className="relative h-6 rounded-full bg-white/[0.05]"
+        ariaLabel={fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}
+        tip={{
+          value: fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` }),
+          sub: fmt(d.ui.modelsRange, { low: `${signed(metric.deltaLow)}${unit}`, high: `${signed(metric.deltaHigh)}${unit}` }),
+          accent: "var(--color-hot)",
+        }}
+      >
         {/* zero reference */}
         <div className="absolute inset-y-0 w-px bg-white/20" style={{ left: `${pct(0)}%` }} />
         {/* range */}
@@ -247,7 +294,7 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
         <div className="absolute inset-y-0 flex items-center" style={{ left: `${pct(metric.delta)}%` }}>
           <div className="h-4 w-1 -translate-x-1/2 rounded bg-[var(--color-hot)]" />
         </div>
-      </div>
+      </HoverTip>
       <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
         <span className="tnum">{signed(metric.deltaLow)}{unit}</span>
         <span className="tnum font-semibold text-ink-soft">{fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}</span>
@@ -282,8 +329,18 @@ export function CompareBars({ items, tone = "hot", d = EN_DICT }: { items: Compa
             </span>
           </div>
           <div className="mt-1 space-y-1">
-            <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.baseline / max) * 100)}%`, background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} title={`Baseline ${Math.round(it.baseline)}`} />
-            <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.future / max) * 100)}%`, background: color }} title={`Future ${Math.round(it.future)}`} />
+            <HoverTip
+              ariaLabel={`${d.ui.now} ${Math.round(it.baseline)}${it.unit ?? ""}`}
+              tip={{ label: d.ui.now, value: `${Math.round(it.baseline)}${it.unit ?? ""}`, accent: "var(--color-m-neutral)" }}
+            >
+              <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.baseline / max) * 100)}%`, background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} />
+            </HoverTip>
+            <HoverTip
+              ariaLabel={`${d.ui.future} ${Math.round(it.future)}${it.unit ?? ""}`}
+              tip={{ label: d.ui.future, value: `${Math.round(it.future)}${it.unit ?? ""}`, accent: color }}
+            >
+              <div className="h-2 rounded-full" style={{ width: `${Math.max(2, (it.future / max) * 100)}%`, background: color }} />
+            </HoverTip>
           </div>
         </div>
       ))}
@@ -309,7 +366,11 @@ export function SeasonPrecipBars({ seasons, labels }: { seasons: SeasonChange[];
         return (
           <div key={s.season} className="flex items-center gap-3">
             <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
-            <div className="relative h-5 flex-1">
+            <HoverTip
+              className="relative h-5 flex-1"
+              ariaLabel={`${labels[s.season]} ${pct > 0 ? "+" : ""}${pct}%`}
+              tip={{ label: labels[s.season], value: `${pct > 0 ? "+" : ""}${pct} %`, accent: wetter ? "var(--color-info)" : "var(--color-warn)" }}
+            >
               <div className="absolute inset-y-0 left-1/2 w-px bg-white/20" />
               <div
                 className="absolute inset-y-0.5 rounded"
@@ -319,7 +380,7 @@ export function SeasonPrecipBars({ seasons, labels }: { seasons: SeasonChange[];
                   background: wetter ? "var(--color-info)" : "var(--color-warn)",
                 }}
               />
-            </div>
+            </HoverTip>
             <span className="tnum w-12 shrink-0 text-right text-xs font-semibold text-ink">{pct > 0 ? "+" : ""}{pct}%</span>
           </div>
         );

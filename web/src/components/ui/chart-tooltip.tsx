@@ -218,11 +218,17 @@ export function HoverTip({
   children,
   className,
   ariaLabel,
+  focusable = true,
 }: {
   tip: TipContent;
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  /** Keyboard-focusable (default true) so the tooltip is reachable by tab + shows on
+   *  focus. Set false for dense grids (e.g. a 365-cell calendar heatmap) where adding a
+   *  tab stop per cell would swamp keyboard navigation — the cell keeps its hover tooltip
+   *  and its aria-label, matching the plain `title=` it replaced. */
+  focusable?: boolean;
 }) {
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -237,14 +243,14 @@ export function HoverTip({
   return (
     <div
       ref={wrapRef}
-      className={cn("group relative outline-none focus-visible:ring-2 focus-visible:ring-white/30", className)}
-      tabIndex={0}
+      className={cn("group relative outline-none", focusable && "focus-visible:ring-2 focus-visible:ring-white/30", className)}
+      tabIndex={focusable ? 0 : undefined}
       role="img"
       aria-label={ariaLabel}
       onPointerEnter={open}
       onPointerLeave={close}
-      onFocus={open}
-      onBlur={close}
+      onFocus={focusable ? open : undefined}
+      onBlur={focusable ? close : undefined}
       onClick={open}
     >
       <ChartTip anchor={anchor} content={tip} reduced={reduce} />

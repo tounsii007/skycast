@@ -1,6 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 
 export interface BarDatum {
   label: string;
@@ -9,13 +10,23 @@ export interface BarDatum {
 }
 
 /** A small animated vertical-bar strip (height = value/max), used by the vertical
- *  SEO pages (ski fresh-snow, etc.). Bars grow on mount via framer-motion. */
-export function AnimatedBars({ bars, height = 60, unit = "" }: { bars: BarDatum[]; height?: number; unit?: string }) {
+ *  SEO pages (ski fresh-snow, etc.). Bars grow on mount via framer-motion; each bar
+ *  reveals a modern hover/focus/tap tooltip (label + value) via HoverTip. The tooltip
+ *  value uses `tipUnit` (falling back to `unit`) so callers can label it — e.g. "µg/m³"
+ *  — without changing the compact inline number above each bar. */
+export function AnimatedBars({ bars, height = 60, unit = "", tipUnit }: { bars: BarDatum[]; height?: number; unit?: string; tipUnit?: string }) {
   const max = Math.max(...bars.map((b) => b.value), 1);
+  const u = tipUnit ?? unit;
+  const tipValue = (v: number) => `${Math.round(v)}${u ? ` ${u}` : ""}`;
   return (
     <div className="flex items-end gap-1.5">
       {bars.map((b, i) => (
-        <div key={i} className="group flex flex-1 cursor-default flex-col items-center gap-1">
+        <HoverTip
+          key={i}
+          className="flex flex-1 flex-col items-center gap-1"
+          ariaLabel={`${b.label} ${tipValue(b.value)}`}
+          tip={{ label: b.label, value: tipValue(b.value), accent: b.color }}
+        >
           <span className="tnum text-[10px] text-ink-soft transition group-hover:text-ink">{b.value > 0 ? `${Math.round(b.value)}${unit}` : ""}</span>
           <div className="flex w-full items-end overflow-hidden rounded bg-white/[0.05]" style={{ height }}>
             <motion.div
@@ -27,7 +38,7 @@ export function AnimatedBars({ bars, height = 60, unit = "" }: { bars: BarDatum[
             />
           </div>
           <span className="text-[9px] text-ink-dim transition group-hover:text-ink-soft">{b.label}</span>
-        </div>
+        </HoverTip>
       ))}
     </div>
   );

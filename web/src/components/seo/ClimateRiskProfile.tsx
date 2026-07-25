@@ -16,6 +16,8 @@ import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
@@ -228,11 +230,30 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
     <section className="overflow-hidden rounded-3xl glass" aria-label={t.stripesCaption}>
       {stripes.length > 4 && (
         <div>
-          <div className="flex h-24 w-full" role="img" aria-label={fillCr(t.stripesAria, { city: cityName, y1: stripes[0].year, y2: stripes.at(-1)!.year })}>
-            {stripes.map((s) => (
-              <div key={s.year} className="h-full flex-1" style={{ backgroundColor: stripeColor(s.temp - baseMean) }} title={`${s.year}: ${s.temp.toFixed(1)}°C`} />
-            ))}
-          </div>
+          <ScrubOverlay
+            ariaLabel={fillCr(t.stripesAria, { city: cityName, y1: stripes[0].year, y2: stripes.at(-1)!.year })}
+            cols={stripes.map((s, i) => {
+              const anomaly = s.temp - baseMean;
+              const c = stripeColor(anomaly);
+              return {
+                xPct: ((i + 0.5) / stripes.length) * 100,
+                accent: c,
+                content: {
+                  label: String(s.year),
+                  value: `${s.temp.toFixed(1)} °C`,
+                  delta: `${signed(anomaly, 1)} °C`,
+                  deltaColor: c,
+                  accent: c,
+                },
+              };
+            })}
+          >
+            <div className="flex h-24 w-full">
+              {stripes.map((s) => (
+                <div key={s.year} className="h-full flex-1" style={{ backgroundColor: stripeColor(s.temp - baseMean) }} />
+              ))}
+            </div>
+          </ScrubOverlay>
           <div className="flex justify-between px-4 pt-1.5 text-[10px] text-ink-dim">
             <span>{stripes[0].year}</span>
             <span className="uppercase tracking-wide">{t.stripesCaption}</span>
@@ -292,22 +313,39 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
         )}
       </div>
 
-      <div className="relative mt-2.5 h-2 rounded-full bg-white/5" role="img" aria-label={`${t.metrics[m.key].label}: ${phrase}`}>
-        <div className="absolute inset-y-0 left-1/2 w-px bg-white/25" />
-        <div className="absolute inset-y-0 rounded-full" style={{ backgroundColor: color, width: `${pct}%`, left: dir >= 0 ? "50%" : undefined, right: dir < 0 ? "50%" : undefined }} />
-      </div>
+      <HoverTip
+        className="mt-2.5 block"
+        ariaLabel={`${t.metrics[m.key].label}: ${phrase}`}
+        tip={{
+          label: t.metrics[m.key].label,
+          value: `${fmtMetric(m.key, m.baseline, lang)} → ${fmtMetric(m.key, m.future, lang)}`,
+          sub: phrase,
+          delta: m.deltaPct != null && Math.abs(m.deltaPct) >= 1 ? `${signed(m.deltaPct, 0)}%` : undefined,
+          deltaColor: color,
+          accent: color,
+        }}
+      >
+        <div className="relative h-2 rounded-full bg-white/5">
+          <div className="absolute inset-y-0 left-1/2 w-px bg-white/25" />
+          <div className="absolute inset-y-0 rounded-full" style={{ backgroundColor: color, width: `${pct}%`, left: dir >= 0 ? "50%" : undefined, right: dir < 0 ? "50%" : undefined }} />
+        </div>
+      </HoverTip>
 
       <div className="mt-1.5 flex items-center justify-between gap-2">
         <span className="text-[11px] text-ink-soft">{phrase}</span>
         {agreeN != null && nModels > 1 && (
-          <span className="flex items-center gap-1 text-[10px] text-ink-dim" title={fillCr(t.agreeLabel, { n: agreeN, m: nModels })}>
+          <HoverTip
+            className="flex items-center gap-1 text-[10px] text-ink-dim"
+            ariaLabel={fillCr(t.agreeLabel, { n: agreeN, m: nModels })}
+            tip={{ value: `${agreeN}/${nModels}`, sub: fillCr(t.agreeLabel, { n: agreeN, m: nModels }), accent: color }}
+          >
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: nModels }).map((_, i) => (
                 <span key={i} className={`h-1.5 w-1.5 rounded-full ${i < agreeN ? "bg-ink-soft" : "bg-white/15"}`} />
               ))}
             </span>
             {agreeN}/{nModels}
-          </span>
+          </HoverTip>
         )}
       </div>
     </div>

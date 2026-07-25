@@ -18,6 +18,7 @@ import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { HoverTip } from "@/components/ui/chart-tooltip";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -235,10 +236,16 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
         <div className="flex items-center gap-4">
-          <span className="relative grid size-16 shrink-0 place-items-center">
-            <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={64} />
-            <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: riskColor }}>{data.percentile != null ? `${round(data.percentile)}%` : "—"}</span>
-          </span>
+          <HoverTip
+            className="shrink-0"
+            ariaLabel={`${h("percentile")} ${data.percentile != null ? `${round(data.percentile)}%` : "—"}`}
+            tip={{ label: h("percentile"), value: data.percentile != null ? `${round(data.percentile)}%` : "—", sub: riskLabel, accent: riskColor }}
+          >
+            <span className="relative grid size-16 shrink-0 place-items-center">
+              <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={64} />
+              <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: riskColor }}>{data.percentile != null ? `${round(data.percentile)}%` : "—"}</span>
+            </span>
+          </HoverTip>
           <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pv("riskSection")}</div>
             <div className="text-lg font-semibold" style={{ color: riskColor }}>{riskLabel}</div>
@@ -279,6 +286,8 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           unit={data.units}
           currentLabel={h("currentMarker")}
           labels={{ r2: h("return2"), r5: h("return5"), r20: h("return20") }}
+          percentile={data.percentile}
+          percentileLabel={h("percentile")}
         />
         <p className="mt-4 text-[11px] leading-relaxed text-ink-dim">{h("percentileNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
       </section>
@@ -299,7 +308,13 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
         </div>
         <div className="mt-4">
           <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("past90")}</div>
-          <DischargeSparkline values={data.past.map((p) => p.discharge).filter((v): v is number => v != null)} bcp={bcp} label={h("past90")} />
+          <DischargeSparkline
+            values={data.past.filter((p) => p.discharge != null).map((p) => p.discharge as number)}
+            dates={data.past.filter((p) => p.discharge != null).map((p) => p.date)}
+            unit={data.units}
+            bcp={bcp}
+            label={h("past90")}
+          />
         </div>
       </section>
 
@@ -348,7 +363,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
         <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
         <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
         {hasFan ? (
-          <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} />
+          <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
         ) : (
           <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
         )}
@@ -363,6 +378,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           monthlyHigh={data.monthlyHigh}
           currentMonth={Number(data.currentDate.slice(5, 7)) - 1}
           bcp={bcp}
+          unit={data.units}
           meanLabel={h("monthlyMean")}
           highLabel={h("monthlyHigh")}
         />
