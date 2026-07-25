@@ -80,7 +80,7 @@ export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false
         <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{label}</span>
         <DeltaChip metric={metric} unit={unit} tone={tone} pct={pct} />
       </div>
-      <div className="mt-2 flex items-baseline gap-1.5">
+      <div dir="ltr" className="mt-2 flex items-baseline gap-1.5">
         <span className="tnum text-lg font-semibold text-ink-soft">{format(metric.baseline)}{unit}</span>
         <span className="text-ink-dim" aria-hidden>→</span>
         <span className="tnum text-2xl font-bold text-ink">{format(metric.future)}{unit}</span>
@@ -213,7 +213,7 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
           <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
           <div className="relative h-5 flex-1 overflow-hidden rounded bg-white/[0.05]">
             <div
-              className="absolute inset-y-0 left-0 rounded"
+              className="absolute inset-y-0 start-0 rounded"
               style={{ width: `${(Math.abs(s.tempDelta) / maxDelta) * 100}%`, background: anomalyColor(s.tempDelta) }}
             />
           </div>
@@ -234,7 +234,7 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
   const span = Math.max(0.001, hi - lo);
   const pct = (v: number) => ((v - lo) / span) * 100;
   return (
-    <div>
+    <div dir="ltr">
       <div className="relative h-6 rounded-full bg-white/[0.05]">
         {/* zero reference */}
         <div className="absolute inset-y-0 w-px bg-white/20" style={{ left: `${pct(0)}%` }} />
@@ -277,7 +277,7 @@ export function CompareBars({ items, tone = "hot", d = EN_DICT }: { items: Compa
         <div key={it.label}>
           <div className="flex items-baseline justify-between text-xs">
             <span className="text-ink-soft">{it.label}</span>
-            <span className="tnum text-ink-dim">
+            <span dir="ltr" className="tnum text-ink-dim">
               {Math.round(it.baseline)}{it.unit ?? ""} <span className="opacity-50">→</span> <span className="font-semibold text-ink">{Math.round(it.future)}{it.unit ?? ""}</span>
             </span>
           </div>
