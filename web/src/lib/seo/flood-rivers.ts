@@ -54,6 +54,43 @@ export const RIVERS: RiverEntry[] = [
   { slug: "mississippi", name: "Mississippi", countryCode: "US", country: "united-states", lat: 38.63, lon: -90.20 }, // St. Louis
   { slug: "volga", name: "Volga", countryCode: "RU", country: "russia", lat: 48.72, lon: 44.50 }, // Volgograd
   { slug: "vltava", name: "Vltava", countryCode: "CZ", country: "czechia", lat: 50.09, lon: 14.41 }, // Prague
+  // ── Expansion: 30 of the world's largest / best-known rivers (global spread) ──────────────
+  // South America
+  { slug: "amazon", name: "Amazon", countryCode: "BR", country: "brazil", lat: -3.12, lon: -60.02 }, // Manaus
+  { slug: "parana", name: "Paraná", countryCode: "AR", country: "argentina", lat: -32.95, lon: -60.65 }, // Rosario
+  { slug: "orinoco", name: "Orinoco", countryCode: "VE", country: "venezuela", lat: 8.12, lon: -63.55 }, // Ciudad Bolívar
+  { slug: "magdalena", name: "Magdalena", countryCode: "CO", country: "colombia", lat: 10.96, lon: -74.80 }, // Barranquilla
+  { slug: "uruguay", name: "Uruguay", countryCode: "UY", country: "uruguay", lat: -32.32, lon: -58.08 }, // Paysandú
+  // North America
+  { slug: "missouri", name: "Missouri", countryCode: "US", country: "united-states", lat: 39.11, lon: -94.63 }, // Kansas City
+  { slug: "ohio", name: "Ohio", countryCode: "US", country: "united-states", lat: 39.10, lon: -84.51 }, // Cincinnati
+  { slug: "st-lawrence", name: "St. Lawrence", countryCode: "CA", country: "canada", lat: 45.50, lon: -73.55 }, // Montreal
+  { slug: "fraser", name: "Fraser", countryCode: "CA", country: "canada", lat: 49.20, lon: -122.90 }, // Vancouver
+  // Asia
+  { slug: "yellow-river", name: "Yellow River", countryCode: "CN", country: "china", lat: 36.06, lon: 103.79 }, // Lanzhou
+  { slug: "pearl-river", name: "Pearl River", countryCode: "CN", country: "china", lat: 23.13, lon: 113.26 }, // Guangzhou
+  { slug: "brahmaputra", name: "Brahmaputra", countryCode: "IN", country: "india", lat: 26.14, lon: 91.74 }, // Guwahati
+  { slug: "indus", name: "Indus", countryCode: "PK", country: "pakistan", lat: 25.39, lon: 68.37 }, // Hyderabad
+  { slug: "irrawaddy", name: "Irrawaddy", countryCode: "MM", country: "myanmar", lat: 21.97, lon: 96.08 }, // Mandalay
+  { slug: "godavari", name: "Godavari", countryCode: "IN", country: "india", lat: 17.00, lon: 81.78 }, // Rajahmundry
+  { slug: "ob", name: "Ob", countryCode: "RU", country: "russia", lat: 55.03, lon: 82.92 }, // Novosibirsk
+  { slug: "yenisei", name: "Yenisei", countryCode: "RU", country: "russia", lat: 56.01, lon: 92.85 }, // Krasnoyarsk
+  { slug: "lena", name: "Lena", countryCode: "RU", country: "russia", lat: 62.03, lon: 129.73 }, // Yakutsk
+  { slug: "amur", name: "Amur", countryCode: "RU", country: "russia", lat: 48.48, lon: 135.08 }, // Khabarovsk
+  { slug: "tigris", name: "Tigris", countryCode: "IQ", country: "iraq", lat: 33.31, lon: 44.36 }, // Baghdad
+  { slug: "euphrates", name: "Euphrates", countryCode: "IQ", country: "iraq", lat: 33.35, lon: 43.78 }, // Fallujah
+  // Europe (additional)
+  { slug: "dnieper", name: "Dnieper", countryCode: "UA", country: "ukraine", lat: 50.45, lon: 30.52 }, // Kyiv
+  { slug: "don", name: "Don", countryCode: "RU", country: "russia", lat: 47.23, lon: 39.72 }, // Rostov-on-Don
+  { slug: "oder", name: "Oder", countryCode: "PL", country: "poland", lat: 51.11, lon: 17.03 }, // Wrocław
+  { slug: "tisza", name: "Tisza", countryCode: "HU", country: "hungary", lat: 46.25, lon: 20.15 }, // Szeged
+  { slug: "neva", name: "Neva", countryCode: "RU", country: "russia", lat: 59.94, lon: 30.31 }, // Saint Petersburg
+  { slug: "shannon", name: "Shannon", countryCode: "IE", country: "ireland", lat: 52.66, lon: -8.63 }, // Limerick
+  // Africa
+  { slug: "congo", name: "Congo", countryCode: "CD", country: "dr-congo", lat: -4.30, lon: 15.31 }, // Kinshasa
+  { slug: "niger", name: "Niger", countryCode: "NE", country: "niger", lat: 13.51, lon: 2.11 }, // Niamey
+  // Oceania
+  { slug: "murray", name: "Murray", countryCode: "AU", country: "australia", lat: -35.12, lon: 139.27 }, // Murray Bridge
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
