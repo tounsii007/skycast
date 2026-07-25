@@ -299,6 +299,47 @@ export const RIVERS: RiverEntry[] = [
   { slug: "meurthe", name: "Meurthe", countryCode: "FR", country: "france", lat: 48.69, lon: 6.18 }, // Nancy
   { slug: "doubs", name: "Doubs", countryCode: "FR", country: "france", lat: 47.24, lon: 6.02 }, // Besançon
   { slug: "herault", name: "Hérault", countryCode: "FR", country: "france", lat: 43.31, lon: 3.47 }, // Agde
+  // ── Expansion 8 (Western Europe — Italy, Iberia, UK/Ireland, Benelux, Alpine) ─────────────
+  // Italy
+  { slug: "ticino", name: "Ticino", countryCode: "IT", country: "italy", lat: 45.19, lon: 9.16 }, // Pavia
+  { slug: "adda", name: "Adda", countryCode: "IT", country: "italy", lat: 45.31, lon: 9.50 }, // Lodi
+  { slug: "piave", name: "Piave", countryCode: "IT", country: "italy", lat: 46.14, lon: 12.22 }, // Belluno
+  { slug: "reno", name: "Reno", countryCode: "IT", country: "italy", lat: 44.50, lon: 11.34 }, // Bologna
+  { slug: "brenta", name: "Brenta", countryCode: "IT", country: "italy", lat: 45.41, lon: 11.88 }, // Padua
+  { slug: "volturno", name: "Volturno", countryCode: "IT", country: "italy", lat: 41.10, lon: 14.21 }, // Capua
+  { slug: "oglio", name: "Oglio", countryCode: "IT", country: "italy", lat: 45.22, lon: 10.30 }, // Ostiano
+  { slug: "tanaro", name: "Tanaro", countryCode: "IT", country: "italy", lat: 44.91, lon: 8.62 }, // Alessandria
+  // Iberia
+  { slug: "mino", name: "Miño", countryCode: "ES", country: "spain", lat: 42.34, lon: -7.86 }, // Ourense
+  { slug: "segura", name: "Segura", countryCode: "ES", country: "spain", lat: 37.98, lon: -1.13 }, // Murcia
+  { slug: "turia", name: "Turia", countryCode: "ES", country: "spain", lat: 39.47, lon: -0.38 }, // Valencia
+  { slug: "llobregat", name: "Llobregat", countryCode: "ES", country: "spain", lat: 41.32, lon: 2.10 }, // Barcelona
+  { slug: "nervion", name: "Nervión", countryCode: "ES", country: "spain", lat: 43.26, lon: -2.92 }, // Bilbao
+  { slug: "jucar", name: "Júcar", countryCode: "ES", country: "spain", lat: 39.16, lon: -0.25 }, // Cullera
+  { slug: "mondego", name: "Mondego", countryCode: "PT", country: "portugal", lat: 40.21, lon: -8.43 }, // Coimbra
+  { slug: "sado", name: "Sado", countryCode: "PT", country: "portugal", lat: 38.37, lon: -8.51 }, // Alcácer do Sal
+  { slug: "lima", name: "Lima", countryCode: "PT", country: "portugal", lat: 41.69, lon: -8.83 }, // Viana do Castelo
+  { slug: "vouga", name: "Vouga", countryCode: "PT", country: "portugal", lat: 40.68, lon: -8.55 }, // Aveiro
+  // UK & Ireland
+  { slug: "great-ouse", name: "Great Ouse", countryCode: "GB", country: "united-kingdom", lat: 52.40, lon: 0.26 }, // Ely
+  { slug: "nene", name: "Nene", countryCode: "GB", country: "united-kingdom", lat: 52.57, lon: -0.24 }, // Peterborough
+  { slug: "aire", name: "Aire", countryCode: "GB", country: "united-kingdom", lat: 53.80, lon: -1.55 }, // Leeds
+  { slug: "ouse-york", name: "Ouse", countryCode: "GB", country: "united-kingdom", lat: 53.96, lon: -1.08 }, // York
+  { slug: "wye", name: "Wye", countryCode: "GB", country: "united-kingdom", lat: 52.06, lon: -2.72 }, // Hereford
+  { slug: "dee", name: "Dee", countryCode: "GB", country: "united-kingdom", lat: 53.19, lon: -2.89 }, // Chester
+  { slug: "forth", name: "Forth", countryCode: "GB", country: "united-kingdom", lat: 56.12, lon: -3.94 }, // Stirling
+  { slug: "ribble", name: "Ribble", countryCode: "GB", country: "united-kingdom", lat: 53.76, lon: -2.71 }, // Preston
+  { slug: "lee", name: "Lee", countryCode: "IE", country: "ireland", lat: 51.90, lon: -8.47 }, // Cork
+  { slug: "suir", name: "Suir", countryCode: "IE", country: "ireland", lat: 52.26, lon: -7.11 }, // Waterford
+  // Benelux & Alpine
+  { slug: "sambre", name: "Sambre", countryCode: "BE", country: "belgium", lat: 50.41, lon: 4.44 }, // Charleroi
+  { slug: "lys", name: "Lys", countryCode: "BE", country: "belgium", lat: 51.05, lon: 3.72 }, // Ghent
+  { slug: "vecht", name: "Vecht", countryCode: "NL", country: "netherlands", lat: 52.60, lon: 6.08 }, // Zwolle
+  { slug: "thur", name: "Thur", countryCode: "CH", country: "switzerland", lat: 47.56, lon: 8.90 }, // Frauenfeld
+  { slug: "sarine", name: "Sarine", countryCode: "CH", country: "switzerland", lat: 46.80, lon: 7.15 }, // Fribourg
+  { slug: "salzach", name: "Salzach", countryCode: "AT", country: "austria", lat: 47.80, lon: 13.04 }, // Salzburg
+  { slug: "enns", name: "Enns", countryCode: "AT", country: "austria", lat: 48.04, lon: 14.42 }, // Steyr
+  { slug: "mur", name: "Mur", countryCode: "AT", country: "austria", lat: 47.07, lon: 15.44 }, // Graz
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
