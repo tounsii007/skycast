@@ -1,0 +1,156 @@
+{
+  "crumb": "Riesgo climático",
+  "hubTitle": "Perfiles de riesgo climático hasta 2050",
+  "hubLead": "Un perfil climático prospectivo para cualquier ciudad del mundo: cómo se prevé que cambien el calor, las noches tropicales, la sequía, las lluvias intensas, las heladas, la demanda de refrigeración y calefacción, el periodo de crecimiento vegetativo y la humedad del suelo a mediados de siglo, a partir de modelos climáticos CMIP6 con reducción de escala. Elige una ciudad para ver su perfil de riesgo.",
+  "hubCities": "Ciudades principales",
+  "hubMetaTitle": "Perfiles de riesgo climático — Cómo cambia el clima de cada ciudad hasta 2050",
+  "hubMetaDesc": "Riesgo del cambio climático ciudad por ciudad: calor, noches tropicales, sequía, lluvias intensas, demanda de refrigeración y calefacción, periodo de crecimiento y humedad del suelo previstos hasta 2050, a partir de modelos climáticos CMIP6 con reducción de escala.",
+  "h1": "Perfil de riesgo climático — {city}, {country}",
+  "metaTitle": "Riesgo climático de {city} hasta 2050 — Calor, sequía y precipitaciones",
+  "metaDesc": "Cómo se prevé que cambie el clima de {city}, {country} para 2050: tendencias de calor y noches tropicales, riesgo de sequía y lluvias intensas, demanda de refrigeración y calefacción, periodo de crecimiento y humedad del suelo, a partir de modelos climáticos CMIP6 con reducción de escala.",
+  "summaryLead": "Para 2050, se prevé que el clima de {city}, {country} se caliente unos {warming} °C en la media anual, comparando un periodo de referencia {b1}–{b2} con una proyección {f1}–{f2} de {model}.",
+  "summaryShifts": " Los cambios más claros: {movers}.",
+  "heroEyebrow": "Calentamiento previsto para {year}",
+  "heroSub": "media anual, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "consenso de {n} modelos",
+  "stripesCaption": "Temperatura media anual · franjas de calentamiento",
+  "stripesAria": "Temperatura media anual de {city}, de {y1} a {y2}, del azul frío al rojo cálido",
+  "hazardsChip": "riesgos al alza",
+  "easingChip": "en descenso",
+  "groupHeat": "Calor y confort",
+  "groupWater": "Agua y sequía",
+  "groupFrost": "Heladas y periodo de crecimiento",
+  "metrics": {
+    "meanTemp": {
+      "label": "Temperatura media anual",
+      "sub": "promedio anual"
+    },
+    "heat": {
+      "label": "Días de calor",
+      "sub": "máx. diaria ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Noches tropicales",
+      "sub": "mín. diaria ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Días de helada",
+      "sub": "mín. diaria < 0 °C"
+    },
+    "precip": {
+      "label": "Precipitación anual",
+      "sub": "lluvia total"
+    },
+    "drought": {
+      "label": "Racha seca más larga",
+      "sub": "días consecutivos < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Días de lluvia intensa",
+      "sub": "total diario ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Demanda de refrigeración",
+      "sub": "grados-día por encima de 18 °C"
+    },
+    "heating": {
+      "label": "Demanda de calefacción",
+      "sub": "grados-día por debajo de 18 °C"
+    },
+    "growingSeason": {
+      "label": "Periodo de crecimiento",
+      "sub": "días por encima de 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Humedad del suelo superficial",
+      "sub": "media volumétrica de 0–10 cm"
+    },
+    "veryHot": {
+      "label": "Días de calor extremo",
+      "sub": "máx. diaria ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Días de estrés por calor",
+      "sub": "≥ 30 °C con ≥ 60 % de humedad"
+    },
+    "aridity": {
+      "label": "Balance hídrico",
+      "sub": "precipitación anual − evaporación"
+    },
+    "fireRisk": {
+      "label": "Días de riesgo de incendio",
+      "sub": "caluroso, seco y con viento"
+    },
+    "snow": {
+      "label": "Nevada anual",
+      "sub": "nieve total"
+    }
+  },
+  "assessTitle": "Qué significa esto para {city}",
+  "assessBody": "A mediados de siglo, las presiones proyectadas más intensas para {city} son {hazards}.{easing}",
+  "assessEasing": " Algunas presiones se atenúan en el mismo periodo: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "en aumento muy fuerte",
+      "word": "aumentando muy fuertemente"
+    },
+    "strong-increase": {
+      "phrase": "en aumento fuerte",
+      "word": "aumentando fuertemente"
+    },
+    "increase": {
+      "phrase": "en aumento",
+      "word": "aumentando"
+    },
+    "slight-increase": {
+      "phrase": "en ligero aumento",
+      "word": "aumentando ligeramente"
+    },
+    "stable": {
+      "phrase": "apenas varía",
+      "word": "estable"
+    },
+    "slight-decrease": {
+      "phrase": "en ligero descenso",
+      "word": "disminuyendo ligeramente"
+    },
+    "decrease": {
+      "phrase": "en descenso",
+      "word": "disminuyendo"
+    },
+    "strong-decrease": {
+      "phrase": "en descenso fuerte",
+      "word": "disminuyendo fuertemente"
+    },
+    "very-strong-decrease": {
+      "phrase": "en descenso muy fuerte",
+      "word": "disminuyendo muy fuertemente"
+    }
+  },
+  "senseAdverse": "Riesgo al alza",
+  "senseBenign": "En descenso",
+  "senseNeutral": "En cambio",
+  "fromLabel": "desde {v}",
+  "agreeLabel": "{n} de {m} modelos coinciden en la dirección",
+  "howTitle": "Cómo se calculan estas cifras",
+  "howBody": "Para {city} se extraen dos ventanas de 30 años de los modelos climáticos CMIP6 con reducción de escala de Open-Meteo ({models}), con una resolución de unos 20 km: un periodo de referencia {b1}–{b2} y una proyección {f1}–{f2}. Cada indicador se calcula por año y se promedia sobre su ventana{consensus}; los recuentos de días por umbral siguen las definiciones estándar del ETCCDI (un «día de calor» es un máximo diario de 30 °C o más; una «noche tropical», un mínimo diario de 20 °C o más), y la demanda de refrigeración y calefacción emplea grados-día en torno a una base de 18 °C. Una proyección climática es un escenario plausible, no un pronóstico: interpreta la dirección y la intensidad relativa de cada cambio como la señal, no la cifra exacta.",
+  "howConsensus": ", y luego se promedia entre los modelos para obtener un consenso",
+  "moreTitle": "Más sobre {city}",
+  "linkForecast": "Pronóstico del tiempo",
+  "linkClimate": "Medias climáticas",
+  "linkBestTime": "Mejor época para viajar",
+  "footer": "Indicadores del cambio climático a partir de modelos CMIP6 con reducción de escala · Datos: API climática de Open-Meteo.",
+  "fallbackLead": "La proyección climática de 2050 para {city} se está preparando; mientras tanto, explora el pronóstico en directo y las medias climáticas a largo plazo.",
+  "modelSingle": "el modelo climático {model}",
+  "modelMulti": "un consenso CMIP6 de {n} modelos",
+  "faqWarmQ": "¿Cuánto se calentará {city} para 2050?",
+  "faqWarmA": "Las proyecciones CMIP6 con reducción de escala sitúan el calentamiento de la media anual de {city} en unos {warming} °C entre el periodo de referencia {b1}–{b2} y el periodo {f1}–{f2}, de {model}.",
+  "faqHeatQ": "¿Tendrá {city} más días de calor?",
+  "faqHeatA": "Se prevé que los días de calor (máximo diario de 30 °C o más) pasen de unos {base} al año en el periodo de referencia a {fut} a mediados de siglo: {word}.",
+  "faqTropQ": "¿Están aumentando las noches tropicales en {city}?",
+  "faqTropA": "Las noches tropicales (cuando la temperatura se mantiene en 20 °C o más) pasan de unas {base} a {fut} al año — {word} —, lo que influye en el sueño, la salud y el enfriamiento nocturno.",
+  "faqCoolQ": "¿Cómo cambia la demanda de energía para refrigeración en {city}?",
+  "faqCoolA": "Los grados-día de refrigeración (una aproximación a la demanda de aire acondicionado) pasan de unos {base} a {fut} — {word} —, mientras que la demanda de calefacción disminuye.",
+  "faqSrcQ": "¿De dónde proceden estos datos de riesgo climático?",
+  "faqSrcA": "Compara dos ventanas de 30 años de la API climática CMIP6 con reducción de escala de Open-Meteo ({model}, resolución de ~20 km): un periodo de referencia {b1}–{b2} y una proyección {f1}–{f2}. Los indicadores siguen las definiciones estándar de días por umbral del ETCCDI y de grados-día de la OMM."
+}

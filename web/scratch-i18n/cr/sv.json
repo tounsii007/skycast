@@ -1,0 +1,156 @@
+{
+  "crumb": "Klimatrisk",
+  "hubTitle": "Klimatriskprofiler till 2050",
+  "hubLead": "En framåtblickande klimatprofil för vilken stad som helst i världen: hur värme, tropiska nätter, torka, kraftig nederbörd, frost, kyl- och värmebehov, växtsäsongen och markfuktigheten väntas förändras till mitten av seklet — utifrån nedskalade CMIP6-klimatmodeller. Välj en stad för att se dess riskprofil.",
+  "hubCities": "Större städer",
+  "hubMetaTitle": "Klimatriskprofiler — så förändras varje stads klimat till 2050",
+  "hubMetaDesc": "Klimatförändringsrisk stad för stad: projicerad värme, tropiska nätter, torka, kraftig nederbörd, kyl- och värmebehov, växtsäsong och markfuktighet till 2050 — utifrån nedskalade CMIP6-klimatmodeller.",
+  "h1": "Klimatriskprofil — {city}, {country}",
+  "metaTitle": "Klimatrisk {city} till 2050 — värme, torka och nederbörd",
+  "metaDesc": "Så väntas klimatet i {city}, {country} förändras till 2050: trender för värme och tropiska nätter, torkrisk och risk för kraftig nederbörd, kyl- och värmebehov, växtsäsong och markfuktighet — utifrån nedskalade CMIP6-klimatmodeller.",
+  "summaryLead": "Till 2050 väntas klimatet i {city}, {country} bli omkring {warming} °C varmare i årsmedel — en referensperiod {b1}–{b2} jämförs med en projektion {f1}–{f2} från {model}.",
+  "summaryShifts": " De tydligaste förändringarna: {movers}.",
+  "heroEyebrow": "Projicerad uppvärmning till {year}",
+  "heroSub": "årsmedel, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n}-modellskonsensus",
+  "stripesCaption": "Årsmedeltemperatur · värmeränder",
+  "stripesAria": "Årsmedeltemperatur för {city}, {y1} till {y2}, från svalt blått till varmt rött",
+  "hazardsChip": "stigande risker",
+  "easingChip": "avtagande",
+  "groupHeat": "Värme & komfort",
+  "groupWater": "Vatten & torka",
+  "groupFrost": "Frost & växtsäsong",
+  "metrics": {
+    "meanTemp": {
+      "label": "Årsmedeltemperatur",
+      "sub": "årsgenomsnitt"
+    },
+    "heat": {
+      "label": "Heta dagar",
+      "sub": "dygnsmax ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Tropiska nätter",
+      "sub": "dygnsmin ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Frostdagar",
+      "sub": "dygnsmin < 0 °C"
+    },
+    "precip": {
+      "label": "Årsnederbörd",
+      "sub": "total nederbörd"
+    },
+    "drought": {
+      "label": "Längsta torrperiod",
+      "sub": "sammanhängande dygn < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Dygn med kraftig nederbörd",
+      "sub": "dygnssumma ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Kylbehov",
+      "sub": "graddagar över 18 °C"
+    },
+    "heating": {
+      "label": "Värmebehov",
+      "sub": "graddagar under 18 °C"
+    },
+    "growingSeason": {
+      "label": "Växtsäsong",
+      "sub": "dygn över 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Markfuktighet (ytskikt)",
+      "sub": "0–10 cm, volymetriskt medel"
+    },
+    "veryHot": {
+      "label": "Extrema värmedagar",
+      "sub": "dygnsmax ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Värmestressdagar",
+      "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
+    },
+    "aridity": {
+      "label": "Vattenbalans",
+      "sub": "årsnederbörd − avdunstning"
+    },
+    "fireRisk": {
+      "label": "Brandriskdagar",
+      "sub": "hett, torrt och blåsigt"
+    },
+    "snow": {
+      "label": "Årligt snöfall",
+      "sub": "total snö"
+    }
+  },
+  "assessTitle": "Vad detta betyder för {city}",
+  "assessBody": "Mot mitten av seklet är de kraftigaste projicerade påfrestningarna för {city}: {hazards}.{easing}",
+  "assessEasing": " Vissa påfrestningar avtar under samma period: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "mycket kraftigt stigande",
+      "word": "mycket kraftigt ökande"
+    },
+    "strong-increase": {
+      "phrase": "kraftigt stigande",
+      "word": "kraftigt ökande"
+    },
+    "increase": {
+      "phrase": "stigande",
+      "word": "ökande"
+    },
+    "slight-increase": {
+      "phrase": "svagt stigande",
+      "word": "svagt ökande"
+    },
+    "stable": {
+      "phrase": "liten förändring",
+      "word": "stabilt"
+    },
+    "slight-decrease": {
+      "phrase": "svagt fallande",
+      "word": "svagt minskande"
+    },
+    "decrease": {
+      "phrase": "fallande",
+      "word": "minskande"
+    },
+    "strong-decrease": {
+      "phrase": "kraftigt fallande",
+      "word": "kraftigt minskande"
+    },
+    "very-strong-decrease": {
+      "phrase": "mycket kraftigt fallande",
+      "word": "mycket kraftigt minskande"
+    }
+  },
+  "senseAdverse": "Stigande risk",
+  "senseBenign": "Avtagande",
+  "senseNeutral": "Förändring",
+  "fromLabel": "från {v}",
+  "agreeLabel": "{n} av {m} modeller är eniga om riktningen",
+  "howTitle": "Så beräknas dessa värden",
+  "howBody": "För {city} hämtas två 30-årsfönster från Open-Meteos nedskalade CMIP6-klimatmodeller ({models}) med omkring 20 km upplösning: en referensperiod {b1}–{b2} och en projektion {f1}–{f2}. Varje indikator beräknas per år och medelvärdesbildas över sitt fönster{consensus} — räkningen av tröskeldagar följer de etablerade ETCCDI-definitionerna (en ”het dag” är ett dygnsmaximum på 30 °C eller mer, en ”tropisk natt” ett dygnsminimum på 20 °C eller mer), och kyl- respektive värmebehov bygger på graddagar kring en bas på 18 °C. En klimatprojektion är ett rimligt scenario, inte en prognos: betrakta riktningen och den relativa styrkan i varje förändring som signalen, inte det exakta talet.",
+  "howConsensus": ", och därefter medelvärdesbildas över modellerna till en konsensus",
+  "moreTitle": "Mer om {city}",
+  "linkForecast": "Väderprognos",
+  "linkClimate": "Klimatnormaler",
+  "linkBestTime": "Bästa restid",
+  "footer": "Klimatförändringsindikatorer från nedskalade CMIP6-modeller · Data: Open-Meteos klimat-API.",
+  "fallbackLead": "2050-klimatprojektionen för {city} förbereds — utforska under tiden liveprognosen och de långsiktiga klimatnormalerna.",
+  "modelSingle": "klimatmodellen {model}",
+  "modelMulti": "en CMIP6-konsensus från {n} modeller",
+  "faqWarmQ": "Hur mycket blir {city} varmare till 2050?",
+  "faqWarmA": "Nedskalade CMIP6-projektioner anger uppvärmningen i årsmedel för {city} till omkring {warming} °C mellan referensperioden {b1}–{b2} och perioden {f1}–{f2}, från {model}.",
+  "faqHeatQ": "Får {city} fler heta dagar?",
+  "faqHeatA": "Heta dagar (dygnsmaximum på 30 °C eller mer) väntas öka från omkring {base} per år under referensperioden till {fut} vid mitten av seklet — {word}.",
+  "faqTropQ": "Ökar de tropiska nätterna i {city}?",
+  "faqTropA": "Tropiska nätter (då temperaturen håller sig vid 20 °C eller däröver) förskjuts från omkring {base} till {fut} per år — {word} — vilket har betydelse för sömn, hälsa och nattlig avkylning.",
+  "faqCoolQ": "Hur förändras kylenergibehovet i {city}?",
+  "faqCoolA": "Kylgraddagar (ett närmevärde för behovet av luftkonditionering) ökar från omkring {base} till {fut} — {word} — samtidigt som värmebehovet minskar.",
+  "faqSrcQ": "Varifrån kommer dessa klimatriskdata?",
+  "faqSrcA": "Två 30-årsfönster jämförs från Open-Meteos nedskalade CMIP6-klimat-API ({model}, ~20 km upplösning): en referensperiod {b1}–{b2} och en projektion {f1}–{f2}. Indikatorerna följer de etablerade ETCCDI-definitionerna för tröskeldagar och WMO:s definitioner för graddagar."
+}

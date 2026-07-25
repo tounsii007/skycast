@@ -1,0 +1,156 @@
+{
+  "crumb": "Rủi ro khí hậu",
+  "hubTitle": "Hồ sơ rủi ro khí hậu đến năm 2050",
+  "hubLead": "Một hồ sơ khí hậu mang tính dự báo cho mọi thành phố trên thế giới: nắng nóng, đêm nhiệt đới, khô hạn, mưa lớn, băng giá, nhu cầu làm mát và sưởi ấm, mùa sinh trưởng cùng độ ẩm đất được dự tính dịch chuyển ra sao vào giữa thế kỷ — từ các mô hình khí hậu CMIP6 hạ quy mô. Hãy chọn một thành phố để xem hồ sơ rủi ro của nơi đó.",
+  "hubCities": "Các thành phố lớn",
+  "hubMetaTitle": "Hồ sơ rủi ro khí hậu — Khí hậu mỗi thành phố thay đổi thế nào đến năm 2050",
+  "hubMetaDesc": "Rủi ro biến đổi khí hậu theo từng thành phố: dự tính nắng nóng, đêm nhiệt đới, khô hạn, mưa lớn, nhu cầu làm mát và sưởi ấm, mùa sinh trưởng và độ ẩm đất đến năm 2050, từ các mô hình khí hậu CMIP6 hạ quy mô.",
+  "h1": "Hồ sơ rủi ro khí hậu — {city}, {country}",
+  "metaTitle": "Rủi ro khí hậu {city} đến năm 2050 — Triển vọng nắng nóng, khô hạn & lượng mưa",
+  "metaDesc": "Khí hậu của {city}, {country} được dự tính thay đổi ra sao đến năm 2050: xu hướng nắng nóng và đêm nhiệt đới, rủi ro khô hạn và mưa lớn, nhu cầu làm mát và sưởi ấm, mùa sinh trưởng và độ ẩm đất — từ các mô hình khí hậu CMIP6 hạ quy mô.",
+  "summaryLead": "Đến năm 2050, khí hậu của {city}, {country} được dự tính ấm lên khoảng {warming} °C ở mức trung bình năm, khi so sánh thời kỳ nền {b1}–{b2} với dự tính {f1}–{f2} từ {model}.",
+  "summaryShifts": " Những thay đổi rõ rệt nhất: {movers}.",
+  "assessTitle": "Điều này có ý nghĩa gì với {city}",
+  "assessBody": "Đến giữa thế kỷ, những áp lực được dự tính rõ rệt nhất đối với {city} là {hazards}.{easing}",
+  "assessEasing": " Một số áp lực dịu bớt trong cùng kỳ: {easing}.",
+  "heroEyebrow": "Mức ấm lên dự tính đến {year}",
+  "heroSub": "trung bình năm, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "đồng thuận {n} mô hình",
+  "stripesCaption": "Nhiệt độ trung bình năm · dải sọc nóng lên",
+  "stripesAria": "Nhiệt độ trung bình năm của {city}, {y1} đến {y2}, xanh mát đến đỏ nóng",
+  "hazardsChip": "rủi ro gia tăng",
+  "easingChip": "yếu tố dịu bớt",
+  "groupHeat": "Nắng nóng & tiện nghi",
+  "groupWater": "Nước & khô hạn",
+  "groupFrost": "Băng giá & mùa sinh trưởng",
+  "metrics": {
+    "meanTemp": {
+      "label": "Nhiệt độ trung bình năm",
+      "sub": "trung bình cả năm"
+    },
+    "heat": {
+      "label": "Ngày nắng nóng",
+      "sub": "nhiệt độ tối đa ngày ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Đêm nhiệt đới",
+      "sub": "nhiệt độ tối thiểu ngày ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Ngày băng giá",
+      "sub": "nhiệt độ tối thiểu ngày < 0 °C"
+    },
+    "precip": {
+      "label": "Lượng mưa năm",
+      "sub": "tổng lượng mưa"
+    },
+    "drought": {
+      "label": "Đợt khô dài nhất",
+      "sub": "số ngày liên tiếp < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Ngày mưa lớn",
+      "sub": "tổng lượng ngày ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Nhu cầu làm mát",
+      "sub": "độ-ngày trên 18 °C"
+    },
+    "heating": {
+      "label": "Nhu cầu sưởi ấm",
+      "sub": "độ-ngày dưới 18 °C"
+    },
+    "growingSeason": {
+      "label": "Mùa sinh trưởng",
+      "sub": "số ngày trên 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Độ ẩm đất mặt",
+      "sub": "trung bình thể tích 0–10 cm"
+    },
+    "veryHot": {
+      "label": "Ngày nắng nóng cực độ",
+      "sub": "nhiệt độ tối đa ngày ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Ngày căng thẳng nhiệt",
+      "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
+    },
+    "aridity": {
+      "label": "Cân bằng nước",
+      "sub": "lượng mưa năm − bốc hơi"
+    },
+    "fireRisk": {
+      "label": "Ngày thời tiết cháy",
+      "sub": "nóng, khô & nhiều gió"
+    },
+    "snow": {
+      "label": "Lượng tuyết rơi năm",
+      "sub": "tổng lượng tuyết"
+    }
+  },
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "tăng rất mạnh",
+      "word": "tăng rất mạnh"
+    },
+    "strong-increase": {
+      "phrase": "tăng mạnh",
+      "word": "tăng mạnh"
+    },
+    "increase": {
+      "phrase": "tăng",
+      "word": "tăng"
+    },
+    "slight-increase": {
+      "phrase": "tăng nhẹ",
+      "word": "tăng nhẹ"
+    },
+    "stable": {
+      "phrase": "ít thay đổi",
+      "word": "ổn định"
+    },
+    "slight-decrease": {
+      "phrase": "giảm nhẹ",
+      "word": "giảm nhẹ"
+    },
+    "decrease": {
+      "phrase": "giảm",
+      "word": "giảm"
+    },
+    "strong-decrease": {
+      "phrase": "giảm mạnh",
+      "word": "giảm mạnh"
+    },
+    "very-strong-decrease": {
+      "phrase": "giảm rất mạnh",
+      "word": "giảm rất mạnh"
+    }
+  },
+  "senseAdverse": "Rủi ro gia tăng",
+  "senseBenign": "Dịu bớt",
+  "senseNeutral": "Đang dịch chuyển",
+  "fromLabel": "từ {v}",
+  "agreeLabel": "{n} trên {m} mô hình thống nhất về xu hướng",
+  "howTitle": "Các con số này được tính như thế nào",
+  "howBody": "Hai cửa sổ 30 năm được lấy cho {city} từ các mô hình khí hậu CMIP6 hạ quy mô của Open-Meteo ({models}), ở độ phân giải khoảng 20 km: một thời kỳ nền {b1}–{b2} và một dự tính {f1}–{f2}. Mỗi chỉ số được tính theo từng năm và lấy trung bình trên cửa sổ của nó{consensus} — số ngày vượt ngưỡng tuân theo các định nghĩa chuẩn ETCCDI (một “ngày nắng nóng” là ngày có nhiệt độ tối đa từ 30 °C trở lên; một “đêm nhiệt đới” là ngày có nhiệt độ tối thiểu từ 20 °C trở lên), còn nhu cầu làm mát/sưởi ấm dùng độ-ngày quanh mốc 18 °C. Một dự tính khí hậu là một kịch bản hợp lý, không phải một dự báo: hãy xem xu hướng và cường độ tương đối của mỗi thay đổi là tín hiệu, chứ không phải con số chính xác.",
+  "howConsensus": ", rồi lấy trung bình giữa các mô hình thành một mức đồng thuận",
+  "moreTitle": "Thêm về {city}",
+  "linkForecast": "Dự báo thời tiết",
+  "linkClimate": "Trung bình khí hậu",
+  "linkBestTime": "Thời điểm lý tưởng để ghé thăm",
+  "footer": "Các chỉ số biến đổi khí hậu từ các mô hình CMIP6 hạ quy mô · Dữ liệu: API khí hậu Open-Meteo.",
+  "fallbackLead": "Dự tính khí hậu 2050 cho {city} đang được chuẩn bị — trong lúc chờ, hãy khám phá dự báo trực tiếp và các trung bình khí hậu dài hạn.",
+  "modelSingle": "mô hình khí hậu {model}",
+  "modelMulti": "mức đồng thuận CMIP6 từ {n} mô hình",
+  "faqWarmQ": "{city} sẽ ấm lên bao nhiêu vào năm 2050?",
+  "faqWarmA": "Các dự tính CMIP6 hạ quy mô ước tính mức ấm lên trung bình năm của {city} vào khoảng {warming} °C giữa thời kỳ nền {b1}–{b2} và giai đoạn {f1}–{f2}, từ {model}.",
+  "faqHeatQ": "{city} có thêm nhiều ngày nắng nóng hơn không?",
+  "faqHeatA": "Số ngày nắng nóng (nhiệt độ tối đa ngày từ 30 °C trở lên) được dự tính tăng từ khoảng {base} ngày mỗi năm trong thời kỳ nền lên {fut} vào giữa thế kỷ — {word}.",
+  "faqTropQ": "Đêm nhiệt đới ở {city} có đang gia tăng không?",
+  "faqTropA": "Đêm nhiệt đới (khi nhiệt độ duy trì ở mức 20 °C trở lên) chuyển từ khoảng {base} lên {fut} đêm mỗi năm — {word} — điều này ảnh hưởng đến giấc ngủ, sức khỏe và việc làm mát ban đêm.",
+  "faqCoolQ": "Nhu cầu năng lượng làm mát ở {city} thay đổi thế nào?",
+  "faqCoolA": "Độ-ngày làm mát (một chỉ số ước lượng nhu cầu điều hòa không khí) tăng từ khoảng {base} lên {fut} — {word} — trong khi nhu cầu sưởi ấm giảm.",
+  "faqSrcQ": "Dữ liệu rủi ro khí hậu này đến từ đâu?",
+  "faqSrcA": "Nó so sánh hai cửa sổ 30 năm từ API khí hậu CMIP6 hạ quy mô của Open-Meteo ({model}, độ phân giải ~20 km): một thời kỳ nền {b1}–{b2} và một dự tính {f1}–{f2}. Các chỉ số tuân theo các định nghĩa chuẩn về ngày vượt ngưỡng ETCCDI và độ-ngày WMO."
+}

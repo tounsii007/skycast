@@ -23,6 +23,10 @@ export interface CrStrings {
   summaryLead: string;
   /** Appended when there are notable movers. {movers} */
   summaryShifts: string;
+  /** Dynamic assessment block — a data-driven synthesis of the sharpest shifts. */
+  assessTitle: string; // {city}
+  assessBody: string; // {city}{hazards}{easing}
+  assessEasing: string; // {easing} — clause inserted into assessBody's {easing}, else ""
   /** Hero */
   heroEyebrow: string; // {year}
   heroSub: string; // {b1}{b2}{f1}{f2}
@@ -88,6 +92,9 @@ export const CR_I18N: Record<string, CrStrings> = {
     metaDesc: "How the climate of {city}, {country} is projected to change by 2050: heat and tropical-night trends, drought and heavy-rain risk, cooling and heating demand, growing season and soil moisture — from downscaled CMIP6 climate models.",
     summaryLead: "By 2050, the climate of {city}, {country} is projected to warm by about {warming}°C in the annual mean, comparing a {b1}–{b2} baseline with a {f1}–{f2} projection from {model}.",
     summaryShifts: " The clearest shifts: {movers}.",
+    assessTitle: "What this means for {city}",
+    assessBody: "By mid-century, the sharpest projected pressures for {city} are {hazards}.{easing}",
+    assessEasing: " Some pressures ease over the same period: {easing}.",
     heroEyebrow: "Projected warming by {year}",
     heroSub: "annual mean, {b1}–{b2} → {f1}–{f2}",
     consensusInline: "{n}-model consensus",
@@ -101,14 +108,19 @@ export const CR_I18N: Record<string, CrStrings> = {
     metrics: {
       meanTemp: { label: "Annual mean temperature", sub: "yearly average" },
       heat: { label: "Hot days", sub: "daily max ≥ 30 °C" },
+      veryHot: { label: "Extreme-heat days", sub: "daily max ≥ 35 °C" },
       tropicalNights: { label: "Tropical nights", sub: "daily min ≥ 20 °C" },
+      humidHeat: { label: "Heat-stress days", sub: "≥ 30 °C with ≥ 60 % humidity" },
       frost: { label: "Frost days", sub: "daily min < 0 °C" },
       precip: { label: "Annual precipitation", sub: "total rainfall" },
       drought: { label: "Longest dry spell", sub: "consecutive days < 1 mm" },
+      aridity: { label: "Water balance", sub: "annual rainfall − evaporation" },
+      fireRisk: { label: "Fire-weather days", sub: "hot, dry & windy" },
       heavyRain: { label: "Heavy-rain days", sub: "daily total ≥ 20 mm" },
       cooling: { label: "Cooling demand", sub: "degree-days above 18 °C" },
       heating: { label: "Heating demand", sub: "degree-days below 18 °C" },
       growingSeason: { label: "Growing season", sub: "days above 5 °C" },
+      snow: { label: "Annual snowfall", sub: "total snow" },
       soilMoisture: { label: "Topsoil moisture", sub: "0–10 cm volumetric mean" },
     },
     trend: {
@@ -161,6 +173,9 @@ export const CR_I18N: Record<string, CrStrings> = {
     metaDesc: "Wie sich das Klima von {city}, {country} bis 2050 verändert: Trends bei Hitze und Tropennächten, Trockenheits- und Starkregenrisiko, Kühl- und Heizbedarf, Vegetationsperiode und Bodenfeuchte — aus herunterskalierten CMIP6-Klimamodellen.",
     summaryLead: "Bis 2050 wird sich das Klima von {city}, {country} im Jahresmittel um etwa {warming} °C erwärmen — verglichen wird eine Referenzperiode {b1}–{b2} mit einer Projektion {f1}–{f2} aus {model}.",
     summaryShifts: " Die deutlichsten Verschiebungen: {movers}.",
+    assessTitle: "Was das für {city} bedeutet",
+    assessBody: "Bis zur Jahrhundertmitte sind die stärksten projizierten Belastungen für {city}: {hazards}.{easing}",
+    assessEasing: " Einige Belastungen lassen im selben Zeitraum nach: {easing}.",
     heroEyebrow: "Projizierte Erwärmung bis {year}",
     heroSub: "Jahresmittel, {b1}–{b2} → {f1}–{f2}",
     consensusInline: "{n}-Modell-Konsens",
@@ -174,14 +189,19 @@ export const CR_I18N: Record<string, CrStrings> = {
     metrics: {
       meanTemp: { label: "Jahresmitteltemperatur", sub: "Jahresdurchschnitt" },
       heat: { label: "Hitzetage", sub: "Tagesmax. ≥ 30 °C" },
+      veryHot: { label: "Extreme Hitzetage", sub: "Tagesmax. ≥ 35 °C" },
       tropicalNights: { label: "Tropennächte", sub: "Tagesmin. ≥ 20 °C" },
+      humidHeat: { label: "Hitzestress-Tage", sub: "≥ 30 °C bei ≥ 60 % Luftfeuchte" },
       frost: { label: "Frosttage", sub: "Tagesmin. < 0 °C" },
       precip: { label: "Jahresniederschlag", sub: "Gesamtniederschlag" },
       drought: { label: "Längste Trockenperiode", sub: "aufeinanderfolgende Tage < 1 mm" },
+      aridity: { label: "Wasserbilanz", sub: "Jahresniederschlag − Verdunstung" },
+      fireRisk: { label: "Feuerwetter-Tage", sub: "heiß, trocken & windig" },
       heavyRain: { label: "Starkregentage", sub: "Tagessumme ≥ 20 mm" },
       cooling: { label: "Kühlbedarf", sub: "Gradtage über 18 °C" },
       heating: { label: "Heizbedarf", sub: "Gradtage unter 18 °C" },
       growingSeason: { label: "Vegetationsperiode", sub: "Tage über 5 °C" },
+      snow: { label: "Jahresschneefall", sub: "Gesamtschnee" },
       soilMoisture: { label: "Bodenfeuchte (oben)", sub: "0–10 cm, volumetrisches Mittel" },
     },
     trend: {

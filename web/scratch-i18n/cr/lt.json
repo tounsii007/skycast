@@ -1,0 +1,156 @@
+{
+  "crumb": "Klimato rizika",
+  "hubTitle": "Klimato rizikos profiliai iki 2050 m.",
+  "hubLead": "Perspektyvinis klimato profilis bet kuriam pasaulio miestui: kaip iki amžiaus vidurio numatoma kis karštis, tropinės naktys, sausros, smarkus lietus, šalnos, vėsinimo ir šildymo poreikis, vegetacijos sezonas ir dirvožemio drėgmė — pagal detalizuotus CMIP6 klimato modelius. Pasirinkite miestą ir pamatykite jo rizikos profilį.",
+  "hubCities": "Didieji miestai",
+  "hubMetaTitle": "Klimato rizikos profiliai — kaip bet kurio miesto klimatas kis iki 2050 m.",
+  "hubMetaDesc": "Klimato kaitos rizika miestas po miesto: numatomas karštis, tropinės naktys, sausros, smarkus lietus, vėsinimo ir šildymo poreikis, vegetacijos sezonas ir dirvožemio drėgmė iki 2050 m. — pagal detalizuotus CMIP6 klimato modelius.",
+  "h1": "Klimato rizikos profilis — {city}, {country}",
+  "metaTitle": "{city} klimato rizika iki 2050 m. — karštis, sausros ir kritulių perspektyva",
+  "metaDesc": "Kaip iki 2050 m. numatoma kis {city} ({country}) klimatas: karščio ir tropinių naktų tendencijos, sausrų ir smarkaus lietaus rizika, vėsinimo ir šildymo poreikis, vegetacijos sezonas ir dirvožemio drėgmė — pagal detalizuotus CMIP6 klimato modelius.",
+  "summaryLead": "Iki 2050 m. numatoma, kad {city} ({country}) klimatas metiniu vidurkiu atšils maždaug {warming} °C — lyginant {b1}–{b2} bazinį laikotarpį su {f1}–{f2} projekcija iš {model}.",
+  "summaryShifts": " Ryškiausi pokyčiai: {movers}.",
+  "heroEyebrow": "Numatomas atšilimas iki {year} m.",
+  "heroSub": "metinis vidurkis, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n} modelių konsensusas",
+  "stripesCaption": "Metinė vidutinė temperatūra · atšilimo juostos",
+  "stripesAria": "{city} metinė vidutinė temperatūra nuo {y1} iki {y2}, nuo vėsios mėlynos iki šiltos raudonos",
+  "hazardsChip": "didėjančių pavojų",
+  "easingChip": "mažėjančių pavojų",
+  "groupHeat": "Karštis ir komfortas",
+  "groupWater": "Vanduo ir sausra",
+  "groupFrost": "Šalnos ir vegetacijos sezonas",
+  "metrics": {
+    "meanTemp": {
+      "label": "Metinė vidutinė temperatūra",
+      "sub": "metinis vidurkis"
+    },
+    "heat": {
+      "label": "Karštos dienos",
+      "sub": "paros maks. ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Tropinės naktys",
+      "sub": "paros min. ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Šalnų dienos",
+      "sub": "paros min. < 0 °C"
+    },
+    "precip": {
+      "label": "Metiniai krituliai",
+      "sub": "bendras kritulių kiekis"
+    },
+    "drought": {
+      "label": "Ilgiausias sausas laikotarpis",
+      "sub": "iš eilės einančios dienos < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Smarkaus lietaus dienos",
+      "sub": "paros suma ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Vėsinimo poreikis",
+      "sub": "laipsniadieniai virš 18 °C"
+    },
+    "heating": {
+      "label": "Šildymo poreikis",
+      "sub": "laipsniadieniai žemiau 18 °C"
+    },
+    "growingSeason": {
+      "label": "Vegetacijos sezonas",
+      "sub": "dienos virš 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Viršutinio dirvožemio drėgmė",
+      "sub": "0–10 cm, tūrinis vidurkis"
+    },
+    "veryHot": {
+      "label": "Ekstremaliai karštos dienos",
+      "sub": "paros maks. ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Karščio streso dienos",
+      "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
+    },
+    "aridity": {
+      "label": "Vandens balansas",
+      "sub": "metiniai krituliai − garavimas"
+    },
+    "fireRisk": {
+      "label": "Gaisrų pavojaus dienos",
+      "sub": "karšta, sausa ir vėjuota"
+    },
+    "snow": {
+      "label": "Metinis sniego kiekis",
+      "sub": "bendras sniego kiekis"
+    }
+  },
+  "assessTitle": "Ką tai reiškia miestui {city}",
+  "assessBody": "Iki amžiaus vidurio ryškiausios numatomos {city} apkrovos yra {hazards}.{easing}",
+  "assessEasing": " Kai kurios apkrovos per tą patį laikotarpį mažėja: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "labai smarkiai kyla",
+      "word": "labai smarkiai didėja"
+    },
+    "strong-increase": {
+      "phrase": "smarkiai kyla",
+      "word": "smarkiai didėja"
+    },
+    "increase": {
+      "phrase": "kyla",
+      "word": "didėja"
+    },
+    "slight-increase": {
+      "phrase": "šiek tiek kyla",
+      "word": "šiek tiek didėja"
+    },
+    "stable": {
+      "phrase": "beveik nekinta",
+      "word": "nekinta"
+    },
+    "slight-decrease": {
+      "phrase": "šiek tiek krinta",
+      "word": "šiek tiek mažėja"
+    },
+    "decrease": {
+      "phrase": "krinta",
+      "word": "mažėja"
+    },
+    "strong-decrease": {
+      "phrase": "smarkiai krinta",
+      "word": "smarkiai mažėja"
+    },
+    "very-strong-decrease": {
+      "phrase": "labai smarkiai krinta",
+      "word": "labai smarkiai mažėja"
+    }
+  },
+  "senseAdverse": "Didėjantis pavojus",
+  "senseBenign": "Mažėja",
+  "senseNeutral": "Kinta",
+  "fromLabel": "nuo {v}",
+  "agreeLabel": "{n} iš {m} modelių sutampa dėl krypties",
+  "howTitle": "Kaip apskaičiuojami šie skaičiai",
+  "howBody": "{city} atveju iš Open-Meteo detalizuotų CMIP6 klimato modelių ({models}) maždaug 20 km raiška paimami du 30 metų laikotarpiai: {b1}–{b2} bazinis laikotarpis ir {f1}–{f2} projekcija. Kiekvienas rodiklis apskaičiuojamas kasmet ir suvidurkinamas per savo laikotarpį{consensus} — slenkstinių dienų skaičiavimai atitinka standartines ETCCDI apibrėžtis („karšta diena“ — paros maksimumas 30 °C ar daugiau; „tropinė naktis“ — paros minimumas 20 °C ar daugiau), o vėsinimo ir šildymo poreikis remiasi laipsniadieniais apie 18 °C bazę. Klimato projekcija yra tikėtinas scenarijus, o ne prognozė: vertinkite kiekvieno pokyčio kryptį ir santykinį stiprumą kaip signalą, o ne tikslų skaičių.",
+  "howConsensus": ", tada suvidurkinamas per visus modelius į konsensusą",
+  "moreTitle": "Daugiau apie {city}",
+  "linkForecast": "Orų prognozė",
+  "linkClimate": "Klimato vidurkiai",
+  "linkBestTime": "Geriausias laikas keliauti",
+  "footer": "Klimato kaitos rodikliai iš detalizuotų CMIP6 modelių · Duomenys: Open-Meteo klimato API.",
+  "fallbackLead": "{city} 2050 m. klimato projekcija rengiama — kol kas susipažinkite su tiesiogine prognoze ir ilgalaikiais klimato vidurkiais.",
+  "modelSingle": "klimato modelio {model}",
+  "modelMulti": "{n} modelių CMIP6 konsensuso",
+  "faqWarmQ": "Kiek {city} atšils iki 2050 m.?",
+  "faqWarmA": "Detalizuotos CMIP6 projekcijos {city} metinio vidurkio atšilimą tarp {b1}–{b2} bazinio laikotarpio ir {f1}–{f2} laikotarpio vertina maždaug {warming} °C — iš {model}.",
+  "faqHeatQ": "Ar {city} bus daugiau karštų dienų?",
+  "faqHeatA": "Karštų dienų (paros maksimumas 30 °C ar daugiau) per metus numatoma padaugės nuo maždaug {base} baziniu laikotarpiu iki {fut} amžiaus viduryje — {word}.",
+  "faqTropQ": "Ar {city} daugėja tropinių naktų?",
+  "faqTropA": "Tropinių naktų (kai temperatūra išlieka 20 °C ar aukštesnė) per metus nuo maždaug {base} pasikeičia iki {fut} — {word} — o tai svarbu miegui, sveikatai ir naktiniam vėsinimui.",
+  "faqCoolQ": "Kaip {city} kinta vėsinimo energijos poreikis?",
+  "faqCoolA": "Vėsinimo laipsniadieniai (oro kondicionavimo poreikio rodiklis) padidėja nuo maždaug {base} iki {fut} — {word} — o šildymo poreikis mažėja.",
+  "faqSrcQ": "Iš kur gaunami šie klimato rizikos duomenys?",
+  "faqSrcA": "Lyginami du 30 metų laikotarpiai iš Open-Meteo detalizuotos CMIP6 klimato API ({model}, ~20 km raiška): {b1}–{b2} bazinis laikotarpis ir {f1}–{f2} projekcija. Rodikliai atitinka standartines ETCCDI slenkstinių dienų ir WMO laipsniadienių apibrėžtis."
+}

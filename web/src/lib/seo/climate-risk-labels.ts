@@ -10,14 +10,19 @@ import type { CrStrings } from "@/lib/seo/climate-risk-i18n";
 const METRIC_FMT: Record<MetricKey, { unit: string; decimals: number }> = {
   meanTemp: { unit: "°C", decimals: 1 },
   heat: { unit: "d", decimals: 0 },
+  veryHot: { unit: "d", decimals: 0 },
   tropicalNights: { unit: "d", decimals: 0 },
+  humidHeat: { unit: "d", decimals: 0 },
   frost: { unit: "d", decimals: 0 },
   precip: { unit: "mm", decimals: 0 },
   drought: { unit: "d", decimals: 0 },
+  aridity: { unit: "mm", decimals: 0 },
+  fireRisk: { unit: "d", decimals: 0 },
   heavyRain: { unit: "d", decimals: 0 },
   cooling: { unit: "", decimals: 0 },
   heating: { unit: "", decimals: 0 },
   growingSeason: { unit: "d", decimals: 0 },
+  snow: { unit: "cm", decimals: 0 },
   soilMoisture: { unit: "", decimals: 3 },
 };
 
@@ -68,7 +73,7 @@ export function stripeColor(anomaly: number): string {
 
 /** Thematic grouping of the indicators (title comes from the i18n dict via `titleKey`). */
 export const METRIC_GROUPS: { titleKey: "groupHeat" | "groupWater" | "groupFrost"; keys: MetricKey[] }[] = [
-  { titleKey: "groupHeat", keys: ["heat", "tropicalNights", "cooling", "heating"] },
-  { titleKey: "groupWater", keys: ["drought", "soilMoisture", "precip", "heavyRain"] },
-  { titleKey: "groupFrost", keys: ["frost", "growingSeason"] },
+  { titleKey: "groupHeat", keys: ["heat", "veryHot", "tropicalNights", "humidHeat", "cooling", "heating"] },
+  { titleKey: "groupWater", keys: ["drought", "aridity", "fireRisk", "soilMoisture", "precip", "heavyRain"] },
+  { titleKey: "groupFrost", keys: ["frost", "snow", "growingSeason"] },
 ];

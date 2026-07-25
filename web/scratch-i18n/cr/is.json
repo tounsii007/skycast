@@ -1,0 +1,156 @@
+{
+  "crumb": "Loftslagsáhætta",
+  "hubTitle": "Loftslagsáhættusnið fram til 2050",
+  "hubLead": "Framsýnt loftslagssnið fyrir hvaða borg sem er í heiminum: hvernig hiti, hitabeltisnætur, þurrkar, úrhelli, frost, kæli- og hitunarþörf, vaxtartíminn og jarðvegsraki eru talin munu breytast fram að miðri öldinni — út frá niðurkvörðuðum CMIP6-loftslagslíkönum. Veldu borg til að sjá áhættusnið hennar.",
+  "hubCities": "Stórborgir",
+  "hubMetaTitle": "Loftslagsáhættusnið — hvernig loftslag hverrar borgar breytist til 2050",
+  "hubMetaDesc": "Loftslagsbreytingaáhætta borg fyrir borg: spáður hiti, hitabeltisnætur, þurrkar, úrhelli, kæli- og hitunarþörf, vaxtartími og jarðvegsraki til 2050 — út frá niðurkvörðuðum CMIP6-loftslagslíkönum.",
+  "h1": "Loftslagsáhættusnið — {city}, {country}",
+  "metaTitle": "Loftslagsáhætta {city} til 2050 — hiti, þurrkar og úrkoma",
+  "metaDesc": "Hvernig loftslag {city}, {country} er talið munu breytast til 2050: þróun hita og hitabeltisnátta, þurrka- og úrhellisáhætta, kæli- og hitunarþörf, vaxtartími og jarðvegsraki — út frá niðurkvörðuðum CMIP6-loftslagslíkönum.",
+  "summaryLead": "Fram til 2050 er spáð að loftslag {city}, {country} hlýni um það bil {warming} °C í ársmeðaltali, þar sem viðmiðunartímabilið {b1}–{b2} er borið saman við framreikning {f1}–{f2} úr {model}.",
+  "summaryShifts": " Skýrustu breytingarnar: {movers}.",
+  "heroEyebrow": "Spáð hlýnun fram til {year}",
+  "heroSub": "ársmeðaltal, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "samhljómur {n} líkana",
+  "stripesCaption": "Ársmeðalhiti · hlýnunarrendur",
+  "stripesAria": "Ársmeðalhiti fyrir {city}, {y1} til {y2}, frá svölum bláma yfir í hlýjan rauðan",
+  "hazardsChip": "vaxandi hættur",
+  "easingChip": "í rénun",
+  "groupHeat": "Hiti og þægindi",
+  "groupWater": "Vatn og þurrkar",
+  "groupFrost": "Frost og vaxtartími",
+  "metrics": {
+    "meanTemp": {
+      "label": "Ársmeðalhiti",
+      "sub": "ársmeðaltal"
+    },
+    "heat": {
+      "label": "Hitadagar",
+      "sub": "dagshámark ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Hitabeltisnætur",
+      "sub": "dagslágmark ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Frostdagar",
+      "sub": "dagslágmark < 0 °C"
+    },
+    "precip": {
+      "label": "Ársúrkoma",
+      "sub": "heildarúrkoma"
+    },
+    "drought": {
+      "label": "Lengsti þurrkakafli",
+      "sub": "samfelldir dagar < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Úrhellisdagar",
+      "sub": "dagssumma ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Kæliþörf",
+      "sub": "gráðudagar yfir 18 °C"
+    },
+    "heating": {
+      "label": "Hitunarþörf",
+      "sub": "gráðudagar undir 18 °C"
+    },
+    "growingSeason": {
+      "label": "Vaxtartími",
+      "sub": "dagar yfir 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Jarðvegsraki (efst)",
+      "sub": "0–10 cm, rúmmálsmeðaltal"
+    },
+    "veryHot": {
+      "label": "Öfgahitadagar",
+      "sub": "dagshámark ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Hitaálagsdagar",
+      "sub": "≥ 30 °C við ≥ 60 % raka"
+    },
+    "aridity": {
+      "label": "Vatnsjöfnuður",
+      "sub": "ársúrkoma − uppgufun"
+    },
+    "fireRisk": {
+      "label": "Eldveðursdagar",
+      "sub": "heitt, þurrt og hvasst"
+    },
+    "snow": {
+      "label": "Árssnjókoma",
+      "sub": "heildarsnjór"
+    }
+  },
+  "assessTitle": "Hvað þýðir þetta fyrir {city}",
+  "assessBody": "Fram að miðri öldinni eru mestu spáðu álagsþættirnir fyrir {city}: {hazards}.{easing}",
+  "assessEasing": " Sumir álagsþættir réna á sama tímabili: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "mjög ört stígandi",
+      "word": "mjög ört vaxandi"
+    },
+    "strong-increase": {
+      "phrase": "ört stígandi",
+      "word": "ört vaxandi"
+    },
+    "increase": {
+      "phrase": "stígandi",
+      "word": "vaxandi"
+    },
+    "slight-increase": {
+      "phrase": "lítillega stígandi",
+      "word": "lítillega vaxandi"
+    },
+    "stable": {
+      "phrase": "lítil breyting",
+      "word": "stöðugt"
+    },
+    "slight-decrease": {
+      "phrase": "lítillega lækkandi",
+      "word": "lítillega minnkandi"
+    },
+    "decrease": {
+      "phrase": "lækkandi",
+      "word": "minnkandi"
+    },
+    "strong-decrease": {
+      "phrase": "ört lækkandi",
+      "word": "ört minnkandi"
+    },
+    "very-strong-decrease": {
+      "phrase": "mjög ört lækkandi",
+      "word": "mjög ört minnkandi"
+    }
+  },
+  "senseAdverse": "Vaxandi hætta",
+  "senseBenign": "Í rénun",
+  "senseNeutral": "Í breytingu",
+  "fromLabel": "frá {v}",
+  "agreeLabel": "{n} af {m} líkönum eru sammála um stefnuna",
+  "howTitle": "Hvernig þessar tölur eru reiknaðar",
+  "howBody": "Fyrir {city} eru sótt tvö 30 ára tímabil úr niðurkvörðuðum CMIP6-loftslagslíkönum Open-Meteo ({models}) með um það bil 20 km upplausn: viðmiðunartímabil {b1}–{b2} og framreikningur {f1}–{f2}. Hver mælikvarði er reiknaður fyrir hvert ár og meðaltal tekið yfir tímabilið{consensus} — talning þröskuldsdaga fylgir stöðluðum ETCCDI-skilgreiningum („hitadagur“ er dagshámark upp á 30 °C eða meira, „hitabeltisnótt“ dagslágmark upp á 20 °C eða meira), og kæli- og hitunarþörf byggja á gráðudögum miðað við 18 °C grunn. Loftslagsframreikningur er sennileg sviðsmynd, ekki spá: líttu á stefnu og hlutfallslegan styrk hverrar breytingar sem merkið, ekki nákvæmu töluna.",
+  "howConsensus": ", síðan tekið meðaltal yfir líkönin í samhljóm",
+  "moreTitle": "Meira fyrir {city}",
+  "linkForecast": "Veðurspá",
+  "linkClimate": "Loftslagsmeðaltöl",
+  "linkBestTime": "Besti tími til að heimsækja",
+  "footer": "Loftslagsbreytingavísar úr niðurkvörðuðum CMIP6-líkönum · Gögn: Open-Meteo loftslags-API.",
+  "fallbackLead": "Loftslagsframreikningurinn fyrir {city} til 2050 er í undirbúningi — kannaðu á meðan rauntímaspána og langtíma loftslagsmeðaltöl.",
+  "modelSingle": "loftslagslíkaninu {model}",
+  "modelMulti": "samhljómi {n} CMIP6-líkana",
+  "faqWarmQ": "Hversu mikið hlýnar {city} til 2050?",
+  "faqWarmA": "Niðurkvörðaðar CMIP6-spár meta hlýnun {city} í ársmeðaltali um það bil {warming} °C milli viðmiðunartímabilsins {b1}–{b2} og tímabilsins {f1}–{f2}, úr {model}.",
+  "faqHeatQ": "Fær {city} fleiri hitadaga?",
+  "faqHeatA": "Hitadögum (dagshámark upp á 30 °C eða meira) er spáð að fjölgi úr um það bil {base} á ári á viðmiðunartímabilinu í {fut} fram að miðri öldinni — {word}.",
+  "faqTropQ": "Fjölgar hitabeltisnóttum í {city}?",
+  "faqTropA": "Hitabeltisnóttum (þegar hitinn helst við 20 °C eða yfir) fjölgar úr um það bil {base} í {fut} á ári — {word} — sem skiptir máli fyrir svefn, heilsu og næturkælingu.",
+  "faqCoolQ": "Hvernig breytist orkuþörf til kælingar í {city}?",
+  "faqCoolA": "Kæligráðudagar (nálgun fyrir loftkælingarþörf) fara úr um það bil {base} í {fut} — {word} — á meðan hitunarþörf minnkar.",
+  "faqSrcQ": "Hvaðan koma þessi loftslagsáhættugögn?",
+  "faqSrcA": "Þau bera saman tvö 30 ára tímabil úr niðurkvörðuðu CMIP6-loftslags-API Open-Meteo ({model}, ~20 km upplausn): viðmiðunartímabil {b1}–{b2} og framreikning {f1}–{f2}. Vísarnir fylgja stöðluðum ETCCDI-þröskuldsdaga- og WMO-gráðudagaskilgreiningum."
+}

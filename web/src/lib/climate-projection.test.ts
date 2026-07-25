@@ -33,6 +33,10 @@ function daily(
     tmean?: (d: number, y: number) => number;
     precip?: (d: number, y: number) => number;
     soil?: (d: number, y: number) => number;
+    rh?: (d: number, y: number) => number;
+    et0?: (d: number, y: number) => number;
+    wind?: (d: number, y: number) => number;
+    snow?: (d: number, y: number) => number;
   },
 ): ClimateApiResponse {
   const { time } = series(years, () => 0);
@@ -46,6 +50,10 @@ function daily(
       temperature_2m_mean: gen(fns.tmean),
       precipitation_sum: gen(fns.precip),
       soil_moisture_0_to_10cm_mean: gen(fns.soil),
+      relative_humidity_2m_mean: gen(fns.rh),
+      et0_fao_evapotranspiration_sum: gen(fns.et0),
+      wind_speed_10m_max: gen(fns.wind),
+      snowfall_sum: gen(fns.snow),
     },
   };
 }
@@ -138,6 +146,58 @@ describe("buildRiskProfile", () => {
 
   it("returns null when the temperature series is missing", () => {
     expect(buildRiskProfile({ daily: { time: [] } }, future, "X")).toBeNull();
+  });
+
+  it("derives the extended hazard metrics (extreme heat, heat-stress, aridity, fire weather, snow)", () => {
+    const yb = [1991, 1992];
+    const yf = [2021, 2022];
+    // Baseline: mild — never ≥35 °C, humid-but-not-hot, wetter than it evaporates, calm, snowy.
+    const b = daily(yb, {
+      tmax: (d) => 24 + 6 * Math.sin((d / 365) * 2 * Math.PI), // peaks ~30, never 35
+      tmin: (d) => 8 + 6 * Math.sin((d / 365) * 2 * Math.PI),
+      tmean: (d) => 16 + 6 * Math.sin((d / 365) * 2 * Math.PI),
+      precip: (d) => (d % 3 === 0 ? 6 : 0), // frequent rain → few dry+windy days
+      soil: () => 0.28,
+      rh: () => 55, // below the 60 % heat-stress humidity gate
+      et0: () => 2, // low evaporation → positive water balance
+      wind: () => 10, // calm → below the 25 km/h fire-weather gate
+      snow: (d) => (d % 10 === 0 ? 4 : 0), // regular snowfall
+    });
+    // Future: hotter (many ≥35 °C days), humid heat, drier + windier (fire weather), less snow.
+    const f = daily(yf, {
+      tmax: (d) => 33 + 6 * Math.sin((d / 365) * 2 * Math.PI), // peaks ~39 → real ≥35 °C tail
+      tmin: (d) => 14 + 6 * Math.sin((d / 365) * 2 * Math.PI),
+      tmean: (d) => 23 + 6 * Math.sin((d / 365) * 2 * Math.PI),
+      precip: () => 0, // bone dry
+      soil: () => 0.18,
+      rh: () => 65, // above the 60 % gate → hot + humid
+      et0: () => 6, // high evaporation → negative water balance (drier)
+      wind: () => 30, // windy → fire-weather gate met
+      snow: () => 0, // no snow left
+    });
+    const p = buildRiskProfile(b, f, "TEST_MODEL")!;
+    const by = new Map(p.metrics.map((m) => [m.key, m]));
+
+    const veryHot = by.get("veryHot")!;
+    expect(veryHot.baseline).toBe(0); // never reached 35 in the baseline
+    expect(veryHot.future).toBeGreaterThan(0);
+    expect(veryHot.sense).toBe("adverse");
+
+    const humid = by.get("humidHeat")!;
+    expect(humid.future).toBeGreaterThan(humid.baseline); // baseline RH<60 → 0 stress days
+    expect(humid.sense).toBe("adverse");
+
+    const aridity = by.get("aridity")!;
+    expect(aridity.baseline).toBeGreaterThan(aridity.future); // wetter → drier water balance
+    expect(aridity.sense).toBe("adverse"); // a FALL in water balance is the hazard (benign-when-up)
+
+    const fire = by.get("fireRisk")!;
+    expect(fire.future).toBeGreaterThan(fire.baseline); // hot+dry+windy only in the future
+    expect(fire.sense).toBe("adverse");
+
+    const snow = by.get("snow")!;
+    expect(snow.future).toBeLessThan(snow.baseline); // snowfall collapses
+    expect(snow.sense).toBe("neutral"); // shown, but not labelled good/bad
   });
 
   it("produces warming stripes for every qualifying year", () => {

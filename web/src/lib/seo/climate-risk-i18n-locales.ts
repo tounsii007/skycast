@@ -16,6 +16,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "كيف يُتوقَّع أن يتغيّر مناخ {city}، {country} بحلول عام 2050: اتجاهات الحرارة والليالي المدارية، ومخاطر الجفاف والأمطار الغزيرة، وطلب التبريد والتدفئة، وموسم النمو ورطوبة التربة — من نماذج CMIP6 المناخية المُصغَّرة مقياسياً.",
     "summaryLead": "بحلول عام 2050، يُتوقَّع أن يزداد مناخ {city}، {country} احتراراً بنحو {warming}°C في المتوسط السنوي، بمقارنة فترة مرجعية {b1}–{b2} بإسقاط {f1}–{f2} من {model}.",
     "summaryShifts": " أوضح التحولات: {movers}.",
+    "assessTitle": "ماذا يعني هذا لـ {city}",
+    "assessBody": "بحلول منتصف القرن، أشدّ الضغوط المتوقعة على {city} هي {hazards}.{easing}",
+    "assessEasing": " وتخفّ بعض الضغوط في الفترة نفسها: {easing}.",
     "heroEyebrow": "الاحترار المتوقَّع بحلول {year}",
     "heroSub": "المتوسط السنوي، {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "توافق {n} نماذج",
@@ -70,6 +73,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "رطوبة التربة السطحية",
         "sub": "متوسط حجمي 0–10 cm"
+      },
+      "veryHot": {
+        "label": "أيام الحرّ الشديد",
+        "sub": "الحد الأقصى اليومي ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "أيام الإجهاد الحراري",
+        "sub": "≥ 30 °C مع رطوبة ≥ 60 %"
+      },
+      "aridity": {
+        "label": "الميزان المائي",
+        "sub": "الهطول السنوي − التبخّر"
+      },
+      "fireRisk": {
+        "label": "أيام طقس الحرائق",
+        "sub": "حارّ وجافّ وعاصف"
+      },
+      "snow": {
+        "label": "تساقط الثلوج السنوي",
+        "sub": "إجمالي الثلوج"
       }
     },
     "trend": {
@@ -203,6 +226,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Влажност на повърхностния почвен слой",
         "sub": "0–10 cm, обемно средно"
+      },
+      "veryHot": {
+        "label": "Дни с екстремна жега",
+        "sub": "дневен максимум ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Дни с топлинен стрес",
+        "sub": "≥ 30 °C при влажност ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Воден баланс",
+        "sub": "годишни валежи − изпарение"
+      },
+      "fireRisk": {
+        "label": "Дни с пожароопасно време",
+        "sub": "горещо, сухо и ветровито"
+      },
+      "snow": {
+        "label": "Годишен снеговалеж",
+        "sub": "общо сняг"
       }
     },
     "trend": {
@@ -268,7 +311,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Как се променя нуждата от енергия за охлаждане в {city}?",
     "faqCoolA": "Градусо-дните за охлаждане (приблизителен показател за нуждата от климатизация) нарастват от около {base} до {fut} — {word} — докато нуждата от отопление намалява.",
     "faqSrcQ": "Откъде идват тези данни за климатичния риск?",
-    "faqSrcA": "Сравняват се два 30-годишни прозореца от детайлизираното климатично API CMIP6 на Open-Meteo ({model}, ~20 km разделителна способност): референтен период {b1}–{b2} и прогноза {f1}–{f2}. Показателите следват утвърдените дефиниции на ETCCDI за дни над прага и на WMO за градусо-дни."
+    "faqSrcA": "Сравняват се два 30-годишни прозореца от детайлизираното климатично API CMIP6 на Open-Meteo ({model}, ~20 km разделителна способност): референтен период {b1}–{b2} и прогноза {f1}–{f2}. Показателите следват утвърдените дефиниции на ETCCDI за дни над прага и на WMO за градусо-дни.",
+    "assessTitle": "Какво означава това за {city}",
+    "assessBody": "До средата на века най-силните прогнозирани натоварвания за {city} са: {hazards}.{easing}",
+    "assessEasing": " Някои натоварвания отслабват през същия период: {easing}."
   },
   "ca": {
     "crumb": "Risc climàtic",
@@ -336,8 +382,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Humitat del sòl superficial",
         "sub": "mitjana volumètrica 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Dies de calor extrema",
+        "sub": "màx. diària ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dies d’estrès per calor",
+        "sub": "≥ 30 °C amb humitat ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Balanç hídric",
+        "sub": "precipitació anual − evaporació"
+      },
+      "fireRisk": {
+        "label": "Dies de risc d’incendi",
+        "sub": "calorós, sec i ventós"
+      },
+      "snow": {
+        "label": "Nevada anual",
+        "sub": "neu total"
       }
     },
+    "assessTitle": "Què significa això per a {city}",
+    "assessBody": "A mitjan segle, les pressions projectades més fortes per a {city} són {hazards}.{easing}",
+    "assessEasing": " Algunes pressions s’atenuen en el mateix període: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "puja molt fortament",
@@ -469,6 +538,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Vlhkost svrchní půdy",
         "sub": "0–10 cm, objemový průměr"
+      },
+      "veryHot": {
+        "label": "Dny s extrémním horkem",
+        "sub": "denní max. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dny s tepelnou zátěží",
+        "sub": "≥ 30 °C při vlhkosti ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Vodní bilance",
+        "sub": "roční srážky − výpar"
+      },
+      "fireRisk": {
+        "label": "Dny s požárním počasím",
+        "sub": "horko, sucho a vítr"
+      },
+      "snow": {
+        "label": "Roční úhrn sněhu",
+        "sub": "celkový sníh"
       }
     },
     "trend": {
@@ -534,7 +623,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Jak se ve městě {city} mění potřeba energie na chlazení?",
     "faqCoolA": "Chladicí denostupně (přibližný ukazatel potřeby klimatizace) rostou z přibližně {base} na {fut} — {word} — zatímco potřeba vytápění klesá.",
     "faqSrcQ": "Odkud pocházejí tato data o klimatickém riziku?",
-    "faqSrcA": "Porovnává dvě 30letá období z downscalovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlišení ~20 km): referenční období {b1}–{b2} a projekci {f1}–{f2}. Ukazatele vycházejí ze standardních definic prahových dnů ETCCDI a denostupňů podle WMO."
+    "faqSrcA": "Porovnává dvě 30letá období z downscalovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlišení ~20 km): referenční období {b1}–{b2} a projekci {f1}–{f2}. Ukazatele vycházejí ze standardních definic prahových dnů ETCCDI a denostupňů podle WMO.",
+    "assessTitle": "Co to znamená pro {city}",
+    "assessBody": "Do poloviny století jsou nejsilnější projektované zátěže pro {city} tyto: {hazards}.{easing}",
+    "assessEasing": " Některé zátěže ve stejném období slábnou: {easing}."
   },
   "da": {
     "crumb": "Klimarisiko",
@@ -602,8 +694,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Jordfugtighed (øverste lag)",
         "sub": "0–10 cm, volumetrisk middel"
+      },
+      "veryHot": {
+        "label": "Ekstreme varmedage",
+        "sub": "døgnmaks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Varmestress-dage",
+        "sub": "≥ 30 °C ved ≥ 60 % luftfugtighed"
+      },
+      "aridity": {
+        "label": "Vandbalance",
+        "sub": "årsnedbør − fordampning"
+      },
+      "fireRisk": {
+        "label": "Brandvejrsdage",
+        "sub": "varmt, tørt og blæsende"
+      },
+      "snow": {
+        "label": "Årligt snefald",
+        "sub": "samlet sne"
       }
     },
+    "assessTitle": "Hvad dette betyder for {city}",
+    "assessBody": "Frem mod midten af århundredet er de kraftigste fremskrevne belastninger for {city}: {hazards}.{easing}",
+    "assessEasing": " Nogle belastninger aftager i samme periode: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "meget kraftigt stigende",
@@ -735,6 +850,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Υγρασία επιφανειακού εδάφους",
         "sub": "ογκομετρικός μέσος 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Ημέρες ακραίου καύσωνα",
+        "sub": "ημερήσιο μέγιστο ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Ημέρες θερμικής καταπόνησης",
+        "sub": "≥ 30 °C με υγρασία ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Υδατικό ισοζύγιο",
+        "sub": "ετήσια βροχόπτωση − εξάτμιση"
+      },
+      "fireRisk": {
+        "label": "Ημέρες πυρικού κινδύνου",
+        "sub": "ζέστη, ξηρασία & άνεμος"
+      },
+      "snow": {
+        "label": "Ετήσια χιονόπτωση",
+        "sub": "συνολικό χιόνι"
       }
     },
     "trend": {
@@ -775,6 +910,9 @@ export const CR_L10N: Record<string, CrStrings> = {
         "word": "με πολύ έντονη πτώση"
       }
     },
+    "assessTitle": "Τι σημαίνει αυτό για την {city}",
+    "assessBody": "Έως τα μέσα του αιώνα, οι εντονότερες προβλεπόμενες πιέσεις για την {city} είναι {hazards}.{easing}",
+    "assessEasing": " Ορισμένες πιέσεις υποχωρούν την ίδια περίοδο: {easing}.",
     "senseAdverse": "Αυξανόμενος κίνδυνος",
     "senseBenign": "Σε ύφεση",
     "senseNeutral": "Μετατόπιση",
@@ -868,8 +1006,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Humedad del suelo superficial",
         "sub": "media volumétrica de 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Días de calor extremo",
+        "sub": "máx. diaria ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Días de estrés por calor",
+        "sub": "≥ 30 °C con ≥ 60 % de humedad"
+      },
+      "aridity": {
+        "label": "Balance hídrico",
+        "sub": "precipitación anual − evaporación"
+      },
+      "fireRisk": {
+        "label": "Días de riesgo de incendio",
+        "sub": "caluroso, seco y con viento"
+      },
+      "snow": {
+        "label": "Nevada anual",
+        "sub": "nieve total"
       }
     },
+    "assessTitle": "Qué significa esto para {city}",
+    "assessBody": "A mediados de siglo, las presiones proyectadas más intensas para {city} son {hazards}.{easing}",
+    "assessEasing": " Algunas presiones se atenúan en el mismo periodo: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "en aumento muy fuerte",
@@ -1001,8 +1162,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Pinnase niiskus (ülemine kiht)",
         "sub": "0–10 cm, ruumalaline keskmine"
+      },
+      "veryHot": {
+        "label": "Ekstreemsed kuumapäevad",
+        "sub": "päeva maksimum ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Kuumastressi päevad",
+        "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
+      },
+      "aridity": {
+        "label": "Veebilanss",
+        "sub": "aasta sademed − aurumine"
+      },
+      "fireRisk": {
+        "label": "Tuleohu ilmapäevad",
+        "sub": "kuum, kuiv ja tuuline"
+      },
+      "snow": {
+        "label": "Aasta lumesadu",
+        "sub": "lume kogusumma"
       }
     },
+    "assessTitle": "Mida see {city} jaoks tähendab",
+    "assessBody": "Sajandi keskpaigaks on {city} jaoks prognoositud teravaimad surved {hazards}.{easing}",
+    "assessEasing": " Osa surveid leeveneb samal perioodil: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "väga tugevalt tõusev",
@@ -1080,6 +1264,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "اینکه اقلیم {city}، {country} تا سال 2050 چگونه تغییر خواهد کرد: روند گرما و شب‌های حاره‌ای، خطر خشکسالی و بارش شدید، تقاضای سرمایش و گرمایش، فصل رویش و رطوبت خاک — بر پایه مدل‌های اقلیمی ریزمقیاس‌شده CMIP6.",
     "summaryLead": "تا سال 2050، پیش‌بینی می‌شود اقلیم {city}، {country} در میانگین سالانه حدود {warming}°C گرم‌تر شود؛ در این مقایسه دوره پایه {b1}–{b2} با پیش‌نگری {f1}–{f2} از {model} سنجیده می‌شود.",
     "summaryShifts": " آشکارترین تغییرها: {movers}.",
+    "assessTitle": "این برای {city} چه معنایی دارد",
+    "assessBody": "تا میانه قرن، شدیدترین فشارهای پیش‌بینی‌شده برای {city} عبارت‌اند از {hazards}.{easing}",
+    "assessEasing": " برخی فشارها در همان دوره کاهش می‌یابند: {easing}.",
     "heroEyebrow": "گرمایش پیش‌بینی‌شده تا {year}",
     "heroSub": "میانگین سالانه، {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "اجماع {n} مدلی",
@@ -1134,6 +1321,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "رطوبت خاک سطحی",
         "sub": "میانگین حجمی 0–10 cm"
+      },
+      "veryHot": {
+        "label": "روزهای گرمای شدید",
+        "sub": "بیشینه روزانه ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "روزهای تنش گرمایی",
+        "sub": "≥ 30 °C با رطوبت ≥ 60 %"
+      },
+      "aridity": {
+        "label": "بیلان آب",
+        "sub": "بارش سالانه − تبخیر"
+      },
+      "fireRisk": {
+        "label": "روزهای هوای آتش‌سوزی",
+        "sub": "گرم، خشک و پرباد"
+      },
+      "snow": {
+        "label": "بارش برف سالانه",
+        "sub": "مجموع برف"
       }
     },
     "trend": {
@@ -1267,8 +1474,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Pintamaan kosteus",
         "sub": "0–10 cm, tilavuuskeskiarvo"
+      },
+      "veryHot": {
+        "label": "Äärimmäiset hellepäivät",
+        "sub": "vuorokauden maksimi ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Lämpökuormituspäivät",
+        "sub": "≥ 30 °C ja ≥ 60 % ilmankosteus"
+      },
+      "aridity": {
+        "label": "Vesitase",
+        "sub": "vuoden sademäärä − haihdunta"
+      },
+      "fireRisk": {
+        "label": "Palovaarapäivät",
+        "sub": "kuuma, kuiva ja tuulinen"
+      },
+      "snow": {
+        "label": "Vuoden lumisade",
+        "sub": "lumen kokonaismäärä"
       }
     },
+    "assessTitle": "Mitä tämä tarkoittaa kaupungille {city}",
+    "assessBody": "Vuosisadan puoliväliin mennessä kaupungin {city} voimakkaimmat ennustetut paineet ovat {hazards}.{easing}",
+    "assessEasing": " Osa paineista lievittyy samalla jaksolla: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "erittäin voimakkaasti nouseva",
@@ -1400,8 +1630,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Humidité du sol de surface",
         "sub": "moyenne volumétrique 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Journées de chaleur extrême",
+        "sub": "max. quotidien ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Journées de stress thermique",
+        "sub": "≥ 30 °C avec ≥ 60 % d’humidité"
+      },
+      "aridity": {
+        "label": "Bilan hydrique",
+        "sub": "précipitations annuelles − évaporation"
+      },
+      "fireRisk": {
+        "label": "Journées à risque d’incendie",
+        "sub": "chaud, sec et venteux"
+      },
+      "snow": {
+        "label": "Chutes de neige annuelles",
+        "sub": "neige totale"
       }
     },
+    "assessTitle": "Ce que cela signifie pour {city}",
+    "assessBody": "D’ici le milieu du siècle, les pressions projetées les plus fortes pour {city} sont {hazards}.{easing}",
+    "assessEasing": " Certaines pressions s’atténuent sur la même période : {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "en très forte hausse",
@@ -1533,6 +1786,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Vlažnost površinskog tla",
         "sub": "0–10 cm, volumetrijski prosjek"
+      },
+      "veryHot": {
+        "label": "Dani s ekstremnom vrućinom",
+        "sub": "dnevni maks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dani s toplinskim opterećenjem",
+        "sub": "≥ 30 °C uz vlažnost ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Vodna bilanca",
+        "sub": "godišnje oborine − isparavanje"
+      },
+      "fireRisk": {
+        "label": "Dani s požarnim vremenom",
+        "sub": "vruće, suho i vjetrovito"
+      },
+      "snow": {
+        "label": "Godišnja količina snijega",
+        "sub": "ukupno snijega"
       }
     },
     "trend": {
@@ -1598,7 +1871,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Kako se mijenja potreba za energijom hlađenja u gradu {city}?",
     "faqCoolA": "Stupanj-dani hlađenja (pokazatelj potrebe za klimatizacijom) pomiču se s otprilike {base} na {fut} — {word} — dok potreba za grijanjem opada.",
     "faqSrcQ": "Odakle potječu ovi podaci o klimatskom riziku?",
-    "faqSrcA": "Uspoređuju se dva 30-godišnja razdoblja iz regionaliziranog CMIP6 klimatskog API-ja tvrtke Open-Meteo ({model}, razlučivost ~20 km): referentno razdoblje {b1}–{b2} i projekcija {f1}–{f2}. Pokazatelji slijede uvriježene definicije ETCCDI-ja za dane iznad praga i WMO-ove definicije stupanj-dana."
+    "faqSrcA": "Uspoređuju se dva 30-godišnja razdoblja iz regionaliziranog CMIP6 klimatskog API-ja tvrtke Open-Meteo ({model}, razlučivost ~20 km): referentno razdoblje {b1}–{b2} i projekcija {f1}–{f2}. Pokazatelji slijede uvriježene definicije ETCCDI-ja za dane iznad praga i WMO-ove definicije stupanj-dana.",
+    "assessTitle": "Što to znači za {city}",
+    "assessBody": "Do sredine stoljeća najizraženija predviđena opterećenja za {city} jesu: {hazards}.{easing}",
+    "assessEasing": " Neka opterećenja slabe u istom razdoblju: {easing}."
   },
   "hu": {
     "crumb": "Klímakockázat",
@@ -1666,8 +1942,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Felső talajréteg nedvessége",
         "sub": "0–10 cm, térfogati átlag"
+      },
+      "veryHot": {
+        "label": "Extrém hőségnapok",
+        "sub": "napi max. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Hőterhelési napok",
+        "sub": "≥ 30 °C, ≥ 60 % páratartalommal"
+      },
+      "aridity": {
+        "label": "Vízmérleg",
+        "sub": "éves csapadék − párolgás"
+      },
+      "fireRisk": {
+        "label": "Tűzveszélyes napok",
+        "sub": "forró, száraz és szeles"
+      },
+      "snow": {
+        "label": "Éves hóesés",
+        "sub": "teljes hómennyiség"
       }
     },
+    "assessTitle": "Mit jelent ez {city} számára",
+    "assessBody": "A század közepére {city} legélesebb előrejelzett terhelései: {hazards}.{easing}",
+    "assessEasing": " Egyes terhelések ugyanebben az időszakban enyhülnek: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "nagyon erősen emelkedő",
@@ -1799,8 +2098,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Jarðvegsraki (efst)",
         "sub": "0–10 cm, rúmmálsmeðaltal"
+      },
+      "veryHot": {
+        "label": "Öfgahitadagar",
+        "sub": "dagshámark ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Hitaálagsdagar",
+        "sub": "≥ 30 °C við ≥ 60 % raka"
+      },
+      "aridity": {
+        "label": "Vatnsjöfnuður",
+        "sub": "ársúrkoma − uppgufun"
+      },
+      "fireRisk": {
+        "label": "Eldveðursdagar",
+        "sub": "heitt, þurrt og hvasst"
+      },
+      "snow": {
+        "label": "Árssnjókoma",
+        "sub": "heildarsnjór"
       }
     },
+    "assessTitle": "Hvað þýðir þetta fyrir {city}",
+    "assessBody": "Fram að miðri öldinni eru mestu spáðu álagsþættirnir fyrir {city}: {hazards}.{easing}",
+    "assessEasing": " Sumir álagsþættir réna á sama tímabili: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "mjög ört stígandi",
@@ -1932,8 +2254,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Umidità del suolo superficiale",
         "sub": "media volumetrica 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Giorni di caldo estremo",
+        "sub": "max giornaliera ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Giorni di stress da caldo",
+        "sub": "≥ 30 °C con umidità ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Bilancio idrico",
+        "sub": "precipitazioni annue − evaporazione"
+      },
+      "fireRisk": {
+        "label": "Giorni a rischio incendi",
+        "sub": "caldo, secco e ventoso"
+      },
+      "snow": {
+        "label": "Nevicate annue",
+        "sub": "neve totale"
       }
     },
+    "assessTitle": "Cosa significa per {city}",
+    "assessBody": "Entro la metà del secolo, le pressioni proiettate più forti per {city} sono {hazards}.{easing}",
+    "assessEasing": " Alcune pressioni si attenuano nello stesso periodo: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "in fortissimo aumento",
@@ -2011,6 +2356,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "{city}（{country}）の気候が2050年までにどう変化すると予測されるか。暑熱と熱帯夜の傾向、干ばつと大雨のリスク、冷房・暖房需要、生育期間と土壌水分を、ダウンスケールしたCMIP6気候モデルから示します。",
     "summaryLead": "2050年までに、{city}（{country}）の気候は年平均で約{warming}°C温暖化すると予測されています。{b1}〜{b2}年の基準期間と、{model}による{f1}〜{f2}年の予測を比較したものです。",
     "summaryShifts": " 最も明確な変化：{movers}。",
+    "assessTitle": "{city}にとっての意味",
+    "assessBody": "今世紀半ばまでに、{city}にとって最も強く予測される負荷は{hazards}です。{easing}",
+    "assessEasing": " 同じ期間に和らぐ負荷もあります：{easing}。",
     "heroEyebrow": "{year}年までの予測される温暖化",
     "heroSub": "年平均、{b1}〜{b2} → {f1}〜{f2}",
     "consensusInline": "{n}モデルの合意",
@@ -2065,6 +2413,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "表層土壌水分",
         "sub": "0〜10 cm の体積含水率の平均"
+      },
+      "veryHot": {
+        "label": "猛暑日",
+        "sub": "日最高気温 ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "熱ストレス日",
+        "sub": "≥ 30 °C かつ湿度 ≥ 60 %"
+      },
+      "aridity": {
+        "label": "水収支",
+        "sub": "年降水量 − 蒸発量"
+      },
+      "fireRisk": {
+        "label": "火災気象日",
+        "sub": "高温・乾燥・強風"
+      },
+      "snow": {
+        "label": "年間降雪量",
+        "sub": "総降雪量"
       }
     },
     "trend": {
@@ -2144,6 +2512,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "{city}, {country}의 기후가 2050년까지 어떻게 변할 것으로 전망되는지: 폭염과 열대야 추세, 가뭄과 호우 리스크, 냉방 및 난방 수요, 생장기간과 토양 수분 — 다운스케일링된 CMIP6 기후 모델 기반.",
     "summaryLead": "2050년까지 {city}, {country}의 기후는 연평균 기준으로 약 {warming}°C 온난화할 것으로 전망됩니다. {b1}–{b2} 기준 기간과 {model} 기반 {f1}–{f2} 전망을 비교한 결과입니다.",
     "summaryShifts": " 가장 뚜렷한 변화: {movers}.",
+    "assessTitle": "{city}에 미치는 의미",
+    "assessBody": "21세기 중반까지 {city}에 대해 가장 강하게 전망되는 부담은 {hazards}입니다.{easing}",
+    "assessEasing": " 같은 기간에 완화되는 부담도 있습니다: {easing}.",
     "heroEyebrow": "{year}년까지의 전망 온난화",
     "heroSub": "연평균, {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "{n}개 모델 합의",
@@ -2198,6 +2569,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "표층 토양 수분",
         "sub": "0–10 cm 체적 평균"
+      },
+      "veryHot": {
+        "label": "극한 고온일",
+        "sub": "일 최고 ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "열스트레스일",
+        "sub": "≥ 30 °C 및 습도 ≥ 60 %"
+      },
+      "aridity": {
+        "label": "물수지",
+        "sub": "연 강수량 − 증발량"
+      },
+      "fireRisk": {
+        "label": "화재 기상일",
+        "sub": "고온·건조·강풍"
+      },
+      "snow": {
+        "label": "연 강설량",
+        "sub": "총 강설량"
       }
     },
     "trend": {
@@ -2331,8 +2722,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Viršutinio dirvožemio drėgmė",
         "sub": "0–10 cm, tūrinis vidurkis"
+      },
+      "veryHot": {
+        "label": "Ekstremaliai karštos dienos",
+        "sub": "paros maks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Karščio streso dienos",
+        "sub": "≥ 30 °C esant ≥ 60 % drėgmei"
+      },
+      "aridity": {
+        "label": "Vandens balansas",
+        "sub": "metiniai krituliai − garavimas"
+      },
+      "fireRisk": {
+        "label": "Gaisrų pavojaus dienos",
+        "sub": "karšta, sausa ir vėjuota"
+      },
+      "snow": {
+        "label": "Metinis sniego kiekis",
+        "sub": "bendras sniego kiekis"
       }
     },
+    "assessTitle": "Ką tai reiškia miestui {city}",
+    "assessBody": "Iki amžiaus vidurio ryškiausios numatomos {city} apkrovos yra {hazards}.{easing}",
+    "assessEasing": " Kai kurios apkrovos per tą patį laikotarpį mažėja: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "labai smarkiai kyla",
@@ -2464,8 +2878,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Augsnes virskārtas mitrums",
         "sub": "0–10 cm tilpuma vidējais"
+      },
+      "veryHot": {
+        "label": "Ekstrēmi karstās dienas",
+        "sub": "diennakts maks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Karstuma stresa dienas",
+        "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
+      },
+      "aridity": {
+        "label": "Ūdens bilance",
+        "sub": "gada nokrišņi − iztvaikošana"
+      },
+      "fireRisk": {
+        "label": "Ugunsbīstamības dienas",
+        "sub": "karsts, sauss un vējains"
+      },
+      "snow": {
+        "label": "Gada sniega daudzums",
+        "sub": "kopējais sniegs"
       }
     },
+    "assessTitle": "Ko tas nozīmē pilsētai {city}",
+    "assessBody": "Līdz gadsimta vidum {city} visasākās prognozētās slodzes ir {hazards}.{easing}",
+    "assessEasing": " Dažas slodzes tajā pašā periodā mazinās: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "ļoti strauji augoša",
@@ -2597,8 +3034,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Jordfuktighet (øvre lag)",
         "sub": "0–10 cm, volumetrisk middel"
+      },
+      "veryHot": {
+        "label": "Ekstreme varmedøgn",
+        "sub": "døgnmaks ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Varmestressdøgn",
+        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
+      },
+      "aridity": {
+        "label": "Vannbalanse",
+        "sub": "årsnedbør − fordamping"
+      },
+      "fireRisk": {
+        "label": "Brannværdøgn",
+        "sub": "varmt, tørt og vindfullt"
+      },
+      "snow": {
+        "label": "Årlig snøfall",
+        "sub": "samlet snø"
       }
     },
+    "assessTitle": "Hva dette betyr for {city}",
+    "assessBody": "Fram mot midten av århundret er de sterkeste framskrevne belastningene for {city}: {hazards}.{easing}",
+    "assessEasing": " Enkelte belastninger avtar i samme periode: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "svært sterkt stigende",
@@ -2730,8 +3190,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Bodemvocht (toplaag)",
         "sub": "0–10 cm, volumetrisch gemiddelde"
+      },
+      "veryHot": {
+        "label": "Extreme hittedagen",
+        "sub": "dagmax. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Hittestress-dagen",
+        "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
+      },
+      "aridity": {
+        "label": "Waterbalans",
+        "sub": "jaarlijkse neerslag − verdamping"
+      },
+      "fireRisk": {
+        "label": "Dagen met brandgevaar",
+        "sub": "heet, droog en winderig"
+      },
+      "snow": {
+        "label": "Jaarlijkse sneeuwval",
+        "sub": "totale sneeuwval"
       }
     },
+    "assessTitle": "Wat dit betekent voor {city}",
+    "assessBody": "Tegen het midden van de eeuw zijn de sterkst geprojecteerde belastingen voor {city}: {hazards}.{easing}",
+    "assessEasing": " Sommige belastingen nemen in dezelfde periode af: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "zeer sterk stijgend",
@@ -2863,6 +3346,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Wilgotność wierzchniej gleby",
         "sub": "0–10 cm, średnia objętościowa"
+      },
+      "veryHot": {
+        "label": "Dni z ekstremalnym upałem",
+        "sub": "maks. dobowa ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dni z obciążeniem cieplnym",
+        "sub": "≥ 30 °C przy wilgotności ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Bilans wodny",
+        "sub": "roczne opady − parowanie"
+      },
+      "fireRisk": {
+        "label": "Dni z pogodą pożarową",
+        "sub": "gorąco, sucho i wietrznie"
+      },
+      "snow": {
+        "label": "Roczne opady śniegu",
+        "sub": "łączna suma śniegu"
       }
     },
     "trend": {
@@ -2928,7 +3431,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Jak zmienia się zapotrzebowanie na energię do chłodzenia w {city}?",
     "faqCoolA": "Stopniodni chłodzenia (przybliżona miara zapotrzebowania na klimatyzację) zmieniają się z około {base} do {fut} — {word} — podczas gdy zapotrzebowanie na ogrzewanie spada.",
     "faqSrcQ": "Skąd pochodzą te dane o ryzyku klimatycznym?",
-    "faqSrcA": "Porównywane są dwa 30-letnie okna z uszczegółowionego API klimatycznego CMIP6 Open-Meteo ({model}, rozdzielczość ~20 km): okres referencyjny {b1}–{b2} i projekcja {f1}–{f2}. Wskaźniki są zgodne z uznanymi definicjami dni progowych ETCCDI oraz stopniodni WMO."
+    "faqSrcA": "Porównywane są dwa 30-letnie okna z uszczegółowionego API klimatycznego CMIP6 Open-Meteo ({model}, rozdzielczość ~20 km): okres referencyjny {b1}–{b2} i projekcja {f1}–{f2}. Wskaźniki są zgodne z uznanymi definicjami dni progowych ETCCDI oraz stopniodni WMO.",
+    "assessTitle": "Co to oznacza dla {city}",
+    "assessBody": "Do połowy stulecia najsilniejsze prognozowane obciążenia dla {city} to: {hazards}.{easing}",
+    "assessEasing": " Niektóre obciążenia słabną w tym samym okresie: {easing}."
   },
   "pt": {
     "crumb": "Risco climático",
@@ -2996,8 +3502,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Humidade do solo à superfície",
         "sub": "média volumétrica de 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Dias de calor extremo",
+        "sub": "máx. diária ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dias de stress térmico",
+        "sub": "≥ 30 °C com humidade ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Balanço hídrico",
+        "sub": "precipitação anual − evaporação"
+      },
+      "fireRisk": {
+        "label": "Dias de risco de incêndio",
+        "sub": "quente, seco e ventoso"
+      },
+      "snow": {
+        "label": "Queda de neve anual",
+        "sub": "neve total"
       }
     },
+    "assessTitle": "O que isto significa para {city}",
+    "assessBody": "Até meados do século, as pressões projetadas mais fortes para {city} são {hazards}.{easing}",
+    "assessEasing": " Algumas pressões atenuam-se no mesmo período: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "a subir muito acentuadamente",
@@ -3129,8 +3658,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Umiditatea solului de suprafață",
         "sub": "media volumetrică 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Zile de căldură extremă",
+        "sub": "maxima zilnică ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Zile de stres termic",
+        "sub": "≥ 30 °C cu umiditate ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Bilanț hidric",
+        "sub": "precipitații anuale − evaporație"
+      },
+      "fireRisk": {
+        "label": "Zile cu risc de incendiu",
+        "sub": "cald, uscat și cu vânt"
+      },
+      "snow": {
+        "label": "Ninsori anuale",
+        "sub": "zăpadă totală"
       }
     },
+    "assessTitle": "Ce înseamnă asta pentru {city}",
+    "assessBody": "Până la mijlocul secolului, cele mai puternice presiuni proiectate pentru {city} sunt {hazards}.{easing}",
+    "assessEasing": " Unele presiuni se atenuează în aceeași perioadă: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "în creștere foarte puternică",
@@ -3262,6 +3814,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Влажность верхнего слоя почвы",
         "sub": "0–10 см, объёмное среднее"
+      },
+      "veryHot": {
+        "label": "Дни с экстремальной жарой",
+        "sub": "макс. за сутки ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Дни с тепловой нагрузкой",
+        "sub": "≥ 30 °C при влажности ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Водный баланс",
+        "sub": "годовые осадки − испарение"
+      },
+      "fireRisk": {
+        "label": "Дни с пожароопасной погодой",
+        "sub": "жарко, сухо и ветрено"
+      },
+      "snow": {
+        "label": "Годовой объём снега",
+        "sub": "суммарный снег"
       }
     },
     "trend": {
@@ -3327,7 +3899,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Как меняется потребность в энергии на охлаждение в городе {city}?",
     "faqCoolA": "Градусо-сутки охлаждения (косвенный показатель потребности в кондиционировании) меняются примерно с {base} до {fut} — {word} — тогда как потребность в отоплении снижается.",
     "faqSrcQ": "Откуда взяты эти данные о климатических рисках?",
-    "faqSrcA": "Сравниваются два 30-летних периода из детализированного климатического API CMIP6 сервиса Open-Meteo ({model}, разрешение ~20 км): базовый период {b1}–{b2} и прогноз {f1}–{f2}. Показатели следуют стандартным определениям пороговых дней ETCCDI и градусо-суток ВМО."
+    "faqSrcA": "Сравниваются два 30-летних периода из детализированного климатического API CMIP6 сервиса Open-Meteo ({model}, разрешение ~20 км): базовый период {b1}–{b2} и прогноз {f1}–{f2}. Показатели следуют стандартным определениям пороговых дней ETCCDI и градусо-суток ВМО.",
+    "assessTitle": "Что это значит для города {city}",
+    "assessBody": "К середине века самые сильные прогнозируемые нагрузки для города {city} — это: {hazards}.{easing}",
+    "assessEasing": " Некоторые нагрузки за тот же период ослабевают: {easing}."
   },
   "sk": {
     "crumb": "Klimatické riziko",
@@ -3395,6 +3970,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Vlhkosť pôdy pri povrchu",
         "sub": "0–10 cm, objemový priemer"
+      },
+      "veryHot": {
+        "label": "Dni s extrémnou horúčavou",
+        "sub": "denné max. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dni s tepelnou záťažou",
+        "sub": "≥ 30 °C pri vlhkosti ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Vodná bilancia",
+        "sub": "ročné zrážky − výpar"
+      },
+      "fireRisk": {
+        "label": "Dni s požiarnym počasím",
+        "sub": "horúco, sucho a vietor"
+      },
+      "snow": {
+        "label": "Ročný úhrn snehu",
+        "sub": "celkový sneh"
       }
     },
     "trend": {
@@ -3460,7 +4055,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Ako sa v meste {city} mení potreba energie na chladenie?",
     "faqCoolA": "Chladiace dennostupne (náhrada za potrebu klimatizácie) sa posúvajú z približne {base} na {fut} — {word} — zatiaľ čo potreba vykurovania klesá.",
     "faqSrcQ": "Odkiaľ pochádzajú tieto údaje o klimatickom riziku?",
-    "faqSrcA": "Porovnáva dve 30-ročné okná zo zoškálovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlíšenie ~20 km): referenčné obdobie {b1}–{b2} a projekciu {f1}–{f2}. Ukazovatele sa riadia štandardnými definíciami prahových dní ETCCDI a dennostupňov WMO."
+    "faqSrcA": "Porovnáva dve 30-ročné okná zo zoškálovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlíšenie ~20 km): referenčné obdobie {b1}–{b2} a projekciu {f1}–{f2}. Ukazovatele sa riadia štandardnými definíciami prahových dní ETCCDI a dennostupňov WMO.",
+    "assessTitle": "Čo to znamená pre {city}",
+    "assessBody": "Do polovice storočia sú najsilnejšie projektované záťaže pre {city} tieto: {hazards}.{easing}",
+    "assessEasing": " Niektoré záťaže v tom istom období slabnú: {easing}."
   },
   "sl": {
     "crumb": "Podnebno tveganje",
@@ -3528,6 +4126,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Vlažnost tal (površinska)",
         "sub": "0–10 cm, volumsko povprečje"
+      },
+      "veryHot": {
+        "label": "Dnevi z ekstremno vročino",
+        "sub": "dnevni maks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Dnevi s toplotno obremenitvijo",
+        "sub": "≥ 30 °C pri vlažnosti ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Vodna bilanca",
+        "sub": "letne padavine − izhlapevanje"
+      },
+      "fireRisk": {
+        "label": "Dnevi s požarnim vremenom",
+        "sub": "vroče, suho in vetrovno"
+      },
+      "snow": {
+        "label": "Letne snežne padavine",
+        "sub": "skupaj snega"
       }
     },
     "trend": {
@@ -3593,7 +4211,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Kako se v mestu {city} spreminja potreba po energiji za hlajenje?",
     "faqCoolA": "Stopinjski dnevi za hlajenje (približek potrebe po klimatizaciji) se premaknejo s približno {base} na {fut} — {word} — medtem ko potreba po ogrevanju upada.",
     "faqSrcQ": "Od kod izvirajo ti podatki o podnebnem tveganju?",
-    "faqSrcA": "Primerja dve 30-letni obdobji iz prostorsko razčlenjenega podnebnega API CMIP6 ponudnika Open-Meteo ({model}, ločljivost ~20 km): referenčno obdobje {b1}–{b2} in projekcijo {f1}–{f2}. Kazalniki sledijo uveljavljenim definicijam pragovnih dni ETCCDI in stopinjskih dni WMO."
+    "faqSrcA": "Primerja dve 30-letni obdobji iz prostorsko razčlenjenega podnebnega API CMIP6 ponudnika Open-Meteo ({model}, ločljivost ~20 km): referenčno obdobje {b1}–{b2} in projekcijo {f1}–{f2}. Kazalniki sledijo uveljavljenim definicijam pragovnih dni ETCCDI in stopinjskih dni WMO.",
+    "assessTitle": "Kaj to pomeni za {city}",
+    "assessBody": "Do sredine stoletja so najizrazitejše napovedane obremenitve za {city} naslednje: {hazards}.{easing}",
+    "assessEasing": " Nekatere obremenitve se v istem obdobju zmanjšujejo: {easing}."
   },
   "sv": {
     "crumb": "Klimatrisk",
@@ -3661,8 +4282,31 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Markfuktighet (ytskikt)",
         "sub": "0–10 cm, volymetriskt medel"
+      },
+      "veryHot": {
+        "label": "Extrema värmedagar",
+        "sub": "dygnsmax ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Värmestressdagar",
+        "sub": "≥ 30 °C med ≥ 60 % luftfuktighet"
+      },
+      "aridity": {
+        "label": "Vattenbalans",
+        "sub": "årsnederbörd − avdunstning"
+      },
+      "fireRisk": {
+        "label": "Brandriskdagar",
+        "sub": "hett, torrt och blåsigt"
+      },
+      "snow": {
+        "label": "Årligt snöfall",
+        "sub": "total snö"
       }
     },
+    "assessTitle": "Vad detta betyder för {city}",
+    "assessBody": "Mot mitten av seklet är de kraftigaste projicerade påfrestningarna för {city}: {hazards}.{easing}",
+    "assessEasing": " Vissa påfrestningar avtar under samma period: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "mycket kraftigt stigande",
@@ -3794,6 +4438,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Üst toprak nemi",
         "sub": "0–10 cm hacimsel ortalama"
+      },
+      "veryHot": {
+        "label": "Aşırı sıcak günleri",
+        "sub": "günlük maks. ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Isı stresi günleri",
+        "sub": "≥ 60 % nemde ≥ 30 °C"
+      },
+      "aridity": {
+        "label": "Su dengesi",
+        "sub": "yıllık yağış − buharlaşma"
+      },
+      "fireRisk": {
+        "label": "Yangın havası günleri",
+        "sub": "sıcak, kuru ve rüzgârlı"
+      },
+      "snow": {
+        "label": "Yıllık kar yağışı",
+        "sub": "toplam kar"
       }
     },
     "trend": {
@@ -3834,6 +4498,9 @@ export const CR_L10N: Record<string, CrStrings> = {
         "word": "çok güçlü şekilde azalıyor"
       }
     },
+    "assessTitle": "Bunun {city} için anlamı",
+    "assessBody": "Yüzyıl ortasına kadar {city} için öngörülen en keskin baskılar: {hazards}.{easing}",
+    "assessEasing": " Bazı baskılar aynı dönemde hafifler: {easing}.",
     "senseAdverse": "Artan tehlike",
     "senseBenign": "Hafifleme",
     "senseNeutral": "Kayma",
@@ -3927,6 +4594,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Вологість верхнього шару ґрунту",
         "sub": "0–10 cm, об'ємне середнє"
+      },
+      "veryHot": {
+        "label": "Дні з екстремальною спекою",
+        "sub": "добовий максимум ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Дні з тепловим навантаженням",
+        "sub": "≥ 30 °C за вологості ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Водний баланс",
+        "sub": "річні опади − випаровування"
+      },
+      "fireRisk": {
+        "label": "Дні з пожежонебезпечною погодою",
+        "sub": "спекотно, сухо й вітряно"
+      },
+      "snow": {
+        "label": "Річний рівень снігу",
+        "sub": "загалом снігу"
       }
     },
     "trend": {
@@ -3992,7 +4679,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Як зміниться потреба в енергії на охолодження в місті {city}?",
     "faqCoolA": "Градусо-дні охолодження (наближена оцінка потреби в кондиціюванні) зростають приблизно з {base} до {fut} — {word} — тоді як потреба в опаленні спадає.",
     "faqSrcQ": "Звідки надходять ці дані про кліматичний ризик?",
-    "faqSrcA": "Порівнюються два 30-річні періоди з масштабованого кліматичного API CMIP6 від Open-Meteo ({model}, роздільна здатність ~20 km): базовий період {b1}–{b2} і проєкція {f1}–{f2}. Індикатори відповідають усталеним визначенням порогових днів ETCCDI і градусо-днів WMO."
+    "faqSrcA": "Порівнюються два 30-річні періоди з масштабованого кліматичного API CMIP6 від Open-Meteo ({model}, роздільна здатність ~20 km): базовий період {b1}–{b2} і проєкція {f1}–{f2}. Індикатори відповідають усталеним визначенням порогових днів ETCCDI і градусо-днів WMO.",
+    "assessTitle": "Що це означає для {city}",
+    "assessBody": "До середини століття найсильніші прогнозовані навантаження для {city} — це: {hazards}.{easing}",
+    "assessEasing": " Деякі навантаження за той самий період послаблюються: {easing}."
   },
   "vi": {
     "crumb": "Rủi ro khí hậu",
@@ -4006,6 +4696,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "Khí hậu của {city}, {country} được dự tính thay đổi ra sao đến năm 2050: xu hướng nắng nóng và đêm nhiệt đới, rủi ro khô hạn và mưa lớn, nhu cầu làm mát và sưởi ấm, mùa sinh trưởng và độ ẩm đất — từ các mô hình khí hậu CMIP6 hạ quy mô.",
     "summaryLead": "Đến năm 2050, khí hậu của {city}, {country} được dự tính ấm lên khoảng {warming} °C ở mức trung bình năm, khi so sánh thời kỳ nền {b1}–{b2} với dự tính {f1}–{f2} từ {model}.",
     "summaryShifts": " Những thay đổi rõ rệt nhất: {movers}.",
+    "assessTitle": "Điều này có ý nghĩa gì với {city}",
+    "assessBody": "Đến giữa thế kỷ, những áp lực được dự tính rõ rệt nhất đối với {city} là {hazards}.{easing}",
+    "assessEasing": " Một số áp lực dịu bớt trong cùng kỳ: {easing}.",
     "heroEyebrow": "Mức ấm lên dự tính đến {year}",
     "heroSub": "trung bình năm, {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "đồng thuận {n} mô hình",
@@ -4060,6 +4753,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "Độ ẩm đất mặt",
         "sub": "trung bình thể tích 0–10 cm"
+      },
+      "veryHot": {
+        "label": "Ngày nắng nóng cực độ",
+        "sub": "nhiệt độ tối đa ngày ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "Ngày căng thẳng nhiệt",
+        "sub": "≥ 30 °C với độ ẩm ≥ 60 %"
+      },
+      "aridity": {
+        "label": "Cân bằng nước",
+        "sub": "lượng mưa năm − bốc hơi"
+      },
+      "fireRisk": {
+        "label": "Ngày thời tiết cháy",
+        "sub": "nóng, khô & nhiều gió"
+      },
+      "snow": {
+        "label": "Lượng tuyết rơi năm",
+        "sub": "tổng lượng tuyết"
       }
     },
     "trend": {
@@ -4139,6 +4852,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "{city}（{country}）的气候到 2050 年预计将如何变化：高温和热带夜趋势、干旱和强降水风险、制冷与采暖需求、生长季和土壤湿度——基于降尺度 CMIP6 气候模型。",
     "summaryLead": "到 2050 年，{city}（{country}）的气候年均气温预计将升高约 {warming}°C，此为 {b1}–{b2} 年基准期与来自 {model} 的 {f1}–{f2} 年预估相比较的结果。",
     "summaryShifts": " 最明显的变化：{movers}。",
+    "assessTitle": "这对{city}意味着什么",
+    "assessBody": "到本世纪中叶，{city}面临的最强烈的预估压力是{hazards}。{easing}",
+    "assessEasing": " 在同一时期，也有一些压力趋于缓和：{easing}。",
     "heroEyebrow": "至 {year} 年的预估升温",
     "heroSub": "年均值，{b1}–{b2} → {f1}–{f2}",
     "consensusInline": "{n} 个模型的共识",
@@ -4193,6 +4909,26 @@ export const CR_L10N: Record<string, CrStrings> = {
       "soilMoisture": {
         "label": "表层土壤湿度",
         "sub": "0–10 cm 体积含水量均值"
+      },
+      "veryHot": {
+        "label": "极端高温日",
+        "sub": "日最高气温 ≥ 35 °C"
+      },
+      "humidHeat": {
+        "label": "热应激日",
+        "sub": "≥ 30 °C 且湿度 ≥ 60 %"
+      },
+      "aridity": {
+        "label": "水量平衡",
+        "sub": "年降水量 − 蒸发量"
+      },
+      "fireRisk": {
+        "label": "火险天气日",
+        "sub": "高温、干燥且多风"
+      },
+      "snow": {
+        "label": "年降雪量",
+        "sub": "总降雪量"
       }
     },
     "trend": {

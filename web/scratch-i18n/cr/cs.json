@@ -1,0 +1,156 @@
+{
+  "crumb": "Klimatické riziko",
+  "hubTitle": "Profily klimatického rizika do roku 2050",
+  "hubLead": "Výhledový klimatický profil pro kterékoli město na světě: jak se do poloviny století podle projekcí posunou horko, tropické noci, sucho, přívalové deště, mráz, potřeba chlazení a vytápění, vegetační období a půdní vlhkost — na základě downscalovaných klimatických modelů CMIP6. Vyberte město a zobrazte jeho rizikový profil.",
+  "hubCities": "Velká města",
+  "hubMetaTitle": "Profily klimatického rizika — jak se klima každého města mění do roku 2050",
+  "hubMetaDesc": "Riziko změny klimatu město po městě: projektované horko, tropické noci, sucho, přívalové deště, potřeba chlazení a vytápění, vegetační období a půdní vlhkost do roku 2050 — z downscalovaných klimatických modelů CMIP6.",
+  "h1": "Profil klimatického rizika — {city}, {country}",
+  "metaTitle": "Klimatické riziko {city} do roku 2050 — výhled horka, sucha a srážek",
+  "metaDesc": "Jak se podle projekcí do roku 2050 změní klima města {city}, {country}: trendy horka a tropických nocí, riziko sucha a přívalových dešťů, potřeba chlazení a vytápění, vegetační období a půdní vlhkost — z downscalovaných klimatických modelů CMIP6.",
+  "summaryLead": "Do roku 2050 se klima města {city}, {country} podle projekcí oteplí v ročním průměru přibližně o {warming} °C; porovnává se referenční období {b1}–{b2} s projekcí {f1}–{f2} z {model}.",
+  "summaryShifts": " Nejvýraznější posuny: {movers}.",
+  "heroEyebrow": "Projektované oteplení do {year}",
+  "heroSub": "roční průměr, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "konsenzus {n} modelů",
+  "stripesCaption": "Průměrná roční teplota · oteplovací pruhy",
+  "stripesAria": "Průměrná roční teplota pro {city}, {y1} až {y2}, od chladné modré po teplou červenou",
+  "hazardsChip": "rostoucích rizik",
+  "easingChip": "slábnoucích rizik",
+  "groupHeat": "Horko a komfort",
+  "groupWater": "Voda a sucho",
+  "groupFrost": "Mráz a vegetační období",
+  "metrics": {
+    "meanTemp": {
+      "label": "Průměrná roční teplota",
+      "sub": "roční průměr"
+    },
+    "heat": {
+      "label": "Tropické dny",
+      "sub": "denní max. ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Tropické noci",
+      "sub": "denní min. ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Mrazové dny",
+      "sub": "denní min. < 0 °C"
+    },
+    "precip": {
+      "label": "Roční úhrn srážek",
+      "sub": "celkové srážky"
+    },
+    "drought": {
+      "label": "Nejdelší suché období",
+      "sub": "po sobě jdoucí dny < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Dny s přívalovým deštěm",
+      "sub": "denní úhrn ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Potřeba chlazení",
+      "sub": "denostupně nad 18 °C"
+    },
+    "heating": {
+      "label": "Potřeba vytápění",
+      "sub": "denostupně pod 18 °C"
+    },
+    "growingSeason": {
+      "label": "Vegetační období",
+      "sub": "dny nad 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Vlhkost svrchní půdy",
+      "sub": "0–10 cm, objemový průměr"
+    },
+    "veryHot": {
+      "label": "Dny s extrémním horkem",
+      "sub": "denní max. ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Dny s tepelnou zátěží",
+      "sub": "≥ 30 °C při vlhkosti ≥ 60 %"
+    },
+    "aridity": {
+      "label": "Vodní bilance",
+      "sub": "roční srážky − výpar"
+    },
+    "fireRisk": {
+      "label": "Dny s požárním počasím",
+      "sub": "horko, sucho a vítr"
+    },
+    "snow": {
+      "label": "Roční úhrn sněhu",
+      "sub": "celkový sníh"
+    }
+  },
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "velmi silně rostoucí",
+      "word": "velmi silně narůstající"
+    },
+    "strong-increase": {
+      "phrase": "silně rostoucí",
+      "word": "silně narůstající"
+    },
+    "increase": {
+      "phrase": "rostoucí",
+      "word": "narůstající"
+    },
+    "slight-increase": {
+      "phrase": "mírně rostoucí",
+      "word": "mírně narůstající"
+    },
+    "stable": {
+      "phrase": "téměř beze změny",
+      "word": "stabilní"
+    },
+    "slight-decrease": {
+      "phrase": "mírně klesající",
+      "word": "mírně ubývající"
+    },
+    "decrease": {
+      "phrase": "klesající",
+      "word": "ubývající"
+    },
+    "strong-decrease": {
+      "phrase": "silně klesající",
+      "word": "silně ubývající"
+    },
+    "very-strong-decrease": {
+      "phrase": "velmi silně klesající",
+      "word": "velmi silně ubývající"
+    }
+  },
+  "senseAdverse": "Rostoucí riziko",
+  "senseBenign": "Slábne",
+  "senseNeutral": "Posun",
+  "fromLabel": "z {v}",
+  "agreeLabel": "{n} z {m} modelů se shoduje na směru",
+  "howTitle": "Jak se tato čísla počítají",
+  "howBody": "Pro {city} se z downscalovaných klimatických modelů CMIP6 od Open-Meteo ({models}) s rozlišením přibližně 20 km načítají dvě 30letá období: referenční období {b1}–{b2} a projekce {f1}–{f2}. Každý ukazatel se vypočítá pro jednotlivé roky a zprůměruje se přes celé období{consensus} — počty dnů překračujících prahové hodnoty vycházejí ze standardních definic ETCCDI („tropický den“ je denní maximum 30 °C nebo více, „tropická noc“ denní minimum 20 °C nebo více) a potřeba chlazení či vytápění využívá denostupně vůči základně 18 °C. Klimatická projekce je věrohodný scénář, nikoli předpověď: jako signál berte směr a relativní sílu každého posunu, nikoli přesné číslo.",
+  "howConsensus": ", poté se zprůměruje napříč modely do konsenzu",
+  "moreTitle": "Více o městě {city}",
+  "linkForecast": "Předpověď počasí",
+  "linkClimate": "Klimatické průměry",
+  "linkBestTime": "Nejlepší doba k návštěvě",
+  "footer": "Ukazatele změny klimatu z downscalovaných modelů CMIP6 · Data: klimatické API Open-Meteo.",
+  "fallbackLead": "Klimatická projekce pro {city} do roku 2050 se připravuje — mezitím prozkoumejte aktuální předpověď a dlouhodobé klimatické průměry.",
+  "modelSingle": "klimatického modelu {model}",
+  "modelMulti": "konsenzu {n} modelů CMIP6",
+  "faqWarmQ": "O kolik se {city} do roku 2050 oteplí?",
+  "faqWarmA": "Downscalované projekce CMIP6 odhadují oteplení v ročním průměru pro {city} přibližně o {warming} °C mezi referenčním obdobím {b1}–{b2} a obdobím {f1}–{f2}, z {model}.",
+  "faqHeatQ": "Přibude ve městě {city} více tropických dnů?",
+  "faqHeatA": "Tropické dny (denní maximum 30 °C nebo více) podle projekcí vzrostou z přibližně {base} ročně v referenčním období na {fut} do poloviny století — {word}.",
+  "faqTropQ": "Přibývá ve městě {city} tropických nocí?",
+  "faqTropA": "Tropické noci (kdy teplota zůstává na 20 °C nebo výše) se posouvají z přibližně {base} na {fut} ročně — {word} — což je důležité pro spánek, zdraví a noční ochlazení.",
+  "faqCoolQ": "Jak se ve městě {city} mění potřeba energie na chlazení?",
+  "faqCoolA": "Chladicí denostupně (přibližný ukazatel potřeby klimatizace) rostou z přibližně {base} na {fut} — {word} — zatímco potřeba vytápění klesá.",
+  "faqSrcQ": "Odkud pocházejí tato data o klimatickém riziku?",
+  "faqSrcA": "Porovnává dvě 30letá období z downscalovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlišení ~20 km): referenční období {b1}–{b2} a projekci {f1}–{f2}. Ukazatele vycházejí ze standardních definic prahových dnů ETCCDI a denostupňů podle WMO.",
+  "assessTitle": "Co to znamená pro {city}",
+  "assessBody": "Do poloviny století jsou nejsilnější projektované zátěže pro {city} tyto: {hazards}.{easing}",
+  "assessEasing": " Některé zátěže ve stejném období slábnou: {easing}."
+}

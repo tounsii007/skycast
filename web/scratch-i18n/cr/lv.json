@@ -1,0 +1,156 @@
+{
+  "crumb": "Klimata risks",
+  "hubTitle": "Klimata riska profili līdz 2050. gadam",
+  "hubLead": "Uz nākotni vērsts klimata profils jebkurai pasaules pilsētai: kā līdz gadsimta vidum prognozēts mainīsies karstums, tropiskās naktis, sausums, stiprais lietus, sals, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums — pēc detalizētiem CMIP6 klimata modeļiem. Izvēlieties pilsētu, lai redzētu tās riska profilu.",
+  "hubCities": "Lielākās pilsētas",
+  "hubMetaTitle": "Klimata riska profili — kā līdz 2050. gadam mainās katras pilsētas klimats",
+  "hubMetaDesc": "Klimata pārmaiņu risks pilsētu pēc pilsētas: prognozētais karstums, tropiskās naktis, sausums, stiprais lietus, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums līdz 2050. gadam — pēc detalizētiem CMIP6 klimata modeļiem.",
+  "h1": "Klimata riska profils — {city}, {country}",
+  "metaTitle": "{city} klimata risks līdz 2050. gadam — karstums, sausums un nokrišņi",
+  "metaDesc": "Kā prognozēts mainīsies {city} ({country}) klimats līdz 2050. gadam: karstuma un tropisko nakšu tendences, sausuma un stiprā lietus risks, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums — pēc detalizētiem CMIP6 klimata modeļiem.",
+  "summaryLead": "Līdz 2050. gadam {city}, {country} klimats gada vidējā izteiksmē prognozēts sasils par aptuveni {warming} °C, salīdzinot bāzes periodu {b1}–{b2} ar projekciju {f1}–{f2} no {model}.",
+  "summaryShifts": " Skaidrākās pārmaiņas: {movers}.",
+  "heroEyebrow": "Prognozētā sasilšana līdz {year}. gadam",
+  "heroSub": "gada vidējais, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n} modeļu konsenss",
+  "stripesCaption": "Gada vidējā temperatūra · sasilšanas svītras",
+  "stripesAria": "Gada vidējā temperatūra pilsētai {city}, no {y1} līdz {y2}, no vēsi zilas līdz silti sarkanai",
+  "hazardsChip": "pieaugoši riski",
+  "easingChip": "mazinās",
+  "groupHeat": "Karstums un komforts",
+  "groupWater": "Ūdens un sausums",
+  "groupFrost": "Sals un veģetācijas periods",
+  "metrics": {
+    "meanTemp": {
+      "label": "Gada vidējā temperatūra",
+      "sub": "gada vidējais"
+    },
+    "heat": {
+      "label": "Karstās dienas",
+      "sub": "diennakts maks. ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Tropiskās naktis",
+      "sub": "diennakts min. ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Sala dienas",
+      "sub": "diennakts min. < 0 °C"
+    },
+    "precip": {
+      "label": "Gada nokrišņi",
+      "sub": "kopējais nokrišņu daudzums"
+    },
+    "drought": {
+      "label": "Ilgākais sausais periods",
+      "sub": "secīgas dienas < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Stiprā lietus dienas",
+      "sub": "diennakts summa ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Dzesēšanas pieprasījums",
+      "sub": "grāddienas virs 18 °C"
+    },
+    "heating": {
+      "label": "Apkures pieprasījums",
+      "sub": "grāddienas zem 18 °C"
+    },
+    "growingSeason": {
+      "label": "Veģetācijas periods",
+      "sub": "dienas virs 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Augsnes virskārtas mitrums",
+      "sub": "0–10 cm tilpuma vidējais"
+    },
+    "veryHot": {
+      "label": "Ekstrēmi karstās dienas",
+      "sub": "diennakts maks. ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Karstuma stresa dienas",
+      "sub": "≥ 30 °C ar ≥ 60 % mitrumu"
+    },
+    "aridity": {
+      "label": "Ūdens bilance",
+      "sub": "gada nokrišņi − iztvaikošana"
+    },
+    "fireRisk": {
+      "label": "Ugunsbīstamības dienas",
+      "sub": "karsts, sauss un vējains"
+    },
+    "snow": {
+      "label": "Gada sniega daudzums",
+      "sub": "kopējais sniegs"
+    }
+  },
+  "assessTitle": "Ko tas nozīmē pilsētai {city}",
+  "assessBody": "Līdz gadsimta vidum {city} visasākās prognozētās slodzes ir {hazards}.{easing}",
+  "assessEasing": " Dažas slodzes tajā pašā periodā mazinās: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "ļoti strauji augoša",
+      "word": "ļoti strauji pieaug"
+    },
+    "strong-increase": {
+      "phrase": "strauji augoša",
+      "word": "strauji pieaug"
+    },
+    "increase": {
+      "phrase": "augoša",
+      "word": "pieaug"
+    },
+    "slight-increase": {
+      "phrase": "nedaudz augoša",
+      "word": "nedaudz pieaug"
+    },
+    "stable": {
+      "phrase": "gandrīz nemainīga",
+      "word": "gandrīz nemainās"
+    },
+    "slight-decrease": {
+      "phrase": "nedaudz krītoša",
+      "word": "nedaudz sarūk"
+    },
+    "decrease": {
+      "phrase": "krītoša",
+      "word": "sarūk"
+    },
+    "strong-decrease": {
+      "phrase": "strauji krītoša",
+      "word": "strauji sarūk"
+    },
+    "very-strong-decrease": {
+      "phrase": "ļoti strauji krītoša",
+      "word": "ļoti strauji sarūk"
+    }
+  },
+  "senseAdverse": "Pieaugošs risks",
+  "senseBenign": "Mazinās",
+  "senseNeutral": "Mainās",
+  "fromLabel": "no {v}",
+  "agreeLabel": "{n} no {m} modeļiem saskan par virzienu",
+  "howTitle": "Kā šie skaitļi tiek aprēķināti",
+  "howBody": "Pilsētai {city} tiek iegūti divi 30 gadu logi no Open-Meteo detalizētajiem CMIP6 klimata modeļiem ({models}) ar aptuveni 20 km izšķirtspēju: bāzes periods {b1}–{b2} un projekcija {f1}–{f2}. Katrs rādītājs tiek aprēķināts par katru gadu un vidējots pa tā logu{consensus} — sliekšņa dienu skaits atbilst standarta ETCCDI definīcijām („karstā diena” ir diennakts maksimums 30 °C vai vairāk, „tropiskā nakts” — diennakts minimums 20 °C vai vairāk), bet dzesēšanas / apkures pieprasījums izmanto grāddienas ap 18 °C bāzi. Klimata projekcija ir ticams scenārijs, nevis prognoze: uztveriet katras pārmaiņas virzienu un relatīvo stiprumu kā signālu, nevis precīzo skaitli.",
+  "howConsensus": ", pēc tam vidējots pa modeļiem, veidojot konsensu",
+  "moreTitle": "Vairāk par {city}",
+  "linkForecast": "Laika prognoze",
+  "linkClimate": "Klimata vidējie rādītāji",
+  "linkBestTime": "Labākais ceļošanas laiks",
+  "footer": "Klimata pārmaiņu rādītāji no detalizētiem CMIP6 modeļiem · Dati: Open-Meteo klimata API.",
+  "fallbackLead": "2050. gada klimata projekcija pilsētai {city} tiek gatavota — pa to laiku aplūkojiet aktuālo laika prognozi un ilggadējos klimata vidējos rādītājus.",
+  "modelSingle": "klimata modeļa {model}",
+  "modelMulti": "{n} modeļu CMIP6 konsensa",
+  "faqWarmQ": "Cik daudz {city} sasils līdz 2050. gadam?",
+  "faqWarmA": "Detalizētās CMIP6 projekcijas gada vidējo sasilšanu pilsētai {city} lēš aptuveni {warming} °C apmērā starp bāzes periodu {b1}–{b2} un periodu {f1}–{f2}, no {model}.",
+  "faqHeatQ": "Vai {city} būs vairāk karsto dienu?",
+  "faqHeatA": "Prognozēts, ka karsto dienu (diennakts maksimums 30 °C vai vairāk) skaits pieaugs no aptuveni {base} gadā bāzes periodā līdz {fut} gadsimta vidū — {word}.",
+  "faqTropQ": "Vai {city} pieaug tropisko nakšu skaits?",
+  "faqTropA": "Tropiskās naktis (kad temperatūra saglabājas 20 °C vai augstāka) mainās no aptuveni {base} līdz {fut} gadā — {word} — kas ir svarīgi miegam, veselībai un nakts dzesēšanai.",
+  "faqCoolQ": "Kā mainās dzesēšanas enerģijas pieprasījums pilsētā {city}?",
+  "faqCoolA": "Dzesēšanas grāddienas (gaisa kondicionēšanas pieprasījuma tuvinājums) mainās no aptuveni {base} līdz {fut} — {word} — savukārt apkures pieprasījums samazinās.",
+  "faqSrcQ": "No kurienes nāk šie klimata riska dati?",
+  "faqSrcA": "Tiek salīdzināti divi 30 gadu logi no Open-Meteo detalizētās CMIP6 klimata API ({model}, ~20 km izšķirtspēja): bāzes periods {b1}–{b2} un projekcija {f1}–{f2}. Rādītāji atbilst standarta ETCCDI sliekšņa dienu un WMO grāddienu definīcijām."
+}

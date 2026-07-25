@@ -1,0 +1,156 @@
+{
+  "crumb": "Kliimarisk",
+  "hubTitle": "Kliimariski profiilid aastani 2050",
+  "hubLead": "Tulevikku suunatud kliimaprofiil igale maailma linnale: kuidas kuumus, troopilised ööd, põud, paduvihm, külm, jahutus- ja küttevajadus, kasvuperiood ja pinnase niiskus prognoositavalt sajandi keskpaigaks nihkuvad — allamastaabitud CMIP6-kliimamudelitest. Valige linn, et näha selle riskiprofiili.",
+  "hubCities": "Suurlinnad",
+  "hubMetaTitle": "Kliimariski profiilid — kuidas iga linna kliima muutub aastani 2050",
+  "hubMetaDesc": "Kliimamuutuse risk linnhaaval: prognoositav kuumus, troopilised ööd, põud, paduvihm, jahutus- ja küttevajadus, kasvuperiood ja pinnase niiskus aastani 2050 — allamastaabitud CMIP6-kliimamudelitest.",
+  "h1": "Kliimariski profiil — {city}, {country}",
+  "metaTitle": "{city} kliimarisk aastani 2050 — kuumuse, põua ja sademete väljavaade",
+  "metaDesc": "Kuidas {city}, {country} kliima prognoositavalt aastaks 2050 muutub: kuumuse ja troopiliste ööde trendid, põua- ja paduvihmarisk, jahutus- ja küttevajadus, kasvuperiood ja pinnase niiskus — allamastaabitud CMIP6-kliimamudelitest.",
+  "summaryLead": "Aastaks 2050 prognoositakse {city}, {country} kliima soojenemist aasta keskmises umbes {warming} °C võrra, võrreldes võrdlusperioodi {b1}–{b2} projektsiooniga {f1}–{f2}, mis pärineb {model}.",
+  "summaryShifts": " Selgeimad muutused: {movers}.",
+  "heroEyebrow": "Prognoositav soojenemine aastaks {year}",
+  "heroSub": "aasta keskmine, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "{n} mudeli konsensus",
+  "stripesCaption": "Aasta keskmine temperatuur · soojenemistriibud",
+  "stripesAria": "Aasta keskmine temperatuur linnas {city}, {y1} kuni {y2}, jahedast sinisest sooja punaseni",
+  "hazardsChip": "kasvavat ohtu",
+  "easingChip": "leevenevat näitajat",
+  "groupHeat": "Kuumus ja mugavus",
+  "groupWater": "Vesi ja põud",
+  "groupFrost": "Külm ja kasvuperiood",
+  "metrics": {
+    "meanTemp": {
+      "label": "Aasta keskmine temperatuur",
+      "sub": "aasta keskmine"
+    },
+    "heat": {
+      "label": "Kuumapäevad",
+      "sub": "päeva maksimum ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Troopilised ööd",
+      "sub": "päeva miinimum ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Külmapäevad",
+      "sub": "päeva miinimum < 0 °C"
+    },
+    "precip": {
+      "label": "Aasta sademed",
+      "sub": "sademete kogusumma"
+    },
+    "drought": {
+      "label": "Pikim põuaperiood",
+      "sub": "järjestikused päevad < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Paduvihmapäevad",
+      "sub": "päeva kogusumma ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Jahutusvajadus",
+      "sub": "kraadpäevad üle 18 °C"
+    },
+    "heating": {
+      "label": "Küttevajadus",
+      "sub": "kraadpäevad alla 18 °C"
+    },
+    "growingSeason": {
+      "label": "Kasvuperiood",
+      "sub": "päevad üle 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Pinnase niiskus (ülemine kiht)",
+      "sub": "0–10 cm, ruumalaline keskmine"
+    },
+    "veryHot": {
+      "label": "Ekstreemsed kuumapäevad",
+      "sub": "päeva maksimum ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Kuumastressi päevad",
+      "sub": "≥ 30 °C ja ≥ 60 % õhuniiskus"
+    },
+    "aridity": {
+      "label": "Veebilanss",
+      "sub": "aasta sademed − aurumine"
+    },
+    "fireRisk": {
+      "label": "Tuleohu ilmapäevad",
+      "sub": "kuum, kuiv ja tuuline"
+    },
+    "snow": {
+      "label": "Aasta lumesadu",
+      "sub": "lume kogusumma"
+    }
+  },
+  "assessTitle": "Mida see {city} jaoks tähendab",
+  "assessBody": "Sajandi keskpaigaks on {city} jaoks prognoositud teravaimad surved {hazards}.{easing}",
+  "assessEasing": " Osa surveid leeveneb samal perioodil: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "väga tugevalt tõusev",
+      "word": "väga tugevalt kasvav"
+    },
+    "strong-increase": {
+      "phrase": "tugevalt tõusev",
+      "word": "tugevalt kasvav"
+    },
+    "increase": {
+      "phrase": "tõusev",
+      "word": "kasvav"
+    },
+    "slight-increase": {
+      "phrase": "kergelt tõusev",
+      "word": "kergelt kasvav"
+    },
+    "stable": {
+      "phrase": "vähe muutunud",
+      "word": "stabiilne"
+    },
+    "slight-decrease": {
+      "phrase": "kergelt langev",
+      "word": "kergelt kahanev"
+    },
+    "decrease": {
+      "phrase": "langev",
+      "word": "kahanev"
+    },
+    "strong-decrease": {
+      "phrase": "tugevalt langev",
+      "word": "tugevalt kahanev"
+    },
+    "very-strong-decrease": {
+      "phrase": "väga tugevalt langev",
+      "word": "väga tugevalt kahanev"
+    }
+  },
+  "senseAdverse": "Kasvav oht",
+  "senseBenign": "Leevenev",
+  "senseNeutral": "Nihkuv",
+  "fromLabel": "alates {v}",
+  "agreeLabel": "{n} mudelit {m}-st on suuna suhtes üksmeelel",
+  "howTitle": "Kuidas need arvud arvutatakse",
+  "howBody": "Linna {city} jaoks tõmmatakse Open-Meteo allamastaabitud CMIP6-kliimamudelitest ({models}) kaks 30-aastast akent umbes 20 km lahutusega: võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Iga näitaja arvutatakse aasta kaupa ja keskmistatakse üle oma akna{consensus} — läviväärtuspäevade loendus järgib standardseid ETCCDI määratlusi („kuumapäev” on päeva maksimum 30 °C või rohkem, „troopiline öö” päeva miinimum 20 °C või rohkem) ning jahutus- ja küttevajadus kasutavad kraadpäevi 18 °C baasi suhtes. Kliimaprojektsioon on usutav stsenaarium, mitte prognoos: käsitlege iga muutuse suunda ja suhtelist tugevust signaalina, mitte täpset arvu.",
+  "howConsensus": ", seejärel mudelite üleselt konsensuseks keskmistatud",
+  "moreTitle": "Rohkem linna {city} kohta",
+  "linkForecast": "Ilmaprognoos",
+  "linkClimate": "Kliima keskmised",
+  "linkBestTime": "Parim reisiaeg",
+  "footer": "Kliimamuutuse näitajad allamastaabitud CMIP6-mudelitest · Andmed: Open-Meteo kliima-API.",
+  "fallbackLead": "{city} 2050. aasta kliimaprojektsiooni valmistatakse ette — vahepeal uurige reaalajas ilmaprognoosi ja pikaajalisi kliima keskmisi.",
+  "modelSingle": "kliimamudelist {model}",
+  "modelMulti": "{n} mudeli CMIP6-konsensusest",
+  "faqWarmQ": "Kui palju {city} aastaks 2050 soojeneb?",
+  "faqWarmA": "Allamastaabitud CMIP6-projektsioonid hindavad {city} aasta keskmise soojenemise umbes {warming} °C-le võrdlusperioodi {b1}–{b2} ja perioodi {f1}–{f2} vahel, pärit {model}.",
+  "faqHeatQ": "Kas {city} saab rohkem kuumapäevi?",
+  "faqHeatA": "Kuumapäevade (päeva maksimum 30 °C või rohkem) arv liigub prognoosi kohaselt umbes {base}-lt aastas võrdlusperioodil {fut}-le sajandi keskpaigaks — {word}.",
+  "faqTropQ": "Kas troopilised ööd linnas {city} sagenevad?",
+  "faqTropA": "Troopilised ööd (kui temperatuur püsib 20 °C või kõrgemal) nihkuvad umbes {base}-lt {fut}-le aastas — {word} —, mis on oluline une, tervise ja öise jahtumise seisukohalt.",
+  "faqCoolQ": "Kuidas muutub jahutusenergia vajadus linnas {city}?",
+  "faqCoolA": "Jahutuskraadpäevad (kliimaseadmete vajaduse ligikaudne näitaja) liiguvad umbes {base}-lt {fut}-le — {word} —, samal ajal kui küttevajadus väheneb.",
+  "faqSrcQ": "Kust need kliimariski andmed pärinevad?",
+  "faqSrcA": "Võrreldakse kahte 30-aastast akent Open-Meteo allamastaabitud CMIP6-kliima-API-st ({model}, ~20 km lahutus): võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Näitajad järgivad standardseid ETCCDI läviväärtuspäeva ja WMO kraadpäeva määratlusi."
+}

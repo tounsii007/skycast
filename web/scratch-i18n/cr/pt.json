@@ -1,0 +1,156 @@
+{
+  "crumb": "Risco climático",
+  "hubTitle": "Perfis de risco climático até 2050",
+  "hubLead": "Um perfil climático prospetivo para qualquer cidade do mundo: como se prevê que o calor, as noites tropicais, a seca, a chuva forte, a geada, a procura de arrefecimento e de aquecimento, a estação de crescimento e a humidade do solo se alterem até meados do século — a partir de modelos climáticos CMIP6 desagregados. Escolha uma cidade para ver o seu perfil de risco.",
+  "hubCities": "Grandes cidades",
+  "hubMetaTitle": "Perfis de Risco Climático — Como o Clima de Cada Cidade se Altera até 2050",
+  "hubMetaDesc": "Risco das alterações climáticas cidade a cidade: projeção de calor, noites tropicais, seca, chuva forte, procura de arrefecimento e de aquecimento, estação de crescimento e humidade do solo até 2050, a partir de modelos climáticos CMIP6 desagregados.",
+  "h1": "Perfil de risco climático — {city}, {country}",
+  "metaTitle": "Risco Climático de {city} até 2050 — Calor, Seca e Precipitação",
+  "metaDesc": "Como se prevê que o clima de {city}, {country} mude até 2050: tendências de calor e de noites tropicais, risco de seca e de chuva forte, procura de arrefecimento e de aquecimento, estação de crescimento e humidade do solo — a partir de modelos climáticos CMIP6 desagregados.",
+  "summaryLead": "Até 2050, prevê-se que o clima de {city}, {country} aqueça cerca de {warming} °C na média anual, comparando um período de referência de {b1}–{b2} com uma projeção de {f1}–{f2} de {model}.",
+  "summaryShifts": " As alterações mais claras: {movers}.",
+  "heroEyebrow": "Aquecimento projetado até {year}",
+  "heroSub": "média anual, {b1}–{b2} → {f1}–{f2}",
+  "consensusInline": "consenso de {n} modelos",
+  "stripesCaption": "Temperatura média anual · faixas de aquecimento",
+  "stripesAria": "Temperatura média anual de {city}, de {y1} a {y2}, do azul frio ao vermelho quente",
+  "hazardsChip": "riscos a aumentar",
+  "easingChip": "a atenuar",
+  "groupHeat": "Calor e conforto",
+  "groupWater": "Água e seca",
+  "groupFrost": "Geada e estação de crescimento",
+  "metrics": {
+    "meanTemp": {
+      "label": "Temperatura média anual",
+      "sub": "média do ano"
+    },
+    "heat": {
+      "label": "Dias quentes",
+      "sub": "máx. diária ≥ 30 °C"
+    },
+    "tropicalNights": {
+      "label": "Noites tropicais",
+      "sub": "mín. diária ≥ 20 °C"
+    },
+    "frost": {
+      "label": "Dias de geada",
+      "sub": "mín. diária < 0 °C"
+    },
+    "precip": {
+      "label": "Precipitação anual",
+      "sub": "precipitação total"
+    },
+    "drought": {
+      "label": "Maior período seco",
+      "sub": "dias consecutivos < 1 mm"
+    },
+    "heavyRain": {
+      "label": "Dias de chuva forte",
+      "sub": "total diário ≥ 20 mm"
+    },
+    "cooling": {
+      "label": "Procura de arrefecimento",
+      "sub": "graus-dia acima de 18 °C"
+    },
+    "heating": {
+      "label": "Procura de aquecimento",
+      "sub": "graus-dia abaixo de 18 °C"
+    },
+    "growingSeason": {
+      "label": "Estação de crescimento",
+      "sub": "dias acima de 5 °C"
+    },
+    "soilMoisture": {
+      "label": "Humidade do solo à superfície",
+      "sub": "média volumétrica de 0–10 cm"
+    },
+    "veryHot": {
+      "label": "Dias de calor extremo",
+      "sub": "máx. diária ≥ 35 °C"
+    },
+    "humidHeat": {
+      "label": "Dias de stress térmico",
+      "sub": "≥ 30 °C com humidade ≥ 60 %"
+    },
+    "aridity": {
+      "label": "Balanço hídrico",
+      "sub": "precipitação anual − evaporação"
+    },
+    "fireRisk": {
+      "label": "Dias de risco de incêndio",
+      "sub": "quente, seco e ventoso"
+    },
+    "snow": {
+      "label": "Queda de neve anual",
+      "sub": "neve total"
+    }
+  },
+  "assessTitle": "O que isto significa para {city}",
+  "assessBody": "Até meados do século, as pressões projetadas mais fortes para {city} são {hazards}.{easing}",
+  "assessEasing": " Algumas pressões atenuam-se no mesmo período: {easing}.",
+  "trend": {
+    "very-strong-increase": {
+      "phrase": "a subir muito acentuadamente",
+      "word": "a aumentar muito acentuadamente"
+    },
+    "strong-increase": {
+      "phrase": "a subir acentuadamente",
+      "word": "a aumentar acentuadamente"
+    },
+    "increase": {
+      "phrase": "a subir",
+      "word": "a aumentar"
+    },
+    "slight-increase": {
+      "phrase": "a subir ligeiramente",
+      "word": "a aumentar ligeiramente"
+    },
+    "stable": {
+      "phrase": "quase sem alteração",
+      "word": "estável"
+    },
+    "slight-decrease": {
+      "phrase": "a descer ligeiramente",
+      "word": "a diminuir ligeiramente"
+    },
+    "decrease": {
+      "phrase": "a descer",
+      "word": "a diminuir"
+    },
+    "strong-decrease": {
+      "phrase": "a descer acentuadamente",
+      "word": "a diminuir acentuadamente"
+    },
+    "very-strong-decrease": {
+      "phrase": "a descer muito acentuadamente",
+      "word": "a diminuir muito acentuadamente"
+    }
+  },
+  "senseAdverse": "Risco a aumentar",
+  "senseBenign": "A atenuar",
+  "senseNeutral": "A mudar",
+  "fromLabel": "de {v}",
+  "agreeLabel": "{n} de {m} modelos concordam na direção",
+  "howTitle": "Como estes valores são calculados",
+  "howBody": "Para {city} são obtidas duas janelas de 30 anos dos modelos climáticos CMIP6 desagregados da Open-Meteo ({models}), com uma resolução de cerca de 20 km: um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Cada indicador é calculado por ano e é feita a média ao longo da sua janela{consensus} — as contagens de dias-limite seguem as definições padrão ETCCDI (um «dia quente» é uma máxima diária de 30 °C ou mais; uma «noite tropical» uma mínima diária de 20 °C ou mais), e a procura de arrefecimento/aquecimento usa graus-dia em torno de uma base de 18 °C. Uma projeção climática é um cenário plausível, não uma previsão: interprete a direção e a força relativa de cada alteração como o sinal, e não o valor exato.",
+  "howConsensus": ", sendo depois feita a média entre os modelos para obter um consenso",
+  "moreTitle": "Mais sobre {city}",
+  "linkForecast": "Previsão do tempo",
+  "linkClimate": "Médias climáticas",
+  "linkBestTime": "Melhor altura para visitar",
+  "footer": "Indicadores das alterações climáticas a partir de modelos CMIP6 desagregados · Dados: API climática da Open-Meteo.",
+  "fallbackLead": "A projeção climática de 2050 para {city} está a ser preparada — entretanto, explore a previsão em tempo real e as médias climáticas de longo prazo.",
+  "modelSingle": "o modelo climático {model}",
+  "modelMulti": "um consenso CMIP6 de {n} modelos",
+  "faqWarmQ": "Quanto vai {city} aquecer até 2050?",
+  "faqWarmA": "As projeções CMIP6 desagregadas situam o aquecimento na média anual de {city} em cerca de {warming} °C entre o período de referência de {b1}–{b2} e o período de {f1}–{f2}, de {model}.",
+  "faqHeatQ": "Vai {city} ter mais dias quentes?",
+  "faqHeatA": "Prevê-se que os dias quentes (máxima diária de 30 °C ou mais) passem de cerca de {base} por ano no período de referência para {fut} até meados do século — {word}.",
+  "faqTropQ": "As noites tropicais estão a aumentar em {city}?",
+  "faqTropA": "As noites tropicais (quando a temperatura se mantém em 20 °C ou acima) passam de cerca de {base} para {fut} por ano — {word} — o que é relevante para o sono, a saúde e o arrefecimento noturno.",
+  "faqCoolQ": "Como muda a procura de energia para arrefecimento em {city}?",
+  "faqCoolA": "Os graus-dia de arrefecimento (um indicador aproximado da procura de ar condicionado) passam de cerca de {base} para {fut} — {word} — enquanto a procura de aquecimento diminui.",
+  "faqSrcQ": "De onde vêm estes dados de risco climático?",
+  "faqSrcA": "Compara duas janelas de 30 anos da API climática CMIP6 desagregada da Open-Meteo ({model}, resolução de ~20 km): um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Os indicadores seguem as definições padrão de dias-limite ETCCDI e de graus-dia da OMM."
+}

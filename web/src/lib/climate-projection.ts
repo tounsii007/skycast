@@ -16,6 +16,13 @@ export interface ClimateApiDaily {
   temperature_2m_mean?: (number | null)[];
   precipitation_sum?: (number | null)[];
   soil_moisture_0_to_10cm_mean?: (number | null)[];
+  // Added for the extended hazard indicators (heat stress, aridity, fire weather, snow). Every
+  // ensemble model carries these at ~20 km resolution; a model missing one simply drops that
+  // metric (buildRiskProfile skips a null series), so coverage stays global.
+  relative_humidity_2m_mean?: (number | null)[];
+  et0_fao_evapotranspiration_sum?: (number | null)[];
+  wind_speed_10m_max?: (number | null)[];
+  snowfall_sum?: (number | null)[];
 }
 export interface ClimateApiResponse {
   daily?: ClimateApiDaily;
@@ -67,14 +74,19 @@ export interface YearTemp {
 export type MetricKey =
   | "meanTemp"
   | "heat"
+  | "veryHot"
   | "tropicalNights"
+  | "humidHeat"
   | "frost"
   | "precip"
   | "drought"
+  | "aridity"
+  | "fireRisk"
   | "heavyRain"
   | "cooling"
   | "heating"
   | "growingSeason"
+  | "snow"
   | "soilMoisture";
 
 export interface ClimateRiskProfile {
@@ -99,13 +111,20 @@ export const FUTURE_END = 2049; // climate API data ends 2050-01-01; keep whole 
 /** Highest-resolution (≈20 km) global model in the CMIP6 set — good worldwide coverage. */
 export const PRIMARY_MODEL = "MRI_AGCM3_2_S";
 
-/** Daily variables we request from the climate API (one query serves every metric). */
+/** Daily variables we request from the climate API (one query serves every metric). Every model
+ *  is requested in a SINGLE call, so adding variables here costs no extra HTTP request — only a
+ *  slightly larger body. The four extended variables power the heat-stress, aridity, fire-weather
+ *  and snow indicators. */
 export const CLIMATE_RISK_DAILY = [
   "temperature_2m_max",
   "temperature_2m_min",
   "temperature_2m_mean",
   "precipitation_sum",
   "soil_moisture_0_to_10cm_mean",
+  "relative_humidity_2m_mean",
+  "et0_fao_evapotranspiration_sum",
+  "wind_speed_10m_max",
+  "snowfall_sum",
 ] as const;
 
 // ── per-year aggregation helpers ─────────────────────────────────────────────
@@ -207,33 +226,80 @@ function riskSense(trend: TrendClass, increaseSense: "adverse" | "benign" | "neu
 
 // Per-metric config: how to reduce each day-series to a yearly figure, the unit, the
 // "notable step" for the near-zero classifier, and what an INCREASE of that quantity means.
+// `series` pulls (or derives) the per-day input aligned to `daily.time`, so a metric can combine
+// several variables (heat + humidity, precip − evapotranspiration, hot·dry·windy) — not just one.
 interface MetricSpec {
   key: MetricKey;
-  field: keyof ClimateApiDaily;
+  series: (d: ClimateApiDaily) => (number | null)[] | undefined;
   reduce: Reducer;
   unit: string;
   absStep: number;
   increaseSense: "adverse" | "benign" | "neutral";
 }
 
+/** Pull a single daily field as the per-day series. */
+const field = (k: keyof ClimateApiDaily) => (d: ClimateApiDaily): (number | null)[] | undefined =>
+  d[k] as (number | null)[] | undefined;
+
+/** Per-day 1/0 flag from a predicate over several aligned daily fields — null on any day where an
+ *  input is missing, so incomplete days drop out of the annual count (reduce with `sum`). */
+function flagSeries(
+  d: ClimateApiDaily,
+  fields: (keyof ClimateApiDaily)[],
+  pred: (vals: number[]) => boolean,
+): (number | null)[] | undefined {
+  const cols = fields.map((f) => d[f] as (number | null)[] | undefined);
+  if (cols.some((c) => !c)) return undefined; // this model lacks one of the inputs → skip metric
+  const n = d.time.length;
+  const out: (number | null)[] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const vals = cols.map((c) => c![i]);
+    out[i] = vals.every((v) => v != null && Number.isFinite(v)) ? (pred(vals as number[]) ? 1 : 0) : null;
+  }
+  return out;
+}
+
+/** Per-day climatic water balance P − ET0 (mm); null where either input is missing. Summed over a
+ *  year this is the annual water surplus/deficit — the standard aridity signal. */
+function waterBalanceSeries(d: ClimateApiDaily): (number | null)[] | undefined {
+  const p = d.precipitation_sum;
+  const e = d.et0_fao_evapotranspiration_sum;
+  if (!p || !e) return undefined;
+  return p.map((pv, i) => {
+    const ev = e[i];
+    return pv != null && ev != null && Number.isFinite(pv) && Number.isFinite(ev) ? pv - ev : null;
+  });
+}
+
 const SPECS: MetricSpec[] = [
-  { key: "heat", field: "temperature_2m_max", reduce: countAtLeast(30), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
-  { key: "tropicalNights", field: "temperature_2m_min", reduce: countAtLeast(20), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
+  { key: "heat", series: field("temperature_2m_max"), reduce: countAtLeast(30), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
+  // Extreme-heat days (≥35 °C) — the dangerous tail beyond an ordinary hot day.
+  { key: "veryHot", series: field("temperature_2m_max"), reduce: countAtLeast(35), unit: "d/yr", absStep: 2, increaseSense: "adverse" },
+  { key: "tropicalNights", series: field("temperature_2m_min"), reduce: countAtLeast(20), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
+  // Heat-stress days: hot AND humid (≥30 °C max with ≥60 % mean humidity) — sweat can't cool you.
+  { key: "humidHeat", series: (d) => flagSeries(d, ["temperature_2m_max", "relative_humidity_2m_mean"], ([t, rh]) => t >= 30 && rh >= 60), reduce: sum, unit: "d/yr", absStep: 4, increaseSense: "adverse" },
   // A frost day rising would be a cold hazard; under warming frost FALLS, so this reads as easing.
-  { key: "frost", field: "temperature_2m_min", reduce: countBelow(0), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
-  { key: "precip", field: "precipitation_sum", reduce: sum, unit: "mm/yr", absStep: 50, increaseSense: "neutral" },
-  { key: "drought", field: "precipitation_sum", reduce: maxRunBelow(1), unit: "d", absStep: 3, increaseSense: "adverse" },
-  { key: "heavyRain", field: "precipitation_sum", reduce: countAtLeast(20), unit: "d/yr", absStep: 1, increaseSense: "adverse" },
-  { key: "cooling", field: "temperature_2m_mean", reduce: degreeDays(18, true), unit: "°C·d", absStep: 60, increaseSense: "adverse" },
+  { key: "frost", series: field("temperature_2m_min"), reduce: countBelow(0), unit: "d/yr", absStep: 4, increaseSense: "adverse" },
+  { key: "precip", series: field("precipitation_sum"), reduce: sum, unit: "mm/yr", absStep: 50, increaseSense: "neutral" },
+  { key: "drought", series: field("precipitation_sum"), reduce: maxRunBelow(1), unit: "d", absStep: 3, increaseSense: "adverse" },
+  // Climatic water balance P − ET0: higher = wetter (benign), a fall towards deficit is the hazard.
+  { key: "aridity", series: waterBalanceSeries, reduce: sum, unit: "mm/yr", absStep: 50, increaseSense: "benign" },
+  // Fire-weather days: hot, dry and windy together (≥30 °C, <1 mm, ≥25 km/h gusts of daily max wind).
+  { key: "fireRisk", series: (d) => flagSeries(d, ["temperature_2m_max", "precipitation_sum", "wind_speed_10m_max"], ([t, p, w]) => t >= 30 && p < 1 && w >= 25), reduce: sum, unit: "d/yr", absStep: 3, increaseSense: "adverse" },
+  { key: "heavyRain", series: field("precipitation_sum"), reduce: countAtLeast(20), unit: "d/yr", absStep: 1, increaseSense: "adverse" },
+  { key: "cooling", series: field("temperature_2m_mean"), reduce: degreeDays(18, true), unit: "°C·d", absStep: 60, increaseSense: "adverse" },
   // More heating demand = more cost/energy (adverse); warming lowers it, so it reads as easing.
-  { key: "heating", field: "temperature_2m_mean", reduce: degreeDays(18, false), unit: "°C·d", absStep: 60, increaseSense: "adverse" },
-  { key: "growingSeason", field: "temperature_2m_mean", reduce: countAtLeast(5), unit: "d/yr", absStep: 7, increaseSense: "neutral" },
+  { key: "heating", series: field("temperature_2m_mean"), reduce: degreeDays(18, false), unit: "°C·d", absStep: 60, increaseSense: "adverse" },
+  { key: "growingSeason", series: field("temperature_2m_mean"), reduce: countAtLeast(5), unit: "d/yr", absStep: 7, increaseSense: "neutral" },
+  // Annual snowfall (cm). A shift is shown neutrally: less snow eases cold hazards but stresses
+  // snow-fed water supply, so we surface the change without labelling a direction good or bad.
+  { key: "snow", series: field("snowfall_sum"), reduce: sum, unit: "cm/yr", absStep: 5, increaseSense: "neutral" },
   // Wetter topsoil is favourable; drying (a fall) is the hazard.
-  { key: "soilMoisture", field: "soil_moisture_0_to_10cm_mean", reduce: mean, unit: "m³/m³", absStep: 0.02, increaseSense: "benign" },
+  { key: "soilMoisture", series: field("soil_moisture_0_to_10cm_mean"), reduce: mean, unit: "m³/m³", absStep: 0.02, increaseSense: "benign" },
 ];
 
 /** Headline annual-mean spec (rendered separately from the grid, but shares the config path). */
-const MEAN_TEMP_SPEC: MetricSpec = { key: "meanTemp", field: "temperature_2m_mean", reduce: mean, unit: "°C", absStep: 0.3, increaseSense: "adverse" };
+const MEAN_TEMP_SPEC: MetricSpec = { key: "meanTemp", series: field("temperature_2m_mean"), reduce: mean, unit: "°C", absStep: 0.3, increaseSense: "adverse" };
 const SPEC_BY_KEY = Object.fromEntries([MEAN_TEMP_SPEC, ...SPECS].map((s) => [s.key, s])) as Record<MetricKey, MetricSpec>;
 
 /** Curated high-resolution CMIP6 models for the consensus ensemble. Models that lack data at a
@@ -260,8 +326,8 @@ export function buildRiskProfile(
 
   const metrics: RiskMetric[] = [makeMetric("meanTemp", meanB, meanF, "°C", 0.3, "adverse")];
   for (const s of SPECS) {
-    const bv = annualMean(b.time, b[s.field] as (number | null)[] | undefined, s.reduce);
-    const fv = annualMean(f.time, f[s.field] as (number | null)[] | undefined, s.reduce);
+    const bv = annualMean(b.time, s.series(b), s.reduce);
+    const fv = annualMean(f.time, s.series(f), s.reduce);
     if (bv == null || fv == null) continue; // model lacks this variable at this cell — skip it
     metrics.push(makeMetric(s.key, bv, fv, s.unit, s.absStep, s.increaseSense));
   }
@@ -295,6 +361,10 @@ export function extractModelDaily(daily: ClimateApiDaily | undefined, model: str
     temperature_2m_mean: pick("temperature_2m_mean") as (number | null)[] | undefined,
     precipitation_sum: pick("precipitation_sum") as (number | null)[] | undefined,
     soil_moisture_0_to_10cm_mean: pick("soil_moisture_0_to_10cm_mean") as (number | null)[] | undefined,
+    relative_humidity_2m_mean: pick("relative_humidity_2m_mean") as (number | null)[] | undefined,
+    et0_fao_evapotranspiration_sum: pick("et0_fao_evapotranspiration_sum") as (number | null)[] | undefined,
+    wind_speed_10m_max: pick("wind_speed_10m_max") as (number | null)[] | undefined,
+    snowfall_sum: pick("snowfall_sum") as (number | null)[] | undefined,
   };
 }
 
