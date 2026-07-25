@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
+import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "River weather — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: city.name }) : ps(lang, "river.metaTitle", { city: city.name });
+  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: city.name });
   const description = ps(lang, "river.metaDesc", { city: city.name, country });
   const path = `/river-weather/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;

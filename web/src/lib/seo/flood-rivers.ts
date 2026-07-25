@@ -6,6 +6,8 @@
 // page. Country slug matches the URL convention (english-lowercase-hyphenated); countryCode is the
 // ISO-3166 alpha-2 used for localisation + warnings.
 import type { City } from "@/lib/world-cities";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+import { RIVER_NAMES } from "@/lib/seo/locales/river-names-locales";
 
 export interface RiverEntry {
   /** URL slug, unique within a country (e.g. "rhine"). */
@@ -70,4 +72,18 @@ export function resolveRiverPlace(slug: string[]): City | null {
 /** All named-river paths for a view ("flood-risk" | "river-weather"), for the sitemap. */
 export function riverPaths(view: "flood-risk" | "river-weather"): string[] {
   return RIVERS.map((r) => `/${view}/${r.country}/${r.slug}`);
+}
+
+// English river name per slug (danube's two entries share a name), for the exonym fallback.
+const EN_RIVER_NAME = new Map(RIVERS.map((r) => [r.slug, r.name]));
+
+/** The river's name in the page language — the established exonym (Rhein, Donau, Themse, Nil,
+ *  湄公河 …) from river-names-locales, falling back to the English name. `lang` "en" always
+ *  returns the English form. */
+export function localizedRiverName(slug: string, lang: PageLang): string {
+  if (lang !== "en") {
+    const localized = RIVER_NAMES[lang]?.[slug];
+    if (localized) return localized;
+  }
+  return EN_RIVER_NAME.get(slug) ?? slug;
 }

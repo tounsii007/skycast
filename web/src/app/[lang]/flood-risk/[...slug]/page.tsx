@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
+import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "Flood risk — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: city.name }) : ps(lang, "flood.metaTitle", { city: city.name });
+  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: city.name });
   const description = ps(lang, "flood.metaDesc", { city: city.name, country });
   const path = `/flood-risk/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;

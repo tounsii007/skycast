@@ -10,6 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { localizedRiverName } from "@/lib/seo/flood-rivers";
 import { getFloodCached, getWarningsCached, getFloodMembersCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { localizeWarning } from "@/lib/warn-i18n";
@@ -38,7 +39,9 @@ const dnum = (v: number, bcp: string) => fmtNum(v, bcp, v >= 100 ? { maximumFrac
 export async function RiverFlood({ city, lang, slug, variant, river = false }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant; river?: boolean }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  // For a named river the subject is the river itself, so use its localized exonym (Rhein, Donau,
+  // Themse, 湄公河 …); for a city page, the city's localized name.
+  const cityName = river ? localizedRiverName(city.slug ?? slug[slug.length - 1] ?? city.name, lang) : localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   const pv = (k: string, vars?: Record<string, string | number>) => ps(lang, `${kp}.${k}`, vars);
@@ -123,7 +126,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
         ? [
             { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
             { name: pv("breadcrumb"), url: hubHref },
-            { name: city.name, url: basePath },
+            { name: cityName, url: basePath },
           ]
         : [
             { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
@@ -132,7 +135,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           ],
     ),
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: river ? pv("h1River", { river: city.name }) : pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} river discharge — GloFAS current level, ensemble forecast & climatology`,
       description: `Simulated river discharge for ${city.name}, ${countryName(city.countryCode)} from the GloFAS model via Open-Meteo: current level, deviation from the seasonal normal, 7/30/90-day trend, the ensemble forecast spread and the ${data.climoStartYear}–${data.climoEndYear} monthly climatology and flood return levels.`,
