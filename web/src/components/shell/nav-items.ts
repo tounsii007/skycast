@@ -4,6 +4,7 @@ import { stripLocale } from "@/lib/seo-url";
 import {
   CalendarClock,
   Clock3,
+  Droplets,
   Flag,
   Flower2,
   Globe2,
@@ -64,6 +65,10 @@ export const PRO_NAV: NavItem[] = [
   { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
+  // River-discharge (GloFAS) views. Labels reuse the page.* title keys, which are already
+  // translated in all 33 SEO languages, so the menu is native everywhere with no new strings.
+  { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets, accent: "info" },
+  { href: "/river-weather", key: "page.riverWeatherTitle", shortKey: "page.riverWeatherTitle", icon: Waves, accent: "teal" },
   // — Specialist tools.
   { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
   { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
