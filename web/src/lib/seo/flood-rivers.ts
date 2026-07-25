@@ -134,6 +134,47 @@ export const RIVERS: RiverEntry[] = [
   { slug: "ijssel", name: "IJssel", countryCode: "NL", country: "netherlands", lat: 52.51, lon: 6.09 }, // Zwolle
   { slug: "lek", name: "Lek", countryCode: "NL", country: "netherlands", lat: 51.95, lon: 5.23 }, // Culemborg
   { slug: "rhine", name: "Rhine", countryCode: "NL", country: "netherlands", lat: 51.86, lon: 6.11 }, // Lobith
+  // ── Expansion 4 (Asia / Eurasia) ─────────────────────────────────────────────────────────
+  { slug: "salween", name: "Salween", countryCode: "MM", country: "myanmar", lat: 16.89, lon: 97.63 }, // Hpa-An
+  { slug: "red-river", name: "Red River", countryCode: "VN", country: "vietnam", lat: 21.03, lon: 105.85 }, // Hanoi
+  { slug: "han", name: "Han", countryCode: "KR", country: "south-korea", lat: 37.55, lon: 126.99 }, // Seoul
+  { slug: "nakdong", name: "Nakdong", countryCode: "KR", country: "south-korea", lat: 35.87, lon: 128.60 }, // Daegu
+  { slug: "songhua", name: "Songhua", countryCode: "CN", country: "china", lat: 45.75, lon: 126.65 }, // Harbin
+  { slug: "liao", name: "Liao", countryCode: "CN", country: "china", lat: 41.80, lon: 123.43 }, // Shenyang
+  { slug: "min-river", name: "Min", countryCode: "CN", country: "china", lat: 26.07, lon: 119.30 }, // Fuzhou
+  { slug: "gan", name: "Gan", countryCode: "CN", country: "china", lat: 28.68, lon: 115.86 }, // Nanchang
+  { slug: "xiang", name: "Xiang", countryCode: "CN", country: "china", lat: 28.23, lon: 112.94 }, // Changsha
+  { slug: "huai", name: "Huai", countryCode: "CN", country: "china", lat: 32.92, lon: 117.38 }, // Bengbu
+  { slug: "hai", name: "Hai", countryCode: "CN", country: "china", lat: 39.13, lon: 117.20 }, // Tianjin
+  { slug: "yamuna", name: "Yamuna", countryCode: "IN", country: "india", lat: 28.66, lon: 77.23 }, // Delhi
+  { slug: "kaveri", name: "Kaveri", countryCode: "IN", country: "india", lat: 10.79, lon: 78.70 }, // Tiruchirappalli
+  { slug: "krishna", name: "Krishna", countryCode: "IN", country: "india", lat: 16.51, lon: 80.63 }, // Vijayawada
+  { slug: "narmada", name: "Narmada", countryCode: "IN", country: "india", lat: 21.70, lon: 72.99 }, // Bharuch
+  { slug: "tapti", name: "Tapti", countryCode: "IN", country: "india", lat: 21.17, lon: 72.83 }, // Surat
+  { slug: "mahanadi", name: "Mahanadi", countryCode: "IN", country: "india", lat: 20.46, lon: 85.88 }, // Cuttack
+  { slug: "sutlej", name: "Sutlej", countryCode: "IN", country: "india", lat: 30.92, lon: 74.61 }, // Ferozepur
+  { slug: "chenab", name: "Chenab", countryCode: "PK", country: "pakistan", lat: 30.95, lon: 71.90 }, // Trimmu
+  { slug: "jhelum", name: "Jhelum", countryCode: "PK", country: "pakistan", lat: 32.94, lon: 73.73 }, // Jhelum
+  { slug: "kabul", name: "Kabul", countryCode: "AF", country: "afghanistan", lat: 34.53, lon: 69.17 }, // Kabul
+  { slug: "amu-darya", name: "Amu Darya", countryCode: "UZ", country: "uzbekistan", lat: 37.23, lon: 67.28 }, // Termez
+  { slug: "syr-darya", name: "Syr Darya", countryCode: "KZ", country: "kazakhstan", lat: 44.85, lon: 65.51 }, // Kyzylorda
+  { slug: "irtysh", name: "Irtysh", countryCode: "RU", country: "russia", lat: 54.99, lon: 73.37 }, // Omsk
+  { slug: "ili", name: "Ili", countryCode: "KZ", country: "kazakhstan", lat: 43.87, lon: 77.06 }, // Kapchagay
+  { slug: "selenga", name: "Selenga", countryCode: "RU", country: "russia", lat: 51.83, lon: 107.58 }, // Ulan-Ude
+  { slug: "kolyma", name: "Kolyma", countryCode: "RU", country: "russia", lat: 67.46, lon: 153.71 }, // Srednekolymsk
+  { slug: "kama", name: "Kama", countryCode: "RU", country: "russia", lat: 58.01, lon: 56.25 }, // Perm
+  { slug: "northern-dvina", name: "Northern Dvina", countryCode: "RU", country: "russia", lat: 64.54, lon: 40.54 }, // Arkhangelsk
+  { slug: "ural", name: "Ural", countryCode: "KZ", country: "kazakhstan", lat: 47.10, lon: 51.92 }, // Atyrau
+  { slug: "kuban", name: "Kuban", countryCode: "RU", country: "russia", lat: 45.04, lon: 38.98 }, // Krasnodar
+  { slug: "kura", name: "Kura", countryCode: "GE", country: "georgia", lat: 41.72, lon: 44.79 }, // Tbilisi
+  { slug: "karun", name: "Karun", countryCode: "IR", country: "iran", lat: 31.32, lon: 48.67 }, // Ahvaz
+  { slug: "sepik", name: "Sepik", countryCode: "PG", country: "papua-new-guinea", lat: -4.06, lon: 144.07 }, // Angoram
+  { slug: "kapuas", name: "Kapuas", countryCode: "ID", country: "indonesia", lat: -0.03, lon: 109.34 }, // Pontianak
+  { slug: "musi", name: "Musi", countryCode: "ID", country: "indonesia", lat: -2.99, lon: 104.76 }, // Palembang
+  { slug: "mahakam", name: "Mahakam", countryCode: "ID", country: "indonesia", lat: -0.50, lon: 117.15 }, // Samarinda
+  { slug: "chindwin", name: "Chindwin", countryCode: "MM", country: "myanmar", lat: 22.11, lon: 95.14 }, // Monywa
+  { slug: "mahaweli", name: "Mahaweli", countryCode: "LK", country: "sri-lanka", lat: 7.93, lon: 81.05 }, // Manampitiya
+  { slug: "yalu", name: "Yalu", countryCode: "CN", country: "china", lat: 40.12, lon: 124.39 }, // Dandong
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
