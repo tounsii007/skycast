@@ -19,6 +19,7 @@ import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pair
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
@@ -167,6 +168,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.
   const climate: string[] = [];
   const climateRisk: string[] = [];
+  // Climate-CHANGE sub-pages (⭐⭐⭐⭐⭐) — the per-city CMIP6 projection dashboard + its three
+  // deep pages. Own named sitemap so Search Console tracks these high-value projection pages
+  // separately; page-level robots still gate any city whose projection can't be computed yet.
+  const climateChange: string[] = [];
+  const CLIMATE_CHANGE_SEGS = ["future", "temperature-change", "heat-risk", "rainfall-change"];
   const travel: string[] = [];
   const climSeen = new Set<string>();
   for (const c of editorialCities) {
@@ -178,6 +184,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // alternates on ONE entry) — unlike /climate, which stays English-consolidated per city.
     climateRisk.push(`/climate-risk/${s}`);
     localizable.add(`/climate-risk/${s}`);
+    for (const seg of CLIMATE_CHANGE_SEGS) climateChange.push(`/climate/${s}/${seg}`);
     travel.push(`/best-time-to-visit/${s}`);
   }
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
@@ -210,6 +217,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
     ["climate-risk", 0.85, climateRisk],
+    ["climate-change", 0.8, climateChange],
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
@@ -262,6 +270,11 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   if (path.startsWith("/ski-weather/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
   if (path.startsWith("/best-time-to-visit/"))
     return localizedHreflang(path, siteUrl, hasBestTimeLocale);
+  // Climate-change sub-pages (/climate/<city>/{future,temperature-change,heat-risk,rainfall-change}):
+  // gate on the translated-locale set so a language is listed only once its native dictionary lands
+  // (matches the on-page localizedHreflang cluster). The bare /climate/<city> parent is EN-only.
+  if (/^\/climate\/[^/]+\/(future|temperature-change|heat-risk|rainfall-change)$/.test(path))
+    return localizedHreflang(path, siteUrl, hasClimateLocale);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 

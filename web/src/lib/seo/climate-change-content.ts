@@ -1,0 +1,100 @@
+// Pure (Next-free) text-building core for the climate-change pages: given a projection +
+// a dictionary, produce the localised H1, lead, FAQ and dataset-variable strings. Kept
+// free of JSX / Next imports so it is directly unit-testable — the token-coverage test
+// asserts NO {placeholder} ever survives into the rendered prose, for every language.
+import type { City } from "@/lib/world-cities";
+import type { ClimateProjection } from "@/lib/climate-change-projection";
+import { warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
+import { fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
+
+/** Signed number with the app's typographic minus (language-independent latn digits). */
+export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
+export const round = (v: number): string => Math.round(v).toString();
+export const oneDp = (v: number): string => v.toFixed(1);
+export const pctStr = (v: number): string => `${signed(v, 0)} %`;
+
+/** Localised meteorological-season month ranges (Intl month names; Gregorian/latn). */
+export function monthRange(lang: string): Record<"DJF" | "MAM" | "JJA" | "SON", string> {
+  const mon = (m0: number) => new Date(Date.UTC(2001, m0, 1)).toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
+  return { DJF: `${mon(11)}–${mon(1)}`, MAM: `${mon(2)}–${mon(4)}`, JJA: `${mon(5)}–${mon(7)}`, SON: `${mon(8)}–${mon(10)}` };
+}
+
+export interface Content {
+  h1: string;
+  lead: string;
+  faqs: Array<{ q: string; a: string }>;
+  variables: string[];
+}
+
+/** Build the localised SEO text (H1, lead, FAQ, dataset variables) for a sub-page. Shared by
+ *  metadata (lead → meta description), the JSON-LD and the rendered body, so all three agree. */
+export function buildContent(seg: SubSeg, city: City, country: string, proj: ClimateProjection, d: ClimateChangeDict, lang: string): Content {
+  const models = proj.models.length;
+  const sl = monthRange(lang);
+  switch (seg) {
+    case "future": {
+      const cat = d.warming[warmingCategory(proj.meanTemp.delta).key];
+      const v = {
+        city: city.name, country, models, category: cat,
+        delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
+        hotDays: signed(proj.hotDays.delta, 0), hotDelta: signed(proj.hotDays.delta, 0), hotBase: round(proj.hotDays.baseline), hotFut: round(proj.hotDays.future),
+        tropDelta: signed(proj.tropicalNights.delta, 0),
+        precipPct: pctStr(proj.annualPrecip.pctChange ?? 0), precipBase: round(proj.annualPrecip.baseline), precipFut: round(proj.annualPrecip.future),
+      };
+      return {
+        h1: fmt(d.future.h1, v), lead: fmt(d.future.lead, v),
+        faqs: d.future.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        variables: ["Mean temperature change (°C)", "Hot days per year", "Tropical nights per year", "Annual precipitation change (%)"],
+      };
+    }
+    case "temperature-change": {
+      const cat = d.warming[warmingCategory(proj.meanTemp.delta).key];
+      const warmest = [...proj.seasons].sort((a, b) => b.tempDelta - a.tempDelta)[0];
+      const seasonLabel = sl[warmest.season];
+      const v = {
+        city: city.name, country, models, category: cat, season: seasonLabel, seasonLong: seasonLabel,
+        delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
+        seasonDelta: signed(warmest.tempDelta), seasonBase: oneDp(warmest.tempBaseline), seasonFut: oneDp(warmest.tempFuture),
+        hotDelta: signed(proj.hotDays.delta, 0), frostDelta: signed(proj.frostDays.delta, 0),
+      };
+      return {
+        h1: fmt(d.temperature.h1, v), lead: fmt(d.temperature.lead, v),
+        faqs: d.temperature.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        variables: ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"],
+      };
+    }
+    case "heat-risk": {
+      const hk = heatClassKey(proj.hotDays.future, proj.tropicalNights.future);
+      const noteKey = `${hk}Note` as "lowNote" | "moderateNote" | "highNote" | "veryHighNote";
+      const v = {
+        city: city.name, country, models, heatClass: d.heat[hk], note: d.heat[noteKey],
+        hotFut: round(proj.hotDays.future), hotBase: round(proj.hotDays.baseline), hotDelta: signed(proj.hotDays.delta, 0),
+        low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0),
+        tropFut: round(proj.tropicalNights.future), tropBase: round(proj.tropicalNights.baseline), tropDelta: signed(proj.tropicalNights.delta, 0),
+        cddPct: pctStr(proj.cdd.pctChange ?? 0), hddPct: pctStr(proj.hdd.pctChange ?? 0),
+        frostDelta: signed(proj.frostDays.delta, 0), iceDelta: signed(proj.iceDays.delta, 0),
+      };
+      return {
+        h1: fmt(d.heatRisk.h1, v), lead: fmt(d.heatRisk.lead, v),
+        faqs: d.heatRisk.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        variables: ["Hot days per year", "Tropical nights per year", "Cooling degree-days change (%)"],
+      };
+    }
+    case "rainfall-change": {
+      const annPct = proj.annualPrecip.pctChange ?? 0;
+      const direction = annPct > 3 ? d.rainfall.wetter : annPct < -3 ? d.rainfall.drier : d.rainfall.aboutSame;
+      const seasonList = proj.seasons.map((s) => `${sl[s.season]} ${pctStr(s.precipPct ?? 0)}`).join(", ");
+      const v = {
+        city: city.name, country, models, direction, seasonList,
+        annPct: pctStr(annPct), base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future),
+        low: signed(proj.annualPrecip.deltaLow, 0), high: signed(proj.annualPrecip.deltaHigh, 0),
+        heavyDelta: signed(proj.heavyRainDays.delta, 0), rxDelta: signed(proj.maxDailyPrecip.delta),
+      };
+      return {
+        h1: fmt(d.rainfall.h1, v), lead: fmt(d.rainfall.lead, v),
+        faqs: d.rainfall.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        variables: ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days per year", "Wettest-day precipitation (mm)"],
+      };
+    }
+  }
+}

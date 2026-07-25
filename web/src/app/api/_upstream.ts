@@ -30,6 +30,7 @@ export const OM = BACKEND
       // The backend may not proxy this yet — the solar fetch treats any non-ok response as "no
       // satellite coverage" and degrades to the forecast-model radiation, so pointing here is safe.
       satellite: `${BACKEND}/api/v1/om/satellite`,
+      flood: `${BACKEND}/api/v1/om/flood`,
       climate: `${BACKEND}/api/v1/om/climate`,
     }
   : {
@@ -48,9 +49,14 @@ export const OM = BACKEND
       // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
       // leaves it untouched) — verify sparingly.
       ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
+      // GloFAS river-discharge (flood) API — simulated river discharge, a 1984→ reanalysis
+      // plus ensemble forecasts out to ~7 months, for /flood-risk and /river-weather.
+      flood: "https://flood-api.open-meteo.com/v1/flood",
       // Downscaled CMIP6 climate-projection API (1950→2050, ~7 high-resolution regional
-      // models) for the /climate-risk view — the ONLY Open-Meteo product carrying a forward
-      // projection, so the city risk profile compares a 1991–2020 baseline against 2021–2050.
+      // models) for the /climate-risk view AND the per-city climate-change dashboard
+      // (/climate/<city>/future|temperature-change|heat-risk|rainfall-change). Heavy,
+      // slow-changing requests → computed once server-side and cached in Redis (see
+      // lib/climate-projection.ts), never hit on a hot render.
       climate: "https://climate-api.open-meteo.com/v1/climate",
     };
 
@@ -83,6 +89,7 @@ const OM_CUSTOMER_HOST: Record<string, string> = {
   "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
   "archive-api.open-meteo.com": "customer-archive-api.open-meteo.com",
   "satellite-api.open-meteo.com": "customer-satellite-api.open-meteo.com",
+  "flood-api.open-meteo.com": "customer-flood-api.open-meteo.com",
   "climate-api.open-meteo.com": "customer-climate-api.open-meteo.com",
 };
 
