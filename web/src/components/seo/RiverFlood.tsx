@@ -21,7 +21,12 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { EnsembleChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { resolveWarnings } from "@/lib/warnings/dispatch";
+import { localizeWarning } from "@/lib/warn-i18n";
+import { severityColor } from "@/lib/alerts";
 import type { City } from "@/lib/world-cities";
+
+const SEV_ORDER: Record<string, number> = { warning: 3, watch: 2, advisory: 1 };
 
 export type RiverFloodVariant = "flood" | "river";
 
@@ -84,6 +89,21 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
 
+  // REAL official warnings for this place (NWS / Meteoalarm / DWD / … via the shared
+  // multi-source resolver) — the authoritative safety layer shown ABOVE the GloFAS model
+  // guidance. Best-effort: a slow/failed feed degrades to the static disclaimer, never blocks.
+  let warnings: { id: string; icon: string; severity: string; title: string; detail: string; source: string }[] = [];
+  try {
+    const raw = await resolveWarnings({ lat: city.lat, lon: city.lon, country: city.countryCode, name: city.name, admin1: "", signal: AbortSignal.timeout(8000) });
+    warnings = raw
+      .map((w) => { const l = localizeWarning(w, lang); return { id: w.id, icon: w.icon, severity: w.severity, title: l.title, detail: l.detail, source: w.source }; })
+      .sort((a, b) => (SEV_ORDER[b.severity] ?? 0) - (SEV_ORDER[a.severity] ?? 0));
+  } catch {
+    warnings = [];
+  }
+  const topSev = warnings[0]?.severity ?? "advisory";
+  const topColor = severityColor[topSev as keyof typeof severityColor] ?? severityColor.advisory;
+
   const faqs = [
     { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
     { q: pv("faqQ2", { city: cityName }), a: pv("faqA2", { city: cityName }) },
@@ -133,17 +153,45 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
         )}
       </header>
 
-      {/* OFFICIAL-WARNING SEPARATION — prominent, permanent, above the data. */}
-      <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
-        <div className="flex items-start gap-2.5">
-          <span aria-hidden="true" className="mt-0.5 text-base">⚠️</span>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
-            <Link href={`${prefix}/severe-weather`} className="mt-2 inline-block text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
+      {/* OFFICIAL WARNINGS — the authoritative safety layer, shown prominently ABOVE the model
+          data. When real warnings are in effect they replace the static disclaimer with a
+          severity-coloured live panel; otherwise the permanent model-guidance disclaimer shows. */}
+      {warnings.length > 0 ? (
+        <aside className="rounded-2xl border p-4" role="alert" style={{ borderColor: `${topColor}55`, background: `${topColor}12` }}>
+          <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: topColor }}>
+            <span aria-hidden="true">⚠️</span>
+            {h("officialInEffect", { city: cityName })}
           </div>
-        </div>
-      </aside>
+          <ul className="mt-3 space-y-2">
+            {warnings.slice(0, 6).map((w) => {
+              const c = severityColor[w.severity as keyof typeof severityColor] ?? topColor;
+              return (
+                <li key={w.id} className="flex items-start gap-2.5 rounded-xl px-3 py-2" style={{ background: `${c}12` }}>
+                  <span aria-hidden="true" className="mt-0.5 text-base">{w.icon}</span>
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-semibold" style={{ color: c }}>{w.title}</div>
+                    {w.detail && <div className="text-xs text-ink-soft">{w.detail}</div>}
+                    <div className="mt-0.5 text-[10px] uppercase tracking-wide text-ink-dim">{h("officialSource", { source: w.source })}</div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-[12px] font-medium text-ink-soft">{h("officialParamount")}</p>
+          <Link href={`${prefix}/severe-weather`} className="mt-1 inline-block text-[12px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
+        </aside>
+      ) : (
+        <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
+          <div className="flex items-start gap-2.5">
+            <span aria-hidden="true" className="mt-0.5 text-base">⚠️</span>
+            <div className="min-w-0">
+              <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
+              <Link href={`${prefix}/severe-weather`} className="mt-2 inline-block text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
+            </div>
+          </div>
+        </aside>
+      )}
 
       {/* RISK / FLOW-STATUS HERO — the visual centrepiece: risk band + big current discharge. */}
       <section className="relative overflow-hidden rounded-3xl p-6" aria-label={pv("riskSection")} style={{ background: `linear-gradient(135deg, ${tint(riskColor, 10)}, transparent 72%)`, border: `1px solid ${tint(riskColor, 22)}` }}>
