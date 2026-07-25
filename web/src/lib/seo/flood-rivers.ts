@@ -175,6 +175,49 @@ export const RIVERS: RiverEntry[] = [
   { slug: "chindwin", name: "Chindwin", countryCode: "MM", country: "myanmar", lat: 22.11, lon: 95.14 }, // Monywa
   { slug: "mahaweli", name: "Mahaweli", countryCode: "LK", country: "sri-lanka", lat: 7.93, lon: 81.05 }, // Manampitiya
   { slug: "yalu", name: "Yalu", countryCode: "CN", country: "china", lat: 40.12, lon: 124.39 }, // Dandong
+  // ── Expansion 5 (Americas) ───────────────────────────────────────────────────────────────
+  // North & Central America
+  { slug: "columbia", name: "Columbia", countryCode: "US", country: "united-states", lat: 45.63, lon: -122.67 }, // Portland
+  { slug: "yukon", name: "Yukon", countryCode: "CA", country: "canada", lat: 60.72, lon: -135.05 }, // Whitehorse
+  { slug: "mackenzie", name: "Mackenzie", countryCode: "CA", country: "canada", lat: 61.86, lon: -121.35 }, // Fort Simpson
+  { slug: "saskatchewan", name: "Saskatchewan", countryCode: "CA", country: "canada", lat: 52.13, lon: -106.67 }, // Saskatoon
+  { slug: "nelson", name: "Nelson", countryCode: "CA", country: "canada", lat: 53.98, lon: -97.83 }, // Norway House
+  { slug: "churchill", name: "Churchill", countryCode: "CA", country: "canada", lat: 58.77, lon: -94.17 }, // Churchill
+  { slug: "athabasca", name: "Athabasca", countryCode: "CA", country: "canada", lat: 56.73, lon: -111.38 }, // Fort McMurray
+  { slug: "arkansas", name: "Arkansas", countryCode: "US", country: "united-states", lat: 34.75, lon: -92.29 }, // Little Rock
+  { slug: "tennessee", name: "Tennessee", countryCode: "US", country: "united-states", lat: 35.05, lon: -85.31 }, // Chattanooga
+  { slug: "hudson", name: "Hudson", countryCode: "US", country: "united-states", lat: 42.65, lon: -73.75 }, // Albany
+  { slug: "potomac", name: "Potomac", countryCode: "US", country: "united-states", lat: 38.89, lon: -77.04 }, // Washington
+  { slug: "delaware", name: "Delaware", countryCode: "US", country: "united-states", lat: 39.95, lon: -75.14 }, // Philadelphia
+  { slug: "susquehanna", name: "Susquehanna", countryCode: "US", country: "united-states", lat: 40.27, lon: -76.88 }, // Harrisburg
+  { slug: "sacramento", name: "Sacramento", countryCode: "US", country: "united-states", lat: 38.58, lon: -121.50 }, // Sacramento
+  { slug: "james", name: "James", countryCode: "US", country: "united-states", lat: 37.53, lon: -77.44 }, // Richmond
+  { slug: "willamette", name: "Willamette", countryCode: "US", country: "united-states", lat: 45.52, lon: -122.68 }, // Portland
+  { slug: "snake", name: "Snake", countryCode: "US", country: "united-states", lat: 46.42, lon: -117.02 }, // Lewiston
+  { slug: "grijalva", name: "Grijalva", countryCode: "MX", country: "mexico", lat: 17.99, lon: -92.93 }, // Villahermosa
+  { slug: "usumacinta", name: "Usumacinta", countryCode: "MX", country: "mexico", lat: 17.47, lon: -91.42 }, // Tenosique
+  // South America
+  { slug: "madeira", name: "Madeira", countryCode: "BR", country: "brazil", lat: -8.76, lon: -63.90 }, // Porto Velho
+  { slug: "negro", name: "Negro", countryCode: "BR", country: "brazil", lat: -3.10, lon: -60.02 }, // Manaus
+  { slug: "tocantins", name: "Tocantins", countryCode: "BR", country: "brazil", lat: -5.37, lon: -49.13 }, // Marabá
+  { slug: "sao-francisco", name: "São Francisco", countryCode: "BR", country: "brazil", lat: -9.41, lon: -40.50 }, // Juazeiro
+  { slug: "tapajos", name: "Tapajós", countryCode: "BR", country: "brazil", lat: -2.44, lon: -54.71 }, // Santarém
+  { slug: "xingu", name: "Xingu", countryCode: "BR", country: "brazil", lat: -3.20, lon: -52.21 }, // Altamira
+  { slug: "purus", name: "Purus", countryCode: "BR", country: "brazil", lat: -7.26, lon: -64.80 }, // Lábrea
+  { slug: "araguaia", name: "Araguaia", countryCode: "BR", country: "brazil", lat: -7.19, lon: -48.20 }, // Araguaína
+  { slug: "parnaiba", name: "Parnaíba", countryCode: "BR", country: "brazil", lat: -5.09, lon: -42.80 }, // Teresina
+  { slug: "jurua", name: "Juruá", countryCode: "BR", country: "brazil", lat: -7.63, lon: -72.67 }, // Cruzeiro do Sul
+  { slug: "paraguay", name: "Paraguay", countryCode: "PY", country: "paraguay", lat: -25.28, lon: -57.63 }, // Asunción
+  { slug: "ucayali", name: "Ucayali", countryCode: "PE", country: "peru", lat: -8.38, lon: -74.55 }, // Pucallpa
+  { slug: "maranon", name: "Marañón", countryCode: "PE", country: "peru", lat: -4.51, lon: -73.58 }, // Nauta
+  { slug: "cauca", name: "Cauca", countryCode: "CO", country: "colombia", lat: 3.45, lon: -76.53 }, // Cali
+  { slug: "caqueta", name: "Caquetá", countryCode: "CO", country: "colombia", lat: -0.60, lon: -72.41 }, // Araracuara
+  { slug: "putumayo", name: "Putumayo", countryCode: "CO", country: "colombia", lat: 0.51, lon: -76.50 }, // Puerto Asís
+  { slug: "guaviare", name: "Guaviare", countryCode: "CO", country: "colombia", lat: 2.57, lon: -72.64 }, // San José del Guaviare
+  { slug: "essequibo", name: "Essequibo", countryCode: "GY", country: "guyana", lat: 6.40, lon: -58.62 }, // Bartica
+  { slug: "beni", name: "Beni", countryCode: "BO", country: "bolivia", lat: -11.01, lon: -66.06 }, // Riberalta
+  { slug: "mamore", name: "Mamoré", countryCode: "BO", country: "bolivia", lat: -14.83, lon: -64.90 }, // Trinidad
+  { slug: "bio-bio", name: "Bío Bío", countryCode: "CL", country: "chile", lat: -36.83, lon: -73.05 }, // Concepción
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
