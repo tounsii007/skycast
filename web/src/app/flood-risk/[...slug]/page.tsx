@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -29,10 +30,11 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const city = await resolveCityAny(slug);
+  const riverCity = resolveRiverPlace(slug);
+  const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "Flood risk — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps("en", "flood.metaTitle", { city: city.name });
+  const title = riverCity ? ps("en", "flood.metaTitleRiver", { river: city.name }) : ps("en", "flood.metaTitle", { city: city.name });
   const description = ps("en", "flood.metaDesc", { city: city.name, country });
   const path = `/flood-risk/${slug.join("/")}`;
   const canonical = `${SITE_URL}${path}`;
@@ -52,7 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FloodRiskPage({ params }: Props) {
   const { slug } = await params;
-  const city = await resolveCityAny(slug);
+  const riverCity = resolveRiverPlace(slug);
+  const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) notFound();
-  return <RiverFlood city={city} lang="en" slug={slug} variant="flood" />;
+  return <RiverFlood city={city} lang="en" slug={slug} variant="flood" river={!!riverCity} />;
 }

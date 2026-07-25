@@ -35,7 +35,7 @@ const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCEN
 const round = (n: number) => Math.round(n);
 const dnum = (v: number, bcp: string) => fmtNum(v, bcp, v >= 100 ? { maximumFractionDigits: 0 } : { maximumFractionDigits: v >= 10 ? 1 : 2 });
 
-export async function RiverFlood({ city, lang, slug, variant }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant }) {
+export async function RiverFlood({ city, lang, slug, variant, river = false }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant; river?: boolean }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -44,11 +44,17 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   const pv = (k: string, vars?: Record<string, string | number>) => ps(lang, `${kp}.${k}`, vars);
   const h = (k: string, vars?: Record<string, string | number>) => ps(lang, `hydro.${k}`, vars);
 
-  const weatherHref = `${prefix}${cityPath(city)}`;
+  // `river` = a named-river page (flood-rivers register): the subject is the river itself, so the
+  // H1/FAQ use the *River string variants and the city-specific cross-links (weather, air quality)
+  // are suppressed — a river has no single city forecast page. cityName holds the river name here.
+  const thisView = variant === "flood" ? "flood-risk" : "river-weather";
   const otherView = variant === "flood" ? "river-weather" : "flood-risk";
+  const hubHref = `${prefix}/${thisView}`;
+  const weatherHref = river ? hubHref : `${prefix}${cityPath(city)}`;
   const otherHref = `${prefix}/${otherView}/${slug.join("/")}`;
   const airHref = `${prefix}/air-quality/${slug.join("/")}`;
-  const basePath = `${prefix}/${variant === "flood" ? "flood-risk" : "river-weather"}/${slug.join("/")}`;
+  const basePath = `${prefix}/${thisView}/${slug.join("/")}`;
+  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
   const data = await getFloodCached(city.lat, city.lon);
@@ -56,9 +62,9 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   if (!data || !hasFloodData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{pv("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{h("unavailable")}</p>
-        <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, "common.weatherForecast")}</Link></div>
+        <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, river ? (variant === "flood" ? "common.floodRisk" : "common.riverWeather") : "common.weatherForecast")}</Link></div>
       </div>
     );
   }
@@ -99,19 +105,29 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   const topSev = warnings.reduce<Severity | null>((acc, w) => (acc && SEV_RANK[acc] >= SEV_RANK[w.severity] ? acc : w.severity), null);
 
   const faqs = [
-    { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
+    river
+      ? { q: pv("faqQ1River", { river: cityName }), a: pv("faqA1River", { river: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) }
+      : { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
     { q: pv("faqQ2", { city: cityName }), a: pv("faqA2", { city: cityName }) },
     { q: pv("faqQ3"), a: pv("faqA3", { start: data.climoStartYear, end: data.climoEndYear }) },
   ];
 
   const ld = jsonLdScript([
-    trailLd([
-      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
-      { name: pv("breadcrumb"), url: basePath },
-    ]),
+    trailLd(
+      river
+        ? [
+            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+            { name: pv("breadcrumb"), url: hubHref },
+            { name: city.name, url: basePath },
+          ]
+        : [
+            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+            { name: city.name, url: `${prefix}${cityPath(city)}` },
+            { name: pv("breadcrumb"), url: basePath },
+          ],
+    ),
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: basePath, name: river ? pv("h1River", { river: city.name }) : pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} river discharge — GloFAS current level, ensemble forecast & climatology`,
       description: `Simulated river discharge for ${city.name}, ${countryName(city.countryCode)} from the GloFAS model via Open-Meteo: current level, deviation from the seasonal normal, 7/30/90-day trend, the ensemble forecast spread and the ${data.climoStartYear}–${data.climoEndYear} monthly climatology and flood return levels.`,
@@ -132,13 +148,23 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{pv("breadcrumb")}</span>
+        {river ? (
+          <>
+            <Link href={hubHref} className="transition hover:text-ink">{pv("breadcrumb")}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className="text-ink-soft">{cityName}</span>
+          </>
+        ) : (
+          <>
+            <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className="text-ink-soft">{pv("breadcrumb")}</span>
+          </>
+        )}
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{pv("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
         {data.snapDistanceKm >= 1 ? (
           <p className="mt-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
@@ -288,9 +314,16 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          {!river && (
+            <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          )}
           <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
-          <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+          {!river && (
+            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+          )}
+          {river && (
+            <Link href={hubHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
+          )}
         </div>
       </section>
 

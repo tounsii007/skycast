@@ -10,6 +10,7 @@ import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
+import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -181,6 +182,16 @@ const EN: Record<string, string> = {
   "river.faqA2": "River discharge is the volume of water passing a point each second, measured in cubic metres per second (m³/s). It rises with rain and snowmelt and falls in dry spells, so it is a direct measure of how full the river is running compared with its seasonal normal.",
   "river.faqQ3": "Where does the river data come from?",
   "river.faqA3": "Discharge is simulated by the Copernicus Emergency Management Service GloFAS model, served via Open-Meteo. The seasonal pattern, percentiles and return levels are computed from the {start}–{end} record.",
+
+  // ── Named-river identity (flood-rivers register: /flood-risk/<country>/<river>) ──────────
+  "flood.metaTitleRiver": "{river} Flood Risk — River Discharge & Outlook",
+  "flood.h1River": "Flood Risk for the {river}",
+  "flood.faqQ1River": "What is the flood risk on the {river}?",
+  "flood.faqA1River": "The GloFAS model puts the {river} at {risk} flood risk. The current simulated discharge is {flow} m³/s, {stand}. This is model guidance, not an official warning — always follow your national flood authority for warnings.",
+  "river.metaTitleRiver": "{river} — River Weather, Discharge & Flow Outlook",
+  "river.h1River": "River Weather for the {river}",
+  "river.faqQ1River": "What are the river conditions on the {river}?",
+  "river.faqA1River": "The {river} is flowing at about {flow} m³/s, {stand}. Flow status is {risk}. Figures are simulated by the GloFAS hydrological model and updated daily.",
 };
 
 // Per-language overrides (populated from the seo-secondary-i18n workflow). Any key
@@ -352,7 +363,17 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "river.faqQ2": "Was bedeutet Flussabfluss?",
     "river.faqA2": "Der Flussabfluss ist das Wasservolumen, das pro Sekunde einen Punkt passiert, gemessen in Kubikmetern pro Sekunde (m³/s). Er steigt mit Regen und Schneeschmelze und sinkt in Trockenphasen — ein direktes Maß dafür, wie voll der Fluss im Vergleich zum saisonalen Mittel läuft.",
     "river.faqQ3": "Woher stammen die Flussdaten?",
-    "river.faqA3": "Der Abfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Der saisonale Verlauf, Perzentile und Wiederkehrniveaus werden aus dem Zeitraum {start}–{end} berechnet."
+    "river.faqA3": "Der Abfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Der saisonale Verlauf, Perzentile und Wiederkehrniveaus werden aus dem Zeitraum {start}–{end} berechnet.",
+
+    // ── Benannte Flüsse (flood-rivers-Register) ──
+    "flood.metaTitleRiver": "{river} Hochwasserrisiko — Flussabfluss & Ausblick",
+    "flood.h1River": "Hochwasserrisiko für {river}",
+    "flood.faqQ1River": "Wie hoch ist das Hochwasserrisiko an {river}?",
+    "flood.faqA1River": "Das GloFAS-Modell stuft {river} auf {risk}es Hochwasserrisiko ein. Der aktuelle simulierte Abfluss beträgt {flow} m³/s, {stand}. Dies ist modellgestützte Orientierung, keine amtliche Warnung — folgen Sie für Warnungen stets Ihrer nationalen Hochwasserbehörde.",
+    "river.metaTitleRiver": "{river} — Flusswetter, Abfluss & Strömungsausblick",
+    "river.h1River": "Flusswetter für {river}",
+    "river.faqQ1River": "Wie sind die Flussbedingungen an {river}?",
+    "river.faqA1River": "{river} führt etwa {flow} m³/s, {stand}. Der Strömungsstatus ist {risk}. Die Werte werden vom GloFAS-Hydrologiemodell simuliert und täglich aktualisiert."
   },
   "es": {
     "common.weatherForecast": "Previsión meteorológica",
@@ -2200,5 +2221,10 @@ for (const [lang, m] of Object.entries(HOME_LOCALES)) {
 // non-EN SEO languages (DE keeps its inline copy). Merged (not replaced) so the ja/zh/ko/vi
 // blocks assigned above keep their existing keys. Drives FLOOD_TRANSLATED / floodLanguages.
 for (const [lang, m] of Object.entries(FLOOD_HYDRO_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Named-river identity strings (flood-rivers register) — the 8 *River keys per non-EN/DE language.
+for (const [lang, m] of Object.entries(FLOOD_RIVER_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

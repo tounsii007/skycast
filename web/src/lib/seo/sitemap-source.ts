@@ -25,6 +25,7 @@ import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { airHistoryLanguages } from "@/lib/seo/air-history-i18n";
 import { floodLanguages } from "@/lib/seo/i18n-seo-pages";
+import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 
@@ -142,8 +143,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // is high, the list is bounded (~2k), and page-level robots (hasFloodData) still noindex any
   // city whose nearest cell is a dry land cell. The long tail is reachable via the per-city mesh
   // (RiverFlood cross-links 12 sibling cities) + on-demand ISR.
-  const floodRisk = editorialCities.map((c) => cityPath(c).replace("/weather/", "/flood-risk/")); // ⭐⭐⭐⭐
-  const riverWeather = editorialCities.map((c) => cityPath(c).replace("/weather/", "/river-weather/")); // ⭐⭐⭐⭐
+  // Curated named-river head-term routes (/flood-risk/germany/rhine …) are prepended — these are
+  // the highest-value flood URLs and always carry real discharge (major rivers through cities).
+  const floodRisk = [...riverPaths("flood-risk"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/flood-risk/"))]; // ⭐⭐⭐⭐
+  const riverWeather = [...riverPaths("river-weather"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/river-weather/"))]; // ⭐⭐⭐⭐
 
   // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
