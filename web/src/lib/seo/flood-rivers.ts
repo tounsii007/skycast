@@ -340,6 +340,48 @@ export const RIVERS: RiverEntry[] = [
   { slug: "salzach", name: "Salzach", countryCode: "AT", country: "austria", lat: 47.80, lon: 13.04 }, // Salzburg
   { slug: "enns", name: "Enns", countryCode: "AT", country: "austria", lat: 48.04, lon: 14.42 }, // Steyr
   { slug: "mur", name: "Mur", countryCode: "AT", country: "austria", lat: 47.07, lon: 15.44 }, // Graz
+  // ── Expansion 9 (more United States rivers) ──────────────────────────────────────────────
+  { slug: "brazos", name: "Brazos", countryCode: "US", country: "united-states", lat: 31.55, lon: -97.13 }, // Waco
+  { slug: "trinity", name: "Trinity", countryCode: "US", country: "united-states", lat: 32.78, lon: -96.80 }, // Dallas
+  { slug: "wabash", name: "Wabash", countryCode: "US", country: "united-states", lat: 39.47, lon: -87.41 }, // Terre Haute
+  { slug: "illinois", name: "Illinois", countryCode: "US", country: "united-states", lat: 40.69, lon: -89.59 }, // Peoria
+  { slug: "cumberland", name: "Cumberland", countryCode: "US", country: "united-states", lat: 36.16, lon: -86.78 }, // Nashville
+  { slug: "minnesota", name: "Minnesota", countryCode: "US", country: "united-states", lat: 44.16, lon: -94.00 }, // Mankato
+  { slug: "wisconsin", name: "Wisconsin", countryCode: "US", country: "united-states", lat: 43.55, lon: -89.46 }, // Portage
+  { slug: "des-moines", name: "Des Moines", countryCode: "US", country: "united-states", lat: 41.59, lon: -93.62 }, // Des Moines
+  { slug: "yellowstone", name: "Yellowstone", countryCode: "US", country: "united-states", lat: 45.78, lon: -108.50 }, // Billings
+  { slug: "kansas", name: "Kansas", countryCode: "US", country: "united-states", lat: 39.05, lon: -95.68 }, // Topeka
+  { slug: "red-river-north", name: "Red River of the North", countryCode: "US", country: "united-states", lat: 46.88, lon: -96.79 }, // Fargo
+  { slug: "connecticut", name: "Connecticut", countryCode: "US", country: "united-states", lat: 41.76, lon: -72.67 }, // Hartford
+  { slug: "merrimack", name: "Merrimack", countryCode: "US", country: "united-states", lat: 42.99, lon: -71.46 }, // Manchester
+  { slug: "allegheny", name: "Allegheny", countryCode: "US", country: "united-states", lat: 40.44, lon: -79.99 }, // Pittsburgh
+  { slug: "monongahela", name: "Monongahela", countryCode: "US", country: "united-states", lat: 40.42, lon: -79.99 }, // Pittsburgh
+  { slug: "kanawha", name: "Kanawha", countryCode: "US", country: "united-states", lat: 38.35, lon: -81.63 }, // Charleston
+  { slug: "savannah", name: "Savannah", countryCode: "US", country: "united-states", lat: 33.47, lon: -81.97 }, // Augusta
+  { slug: "chattahoochee", name: "Chattahoochee", countryCode: "US", country: "united-states", lat: 32.46, lon: -84.99 }, // Columbus
+  { slug: "alabama", name: "Alabama", countryCode: "US", country: "united-states", lat: 32.38, lon: -86.31 }, // Montgomery
+  { slug: "mobile", name: "Mobile", countryCode: "US", country: "united-states", lat: 30.69, lon: -88.04 }, // Mobile
+  { slug: "pearl", name: "Pearl", countryCode: "US", country: "united-states", lat: 32.30, lon: -90.18 }, // Jackson
+  { slug: "st-johns", name: "St. Johns", countryCode: "US", country: "united-states", lat: 30.33, lon: -81.66 }, // Jacksonville
+  { slug: "san-joaquin", name: "San Joaquin", countryCode: "US", country: "united-states", lat: 37.96, lon: -121.29 }, // Stockton
+  { slug: "klamath", name: "Klamath", countryCode: "US", country: "united-states", lat: 41.53, lon: -124.04 }, // Klamath
+  { slug: "platte", name: "Platte", countryCode: "US", country: "united-states", lat: 41.44, lon: -97.36 }, // Columbus NE
+  { slug: "white", name: "White River", countryCode: "US", country: "united-states", lat: 34.29, lon: -91.33 }, // DeWitt AR
+  { slug: "red-river-south", name: "Red River", countryCode: "US", country: "united-states", lat: 32.51, lon: -93.75 }, // Shreveport
+  { slug: "ouachita", name: "Ouachita", countryCode: "US", country: "united-states", lat: 32.51, lon: -92.12 }, // Monroe
+  { slug: "roanoke", name: "Roanoke", countryCode: "US", country: "united-states", lat: 36.42, lon: -77.60 }, // Weldon
+  { slug: "cape-fear", name: "Cape Fear", countryCode: "US", country: "united-states", lat: 34.24, lon: -77.95 }, // Wilmington
+  // ── Expansion 10 (more Mexico rivers) ────────────────────────────────────────────────────
+  { slug: "balsas", name: "Balsas", countryCode: "MX", country: "mexico", lat: 17.93, lon: -99.60 }, // Mezcala
+  { slug: "panuco", name: "Pánuco", countryCode: "MX", country: "mexico", lat: 22.22, lon: -97.86 }, // Tampico
+  { slug: "lerma", name: "Lerma", countryCode: "MX", country: "mexico", lat: 20.57, lon: -101.19 }, // Salamanca
+  { slug: "santiago", name: "Santiago", countryCode: "MX", country: "mexico", lat: 21.81, lon: -105.21 }, // Santiago Ixcuintla
+  { slug: "yaqui", name: "Yaqui", countryCode: "MX", country: "mexico", lat: 27.49, lon: -109.93 }, // Ciudad Obregón
+  { slug: "fuerte", name: "Fuerte", countryCode: "MX", country: "mexico", lat: 25.79, lon: -108.99 }, // Los Mochis
+  { slug: "conchos", name: "Conchos", countryCode: "MX", country: "mexico", lat: 27.68, lon: -105.17 }, // Camargo
+  { slug: "culiacan", name: "Culiacán", countryCode: "MX", country: "mexico", lat: 24.80, lon: -107.39 }, // Culiacán
+  { slug: "papaloapan", name: "Papaloapan", countryCode: "MX", country: "mexico", lat: 18.09, lon: -96.13 }, // Tuxtepec
+  { slug: "coatzacoalcos", name: "Coatzacoalcos", countryCode: "MX", country: "mexico", lat: 18.14, lon: -94.43 }, // Coatzacoalcos
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
