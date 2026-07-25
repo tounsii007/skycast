@@ -7,6 +7,7 @@
 // except the warming-stripe/diverging ramp, which is a deliberate data encoding.
 import type { ReactNode } from "react";
 import { anomalyColor, type ProjMetric, type SeasonChange, type Season } from "@/lib/climate-projection";
+import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 
 export { anomalyColor };
 
@@ -40,17 +41,17 @@ export function DeltaChip({ metric, unit, tone, pct = false }: { metric: ProjMet
 }
 
 /** Small five-dot ensemble-agreement meter: how many of the models concur on the sign. */
-export function AgreementMeter({ agreement, models }: { agreement: number; models: number }) {
+export function AgreementMeter({ agreement, models, d = EN_DICT }: { agreement: number; models: number; d?: ClimateChangeDict }) {
   const filled = Math.round(agreement * 5);
   const pct = Math.round(agreement * 100);
   return (
-    <span className="inline-flex items-center gap-1" title={`${Math.round(agreement * models)} of ${models} models agree on the direction of change`}>
+    <span className="inline-flex items-center gap-1" title={fmt(d.ui.agreeTitle, { n: Math.round(agreement * models), total: models })}>
       <span className="flex gap-0.5" aria-hidden>
         {Array.from({ length: 5 }, (_, i) => (
           <span key={i} className="h-1.5 w-1.5 rounded-full" style={{ background: i < filled ? "var(--color-good)" : "color-mix(in srgb, var(--color-m-neutral) 30%, transparent)" }} />
         ))}
       </span>
-      <span className="text-[10px] text-ink-dim">{pct}% agree</span>
+      <span className="text-[10px] text-ink-dim">{fmt(d.ui.agree, { pct })}</span>
     </span>
   );
 }
@@ -67,13 +68,12 @@ export interface ChangeCardProps {
   pct?: boolean;
   /** How to render the baseline/future numbers (default one decimal). */
   format?: (v: number) => string;
+  d?: ClimateChangeDict;
 }
 
 /** A single indicator's baseline → future story: the two period values, the change
  *  chip, the model-spread range, and the ensemble-agreement meter. */
-export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false, format = num1 }: ChangeCardProps) {
-  const rangeLow = pct ? null : `${signed(metric.deltaLow)}`;
-  const rangeHigh = pct ? null : `${signed(metric.deltaHigh)}`;
+export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false, format = num1, d = EN_DICT }: ChangeCardProps) {
   return (
     <div className="inset-surface flex flex-col rounded-2xl p-4">
       <div className="flex items-baseline justify-between gap-2">
@@ -87,14 +87,14 @@ export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false
       </div>
       <p className="mt-0.5 text-[11px] text-ink-soft">{sub}</p>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/5 pt-2">
-        {rangeLow != null ? (
-          <span className="tnum text-[10px] text-ink-dim" title="Range across the individual climate models">
-            models {rangeLow}{unit} … {rangeHigh}{unit}
+        {!pct ? (
+          <span className="tnum text-[10px] text-ink-dim">
+            {fmt(d.ui.modelsRange, { low: `${signed(metric.deltaLow)}${unit}`, high: `${signed(metric.deltaHigh)}${unit}` })}
           </span>
         ) : (
-          <span className="text-[10px] text-ink-dim">{metric.baseline}{unit} baseline</span>
+          <span className="text-[10px] text-ink-dim">{fmt(d.ui.baselineTag, { value: `${metric.baseline}${unit}` })}</span>
         )}
-        <AgreementMeter agreement={metric.agreement} models={models} />
+        <AgreementMeter agreement={metric.agreement} models={models} d={d} />
       </div>
     </div>
   );
@@ -130,11 +130,13 @@ export function TrajectoryChart({
   baselineMean,
   futureMean,
   height = 220,
+  d = EN_DICT,
 }: {
   trajectory: Array<{ year: number; temp: number }>;
   baselineMean: number;
   futureMean: number;
   height?: number;
+  d?: ClimateChangeDict;
 }) {
   if (trajectory.length < 2) return null;
   const w = 1000;
@@ -158,7 +160,7 @@ export function TrajectoryChart({
 
   const ticks = [minY, Math.round((minY + maxY) / 2), maxY];
   return (
-    <svg viewBox={`0 0 ${w} ${height}`} className="w-full" role="img" aria-label={`Annual mean temperature from ${x0} to ${x1}, rising from about ${baselineMean.toFixed(1)} to ${futureMean.toFixed(1)} degrees Celsius`}>
+    <svg viewBox={`0 0 ${w} ${height}`} className="w-full" role="img" aria-label={fmt(d.ui.trajektorieAria, { from: x0, to: x1, a: baselineMean.toFixed(1), b: futureMean.toFixed(1) })}>
       {/* baseline & future reference bands */}
       <line x1={padL} x2={w - padR} y1={sy(baselineMean)} y2={sy(baselineMean)} stroke="var(--color-cold)" strokeWidth={1} strokeDasharray="4 4" opacity={0.7} />
       <line x1={padL} x2={w - padR} y1={sy(futureMean)} y2={sy(futureMean)} stroke="var(--color-hot)" strokeWidth={1} strokeDasharray="4 4" opacity={0.7} />
@@ -193,16 +195,22 @@ export function TrajectoryChart({
 
 /* ------------------------------ seasonal bars ------------------------------ */
 
-const SEASON_LABEL: Record<Season, string> = { DJF: "Dec–Feb", MAM: "Mar–May", JJA: "Jun–Aug", SON: "Sep–Nov" };
+/** Localised month-range label for a meteorological season, e.g. en "Dec–Feb", de "Dez–Feb".
+ *  Uses Intl month names (Gregorian, per the app's language-independent latn convention), so
+ *  no per-language translation of month abbreviations is needed. */
+export function seasonLabels(lang: string): Record<Season, string> {
+  const mon = (m0: number) => new Date(Date.UTC(2001, m0, 1)).toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
+  return { DJF: `${mon(11)}–${mon(1)}`, MAM: `${mon(2)}–${mon(4)}`, JJA: `${mon(5)}–${mon(7)}`, SON: `${mon(8)}–${mon(10)}` };
+}
 
 /** Horizontal bars of per-season warming (°C) — a compact "when does the warming land". */
-export function SeasonWarmingBars({ seasons }: { seasons: SeasonChange[] }) {
+export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]; labels: Record<Season, string> }) {
   const maxDelta = Math.max(0.1, ...seasons.map((s) => Math.abs(s.tempDelta)));
   return (
     <div className="space-y-2">
       {seasons.map((s) => (
         <div key={s.season} className="flex items-center gap-3">
-          <span className="w-16 shrink-0 text-[11px] text-ink-dim">{SEASON_LABEL[s.season]}</span>
+          <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
           <div className="relative h-5 flex-1 overflow-hidden rounded bg-white/[0.05]">
             <div
               className="absolute inset-y-0 left-0 rounded"
@@ -220,7 +228,7 @@ export function SeasonWarmingBars({ seasons }: { seasons: SeasonChange[] }) {
 
 /** Horizontal bar spanning the model range (deltaLow…deltaHigh) with the ensemble-mean
  *  marker — a compact "how much do the models disagree" visual for the deep pages. */
-export function ModelRangeBar({ metric, unit }: { metric: ProjMetric; unit: string }) {
+export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetric; unit: string; d?: ClimateChangeDict }) {
   const lo = Math.min(metric.deltaLow, 0);
   const hi = Math.max(metric.deltaHigh, 0);
   const span = Math.max(0.001, hi - lo);
@@ -242,7 +250,7 @@ export function ModelRangeBar({ metric, unit }: { metric: ProjMetric; unit: stri
       </div>
       <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
         <span className="tnum">{signed(metric.deltaLow)}{unit}</span>
-        <span className="tnum font-semibold text-ink-soft">mean {signed(metric.delta)}{unit}</span>
+        <span className="tnum font-semibold text-ink-soft">{fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}</span>
         <span className="tnum">{signed(metric.deltaHigh)}{unit}</span>
       </div>
     </div>
@@ -260,7 +268,7 @@ export interface CompareItem {
 
 /** Paired baseline-vs-future bars for a set of indicators, sharing one scale — the
  *  "typical year now vs mid-century" comparison used on heat-risk / rainfall pages. */
-export function CompareBars({ items, tone = "hot" }: { items: CompareItem[]; tone?: Tone }) {
+export function CompareBars({ items, tone = "hot", d = EN_DICT }: { items: CompareItem[]; tone?: Tone; d?: ClimateChangeDict }) {
   const max = Math.max(1, ...items.flatMap((i) => [i.baseline, i.future]));
   const color = toneColor[tone];
   return (
@@ -280,8 +288,8 @@ export function CompareBars({ items, tone = "hot" }: { items: CompareItem[]; ton
         </div>
       ))}
       <div className="flex gap-4 pt-1 text-[10px] text-ink-dim">
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} /> baseline</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: color }} /> 2031–2050</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: "color-mix(in srgb, var(--color-m-neutral) 35%, transparent)" }} /> {d.ui.now}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-3 rounded-full" style={{ background: color }} /> {d.ui.future}</span>
       </div>
     </div>
   );
@@ -291,7 +299,7 @@ export function CompareBars({ items, tone = "hot" }: { items: CompareItem[]; ton
 
 /** Per-season precipitation % change as diverging bars (green wetter / amber drier),
  *  centred on a zero line — the seasonal-shift visual for the rainfall page. */
-export function SeasonPrecipBars({ seasons }: { seasons: SeasonChange[] }) {
+export function SeasonPrecipBars({ seasons, labels }: { seasons: SeasonChange[]; labels: Record<Season, string> }) {
   const maxPct = Math.max(10, ...seasons.map((s) => Math.abs(s.precipPct ?? 0)));
   return (
     <div className="space-y-2">
@@ -300,7 +308,7 @@ export function SeasonPrecipBars({ seasons }: { seasons: SeasonChange[] }) {
         const wetter = pct >= 0;
         return (
           <div key={s.season} className="flex items-center gap-3">
-            <span className="w-16 shrink-0 text-[11px] text-ink-dim">{SEASON_LABEL[s.season]}</span>
+            <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
             <div className="relative h-5 flex-1">
               <div className="absolute inset-y-0 left-1/2 w-px bg-white/20" />
               <div
