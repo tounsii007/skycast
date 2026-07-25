@@ -341,6 +341,202 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   return { current, euAqi, hours, pollenHours, pollenDays };
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Historical air-quality analysis (/air-quality-history/<country>/<city>).
+// Open-Meteo's Air Quality API carries a multi-year reanalysis (European CAMS domain reaches back
+// to 2013, the global domain to ~2022). We pull the last few complete calendar years of HOURLY
+// pollutant data in one call and aggregate it SERVER-SIDE into compact climatology structures —
+// monthly means (cleanest/worst months), a per-year series (trend + year comparison), an
+// hour-of-day profile (typical peak hours) and a daily calendar — so the page ships small JSON
+// instead of megabytes of hourly rows. Cities outside the European domain simply have fewer years
+// of coverage (pre-2022 hours come back null and are dropped); the page reports the real window.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Multi-year mean concentration per pollutant (µg/m³) plus the mean US AQI. null = no data. */
+export interface PollutantMeans {
+  pm25: number | null; pm10: number | null; o3: number | null;
+  no2: number | null; so2: number | null; co: number | null; usAqi: number | null;
+}
+export interface AirYearStat { year: number; pm25: number | null; usAqi: number | null; samples: number; complete: boolean; }
+export interface AirMonthStat { month: number; pm25: number | null; pm10: number | null; o3: number | null; usAqi: number | null; samples: number; }
+export interface AirHourStat { hour: number; pm25: number | null; usAqi: number | null; }
+export interface AirDayStat { date: string; pm25: number | null; usAqi: number | null; }
+export interface AirTrend { slopePerYear: number; totalChange: number; pctChange: number; direction: "improving" | "worsening" | "steady"; r2: number; }
+/** Aggregated multi-year air-quality climatology for one coordinate. */
+export interface AirHistory {
+  startDate: string; endDate: string;
+  firstYear: number | null; lastYear: number | null; yearsWithData: number;
+  totalDays: number; hoursSampled: number;
+  overall: PollutantMeans;      // multi-year average of each pollutant (≈ long-run annual mean)
+  yearly: AirYearStat[];        // one row per calendar year with data
+  monthly: AirMonthStat[];      // 12 rows (climatology across all years)
+  hourOfDay: AirHourStat[];     // 24 rows (typical diurnal cycle)
+  calendar: AirDayStat[];       // up to the last 365 daily means (for the calendar heatmap)
+  cleanestMonth: number | null; worstMonth: number | null; // 1–12, by PM2.5
+  peakHour: number | null; cleanestHour: number | null;    // 0–23, by PM2.5
+  trend: AirTrend | null;       // OLS over the yearly PM2.5 means (≥3 years)
+}
+
+/** Fetch a multi-year hourly pollutant window from Open-Meteo's Air Quality API and aggregate it
+ *  into an {@link AirHistory}. Long ISR window by default (historical reanalysis is effectively
+ *  static). Throws on a non-ok upstream, like the other air fetchers — callers guard + noindex. */
+export async function getAirHistoryDirect(lat: number, lon: number, revalidate = 604800): Promise<AirHistory> {
+  const now = new Date();
+  const curYear = now.getUTCFullYear();
+  const startYear = Math.max(2013, curYear - 5); // European domain reaches 2013; global ~2022 (nulls dropped)
+  const startDate = `${startYear}-01-01`;
+  const endDate = new Date(now.getTime() - 864e5).toISOString().slice(0, 10); // yesterday (reanalysis latency)
+  // Only the pollutants the page actually renders (PM2.5/PM10/NO₂ for the WHO/EU panel, O₃ for the
+  // dataset, US AQI for the calendar) — dropping the unshown SO₂/CO trims the multi-year payload by
+  // ~30% (SO₂/CO simply aggregate to null). Keeps the response leaner for the fetch cache.
+  const HOURLY = "pm2_5,pm10,ozone,nitrogen_dioxide,us_aqi";
+  const url = applyOpenMeteoKey(
+    `${OM.air}?latitude=${lat}&longitude=${lon}&hourly=${HOURLY}&start_date=${startDate}&end_date=${endDate}&timezone=auto`,
+  );
+  const res = await fetchAirWithRetry(url, revalidate);
+  const h = ((await res.json()) as { hourly?: Record<string, (number | null)[] | string[]> }).hourly ?? {};
+  const time = (h.time as string[] | undefined) ?? [];
+
+  const PK = ["pm25", "pm10", "o3", "no2", "so2", "co", "usAqi"] as const;
+  type PKey = (typeof PK)[number];
+  const RAW: Record<PKey, string> = { pm25: "pm2_5", pm10: "pm10", o3: "ozone", no2: "nitrogen_dioxide", so2: "sulphur_dioxide", co: "carbon_monoxide", usAqi: "us_aqi" };
+  const cols = PK.reduce((o, k) => { o[k] = (h[RAW[k]] as (number | null)[] | undefined) ?? []; return o; }, {} as Record<PKey, (number | null)[]>);
+
+  type Acc = Record<PKey, { s: number; n: number }>;
+  const newAcc = (): Acc => PK.reduce((o, k) => { o[k] = { s: 0, n: 0 }; return o; }, {} as Acc);
+  const meanOf = (a: Acc, k: PKey): number | null => (a[k].n ? a[k].s / a[k].n : null);
+
+  const overall = newAcc();
+  const byYear = new Map<number, Acc>();
+  const byMonth: Acc[] = Array.from({ length: 13 }, newAcc); // index 1..12
+  const byHour: Acc[] = Array.from({ length: 24 }, newAcc);
+  const byDate = new Map<string, { p: { s: number; n: number }; a: { s: number; n: number } }>();
+  const daySet = new Set<string>();
+  let hoursSampled = 0;
+
+  for (let i = 0; i < time.length; i++) {
+    const t = time[i];
+    const pm25 = finite(cols.pm25[i]);
+    // Coverage is keyed on PM2.5 — the headline pollutant and the one every domain reports.
+    if (pm25 != null) { hoursSampled++; daySet.add(t.slice(0, 10)); }
+    const year = Number(t.slice(0, 4));
+    const month = Number(t.slice(5, 7));
+    const hour = Number(t.slice(11, 13));
+    let ya = byYear.get(year); if (!ya) { ya = newAcc(); byYear.set(year, ya); }
+    for (const k of PK) {
+      const v = finite(cols[k][i]);
+      if (v == null) continue;
+      overall[k].s += v; overall[k].n++;
+      ya[k].s += v; ya[k].n++;
+      if (month >= 1 && month <= 12) { byMonth[month][k].s += v; byMonth[month][k].n++; }
+      if (hour >= 0 && hour <= 23) { byHour[hour][k].s += v; byHour[hour][k].n++; }
+    }
+    const pAqi = finite(cols.usAqi[i]);
+    if (pm25 != null || pAqi != null) {
+      const date = t.slice(0, 10);
+      let dd = byDate.get(date); if (!dd) { dd = { p: { s: 0, n: 0 }, a: { s: 0, n: 0 } }; byDate.set(date, dd); }
+      if (pm25 != null) { dd.p.s += pm25; dd.p.n++; }
+      if (pAqi != null) { dd.a.s += pAqi; dd.a.n++; }
+    }
+  }
+
+  const meansFrom = (a: Acc): PollutantMeans => ({
+    pm25: meanOf(a, "pm25"), pm10: meanOf(a, "pm10"), o3: meanOf(a, "o3"),
+    no2: meanOf(a, "no2"), so2: meanOf(a, "so2"), co: meanOf(a, "co"), usAqi: meanOf(a, "usAqi"),
+  });
+
+  const yearly: AirYearStat[] = [...byYear.entries()].sort((a, b) => a[0] - b[0])
+    .map(([year, a]) => ({ year, pm25: meanOf(a, "pm25"), usAqi: meanOf(a, "usAqi"), samples: a.pm25.n, complete: year < curYear }))
+    .filter((y) => y.samples > 0);
+
+  const monthly: AirMonthStat[] = [];
+  for (let m = 1; m <= 12; m++) {
+    const a = byMonth[m];
+    monthly.push({ month: m, pm25: meanOf(a, "pm25"), pm10: meanOf(a, "pm10"), o3: meanOf(a, "o3"), usAqi: meanOf(a, "usAqi"), samples: a.pm25.n });
+  }
+  const hourOfDay: AirHourStat[] = [];
+  for (let hh = 0; hh < 24; hh++) hourOfDay.push({ hour: hh, pm25: meanOf(byHour[hh], "pm25"), usAqi: meanOf(byHour[hh], "usAqi") });
+
+  const calendar: AirDayStat[] = [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, d]) => ({ date, pm25: d.p.n ? d.p.s / d.p.n : null, usAqi: d.a.n ? d.a.s / d.a.n : null }))
+    .slice(-365);
+
+  const monthWith = monthly.filter((m) => m.pm25 != null);
+  const cleanestMonth = monthWith.length ? monthWith.reduce((a, b) => (b.pm25! < a.pm25! ? b : a)).month : null;
+  const worstMonth = monthWith.length ? monthWith.reduce((a, b) => (b.pm25! > a.pm25! ? b : a)).month : null;
+  const hourWith = hourOfDay.filter((x) => x.pm25 != null);
+  const peakHour = hourWith.length ? hourWith.reduce((a, b) => (b.pm25! > a.pm25! ? b : a)).hour : null;
+  const cleanestHour = hourWith.length ? hourWith.reduce((a, b) => (b.pm25! < a.pm25! ? b : a)).hour : null;
+
+  // PM2.5 trend: ordinary-least-squares over the yearly means (needs ≥3 years to be meaningful).
+  const pts = yearly.filter((y) => y.pm25 != null).map((y) => ({ x: y.year, y: y.pm25! }));
+  let trend: AirTrend | null = null;
+  if (pts.length >= 3) {
+    const n = pts.length;
+    const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+    const my = pts.reduce((s, p) => s + p.y, 0) / n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (const p of pts) { sxy += (p.x - mx) * (p.y - my); sxx += (p.x - mx) ** 2; syy += (p.y - my) ** 2; }
+    const slope = sxx ? sxy / sxx : 0;
+    const r2 = sxx && syy ? (sxy * sxy) / (sxx * syy) : 0;
+    const totalChange = slope * (pts[n - 1].x - pts[0].x);
+    const pctChange = pts[0].y ? (totalChange / pts[0].y) * 100 : 0;
+    const direction = Math.abs(slope) < 0.15 ? "steady" : slope < 0 ? "improving" : "worsening";
+    trend = { slopePerYear: slope, totalChange, pctChange, direction, r2 };
+  }
+
+  return {
+    startDate, endDate,
+    firstYear: yearly.length ? yearly[0].year : null,
+    lastYear: yearly.length ? yearly[yearly.length - 1].year : null,
+    yearsWithData: yearly.length,
+    totalDays: daySet.size,
+    hoursSampled,
+    overall: meansFrom(overall),
+    yearly, monthly, hourOfDay, calendar,
+    cleanestMonth, worstMonth, peakHour, cleanestHour, trend,
+  };
+}
+
+/** Mean PM2.5 (µg/m³) for a full calendar YEAR at MANY coordinates — one batched multi-coordinate
+ *  Air Quality API call (chunked). Powers the city-comparison bars on the /air-quality-history
+ *  page. Index-aligned with `points`; a point with no coverage → null. Never throws. */
+export async function getAirAnnualMeans(
+  points: Array<{ lat: number; lon: number }>,
+  year: number,
+  revalidate = 604800,
+): Promise<(number | null)[]> {
+  if (SKIP_DETAIL_PRERENDER || !points.length) return points.map(() => null);
+  const CHUNK = 20; // historical hourly is heavy — keep chunks small
+  const out: (number | null)[] = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const lats = slice.map((p) => p.lat).join(",");
+    const lons = slice.map((p) => p.lon).join(",");
+    const url = applyOpenMeteoKey(
+      `${OM.air}?latitude=${lats}&longitude=${lons}&hourly=pm2_5&start_date=${year}-01-01&end_date=${year}-12-31&timezone=auto`,
+    );
+    let arr: Array<{ hourly?: { pm2_5?: (number | null)[] } }> | null = null;
+    try {
+      // Retry the rate-limited upstream (this runs right after the heavy multi-year history fetch,
+      // so a keyless free tier often 429s the first attempt) — same resilience as the other air calls.
+      const res = await fetchAirWithRetry(url, revalidate);
+      const data = (await res.json()) as { hourly?: { pm2_5?: (number | null)[] } } | Array<{ hourly?: { pm2_5?: (number | null)[] } }>;
+      arr = Array.isArray(data) ? data : [data];
+    } catch {
+      /* dead upstream → nulls below */
+    }
+    for (let j = 0; j < slice.length; j++) {
+      const v = arr?.[j]?.hourly?.pm2_5;
+      if (!Array.isArray(v)) { out.push(null); continue; }
+      let s = 0, n = 0;
+      for (const x of v) { const f = finite(x); if (f != null) { s += f; n++; } }
+      out.push(n ? s / n : null);
+    }
+  }
+  return out;
+}
+
 /** One city's headline air reading for the AQI/pollen city-list buttons: the US AQI and the
  *  peak pollen grains across the 6 allergens (→ a risk rank on the pollen page). */
 export interface AirBrief {

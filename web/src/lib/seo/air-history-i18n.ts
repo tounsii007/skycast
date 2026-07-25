@@ -1,0 +1,111 @@
+// Strings for the historical air-quality analysis page (/air-quality-history/<country>/<city>).
+// Kept as a self-contained module (EN + DE authored; other SEO languages fall back to English)
+// so the feature is complete and shippable on its own; add a language by dropping a table below
+// and listing it in AIR_HISTORY_TRANSLATED (which drives the reciprocal hreflang cluster).
+import type { PageLang } from "./i18n-seo";
+import { AIR_HISTORY_LOCALES } from "./air-history-locales";
+
+export type AirHistoryDict = Record<string, string>;
+type Dict = AirHistoryDict;
+
+const EN: Dict = {
+  metaTitle: "{city} Air Quality History — Trends, Seasons & PM2.5",
+  metaDesc: "Historical air quality for {city}, {country}: multi-year PM2.5 and pollutant trends, the cleanest and most polluted months, daily pollution rhythm, a year-by-year comparison and how the air measures up to WHO and EU limits.",
+  h1: "Air Quality History for {city}, {country}",
+  breadcrumb: "Air quality history",
+  navMore: "Air quality history",
+  kicker: "Multi-year air-quality analysis",
+  unavailable: "Historical air-quality data for this location is being prepared. The reanalysis record does not yet cover it with enough depth to publish an analysis.",
+  summaryTpl: "Over {years} years of reanalysis data, {city} averaged {pm25} µg/m³ of PM2.5 — {whoTimes}× the WHO annual guideline. The air is typically cleanest in {cleanest} and most polluted in {worst}.",
+  periodTpl: "Based on {years} years of hourly reanalysis data ({first}–{last}).",
+  coverageShort: "Global reanalysis begins around 2022; European cities reach back to 2013.",
+  lYearsData: "years of data",
+  verdictGood: "Clean air overall",
+  verdictFair: "Fair air quality",
+  verdictElevated: "Elevated pollution",
+  verdictHigh: "High pollution",
+  trendFit: "fit",
+
+  hOverview: "The long-term picture",
+  hSeason: "Cleanest & most polluted months",
+  hYear: "Year-by-year comparison",
+  hTrend: "PM2.5 trend",
+  hCycle: "Pollution through the day",
+  hGuide: "How it compares to WHO & EU limits",
+  hCalendar: "Air-quality calendar",
+  hCompare: "Compared with other cities",
+  hMethod: "How this is calculated",
+
+  lAnnualMean: "Long-run annual mean",
+  lPm25: "PM2.5",
+  lCleanest: "Cleanest month",
+  lWorst: "Most polluted month",
+  lPeakHours: "Worst time of day",
+  lCleanHours: "Cleanest time of day",
+  lWho: "WHO guideline",
+  lEu: "EU limit",
+  lEu2030: "EU 2030",
+  lTimesWho: "× WHO guideline",
+  lYtd: "year to date",
+  lYear: "Year",
+  lHour: "Hour",
+  lAqiMean: "Avg US AQI",
+  lSamples: "hours sampled",
+  lDays: "days",
+
+  trendImproving: "improving",
+  trendWorsening: "worsening",
+  trendSteady: "broadly steady",
+  trendTpl: "PM2.5 is {dir}: {change} µg/m³ over {span} years ({pct}).",
+
+  guideIntro: "Long-run annual means against the WHO 2021 air-quality guidelines and the EU limit values. Green means within the guideline; amber or red means above it.",
+  guideWithin: "within guideline",
+  guideAbove: "above guideline",
+  guideNa: "no annual guideline",
+
+  cycleIntro: "Average PM2.5 by hour of day across all years — the typical daily pollution rhythm (traffic peaks, night-time inversions).",
+  calendarIntro: "Daily average US AQI over the last year — each cell is one day, coloured by air-quality band.",
+  compareIntro: "Long-run PM2.5 annual mean versus nearby cities and world reference points.",
+  compareThis: "this city",
+
+  methodText: "Figures are computed from Open-Meteo's CAMS air-quality reanalysis — hourly concentrations aggregated into monthly, yearly and hour-of-day means. The European domain reaches back to 2013; other regions have a shorter record. WHO values are the 2021 Air Quality Guidelines (annual mean); EU values are the Ambient Air Quality Directive limit values.",
+  source: "Source: Open-Meteo CAMS air-quality reanalysis · WHO 2021 Air Quality Guidelines · EU Ambient Air Quality Directive.",
+
+  moreForWeather: "Weather forecast",
+  moreForAir: "Live air quality",
+  moreForPollen: "Pollen forecast",
+
+  faqQ1: "Has the air quality in {city} improved?",
+  faqQ2: "What is the most polluted month in {city}?",
+  faqQ3: "How does {city} compare to WHO air-quality guidelines?",
+};
+
+/** Canonical English source above; every other language lives in air-history-locales.ts and is
+ *  merged in here. A locale needs only the keys it translates — the rest fall back to English. */
+const TABLES: Partial<Record<PageLang, Dict>> = AIR_HISTORY_LOCALES;
+
+/** Languages with an authored translation → drives the reciprocal hreflang cluster (plus en).
+ *  Untranslated SEO languages render the English copy and canonicalise back to the English URL,
+ *  exactly like the app-view isViewTranslated gate, so duplicate English pages never appear. */
+export const AIR_HISTORY_TRANSLATED = new Set<PageLang>(Object.keys(AIR_HISTORY_LOCALES) as PageLang[]);
+
+/** The canonical English dictionary + key set — exported so a coverage test can assert every
+ *  locale is complete and preserves the same {placeholders}. */
+export const AIR_HISTORY_EN = EN;
+export const AIR_HISTORY_EN_KEYS = Object.keys(EN);
+export const isAirHistoryTranslated = (lang: PageLang): boolean => lang === "en" || AIR_HISTORY_TRANSLATED.has(lang);
+
+/** hreflang cluster for an air-quality-history path: English (+ x-default) plus each authored
+ *  translation only — so untranslated languages, which canonicalise back to English, are never
+ *  advertised as their own indexable URL (no duplicate-content sprawl across 33 languages). */
+export function airHistoryLanguages(path: string, siteUrl: string): Record<string, string> {
+  const langs: Record<string, string> = { "x-default": `${siteUrl}${path}`, en: `${siteUrl}${path}` };
+  for (const l of AIR_HISTORY_TRANSLATED) langs[l] = `${siteUrl}/${l}${path}`;
+  return langs;
+}
+
+/** Localised string with `{placeholder}` interpolation; English fallback for untranslated keys. */
+export function aht(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
+  const raw = TABLES[lang]?.[key] ?? EN[key] ?? key;
+  return vars ? raw.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`)) : raw;
+}

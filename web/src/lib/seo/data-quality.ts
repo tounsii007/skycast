@@ -38,6 +38,18 @@ export function hasAirQualityData(value: unknown): boolean {
   return currentPollutants >= 2 && validHours >= 6;
 }
 
+/** The historical air-quality analysis needs a real multi-month PM2.5 climatology — a long-run
+ *  mean, at least half the calendar months populated, and a few weeks of sampled hours — so a
+ *  location with only a sliver of reanalysis coverage is noindexed rather than thin-indexed. */
+export function hasAirHistoryData(value: unknown): boolean {
+  const h = record(value);
+  if (!h || !Array.isArray(h.monthly) || !finite(h.hoursSampled)) return false;
+  const overall = record(h.overall);
+  if (!overall || !finite(overall.pm25)) return false;
+  const monthsWithData = h.monthly.filter((m) => finite(record(m)?.pm25)).length;
+  return (h.hoursSampled as number) >= 1500 && monthsWithData >= 6;
+}
+
 /** A history page needs at least a week of valid daily observations. */
 export function hasHistoryData(value: unknown): boolean {
   const history = record(value);
