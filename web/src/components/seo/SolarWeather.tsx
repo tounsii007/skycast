@@ -11,9 +11,9 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { topCitiesOf } from "@/lib/db/seo";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
-import { getSolarCached } from "@/lib/seo/solar-cached";
+import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
-import { analyzeSolar, co2AvoidedKg, type SkyClass, type SolarAnalysis } from "@/lib/solar";
+import { analyzeSolar, co2AvoidedKg, estimateClimatology, type SkyClass, type SolarAnalysis } from "@/lib/solar";
 import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
@@ -110,6 +110,26 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const maxProd = Math.max(0.001, ...a.daily.map((d) => d.productionKwhPerKwp));
   const weekdayFmt = new Intl.DateTimeFormat(bcp, { weekday: "short" });
   const dayName = (date: string) => weekdayFmt.format(new Date(`${date}T12:00:00`));
+
+  // Long-run CLIMATOLOGY → typical monthly output + an annual-yield estimate (best-effort ERA5
+  // archive; the panel simply hides when absent). Turns the 7-day forecast into an investment view.
+  const climoRaw = await getSolarClimoCached(city.lat, city.lon);
+  const climo = climoRaw ? estimateClimatology(climoRaw.monthlyGhiKwh, sys, climoRaw.years) : null;
+  const monthIdx = a.today.date ? Number(a.today.date.slice(5, 7)) - 1 : 0;
+  const monthLongFmt = new Intl.DateTimeFormat(bcp, { month: "long" });
+  const monthNarrowFmt = new Intl.DateTimeFormat(bcp, { month: "narrow" });
+  const mDate = (i: number) => new Date(Date.UTC(2000, i, 15, 12));
+  const monthName = monthLongFmt.format(mDate(monthIdx));
+  const typicalToday = climo ? climo.monthlyYieldKwhPerKwp[monthIdx] : null;
+  const climoMax = climo ? Math.max(0.001, ...climo.monthlyYieldKwhPerKwp) : 1;
+  const cmpKey =
+    climo && typicalToday != null && typicalToday > 0
+      ? yieldToday >= typicalToday * 1.1 ? "solar.cmpAbove" : yieldToday <= typicalToday * 0.9 ? "solar.cmpBelow" : "solar.cmpNear"
+      : null;
+  const climoLead =
+    climo && typicalToday != null && cmpKey
+      ? ps(lang, "solar.climoLead", { today: n1(yieldToday), cmp: ps(lang, cmpKey), month: monthName, typical: n1(typicalToday), annual: fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 }) })
+      : null;
 
   // Irradiance components (now).
   const components: Array<{ key: string; value: number | null }> = [
@@ -290,6 +310,36 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
             ))}
           </div>
           <div className="mt-2 text-[10px] text-ink-dim">kWh/kWp · {ps(lang, "solar.sunshine")}</div>
+        </section>
+      )}
+
+      {/* ── Typical output & annual yield (climatology) ─────────────────────── */}
+      {climo && (
+        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.climoHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.climoHeading")}</h2>
+          <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.climoNote", { years: climo.years })}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Tile label={ps(lang, "solar.annualYield")} value={fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 })} unit="kWh/kWp" color={ACCENTS.hot} big />
+            {typicalToday != null && (
+              <Tile label={ps(lang, "solar.typicalMonth", { month: monthName })} value={n1(typicalToday)} unit="kWh/kWp" big />
+            )}
+          </div>
+          <div className="mt-4 flex items-end justify-between gap-1" dir="ltr">
+            {climo.monthlyYieldKwhPerKwp.map((y, i) => (
+              <div key={i} className="flex flex-1 flex-col items-center gap-1">
+                <div className="flex h-24 w-full items-end justify-center">
+                  <div
+                    className="w-full max-w-[1.75rem] rounded-t-sm"
+                    style={{ height: `${Math.max(4, (y / climoMax) * 100)}%`, background: i === monthIdx ? ACCENTS.hot : tint(ACCENTS.hot, 55) }}
+                    title={`${monthLongFmt.format(mDate(i))} · ${n1(y)} kWh/kWp`}
+                  />
+                </div>
+                <span className="text-[9px] uppercase text-ink-dim">{monthNarrowFmt.format(mDate(i))}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-1 text-[10px] text-ink-dim">{ps(lang, "solar.monthlyResource")} · kWh/kWp/d</div>
+          {climoLead && <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">{climoLead}</p>}
         </section>
       )}
 

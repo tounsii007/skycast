@@ -879,6 +879,55 @@ export async function getSolarDirect(lat: number, lon: number, revalidate = 1800
   };
 }
 
+/** Fixed multi-year ERA5 window for the solar climatology. Fixed dates keep the (heavy) archive
+ *  call ISR-cache-stable; three recent full years smooth year-to-year weather variability. */
+const SOLAR_CLIMO_START = "2021-01-01";
+const SOLAR_CLIMO_END = "2023-12-31";
+const MJ_PER_M2_TO_KWH = 1 / 3.6;
+
+/**
+ * Multi-year monthly GHI climatology for a coordinate, from the ERA5 archive (one call:
+ * daily shortwave_radiation_sum over three fixed years → typical daily GHI per calendar month,
+ * kWh/m²/day). Feeds estimateClimatology() for the typical-output + annual-yield panel. Long ISR
+ * window — reanalysis is static. Returns null on failure so the panel simply hides. Never throws.
+ */
+export async function getSolarClimatologyDirect(
+  lat: number,
+  lon: number,
+  revalidate = 2_592_000,
+): Promise<{ years: number; monthlyGhiKwh: (number | null)[] } | null> {
+  try {
+    const url = applyOpenMeteoKey(
+      `${OM.archive}?latitude=${lat}&longitude=${lon}` +
+        `&start_date=${SOLAR_CLIMO_START}&end_date=${SOLAR_CLIMO_END}` +
+        `&daily=shortwave_radiation_sum&timezone=auto`,
+    );
+    const res = await ssrFetch(url, { revalidate, timeoutMs: 20_000 });
+    if (!res.ok) return null;
+    const d = (await res.json()) as { daily?: { time?: string[]; shortwave_radiation_sum?: (number | null)[] } };
+    const time = d.daily?.time ?? [];
+    const sw = d.daily?.shortwave_radiation_sum ?? [];
+    if (time.length < 300) return null;
+    const monthSum = new Array(12).fill(0);
+    const monthN = new Array(12).fill(0);
+    const years = new Set<number>();
+    for (let i = 0; i < time.length; i++) {
+      const v = sw[i];
+      if (v == null || !Number.isFinite(v)) continue;
+      const m = Number(time[i].slice(5, 7)) - 1;
+      if (m < 0 || m > 11) continue;
+      monthSum[m] += v * MJ_PER_M2_TO_KWH; // MJ/m² → kWh/m²
+      monthN[m] += 1;
+      years.add(Number(time[i].slice(0, 4)));
+    }
+    const monthlyGhiKwh = monthSum.map((s, i) => (monthN[i] > 0 ? s / monthN[i] : null));
+    if (monthlyGhiKwh.some((v) => v == null)) return null; // need all 12 months to be honest
+    return { years: years.size, monthlyGhiKwh };
+  } catch {
+    return null;
+  }
+}
+
 /** Recent satellite-OBSERVED irradiance (last ~24 h) merged against the forecast series at the
  *  same timestamps, for the observed-vs-forecast nowcast. Returns null when the region has no
  *  satellite coverage (e.g. North America) or the upstream is unavailable — the page then simply

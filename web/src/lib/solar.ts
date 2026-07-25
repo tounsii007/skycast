@@ -362,3 +362,47 @@ export function co2AvoidedKg(kwh: number): number {
   if (!Number.isFinite(kwh) || kwh <= 0) return 0;
   return round1(kwh * GRID_CO2_KG_PER_KWH);
 }
+
+/** Long-run solar CLIMATOLOGY for a site — the typical monthly resource + an annual-yield estimate,
+ *  from a multi-year ERA5 archive of daily GHI. This is what turns a 7-day forecast into an
+ *  investment-relevant view ("what does this roof yield in a normal year, and how does today
+ *  compare to a typical day this month"). */
+export interface SolarClimatology {
+  years: number; // distinct calendar years the average is built from
+  monthlyGhiKwh: number[]; // 12, typical daily GHI (kWh/m²/day), index 0 = Jan
+  monthlyYieldKwhPerKwp: number[]; // 12, typical daily specific yield (kWh/kWp/day)
+  annualGhiKwh: number; // typical annual GHI resource (kWh/m²/yr)
+  annualYieldKwhPerKwp: number; // estimated annual specific yield (kWh/kWp/yr)
+}
+
+/** Annual plane-of-array gain of a well-oriented tilted array over a horizontal plane, and a
+ *  nominal year-round thermal derate — used ONLY for the indicative annual-yield ESTIMATE from
+ *  the GHI climatology (the daily forecast model uses the true tilted irradiance + hourly derate). */
+const POA_TILT_GAIN = 1.12;
+const NOMINAL_TEMP_FACTOR = 0.95;
+const DAYS_IN_MONTH = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/**
+ * Turn a 12-month typical daily GHI climatology (kWh/m²/day) into typical PV specific yield —
+ * per month and per year — for the given system. Approximate but defensible; surfaced as an
+ * estimate. Returns null unless all twelve months carry data.
+ */
+export function estimateClimatology(
+  monthlyGhiKwh: (number | null)[],
+  sys: SolarSystem,
+  years: number,
+): SolarClimatology | null {
+  if (!monthlyGhiKwh || monthlyGhiKwh.length !== 12) return null;
+  if (!monthlyGhiKwh.every((v): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0)) return null;
+  const yieldFactor = POA_TILT_GAIN * sys.performanceRatio * NOMINAL_TEMP_FACTOR;
+  const monthlyYield = monthlyGhiKwh.map((g) => round2(g * yieldFactor));
+  const annualGhi = monthlyGhiKwh.reduce((s, g, i) => s + g * DAYS_IN_MONTH[i], 0);
+  const annualYield = monthlyYield.reduce((s, y, i) => s + y * DAYS_IN_MONTH[i], 0);
+  return {
+    years,
+    monthlyGhiKwh: monthlyGhiKwh.map(round2),
+    monthlyYieldKwhPerKwp: monthlyYield,
+    annualGhiKwh: Math.round(annualGhi),
+    annualYieldKwhPerKwp: Math.round(annualYield),
+  };
+}

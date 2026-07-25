@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { getSolarDirect } from "@/lib/forecast-server";
+import { getSolarDirect, getSolarClimatologyDirect } from "@/lib/forecast-server";
 
 /** Per-request-memoised solar/irradiance fetch (React cache), shared by a /solar-weather
  *  page's generateMetadata (to decide indexability) and its render, so a single request hits
@@ -9,6 +9,17 @@ import { getSolarDirect } from "@/lib/forecast-server";
 export const getSolarCached = cache(async (lat: number, lon: number) => {
   try {
     return await getSolarDirect(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** Multi-year solar climatology (typical monthly resource + annual-yield estimate) for the
+ *  "typical output & annual yield" panel — one best-effort ERA5 archive call, cached hard (a
+ *  reanalysis is static). Null on failure so the panel simply hides. Render-only. */
+export const getSolarClimoCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getSolarClimatologyDirect(lat, lon);
   } catch {
     return null;
   }

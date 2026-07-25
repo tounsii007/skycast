@@ -10,7 +10,8 @@ import type { SolarData, SolarHour } from "@/lib/solar";
 
 // ── Mocks: keep the render pure + offline ──────────────────────────────────────────
 const getSolarCached = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/seo/solar-cached", () => ({ getSolarCached }));
+const getSolarClimoCached = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/seo/solar-cached", () => ({ getSolarCached, getSolarClimoCached }));
 vi.mock("@/lib/db/seo", () => ({
   topCitiesOf: vi.fn(async () => [
     { name: "Hamburg", countryCode: "DE", lat: 53.55, lon: 10.0, slug: "hamburg", pop: 1_800_000 },
@@ -70,6 +71,8 @@ function data(withSatellite: boolean): SolarData {
 
 async function render(props: { withSatellite?: boolean; lang?: "en" | "de" }) {
   getSolarCached.mockResolvedValue(data(props.withSatellite ?? true));
+  // A full 12-month GHI climatology so the "typical output & annual yield" panel renders.
+  getSolarClimoCached.mockResolvedValue({ years: 3, monthlyGhiKwh: [1.2, 2.1, 3.4, 4.8, 6.0, 6.6, 6.4, 5.6, 4.2, 2.7, 1.5, 1.0] });
   const el = await SolarWeather({ city, lang: props.lang ?? "en", slug: ["germany", "berlin"] });
   return renderToStaticMarkup(el);
 }
