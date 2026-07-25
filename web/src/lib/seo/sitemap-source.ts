@@ -13,6 +13,7 @@ import {
 import { cityPath, citySlug } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
+import { riverParams } from "@/lib/flood-rivers";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
@@ -122,6 +123,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
   const solar = topCities.map((p) => p.replace("/weather/", "/solar-weather/"));
+  // River-discharge (GloFAS) views — worldwide like air-quality; cells with no river are
+  // noindexed at page level via hasFloodData, so no per-city coverage filter here. Curated
+  // named-river routes (/flood-risk/germany/rhine …) are appended explicitly — they are not
+  // in the city dataset.
+  const riverSlugs = riverParams().map((r) => `/${r.slug.join("/")}`);
+  const floodRisk = [...riverSlugs.map((s) => `/flood-risk${s}`), ...topCities.map((p) => p.replace("/weather/", "/flood-risk/"))];
+  const riverWeather = [...riverSlugs.map((s) => `/river-weather${s}`), ...topCities.map((p) => p.replace("/weather/", "/river-weather/"))];
   // The editorial climate/travel/pollen lists share the same secondary-city floor as their
   // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
   // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
@@ -222,6 +230,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
     ["pollen", 0.8, pollen],
+    ["flood-risk", 0.7, floodRisk],
+    ["river-weather", 0.7, riverWeather],
     ["travel", 0.8, travel],
     ["maps", 0.7, maps],
     ["variants", 0.7, variants],

@@ -48,6 +48,19 @@ export function hasAirHistoryData(value: unknown): boolean {
   if (!overall || !finite(overall.pm25)) return false;
   const monthsWithData = h.monthly.filter((m) => finite(record(m)?.pm25)).length;
   return (h.hoursSampled as number) >= 1500 && monthsWithData >= 6;
+/** Flood-risk / river-weather pages need a real current discharge, a meaningful river signal
+ *  (a non-trivial historical maximum — a dry land cell reads ~0), and enough climatology to
+ *  place today in context. Cells with no river are noindexed rather than thin-indexed. */
+export function hasFloodData(value: unknown): boolean {
+  const f = record(value);
+  if (!f || !finite(f.current) || !finite(f.histMax)) return false;
+  // A real watercourse: GloFAS land/ditch cells sit near zero, main channels reach 10s–1000s m³/s.
+  if ((f.histMax as number) < 1) return false;
+  const forecast = f.forecast;
+  const monthly = f.monthlyNormal;
+  if (!Array.isArray(forecast) || forecast.length < 7) return false;
+  if (!Array.isArray(monthly) || monthly.filter(finite).length < 6) return false;
+  return true;
 }
 
 /** A history page needs at least a week of valid daily observations. */

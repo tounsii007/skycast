@@ -444,6 +444,92 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  "flood-risk": {
+    app: {
+      name: "Flood Risk",
+      description:
+        "River flood risk for any place worldwide: current simulated discharge, deviation from the seasonal normal, 7/30/90-day trend, the GloFAS ensemble spread, seasonal flood risk and historical return levels — model guidance, not an official warning.",
+      features: [
+        "Current river discharge vs. the seasonal normal",
+        "7 / 30 / 90-day trend & ensemble spread",
+        "Seasonal flood risk from GloFAS return levels",
+        "Historical percentiles (1990s–2024 record)",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The flood-risk view turns the GloFAS hydrological model into a plain read on the river running through a place: how high it is flowing right now, how that compares with its own history, and whether the ensemble forecast is heading toward flood levels. It is model guidance for early awareness — never a substitute for an official warning. Three things to check:",
+        groups: [
+          { label: "Where the river stands", text: "The current simulated discharge against the seasonal normal and its full historical range, so you can see at a glance whether the river is low, normal or running high." },
+          { label: "Where it is heading", text: "The 7-, 30- and 90-day trend plus the 50-member ensemble spread, so a rising river and a widening band of uncertainty are both visible." },
+          { label: "The flood context", text: "Seasonal flood risk judged against the 2-, 5- and 20-year return levels estimated from the model's own history — with official warnings kept clearly separate and paramount." },
+        ],
+      },
+      de: {
+        lead: "Die Hochwasserrisiko-Ansicht übersetzt das GloFAS-Hydrologiemodell in eine klare Aussage über den Fluss eines Ortes: wie hoch er gerade führt, wie das im Vergleich zu seiner Geschichte ist und ob die Ensemble-Prognose auf Hochwasserniveaus zusteuert. Es ist eine modellgestützte Orientierung zur Früherkennung — niemals ein Ersatz für eine amtliche Warnung. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Wo der Fluss steht", text: "Der aktuelle simulierte Abfluss gegenüber dem saisonalen Mittel und der gesamten historischen Spanne — auf einen Blick erkennbar, ob der Fluss niedrig, normal oder hoch führt." },
+          { label: "Wohin er sich entwickelt", text: "Der 7-, 30- und 90-Tage-Trend sowie die Spanne des 50-köpfigen Ensembles, sodass ein steigender Fluss und eine wachsende Unsicherheit beide sichtbar werden." },
+          { label: "Der Hochwasser-Kontext", text: "Das saisonale Hochwasserrisiko gemessen an den aus der Modellgeschichte geschätzten 2-, 5- und 20-jährlichen Wiederkehrniveaus — amtliche Warnungen bleiben klar getrennt und vorrangig." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "Does this replace official flood warnings?", a: "No. This view shows simulated river discharge from the GloFAS model for context and early awareness. Official flood warnings, evacuation orders and safety decisions always come from your national flood authority and civil-protection service and take precedence." },
+        { q: "How is the flood risk worked out?", a: "It compares the near-term ensemble forecast against 2-, 5- and 20-year flood return levels estimated from the river's own multi-decade record. A plausible flow reaching a return level within the next month raises the risk band." },
+        { q: "Which rivers and places are covered?", a: "Any place worldwide with a modelled river channel nearby. Readings snap to the nearest GloFAS main-channel cell, so a town a few kilometres from a river still gets that river's discharge." },
+      ],
+      de: [
+        { q: "Ersetzt dies amtliche Hochwasserwarnungen?", a: "Nein. Diese Ansicht zeigt den simulierten Flussabfluss aus dem GloFAS-Modell zur Einordnung und Früherkennung. Amtliche Hochwasserwarnungen, Evakuierungsanordnungen und Sicherheitsentscheidungen kommen stets von Ihrer nationalen Hochwasserbehörde und dem Katastrophenschutz und haben Vorrang." },
+        { q: "Wie wird das Hochwasserrisiko ermittelt?", a: "Es vergleicht die kurzfristige Ensemble-Prognose mit den 2-, 5- und 20-jährlichen Wiederkehrniveaus, die aus der jahrzehntelangen Aufzeichnung des Flusses geschätzt werden. Erreicht ein plausibler Abfluss im nächsten Monat ein Wiederkehrniveau, steigt die Risikostufe." },
+        { q: "Welche Flüsse und Orte sind abgedeckt?", a: "Jeder Ort weltweit mit einem modellierten Flusslauf in der Nähe. Die Werte rasten auf die nächste GloFAS-Hauptlaufzelle ein, sodass auch ein Ort einige Kilometer vom Fluss dessen Abfluss erhält." },
+      ],
+    },
+  },
+  "river-weather": {
+    app: {
+      name: "River Weather",
+      description:
+        "River conditions for any place worldwide: current discharge, flow versus the seasonal normal, 7/30/90-day trend, the GloFAS ensemble forecast and the monthly flow pattern from a multi-decade record.",
+      features: [
+        "Current river discharge (m³/s)",
+        "Flow vs. seasonal normal & historical percentile",
+        "50-member ensemble forecast spread",
+        "Monthly high-water / low-water pattern",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The river-weather view shows how full the river running through a place is flowing, and how that compares with its normal rhythm through the year. It reads the GloFAS hydrological model — the same data behind the flood view — but framed around everyday flow rather than flood risk. Three things to check:",
+        groups: [
+          { label: "How full it is running", text: "The current discharge in cubic metres per second against the seasonal normal, so a river swollen by rain or drawn down by drought is immediately clear." },
+          { label: "The trend & outlook", text: "The 7-, 30- and 90-day trend and the ensemble forecast spread, so you can see whether flows are rising, falling or steady and how confident the model is." },
+          { label: "The yearly rhythm", text: "The month-by-month flow pattern from the historical record — when high-water and low-water seasons fall for this particular river." },
+        ],
+      },
+      de: {
+        lead: "Die Flusswetter-Ansicht zeigt, wie voll der Fluss eines Ortes führt und wie das im Vergleich zu seinem normalen Jahresrhythmus ist. Sie liest das GloFAS-Hydrologiemodell — dieselben Daten wie die Hochwasser-Ansicht —, jedoch auf den alltäglichen Abfluss statt auf das Hochwasserrisiko ausgerichtet. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Wie voll er führt", text: "Der aktuelle Abfluss in Kubikmetern pro Sekunde gegenüber dem saisonalen Mittel — ein durch Regen angeschwollener oder durch Dürre abgesenkter Fluss ist sofort erkennbar." },
+          { label: "Trend & Ausblick", text: "Der 7-, 30- und 90-Tage-Trend und die Ensemble-Prognosespanne zeigen, ob der Abfluss steigt, fällt oder gleich bleibt und wie sicher das Modell ist." },
+          { label: "Der Jahresrhythmus", text: "Der monatliche Abflussverlauf aus der historischen Aufzeichnung — wann Hoch- und Niedrigwassersaison für genau diesen Fluss liegen." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is river discharge?", a: "River discharge is the volume of water passing a point every second, measured in cubic metres per second (m³/s). It rises with rain and snowmelt and falls in dry spells, so it is a direct measure of how full the river is running." },
+        { q: "Is this an official river gauge?", a: "No. The figures are simulated by the GloFAS hydrological model via Open-Meteo, not read from a physical gauge. They are consistent worldwide and updated daily, but for official levels and warnings consult your national hydrological service." },
+        { q: "How far ahead does the forecast go?", a: "The GloFAS ensemble runs out to about seven months. The view shows the near-term spread in detail and uses the full horizon for the seasonal pattern, with uncertainty widening the further ahead you look." },
+      ],
+      de: [
+        { q: "Was ist Flussabfluss?", a: "Der Flussabfluss ist das Wasservolumen, das jede Sekunde einen Punkt passiert, gemessen in Kubikmetern pro Sekunde (m³/s). Er steigt mit Regen und Schneeschmelze und sinkt in Trockenphasen — ein direktes Maß dafür, wie voll der Fluss läuft." },
+        { q: "Ist das ein amtlicher Flusspegel?", a: "Nein. Die Werte werden vom GloFAS-Hydrologiemodell über Open-Meteo simuliert, nicht an einem physischen Pegel gemessen. Sie sind weltweit konsistent und täglich aktualisiert; für amtliche Pegel und Warnungen wenden Sie sich an Ihren nationalen hydrologischen Dienst." },
+        { q: "Wie weit reicht die Prognose?", a: "Das GloFAS-Ensemble reicht bis etwa sieben Monate. Die Ansicht zeigt die kurzfristige Spanne im Detail und nutzt den vollen Horizont für den saisonalen Verlauf, wobei die Unsicherheit mit der Vorlaufzeit wächst." },
+      ],
+    },
+  },
   pollen: {
     app: {
       name: "Pollen Forecast",
@@ -689,6 +775,17 @@ import { CR_HUB_INTRO, CR_HUB_FAQ } from "./climate-risk-hub-l10n";
 // into the per-language L10N maps at load so isViewTranslated + the accessors treat them uniformly.
 for (const [lang, intro] of Object.entries(CR_HUB_INTRO)) (VIEW_INTRO_L10N[lang] ??= {})["climate-risk"] = intro;
 for (const [lang, faq] of Object.entries(CR_HUB_FAQ)) (VIEW_FAQ_L10N[lang] ??= {})["climate-risk"] = faq;
+import { FLOOD_VIEW_INTRO, FLOOD_VIEW_FAQ } from "./flood-view-locales";
+
+// Merge the native flood-risk / river-weather hub intro + FAQ translations (all 32 non-EN/DE
+// SEO languages) into the shared L10N tables so isViewTranslated() + viewIntro()/viewFaqItems()
+// resolve them like any other view. EN + DE live inline in VIEW_SEO above.
+for (const [lang, byView] of Object.entries(FLOOD_VIEW_INTRO)) {
+  VIEW_INTRO_L10N[lang] = { ...(VIEW_INTRO_L10N[lang] ?? {}), ...byView };
+}
+for (const [lang, byView] of Object.entries(FLOOD_VIEW_FAQ)) {
+  VIEW_FAQ_L10N[lang] = { ...(VIEW_FAQ_L10N[lang] ?? {}), ...byView };
+}
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {

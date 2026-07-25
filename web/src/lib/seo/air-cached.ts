@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
+import { getFloodData, getFloodMembers } from "@/lib/flood-server";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -21,6 +22,28 @@ export const getAirExtCached = cache(async (lat: number, lon: number) => {
 export const getAirHistoryCached = cache(async (lat: number, lon: number) => {
   try {
     return await getAirHistoryDirect(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** GloFAS river discharge + flood analysis (flood-risk + river-weather pages), null on failure —
+ *  shared by generateMetadata's index gate and the render so a cell with no real river is
+ *  noindexed rather than thin-indexed. Snapping + climatology make this heavier than the others,
+ *  so the per-request memo matters more here. */
+export const getFloodCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getFloodData(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** The real 50-member GloFAS ensemble for the fan chart (called with the already-snapped river
+ *  coordinate from getFloodCached). Null on failure → the view falls back to the percentile chart. */
+export const getFloodMembersCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getFloodMembers(lat, lon);
   } catch {
     return null;
   }

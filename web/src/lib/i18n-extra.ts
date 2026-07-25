@@ -11,6 +11,7 @@
  */
 
 import { LOCALE_UI } from "./i18n-locales";
+import { FLOOD_PAGE_LOCALES } from "./flood-page-locales";
 
 type Dict = Record<string, string>;
 
@@ -20125,6 +20126,12 @@ const SEVERE_EXTRA: Record<string, Dict> = {
     "page.airQualityTitle": "Air Quality",
     "page.airQualityDesc": "Live air quality index and pollutant levels — PM2.5, PM10, NO₂, O₃ and more — with a clear health read for any city.",
     "page.airQualityLocalCta": "See air quality where you are",
+    "page.floodRiskTitle": "Flood Risk",
+    "page.floodRiskDesc": "River flood risk for any place worldwide: current discharge, deviation from normal, trend, the GloFAS ensemble spread and seasonal flood risk — model guidance, not an official warning.",
+    "page.floodRiskLocalCta": "See the flood risk where you are",
+    "page.riverWeatherTitle": "River Weather",
+    "page.riverWeatherDesc": "River conditions for any place worldwide: current discharge, flow versus the seasonal normal, trend, the GloFAS ensemble forecast and the monthly flow pattern.",
+    "page.riverWeatherLocalCta": "See the river near you",
     "outlook.countryTitle": "{country} 16-Day Weather Outlook",
     "outlook.countryDesc": "The 16-day weather outlook for {country}: a country-wide, day-by-day temperature and rain-chance heatmap for the next two weeks.",
     "outlook.countryH1": "{country} — 16-Day Weather Outlook",
@@ -20184,6 +20191,12 @@ const SEVERE_EXTRA: Record<string, Dict> = {
     "page.airQualityTitle": "Luftqualität",
     "page.airQualityDesc": "Live-Luftqualitätsindex und Schadstoffwerte — Feinstaub PM2.5, PM10, NO₂, O₃ und mehr — mit klarem Gesundheitswert für jede Stadt.",
     "page.airQualityLocalCta": "Luftqualität an deinem Standort ansehen",
+    "page.floodRiskTitle": "Hochwasserrisiko",
+    "page.floodRiskDesc": "Fluss-Hochwasserrisiko für jeden Ort weltweit: aktueller Abfluss, Abweichung vom Mittel, Trend, GloFAS-Ensemble-Spanne und saisonales Hochwasserrisiko — modellgestützt, keine amtliche Warnung.",
+    "page.floodRiskLocalCta": "Hochwasserrisiko an deinem Standort ansehen",
+    "page.riverWeatherTitle": "Flusswetter",
+    "page.riverWeatherDesc": "Flussbedingungen für jeden Ort weltweit: aktueller Abfluss, Strömung ggü. saisonalem Mittel, Trend, GloFAS-Ensemble-Prognose und monatlicher Abflussverlauf.",
+    "page.riverWeatherLocalCta": "Fluss in deiner Nähe ansehen",
     "outlook.countryTitle": "{country} 16-Tage-Wetterausblick",
     "outlook.countryDesc": "Der 16-Tage-Wetterausblick für {country}: eine landesweite Tag-für-Tag-Karte von Temperatur und Regenwahrscheinlichkeit für die nächsten zwei Wochen.",
     "outlook.countryH1": "{country} — 16-Tage-Wetterausblick",
@@ -24361,3 +24374,8 @@ EXTRA["en-US"] = EXTRA.en;
 // Languages added via the i18n-locales modules (ja, zh, ko, vi, …): merge their
 // machine-first UI strings so t() and the coverage gate resolve them like any locale.
 for (const [loc, dict] of Object.entries(LOCALE_UI)) EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+
+// Native flood/river HUB titles/descriptions (page.floodRisk*/page.riverWeather*) for all SEO
+// languages. EN + DE are inline above; this merges the other 32 so the hubs are natively
+// localized rather than English-fallback. Merged LAST so nothing overrides these keys.
+for (const [loc, dict] of Object.entries(FLOOD_PAGE_LOCALES)) EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };

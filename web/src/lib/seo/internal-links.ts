@@ -95,6 +95,18 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/weather-map", label: "Live radar map" },
   ],
+  "flood-risk": [
+    { href: "/river-weather", label: "River weather" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/climate", label: "Climate averages" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+  ],
+  "river-weather": [
+    { href: "/flood-risk", label: "Flood risk" },
+    { href: "/climate", label: "Climate averages" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/weather-map", label: "Live radar map" },
+  ],
   history: [
     { href: "/climate", label: "Climate averages" },
     { href: "/weather-map-forecast", label: "16-day outlook" },
@@ -136,6 +148,8 @@ export function viewCityTarget(view: string, path: string): string {
   if (view === "pollen") return path.replace("/weather/", "/pollen/");
   if (view === "air-quality") return path.replace("/weather/", "/air-quality/");
   if (view === "solar") return path.replace("/weather/", "/solar-weather/");
+  if (view === "flood-risk") return path.replace("/weather/", "/flood-risk/");
+  if (view === "river-weather") return path.replace("/weather/", "/river-weather/");
   return path;
 }
 
@@ -204,6 +218,8 @@ export async function homeExploreCities() {
 export const LINK_LABEL_KEY: Record<string, string> = {
   "/": "nav.overview",
   "/air-quality": "nav.airQuality",
+  "/flood-risk": "page.floodRiskTitle",
+  "/river-weather": "page.riverWeatherTitle",
   "/aviation-weather": "nav.flight",
   "/climate": "nav.climate",
   "/hourly-weather": "nav.hourly",
