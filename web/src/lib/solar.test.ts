@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, mjToKwh, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
+import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, estimateClimatology, mjToKwh, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
 
 // Build a synthetic clear-ish day: a bell of GHI/GTI peaking at noon, clear-sky the same
 // shape but a touch higher, so cloud loss is small and positive.
@@ -36,6 +36,32 @@ function makeData(hours: SolarHour[], dates: string[]): SolarData {
     satellite: null,
   };
 }
+
+describe("estimateClimatology", () => {
+  const sys = defaultSolarSystem(48); // PR 0.8
+  it("turns a 12-month GHI climatology into monthly + annual yield", () => {
+    // A seasonal GHI curve (kWh/m²/day): low in winter, high in summer.
+    const monthly = [1.2, 2.1, 3.4, 4.8, 6.0, 6.6, 6.4, 5.6, 4.2, 2.7, 1.5, 1.0];
+    const c = estimateClimatology(monthly, sys, 3)!;
+    expect(c).not.toBeNull();
+    expect(c.years).toBe(3);
+    expect(c.monthlyYieldKwhPerKwp).toHaveLength(12);
+    // Yield factor = 1.12 (POA) × 0.8 (PR) × 0.95 (thermal) ≈ 0.851.
+    expect(c.monthlyYieldKwhPerKwp[5]).toBeCloseTo(6.6 * 1.12 * 0.8 * 0.95, 1);
+    // Summer yields more than winter.
+    expect(c.monthlyYieldKwhPerKwp[5]).toBeGreaterThan(c.monthlyYieldKwhPerKwp[11]);
+    // Annual yield ≈ Σ(daily yield × days) — a plausible mid-latitude figure (~1000 kWh/kWp).
+    expect(c.annualYieldKwhPerKwp).toBeGreaterThan(800);
+    expect(c.annualYieldKwhPerKwp).toBeLessThan(1400);
+    expect(c.annualGhiKwh).toBeGreaterThan(c.annualYieldKwhPerKwp); // resource > yield after losses
+  });
+
+  it("returns null unless all twelve months carry data", () => {
+    expect(estimateClimatology([1, 2, 3], sys, 3)).toBeNull();
+    const gap = [1.2, 2.1, 3.4, 4.8, 6.0, 6.6, 6.4, 5.6, 4.2, 2.7, 1.5, null];
+    expect(estimateClimatology(gap, sys, 3)).toBeNull();
+  });
+});
 
 describe("defaultSolarSystem", () => {
   it("tilts toward the latitude and faces the equator", () => {
