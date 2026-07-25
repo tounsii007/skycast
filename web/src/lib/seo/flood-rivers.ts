@@ -118,6 +118,22 @@ export const RIVERS: RiverEntry[] = [
   { slug: "gota-alv", name: "Göta älv", countryCode: "SE", country: "sweden", lat: 57.71, lon: 11.97 }, // Gothenburg
   { slug: "maritsa", name: "Maritsa", countryCode: "BG", country: "bulgaria", lat: 42.14, lon: 24.75 }, // Plovdiv
   { slug: "dordogne", name: "Dordogne", countryCode: "FR", country: "france", lat: 44.85, lon: 0.48 }, // Bergerac
+  // ── Expansion 3: Switzerland, Berlin, Marburg, Netherlands ───────────────────────────────
+  // Switzerland (Rhine + Rhône reuse the existing exonyms; Swiss-country routes of their own)
+  { slug: "aare", name: "Aare", countryCode: "CH", country: "switzerland", lat: 46.95, lon: 7.44 }, // Bern
+  { slug: "reuss", name: "Reuss", countryCode: "CH", country: "switzerland", lat: 47.05, lon: 8.31 }, // Lucerne
+  { slug: "limmat", name: "Limmat", countryCode: "CH", country: "switzerland", lat: 47.37, lon: 8.54 }, // Zurich
+  { slug: "rhine", name: "Rhine", countryCode: "CH", country: "switzerland", lat: 47.56, lon: 7.59 }, // Basel
+  { slug: "rhone", name: "Rhône", countryCode: "CH", country: "switzerland", lat: 46.20, lon: 6.14 }, // Geneva
+  // Berlin (Spree already present via germany/spree)
+  { slug: "havel", name: "Havel", countryCode: "DE", country: "germany", lat: 52.42, lon: 13.19 }, // Berlin (Spandau)
+  // Marburg — the Lahn
+  { slug: "lahn", name: "Lahn", countryCode: "DE", country: "germany", lat: 50.81, lon: 8.77 }, // Marburg
+  // Netherlands (Rhine reuses the existing exonym at the Lobith border gauge)
+  { slug: "waal", name: "Waal", countryCode: "NL", country: "netherlands", lat: 51.85, lon: 5.87 }, // Nijmegen
+  { slug: "ijssel", name: "IJssel", countryCode: "NL", country: "netherlands", lat: 52.51, lon: 6.09 }, // Zwolle
+  { slug: "lek", name: "Lek", countryCode: "NL", country: "netherlands", lat: 51.95, lon: 5.23 }, // Culemborg
+  { slug: "rhine", name: "Rhine", countryCode: "NL", country: "netherlands", lat: 51.86, lon: 6.11 }, // Lobith
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
