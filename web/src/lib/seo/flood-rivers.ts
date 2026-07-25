@@ -382,6 +382,39 @@ export const RIVERS: RiverEntry[] = [
   { slug: "culiacan", name: "Culiacán", countryCode: "MX", country: "mexico", lat: 24.80, lon: -107.39 }, // Culiacán
   { slug: "papaloapan", name: "Papaloapan", countryCode: "MX", country: "mexico", lat: 18.09, lon: -96.13 }, // Tuxtepec
   { slug: "coatzacoalcos", name: "Coatzacoalcos", countryCode: "MX", country: "mexico", lat: 18.14, lon: -94.43 }, // Coatzacoalcos
+  // ── Expansion 11 (more South America) ────────────────────────────────────────────────────
+  // Brazil
+  { slug: "paraiba-do-sul", name: "Paraíba do Sul", countryCode: "BR", country: "brazil", lat: -21.75, lon: -41.33 }, // Campos
+  { slug: "doce", name: "Doce", countryCode: "BR", country: "brazil", lat: -18.85, lon: -41.95 }, // Governador Valadares
+  { slug: "jequitinhonha", name: "Jequitinhonha", countryCode: "BR", country: "brazil", lat: -16.57, lon: -41.50 }, // Itaobim
+  { slug: "paranaiba", name: "Paranaíba", countryCode: "BR", country: "brazil", lat: -18.42, lon: -49.22 }, // Itumbiara
+  { slug: "paranapanema", name: "Paranapanema", countryCode: "BR", country: "brazil", lat: -22.90, lon: -49.99 }, // Salto Grande
+  { slug: "tiete", name: "Tietê", countryCode: "BR", country: "brazil", lat: -22.47, lon: -48.56 }, // Barra Bonita
+  { slug: "iguacu", name: "Iguaçu", countryCode: "BR", country: "brazil", lat: -26.23, lon: -51.09 }, // União da Vitória
+  { slug: "guapore", name: "Guaporé", countryCode: "BR", country: "brazil", lat: -13.48, lon: -61.05 }, // Pimenteiras
+  { slug: "branco", name: "Branco", countryCode: "BR", country: "brazil", lat: 2.82, lon: -60.67 }, // Boa Vista
+  { slug: "itajai", name: "Itajaí", countryCode: "BR", country: "brazil", lat: -26.92, lon: -49.07 }, // Blumenau
+  { slug: "capibaribe", name: "Capibaribe", countryCode: "BR", country: "brazil", lat: -8.05, lon: -34.90 }, // Recife
+  // Peru & Ecuador
+  { slug: "huallaga", name: "Huallaga", countryCode: "PE", country: "peru", lat: -5.90, lon: -76.08 }, // Yurimaguas
+  { slug: "napo", name: "Napo", countryCode: "PE", country: "peru", lat: -2.49, lon: -73.68 }, // Santa Clotilde
+  { slug: "madre-de-dios", name: "Madre de Dios", countryCode: "PE", country: "peru", lat: -12.60, lon: -69.18 }, // Puerto Maldonado
+  { slug: "guayas", name: "Guayas", countryCode: "EC", country: "ecuador", lat: -2.19, lon: -79.88 }, // Guayaquil
+  { slug: "esmeraldas", name: "Esmeraldas", countryCode: "EC", country: "ecuador", lat: 0.97, lon: -79.65 }, // Esmeraldas
+  // Colombia & Venezuela
+  { slug: "meta", name: "Meta", countryCode: "CO", country: "colombia", lat: 4.09, lon: -72.96 }, // Puerto López
+  { slug: "atrato", name: "Atrato", countryCode: "CO", country: "colombia", lat: 5.69, lon: -76.66 }, // Quibdó
+  { slug: "sinu", name: "Sinú", countryCode: "CO", country: "colombia", lat: 8.75, lon: -75.88 }, // Montería
+  { slug: "arauca", name: "Arauca", countryCode: "CO", country: "colombia", lat: 7.08, lon: -70.76 }, // Arauca
+  { slug: "apure", name: "Apure", countryCode: "VE", country: "venezuela", lat: 7.89, lon: -67.47 }, // San Fernando de Apure
+  { slug: "caroni", name: "Caroní", countryCode: "VE", country: "venezuela", lat: 8.35, lon: -62.65 }, // Ciudad Guayana
+  // Southern Cone & Guianas
+  { slug: "negro", name: "Negro", countryCode: "AR", country: "argentina", lat: -40.81, lon: -63.00 }, // Viedma
+  { slug: "maule", name: "Maule", countryCode: "CL", country: "chile", lat: -35.33, lon: -72.41 }, // Constitución
+  { slug: "aconcagua", name: "Aconcagua", countryCode: "CL", country: "chile", lat: -32.75, lon: -70.72 }, // San Felipe
+  { slug: "corantijn", name: "Corantijn", countryCode: "SR", country: "suriname", lat: 5.94, lon: -56.97 }, // Nieuw Nickerie
+  { slug: "suriname-river", name: "Suriname", countryCode: "SR", country: "suriname", lat: 5.85, lon: -55.15 }, // Paramaribo
+  { slug: "maroni", name: "Maroni", countryCode: "GF", country: "french-guiana", lat: 5.50, lon: -54.03 }, // Saint-Laurent-du-Maroni
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
