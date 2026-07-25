@@ -218,6 +218,50 @@ export const RIVERS: RiverEntry[] = [
   { slug: "beni", name: "Beni", countryCode: "BO", country: "bolivia", lat: -11.01, lon: -66.06 }, // Riberalta
   { slug: "mamore", name: "Mamoré", countryCode: "BO", country: "bolivia", lat: -14.83, lon: -64.90 }, // Trinidad
   { slug: "bio-bio", name: "Bío Bío", countryCode: "CL", country: "chile", lat: -36.83, lon: -73.05 }, // Concepción
+  // ── Expansion 6 (Africa, more Europe, Oceania) ───────────────────────────────────────────
+  // Africa
+  { slug: "zambezi", name: "Zambezi", countryCode: "MZ", country: "mozambique", lat: -16.16, lon: 33.59 }, // Tete
+  { slug: "orange", name: "Orange", countryCode: "ZA", country: "south-africa", lat: -28.45, lon: 21.26 }, // Upington
+  { slug: "limpopo", name: "Limpopo", countryCode: "MZ", country: "mozambique", lat: -25.05, lon: 33.64 }, // Xai-Xai
+  { slug: "senegal", name: "Senegal", countryCode: "SN", country: "senegal", lat: 16.02, lon: -16.50 }, // Saint-Louis
+  { slug: "blue-nile", name: "Blue Nile", countryCode: "SD", country: "sudan", lat: 15.60, lon: 32.53 }, // Khartoum
+  { slug: "white-nile", name: "White Nile", countryCode: "SD", country: "sudan", lat: 13.17, lon: 32.66 }, // Kosti
+  { slug: "chari", name: "Chari", countryCode: "TD", country: "chad", lat: 12.11, lon: 15.03 }, // N'Djamena
+  { slug: "ubangi", name: "Ubangi", countryCode: "CF", country: "central-african-republic", lat: 4.36, lon: 18.56 }, // Bangui
+  { slug: "kasai", name: "Kasai", countryCode: "CD", country: "dr-congo", lat: -4.33, lon: 20.58 }, // Ilebo
+  { slug: "gambia", name: "Gambia", countryCode: "GM", country: "gambia", lat: 13.55, lon: -14.77 }, // Georgetown
+  { slug: "sanaga", name: "Sanaga", countryCode: "CM", country: "cameroon", lat: 3.80, lon: 10.13 }, // Edéa
+  { slug: "ogooue", name: "Ogooué", countryCode: "GA", country: "gabon", lat: -0.70, lon: 10.24 }, // Lambaréné
+  { slug: "rufiji", name: "Rufiji", countryCode: "TZ", country: "tanzania", lat: -8.02, lon: 38.77 }, // Utete
+  { slug: "tana", name: "Tana", countryCode: "KE", country: "kenya", lat: -0.45, lon: 39.64 }, // Garissa
+  { slug: "juba", name: "Juba", countryCode: "SO", country: "somalia", lat: 0.07, lon: 42.75 }, // Jamaame
+  { slug: "shabelle", name: "Shabelle", countryCode: "SO", country: "somalia", lat: 4.74, lon: 45.20 }, // Beledweyne
+  { slug: "okavango", name: "Okavango", countryCode: "BW", country: "botswana", lat: -19.98, lon: 23.42 }, // Maun
+  { slug: "cross", name: "Cross", countryCode: "NG", country: "nigeria", lat: 4.96, lon: 8.32 }, // Calabar
+  { slug: "benue", name: "Benue", countryCode: "NG", country: "nigeria", lat: 7.73, lon: 8.53 }, // Makurdi
+  { slug: "vaal", name: "Vaal", countryCode: "ZA", country: "south-africa", lat: -26.67, lon: 27.93 }, // Vereeniging
+  // More Europe
+  { slug: "saone", name: "Saône", countryCode: "FR", country: "france", lat: 46.78, lon: 4.85 }, // Chalon-sur-Saône
+  { slug: "isere", name: "Isère", countryCode: "FR", country: "france", lat: 45.19, lon: 5.72 }, // Grenoble
+  { slug: "marne", name: "Marne", countryCode: "FR", country: "france", lat: 49.04, lon: 3.96 }, // Épernay
+  { slug: "clyde", name: "Clyde", countryCode: "GB", country: "united-kingdom", lat: 55.86, lon: -4.25 }, // Glasgow
+  { slug: "mersey", name: "Mersey", countryCode: "GB", country: "united-kingdom", lat: 53.41, lon: -2.99 }, // Liverpool
+  { slug: "tyne", name: "Tyne", countryCode: "GB", country: "united-kingdom", lat: 54.97, lon: -1.61 }, // Newcastle
+  { slug: "tay", name: "Tay", countryCode: "GB", country: "united-kingdom", lat: 56.40, lon: -3.43 }, // Perth
+  { slug: "liffey", name: "Liffey", countryCode: "IE", country: "ireland", lat: 53.35, lon: -6.26 }, // Dublin
+  { slug: "prut", name: "Prut", countryCode: "RO", country: "romania", lat: 47.20, lon: 27.80 }, // Ungheni
+  { slug: "siret", name: "Siret", countryCode: "RO", country: "romania", lat: 46.57, lon: 26.91 }, // Bacău
+  { slug: "mures", name: "Mureș", countryCode: "RO", country: "romania", lat: 46.18, lon: 21.31 }, // Arad
+  { slug: "vardar", name: "Vardar", countryCode: "MK", country: "north-macedonia", lat: 41.99, lon: 21.43 }, // Skopje
+  { slug: "neretva", name: "Neretva", countryCode: "BA", country: "bosnia-and-herzegovina", lat: 43.34, lon: 17.81 }, // Mostar
+  { slug: "bug", name: "Bug", countryCode: "PL", country: "poland", lat: 52.59, lon: 21.46 }, // Wyszków
+  { slug: "dalalven", name: "Dalälven", countryCode: "SE", country: "sweden", lat: 60.15, lon: 16.20 }, // Avesta
+  { slug: "torne", name: "Torne", countryCode: "SE", country: "sweden", lat: 65.84, lon: 24.13 }, // Haparanda
+  { slug: "kymijoki", name: "Kymijoki", countryCode: "FI", country: "finland", lat: 60.47, lon: 26.94 }, // Kotka
+  { slug: "otra", name: "Otra", countryCode: "NO", country: "norway", lat: 58.15, lon: 8.00 }, // Kristiansand
+  // Oceania
+  { slug: "darling", name: "Darling", countryCode: "AU", country: "australia", lat: -30.09, lon: 145.94 }, // Bourke
+  { slug: "waikato", name: "Waikato", countryCode: "NZ", country: "new-zealand", lat: -37.79, lon: 175.28 }, // Hamilton
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
