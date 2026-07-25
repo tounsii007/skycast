@@ -91,6 +91,33 @@ export const RIVERS: RiverEntry[] = [
   { slug: "niger", name: "Niger", countryCode: "NE", country: "niger", lat: 13.51, lon: 2.11 }, // Niamey
   // Oceania
   { slug: "murray", name: "Murray", countryCode: "AU", country: "australia", lat: -35.12, lon: 139.27 }, // Murray Bridge
+  // ── Expansion 2: more German + Europe-wide rivers ────────────────────────────────────────
+  // Germany
+  { slug: "moselle", name: "Moselle", countryCode: "DE", country: "germany", lat: 49.75, lon: 6.64 }, // Trier
+  { slug: "neckar", name: "Neckar", countryCode: "DE", country: "germany", lat: 49.41, lon: 8.69 }, // Heidelberg
+  { slug: "isar", name: "Isar", countryCode: "DE", country: "germany", lat: 48.14, lon: 11.58 }, // Munich
+  { slug: "inn", name: "Inn", countryCode: "DE", country: "germany", lat: 48.57, lon: 13.46 }, // Passau
+  { slug: "saale", name: "Saale", countryCode: "DE", country: "germany", lat: 51.48, lon: 11.97 }, // Halle
+  { slug: "spree", name: "Spree", countryCode: "DE", country: "germany", lat: 52.52, lon: 13.40 }, // Berlin
+  { slug: "danube", name: "Danube", countryCode: "DE", country: "germany", lat: 49.02, lon: 12.10 }, // Regensburg
+  { slug: "lech", name: "Lech", countryCode: "DE", country: "germany", lat: 48.37, lon: 10.90 }, // Augsburg
+  { slug: "ruhr", name: "Ruhr", countryCode: "DE", country: "germany", lat: 51.45, lon: 7.01 }, // Essen
+  // Europe-wide
+  { slug: "arno", name: "Arno", countryCode: "IT", country: "italy", lat: 43.77, lon: 11.25 }, // Florence
+  { slug: "adige", name: "Adige", countryCode: "IT", country: "italy", lat: 45.44, lon: 10.99 }, // Verona
+  { slug: "severn", name: "Severn", countryCode: "GB", country: "united-kingdom", lat: 51.86, lon: -2.25 }, // Gloucester
+  { slug: "trent", name: "Trent", countryCode: "GB", country: "united-kingdom", lat: 52.95, lon: -1.15 }, // Nottingham
+  { slug: "sava", name: "Sava", countryCode: "RS", country: "serbia", lat: 44.82, lon: 20.44 }, // Belgrade
+  { slug: "drava", name: "Drava", countryCode: "HR", country: "croatia", lat: 45.55, lon: 18.69 }, // Osijek
+  { slug: "warta", name: "Warta", countryCode: "PL", country: "poland", lat: 52.41, lon: 16.93 }, // Poznań
+  { slug: "daugava", name: "Daugava", countryCode: "LV", country: "latvia", lat: 56.95, lon: 24.10 }, // Riga
+  { slug: "nemunas", name: "Nemunas", countryCode: "LT", country: "lithuania", lat: 54.90, lon: 23.90 }, // Kaunas
+  { slug: "dniester", name: "Dniester", countryCode: "MD", country: "moldova", lat: 46.84, lon: 29.64 }, // Tiraspol
+  { slug: "glomma", name: "Glomma", countryCode: "NO", country: "norway", lat: 59.22, lon: 10.95 }, // Fredrikstad
+  { slug: "kemijoki", name: "Kemijoki", countryCode: "FI", country: "finland", lat: 66.50, lon: 25.73 }, // Rovaniemi
+  { slug: "gota-alv", name: "Göta älv", countryCode: "SE", country: "sweden", lat: 57.71, lon: 11.97 }, // Gothenburg
+  { slug: "maritsa", name: "Maritsa", countryCode: "BG", country: "bulgaria", lat: 42.14, lon: 24.75 }, // Plovdiv
+  { slug: "dordogne", name: "Dordogne", countryCode: "FR", country: "france", lat: 44.85, lon: 0.48 }, // Bergerac
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
