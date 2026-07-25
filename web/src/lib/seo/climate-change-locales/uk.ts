@@ -2,12 +2,12 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const uk: ClimateChangeDict = {
   nav: { overview: "Огляд", temperature: "Температура", heatRisk: "Ризик спеки", rainfall: "Опади", climate: "Клімат", home: "Головна" },
-  warming: { modest: "помірне", moderate: "середнє", strong: "сильне", severe: "надмірне" },
+  warming: { modest: "незначне", moderate: "помірне", strong: "сильне", severe: "дуже сильне" },
   heat: {
-    low: "низька", moderate: "середня", high: "висока", veryHigh: "дуже висока",
+    low: "низький", moderate: "помірний", high: "високий", veryHigh: "дуже високий",
     lowNote: "екстремальна спека залишається рідкістю",
     moderateNote: "періоди спеки стають звичним явищем улітку",
-    highNote: "тривала спека й теплі ночі очікуються більшість літніх сезонів",
+    highNote: "тривала спека й теплі ночі очікуються протягом більшості літніх сезонів",
     veryHighNote: "стійка екстремальна спека й часті тропічні ночі",
   },
   ui: {

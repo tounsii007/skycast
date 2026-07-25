@@ -112,7 +112,7 @@ export const pt: ClimateChangeDict = {
     indicators: "Indicadores de precipitação e intensidade",
     totalVsIntensity: "Total vs intensidade",
     totalVsIntensityNote: "Mesmo quando o total anual quase não se altera, a chuva pode cair em menos episódios, mais intensos. Comparando o ano típico atual e o de meados do século:",
-    wetter: "mais húmida", drier: "mais seca", aboutSame: "globalmente com humidade semelhante",
+    wetter: "mais húmida", drier: "mais seca", aboutSame: "globalmente tão húmida como hoje",
     faq: [
       { q: "{city} vai ficar mais húmida ou mais seca até 2050?", a: "Prevê-se que {city} se torne {direction} — a precipitação anual varia cerca de {annPct} até 2031–2050, de cerca de {base} mm para {fut} mm por ano (intervalo dos modelos {low} a {high} mm)." },
       { q: "A chuva forte vai aumentar em {city}?", a: "Prevê-se que os dias de chuva forte (20 mm ou mais) variem cerca de {heavyDelta} por ano, e o dia mais chuvoso do ano em {rxDelta} mm — uma atmosfera mais quente retém mais humidade, pelo que os aguaceiros tendem a intensificar-se mesmo onde os totais anuais se mantêm estáveis." },

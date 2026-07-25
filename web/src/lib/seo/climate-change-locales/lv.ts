@@ -4,10 +4,10 @@ export const lv: ClimateChangeDict = {
   nav: { overview: "Pārskats", temperature: "Temperatūra", heatRisk: "Karstuma risks", rainfall: "Nokrišņi", climate: "Klimats", home: "Sākums" },
   warming: { modest: "neliela", moderate: "mērena", strong: "spēcīga", severe: "ļoti spēcīga" },
   heat: {
-    low: "zems", moderate: "mērens", high: "augsts", veryHigh: "ļoti augsts",
+    low: "zema", moderate: "mērena", high: "augsta", veryHigh: "ļoti augsta",
     lowNote: "ārkārtējs karstums joprojām ir rets",
     moderateNote: "karstuma viļņi kļūst par ierastu vasaras pazīmi",
-    highNote: "ilgstošs karstums un siltas naktis gaidāmas gandrīz katru vasaru",
+    highNote: "ilgstošs karstums un siltas naktis gaidāmi gandrīz katru vasaru",
     veryHighNote: "noturīgs ārkārtējs karstums un biežas tropiskās naktis",
   },
   ui: {
@@ -45,8 +45,8 @@ export const lv: ClimateChangeDict = {
     wetDays: "Nokrišņu dienas", wetDaysSub: "Dienas ar ≥ 1 mm gadā",
     wettestDay: "Mitrākā diena", wettestDaySub: "Gada maksimālie 1 dienas nokrišņi (Rx1day)",
     warmSeasonRain: "Siltās sezonas nokrišņi", coldSeasonRain: "Aukstās sezonas nokrišņi", seasonTotal: "{months} kopā",
-    coolingDemand: "Dzesēšanas pieprasījums", coolingDemandSub: "Dzesēšanas grādu dienas (bāze 18 °C)",
-    heatingDemand: "Apsildes pieprasījums", heatingDemandSub: "Apsildes grādu dienas (bāze 18 °C)",
+    coolingDemand: "Dzesēšanas pieprasījums", coolingDemandSub: "Dzesēšanas grāddienas (bāze 18 °C)",
+    heatingDemand: "Apkures pieprasījums", heatingDemandSub: "Apkures grāddienas (bāze 18 °C)",
   },
   future: {
     h1: "Klimata pārmaiņas pilsētā {city} līdz 2050. gadam",
@@ -111,7 +111,7 @@ export const lv: ClimateChangeDict = {
     seasonShiftNote: "Zils = mitrāks, dzintarkrāsa = sausāks. Nobīde uz mitrākām ziemām un sausākām vasarām (vai otrādi) pārveido ūdens apgādi un sausuma risku pat tad, kad gada kopsumma šķiet nemainīga.",
     indicators: "Nokrišņu un intensitātes rādītāji",
     totalVsIntensity: "Kopsumma pret intensitāti",
-    totalVsIntensityNote: "Pat tad, kad gada kopsumma gandrīz nemainās, lietus var izbirt retākās, spēcīgākās lāsmās. Salīdzinot tipisku gadu tagad un gadsimta vidū:",
+    totalVsIntensityNote: "Pat tad, kad gada kopsumma gandrīz nemainās, nokrišņi var izkrist retākās, spēcīgākās lietusgāzēs. Salīdzinot tipisku gadu tagad un gadsimta vidū:",
     wetter: "mitrāka", drier: "sausāka", aboutSame: "kopumā aptuveni tikpat mitra",
     faq: [
       { q: "Vai {city} līdz 2050. gadam kļūs mitrāka vai sausāka?", a: "Prognozēts, ka {city} kļūs {direction} — gada nokrišņi mainās par aptuveni {annPct} līdz 2031.–2050. gadam, no aptuveni {base} mm līdz {fut} mm gadā (modeļu diapazons no {low} līdz {high} mm)." },

@@ -12,7 +12,7 @@ export const tr: ClimateChangeDict = {
   },
   ui: {
     modelsRange: "modeller {low} … {high}",
-    agree: "%{pct} uyumlu",
+    agree: "%{pct} hemfikir",
     baselineTag: "{value} referans",
     agreeTitle: "{total} modelden {n} tanesi değişimin yönünde hemfikir",
     ensembleMean: "topluluk ortalaması",

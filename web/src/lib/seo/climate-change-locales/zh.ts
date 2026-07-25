@@ -56,7 +56,7 @@ export const zh: ClimateChangeDict = {
     modelRangeLine: "模式范围 {low}°C 至 {high}°C · {models} 个模式中 {pct}% 一致 · {category}升温",
     whatChanges: "{city}会发生哪些变化",
     trajectoryTitle: "年气温，1991 → 2050",
-    trajectoryNote: "虚线标示 1991–2020 年基准平均值（{baseline}°C）和 2031–2050 年预估平均值（{future}°C）。省略 2021–2030 十年，以使对比成为清晰的基准对未来对照。",
+    trajectoryNote: "虚线标示 1991–2020 年基准平均值（{baseline}°C）和 2031–2050 年预估平均值（{future}°C）。省略 2021–2030 十年，使对比成为基准与未来之间的清晰对照。",
     seasonTitle: "哪个季节升温最多",
     faq: [
       { q: "到 2050 年{city}会变得更热吗？", a: "会。到 2031–2050 年，{city}的年平均气温相较 1991–2020 年基准预计将升高约 {delta} °C（模式范围 {low} 至 {high} °C），基于一个 {models} 模式气候集合——属{category}升温。" },

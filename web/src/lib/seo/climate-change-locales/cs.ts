@@ -2,7 +2,7 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const cs: ClimateChangeDict = {
   nav: { overview: "Přehled", temperature: "Teplota", heatRisk: "Riziko horka", rainfall: "Srážky", climate: "Klima", home: "Domů" },
-  warming: { modest: "mírné", moderate: "středně silné", strong: "silné", severe: "výrazné" },
+  warming: { modest: "mírné", moderate: "středně silné", strong: "silné", severe: "velmi silné" },
   heat: {
     low: "nízká", moderate: "střední", high: "vysoká", veryHigh: "velmi vysoká",
     lowNote: "extrémní horko zůstává vzácné",
@@ -50,7 +50,7 @@ export const cs: ClimateChangeDict = {
   },
   future: {
     h1: "Změna klimatu ve městě {city} do roku 2050",
-    lead: "Do období 2031–2050 se pro {city}, {country} předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení — s {hotDays} horkými dny navíc za rok a roční změnou úhrnu srážek přibližně o {precipPct}. Podle klimatického ansámblu {models} modelů.",
+    lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení — s {hotDays} horkými dny navíc za rok a roční změnou úhrnu srážek přibližně o {precipPct}. Podle klimatického ansámblu {models} modelů.",
     headlineWarming: "Projektované oteplení do období 2031–2050",
     vsBaseline: "vs 1991–2020",
     modelRangeLine: "Rozpětí modelů {low} °C až {high} °C · {pct} % z {models} modelů se shoduje · {category} oteplení",
@@ -60,14 +60,14 @@ export const cs: ClimateChangeDict = {
     seasonTitle: "Které roční období se otepluje nejvíce",
     faq: [
       { q: "Bude ve městě {city} do roku 2050 tepleji?", a: "Ano. Do období 2031–2050 se pro {city} předpokládá vzestup roční průměrné teploty přibližně o {delta} °C oproti referenčnímu období 1991–2020 (rozpětí modelů {low} až {high} °C) podle klimatického ansámblu {models} modelů — {category} oteplení." },
-      { q: "O kolik horkých dní více bude mít {city}?", a: "Pro {city} se předpokládá přibližně {hotDelta} horkých dní (nad 30 °C) za rok do období 2031–2050, tedy nárůst zhruba z {hotBase} na {hotFut} za rok. Tropické noci (nad 20 °C) se mění přibližně o {tropDelta} za rok." },
+      { q: "O kolik více horkých dní bude {city} mít?", a: "Pro {city} se předpokládá přibližně {hotDelta} horkých dní (nad 30 °C) za rok do období 2031–2050, tedy nárůst zhruba z {hotBase} na {hotFut} za rok. Tropické noci (nad 20 °C) se mění přibližně o {tropDelta} za rok." },
       { q: "Bude ve městě {city} vlhčeji, nebo sušeji?", a: "Roční úhrn srážek ve městě {city} se do období 2031–2050 podle projekcí změní přibližně o {precipPct} (z přibližně {precipBase} mm na {precipFut} mm za rok). Sezonní rozložení se posouvá i tam, kde se roční úhrn téměř nemění." },
       { q: "Jak spolehlivé tyto projekce jsou?", a: "Pocházejí z {models} nezávislých klimatických modelů s vysokým rozlišením. Každý ukazatel se počítá pro každý model zvlášť a změny se zprůměrují, takže se odchylky jednotlivých modelů vyruší; rozpětí modelů u každé hodnoty ukazuje zbývající nejistotu. Projekce popisují věrohodné klima poloviny století, nikoli předpověď pro konkrétní rok." },
     ],
   },
   temperature: {
     h1: "O kolik tepleji ve městě {city} bude?",
-    lead: "Do období 2031–2050 se pro {city}, {country} předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení, s nejvýraznějším vzestupem v období {season}. Podle klimatického ansámblu {models} modelů.",
+    lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá oteplení přibližně o {delta} °C oproti referenčnímu období 1991–2020 — {category} oteplení, s nejvýraznějším vzestupem v období {season}. Podle klimatického ansámblu {models} modelů.",
     headline: "Roční oteplení do období 2031–2050",
     agreeLine: "{pct} % z {models} modelů se shoduje · {category} oteplení",
     stripesNote: "Každý pruh = jeden rok vůči průměru 1991–2020",
@@ -86,7 +86,7 @@ export const cs: ClimateChangeDict = {
   },
   heatRisk: {
     h1: "Budoucí riziko horka ve městě {city}",
-    lead: "Do období 2031–2050 se pro {city}, {country} předpokládá přibližně {hotFut} horkých dní (nad 30 °C) a {tropFut} tropických nocí (nad 20 °C) za rok — oproti {hotBase} a {tropBase} v referenčním období 1991–2020. Projektovaná expozice horku: {heatClass}. Podle ansámblu {models} modelů.",
+    lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá přibližně {hotFut} horkých dní (nad 30 °C) a {tropFut} tropických nocí (nad 20 °C) za rok — oproti {hotBase} a {tropBase} v referenčním období 1991–2020. Projektovaná expozice horku: {heatClass}. Podle ansámblu {models} modelů.",
     exposureLabel: "Projektovaná expozice horku do období 2031–2050",
     exposureIn: "Ve městě {city} {note}.",
     hotDaysUnit: "horkých dní / rok",
@@ -104,7 +104,7 @@ export const cs: ClimateChangeDict = {
   },
   rainfall: {
     h1: "Bude ve městě {city} vlhčeji, nebo sušeji?",
-    lead: "Do období 2031–2050 se pro {city}, {country} předpokládá, že bude {direction}: roční úhrn srážek se mění přibližně o {annPct} ({base} → {fut} mm/rok), zatímco dny s přívalovými srážkami se mění o {heavyDelta} za rok. Sezonní rozložení se posouvá i tam, kde se roční úhrn téměř nemění. Podle ansámblu {models} modelů.",
+    lead: "Ve městě {city}, {country} se do období 2031–2050 předpokládá, že bude {direction}: roční úhrn srážek se mění přibližně o {annPct} ({base} → {fut} mm/rok), zatímco dny s přívalovými srážkami se mění o {heavyDelta} za rok. Sezonní rozložení se posouvá i tam, kde se roční úhrn téměř nemění. Podle ansámblu {models} modelů.",
     headline: "Roční úhrn srážek do období 2031–2050",
     directionLine: "{direction} · {pct} % z {models} modelů se shoduje na směru",
     seasonShift: "Sezonní posun srážek",

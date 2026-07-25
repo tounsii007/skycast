@@ -88,7 +88,7 @@ export const da: ClimateChangeDict = {
     h1: "Fremtidig varmerisiko i {city}",
     lead: "Frem mod 2031–2050 forventes {city}, {country} at få omkring {hotFut} varme dage (over 30 °C) og {tropFut} tropenætter (over 20 °C) om året — op fra {hotBase} og {tropBase} i referenceperioden 1991–2020. Fremskrevet varmeeksponering: {heatClass}. Baseret på et ensemble med {models} modeller.",
     exposureLabel: "Fremskrevet varmeeksponering frem mod 2031–2050",
-    exposureIn: "I {city} {note}.",
+    exposureIn: "I {city}: {note}.",
     hotDaysUnit: "varme dage / år",
     nightsUnit: "tropenætter / år",
     typicalYear: "Et typisk år i {city}: nu vs. midten af århundredet",

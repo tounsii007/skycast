@@ -26,7 +26,7 @@ export const hu: ClimateChangeDict = {
   },
   method: {
     title: "Hogyan készülnek ezek a projekciók",
-    body: "Az adatok a 2031–2050 közötti jövőbeli időszakot hasonlítják össze az 1991–2020 közötti WMO-referenciaidőszakkal, {models} nagy felbontású CMIP6 éghajlati modellből álló sokaság alapján, amelyeket statisztikai leskálázással körülbelül 10 km-es felbontásra vittek le és az ERA5-Land alapján torzításkorrigáltak. Minden mutatót minden modellre külön számítanak ki, majd a modellenkénti változást átlagolják — a különbség előbbi képzése kioltja az egyes modellek szisztematikus torzítását, így a becsült változás sokkal megbízhatóbb, mint bármely egyedi modell abszolút értéke. Az egyes kártyákon feltüntetett „modelltartomány” az egyedi modellek közötti szórás, az bizonytalanság őszinte mértéke; az „egyetértés” azt mutatja, hányuk ért egyet a változás irányában. A projekciók egy valószínű század közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést.",
+    body: "Az adatok a 2031–2050 közötti jövőbeli időszakot hasonlítják össze az 1991–2020 közötti WMO-referenciaidőszakkal, {models} nagy felbontású CMIP6 éghajlati modellből álló sokaság alapján, amelyeket statisztikai leskálázással körülbelül 10 km-es felbontásra vittek le és az ERA5-Land alapján torzításkorrigáltak. Minden mutatót minden modellre külön számítanak ki, majd a modellenkénti változást átlagolják — a különbség előzetes képzése kioltja az egyes modellek szisztematikus torzítását, így a becsült változás sokkal megbízhatóbb, mint bármely egyedi modell abszolút értéke. Az egyes kártyákon feltüntetett „modelltartomány” az egyedi modellek közötti szórás, a bizonytalanság őszinte mértéke; az „egyetértés” azt mutatja, hányuk ért egyet a változás irányában. A projekciók egy valószínű évszázad közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést.",
   },
   explore: { title: "{city} felfedezése", currentClimate: "Jelenlegi éghajlat és rekordok", forecast: "Időjárás-előrejelzés", bestTime: "Legjobb utazási időszak" },
   footer: {
@@ -35,7 +35,7 @@ export const hu: ClimateChangeDict = {
   },
   metrics: {
     meanTemp: "Átlaghőmérséklet", meanTempSub: "Éves átlag",
-    hotDays: "Forró napok", hotDaysSub: "30 °C feletti napok évente",
+    hotDays: "Hőségnapok", hotDaysSub: "30 °C feletti napok évente",
     summerDays: "Nyári napok", summerDaysSub: "25 °C feletti napok évente",
     tropicalNights: "Trópusi éjszakák", tropicalNightsSub: "20 °C feletti éjszakák évente",
     frostDays: "Fagyos napok", frostDaysSub: "0 °C alatti éjszakák évente",
@@ -50,7 +50,7 @@ export const hu: ClimateChangeDict = {
   },
   future: {
     h1: "Éghajlatváltozás {city} városában 2050-ig",
-    lead: "2031–2050-re {city} ({country}) várhatóan körülbelül {delta} °C-kal melegszik az 1991–2020 közötti referenciaidőszakhoz képest — {category} felmelegedés —, évente {hotDays} forró nappal többel és körülbelül {precipPct}-os éves csapadékváltozással. Egy {models} modellből álló éghajlati sokaság alapján.",
+    lead: "2031–2050-re {city} ({country}) várhatóan körülbelül {delta} °C-kal melegszik az 1991–2020 közötti referenciaidőszakhoz képest — {category} felmelegedés —, évente {hotDays} hőségnappal többel és körülbelül {precipPct}-os éves csapadékváltozással. Egy {models} modellből álló éghajlati sokaság alapján.",
     headlineWarming: "Becsült felmelegedés 2031–2050-re",
     vsBaseline: "az 1991–2020 időszakhoz képest",
     modelRangeLine: "Modelltartomány {low}°C-tól {high}°C-ig · a {models} modell {pct}%-a egyetért · {category} felmelegedés",
@@ -60,9 +60,9 @@ export const hu: ClimateChangeDict = {
     seasonTitle: "Melyik évszak melegszik a leginkább",
     faq: [
       { q: "Melegebb lesz-e {city} 2050-re?", a: "Igen. 2031–2050-re {city} éves átlaghőmérséklete várhatóan körülbelül {delta} °C-kal emelkedik az 1991–2020 közötti referenciaidőszakhoz képest (modelltartomány {low}–{high} °C), egy {models} modellből álló éghajlati sokaság alapján — {category} felmelegedés." },
-      { q: "Mennyivel több forró nap lesz {city} városában?", a: "{city} városában 2031–2050-re várhatóan évente körülbelül {hotDelta} forró nap (30 °C felett) lesz, a mostani nagyjából {hotBase}-ról {hotFut}-ra emelkedve. A trópusi éjszakák (20 °C felett) évente körülbelül {tropDelta}-val változnak." },
+      { q: "Mennyivel több hőségnap lesz {city} városában?", a: "{city} városában 2031–2050-re várhatóan évente körülbelül {hotDelta} hőségnap (30 °C felett) lesz, a mostani nagyjából {hotBase}-ról {hotFut}-ra emelkedve. A trópusi éjszakák (20 °C felett) évente körülbelül {tropDelta}-val változnak." },
       { q: "Csapadékosabb vagy szárazabb lesz {city}?", a: "{city} éves csapadéka 2031–2050-re várhatóan körülbelül {precipPct}-kal változik (évente körülbelül {precipBase} mm-ről {precipFut} mm-re). Az évszakos eloszlás akkor is eltolódik, amikor az éves összeg alig mozdul." },
-      { q: "Mennyire megbízhatók ezek a projekciók?", a: "{models} független, nagy felbontású éghajlati modellből származnak. Minden mutatót modellenként számítanak ki, majd a változásokat átlagolják, így az egyedi modellek torzításai kioltják egymást; az egyes ábrákon látható modelltartomány a fennmaradó bizonytalanságot mutatja. A projekciók egy valószínű század közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést." },
+      { q: "Mennyire megbízhatók ezek a projekciók?", a: "{models} független, nagy felbontású éghajlati modellből származnak. Minden mutatót modellenként számítanak ki, majd a változásokat átlagolják, így az egyedi modellek torzításai kioltják egymást; az egyes ábrákon látható modelltartomány a fennmaradó bizonytalanságot mutatja. A projekciók egy valószínű évszázad közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést." },
     ],
   },
   temperature: {
@@ -80,23 +80,23 @@ export const hu: ClimateChangeDict = {
     faq: [
       { q: "Mennyivel lesz melegebb {city} 2050-re?", a: "{city} éves átlaghőmérséklete 2031–2050-re várhatóan körülbelül {delta} °C-kal emelkedik az 1991–2020 közötti referenciaidőszakhoz képest, {low}–{high} °C-os modelltartománnyal a {models} modell között." },
       { q: "Melyik évszak melegszik a leginkább {city} városában?", a: "{seasonLong} mutatja a legnagyobb becsült felmelegedést — körülbelül {seasonDelta} °C-ot —, nagyjából {seasonBase} °C-ról {seasonFut} °C-ra emelkedve." },
-      { q: "Mit jelent a felmelegedés {city} számára?", a: "A melegebb évek évszázad közepére több forró napot ({hotDelta} évente, 30 °C felett) és kevesebb fagyos éjszakát ({frostDelta} évente, 0 °C alatt) hoznak." },
-      { q: "Előrejelzés-e ez a számadatok?", a: "Nem — ezek éghajlati projekciók: a 2031–2050 közötti időszak valószínű átlagos éghajlata, {models} modellből álló sokaság alapján, nem pedig egyetlen évre szóló előrejelzés. Az egyes évek továbbra is ingadoznak e trend körül." },
+      { q: "Mit jelent a felmelegedés {city} számára?", a: "A melegebb évek évszázad közepére több hőségnapot ({hotDelta} évente, 30 °C felett) és kevesebb fagyos éjszakát ({frostDelta} évente, 0 °C alatt) hoznak." },
+      { q: "Előrejelzések-e ezek a számadatok?", a: "Nem — ezek éghajlati projekciók: a 2031–2050 közötti időszak valószínű átlagos éghajlata, {models} modellből álló sokaság alapján, nem pedig egyetlen évre szóló előrejelzés. Az egyes évek továbbra is ingadoznak e trend körül." },
     ],
   },
   heatRisk: {
     h1: "Jövőbeli hőségkockázat {city} városában",
-    lead: "2031–2050-re {city} ({country}) várhatóan évente körülbelül {hotFut} forró napot (30 °C felett) és {tropFut} trópusi éjszakát (20 °C felett) él meg — szemben az 1991–2020 közötti referenciaidőszak {hotBase} és {tropBase} értékével. Becsült hőségterhelés: {heatClass}. Egy {models} modellből álló sokaság alapján.",
+    lead: "2031–2050-re {city} ({country}) várhatóan évente körülbelül {hotFut} hőségnapot (30 °C felett) és {tropFut} trópusi éjszakát (20 °C felett) él meg — szemben az 1991–2020 közötti referenciaidőszak {hotBase} és {tropBase} értékével. Becsült hőségterhelés: {heatClass}. Egy {models} modellből álló sokaság alapján.",
     exposureLabel: "Becsült hőségterhelés 2031–2050-re",
     exposureIn: "{city} városában {note}.",
-    hotDaysUnit: "forró nap / év",
+    hotDaysUnit: "hőségnap / év",
     nightsUnit: "trópusi éjszaka / év",
     typicalYear: "Egy tipikus év {city} városában: most és évszázad közepén",
     indicators: "Hőség- és hidegmutatók",
-    agreeTitle: "Mennyire értenek egyet a modellek a forró napokban?",
-    agreeBody: "A {models} modell között az évi forró napok változása {low}-tól {high}-ig terjed. A sáv ezt a szórást mutatja, a sokasági átlag megjelölésével.",
+    agreeTitle: "Mennyire értenek egyet a modellek a hőségnapokban?",
+    agreeBody: "A {models} modell között az évi hőségnapok változása {low}-tól {high}-ig terjed. A sáv ezt a szórást mutatja, a sokasági átlag megjelölésével.",
     faq: [
-      { q: "Hány forró napja lesz {city} városának 2050-re?", a: "{city} városa 2031–2050-re várhatóan évente körülbelül {hotFut} forró napot (30 °C felett) ér el, szemben az 1991–2020 közötti referenciaidőszak {hotBase} értékével — évi {hotDelta}-os változás (modelltartomány {low}–{high})." },
+      { q: "Hány hőségnapja lesz {city} városának 2050-re?", a: "{city} városa 2031–2050-re várhatóan évente körülbelül {hotFut} hőségnapot (30 °C felett) ér el, szemben az 1991–2020 közötti referenciaidőszak {hotBase} értékével — évi {hotDelta}-os változás (modelltartomány {low}–{high})." },
       { q: "Melegebbek lesznek az éjszakák {city} városában?", a: "Igen. A trópusi éjszakák (amelyek 20 °C felett maradnak) várhatóan évente körülbelül {tropDelta}-val változnak, {tropBase}-ról {tropFut}-ra — a meleg éjszakák kevesebb esélyt adnak a szervezetnek a regenerálódásra a hőhullámok idején." },
       { q: "Nő-e a hűtési és légkondicionálási igény {city} városában?", a: "A hűtési foknapok — a légkondicionálási igény közelítő mutatója — 2031–2050-re várhatóan körülbelül {cddPct}-kal változnak, miközben a fűtési igény csökken ({hddPct} fűtési foknap)." },
       { q: "Kevésbé lesz hideg is {city}?", a: "Igen — a fagyos éjszakák évente körülbelül {frostDelta}-val, a téli napok (amelyek 0 °C alatt maradnak) {iceDelta}-val változnak, így a telek enyhülnek, ahogy a nyarak felerősödnek." },
@@ -104,7 +104,7 @@ export const hu: ClimateChangeDict = {
   },
   rainfall: {
     h1: "Csapadékosabb vagy szárazabb lesz {city}?",
-    lead: "2031–2050-re {city} ({country}) várhatóan {direction} válik: az éves csapadék körülbelül {annPct}-kal változik ({base} → {fut} mm/év), miközben a nagy esőzésű napok évente {heavyDelta}-val változnak. Az évszakos eloszlás akkor is eltolódik, amikor az éves összeg alig mozdul. Egy {models} modellből álló sokaság alapján.",
+    lead: "2031–2050-re {city} ({country}) várhatóan {direction} lesz: az éves csapadék körülbelül {annPct}-kal változik ({base} → {fut} mm/év), miközben a nagy esőzésű napok évente {heavyDelta}-val változnak. Az évszakos eloszlás akkor is eltolódik, amikor az éves összeg alig mozdul. Egy {models} modellből álló sokaság alapján.",
     headline: "Éves csapadék 2031–2050-re",
     directionLine: "{direction} · a {models} modell {pct}%-a egyetért az irányban",
     seasonShift: "Évszakos csapadékeltolódás",
@@ -114,7 +114,7 @@ export const hu: ClimateChangeDict = {
     totalVsIntensityNote: "Még ha az éves összeg alig mozdul is, az eső kevesebb, hevesebb zápor formájában eshet. A tipikus év összehasonlítása most és évszázad közepén:",
     wetter: "csapadékosabb", drier: "szárazabb", aboutSame: "összességében nagyjából ugyanolyan csapadékos",
     faq: [
-      { q: "Csapadékosabb vagy szárazabb lesz {city} 2050-re?", a: "{city} városa várhatóan {direction} válik — az éves csapadék 2031–2050-re körülbelül {annPct}-kal változik, évente nagyjából {base} mm-ről {fut} mm-re (modelltartomány {low}–{high} mm)." },
+      { q: "Csapadékosabb vagy szárazabb lesz {city} 2050-re?", a: "{city} városa várhatóan {direction} lesz — az éves csapadék 2031–2050-re körülbelül {annPct}-kal változik, évente nagyjából {base} mm-ről {fut} mm-re (modelltartomány {low}–{high} mm)." },
       { q: "Nő-e a heves esőzés {city} városában?", a: "A nagy esőzésű napok (20 mm vagy több) várhatóan évente körülbelül {heavyDelta}-val, az év legcsapadékosabb egyetlen napja pedig {rxDelta} mm-rel változik — a melegebb légkör több nedvességet tart meg, így a záporok akkor is intenzívebbé válnak, ahol az éves összegek változatlanok." },
       { q: "Hogyan tolódik el a csapadék évszakonként {city} városában?", a: "{seasonList} — az egyes évszakok teljes csapadékának becsült változása 2031–2050-re." },
       { q: "A kevesebb eső aszálykockázatot jelent?", a: "Az alacsonyabb összegek több hőséggel párosulva növelik a párolgást és a száraz időszakok kockázatát; a több nagy esőzésű nap növeli a villámárvíz kockázatát. Mindkettő együtt emelkedhet, ahogy a csapadék kevesebb, hevesebb eseménybe sűrűsödik — ezért az évszakos és intenzitásmutatók éppolyan fontosak, mint az éves összeg." },

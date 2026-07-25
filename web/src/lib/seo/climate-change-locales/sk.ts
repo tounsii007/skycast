@@ -4,7 +4,7 @@ export const sk: ClimateChangeDict = {
   nav: { overview: "Prehľad", temperature: "Teplota", heatRisk: "Riziko horúčav", rainfall: "Zrážky", climate: "Klíma", home: "Domov" },
   warming: { modest: "mierne", moderate: "stredné", strong: "výrazné", severe: "závažné" },
   heat: {
-    low: "nízke", moderate: "stredné", high: "vysoké", veryHigh: "veľmi vysoké",
+    low: "nízka", moderate: "stredná", high: "vysoká", veryHigh: "veľmi vysoká",
     lowNote: "extrémne horúčavy zostávajú zriedkavé",
     moderateNote: "horúce obdobia sa stávajú bežnou súčasťou leta",
     highNote: "vo väčšine liet sa očakávajú dlhotrvajúce horúčavy a teplé noci",
@@ -26,7 +26,7 @@ export const sk: ClimateChangeDict = {
   },
   method: {
     title: "Ako vznikajú tieto projekcie",
-    body: "Hodnoty porovnávajú budúce obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} klimatických modelov CMIP6 s vysokým rozlíšením, štatisticky zjemnených na približne 10 km a korigovaných na skreslenie voči ERA5-Land. Každý ukazovateľ sa počíta zvlášť pre každý model a následne sa spriemeruje zmena model po modeli — tým, že sa najprv vypočíta rozdiel, sa vyruší systematické skreslenie každého modelu, takže projektovaná zmena je oveľa spoľahlivejšia než absolútna hodnota ktoréhokoľvek jednotlivého modelu. „Rozsah modelov“ zobrazený na každej karte je rozptyl medzi jednotlivými modelmi, čestné vyjadrenie neistoty; „zhoda“ udáva, koľko z nich sa zhoduje na smere zmeny. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
+    body: "Hodnoty porovnávajú budúce obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} klimatických modelov CMIP6 s vysokým rozlíšením, štatisticky zjemnených na približne 10 km a korigovaných na skreslenie voči ERA5-Land. Každý ukazovateľ sa počíta zvlášť pre každý model a následne sa spriemeruje zmena model po modeli — tým, že sa najprv vypočíta rozdiel, sa vyruší systematické skreslenie každého modelu, takže projektovaná zmena je oveľa spoľahlivejšia než absolútna hodnota ktoréhokoľvek jednotlivého modelu. „Rozsah modelov“ zobrazený na každej karte je rozptyl medzi jednotlivými modelmi, úprimné vyjadrenie neistoty; „zhoda“ udáva, koľko z nich sa zhoduje na smere zmeny. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
   },
   explore: { title: "Preskúmajte {city}", currentClimate: "Aktuálna klíma a rekordy", forecast: "Predpoveď počasia", bestTime: "Najlepší čas na návštevu" },
   footer: {
@@ -99,7 +99,7 @@ export const sk: ClimateChangeDict = {
       { q: "Koľko horúcich dní bude mať {city} do roku 2050?", a: "V meste {city} sa predpokladá približne {hotFut} horúcich dní ročne (nad 30 °C) do obdobia 2031–2050, oproti {hotBase} v referenčnom období 1991–2020 — zmena o {hotDelta} ročne (rozsah modelov {low} až {high})." },
       { q: "Budú noci v meste {city} teplejšie?", a: "Áno. Tropické noci (nad 20 °C) sa podľa projekcií zmenia približne o {tropDelta} ročne, z {tropBase} na {tropFut} — teplé noci dávajú telu počas horúčav menej príležitosti na zotavenie." },
       { q: "Vzrastie v meste {city} potreba chladenia a klimatizácie?", a: "Chladiace denostupne — zástupný ukazovateľ potreby klimatizácie — sa podľa projekcií zmenia približne o {cddPct} do obdobia 2031–2050, zatiaľ čo potreba vykurovania klesá ({hddPct} vykurovacích denostupňov)." },
-      { q: "Ubúda v meste {city} aj chladu?", a: "Áno — mrazové noci sa menia približne o {frostDelta} ročne a ľadové dni (zostávajúce pod 0 °C) o {iceDelta}, takže zimy sa zmierňujú, kým letá zosilnievajú." },
+      { q: "Ubúda v meste {city} aj chladu?", a: "Áno — mrazové noci sa menia približne o {frostDelta} ročne a ľadové dni (zostávajúce pod 0 °C) o {iceDelta}, takže zimy sa zmierňujú, kým letá naberajú na intenzite." },
     ],
   },
   rainfall: {
@@ -115,7 +115,7 @@ export const sk: ClimateChangeDict = {
     wetter: "vlhkejšie", drier: "suchšie", aboutSame: "celkovo približne rovnako vlhko",
     faq: [
       { q: "Bude v meste {city} do roku 2050 vlhkejšie alebo suchšie?", a: "V meste {city} sa predpokladá, že bude {direction} — ročné zrážky sa zmenia približne o {annPct} do obdobia 2031–2050, zhruba z {base} mm na {fut} mm ročne (rozsah modelov {low} až {high} mm)." },
-      { q: "Vzrastú v meste {city} prívalové zrážky?", a: "Dni s prívalovými zrážkami (20 mm a viac) sa podľa projekcií zmenia približne o {heavyDelta} ročne a najdaždivejší jednotlivý deň roka o {rxDelta} mm — teplejšia atmosféra zadrží viac vlhkosti, takže lejaky majú tendenciu zosilnievať aj tam, kde sú ročné úhrny stabilné." },
+      { q: "Vzrastú v meste {city} prívalové zrážky?", a: "Dni s prívalovými zrážkami (20 mm a viac) sa podľa projekcií zmenia približne o {heavyDelta} ročne a najdaždivejší jednotlivý deň roka o {rxDelta} mm — teplejšia atmosféra pojme viac vlhkosti, takže lejaky majú tendenciu zosilnievať aj tam, kde sú ročné úhrny stabilné." },
       { q: "Ako sa v meste {city} posúvajú zrážky podľa sezóny?", a: "{seasonList} — projektovaná zmena celkových zrážok v každej sezóne do obdobia 2031–2050." },
       { q: "Znamená menej dažďa riziko sucha?", a: "Nižšie úhrny v kombinácii s väčšou horúčavou zvyšujú výpar a riziko suchých období; vyšší počet dní s prívalovými zrážkami zvyšuje riziko bleskových povodní. Oba javy môžu narastať súčasne, keď sa zrážky koncentrujú do menšieho počtu silnejších udalostí — a práve preto sú sezónne ukazovatele a ukazovatele intenzity rovnako dôležité ako ročný úhrn." },
     ],

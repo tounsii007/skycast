@@ -4,10 +4,10 @@ export const hr: ClimateChangeDict = {
   nav: { overview: "Pregled", temperature: "Temperatura", heatRisk: "Rizik od vrućina", rainfall: "Oborine", climate: "Klima", home: "Početna" },
   warming: { modest: "blago", moderate: "umjereno", strong: "izraženo", severe: "ekstremno" },
   heat: {
-    low: "nizak", moderate: "umjeren", high: "visok", veryHigh: "vrlo visok",
+    low: "niska", moderate: "umjerena", high: "visoka", veryHigh: "vrlo visoka",
     lowNote: "ekstremne vrućine ostaju rijetke",
-    moderateNote: "vrući valovi postaju redovita pojava tijekom ljeta",
-    highNote: "dugotrajne vrućine i tople noći očekuju se većinu ljeta",
+    moderateNote: "toplinski valovi postaju redovita pojava tijekom ljeta",
+    highNote: "dugotrajne vrućine i tople noći očekuju se gotovo svako ljeto",
     veryHighNote: "postojana ekstremna vrućina i česte tropske noći",
   },
   ui: {
@@ -38,8 +38,8 @@ export const hr: ClimateChangeDict = {
     hotDays: "Vrući dani", hotDaysSub: "Dani iznad 30 °C, godišnje",
     summerDays: "Ljetni dani", summerDaysSub: "Dani iznad 25 °C, godišnje",
     tropicalNights: "Tropske noći", tropicalNightsSub: "Noći iznad 20 °C, godišnje",
-    frostDays: "Ledeni dani", frostDaysSub: "Noći ispod 0 °C, godišnje",
-    iceDays: "Studeni dani", iceDaysSub: "Dani ispod 0 °C, godišnje",
+    frostDays: "Mrazni dani", frostDaysSub: "Noći ispod 0 °C, godišnje",
+    iceDays: "Ledeni dani", iceDaysSub: "Dani ispod 0 °C, godišnje",
     annualRain: "Godišnja količina oborina", annualRainSub: "Ukupno godišnje",
     heavyRain: "Dani s obilnom kišom", heavyRainSub: "Dani s ≥ 20 mm, godišnje",
     wetDays: "Kišni dani", wetDaysSub: "Dani s ≥ 1 mm, godišnje",
@@ -56,7 +56,7 @@ export const hr: ClimateChangeDict = {
     modelRangeLine: "Raspon modela {low}°C do {high}°C · {pct}% od {models} modela slaže se · {category} zatopljenje",
     whatChanges: "Što se mijenja u gradu {city}",
     trajectoryTitle: "Godišnja temperatura, 1991. → 2050.",
-    trajectoryNote: "Isprekidane linije označavaju srednji prosjek referentnog razdoblja 1991–2020. ({baseline}°C) i projicirani prosjek 2031–2050. ({future}°C). Desetljeće 2021–2030. izostavljeno je kako bi usporedba bila jasan kontrast referentnog razdoblja i budućnosti.",
+    trajectoryNote: "Isprekidane linije označavaju prosjek referentnog razdoblja 1991–2020. ({baseline}°C) i projicirani prosjek 2031–2050. ({future}°C). Desetljeće 2021–2030. izostavljeno je kako bi usporedba bila jasan kontrast referentnog razdoblja i budućnosti.",
     seasonTitle: "Koje se godišnje doba najviše zagrijava",
     faq: [
       { q: "Hoće li grad {city} postati topliji do 2050.?", a: "Da. Do 2031–2050. predviđa se da će godišnja srednja temperatura u gradu {city} porasti za otprilike {delta} °C u usporedbi s referentnim razdobljem 1991–2020. (raspon modela {low} do {high} °C), na temelju klimatskog ansambla od {models} modela — {category} zatopljenje." },
@@ -99,7 +99,7 @@ export const hr: ClimateChangeDict = {
       { q: "Koliko će vrućih dana imati {city} do 2050.?", a: "Predviđa se da će {city} dosegnuti otprilike {hotFut} vrućih dana godišnje (iznad 30 °C) do 2031–2050., u porastu s {hotBase} u referentnom razdoblju 1991–2020. — promjena od {hotDelta} godišnje (raspon modela {low} do {high})." },
       { q: "Hoće li noći postati toplije u gradu {city}?", a: "Da. Predviđa se da će se tropske noći (koje ostaju iznad 20 °C) promijeniti za otprilike {tropDelta} godišnje, s {tropBase} na {tropFut} — tople noći daju tijelu manje prilike za oporavak tijekom toplinskih valova." },
       { q: "Hoće li porasti potražnja za hlađenjem i klimatizacijom u gradu {city}?", a: "Stupanj-dani hlađenja — pokazatelj potražnje za klimatizacijom — predviđa se da će se promijeniti za otprilike {cddPct} do 2031–2050., dok potražnja za grijanjem pada ({hddPct} stupanj-dana grijanja)." },
-      { q: "Postaje li {city} i manje hladan?", a: "Da — mrazne noći mijenjaju se za otprilike {frostDelta} godišnje, a studeni dani (koji ostaju ispod 0 °C) za {iceDelta}, pa zime blaže dok ljeta jačaju." },
+      { q: "Postaje li {city} i manje hladan?", a: "Da — mrazne noći mijenjaju se za otprilike {frostDelta} godišnje, a ledeni dani (koji ostaju ispod 0 °C) za {iceDelta}, pa zime postaju blaže dok ljeta jačaju." },
     ],
   },
   rainfall: {

@@ -112,7 +112,7 @@ export const vi: ClimateChangeDict = {
     indicators: "Các chỉ số lượng mưa & cường độ",
     totalVsIntensity: "Tổng lượng so với cường độ",
     totalVsIntensityNote: "Ngay cả khi tổng lượng năm gần như không đổi, mưa có thể trút xuống trong ít đợt hơn nhưng dữ dội hơn. So sánh một năm điển hình hiện nay và giữa thế kỷ:",
-    wetter: "ẩm hơn", drier: "khô hơn", aboutSame: "nhìn chung ẩm ngang mức cũ",
+    wetter: "ẩm hơn", drier: "khô hơn", aboutSame: "ẩm ngang mức cũ về tổng thể",
     faq: [
       { q: "{city} sẽ ẩm hơn hay khô hơn vào năm 2050?", a: "{city} được dự tính trở nên {direction} — lượng mưa năm thay đổi khoảng {annPct} đến 2031–2050, từ khoảng {base} mm lên {fut} mm mỗi năm (khoảng mô hình {low} đến {high} mm)." },
       { q: "Mưa lớn có tăng lên tại {city} không?", a: "Số ngày mưa lớn (từ 20 mm trở lên) được dự tính thay đổi khoảng {heavyDelta} mỗi năm, và ngày mưa nhiều nhất trong năm thay đổi {rxDelta} mm — bầu khí quyển ấm hơn giữ nhiều hơi ẩm hơn, nên các trận mưa có xu hướng dữ dội hơn ngay cả ở nơi tổng lượng mưa năm không đổi." },

@@ -2,9 +2,9 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const is: ClimateChangeDict = {
   nav: { overview: "Yfirlit", temperature: "Hitastig", heatRisk: "Hitaáhætta", rainfall: "Úrkoma", climate: "Loftslag", home: "Forsíða" },
-  warming: { modest: "hófleg", moderate: "meðal", strong: "mikil", severe: "alvarleg" },
+  warming: { modest: "hófleg", moderate: "meðalmikil", strong: "mikil", severe: "alvarleg" },
   heat: {
-    low: "lítil", moderate: "meðal", high: "mikil", veryHigh: "mjög mikil",
+    low: "lítið", moderate: "meðalmikið", high: "mikið", veryHigh: "mjög mikið",
     lowNote: "öfgahiti er áfram sjaldgæfur",
     moderateNote: "hitabylgjur verða fastur liður á sumrin",
     highNote: "langvarandi hiti og heitar nætur eru líklegar flest sumur",
@@ -44,7 +44,7 @@ export const is: ClimateChangeDict = {
     heavyRain: "Stórrigningardagar", heavyRainSub: "Dagar með ≥ 20 mm, á ári",
     wetDays: "Úrkomudagar", wetDaysSub: "Dagar með ≥ 1 mm, á ári",
     wettestDay: "Blautasti dagur", wettestDaySub: "Hámarksúrkoma eins dags á ári (Rx1day)",
-    warmSeasonRain: "Úrkoma á hlýja árstíðnum", coldSeasonRain: "Úrkoma á kalda árstíðnum", seasonTotal: "{months} samtals",
+    warmSeasonRain: "Úrkoma á hlýju árstíðinni", coldSeasonRain: "Úrkoma á köldu árstíðinni", seasonTotal: "{months} samtals",
     coolingDemand: "Kæliþörf", coolingDemandSub: "Kælidaggráður (grunnur 18 °C)",
     heatingDemand: "Hitunarþörf", heatingDemandSub: "Hitunardaggráður (grunnur 18 °C)",
   },
@@ -85,7 +85,7 @@ export const is: ClimateChangeDict = {
     ],
   },
   heatRisk: {
-    h1: "Framtíðar hitaáhætta í {city}",
+    h1: "Framtíðarhitaáhætta í {city}",
     lead: "Fyrir 2031–2050 er spáð að {city}, {country} sjái um það bil {hotFut} heita daga (yfir 30 °C) og {tropFut} hitabeltisnætur (yfir 20 °C) á ári — upp frá {hotBase} og {tropBase} í grunnviðmiðinu 1991–2020. Spáð hitaálag: {heatClass}. Byggt á safni {models} líkana.",
     exposureLabel: "Spáð hitaálag fyrir 2031–2050",
     exposureIn: "Í {city}, {note}.",
@@ -115,9 +115,9 @@ export const is: ClimateChangeDict = {
     wetter: "blautara", drier: "þurrara", aboutSame: "svipað blautt í heildina",
     faq: [
       { q: "Verður {city} blautara eða þurrara fyrir 2050?", a: "Spáð er að {city} verði {direction} — ársúrkoma breytist um um það bil {annPct} fyrir 2031–2050, úr um það bil {base} mm í {fut} mm á ári (líkanabil {low} til {high} mm)." },
-      { q: "Eykst mikil rigning í {city}?", a: "Spáð er að stórrigningardagar (20 mm eða meira) breytist um um það bil {heavyDelta} á ári, og blautasti stakidagur ársins um {rxDelta} mm — hlýrra andrúmsloft heldur meiri raka, svo úrhelli hefur tilhneigingu til að magnast jafnvel þar sem ársheildir standa í stað." },
+      { q: "Eykst mikil rigning í {city}?", a: "Spáð er að stórrigningardagar (20 mm eða meira) breytist um um það bil {heavyDelta} á ári, og blautasti staki dagur ársins um {rxDelta} mm — hlýrra andrúmsloft heldur meiri raka, svo úrhelli hefur tilhneigingu til að magnast jafnvel þar sem ársheildir standa í stað." },
       { q: "Hvernig breytist úrkoma eftir árstíð í {city}?", a: "{seasonList} — spáð breyting á heildarúrkomu hverrar árstíðar fyrir 2031–2050." },
-      { q: "Þýðir minni rigning þurrkaáhætta?", a: "Lægri heildir ásamt meiri hita auka uppgufun og áhættu á þurrkakeflum; fleiri stórrigningardagar auka áhættu á skyndiflóðum. Bæði geta aukist samtímis þegar úrkoman þjappast í færri og ákafari atburði — þess vegna skipta árstíða- og ákafamælikvarðar jafn miklu máli og ársheildin." },
+      { q: "Þýðir minni rigning þurrkaáhætta?", a: "Lægri heildir ásamt meiri hita auka uppgufun og áhættu á þurrkaköflum; fleiri stórrigningardagar auka áhættu á skyndiflóðum. Bæði geta aukist samtímis þegar úrkoman þjappast í færri og ákafari atburði — þess vegna skipta árstíða- og ákafamælikvarðar jafn miklu máli og ársheildin." },
     ],
   },
   seasons: { DJF: "des–feb", MAM: "mar–maí", JJA: "jún–ágú", SON: "sep–nóv" },

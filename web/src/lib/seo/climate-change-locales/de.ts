@@ -2,7 +2,7 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const de: ClimateChangeDict = {
   nav: { overview: "Überblick", temperature: "Temperatur", heatRisk: "Hitzerisiko", rainfall: "Niederschlag", climate: "Klima", home: "Start" },
-  warming: { modest: "gering", moderate: "moderat", strong: "stark", severe: "gravierend" },
+  warming: { modest: "geringe", moderate: "moderate", strong: "starke", severe: "gravierende" },
   heat: {
     low: "niedrig", moderate: "moderat", high: "hoch", veryHigh: "sehr hoch",
     lowNote: "extreme Hitze bleibt selten",
@@ -50,7 +50,7 @@ export const de: ClimateChangeDict = {
   },
   future: {
     h1: "Klimawandel in {city} bis 2050",
-    lead: "Bis 2031–2050 wird sich {city}, {country} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 erwärmen — {category} Erwärmung — mit {hotDays} mehr heißen Tagen pro Jahr und einer Änderung des Jahresniederschlags von etwa {precipPct}. Basierend auf einem Klimaensemble aus {models} Modellen.",
+    lead: "Bis 2031–2050 wird sich {city}, {country} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 erwärmen — {category} Erwärmung — mit {hotDays} zusätzlichen heißen Tagen pro Jahr und einer Änderung des Jahresniederschlags von etwa {precipPct}. Basierend auf einem Klimaensemble aus {models} Modellen.",
     headlineWarming: "Projizierte Erwärmung bis 2031–2050",
     vsBaseline: "gegenüber 1991–2020",
     modelRangeLine: "Modellspanne {low} °C bis {high} °C · {pct}% von {models} Modellen einig · {category} Erwärmung",
@@ -62,7 +62,7 @@ export const de: ClimateChangeDict = {
       { q: "Wird es in {city} bis 2050 heißer?", a: "Ja. Bis 2031–2050 wird die Jahresmitteltemperatur in {city} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 steigen (Modellspanne {low} bis {high} °C), basierend auf einem Klimaensemble aus {models} Modellen — {category} Erwärmung." },
       { q: "Wie viele zusätzliche heiße Tage wird {city} haben?", a: "In {city} sind bis 2031–2050 etwa {hotDelta} heiße Tage (über 30 °C) pro Jahr zu erwarten, ein Anstieg von rund {hotBase} auf {hotFut} pro Jahr. Tropennächte (über 20 °C) ändern sich um etwa {tropDelta} pro Jahr." },
       { q: "Wird {city} feuchter oder trockener?", a: "Der Jahresniederschlag in {city} wird sich bis 2031–2050 voraussichtlich um etwa {precipPct} ändern (von etwa {precipBase} mm auf {precipFut} mm pro Jahr). Die saisonale Verteilung verschiebt sich selbst dort, wo sich die Jahressumme kaum bewegt." },
-      { q: "Wie zuverlässig sind diese Projektionen?", a: "Sie stammen aus {models} unabhängigen hochauflösenden Klimamodellen. Jeder Indikator wird pro Modell berechnet und die Änderungen gemittelt, sodass sich Einzelmodell-Biase aufheben; die Modellspanne bei jedem Wert zeigt die verbleibende Unsicherheit. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr." },
+      { q: "Wie zuverlässig sind diese Projektionen?", a: "Sie stammen aus {models} unabhängigen hochauflösenden Klimamodellen. Jeder Indikator wird pro Modell berechnet und die Änderungen gemittelt, sodass sich systematische Verzerrungen einzelner Modelle aufheben; die Modellspanne bei jedem Wert zeigt die verbleibende Unsicherheit. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr." },
     ],
   },
   temperature: {
@@ -88,7 +88,7 @@ export const de: ClimateChangeDict = {
     h1: "Künftiges Hitzerisiko in {city}",
     lead: "Bis 2031–2050 sind in {city}, {country} voraussichtlich etwa {hotFut} heiße Tage (über 30 °C) und {tropFut} Tropennächte (über 20 °C) pro Jahr zu erwarten — gegenüber {hotBase} und {tropBase} im Referenzzeitraum 1991–2020. Projizierte Hitzebelastung: {heatClass}. Basierend auf einem Ensemble aus {models} Modellen.",
     exposureLabel: "Projizierte Hitzebelastung bis 2031–2050",
-    exposureIn: "In {city} {note}.",
+    exposureIn: "In {city} gilt: {note}.",
     hotDaysUnit: "heiße Tage / Jahr",
     nightsUnit: "Tropennächte / Jahr",
     typicalYear: "Ein typisches Jahr in {city}: heute vs. Jahrhundertmitte",
@@ -97,9 +97,9 @@ export const de: ClimateChangeDict = {
     agreeBody: "Über die {models} Modelle reicht die Änderung der heißen Tage pro Jahr von {low} bis {high}. Der Balken zeigt diese Streuung mit markiertem Ensemble-Mittel.",
     faq: [
       { q: "Wie viele heiße Tage wird {city} bis 2050 haben?", a: "In {city} sind bis 2031–2050 voraussichtlich etwa {hotFut} heiße Tage pro Jahr (über 30 °C) zu erwarten, gegenüber {hotBase} im Referenzzeitraum 1991–2020 — eine Änderung von {hotDelta} pro Jahr (Modellspanne {low} bis {high})." },
-      { q: "Werden die Nächte in {city} heißer?", a: "Ja. Tropennächte (über 20 °C bleibend) ändern sich voraussichtlich um etwa {tropDelta} pro Jahr, von {tropBase} auf {tropFut} — warme Nächte geben dem Körper während Hitzewellen weniger Gelegenheit zur Erholung." },
+      { q: "Werden die Nächte in {city} heißer?", a: "Ja. Tropennächte (durchgehend über 20 °C) ändern sich voraussichtlich um etwa {tropDelta} pro Jahr, von {tropBase} auf {tropFut} — warme Nächte geben dem Körper während Hitzewellen weniger Gelegenheit zur Erholung." },
       { q: "Steigt in {city} der Kühl- und Klimatisierungsbedarf?", a: "Kühlgradtage — ein Näherungswert für den Klimatisierungsbedarf — ändern sich bis 2031–2050 voraussichtlich um etwa {cddPct}, während der Heizbedarf sinkt ({hddPct} Heizgradtage)." },
-      { q: "Wird {city} auch weniger kalt?", a: "Ja — Frostnächte ändern sich um etwa {frostDelta} pro Jahr und Eistage (unter 0 °C bleibend) um {iceDelta}, sodass die Winter milder werden, während sich die Sommer verschärfen." },
+      { q: "Wird {city} auch weniger kalt?", a: "Ja — Frostnächte ändern sich um etwa {frostDelta} pro Jahr und Eistage (durchgehend unter 0 °C) um {iceDelta}, sodass die Winter milder werden, während sich die Sommer verschärfen." },
     ],
   },
   rainfall: {

@@ -57,7 +57,7 @@ export const nb: ClimateChangeDict = {
     whatChanges: "Hva som endrer seg i {city}",
     trajectoryTitle: "Årlig temperatur, 1991 → 2050",
     trajectoryNote: "Stiplede linjer markerer gjennomsnittet for basisperioden 1991–2020 ({baseline} °C) og det framskrevne gjennomsnittet for 2031–2050 ({future} °C). Tiåret 2021–2030 er utelatt slik at sammenligningen blir en ren kontrast mellom basisperiode og framtid.",
-    seasonTitle: "Hvilken årstid blir mest oppvarmet",
+    seasonTitle: "Hvilken årstid varmes mest opp",
     faq: [
       { q: "Blir {city} varmere innen 2050?", a: "Ja. Innen 2031–2050 er den årlige gjennomsnittstemperaturen i {city} framskrevet å stige med om lag {delta} °C sammenlignet med basisperioden 1991–2020 (modellspenn {low} til {high} °C), basert på et klimaensemble med {models} modeller — {category} oppvarming." },
       { q: "Hvor mange flere varme dager får {city}?", a: "{city} er framskrevet å få om lag {hotDelta} varme dager (over 30 °C) per år innen 2031–2050, en økning fra rundt {hotBase} til {hotFut} i året. Tropenetter (over 20 °C) endrer seg med om lag {tropDelta} per år." },
@@ -79,7 +79,7 @@ export const nb: ClimateChangeDict = {
     bringsTitle: "Hva oppvarmingen fører med seg",
     faq: [
       { q: "Hvor mye varmere blir {city} innen 2050?", a: "Den årlige gjennomsnittstemperaturen i {city} er framskrevet å stige med om lag {delta} °C innen 2031–2050 mot basisperioden 1991–2020, med et modellspenn på {low} til {high} °C på tvers av de {models} modellene." },
-      { q: "Hvilken årstid blir mest oppvarmet i {city}?", a: "{seasonLong} viser den største framskrevne oppvarmingen — om lag {seasonDelta} °C — en økning fra rundt {seasonBase} °C til {seasonFut} °C." },
+      { q: "Hvilken årstid varmes mest opp i {city}?", a: "{seasonLong} viser den største framskrevne oppvarmingen — om lag {seasonDelta} °C — en økning fra rundt {seasonBase} °C til {seasonFut} °C." },
       { q: "Hva betyr oppvarmingen for {city}?", a: "Varmere år gir flere varme dager ({hotDelta} per år, over 30 °C) og færre frostnetter ({frostDelta} per år, under 0 °C) innen midten av århundret." },
       { q: "Er disse tallene en værmelding?", a: "Nei — de er klimaframskrivninger: det sannsynlige gjennomsnittsklimaet for perioden 2031–2050, fra et ensemble på {models} modeller, ikke en prognose for et enkelt år. Enkeltår vil fortsatt variere rundt denne trenden." },
     ],
@@ -117,7 +117,7 @@ export const nb: ClimateChangeDict = {
       { q: "Blir {city} våtere eller tørrere innen 2050?", a: "{city} er framskrevet å bli {direction} — årlig nedbør endrer seg med om lag {annPct} innen 2031–2050, fra rundt {base} mm til {fut} mm i året (modellspenn {low} til {high} mm)." },
       { q: "Vil kraftig nedbør øke i {city}?", a: "Dager med kraftig nedbør (20 mm eller mer) er framskrevet å endre seg med om lag {heavyDelta} per år, og årets våteste enkeltdøgn med {rxDelta} mm — en varmere atmosfære holder mer fuktighet, så styrtregn har en tendens til å bli kraftigere selv der årstotalene er uendret." },
       { q: "Hvordan forskyver nedbøren seg etter årstid i {city}?", a: "{seasonList} — den framskrevne endringen i hver årstids totale nedbør innen 2031–2050." },
-      { q: "Betyr mindre regn tørkerisiko?", a: "Lavere totaler kombinert med mer varme øker fordampning og risiko for tørkeperioder; flere dager med kraftig nedbør øker risikoen for flomskred. Begge kan øke samtidig når nedbøren konsentreres i færre og kraftigere hendelser — derfor betyr sesong- og intensitetsmål like mye som årstotalen." },
+      { q: "Betyr mindre regn tørkerisiko?", a: "Lavere totaler kombinert med mer varme øker fordampning og risiko for tørkeperioder; flere dager med kraftig nedbør øker risikoen for styrtflom. Begge kan øke samtidig når nedbøren konsentreres i færre og kraftigere hendelser — derfor betyr sesong- og intensitetsmål like mye som årstotalen." },
     ],
   },
   seasons: { DJF: "des–feb", MAM: "mar–mai", JJA: "jun–aug", SON: "sep–nov" },

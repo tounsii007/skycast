@@ -2,7 +2,7 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const nl: ClimateChangeDict = {
   nav: { overview: "Overzicht", temperature: "Temperatuur", heatRisk: "Hitterisico", rainfall: "Neerslag", climate: "Klimaat", home: "Home" },
-  warming: { modest: "beperkt", moderate: "matig", strong: "sterk", severe: "ernstig" },
+  warming: { modest: "bescheiden", moderate: "matige", strong: "sterke", severe: "ernstige" },
   heat: {
     low: "laag", moderate: "matig", high: "hoog", veryHigh: "zeer hoog",
     lowNote: "extreme hitte blijft zeldzaam",

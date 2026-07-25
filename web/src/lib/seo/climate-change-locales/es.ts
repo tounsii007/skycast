@@ -4,7 +4,7 @@ export const es: ClimateChangeDict = {
   nav: { overview: "Resumen", temperature: "Temperatura", heatRisk: "Riesgo de calor", rainfall: "Precipitación", climate: "Clima", home: "Inicio" },
   warming: { modest: "leve", moderate: "moderado", strong: "acusado", severe: "grave" },
   heat: {
-    low: "bajo", moderate: "moderado", high: "alto", veryHigh: "muy alto",
+    low: "baja", moderate: "moderada", high: "alta", veryHigh: "muy alta",
     lowNote: "el calor extremo sigue siendo raro",
     moderateNote: "las olas de calor se convierten en un rasgo habitual del verano",
     highNote: "se esperan calores prolongados y noches cálidas casi todos los veranos",

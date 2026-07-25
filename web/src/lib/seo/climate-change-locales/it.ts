@@ -2,9 +2,9 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const it: ClimateChangeDict = {
   nav: { overview: "Panoramica", temperature: "Temperatura", heatRisk: "Rischio caldo", rainfall: "Precipitazioni", climate: "Clima", home: "Home" },
-  warming: { modest: "modesto", moderate: "moderato", strong: "forte", severe: "severo" },
+  warming: { modest: "modesto", moderate: "moderato", strong: "forte", severe: "grave" },
   heat: {
-    low: "basso", moderate: "moderato", high: "alto", veryHigh: "molto alto",
+    low: "bassa", moderate: "moderata", high: "alta", veryHigh: "molto alta",
     lowNote: "il caldo estremo resta raro",
     moderateNote: "le ondate di calore diventano una caratteristica ricorrente dell'estate",
     highNote: "caldo prolungato e notti calde sono attesi nella maggior parte delle estati",
@@ -28,7 +28,7 @@ export const it: ClimateChangeDict = {
     title: "Come vengono elaborate queste proiezioni",
     body: "I valori confrontano il periodo futuro 2031–2050 con il periodo di riferimento WMO 1991–2020, utilizzando un insieme di {models} modelli climatici CMIP6 ad alta risoluzione, ridotti di scala statisticamente a circa 10 km e corretti per il bias rispetto a ERA5-Land. Ogni indicatore è calcolato separatamente per ciascun modello e poi la variazione modello per modello viene mediata: calcolare prima la differenza annulla il bias sistematico di ogni modello, così la variazione proiettata è molto più robusta del valore assoluto di un singolo modello. L'\"intervallo dei modelli\" mostrato su ciascuna scheda è la dispersione tra i singoli modelli, una misura onesta dell'incertezza; la \"concordanza\" indica quanti di essi concordano sulla direzione del cambiamento. Le proiezioni descrivono un clima di metà secolo plausibile, non una previsione per un anno specifico.",
   },
-  explore: { title: "Esplora {city}", currentClimate: "Clima attuale e record", forecast: "Previsioni meteo", bestTime: "Periodo migliore per visitare" },
+  explore: { title: "Esplora {city}", currentClimate: "Clima attuale e record", forecast: "Previsioni meteo", bestTime: "Periodo migliore per la visita" },
   footer: {
     sources: "Proiezioni da un insieme di {models} modelli climatici CMIP6 ridotti di scala · Dati: Open-Meteo Climate API (HighResMIP / CMIP6)",
     computed: "calcolato {when}",
@@ -112,7 +112,7 @@ export const it: ClimateChangeDict = {
     indicators: "Indicatori di precipitazioni e intensità",
     totalVsIntensity: "Totale e intensità",
     totalVsIntensityNote: "Anche quando il totale annuale cambia appena, la pioggia può cadere in rovesci meno numerosi e più intensi. Confrontando l'anno tipico di oggi e di metà secolo:",
-    wetter: "più piovoso", drier: "più secco", aboutSame: "complessivamente altrettanto piovoso",
+    wetter: "più piovosa", drier: "più secca", aboutSame: "complessivamente altrettanto piovosa",
     faq: [
       { q: "{city} diventerà più piovosa o più secca entro il 2050?", a: "{city} dovrebbe diventare {direction} — le precipitazioni annuali variano di circa {annPct} entro il 2031–2050, da circa {base} mm a {fut} mm all'anno (intervallo dei modelli da {low} a {high} mm)." },
       { q: "Le piogge intense aumenteranno a {city}?", a: "I giorni di pioggia intensa (20 mm o più) dovrebbero variare di circa {heavyDelta} all'anno, e il giorno più piovoso dell'anno di {rxDelta} mm — un'atmosfera più calda trattiene più umidità, così i rovesci tendono a intensificarsi anche dove i totali annuali restano piatti." },

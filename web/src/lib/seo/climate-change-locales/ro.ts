@@ -62,7 +62,7 @@ export const ro: ClimateChangeDict = {
       { q: "Va deveni {city} mai cald până în 2050?", a: "Da. Până în 2031–2050, temperatura medie anuală în {city} este proiectată să crească cu aproximativ {delta} °C față de perioada de referință 1991–2020 (interval de modele de la {low} la {high} °C), bazat pe un ansamblu climatic de {models} modele — încălzire {category}." },
       { q: "Cu câte zile caniculare în plus va avea {city}?", a: "{city} este proiectat să aibă aproximativ {hotDelta} zile caniculare (peste 30 °C) pe an până în 2031–2050, crescând de la aproximativ {hotBase} la {hotFut} pe an. Nopțile tropicale (peste 20 °C) variază cu aproximativ {tropDelta} pe an." },
       { q: "Va deveni {city} mai umed sau mai uscat?", a: "Precipitațiile anuale în {city} sunt proiectate să varieze cu aproximativ {precipPct} până în 2031–2050 (de la aproximativ {precipBase} mm la {precipFut} mm pe an). Echilibrul sezonier se modifică chiar și acolo unde totalul anual abia se schimbă." },
-      { q: "Cât de fiabile sunt aceste proiecții?", a: "Provin din {models} modele climatice independente de înaltă rezoluție. Fiecare indicator este calculat pe fiecare model, iar variațiile sunt mediate, astfel încât biasurile modelelor individuale se anulează; intervalul de modele de pe fiecare cifră arată incertitudinea rămasă. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un an anume." },
+      { q: "Cât de fiabile sunt aceste proiecții?", a: "Provin din {models} modele climatice independente de înaltă rezoluție. Fiecare indicator este calculat pentru fiecare model, iar variațiile sunt mediate, astfel încât biasurile modelelor individuale se anulează; intervalul de modele de pe fiecare grafic arată incertitudinea rămasă. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un an anume." },
     ],
   },
   temperature: {
@@ -99,7 +99,7 @@ export const ro: ClimateChangeDict = {
       { q: "Câte zile caniculare va avea {city} până în 2050?", a: "{city} este proiectat să atingă aproximativ {hotFut} zile caniculare pe an (peste 30 °C) până în 2031–2050, în creștere de la {hotBase} în perioada de referință 1991–2020 — o variație de {hotDelta} pe an (interval de modele de la {low} la {high})." },
       { q: "Vor deveni nopțile mai calde în {city}?", a: "Da. Nopțile tropicale (care rămân peste 20 °C) sunt proiectate să varieze cu aproximativ {tropDelta} pe an, de la {tropBase} la {tropFut} — nopțile calde oferă organismului mai puține șanse de a se reface în timpul valurilor de caniculă." },
       { q: "Va crește necesarul de răcire și de aer condiționat în {city}?", a: "Gradele-zile de răcire — un indicator indirect al necesarului de aer condiționat — sunt proiectate să varieze cu aproximativ {cddPct} până în 2031–2050, în timp ce necesarul de încălzire scade ({hddPct} grade-zile de încălzire)." },
-      { q: "Devine {city} și mai puțin friguros?", a: "Da — nopțile cu îngheț variază cu aproximativ {frostDelta} pe an, iar zilele de îngheț persistent (care rămân sub 0 °C) cu {iceDelta}, astfel încât iernile se domolesc pe măsură ce verile se intensifică." },
+      { q: "Devine și {city} mai puțin rece?", a: "Da — nopțile cu îngheț variază cu aproximativ {frostDelta} pe an, iar zilele de îngheț persistent (care rămân sub 0 °C) cu {iceDelta}, astfel încât iernile se domolesc pe măsură ce verile se intensifică." },
     ],
   },
   rainfall: {

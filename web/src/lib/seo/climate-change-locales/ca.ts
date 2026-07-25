@@ -2,7 +2,7 @@ import type { ClimateChangeDict } from "../climate-change-i18n";
 
 export const ca: ClimateChangeDict = {
   nav: { overview: "Visió general", temperature: "Temperatura", heatRisk: "Risc de calor", rainfall: "Precipitació", climate: "Clima", home: "Inici" },
-  warming: { modest: "moderat", moderate: "mitjà", strong: "intens", severe: "sever" },
+  warming: { modest: "modest", moderate: "moderat", strong: "intens", severe: "sever" },
   heat: {
     low: "baixa", moderate: "mitjana", high: "alta", veryHigh: "molt alta",
     lowNote: "la calor extrema continua sent poc freqüent",
@@ -26,7 +26,7 @@ export const ca: ClimateChangeDict = {
   },
   method: {
     title: "Com s'elaboren aquestes projeccions",
-    body: "Les xifres comparen un període futur de 2031–2050 amb la referència de l'OMM de 1991–2020, mitjançant un conjunt de {models} models climàtics CMIP6 d'alta resolució reduïts estadísticament d'escala fins a uns 10 km i corregits de biaix respecte a ERA5-Land. Cada indicador es calcula per separat per a cada model i després es fa la mitjana del canvi model per model — calcular primer la diferència cancel·la el biaix sistemàtic de cada model, de manera que el canvi projectat és molt més robust que el valor absolut de qualsevol model individual. El «rang de models» que es mostra a cada targeta és la dispersió entre els models individuals, una mesura honesta de la incertesa; la «coincidència» és quants d'ells concorden en la direcció del canvi. Les projeccions descriuen un clima plausible de mitjan segle, no una previsió per a cap any concret.",
+    body: "Les xifres comparen un període futur de 2031–2050 amb la referència de l'OMM de 1991–2020, mitjançant un conjunt de {models} models climàtics CMIP6 d'alta resolució amb reducció d'escala estadística fins a uns 10 km i correcció de biaix respecte a ERA5-Land. Cada indicador es calcula per separat per a cada model i després es fa la mitjana del canvi model per model — calcular primer la diferència cancel·la el biaix sistemàtic de cada model, de manera que el canvi projectat és molt més robust que el valor absolut de qualsevol model individual. El «rang de models» que es mostra a cada targeta és la dispersió entre els models individuals, una mesura honesta de la incertesa; la «coincidència» és quants d'ells concorden en la direcció del canvi. Les projeccions descriuen un clima plausible de mitjan segle, no una previsió per a cap any concret.",
   },
   explore: { title: "Explora {city}", currentClimate: "Clima actual i registres", forecast: "Previsió del temps", bestTime: "Millor època per visitar" },
   footer: {
@@ -97,9 +97,9 @@ export const ca: ClimateChangeDict = {
     agreeBody: "Entre els {models} models, el canvi en els dies de calor a l'any va de {low} a {high}. La barra mostra aquesta dispersió amb la mitjana del conjunt marcada.",
     faq: [
       { q: "Quants dies de calor tindrà {city} el 2050?", a: "Es projecta que {city} arribi a uns {hotFut} dies de calor a l'any (per sobre de 30 °C) cap al 2031–2050, per sobre dels {hotBase} de la referència de 1991–2020 — un canvi de {hotDelta} a l'any (rang de models de {low} a {high})." },
-      { q: "Faran més calor les nits a {city}?", a: "Sí. Es projecta que les nits tropicals (que es mantenen per sobre de 20 °C) canviïn uns {tropDelta} a l'any, de {tropBase} a {tropFut} — les nits càlides donen menys oportunitat al cos per recuperar-se durant les onades de calor." },
+      { q: "Seran més càlides les nits a {city}?", a: "Sí. Es projecta que les nits tropicals (que es mantenen per sobre de 20 °C) canviïn uns {tropDelta} a l'any, de {tropBase} a {tropFut} — les nits càlides deixen menys marge al cos per recuperar-se durant les onades de calor." },
       { q: "Augmentarà la demanda de refrigeració i aire condicionat a {city}?", a: "Es projecta que els graus-dia de refrigeració — un indicador indirecte de la demanda d'aire condicionat — canviïn uns {cddPct} cap al 2031–2050, mentre que la demanda de calefacció baixa ({hddPct} graus-dia de calefacció)." },
-      { q: "Fa {city} menys fred també?", a: "Sí — les nits de gelada canvien uns {frostDelta} a l'any i els dies de glaç (que es mantenen per sota de 0 °C) uns {iceDelta}, de manera que els hiverns s'atenuen mentre els estius s'intensifiquen." },
+      { q: "A {city} també fa menys fred?", a: "Sí — les nits de gelada canvien uns {frostDelta} a l'any i els dies de glaç (que es mantenen per sota de 0 °C) uns {iceDelta}, de manera que els hiverns s'atenuen mentre els estius s'intensifiquen." },
     ],
   },
   rainfall: {
