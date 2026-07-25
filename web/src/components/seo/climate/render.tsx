@@ -191,7 +191,9 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         <Panel title={d.heatRisk.indicators}>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <ChangeCard label={d.metrics.hotDays} sub={d.metrics.hotDaysSub} metric={proj.hotDays} unit=" d" tone="hot" models={models} format={round} d={d} />
+            <ChangeCard label={d.metrics.veryHot} sub={d.metrics.veryHotSub} metric={proj.veryHotDays} unit=" d" tone="hot" models={models} format={round} d={d} />
             <ChangeCard label={d.metrics.tropicalNights} sub={d.metrics.tropicalNightsSub} metric={proj.tropicalNights} unit=" d" tone="hot" models={models} format={round} d={d} />
+            {proj.humidHeatDays && <ChangeCard label={d.metrics.humidHeat} sub={d.metrics.humidHeatSub} metric={proj.humidHeatDays} unit=" d" tone="hot" models={models} format={round} d={d} />}
             <ChangeCard label={d.metrics.coolingDemand} sub={d.metrics.coolingDemandSub} metric={proj.cdd} unit="" tone="hot" models={models} pct format={round} d={d} />
             <ChangeCard label={d.metrics.frostDays} sub={d.metrics.frostDaysSub} metric={proj.frostDays} unit=" d" tone="cold" models={models} format={round} d={d} />
             <ChangeCard label={d.metrics.iceDays} sub={d.metrics.iceDaysSub} metric={proj.iceDays} unit=" d" tone="cold" models={models} format={round} d={d} />
@@ -238,6 +240,8 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
           <ChangeCard label={d.metrics.wettestDay} sub={d.metrics.wettestDaySub} metric={proj.maxDailyPrecip} unit=" mm" tone="wet" models={models} format={round} d={d} />
           <ChangeCard label={d.metrics.warmSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "JJA" : "DJF"] })} metric={proj.warmSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
           <ChangeCard label={d.metrics.coldSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "DJF" : "JJA"] })} metric={proj.coldSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
+          {proj.waterBalance && <ChangeCard label={d.metrics.waterBalance} sub={d.metrics.waterBalanceSub} metric={proj.waterBalance} unit=" mm" tone="dry" models={models} format={round} d={d} />}
+          {proj.fireWeatherDays && <ChangeCard label={d.metrics.fireWeather} sub={d.metrics.fireWeatherSub} metric={proj.fireWeatherDays} unit=" d" tone="dry" models={models} format={round} d={d} />}
         </div>
       </Panel>
 

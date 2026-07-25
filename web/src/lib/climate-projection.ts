@@ -41,18 +41,34 @@ export const BASELINE_PERIOD = { start: "1991-01-01", end: "2020-12-31", startYe
 /** Mid-century future period (the user-facing "2031–2050 vs 1991–2020" comparison). */
 export const FUTURE_PERIOD = { start: "2031-01-01", end: "2050-12-31", startYear: 2031, endYear: 2050, label: "2031–2050" } as const;
 
-/** Daily variables requested from every model. */
-const DAILY_VARS = ["temperature_2m_mean", "temperature_2m_max", "temperature_2m_min", "precipitation_sum"] as const;
+/** Daily variables requested from every model. The last three power the extended hazard
+ *  indicators (heat-stress, water balance, fire weather) and ride along in the SAME batched
+ *  request — no extra HTTP call. Not every model carries wind (2 of 7 omit it); such a model
+ *  is simply excluded from the affected metric, never zero-filled. */
+const DAILY_VARS = [
+  "temperature_2m_mean",
+  "temperature_2m_max",
+  "temperature_2m_min",
+  "precipitation_sum",
+  "relative_humidity_2m_mean",
+  "et0_fao_evapotranspiration_sum",
+  "wind_speed_10m_max",
+] as const;
 
 /* ----------------------------- pure computation ---------------------------- */
 
-/** Raw per-model daily series for one window. Arrays are index-aligned with `dates`. */
+/** Raw per-model daily series for one window. Arrays are index-aligned with `dates`. The
+ *  humidity/evapotranspiration/wind series are optional — a model that omits one drops out of
+ *  the metric that needs it (rather than being counted as zero). */
 export interface DailySeries {
   dates: string[];
   mean: Array<number | null>;
   max: Array<number | null>;
   min: Array<number | null>;
   precip: Array<number | null>;
+  rh?: Array<number | null>;
+  et0?: Array<number | null>;
+  wind?: Array<number | null>;
 }
 
 /** The set of climate indicators computed for a single model over a single window,
@@ -61,10 +77,14 @@ export interface PeriodStats {
   years: number; // distinct calendar years with data
   meanTemp: number; // annual mean of daily-mean temperature (°C)
   hotDays: number; // Tmax ≥ 30 °C  (days/yr)
+  veryHotDays: number; // Tmax ≥ 35 °C  (days/yr) — extreme-heat tail
   summerDays: number; // Tmax ≥ 25 °C  (days/yr)
   iceDays: number; // Tmax < 0 °C   (days/yr)
   frostDays: number; // Tmin < 0 °C   (days/yr)
   tropicalNights: number; // Tmin ≥ 20 °C  (nights/yr)
+  humidHeatDays: number | null; // Tmax ≥ 30 °C AND RH ≥ 60 % (days/yr); null if no humidity data
+  waterBalance: number | null; // annual Σ(precip − ET0), mm/yr; null if no evapotranspiration data
+  fireWeatherDays: number | null; // Tmax ≥ 30 °C, precip < 1 mm, wind ≥ 25 km/h; null if no wind data
   annualPrecip: number; // mm/yr
   wetDays: number; // precip ≥ 1 mm  (days/yr)
   heavyRainDays: number; // precip ≥ 20 mm (days/yr)
@@ -114,6 +134,10 @@ export function computePeriodStats(s: DailySeries): PeriodStats | null {
   const yearSet = new Set<number>();
   let hot = 0, summer = 0, ice = 0, frost = 0, tropical = 0, wet = 0, heavy = 0;
   let precipTotal = 0, hdd = 0, cdd = 0;
+  // Extended hazard accumulators + their input-availability counters (a model missing an input
+  // is excluded from that metric rather than zero-filled).
+  let veryHot = 0, humidHeat = 0, fire = 0, wbTotal = 0;
+  let validHumid = 0, validEt0 = 0, validWind = 0;
   const meanByYear = new Map<number, number[]>();
   const precipMaxByYear = new Map<number, number>();
   const seasonTemp: Record<Season, number[]> = { DJF: [], MAM: [], JJA: [], SON: [] };
@@ -138,6 +162,7 @@ export function computePeriodStats(s: DailySeries): PeriodStats | null {
     }
     if (finite(tmax)) {
       if (tmax >= 30) hot++;
+      if (tmax >= 35) veryHot++;
       if (tmax >= 25) summer++;
       if (tmax < 0) ice++;
     }
@@ -152,6 +177,22 @@ export function computePeriodStats(s: DailySeries): PeriodStats | null {
       if (p >= 20) heavy++;
       const prev = precipMaxByYear.get(y) ?? 0;
       if (p > prev) precipMaxByYear.set(y, p);
+    }
+    // Extended indicators (each guarded by the availability of its own inputs).
+    const rh = s.rh?.[i];
+    const et0 = s.et0?.[i];
+    const wind = s.wind?.[i];
+    if (finite(tmax) && finite(rh)) {
+      validHumid++;
+      if (tmax >= 30 && rh >= 60) humidHeat++;
+    }
+    if (finite(p) && finite(et0)) {
+      validEt0++;
+      wbTotal += p - et0;
+    }
+    if (finite(tmax) && finite(p) && finite(wind)) {
+      validWind++;
+      if (tmax >= 30 && p < 1 && wind >= 25) fire++;
     }
   }
 
@@ -173,10 +214,14 @@ export function computePeriodStats(s: DailySeries): PeriodStats | null {
     years,
     meanTemp: round1(mean([...meanByYear.values()].flat())),
     hotDays: roundN(hot / years, 1),
+    veryHotDays: roundN(veryHot / years, 1),
     summerDays: roundN(summer / years, 1),
     iceDays: roundN(ice / years, 1),
     frostDays: roundN(frost / years, 1),
     tropicalNights: roundN(tropical / years, 1),
+    humidHeatDays: validHumid > 0 ? roundN(humidHeat / years, 1) : null,
+    waterBalance: validEt0 > 0 ? roundN(wbTotal / years, 0) : null,
+    fireWeatherDays: validWind > 0 ? roundN(fire / years, 1) : null,
     annualPrecip: roundN(precipTotal / years, 0),
     wetDays: roundN(wet / years, 1),
     heavyRainDays: roundN(heavy / years, 1),
@@ -221,10 +266,15 @@ export interface ClimateProjection {
   computedAt: string; // ISO — when this projection was computed server-side
   meanTemp: ProjMetric;
   hotDays: ProjMetric;
+  veryHotDays: ProjMetric;
   summerDays: ProjMetric;
   iceDays: ProjMetric;
   frostDays: ProjMetric;
   tropicalNights: ProjMetric;
+  /** Extended hazards — null when too few models carry the required input variable. */
+  humidHeatDays: ProjMetric | null;
+  waterBalance: ProjMetric | null;
+  fireWeatherDays: ProjMetric | null;
   annualPrecip: ProjMetric;
   heavyRainDays: ProjMetric;
   wetDays: ProjMetric;
@@ -283,6 +333,16 @@ export function buildProjection(
   const pick = (sel: (p: PeriodStats) => number, opts?: { volume?: boolean; decimals?: number }) =>
     metric(usable.map((m) => sel(m.baseline)), usable.map((m) => sel(m.future)), opts);
 
+  /** Like `pick`, but for metrics a model may lack (returns null there): keep only the models
+   *  that carry the value in BOTH windows, and require ≥2 of them or the whole metric is null. */
+  const pickOpt = (sel: (p: PeriodStats) => number | null, opts?: { volume?: boolean; decimals?: number }): ProjMetric | null => {
+    const pairs = usable
+      .map((m) => [sel(m.baseline), sel(m.future)] as const)
+      .filter((pr): pr is readonly [number, number] => finite(pr[0]) && finite(pr[1]));
+    if (pairs.length < 2) return null;
+    return metric(pairs.map((p) => p[0]), pairs.map((p) => p[1]), opts);
+  };
+
   const hemisphere: "N" | "S" = lat >= 0 ? "N" : "S";
   const warm: Season = hemisphere === "N" ? "JJA" : "DJF";
   const cold: Season = hemisphere === "N" ? "DJF" : "JJA";
@@ -328,10 +388,14 @@ export function buildProjection(
     computedAt: new Date().toISOString(),
     meanTemp: pick((p) => p.meanTemp),
     hotDays: pick((p) => p.hotDays),
+    veryHotDays: pick((p) => p.veryHotDays),
     summerDays: pick((p) => p.summerDays),
     iceDays: pick((p) => p.iceDays),
     frostDays: pick((p) => p.frostDays),
     tropicalNights: pick((p) => p.tropicalNights),
+    humidHeatDays: pickOpt((p) => p.humidHeatDays),
+    waterBalance: pickOpt((p) => p.waterBalance, { decimals: 0 }),
+    fireWeatherDays: pickOpt((p) => p.fireWeatherDays),
     annualPrecip: pick((p) => p.annualPrecip, { volume: true, decimals: 0 }),
     heavyRainDays: pick((p) => p.heavyRainDays),
     wetDays: pick((p) => p.wetDays),
@@ -372,6 +436,9 @@ async function fetchWindow(lat: number, lon: number, start: string, end: string,
       max: daily[`temperature_2m_max_${model}`] ?? [],
       min: daily[`temperature_2m_min_${model}`] ?? [],
       precip: daily[`precipitation_sum_${model}`] ?? [],
+      rh: daily[`relative_humidity_2m_mean_${model}`] ?? [],
+      et0: daily[`et0_fao_evapotranspiration_sum_${model}`] ?? [],
+      wind: daily[`wind_speed_10m_max_${model}`] ?? [],
     });
   }
   return out;

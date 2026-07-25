@@ -53,14 +53,18 @@ export interface ClimateChangeDict {
   metrics: {
     meanTemp: string; meanTempSub: string;
     hotDays: string; hotDaysSub: string;
+    veryHot: string; veryHotSub: string;
     summerDays: string; summerDaysSub: string;
     tropicalNights: string; tropicalNightsSub: string;
+    humidHeat: string; humidHeatSub: string;
     frostDays: string; frostDaysSub: string;
     iceDays: string; iceDaysSub: string;
     annualRain: string; annualRainSub: string;
     heavyRain: string; heavyRainSub: string;
     wetDays: string; wetDaysSub: string;
     wettestDay: string; wettestDaySub: string;
+    waterBalance: string; waterBalanceSub: string;
+    fireWeather: string; fireWeatherSub: string;
     warmSeasonRain: string; coldSeasonRain: string; seasonTotal: string;
     coolingDemand: string; coolingDemandSub: string;
     heatingDemand: string; heatingDemandSub: string;
@@ -132,14 +136,18 @@ export const EN_DICT: ClimateChangeDict = {
   metrics: {
     meanTemp: "Mean temperature", meanTempSub: "Annual average",
     hotDays: "Hot days", hotDaysSub: "Days above 30 °C, per year",
+    veryHot: "Extreme-heat days", veryHotSub: "Days above 35 °C, per year",
     summerDays: "Summer days", summerDaysSub: "Days above 25 °C, per year",
     tropicalNights: "Tropical nights", tropicalNightsSub: "Nights above 20 °C, per year",
+    humidHeat: "Heat-stress days", humidHeatSub: "Above 30 °C with ≥ 60 % humidity, per year",
     frostDays: "Frost days", frostDaysSub: "Nights below 0 °C, per year",
     iceDays: "Ice days", iceDaysSub: "Days below 0 °C, per year",
     annualRain: "Annual rainfall", annualRainSub: "Total per year",
     heavyRain: "Heavy-rain days", heavyRainSub: "Days with ≥ 20 mm, per year",
     wetDays: "Wet days", wetDaysSub: "Days with ≥ 1 mm, per year",
     wettestDay: "Wettest day", wettestDaySub: "Annual max 1-day rainfall (Rx1day)",
+    waterBalance: "Water balance", waterBalanceSub: "Annual rainfall − evaporation (mm)",
+    fireWeather: "Fire-weather days", fireWeatherSub: "Hot, dry & windy, per year",
     warmSeasonRain: "Warm-season rain", coldSeasonRain: "Cold-season rain", seasonTotal: "{months} total",
     coolingDemand: "Cooling demand", coolingDemandSub: "Cooling degree-days (base 18 °C)",
     heatingDemand: "Heating demand", heatingDemandSub: "Heating degree-days (base 18 °C)",

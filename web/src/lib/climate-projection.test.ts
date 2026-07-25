@@ -52,6 +52,29 @@ describe("computePeriodStats", () => {
     expect(s.maxDailyPrecip).toBeCloseTo(3, 5);
   });
 
+  it("derives extended hazard indicators from humidity, ET0 and wind", () => {
+    // Hot (max 36 → ≥35 and ≥30), humid (RH 70 ≥ 60), dry (0 mm), windy (30 ≥ 25),
+    // evaporation 3 mm/day → water balance ≈ (0 − 3)·365 ≈ −1095 mm/yr.
+    const s = constSeries(1991, 2000, 28, 8, 8, 0);
+    s.rh = s.dates.map(() => 70);
+    s.et0 = s.dates.map(() => 3);
+    s.wind = s.dates.map(() => 30);
+    const out = computePeriodStats(s)!;
+    expect(out.veryHotDays).toBeGreaterThan(360); // 36 ≥ 35 every day
+    expect(out.humidHeatDays).toBeGreaterThan(360); // 36 ≥ 30 and RH 70 ≥ 60
+    expect(out.fireWeatherDays).toBeGreaterThan(360); // hot + dry + windy
+    expect(out.waterBalance).toBeLessThan(-1000); // strongly negative (evaporation ≫ rain)
+  });
+
+  it("returns null for extended metrics whose input variable is absent", () => {
+    const s = constSeries(1991, 2000, 28, 8, 8, 0); // no rh/et0/wind provided
+    const out = computePeriodStats(s)!;
+    expect(out.humidHeatDays).toBeNull();
+    expect(out.waterBalance).toBeNull();
+    expect(out.fireWeatherDays).toBeNull();
+    expect(out.veryHotDays).toBeGreaterThan(360); // veryHot needs only tmax → still computed
+  });
+
   it("derives daily mean from (max+min)/2 when the mean channel is null", () => {
     const s = constSeries(1991, 1996, 10, 6, 6, 0);
     s.mean = s.mean.map(() => null); // drop the mean channel
