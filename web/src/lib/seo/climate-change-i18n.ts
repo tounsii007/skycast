@@ -11,6 +11,7 @@
 // by the render layer and passed in as ready strings, so a translator only ever edits
 // prose + word order, never a number format.
 import type { SeoLang } from "@/lib/seo/i18n-seo";
+import { CLIMATE_CHANGE_LOCALES } from "@/lib/seo/climate-change-locales";
 
 /** Fill {tokens} in a template from a values map. Unknown tokens are left as-is. */
 export function fmt(template: string, vars: Record<string, string | number>): string {
@@ -220,9 +221,7 @@ export const EN_DICT: ClimateChangeDict = {
 
 /** Per-language dictionaries. English is the fallback; a language appears here only once
  *  it has a real, native translation — which is exactly what gates its hreflang alternate. */
-export const CLIMATE_CHANGE_DICT: Partial<Record<SeoLang, ClimateChangeDict>> = {
-  // native translations land here (iteration 5), one language at a time
-};
+export const CLIMATE_CHANGE_DICT: Partial<Record<SeoLang, ClimateChangeDict>> = CLIMATE_CHANGE_LOCALES;
 
 /** True when {lang} has a real climate-change translation (drives the hreflang cluster). */
 export function hasClimateLocale(lang: string): boolean {

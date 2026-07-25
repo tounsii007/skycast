@@ -19,6 +19,7 @@ import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pair
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
@@ -258,6 +259,11 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   if (path.startsWith("/ski-weather/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
   if (path.startsWith("/best-time-to-visit/"))
     return localizedHreflang(path, siteUrl, hasBestTimeLocale);
+  // Climate-change sub-pages (/climate/<city>/{future,temperature-change,heat-risk,rainfall-change}):
+  // gate on the translated-locale set so a language is listed only once its native dictionary lands
+  // (matches the on-page localizedHreflang cluster). The bare /climate/<city> parent is EN-only.
+  if (/^\/climate\/[^/]+\/(future|temperature-change|heat-risk|rainfall-change)$/.test(path))
+    return localizedHreflang(path, siteUrl, hasClimateLocale);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 
