@@ -29,7 +29,7 @@ export const SEO_LANGS = new Set([
 // First path segment of the SEO routes that have a /<lang>/ counterpart (app/[lang]/…).
 // Exported ONLY for the drift test, which asserts it equals the real app/[lang]/ directories.
 export const SEO_NATIVE = new Set([
-  "weather", "country", "air-quality", "pollen", "best-weather",
+  "weather", "country", "air-quality", "air-quality-history", "flood-risk", "river-weather", "pollen", "best-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
   "weather-maps",

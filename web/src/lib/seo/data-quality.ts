@@ -38,6 +38,33 @@ export function hasAirQualityData(value: unknown): boolean {
   return currentPollutants >= 2 && validHours >= 6;
 }
 
+/** The historical air-quality analysis needs a real multi-month PM2.5 climatology — a long-run
+ *  mean, at least half the calendar months populated, and a few weeks of sampled hours — so a
+ *  location with only a sliver of reanalysis coverage is noindexed rather than thin-indexed. */
+export function hasAirHistoryData(value: unknown): boolean {
+  const h = record(value);
+  if (!h || !Array.isArray(h.monthly) || !finite(h.hoursSampled)) return false;
+  const overall = record(h.overall);
+  if (!overall || !finite(overall.pm25)) return false;
+  const monthsWithData = h.monthly.filter((m) => finite(record(m)?.pm25)).length;
+  return (h.hoursSampled as number) >= 1500 && monthsWithData >= 6;
+}
+
+/** Flood-risk / river-weather pages need a real current discharge, a meaningful river signal
+ *  (a non-trivial historical maximum — a dry land cell reads ~0), and enough climatology to
+ *  place today in context. Cells with no river are noindexed rather than thin-indexed. */
+export function hasFloodData(value: unknown): boolean {
+  const f = record(value);
+  if (!f || !finite(f.current) || !finite(f.histMax)) return false;
+  // A real watercourse: GloFAS land/ditch cells sit near zero, main channels reach 10s–1000s m³/s.
+  if ((f.histMax as number) < 1) return false;
+  const forecast = f.forecast;
+  const monthly = f.monthlyNormal;
+  if (!Array.isArray(forecast) || forecast.length < 7) return false;
+  if (!Array.isArray(monthly) || monthly.filter(finite).length < 6) return false;
+  return true;
+}
+
 /** A history page needs at least a week of valid daily observations. */
 export function hasHistoryData(value: unknown): boolean {
   const history = record(value);

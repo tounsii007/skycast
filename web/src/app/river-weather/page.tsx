@@ -1,0 +1,27 @@
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+
+// Crawlable river-weather hub: SSR intro + FAQ + WebApplication/FAQPage/Breadcrumb JSON-LD +
+// explore links into the per-city /river-weather pages. Same GloFAS source as the flood hub,
+// framed around everyday river flow rather than flood risk.
+export default function RiverWeatherIndexPage() {
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="river-weather" />
+      <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" />
+      <PageHeading titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" />
+      <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
+      <ViewIntro view="river-weather" />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="river-weather" />
+      <ViewExplore view="river-weather" />
+    </div>
+  );
+}
