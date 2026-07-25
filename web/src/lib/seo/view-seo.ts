@@ -38,6 +38,53 @@ export interface ViewSeoEntry {
 }
 
 export const VIEW_SEO: Record<string, ViewSeoEntry> = {
+  solar: {
+    app: {
+      name: "Solar Forecast",
+      path: "/solar-weather",
+      description:
+        "Solar power forecast for any location: live solar irradiance, today's expected PV yield per kWp, cloud-caused losses, the best window for self-consumption, a 7-day production outlook and — where satellites cover — an observed-vs-forecast nowcast.",
+      features: [
+        "Live solar irradiance (GHI, DNI, diffuse, on-panel)",
+        "Expected PV yield per kWp & cloud losses",
+        "Best self-consumption window",
+        "7-day production outlook",
+        "Satellite observed-vs-forecast nowcast (where covered)",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The solar forecast turns the latest irradiance models into what a PV owner actually needs to plan: how much a rooftop array will make today, how much the clouds are costing versus a clear sky, and the hours worth timing heavy loads around. Every figure is normalised per kWp so it scales to any array, and comes live from Open-Meteo — global forecast models everywhere, with EUMETSAT/JMA satellite irradiance layered on where it is available. Three themes:",
+        groups: [
+          { label: "Yield & losses", text: "Today's expected production per kWp, the clear-sky potential behind it and the percentage the clouds are shaving off — the single number that tells you whether today is a good solar day." },
+          { label: "Self-consumption", text: "The peak-output hour and the best contiguous window to run an EV charger, washing machine or hot-water heater directly off the sun instead of the grid." },
+          { label: "Nowcast & outlook", text: "A satellite observed-vs-forecast reading where covered, plus a 7-day production outlook so you can see the sunny and dull days ahead at a glance." },
+        ],
+      },
+      de: {
+        lead: "Die Solar-Prognose übersetzt die neuesten Einstrahlungsmodelle in das, was PV-Betreiber wirklich zum Planen brauchen: wie viel eine Dachanlage heute erzeugt, wie viel die Wolken gegenüber einem klaren Himmel kosten und in welchen Stunden sich der Eigenverbrauch großer Lasten lohnt. Jede Kennzahl ist pro kWp normiert und skaliert damit auf jede Anlagengröße; alle Werte kommen live von Open-Meteo — weltweit aus Vorhersagemodellen, ergänzt um EUMETSAT/JMA-Satelliteneinstrahlung, wo verfügbar. Drei Themen:",
+        groups: [
+          { label: "Ertrag & Verluste", text: "Heute erwartete Produktion pro kWp, das dahinterliegende Klarhimmel-Potenzial und der Prozentsatz, den die Wolken abziehen — die eine Zahl, die verrät, ob heute ein guter Solartag ist." },
+          { label: "Eigenverbrauch", text: "Die Stunde mit der Spitzenleistung und das beste zusammenhängende Zeitfenster, um E-Auto, Waschmaschine oder Warmwasser direkt aus der Sonne statt aus dem Netz zu betreiben." },
+          { label: "Nowcast & Ausblick", text: "Ein satellitengestützter Beobachtet-vs-Prognose-Wert, wo abgedeckt, plus ein 7-Tage-Produktionsausblick, damit sonnige und trübe Tage auf einen Blick sichtbar sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How much electricity will my solar panels produce today?", a: "The page shows today's expected yield as kWh per kWp of installed capacity — the standard \"specific yield\" figure. Multiply it by your array size (e.g. a 6 kWp roof) to estimate your kWh. It is modelled from live irradiance for an optimally-oriented fixed array at a typical performance ratio, so treat it as a well-grounded estimate, not a meter reading." },
+        { q: "What is the clear-sky index and cloud loss?", a: "The clear-sky index compares the actual solar irradiance with what a completely clear sky would deliver at the same moment. \"Cloud loss\" is the flip side over the day: the percentage of potential yield the clouds are removing. A low cloud loss means a strong solar day." },
+        { q: "When is the best time to use solar power today?", a: "The best-window figure highlights the contiguous hours of peak output — the stretch to run an EV charger, dishwasher, washing machine or hot-water heater directly off your panels and maximise self-consumption instead of drawing from the grid." },
+        { q: "Where does the solar data come from?", a: "Irradiance and the PV estimates are computed from numerical weather models via Open-Meteo, worldwide. Where satellite coverage exists (Europe, Africa, Asia and Oceania) an observed EUMETSAT/JMA irradiance nowcast is layered on for an observed-versus-forecast read; North America currently has no satellite radiation coverage, so it uses the forecast models only." },
+      ],
+      de: [
+        { q: "Wie viel Strom erzeugen meine Solarmodule heute?", a: "Die Seite zeigt den heute erwarteten Ertrag als kWh pro kWp installierter Leistung — die übliche „spezifische Ertrags\"-Kennzahl. Multiplizieren Sie sie mit Ihrer Anlagengröße (z. B. 6 kWp), um Ihre kWh zu schätzen. Berechnet aus der Live-Einstrahlung für eine optimal ausgerichtete Anlage mit typischem Performance Ratio — also eine fundierte Schätzung, kein Zählerstand." },
+        { q: "Was sind Klarhimmel-Index und Wolkenverlust?", a: "Der Klarhimmel-Index vergleicht die tatsächliche Einstrahlung mit dem, was ein völlig klarer Himmel im selben Moment liefern würde. Der „Wolkenverlust\" ist die Kehrseite über den Tag: der Prozentsatz des möglichen Ertrags, den die Wolken wegnehmen. Ein geringer Wolkenverlust bedeutet einen starken Solartag." },
+        { q: "Wann ist heute die beste Zeit, Solarstrom zu nutzen?", a: "Der Bestzeit-Wert hebt die zusammenhängenden Stunden der Spitzenleistung hervor — der Zeitraum, um E-Auto, Geschirrspüler, Waschmaschine oder Warmwasser direkt aus den Modulen zu betreiben und den Eigenverbrauch statt des Netzbezugs zu maximieren." },
+        { q: "Woher stammen die Solardaten?", a: "Einstrahlung und PV-Schätzungen werden weltweit aus numerischen Wettermodellen über Open-Meteo berechnet. Wo Satellitenabdeckung besteht (Europa, Afrika, Asien, Ozeanien), wird ein beobachteter EUMETSAT/JMA-Einstrahlungs-Nowcast für einen Beobachtet-vs-Prognose-Vergleich ergänzt; Nordamerika hat derzeit keine Satelliten-Strahlungsabdeckung und nutzt nur die Vorhersagemodelle." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
@@ -580,6 +627,15 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
 // view-seo-locales.ts as one contiguous per-language block, so adding a language is a
 // single edit. The accessors below resolve inline → l10n → base language → English.
 import { VIEW_INTRO_L10N, VIEW_FAQ_L10N } from "./view-seo-locales";
+import { SOLAR_VIEW_LOCALES } from "./solar-view-locales";
+
+// The /solar-weather hub's native intro + FAQ per language live in their own dedicated file
+// (added in one pass); fold them into the shared l10n records so the accessors below resolve
+// them exactly like every other view. EN + DE stay inline in VIEW_SEO.solar above.
+for (const [lang, m] of Object.entries(SOLAR_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).solar = m.intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).solar = m.faq;
+}
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {

@@ -31,7 +31,7 @@ const unique = (arr: string[]) => new Set(arr).size === arr.length;
 // Views that expose a VIEW_RELATED cross-link cluster (the keys of VIEW_RELATED). Note
 // these are internal view KEYS, not URL paths — the URLs moved (e.g. hourly → /hourly-weather)
 // but the keys are stable. `pollen` and `air-quality` carry their own per-city SEO target (see viewCityTarget).
-const APP_VIEWS = ["air-quality", "aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "pollen", "severe", "travel", "copilot", "pro"];
+const APP_VIEWS = ["air-quality", "aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "pollen", "severe", "travel", "copilot", "pro", "solar"];
 
 describe("HOME_HUBS", () => {
   it("is non-empty and every entry is a valid internal link with a label + description", () => {
@@ -66,13 +66,14 @@ describe("viewCityTarget", () => {
   it("appends /hourly only for the hourly view", () => {
     expect(viewCityTarget("hourly", "/weather/germany/berlin")).toBe("/weather/germany/berlin/hourly");
   });
-  it("points pollen / air-quality at their own per-city SEO page", () => {
+  it("points pollen / air-quality / solar at their own per-city SEO page", () => {
     expect(viewCityTarget("pollen", "/weather/germany/berlin")).toBe("/pollen/germany/berlin");
     expect(viewCityTarget("air-quality", "/weather/germany/berlin")).toBe("/air-quality/germany/berlin");
+    expect(viewCityTarget("solar", "/weather/germany/berlin")).toBe("/solar-weather/germany/berlin");
   });
   it("returns the plain /weather path for every other view", () => {
-    // hourly (leaf suffix), pollen + air-quality (own SEO trees) carry bespoke targets — see above.
-    for (const view of APP_VIEWS.filter((v) => v !== "hourly" && v !== "pollen" && v !== "air-quality")) {
+    // hourly (leaf suffix), pollen + air-quality + solar (own SEO trees) carry bespoke targets — see above.
+    for (const view of APP_VIEWS.filter((v) => v !== "hourly" && v !== "pollen" && v !== "air-quality" && v !== "solar")) {
       expect(viewCityTarget(view, "/weather/germany/berlin")).toBe("/weather/germany/berlin");
     }
   });
