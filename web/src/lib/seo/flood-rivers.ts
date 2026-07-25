@@ -262,6 +262,43 @@ export const RIVERS: RiverEntry[] = [
   // Oceania
   { slug: "darling", name: "Darling", countryCode: "AU", country: "australia", lat: -30.09, lon: 145.94 }, // Bourke
   { slug: "waikato", name: "Waikato", countryCode: "NZ", country: "new-zealand", lat: -37.79, lon: 175.28 }, // Hamilton
+  // ── Expansion 7 (Western Europe — Germany + France) ──────────────────────────────────────
+  // Germany
+  { slug: "fulda", name: "Fulda", countryCode: "DE", country: "germany", lat: 51.32, lon: 9.50 }, // Kassel
+  { slug: "werra", name: "Werra", countryCode: "DE", country: "germany", lat: 51.19, lon: 10.05 }, // Eschwege
+  { slug: "aller", name: "Aller", countryCode: "DE", country: "germany", lat: 52.92, lon: 9.23 }, // Verden
+  { slug: "leine", name: "Leine", countryCode: "DE", country: "germany", lat: 52.37, lon: 9.74 }, // Hanover
+  { slug: "ems", name: "Ems", countryCode: "DE", country: "germany", lat: 52.69, lon: 7.29 }, // Meppen
+  { slug: "nahe", name: "Nahe", countryCode: "DE", country: "germany", lat: 49.97, lon: 7.90 }, // Bingen
+  { slug: "regnitz", name: "Regnitz", countryCode: "DE", country: "germany", lat: 49.89, lon: 10.89 }, // Bamberg
+  { slug: "iller", name: "Iller", countryCode: "DE", country: "germany", lat: 48.40, lon: 9.99 }, // Ulm
+  { slug: "wupper", name: "Wupper", countryCode: "DE", country: "germany", lat: 51.26, lon: 7.18 }, // Wuppertal
+  { slug: "lippe", name: "Lippe", countryCode: "DE", country: "germany", lat: 51.66, lon: 6.62 }, // Wesel
+  { slug: "saar", name: "Saar", countryCode: "DE", country: "germany", lat: 49.23, lon: 6.99 }, // Saarbrücken
+  { slug: "neisse", name: "Neisse", countryCode: "DE", country: "germany", lat: 51.15, lon: 14.99 }, // Görlitz
+  { slug: "mulde", name: "Mulde", countryCode: "DE", country: "germany", lat: 51.83, lon: 12.24 }, // Dessau
+  { slug: "unstrut", name: "Unstrut", countryCode: "DE", country: "germany", lat: 51.15, lon: 11.81 }, // Naumburg
+  { slug: "altmuehl", name: "Altmühl", countryCode: "DE", country: "germany", lat: 48.92, lon: 11.87 }, // Kelheim
+  { slug: "naab", name: "Naab", countryCode: "DE", country: "germany", lat: 49.33, lon: 12.11 }, // Schwandorf
+  { slug: "sieg", name: "Sieg", countryCode: "DE", country: "germany", lat: 50.80, lon: 7.20 }, // Siegburg
+  // France
+  { slug: "somme", name: "Somme", countryCode: "FR", country: "france", lat: 49.90, lon: 2.30 }, // Amiens
+  { slug: "oise", name: "Oise", countryCode: "FR", country: "france", lat: 49.42, lon: 2.82 }, // Compiègne
+  { slug: "aisne", name: "Aisne", countryCode: "FR", country: "france", lat: 49.38, lon: 3.32 }, // Soissons
+  { slug: "yonne", name: "Yonne", countryCode: "FR", country: "france", lat: 47.80, lon: 3.57 }, // Auxerre
+  { slug: "allier", name: "Allier", countryCode: "FR", country: "france", lat: 46.57, lon: 3.33 }, // Moulins
+  { slug: "cher", name: "Cher", countryCode: "FR", country: "france", lat: 47.22, lon: 2.07 }, // Vierzon
+  { slug: "vienne", name: "Vienne", countryCode: "FR", country: "france", lat: 45.83, lon: 1.26 }, // Limoges
+  { slug: "charente", name: "Charente", countryCode: "FR", country: "france", lat: 45.65, lon: 0.16 }, // Angoulême
+  { slug: "adour", name: "Adour", countryCode: "FR", country: "france", lat: 43.49, lon: -1.47 }, // Bayonne
+  { slug: "var", name: "Var", countryCode: "FR", country: "france", lat: 43.66, lon: 7.20 }, // Nice
+  { slug: "durance", name: "Durance", countryCode: "FR", country: "france", lat: 43.84, lon: 5.04 }, // Cavaillon
+  { slug: "lot", name: "Lot", countryCode: "FR", country: "france", lat: 44.45, lon: 1.44 }, // Cahors
+  { slug: "tarn", name: "Tarn", countryCode: "FR", country: "france", lat: 44.02, lon: 1.35 }, // Montauban
+  { slug: "aude", name: "Aude", countryCode: "FR", country: "france", lat: 43.21, lon: 2.35 }, // Carcassonne
+  { slug: "meurthe", name: "Meurthe", countryCode: "FR", country: "france", lat: 48.69, lon: 6.18 }, // Nancy
+  { slug: "doubs", name: "Doubs", countryCode: "FR", country: "france", lat: 47.24, lon: 6.02 }, // Besançon
+  { slug: "herault", name: "Hérault", countryCode: "FR", country: "france", lat: 43.31, lon: 3.47 }, // Agde
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
