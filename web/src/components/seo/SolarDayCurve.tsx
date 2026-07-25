@@ -4,6 +4,7 @@
 // responsive via viewBox, theme-aware via CSS custom properties, and robust to sparse/degenerate
 // data (renders nothing below two points). Points are the daylight hours only.
 import { fmtNum } from "@/lib/units";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 
 export interface SolarCurvePoint {
   /** "HH:MM" axis label. */
@@ -57,9 +58,30 @@ export function SolarDayCurve({
 
   const gid = "solarArea"; // single instance per page; the gradient id is page-unique enough here
 
+  // One hover column per daylight hour — time, actual output, clear-sky potential, cloud loss.
+  const f2 = (v: number) => fmtNum(v, bcp, { maximumFractionDigits: 2 });
+  const cols: ScrubCol[] = points.map((p, i) => {
+    const lossPct = p.clear > 0 ? Math.max(0, Math.round((1 - p.actual / p.clear) * 100)) : null;
+    return {
+      xPct: (x(i) / W) * 100,
+      yPct: (y(p.actual) / H) * 100,
+      accent: "var(--color-hot)",
+      content: {
+        label: p.label,
+        value: `${f2(p.actual)} kW/kWp`,
+        sub: `${clearLegend}: ${f2(p.clear)} kW/kWp`,
+        delta: lossPct != null ? `−${lossPct}%` : undefined,
+        deltaColor: "var(--color-warn)",
+        accent: "var(--color-hot)",
+      },
+    };
+  });
+
+  const curveAria = `${actualLegend} vs ${clearLegend}`;
   return (
     <figure className="mt-5">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`${actualLegend} vs ${clearLegend}`} preserveAspectRatio="none">
+      <ScrubOverlay cols={cols} ariaLabel={curveAria}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--color-hot)" stopOpacity="0.55" />
@@ -85,6 +107,7 @@ export function SolarDayCurve({
           </text>
         ))}
       </svg>
+      </ScrubOverlay>
       <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-1.5 w-3.5 rounded-full" style={{ background: "var(--color-hot)" }} aria-hidden="true" />

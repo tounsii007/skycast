@@ -22,7 +22,11 @@ import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { tstr } from "@/lib/i18n-server";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { Flag } from "@/components/ui/Flag";
 import type { City } from "@/lib/world-cities";
 
 const HOME_KWP = 5; // the household example the copy multiplies the specific yield by
@@ -91,6 +95,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const worldCities = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12).map((c) => ({
     name: localizedCity(c.name, lang),
     href: linkFor(cityWeatherPath(c.name, c.countryCode)),
+    cc: c.countryCode,
   }));
 
   // Header summary: sky + today's specific yield + cloud loss, factual and localized.
@@ -207,12 +212,18 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
         <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.nowHeading")}</h2>
         <div className="flex flex-wrap items-center gap-4">
           {/* Clear-sky index as a ring (how close to a clear sky the sun is right now). */}
-          <span className="relative grid size-16 shrink-0 place-items-center">
-            <RingGauge value={kt != null ? kt * 100 : 0} max={100} color={skyColor} size={64} />
-            <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: skyColor }}>
-              {kt != null ? `${round(kt * 100)}%` : "—"}
+          <HoverTip
+            className="shrink-0"
+            ariaLabel={`${ps(lang, "solar.clearSkyIndex")} ${kt != null ? n1(kt) : "—"}`}
+            tip={{ label: skyLabel, value: kt != null ? `${round(kt * 100)}%` : "—", sub: `${ps(lang, "solar.clearSkyIndex")} ${kt != null ? n1(kt) : "—"}`, accent: skyColor }}
+          >
+            <span className="relative grid size-16 place-items-center">
+              <RingGauge value={kt != null ? kt * 100 : 0} max={100} color={skyColor} size={64} />
+              <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: skyColor }}>
+                {kt != null ? `${round(kt * 100)}%` : "—"}
+              </span>
             </span>
-          </span>
+          </HoverTip>
           <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.skyNow")}</div>
             <div className="text-lg font-semibold text-ink">{skyLabel}</div>
@@ -252,7 +263,12 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
 
         {/* Actual-vs-clear-sky potential bar (the "cloud loss" made visual). */}
         {clearSky > 0 && (
-          <div className="mt-5" dir="ltr">
+          <HoverTip
+            className="mt-5 block"
+            ariaLabel={ps(lang, "solar.cloudLoss")}
+            tip={{ label: ps(lang, "solar.specificYield"), value: `${n1(yieldToday)} kWh/kWp`, sub: `${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp`, delta: `−${loss}% ${ps(lang, "solar.cloudLoss")}`, deltaColor: ACCENTS.warn, accent: ACCENTS.hot }}
+          >
+          <div dir="ltr">
             <div className="h-3 w-full overflow-hidden rounded-full" style={{ background: tint(ACCENTS.hot, 12) }}>
               <div className="h-full rounded-full" style={{ width: `${Math.max(2, Math.min(100, (yieldToday / clearSky) * 100))}%`, background: `linear-gradient(to right, ${ACCENTS.warn}, ${ACCENTS.hot})` }} />
             </div>
@@ -261,6 +277,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
               <span>{ps(lang, "solar.clearSkyPotential")} {n1(clearSky)}</span>
             </div>
           </div>
+          </HoverTip>
         )}
 
         {/* Best self-consumption window callout. */}
@@ -293,6 +310,19 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       {a.daily.length >= 2 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
+          <ScrubOverlay
+            ariaLabel={ps(lang, "solar.outlookHeading")}
+            cols={a.daily.map((d, i) => ({
+              xPct: ((i + 0.5) / a.daily.length) * 100,
+              accent: ACCENTS.hot,
+              content: {
+                label: dayName(d.date),
+                value: `${n1(d.productionKwhPerKwp)} kWh/kWp`,
+                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h`,
+                accent: ACCENTS.hot,
+              },
+            }))}
+          >
           <div className="flex items-end justify-between gap-2" dir="ltr">
             {a.daily.map((d, i) => (
               <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
@@ -301,7 +331,6 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
                   <div
                     className="w-full max-w-[2.75rem] rounded-t-md"
                     style={{ height: `${Math.max(6, (d.productionKwhPerKwp / maxProd) * 100)}%`, background: i === 0 ? `linear-gradient(to top, ${ACCENTS.warn}, ${ACCENTS.hot})` : tint(ACCENTS.hot, 45) }}
-                    title={`${dayName(d.date)} · ${n1(d.productionKwhPerKwp)} kWh/kWp · ${n1(d.sunshineHours)} h`}
                   />
                 </div>
                 <span className="text-[10px] font-medium capitalize text-ink-soft">{dayName(d.date)}</span>
@@ -309,6 +338,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
               </div>
             ))}
           </div>
+          </ScrubOverlay>
           <div className="mt-2 text-[10px] text-ink-dim">kWh/kWp · {ps(lang, "solar.sunshine")}</div>
         </section>
       )}
@@ -324,20 +354,34 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
               <Tile label={ps(lang, "solar.typicalMonth", { month: monthName })} value={n1(typicalToday)} unit="kWh/kWp" big />
             )}
           </div>
-          <div className="mt-4 flex items-end justify-between gap-1" dir="ltr">
+          <ScrubOverlay
+            className="mt-4"
+            ariaLabel={ps(lang, "solar.monthlyResource")}
+            cols={climo.monthlyYieldKwhPerKwp.map((y, i) => ({
+              xPct: ((i + 0.5) / climo.monthlyYieldKwhPerKwp.length) * 100,
+              accent: ACCENTS.hot,
+              content: {
+                label: monthLongFmt.format(mDate(i)),
+                value: `${n1(y)} kWh/kWp`,
+                sub: ps(lang, "solar.monthlyResource"),
+                accent: ACCENTS.hot,
+              },
+            }))}
+          >
+          <div className="flex items-end justify-between gap-1" dir="ltr">
             {climo.monthlyYieldKwhPerKwp.map((y, i) => (
               <div key={i} className="flex flex-1 flex-col items-center gap-1">
                 <div className="flex h-24 w-full items-end justify-center">
                   <div
                     className="w-full max-w-[1.75rem] rounded-t-sm"
                     style={{ height: `${Math.max(4, (y / climoMax) * 100)}%`, background: i === monthIdx ? ACCENTS.hot : tint(ACCENTS.hot, 55) }}
-                    title={`${monthLongFmt.format(mDate(i))} · ${n1(y)} kWh/kWp`}
                   />
                 </div>
                 <span className="text-[9px] uppercase text-ink-dim">{monthNarrowFmt.format(mDate(i))}</span>
               </div>
             ))}
           </div>
+          </ScrubOverlay>
           <div className="mt-1 text-[10px] text-ink-dim">{ps(lang, "solar.monthlyResource")} · kWh/kWp/d</div>
           {climoLead && <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">{climoLead}</p>}
         </section>
@@ -388,8 +432,19 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-          <Link href={proHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.proBoardLink")}</Link>
+          {[
+            { label: ps(lang, "common.weatherForecast"), href: weatherHref },
+            { label: tstr(lang, "page.hourlyTitle"), href: `${weatherHref}/hourly` },
+            { label: ps(lang, "common.airQuality"), href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}` },
+            { label: ps(lang, "common.pollenForecast"), href: `${prefix}${cityPath(city).replace("/weather/", "/pollen/")}` },
+            { label: tstr(lang, "page.floodRiskTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/flood-risk/")}` },
+            { label: tstr(lang, "page.riverWeatherTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/river-weather/")}` },
+            { label: ps(lang, "solar.proBoardLink"), href: proHref },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              {l.label}
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -408,8 +463,10 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   );
 }
 
-/** A crawlable chip list of other cities' /solar-weather pages (server-rendered plain links). */
-function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ name: string; href: string }> }) {
+/** A crawlable chip list of other cities' /solar-weather pages (server-rendered plain links).
+ *  When a city carries a country code, its flag rides in the chip (used for the worldwide list,
+ *  where the mix of countries makes the flag a fast visual anchor). */
+function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ name: string; href: string; cc?: string }> }) {
   if (!cities.length) return null;
   return (
     <section className="rounded-3xl glass p-5">
@@ -417,7 +474,8 @@ function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ 
       <ul className="flex flex-wrap gap-2">
         {cities.map((c) => (
           <li key={c.href}>
-            <Link href={c.href} className="inset-surface block rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            <Link href={c.href} className="inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              {c.cc && <Flag code={c.cc} className="h-3 w-4 shrink-0 rounded-[2px] object-cover" />}
               {c.name}
             </Link>
           </li>
