@@ -10,7 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getFloodCached } from "@/lib/seo/air-cached";
+import { getFloodCached, getFloodMembersCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -18,7 +18,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
-import { EnsembleChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
+import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
@@ -88,6 +88,10 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
 
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
+
+  // The real 50-member ensemble (snapped river cell) for the fan chart — falls back to the
+  // summarised percentile bands when a cell has no ensemble.
+  const members = await getFloodMembersCached(data.lat, data.lon);
 
   // REAL official warnings for this place (NWS / Meteoalarm / DWD / … via the shared
   // multi-source resolver) — the authoritative safety layer shown ABOVE the GloFAS model
@@ -269,8 +273,12 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
       {/* ENSEMBLE SPREAD */}
       <section className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
-        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("ensembleNote")}</p>
-        <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
+        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{members && members.members.length >= 5 ? h("ensembleFanNote") : h("ensembleNote")}</p>
+        {members && members.members.length >= 5 ? (
+          <EnsembleFanChart dates={members.dates} members={members.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} />
+        ) : (
+          <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
+        )}
       </section>
 
       {/* SEASONAL PATTERN */}
