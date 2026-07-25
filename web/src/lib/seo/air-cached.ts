@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
-import { getFloodData, getFloodMembers } from "@/lib/flood-server";
+import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
 
@@ -58,6 +58,17 @@ export const getWarningsCached = cache(
 export const getFloodMembersCached = cache(async (lat: number, lon: number) => {
   try {
     return await getFloodMembers(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** Meteorological drivers (rain / soil saturation / snowpack) behind the river discharge, for the
+ *  flood/river "what's driving the river" panel — one best-effort Forecast API call on the snapped
+ *  cell, null on failure so the panel simply hides. Render-only (the index gate never needs it). */
+export const getFloodDriversCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getFloodDrivers(lat, lon);
   } catch {
     return null;
   }

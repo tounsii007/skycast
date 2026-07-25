@@ -11,7 +11,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { localizedRiverName } from "@/lib/seo/flood-rivers";
-import { getFloodCached, getWarningsCached, getFloodMembersCached } from "@/lib/seo/air-cached";
+import { getFloodCached, getWarningsCached, getFloodMembersCached, getFloodDriversCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
@@ -111,6 +111,15 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   // back to the summarised percentile chart when the cell has no ensemble or the heavier call fails.
   const members = await getFloodMembersCached(data.lat, data.lon);
   const hasFan = !!members && members.members.length >= 5;
+
+  // Meteorological DRIVERS behind the discharge (rain feeding it, how saturated the ground already
+  // is, any snowpack that could add meltwater) — one best-effort Forecast call on the snapped cell.
+  // GloFAS carries only discharge, so this is the "why" the numbers move. Panel hides when absent.
+  const drivers = await getFloodDriversCached(data.lat, data.lon);
+  const soilKey =
+    drivers?.soilMoisture == null ? null : drivers.soilMoisture >= 0.35 ? "soilSaturated" : drivers.soilMoisture >= 0.2 ? "soilMoist" : "soilDry";
+  const soilLeadKey = soilKey === "soilSaturated" ? "soilLeadSaturated" : soilKey === "soilMoist" ? "soilLeadMoist" : soilKey === "soilDry" ? "soilLeadDry" : null;
+  const snowCm = drivers?.snowDepth != null && drivers.snowDepth >= 0.02 ? Math.round(drivers.snowDepth * 100) : null;
 
   const faqs = [
     river
@@ -293,6 +302,46 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           <DischargeSparkline values={data.past.map((p) => p.discharge).filter((v): v is number => v != null)} bcp={bcp} label={h("past90")} />
         </div>
       </section>
+
+      {/* METEOROLOGICAL DRIVERS — the "why" behind the discharge (rain / soil / snow). */}
+      {drivers && (
+        <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
+          <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {drivers.rain7 != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRain")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(drivers.rain7, bcp)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
+              </div>
+            )}
+            {drivers.rainProbMax != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRainProb")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.rainProbMax)}%</div>
+              </div>
+            )}
+            {drivers.soilMoisture != null && soilKey && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSoil")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.soilMoisture * 100)}%</div>
+                <div className="mt-0.5 text-[11px] font-medium text-ink-soft">{h(soilKey)}</div>
+              </div>
+            )}
+            {snowCm != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSnow")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{snowCm} <span className="text-xs font-normal text-ink-dim">cm</span></div>
+              </div>
+            )}
+          </div>
+          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
+            {drivers.rain7 != null && h("driverRainLead", { rain: dnum(drivers.rain7, bcp) })}
+            {soilLeadKey && ` ${h(soilLeadKey)}`}
+            {snowCm != null && ` ${h("driverSnowLead", { depth: `${snowCm} cm` })}`}
+          </p>
+        </section>
+      )}
 
       {/* ENSEMBLE SPREAD */}
       <section className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
