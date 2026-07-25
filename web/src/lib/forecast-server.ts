@@ -809,6 +809,34 @@ const SOLAR_DAILY_VARS = "shortwave_radiation_sum,sunshine_duration,daylight_dur
 const arr = (o: Record<string, unknown>, k: string): Array<number | null> =>
   Array.isArray(o[k]) ? (o[k] as Array<number | null>) : [];
 
+/**
+ * Clear-sky GHI (W/m²) from solar geometry — the Haurwitz elevation-only model,
+ * GHI_c = 1098·sinα·exp(-0.059/sinα). Used as a FALLBACK reference when Open-Meteo's
+ * `shortwave_radiation_clear_sky` series comes back null (the upstream has intermittently
+ * stopped populating it), so the cloud-loss / clear-sky-index metrics keep working instead of
+ * collapsing the whole page to "unavailable". `isoLocal` is Open-Meteo's local wall-clock
+ * timestamp; `utcOffsetS` shifts it to true UTC so the sun position is longitude-correct.
+ * Returns 0 when the sun is below the horizon. Accurate to ~±10% — ample for a cloud reference.
+ */
+function clearSkyGhi(lat: number, lon: number, isoLocal: string, utcOffsetS: number): number {
+  const localMs = Date.parse(`${isoLocal}:00Z`); // parse the wall-clock as if it were UTC
+  if (!Number.isFinite(localMs)) return 0;
+  const u = new Date(localMs - utcOffsetS * 1000); // → true UTC instant
+  const dayOfYear = Math.floor((u.getTime() - Date.UTC(u.getUTCFullYear(), 0, 0)) / 86_400_000);
+  const utcHour = u.getUTCHours() + u.getUTCMinutes() / 60;
+  const rad = Math.PI / 180;
+  const b = rad * (360 / 365) * (dayOfYear - 81);
+  const decl = 23.45 * Math.sin(b); // solar declination, deg
+  const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b); // equation of time, min
+  const solarTime = utcHour + lon / 15 + eot / 60; // true solar time, h
+  const hourAngle = 15 * (solarTime - 12); // deg
+  const sinAlt =
+    Math.sin(lat * rad) * Math.sin(decl * rad) +
+    Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(hourAngle * rad);
+  if (sinAlt <= 0) return 0;
+  return 1098 * sinAlt * Math.exp(-0.059 / sinAlt);
+}
+
 /** Solar irradiance + PV-relevant series for a coordinate, server-side and ISR-cached.
  *  Requests the plane-of-array (tilted) irradiance for the location's optimally-oriented
  *  reference array, so the page's yield estimate reflects a real fixed-tilt system rather
@@ -828,9 +856,11 @@ export async function getSolarDirect(lat: number, lon: number, revalidate = 1800
   const d = (await res.json()) as {
     elevation?: number;
     timezone?: string;
+    utc_offset_seconds?: number;
     hourly?: Record<string, unknown>;
     daily?: Record<string, unknown>;
   };
+  const utcOffsetS = Number.isFinite(d.utc_offset_seconds) ? (d.utc_offset_seconds as number) : 0;
   const h = d.hourly ?? {};
   const dl = d.daily ?? {};
   const times = Array.isArray(h.time) ? (h.time as string[]) : [];
@@ -842,17 +872,24 @@ export async function getSolarDirect(lat: number, lon: number, revalidate = 1800
   const cc = arr(h, "cloud_cover");
   const temp = arr(h, "temperature_2m");
   const isDay = arr(h, "is_day");
-  const hours: SolarHour[] = times.map((t, i) => ({
+  const hours: SolarHour[] = times.map((t, i) => {
+    const day = isDay[i] === 1;
+    // Prefer the upstream clear-sky series; when it is null (Open-Meteo has intermittently stopped
+    // populating shortwave_radiation_clear_sky) fall back to the modelled clear-sky so the
+    // cloud-loss / clear-sky-index metrics survive instead of collapsing the page.
+    const clear = ghiClear[i] ?? (day ? Math.round(clearSkyGhi(lat, lon, t, utcOffsetS)) : 0);
+    return {
     time: t,
     ghi: ghi[i] ?? null,
-    ghiClear: ghiClear[i] ?? null,
+    ghiClear: clear,
     dni: dni[i] ?? null,
     dhi: dhi[i] ?? null,
     gti: gti[i] ?? null,
     cloudCover: cc[i] ?? null,
     temperature: temp[i] ?? null,
-    isDay: isDay[i] === 1,
-  }));
+    isDay: day,
+    };
+  });
 
   const dTimes = Array.isArray(dl.time) ? (dl.time as string[]) : [];
   const swSum = arr(dl, "shortwave_radiation_sum");

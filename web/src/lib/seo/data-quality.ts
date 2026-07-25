@@ -85,10 +85,12 @@ export function hasSolarData(value: unknown): boolean {
   const hours = solar?.hours;
   const days = solar?.days;
   if (!Array.isArray(hours) || !Array.isArray(days) || days.length < 3) return false;
-  // Daytime hours that carry BOTH a clear-sky reference and an actual GHI reading.
+  // Daytime hours that carry an actual GHI reading. The clear-sky reference is no longer required
+  // here — Open-Meteo has intermittently stopped populating shortwave_radiation_clear_sky, and the
+  // server now derives a modelled clear-sky fallback, so gating on GHI alone keeps the page alive.
   const usableDaylight = hours.filter((item) => {
     const h = record(item);
-    return !!h && h.isDay === true && finite(h.ghiClear) && finite(h.ghi);
+    return !!h && h.isDay === true && finite(h.ghi);
   }).length;
   // A day's worth of daylight samples clears the bar (well over a single day's ~8–14 h).
   return usableDaylight >= 6;
