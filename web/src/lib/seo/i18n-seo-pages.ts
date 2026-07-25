@@ -11,6 +11,7 @@ import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
+import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -128,6 +129,8 @@ const EN: Record<string, string> = {
   "hydro.past90": "Past 90 days",
   "hydro.ensembleSection": "Ensemble forecast spread",
   "hydro.ensembleNote": "The 50-member GloFAS ensemble. The shaded band is the min–max spread, the darker band the 25th–75th percentile, and the line the median — they widen as forecast uncertainty grows.",
+  "hydro.ensembleFanNote": "Every one of the 50 GloFAS ensemble members, each a plausible discharge trajectory. Where the threads stay tight the forecast is confident; where they fan out it is uncertain. The bold line is the member median.",
+  "hydro.members": "50 ensemble members",
   "hydro.median": "Median",
   "hydro.range": "Range",
   "hydro.forecastPeak": "30-day plausible peak",
@@ -312,6 +315,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "hydro.past90": "Letzte 90 Tage",
     "hydro.ensembleSection": "Ensemble-Prognosespanne",
     "hydro.ensembleNote": "Das 50-köpfige GloFAS-Ensemble. Das helle Band zeigt die Min–Max-Spanne, das dunklere das 25.–75. Perzentil und die Linie den Median — sie weiten sich mit wachsender Prognoseunsicherheit.",
+    "hydro.ensembleFanNote": "Jeder der 50 GloFAS-Ensemble-Member, jeweils ein plausibler Abflussverlauf. Wo die Fäden eng beieinander bleiben, ist die Prognose sicher; wo sie auffächern, ist sie unsicher. Die kräftige Linie ist der Median der Member.",
+    "hydro.members": "50 Ensemble-Member",
     "hydro.median": "Median",
     "hydro.range": "Spanne",
     "hydro.forecastPeak": "Plausibles 30-Tage-Maximum",
@@ -2226,5 +2231,10 @@ for (const [lang, m] of Object.entries(FLOOD_HYDRO_LOCALES)) {
 
 // Named-river identity strings (flood-rivers register) — the 8 *River keys per non-EN/DE language.
 for (const [lang, m] of Object.entries(FLOOD_RIVER_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Ensemble-fan strings (hydro.members / hydro.ensembleFanNote) per non-EN/DE language.
+for (const [lang, m] of Object.entries(FLOOD_FAN_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

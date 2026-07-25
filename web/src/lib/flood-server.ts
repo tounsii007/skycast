@@ -445,3 +445,40 @@ export async function getFloodBriefs(points: { lat: number; lon: number }[]): Pr
     return points.map(() => null);
   }
 }
+
+/** The real 50-member GloFAS ensemble forecast for the fan chart. */
+export interface FloodMembers {
+  dates: string[];
+  /** Up to 50 member series, aligned to `dates`; gaps are NaN. */
+  members: number[][];
+}
+
+/** How many days of the ensemble the fan chart shows (members diverge over the near term). */
+const MEMBERS_DAYS = 120;
+
+/**
+ * Fetch the real 50-member ensemble (river_discharge_member01..50) for a snapped river cell,
+ * for the spaghetti/fan chart — the honest picture of forecast spread, versus the summarised
+ * min/median/max percentile bands. Returns null on failure or when the cell has no ensemble
+ * (few members), so the caller falls back to the percentile chart.
+ */
+export async function getFloodMembers(lat: number, lon: number): Promise<FloodMembers | null> {
+  const url = applyOpenMeteoKey(
+    `${OM.flood}?latitude=${lat}&longitude=${lon}&daily=river_discharge&forecast_days=${MEMBERS_DAYS}&ensemble=true&timeformat=iso8601`,
+  );
+  // 51-series payload is heavier than the scalar calls → the more generous archive budget.
+  const res = await ssrFetch(url, { revalidate: 21_600, timeoutMs: SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS });
+  if (!res.ok) return null;
+  const body = (await res.json()) as RawFlood;
+  const daily = body.daily;
+  if (!daily) return null;
+  const dates = (daily.time as string[] | undefined) ?? [];
+  const members: number[][] = [];
+  for (let i = 1; i <= 50; i++) {
+    const key = `river_discharge_member${String(i).padStart(2, "0")}`;
+    const s = daily[key] as (number | null)[] | undefined;
+    if (Array.isArray(s)) members.push(s.map((v) => (isNum(v) ? v : NaN)));
+  }
+  if (dates.length < 3 || members.length < 5) return null;
+  return { dates, members };
+}

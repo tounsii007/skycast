@@ -10,7 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getFloodCached, getWarningsCached } from "@/lib/seo/air-cached";
+import { getFloodCached, getWarningsCached, getFloodMembersCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
@@ -20,7 +20,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
-import { EnsembleChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
+import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -103,6 +103,11 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
     .filter((w) => FLOOD_WARN_KINDS.has(w.kind))
     .map((w) => ({ ...w, ...localizeWarning(w, lang) }));
   const topSev = warnings.reduce<Severity | null>((acc, w) => (acc && SEV_RANK[acc] >= SEV_RANK[w.severity] ? acc : w.severity), null);
+
+  // The real 50-member ensemble for the fan (spaghetti) chart, on the SNAPPED river cell. Falls
+  // back to the summarised percentile chart when the cell has no ensemble or the heavier call fails.
+  const members = await getFloodMembersCached(data.lat, data.lon);
+  const hasFan = !!members && members.members.length >= 5;
 
   const faqs = [
     river
@@ -289,8 +294,12 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       {/* ENSEMBLE SPREAD */}
       <section className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
-        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("ensembleNote")}</p>
-        <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
+        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
+        {hasFan ? (
+          <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} />
+        ) : (
+          <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
+        )}
       </section>
 
       {/* SEASONAL PATTERN */}

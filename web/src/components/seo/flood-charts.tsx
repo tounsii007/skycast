@@ -18,6 +18,26 @@ function niceMax(v: number): number {
   return step * base;
 }
 
+/** Linear-interpolated percentile of an unsorted numeric array (p in 0..1). */
+function pctl(arr: number[], p: number): number {
+  const s = [...arr].sort((a, b) => a - b);
+  if (s.length === 0) return 0;
+  const i = (s.length - 1) * p;
+  const lo = Math.floor(i);
+  const hi = Math.ceil(i);
+  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (i - lo);
+}
+
+/** A small swatch + label used under the fan chart. */
+function LegendItem({ color, label, faint }: { color: string; label: string; faint?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-dim">
+      <span className="inline-block h-2.5 w-2.5 rounded-[3px]" style={{ background: color, opacity: faint ? 0.28 : 1 }} aria-hidden="true" />
+      {label}
+    </span>
+  );
+}
+
 /* ── Ensemble forecast spread ─────────────────────────────────────────────────── */
 export function EnsembleChart({
   days,
@@ -236,5 +256,113 @@ export function DischargeSparkline({ values, bcp, label }: { values: number[]; b
       <circle cx={x(clean.length - 1)} cy={y(clean[clean.length - 1])} r={2.6} fill={ACCENTS.info} />
       <title>{`${num(lo, bcp)}–${num(hi, bcp)}`}</title>
     </svg>
+  );
+}
+
+/* ── 50-member ensemble fan (spaghetti) ───────────────────────────────────────── */
+export function EnsembleFanChart({
+  dates,
+  members,
+  bcp,
+  unit,
+  maxDays = 120,
+  medianLabel,
+  membersLabel,
+}: {
+  dates: string[];
+  members: number[][];
+  bcp: string;
+  unit: string;
+  maxDays?: number;
+  medianLabel: string;
+  membersLabel: string;
+}) {
+  const n = Math.min(maxDays, dates.length);
+  if (n < 3 || members.length < 5) return null;
+  const W = 720;
+  const H = 260;
+  const padL = 48;
+  const padR = 14;
+  const padT = 12;
+  const padB = 24;
+  const iw = W - padL - padR;
+  const ih = H - padT - padB;
+
+  // Per-day median + min/max envelope from the real members.
+  const med: number[] = [];
+  const lo: number[] = [];
+  const hi: number[] = [];
+  const allUpper: number[] = [];
+  for (let d = 0; d < n; d++) {
+    const col = members.map((m) => m[d]).filter((v) => Number.isFinite(v)) as number[];
+    if (col.length === 0) { med.push(NaN); lo.push(NaN); hi.push(NaN); continue; }
+    col.sort((a, b) => a - b);
+    med.push(col[Math.floor(col.length / 2)]);
+    lo.push(col[0]);
+    hi.push(col[col.length - 1]);
+    allUpper.push(col[col.length - 1]);
+  }
+  const yMax = niceMax(pctl(allUpper, 0.94) * 1.08);
+  const x = (i: number) => padL + (i / (n - 1)) * iw;
+  const y = (v: number) => padT + ih - (Math.max(0, Math.min(yMax, v)) / yMax) * ih;
+  const lineFor = (series: number[]) => {
+    let dstr = "";
+    let pen = false;
+    for (let i = 0; i < n; i++) {
+      const v = series[i];
+      if (!Number.isFinite(v)) { pen = false; continue; }
+      dstr += `${pen ? " L" : " M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+      pen = true;
+    }
+    return dstr.trim();
+  };
+  // min-max envelope polygon.
+  const envTop: string[] = [];
+  const envBot: string[] = [];
+  for (let i = 0; i < n; i++) if (Number.isFinite(hi[i]) && Number.isFinite(lo[i])) { envTop.push(`${x(i).toFixed(1)},${y(hi[i]).toFixed(1)}`); }
+  for (let i = n - 1; i >= 0; i--) if (Number.isFinite(hi[i]) && Number.isFinite(lo[i])) { envBot.push(`${x(i).toFixed(1)},${y(lo[i]).toFixed(1)}`); }
+  const envelope = envTop.length ? `M${envTop.join(" L")} L${envBot.join(" L")} Z` : "";
+
+  const ticks: { i: number; label: string }[] = [];
+  let lastM = "";
+  for (let i = 0; i < n; i++) {
+    const m = dates[i].slice(0, 7);
+    if (m !== lastM) { lastM = m; ticks.push({ i, label: new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(`${dates[i]}T00:00:00Z`)) }); }
+  }
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
+
+  return (
+    <div>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="max-w-full" style={{ height: "auto" }} aria-label={`${membersLabel} · ${medianLabel}`}>
+        <defs>
+          <linearGradient id="fan-env" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={ACCENTS.info} stopOpacity={0.12} />
+            <stop offset="100%" stopColor={ACCENTS.info} stopOpacity={0.02} />
+          </linearGradient>
+        </defs>
+        {yTicks.map((t) => (
+          <g key={t.v}>
+            <line x1={padL} x2={W - padR} y1={t.yy} y2={t.yy} stroke="currentColor" strokeOpacity={0.1} strokeWidth={1} />
+            <text x={padL - 7} y={t.yy + 3} textAnchor="end" fontSize={10} fill="currentColor" fillOpacity={0.5}>{num(t.v, bcp)}</text>
+          </g>
+        ))}
+        {envelope && <path d={envelope} fill="url(#fan-env)" />}
+        {/* the up-to-50 member threads */}
+        {members.map((m, idx) => {
+          const d = lineFor(m);
+          return d ? <path key={idx} d={d} fill="none" stroke={ACCENTS.info} strokeOpacity={0.16} strokeWidth={0.8} /> : null;
+        })}
+        {/* the median, emphasised */}
+        <path d={lineFor(med)} fill="none" stroke={ACCENTS.info} strokeWidth={2.6} strokeLinejoin="round" />
+        {ticks.map((t) => (
+          <text key={t.i} x={x(t.i)} y={H - 7} textAnchor="middle" fontSize={10} fill="currentColor" fillOpacity={0.5}>{t.label}</text>
+        ))}
+        <text x={padL} y={padT + 6} fontSize={10} fill="currentColor" fillOpacity={0.5}>{unit}</text>
+      </svg>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        <LegendItem color={ACCENTS.info} label={medianLabel} />
+        <LegendItem color={ACCENTS.info} label={membersLabel} faint />
+      </div>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
-import { getFloodData } from "@/lib/flood-server";
+import { getFloodData, getFloodMembers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
 
@@ -51,6 +51,17 @@ export const getWarningsCached = cache(
     }
   },
 );
+
+/** The real 50-member GloFAS ensemble for the flood/river fan chart, null on failure — a heavier
+ *  51-series call, so it is cached separately from the scalar flood analysis and only fetched by
+ *  the render (not the index gate). Falls back to the percentile chart when absent. */
+export const getFloodMembersCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getFloodMembers(lat, lon);
+  } catch {
+    return null;
+  }
+});
 
 /** Multi-year historical air-quality climatology (/air-quality-history page). Long ISR window —
  *  reanalysis data is effectively static — shared by generateMetadata (index gate) and render. */
