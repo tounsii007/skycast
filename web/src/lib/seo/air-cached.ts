@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
 import { getFloodData } from "@/lib/flood-server";
+import { resolveWarnings } from "@/lib/warnings/dispatch";
+import type { Warn } from "@/lib/warnings/types";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -28,6 +30,27 @@ export const getFloodCached = cache(async (lat: number, lon: number) => {
     return null;
   }
 });
+
+/** Official severe-weather warnings for a coordinate (flood-risk / river-weather pages), keyed
+ *  by primitives so React can memoise across the metadata + render passes. Best-effort with a
+ *  hard timeout: the source adapters already degrade to [] on any upstream failure, and the whole
+ *  page is ISR-cached, so this refreshes at the page's revalidate cadence — the page remains
+ *  model guidance that defers to the official source for the authoritative, live view. */
+export const getWarningsCached = cache(
+  async (lat: number, lon: number, country: string, name: string, admin1: string): Promise<Warn[]> => {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        return await resolveWarnings({ lat, lon, country, name, admin1, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      return [];
+    }
+  },
+);
 
 /** Multi-year historical air-quality climatology (/air-quality-history page). Long ISR window —
  *  reanalysis data is effectively static — shared by generateMetadata (index gate) and render. */

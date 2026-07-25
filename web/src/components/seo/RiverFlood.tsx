@@ -10,10 +10,12 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getFloodCached } from "@/lib/seo/air-cached";
+import { getFloodCached, getWarningsCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
+import { localizeWarning } from "@/lib/warn-i18n";
+import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -26,6 +28,10 @@ import type { City } from "@/lib/world-cities";
 export type RiverFloodVariant = "flood" | "river";
 
 const RISK_COLOR = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
+// Only water-relevant official warnings surface on a river page — flooding, heavy rain, coastal
+// surge and thunderstorms (which drive flash floods). Wind/heat/fog etc. belong on /severe-weather.
+const FLOOD_WARN_KINDS = new Set(["flood", "rain", "coast", "thunderstorm"]);
+const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCENTS.warn, advisory: ACCENTS.mod };
 const round = (n: number) => Math.round(n);
 const dnum = (v: number, bcp: string) => fmtNum(v, bcp, v >= 100 ? { maximumFractionDigits: 0 } : { maximumFractionDigits: v >= 10 ? 1 : 2 });
 
@@ -84,6 +90,14 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
 
+  // Official severe-weather warnings for this place (best-effort, flood-relevant kinds only),
+  // shown ABOVE the model data so an in-force official warning always outranks model guidance.
+  // localizeWarning maps kind+severity → localized "<kind> · <level>" text in all SEO languages.
+  const warnings = (await getWarningsCached(city.lat, city.lon, city.countryCode.toUpperCase(), city.name, city.region ?? ""))
+    .filter((w) => FLOOD_WARN_KINDS.has(w.kind))
+    .map((w) => ({ ...w, ...localizeWarning(w, lang) }));
+  const topSev = warnings.reduce<Severity | null>((acc, w) => (acc && SEV_RANK[acc] >= SEV_RANK[w.severity] ? acc : w.severity), null);
+
   const faqs = [
     { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
     { q: pv("faqQ2", { city: cityName }), a: pv("faqA2", { city: cityName }) },
@@ -132,6 +146,35 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
           <p className="mt-1 text-xs text-ink-dim">{h("snapOnSite")}</p>
         )}
       </header>
+
+      {/* LIVE OFFICIAL WARNINGS — when a national authority has a water-related warning in force,
+          it renders ABOVE the model data and the disclaimer, severity-coloured, so it always
+          outranks the simulated guidance. Best-effort: absent when no warning or the feed is down. */}
+      {warnings.length > 0 && topSev && (
+        <section
+          className="rounded-2xl border p-4"
+          style={{ borderColor: `${SEV_COLOR[topSev]}66`, background: tint(SEV_COLOR[topSev], 10) }}
+          role="alert"
+          aria-label={h("officialCta")}
+        >
+          <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: SEV_COLOR[topSev] }}>
+            <span aria-hidden="true">🚨</span>
+            {h("officialCta")}
+          </div>
+          <ul className="mt-2.5 space-y-2.5">
+            {warnings.map((w) => (
+              <li key={w.id} className="flex items-start gap-2.5 text-[13px]">
+                <span aria-hidden="true" className="mt-0.5 text-base">{w.icon || iconFor(w.title)}</span>
+                <div className="min-w-0">
+                  <div className="font-semibold text-ink">{w.title}</div>
+                  {w.detail && <div className="mt-0.5 leading-relaxed text-ink-soft">{w.detail}</div>}
+                  <div className="mt-0.5 text-[11px] text-ink-dim">{w.source}{w.area ? ` · ${w.area}` : ""}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* OFFICIAL-WARNING SEPARATION — prominent, permanent, above the data. */}
       <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
