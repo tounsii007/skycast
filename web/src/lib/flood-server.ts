@@ -446,6 +446,83 @@ export async function getFloodBriefs(points: { lat: number; lon: number }[]): Pr
   }
 }
 
+/** Meteorological drivers behind the discharge, from the ordinary Forecast API on the SNAPPED
+ *  river cell — the "why" behind a rising or falling river: rain feeding it, how saturated the
+ *  ground already is (saturated ground runs straight off), and any snowpack that can add
+ *  meltwater. GloFAS itself only carries discharge, so this is a separate, best-effort call. */
+export interface FloodDrivers {
+  /** Current volumetric topsoil moisture, 0–1 cm (m³/m³; ~0.4 ≈ saturated). */
+  soilMoisture: number | null;
+  /** Current root-zone moisture, 3–9 cm (m³/m³). */
+  soilMoistureMid: number | null;
+  /** Current snow depth (m). */
+  snowDepth: number | null;
+  /** Total rain over the next 7 days (mm). */
+  rain7: number | null;
+  /** Wettest single day in the next 7 days (mm). */
+  rainMaxDay: number | null;
+  /** Peak daily precipitation probability over the next 7 days (%). */
+  rainProbMax: number | null;
+  /** Total snowfall over the next 7 days (cm) — potential future melt load. */
+  snowfall7: number | null;
+  /** Per-day rain for a small bar strip (up to 7). */
+  days: { date: string; mm: number | null; prob: number | null }[];
+}
+
+const sumClean = (a: (number | null)[]): number | null => {
+  const v = clean(a);
+  return v.length ? v.reduce((s, x) => s + x, 0) : null;
+};
+const maxClean = (a: (number | null)[]): number | null => {
+  const v = clean(a);
+  return v.length ? Math.max(...v) : null;
+};
+
+/**
+ * Fetch the meteorological drivers for a snapped river cell (best-effort, never throws → null).
+ * One ordinary Forecast API call: 7-day rain + rain-probability + snowfall, plus the current
+ * top/root-zone soil moisture and snow depth. ISR-cached at the page cadence.
+ */
+export async function getFloodDrivers(lat: number, lon: number): Promise<FloodDrivers | null> {
+  try {
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
+        `&daily=precipitation_sum,precipitation_probability_max,snowfall_sum` +
+        `&current=soil_moisture_0_to_1cm,soil_moisture_3_to_9cm,snow_depth` +
+        `&forecast_days=7&timezone=auto`,
+    );
+    const res = await ssrFetch(url, { revalidate: 21_600 });
+    if (!res.ok) return null;
+    const body = (await res.json()) as {
+      current?: Record<string, number | null>;
+      daily?: { time?: string[]; precipitation_sum?: (number | null)[]; precipitation_probability_max?: (number | null)[]; snowfall_sum?: (number | null)[] };
+    };
+    const cur = body.current ?? {};
+    const daily = body.daily ?? {};
+    const time = daily.time ?? [];
+    const rain = daily.precipitation_sum ?? [];
+    const prob = daily.precipitation_probability_max ?? [];
+    const snow = daily.snowfall_sum ?? [];
+    const num = (v: unknown): number | null => (isNum(v) ? v : null);
+    const days = time.map((date, i) => ({ date, mm: isNum(rain[i]) ? rain[i] : null, prob: isNum(prob[i]) ? prob[i] : null }));
+    const drivers: FloodDrivers = {
+      soilMoisture: num(cur.soil_moisture_0_to_1cm),
+      soilMoistureMid: num(cur.soil_moisture_3_to_9cm),
+      snowDepth: num(cur.snow_depth),
+      rain7: sumClean(rain),
+      rainMaxDay: maxClean(rain),
+      rainProbMax: maxClean(prob),
+      snowfall7: sumClean(snow),
+      days,
+    };
+    // No signal at all (dead cell) → let the caller hide the panel.
+    if (drivers.rain7 == null && drivers.soilMoisture == null && drivers.snowDepth == null) return null;
+    return drivers;
+  } catch {
+    return null;
+  }
+}
+
 /** The real 50-member GloFAS ensemble forecast for the fan chart. */
 export interface FloodMembers {
   dates: string[];

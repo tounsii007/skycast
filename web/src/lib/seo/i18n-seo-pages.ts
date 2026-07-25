@@ -11,6 +11,8 @@ import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
+import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
+import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -192,10 +194,10 @@ const EN: Record<string, string> = {
   "hydro.past90": "Past 90 days",
   "hydro.ensembleSection": "Ensemble forecast spread",
   "hydro.ensembleNote": "The 50-member GloFAS ensemble. The shaded band is the min–max spread, the darker band the 25th–75th percentile, and the line the median — they widen as forecast uncertainty grows.",
+  "hydro.ensembleFanNote": "Every one of the 50 GloFAS ensemble members, each a plausible discharge trajectory. Where the threads stay tight the forecast is confident; where they fan out it is uncertain. The bold line is the member median.",
+  "hydro.members": "50 ensemble members",
   "hydro.median": "Median",
   "hydro.range": "Range",
-  "hydro.members": "50 ensemble members",
-  "hydro.ensembleFanNote": "Every one of the 50 GloFAS ensemble members, each a plausible discharge trajectory. Where the threads stay tight the forecast is confident; where they fan out it is uncertain. The bold line is the member median.",
   "hydro.forecastPeak": "30-day plausible peak",
   "hydro.seasonSection": "Seasonal pattern",
   "hydro.seasonNote": "Average and high-water discharge by calendar month across the {start}–{end} record — the high-water season is where the bars run highest.",
@@ -212,6 +214,20 @@ const EN: Record<string, string> = {
   "hydro.source": "River discharge is simulated by the Copernicus Emergency Management Service GloFAS model, served via Open-Meteo. It is model guidance, updated daily — not an official flood forecast.",
   "hydro.reference": "{start}–{end} reference",
   "hydro.unavailable": "Live river-discharge data is temporarily unavailable. Please refresh in a moment.",
+  "hydro.driverSection": "What's driving the river",
+  "hydro.driverNote": "Meteorological context for the week ahead from the local forecast — the conditions that feed or drain the river.",
+  "hydro.driverRain": "Rain · next 7 days",
+  "hydro.driverRainProb": "Peak daily rain chance",
+  "hydro.driverSoil": "Topsoil moisture",
+  "hydro.driverSnow": "Snowpack depth",
+  "hydro.soilSaturated": "Saturated",
+  "hydro.soilMoist": "Moist",
+  "hydro.soilDry": "Dry",
+  "hydro.driverRainLead": "About {rain} mm of rain is forecast around the river over the next 7 days.",
+  "hydro.soilLeadSaturated": "The ground is already near-saturated, so further rain largely runs straight off into the river.",
+  "hydro.soilLeadMoist": "The soil holds moderate moisture — some rain soaks in, some runs off.",
+  "hydro.soilLeadDry": "Dry soil can absorb much of the coming rain, buffering the river's response.",
+  "hydro.driverSnowLead": "A snowpack about {depth} deep is present; a rapid thaw would add meltwater on top of any rain.",
   "hydro.risk.0": "Low",
   "hydro.risk.1": "Elevated",
   "hydro.risk.2": "High",
@@ -248,6 +264,16 @@ const EN: Record<string, string> = {
   "river.faqA2": "River discharge is the volume of water passing a point each second, measured in cubic metres per second (m³/s). It rises with rain and snowmelt and falls in dry spells, so it is a direct measure of how full the river is running compared with its seasonal normal.",
   "river.faqQ3": "Where does the river data come from?",
   "river.faqA3": "Discharge is simulated by the Copernicus Emergency Management Service GloFAS model, served via Open-Meteo. The seasonal pattern, percentiles and return levels are computed from the {start}–{end} record.",
+
+  // ── Named-river identity (flood-rivers register: /flood-risk/<country>/<river>) ──────────
+  "flood.metaTitleRiver": "{river} Flood Risk — River Discharge & Outlook",
+  "flood.h1River": "Flood Risk for the {river}",
+  "flood.faqQ1River": "What is the flood risk on the {river}?",
+  "flood.faqA1River": "The GloFAS model puts the {river} at {risk} flood risk. The current simulated discharge is {flow} m³/s, {stand}. This is model guidance, not an official warning — always follow your national flood authority for warnings.",
+  "river.metaTitleRiver": "{river} — River Weather, Discharge & Flow Outlook",
+  "river.h1River": "River Weather for the {river}",
+  "river.faqQ1River": "What are the river conditions on the {river}?",
+  "river.faqA1River": "The {river} is flowing at about {flow} m³/s, {stand}. Flow status is {risk}. Figures are simulated by the GloFAS hydrological model and updated daily.",
 };
 
 // Per-language overrides (populated from the seo-secondary-i18n workflow). Any key
@@ -432,10 +458,10 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "hydro.past90": "Letzte 90 Tage",
     "hydro.ensembleSection": "Ensemble-Prognosespanne",
     "hydro.ensembleNote": "Das 50-köpfige GloFAS-Ensemble. Das helle Band zeigt die Min–Max-Spanne, das dunklere das 25.–75. Perzentil und die Linie den Median — sie weiten sich mit wachsender Prognoseunsicherheit.",
+    "hydro.ensembleFanNote": "Jeder der 50 GloFAS-Ensemble-Member, jeweils ein plausibler Abflussverlauf. Wo die Fäden eng beieinander bleiben, ist die Prognose sicher; wo sie auffächern, ist sie unsicher. Die kräftige Linie ist der Median der Member.",
+    "hydro.members": "50 Ensemble-Member",
     "hydro.median": "Median",
     "hydro.range": "Spanne",
-    "hydro.members": "50 Ensemble-Member",
-    "hydro.ensembleFanNote": "Jeder der 50 GloFAS-Ensemble-Member, jeweils ein plausibler Abflussverlauf. Wo die Fäden eng beieinander bleiben, ist die Prognose sicher; wo sie auffächern, ist sie unsicher. Die kräftige Linie ist der Median der Member.",
     "hydro.forecastPeak": "Plausibles 30-Tage-Maximum",
     "hydro.seasonSection": "Saisonaler Verlauf",
     "hydro.seasonNote": "Mittlerer und Hochwasser-Abfluss je Kalendermonat über den Zeitraum {start}–{end} — die Hochwassersaison liegt dort, wo die Balken am höchsten sind.",
@@ -452,6 +478,20 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "hydro.source": "Der Flussabfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Es ist eine modellgestützte Orientierung, täglich aktualisiert — keine amtliche Hochwasservorhersage.",
     "hydro.reference": "Referenz {start}–{end}",
     "hydro.unavailable": "Aktuelle Flussabfluss-Daten sind vorübergehend nicht verfügbar. Bitte in Kürze erneut laden.",
+    "hydro.driverSection": "Was den Fluss antreibt",
+    "hydro.driverNote": "Meteorologischer Kontext für die kommende Woche aus der lokalen Vorhersage — die Bedingungen, die den Fluss speisen oder entlasten.",
+    "hydro.driverRain": "Regen · nächste 7 Tage",
+    "hydro.driverRainProb": "Höchste Tagesregen-Wahrscheinlichkeit",
+    "hydro.driverSoil": "Bodenfeuchte (oben)",
+    "hydro.driverSnow": "Schneedecke",
+    "hydro.soilSaturated": "Gesättigt",
+    "hydro.soilMoist": "Feucht",
+    "hydro.soilDry": "Trocken",
+    "hydro.driverRainLead": "Für die nächsten 7 Tage werden rund {rain} mm Regen im Flussgebiet erwartet.",
+    "hydro.soilLeadSaturated": "Der Boden ist bereits nahezu gesättigt, sodass weiterer Regen größtenteils direkt in den Fluss abfließt.",
+    "hydro.soilLeadMoist": "Der Boden hält mäßige Feuchte — ein Teil des Regens versickert, ein Teil fließt ab.",
+    "hydro.soilLeadDry": "Trockener Boden kann viel des kommenden Regens aufnehmen und dämpft die Reaktion des Flusses.",
+    "hydro.driverSnowLead": "Es liegt eine Schneedecke von etwa {depth}; ein rasches Tauwetter würde zusätzlich zum Regen Schmelzwasser bringen.",
     "hydro.risk.0": "Niedrig",
     "hydro.risk.1": "Erhöht",
     "hydro.risk.2": "Hoch",
@@ -485,7 +525,17 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "river.faqQ2": "Was bedeutet Flussabfluss?",
     "river.faqA2": "Der Flussabfluss ist das Wasservolumen, das pro Sekunde einen Punkt passiert, gemessen in Kubikmetern pro Sekunde (m³/s). Er steigt mit Regen und Schneeschmelze und sinkt in Trockenphasen — ein direktes Maß dafür, wie voll der Fluss im Vergleich zum saisonalen Mittel läuft.",
     "river.faqQ3": "Woher stammen die Flussdaten?",
-    "river.faqA3": "Der Abfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Der saisonale Verlauf, Perzentile und Wiederkehrniveaus werden aus dem Zeitraum {start}–{end} berechnet."
+    "river.faqA3": "Der Abfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Der saisonale Verlauf, Perzentile und Wiederkehrniveaus werden aus dem Zeitraum {start}–{end} berechnet.",
+
+    // ── Benannte Flüsse (flood-rivers-Register) ──
+    "flood.metaTitleRiver": "{river} Hochwasserrisiko — Flussabfluss & Ausblick",
+    "flood.h1River": "Hochwasserrisiko für {river}",
+    "flood.faqQ1River": "Wie hoch ist das Hochwasserrisiko an {river}?",
+    "flood.faqA1River": "Das GloFAS-Modell stuft {river} auf {risk}es Hochwasserrisiko ein. Der aktuelle simulierte Abfluss beträgt {flow} m³/s, {stand}. Dies ist modellgestützte Orientierung, keine amtliche Warnung — folgen Sie für Warnungen stets Ihrer nationalen Hochwasserbehörde.",
+    "river.metaTitleRiver": "{river} — Flusswetter, Abfluss & Strömungsausblick",
+    "river.h1River": "Flusswetter für {river}",
+    "river.faqQ1River": "Wie sind die Flussbedingungen an {river}?",
+    "river.faqA1River": "{river} führt etwa {flow} m³/s, {stand}. Der Strömungsstatus ist {risk}. Die Werte werden vom GloFAS-Hydrologiemodell simuliert und täglich aktualisiert."
   },
   "es": {
     "common.weatherForecast": "Previsión meteorológica",
@@ -2290,6 +2340,28 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
   return s;
 }
 
+// ── Flood-risk / river-weather detail-page translation gate ──────────────────
+// The hydrology copy (hydro.* / flood.* / river.*) is authored in English + German. Other SEO
+// languages render it via the EN fallback in ps(), so to keep 31 near-duplicate English pages
+// out of the index, untranslated languages canonicalise back to the English URL and only the
+// authored locales are advertised in hreflang — mirroring the air-quality-history gate. Add a
+// language by giving LOCALES[lang] the hydro/flood/river keys and listing it in FLOOD_TRANSLATED.
+export const FLOOD_TRANSLATED = new Set<PageLang>([
+  "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "cs", "sk", "hu",
+  "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv", "et", "ca", "is", "tr", "ar",
+  "fa", "ja", "zh", "ko", "vi",
+]);
+export const isFloodTranslated = (lang: PageLang): boolean => lang === "en" || FLOOD_TRANSLATED.has(lang);
+
+/** hreflang cluster for a /flood-risk or /river-weather path: English (+ x-default) plus each
+ *  authored translation only, so untranslated languages (which canonicalise to English) are never
+ *  advertised as their own indexable URL. Identical shape to airHistoryLanguages. */
+export function floodLanguages(path: string, siteUrl: string): Record<string, string> {
+  const langs: Record<string, string> = { "x-default": `${siteUrl}${path}`, en: `${siteUrl}${path}` };
+  for (const l of FLOOD_TRANSLATED) langs[l] = `${siteUrl}/${l}${path}`;
+  return langs;
+}
+
 // Machine-first hub-page strings for ja/zh/ko/vi (agent-translated). Any key not
 // present still falls back to EN via ps() above, so partial coverage is safe.
 Object.assign(LOCALES, { ja: jaPs, zh: zhPs, ko: koPs, vi: viPs });
@@ -2317,5 +2389,15 @@ for (const [lang, m] of Object.entries(SOLAR_PS_LOCALES)) {
 // Native flood/river (hydro.*, flood.*, river.*) translations for all SEO languages. EN + DE
 // keep their inline copy above; this merges the other 32 (any missing key falls back to EN).
 for (const [lang, m] of Object.entries(FLOOD_HYDRO_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Named-river identity strings (flood-rivers register) — the 8 *River keys per non-EN/DE language.
+for (const [lang, m] of Object.entries(FLOOD_RIVER_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Ensemble-fan strings (hydro.members / hydro.ensembleFanNote) per non-EN/DE language.
+for (const [lang, m] of Object.entries(FLOOD_FAN_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }

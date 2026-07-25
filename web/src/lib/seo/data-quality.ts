@@ -48,6 +48,8 @@ export function hasAirHistoryData(value: unknown): boolean {
   if (!overall || !finite(overall.pm25)) return false;
   const monthsWithData = h.monthly.filter((m) => finite(record(m)?.pm25)).length;
   return (h.hoursSampled as number) >= 1500 && monthsWithData >= 6;
+}
+
 /** Flood-risk / river-weather pages need a real current discharge, a meaningful river signal
  *  (a non-trivial historical maximum — a dry land cell reads ~0), and enough climatology to
  *  place today in context. Cells with no river are noindexed rather than thin-indexed. */

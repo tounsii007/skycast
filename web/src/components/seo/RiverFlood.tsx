@@ -10,8 +10,11 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getFloodCached, getFloodMembersCached } from "@/lib/seo/air-cached";
+import { localizedRiverName } from "@/lib/seo/flood-rivers";
+import { getFloodCached, getWarningsCached, getFloodMembersCached, getFloodDriversCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
+import { localizeWarning } from "@/lib/warn-i18n";
+import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -21,33 +24,40 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { resolveWarnings } from "@/lib/warnings/dispatch";
-import { localizeWarning } from "@/lib/warn-i18n";
-import { OfficialWarningsPanel, type PanelWarning } from "@/components/seo/OfficialWarningsPanel";
 import type { City } from "@/lib/world-cities";
-
-const SEV_ORDER: Record<string, number> = { warning: 3, watch: 2, advisory: 1 };
 
 export type RiverFloodVariant = "flood" | "river";
 
 const RISK_COLOR = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
+// Only water-relevant official warnings surface on a river page — flooding, heavy rain, coastal
+// surge and thunderstorms (which drive flash floods). Wind/heat/fog etc. belong on /severe-weather.
+const FLOOD_WARN_KINDS = new Set(["flood", "rain", "coast", "thunderstorm"]);
+const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCENTS.warn, advisory: ACCENTS.mod };
 const round = (n: number) => Math.round(n);
 const dnum = (v: number, bcp: string) => fmtNum(v, bcp, v >= 100 ? { maximumFractionDigits: 0 } : { maximumFractionDigits: v >= 10 ? 1 : 2 });
 
-export async function RiverFlood({ city, lang, slug, variant }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant }) {
+export async function RiverFlood({ city, lang, slug, variant, river = false }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant; river?: boolean }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  // For a named river the subject is the river itself, so use its localized exonym (Rhein, Donau,
+  // Themse, 湄公河 …); for a city page, the city's localized name.
+  const cityName = river ? localizedRiverName(city.slug ?? slug[slug.length - 1] ?? city.name, lang) : localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   const pv = (k: string, vars?: Record<string, string | number>) => ps(lang, `${kp}.${k}`, vars);
   const h = (k: string, vars?: Record<string, string | number>) => ps(lang, `hydro.${k}`, vars);
 
-  const weatherHref = `${prefix}${cityPath(city)}`;
+  // `river` = a named-river page (flood-rivers register): the subject is the river itself, so the
+  // H1/FAQ use the *River string variants and the city-specific cross-links (weather, air quality)
+  // are suppressed — a river has no single city forecast page. cityName holds the river name here.
+  const thisView = variant === "flood" ? "flood-risk" : "river-weather";
   const otherView = variant === "flood" ? "river-weather" : "flood-risk";
+  const hubHref = `${prefix}/${thisView}`;
+  const weatherHref = river ? hubHref : `${prefix}${cityPath(city)}`;
   const otherHref = `${prefix}/${otherView}/${slug.join("/")}`;
   const airHref = `${prefix}/air-quality/${slug.join("/")}`;
-  const basePath = `${prefix}/${variant === "flood" ? "flood-risk" : "river-weather"}/${slug.join("/")}`;
+  const basePath = `${prefix}/${thisView}/${slug.join("/")}`;
+  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
   const data = await getFloodCached(city.lat, city.lon);
@@ -55,9 +65,9 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   if (!data || !hasFloodData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{pv("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{h("unavailable")}</p>
-        <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, "common.weatherForecast")}</Link></div>
+        <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, river ? (variant === "flood" ? "common.floodRisk" : "common.riverWeather") : "common.weatherForecast")}</Link></div>
       </div>
     );
   }
@@ -89,37 +99,52 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
 
-  // The real 50-member ensemble (snapped river cell) for the fan chart — falls back to the
-  // summarised percentile bands when a cell has no ensemble.
-  const members = await getFloodMembersCached(data.lat, data.lon);
+  // Official severe-weather warnings for this place (best-effort, flood-relevant kinds only),
+  // shown ABOVE the model data so an in-force official warning always outranks model guidance.
+  // localizeWarning maps kind+severity → localized "<kind> · <level>" text in all SEO languages.
+  const warnings = (await getWarningsCached(city.lat, city.lon, city.countryCode.toUpperCase(), city.name, city.region ?? ""))
+    .filter((w) => FLOOD_WARN_KINDS.has(w.kind))
+    .map((w) => ({ ...w, ...localizeWarning(w, lang) }));
+  const topSev = warnings.reduce<Severity | null>((acc, w) => (acc && SEV_RANK[acc] >= SEV_RANK[w.severity] ? acc : w.severity), null);
 
-  // REAL official warnings for this place (NWS / Meteoalarm / DWD / … via the shared
-  // multi-source resolver) — the authoritative safety layer shown ABOVE the GloFAS model
-  // guidance. Best-effort: a slow/failed feed degrades to the static disclaimer, never blocks.
-  let warnings: PanelWarning[] = [];
-  try {
-    const raw = await resolveWarnings({ lat: city.lat, lon: city.lon, country: city.countryCode, name: city.name, admin1: "", signal: AbortSignal.timeout(8000) });
-    warnings = raw
-      .map((w): PanelWarning => { const l = localizeWarning(w, lang); return { id: w.id, icon: w.icon, severity: w.severity, kind: w.kind, title: l.title, detail: l.detail, sourceLine: h("officialSource", { source: w.source }) }; })
-      .sort((a, b) => (SEV_ORDER[b.severity] ?? 0) - (SEV_ORDER[a.severity] ?? 0));
-  } catch {
-    warnings = [];
-  }
+  // The real 50-member ensemble for the fan (spaghetti) chart, on the SNAPPED river cell. Falls
+  // back to the summarised percentile chart when the cell has no ensemble or the heavier call fails.
+  const members = await getFloodMembersCached(data.lat, data.lon);
+  const hasFan = !!members && members.members.length >= 5;
+
+  // Meteorological DRIVERS behind the discharge (rain feeding it, how saturated the ground already
+  // is, any snowpack that could add meltwater) — one best-effort Forecast call on the snapped cell.
+  // GloFAS carries only discharge, so this is the "why" the numbers move. Panel hides when absent.
+  const drivers = await getFloodDriversCached(data.lat, data.lon);
+  const soilKey =
+    drivers?.soilMoisture == null ? null : drivers.soilMoisture >= 0.35 ? "soilSaturated" : drivers.soilMoisture >= 0.2 ? "soilMoist" : "soilDry";
+  const soilLeadKey = soilKey === "soilSaturated" ? "soilLeadSaturated" : soilKey === "soilMoist" ? "soilLeadMoist" : soilKey === "soilDry" ? "soilLeadDry" : null;
+  const snowCm = drivers?.snowDepth != null && drivers.snowDepth >= 0.02 ? Math.round(drivers.snowDepth * 100) : null;
 
   const faqs = [
-    { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
+    river
+      ? { q: pv("faqQ1River", { river: cityName }), a: pv("faqA1River", { river: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) }
+      : { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
     { q: pv("faqQ2", { city: cityName }), a: pv("faqA2", { city: cityName }) },
     { q: pv("faqQ3"), a: pv("faqA3", { start: data.climoStartYear, end: data.climoEndYear }) },
   ];
 
   const ld = jsonLdScript([
-    trailLd([
-      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: city.name, url: `${prefix}${cityPath(city)}` },
-      { name: pv("breadcrumb"), url: basePath },
-    ]),
+    trailLd(
+      river
+        ? [
+            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+            { name: pv("breadcrumb"), url: hubHref },
+            { name: cityName, url: basePath },
+          ]
+        : [
+            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+            { name: city.name, url: `${prefix}${cityPath(city)}` },
+            { name: pv("breadcrumb"), url: basePath },
+          ],
+    ),
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} river discharge — GloFAS current level, ensemble forecast & climatology`,
       description: `Simulated river discharge for ${city.name}, ${countryName(city.countryCode)} from the GloFAS model via Open-Meteo: current level, deviation from the seasonal normal, 7/30/90-day trend, the ensemble forecast spread and the ${data.climoStartYear}–${data.climoEndYear} monthly climatology and flood return levels.`,
@@ -140,13 +165,23 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{pv("breadcrumb")}</span>
+        {river ? (
+          <>
+            <Link href={hubHref} className="transition hover:text-ink">{pv("breadcrumb")}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className="text-ink-soft">{cityName}</span>
+          </>
+        ) : (
+          <>
+            <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className="text-ink-soft">{pv("breadcrumb")}</span>
+          </>
+        )}
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{pv("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
         {data.snapDistanceKm >= 1 ? (
           <p className="mt-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
@@ -155,83 +190,81 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
         )}
       </header>
 
-      {/* OFFICIAL WARNINGS — the authoritative safety layer, shown prominently ABOVE the model
-          data. When real warnings are in effect they replace the static disclaimer with a
-          severity-coloured live panel; otherwise the permanent model-guidance disclaimer shows. */}
-      {warnings.length > 0 ? (
-        <OfficialWarningsPanel
-          warnings={warnings}
-          ctaHref={`${prefix}/severe-weather`}
-          labels={{
-            inEffect: h("officialInEffect", { city: cityName }),
-            paramount: h("officialParamount"),
-            cta: h("officialCta"),
-            filterHydro: h("filterHydro"),
-            filterAll: h("filterAll"),
-            noHydro: h("noHydro"),
-          }}
-        />
-      ) : (
-        <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
-          <div className="flex items-start gap-2.5">
-            <span aria-hidden="true" className="mt-0.5 text-base">⚠️</span>
-            <div className="min-w-0">
-              <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
-              <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
-              <Link href={`${prefix}/severe-weather`} className="mt-2 inline-block text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
-            </div>
+      {/* LIVE OFFICIAL WARNINGS — when a national authority has a water-related warning in force,
+          it renders ABOVE the model data and the disclaimer, severity-coloured, so it always
+          outranks the simulated guidance. Best-effort: absent when no warning or the feed is down. */}
+      {warnings.length > 0 && topSev && (
+        <section
+          className="rounded-2xl border p-4"
+          style={{ borderColor: `${SEV_COLOR[topSev]}66`, background: tint(SEV_COLOR[topSev], 10) }}
+          role="alert"
+          aria-label={h("officialCta")}
+        >
+          <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: SEV_COLOR[topSev] }}>
+            <span aria-hidden="true">🚨</span>
+            {h("officialCta")}
           </div>
-        </aside>
+          <ul className="mt-2.5 space-y-2.5">
+            {warnings.map((w) => (
+              <li key={w.id} className="flex items-start gap-2.5 text-[13px]">
+                <span aria-hidden="true" className="mt-0.5 text-base">{w.icon || iconFor(w.title)}</span>
+                <div className="min-w-0">
+                  <div className="font-semibold text-ink">{w.title}</div>
+                  {w.detail && <div className="mt-0.5 leading-relaxed text-ink-soft">{w.detail}</div>}
+                  <div className="mt-0.5 text-[11px] text-ink-dim">{w.source}{w.area ? ` · ${w.area}` : ""}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
-      {/* RISK / FLOW-STATUS HERO — the visual centrepiece: risk band + big current discharge. */}
-      <section className="relative overflow-hidden rounded-3xl p-6" aria-label={pv("riskSection")} style={{ background: `linear-gradient(135deg, ${tint(riskColor, 10)}, transparent 72%)`, border: `1px solid ${tint(riskColor, 22)}` }}>
-        <span className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full opacity-25 blur-3xl" style={{ background: riskColor }} aria-hidden="true" />
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      {/* OFFICIAL-WARNING SEPARATION — prominent, permanent, above the data. */}
+      <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
+        <div className="flex items-start gap-2.5">
+          <span aria-hidden="true" className="mt-0.5 text-base">⚠️</span>
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-ink-dim">{pv("riskSection")}</div>
-            <div className="mt-1.5">
-              <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-base font-bold" style={{ background: tint(riskColor, 14), color: riskColor }}>
-                <span className="size-2.5 rounded-full" style={{ background: riskColor }} aria-hidden="true" />
-                {riskLabel}
-              </span>
-            </div>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">{riskLead}</p>
+            <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
+            <Link href={`${prefix}/severe-weather`} className="mt-2 inline-block text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
           </div>
-          <div className="flex shrink-0 items-center gap-5">
-            <div className="text-right">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("current")}</div>
-              <div className="tnum text-4xl font-bold leading-none text-ink">{dnum(data.current, bcp)}<span className="ml-1 text-sm font-normal text-ink-dim">{data.units}</span></div>
-              <div className="mt-1 text-xs font-medium" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>{stand}</div>
-            </div>
-            <span className="relative grid size-20 shrink-0 place-items-center">
-              <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={80} />
-              <span className="absolute flex flex-col items-center leading-none">
-                <span className="tnum text-lg font-bold" style={{ color: riskColor }}>{data.percentile != null ? round(data.percentile) : "—"}</span>
-                <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-wide text-ink-dim">pctl</span>
-              </span>
-            </span>
+        </div>
+      </aside>
+
+      {/* RISK / FLOW STATUS */}
+      <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
+        <div className="flex items-center gap-4">
+          <span className="relative grid size-16 shrink-0 place-items-center">
+            <RingGauge value={data.percentile ?? 0} max={100} color={riskColor} size={64} />
+            <span className="absolute text-sm font-bold tracking-tight tnum" style={{ color: riskColor }}>{data.percentile != null ? `${round(data.percentile)}%` : "—"}</span>
+          </span>
+          <div className="min-w-0">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pv("riskSection")}</div>
+            <div className="text-lg font-semibold" style={{ color: riskColor }}>{riskLabel}</div>
+            <div className="max-w-lg text-sm text-ink-dim">{riskLead}</div>
           </div>
         </div>
       </section>
 
-      {/* RIVER LEVEL IN CONTEXT — scale with return-level markers + supporting stats. */}
+      {/* CURRENT LEVEL + SCALE */}
       <section className="rounded-3xl glass p-5" aria-label={h("currentSection")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("seasonalNormal")}</div>
-            <div className="tnum mt-1 text-xl font-semibold text-ink">{data.seasonalNormal != null ? dnum(data.seasonalNormal, bcp) : "—"} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("current")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(data.current, bcp)} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("deviation")}</div>
-            <div className="tnum mt-1 text-xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
+            <div className="tnum mt-1 text-2xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
               {dev == null ? "—" : `${dev > 0 ? "+" : ""}${round(dev)}%`}
             </div>
+            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}: {dnum(data.seasonalNormal, bcp)} {data.units}</div>}
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("percentile")}</div>
-            <div className="tnum mt-1 text-xl font-semibold text-ink">{data.percentile != null ? `${round(data.percentile)}%` : "—"}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{data.percentile != null ? `${round(data.percentile)}%` : "—"}</div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{ref}</div>
           </div>
         </div>
@@ -270,12 +303,52 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
         </div>
       </section>
 
+      {/* METEOROLOGICAL DRIVERS — the "why" behind the discharge (rain / soil / snow). */}
+      {drivers && (
+        <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
+          <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {drivers.rain7 != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRain")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(drivers.rain7, bcp)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
+              </div>
+            )}
+            {drivers.rainProbMax != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRainProb")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.rainProbMax)}%</div>
+              </div>
+            )}
+            {drivers.soilMoisture != null && soilKey && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSoil")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.soilMoisture * 100)}%</div>
+                <div className="mt-0.5 text-[11px] font-medium text-ink-soft">{h(soilKey)}</div>
+              </div>
+            )}
+            {snowCm != null && (
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSnow")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{snowCm} <span className="text-xs font-normal text-ink-dim">cm</span></div>
+              </div>
+            )}
+          </div>
+          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
+            {drivers.rain7 != null && h("driverRainLead", { rain: dnum(drivers.rain7, bcp) })}
+            {soilLeadKey && ` ${h(soilLeadKey)}`}
+            {snowCm != null && ` ${h("driverSnowLead", { depth: `${snowCm} cm` })}`}
+          </p>
+        </section>
+      )}
+
       {/* ENSEMBLE SPREAD */}
       <section className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
-        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{members && members.members.length >= 5 ? h("ensembleFanNote") : h("ensembleNote")}</p>
-        {members && members.members.length >= 5 ? (
-          <EnsembleFanChart dates={members.dates} members={members.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} />
+        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
+        {hasFan ? (
+          <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} />
         ) : (
           <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
         )}
@@ -302,9 +375,16 @@ export async function RiverFlood({ city, lang, slug, variant }: { city: City; la
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          {!river && (
+            <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          )}
           <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
-          <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+          {!river && (
+            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+          )}
+          {river && (
+            <Link href={hubHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
+          )}
         </div>
       </section>
 

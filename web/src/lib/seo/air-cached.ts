@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHistoryDirect, getSnowDirect } from "@/lib/forecast-server";
-import { getFloodData, getFloodMembers } from "@/lib/flood-server";
+import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
+import { resolveWarnings } from "@/lib/warnings/dispatch";
+import type { Warn } from "@/lib/warnings/types";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -39,11 +41,44 @@ export const getFloodCached = cache(async (lat: number, lon: number) => {
   }
 });
 
-/** The real 50-member GloFAS ensemble for the fan chart (called with the already-snapped river
- *  coordinate from getFloodCached). Null on failure → the view falls back to the percentile chart. */
+/** Official severe-weather warnings for a coordinate (flood-risk / river-weather pages), keyed
+ *  by primitives so React can memoise across the metadata + render passes. Best-effort with a
+ *  hard timeout: the source adapters already degrade to [] on any upstream failure, and the whole
+ *  page is ISR-cached, so this refreshes at the page's revalidate cadence — the page remains
+ *  model guidance that defers to the official source for the authoritative, live view. */
+export const getWarningsCached = cache(
+  async (lat: number, lon: number, country: string, name: string, admin1: string): Promise<Warn[]> => {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        return await resolveWarnings({ lat, lon, country, name, admin1, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      return [];
+    }
+  },
+);
+
+/** The real 50-member GloFAS ensemble for the flood/river fan chart, null on failure — a heavier
+ *  51-series call, so it is cached separately from the scalar flood analysis and only fetched by
+ *  the render (not the index gate). Falls back to the percentile chart when absent. */
 export const getFloodMembersCached = cache(async (lat: number, lon: number) => {
   try {
     return await getFloodMembers(lat, lon);
+  } catch {
+    return null;
+  }
+});
+
+/** Meteorological drivers (rain / soil saturation / snowpack) behind the river discharge, for the
+ *  flood/river "what's driving the river" panel — one best-effort Forecast API call on the snapped
+ *  cell, null on failure so the panel simply hides. Render-only (the index gate never needs it). */
+export const getFloodDriversCached = cache(async (lat: number, lon: number) => {
+  try {
+    return await getFloodDrivers(lat, lon);
   } catch {
     return null;
   }

@@ -13,7 +13,6 @@ import {
 import { cityPath, citySlug } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
-import { riverParams } from "@/lib/flood-rivers";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
@@ -25,6 +24,9 @@ import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
+import { airHistoryLanguages } from "@/lib/seo/air-history-i18n";
+import { floodLanguages } from "@/lib/seo/i18n-seo-pages";
+import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 
@@ -51,6 +53,8 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/beach-weather", priority: 0.7 },
   { path: "/ski-weather", priority: 0.7 },
   { path: "/best-time-to-visit", priority: 0.7 },
+  { path: "/flood-risk", priority: 0.6 },
+  { path: "/river-weather", priority: 0.6 },
   { path: "/weather-compare", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
@@ -123,13 +127,12 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
   const solar = topCities.map((p) => p.replace("/weather/", "/solar-weather/"));
-  // River-discharge (GloFAS) views — worldwide like air-quality; cells with no river are
-  // noindexed at page level via hasFloodData, so no per-city coverage filter here. Curated
-  // named-river routes (/flood-risk/germany/rhine …) are appended explicitly — they are not
-  // in the city dataset.
-  const riverSlugs = riverParams().map((r) => `/${r.slug.join("/")}`);
-  const floodRisk = [...riverSlugs.map((s) => `/flood-risk${s}`), ...topCities.map((p) => p.replace("/weather/", "/flood-risk/"))];
-  const riverWeather = [...riverSlugs.map((s) => `/river-weather${s}`), ...topCities.map((p) => p.replace("/weather/", "/river-weather/"))];
+  // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
+  // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
+  // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
+  // Console tracks these evergreen trend pages separately from the live AQI pages.
+  const airHistory = topCities.map((p) => p.replace("/weather/", "/air-quality-history/")); // ⭐⭐⭐⭐
+  // (flood-risk / river-weather per-city lists are built below from riverPaths — see editorialCities.)
   // The editorial climate/travel/pollen lists share the same secondary-city floor as their
   // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
   // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
@@ -139,6 +142,17 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const pollen = editorialCities
     .filter((c) => isPollenCoverage(c.lat, c.lon))
     .map((c) => cityPath(c).replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
+  // Flood-risk + river-weather (⭐⭐⭐⭐) — GloFAS river discharge. Coverage is river-dependent, so
+  // unlike the globally-covered air-quality/climate corpora these are NOT enumerated across all
+  // 50k cities (that would flood the sitemap with noindex land-cell pages). The editorial top set
+  // is used instead: large cities sit disproportionately on modelled rivers, so the coverage rate
+  // is high, the list is bounded (~2k), and page-level robots (hasFloodData) still noindex any
+  // city whose nearest cell is a dry land cell. The long tail is reachable via the per-city mesh
+  // (RiverFlood cross-links 12 sibling cities) + on-demand ISR.
+  // Curated named-river head-term routes (/flood-risk/germany/rhine …) are prepended — these are
+  // the highest-value flood URLs and always carry real discharge (major rivers through cities).
+  const floodRisk = [...riverPaths("flood-risk"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/flood-risk/"))]; // ⭐⭐⭐⭐
+  const riverWeather = [...riverPaths("river-weather"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/river-weather/"))]; // ⭐⭐⭐⭐
 
   // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
@@ -229,9 +243,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
+    ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
-    ["flood-risk", 0.7, floodRisk],
-    ["river-weather", 0.7, riverWeather],
+    ["flood-risk", 0.6, floodRisk],
+    ["river-weather", 0.6, riverWeather],
     ["travel", 0.8, travel],
     ["maps", 0.7, maps],
     ["variants", 0.7, variants],
@@ -285,6 +300,14 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // (matches the on-page localizedHreflang cluster). The bare /climate/<city> parent is EN-only.
   if (/^\/climate\/[^/]+\/(future|temperature-change|heat-risk|rainfall-change)$/.test(path))
     return localizedHreflang(path, siteUrl, hasClimateLocale);
+  // Air-quality-history gates on its OWN authored-translation set (AIR_HISTORY_TRANSLATED):
+  // untranslated languages canonicalise back to English, so only English (+ x-default) and the
+  // authored locales are advertised — mirroring exactly the page's generateMetadata cluster.
+  if (path.startsWith("/air-quality-history/")) return airHistoryLanguages(path, siteUrl);
+  // Flood-risk / river-weather gate on their OWN authored-translation set (FLOOD_TRANSLATED):
+  // untranslated languages canonicalise back to English, so only English (+ x-default) and the
+  // authored locales are advertised — mirroring each page's generateMetadata cluster exactly.
+  if (path.startsWith("/flood-risk/") || path.startsWith("/river-weather/")) return floodLanguages(path, siteUrl);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 
