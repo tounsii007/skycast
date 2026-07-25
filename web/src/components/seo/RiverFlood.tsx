@@ -45,6 +45,12 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const cityName = river ? localizedRiverName(city.slug ?? slug[slug.length - 1] ?? city.name, lang) : localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
+  // The two views draw the SAME GloFAS discharge data but frame it differently, so the pages are
+  // not near-duplicates: /flood-risk foregrounds the DANGER angle (the 2/5/20-year flood-return
+  // thresholds on the scale, then the ensemble outlook toward those thresholds), while
+  // /river-weather foregrounds the everyday CONDITIONS angle (where the flow sits in its normal
+  // range, then the seasonal pattern — what the river is typically like at this time of year).
+  const isFlood = variant === "flood";
   const pv = (k: string, vars?: Record<string, string | number>) => ps(lang, `${kp}.${k}`, vars);
   const h = (k: string, vars?: Record<string, string | number>) => ps(lang, `hydro.${k}`, vars);
 
@@ -157,6 +163,37 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
     }),
     faqLd(faqs),
   ]);
+
+  // Ensemble outlook + seasonal pattern are ordered per view: flood-risk leads with the ensemble
+  // outlook (movement toward the flood thresholds), river-weather leads with the seasonal pattern
+  // (what the river is typically like now), then the other follows.
+  const secEnsemble = (
+    <section key="ensemble" className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
+      <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
+      <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
+      {hasFan ? (
+        <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
+      ) : (
+        <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
+      )}
+    </section>
+  );
+  const secSeason = (
+    <section key="season" className="rounded-3xl glass p-5" aria-label={h("seasonSection")}>
+      <h2 className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
+      <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
+      <MonthlyFlowChart
+        monthlyNormal={data.monthlyNormal}
+        monthlyHigh={data.monthlyHigh}
+        currentMonth={Number(data.currentDate.slice(5, 7)) - 1}
+        bcp={bcp}
+        unit={data.units}
+        meanLabel={h("monthlyMean")}
+        highLabel={h("monthlyHigh")}
+      />
+      {isFlood && <p className="mt-2 text-[11px] leading-relaxed text-ink-dim">{h("returnNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>}
+    </section>
+  );
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -279,9 +316,9 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           current={data.current}
           min={data.histMin ?? data.current}
           max={data.histMax ?? data.current}
-          return2={data.return2}
-          return5={data.return5}
-          return20={data.return20}
+          return2={isFlood ? data.return2 : null}
+          return5={isFlood ? data.return5 : null}
+          return20={isFlood ? data.return20 : null}
           bcp={bcp}
           unit={data.units}
           currentLabel={h("currentMarker")}
@@ -358,32 +395,9 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
         </section>
       )}
 
-      {/* ENSEMBLE SPREAD */}
-      <section className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
-        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
-        {hasFan ? (
-          <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
-        ) : (
-          <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
-        )}
-      </section>
-
-      {/* SEASONAL PATTERN */}
-      <section className="rounded-3xl glass p-5" aria-label={h("seasonSection")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
-        <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
-        <MonthlyFlowChart
-          monthlyNormal={data.monthlyNormal}
-          monthlyHigh={data.monthlyHigh}
-          currentMonth={Number(data.currentDate.slice(5, 7)) - 1}
-          bcp={bcp}
-          unit={data.units}
-          meanLabel={h("monthlyMean")}
-          highLabel={h("monthlyHigh")}
-        />
-        <p className="mt-2 text-[11px] leading-relaxed text-ink-dim">{h("returnNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
-      </section>
+      {/* ENSEMBLE OUTLOOK + SEASONAL PATTERN — ordered per view: flood leads with the outlook
+          toward flood thresholds, river leads with the typical seasonal pattern. */}
+      {isFlood ? [secEnsemble, secSeason] : [secSeason, secEnsemble]}
 
       <AdInArticle />
 
