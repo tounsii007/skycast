@@ -1,9 +1,9 @@
 // i18n coverage audit. Reports keys that resolve in English but fall back to
-// English for some locale (i.e. missing from BOTH generatedStrings and _strings
-// for that locale). Run: node tool/check_i18n.mjs
+// English for some locale (i.e. missing from every table consulted by
+// AppLocalizations.t for that locale). Run: node tool/check_i18n.mjs
 import fs from 'node:fs';
 
-const LOCALES = ['en','de','fr','es','it','pt','nl','pl','ru','uk','ro','el','cs','sk','hu','sv','da','fi','nb','bg','hr','sl','lt','lv','et','ca','is','tr','ar','fa'];
+const LOCALES = ['en','de','fr','es','it','pt','nl','pl','ru','uk','ro','el','cs','sk','hu','sv','da','fi','nb','bg','hr','sl','lt','lv','et','ca','is','tr','ar','fa','ja','zh','ko','vi'];
 
 // Extract per-locale KEY SETS from a `{ 'loc': { 'key': 'val', ... }, ... }`
 // region. We only read key NAMES (robust to value contents). `q` is the quote.
@@ -31,19 +31,24 @@ function keysByLocale(src, q) {
 
 const gen = fs.readFileSync('lib/core/l10n/strings_generated.dart', 'utf8');
 const app = fs.readFileSync('lib/core/l10n/app_localizations.dart', 'utf8');
+const activity = fs.readFileSync('lib/core/l10n/activity_strings.dart', 'utf8');
+const bestTime = fs.readFileSync('lib/core/l10n/besttime_strings.dart', 'utf8');
 const stringsRegion = app.slice(app.indexOf('_strings = {'));
 
 const G = keysByLocale(gen, '"');
 const S = keysByLocale(stringsRegion, "'");
 
-const has = (map, loc, key) => !!(map[loc] && map[loc].has(key));
-const enKeys = new Set([...(G.en ?? []), ...(S.en ?? [])]);
+const A = keysByLocale(activity, String.fromCharCode(34));
+const B = keysByLocale(bestTime, String.fromCharCode(34));
+const maps = [G, S, A, B];
+const has = (loc, key) => maps.some((map) => !!(map[loc] && map[loc].has(key)));
+const enKeys = new Set(maps.flatMap((map) => [...(map.en ?? [])]));
 
 const gaps = {}; // key -> [locales missing]
 for (const key of enKeys) {
   for (const loc of LOCALES) {
     if (loc === 'en') continue;
-    if (!has(G, loc, key) && !has(S, loc, key)) {
+    if (!has(loc, key)) {
       (gaps[key] ??= []).push(loc);
     }
   }
@@ -54,3 +59,4 @@ console.log(`locales: ${LOCALES.length}; en keys: ${enKeys.size}; keys with gaps
 for (const k of keys) {
   console.log(`  ${k}  ->  missing in ${gaps[k].length}: ${gaps[k].join(',')}`);
 }
+if (keys.length > 0) process.exitCode = 1;
