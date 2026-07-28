@@ -1138,6 +1138,7 @@ for (const [lang, faq] of Object.entries(CR_HUB_FAQ)) (VIEW_FAQ_L10N[lang] ??= {
 import { FLOOD_VIEW_INTRO, FLOOD_VIEW_FAQ } from "./flood-view-locales";
 import { NEW_VIEWS_VIEW_LOCALES } from "./new-views-view-locales";
 import { WINDENERGY_VIEW_LOCALES } from "./windenergy-view-locales";
+import { CONFIDENCE_VIEW_LOCALES } from "./confidence-view-locales";
 
 // Merge the native flood-risk / river-weather hub intro + FAQ translations (all 32 non-EN/DE
 // SEO languages) into the shared L10N tables so isViewTranslated() + viewIntro()/viewFaqItems()
@@ -1162,6 +1163,12 @@ for (const [lang, byView] of Object.entries(NEW_VIEWS_VIEW_LOCALES)) {
 for (const [lang, { intro, faq }] of Object.entries(WINDENERGY_VIEW_LOCALES)) {
   (VIEW_INTRO_L10N[lang] ??= {}).windenergy = intro;
   (VIEW_FAQ_L10N[lang] ??= {}).windenergy = faq;
+}
+
+// Native hub intro + FAQ translations of the /forecast-confidence view across the 32 languages.
+for (const [lang, { intro, faq }] of Object.entries(CONFIDENCE_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).confidence = intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).confidence = faq;
 }
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
