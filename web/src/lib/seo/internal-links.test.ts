@@ -31,7 +31,7 @@ const unique = (arr: string[]) => new Set(arr).size === arr.length;
 // Views that expose a VIEW_RELATED cross-link cluster (the keys of VIEW_RELATED). Note
 // these are internal view KEYS, not URL paths — the URLs moved (e.g. hourly → /hourly-weather)
 // but the keys are stable. `pollen` and `air-quality` carry their own per-city SEO target (see viewCityTarget).
-const APP_VIEWS = ["air-quality", "flood-risk", "river-weather", "aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "pollen", "severe", "travel", "copilot", "pro", "solar"];
+const APP_VIEWS = ["air-quality", "flood-risk", "river-weather", "mountain", "aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "pollen", "severe", "travel", "copilot", "pro", "solar"];
 
 describe("HOME_HUBS", () => {
   it("is non-empty and every entry is a valid internal link with a label + description", () => {
@@ -74,7 +74,7 @@ describe("viewCityTarget", () => {
   it("returns the plain /weather path for every other view", () => {
     // hourly (leaf suffix), pollen + air-quality + solar + flood-risk + river-weather (own SEO
     // trees) carry bespoke targets — see above.
-    const bespoke = new Set(["hourly", "pollen", "air-quality", "solar", "flood-risk", "river-weather"]);
+    const bespoke = new Set(["hourly", "pollen", "air-quality", "solar", "flood-risk", "river-weather", "mountain"]);
     for (const view of APP_VIEWS.filter((v) => !bespoke.has(v))) {
       expect(viewCityTarget(view, "/weather/germany/berlin")).toBe("/weather/germany/berlin");
     }

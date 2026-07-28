@@ -1,0 +1,257 @@
+// Locale-aware mountain / altitude weather page body — rendered by /mountain-weather/<…> and its
+// /<lang>/ twins. Server component, ISR. Built on the Open-Meteo pressure-level fields: the
+// freezing-level height (Nullgradgrenze), a modelled snow line, and winds + temperature ALOFT at
+// standard altitude bands (each band's real height from geopotential_height) — the numbers that
+// change sharply with elevation and matter for hikers, alpinists and skiers. All copy localized.
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getMountainCached } from "@/lib/seo/mountain-cached";
+import { hasMountainData } from "@/lib/seo/data-quality";
+import { compass, fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+const round = (n: number) => Math.round(n);
+
+export async function MountainWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `mountain.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
+
+  const data = await getMountainCached(city.lat, city.lon);
+
+  const path = `${prefix}/mountain-weather/${slug.join("/")}`;
+
+  if (!data || !hasMountainData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const freezing = data.freezingLevelM;
+  const snowLine = data.snowLineM;
+  // Altitude bands: the location's own elevation as the base, then each pressure level above it.
+  const bands = [
+    { altitudeM: data.elevationM, tempC: cur.tempC, windKmh: cur.windKmh, windDir: cur.windDir, base: true as const },
+    ...data.levels
+      .filter((L) => L.altitudeM != null && (data.elevationM == null || L.altitudeM > data.elevationM + 100))
+      .map((L) => ({ altitudeM: L.altitudeM, tempC: L.tempC, windKmh: L.windKmh, windDir: L.windDir, base: false as const })),
+  ];
+  const maxAlt = Math.max(1, ...bands.map((b) => b.altitudeM ?? 0));
+
+  const summary = p("summary", {
+    freezing: freezing != null ? m(freezing) : "—",
+    base: data.elevationM != null ? m(data.elevationM) : "—",
+  });
+
+  // Cross-links: this country's other cities' mountain-weather pages.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, base: m(data.elevationM), freezing: m(freezing) }) },
+    { q: p("faqQ2"), a: p("faqA2") },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} mountain weather — freezing level, snow line & winds aloft`,
+      description: `Altitude weather for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: freezing-level height, modelled snow line, and temperature + wind at standard pressure levels (real heights from geopotential height), plus a 7-day snowfall outlook.`,
+      path,
+      variables: ["Freezing-level height (m)", "Snow line (m)", "Temperature aloft (°C)", "Wind aloft (km/h)", "Snowfall (cm)"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  // Temperature-by-altitude scrub columns for the profile chart.
+  const profileCols: ScrubCol[] = bands.map((b, i) => ({
+    xPct: bands.length > 1 ? (i / (bands.length - 1)) * 100 : 50,
+    accent: ACCENTS.info,
+    content: {
+      label: b.altitudeM != null ? m(b.altitudeM) : "—",
+      value: `${n(b.tempC, 1)} °C`,
+      sub: b.windKmh != null ? `${p("wind")}: ${n(b.windKmh)} km/h ${b.windDir != null ? compass(b.windDir) : ""}`.trim() : undefined,
+      accent: ACCENTS.info,
+    },
+  }));
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      {/* ── Now: freezing level, snow line, base conditions ─────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("freezingLevel")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(freezing)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("snowLine")} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("snowLine")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(snowLine)}</div>
+            </div>
+          </HoverTip>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("baseTemp")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}: {m(data.elevationM)}</div>
+          </div>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.windKmh)} <span className="text-xs font-normal text-ink-dim">km/h</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"} · {p("gusts")} {n(cur.gustKmh)}</div>
+          </div>
+        </div>
+        {cur.snowDepthCm != null && cur.snowDepthCm > 0 && (
+          <p className="mt-3 text-[12px] text-ink-dim">{p("snowDepthLead", { depth: `${n(cur.snowDepthCm)} cm` })}</p>
+        )}
+      </section>
+
+      {/* ── Conditions by altitude (the mountain hero) ──────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("altitudeHeading")}>
+        <h2 className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
+        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
+        <ul className="space-y-2.5" dir="ltr">
+          {bands.slice().reverse().map((b, i) => {
+            const widthPct = Math.max(6, ((b.altitudeM ?? 0) / maxAlt) * 100);
+            const cold = b.tempC != null && b.tempC <= 0;
+            return (
+              <li key={i}>
+                <HoverTip
+                  className="block"
+                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
+                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} km/h ${b.windDir != null ? compass(b.windDir) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[9px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
+                    <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(cold ? "#7fb2ff" : ACCENTS.info, 10) }}>
+                      <div className="flex h-full items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(cold ? "#7fb2ff" : ACCENTS.info, 40)}, ${cold ? "#7fb2ff" : ACCENTS.info})` }}>
+                        <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.tempC, 1)}°</span>
+                      </div>
+                    </div>
+                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} km/h ${b.windDir != null ? compass(b.windDir) : ""}` : "—"}</div>
+                  </div>
+                </HoverTip>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <AdInArticle />
+
+      {/* ── 7-day snowfall + temperature outlook ────────────────────────────── */}
+      {data.days.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
+          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+          <ScrubOverlay
+            ariaLabel={p("outlookHeading")}
+            cols={data.days.map((d, i) => ({
+              xPct: ((i + 0.5) / data.days.length) * 100,
+              accent: ACCENTS.info,
+              content: {
+                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
+                sub: d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : undefined,
+                accent: ACCENTS.info,
+              },
+            }))}
+          >
+            <div className="flex items-end justify-between gap-2" dir="ltr">
+              {data.days.map((d) => {
+                const snow = d.snowfallCm ?? 0;
+                const maxSnow = Math.max(1, ...data.days.map((x) => x.snowfallCm ?? 0));
+                return (
+                  <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[11px] font-semibold text-ink">{n(d.tMaxC, 0)}°</span>
+                    <div className="flex h-24 w-full items-end justify-center">
+                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (snow / maxSnow) * 100)}%`, background: snow > 0 ? "linear-gradient(to top, #7fb2ff, #dbe7ff)" : tint(ACCENTS.info, 30) }} />
+                    </div>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="tnum text-[9px] text-ink-dim">{snow > 0 ? `${n(snow, 1)}cm` : "—"}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("snowfall")} · °C</div>
+        </section>
+      )}
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/ski-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "ski.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}

@@ -127,6 +127,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
   const solar = topCities.map((p) => p.replace("/weather/", "/solar-weather/"));
+  // Mountain / altitude weather (⭐⭐⭐⭐) — global coverage (freezing level + winds aloft), same
+  // substantial-city floor as air-quality.
+  const mountain = topCities.map((p) => p.replace("/weather/", "/mountain-weather/"));
   // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
   // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
   // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
@@ -243,6 +246,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
+    ["mountain-weather", 0.8, mountain],
     ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
     ["flood-risk", 0.6, floodRisk],

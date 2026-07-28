@@ -96,6 +96,19 @@ export function hasSolarData(value: unknown): boolean {
   return usableDaylight >= 6;
 }
 
+/** Mountain / altitude pages need a real current reading, a freezing-level height (the headline
+ *  alpine metric), and a multi-day outlook — so a location the model cannot resolve is noindexed
+ *  rather than thin-indexed. Global coverage, so this passes almost everywhere. */
+export function hasMountainData(value: unknown): boolean {
+  const mt = record(value);
+  if (!mt) return false;
+  const cur = record(mt.current);
+  const days = mt.days;
+  if (!cur || !finite(cur.tempC)) return false;
+  if (!finite(mt.freezingLevelM)) return false;
+  return Array.isArray(days) && days.length >= 3;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

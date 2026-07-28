@@ -85,6 +85,51 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  mountain: {
+    app: {
+      name: "Mountain Weather",
+      path: "/mountain-weather",
+      description:
+        "Mountain and altitude weather for any location worldwide: the freezing-level height, a modelled snow line, and temperature and wind at each altitude band (real heights from the model's geopotential height), plus a 7-day snowfall outlook.",
+      features: [
+        "Freezing-level height (0 °C isotherm)",
+        "Snow line",
+        "Temperature & wind at each altitude band",
+        "Real band heights from geopotential height",
+        "7-day snowfall & temperature outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Mountain weather is really about altitude: a valley can be mild while the summit is in a blizzard. This view reads the freezing-level height (the 0 °C isotherm), a modelled snow line, and the temperature and wind at each altitude band above the location — every band's height taken from the model's geopotential height, so it is the real level rather than a fixed lapse-rate guess. All from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Freezing & snow line", text: "The height of the 0 °C level and the altitude at which falling precipitation turns to snow — the two numbers that decide whether it is rain or snow up high, and where the snow line sits today." },
+          { label: "Conditions by altitude", text: "Temperature and wind at each band from the location's own elevation up to high-alpine levels, so you can read the conditions at the height you are actually heading for." },
+          { label: "Snowfall outlook", text: "A 7-day snowfall and temperature outlook so incoming snow and cold spells are visible at a glance." },
+        ],
+      },
+      de: {
+        lead: "Bergwetter dreht sich vor allem um die Höhe: Im Tal kann es mild sein, während am Gipfel ein Schneesturm tobt. Diese Ansicht liest die Nullgradgrenze (0-°C-Isotherme), eine modellierte Schneefallgrenze sowie Temperatur und Wind je Höhenband über dem Ort — jede Höhe stammt aus der geopotentiellen Höhe des Modells, ist also das reale Niveau statt einer festen Annahme. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Null- & Schneefallgrenze", text: "Die Höhe der 0-°C-Grenze und die Höhe, in der Niederschlag in Schnee übergeht — die zwei Zahlen, die entscheiden, ob es oben regnet oder schneit, und wo die Schneegrenze heute liegt." },
+          { label: "Bedingungen nach Höhe", text: "Temperatur und Wind je Band von der Ortshöhe bis in hochalpine Lagen — so liest du die Bedingungen genau in der Höhe, in die du willst." },
+          { label: "Schneefall-Ausblick", text: "Ein 7-Tage-Schneefall- und Temperatur-Ausblick, damit anrückender Schnee und Kälteeinbrüche auf einen Blick sichtbar sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is the freezing level and why does it matter?", a: "The freezing level is the altitude of the 0 °C isotherm. Above it, temperatures are below freezing and falling precipitation is snow; below it, it is rain. In the mountains it decides the snow line, avalanche conditions and whether a trail is icy — so it is often the single most useful number." },
+        { q: "How is the temperature at altitude worked out?", a: "It comes from the weather model's pressure-level fields, and each band's exact height is the model's geopotential height for that pressure level — the real altitude of that level today, not a fixed lapse-rate assumption. That is why the bands' heights shift a little from day to day." },
+        { q: "Is this a forecast for a specific summit?", a: "It is the altitude profile above the location: conditions at the place's own elevation plus each higher band. For a specific peak, read the band nearest its summit height. Everything is model guidance from Open-Meteo, updated through the day." },
+      ],
+      de: [
+        { q: "Was ist die Nullgradgrenze und warum ist sie wichtig?", a: "Die Nullgradgrenze ist die Höhe der 0-°C-Isotherme. Darüber liegen die Temperaturen unter dem Gefrierpunkt und Niederschlag fällt als Schnee; darunter regnet es. In den Bergen entscheidet sie über die Schneegrenze, die Lawinenlage und ob ein Weg vereist ist — oft die nützlichste Einzelzahl." },
+        { q: "Wie wird die Temperatur in der Höhe ermittelt?", a: "Sie stammt aus den Druckflächen-Feldern des Wettermodells, und die genaue Höhe jedes Bandes ist die geopotentielle Höhe des Modells für diese Druckfläche — die reale Höhe dieses Niveaus heute, keine feste Höhengradienten-Annahme. Deshalb verschieben sich die Bandhöhen von Tag zu Tag leicht." },
+        { q: "Ist das eine Prognose für einen bestimmten Gipfel?", a: "Es ist das Höhenprofil über dem Ort: Bedingungen auf Ortshöhe plus jedes höhere Band. Für einen bestimmten Gipfel lies das Band nahe seiner Höhe. Alles ist modellgestützte Orientierung von Open-Meteo, über den Tag aktualisiert." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
