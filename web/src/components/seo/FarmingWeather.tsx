@@ -18,6 +18,7 @@ import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -120,10 +121,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-      </header>
+      <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
