@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCityParams } from "@/lib/db/seo";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getHeatStressCached } from "@/lib/seo/heatstress-cached";
+import { hasHeatStressData } from "@/lib/seo/data-quality";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { HeatStress } from "@/components/seo/HeatStress";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
+  return await topCityParams(24);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Heat Stress — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps("en", "heatstress.metaTitle", { city: city.name });
+  const description = ps("en", "heatstress.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/heat-stress/");
+  const canonical = `${SITE_URL}${path}`;
+  const data = await getHeatStressCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasHeatStressData(data));
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title) },
+  };
+}
+
+export default async function HeatStressPage({ params }: Props) {
+  const { slug } = await params;
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <HeatStress city={city} lang="en" slug={slug} />;
+}

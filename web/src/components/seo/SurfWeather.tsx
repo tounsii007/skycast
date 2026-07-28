@@ -1,0 +1,235 @@
+// Locale-aware surf / marine sea-state page body — rendered by /surf-weather/<…> and its
+// /<lang>/ twins. Server component, ISR. Built on the Open-Meteo MARINE model: total wave height
+// & period, the swell (groundswell) split from the local wind-wave chop, wave direction and
+// sea-surface temperature, plus a 5-day wave outlook and a coarse surf-quality read. All copy is
+// localized through ps(). The marine grid is coastal-only, so inland points fall back to a
+// friendly "coastal view" notice rather than an empty page.
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getSurfCached } from "@/lib/seo/surf-cached";
+import { hasSurfData } from "@/lib/seo/data-quality";
+import { compass, fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+// Surf palette: teal for the sea, info-blue for swell.
+const SEA = ACCENTS.teal;
+const SWELL = ACCENTS.info;
+
+export async function SurfWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `surf.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
+  const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
+  const dir = (v: number | null) => (v == null ? "—" : compass(v));
+
+  const data = await getSurfCached(city.lat, city.lon);
+  const path = `${prefix}/surf-weather/${slug.join("/")}`;
+
+  // Inland / no-marine-grid → friendly coastal-only notice (this is a coastal view by design).
+  if (!data || !hasSurfData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
+        <Link href={`${prefix}${cityPath(city)}`} className="mt-4 inline-block inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          {ps(lang, "common.weatherForecast")}
+        </Link>
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const q = data.quality;
+  const qTier = q?.tier ?? "flat";
+  const qLabel = p(`quality.${qTier}`);
+
+  const summary = p("summary", {
+    city: cityName,
+    quality: qLabel.toLowerCase(),
+    wave: mtr(cur.waveH),
+    period: sec(cur.waveP),
+  });
+
+  // Cross-links: this country's other cities' surf-weather pages.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, wave: mtr(cur.waveH), period: sec(cur.waveP), quality: qLabel.toLowerCase() }) },
+    { q: p("faqQ2"), a: p("faqA2") },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} surf forecast — wave height, swell & sea temperature`,
+      description: `Surf and marine sea-state for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo marine model: significant wave height and period, swell versus wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook.`,
+      path,
+      variables: ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  // 5-day wave outlook scrub columns.
+  const days = data.days.filter((d) => d.waveMaxM != null);
+  const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
+  const outlookCols: ScrubCol[] = days.map((d, i) => ({
+    xPct: ((i + 0.5) / days.length) * 100,
+    accent: SEA,
+    content: {
+      label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+      value: mtr(d.waveMaxM),
+      sub: `${p("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
+      accent: SEA,
+    },
+  }));
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
+            {p("qualityLabel")}: {qLabel}
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <HoverTip className="block" ariaLabel={p("waveHeight")} tip={{ label: p("waveHeight"), value: mtr(cur.waveH), sub: p("waveHeightNote"), accent: SEA }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("waveHeight")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("swell")} tip={{ label: p("swell"), value: mtr(cur.swellH), sub: p("swellNote"), accent: SWELL }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("swell")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("windWave")} tip={{ label: p("windWave"), value: mtr(cur.windWaveH), sub: p("windWaveNote"), accent: ACCENTS.mod }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("windWave")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("waterTemp")} tip={{ label: p("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: p("waterTempNote"), accent: ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("waterTemp")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("direction")}: {dir(cur.waveDir)}</div>
+            </div>
+          </HoverTip>
+        </div>
+        <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
+      </section>
+
+      <AdInArticle />
+
+      {/* ── 5-day wave outlook (the hero) ───────────────────────────────────── */}
+      {days.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <ScrubOverlay ariaLabel={p("outlookHeading")} cols={outlookCols}>
+            <div className="flex items-end justify-between gap-2" dir="ltr">
+              {days.map((d) => {
+                const wave = d.waveMaxM ?? 0;
+                const longPeriod = (d.wavePeriodMaxS ?? 0) >= 11;
+                return (
+                  <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[11px] font-semibold text-ink">{mtr(d.waveMaxM)}</span>
+                    <div className="flex h-28 w-full items-end justify-center">
+                      <div
+                        className="w-full max-w-[2.5rem] rounded-t-md"
+                        style={{
+                          height: `${Math.max(6, (wave / maxWave) * 100)}%`,
+                          background: `linear-gradient(to top, ${longPeriod ? SWELL : SEA}, ${tint(longPeriod ? SWELL : SEA, 45)})`,
+                        }}
+                      />
+                    </div>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="tnum text-[9px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("waveHeight")} · {p("period")}</div>
+        </section>
+      )}
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/beach-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("beachLink")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}

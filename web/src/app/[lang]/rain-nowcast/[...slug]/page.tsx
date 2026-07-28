@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getNowcastCached } from "@/lib/seo/nowcast-cached";
+import { hasNowcastData } from "@/lib/seo/data-quality";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { RainNowcast } from "@/components/seo/RainNowcast";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ lang: string; slug: string[] }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) return { title: "Rain Nowcast — not found" };
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Rain Nowcast — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps(lang, "nowcast.metaTitle", { city: city.name });
+  const description = ps(lang, "nowcast.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/rain-nowcast/");
+  const canonical = `${SITE_URL}/${lang}${path}`;
+  const data = await getNowcastCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasNowcastData(data));
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title) },
+  };
+}
+
+export default async function LocalizedRainNowcastPage({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <RainNowcast city={city} lang={lang} slug={slug} />;
+}

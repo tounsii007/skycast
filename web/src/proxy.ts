@@ -35,6 +35,8 @@ export const SEO_NATIVE = new Set([
   "flood-risk", "river-weather",
   // Mountain / altitude weather — global, own /<lang>/<view>/<slug> subtree (localized SSR).
   "mountain-weather",
+  // Further pro-Open-Meteo per-city views (localized SSR + reciprocal hreflang).
+  "rain-nowcast", "soaring-weather", "heat-stress", "farming-weather", "surf-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
   "weather-maps",

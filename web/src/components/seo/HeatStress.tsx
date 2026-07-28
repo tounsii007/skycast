@@ -1,0 +1,305 @@
+// Locale-aware heat-stress (Hitzestress) page body — rendered by /heat-stress/<…> and its
+// /<lang>/ twins. Server component, ISR. Built on the Open-Meteo forecast fields: the apparent
+// ("feels-like") temperature and the WET-BULB temperature, fused into a WBGT-near heat-stress
+// level (0 none … 4 extreme). The hourly timeline is the hero; the level drives colour-coded
+// status, the outlook and per-level health advice. All copy localized via ps().
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getHeatStressCached } from "@/lib/seo/heatstress-cached";
+import { hasHeatStressData } from "@/lib/seo/data-quality";
+import type { HeatStressLevel } from "@/lib/heatstress-server";
+import { fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+/** Level → accent (good → extreme), mirroring the status ramp in colors.ts. */
+const LEVEL_ACCENT: Record<HeatStressLevel, string> = {
+  0: ACCENTS.good,
+  1: ACCENTS.mod,
+  2: ACCENTS.warn,
+  3: ACCENTS.bad,
+  4: ACCENTS.extreme,
+};
+
+export async function HeatStress({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `heatstress.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const deg = (v: number | null, digits = 0) => (v == null ? "—" : `${n(v, digits)} °C`);
+  const levelName = (lv: HeatStressLevel) => p(`level.${lv}`);
+
+  const data = await getHeatStressCached(city.lat, city.lon);
+
+  const path = `${prefix}/heat-stress/${slug.join("/")}`;
+
+  if (!data || !hasHeatStressData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const level = cur.level;
+  const accent = LEVEL_ACCENT[level];
+
+  const summary = p("summary", {
+    city: cityName,
+    level: levelName(level).toLowerCase(),
+    apparent: deg(cur.apparentC, 0),
+    peak: deg(data.peakApparentC, 0),
+  });
+
+  // ── Hourly timeline window: from now across the next 24 h. ──────────────────
+  const win = data.hours.slice(data.nowIndex, data.nowIndex + 24);
+  const vals = win.flatMap((hh) => [hh.apparentC, hh.wetBulbC].filter((v): v is number => v != null));
+  const yMin = vals.length ? Math.floor(Math.min(...vals) - 1) : 0;
+  const yMax = vals.length ? Math.ceil(Math.max(...vals) + 1) : 40;
+  const span = Math.max(1, yMax - yMin);
+  const yOf = (v: number) => 100 - ((v - yMin) / span) * 100; // 0..100 within viewBox
+  const xOf = (i: number) => (win.length > 1 ? (i / (win.length - 1)) * 100 : 50);
+
+  const line = (pick: (hh: (typeof win)[number]) => number | null) =>
+    win
+      .map((hh, i) => ({ i, v: pick(hh) }))
+      .filter((pt): pt is { i: number; v: number } => pt.v != null)
+      .map((pt) => `${xOf(pt.i).toFixed(2)},${yOf(pt.v).toFixed(2)}`)
+      .join(" ");
+  const apparentLine = line((hh) => hh.apparentC);
+  const wetBulbLine = line((hh) => hh.wetBulbC);
+
+  // Wet-bulb level thresholds as coloured y-bands (only those inside the visible range).
+  const THRESHOLDS: Array<{ from: number; to: number; lv: HeatStressLevel }> = [
+    { from: 23, to: 25, lv: 1 },
+    { from: 25, to: 28, lv: 2 },
+    { from: 28, to: 32, lv: 3 },
+    { from: 32, to: 999, lv: 4 },
+  ];
+  const bands = THRESHOLDS.map((b) => {
+    const top = Math.min(yMax, b.to);
+    const bottom = Math.max(yMin, b.from);
+    if (top <= bottom) return null;
+    const yTop = yOf(top);
+    return { y: yTop, h: yOf(bottom) - yTop, lv: b.lv };
+  }).filter((b): b is { y: number; h: number; lv: HeatStressLevel } => b != null);
+
+  const scrubCols: ScrubCol[] = win.map((hh, i) => ({
+    xPct: xOf(i),
+    yPct: hh.apparentC != null ? yOf(hh.apparentC) : undefined,
+    accent: LEVEL_ACCENT[hh.level],
+    content: {
+      label: new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time)),
+      value: deg(hh.apparentC, 0),
+      sub: `${levelName(hh.level)}${hh.wetBulbC != null ? ` · ${p("wetBulb")} ${deg(hh.wetBulbC, 0)}` : ""}`,
+      accent: LEVEL_ACCENT[hh.level],
+    },
+  }));
+
+  // Cross-links: this country's other cities' heat-stress pages.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelName(level).toLowerCase(), apparent: deg(cur.apparentC, 0) }) },
+    { q: p("faqQ2"), a: p("faqA2") },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} heat stress — apparent temperature, wet-bulb & heat-stress level`,
+      description: `Heat-stress forecast for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo model: apparent ("feels-like") temperature, wet-bulb temperature, relative humidity and a WBGT-near heat-stress level, with an hourly timeline and a 5-day outlook.`,
+      path,
+      variables: ["Apparent temperature (°C)", "Wet-bulb temperature (°C)", "Relative humidity (%)", "Heat-stress level (0–4)", "UV index"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      {/* ── Now: heat-stress status ─────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Big status tile — heat-stress level, colour-coded. */}
+          <div
+            className="metric-tile flex flex-col justify-between px-4 py-3.5 sm:col-span-2 lg:col-span-1"
+            style={{ background: tint(accent, 14), boxShadow: `inset 0 0 0 1px ${tint(accent, 40)}` }}
+          >
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("levelLabel")}</div>
+            <div className="mt-1 text-2xl font-semibold leading-tight" style={{ color: accent }}>{levelName(level)}</div>
+            <div className="mt-1 flex items-center gap-1.5" aria-hidden>
+              {([0, 1, 2, 3, 4] as HeatStressLevel[]).map((lv) => (
+                <span key={lv} className="h-1.5 flex-1 rounded-full" style={{ background: lv <= level ? LEVEL_ACCENT[lv] : tint(ACCENTS.good, 12) }} />
+              ))}
+            </div>
+          </div>
+          <HoverTip className="block" ariaLabel={p("apparent")} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("apparent")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.apparentC, 0)}<span className="text-sm">°</span></div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("airTemp")}: {deg(cur.tempC, 0)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("wetBulb")} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wetBulb")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wetBulbC, 0)}<span className="text-sm">°</span></div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("wetBulbNote")}</div>
+            </div>
+          </HoverTip>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("humidity")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.humidity)} <span className="text-xs font-normal text-ink-dim">%</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} km/h` : ""}</div>
+          </div>
+        </div>
+        {/* Health advice for the current level. */}
+        <p className="mt-4 rounded-2xl px-4 py-3 text-[13px] leading-relaxed text-ink-soft" style={{ background: tint(accent, 10) }}>
+          <span className="font-semibold" style={{ color: accent }}>{levelName(level)}.</span>{" "}
+          {p(`advice.${level}`)}
+        </p>
+      </section>
+
+      {/* ── Hourly heat-stress timeline (the hero) ──────────────────────────── */}
+      {win.length >= 4 && (apparentLine || wetBulbLine) && (
+        <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("timelineNote")}</p>
+          <ScrubOverlay ariaLabel={p("timelineHeading")} cols={scrubCols}>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-40 w-full overflow-visible" role="presentation">
+              {/* Heat-stress level bands (wet-bulb thresholds). */}
+              {bands.map((b, i) => (
+                <rect key={i} x="0" y={b.y} width="100" height={b.h} fill={tint(LEVEL_ACCENT[b.lv], 12)} />
+              ))}
+              {/* Wet-bulb line (secondary). */}
+              {wetBulbLine && (
+                <polyline points={wetBulbLine} fill="none" stroke={ACCENTS.info} strokeWidth="1.4" strokeDasharray="3 2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.8" />
+              )}
+              {/* Apparent-temperature line (primary). */}
+              {apparentLine && (
+                <polyline points={apparentLine} fill="none" stroke={ACCENTS.hot} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              )}
+            </svg>
+          </ScrubOverlay>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
+            <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.hot }} /> {p("apparent")}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.info }} /> {p("wetBulb")}</span>
+            <span className="tnum">{deg(yMin, 0)} – {deg(yMax, 0)}</span>
+          </div>
+        </section>
+      )}
+
+      <AdInArticle />
+
+      {/* ── 5-day heat-stress outlook (daily maxima) ────────────────────────── */}
+      {data.days.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
+          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+          <ScrubOverlay
+            ariaLabel={p("outlookHeading")}
+            cols={data.days.map((d, i) => ({
+              xPct: ((i + 0.5) / data.days.length) * 100,
+              accent: LEVEL_ACCENT[d.level],
+              content: {
+                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                value: deg(d.apparentMaxC, 0),
+                sub: `${levelName(d.level)}${d.uvMax != null ? ` · UV ${n(d.uvMax, 0)}` : ""}`,
+                accent: LEVEL_ACCENT[d.level],
+              },
+            }))}
+          >
+            <div className="flex items-end justify-between gap-2" dir="ltr">
+              {data.days.map((d) => {
+                const app = d.apparentMaxC ?? 0;
+                const maxApp = Math.max(1, ...data.days.map((x) => x.apparentMaxC ?? 0));
+                const acc = LEVEL_ACCENT[d.level];
+                return (
+                  <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[11px] font-semibold text-ink">{n(d.apparentMaxC, 0)}°</span>
+                    <div className="flex h-24 w-full items-end justify-center">
+                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(6, (app / maxApp) * 100)}%`, background: `linear-gradient(to top, ${acc}, ${tint(acc, 45)})` }} />
+                    </div>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="text-[9px]" style={{ color: acc }}>{levelName(d.level)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("outlookNote")}</div>
+        </section>
+      )}
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}

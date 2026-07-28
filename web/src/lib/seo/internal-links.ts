@@ -143,6 +143,36 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/weather-map", label: "Live radar map" },
   ],
+  nowcast: [
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/weather-map", label: "Live radar map" },
+    { href: "/climate", label: "Climate averages" },
+  ],
+  soaring: [
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/weather-map", label: "Live radar map" },
+    { href: "/ski-weather", label: "Ski conditions" },
+  ],
+  heatstress: [
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/weather-map", label: "Live radar map" },
+    { href: "/climate", label: "Climate averages" },
+  ],
+  farming: [
+    { href: "/climate", label: "Climate averages" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/weather-map", label: "Live radar map" },
+    { href: "/severe-weather", label: "Severe weather" },
+  ],
+  surf: [
+    { href: "/weather-map", label: "Live radar map" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/climate", label: "Climate averages" },
+  ],
 };
 
 /** Deep-link target for a popular city under a given view. /hourly has a per-city leaf
@@ -157,6 +187,11 @@ export function viewCityTarget(view: string, path: string): string {
   if (view === "flood-risk") return path.replace("/weather/", "/flood-risk/");
   if (view === "river-weather") return path.replace("/weather/", "/river-weather/");
   if (view === "mountain") return path.replace("/weather/", "/mountain-weather/");
+  if (view === "nowcast") return path.replace("/weather/", "/rain-nowcast/");
+  if (view === "soaring") return path.replace("/weather/", "/soaring-weather/");
+  if (view === "heatstress") return path.replace("/weather/", "/heat-stress/");
+  if (view === "farming") return path.replace("/weather/", "/farming-weather/");
+  if (view === "surf") return path.replace("/weather/", "/surf-weather/");
   return path;
 }
 
