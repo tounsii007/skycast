@@ -237,6 +237,22 @@ export function hasEnsembleData(value: unknown): boolean {
   return usableDays >= 3;
 }
 
+/** Fire-weather pages need a real current reading plus a multi-day danger outlook carrying the
+ *  driving ingredients, so a location the model cannot resolve is noindexed. Global coverage. */
+export function hasFireData(value: unknown): boolean {
+  const f = record(value);
+  if (!f) return false;
+  const cur = record(f.current);
+  if (!cur || (!finite(cur.tempC) && !finite(cur.rhPct))) return false;
+  const days = f.days;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  const usableDays = days.filter((item) => {
+    const day = record(item);
+    return !!day && typeof day.date === "string" && finite(day.score);
+  }).length;
+  return usableDays >= 3;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

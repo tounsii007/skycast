@@ -445,6 +445,51 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  fire: {
+    app: {
+      name: "Fire Weather",
+      path: "/fire-weather",
+      description:
+        "Wildfire-danger weather for any location worldwide: a derived 0–100 fire-danger score from heat, low humidity, wind and days since rain, with the driving ingredients and a 7-day outlook. Model guidance, not an official fire warning.",
+      features: [
+        "0–100 fire-danger score & named bands",
+        "Heat, humidity, wind & dryness ingredients",
+        "Days since meaningful rain",
+        "Vapour-pressure deficit",
+        "7-day fire-danger outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Wildfires start and spread when four things line up: heat, dry air, wind and vegetation that has not seen rain for a while. There is no single ready-made index for it, so this view combines those ingredients into an interpretable 0–100 fire-danger score for any location, shows each ingredient behind it, and projects the danger over the coming week. It is model guidance to understand conditions — not an official fire warning. Three things to check:",
+        groups: [
+          { label: "Fire-danger score", text: "A 0–100 score with named bands from low to extreme, built from the heat, low humidity, wind and dryness that drive fire behaviour — so one number tells you how primed the conditions are today." },
+          { label: "The ingredients", text: "The values behind the score: temperature, the day's minimum humidity, the peak wind, the vapour-pressure deficit (how thirsty the air is) and how many days it has been since meaningful rain." },
+          { label: "7-day outlook", text: "The fire-danger score projected across the coming week, with the dryness carried forward, so a building fire-weather spell is visible before it peaks." },
+        ],
+      },
+      de: {
+        lead: "Waldbrände entstehen und breiten sich aus, wenn vier Dinge zusammenkommen: Hitze, trockene Luft, Wind und Vegetation, die länger keinen Regen gesehen hat. Dafür gibt es keinen fertigen Einzelindex, daher fasst diese Ansicht diese Zutaten zu einem verständlichen 0–100-Waldbrandgefahr-Wert für jeden Ort zusammen, zeigt jede Zutat dahinter und projiziert die Gefahr über die kommende Woche. Es ist modellgestützte Orientierung zum Verständnis der Lage — keine amtliche Warnung. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Waldbrandgefahr-Wert", text: "Ein 0–100-Wert mit benannten Stufen von gering bis extrem, gebildet aus Hitze, niedriger Luftfeuchte, Wind und Trockenheit, die das Brandverhalten treiben — so sagt eine Zahl, wie angespannt die Lage heute ist." },
+          { label: "Die Zutaten", text: "Die Werte hinter dem Score: Temperatur, die Tages-Mindestfeuchte, die Spitzenwindgeschwindigkeit, das Sättigungsdefizit (wie trocken die Luft ist) und wie viele Tage seit nennenswertem Regen vergangen sind." },
+          { label: "7-Tage-Ausblick", text: "Der Waldbrandgefahr-Wert über die kommende Woche projiziert, mit fortgeschriebener Trockenheit, damit eine aufbauende Brandwetter-Phase sichtbar wird, bevor sie ihren Höhepunkt erreicht." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How is the fire-danger score worked out?", a: "It combines the ingredients that drive wildfire behaviour into a 0–100 score: low relative humidity, strong wind, high temperature and antecedent dryness (days since meaningful rain), with a wet day sharply lowering it. It is a transparent, interpretable measure — heavier weight on humidity and wind — rather than an official agency index." },
+        { q: "Is this an official fire warning?", a: "No. It is model guidance derived from Open-Meteo forecast data to help you understand fire-weather conditions. Official fire danger ratings and bans come from national agencies (for example a fire service or forestry authority) and always take precedence. Never make safety or burning decisions from this page alone." },
+        { q: "Why does 'days since rain' matter so much?", a: "Fuel moisture is what decides whether vegetation ignites and carries fire. A long dry spell dries out grass, brush and litter regardless of the day's weather, so the danger keeps climbing even on a calm day — which is why the score carries the days-since-rain dryness forward through the outlook." },
+      ],
+      de: [
+        { q: "Wie wird der Waldbrandgefahr-Wert ermittelt?", a: "Er fasst die Zutaten, die das Brandverhalten treiben, zu einem 0–100-Wert zusammen: niedrige Luftfeuchte, starker Wind, hohe Temperatur und vorangehende Trockenheit (Tage seit nennenswertem Regen), wobei ein nasser Tag ihn stark senkt. Es ist ein transparentes, nachvollziehbares Maß — mit stärkerem Gewicht auf Feuchte und Wind — kein amtlicher Behördenindex." },
+        { q: "Ist das eine amtliche Waldbrandwarnung?", a: "Nein. Es ist modellgestützte Orientierung aus Open-Meteo-Vorhersagedaten, um die Brandwetterlage zu verstehen. Amtliche Waldbrandstufen und Verbote kommen von nationalen Stellen (etwa Feuerwehr oder Forstbehörde) und haben immer Vorrang. Triff niemals Sicherheits- oder Feuerentscheidungen allein anhand dieser Seite." },
+        { q: "Warum ist die Zeit seit dem letzten Regen so wichtig?", a: "Die Brennstofffeuchte entscheidet, ob Vegetation entzündet und Feuer trägt. Eine lange Trockenphase trocknet Gras, Gestrüpp und Streu aus, unabhängig vom Tageswetter, sodass die Gefahr selbst an einem ruhigen Tag weiter steigt — deshalb schreibt der Wert die Trockenheit aus den Tagen seit Regen im Ausblick fort." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
