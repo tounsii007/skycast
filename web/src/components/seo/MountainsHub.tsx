@@ -11,6 +11,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { nationalPeaks, highestMountains, mountainsByContinentGroups } from "@/lib/seo/mountains";
+import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { MOUNTAIN_COUNT } from "@/lib/mountains-data";
 
 const CONTINENT_KEY: Record<string, string> = {
@@ -68,7 +69,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{p("hubNationalNote")}</p>
         <div className="flex flex-wrap gap-2">
           {national.map((mt) => (
-            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${mt.name} · ${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
+            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
           ))}
         </div>
       </section>
@@ -78,7 +79,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         <h2 className="text-sm font-semibold text-ink">{p("hubHighest")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {highest.map((mt) => (
-            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${mt.name} · ${m(mt.summitM)}`} />
+            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${m(mt.summitM)}`} />
           ))}
         </div>
       </section>
@@ -91,7 +92,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
           <h2 className="text-sm font-semibold text-ink">{p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {g.peaks.map((mt) => (
-              <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${mt.name} · ${m(mt.summitM)}`} />
+              <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${m(mt.summitM)}`} />
             ))}
           </div>
         </section>

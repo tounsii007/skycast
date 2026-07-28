@@ -24,6 +24,7 @@ import { SITE_URL } from "@/lib/site";
 import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
 import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
 import { nearbyMountains, mountainsByCountry, mountainsByRange } from "@/lib/seo/mountains";
+import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
 import type { Mountain } from "@/lib/mountains-data";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
@@ -44,6 +45,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
+  const displayName = localizedMountainName(mt.slug, mt.name, lang);
+  const displayBlurb = localizedMountainBlurb(mt.slug, mt.blurb, lang);
   const path = `${prefix}/mountains/${mt.slug}`;
 
   const data = await getSummitCached(mt);
@@ -51,7 +54,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   if (!data || !hasSummitData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { mountain: mt.name })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { mountain: displayName })}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
@@ -89,7 +92,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const valleyStageTempC = mt.valleyM != null ? tempAt(mt.valleyM) : now.valleyTempC;
 
   const summary = p("summary", {
-    mountain: mt.name,
+    mountain: displayName,
     height: m(mt.summitM),
     range: mt.range ?? country,
     summitTemp: `${n(now.summitTempC, 0)} °C`,
@@ -102,8 +105,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const updatedIso = new Date().toISOString();
 
   const faqs = [
-    { q: p("faqQ1", { mountain: mt.name }), a: p("faqA1", { mountain: mt.name, height: m(mt.summitM), summitTemp: `${n(now.summitTempC, 0)} °C`, valleyTemp: `${n(now.valleyTempC, 0)} °C` }) },
-    { q: p("faqQ2", { mountain: mt.name }), a: p("faqA2", { mountain: mt.name, score: n(scores.hiking.score), window: scores.hiking.best ? `${scores.hiking.best.start}–${scores.hiking.best.end}` : "—" }) },
+    { q: p("faqQ1", { mountain: displayName }), a: p("faqA1", { mountain: displayName, height: m(mt.summitM), summitTemp: `${n(now.summitTempC, 0)} °C`, valleyTemp: `${n(now.valleyTempC, 0)} °C` }) },
+    { q: p("faqQ2", { mountain: displayName }), a: p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: scores.hiking.best ? `${scores.hiking.best.start}–${scores.hiking.best.end}` : "—" }) },
     { q: p("faqQ3"), a: p("faqA3") },
   ];
 
@@ -111,6 +114,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     "@context": "https://schema.org",
     "@type": "Mountain",
     name: mt.name,
+    ...(displayName !== mt.name ? { alternateName: displayName } : {}),
     ...(mt.range ? { containedInPlace: { "@type": "LandformFeature", name: mt.range } } : {}),
     geo: { "@type": "GeoCoordinates", latitude: mt.lat, longitude: mt.lon, elevation: `${mt.summitM} m` },
     address: { "@type": "PostalAddress", addressCountry: mt.countryCode },
@@ -120,10 +124,10 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: p("breadcrumb"), url: `${prefix}/mountains` },
-      { name: mt.name, url: path },
+      { name: displayName, url: path },
     ]),
     mountainLd,
-    webPageLd({ path, name: p("h1", { mountain: mt.name }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { mountain: displayName }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${mt.name} summit weather — altitude forecast, freezing level & activity scores`,
       description: `Summit weather for ${mt.name} (${mt.summitM} m), ${countryName(mt.countryCode)}: temperature and wind interpolated to the real summit height, freezing level, snow line, hiking/climbing/ski scores and a multi-day outlook from the Open-Meteo forecast model.`,
@@ -168,18 +172,18 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${prefix}/mountains`} className="transition hover:text-ink">{p("breadcrumb")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{mt.name}</span>
+        <span className="text-ink-soft">{displayName}</span>
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { mountain: mt.name })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { mountain: displayName })}</h1>
         <p className="mt-1 text-[13px] text-ink-soft">
           <span className="tnum font-semibold">{m(mt.summitM)}</span>
           {mt.range ? <> · {mt.range}</> : null} · {country}
           {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
           <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
         </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{mt.blurb ? `${mt.blurb} ` : ""}{summary}</p>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{displayBlurb ? `${displayBlurb} ` : ""}{summary}</p>
       </header>
 
       {/* ── Now: summit vs valley, wind, freezing, snow line ─────────────────── */}
@@ -366,7 +370,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <h2 className="text-sm font-semibold text-ink">{p("inCountry", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {inCountry.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{x.name} · {m(x.summitM)}</Link>
+              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {m(x.summitM)}</Link>
             ))}
           </div>
         </section>
@@ -376,7 +380,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <h2 className="text-sm font-semibold text-ink">{p("inRange", { range: mt.range ?? "" })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {inRange.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{x.name} · {m(x.summitM)}</Link>
+              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {m(x.summitM)}</Link>
             ))}
           </div>
         </section>
@@ -386,7 +390,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <h2 className="text-sm font-semibold text-ink">{p("nearby")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {nearby.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{x.name} · {n(x.km)} km</Link>
+              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {n(x.km)} km</Link>
             ))}
           </div>
         </section>

@@ -6,6 +6,7 @@ import { OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
+import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import type { Mountain } from "@/lib/mountains-data";
 
 /**
@@ -16,15 +17,16 @@ import type { Mountain } from "@/lib/mountains-data";
  */
 export async function summitMetadata(mt: Mountain, lang: PageLang): Promise<Metadata> {
   const country = countryName(mt.countryCode);
-  const title = ps(lang, "summit.metaTitle", { mountain: mt.name });
-  const description = ps(lang, "summit.metaDesc", { mountain: mt.name, country, height: `${mt.summitM} m` });
+  const name = localizedMountainName(mt.slug, mt.name, lang);
+  const title = ps(lang, "summit.metaTitle", { mountain: name });
+  const description = ps(lang, "summit.metaDesc", { mountain: name, country, height: `${mt.summitM} m` });
   const enPath = `/mountains/${mt.slug}`;
   const translated = isSummitTranslated(lang);
   const canonical = translated && lang !== "en" ? `${SITE_URL}/${lang}${enPath}` : `${SITE_URL}${enPath}`;
 
   const data = await getSummitCached(mt);
   const robots: Metadata["robots"] = hasSummitData(data) ? undefined : { index: false, follow: true };
-  const og = ogCityImage(mt.name, country, lang, title);
+  const og = ogCityImage(name, country, lang, title);
 
   return {
     robots,

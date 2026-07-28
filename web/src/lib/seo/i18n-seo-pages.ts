@@ -15,6 +15,7 @@ import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
 import { SUMMIT_LOCALES } from "./summit-locales";
+import { SUMMIT_LABEL_L10N } from "./mountains-l10n";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -2711,5 +2712,10 @@ for (const [lang, m] of Object.entries(FLOOD_FAN_LOCALES)) {
 // Native per-summit (summit.*) translations for all SEO languages. EN + DE keep their inline copy
 // above; this merges the other 32 (any missing key falls back to EN). See SUMMIT_TRANSLATED below.
 for (const [lang, m] of Object.entries(SUMMIT_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+// Two extra summit UI labels (profileHeading / midShort) authored in iter 5 alongside the
+// name/blurb localization — EN + DE inline above, the other 32 languages merged here.
+for (const [lang, m] of Object.entries(SUMMIT_LABEL_L10N)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
