@@ -24,6 +24,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -218,15 +219,12 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
         )}
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-        {data.snapDistanceKm >= 1 ? (
-          <p className="mt-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
-        ) : (
-          <p className="mt-1 text-xs text-ink-dim">{h("snapOnSite")}</p>
-        )}
-      </header>
+      <ViewHero view={variant} eyebrow={pv("breadcrumb")} title={h1Text} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      {data.snapDistanceKm >= 1 ? (
+        <p className="px-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
+      ) : (
+        <p className="px-1 text-xs text-ink-dim">{h("snapOnSite")}</p>
+      )}
 
       {/* LIVE OFFICIAL WARNINGS — when a national authority has a water-related warning in force,
           it renders ABOVE the model data and the disclaimer, severity-coloured, so it always

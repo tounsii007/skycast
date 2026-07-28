@@ -27,6 +27,8 @@ export const VIEW_THEME: Record<string, ViewTheme> = {
   confidence: { from: BRAND2, to: ACCENTS.extreme, accent: ACCENTS.info }, // blue → violet
   mountain: { from: ACCENTS.info, to: ACCENTS.cold, accent: ACCENTS.info }, // sky → alpine cold
   uv: { from: ACCENTS.extreme, to: ACCENTS.warn, accent: ACCENTS.extreme }, // UV violet → orange
+  flood: { from: BRAND2, to: ACCENTS.bad, accent: ACCENTS.info }, // water blue → flood-risk red
+  river: { from: BRAND2, to: ACCENTS.teal, accent: ACCENTS.info }, // deep water blue → river teal
 };
 
 /** Theme for a view key, falling back to a neutral brand-cyan gradient for unlisted views. */
