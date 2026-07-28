@@ -14,6 +14,7 @@ import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
 import { NEW_VIEWS_PS_LOCALES } from "./new-views-locales";
+import { WINDENERGY_PS_LOCALES } from "./windenergy-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -3002,5 +3003,10 @@ for (const [lang, m] of Object.entries(FLOOD_FAN_LOCALES)) {
 // The 6 new pro-Open-Meteo views' ps.* strings (mountain/nowcast/soaring/heatstress/farming/surf)
 // natively translated into the 32 non-EN/DE SEO languages (EN + DE stay inline above).
 for (const [lang, m] of Object.entries(NEW_VIEWS_PS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// The /wind-energy view's ps.* strings natively translated into the 32 non-EN/DE SEO languages.
+for (const [lang, m] of Object.entries(WINDENERGY_PS_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
