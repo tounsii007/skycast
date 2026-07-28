@@ -36,7 +36,7 @@
         <lombok.version>1.18.46</lombok.version>
         <!-- Resilience4j: retry + circuit breaker on upstream calls. NOT managed by the
              Spring Boot BOM, so the version is pinned here. 2.3.x targets Spring Boot 3.x. -->
-        <resilience4j.version>2.3.0</resilience4j.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
         <!-- Bucket4j: per-IP token-bucket rate limiting on the public read API. The
              jdk17-core artifact is the JDK 17+ baseline build of the 8.x line; it is NOT
              BOM-managed, so the version is pinned here. -->
