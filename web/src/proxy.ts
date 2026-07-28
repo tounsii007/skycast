@@ -40,7 +40,7 @@ export const SEO_NATIVE = new Set([
   // SUMMIT_TRANSLATED gate, like flood-risk/river-weather.
   "mountains",
   // Further pro-Open-Meteo per-city views (localized SSR + reciprocal hreflang).
-  "rain-nowcast", "soaring-weather", "heat-stress", "farming-weather", "surf-weather", "wind-energy", "forecast-confidence", "fire-weather",
+  "rain-nowcast", "soaring-weather", "heat-stress", "farming-weather", "surf-weather", "wind-energy", "forecast-confidence", "fire-weather", "uv-index",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach-weather", "ski-weather",
   "weather-maps",

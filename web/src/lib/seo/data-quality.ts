@@ -265,6 +265,23 @@ export function hasFireData(value: unknown): boolean {
   return usableDays >= 3;
 }
 
+/** UV-index pages need a real current or peak UV plus a multi-day maximum outlook, so a location
+ *  the model cannot resolve is noindexed. Global coverage, so this passes almost everywhere. */
+export function hasUvData(value: unknown): boolean {
+  const uv = record(value);
+  if (!uv) return false;
+  const cur = record(uv.current);
+  if (!cur) return false;
+  if (!finite(cur.uv) && !finite(uv.peakUv)) return false;
+  const days = uv.days;
+  if (!Array.isArray(days)) return false;
+  const usableDays = days.filter((item) => {
+    const day = record(item);
+    return !!day && typeof day.date === "string" && finite(day.uvMax);
+  }).length;
+  return usableDays >= 3;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

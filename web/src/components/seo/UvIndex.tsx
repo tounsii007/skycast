@@ -1,0 +1,309 @@
+// Locale-aware UV-index / sun-safety page body — rendered by /uv-index/<…> and its /<lang>/ twins.
+// Server component, ISR. Built on the Open-Meteo UV fields: the UV index now + clear-sky reference,
+// today's hourly UV curve, the daily maximum for the week, and the WHO UV bands + sun-protection
+// window. Uses the shared modern theme (UV violet→orange hero + colour-graded UV gauge).
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getUvCached } from "@/lib/seo/uv-cached";
+import { hasUvData } from "@/lib/seo/data-quality";
+import type { UvBand, UvDay } from "@/lib/uv-server";
+import { fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+const UV_COLOR: Record<UvBand, string> = {
+  low: ACCENTS.good,
+  moderate: ACCENTS.mod,
+  high: ACCENTS.warn,
+  veryHigh: ACCENTS.bad,
+  extreme: ACCENTS.extreme,
+};
+
+export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const rtl = isRtlLang(lang);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `uv.${k}`, vars);
+  const n = (v: number | null, digits = 1) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+
+  const data = await getUvCached(city.lat, city.lon);
+  const path = `${prefix}/uv-index/${slug.join("/")}`;
+
+  if (!data || !hasUvData(data)) {
+    return (
+      <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const band = cur.band ?? data.peakBand;
+  const bandColor = band ? UV_COLOR[band] : ACCENTS.info;
+  const bandLabel = band ? p(`band.${band}`) : "—";
+  // Headline value: current UV by day, otherwise the day's peak (so a night visit still informs).
+  const headlineUv = cur.isDay && cur.uv != null ? cur.uv : data.peakUv;
+  const headlineBand = uvBandColorKey(headlineUv);
+  const headColor = headlineBand ? UV_COLOR[headlineBand] : bandColor;
+  const days = data.days.slice(0, 7);
+
+  const summary = p("summary", {
+    uv: n(cur.uv, 1),
+    band: bandLabel.toLowerCase(),
+    peak: n(data.peakUv, 1),
+    time: data.peakTime ?? "—",
+  });
+
+  // Gauge scale: WHO bands sit at 0/3/6/8/11; show up to 12 (11+ = extreme).
+  const SCALE = 12;
+  const barGradient = `linear-gradient(90deg, ${ACCENTS.good} 0%, ${ACCENTS.good} 20%, ${ACCENTS.mod} 33%, ${ACCENTS.warn} 55%, ${ACCENTS.bad} 75%, ${ACCENTS.extreme} 92%, ${ACCENTS.extreme} 100%)`;
+  const markerPct = Math.max(1, Math.min(99, ((headlineUv ?? 0) / SCALE) * 100));
+
+  // Today's hourly UV curve.
+  const hrs = data.todayHours;
+  const curveMax = Math.max(3, ...hrs.map((x) => x.uv ?? 0), data.peakUv ?? 0);
+  const W = 300;
+  const H = 110;
+  const cx = (i: number) => (hrs.length > 1 ? (i / (hrs.length - 1)) * W : W / 2);
+  const cy = (uv: number) => H - (uv / curveMax) * H;
+  const curvePts = hrs.map((x, i) => (x.uv != null ? `${cx(i).toFixed(1)},${cy(x.uv).toFixed(1)}` : null)).filter(Boolean).join(" ");
+  const areaD = curvePts ? `M${curvePts.split(" ")[0]} L${curvePts} L${cx(hrs.length - 1).toFixed(1)},${H} L${cx(0).toFixed(1)},${H} Z` : "";
+  const curveCols: ScrubCol[] = hrs.map((x, i) => ({
+    xPct: hrs.length > 1 ? (i / (hrs.length - 1)) * 100 : 50,
+    yPct: x.uv != null ? (1 - x.uv / curveMax) * 100 : undefined,
+    accent: uvBandColorKey(x.uv) ? UV_COLOR[uvBandColorKey(x.uv)!] : ACCENTS.info,
+    content: {
+      label: x.time.slice(11, 16),
+      value: `UV ${n(x.uv, 1)}`,
+      sub: x.uvClear != null ? `${p("clearSky")} ${n(x.uvClear, 1)}` : undefined,
+      accent: uvBandColorKey(x.uv) ? UV_COLOR[uvBandColorKey(x.uv)!] : ACCENTS.info,
+    },
+  }));
+
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, band: bandLabel.toLowerCase(), peak: n(data.peakUv, 1), time: data.peakTime ?? "—" }) },
+    { q: p("faqQ2"), a: p("faqA2") },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} UV index — sun-safety forecast`,
+      description: `UV-index forecast for ${city.name}, ${countryName(city.countryCode)}: the UV index now and its clear-sky reference, today's peak UV and time, the sun-protection window, and a 7-day daily-maximum UV outlook with WHO bands.`,
+      path,
+      variables: ["UV index (now)", "Peak UV (today)", "Clear-sky UV", "Daily maximum UV", "WHO UV band"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+
+      {/* ── UV gauge ────────────────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="shrink-0">
+            <div className="flex items-baseline gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">UV</span>
+              <span className="tnum text-5xl font-bold leading-none" style={{ color: headColor }}>{n(headlineUv, headlineUv != null && headlineUv < 10 ? 1 : 0)}</span>
+            </div>
+            <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: tint(headColor, 16), color: headColor }}>
+              <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: headColor }} />
+              {(headlineBand ? p(`band.${headlineBand}`) : bandLabel)}
+            </div>
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="relative" dir="ltr">
+              <div className="h-3 w-full rounded-full" style={{ background: barGradient }} />
+              <div className="absolute -top-1 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35)]" style={{ left: `${markerPct}%` }} />
+            </div>
+            <div className="mt-1.5 flex justify-between text-[9px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
+              <span>{p("band.low")}</span>
+              <span>{p("band.moderate")}</span>
+              <span>{p("band.high")}</span>
+              <span>{p("band.veryHigh")}</span>
+              <span>{p("band.extreme")}</span>
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-dim">{headlineBand ? p(`advice.${headlineBand}`) : p("gaugeNote")}</p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("peakLabel")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.peakUv, 1)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{data.peakTime ? p("peakAt", { time: data.peakTime }) : "—"}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("clearSky")} tip={{ label: p("clearSky"), value: `UV ${n(cur.uvClear, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("clearSky")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.uvClear, 1)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("clearSkyNote")}</div>
+            </div>
+          </HoverTip>
+          <div className="metric-tile px-3.5 py-3 sm:col-span-2">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("protection")}</div>
+            {data.protectStart ? (
+              <>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{data.protectStart}–{data.protectEnd}</div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">{p("protectionWindowNote")}</div>
+              </>
+            ) : (
+              <>
+                <div className="mt-1 text-lg font-semibold text-ink">{p("protectionNone")}</div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">{p("protectionNoneNote")}</div>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Today's hourly UV curve ─────────────────────────────────────────── */}
+      {hrs.length >= 4 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("todayHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("todayNote")}</p>
+          <ScrubOverlay ariaLabel={p("todayHeading")} cols={curveCols}>
+            <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "8.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="uv-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={ACCENTS.extreme} stopOpacity="0.32" />
+                  <stop offset="100%" stopColor={ACCENTS.extreme} stopOpacity="0.02" />
+                </linearGradient>
+              </defs>
+              {areaD && <path d={areaD} fill="url(#uv-fill)" />}
+              {curvePts && <polyline points={curvePts} fill="none" stroke={ACCENTS.extreme} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+            </svg>
+          </ScrubOverlay>
+          <div className="mt-1 flex justify-between text-[9px] text-ink-dim" dir="ltr">
+            <span>{hrs[0]?.time.slice(11, 16)}</span>
+            <span>{hrs[Math.floor(hrs.length / 2)]?.time.slice(11, 16)}</span>
+            <span>{hrs[hrs.length - 1]?.time.slice(11, 16)}</span>
+          </div>
+        </section>
+      )}
+
+      <AdInArticle />
+
+      {/* ── 7-day UV-max outlook ────────────────────────────────────────────── */}
+      {days.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <ScrubOverlay
+            ariaLabel={p("outlookHeading")}
+            cols={days.map((day, i) => ({
+              xPct: ((i + 0.5) / days.length) * 100,
+              accent: day.band ? UV_COLOR[day.band] : ACCENTS.info,
+              content: {
+                label: wd(day.date),
+                value: `UV ${n(day.uvMax, 1)} · ${day.band ? p(`band.${day.band}`) : "—"}`,
+                sub: day.uvClearMax != null ? `${p("clearSky")} ${n(day.uvClearMax, 1)}` : undefined,
+                accent: day.band ? UV_COLOR[day.band] : ACCENTS.info,
+              },
+            }))}
+          >
+            <div className="flex items-end justify-between gap-1.5" dir="ltr">
+              {days.map((day: UvDay) => {
+                const uv = day.uvMax ?? 0;
+                const col = day.band ? UV_COLOR[day.band] : ACCENTS.info;
+                const maxScale = Math.max(6, ...days.map((x) => x.uvMax ?? 0));
+                return (
+                  <div key={day.date} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[11px] font-semibold" style={{ color: col }}>{n(day.uvMax, day.uvMax != null && day.uvMax < 10 ? 1 : 0)}</span>
+                    <div className="flex h-24 w-full items-end justify-center">
+                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (uv / maxScale) * 100)}%`, background: `linear-gradient(to top, ${col}, ${tint(col, 55)})` }} />
+                    </div>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{wd(day.date)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("outlookLegend")}</div>
+        </section>
+      )}
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "heatstress.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/uv-index/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}
+
+/** Local WHO-band key for a UV value (mirrors uvBand in uv-server, kept inline to colour the UI). */
+function uvBandColorKey(uv: number | null): UvBand | null {
+  if (uv == null) return null;
+  if (uv < 3) return "low";
+  if (uv < 6) return "moderate";
+  if (uv < 8) return "high";
+  if (uv < 11) return "veryHigh";
+  return "extreme";
+}

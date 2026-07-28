@@ -490,6 +490,51 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  uv: {
+    app: {
+      name: "UV Index",
+      path: "/uv-index",
+      description:
+        "UV-index and sun-safety forecast for any location worldwide: the UV index now and its clear-sky reference, today's peak UV and the time it is reached, the sun-protection window, and a 7-day daily-maximum UV outlook with the WHO colour bands.",
+      features: [
+        "UV index now + WHO band",
+        "Today's peak UV & time",
+        "Clear-sky UV reference",
+        "Sun-protection window (UV ≥ 3)",
+        "7-day daily-maximum UV outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The UV index tells you how strong the sun's ultraviolet radiation is — the part that burns skin and eyes — on a scale where 3+ already warrants protection and 8+ is intense. This view reads the UV index now, the clear-sky reference, today's peak and when it hits, the hours you should protect your skin, and the coming week's daily maxima, all on the WHO colour scale. All from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "UV now & band", text: "The current UV index with its WHO band (low → extreme) and the matching sun-safety advice, plus the clear-sky value so you can see how much cloud is currently taking off." },
+          { label: "Peak & protection window", text: "Today's highest UV and the local time it is reached, and the protection window — the span of hours the UV sits at 3 or above, when shade, sunscreen, a hat and sunglasses are worth it." },
+          { label: "7-day outlook", text: "The daily-maximum UV for the week ahead on the colour scale, so a run of intense-sun days is easy to plan around." },
+        ],
+      },
+      de: {
+        lead: "Der UV-Index sagt, wie stark die ultraviolette Sonnenstrahlung ist — der Teil, der Haut und Augen verbrennt — auf einer Skala, auf der bereits ab 3 Schutz nötig ist und ab 8 die Strahlung intensiv wird. Diese Ansicht liest den UV-Index jetzt, den Klarhimmel-Wert, das Tagesmaximum und wann es erreicht wird, die Stunden, in denen du deine Haut schützen solltest, und die Tagesmaxima der kommenden Woche — alles auf der WHO-Farbskala. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "UV jetzt & Stufe", text: "Der aktuelle UV-Index mit seiner WHO-Stufe (gering → extrem) und dem passenden Sonnenschutz-Hinweis, plus dem Klarhimmel-Wert, damit du siehst, wie viel die Wolken gerade wegnehmen." },
+          { label: "Maximum & Schutzfenster", text: "Das heutige UV-Maximum und die Ortszeit, zu der es erreicht wird, sowie das Schutzfenster — die Zeitspanne, in der der UV-Index bei 3 oder darüber liegt und Schatten, Sonnencreme, Hut und Sonnenbrille lohnen." },
+          { label: "7-Tage-Ausblick", text: "Das tägliche UV-Maximum der kommenden Woche auf der Farbskala, damit sich eine Phase intensiver Sonne leicht einplanen lässt." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What UV index means I need sun protection?", a: "From UV 3 (moderate) upward the WHO advises protection: shade around midday, sunscreen, a hat and sunglasses. At 6–7 (high) and especially 8+ (very high to extreme) unprotected skin can burn quickly, so limit midday sun. The page marks the protection window — the hours UV sits at 3 or above today." },
+        { q: "Why is the UV index high even when it feels cool?", a: "UV depends on the sun's angle and the ozone layer, not on temperature. A cool, clear spring day at altitude or the coast can carry a higher UV index than a hazy hot afternoon — which is why UV, not warmth, is the right guide for sun protection. Snow, sand and water also reflect UV and raise exposure." },
+        { q: "What is the clear-sky UV value?", a: "It is the UV index the sky would deliver with no cloud at all. Comparing it with the actual UV shows how much cloud is currently reducing it — a big gap means cloud is taking the edge off, while on a clear day the two match and the full UV reaches the ground." },
+      ],
+      de: [
+        { q: "Ab welchem UV-Index brauche ich Sonnenschutz?", a: "Ab UV 3 (mäßig) empfiehlt die WHO Schutz: Schatten um die Mittagszeit, Sonnencreme, Hut und Sonnenbrille. Bei 6–7 (hoch) und besonders ab 8 (sehr hoch bis extrem) verbrennt ungeschützte Haut schnell, also die Mittagssonne meiden. Die Seite markiert das Schutzfenster — die Stunden, in denen der UV-Index heute bei 3 oder darüber liegt." },
+        { q: "Warum ist der UV-Index hoch, obwohl es sich kühl anfühlt?", a: "UV hängt vom Sonnenstand und der Ozonschicht ab, nicht von der Temperatur. Ein kühler, klarer Frühlingstag in den Bergen oder an der Küste kann einen höheren UV-Index tragen als ein diesiger heißer Nachmittag — deshalb ist UV, nicht die Wärme, der richtige Maßstab für den Sonnenschutz. Schnee, Sand und Wasser reflektieren UV zusätzlich." },
+        { q: "Was ist der Klarhimmel-UV-Wert?", a: "Es ist der UV-Index, den der Himmel ganz ohne Wolken liefern würde. Der Vergleich mit dem tatsächlichen UV zeigt, wie viel die Wolken gerade wegnehmen — eine große Differenz heißt, Wolken dämpfen die Strahlung, während an einem klaren Tag beide übereinstimmen und das volle UV den Boden erreicht." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
