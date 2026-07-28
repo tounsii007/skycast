@@ -3,6 +3,7 @@
 // per-language tables stay compact and a missing key/locale falls back to English.
 // City-page strings live in i18n-seo.ts; this is everything else.
 import type { PageLang } from "./i18n-seo";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 import { HOME_LOCALES } from "./home-locales";
 import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
@@ -13,6 +14,7 @@ import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
+import { SUMMIT_LOCALES } from "./summit-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -2651,7 +2653,7 @@ export function floodLanguages(path: string, siteUrl: string): Record<string, st
 // canonicalise back to the English URL and only the authored locales are advertised in hreflang,
 // keeping near-duplicate English pages out of the index. Add a language by giving LOCALES[lang]
 // the summit.* keys and listing it in SUMMIT_TRANSLATED.
-export const SUMMIT_TRANSLATED = new Set<PageLang>(["de"]);
+export const SUMMIT_TRANSLATED = new Set<PageLang>(TRANSLATION_LANGS);
 export const isSummitTranslated = (lang: PageLang): boolean => lang === "en" || SUMMIT_TRANSLATED.has(lang);
 
 /** hreflang cluster for a /mountains/<slug> path: English (+ x-default) plus each authored
@@ -2699,5 +2701,11 @@ for (const [lang, m] of Object.entries(FLOOD_RIVER_LOCALES)) {
 
 // Ensemble-fan strings (hydro.members / hydro.ensembleFanNote) per non-EN/DE language.
 for (const [lang, m] of Object.entries(FLOOD_FAN_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native per-summit (summit.*) translations for all SEO languages. EN + DE keep their inline copy
+// above; this merges the other 32 (any missing key falls back to EN). See SUMMIT_TRANSLATED below.
+for (const [lang, m] of Object.entries(SUMMIT_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
