@@ -147,6 +147,38 @@ describe("hazard index", () => {
   });
 });
 
+describe("discrimination & realism (iter 4)", () => {
+  it("a briefly-good day scores below an all-good day (best+average blend)", () => {
+    const allGood = Array.from({ length: 8 }, () => idealHour());
+    const brieflyGood = [idealHour(), idealHour(), ...Array.from({ length: 6 }, () => idealHour({ windKmh: 50, gustKmh: 78 }))];
+    const a = scoreActivity("hiking", allGood, CTX, 8).score;
+    const b = scoreActivity("hiking", brieflyGood, CTX, 8).score;
+    expect(a).toBeGreaterThan(b);
+  });
+
+  it("climbing is sensitive to humidity (damp rock), hiking far less so", () => {
+    const dry = Array.from({ length: 6 }, () => idealHour({ humidity: 40 }));
+    const humid = Array.from({ length: 6 }, () => idealHour({ humidity: 99 }));
+    const climbDry = scoreActivity("climbing", dry, CTX, 6).score;
+    const climbHumid = scoreActivity("climbing", humid, CTX, 6).score;
+    expect(climbDry).toBeGreaterThan(climbHumid + 8); // meaningful gap
+  });
+
+  it("hiking rewards a clear panorama over a hazy one", () => {
+    const clear = Array.from({ length: 6 }, () => idealHour({ visibilityM: 40000 }));
+    const hazy = Array.from({ length: 6 }, () => idealHour({ visibilityM: 4000 }));
+    expect(scoreActivity("hiking", clear, CTX, 6).score).toBeGreaterThan(scoreActivity("hiking", hazy, CTX, 6).score);
+  });
+
+  it("different day-sports diverge on the same mixed day", () => {
+    // Warm, breezy, humid afternoon: hiking/climbing/trail should NOT all be identical.
+    const hours = Array.from({ length: 8 }, (_, i) => idealHour({ time: `2026-07-15T${String(9 + i).padStart(2, "0")}:00`, apparentC: 20 + (i % 3), windKmh: 15 + i, gustKmh: 30 + 2 * i, humidity: 70 + i }));
+    const s = scoreAllActivities(hours, CTX, 8);
+    const set = new Set([s.hiking.score, s.climbing.score, s.trailRunning.score]);
+    expect(set.size).toBeGreaterThan(1);
+  });
+});
+
 describe("scoreAllActivities", () => {
   it("returns every activity key", () => {
     const all = scoreAllActivities([idealHour(), idealHour()], CTX, 2);

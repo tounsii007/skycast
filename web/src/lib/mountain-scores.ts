@@ -112,8 +112,10 @@ function hikingHour(h: ScoreHour): number {
   const fGust = fall(num(h.gustKmh, num(h.windKmh, 0)), 28, 80);
   const fDry = 0.15 + 0.85 * (1 - wetness(h));
   const fVis = trap(num(h.visibilityM, 20000), 200, 2000, 100000, 100001); // fog is dangerous underfoot
+  // Half the reward of a summit hike is the panorama — a hazy/socked-in day still scores, but less.
+  const fView = 0.78 + 0.22 * ramp(num(h.visibilityM, 20000), 4000, 25000);
   const fThunder = isThunder(h.weatherCode) ? 0.08 : 1;
-  return fTemp * fWind * fGust * fDry * fVis * fThunder;
+  return fTemp * fWind * fGust * fDry * fVis * fView * fThunder;
 }
 
 function climbingHour(h: ScoreHour): number {
@@ -124,8 +126,11 @@ function climbingHour(h: ScoreHour): number {
   const fDry = 0.05 + 0.95 * (1 - wetness(h)); // wet/iced rock is a hard no
   const fSnow = fall(num(h.snowfallCm, 0), 0.5, 6); // fresh snow → verglas, loaded slopes
   const fVis = trap(num(h.visibilityM, 20000), 300, 3000, 100000, 100001);
+  // Rock friction: very humid air leaves damp, greasy holds even without rain — a climbing-specific
+  // sensitivity that keeps a muggy-but-dry day from scoring as a perfect one.
+  const fRock = 0.7 + 0.3 * fall(num(h.humidity, 60), 85, 100);
   const fThunder = isThunder(h.weatherCode) ? 0.03 : 1;
-  return fTemp * fWind * fGust * fDry * fSnow * fVis * fThunder;
+  return fTemp * fWind * fGust * fDry * fSnow * fVis * fRock * fThunder;
 }
 
 function trailRunningHour(h: ScoreHour): number {
@@ -258,7 +263,10 @@ export function scoreActivity(key: ActivityKey, hours: ScoreHour[], ctx: ScoreCo
   const elig = scores.filter((_, i) => eligible[i]);
   const average = elig.length ? Math.round(elig.reduce((a, b) => a + b, 0) / elig.length) : 0;
   const best = bestWindow(window, scores, eligible, key === "photography" ? 1 : 2);
-  const score = best ? best.score : average;
+  // Representative score blends the best window with the day average, so a day that is only
+  // briefly good scores below one that stays good — and two activities on the same day diverge
+  // by how their day-averages respond, instead of both pinning at the single best hour.
+  const score = best ? Math.round(0.55 * best.score + 0.45 * average) : average;
   return { key, score, average, best, band: bandOf(score) };
 }
 

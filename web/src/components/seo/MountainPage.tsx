@@ -21,7 +21,8 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL } from "@/lib/site";
-import { scoreAllActivities, peakHazard, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
+import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
+import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
 import { nearbyMountains, mountainsByCountry, mountainsByRange } from "@/lib/seo/mountains";
 import type { Mountain } from "@/lib/mountains-data";
 
@@ -75,6 +76,17 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     { altitudeM: mt.summitM, tempC: now.summitTempC, windKmh: now.summitWindKmh, windDir: now.windDir, kind: "summit" as const },
   ];
   const maxAlt = Math.max(1, ...bands.map((b) => b.altitudeM ?? 0));
+
+  // Temperature interpolated to any altitude, from the surface (grid) reading + the pressure levels.
+  // Used for the curated valley elevation and the mid-station, so the Tal→Gipfel contrast is real
+  // even where the coarse model cell already sits near the summit.
+  const levelsForInterp = data.levels.map((L) => ({ altM: L.altitudeM, val: L.tempC }));
+  const tempAt = (alt: number): number | null => {
+    const v = interpToAltitude(data.gridElevationM ?? alt, now.valleyTempC, levelsForInterp, alt);
+    return v != null ? Math.round(v * 10) / 10 : null;
+  };
+  const valleyAltM = mt.valleyM ?? data.gridElevationM;
+  const valleyStageTempC = mt.valleyM != null ? tempAt(mt.valleyM) : now.valleyTempC;
 
   const summary = p("summary", {
     mountain: mt.name,
@@ -181,8 +193,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("valleyTemp")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(now.valleyTempC, 0)}<span className="text-sm">°</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{p("valleyLabel")} {m(data.gridElevationM)}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(valleyStageTempC, 0)}<span className="text-sm">°</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("valleyLabel")} {m(valleyAltM)}</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
@@ -238,6 +250,24 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       </section>
 
       <AdInArticle />
+
+      {/* ── Temperature by altitude stage (SVG cross-section) — richer peaks ── */}
+      {mt.tier >= 2 && valleyAltM != null && mt.summitM - valleyAltM > 600 && (() => {
+        const midM = Math.round((valleyAltM + mt.summitM) / 2);
+        const stages: ProfileStage[] = [
+          { altM: valleyAltM, tempC: valleyStageTempC, kind: "valley", label: p("valleyShort") },
+          { altM: midM, tempC: tempAt(midM), kind: "mid", label: p("midShort") },
+          { altM: mt.summitM, tempC: now.summitTempC, kind: "summit", label: p("summitShort") },
+        ];
+        return (
+          <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
+            <h2 className="mb-3 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+            <div className="text-ink-soft">
+              <SummitProfile stages={stages} freezingLevelM={now.freezingLevelM} freezingLabel={p("freezingLevel")} fmtTemp={(v) => `${n(v, 0)} °C`} fmtAlt={(v) => m(v)} />
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ── Conditions by altitude (valley → summit) ────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("altitudeHeading")}>

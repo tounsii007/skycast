@@ -197,6 +197,8 @@ const EN: Record<string, string> = {
   "summit.driver.snow": "heavy snowfall",
   "summit.driver.uv": "extreme UV",
   // Altitude
+  "summit.profileHeading": "Temperature by altitude stage",
+  "summit.midShort": "mid-station",
   "summit.altitudeHeading": "Conditions by altitude",
   "summit.altitudeNote": "Temperature and wind from the valley floor up to the summit, interpolated to each level's real height from the model's geopotential heights — so the summit row is the peak itself, not the coarse grid cell below it.",
   // Outlook
@@ -604,6 +606,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "summit.driver.heat": "Hitze",
     "summit.driver.snow": "starker Schneefall",
     "summit.driver.uv": "extreme UV",
+    "summit.profileHeading": "Temperatur nach Höhenstufe",
+    "summit.midShort": "Mittelstation",
     "summit.altitudeHeading": "Bedingungen nach Höhe",
     "summit.altitudeNote": "Temperatur und Wind vom Talboden bis zum Gipfel, interpoliert auf die echte Höhe jedes Niveaus aus den geopotentiellen Höhen des Modells — die Gipfelzeile ist also der Gipfel selbst, nicht die grobe Modellzelle darunter.",
     "summit.outlookHeading": "{days}-Tage-Ausblick",
