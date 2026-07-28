@@ -52,6 +52,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @Order(Ordered.HIGHEST_PRECEDENCE + 5)
 public class LlmRelayAuthFilter extends OncePerRequestFilter {
 
+    private static final long SAFE_DEFAULT_DAILY_BUDGET = 200;
     private final ObjectMapper objectMapper;
     private final String relayToken;
     private final long maxBodyBytes;
@@ -62,7 +63,8 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
      * ships it, so it is eff­ectively extractable), a per-token budget is a hard global ceiling on how
      * many paid provider calls a leaked token can drive in a day — the last line of defence for
      * denial-of-wallet, independent of the per-IP rate limit (which a distributed attacker can spread).
-     * Rolls over at UTC midnight; {@code dailyBudget <= 0} disables the cap.
+     * Rolls over at UTC midnight. A missing/non-positive configuration is clamped
+     * to a finite safety default, so enabling the relay can never mean unlimited spend.
      */
     private final AtomicReference<DailyCounter> counter =
             new AtomicReference<>(new DailyCounter(Long.MIN_VALUE, new AtomicLong()));
@@ -72,11 +74,13 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
     public LlmRelayAuthFilter(ObjectMapper objectMapper,
                               @Value("${copilot.relay.token:}") String relayToken,
                               @Value("${copilot.relay.max-body-bytes:65536}") long maxBodyBytes,
-                              @Value("${copilot.relay.daily-budget:0}") long dailyBudget) {
+                              @Value("${copilot.relay.daily-budget:200}") long dailyBudget) {
         this.objectMapper = objectMapper;
         this.relayToken = relayToken == null ? "" : relayToken.trim();
         this.maxBodyBytes = maxBodyBytes;
-        this.dailyBudget = dailyBudget;
+        // SECURITY: reject the historical "0 = unlimited" posture even if an old
+        // deployment environment still supplies zero.
+        this.dailyBudget = dailyBudget > 0 ? dailyBudget : SAFE_DEFAULT_DAILY_BUDGET;
     }
 
     @Override
@@ -150,12 +154,11 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
 
     /**
      * Charges one request against today's budget. Returns {@code true} while at/under the cap, or
-     * always when the cap is disabled ({@code dailyBudget <= 0}). Lock-free: the day-bucket is rotated
+     * false once the finite cap is exhausted. Lock-free: the day-bucket is rotated
      * with a single {@code updateAndGet} (idempotent — only allocates a fresh counter when the UTC day
      * actually changed), then the count is atomically incremented.
      */
     private boolean withinDailyBudget() {
-        if (dailyBudget <= 0) return true;
         long today = LocalDate.now(ZoneOffset.UTC).toEpochDay();
         DailyCounter c = counter.updateAndGet(cur -> cur.epochDay() == today ? cur : new DailyCounter(today, new AtomicLong()));
         return c.count().incrementAndGet() <= dailyBudget;

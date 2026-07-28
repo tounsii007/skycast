@@ -129,4 +129,25 @@ class LlmRelayAuthFilterTest {
         assertThat(over.getHeader(HttpHeaders.RETRY_AFTER)).isNotNull();
         verify(chain, times(1)).doFilter(any(), any());
     }
+
+    @Test
+    void clampsNonPositiveBudgetToSafeDefaultInsteadOfDisablingTheLimit() throws Exception {
+        // SECURITY: zero/negative configuration used to make the relay unlimited.
+        // The first 200 requests now consume the conservative built-in allowance.
+        var filter = new LlmRelayAuthFilter(MAPPER, TOKEN, 65536, 0);
+        FilterChain chain = mock(FilterChain.class);
+        byte[] body = "{}".getBytes(StandardCharsets.UTF_8);
+
+        for (int i = 0; i < 200; i++) {
+            MockHttpServletResponse withinBudget = new MockHttpServletResponse();
+            filter.doFilter(req(body, TOKEN), withinBudget, chain);
+            assertThat(withinBudget.getStatus()).isEqualTo(HttpStatus.OK.value());
+        }
+
+        MockHttpServletResponse over = new MockHttpServletResponse();
+        filter.doFilter(req(body, TOKEN), over, chain);
+
+        assertThat(over.getStatus()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS.value());
+        verify(chain, times(200)).doFilter(any(), any());
+    }
 }

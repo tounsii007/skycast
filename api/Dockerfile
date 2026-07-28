@@ -4,8 +4,8 @@
 # nur ausgehende Calls zu Open-Meteo / MET Norway / RainViewer.
 # syntax=docker/dockerfile:1
 
-# --- build: Maven + JDK 26 (pom: java.version=26, compiler release 23) -------
-FROM maven:3.9-eclipse-temurin-26 AS build
+# --- build: Maven + supported JDK 25 (matches pom and CI) --------------------
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /build
 # Dependencies zuerst — bleibt gecacht, solange sich nur src/ ändert.
 COPY pom.xml ./
@@ -17,7 +17,7 @@ RUN mvn -q -B package -DskipTests && \
     cp target/*.jar /build/app.jar
 
 # --- runner: minimales JRE, non-root -----------------------------------------
-FROM eclipse-temurin:26-jre-alpine AS runner
+FROM eclipse-temurin:25-jre-alpine AS runner
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /build/app.jar ./app.jar

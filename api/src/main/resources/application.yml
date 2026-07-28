@@ -153,10 +153,9 @@ copilot:
     # Max request-body size forwarded to a provider (bytes). Enforced by a capped read, so a chunked
     # request that omits Content-Length cannot slip an unbounded prompt through. Default 64 KB.
     max-body-bytes: ${COPILOT_RELAY_MAX_BODY_BYTES:65536}
-    # Hard GLOBAL per-day request ceiling on the relay (the token is shared, so this bounds total paid
-    # spend even if the token leaks from the mobile bundle). Rolls over at UTC midnight; 0 = unlimited.
-    # Set a sane cap in production, e.g. COPILOT_RELAY_DAILY_BUDGET=20000.
-    daily-budget: ${COPILOT_RELAY_DAILY_BUDGET:0}
+    # SECURITY: hard per-instance/day request ceiling. There is deliberately no
+    # unlimited mode; non-positive overrides are clamped to the safe default by the filter.
+    daily-budget: ${COPILOT_RELAY_DAILY_BUDGET:200}
 
 # Retry + circuit breaker on the upstream weather providers.
 resilience4j:
