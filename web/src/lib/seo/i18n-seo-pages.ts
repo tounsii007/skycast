@@ -20,6 +20,7 @@ import { NEW_VIEWS_PS_LOCALES } from "./new-views-locales";
 import { WINDENERGY_PS_LOCALES } from "./windenergy-locales";
 import { CONFIDENCE_PS_LOCALES } from "./confidence-locales";
 import { FIRE_PS_LOCALES } from "./fire-locales";
+import { UV_PS_LOCALES } from "./uv-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -3516,5 +3517,10 @@ for (const [lang, m] of Object.entries(CONFIDENCE_PS_LOCALES)) {
 }
 // The /fire-weather view's ps.* strings natively translated into the 32 non-EN/DE languages.
 for (const [lang, m] of Object.entries(FIRE_PS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// The /uv-index view's ps.* strings natively translated into the 32 non-EN/DE languages.
+for (const [lang, m] of Object.entries(UV_PS_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
