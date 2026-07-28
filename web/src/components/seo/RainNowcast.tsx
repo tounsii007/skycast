@@ -1,0 +1,290 @@
+// Locale-aware RAIN NOWCAST page body — rendered by /rain-nowcast/<…> and its /<lang>/ twins.
+// Server component, ISR. Built on Open-Meteo's 15-minute precipitation series (`minutely_15`): a
+// short-range "is it raining now, when does it start, when does it stop?" nowcast for roughly the
+// next two hours, with an hourly rain-probability outlook underneath. Degrades to the hourly series
+// where the 15-minute data is unavailable. All copy localized via ps(lang, "nowcast.…").
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getNowcastCached } from "@/lib/seo/nowcast-cached";
+import { hasNowcastData } from "@/lib/seo/data-quality";
+import type { RainIntensity } from "@/lib/nowcast-server";
+import { fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+/** Qualitative-intensity → accent hue (light → heavy). Literals kept inline like the mountain view. */
+const INTENSITY_COLOR: Record<RainIntensity, string> = {
+  none: "#9fb2d8",
+  light: "#9fd0ff",
+  moderate: "#4f9bff",
+  heavy: "#2563eb",
+};
+
+export async function RainNowcast({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `nowcast.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const nMm = (v: number | null) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: v < 1 ? 2 : 1 }));
+  const clock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+  const hourClock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(t));
+  const intensityLabel = (i: RainIntensity) => p(`intensity_${i}`);
+
+  const data = await getNowcastCached(city.lat, city.lon);
+
+  const path = `${prefix}/rain-nowcast/${slug.join("/")}`;
+
+  if (!data || !hasNowcastData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const steps = data.steps;
+  const hours = data.hours;
+  const stepUnit = data.stepMinutes;
+
+  // Short summary sentence, composed from the current state + the next transition.
+  let summary: string;
+  if (cur.rainingNow) {
+    summary = p("summaryRainingNow", { city: cityName, intensity: intensityLabel(cur.intensity) });
+    summary += " " + (data.stopsInMin != null ? p("summaryStopsIn", { min: data.stopsInMin }) : p("summaryContinues"));
+  } else if (data.startsInMin != null) {
+    summary = p("summaryStartsIn", { city: cityName, min: data.startsInMin });
+  } else {
+    summary = p("summaryDry", { city: cityName });
+  }
+
+  const maxStep = Math.max(0.2, ...steps.map((s) => s.precipMm ?? 0));
+  const maxProb = Math.max(1, ...hours.map((hr) => hr.probabilityPct ?? 0));
+
+  // Cross-links: this country's other cities' rain-nowcast pages.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName }) },
+    { q: p("faqQ2"), a: p("faqA2") },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} rain nowcast — 15-minute precipitation & hourly rain probability`,
+      description: `Short-range rain nowcast for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo model: 15-minute precipitation for the next ~2 hours, when rain starts and stops, peak intensity, and an hourly rain-probability outlook.`,
+      path,
+      variables: ["Precipitation (mm/15 min)", "Rain intensity", "Rain start / stop time", "Hourly rain probability (%)"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  // Scrub columns for the 15-minute timeline.
+  const stepCols: ScrubCol[] = steps.map((s, i) => {
+    const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
+    return {
+      xPct: steps.length > 1 ? ((i + 0.5) / steps.length) * 100 : 50,
+      accent: INTENSITY_COLOR[s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none"],
+      content: {
+        label: clock(s.time),
+        value: `${nMm(s.precipMm)} ${p("mm")}`,
+        sub: `${intensityLabel(s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none")}${s.snowfallCm && s.snowfallCm > 0 ? ` · ${n(s.snowfallCm, 1)} cm ${p("snow")}` : ""}`,
+        accent: INTENSITY_COLOR[s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none"],
+      },
+    };
+  });
+
+  const startIdx = data.startsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.startsInMin as number)) : -1;
+  const stopIdx = data.stopsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.stopsInMin as number)) : -1;
+
+  const statusColor = cur.rainingNow ? INTENSITY_COLOR[cur.intensity === "none" ? "light" : cur.intensity] : ACCENTS.good;
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <ViewHero view="nowcast" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* ── Big status tile: is it raining NOW? ─────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <HoverTip
+            className="block sm:col-span-2 lg:col-span-2"
+            ariaLabel={cur.rainingNow ? p("statusRaining") : p("statusDry")}
+            tip={{ label: cur.rainingNow ? p("statusRaining") : p("statusDry"), value: cur.rainingNow ? intensityLabel(cur.intensity) : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
+          >
+            <div className="metric-tile flex items-center gap-3 px-4 py-4" style={{ borderColor: tint(statusColor, 40) }}>
+              <span className="size-3 shrink-0 rounded-full" style={{ background: statusColor, boxShadow: `0 0 10px 1px ${statusColor}` }} />
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{cur.rainingNow ? p("statusRaining") : p("statusDry")}</div>
+                <div className="mt-0.5 text-2xl font-semibold text-ink">{cur.rainingNow ? intensityLabel(cur.intensity) : p("statusDryHeadline")}</div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">
+                  {cur.rainingNow
+                    ? data.stopsInMin != null ? p("stopsIn", { min: data.stopsInMin }) : p("summaryContinues")
+                    : data.startsInMin != null ? p("startsIn", { min: data.startsInMin }) : p("dryWindow")}
+                </div>
+              </div>
+            </div>
+          </HoverTip>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("precipRate")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{nMm(cur.precipMm)} <span className="text-xs font-normal text-ink-dim">{p("mmPerH")}</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("peakLabel")}: {nMm(data.peakRateMmH)} {p("mmPerH")}</div>
+          </div>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("temperature")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("humidity")}: {cur.humidity != null ? `${n(cur.humidity)} %` : "—"}</div>
+          </div>
+        </div>
+        {data.degraded && <p className="mt-3 text-[12px] text-ink-dim">{p("degradedNote")}</p>}
+      </section>
+
+      {/* ── Nowcast timeline (the hero) ─────────────────────────────────────── */}
+      {steps.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{data.degraded ? p("timelineNoteHourly") : p("timelineNote")}</p>
+          <ScrubOverlay ariaLabel={p("timelineHeading")} cols={stepCols}>
+            <div className="flex items-end justify-between gap-1" dir="ltr">
+              {steps.map((s, i) => {
+                const val = s.precipMm ?? 0;
+                const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
+                const col = INTENSITY_COLOR[val > 0 ? intensityOf(rate) : "none"];
+                const isStart = i === startIdx;
+                const isStop = i === stopIdx;
+                return (
+                  <div key={s.time} className="flex flex-1 flex-col items-center gap-1.5">
+                    <div className="relative flex h-28 w-full items-end justify-center">
+                      {(isStart || isStop) && (
+                        <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[8px] font-bold uppercase tracking-wide" style={{ background: tint(isStart ? ACCENTS.info : ACCENTS.good, 22), color: isStart ? ACCENTS.info : ACCENTS.good }}>
+                          {isStart ? p("startMarker") : p("stopMarker")}
+                        </span>
+                      )}
+                      <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (val / maxStep) * 100)}%`, background: val > 0 ? `linear-gradient(to top, ${col}, ${tint(col, 55)})` : tint(ACCENTS.info, 22) }} />
+                    </div>
+                    <span className="tnum text-[9px] text-ink-dim">{val > 0 ? nMm(s.precipMm) : "·"}</span>
+                    {i % 2 === 0 && <span className="tnum text-[9px] font-medium text-ink-soft">{clock(s.time)}</span>}
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("mm")} {data.degraded ? p("perHour") : p("perStep", { min: stepUnit })}</div>
+        </section>
+      )}
+
+      <AdInArticle />
+
+      {/* ── Hourly rain probability ─────────────────────────────────────────── */}
+      {hours.length >= 3 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("probHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("probHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("probNote")}</p>
+          <ScrubOverlay
+            ariaLabel={p("probHeading")}
+            cols={hours.map((hr, i) => ({
+              xPct: ((i + 0.5) / hours.length) * 100,
+              accent: ACCENTS.info,
+              content: {
+                label: hourClock(hr.time),
+                value: `${hr.probabilityPct != null ? n(hr.probabilityPct) : "—"} %`,
+                sub: hr.precipMm != null && hr.precipMm > 0 ? `${nMm(hr.precipMm)} ${p("mm")}` : p("intensity_none"),
+                accent: ACCENTS.info,
+              },
+            }))}
+          >
+            <div className="flex items-end justify-between gap-1.5" dir="ltr">
+              {hours.map((hr) => {
+                const prob = hr.probabilityPct ?? 0;
+                return (
+                  <div key={hr.time} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[9px] font-semibold text-ink">{hr.probabilityPct != null ? `${n(prob)}%` : "—"}</span>
+                    <div className="flex h-20 w-full items-end justify-center">
+                      <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (prob / maxProb) * 100)}%`, background: prob > 0 ? `linear-gradient(to top, ${ACCENTS.info}, ${tint(ACCENTS.info, 55)})` : tint(ACCENTS.info, 20) }} />
+                    </div>
+                    <span className="tnum text-[9px] font-medium text-ink-soft">{hourClock(hr.time)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("probAxis")}</div>
+        </section>
+      )}
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/rain-nowcast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}
+
+/** Local mirror of the data layer's rate → band mapping, for per-bar colouring on the client-free
+ *  server render (kept in sync with rainIntensity in nowcast-server.ts). */
+function intensityOf(mmPerHour: number | null): RainIntensity {
+  if (mmPerHour == null || mmPerHour < 0.1) return "none";
+  if (mmPerHour < 2.5) return "light";
+  if (mmPerHour < 7.6) return "moderate";
+  return "heavy";
+}

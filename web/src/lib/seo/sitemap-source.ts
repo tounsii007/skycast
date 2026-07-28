@@ -134,6 +134,19 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Per-summit pages for named peaks (⭐⭐⭐⭐⭐) — the curated global mountain dataset. The hub
   // plus one indexable page per summit; hreflang gated on SUMMIT_TRANSLATED (see sitemapHreflang).
   const summits = ["/mountains", ...mountainSlugs().map((s) => `/mountains/${s}`)];
+  // Further pro-Open-Meteo per-city views — global forecast coverage, same substantial-city floor.
+  const nowcast = topCities.map((p) => p.replace("/weather/", "/rain-nowcast/"));
+  const soaring = topCities.map((p) => p.replace("/weather/", "/soaring-weather/"));
+  const heatstress = topCities.map((p) => p.replace("/weather/", "/heat-stress/"));
+  const farming = topCities.map((p) => p.replace("/weather/", "/farming-weather/"));
+  // Surf is coastal-only in practice; page-level robots noindex inland cells (hasSurfData).
+  const surf = topCities.map((p) => p.replace("/weather/", "/surf-weather/"));
+  // Wind-energy per-city pages (hub-height wind + capacity factor) — global forecast coverage.
+  const windenergy = topCities.map((p) => p.replace("/weather/", "/wind-energy/"));
+  // Forecast-confidence per-city pages (ensemble spread) — global ensemble coverage.
+  const confidence = topCities.map((p) => p.replace("/weather/", "/forecast-confidence/"));
+  // Fire-weather per-city pages (derived wildfire-danger score) — global forecast coverage.
+  const fire = topCities.map((p) => p.replace("/weather/", "/fire-weather/"));
   // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
   // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
   // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
@@ -252,6 +265,14 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["solar", 0.8, solar],
     ["mountain-weather", 0.8, mountain],
     ["mountains", 0.75, summits],
+    ["rain-nowcast", 0.7, nowcast],
+    ["soaring-weather", 0.7, soaring],
+    ["heat-stress", 0.7, heatstress],
+    ["farming-weather", 0.7, farming],
+    ["surf-weather", 0.7, surf],
+    ["wind-energy", 0.7, windenergy],
+    ["forecast-confidence", 0.7, confidence],
+    ["fire-weather", 0.7, fire],
     ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
     ["flood-risk", 0.6, floodRisk],

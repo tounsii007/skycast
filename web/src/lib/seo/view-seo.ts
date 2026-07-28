@@ -130,6 +130,366 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  nowcast: {
+    app: {
+      name: "Rain Nowcast",
+      path: "/rain-nowcast",
+      description:
+        "Short-range rain nowcast for any location worldwide: whether it's raining right now, when rain is expected to start and stop, the peak intensity, and an hourly chance-of-rain outlook — built on Open-Meteo's 15-minute precipitation series.",
+      features: [
+        "Is it raining right now?",
+        "Minute-by-minute (15-min) precipitation timeline",
+        "Rain start & stop times",
+        "Peak rain intensity",
+        "Hourly chance of rain",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "A rain nowcast answers one very practical question: do I need an umbrella in the next hour or two? This view reads Open-Meteo's 15-minute precipitation series to tell you whether it's raining right now, roughly when rain is expected to start or stop, how heavy it gets, and the hour-by-hour chance of rain after that. Worldwide, and it falls back to the hourly forecast where the fine-grained data isn't published. Three things to check:",
+        groups: [
+          { label: "Is it raining now?", text: "A clear status read for this moment, with the current intensity — light, moderate or heavy — and the precipitation rate in mm/h." },
+          { label: "Start & stop timing", text: "The 15-minute timeline shows when the next rain is expected to begin and when it should ease off, with markers on the bars so the timing is obvious at a glance." },
+          { label: "Hourly chance of rain", text: "An hour-by-hour rain-probability outlook that extends the picture further into the day once the 2-hour nowcast window runs out." },
+        ],
+      },
+      de: {
+        lead: "Ein Regen-Nowcast beantwortet eine sehr praktische Frage: Brauche ich in der nächsten Stunde oder zwei einen Regenschirm? Diese Ansicht liest die 15-Minuten-Niederschlagsreihe von Open-Meteo und zeigt, ob es gerade regnet, wann Regen etwa beginnt oder aufhört, wie stark er wird und die stündliche Regenwahrscheinlichkeit danach. Weltweit — und wo die feinen Daten fehlen, greift die Stundenprognose. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Regnet es jetzt?", text: "Ein klarer Status für diesen Moment, mit der aktuellen Intensität — leicht, mäßig oder stark — und der Niederschlagsrate in mm/h." },
+          { label: "Beginn & Ende", text: "Die 15-Minuten-Zeitleiste zeigt, wann der nächste Regen einsetzen und wann er nachlassen soll — mit Markern an den Balken, damit die Zeit auf einen Blick sichtbar ist." },
+          { label: "Stündliche Regenwahrscheinlichkeit", text: "Ein stündlicher Ausblick auf die Regenwahrscheinlichkeit, der das Bild weiter in den Tag verlängert, sobald das 2-Stunden-Nowcast-Fenster endet." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "Will it rain in the next hour?", a: "That's exactly what a nowcast is for. The status tile tells you whether rain is falling right now, and if it's dry, the timeline estimates how many minutes until rain is expected to start. Beyond two hours, use the hourly chance-of-rain bars." },
+        { q: "How accurate is the timing?", a: "Short-range timing is usually good to within 10–20 minutes but can shift, especially with convective showers and thunderstorms that form and dissipate quickly. Treat the start and stop times as a best estimate and re-check as the moment approaches." },
+        { q: "Why does it sometimes show an hourly view instead of 15-minute steps?", a: "The 15-minute precipitation series isn't published for every model or region. Where it's missing, the view degrades gracefully to the hourly precipitation forecast so you still get a usable nowcast." },
+      ],
+      de: [
+        { q: "Regnet es in der nächsten Stunde?", a: "Genau dafür ist ein Nowcast da. Die Status-Kachel zeigt, ob gerade Regen fällt, und wenn es trocken ist, schätzt die Zeitleiste, in wie vielen Minuten Regen erwartet wird. Über zwei Stunden hinaus helfen die stündlichen Regenwahrscheinlichkeits-Balken." },
+        { q: "Wie genau sind die Zeitangaben?", a: "Kurzfrist-Zeitangaben stimmen meist auf 10–20 Minuten genau, können sich aber verschieben — besonders bei konvektiven Schauern und Gewittern, die schnell entstehen und wieder vergehen. Nimm Beginn und Ende als beste Schätzung und prüfe sie erneut, wenn der Zeitpunkt näher rückt." },
+        { q: "Warum wird manchmal eine Stundenansicht statt 15-Minuten-Schritten gezeigt?", a: "Die 15-Minuten-Niederschlagsreihe wird nicht für jedes Modell oder jede Region veröffentlicht. Wo sie fehlt, wechselt die Ansicht sauber zur Stunden-Niederschlagsprognose, damit du trotzdem einen brauchbaren Nowcast erhältst." },
+      ],
+    },
+  },
+  soaring: {
+    app: {
+      name: "Soaring Forecast",
+      path: "/soaring-weather",
+      description:
+        "Thermal soaring forecast for any location worldwide: the convective boundary-layer height (thermal top), CAPE and lifted-index instability, the best thermal window of the day, cumulus cloud base and wind at the 10 m / 925 hPa / 850 hPa flight levels.",
+      features: [
+        "Convective boundary-layer height (thermal top)",
+        "Thermal strength from boundary layer & instability",
+        "CAPE & lifted index",
+        "Best thermal window of the day",
+        "Cumulus cloud base & wind at flight levels",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Soaring is all about the air that rises. This view reads the convective boundary-layer height — how high thermals can carry a glider or paraglider before the lift dies out — together with how unstable the air is (CAPE and the lifted index), the cumulus cloud base that caps the useful band, and the wind at the levels you actually fly. Everything is computed live from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Thermal top & strength", text: "The boundary-layer height is the ceiling thermals climb to; paired with instability it gives a quick weak-to-strong read on how high and how punchy the lift will be today." },
+          { label: "Best window", text: "Thermals build as the ground warms and fade toward evening — the page picks out the best contiguous window of the day and its peak height so you can plan when to launch." },
+          { label: "Wind aloft", text: "Wind at the surface and at the 925 and 850 hPa levels, so you can judge drift and whether the day is workable or blown out at height." },
+        ],
+      },
+      de: {
+        lead: "Beim Streckenfliegen zählt die aufsteigende Luft. Diese Ansicht liest die Höhe der konvektiven Grenzschicht — wie hoch die Thermik einen Segelflieger oder Gleitschirm trägt, bevor der Aufwind endet — zusammen mit der Instabilität der Luft (CAPE und Lifted Index), der Cumulus-Wolkenbasis, die das nutzbare Band deckelt, und dem Wind auf den tatsächlichen Flugniveaus. Alles live aus Open-Meteo berechnet, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Thermik-Obergrenze & Stärke", text: "Die Grenzschichthöhe ist die Decke, bis zu der die Thermik trägt; zusammen mit der Instabilität ergibt sie eine schnelle Einschätzung von schwach bis stark, wie hoch und kräftig der Aufwind heute wird." },
+          { label: "Bestes Fenster", text: "Thermik baut sich mit der Erwärmung des Bodens auf und lässt gegen Abend nach — die Seite hebt das beste zusammenhängende Tagesfenster samt Maximalhöhe hervor, damit sich der Start planen lässt." },
+          { label: "Höhenwind", text: "Wind am Boden und auf den Niveaus 925 und 850 hPa, um Versatz einzuschätzen und ob der Tag fliegbar oder in der Höhe zu windig ist." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What makes a good soaring day?", a: "A deep convective boundary layer (high thermal top) paired with enough instability so thermals are buoyant, moderate winds so they are not torn apart, and a cloud base high enough to give a useful working band. This view shows all four so you can judge the day at a glance." },
+        { q: "What is the boundary-layer height and why does it matter?", a: "It is the depth of air being stirred by rising thermals — in practice the ceiling a thermal can carry you to before the lift dies out. A higher boundary layer means higher climbs and more glide between thermals, which is why it is the headline number for soaring." },
+        { q: "Where does the soaring data come from?", a: "The boundary-layer height, CAPE, lifted index and winds aloft are computed from numerical weather models via Open-Meteo, worldwide. It is model guidance updated through the day — always cross-check the official aviation and site forecast before flying." },
+      ],
+      de: [
+        { q: "Was macht einen guten Thermiktag aus?", a: "Eine mächtige konvektive Grenzschicht (hohe Thermik-Obergrenze) zusammen mit genug Instabilität, damit die Thermik trägt, mäßiger Wind, der sie nicht zerreißt, und eine ausreichend hohe Wolkenbasis für ein nutzbares Arbeitsband. Diese Ansicht zeigt alle vier Faktoren auf einen Blick." },
+        { q: "Was ist die Grenzschichthöhe und warum ist sie wichtig?", a: "Es ist die Mächtigkeit der von aufsteigender Thermik durchmischten Luftschicht — praktisch die Decke, bis zu der dich eine Thermik trägt, bevor der Aufwind endet. Eine höhere Grenzschicht bedeutet höhere Steigflüge und mehr Gleitreserve zwischen den Bärten, deshalb ist sie die Kennzahl Nummer eins fürs Streckenfliegen." },
+        { q: "Woher stammen die Thermik-Daten?", a: "Grenzschichthöhe, CAPE, Lifted Index und Höhenwind werden weltweit aus numerischen Wettermodellen über Open-Meteo berechnet. Es ist modellgestützte Orientierung, über den Tag aktualisiert — vor dem Fliegen stets die offizielle Flug- und Platzvorhersage gegenprüfen." },
+      ],
+    },
+  },
+  heatstress: {
+    app: {
+      name: "Heat Stress",
+      path: "/heat-stress",
+      description:
+        "Heat-stress forecast for any location worldwide: the apparent (feels-like) temperature, the wet-bulb temperature and relative humidity, fused into a WBGT-near heat-stress level (none → extreme), with an hour-by-hour timeline, a 5-day outlook and health advice.",
+      features: [
+        "Apparent (feels-like) temperature",
+        "Wet-bulb temperature",
+        "WBGT-near heat-stress level (0–4)",
+        "Hour-by-hour heat-stress timeline",
+        "5-day heat-stress outlook & health advice",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Heat is dangerous less because of the number on the thermometer than because of what it does to the body — and that depends on humidity. This view reads the apparent (feels-like) temperature and the wet-bulb temperature, the figure that decides how well sweating can still cool you, and fuses them into a WBGT-near heat-stress level from none to extreme. All from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Feels-like vs wet-bulb", text: "The apparent temperature folds in humidity, wind and sun; the wet-bulb temperature is the hard physiological limit — the point past which sweating can no longer cool the body. Together they say how the heat actually feels and how risky it is." },
+          { label: "Hour-by-hour level", text: "A colour-coded heat-stress level for every hour of the day, so you can see when it crosses from moderate into high or extreme and time activity around the cooler windows." },
+          { label: "Outlook & advice", text: "A 5-day outlook of daily peak heat stress plus health advice tuned to each level — hydration, shade and when to stay indoors." },
+        ],
+      },
+      de: {
+        lead: "Hitze ist weniger wegen der Zahl auf dem Thermometer gefährlich als wegen ihrer Wirkung auf den Körper — und die hängt von der Luftfeuchte ab. Diese Ansicht liest die gefühlte Temperatur und die Feuchtkugeltemperatur, die Kennzahl dafür, wie gut Schwitzen noch kühlen kann, und fasst beides zu einem WBGT-nahen Hitzestress-Grad von kein bis extrem zusammen. Alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Gefühlt vs. Feuchtkugel", text: "Die gefühlte Temperatur berücksichtigt Feuchte, Wind und Sonne; die Feuchtkugeltemperatur ist die harte physiologische Grenze — der Punkt, ab dem Schwitzen den Körper nicht mehr kühlen kann. Zusammen zeigen sie, wie sich die Hitze wirklich anfühlt und wie riskant sie ist." },
+          { label: "Grad je Stunde", text: "Ein farbcodierter Hitzestress-Grad für jede Stunde des Tages, damit sichtbar wird, wann er von mäßig in hoch oder extrem wechselt — und Aktivitäten um die kühleren Fenster gelegt werden können." },
+          { label: "Ausblick & Rat", text: "Ein 5-Tage-Ausblick des täglichen Hitzestress-Höchstwerts plus auf jeden Grad abgestimmte Gesundheitshinweise — Trinken, Schatten und wann man drinnen bleiben sollte." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is the difference between feels-like and wet-bulb temperature?", a: "The feels-like (apparent) temperature is how hot it seems once humidity, wind and sun are folded in — a comfort figure. The wet-bulb temperature is a physical limit: the coolest the body can get by sweating in the current humidity. High humidity pushes the wet-bulb up and cripples sweat cooling, which is why it, not the air temperature, drives real heat danger." },
+        { q: "What does the heat-stress level mean?", a: "It is a WBGT-near scale from none through moderate, high and very high to extreme, derived mainly from the wet-bulb temperature (or the feels-like temperature where wet-bulb is unavailable). Higher levels mean the body sheds heat less effectively, so exertion becomes risky sooner — each level comes with matching health advice." },
+        { q: "Where does the heat-stress data come from?", a: "Apparent and wet-bulb temperatures, humidity and UV are computed from numerical weather models via Open-Meteo, worldwide, and the heat-stress level is derived from them. Everything is model guidance updated through the day, not a substitute for official heat warnings." },
+      ],
+      de: [
+        { q: "Was ist der Unterschied zwischen gefühlter und Feuchtkugeltemperatur?", a: "Die gefühlte (apparente) Temperatur beschreibt, wie heiß es wirkt, sobald Feuchte, Wind und Sonne einbezogen sind — ein Komfortwert. Die Feuchtkugeltemperatur ist eine physikalische Grenze: die tiefste Temperatur, die der Körper durch Schwitzen bei der aktuellen Luftfeuchte erreichen kann. Hohe Luftfeuchte treibt die Feuchtkugel nach oben und lähmt die Schweißkühlung — deshalb bestimmt sie, nicht die Lufttemperatur, die eigentliche Hitzegefahr." },
+        { q: "Was bedeutet der Hitzestress-Grad?", a: "Es ist eine WBGT-nahe Skala von kein über mäßig, hoch und sehr hoch bis extrem, überwiegend aus der Feuchtkugeltemperatur abgeleitet (bzw. aus der gefühlten Temperatur, wo keine Feuchtkugel vorliegt). Höhere Grade bedeuten, dass der Körper Wärme schlechter abgibt, sodass Anstrengung früher riskant wird — zu jedem Grad gibt es passende Gesundheitshinweise." },
+        { q: "Woher stammen die Hitzestress-Daten?", a: "Gefühlte und Feuchtkugeltemperatur, Luftfeuchte und UV werden weltweit aus numerischen Wettermodellen über Open-Meteo berechnet, und der Hitzestress-Grad wird daraus abgeleitet. Alles ist modellgestützte Orientierung, über den Tag aktualisiert — kein Ersatz für amtliche Hitzewarnungen." },
+      ],
+    },
+  },
+  farming: {
+    app: {
+      name: "Farming Weather",
+      path: "/farming-weather",
+      description:
+        "Agricultural weather for any location worldwide: soil temperature and soil moisture by depth, reference evapotranspiration (ET0 FAO) and precipitation, a 7-day rain-minus-demand water balance, plus a spray window and frost watch.",
+      features: [
+        "Soil temperature by depth (0–54 cm)",
+        "Soil moisture by depth (0–81 cm)",
+        "Reference evapotranspiration (ET0 FAO)",
+        "7-day water balance (rain minus demand)",
+        "Spray window & frost watch",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Farming weather is about the root zone, not just the sky: how warm and how wet the soil is, and whether rain is keeping up with what the crop transpires. This view reads soil temperature and moisture at several depths, the reference evapotranspiration (ET0, the crop water demand) and precipitation, then works out the 7-day water balance — all from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Soil profile", text: "Soil temperature and moisture from the surface down to 81 cm, so you can see whether the seedbed is warm enough to sow and how well the root zone is charged with water." },
+          { label: "Water balance", text: "Reference ET0 versus rainfall over the next 7 days — the rain-minus-demand balance that decides whether the soil is drying out and irrigation is needed, or fields are staying wet." },
+          { label: "Spray & frost", text: "A rough spray and field-work window from wind and rain, plus a frost watch for the nights ahead, so drift, wash-off and cold damage are visible at a glance." },
+        ],
+      },
+      de: {
+        lead: "Agrarwetter dreht sich um die Wurzelzone, nicht nur um den Himmel: wie warm und wie feucht der Boden ist und ob der Regen mit dem Schritt hält, was die Kultur verdunstet. Diese Ansicht liest Bodentemperatur und -feuchte in mehreren Tiefen, die Referenzverdunstung (ET0, den Wasserbedarf der Pflanzen) und den Niederschlag und berechnet daraus die 7-Tage-Wasserbilanz — alles von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Bodenprofil", text: "Bodentemperatur und -feuchte von der Oberfläche bis 81 cm — so siehst du, ob das Saatbett warm genug zum Säen ist und wie gut die Wurzelzone mit Wasser gefüllt ist." },
+          { label: "Wasserbilanz", text: "Referenz-ET0 gegenüber Niederschlag in den nächsten 7 Tagen — die Bilanz aus Regen minus Bedarf, die entscheidet, ob der Boden austrocknet und Bewässerung nötig ist oder die Felder nass bleiben." },
+          { label: "Spritzen & Frost", text: "Ein grobes Spritz- und Feldarbeitsfenster aus Wind und Regen sowie eine Frostwache für die kommenden Nächte, damit Abdrift, Abwaschung und Kälteschäden auf einen Blick sichtbar sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What does soil temperature and moisture by depth tell me?", a: "Surface layers react quickly to sun and rain, while deeper layers (down to 81 cm) change slowly and show the true water reserve in the root zone. Soil temperature at seeding depth decides whether seeds germinate; deep moisture tells you how much buffer the crop has before it feels drought." },
+        { q: "How is the water balance calculated?", a: "It is total precipitation minus reference evapotranspiration (ET0 FAO) summed over the 7-day outlook. ET0 is the crop water demand from the weather model; when rain falls short of it the balance is negative and the soil dries, when rain exceeds it the balance is positive and fields recharge." },
+        { q: "Is this a substitute for scouting my own fields?", a: "No. It is model guidance from Open-Meteo — soil, ET0 and rain for the location's grid cell, updated through the day. Local soil type, slope, drainage and crop stage change the real picture, so use it to plan and always confirm on the ground." },
+      ],
+      de: [
+        { q: "Was sagen mir Bodentemperatur und -feuchte nach Tiefe?", a: "Die oberen Schichten reagieren schnell auf Sonne und Regen, während tiefere Schichten (bis 81 cm) sich langsam ändern und die echte Wasserreserve in der Wurzelzone zeigen. Die Bodentemperatur in Saattiefe entscheidet über die Keimung; die Tiefenfeuchte zeigt, wie viel Puffer die Kultur hat, bevor sie Trockenheit spürt." },
+        { q: "Wie wird die Wasserbilanz berechnet?", a: "Sie ist der Gesamtniederschlag minus die Referenzverdunstung (ET0 FAO), summiert über den 7-Tage-Ausblick. ET0 ist der Wasserbedarf der Pflanzen aus dem Wettermodell; bleibt der Regen dahinter zurück, ist die Bilanz negativ und der Boden trocknet, übersteigt der Regen ihn, ist die Bilanz positiv und die Felder füllen sich auf." },
+        { q: "Ersetzt das die Kontrolle der eigenen Felder?", a: "Nein. Es ist modellgestützte Orientierung von Open-Meteo — Boden, ET0 und Regen für die Rasterzelle des Orts, über den Tag aktualisiert. Lokaler Bodentyp, Hangneigung, Dränage und Entwicklungsstadium ändern das reale Bild, also zum Planen nutzen und stets vor Ort prüfen." },
+      ],
+    },
+  },
+  surf: {
+    app: {
+      name: "Surf Forecast",
+      path: "/surf-weather",
+      description:
+        "Surf and marine forecast for any coast worldwide: significant wave height and period, the swell split from the local wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook and a coarse surf-quality read.",
+      features: [
+        "Significant wave height & period",
+        "Swell vs wind-wave split",
+        "Wave direction (compass)",
+        "Sea-surface temperature",
+        "5-day wave outlook & surf-quality rating",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The surf forecast reads the marine model for a coastline and separates the parts of the sea that matter to a surfer: the clean long-period swell that makes rideable waves, the local wind-wave chop sitting on top of it, and the water temperature that decides your wetsuit. Every figure is live from Open-Meteo's marine model, worldwide along the coasts. Three things to check:",
+        groups: [
+          { label: "Waves & quality", text: "Significant wave height and period plus a coarse surf-quality read — long-period, moderate-height swell scores best, flat water or short wind chop scores low." },
+          { label: "Swell vs wind-wave", text: "The groundswell height and period split from the locally wind-driven wave, so you can tell clean surf from blown-out chop at a glance." },
+          { label: "Direction & temperature", text: "Wave direction on a compass and the sea-surface temperature, plus a 5-day wave outlook so the incoming swell is visible ahead of time." },
+        ],
+      },
+      de: {
+        lead: "Die Surf-Vorhersage liest das Marine-Modell für eine Küste und trennt die Teile des Seegangs, die für Surfer zählen: die saubere langperiodische Dünung, die reitbare Wellen macht, die lokale Windsee-Kabbelung darüber und die Wassertemperatur, die über den Neoprenanzug entscheidet. Alle Werte kommen live aus dem Open-Meteo-Marine-Modell, weltweit entlang der Küsten. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Wellen & Qualität", text: "Signifikante Wellenhöhe und -periode plus eine grobe Surf-Qualitäts-Einschätzung — langperiodische Dünung mittlerer Höhe schneidet am besten ab, flaches Wasser oder kurze Windkabbelung am schlechtesten." },
+          { label: "Dünung vs. Windsee", text: "Höhe und Periode der Grunddünung, getrennt von der lokal windgetriebenen Welle, damit du sauberen Surf auf einen Blick von zerblasener Kabbelung unterscheidest." },
+          { label: "Richtung & Temperatur", text: "Wellenrichtung auf dem Kompass und die Wassertemperatur, dazu ein 5-Tage-Wellen-Ausblick, damit anrückende Dünung frühzeitig sichtbar ist." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What makes a good surf forecast reading?", a: "Look for a decent wave height paired with a long period. A 1.5 m swell at 14 seconds is clean, powerful surf; the same height at 5 seconds is short, messy wind-wave. The swell-versus-wind-wave split shows how much of the sea is organised groundswell." },
+        { q: "What is the difference between swell and wind-wave?", a: "Swell is long-period energy that has travelled from distant storms and arrives as clean, ordered waves — the good surf. Wind-wave is short-period chop raised by the local wind on top of it. A higher swell share means cleaner, more surfable waves." },
+        { q: "Where does the surf data come from?", a: "Wave height, period, swell, wind-wave, direction and sea-surface temperature come from the Open-Meteo marine model, updated through the day. It covers coastlines and the open ocean, so inland points show no data." },
+      ],
+      de: [
+        { q: "Was macht eine gute Surf-Vorhersage aus?", a: "Achte auf eine ordentliche Wellenhöhe zusammen mit einer langen Periode. Eine 1,5-m-Dünung bei 14 Sekunden ist sauberer, kräftiger Surf; dieselbe Höhe bei 5 Sekunden ist kurze, unruhige Windsee. Die Aufteilung in Dünung und Windsee zeigt, wie viel des Seegangs geordnete Grunddünung ist." },
+        { q: "Was ist der Unterschied zwischen Dünung und Windsee?", a: "Dünung ist langperiodische Energie, die von fernen Stürmen gereist ist und als saubere, geordnete Wellen ankommt — der gute Surf. Windsee ist kurzperiodische Kabbelung, die der lokale Wind darüber erzeugt. Ein höherer Dünungsanteil bedeutet sauberere, surfbarere Wellen." },
+        { q: "Woher stammen die Surf-Daten?", a: "Wellenhöhe, Periode, Dünung, Windsee, Richtung und Wassertemperatur stammen aus dem Open-Meteo-Marine-Modell, über den Tag aktualisiert. Es deckt Küsten und den offenen Ozean ab, daher zeigen Binnenorte keine Daten." },
+      ],
+    },
+  },
+  windenergy: {
+    app: {
+      name: "Wind Energy",
+      path: "/wind-energy",
+      description:
+        "Wind-energy weather for any location worldwide: wind speed and direction at 10/80/120/180 m, gusts, and an estimated capacity factor for a generic onshore turbine from a standard power curve, plus a 7-day generation outlook.",
+      features: [
+        "Hub-height wind (10/80/120/180 m)",
+        "Vertical wind profile (shear)",
+        "Turbine power curve & capacity factor",
+        "Gusts & dominant direction",
+        "7-day generation outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Wind energy is all about the wind at hub height, not at the ground: a modern turbine's rotor sits 100–180 m up, where the wind is stronger and steadier than the breeze you feel. This view reads the wind speed and direction at 10, 80, 120 and 180 m, then runs the hub-height wind through a generic onshore turbine's power curve to estimate a capacity factor. Every figure is live from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Wind profile by height", text: "Wind speed at each level from 10 m up to 180 m — the vertical shear that shows why turbines are tall and how much stronger the wind is at the rotor than at the surface." },
+          { label: "Power curve & capacity factor", text: "Where the current hub-height wind sits on a turbine's power curve: nothing below the cut-in speed, a steep cubic climb to rated output, full output on the plateau, and a shutdown above the cut-out speed." },
+          { label: "Generation outlook", text: "A 7-day outlook of the daily mean capacity factor and hub wind, so windy, high-yield spells and calms are visible at a glance." },
+        ],
+      },
+      de: {
+        lead: "Windenergie hängt am Wind in Nabenhöhe, nicht am Boden: Der Rotor einer modernen Anlage sitzt in 100–180 m Höhe, wo der Wind stärker und stetiger weht als die Brise, die man am Boden spürt. Diese Ansicht liest Windgeschwindigkeit und -richtung in 10, 80, 120 und 180 m und schickt den Nabenhöhen-Wind durch die Leistungskurve einer generischen Onshore-Anlage, um einen Kapazitätsfaktor zu schätzen. Alle Werte kommen live von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Windprofil nach Höhe", text: "Windgeschwindigkeit je Ebene von 10 m bis 180 m — die vertikale Scherung, die zeigt, warum Anlagen so hoch sind und um wie viel stärker der Wind am Rotor als am Boden weht." },
+          { label: "Leistungskurve & Kapazitätsfaktor", text: "Wo der aktuelle Nabenhöhen-Wind auf der Leistungskurve liegt: nichts unterhalb der Einschaltgeschwindigkeit, ein steiler kubischer Anstieg zur Nennleistung, volle Leistung auf dem Plateau und Abschaltung oberhalb der Abschaltgeschwindigkeit." },
+          { label: "Ertrags-Ausblick", text: "Ein 7-Tage-Ausblick auf den täglichen mittleren Kapazitätsfaktor und Nabenwind, damit windige Ertragsphasen und Flauten auf einen Blick sichtbar sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is a capacity factor?", a: "It is the share of a turbine's nameplate output it actually produces, given the wind. At 40% the turbine is generating 40% of its maximum. It comes from running the hub-height wind through a generic power curve: below ~3 m/s there is nothing, output climbs steeply to rated at ~12 m/s, and above ~25 m/s the turbine shuts down to protect itself." },
+        { q: "Why use the wind at 120 m rather than at the surface?", a: "A turbine's rotor sweeps roughly 100–180 m up, where the wind is markedly stronger than at the 10 m level a weather app usually shows — because friction with the ground slows the surface wind. Wind power scales with the cube of speed, so that difference is decisive, which is why this view reads the wind at hub height." },
+        { q: "Is this tied to a specific wind farm?", a: "No — it is a generic modern onshore turbine power curve applied to the model wind at this location, so it is an indicative capacity factor, not the output of a particular machine. A real farm's turbines, hub height and siting would shift the numbers, but the profile and outlook still show when the wind is good." },
+      ],
+      de: [
+        { q: "Was ist ein Kapazitätsfaktor?", a: "Er ist der Anteil der Nennleistung, den eine Anlage bei gegebenem Wind tatsächlich erzeugt. Bei 40 % liefert die Anlage 40 % ihres Maximums. Er entsteht, indem der Nabenhöhen-Wind durch eine generische Leistungskurve läuft: unter ~3 m/s nichts, steiler Anstieg bis zur Nennleistung bei ~12 m/s, und über ~25 m/s schaltet die Anlage zum Selbstschutz ab." },
+        { q: "Warum der Wind in 120 m statt am Boden?", a: "Der Rotor einer Anlage überstreicht rund 100–180 m Höhe, wo der Wind deutlich stärker weht als in den 10 m, die eine Wetter-App meist zeigt — weil die Reibung am Boden den bodennahen Wind bremst. Windleistung skaliert mit der dritten Potenz der Geschwindigkeit, daher ist dieser Unterschied entscheidend, und diese Ansicht liest den Wind in Nabenhöhe." },
+        { q: "Bezieht sich das auf einen bestimmten Windpark?", a: "Nein — es ist die Leistungskurve einer generischen modernen Onshore-Anlage, angewandt auf den Modellwind an diesem Ort, also ein indikativer Kapazitätsfaktor, nicht die Leistung einer konkreten Maschine. Anlagentyp, Nabenhöhe und Standort eines echten Parks würden die Zahlen verschieben, doch Profil und Ausblick zeigen weiterhin, wann der Wind gut ist." },
+      ],
+    },
+  },
+  confidence: {
+    app: {
+      name: "Forecast Confidence",
+      path: "/forecast-confidence",
+      description:
+        "How reliable is the forecast? This view reads the Open-Meteo GEFS ensemble — a whole set of model members — and measures the spread between them: a temperature uncertainty cone, rain probability from member agreement, and a day-by-day confidence rating for any location worldwide.",
+      features: [
+        "Ensemble spread (member agreement)",
+        "Temperature uncertainty cone (p10–p90)",
+        "Rain probability from members",
+        "Day-by-day confidence rating",
+        "Global GEFS ensemble coverage",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Every forecast is a best guess, and some days it is a surer guess than others. Instead of one model run, this view reads a whole ensemble of members — slightly different starting points run in parallel — and measures how much they agree. When the members cluster tightly the forecast is reliable; when they fan out, treat it with caution. All from the Open-Meteo GEFS ensemble, worldwide. Three things to check:",
+        groups: [
+          { label: "Confidence & spread", text: "A high/medium/low confidence read for the coming days, from the spread between ensemble members — the p10–p90 range of the daily high. A tight range means the models agree; a wide one means real uncertainty." },
+          { label: "Temperature uncertainty cone", text: "The median daily high and low with a shaded band showing the p10–p90 member range, so you can see exactly which days are nailed down and which are still open." },
+          { label: "Rain agreement", text: "The share of members that produce a wet day — a probability straight from model agreement rather than a single run, plus the median rainfall the ensemble expects." },
+        ],
+      },
+      de: {
+        lead: "Jede Vorhersage ist eine beste Schätzung — an manchen Tagen eine sicherere als an anderen. Statt eines einzelnen Modelllaufs liest diese Ansicht ein ganzes Ensemble von Membern — leicht unterschiedliche Startpunkte, parallel gerechnet — und misst, wie stark sie übereinstimmen. Liegen die Member eng beieinander, ist die Vorhersage verlässlich; fächern sie auf, ist Vorsicht geboten. Alles aus dem Open-Meteo-GEFS-Ensemble, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Konfidenz & Streuung", text: "Eine Hoch/Mittel/Niedrig-Konfidenz für die kommenden Tage, aus der Streuung zwischen den Membern — dem p10–p90-Bereich der Tageshöchsttemperatur. Ein enger Bereich heißt Übereinstimmung; ein weiter echte Unsicherheit." },
+          { label: "Temperatur-Unsicherheitskorridor", text: "Die mediane Tageshöchst- und Tiefsttemperatur mit einem schattierten Band für den p10–p90-Member-Bereich — so sieht man genau, welche Tage feststehen und welche noch offen sind." },
+          { label: "Regen-Übereinstimmung", text: "Der Anteil der Member, die einen nassen Tag erzeugen — eine Wahrscheinlichkeit direkt aus der Modellübereinstimmung statt aus einem Einzellauf, plus der vom Ensemble erwartete mediane Niederschlag." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is a weather ensemble?", a: "Instead of running the forecast model once, an ensemble runs it many times from slightly different starting conditions, giving a set of plausible outcomes (members). If the members agree, the atmosphere is predictable and confidence is high; if they diverge, small differences are growing fast and the forecast is genuinely uncertain. This view uses the GEFS ensemble via Open-Meteo." },
+        { q: "How should I read the confidence rating?", a: "It comes from the spread of the daily high across ensemble members — the p10–p90 range. A spread under ~2.5 °C is high confidence, up to ~5 °C is medium, and wider than that is low. High confidence means the number is trustworthy; low means treat the headline forecast as one of several plausible outcomes." },
+        { q: "Is the rain probability the same as on a normal forecast?", a: "It is derived the honest way: the share of ensemble members that produce a wet day at this location. A 70% probability means roughly 7 in 10 members rain — a direct measure of model agreement, not a single run's yes/no. The median expected rainfall is shown alongside it." },
+      ],
+      de: [
+        { q: "Was ist ein Wetter-Ensemble?", a: "Statt das Vorhersagemodell einmal zu rechnen, rechnet ein Ensemble es vielfach aus leicht unterschiedlichen Anfangsbedingungen und liefert eine Menge plausibler Ergebnisse (Member). Stimmen die Member überein, ist die Atmosphäre vorhersagbar und die Konfidenz hoch; divergieren sie, wachsen kleine Unterschiede schnell und die Vorhersage ist wirklich unsicher. Diese Ansicht nutzt das GEFS-Ensemble über Open-Meteo." },
+        { q: "Wie lese ich die Konfidenz-Bewertung?", a: "Sie stammt aus der Streuung der Tageshöchsttemperatur über die Ensemble-Member — dem p10–p90-Bereich. Eine Streuung unter ~2,5 °C ist hohe Konfidenz, bis ~5 °C mittlere, breiter niedrige. Hohe Konfidenz heißt, die Zahl ist verlässlich; niedrige heißt, die Kernvorhersage ist eines von mehreren plausiblen Ergebnissen." },
+        { q: "Ist die Regenwahrscheinlichkeit dieselbe wie in einer normalen Vorhersage?", a: "Sie wird ehrlich abgeleitet: als Anteil der Ensemble-Member, die an diesem Ort einen nassen Tag erzeugen. 70 % bedeutet, rund 7 von 10 Membern lassen es regnen — ein direktes Maß der Modellübereinstimmung, nicht das Ja/Nein eines Einzellaufs. Der mediane erwartete Niederschlag steht daneben." },
+      ],
+    },
+  },
+  fire: {
+    app: {
+      name: "Fire Weather",
+      path: "/fire-weather",
+      description:
+        "Wildfire-danger weather for any location worldwide: a derived 0–100 fire-danger score from heat, low humidity, wind and days since rain, with the driving ingredients and a 7-day outlook. Model guidance, not an official fire warning.",
+      features: [
+        "0–100 fire-danger score & named bands",
+        "Heat, humidity, wind & dryness ingredients",
+        "Days since meaningful rain",
+        "Vapour-pressure deficit",
+        "7-day fire-danger outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Wildfires start and spread when four things line up: heat, dry air, wind and vegetation that has not seen rain for a while. There is no single ready-made index for it, so this view combines those ingredients into an interpretable 0–100 fire-danger score for any location, shows each ingredient behind it, and projects the danger over the coming week. It is model guidance to understand conditions — not an official fire warning. Three things to check:",
+        groups: [
+          { label: "Fire-danger score", text: "A 0–100 score with named bands from low to extreme, built from the heat, low humidity, wind and dryness that drive fire behaviour — so one number tells you how primed the conditions are today." },
+          { label: "The ingredients", text: "The values behind the score: temperature, the day's minimum humidity, the peak wind, the vapour-pressure deficit (how thirsty the air is) and how many days it has been since meaningful rain." },
+          { label: "7-day outlook", text: "The fire-danger score projected across the coming week, with the dryness carried forward, so a building fire-weather spell is visible before it peaks." },
+        ],
+      },
+      de: {
+        lead: "Waldbrände entstehen und breiten sich aus, wenn vier Dinge zusammenkommen: Hitze, trockene Luft, Wind und Vegetation, die länger keinen Regen gesehen hat. Dafür gibt es keinen fertigen Einzelindex, daher fasst diese Ansicht diese Zutaten zu einem verständlichen 0–100-Waldbrandgefahr-Wert für jeden Ort zusammen, zeigt jede Zutat dahinter und projiziert die Gefahr über die kommende Woche. Es ist modellgestützte Orientierung zum Verständnis der Lage — keine amtliche Warnung. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Waldbrandgefahr-Wert", text: "Ein 0–100-Wert mit benannten Stufen von gering bis extrem, gebildet aus Hitze, niedriger Luftfeuchte, Wind und Trockenheit, die das Brandverhalten treiben — so sagt eine Zahl, wie angespannt die Lage heute ist." },
+          { label: "Die Zutaten", text: "Die Werte hinter dem Score: Temperatur, die Tages-Mindestfeuchte, die Spitzenwindgeschwindigkeit, das Sättigungsdefizit (wie trocken die Luft ist) und wie viele Tage seit nennenswertem Regen vergangen sind." },
+          { label: "7-Tage-Ausblick", text: "Der Waldbrandgefahr-Wert über die kommende Woche projiziert, mit fortgeschriebener Trockenheit, damit eine aufbauende Brandwetter-Phase sichtbar wird, bevor sie ihren Höhepunkt erreicht." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How is the fire-danger score worked out?", a: "It combines the ingredients that drive wildfire behaviour into a 0–100 score: low relative humidity, strong wind, high temperature and antecedent dryness (days since meaningful rain), with a wet day sharply lowering it. It is a transparent, interpretable measure — heavier weight on humidity and wind — rather than an official agency index." },
+        { q: "Is this an official fire warning?", a: "No. It is model guidance derived from Open-Meteo forecast data to help you understand fire-weather conditions. Official fire danger ratings and bans come from national agencies (for example a fire service or forestry authority) and always take precedence. Never make safety or burning decisions from this page alone." },
+        { q: "Why does 'days since rain' matter so much?", a: "Fuel moisture is what decides whether vegetation ignites and carries fire. A long dry spell dries out grass, brush and litter regardless of the day's weather, so the danger keeps climbing even on a calm day — which is why the score carries the days-since-rain dryness forward through the outlook." },
+      ],
+      de: [
+        { q: "Wie wird der Waldbrandgefahr-Wert ermittelt?", a: "Er fasst die Zutaten, die das Brandverhalten treiben, zu einem 0–100-Wert zusammen: niedrige Luftfeuchte, starker Wind, hohe Temperatur und vorangehende Trockenheit (Tage seit nennenswertem Regen), wobei ein nasser Tag ihn stark senkt. Es ist ein transparentes, nachvollziehbares Maß — mit stärkerem Gewicht auf Feuchte und Wind — kein amtlicher Behördenindex." },
+        { q: "Ist das eine amtliche Waldbrandwarnung?", a: "Nein. Es ist modellgestützte Orientierung aus Open-Meteo-Vorhersagedaten, um die Brandwetterlage zu verstehen. Amtliche Waldbrandstufen und Verbote kommen von nationalen Stellen (etwa Feuerwehr oder Forstbehörde) und haben immer Vorrang. Triff niemals Sicherheits- oder Feuerentscheidungen allein anhand dieser Seite." },
+        { q: "Warum ist die Zeit seit dem letzten Regen so wichtig?", a: "Die Brennstofffeuchte entscheidet, ob Vegetation entzündet und Feuer trägt. Eine lange Trockenphase trocknet Gras, Gestrüpp und Streu aus, unabhängig vom Tageswetter, sodass die Gefahr selbst an einem ruhigen Tag weiter steigt — deshalb schreibt der Wert die Trockenheit aus den Tagen seit Regen im Ausblick fort." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
@@ -821,6 +1181,10 @@ import { CR_HUB_INTRO, CR_HUB_FAQ } from "./climate-risk-hub-l10n";
 for (const [lang, intro] of Object.entries(CR_HUB_INTRO)) (VIEW_INTRO_L10N[lang] ??= {})["climate-risk"] = intro;
 for (const [lang, faq] of Object.entries(CR_HUB_FAQ)) (VIEW_FAQ_L10N[lang] ??= {})["climate-risk"] = faq;
 import { FLOOD_VIEW_INTRO, FLOOD_VIEW_FAQ } from "./flood-view-locales";
+import { NEW_VIEWS_VIEW_LOCALES } from "./new-views-view-locales";
+import { WINDENERGY_VIEW_LOCALES } from "./windenergy-view-locales";
+import { CONFIDENCE_VIEW_LOCALES } from "./confidence-view-locales";
+import { FIRE_VIEW_LOCALES } from "./fire-view-locales";
 
 // Merge the native flood-risk / river-weather hub intro + FAQ translations (all 32 non-EN/DE
 // SEO languages) into the shared L10N tables so isViewTranslated() + viewIntro()/viewFaqItems()
@@ -830,6 +1194,33 @@ for (const [lang, byView] of Object.entries(FLOOD_VIEW_INTRO)) {
 }
 for (const [lang, byView] of Object.entries(FLOOD_VIEW_FAQ)) {
   VIEW_FAQ_L10N[lang] = { ...(VIEW_FAQ_L10N[lang] ?? {}), ...byView };
+}
+
+// Native hub intro + FAQ translations of the 6 new pro-Open-Meteo views (mountain/nowcast/
+// soaring/heatstress/farming/surf) across all 32 non-EN/DE SEO languages. EN + DE inline above.
+for (const [lang, byView] of Object.entries(NEW_VIEWS_VIEW_LOCALES)) {
+  for (const [view, { intro, faq }] of Object.entries(byView)) {
+    (VIEW_INTRO_L10N[lang] ??= {})[view] = intro;
+    (VIEW_FAQ_L10N[lang] ??= {})[view] = faq;
+  }
+}
+
+// Native hub intro + FAQ translations of the /wind-energy view across the 32 non-EN/DE languages.
+for (const [lang, { intro, faq }] of Object.entries(WINDENERGY_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).windenergy = intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).windenergy = faq;
+}
+
+// Native hub intro + FAQ translations of the /forecast-confidence view across the 32 languages.
+for (const [lang, { intro, faq }] of Object.entries(CONFIDENCE_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).confidence = intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).confidence = faq;
+}
+
+// Native hub intro + FAQ translations of the /fire-weather view across the 32 languages.
+for (const [lang, { intro, faq }] of Object.entries(FIRE_VIEW_LOCALES)) {
+  (VIEW_INTRO_L10N[lang] ??= {}).fire = intro;
+  (VIEW_FAQ_L10N[lang] ??= {}).fire = faq;
 }
 
 /** Intro copy for a view + locale, falling back to the base language then English. */

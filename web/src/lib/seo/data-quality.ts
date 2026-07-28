@@ -121,6 +121,150 @@ export function hasSummitData(value: unknown): boolean {
   return Array.isArray(s.days) && s.days.length >= 3 && Array.isArray(s.scoreHours) && s.scoreHours.length >= 6;
 }
 
+/** Soaring / thermal pages need a real current thermal top (boundary-layer height), a multi-day
+ *  frame and enough hours carrying a boundary-layer height, so a cell the convective model cannot
+ *  resolve is noindexed rather than thin-indexed. Keyed on the raw SoaringData. */
+export function hasSoaringData(value: unknown): boolean {
+  const so = record(value);
+  if (!so) return false;
+  const cur = record(so.current);
+  const hours = so.hours;
+  const days = so.days;
+  if (!cur || !finite(cur.thermalTopM)) return false;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  if (!Array.isArray(hours)) return false;
+  const usable = hours.filter((item) => {
+    const h = record(item);
+    return !!h && typeof h.time === "string" && finite(h.blHeightM);
+  }).length;
+  return usable >= 6;
+}
+
+/** Rain-nowcast pages need a valid current reading plus a usable forward precipitation series —
+ *  either the fine 15-minute steps or, degraded, the hourly outlook. Global; only a location the
+ *  model cannot resolve at all is noindexed. */
+export function hasNowcastData(value: unknown): boolean {
+  const nc = record(value);
+  if (!nc) return false;
+  const cur = record(nc.current);
+  if (!cur || (!finite(cur.tempC) && !finite(cur.precipMm))) return false;
+  const steps = nc.steps;
+  const hours = nc.hours;
+  const usableSteps = Array.isArray(steps) ? steps.filter((s) => finite(record(s)?.precipMm)).length : 0;
+  const usableHours = Array.isArray(hours)
+    ? hours.filter((h) => {
+        const r = record(h);
+        return !!r && (finite(r.probabilityPct) || finite(r.precipMm));
+      }).length
+    : 0;
+  return usableSteps >= 4 || usableHours >= 3;
+}
+
+/** Heat-stress pages need a real current apparent temperature, a usable hourly series and a
+ *  multi-day outlook, so a location the model cannot resolve is noindexed rather than thin-indexed. */
+export function hasHeatStressData(value: unknown): boolean {
+  const hs = record(value);
+  if (!hs) return false;
+  const cur = record(hs.current);
+  const hours = hs.hours;
+  const days = hs.days;
+  if (!cur || !finite(cur.apparentC)) return false;
+  if (!Array.isArray(hours) || !Array.isArray(days) || days.length < 3) return false;
+  const usableHours = hours.filter((item) => {
+    const h = record(item);
+    return !!h && typeof h.time === "string" && finite(h.apparentC);
+  }).length;
+  return usableHours >= 6;
+}
+
+/** Farming pages need a real current soil reading, a usable soil-depth profile and a multi-day
+ *  agronomic outlook carrying ET0 or precipitation, so an unresolvable cell is noindexed. */
+export function hasFarmingData(value: unknown): boolean {
+  const f = record(value);
+  if (!f) return false;
+  const cur = record(f.current);
+  if (!cur || (!finite(cur.soilTempSurfaceC) && !finite(cur.soilMoistureSurface))) return false;
+  const temps = Array.isArray(f.soilTemps) ? f.soilTemps : [];
+  const moist = Array.isArray(f.soilMoisture) ? f.soilMoisture : [];
+  const tempLayers = temps.filter((l) => finite(record(l)?.tempC)).length;
+  const moistLayers = moist.filter((l) => finite(record(l)?.value)).length;
+  if (tempLayers + moistLayers < 3) return false;
+  const days = f.days;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  const usableDays = days.filter((item) => {
+    const day = record(item);
+    return !!day && typeof day.date === "string" && (finite(day.et0) || finite(day.precipSum));
+  }).length;
+  return usableDays >= 3;
+}
+
+/** Surf / marine pages need a real current wave reading (the marine grid only resolves at/near a
+ *  coast — inland cells return all-null) plus a usable multi-hour wave series. Inland points are
+ *  noindexed rather than thin-indexed, keeping this a genuinely coastal view. */
+export function hasSurfData(value: unknown): boolean {
+  const surf = record(value);
+  if (!surf) return false;
+  const cur = record(surf.current);
+  if (!cur || !finite(cur.waveH)) return false;
+  const hours = surf.hours;
+  if (!Array.isArray(hours)) return false;
+  const validHours = hours.filter((item) => {
+    const h = record(item);
+    return !!h && typeof h.time === "string" && finite(h.waveH);
+  }).length;
+  return validHours >= 6;
+}
+
+/** Wind-energy pages need a real current hub-height wind, a usable multi-hour hub-wind series and a
+ *  multi-day outlook, so a location the model cannot resolve is noindexed rather than thin-indexed.
+ *  Global coverage, so this passes almost everywhere. */
+export function hasWindEnergyData(value: unknown): boolean {
+  const we = record(value);
+  if (!we) return false;
+  const cur = record(we.current);
+  const hours = we.hours;
+  const days = we.days;
+  if (!cur || !finite(cur.hubWindKmh)) return false;
+  if (!Array.isArray(hours) || !Array.isArray(days) || days.length < 3) return false;
+  const usableHours = hours.filter((item) => {
+    const h = record(item);
+    return !!h && typeof h.time === "string" && finite(h.hubWindKmh);
+  }).length;
+  return usableHours >= 6;
+}
+
+/** Forecast-confidence pages need a real multi-member ensemble (so the spread is meaningful, not a
+ *  single control run) and a multi-day series carrying a temperature spread, so a location the
+ *  ensemble model cannot resolve is noindexed rather than thin-indexed. */
+export function hasEnsembleData(value: unknown): boolean {
+  const en = record(value);
+  if (!en) return false;
+  if (!finite(en.memberCount) || (en.memberCount as number) < 5) return false;
+  const days = en.days;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  const usableDays = days.filter((item) => {
+    const d = record(item);
+    return !!d && typeof d.date === "string" && finite(d.tHighMedian) && finite(d.tSpread);
+  }).length;
+  return usableDays >= 3;
+}
+
+/** Fire-weather pages need a real current reading plus a multi-day danger outlook carrying the
+ *  driving ingredients, so a location the model cannot resolve is noindexed. Global coverage. */
+export function hasFireData(value: unknown): boolean {
+  const f = record(value);
+  if (!f) return false;
+  const cur = record(f.current);
+  if (!cur || (!finite(cur.tempC) && !finite(cur.rhPct))) return false;
+  const days = f.days;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  const usableDays = days.filter((item) => {
+    const day = record(item);
+    return !!day && typeof day.date === "string" && finite(day.score);
+  }).length;
+  return usableDays >= 3;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

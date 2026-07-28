@@ -1,0 +1,290 @@
+// Locale-aware forecast-confidence page body — rendered by /forecast-confidence/<…> and its
+// /<lang>/ twins. Server component, ISR. Built on the Open-Meteo ENSEMBLE API: the spread across
+// ensemble members measures how much the models agree, i.e. how reliable the forecast is. Shows a
+// temperature uncertainty cone (median high with the p10–p90 band), rain probability from member
+// agreement, and a per-day confidence table. All copy localized.
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { getEnsembleCached } from "@/lib/seo/ensemble-cached";
+import { hasEnsembleData } from "@/lib/seo/data-quality";
+import type { ConfidenceLevel, EnsembleDay } from "@/lib/ensemble-server";
+import { fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+const CONF_ACCENT: Record<ConfidenceLevel, string> = { high: ACCENTS.good, medium: ACCENTS.mod, low: ACCENTS.bad };
+
+export async function ForecastConfidence({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `confidence.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const deg = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })}°`);
+  const pctOf = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
+  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+
+  const data = await getEnsembleCached(city.lat, city.lon);
+  const path = `${prefix}/forecast-confidence/${slug.join("/")}`;
+
+  if (!data || !hasEnsembleData(data)) {
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+      </div>
+    );
+  }
+
+  const level = data.nearTermConfidence;
+  const levelAccent = level ? CONF_ACCENT[level] : ACCENTS.info;
+  const levelLabel = level ? p(`level.${level}`) : "—";
+  const days = data.days.slice(0, 14);
+
+  const summary = p("summary", {
+    level: levelLabel.toLowerCase(),
+    spread: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—",
+    count: data.memberCount,
+  });
+
+  // ── Temperature uncertainty cone geometry ───────────────────────────────
+  const W = 320;
+  const H = 130;
+  const temps: number[] = [];
+  for (const d of days) for (const v of [d.tHighP10, d.tHighP90, d.tHighMedian, d.tLowMedian]) if (v != null) temps.push(v);
+  const tMin = Math.min(...temps);
+  const tMax = Math.max(...temps);
+  const pad = Math.max(1, (tMax - tMin) * 0.12);
+  const lo = tMin - pad;
+  const hi = tMax + pad;
+  const x = (i: number) => (days.length > 1 ? (i / (days.length - 1)) * W : W / 2);
+  const y = (t: number) => H - ((t - lo) / Math.max(0.1, hi - lo)) * H;
+  const medHighPts = days.map((d, i) => (d.tHighMedian != null ? `${x(i).toFixed(1)},${y(d.tHighMedian).toFixed(1)}` : null)).filter(Boolean).join(" ");
+  const medLowPts = days.map((d, i) => (d.tLowMedian != null ? `${x(i).toFixed(1)},${y(d.tLowMedian).toFixed(1)}` : null)).filter(Boolean).join(" ");
+  // Shaded p10–p90 band as a closed polygon (upper edge forward, lower edge back).
+  const bandTop = days.map((d, i) => (d.tHighP90 != null ? { x: x(i), y: y(d.tHighP90) } : null)).filter(Boolean) as Array<{ x: number; y: number }>;
+  const bandBot = days.map((d, i) => (d.tHighP10 != null ? { x: x(i), y: y(d.tHighP10) } : null)).filter(Boolean) as Array<{ x: number; y: number }>;
+  const bandD = bandTop.length >= 2
+    ? `M${bandTop.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" L")} L${bandBot.slice().reverse().map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" L")} Z`
+    : "";
+
+  const coneCols: ScrubCol[] = days.map((d, i) => ({
+    xPct: days.length > 1 ? (i / (days.length - 1)) * 100 : 50,
+    yPct: d.tHighMedian != null ? ((hi - d.tHighMedian) / Math.max(0.1, hi - lo)) * 100 : undefined,
+    accent: d.confidence ? CONF_ACCENT[d.confidence] : ACCENTS.info,
+    content: {
+      label: wd(d.date),
+      value: `${deg(d.tHighMedian)} / ${deg(d.tLowMedian)}`,
+      sub: `${p("range")} ${deg(d.tHighP10)}–${deg(d.tHighP90)} · ${p("spread")} ${n(d.tSpread, 1)} °C`,
+      accent: d.confidence ? CONF_ACCENT[d.confidence] : ACCENTS.info,
+    },
+  }));
+
+  // Cross-links: this country's other cities' confidence pages.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelLabel.toLowerCase(), spread: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—" }) },
+    { q: p("faqQ2"), a: p("faqA2", { count: data.memberCount }) },
+    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: p("breadcrumb"), url: path },
+    ]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} forecast confidence — ensemble spread & agreement`,
+      description: `Forecast-confidence data for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo ${data.model} ensemble (${data.memberCount} members): the day-by-day temperature spread (p10–p90 of the daily high), rain probability from member agreement, and a confidence rating.`,
+      path,
+      variables: ["Median daily high (°C)", "Temperature spread p10–p90 (°C)", "Rain probability (%)", "Confidence level"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("breadcrumb")}</span>
+      </nav>
+
+      <ViewHero view="confidence" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* ── Now: near-term confidence headline ──────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <HoverTip className="block" ariaLabel={p("confidenceLevel")} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("confidenceLevel")}</div>
+              <div className="mt-1 text-2xl font-semibold" style={{ color: levelAccent }}>{levelLabel}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("nearTermLabel")}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={p("spreadLabel")} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("spreadLabel")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">±{n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)}<span className="text-sm"> °C</span></div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("spreadRange", { spread: `${n(data.nearTermSpread, 1)} °C` })}</div>
+            </div>
+          </HoverTip>
+          <div className="metric-tile px-3.5 py-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("membersLabel")}</div>
+            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.memberCount)}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("membersNote", { model: data.model })}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Temperature uncertainty cone ────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("coneHeading")}>
+        <h2 className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
+        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
+        <ScrubOverlay ariaLabel={p("coneHeading")} cols={coneCols}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
+            {bandD && <path d={bandD} fill={tint(ACCENTS.info, 22)} stroke="none" />}
+            {medLowPts && <polyline points={medLowPts} fill="none" stroke={ACCENTS.info} strokeWidth={1.5} strokeDasharray="3 3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" opacity={0.7} />}
+            {medHighPts && <polyline points={medHighPts} fill="none" stroke={ACCENTS.hot} strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+            {days.map((d, i) => d.tHighMedian != null && (
+              <circle key={d.date} cx={x(i)} cy={y(d.tHighMedian)} r={2.5} fill={d.confidence ? CONF_ACCENT[d.confidence] : ACCENTS.hot} stroke="#fff" strokeWidth={1} />
+            ))}
+          </svg>
+        </ScrubOverlay>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
+          <span className="inline-flex items-center gap-1"><span className="inline-block h-2 w-3 rounded-sm" style={{ background: ACCENTS.hot }} />{p("legendHigh")}</span>
+          <span className="inline-flex items-center gap-1"><span className="inline-block h-2 w-3 rounded-sm" style={{ background: tint(ACCENTS.info, 40) }} />{p("legendBand")}</span>
+          <span className="inline-flex items-center gap-1"><span className="inline-block h-2 w-3 rounded-sm border border-dashed" style={{ borderColor: ACCENTS.info }} />{p("legendLow")}</span>
+        </div>
+      </section>
+
+      <AdInArticle />
+
+      {/* ── Rain agreement ──────────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("rainHeading")}>
+        <h2 className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
+        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("rainNote")}</p>
+        <ScrubOverlay
+          ariaLabel={p("rainHeading")}
+          cols={days.map((d, i) => ({
+            xPct: ((i + 0.5) / days.length) * 100,
+            accent: ACCENTS.info,
+            content: {
+              label: wd(d.date),
+              value: pctOf(d.rainProb),
+              sub: `${p("rainMedian")}: ${n(d.rainMedianMm, 1)} mm`,
+              accent: ACCENTS.info,
+            },
+          }))}
+        >
+          <div className="flex items-end justify-between gap-1.5" dir="ltr">
+            {days.map((d) => {
+              const prob = d.rainProb ?? 0;
+              const strong = prob >= 0.6;
+              return (
+                <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                  <span className="tnum text-[10px] font-semibold text-ink">{pctOf(d.rainProb)}</span>
+                  <div className="flex h-20 w-full items-end justify-center">
+                    <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
+                  </div>
+                  <span className="text-[9px] font-medium capitalize text-ink-soft">{wd(d.date)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </ScrubOverlay>
+        <div className="mt-2 text-[10px] text-ink-dim">{p("rainProb")} · {p("rainMedian")} (mm)</div>
+      </section>
+
+      {/* ── Per-day confidence table ────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("tableHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[30rem] text-left text-[12px]">
+            <thead>
+              <tr className="text-[10px] uppercase tracking-wide text-ink-dim">
+                <th className="pb-2 pe-3 font-semibold">{p("colDay")}</th>
+                <th className="pb-2 pe-3 font-semibold">{p("colHighLow")}</th>
+                <th className="pb-2 pe-3 font-semibold">{p("colSpread")}</th>
+                <th className="pb-2 pe-3 font-semibold">{p("colRain")}</th>
+                <th className="pb-2 font-semibold">{p("colConfidence")}</th>
+              </tr>
+            </thead>
+            <tbody className="tnum">
+              {days.map((d: EnsembleDay) => (
+                <tr key={d.date} className="border-t border-white/5">
+                  <td className="py-1.5 pe-3 capitalize text-ink-soft">{wd(d.date)}</td>
+                  <td className="py-1.5 pe-3 text-ink">{deg(d.tHighMedian)} / {deg(d.tLowMedian)}</td>
+                  <td className="py-1.5 pe-3 text-ink-dim">{n(d.tSpread, 1)} °C</td>
+                  <td className="py-1.5 pe-3 text-ink-dim">{pctOf(d.rainProb)}</td>
+                  <td className="py-1.5">
+                    {d.confidence && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: tint(CONF_ACCENT[d.confidence], 14), color: CONF_ACCENT[d.confidence] }}>
+                        <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: CONF_ACCENT[d.confidence] }} />
+                        {p(`level.${d.confidence}`)}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* ── More for this city ──────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "nowcast.breadcrumb")}</Link>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/forecast-confidence/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}

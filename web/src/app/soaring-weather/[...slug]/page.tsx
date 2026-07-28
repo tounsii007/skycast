@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCityParams } from "@/lib/db/seo";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getSoaringCached } from "@/lib/seo/soaring-cached";
+import { hasSoaringData } from "@/lib/seo/data-quality";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { SoaringWeather } from "@/components/seo/SoaringWeather";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
+  return await topCityParams(24);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Soaring Weather — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps("en", "soaring.metaTitle", { city: city.name });
+  const description = ps("en", "soaring.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/soaring-weather/");
+  const canonical = `${SITE_URL}${path}`;
+  const data = await getSoaringCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasSoaringData(data));
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title) },
+  };
+}
+
+export default async function SoaringWeatherPage({ params }: Props) {
+  const { slug } = await params;
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <SoaringWeather city={city} lang="en" slug={slug} />;
+}
