@@ -30,7 +30,7 @@ class AppConfig {
   /// WEATHERVIO backend base (mirrors WeathervioApi.base) — the app routes its copilot
   /// LLM call through the backend's keyed passthrough so the Anthropic key lives ONLY
   /// in the backend, never in the app bundle.
-  static const String _apiBase = String.fromEnvironment(
+  static const String weatherApiBase = String.fromEnvironment(
     'WEATHERVIO_API',
     defaultValue: 'http://localhost:8080/api/v1',
   );
@@ -40,7 +40,7 @@ class AppConfig {
   /// provider directly (not recommended — would put the key in the bundle).
   static const String copilotLlmEndpoint = String.fromEnvironment(
     'COPILOT_LLM_ENDPOINT',
-    defaultValue: '$_apiBase/llm/anthropic',
+    defaultValue: '$weatherApiBase/llm/anthropic',
   );
 
   /// Sent as the `x-api-key` header. When the endpoint is the backend passthrough the
@@ -60,12 +60,37 @@ class AppConfig {
 
   /// Selects which copilot backend the app wires up. Recognised values:
   /// `auto` (default — LLM when a key is configured, else rule), `llm`, `rule`.
-  static const String copilotBackend =
-      String.fromEnvironment('COPILOT_BACKEND', defaultValue: 'auto');
+  static const String copilotBackend = String.fromEnvironment(
+    'COPILOT_BACKEND',
+    defaultValue: 'auto',
+  );
 
   /// True only when both an endpoint and a key are present. The LLM backend
   /// uses this to decide whether it may attempt a network call; otherwise it
   /// stays purely on the rule engine.
   static bool get isLlmConfigured =>
       copilotLlmEndpoint.isNotEmpty && copilotLlmApiKey.isNotEmpty;
+
+  /// Fails before the first widget is rendered if a production build would send
+  /// weather, location or copilot data over cleartext HTTP. Android also enforces
+  /// this in XML; this platform-independent check protects iOS/web and bad defines.
+  static void enforceSecureTransport({required bool release}) {
+    if (!release) return;
+    final endpoints = <String>[
+      weatherApiBase,
+      if (isLlmConfigured) copilotLlmEndpoint,
+    ];
+    final insecure = endpoints
+        .where((value) {
+          final uri = Uri.tryParse(value);
+          return uri != null && uri.scheme.toLowerCase() == 'http';
+        })
+        .toList(growable: false);
+    if (insecure.isNotEmpty) {
+      throw StateError(
+        'Release endpoints must use HTTPS. Insecure configuration: '
+        '${insecure.join(', ')}',
+      );
+    }
+  }
 }

@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'dio_client.dart';
-import '../utils/log.dart';
+import '../config/app_config.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 
 /// True when a release build would talk cleartext HTTP to the backend — a
@@ -14,19 +13,10 @@ bool cleartextBaseInRelease(String base, {required bool release}) =>
 /// uses). Every call is best-effort: on any failure the repository falls back to
 /// calling the weather providers directly, so the app works with or without it.
 class WeathervioApi {
-  static const base = String.fromEnvironment(
-    'WEATHERVIO_API',
-    defaultValue: 'http://localhost:8080/api/v1',
-  );
+  static const base = AppConfig.weatherApiBase;
 
   final DioClient client;
-  WeathervioApi(this.client) {
-    if (!_warned && cleartextBaseInRelease(base, release: kReleaseMode)) {
-      _warned = true;
-      logError('WeathervioApi', 'release build pointed at a cleartext base ($base) — set WEATHERVIO_API to an https:// URL');
-    }
-  }
-  static bool _warned = false;
+  WeathervioApi(this.client);
 
   /// Aggregated forecast from the backend (Open-Meteo + MET Norway consensus),
   /// or null if the backend is unreachable.
@@ -76,7 +66,9 @@ class WeathervioApi {
       final data = await client
           .getJson('$base/geocode', query: {'q': q})
           .timeout(const Duration(seconds: 4));
-      return (data as List).map((e) => GeoPlace.fromJson(e as Map<String, dynamic>)).toList();
+      return (data as List)
+          .map((e) => GeoPlace.fromJson(e as Map<String, dynamic>))
+          .toList();
     } catch (_) {
       return null;
     }
@@ -106,9 +98,14 @@ class WeathervioApi {
 
     final hourly = (d['hourly'] as List).map((h) {
       final m = h as Map<String, dynamic>;
-      return HourPoint(DateTime.parse(m['time'] as String), dbl(m['temperature']),
-          integer(m['weatherCode']), integer(m['precipitationProbability']),
-          m['isDay'] == true, dbl(m['windSpeed']));
+      return HourPoint(
+        DateTime.parse(m['time'] as String),
+        dbl(m['temperature']),
+        integer(m['weatherCode']),
+        integer(m['precipitationProbability']),
+        m['isDay'] == true,
+        dbl(m['windSpeed']),
+      );
     }).toList();
 
     final daily = (d['daily'] as List).map((day) {

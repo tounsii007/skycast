@@ -8,15 +8,30 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Release signing is read from an untracked `key.properties` (see
-// key.properties.example). When it's absent the build falls back to debug
-// signing so `flutter run --release` still works locally — but a PUBLISHABLE
-// build needs a real keystore: debug keys are public, so a debug-signed release
-// can be impersonated on update and is rejected by the Play Store.
+// SECURITY: release signing is read only from the untracked `key.properties`.
+// A release task fails during configuration when any value/keystore is missing;
+// it must never silently inherit Android's public debug certificate.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+val releaseStorePath = keystoreProperties.getProperty("storeFile")?.trim().orEmpty()
+val releaseSigningValuesPresent = listOf(
+    "keyAlias",
+    "keyPassword",
+    "storePassword",
+).all { !keystoreProperties.getProperty(it).isNullOrBlank() } &&
+    releaseStorePath.isNotEmpty() &&
+    rootProject.file(releaseStorePath).isFile
+val releaseTaskRequested = gradle.startParameter.taskNames.any {
+    it.contains("release", ignoreCase = true)
+}
+if (releaseTaskRequested && !releaseSigningValuesPresent) {
+    throw GradleException(
+        "Release signing is incomplete. Copy key.properties.example to key.properties " +
+            "and configure a real, existing release keystore.",
+    )
 }
 
 android {
@@ -43,10 +58,10 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
+            if (releaseSigningValuesPresent) {
                 keyAlias = keystoreProperties["keyAlias"] as String?
                 keyPassword = keystoreProperties["keyPassword"] as String?
-                storeFile = (keystoreProperties["storeFile"] as String?)?.let { file(it) }
+                storeFile = rootProject.file(releaseStorePath)
                 storePassword = keystoreProperties["storePassword"] as String?
             }
         }
@@ -54,11 +69,9 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            // SECURITY: never fall back to signingConfigs.debug. The guard above
+            // provides a clear error before Gradle can emit an unsafe release.
+            signingConfig = signingConfigs.getByName("release")
             // R8 code/resource shrinking. Plugins ship their own consumer rules;
             // proguard-rules.pro adds the few extras R8 can't infer (Gson for
             // flutter_local_notifications). Verify with `flutter build apk --release`.
