@@ -25,7 +25,8 @@ import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { airHistoryLanguages } from "@/lib/seo/air-history-i18n";
-import { floodLanguages } from "@/lib/seo/i18n-seo-pages";
+import { floodLanguages, summitLanguages } from "@/lib/seo/i18n-seo-pages";
+import { mountainSlugs } from "@/lib/seo/mountains";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { COUNTRY_CODES } from "@/lib/country-geo";
@@ -130,6 +131,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Mountain / altitude weather (⭐⭐⭐⭐) — global coverage (freezing level + winds aloft), same
   // substantial-city floor as air-quality.
   const mountain = topCities.map((p) => p.replace("/weather/", "/mountain-weather/"));
+  // Per-summit pages for named peaks (⭐⭐⭐⭐⭐) — the curated global mountain dataset. The hub
+  // plus one indexable page per summit; hreflang gated on SUMMIT_TRANSLATED (see sitemapHreflang).
+  const summits = ["/mountains", ...mountainSlugs().map((s) => `/mountains/${s}`)];
   // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
   // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
   // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
@@ -247,6 +251,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
     ["mountain-weather", 0.8, mountain],
+    ["mountains", 0.75, summits],
     ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
     ["flood-risk", 0.6, floodRisk],
@@ -312,6 +317,9 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // untranslated languages canonicalise back to English, so only English (+ x-default) and the
   // authored locales are advertised — mirroring each page's generateMetadata cluster exactly.
   if (path.startsWith("/flood-risk/") || path.startsWith("/river-weather/")) return floodLanguages(path, siteUrl);
+  // Per-summit /mountains pages gate on SUMMIT_TRANSLATED (English + authored translations only),
+  // mirroring each page's generateMetadata cluster exactly.
+  if (path === "/mountains" || path.startsWith("/mountains/")) return summitLanguages(path, siteUrl);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 

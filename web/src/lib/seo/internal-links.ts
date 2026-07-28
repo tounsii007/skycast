@@ -23,6 +23,7 @@ export const HOME_HUBS: HubLink[] = [
   { href: "/weather-compare", label: "Compare cities", desc: "Side-by-side forecasts for any two places" },
   { href: "/beach-weather", label: "Beach weather", desc: "Sea temperature, waves and tides worldwide" },
   { href: "/ski-weather", label: "Ski conditions", desc: "Snow depth and mountain weather by resort" },
+  { href: "/mountains", label: "Mountain weather", desc: "Summit forecasts & hiking scores for famous peaks" },
   { href: "/best-time-to-visit", label: "Best time to visit", desc: "Month-by-month climate for travel planning" },
   { href: "/climate", label: "Climate & averages", desc: "Long-term temperature and rainfall normals" },
   { href: "/aviation-weather", label: "Aviation weather", desc: "METAR, TAF and flight-category by airport" },

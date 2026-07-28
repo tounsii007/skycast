@@ -109,6 +109,18 @@ export function hasMountainData(value: unknown): boolean {
   return Array.isArray(days) && days.length >= 3;
 }
 
+/** Per-summit /mountains/<slug> pages need a summit-referenced current reading, a freezing-level
+ *  height and a multi-day outlook. Curated peaks all have known coordinates, so this fails only
+ *  when the upstream fetch dropped (429/null) — noindexing that transient thin cell. */
+export function hasSummitData(value: unknown): boolean {
+  const s = record(value);
+  if (!s) return false;
+  const now = record(s.now);
+  if (!now || !finite(now.summitTempC)) return false;
+  if (!finite(now.freezingLevelM)) return false;
+  return Array.isArray(s.days) && s.days.length >= 3 && Array.isArray(s.scoreHours) && s.scoreHours.length >= 6;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);
