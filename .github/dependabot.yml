@@ -1,0 +1,48 @@
+version: 2
+updates:
+  # SECURITY: weekly grouped PRs keep lockfiles and immutable Action SHAs fresh
+  # without creating one noisy pull request per transitive package.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    groups:
+      web-production:
+        dependency-type: production
+      web-development:
+        dependency-type: development
+    open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: /wetter-getter-frontend
+    schedule:
+      interval: weekly
+    groups:
+      wettergetter-production:
+        dependency-type: production
+      wettergetter-development:
+        dependency-type: development
+    open-pull-requests-limit: 10
+  - package-ecosystem: maven
+    directory: /api
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /api
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /wetter-getter-frontend
+    schedule:
+      interval: weekly
