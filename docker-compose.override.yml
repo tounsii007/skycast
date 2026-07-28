@@ -5,10 +5,8 @@
 # so a spike GCs instead of getting OOM-killed; the JVM auto-caps its heap to 75 % of ITS cgroup
 # limit (UseContainerSupport), so the api no longer claims 8 GB.
 #
-# Budget with the intended scale (frontend=2, backend=1):
-#   CPU  : pg 2.0 + api 1.0 + fe 2×1.0 + be 0.6 + proxy 0.3 + autoheal 0.1  = 6.0
-#   MEM  : pg 2304 + api 1638 + fe 2×1152 + be 640 + proxy 128 + autoheal 64 ≈ 6.9 GB
-#   RESV : pg 1792 + api 960 + fe 2×320 + be 224 …                          ≈ 3.6 GB guaranteed
+# SECURITY: the resource envelope now covers application services only. The removed
+# autoheal sidecar receives no budget because no container may mount the Docker socket.
 services:
   postgres:
     deploy:
@@ -64,11 +62,6 @@ services:
         # over plain HTTP). Memory 128→256M for the new immutable-asset edge cache (proxy_cache_path).
         limits: { cpus: "1.5", memory: 256M }
         reservations: { memory: 48M }
-  autoheal:
-    deploy:
-      resources:
-        limits: { cpus: "0.1", memory: 64M }
-        reservations: { memory: 16M }
   # Warmer is idle ~99 % of the time (sleeps 6 h between sweeps); the cap only bounds the burst,
   # and its reservation is tiny — so it does not meaningfully change the whole-stack budget above.
   warmer:

@@ -69,7 +69,9 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      # SECURITY: no known fallback password. Compose stops before startup when the
+      # operator has not supplied a deployment-specific credential.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     # Loopback-only publish: the host (loader/admin) can reach it; the internet cannot.
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
@@ -87,18 +89,25 @@ services:
   # REDIS — SHARED Next.js ISR / fetch cache across the frontend + backend replicas (cache-handler.cjs).
   # Dedicated to that one job, so it can be FLUSHed freely on deploy. Bounded (256 MB, LRU) and
   # ephemeral (no persistence needed — it's a cache; a cold Redis just re-fills on first render).
-  # On the edge network so the SSR tiers reach it as `redis:6379`.
+  # SECURITY: Redis has its own internal cache network and requires authentication;
+  # only the two Weathervio SSR roles can reach it as `redis:6379`.
   redis:
     image: redis:7-alpine
     container_name: skycast-redis
     logging: *default-logging
-    command: ["redis-server", "--maxmemory", "${REDIS_MAXMEMORY:-512mb}", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    command:
+      - sh
+      - -ec
+      - exec redis-server --maxmemory "${REDIS_MAXMEMORY:-512mb}" --maxmemory-policy allkeys-lru --save "" --appendonly no --requirepass "$${REDIS_PASSWORD}"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      # $$ defers expansion to the container so the password is not baked into the Compose model.
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
       interval: 5s
       timeout: 3s
       retries: 10
-    networks: [edge]
+    networks: [cache]
     restart: unless-stopped
 
   # API — shared Spring-Boot backend (/api/v1): the MANDATORY, SOLE data tier for BOTH
@@ -126,6 +135,8 @@ services:
       # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.
       # Set it (and the same value on the clients' x-api-key) to enable the copilot relay.
       COPILOT_RELAY_TOKEN: ${COPILOT_RELAY_TOKEN:-}
+      # SECURITY: finite denial-of-wallet backstop even if a client token is extracted.
+      COPILOT_RELAY_DAILY_BUDGET: ${COPILOT_RELAY_DAILY_BUDGET:-200}
       # SEO/places tier: the api OWNS the Postgres place set (JdbcTemplate) — it is the ONLY
       # process that talks to Postgres. Boot-resilient (Hikari initialization-fail-timeout=-1) so
       # a DB blip never fails startup; the /places endpoints degrade (empty/not-found) rather than
@@ -134,7 +145,7 @@ services:
       POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
     # edge: reachable via the nginx proxy (/api/v1/*). internal: reach postgres for the SEO tier.
     networks: [edge, internal]
@@ -160,6 +171,7 @@ services:
         NEXT_PUBLIC_WEATHERVIO_API: ${NEXT_PUBLIC_WEATHERVIO_API:-}
         # Presence at BUILD time bakes in the shared Redis ISR cacheHandler (value need not be
         # reachable during build). Same value set at runtime below, where `redis` IS reachable.
+        # Build only checks for presence; the runtime URL below carries authentication.
         REDIS_URL: redis://redis:6379
         # WEATHERVIO AdSense (namespaced so it never collides with the WetterGetter frontend's
         # own NEXT_PUBLIC_WETTERGETTER_ADSENSE_*). NEXT_PUBLIC_* is inlined at build time, so these
@@ -178,7 +190,8 @@ services:
       APP_ROLE: backend
       # Shared ISR/fetch cache across replicas (cache-handler.cjs). Falls back to per-instance memory
       # if redis is down, so it can never regress caching.
-      REDIS_URL: redis://redis:6379
+      # SECURITY: use a URL-safe random password (documented in .env.example).
+      REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
       # Headroom for SSR/ISR rendering. The former ~2.3 GB in-memory place set is gone (all place
       # data now lives in the Java api), so this is comfortable headroom, not a hard requirement.
       NODE_OPTIONS: --max-old-space-size=2048
@@ -188,6 +201,12 @@ services:
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
       SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      # SECURITY: nginx overwrites XFF with exactly one real client hop, so the app
+      # may enable per-client limits without accepting caller-supplied addresses.
+      WEATHERVIO_TRUSTED_PROXY: "true"
+      # Finite global ceilings protect an enabled paid weather key from denial-of-wallet.
+      WEATHERVIO_DATA_RPM: ${WEATHERVIO_DATA_RPM:-600}
+      WEATHERVIO_DATA_DAILY_MAX: ${WEATHERVIO_DATA_DAILY_MAX:-50000}
     env_file:
       - path: ./web/.env.local
         required: false
@@ -196,7 +215,7 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    networks: [edge]
+    networks: [edge, cache]
     restart: unless-stopped
 
   # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access; all data
@@ -210,25 +229,22 @@ services:
       - ./logs:/logs
     # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
     # A blocked event loop (any CPU-bound stall) makes even this static route time out, so the
-    # probe reliably catches a wedged process. Tightened to ~30 s detection (10 s × 3) so the
-    # autoheal sidecar can restart a stuck instance quickly. (The image also ships /api/healthz.)
+    # probe reliably catches a wedged process. The image also ships /api/healthz.
+    # SECURITY: recovery is delegated to the deployment orchestrator/host monitor; no container
+    # receives Docker's root-equivalent control socket merely to restart another container.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
       start_period: 20s
       retries: 3
-    # Watched by the autoheal sidecar: on `unhealthy`, the container is auto-restarted (Docker's
-    # own restart policy only fires on process EXIT, not on an unhealthy-but-alive wedge).
-    labels:
-      autoheal: "true"
     environment:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: frontend
       # Shared ISR/fetch cache across the (scaled) frontend replicas via Redis — a page rendered or
       # warmed on one replica is served warm by all. Redis-down → per-instance memory fallback.
-      REDIS_URL: redis://redis:6379
+      REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
       # Headroom for SSR/ISR rendering. No in-memory place set any more (all place data is in the
       # Java api), so this is comfortable headroom, not a hard requirement.
       NODE_OPTIONS: --max-old-space-size=2048
@@ -238,6 +254,7 @@ services:
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
       SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      WEATHERVIO_TRUSTED_PROXY: "true"
     env_file:
       - path: ./web/.env.local
         required: false
@@ -248,7 +265,7 @@ services:
         condition: service_healthy   # Java must be present to serve every view
       redis:
         condition: service_healthy   # shared ISR cache
-    networks: [edge]
+    networks: [edge, cache]
     restart: unless-stopped
 
   # WARMER — cache-warming sidecar (latency-audit rec.). Runs scripts/warm-cache.mjs on a loop
@@ -319,7 +336,7 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-6}
       DB_LOOKUP_CACHE_MAX: ${DB_LOOKUP_CACHE_MAX:-20000}
       NEXT_PUBLIC_SITE_URL: ${WETTERGETTER_SITE_URL:-https://wettergetter.de}
@@ -328,14 +345,14 @@ services:
         condition: service_healthy
       api:
         condition: service_started
-    labels:
-      autoheal: 'true'
     networks: [edge, internal]
     restart: unless-stopped
 
   proxy:
     container_name: skycast-proxy
-    image: nginx:1.27-alpine
+    # SECURITY: 1.30.4 contains the required 2026 `map`/regex memory-safety fixes;
+    # the immutable multi-arch digest also prevents registry tag retargeting.
+    image: nginx:1.30.4-alpine@sha256:97d490c12ba55b4946b01546d1c3ed324e8d41ab1c9fcb2a616aa470620e5b46
     logging: *default-logging
     # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
     # HTTP on it is redirected to HTTPS. Generate the local cert first:
@@ -361,35 +378,21 @@ services:
     networks: [edge]
     restart: unless-stopped
 
-  # AUTOHEAL — watches container health and restarts any container labelled `autoheal=true`
-  # that Docker reports `unhealthy`. This is the safety net for an event-loop wedge: Docker's
-  # `restart: unless-stopped` only restarts a container that EXITS, not one that is alive but
-  # stuck (100% CPU, HTTP timing out). Autoheal closes that gap — a stuck frontend is restarted
-  # within ~AUTOHEAL_INTERVAL of going unhealthy (~30 s detection + 5 s poll here), so users see
-  # a brief blip instead of a site-wide 504 until someone intervenes. Needs only the Docker
-  # socket (read-only); no app coupling.
-  autoheal:
-    image: willfarrell/autoheal:latest
-    container_name: skycast-autoheal
-    logging: *default-logging
-    restart: unless-stopped
-    environment:
-      AUTOHEAL_CONTAINER_LABEL: autoheal
-      AUTOHEAL_INTERVAL: "5"          # poll container health every 5 s
-      AUTOHEAL_START_PERIOD: "30"     # grace after a container (re)starts
-      AUTOHEAL_DEFAULT_STOP_TIMEOUT: "10"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-
 networks:
   # Public-facing tier: proxy <-> frontend/backend/api/wetter-getter.
   # (The proxy is the only published service.)
   edge:
     driver: bridge
-  # Private tier: {backend, wetter-getter} <-> postgres. Not reachable from the
-  # Weathervio frontend, the api aggregator, the proxy or outside.
+  # Private database tier. `internal` removes the default external gateway; only
+  # explicitly attached API/WetterGetter containers can reach PostgreSQL.
   internal:
     driver: bridge
+    internal: true
+  # SECURITY: authenticated Redis is additionally isolated from proxy, API,
+  # WetterGetter and warmer, reducing cache poisoning after a lateral compromise.
+  cache:
+    driver: bridge
+    internal: true
 
 volumes:
   skycast-pgdata:

@@ -81,13 +81,19 @@ Diese Werte für Produktion setzen:
 
 | Variable | Produktions-Wert |
 |---|---|
-| `POSTGRES_PASSWORD` | **starkes Passwort** (nicht `skycast`!) |
+| `POSTGRES_PASSWORD` | **starkes, eindeutiges Passwort** (Compose hat keinen Fallback) |
+| `REDIS_PASSWORD` | **URL-sicheres Zufallspasswort** für den isolierten Shared Cache |
 | `FRONTEND_PORT` | `443` (öffentlicher HTTPS-Port) |
 | `WETTERGETTER_SITE_URL` | `https://deine-domain.de` (für Sitemaps/OG/Canonical) |
 | `NEXT_PUBLIC_WEATHERVIO_API` | optional: `https://weathervio-domain/api/v1` (nur wenn Weathervio öffentlich genutzt wird) |
 
 > `POSTGRES_HOST` bleibt wie in `.env.example` — die App-Container erreichen die DB
 > intern über den Service-Namen `postgres` (in `docker-compose.yml` fest verdrahtet).
+
+> **Bestehendes PostgreSQL-Volume:** Das Ändern von `POSTGRES_PASSWORD` in `.env`
+> ändert nicht automatisch das bereits initialisierte Datenbankkonto. Vor dem Neustart
+> zuerst als Administrator `ALTER ROLE skycast WITH PASSWORD '<neuer-wert>';` ausführen
+> und erst danach denselben Wert in `.env` setzen. So bleiben Anwendung und Volume synchron.
 
 ---
 

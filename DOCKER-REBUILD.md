@@ -8,10 +8,12 @@ Set-Location C:\projects\skycast-suite
 
 ## Voraussetzung
 
-In `.env` muss ein nicht leerer `SKYCAST_INTERNAL_API_TOKEN` gesetzt sein:
+In `.env` müssen der interne Token sowie eindeutige Datenbank-/Cache-Passwörter gesetzt sein:
 
 ```dotenv
 SKYCAST_INTERNAL_API_TOKEN=<64-stelliger-zufälliger-wert>
+POSTGRES_PASSWORD=<starkes-eindeutiges-passwort>
+REDIS_PASSWORD=<url-sicheres-zufallspasswort>
 ```
 
 Falls noch kein Token vorhanden ist:
@@ -92,6 +94,8 @@ foreach ($service in @("api", "backend", "frontend", "warmer")) {
 ## Sicherheit
 
 - Den Token niemals in Logs, Tickets, Chats oder Git veröffentlichen.
+- PostgreSQL- und Redis-Passwörter ebenfalls niemals einchecken; Compose verweigert
+  den Start, wenn einer dieser sicherheitskritischen Werte fehlt.
 - Die lokale `.env` ist von Git ausgeschlossen.
 - Nicht `docker compose down -v` ausführen: `-v` würde auch das PostgreSQL-Datenvolume entfernen.
 - Die oben verwendeten Befehle erhalten das PostgreSQL-Datenvolume.
