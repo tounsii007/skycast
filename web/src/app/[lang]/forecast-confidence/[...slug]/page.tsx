@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getEnsembleCached } from "@/lib/seo/ensemble-cached";
+import { hasEnsembleData } from "@/lib/seo/data-quality";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { ForecastConfidence } from "@/components/seo/ForecastConfidence";
+
+export const revalidate = 3600;
+
+interface Props {
+  params: Promise<{ lang: string; slug: string[] }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) return { title: "Forecast confidence — not found" };
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Forecast confidence — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps(lang, "confidence.metaTitle", { city: city.name });
+  const description = ps(lang, "confidence.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/forecast-confidence/");
+  const canonical = `${SITE_URL}/${lang}${path}`;
+  const data = await getEnsembleCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasEnsembleData(data));
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title) },
+  };
+}
+
+export default async function LocalizedForecastConfidencePage({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <ForecastConfidence city={city} lang={lang} slug={slug} />;
+}

@@ -179,6 +179,12 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/weather-map", label: "Live radar map" },
   ],
+  confidence: [
+    { href: "/long-range-forecast", label: "Long-range outlook" },
+    { href: "/hourly-weather", label: "Hourly forecast" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/weather-map", label: "Live radar map" },
+  ],
 };
 
 /** Deep-link target for a popular city under a given view. /hourly has a per-city leaf
@@ -199,6 +205,7 @@ export function viewCityTarget(view: string, path: string): string {
   if (view === "farming") return path.replace("/weather/", "/farming-weather/");
   if (view === "surf") return path.replace("/weather/", "/surf-weather/");
   if (view === "windenergy") return path.replace("/weather/", "/wind-energy/");
+  if (view === "confidence") return path.replace("/weather/", "/forecast-confidence/");
   return path;
 }
 

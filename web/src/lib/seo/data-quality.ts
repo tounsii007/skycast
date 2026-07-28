@@ -221,6 +221,22 @@ export function hasWindEnergyData(value: unknown): boolean {
   return usableHours >= 6;
 }
 
+/** Forecast-confidence pages need a real multi-member ensemble (so the spread is meaningful, not a
+ *  single control run) and a multi-day series carrying a temperature spread, so a location the
+ *  ensemble model cannot resolve is noindexed rather than thin-indexed. */
+export function hasEnsembleData(value: unknown): boolean {
+  const en = record(value);
+  if (!en) return false;
+  if (!finite(en.memberCount) || (en.memberCount as number) < 5) return false;
+  const days = en.days;
+  if (!Array.isArray(days) || days.length < 3) return false;
+  const usableDays = days.filter((item) => {
+    const d = record(item);
+    return !!d && typeof d.date === "string" && finite(d.tHighMedian) && finite(d.tSpread);
+  }).length;
+  return usableDays >= 3;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

@@ -400,6 +400,51 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  confidence: {
+    app: {
+      name: "Forecast Confidence",
+      path: "/forecast-confidence",
+      description:
+        "How reliable is the forecast? This view reads the Open-Meteo GEFS ensemble — a whole set of model members — and measures the spread between them: a temperature uncertainty cone, rain probability from member agreement, and a day-by-day confidence rating for any location worldwide.",
+      features: [
+        "Ensemble spread (member agreement)",
+        "Temperature uncertainty cone (p10–p90)",
+        "Rain probability from members",
+        "Day-by-day confidence rating",
+        "Global GEFS ensemble coverage",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Every forecast is a best guess, and some days it is a surer guess than others. Instead of one model run, this view reads a whole ensemble of members — slightly different starting points run in parallel — and measures how much they agree. When the members cluster tightly the forecast is reliable; when they fan out, treat it with caution. All from the Open-Meteo GEFS ensemble, worldwide. Three things to check:",
+        groups: [
+          { label: "Confidence & spread", text: "A high/medium/low confidence read for the coming days, from the spread between ensemble members — the p10–p90 range of the daily high. A tight range means the models agree; a wide one means real uncertainty." },
+          { label: "Temperature uncertainty cone", text: "The median daily high and low with a shaded band showing the p10–p90 member range, so you can see exactly which days are nailed down and which are still open." },
+          { label: "Rain agreement", text: "The share of members that produce a wet day — a probability straight from model agreement rather than a single run, plus the median rainfall the ensemble expects." },
+        ],
+      },
+      de: {
+        lead: "Jede Vorhersage ist eine beste Schätzung — an manchen Tagen eine sicherere als an anderen. Statt eines einzelnen Modelllaufs liest diese Ansicht ein ganzes Ensemble von Membern — leicht unterschiedliche Startpunkte, parallel gerechnet — und misst, wie stark sie übereinstimmen. Liegen die Member eng beieinander, ist die Vorhersage verlässlich; fächern sie auf, ist Vorsicht geboten. Alles aus dem Open-Meteo-GEFS-Ensemble, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Konfidenz & Streuung", text: "Eine Hoch/Mittel/Niedrig-Konfidenz für die kommenden Tage, aus der Streuung zwischen den Membern — dem p10–p90-Bereich der Tageshöchsttemperatur. Ein enger Bereich heißt Übereinstimmung; ein weiter echte Unsicherheit." },
+          { label: "Temperatur-Unsicherheitskorridor", text: "Die mediane Tageshöchst- und Tiefsttemperatur mit einem schattierten Band für den p10–p90-Member-Bereich — so sieht man genau, welche Tage feststehen und welche noch offen sind." },
+          { label: "Regen-Übereinstimmung", text: "Der Anteil der Member, die einen nassen Tag erzeugen — eine Wahrscheinlichkeit direkt aus der Modellübereinstimmung statt aus einem Einzellauf, plus der vom Ensemble erwartete mediane Niederschlag." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is a weather ensemble?", a: "Instead of running the forecast model once, an ensemble runs it many times from slightly different starting conditions, giving a set of plausible outcomes (members). If the members agree, the atmosphere is predictable and confidence is high; if they diverge, small differences are growing fast and the forecast is genuinely uncertain. This view uses the GEFS ensemble via Open-Meteo." },
+        { q: "How should I read the confidence rating?", a: "It comes from the spread of the daily high across ensemble members — the p10–p90 range. A spread under ~2.5 °C is high confidence, up to ~5 °C is medium, and wider than that is low. High confidence means the number is trustworthy; low means treat the headline forecast as one of several plausible outcomes." },
+        { q: "Is the rain probability the same as on a normal forecast?", a: "It is derived the honest way: the share of ensemble members that produce a wet day at this location. A 70% probability means roughly 7 in 10 members rain — a direct measure of model agreement, not a single run's yes/no. The median expected rainfall is shown alongside it." },
+      ],
+      de: [
+        { q: "Was ist ein Wetter-Ensemble?", a: "Statt das Vorhersagemodell einmal zu rechnen, rechnet ein Ensemble es vielfach aus leicht unterschiedlichen Anfangsbedingungen und liefert eine Menge plausibler Ergebnisse (Member). Stimmen die Member überein, ist die Atmosphäre vorhersagbar und die Konfidenz hoch; divergieren sie, wachsen kleine Unterschiede schnell und die Vorhersage ist wirklich unsicher. Diese Ansicht nutzt das GEFS-Ensemble über Open-Meteo." },
+        { q: "Wie lese ich die Konfidenz-Bewertung?", a: "Sie stammt aus der Streuung der Tageshöchsttemperatur über die Ensemble-Member — dem p10–p90-Bereich. Eine Streuung unter ~2,5 °C ist hohe Konfidenz, bis ~5 °C mittlere, breiter niedrige. Hohe Konfidenz heißt, die Zahl ist verlässlich; niedrige heißt, die Kernvorhersage ist eines von mehreren plausiblen Ergebnissen." },
+        { q: "Ist die Regenwahrscheinlichkeit dieselbe wie in einer normalen Vorhersage?", a: "Sie wird ehrlich abgeleitet: als Anteil der Ensemble-Member, die an diesem Ort einen nassen Tag erzeugen. 70 % bedeutet, rund 7 von 10 Membern lassen es regnen — ein direktes Maß der Modellübereinstimmung, nicht das Ja/Nein eines Einzellaufs. Der mediane erwartete Niederschlag steht daneben." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",
