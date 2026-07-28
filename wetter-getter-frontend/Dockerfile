@@ -8,13 +8,13 @@
 # syntax=docker/dockerfile:1
 
 # --- deps: install with a clean, reproducible lockfile ----------------------
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # --- build: compile the Next standalone server ------------------------------
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # ipv4first: next/font/google lädt die Inter-woff2 beim Build von fonts.gstatic.com;
@@ -42,7 +42,7 @@ COPY . .
 RUN npm run build
 
 # --- runner: minimal image, non-root ----------------------------------------
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
