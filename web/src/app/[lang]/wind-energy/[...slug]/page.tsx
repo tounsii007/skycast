@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getWindEnergyCached } from "@/lib/seo/wind-energy-cached";
+import { hasWindEnergyData } from "@/lib/seo/data-quality";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { WindEnergy } from "@/components/seo/WindEnergy";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ lang: string; slug: string[] }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) return { title: "Wind-energy weather — not found" };
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Wind-energy weather — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps(lang, "windenergy.metaTitle", { city: city.name });
+  const description = ps(lang, "windenergy.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/wind-energy/");
+  const canonical = `${SITE_URL}/${lang}${path}`;
+  const data = await getWindEnergyCached(city.lat, city.lon);
+  const robots = cityDataRobots(city, hasWindEnergyData(data));
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(city.name, country, lang, title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang, title) },
+  };
+}
+
+export default async function LocalizedWindEnergyPage({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <WindEnergy city={city} lang={lang} slug={slug} />;
+}

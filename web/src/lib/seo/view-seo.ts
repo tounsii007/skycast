@@ -355,6 +355,51 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  windenergy: {
+    app: {
+      name: "Wind Energy",
+      path: "/wind-energy",
+      description:
+        "Wind-energy weather for any location worldwide: wind speed and direction at 10/80/120/180 m, gusts, and an estimated capacity factor for a generic onshore turbine from a standard power curve, plus a 7-day generation outlook.",
+      features: [
+        "Hub-height wind (10/80/120/180 m)",
+        "Vertical wind profile (shear)",
+        "Turbine power curve & capacity factor",
+        "Gusts & dominant direction",
+        "7-day generation outlook",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "Wind energy is all about the wind at hub height, not at the ground: a modern turbine's rotor sits 100–180 m up, where the wind is stronger and steadier than the breeze you feel. This view reads the wind speed and direction at 10, 80, 120 and 180 m, then runs the hub-height wind through a generic onshore turbine's power curve to estimate a capacity factor. Every figure is live from Open-Meteo, worldwide. Three things to check:",
+        groups: [
+          { label: "Wind profile by height", text: "Wind speed at each level from 10 m up to 180 m — the vertical shear that shows why turbines are tall and how much stronger the wind is at the rotor than at the surface." },
+          { label: "Power curve & capacity factor", text: "Where the current hub-height wind sits on a turbine's power curve: nothing below the cut-in speed, a steep cubic climb to rated output, full output on the plateau, and a shutdown above the cut-out speed." },
+          { label: "Generation outlook", text: "A 7-day outlook of the daily mean capacity factor and hub wind, so windy, high-yield spells and calms are visible at a glance." },
+        ],
+      },
+      de: {
+        lead: "Windenergie hängt am Wind in Nabenhöhe, nicht am Boden: Der Rotor einer modernen Anlage sitzt in 100–180 m Höhe, wo der Wind stärker und stetiger weht als die Brise, die man am Boden spürt. Diese Ansicht liest Windgeschwindigkeit und -richtung in 10, 80, 120 und 180 m und schickt den Nabenhöhen-Wind durch die Leistungskurve einer generischen Onshore-Anlage, um einen Kapazitätsfaktor zu schätzen. Alle Werte kommen live von Open-Meteo, weltweit. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Windprofil nach Höhe", text: "Windgeschwindigkeit je Ebene von 10 m bis 180 m — die vertikale Scherung, die zeigt, warum Anlagen so hoch sind und um wie viel stärker der Wind am Rotor als am Boden weht." },
+          { label: "Leistungskurve & Kapazitätsfaktor", text: "Wo der aktuelle Nabenhöhen-Wind auf der Leistungskurve liegt: nichts unterhalb der Einschaltgeschwindigkeit, ein steiler kubischer Anstieg zur Nennleistung, volle Leistung auf dem Plateau und Abschaltung oberhalb der Abschaltgeschwindigkeit." },
+          { label: "Ertrags-Ausblick", text: "Ein 7-Tage-Ausblick auf den täglichen mittleren Kapazitätsfaktor und Nabenwind, damit windige Ertragsphasen und Flauten auf einen Blick sichtbar sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is a capacity factor?", a: "It is the share of a turbine's nameplate output it actually produces, given the wind. At 40% the turbine is generating 40% of its maximum. It comes from running the hub-height wind through a generic power curve: below ~3 m/s there is nothing, output climbs steeply to rated at ~12 m/s, and above ~25 m/s the turbine shuts down to protect itself." },
+        { q: "Why use the wind at 120 m rather than at the surface?", a: "A turbine's rotor sweeps roughly 100–180 m up, where the wind is markedly stronger than at the 10 m level a weather app usually shows — because friction with the ground slows the surface wind. Wind power scales with the cube of speed, so that difference is decisive, which is why this view reads the wind at hub height." },
+        { q: "Is this tied to a specific wind farm?", a: "No — it is a generic modern onshore turbine power curve applied to the model wind at this location, so it is an indicative capacity factor, not the output of a particular machine. A real farm's turbines, hub height and siting would shift the numbers, but the profile and outlook still show when the wind is good." },
+      ],
+      de: [
+        { q: "Was ist ein Kapazitätsfaktor?", a: "Er ist der Anteil der Nennleistung, den eine Anlage bei gegebenem Wind tatsächlich erzeugt. Bei 40 % liefert die Anlage 40 % ihres Maximums. Er entsteht, indem der Nabenhöhen-Wind durch eine generische Leistungskurve läuft: unter ~3 m/s nichts, steiler Anstieg bis zur Nennleistung bei ~12 m/s, und über ~25 m/s schaltet die Anlage zum Selbstschutz ab." },
+        { q: "Warum der Wind in 120 m statt am Boden?", a: "Der Rotor einer Anlage überstreicht rund 100–180 m Höhe, wo der Wind deutlich stärker weht als in den 10 m, die eine Wetter-App meist zeigt — weil die Reibung am Boden den bodennahen Wind bremst. Windleistung skaliert mit der dritten Potenz der Geschwindigkeit, daher ist dieser Unterschied entscheidend, und diese Ansicht liest den Wind in Nabenhöhe." },
+        { q: "Bezieht sich das auf einen bestimmten Windpark?", a: "Nein — es ist die Leistungskurve einer generischen modernen Onshore-Anlage, angewandt auf den Modellwind an diesem Ort, also ein indikativer Kapazitätsfaktor, nicht die Leistung einer konkreten Maschine. Anlagentyp, Nabenhöhe und Standort eines echten Parks würden die Zahlen verschieben, doch Profil und Ausblick zeigen weiterhin, wann der Wind gut ist." },
+      ],
+    },
+  },
   aviation: {
     app: {
       name: "Aviation Weather",

@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+
+export const revalidate = 86400;
+
+const HUB_PATH = "/wind-energy";
+const ogImage = [
+  {
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Wind Energy")}&title=${encodeURIComponent("Wind-energy weather")}&subtitle=${encodeURIComponent("Hub-height wind · capacity factor · 7-day generation outlook")}`,
+    width: 1200,
+    height: 630,
+    alt: ps("en", "windenergy.hubMetaTitle"),
+  },
+];
+
+export function generateMetadata(): Metadata {
+  const title = ps("en", "windenergy.hubMetaTitle");
+  const description = ps("en", "windenergy.hubMetaDesc");
+  const canonical = `${SITE_URL}${HUB_PATH}`;
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: pathHreflang(HUB_PATH, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogImage },
+    twitter: { card: "summary_large_image", title, description, images: ogImage },
+  };
+}
+
+export default function WindEnergyHubPage() {
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="windenergy" />
+      <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
+        <Link href="/" className="transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{ps("en", "windenergy.breadcrumb")}</span>
+      </nav>
+      <header className="mb-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps("en", "windenergy.hubH1")}</h1>
+        <p className="mt-0.5 text-sm text-ink-soft">{ps("en", "windenergy.hubTagline")}</p>
+      </header>
+      <ViewIntro view="windenergy" lang="en" />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="windenergy" lang="en" />
+      <ViewExplore view="windenergy" lang="en" />
+    </div>
+  );
+}

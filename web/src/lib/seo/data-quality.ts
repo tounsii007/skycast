@@ -203,6 +203,24 @@ export function hasSurfData(value: unknown): boolean {
   return validHours >= 6;
 }
 
+/** Wind-energy pages need a real current hub-height wind, a usable multi-hour hub-wind series and a
+ *  multi-day outlook, so a location the model cannot resolve is noindexed rather than thin-indexed.
+ *  Global coverage, so this passes almost everywhere. */
+export function hasWindEnergyData(value: unknown): boolean {
+  const we = record(value);
+  if (!we) return false;
+  const cur = record(we.current);
+  const hours = we.hours;
+  const days = we.days;
+  if (!cur || !finite(cur.hubWindKmh)) return false;
+  if (!Array.isArray(hours) || !Array.isArray(days) || days.length < 3) return false;
+  const usableHours = hours.filter((item) => {
+    const h = record(item);
+    return !!h && typeof h.time === "string" && finite(h.hubWindKmh);
+  }).length;
+  return usableHours >= 6;
+}
+
 /** Ski detail pages remain useful off-season, but still require a multi-day mountain forecast. */
 export function hasSnowData(value: unknown): boolean {
   const snow = record(value);

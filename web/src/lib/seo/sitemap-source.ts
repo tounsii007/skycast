@@ -137,6 +137,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const farming = topCities.map((p) => p.replace("/weather/", "/farming-weather/"));
   // Surf is coastal-only in practice; page-level robots noindex inland cells (hasSurfData).
   const surf = topCities.map((p) => p.replace("/weather/", "/surf-weather/"));
+  // Wind-energy per-city pages (hub-height wind + capacity factor) — global forecast coverage.
+  const windenergy = topCities.map((p) => p.replace("/weather/", "/wind-energy/"));
   // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
   // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
   // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
@@ -259,6 +261,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["heat-stress", 0.7, heatstress],
     ["farming-weather", 0.7, farming],
     ["surf-weather", 0.7, surf],
+    ["wind-energy", 0.7, windenergy],
     ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
     ["flood-risk", 0.6, floodRisk],
