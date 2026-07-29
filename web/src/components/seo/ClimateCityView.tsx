@@ -1,0 +1,247 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { resolveCityLoose } from "@/lib/db/seo";
+import { getClimateCached } from "@/lib/seo/climate-cached";
+import { hasClimateData } from "@/lib/seo/climate-quality";
+import type { ClimateRecord } from "@/lib/climate";
+import { tempColor, fmtNum } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+
+const round = (n: number) => Math.round(n);
+const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "short", timeZone: "UTC" }));
+const monthsLong = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "long", timeZone: "UTC" }));
+const fmtDateLoc = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Page metadata for /climate/<city> in `lang`. Indexable pages emit a gated hreflang cluster; a
+ *  language with no native copy canonicalises onto the English URL (hasClimateCityLocale). */
+export async function climateCityMetadata(slug: string, lang: PageLang): Promise<Metadata> {
+  const r = await resolveCityLoose([slug]);
+  if (!r) return { title: "Climate — location not found" };
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
+  const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
+  const cityLoc = localizedCity(r.city.name, lang);
+  const title = p("climate.city.metaTitle", { city: cityLoc });
+  const description = p("climate.city.metaDesc", { city: cityLoc, country });
+  const enPath = `/climate/${citySlug(r.city)}`;
+  const translated = lang !== "en" && hasClimateCityLocale(lang);
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
+  const robots = cityDataRobots(r.city, hasClimateData(clim));
+  const images = ogCityImage(cityLoc, country, lang, title);
+  return {
+    title,
+    description,
+    robots,
+    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasClimateCityLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export async function ClimateCityView({ slug, lang }: { slug: string; lang: PageLang }) {
+  const r = await resolveCityLoose([slug]);
+  if (!r) notFound();
+  const { city } = r;
+  const bcp = BCP47[lang];
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const rtl = isRtlLang(lang);
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityLoc = localizedCity(city.name, lang);
+  const num = (n: number, digits = 0) => fmtNum(n, bcp, { maximumFractionDigits: digits });
+  const MONTHS_SHORT = monthsShort(bcp);
+  const MONTHS_LONG = monthsLong(bcp);
+
+  const year = new Date().getUTCFullYear();
+  const clim = await getClimateCached(city.lat, city.lon, year);
+  const cSlug = citySlug(city);
+
+  // No ERA5 data → graceful fallback (never a 404 on a transient upstream failure).
+  if (!clim || !hasClimateData(clim)) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
+      placeLd(city, prefix),
+      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    ]);
+    return (
+      <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+        <SetPagePlace name={city.name} countryCode={city.countryCode} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+          <Link href={prefix || "/"} className="transition hover:text-ink">{p("climate.city.home")}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-ink-soft">{p("climate.city.crumb")}</span>
+        </nav>
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
+        </header>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
+          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const temps = clim.monthlyTempNormal;
+  const valid = temps.map((t, m) => ({ t, m })).filter((x): x is { t: number; m: number } => x.t != null);
+  const warmest = valid.reduce((a, b) => (b.t > a.t ? b : a), valid[0]);
+  const coolest = valid.reduce((a, b) => (b.t < a.t ? b : a), valid[0]);
+  const bars = temps.map((t, m) => ({ label: MONTHS_SHORT[m], value: t != null ? round(t) : 0, color: t != null ? tempColor(t) : "#5b6b8c" }));
+
+  const anomaly = clim.annualAnomaly;
+  const anomalyText = Number.isFinite(anomaly)
+    ? p("climate.city.anomaly", { year, val: num(Math.abs(anomaly), 1), dir: anomaly >= 0 ? p("climate.city.above") : p("climate.city.below"), baseline: clim.baseline })
+    : "";
+  const summary = p("climate.city.summary", {
+    city: cityLoc, country,
+    warmMonth: MONTHS_LONG[warmest.m], warmT: num(warmest.t),
+    coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t),
+    anomaly: anomalyText, baseline: clim.baseline,
+  });
+
+  const records: Array<{ label: string; rec: ClimateRecord | null; unit: string; accent: string }> = [
+    { label: p("climate.city.rec.hottest"), rec: clim.warmest, unit: "°C", accent: ACCENTS.bad },
+    { label: p("climate.city.rec.coldest"), rec: clim.coldest, unit: "°C", accent: "#56b4e9" },
+    { label: p("climate.city.rec.wettest"), rec: clim.wettest, unit: " mm", accent: ACCENTS.mod },
+    { label: p("climate.city.rec.warmestNight"), rec: clim.warmestNight, unit: "°C", accent: ACCENTS.warn },
+  ];
+
+  const td = clim.thresholdNormal;
+  const dayStats = [
+    { label: p("climate.city.day.hot"), sub: "max ≥ 30 °C", n: td.hot },
+    { label: p("climate.city.day.summer"), sub: "max ≥ 25 °C", n: td.summer },
+    { label: p("climate.city.day.frost"), sub: "min < 0 °C", n: td.frost },
+    { label: p("climate.city.day.tropical"), sub: "min ≥ 20 °C", n: td.tropicalNights },
+    { label: p("climate.city.day.ice"), sub: "max < 0 °C", n: td.ice },
+  ].filter((d) => d.n >= 1);
+  const trend = clim.trend;
+
+  const faqs = [
+    { q: p("climate.city.faq.climateQ", { city: cityLoc }), a: summary },
+    { q: p("climate.city.faq.hottestQ", { city: cityLoc }), a: p("climate.city.faq.hottestA", { city: cityLoc, month: MONTHS_LONG[warmest.m], t: num(warmest.t) }) },
+    ...(td.hot >= 1 ? [{ q: p("climate.city.faq.hotDaysQ", { city: cityLoc }), a: p("climate.city.faq.hotDaysA", { city: cityLoc, n: num(Math.round(td.hot)), baseline: clim.baseline }) }] : []),
+    ...(trend ? [{ q: p("climate.city.faq.warmerQ", { city: cityLoc }), a: p("climate.city.faq.warmerA", { city: cityLoc, firstYear: trend.firstYear, slope: num(trend.slopePerDecade, 2), total: num(trend.totalChange, 1) }) }] : []),
+  ];
+  const ld = jsonLdScript([
+    trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
+    placeLd(city, prefix),
+    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    datasetLd({
+      name: `${city.name} climate normals — monthly temperature & precipitation`,
+      description: `Monthly average temperature and precipitation for ${city.name}, ${countryName(city.countryCode)}, derived from the last 10 years of ERA5 reanalysis climate data.`,
+      path: `${prefix}/climate/${cSlug}`,
+      temporalCoverage: "P10Y",
+      spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
+      variables: ["Average air temperature (°C)", "Monthly precipitation (mm)"],
+      dateModified: new Date().toISOString(),
+    }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{p("climate.city.home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{p("climate.city.crumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>
+        <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label={p("climate.city.records")}>
+        <h2 className="text-sm font-semibold text-ink">{p("climate.city.records")}</h2>
+        <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {records.map(({ label, rec, unit, accent }) => (
+            <div key={label} className="inset-surface rounded-2xl px-3 py-3">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
+              {rec ? (
+                <>
+                  <dd className="tnum mt-1 text-lg font-semibold" style={{ color: accent }}>{num(rec.value)}{unit}</dd>
+                  <dd className="text-[10px] text-ink-dim">{fmtDateLoc(rec.date, bcp)}</dd>
+                </>
+              ) : (<dd className="mt-1 text-sm text-ink-dim">—</dd>)}
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {dayStats.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.typicalYear", { city: cityLoc })}>
+          <h2 className="text-sm font-semibold text-ink">{p("climate.city.typicalYear", { city: cityLoc })}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline: clim.baseline })}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {dayStats.map((d) => (
+              <div key={d.label} className="inset-surface rounded-2xl p-3">
+                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{d.label}</dt>
+                <dd className="tnum mt-0.5 text-xl font-bold text-ink">{num(Math.round(d.n))}<span className="ml-1 text-xs font-normal text-ink-dim">{p("climate.city.perYear")}</span></dd>
+                <dd className="text-[11px] text-ink-soft">{d.sub}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {trend && (
+        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.warmingTrend")}>
+          <h2 className="text-sm font-semibold text-ink">{p("climate.city.warmingTrend")}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-soft">
+            {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
+          </p>
+          <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-white/15 transition hover:bg-white/15">
+            {p("climate.city.projected", { city: cityLoc })}
+          </Link>
+        </section>
+      )}
+
+      <section className="rounded-3xl glass p-5" aria-label={p("climate.city.howCalc")}>
+        <h2 className="text-sm font-semibold text-ink">{p("climate.city.howCalc")}</h2>
+        <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("climate.city.methodology", { baseline: clim.baseline })}</p>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}/climate/${cSlug}/future`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
+          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+        </div>
+      </section>
+      <AdInArticle />
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{p("climate.city.footer")}</Link>
+    </div>
+  );
+}

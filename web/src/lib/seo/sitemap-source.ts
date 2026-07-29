@@ -23,6 +23,7 @@ import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
+import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
@@ -240,8 +241,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     if (climSeen.has(s)) continue;
     climSeen.add(s);
     climate.push(`/climate/${s}`);
-    // climate-risk has full per-city /<lang> twins, so its URLs are localizable (hreflang
-    // alternates on ONE entry) — unlike /climate, which stays English-consolidated per city.
+    // Both /climate-risk/<city> and /climate/<city> now have per-city /<lang> twins; their hreflang
+    // alternates are emitted on ONE entry via sitemapHreflang (climate-risk uniformly, /climate
+    // gated on hasClimateCityLocale as its native copy lands).
     climateRisk.push(`/climate-risk/${s}`);
     localizable.add(`/climate-risk/${s}`);
     for (const seg of CLIMATE_CHANGE_SEGS) climateChange.push(`/climate/${s}/${seg}`);
@@ -351,9 +353,14 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
     return localizedHreflang(path, siteUrl, hasBestTimeLocale);
   // Climate-change sub-pages (/climate/<city>/{future,temperature-change,heat-risk,rainfall-change}):
   // gate on the translated-locale set so a language is listed only once its native dictionary lands
-  // (matches the on-page localizedHreflang cluster). The bare /climate/<city> parent is EN-only.
+  // (matches the on-page localizedHreflang cluster). The bare /climate/<city> parent is handled by
+  // the rule just below it.
   if (/^\/climate\/[^/]+\/(future|temperature-change|heat-risk|rainfall-change)$/.test(path))
     return localizedHreflang(path, siteUrl, hasClimateLocale);
+  // Bare per-city climate page (/climate/<city>): gate on its OWN translated-locale set, so a
+  // language is advertised only once its native copy lands (matches climateCityMetadata). Placed
+  // after the change-sub-page rule so the 3-segment paths above match first.
+  if (/^\/climate\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasClimateCityLocale);
   // Air-quality-history gates on its OWN authored-translation set (AIR_HISTORY_TRANSLATED):
   // untranslated languages canonicalise back to English, so only English (+ x-default) and the
   // authored locales are advertised — mirroring exactly the page's generateMetadata cluster.

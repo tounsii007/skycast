@@ -16,6 +16,7 @@ import { SURFSPOT_WIND_LOCALES } from "./surfspot-wind-locales";
 import { SURFSPOT_EXTRA_LOCALES } from "./surfspot-extra-locales";
 import { SURFSPOT_CURRENT_LOCALES } from "./surfspot-current-locales";
 import { SURFSPOT_SST_LOCALES } from "./surfspot-sst-locales";
+import { CLIMATE_CITY_LOCALES } from "./climate-city-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -521,6 +522,48 @@ const EN: Record<string, string> = {
   "surfspot.hubH1": "Surf spots worldwide",
   "surfspot.hubTagline": "Wave height, swell and sea state for the world's best-known breaks.",
   "surfspot.hubIntro": "Named surf breaks with their own live sea state and 5-day wave outlook — the swell that makes rideable waves split from the local wind-wave chop, the water temperature that decides your wetsuit, and each break's type and skill level. Pick a break to see its surf report.",
+  // Per-city climate page (/climate/<city>). English canonical; localized via CLIMATE_CITY_LOCALES.
+  "climate.city.metaTitle": "{city} Climate — Monthly Averages, Records & Trends",
+  "climate.city.metaDesc": "The climate of {city}, {country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.",
+  "climate.city.home": "Home",
+  "climate.city.crumb": "Climate",
+  "climate.city.h1": "Climate of {city}, {country}",
+  "climate.city.summary": "The climate of {city}, {country}: the warmest month is {warmMonth} (avg {warmT} °C) and the coolest is {coolMonth} (avg {coolT} °C). {anomaly}Monthly averages and all-time records below are computed from {baseline} ERA5 reanalysis.",
+  "climate.city.anomaly": "{year} has been running {val} °C {dir} the {baseline} average. ",
+  "climate.city.above": "above",
+  "climate.city.below": "below",
+  "climate.city.avgMonthly": "Average monthly temperature",
+  "climate.city.records": "Records (last 10 years)",
+  "climate.city.rec.hottest": "Hottest day",
+  "climate.city.rec.coldest": "Coldest day",
+  "climate.city.rec.wettest": "Wettest day",
+  "climate.city.rec.warmestNight": "Warmest night",
+  "climate.city.typicalYear": "A typical year in {city}",
+  "climate.city.typicalIntro": "How many days each year, averaged over the {baseline} baseline, cross the temperature thresholds meteorologists watch:",
+  "climate.city.day.hot": "Hot days",
+  "climate.city.day.summer": "Summer days",
+  "climate.city.day.frost": "Frost nights",
+  "climate.city.day.tropical": "Tropical nights",
+  "climate.city.day.ice": "Ice days",
+  "climate.city.perYear": "/yr",
+  "climate.city.warmingTrend": "Long-term warming trend",
+  "climate.city.trend": "Since {firstYear}, the annual mean temperature in {city} has changed by about {slope} °C per decade — roughly {total} °C across the {years} years to {lastYear}, based on ERA5 reanalysis.",
+  "climate.city.projected": "See how {city}'s climate is projected to change by 2050 →",
+  "climate.city.howCalc": "How these figures are calculated",
+  "climate.city.methodology": "Monthly normals are averaged over the {baseline} baseline following WMO practice; the all-time records span the last 10 years; the threshold-day counts use the standard ETCCDI definitions (a “hot day” is a daily maximum of 30 °C or more). Every figure is derived from ERA5 reanalysis via Open-Meteo — a consistent, gap-free record that blends observations with a physical model for any location on Earth.",
+  "climate.city.moreFor": "More for {city}",
+  "climate.city.link.change2050": "Climate change by 2050",
+  "climate.city.link.forecast": "Weather forecast",
+  "climate.city.link.bestTime": "Best time to visit",
+  "climate.city.fallbackIntro": "The climate averages for {city} are being prepared — meanwhile, explore the live forecast and travel guide.",
+  "climate.city.footer": "Climate averages from 10 years of ERA5 reanalysis · updated daily · Data: Open-Meteo / ECMWF ERA5.",
+  "climate.city.faq.climateQ": "What is the climate like in {city}?",
+  "climate.city.faq.hottestQ": "What is the hottest month in {city}?",
+  "climate.city.faq.hottestA": "The warmest month in {city} is {month}, with an average temperature of {t} °C.",
+  "climate.city.faq.hotDaysQ": "How many hot days does {city} get?",
+  "climate.city.faq.hotDaysA": "{city} averages about {n} hot days a year — days when the temperature reaches 30 °C or more — over the {baseline} baseline.",
+  "climate.city.faq.warmerQ": "Is {city} getting warmer?",
+  "climate.city.faq.warmerA": "Yes — since {firstYear}, the annual mean temperature in {city} has risen by about {slope} °C per decade, roughly {total} °C in total, according to ERA5 reanalysis.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",
@@ -3601,6 +3644,11 @@ for (const [lang, m] of Object.entries(SURFSPOT_CURRENT_LOCALES)) {
 
 // Native surfspot.sst.* (water-temperature climatology) labels per language (surfspot-sst-locales.ts).
 for (const [lang, m] of Object.entries(SURFSPOT_SST_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native per-city climate page copy (climate.city.*) per language (climate-city-locales.ts).
+for (const [lang, m] of Object.entries(CLIMATE_CITY_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

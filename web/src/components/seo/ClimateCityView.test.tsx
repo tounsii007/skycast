@@ -1,0 +1,125 @@
+import { beforeEach, describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { Climate } from "@/lib/climate";
+
+// Server-render the per-city climate page (an async server component) with a mocked ERA5 brief, so
+// a composition/localization regression is caught without a browser or a live climate pull. We
+// assert the identity chrome (breadcrumb, H1, summary), the monthly-average bars, the records grid,
+// the typical-year threshold days, the warming trend and the FAQ — plus the graceful fallback when
+// there is no usable climate data, and that a localized language renders NATIVE copy.
+
+const resolveCityLoose = vi.hoisted(() => vi.fn());
+const getClimateCached = vi.hoisted(() => vi.fn());
+const hasClimateData = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/db/seo", () => ({ resolveCityLoose }));
+vi.mock("@/lib/seo/climate-cached", () => ({ getClimateCached }));
+vi.mock("@/lib/seo/climate-quality", () => ({ hasClimateData }));
+vi.mock("@/lib/place-i18n", () => ({
+  localizedCountry: (_cc: string, _l: string, fb: string) => fb,
+  localizedCity: (n: string) => n,
+}));
+vi.mock("@/lib/seo/jsonld", () => ({
+  trailLd: () => ({}), placeLd: () => ({}), webPageLd: () => ({}), datasetLd: () => ({}), faqLd: () => ({}), jsonLdScript: () => "{}",
+}));
+vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
+vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
+vi.mock("@/components/seo/AnimatedBars", () => ({
+  AnimatedBars: ({ bars, unit }: { bars: Array<{ label: string; value: number }>; unit: string }) => (
+    <div data-bars>{bars.map((b) => <span key={b.label}>{b.label}:{b.value}{unit}</span>)}</div>
+  ),
+}));
+vi.mock("@/components/seo/FaqList", () => ({
+  FaqList: ({ faqs }: { faqs: Array<{ q: string; a: string }> }) => <div data-faq>{faqs.map((f) => <h3 key={f.q}>{f.q}</h3>)}</div>,
+}));
+
+const { ClimateCityView } = await import("./ClimateCityView");
+
+const rec = (date: string, value: number) => ({ date, value, top: [{ date, value }] });
+
+function climate(): Climate {
+  return {
+    latitude: 48.14, longitude: 11.58, timezone: "Europe/Berlin",
+    baseline: "1991–2020", refYear: 2025, refYearDays: 365,
+    monthlyTempNormal: [0, 1, 5, 9, 14, 17, 19, 18, 14, 9, 4, 1],
+    monthlyPrecipNormal: Array(12).fill(60),
+    monthlyTempThisYear: Array(12).fill(10),
+    monthlyAnomaly: Array(12).fill(0.5),
+    annualAnomaly: 1.2, anomalyClass: "above",
+    warmest: rec("2019-06-26", 37.1),
+    coldest: rec("1996-12-27", -18.2),
+    wettest: rec("2016-06-01", 51),
+    warmestNight: rec("2015-07-04", 21.6),
+    coldestDay: rec("1997-01-01", -8),
+    biggestSwing: rec("2011-04-10", 19),
+    degreeDaysYear: { hdd: 0, cdd: 0 } as unknown as Climate["degreeDaysYear"],
+    degreeDaysNormal: { hdd: 0, cdd: 0 } as unknown as Climate["degreeDaysNormal"],
+    thresholdYear: { frost: 90, ice: 20, summer: 40, hot: 8, tropicalNights: 2 },
+    thresholdNormal: { frost: 92, ice: 21, summer: 38, hot: 7, tropicalNights: 1 },
+    trend: { annualMeans: [], slopePerDecade: 0.42, r2: 0.6, totalChange: 1.9, firstYear: 1979, lastYear: 2024 },
+  };
+}
+
+const munich = { city: { name: "Munich", countryCode: "DE", lat: 48.14, lon: 11.58 }, countrySlug: "germany", citySlug: "munich" };
+
+describe("ClimateCityView", () => {
+  beforeEach(() => {
+    resolveCityLoose.mockResolvedValue(munich);
+    hasClimateData.mockReturnValue(true);
+  });
+
+  it("renders identity chrome, monthly bars, records, typical-year, trend and FAQ (Munich, en)", async () => {
+    getClimateCached.mockResolvedValue(climate());
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    // Identity
+    expect(html).toContain("Climate of Munich, Germany"); // H1
+    expect(html).toContain("Average monthly temperature"); // bars heading
+    expect(html).toContain("Jul:19°"); // localized month bar
+    // Records
+    expect(html).toContain("Hottest day");
+    expect(html).toContain("37°C");
+    expect(html).toContain("Warmest night");
+    // Typical year threshold days (hot=7 present, tropicalNights=1 present)
+    expect(html).toContain("A typical year in Munich");
+    expect(html).toContain("Hot days");
+    expect(html).toContain("Frost nights");
+    // Trend
+    expect(html).toContain("Long-term warming trend");
+    expect(html).toContain("+0.42");
+    // FAQ present
+    expect(html).toContain("What is the climate like in Munich?");
+    expect(html).toContain("What is the hottest month in Munich?");
+  });
+
+  it("omits threshold tiles with a sub-1 average (ice/tropical stay if ≥1)", async () => {
+    const c = climate();
+    c.thresholdNormal = { frost: 0, ice: 0, summer: 40, hot: 8, tropicalNights: 0 };
+    getClimateCached.mockResolvedValue(c);
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    expect(html).toContain("Summer days");
+    expect(html).not.toContain("Frost nights");
+    expect(html).not.toContain("Ice days");
+  });
+
+  it("renders the graceful fallback (no records/bars) when climate data is unusable", async () => {
+    getClimateCached.mockResolvedValue(null);
+    hasClimateData.mockReturnValue(false);
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    expect(html).toContain("Climate of Munich, Germany"); // H1 still there
+    expect(html).not.toContain("Average monthly temperature"); // bars section absent
+    expect(html).not.toContain("Hottest day");
+  });
+
+  it("renders NATIVE German copy in de (chrome + FAQ), not English", async () => {
+    getClimateCached.mockResolvedValue(climate());
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "de" }));
+    expect(html).toContain("Klima von Munich, Germany"); // H1 (native)
+    expect(html).not.toContain("Climate of Munich, Germany");
+    expect(html).toContain('dir="ltr"');
+  });
+
+  it("marks RTL direction for Arabic", async () => {
+    getClimateCached.mockResolvedValue(climate());
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "ar" }));
+    expect(html).toContain('dir="rtl"');
+  });
+});
