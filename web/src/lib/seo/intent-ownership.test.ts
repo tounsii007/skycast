@@ -152,6 +152,31 @@ describe("intent-ownership registry — bound to the real title sources", () => 
   });
 });
 
+describe("intent-ownership registry — policy matches route indexability", () => {
+  // Routes that render genuinely unique, indexable content (self-canonical when data exists). If a
+  // route indexes, its OWNING intent must not declare canonicalPolicy "noindex" — otherwise the
+  // registry and the route silently disagree. This is the aviation drift the report flagged: the
+  // airport-weather/[iata] route indexes, but the registry once said aviation = noindex, and the
+  // older test only compared TITLES, never the policy against the route. Now it does.
+  const INDEXABLE_ROUTES = [
+    "/airport-weather/eddf",
+    "/weather/germany/berlin",
+    "/climate/germany/berlin",
+    "/air-quality/germany/berlin",
+  ];
+  it("no indexable route resolves to a noindex intent", () => {
+    for (const r of INDEXABLE_ROUTES) {
+      const pt = routeFamilyPageType(r);
+      expect(pt, `${r} resolves to a page type`).not.toBeNull();
+      expect(intentFor(pt!).canonicalPolicy, `${r} → ${pt} must be indexable`).not.toBe("noindex");
+    }
+  });
+
+  it("aviation is indexable (airport-weather/[iata] self-canonicals when data exists)", () => {
+    expect(intentFor("aviation").canonicalPolicy).toBe("self");
+  });
+});
+
 describe("anchorTextFor / routeFamilyPageType helpers", () => {
   it("anchorTextFor yields a city-substituted, non-forbidden anchor", () => {
     for (const pt of PAGE_TYPES) {

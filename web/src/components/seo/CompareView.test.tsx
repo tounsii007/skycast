@@ -1,0 +1,59 @@
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { CompareSide } from "./CompareView";
+
+// The SEO audit flagged the compare view as possibly rendering its core module (the metric table
+// and the crawlable pair/city links) client-side only — which would leave the initial SSR HTML
+// with just the verdict/FAQ and hide the comparison from crawlers. It does NOT: CompareView is a
+// client component but its only client state is the share-button "copied" flag; the table and every
+// link render straight from server props with no mount gate. This test locks that in — it renders
+// the component to STATIC markup (the exact HTML a crawler sees) and asserts the table rows and the
+// links are present. The client-only deps (hooks, motion, icons, picker) are stubbed to trivial
+// pass-throughs so the assertions are about CompareView's own output.
+
+vi.mock("@/lib/i18n", () => ({ useLocale: () => ({ t: (k: string) => k, code: "en", tag: "en" }) }));
+vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ units: "metric" }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+vi.mock("framer-motion", () => ({
+  m: new Proxy({}, { get: () => (props: { children?: unknown }) => props.children ?? null }),
+  useReducedMotion: () => false,
+}));
+vi.mock("lucide-react", () => {
+  const Icon = () => null;
+  return { ArrowLeftRight: Icon, Check: Icon, CloudSun: Icon, Crown: Icon, Droplets: Icon, Globe2: Icon, Share2: Icon, SunMedium: Icon, Thermometer: Icon, ThermometerSun: Icon, Trophy: Icon, Umbrella: Icon, Wind: Icon };
+});
+vi.mock("@/components/dashboard/MetricViz", () => ({ RingGauge: () => null }));
+vi.mock("@/components/seo/CityPicker", () => ({ CityPicker: () => null }));
+vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
+vi.mock("@/components/ui/Flag", () => ({ Flag: () => null }));
+
+const { CompareView } = await import("./CompareView");
+
+const side = (name: string, country: string, cc: string, path: string, over: Partial<CompareSide> = {}): CompareSide => ({
+  name, country, countryCode: cc, path,
+  temp: 24, apparent: 25, tempMax: 27, tempMin: 18, code: 1, precip: 10, wind: 14, humidity: 60, uv: 6, score: 78, ...over,
+});
+
+describe("CompareView — core content is server-rendered (crawlable)", () => {
+  const a = side("Lisbon", "Portugal", "PT", "/weather/portugal/lisbon", { score: 82 });
+  const b = side("Porto", "Portugal", "PT", "/weather/portugal/porto", { score: 71 });
+
+  it("renders both city names, the metric table and both forecast links in static HTML", () => {
+    const html = renderToStaticMarkup(<CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} />);
+    // Both cities
+    expect(html).toContain("Lisbon");
+    expect(html).toContain("Porto");
+    // Metric table rows (labels come through the mocked t() as their keys)
+    expect(html).toContain("cmp.temperature");
+    expect(html).toContain("cmp.condition");
+    // Crawlable forecast links to each city (server prop `path`)
+    expect(html).toContain('href="/weather/portugal/lisbon"');
+    expect(html).toContain('href="/weather/portugal/porto"');
+  });
+
+  it("renders crawlable suggested-comparison links (country cities) in static HTML", () => {
+    const html = renderToStaticMarkup(<CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} />);
+    // Suggested pairs are anchor links to /weather-compare/<token>-vs-<token>, not client-only buttons.
+    expect(html).toMatch(/href="\/weather-compare\/[^"]*-vs-[^"]*"/);
+  });
+});
