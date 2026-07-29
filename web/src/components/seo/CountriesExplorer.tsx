@@ -58,6 +58,13 @@ const POP_RANK = new Map(POPULAR_CC.map((cc, i) => [cc, i]));
 // centering splice in `filtered` below. Per request.
 const CENTER_CC = "IL";
 
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+/** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
+const initialOf = (s: string): string => {
+  const ch = s.trim().charAt(0).toUpperCase();
+  return ch >= "A" && ch <= "Z" ? ch : "#";
+};
+
 // Stable-per-render pseudo-random key, reshuffled whenever `seed` changes (i.e. on each page
 // open). Drives the alternating order of BOTH the popular block and the long tail so the list
 // feels fresh on every visit; SSR + the first client paint keep a deterministic order (seed 0)
@@ -86,6 +93,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
   const { units } = useLocation();
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [query, setQuery] = useState("");
+  const [letter, setLetter] = useState<string | null>(null);
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
 
   // Effective temps = SSR values (fresh, win per country) merged OVER the last-known-good
@@ -174,6 +182,18 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
     return arr;
   }, [filtered, sortMode, searching, tag, effTemps]);
 
+  // A–Z jump bar: the letters present in the current (region-filtered) set, and the final
+  // letter-filtered list. Disabled while searching (results are already relevance-ordered).
+  const availableLetters = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of filtered) set.add(initialOf(c.label));
+    return set;
+  }, [filtered]);
+  const visible = useMemo(
+    () => (searching || !letter ? displayed : displayed.filter((c) => initialOf(c.label) === letter)),
+    [displayed, letter, searching],
+  );
+
   return (
     <div className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
@@ -191,7 +211,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
         <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input suppressHydrationWarning
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
           placeholder={t("ctry.search")}
           aria-label={t("ctry.search")}
           className="w-full rounded-full glass py-3 pl-11 pr-4 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
@@ -214,6 +234,37 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
           );
         })}
       </div>
+
+      {/* A–Z jump bar — filter the grid to countries whose localized name starts with a letter.
+          Hidden while searching; letters with no country in the current region are disabled. */}
+      {!searching && (
+        <div className="flex flex-wrap gap-1" role="group" aria-label={t("ctry.title")}>
+          <button
+            type="button"
+            onClick={() => setLetter(null)}
+            aria-pressed={!letter}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+          >
+            {t("beach.all")}
+          </button>
+          {ALPHABET.map((L) => {
+            const has = availableLetters.has(L);
+            const sel = letter === L;
+            return (
+              <button
+                key={L}
+                type="button"
+                disabled={!has}
+                onClick={() => setLetter(sel ? null : L)}
+                aria-pressed={sel}
+                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink" : "cursor-default text-ink-dim/30"}`}
+              >
+                {L}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Sort toggle — same affordance as the city list (A–Z / warmest). Hidden while
           searching (results are already relevance-ordered). */}
@@ -241,14 +292,14 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
         </div>
       )}
 
-      {displayed.length === 0 ? (
+      {visible.length === 0 ? (
         <p className="py-10 text-center text-sm text-ink-dim">{t("ctry.none")}</p>
       ) : (
         // Plain (non-glass) cards: glass carries a backdrop-blur + a film-grain ::after that
         // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy
         // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {displayed.map((c) => {
+          {visible.map((c) => {
             const temp = effTemps[c.cc];
             return (
               <Link
