@@ -1,12 +1,19 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { crt } from "@/lib/seo/climate-risk-i18n";
 
-export const metadata = viewMetadata({
-  title: "Climate Risk Profiles — How Any City's Climate Shifts to 2050",
-  description:
-    "City-by-city climate-change risk: projected heat, tropical nights, drought, heavy rain, cooling and heating demand, growing season and soil moisture to 2050, from downscaled CMIP6 climate models.",
+// English root of the /climate-risk hub. Uses localizedViewMetadata (like the /<lang> twins) so it
+// emits the FULL reciprocal hreflang cluster — the 33 localized twins each advertise the whole
+// cluster, so a self-only English hub (the old viewMetadata) made the alternates non-reciprocal and
+// Google could drop the localized hubs. lang:"en" yields the English canonical + the cluster.
+export const metadata = localizedViewMetadata({
+  view: "climate-risk",
+  lang: "en",
+  titleFor: (l) => crt(l).hubMetaTitle,
+  descFor: (l) => crt(l).hubMetaDesc,
   path: "/climate-risk",
-  og: { eyebrow: "Climate Risk", title: "City risk to 2050", subtitle: "Heat · drought · rainfall · energy demand" },
+  ogEyebrow: "Climate Risk",
+  ogSubtitle: "Heat · drought · rainfall · energy demand",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

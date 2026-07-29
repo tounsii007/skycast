@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, collectionPageLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EventsHubView } from "@/components/seo/EventsHubView";
 import { buildEventCards } from "@/lib/seo/event-cards";
@@ -10,7 +10,7 @@ export const revalidate = 1800;
 
 const PATH = "/event-weather";
 
-const TITLE = "Event Weather — Oktoberfest, Wimbledon & 200 More";
+const TITLE = "Event Weather — Oktoberfest, Wimbledon & Hundreds More";
 const DESC =
   "Weather for the world's biggest recurring events — Oktoberfest, the World Cup, marathons, Grands Prix and more. Exact dates, the climate to expect, and a live forecast as each one nears.";
 
@@ -22,7 +22,10 @@ export function generateMetadata(): Metadata {
   return {
     title: TITLE,
     description: DESC,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    // Reciprocal hreflang cluster — 33 localized /<lang>/event-weather twins exist and each
+    // advertises the full 34-URL cluster; the English hub must mirror that or Google ignores the
+    // alternates. Matches localizedHreflang("/event-weather", …, () => true) used by the twins.
+    alternates: { canonical, languages: localizedHreflang(PATH, SITE_URL, () => true) },
     openGraph: { title: TITLE, description: DESC, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title: TITLE, description: DESC, images },
   };

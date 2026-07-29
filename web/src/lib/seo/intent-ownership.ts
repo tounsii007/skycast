@@ -175,7 +175,11 @@ export const INTENT_OWNERSHIP: Record<SeoPageType, IntentDefinition> = {
     allowedAnchorTerms: ["{city} airport weather", "aviation weather at {city}", "flight conditions {city}"],
     forbiddenAnchorTerms: ["{city} weather today", "best time to visit {city}", "{city} climate averages", "{city} pollen forecast"],
     requiredModules: ["aviationConditions", "dataProvenance"],
-    canonicalPolicy: "noindex",
+    // Airport pages carry genuine unique content (flight category, ceiling/visibility/wind facts,
+    // nearby airports, FAQ) and airport-weather/[iata] indexes them (self-canonical) when forecast
+    // data exists. The registry now matches that reality; the route's cityDataRobots still noindexes
+    // a data-less airport, so thin pages stay out of the index.
+    canonicalPolicy: "self",
     titleExampleEn: "{city} Airport Weather — Visibility & Wind for Pilots",
     h1ExampleEn: "Aviation weather for {city}",
   },
