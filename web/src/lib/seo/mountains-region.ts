@@ -20,8 +20,9 @@ import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { PeakSeed } from "@/components/seo/MountainRegionHub";
 
-/** Minimum curated peaks for a COUNTRY sub-hub to exist (quality gate — no thin pages). */
-export const COUNTRY_MIN_PEAKS = 5;
+/** Minimum curated peaks for a COUNTRY sub-hub to exist (quality gate — no thin pages).
+ *  Lowered 5→3 so far more countries get a hub; the closest tiers are being enriched toward 5+. */
+export const COUNTRY_MIN_PEAKS = 3;
 
 const CONTINENT_KEY: Record<Mountain["continent"], string> = {
   Europe: "europe",
