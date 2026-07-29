@@ -8,7 +8,8 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { isViewTranslated } from "@/lib/seo/view-seo";
 
 export const revalidate = 86400;
 
@@ -29,7 +30,7 @@ export function generateMetadata(): Metadata {
   return {
     title,
     description,
-    alternates: { canonical, languages: pathHreflang(HUB_PATH, SITE_URL) },
+    alternates: { canonical, languages: localizedHreflang(HUB_PATH, SITE_URL, (l) => isViewTranslated("windenergy", l)) },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogImage },
     twitter: { card: "summary_large_image", title, description, images: ogImage },
   };

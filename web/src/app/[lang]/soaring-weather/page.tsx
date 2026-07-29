@@ -9,7 +9,8 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { isViewTranslated } from "@/lib/seo/view-seo";
 
 export const revalidate = 86400;
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isSeoLang(lang)) return { title: "Soaring Weather — not found" };
   const title = ps(lang, "soaring.hubMetaTitle");
   const description = ps(lang, "soaring.hubMetaDesc");
-  const canonical = `${SITE_URL}/${lang}${HUB_PATH}`;
+  const canonical = `${SITE_URL}${isViewTranslated("soaring", lang) ? `/${lang}` : ""}${HUB_PATH}`;
   const ogImage = [
     {
       url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Soaring Weather")}&title=${encodeURIComponent(ps(lang, "soaring.hubH1"))}&subtitle=${encodeURIComponent(ps(lang, "soaring.hubTagline"))}`,
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical, languages: pathHreflang(HUB_PATH, SITE_URL) },
+    alternates: { canonical, languages: localizedHreflang(HUB_PATH, SITE_URL, (l) => isViewTranslated("soaring", l)) },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogImage },
     twitter: { card: "summary_large_image", title, description, images: ogImage },
   };
