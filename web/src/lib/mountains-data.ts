@@ -16,6 +16,7 @@
 import { MOUNTAINS_EXTRA } from "./mountains-data-extra";
 import { MOUNTAINS_EXTRA2 } from "./mountains-data-extra2";
 import { MOUNTAINS_EXTRA3 } from "./mountains-data-extra3";
+import { MOUNTAINS_EU1 } from "./mountains-data-eu1";
 
 export type MountainTier = 1 | 2 | 3;
 
@@ -198,7 +199,7 @@ const CORE_MOUNTAINS: Mountain[] = [
 
 /** The full curated dataset: the hand-authored core plus the researched extension
  *  (mountains-data-extra.ts — additional national high points and popular peaks). */
-export const MOUNTAINS: Mountain[] = [...CORE_MOUNTAINS, ...MOUNTAINS_EXTRA, ...MOUNTAINS_EXTRA2, ...MOUNTAINS_EXTRA3];
+export const MOUNTAINS: Mountain[] = [...CORE_MOUNTAINS, ...MOUNTAINS_EXTRA, ...MOUNTAINS_EXTRA2, ...MOUNTAINS_EXTRA3, ...MOUNTAINS_EU1];
 
 /** Total curated peaks — handy for hub copy. */
 export const MOUNTAIN_COUNT = MOUNTAINS.length;
