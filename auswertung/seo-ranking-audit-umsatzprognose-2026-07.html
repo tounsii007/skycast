@@ -1,0 +1,416 @@
+<title>Weathervio — SEO-Ranking-Audit & Umsatzprognose</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f4f7fa; --panel:#ffffff; --panel-2:#eef2f7; --line:#dbe3ec;
+    --ink:#101822; --ink-2:#38475a; --ink-3:#6b7c90;
+    --accent:#0f8ba3; --accent-soft:#e0f2f5;
+    --good:#1f9d6b; --good-soft:#dcf1e8;
+    --warn:#c07d10; --warn-soft:#f7ecd5;
+    --bad:#c1402a; --bad-soft:#f6e0da;
+    --grid:#e6ecf3;
+    --shadow:0 1px 2px rgba(16,24,34,.04),0 8px 24px rgba(16,24,34,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c1219; --panel:#131c26; --panel-2:#0f1721; --line:#22303d;
+      --ink:#eef4fa; --ink-2:#aebccb; --ink-3:#728296;
+      --accent:#3ac2d6; --accent-soft:#123039;
+      --good:#43c48c; --good-soft:#123027;
+      --warn:#e0a83f; --warn-soft:#332811;
+      --bad:#e2705a; --bad-soft:#33190f;
+      --grid:#1b2732;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme=light]{
+    --bg:#f4f7fa; --panel:#ffffff; --panel-2:#eef2f7; --line:#dbe3ec;
+    --ink:#101822; --ink-2:#38475a; --ink-3:#6b7c90;
+    --accent:#0f8ba3; --accent-soft:#e0f2f5;
+    --good:#1f9d6b; --good-soft:#dcf1e8; --warn:#c07d10; --warn-soft:#f7ecd5;
+    --bad:#c1402a; --bad-soft:#f6e0da; --grid:#e6ecf3;
+    --shadow:0 1px 2px rgba(16,24,34,.04),0 8px 24px rgba(16,24,34,.06);
+  }
+  :root[data-theme=dark]{
+    --bg:#0c1219; --panel:#131c26; --panel-2:#0f1721; --line:#22303d;
+    --ink:#eef4fa; --ink-2:#aebccb; --ink-3:#728296;
+    --accent:#3ac2d6; --accent-soft:#123039;
+    --good:#43c48c; --good-soft:#123027; --warn:#e0a83f; --warn-soft:#332811;
+    --bad:#e2705a; --bad-soft:#33190f; --grid:#1b2732;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:18px;height:56px}
+  .brandmark{font-weight:700;letter-spacing:-.01em;font-size:15px;display:flex;align-items:center;gap:9px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  nav.anchors{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  nav.anchors a{font-size:12.5px;color:var(--ink-2);padding:6px 10px;border-radius:7px}
+  nav.anchors a:hover{background:var(--panel-2);color:var(--ink)}
+  .tbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;display:grid;place-items:center}
+  .tbtn:hover{color:var(--ink)}
+  .hero{padding:52px 0 30px}
+  .hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.02em}
+  .hero p.lead{font-size:16.5px;color:var(--ink-2);max-width:64ch;margin:16px 0 0}
+  .meta-line{margin-top:18px;font-size:12.5px;color:var(--ink-3);display:flex;gap:18px;flex-wrap:wrap}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+  @media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+  .kpi .k-label{font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .kpi .k-val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;margin-top:8px;letter-spacing:-.02em}
+  .kpi .k-sub{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+  .kpi .k-val.small{font-size:19px}
+  section.blk{padding:34px 0;border-top:1px solid var(--line);margin-top:8px}
+  section.blk > .wrap > .eyebrow{margin-bottom:8px}
+  section.blk h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  section.blk h2 + p.intro{color:var(--ink-2);max-width:70ch;margin:12px 0 0;font-size:14.5px}
+  .rankdist{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+  @media(max-width:680px){.rankdist{grid-template-columns:repeat(2,1fr)}}
+  .rb{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--panel)}
+  .rb .rb-top{display:flex;align-items:baseline;justify-content:space-between}
+  .rb .rb-n{font-family:var(--mono);font-size:22px;font-weight:600}
+  .rb .rb-l{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+  .rb .rb-bar{height:5px;border-radius:3px;margin-top:9px;background:var(--panel-2);overflow:hidden}
+  .rb .rb-bar > i{display:block;height:100%;border-radius:3px}
+  .crit{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;margin-top:18px;font-size:13.5px}
+  @media(max-width:680px){.crit{grid-template-columns:1fr}}
+  .crit .ci{display:flex;gap:10px;color:var(--ink-2);padding:5px 0;border-bottom:1px dashed var(--line)}
+  .crit .ci b{color:var(--ink);font-weight:600}
+  .crit .ci .n{font-family:var(--mono);color:var(--accent);font-size:12px;min-width:20px}
+  .tablecard{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .tablecard .th-title{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+  .tablecard .th-title h3{font-size:14.5px;font-weight:600}
+  .tablecard .th-title .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:auto}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
+  th,td{text-align:left;padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{position:sticky;top:0;background:var(--panel-2);font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap;z-index:1}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 40%,transparent)}
+  td.name{font-weight:600;color:var(--ink);white-space:nowrap}
+  td.route{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  td.gap{color:var(--ink-2);min-width:260px}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;line-height:1.4}
+  .p-high{background:var(--good-soft);color:var(--good)}
+  .p-medhigh{background:var(--accent-soft);color:var(--accent)}
+  .p-med{background:var(--warn-soft);color:var(--warn)}
+  .p-lowmed{background:color-mix(in srgb,var(--warn-soft) 60%,var(--bad-soft));color:var(--bad)}
+  .p-low{background:var(--bad-soft);color:var(--bad)}
+  .idx{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+  .idx.no{color:var(--bad)}
+  .issue{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:15px 17px;margin-top:13px;background:var(--panel)}
+  .issue.sev-crit{border-left-color:var(--bad)}
+  .issue.sev-high{border-left-color:var(--warn)}
+  .issue.sev-med{border-left-color:var(--accent)}
+  .issue .ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .issue .ih h3{font-size:14.5px;font-weight:600}
+  .issue .sev{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px}
+  .issue.sev-crit .sev{background:var(--bad-soft);color:var(--bad)}
+  .issue.sev-high .sev{background:var(--warn-soft);color:var(--warn)}
+  .issue.sev-med .sev{background:var(--accent-soft);color:var(--accent)}
+  .issue p{margin:9px 0 0;font-size:13.5px;color:var(--ink-2)}
+  .issue code{font-family:var(--mono);font-size:12px;background:var(--panel-2);padding:1px 5px;border-radius:4px;color:var(--ink)}
+  .assump{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  @media(max-width:820px){.assump{grid-template-columns:1fr}}
+  .sc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);box-shadow:var(--shadow)}
+  .sc .sc-h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px}
+  .sc .swatch{width:11px;height:11px;border-radius:3px}
+  .sc dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:12.5px}
+  .sc dt{color:var(--ink-3)}
+  .sc dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+  .sc .sc-out{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .sc .sc-out .big{font-family:var(--mono);font-size:20px;font-weight:600}
+  .sc .sc-out .cap{font-size:11px;color:var(--ink-3)}
+  .chartcard{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);padding:16px 18px 8px}
+  .chart-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .chart-head .ct{font-size:13.5px;font-weight:600}
+  .toggles{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .toggles button{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
+  .toggles button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  :root[data-theme=dark] .toggles button[aria-pressed=true]{color:#06212a}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin:4px 2px 10px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+  #chart{width:100%;height:300px;display:block}
+  .cmode{display:flex;gap:6px}
+  .cmode button{font:inherit;font-size:11.5px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink-3);cursor:pointer}
+  .cmode button[aria-pressed=true]{color:var(--ink);border-color:var(--accent);background:var(--accent-soft)}
+  .miletable{margin-top:20px}
+  .miletable table{min-width:640px}
+  .miletable td.num,.miletable th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .reco{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:18px}
+  @media(max-width:680px){.reco{grid-template-columns:1fr}}
+  .reco .r{padding:13px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+  .reco .r b{color:var(--ink);display:block;margin-bottom:3px;font-size:14px}
+  .reco .r .tag{font-family:var(--mono);font-size:10.5px;color:var(--accent)}
+  footer.foot{padding:34px 0 60px;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line);margin-top:20px}
+  .disclaimer{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:12px;color:var(--ink-3);margin-top:18px;line-height:1.6}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandmark"><span class="dot"></span> Weathervio · SEO-Audit</div>
+    <nav class="anchors">
+      <a href="#ueberblick">Überblick</a>
+      <a href="#scorecards">Scorecards</a>
+      <a href="#kritik">Kritik</a>
+      <a href="#umsatz">Umsatz</a>
+      <a href="#empfehlungen">Empfehlungen</a>
+    </nav>
+    <button class="tbtn" id="themeBtn" title="Theme wechseln" aria-label="Theme wechseln">&#9681;</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero" id="ueberblick">
+    <div class="eyebrow">On-Page-SEO-Bewertung · Ranking-Potenzial · Umsatzprognose 48 Monate</div>
+    <h1>Wie gut kann Weathervio bei Google ranken &mdash; und was bringt es ein?</h1>
+    <p class="lead">Tiefenpr&uuml;fung aller ~50 Routen-Familien direkt am Quellcode: Indexierbarkeit, Titel/Meta, H1, SSR-Inhaltstiefe, strukturierte Daten, hreflang und Suchintent &mdash; pro Ansicht mit Ranking-Einsch&auml;tzung und konkreter L&uuml;cke. Dazu ein durchgerechnetes Einnahmen-Modell in drei realistischen Szenarien, Monat f&uuml;r Monat bis Monat 48.</p>
+    <div class="meta-line"><span>Stand: v1.16.14</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="k-label">Analysierte Routen-Familien</div><div class="k-val">&asymp; 50</div><div class="k-sub">City-Family, Vertikalen, Hubs, Maps, Events, Legal</div></div>
+    <div class="kpi"><div class="k-label">Indexierbare Seiten (gegated)</div><div class="k-val">&asymp; 142k</div><div class="k-sub">aus 5,45 Mio. qualit&auml;ts-reduziert</div></div>
+    <div class="kpi"><div class="k-label">&Oslash; Ranking-Potenzial</div><div class="k-val small" id="avgrank">&ndash;</div><div class="k-sub">gewichtet &uuml;ber alle Ansichten</div></div>
+    <div class="kpi"><div class="k-label">Umsatz 48 Mo. (kumuliert)</div><div class="k-val small">$12k &ndash; $714k</div><div class="k-sub">Konservativ &rarr; Optimistisch</div></div>
+  </div>
+</div>
+
+<section class="blk" id="method">
+  <div class="wrap">
+    <div class="eyebrow">Bewertungsmethodik</div>
+    <h2>10 Kriterien pro Ansicht &mdash; jede Aussage ist am Code belegt</h2>
+    <p class="intro">Jede Route wurde gegen dieselben On-Page-Faktoren gepr&uuml;ft. Das Ranking-Urteil (Hoch &rarr; Niedrig) ist das gewichtete Ergebnis dieser Faktoren plus Suchvolumen-Potenzial und Wettbewerbsdruck der Ziel-Query.</p>
+    <div class="crit" id="crit"></div>
+  </div>
+</section>
+
+<section class="blk" id="scorecards">
+  <div class="wrap">
+    <div class="eyebrow">Ranking-Verteilung</div>
+    <h2>Wo Weathervio stark ist &mdash; und wo nicht</h2>
+    <p class="intro">Die benannten Entity-Vertikalen (Surfspots, Berge, Str&auml;nde, Skigebiete, Events) sind die klaren Gewinner: einzigartige, tiefe Seiten mit vollem hreflang-Cluster und hoher Suchintention. Die generischen Tool-Hubs und Nischen-Vertikalen ranken naturgem&auml;&szlig; schw&auml;cher.</p>
+    <div class="rankdist" id="rankdist"></div>
+  </div>
+  <div class="wrap">
+    <div class="tablecard" id="tc-entity"><div class="th-title"><h3>&#9312; Benannte Entity-Vertikalen &amp; Aktivit&auml;ts-Ansichten</h3><span class="cnt" data-cnt></span></div><div class="scroll"><table><thead><tr><th>Ansicht</th><th>Route</th><th>Index</th><th>Ranking</th><th>Intent</th><th>Wichtigste L&uuml;cke</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="tablecard" id="tc-city"><div class="th-title"><h3>&#9313; City-Family-Seiten (pro Ort)</h3><span class="cnt" data-cnt></span></div><div class="scroll"><table><thead><tr><th>Ansicht</th><th>Route</th><th>Index</th><th>Ranking</th><th>Intent</th><th>Wichtigste L&uuml;cke</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="tablecard" id="tc-hub"><div class="th-title"><h3>&#9314; Hubs, Maps, Events, Klima-Risiko &amp; Utility</h3><span class="cnt" data-cnt></span></div><div class="scroll"><table><thead><tr><th>Ansicht</th><th>Route</th><th>Index</th><th>Ranking</th><th>Intent</th><th>Wichtigste L&uuml;cke</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="blk" id="kritik">
+  <div class="wrap">
+    <div class="eyebrow">Kritik · was fehlt f&uuml;r besseres Ranking</div>
+    <h2>Priorisierte Befunde &mdash; vom Blocker zum Feinschliff</h2>
+    <p class="intro">Die Analyse deckte zwei echte hreflang-Bugs auf (nicht nur Optimierungspotenzial) sowie mehrere systemische Muster, die Ranking-Kraft kosten. Nach Wirkung &times; Aufwand sortiert.</p>
+    <div id="issues"></div>
+  </div>
+</section>
+
+<section class="blk" id="umsatz">
+  <div class="wrap">
+    <div class="eyebrow">Monetarisierung</div>
+    <h2>Umsatzprognose &mdash; 3 Szenarien, Monat f&uuml;r Monat bis Monat 48</h2>
+    <p class="intro">Modell: organischer Traffic folgt einer logistischen SEO-Wachstumskurve (langsamer Start durch Indexierung, dann Beschleunigung, dann Plateau). Umsatz = Pageviews &divide; 1000 &times; Seiten-RPM. Der RPM b&uuml;ndelt Ad-Dichte (~2 sichtbare Impressions/Pageview auf Content-Seiten), Fill-Rate, Adblock und den globalen Geo-Mix von 34 Sprachen.</p>
+    <div class="assump" id="assump"></div>
+    <div class="chartcard">
+      <div class="chart-head">
+        <span class="ct" id="chartTitle">Monatlicher Umsatz (USD)</span>
+        <div class="cmode">
+          <button data-mode="monthly" aria-pressed="true">Monatlich</button>
+          <button data-mode="cumulative" aria-pressed="false">Kumuliert</button>
+        </div>
+        <div class="toggles" id="scenToggles"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <svg id="chart" viewBox="0 0 900 300" preserveAspectRatio="none" role="img" aria-label="Umsatzverlauf 48 Monate"></svg>
+    </div>
+    <div class="tablecard miletable"><div class="th-title"><h3>Meilensteine &mdash; Pageviews, Monatsumsatz &amp; kumuliert</h3></div><div class="scroll"><table id="mileTable"></table></div></div>
+    <div class="disclaimer">Modell-Annahmen, keine Garantie. Reale Ergebnisse h&auml;ngen von Domain-Autorit&auml;t, Backlinks, Indexierungsgeschwindigkeit, Google-Updates, Ad-Platzierung/-Policy, Consent-Raten (EU) und Wettbewerb ab. RPM im Wetter-Segment ist volatil und geo-abh&auml;ngig; die App bedient viele Niedrig-CPM-M&auml;rkte, daher konservative RPM-Werte. Pageviews sind nicht gleich Sessions.</div>
+  </div>
+</section>
+
+<section class="blk" id="empfehlungen">
+  <div class="wrap">
+    <div class="eyebrow">Empfehlungen</div>
+    <h2>Was den gr&ouml;&szlig;ten Ranking- &amp; Umsatz-Hebel bringt</h2>
+    <div class="reco" id="reco"></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Weathervio SEO-Ranking-Audit &mdash; code-verankerte Analyse aller Ansichten &amp; Hubs, plus 48-Monats-Umsatzmodell in 3 Szenarien. Ranking-Urteile sind Experten-Einsch&auml;tzungen auf Basis der On-Page-Faktoren; sie sagen kein exaktes Google-Ranking voraus.</div></footer>
+
+<script>
+const R={H:'p-high',MH:'p-medhigh',M:'p-med',LM:'p-lowmed',L:'p-low'};
+const RL={H:'Hoch',MH:'Mittel-Hoch',M:'Mittel',LM:'Niedrig-Mittel',L:'Niedrig'};
+const RSCORE={H:5,MH:4,M:3,LM:2,L:1};
+const q=s=>'«'+s+'»'; // «…»
+
+const crit=[
+ ['01','Indexierbarkeit & Canonical','index/noindex, self vs. EN-Konsolidierung, Thin-Data-Gating'],
+ ['02','Titel & Meta','pro Ort/Entity einzigartig & keyword-getroffen?'],
+ ['03','H1','vorhanden, keyword-tragend, SSR (nicht nur Client)?'],
+ ['04','SSR-Inhaltstiefe','echter crawlbarer Server-Content vs. Client-Skelett'],
+ ['05','Strukturierte Daten','Breadcrumb, Dataset, FAQPage, Event, WebApplication'],
+ ['06','hreflang / Lokalisierung','voller 34-Sprach-Cluster, gegated, oder EN-only?'],
+ ['07','Interne Verlinkung','Crawl-Tiefe, Hub-Distribution, Nachbar-Mesh'],
+ ['08','Suchintent & Volumen','Head-Term vs. brandbarer Long-Tail'],
+ ['09','E-E-A-T & Freshness','Vertrauens-Seiten, Datenaktualität, Quellen'],
+ ['10','Kannibalisierungs-Risiko','konkurrieren zwei Ansichten um dieselbe Query?'],
+];
+document.getElementById('crit').innerHTML=crit.map(c=>'<div class="ci"><span class="n">'+c[0]+'</span><span><b>'+c[1]+'</b> — '+c[2]+'</span></div>').join('');
+
+const entity=[
+ ['Surfspots (Detail)','/surf-spots/[slug]','idx*','H','hoch','181 benannte Breaks, 7 Datenmodule, Dataset+FAQ, voller 33-Sprach-Cluster — stärkstes neues Asset. Limit: nur 181 Breaks.'],
+ ['Surfspots (Hub)','/surf-spots','idx','H','hoch','Alle 181 Breaks als crawlbare Länder-Gruppen; Intro-Prosa etwas dünn vs. Link-Index.'],
+ ['Mountains (Detail)','/mountains/[slug]','idx*','H','hoch','Voll lokalisiert (33 Spr.), native Exonyme, reiche Gipfel-SSR. Korpus Europa-lastig (~335).'],
+ ['Mountains (Hub)','/mountains','idx','H','hoch','Starker Index (Gipfel/Kontinent/Land), voller Cluster.'],
+ ['Beach (Detail)','/beach-weather/[slug]','idx*','MH','hoch (saison.)','2055 Strände, Marine-Daten, lokalisierte Blurbs. Generisches '+q('beach weather')+' umkämpft.'],
+ ['Ski (Detail)','/ski-weather/[slug]','idx*','MH','hoch (saison.)','1174 Resorts, Schneelinie/-höhe, 33 Spr. Saisonal.'],
+ ['Surf-Weather (Stadt)','/surf-weather/[...slug]','idx*','M','mittel','Küsten-Koordinaten; überlappt mit Surfspots, umkämpft.'],
+ ['UV-Index','/uv-index + /[slug]','idx*','M','mittel-hoch','Höheres Volumen ('+q('UV index')+'); konkurriert mit weather.com/Behörden.'],
+ ['Rain-Nowcast','/rain-nowcast + /[slug]','idx*','M','hoch',q('will it rain')+' hohes Volumen, aber Head-Term von Platzhirschen dominiert.'],
+ ['Severe-Weather','/severe-weather','idx','M','hoch','Live-Board client-gated; crawlbarer Body ist generische Editorial, keine echten Warnungen.'],
+ ['Mountain-Weather (Stadt)','/mountain-weather + /[slug]','idx*','M','mittel','Kannibalisiert die benannten /mountains-Seiten (gleiche Koordinaten).'],
+ ['Flood-Risk','/flood-risk + /[...]','idx*','M','mittel-hoch','Benannte Fluss-Routen sind die wertvollsten; nur autorisierte Sprachen lokalisiert.'],
+ ['Solar-Weather','/solar-weather + /[slug]','idx*','LM','nische','hreflang wirbt 33 Spr., Hub-Body aber nur en+de → Duplicate-across-hreflang.'],
+ ['Fire-Weather','/fire-weather + /[slug]','idx*','LM','nische','Abgeleiteter 0–100-Score, kein offizieller Index, geringes Marken-Volumen.'],
+ ['Farming-Weather','/farming-weather + /[slug]','idx*','LM','agrar-nische','Solide Boden/ET0-Daten, aber kleines Publikum; Hub dünn außer en/de.'],
+ ['Heat-Stress','/heat-stress + /[slug]','idx*','LM','nische','WBGT-nah, Nischen-Query; dünne lokalisierte Hubs.'],
+ ['Wind-Energy','/wind-energy + /[slug]','idx*','LM','nische','Generische Turbinen-Kurve, nicht standort-spezifisch.'],
+ ['River-Weather','/river-weather + /[...]','idx*','LM','nische','Near-Duplicate von Flood-Risk (gleiche GloFAS-Daten).'],
+ ['Weather-History (Stadt)','/weather-history/[...slug]','idx*','LM','mittel','Nur 3 Wochen; unterbedient '+q('historical weather {city}')+' (Jahre/Daten).'],
+ ['Outdoor-Weather','/outdoor-weather/[...slug]','idx*','LM','nische','EN-only, geringe Nachfrage nach '+q('outdoor score')+'.'],
+ ['Air-Quality-History','/air-quality-history/[...slug]','idx*','LM','gering','Sehr geringes Volumen; Sitemap listet viele dünne Reanalyse-Seiten.'],
+ ['Soaring-Weather','/soaring-weather + /[slug]','idx*','L','kleine nische','Segelflug-Publikum minimal.'],
+ ['Forecast-Confidence','/forecast-confidence + /[slug]','idx*','L','sehr klein','Konzept-Query, kaum Suchnachfrage.'],
+];
+const city=[
+ ['City-Weather','/weather/[...slug]','idx*','MH','hoch','Voll lokalisiert & reich, aber gegen weather.com/AccuWeather — Marken-Autorität ist die Decke.'],
+ ['Climate (Stadt)','/climate/[slug]','idxEN','H','mittel-hoch','Beste Inhaltstiefe + Dataset, aber komplett EN-only → verschenkt '+q('clima/klima {city}')+'-Volumen.'],
+ ['Air-Quality','/air-quality/[...slug]','idx*','M','mittel-hoch','Lokalisiert + Dataset vs. IQAir; Titel bündelt '+q('Pollen')+' (leichte Überlappung).'],
+ ['Pollen','/pollen/[...slug]','idx*','M','mittel (EU)','Stark in Europa (CAMS); außerhalb korrekt noindex-thin.'],
+ ['Best-Time-to-Visit','/best-time-to-visit/[...slug]','idx*','M','hoch','Fragen-H1 (Snippet-freundlich); untranslated Sprachen → EN.'],
+ ['Airport-Weather','/airport-weather/[iata]','idx','M','mittel','Echte Inhalte, aber: Registry sagt noindex, Route ist indexierbar → Widerspruch.'],
+ ['Forecast-Varianten','/weather/{city}/{hourly,14-days}','idx*','M','mittel-hoch','Near-Duplicate der Stadt-Seite (Hourly/16-Tage schon dort) → Kannibalisierung.'],
+ ['Weather-Compare (Detail)','/weather-compare/[slug]','idx*','M','long-tail','Vergleichstabelle rendert client-seitig; SSR trägt nur Verdikt+FAQ.'],
+ ['FAQ (Stadt)','/faq/[...slug]','idx*','M','mittel','Daten-gegated, EN-konsolidiert — solide.'],
+ ['Hourly-Hub','/hourly-weather','idx','L','mittel','Generische Tool-Seite, kein Orts-Content; nur Head-Term.'],
+ ['Travel-Hub','/travel-weather','idx','L','gering','Kein Per-Stadt-Travel-Blatt existiert; nur Hub.'],
+ ['Long-Range-Hub','/long-range-forecast','idx','L','gering','Kein Per-Stadt-Langfrist-Blatt; nur Beispiel.'],
+];
+const hub=[
+ ['Weather-Countries','/weather-countries','idx','H','mittel-hoch','Starker Distributor (Root→Hub→Land, 2 Klicks), voller reziproker Cluster.'],
+ ['Weather-Cities','/weather-cities','idx','H','mittel','Guter City-Distributor; verlinkt Countries gegen Kannibalisierung.'],
+ ['Country','/country/[slug]','idx','H','hoch','Jedes Land indexierbar, exzellenter Distributor (60 prerendert, Rest ISR).'],
+ ['Beach-Hub','/beach-weather','idx','H','hoch (saison.)','ItemList+FAQ, voller Cluster — solide.'],
+ ['Ski-Hub','/ski-weather','idx','H','hoch (saison.)','Analog Beach; stark.'],
+ ['Best-Time-Hub','/best-time-to-visit','idx','H','hoch','96 Ziele, FAQ-LD in Sync — stark.'],
+ ['Event-Weather (Hub)','/event-weather','idx','H','mittel-hoch','BUG: nicht-reziprokes hreflang (EN-Hub listet nur sich, 33 Twins existieren). Titel '+q('200 More')+' vs. 725 veraltet.'],
+ ['Event-Weather (Detail)','/event-weather/[slug]','idx*','H','hoch','Exzellent: Event/Festival+Dataset+FAQ, voller 34-URL-Cluster, Thin-Gating.'],
+ ['Climate-Risk (Detail)','/climate-risk/[slug]','idx*','H','hoch','Korrekt gegated, lokalisierbar — starkes Per-Stadt-Projektions-Korpus.'],
+ ['Climate-Risk (Hub)','/climate-risk','idx','M','mittel','BUG: gleiches nicht-reziprokes hreflang wie Event-Hub.'],
+ ['Weather-Map','/weather-map','idx','MH','mittel-hoch','Reicher SSR-No-JS-Fallback (Städte-Tabelle+Beispiel); H1 nur sr-only.'],
+ ['Weather-Map-Forecast','/weather-map-forecast/[cc]','idx','M','mittel','Länder-Ausblick nur via Link-Block/Sitemap erreichbar — Block erhalten.'],
+ ['Weather-Maps (Layer)','/weather-maps/[layer]','idx','M','mittel','Nur 5 Layer-Seiten; legitim aber dünnes Korpus.'],
+ ['Weather-Compare (Hub)','/weather-compare','idx','M','mittel','Paar-Links rendern client-seitig — SSR-Link-Exposition prüfen.'],
+ ['Climate (Hub)','/climate','idx','M','mittel','Hohe Ad-Dichte (3 Zonen) auf Hub — CLS/Content-Ratio beobachten.'],
+ ['Weather-Copilot','/weather-copilot','idx','M','mittel','SSR-Intro+Beispiel+FAQ sauber; hohe Ad-Dichte.'],
+ ['Professional (Pro)','/professional-weather','idx','M','mittel','Board geo-gated, aber crawlbarer Content nach SSR gehoben — gut gelöst.'],
+ ['About','/about','idx','M','gering','E-E-A-T-Anker, AboutPage-Schema — wichtig für Ad-Freigabe.'],
+ ['Weather-News','/weather-news/[slug]','idx*','L','gering','Nur 2 echte Seiten, hardcoded Städte, EN-only, Index flappt.'],
+ ['Contact/Imprint/Privacy','/contact · /imprint · /privacy','idx','L','utility','Korrekt low-priority; nötig für Ad-Netzwerk-Freigabe.'],
+ ['Search','/search','noindex','X','utility','Korrekt ausgeschlossen (noindex,follow).'],
+];
+
+const issues=[
+ ['crit','Nicht-reziprokes hreflang auf /event-weather & /climate-risk (Hub)','Beide englischen Hubs bewerben via <code>selfHreflang</code> nur <code>en+x-default</code> — obwohl 33 <code>/[lang]</code>-Twins existieren und die Sitemap den vollen 34-URL-Cluster deklariert. Google verlangt Reziprozität → die lokalisierten Event-/Klima-Risiko-Hubs werden womöglich nicht als Alternativen erkannt/ausgeliefert. Fix: beiden EN-Hubs <code>localizedViewMetadata</code> geben (wie Cities/Countries/Beach/Ski es korrekt tun). Echter Bug, kleiner Aufwand, hohe Wirkung.'],
+ ['high','Lokalisierte Vertikal-Hub-Bodies sind für 31 von 33 Sprachen englisch','Die <code>VIEW_SEO</code>-Intro + FAQ (der crawlbare Haupt-Body jeder <code>[lang]/[pro-view]</code>-Seite) existieren nur in en+de, doch die Hubs bewerben <code>pathHreflang</code> für alle Sprachen. Ergebnis auf ~11 Vertikal-Hubs × 31 Sprachen: englischer Body unter fremdem hreflang = Duplicate-across-hreflang-Signal. Fix: Copy lokalisieren ODER hreflang auf en+de gaten wie die Entity-Vertikalen.'],
+ ['high','Forecast-Varianten kannibalisieren die Stadt-Seite','<code>/weather/{city}</code> rendert bereits Hourly + 16-Tage; die Varianten <code>/hourly</code> & <code>/14-days</code> zeigen denselben Body unter anderem Titel, beide ab 50k Einw. indexierbar. Self-Canonical + Pop-Gate mildern, entfernen aber den Content-Overlap nicht — geringer Information-Gain. Fix: Varianten differenzieren (echte stunden-/langfrist-exklusive Module) oder auf die Stadt-Seite kanonisieren.'],
+ ['med','Aviation: Registry und Route widersprechen sich','<code>intent-ownership.ts</code> deklariert <code>aviation.canonicalPolicy = noindex</code>, aber <code>airport-weather/[iata]</code> ist indexierbar. Der CI-Test prüft nur Titel, nicht die Policy gegen die Route-Robots → stiller Drift. Fix: Registry an die (sinnvolle) indexierbare Realität angleichen und Test erweitern.'],
+ ['med','Entity vs. Koordinate: Kannibalisierung','<code>/mountain-weather/{city}</code> vs. <code>/mountains/{slug}</code> und <code>/surf-weather/{city}</code> vs. <code>/surf-spots/{slug}</code> zielen aus denselben Koordinaten auf überlappende Intents. Die reicheren benannten Seiten sollen gewinnen. Fix: Koordinaten-Seiten klar auf aktuelle Bedingungen positionieren, benannte auf die Marken-Query.'],
+ ['med','Climate-Stadt-Seite komplett EN-only','<code>/climate/{city}</code> hat die beste Inhaltstiefe (Bars, Rekorde, Warming-Trend, Dataset), aber keine <code>[lang]</code>-Twins — verschenkt großes nicht-englisches '+q('clima/klima {city}')+'-Volumen in 33 Märkten. (Die 4 Change-Sub-Seiten sind lokalisiert — Asymmetrie.)'],
+ ['med','Compare & Compare-Hub rendern Kern-Content client-seitig','Die Vergleichstabelle bzw. Paar-Links liegen im Client-Component; SSR-HTML trägt nur Verdikt/FAQ bzw. JSON-LD. Prüfen, dass crawlbare Links/Tabellen im initialen HTML stehen, sonst fehlt das Kern-Modul im Index.'],
+ ['med','Nischen-Hubs tragen unverhältnismäßiges Crawl-Gewicht','forecast-confidence, soaring-weather, heat-stress, wind-energy führen volle Per-Stadt-Korpora + 33 hreflang-Alternativen bei sehr geringem Suchvolumen. Thin-Data-noindex mildert den Tail, die Hubs bleiben aber dünn außer en/de.'],
+ ['med','EN-only-Seiten mit Non-EN-Nachfrage','<code>/weather-records/{country}</code> (heißeste Stadt in X) und <code>/weather-news</code> sind komplett EN-only ohne <code>[lang]</code>-Route — lassen Nachfrage in 33 Märkten liegen.'],
+];
+
+const reco=[
+ ['Sofort · hoher Hebel','hreflang-Reziprozität fixen','Event-Weather- & Climate-Risk-Hub auf localizedViewMetadata umstellen — schaltet 2×33 lokalisierte Hubs korrekt frei.'],
+ ['Sofort · hoher Hebel','Vertikal-Hub-Copy lokalisieren','VIEW_SEO Intro+FAQ in die 31 fehlenden Sprachen (Muster wie Surfspots) — beendet Duplicate-across-hreflang auf ~11 Hubs.'],
+ ['Mittel · hoher Hebel','Climate-Stadt-Seiten lokalisieren','[lang]-Twins für /climate/{city} — die inhaltsstärkste Seite in 33 Märkten sichtbar machen; großes Long-Tail-Volumen.'],
+ ['Mittel · mittlerer Hebel','Entity-Vertikalen ausbauen','Surfspots 181→300+, Berge global statt Europa-lastig — mehr einzigartige High-Intent-Seiten = der zuverlässigste Ranking-Gewinn.'],
+ ['Mittel · mittlerer Hebel','Varianten & Koordinaten-Overlap bereinigen','Forecast-Varianten differenzieren oder kanonisieren; Koordinaten- vs. benannte Vertikalen klar trennen.'],
+ ['Laufend · Fundament','Backlinks & Marken-Autorität','On-Page ist bereits sehr stark (93/100 in früheren Audits). Die reale Ranking-Decke ist jetzt Domain-Autorität — gezielte PR/Links zu den Entity-Hubs.'],
+ ['Laufend · Umsatz','Ad-Platzierung optimieren, nicht Dichte erhöhen','Auf inhaltsstarken Seiten (Climate, Surfspots) sind In-Content-Platzierungen wertvoller; CLS/Content-Ratio auf Hubs mit 3 Zonen wahren.'],
+ ['Laufend · Umsatz','RPM über Geo-Mix heben','Content-Tiefe in High-CPM-Märkten (US/UK/DE/AU) priorisiert lokalisieren — hebt den Blended-RPM stärker als reine Traffic-Menge.'],
+];
+
+function pill(r){return '<span class="pill '+R[r]+'">'+RL[r]+'</span>';}
+function idxCell(v){if(v==='noindex')return '<span class="idx no">noindex</span>';if(v==='idx*')return '<span class="idx">index · gegated</span>';if(v==='idxEN')return '<span class="idx">index · EN</span>';return '<span class="idx">index</span>';}
+function fillTable(id,rows){
+  const tb=document.querySelector('#'+id+' tbody');
+  tb.innerHTML=rows.map(r=>'<tr><td class="name">'+r[0]+'</td><td class="route">'+r[1]+'</td><td>'+idxCell(r[2])+'</td><td>'+(R[r[3]]?pill(r[3]):'—')+'</td><td>'+r[4]+'</td><td class="gap">'+r[5]+'</td></tr>').join('');
+  document.querySelector('#'+id+' [data-cnt]').textContent=rows.length+' Ansichten';
+}
+fillTable('tc-entity',entity);fillTable('tc-city',city);fillTable('tc-hub',hub);
+
+const all=[...entity,...city,...hub].map(r=>r[3]).filter(x=>R[x]);
+const dist={H:0,MH:0,M:0,LM:0,L:0};all.forEach(x=>dist[x]++);
+const dcol={H:'var(--good)',MH:'var(--accent)',M:'var(--warn)',LM:'color-mix(in srgb,var(--warn) 50%,var(--bad))',L:'var(--bad)'};
+const maxd=Math.max(...Object.values(dist));
+document.getElementById('rankdist').innerHTML=Object.keys(dist).map(k=>'<div class="rb"><div class="rb-top"><span class="rb-n">'+dist[k]+'</span><span class="rb-l">'+RL[k]+'</span></div><div class="rb-bar"><i style="width:'+(dist[k]/maxd*100)+'%;background:'+dcol[k]+'"></i></div></div>').join('');
+document.getElementById('avgrank').textContent=(all.reduce((s,x)=>s+RSCORE[x],0)/all.length).toFixed(1)+' / 5';
+
+document.getElementById('issues').innerHTML=issues.map(i=>'<div class="issue sev-'+i[0]+'"><div class="ih"><span class="sev">'+({crit:'Bug · kritisch',high:'Hoch',med:'Mittel'})[i[0]]+'</span><h3>'+i[1]+'</h3></div><p>'+i[2]+'</p></div>').join('');
+document.getElementById('reco').innerHTML=reco.map(r=>'<div class="r"><span class="tag">'+r[0]+'</span><b>'+r[1]+'</b>'+r[2]+'</div>').join('');
+
+const SCEN=[
+ {key:'kons',name:'Konservativ',L:250000,k:0.13,mid:30,rpm:2.5,color:'#8b98a8'},
+ {key:'mod',name:'Moderat',L:1200000,k:0.16,mid:26,rpm:4.0,color:'var(--accent)'},
+ {key:'opt',name:'Optimistisch',L:4500000,k:0.18,mid:22,rpm:6.0,color:'var(--good)'},
+];
+function series(s){const o=[];let cum=0;for(let m=1;m<=48;m++){const pv=s.L/(1+Math.exp(-s.k*(m-s.mid)));const rev=pv/1000*s.rpm;cum+=rev;o.push({m,pv,rev,cum});}return o;}
+SCEN.forEach(s=>s.data=series(s));
+const fmt=n=>'$'+Math.round(n).toLocaleString('de-DE');
+const fmtk=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mio.':Math.round(n/1000)+'k';
+
+document.getElementById('assump').innerHTML=SCEN.map(s=>{const l=s.data[47];return '<div class="sc"><div class="sc-h"><span class="swatch" style="background:'+s.color+'"></span>'+s.name+'</div><dl><dt>Plateau PV/Mo.</dt><dd>'+fmtk(s.L)+'</dd><dt>Seiten-RPM</dt><dd>$'+s.rpm.toFixed(1).replace('.',',')+'</dd><dt>Wendepunkt</dt><dd>Monat '+s.mid+'</dd><dt>Umsatz Monat 48</dt><dd>'+fmt(l.rev)+'</dd></dl><div class="sc-out"><span class="cap">kumuliert nach 48 Mo.</span><span class="big" style="color:'+s.color+'">'+fmt(l.cum)+'</span></div></div>';}).join('');
+
+const active={kons:true,mod:true,opt:true};let mode='monthly';
+document.getElementById('scenToggles').innerHTML=SCEN.map(s=>'<button data-sc="'+s.key+'" aria-pressed="true">'+s.name+'</button>').join('');
+document.getElementById('legend').innerHTML=SCEN.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.name+'</span>').join('');
+
+const svg=document.getElementById('chart');const CW=900,CH=300,PL=64,PR=16,PT=14,PB=28;
+function rc(c){if(c.indexOf('var(')<0)return c;const v=getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim();return v||'#888';}
+function draw(){
+  const shown=SCEN.filter(s=>active[s.key]);const key=mode==='monthly'?'rev':'cum';
+  let max=0;shown.forEach(s=>s.data.forEach(d=>{if(d[key]>max)max=d[key];}));if(max===0)max=1;
+  const x=m=>PL+(m-1)/47*(CW-PL-PR);const y=v=>CH-PB-(v/max)*(CH-PT-PB);
+  const cG=rc('var(--grid)'),cI=rc('var(--ink-3)');let g='';
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);g+='<line x1="'+PL+'" y1="'+yy.toFixed(1)+'" x2="'+(CW-PR)+'" y2="'+yy.toFixed(1)+'" stroke="'+cG+'" stroke-width="1"/><text x="'+(PL-8)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+cI+'" font-family="monospace">'+fmt(v)+'</text>';}
+  [1,12,24,36,48].forEach(m=>{g+='<text x="'+x(m).toFixed(1)+'" y="'+(CH-8)+'" text-anchor="middle" font-size="10" fill="'+cI+'">M'+m+'</text>';});
+  shown.forEach(s=>{const col=rc(s.color);const pts=s.data.map(d=>x(d.m).toFixed(1)+','+y(d[key]).toFixed(1));if(shown.length===1){g+='<path d="M'+x(1).toFixed(1)+','+(CH-PB)+' L'+pts.join(' L')+' L'+x(48).toFixed(1)+','+(CH-PB)+' Z" fill="'+col+'" opacity="0.10"/>';}g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/><circle cx="'+x(48).toFixed(1)+'" cy="'+y(s.data[47][key]).toFixed(1)+'" r="3.4" fill="'+col+'"/>';});
+  svg.innerHTML=g;
+}
+draw();
+document.querySelectorAll('#scenToggles button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sc;active[k]=!active[k];b.setAttribute('aria-pressed',active[k]);if(!Object.values(active).some(Boolean)){active[k]=true;b.setAttribute('aria-pressed',true);}draw();}));
+document.querySelectorAll('.cmode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.cmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('chartTitle').textContent=mode==='monthly'?'Monatlicher Umsatz (USD)':'Kumulierter Umsatz (USD)';draw();}));
+
+const miles=[6,12,18,24,30,36,42,48];
+let mt='<thead><tr><th>Meilenstein</th>';SCEN.forEach(s=>mt+='<th class="num" colspan="2">'+s.name+'</th>');mt+='</tr><tr><th></th>';SCEN.forEach(()=>mt+='<th class="num">PV/Mo.</th><th class="num">Umsatz/Mo.</th>');mt+='</tr></thead><tbody>';
+miles.forEach(m=>{mt+='<tr><td class="name">Monat '+m+'</td>';SCEN.forEach(s=>{const d=s.data[m-1];mt+='<td class="num">'+fmtk(d.pv)+'</td><td class="num">'+fmt(d.rev)+'</td>';});mt+='</tr>';});
+mt+='<tr style="border-top:2px solid var(--line)"><td class="name">Kumuliert (48 Mo.)</td>';SCEN.forEach(s=>mt+='<td class="num" colspan="2" style="color:'+s.color+';font-weight:600">'+fmt(s.data[47].cum)+'</td>');mt+='</tr></tbody>';
+document.getElementById('mileTable').innerHTML=mt;
+
+document.getElementById('themeBtn').addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme');const sd=matchMedia('(prefers-color-scheme:dark)').matches;const next=cur?(cur==='dark'?'light':'dark'):(sd?'light':'dark');document.documentElement.setAttribute('data-theme',next);draw();});
+</script>
