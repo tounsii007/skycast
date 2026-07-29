@@ -14,8 +14,10 @@ import { getSurfCached } from "@/lib/seo/surf-cached";
 import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
 import { getSurfTideCached } from "@/lib/seo/surf-tide-cached";
 import { getSurfCurrentCached } from "@/lib/seo/surf-current-cached";
+import { getSurfClimateCached } from "@/lib/seo/surf-climate-cached";
 import { windShore, type WindShore } from "@/lib/surf-wind";
 import { currentStrength, type CurrentStrength } from "@/lib/surf-current";
+import { SurfSstStrip } from "@/components/seo/SurfSstStrip";
 import { SurfWindDial } from "@/components/seo/SurfWindDial";
 import { SurfTideCurve } from "@/components/seo/SurfTideCurve";
 import { SurfSeasonStrip } from "@/components/seo/SurfSeasonStrip";
@@ -80,11 +82,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const dir = (v: number | null) => (v == null ? "—" : compass(v));
 
   const path = `${prefix}/surf-spots/${slug}`;
-  const [data, wind, tide, current, nearestCity] = await Promise.all([
+  const [data, wind, tide, current, climate, nearestCity] = await Promise.all([
     getSurfCached(spot.lat, spot.lon),
     getSurfWindCached(spot.lat, spot.lon),
     getSurfTideCached(spot.lat, spot.lon),
     getSurfCurrentCached(spot.lat, spot.lon),
+    getSurfClimateCached(spot.lat, spot.lon),
     nearestNamedPlace(spot.lat, spot.lon).catch(() => null), // DB down → no area link
   ]);
   const rtl = isRtlLang(lang);
@@ -133,6 +136,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
   const kmh1 = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} km/h`);
   const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+  const degC = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} °C`;
 
   // Curated best season (peak months). Contiguous runs get a compact "Apr – Oct" label.
   const curStrength = current ? currentStrength(current.velKmh) : null;
@@ -226,6 +230,29 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             <SurfSeasonStrip months={season} bcp={bcp} color={SWELL} ariaLabel={`${p("surfspot.season.heading")}${seasonLabel ? `: ${seasonLabel}` : ""}`} />
           </div>
           <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.season.note")}</p>
+        </section>
+      )}
+
+      {/* ── Water temperature by month (SST climatology) ────────────────────── */}
+      {climate && (
+        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.sst.heading")}>
+          <h2 className="mb-3 text-sm font-semibold text-ink">{p("surfspot.sst.heading")}</h2>
+          <div className="text-ink-soft">
+            <SurfSstStrip monthly={climate.monthly} minM={climate.minM} maxM={climate.maxM} bcp={bcp} ariaLabel={p("surfspot.sst.heading")} />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md">
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.sst.warmest")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.maxM)}</div>
+              <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.warmMonth)}</div>
+            </div>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.sst.coldest")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.minM)}</div>
+              <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.coldMonth)}</div>
+            </div>
+          </div>
+          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.sst.note")}</p>
         </section>
       )}
 

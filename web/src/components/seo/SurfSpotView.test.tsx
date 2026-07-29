@@ -11,11 +11,13 @@ const getSurfCached = vi.hoisted(() => vi.fn());
 const getSurfWindCached = vi.hoisted(() => vi.fn());
 const getSurfTideCached = vi.hoisted(() => vi.fn());
 const getSurfCurrentCached = vi.hoisted(() => vi.fn());
+const getSurfClimateCached = vi.hoisted(() => vi.fn());
 const nearestNamedPlace = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
 vi.mock("@/lib/seo/surf-wind-cached", () => ({ getSurfWindCached }));
 vi.mock("@/lib/seo/surf-tide-cached", () => ({ getSurfTideCached }));
 vi.mock("@/lib/seo/surf-current-cached", () => ({ getSurfCurrentCached }));
+vi.mock("@/lib/seo/surf-climate-cached", () => ({ getSurfClimateCached }));
 vi.mock("@/lib/db/seo", () => ({ nearestNamedPlace }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
 vi.mock("@/lib/place-i18n", () => ({
@@ -56,8 +58,17 @@ describe("SurfSpotView", () => {
     getSurfWindCached.mockResolvedValue(null);
     getSurfTideCached.mockResolvedValue(null);
     getSurfCurrentCached.mockResolvedValue(null);
+    getSurfClimateCached.mockResolvedValue(null);
     nearestNamedPlace.mockResolvedValue(null);
   });
+
+  const climateFixture = {
+    monthly: [26, 27, 27, 26, 25, 24, 23, 23, 24, 25, 26, 27],
+    minM: 23,
+    maxM: 27,
+    warmMonth: 2,
+    coldMonth: 7,
+  };
 
   const tideFixture = {
     levelM: 0.8,
@@ -198,6 +209,24 @@ describe("SurfSpotView", () => {
     getSurfCurrentCached.mockResolvedValue(null);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
     expect(html).not.toContain('aria-label="Ocean current"');
+  });
+
+  it("renders the water-temperature climatology module (strip + warmest/coldest)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfClimateCached.mockResolvedValue(climateFixture);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain('aria-label="Water temperature by month"');
+    expect(html).toContain("Warmest");
+    expect(html).toContain("Coldest");
+    expect(html).toContain("27 °C"); // warmest
+    expect(html).toContain("23 °C"); // coldest
+  });
+
+  it("omits the water-temperature module when there is no SST climatology", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfClimateCached.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).not.toContain("Water temperature by month");
   });
 
   it("omits the wind panel when there is no wind read", async () => {

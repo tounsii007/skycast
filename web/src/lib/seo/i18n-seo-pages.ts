@@ -556,6 +556,11 @@ const EN: Record<string, string> = {
   "surfspot.current.band.moderate": "Moderate",
   "surfspot.current.band.strong": "Strong",
   "surfspot.current.note": "The surface current at the break. A strong flow means drift and rip currents — factor it into your paddle-out and where you sit in the line-up.",
+  // Water-temperature (SST) climatology module on a surf-break page.
+  "surfspot.sst.heading": "Water temperature by month",
+  "surfspot.sst.warmest": "Warmest",
+  "surfspot.sst.coldest": "Coldest",
+  "surfspot.sst.note": "Average sea-surface temperature through the year (a three-year climatology) — your wetsuit guide by season.",
   "windenergy.metaTitle": "{city} Wind Energy — Hub-Height Wind & Capacity Factor",
   "windenergy.metaDesc": "Wind-energy weather for {city}, {country}: wind at 10/80/120/180 m, gusts, and an estimated turbine capacity factor, plus a 7-day generation outlook.",
   "windenergy.h1": "Wind Energy for {city}, {country}",
