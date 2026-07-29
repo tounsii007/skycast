@@ -18,7 +18,7 @@ export default function AirQualityIndexPage() {
     <div className="pb-6">
       <ViewJsonLd view="air-quality" />
       <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" />
-      <PageHeading titleKey="page.airQualityTitle" descKey="page.airQualityDesc" />
+      <PageHeading view="air-quality" titleKey="page.airQualityTitle" descKey="page.airQualityDesc" />
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
       <ViewIntro view="air-quality" />
       <HubGuide view="air-quality" />

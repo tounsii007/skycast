@@ -15,7 +15,7 @@ export default function RiverWeatherIndexPage() {
     <div className="pb-6">
       <ViewJsonLd view="river-weather" />
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" />
-      <PageHeading titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" />
+      <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
       <ViewIntro view="river-weather" />
       <AdBanner />

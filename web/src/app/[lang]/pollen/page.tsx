@@ -45,7 +45,7 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
     <div className="pb-6">
       <ViewJsonLd view="pollen" lang={lang} />
       <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.pollenTitle" descKey="page.pollenDesc" lang={lang} />
+      <PageHeading view="pollen" titleKey="page.pollenTitle" descKey="page.pollenDesc" lang={lang} />
       <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
       <ViewIntro view="pollen" lang={lang} />
       <AdBanner />

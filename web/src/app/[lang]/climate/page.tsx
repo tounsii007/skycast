@@ -27,7 +27,7 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
     <div className="pb-6">
       <ViewJsonLd view="climate" lang={lang} />
       <ViewBreadcrumb titleKey="page.climateTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.climateTitle" descKey="page.climateDesc" lang={lang} />
+      <PageHeading view="climate-risk" titleKey="page.climateTitle" descKey="page.climateDesc" lang={lang} />
       <ViewIntro view="climate" lang={lang} />
       <ClimateView />
       <AdBanner />

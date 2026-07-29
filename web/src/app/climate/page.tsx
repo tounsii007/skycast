@@ -13,7 +13,7 @@ export default function ClimatePage() {
     <div className="pb-6">
       <ViewJsonLd view="climate" />
       <ViewBreadcrumb titleKey="page.climateTitle" className="mb-2" />
-      <PageHeading titleKey="page.climateTitle" descKey="page.climateDesc" />
+      <PageHeading view="climate-risk" titleKey="page.climateTitle" descKey="page.climateDesc" />
       <ViewIntro view="climate" />
       <HubGuide view="climate" />
       <ClimateView />

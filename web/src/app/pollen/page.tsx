@@ -18,7 +18,7 @@ export default function PollenIndexPage() {
     <div className="pb-6">
       <ViewJsonLd view="pollen" />
       <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" />
-      <PageHeading titleKey="page.pollenTitle" descKey="page.pollenDesc" />
+      <PageHeading view="pollen" titleKey="page.pollenTitle" descKey="page.pollenDesc" />
       <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
       <ViewIntro view="pollen" />
       <HubGuide view="pollen" />

@@ -16,7 +16,7 @@ export default function FloodRiskIndexPage() {
     <div className="pb-6">
       <ViewJsonLd view="flood-risk" />
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" />
-      <PageHeading titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" />
+      <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
       <ViewIntro view="flood-risk" />
       <AdBanner />
