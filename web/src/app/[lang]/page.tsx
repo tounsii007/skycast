@@ -91,7 +91,7 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeLd }} />
       <HomeBody lang={l} />
-      <HomeExplore />
+      <HomeExplore lang={l} />
     </>
   );
 }

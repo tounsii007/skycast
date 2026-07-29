@@ -306,6 +306,10 @@ export const LINK_LABEL_KEY: Record<string, string> = {
   "/weather-map": "nav.map",
   "/weather-map-forecast": "nav.outlook",
   "/event-weather": "evh.heading",
+  "/mountains": "nav.mountains",
+  "/solar-weather": "nav.solar",
+  "/heat-stress": "nav.heat",
+  "/farming-weather": "nav.farming",
   // Hub tables (hubStrings) — no nav entry exists for these.
   "/beach-weather": "beach.crumb",
   "/ski-weather": "ski.crumb",
