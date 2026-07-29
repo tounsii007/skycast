@@ -61,6 +61,8 @@ export const ui: Record<string, string> = {
  "ev.typicalDatedSub": "Giá trị khí hậu trung bình cho {city}{baseline}.",
  "evh.heading": "Thời tiết sự kiện",
  "evh.filterAll": "Tất cả",
+ "evh.none": "Không có sự kiện nào khớp với tìm kiếm của bạn.",
+ "evh.search": "Tìm sự kiện, thành phố hoặc quốc gia…",
  "evh.filterSports": "Thể thao",
  "evh.filterMusic": "Âm nhạc",
  "evh.filterFestivals": "Lễ hội",

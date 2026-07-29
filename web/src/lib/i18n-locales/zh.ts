@@ -61,6 +61,8 @@ export const ui: Record<string, string> = {
  "ev.typicalDatedSub": "{city}的气候平均值{baseline}。",
  "evh.heading": "活动天气",
  "evh.filterAll": "全部",
+ "evh.none": "没有符合搜索条件的活动。",
+ "evh.search": "搜索活动、城市或国家…",
  "evh.filterSports": "体育",
  "evh.filterMusic": "音乐",
  "evh.filterFestivals": "节庆",

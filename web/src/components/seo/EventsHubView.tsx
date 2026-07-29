@@ -4,10 +4,10 @@
 // dates, lifecycle phase, countdown) and emits English JSON-LD; this view renders the cards
 // in the app locale. Events are pre-sorted by the server (soonest first), so the hub always
 // leads with what's happening now or next.
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal } from "lucide-react";
+import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
 import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
@@ -106,7 +106,22 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
     { key: "festivals", label: t("evh.filterFestivals") },
   ] as const;
   const filterCount = (k: (typeof FILTERS)[number]["key"]) => (k === "all" ? cards.length : cards.filter((c) => c.category === k).length);
-  const visible = filter === "all" ? cards : cards.filter((c) => c.category === filter);
+
+  // Search (client): matches the event name, its city or its country — localized or English.
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const visible = useMemo(() => {
+    const cat = filter === "all" ? cards : cards.filter((c) => c.category === filter);
+    if (!q) return cat;
+    return cat.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.city.toLowerCase().includes(q) ||
+        c.country.toLowerCase().includes(q) ||
+        localizedCity(c.city, code).toLowerCase().includes(q) ||
+        localizedCountry(c.countryCode, code, c.country).toLowerCase().includes(q),
+    );
+  }, [cards, filter, q, code]);
 
   // Group (filtered) cards by region (cards arrive already sorted soonest-first, so each group
   // stays sorted). Only regions that actually have events get a section + a jump-nav chip.
@@ -157,6 +172,19 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("evh.intro")}</p>
       </motion.header>
 
+      {/* Search — filters by event name, city or country. */}
+      <motion.div variants={item} className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("evh.search")}
+          aria-label={t("evh.search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </motion.div>
+
       {/* Category filter chips (All / Sport / Music / Festivals). */}
       <motion.div variants={item} className="flex flex-wrap gap-2" role="tablist" aria-label={t("evh.heading")}>
         {FILTERS.filter((f) => filterCount(f.key) > 0).map((f) => {
@@ -192,6 +220,10 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
           no event list is ever interrupted mid-grid. Phones additionally get an inline banner
           after the first region: the page is an extremely long scroll on a phone, so mobile ends
           up with 3 units against 2 on desktop — deliberately, since ~72 % of visits are phones. */}
+      {groups.length === 0 && (
+        <motion.p variants={item} className="py-12 text-center text-sm text-ink-dim">{t("evh.none")}</motion.p>
+      )}
+
       {groups.map((g, i) => (
         <Fragment key={g.region}>
           <motion.section id={`reg-${g.region}`} variants={item} className="scroll-mt-20" aria-label={t(`evh.reg.${g.region}`)}>

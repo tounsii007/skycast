@@ -61,6 +61,8 @@ export const ui: Record<string, string> = {
  "ev.typicalDatedSub": "{city}の気候平年値{baseline}。",
  "evh.heading": "イベントの天気",
  "evh.filterAll": "すべて",
+ "evh.none": "検索に一致するイベントはありません。",
+ "evh.search": "イベント・都市・国を検索…",
  "evh.filterSports": "スポーツ",
  "evh.filterMusic": "音楽",
  "evh.filterFestivals": "お祭り",
