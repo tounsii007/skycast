@@ -11,6 +11,7 @@ import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
+import { SURFSPOT_LOCALES } from "./surfspot-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -3527,6 +3528,13 @@ for (const [lang, m] of Object.entries(HOME_LOCALES)) {
 // so the dedicated file augments every locale; EN base + inline DE remain the fallback for any
 // language not yet filled.
 for (const [lang, m] of Object.entries(SOLAR_PS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native /surf-spots (named surf-break) entity strings per language (see surfspot-locales.ts).
+// EN base above is the fallback for any language not yet filled; SURFSPOT_TRANSLATED (surfspot-i18n)
+// is derived from the same maps so the hreflang gate never drifts from the copy.
+for (const [lang, m] of Object.entries(SURFSPOT_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

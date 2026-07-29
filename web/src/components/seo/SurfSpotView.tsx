@@ -22,7 +22,8 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
-import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
 
 const SEA = ACCENTS.teal;
@@ -270,17 +271,20 @@ function NearbySection({ spots, prefix, heading }: { spots: SurfSpot[]; prefix: 
 }
 
 /** Page metadata for a surf-break slug. index only when the marine model actually resolves a sea
- *  state here; otherwise noindex the thin fallback. EN-canonical for now (localized twins land in a
- *  later iteration), so the alternates stay self-canonical without a hreflang cluster yet. */
+ *  state here; otherwise noindex the thin fallback. A language with a native translation is its own
+ *  canonical with a full hreflang cluster; an untranslated language canonicalises onto the English
+ *  URL and is NOT advertised (gate = hasSurfSpotLocale), mirroring the summit / beach verticals. */
 export async function surfSpotMetadata(slug: string, lang: PageLang) {
   const spot = resolveSurfSpot(slug);
   if (!spot) return { title: "Surf spot not found" };
-  const country = countryName(spot.countryCode);
+  const country = localizedCountry(spot.countryCode, lang, countryName(spot.countryCode));
   const title = ps(lang, "surfspot.metaTitle", { spot: spot.name });
   const description = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
-  const canonical = `${SITE_URL}${lang === "en" ? "" : `/${lang}`}/surf-spots/${slug}`;
   const data = await getSurfCached(spot.lat, spot.lon);
   const noindex = !data || !hasSurfData(data);
+  const translated = lang !== "en" && hasSurfSpotLocale(lang);
+  const enPath = `/surf-spots/${slug}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = [
     {
       url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spot.name)}&subtitle=${encodeURIComponent(country)}`,
@@ -292,9 +296,11 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
-    alternates: { canonical },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" as const, images },
+    ...(noindex ? { robots: { index: false, follow: true } as const } : {}),
+    alternates: noindex
+      ? { canonical }
+      : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasSurfSpotLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website" as const, images },
     twitter: { card: "summary_large_image" as const, title, description, images },
   };
 }

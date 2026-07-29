@@ -16,6 +16,7 @@ import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
+import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
@@ -364,6 +365,10 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // Per-summit /mountains pages gate on SUMMIT_TRANSLATED (English + authored translations only),
   // mirroring each page's generateMetadata cluster exactly.
   if (path === "/mountains" || path.startsWith("/mountains/")) return summitLanguages(path, siteUrl);
+  // Named surf breaks (hub + detail) gate on their OWN translated-locale set (hasSurfSpotLocale):
+  // English (+ x-default) always, plus each language whose native surfspot.* copy has landed — so
+  // the sitemap cluster matches each page's on-page hreflang exactly and grows as translations ship.
+  if (path === "/surf-spots" || path.startsWith("/surf-spots/")) return localizedHreflang(path, siteUrl, hasSurfSpotLocale);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 
