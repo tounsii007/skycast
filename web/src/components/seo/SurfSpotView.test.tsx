@@ -89,8 +89,18 @@ describe("SurfSpotView", () => {
     // Curated nearby (Padang Padang / Bingin are the closest Bali reefs)
     expect(html).toContain("Surf spots nearby");
     expect(html).toMatch(/Padang Padang|Bingin/);
+    // Best season (Uluwatu has a curated season → strip + "Apr – Oct" label)
+    expect(html).toContain("Best season");
+    expect(html).toContain("Apr");
     // FAQ present
     expect(html).toContain("What is the surf like at Uluwatu today?");
+  });
+
+  it("omits the best-season module for a break with no curated season (Muizenberg)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "muizenberg", lang: "en" }));
+    expect(html).toContain("Muizenberg surf report");
+    expect(html).not.toContain("Best season");
   });
 
   it("renders the graceful unavailable notice (and nearby) when the marine grid has no sea state", async () => {

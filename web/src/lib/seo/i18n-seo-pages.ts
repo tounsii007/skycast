@@ -542,6 +542,9 @@ const EN: Record<string, string> = {
   "surfspot.tide.nextHigh": "Next high",
   "surfspot.tide.nextLow": "Next low",
   "surfspot.tide.note": "Sea level relative to mean sea level over the coming hours. Many reefs and points only work on a particular stage of the tide.",
+  // Best-season module on a surf-break page.
+  "surfspot.season.heading": "Best season",
+  "surfspot.season.note": "The months this break most reliably works, from its typical swell window and prevailing winds — a planning guide, not a guarantee.",
   "windenergy.metaTitle": "{city} Wind Energy — Hub-Height Wind & Capacity Factor",
   "windenergy.metaDesc": "Wind-energy weather for {city}, {country}: wind at 10/80/120/180 m, gusts, and an estimated turbine capacity factor, plus a 7-day generation outlook.",
   "windenergy.h1": "Wind Energy for {city}, {country}",

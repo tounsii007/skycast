@@ -16,6 +16,8 @@ import { getSurfTideCached } from "@/lib/seo/surf-tide-cached";
 import { windShore, type WindShore } from "@/lib/surf-wind";
 import { SurfWindDial } from "@/components/seo/SurfWindDial";
 import { SurfTideCurve } from "@/components/seo/SurfTideCurve";
+import { SurfSeasonStrip } from "@/components/seo/SurfSeasonStrip";
+import { peakSeason, seasonArc } from "@/lib/seo/surfspot-season";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
@@ -120,6 +122,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
   const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
 
+  // Curated best season (peak months). Contiguous runs get a compact "Apr – Oct" label.
+  const season = peakSeason(slug);
+  const arc = season ? seasonArc(season) : null;
+  const monShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
+  const seasonLabel = arc ? `${monShort(arc.start)} – ${monShort(arc.end)}` : null;
+
   const updatedIso = new Date().toISOString();
 
   const faqs = [
@@ -190,6 +198,22 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           </span>
         </div>
       </section>
+
+      {/* ── Best season ─────────────────────────────────────────────────────── */}
+      {season && (
+        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.season.heading")}>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">{p("surfspot.season.heading")}</h2>
+            {seasonLabel && (
+              <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SWELL, 18) }}>{seasonLabel}</span>
+            )}
+          </div>
+          <div className="text-ink-soft">
+            <SurfSeasonStrip months={season} bcp={bcp} color={SWELL} ariaLabel={`${p("surfspot.season.heading")}${seasonLabel ? `: ${seasonLabel}` : ""}`} />
+          </div>
+          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.season.note")}</p>
+        </section>
+      )}
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
       <section className="rounded-3xl glass p-5" aria-label={s("nowHeading")}>
