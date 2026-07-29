@@ -546,6 +546,15 @@ const EN: Record<string, string> = {
   // Best-season module on a surf-break page.
   "surfspot.season.heading": "Best season",
   "surfspot.season.note": "The months this break most reliably works, from its typical swell window and prevailing winds — a planning guide, not a guarantee.",
+  // Ocean-current module on a surf-break page.
+  "surfspot.current.heading": "Ocean current",
+  "surfspot.current.speed": "Current speed",
+  "surfspot.current.direction": "Flowing",
+  "surfspot.current.band.slack": "Slack",
+  "surfspot.current.band.weak": "Weak",
+  "surfspot.current.band.moderate": "Moderate",
+  "surfspot.current.band.strong": "Strong",
+  "surfspot.current.note": "The surface current at the break. A strong flow means drift and rip currents — factor it into your paddle-out and where you sit in the line-up.",
   "windenergy.metaTitle": "{city} Wind Energy — Hub-Height Wind & Capacity Factor",
   "windenergy.metaDesc": "Wind-energy weather for {city}, {country}: wind at 10/80/120/180 m, gusts, and an estimated turbine capacity factor, plus a 7-day generation outlook.",
   "windenergy.h1": "Wind Energy for {city}, {country}",

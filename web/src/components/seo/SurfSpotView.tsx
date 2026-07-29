@@ -13,7 +13,9 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
 import { getSurfTideCached } from "@/lib/seo/surf-tide-cached";
+import { getSurfCurrentCached } from "@/lib/seo/surf-current-cached";
 import { windShore, type WindShore } from "@/lib/surf-wind";
+import { currentStrength, type CurrentStrength } from "@/lib/surf-current";
 import { SurfWindDial } from "@/components/seo/SurfWindDial";
 import { SurfTideCurve } from "@/components/seo/SurfTideCurve";
 import { SurfSeasonStrip } from "@/components/seo/SurfSeasonStrip";
@@ -47,6 +49,14 @@ const SHORE_META: Record<WindShore, { color: string; band: string; note: "offsho
   onshore: { color: ACCENTS.bad, band: "onshore", note: "onshore" },
 };
 
+// Current strength → tint colour (calm slack = green, strong = red warning).
+const CURRENT_COLOR: Record<CurrentStrength, string> = {
+  slack: ACCENTS.good,
+  weak: ACCENTS.teal,
+  moderate: ACCENTS.mod,
+  strong: ACCENTS.bad,
+};
+
 /** Localized, lowercased break/skill phrases for inline use in prose (summary + FAQ). */
 function inlineBreak(spot: SurfSpot, lang: PageLang): string {
   return ps(lang, `surfspot.break.${spot.break}`).toLowerCase();
@@ -70,10 +80,11 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const dir = (v: number | null) => (v == null ? "—" : compass(v));
 
   const path = `${prefix}/surf-spots/${slug}`;
-  const [data, wind, tide, nearestCity] = await Promise.all([
+  const [data, wind, tide, current, nearestCity] = await Promise.all([
     getSurfCached(spot.lat, spot.lon),
     getSurfWindCached(spot.lat, spot.lon),
     getSurfTideCached(spot.lat, spot.lon),
+    getSurfCurrentCached(spot.lat, spot.lon),
     nearestNamedPlace(spot.lat, spot.lon).catch(() => null), // DB down → no area link
   ]);
   const rtl = isRtlLang(lang);
@@ -120,9 +131,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const sh = windShore(windFrom, swellFrom);
   const shMeta = sh ? SHORE_META[sh.shore] : null;
   const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
+  const kmh1 = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} km/h`);
   const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
 
   // Curated best season (peak months). Contiguous runs get a compact "Apr – Oct" label.
+  const curStrength = current ? currentStrength(current.velKmh) : null;
+  const curColor = curStrength ? CURRENT_COLOR[curStrength] : null;
   const season = peakSeason(slug);
   const arc = season ? seasonArc(season) : null;
   const monShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
@@ -327,6 +341,29 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             </div>
           </div>
           <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.tide.note")}</p>
+        </section>
+      )}
+
+      {/* ── Ocean current ───────────────────────────────────────────────────── */}
+      {current && curStrength && curColor && (
+        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.current.heading")}>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">{p("surfspot.current.heading")}</h2>
+            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(curColor, 20) }}>
+              {p(`surfspot.current.band.${curStrength}`)}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.current.speed")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh1(current.velKmh)}</div>
+            </div>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.current.direction")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo) : "—"}</div>
+            </div>
+          </div>
+          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.current.note")}</p>
         </section>
       )}
 

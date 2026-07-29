@@ -10,10 +10,12 @@ import type { SurfData } from "@/lib/surf-server";
 const getSurfCached = vi.hoisted(() => vi.fn());
 const getSurfWindCached = vi.hoisted(() => vi.fn());
 const getSurfTideCached = vi.hoisted(() => vi.fn());
+const getSurfCurrentCached = vi.hoisted(() => vi.fn());
 const nearestNamedPlace = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
 vi.mock("@/lib/seo/surf-wind-cached", () => ({ getSurfWindCached }));
 vi.mock("@/lib/seo/surf-tide-cached", () => ({ getSurfTideCached }));
+vi.mock("@/lib/seo/surf-current-cached", () => ({ getSurfCurrentCached }));
 vi.mock("@/lib/db/seo", () => ({ nearestNamedPlace }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
 vi.mock("@/lib/place-i18n", () => ({
@@ -53,6 +55,7 @@ describe("SurfSpotView", () => {
   beforeEach(() => {
     getSurfWindCached.mockResolvedValue(null);
     getSurfTideCached.mockResolvedValue(null);
+    getSurfCurrentCached.mockResolvedValue(null);
     nearestNamedPlace.mockResolvedValue(null);
   });
 
@@ -177,6 +180,22 @@ describe("SurfSpotView", () => {
     getSurfTideCached.mockResolvedValue(null);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
     expect(html).not.toContain("Next high");
+  });
+
+  it("renders the ocean-current module with a strength band when current data exists", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfCurrentCached.mockResolvedValue({ velKmh: 4.2, dirTo: 180 }); // strong
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain('aria-label="Ocean current"');
+    expect(html).toContain("Strong");
+    expect(html).toContain("4.2 km/h");
+  });
+
+  it("omits the ocean-current module when the marine model has no current", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfCurrentCached.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).not.toContain('aria-label="Ocean current"');
   });
 
   it("omits the wind panel when there is no wind read", async () => {
