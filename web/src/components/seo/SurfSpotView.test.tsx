@@ -120,6 +120,7 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true)); // swell from 220
     getSurfWindCached.mockResolvedValue({ speedKmh: 15, gustKmh: 22, dirFrom: 40 }); // offshore
     getSurfTideCached.mockResolvedValue(tideFixture);
+    getSurfCurrentCached.mockResolvedValue({ velKmh: 3.8, dirTo: 200 }); // strong
     nearestNamedPlace.mockResolvedValue({ name: "Uluwatu", countryCode: "ID", slug: "uluwatu", lat: -8.8, lon: 115.1 });
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "de" }));
     // Localized break hook, not the English "Bukit reef wall".
@@ -136,6 +137,7 @@ describe("SurfSpotView", () => {
     expect(html).toContain("Auflaufend"); // rising
     expect(html).toContain("Beste Saison"); // best season
     expect(html).toContain("Wetter in Uluwatu"); // area-weather link
+    expect(html).toContain("Meeresströmung"); // ocean current heading (native)
   });
 
   it("renders the wind panel with an offshore read and a compass dial", async () => {
