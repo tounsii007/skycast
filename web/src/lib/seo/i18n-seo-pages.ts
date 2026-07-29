@@ -505,6 +505,7 @@ const EN: Record<string, string> = {
   "surfspot.skill.pro": "Experts only",
   "surfspot.nearby": "Surf spots nearby",
   "surfspot.moreLinks": "More",
+  "surfspot.areaWeather": "Weather in {place}",
   "surfspot.unavailable": "The marine model has no sea state for {spot} right now — this can happen at a sheltered or micro-scale break. Try a nearby spot below.",
   "surfspot.faqQ1": "What is the surf like at {spot} today?",
   "surfspot.faqA1": "Waves at {spot} are running about {wave} at a {period} period, which rates as {quality} surf. {spot} is a {break} that best suits {skill}; longer swell periods mean cleaner, more powerful waves.",

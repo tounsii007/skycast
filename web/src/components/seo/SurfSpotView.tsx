@@ -7,8 +7,9 @@
 // chrome from surfspot.*. English is canonical; untranslated languages fall back through ps().
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName } from "@/lib/seo/place-format";
-import { localizedCountry } from "@/lib/place-i18n";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { nearestNamedPlace } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
 import { windShore, type WindShore } from "@/lib/surf-wind";
@@ -65,8 +66,16 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const dir = (v: number | null) => (v == null ? "—" : compass(v));
 
   const path = `${prefix}/surf-spots/${slug}`;
-  const [data, wind] = await Promise.all([getSurfCached(spot.lat, spot.lon), getSurfWindCached(spot.lat, spot.lon)]);
+  const [data, wind, nearestCity] = await Promise.all([
+    getSurfCached(spot.lat, spot.lon),
+    getSurfWindCached(spot.lat, spot.lon),
+    nearestNamedPlace(spot.lat, spot.lon).catch(() => null), // DB down → no area link
+  ]);
   const rtl = isRtlLang(lang);
+  // Standard weather for the town nearest the break — a real crawlable cross-link into the city
+  // family (and a useful "what's the weather like there" jump for the reader).
+  const areaHref = nearestCity ? `${prefix}${cityPath(nearestCity)}` : null;
+  const areaLabel = nearestCity ? p("surfspot.areaWeather", { place: localizedCity(nearestCity.name, lang) }) : null;
 
   const breakLabel = p(`surfspot.break.${spot.break}`);
   const skillLabel = p(`surfspot.skill.${spot.skill}`);
@@ -302,6 +311,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.moreLinks")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
+          {areaHref && areaLabel && (
+            <Link href={areaHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{areaLabel}</Link>
+          )}
           <Link href={`${prefix}/surf-spots`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
           <Link href={`${prefix}/surf-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("breadcrumb")}</Link>
           <Link href={`${prefix}/beach-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("beachLink")}</Link>

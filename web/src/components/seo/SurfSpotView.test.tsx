@@ -9,10 +9,15 @@ import type { SurfData } from "@/lib/surf-server";
 
 const getSurfCached = vi.hoisted(() => vi.fn());
 const getSurfWindCached = vi.hoisted(() => vi.fn());
+const nearestNamedPlace = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
 vi.mock("@/lib/seo/surf-wind-cached", () => ({ getSurfWindCached }));
+vi.mock("@/lib/db/seo", () => ({ nearestNamedPlace }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
-vi.mock("@/lib/place-i18n", () => ({ localizedCountry: (_cc: string, _l: string, fb: string) => fb }));
+vi.mock("@/lib/place-i18n", () => ({
+  localizedCountry: (_cc: string, _l: string, fb: string) => fb,
+  localizedCity: (n: string) => n,
+}));
 vi.mock("@/lib/seo/jsonld", () => ({
   trailLd: () => ({}), webPageLd: () => ({}), datasetLd: () => ({}), faqLd: () => ({}), jsonLdScript: () => "{}",
 }));
@@ -42,8 +47,11 @@ function surfData(hasData: boolean): SurfData {
 }
 
 describe("SurfSpotView", () => {
-  // Default: no wind read → the wind panel stays absent unless a test opts in.
-  beforeEach(() => getSurfWindCached.mockResolvedValue(null));
+  // Defaults: no wind read (panel absent) and no nearest town (area link absent) unless a test opts in.
+  beforeEach(() => {
+    getSurfWindCached.mockResolvedValue(null);
+    nearestNamedPlace.mockResolvedValue(null);
+  });
 
   it("renders the break identity, sea state, outlook, nearby list and FAQ with data (Uluwatu)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
@@ -102,6 +110,21 @@ describe("SurfSpotView", () => {
     expect(html).toContain("18 km/h"); // wind speed
     expect(html).toContain("<svg"); // the compass dial rendered
     expect(html).toContain("against the swell"); // offshore explanatory note
+  });
+
+  it("links to the nearest town's weather when the place store resolves one", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    nearestNamedPlace.mockResolvedValue({ name: "Uluwatu", countryCode: "ID", slug: "uluwatu", lat: -8.8, lon: 115.1 });
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain("Weather in Uluwatu");
+    expect(html).toContain('href="/weather/indonesia/uluwatu"');
+  });
+
+  it("omits the area-weather link when the place store has nothing (or is down)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    nearestNamedPlace.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).not.toContain("Weather in");
   });
 
   it("omits the wind panel when there is no wind read", async () => {
