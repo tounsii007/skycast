@@ -17,6 +17,7 @@ import { SURFSPOT_EXTRA_LOCALES } from "./surfspot-extra-locales";
 import { SURFSPOT_CURRENT_LOCALES } from "./surfspot-current-locales";
 import { SURFSPOT_SST_LOCALES } from "./surfspot-sst-locales";
 import { CLIMATE_CITY_LOCALES } from "./climate-city-locales";
+import { WEATHER_RECORDS_LOCALES } from "./weather-records-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -564,6 +565,30 @@ const EN: Record<string, string> = {
   "climate.city.faq.hotDaysA": "{city} averages about {n} hot days a year — days when the temperature reaches 30 °C or more — over the {baseline} baseline.",
   "climate.city.faq.warmerQ": "Is {city} getting warmer?",
   "climate.city.faq.warmerA": "Yes — since {firstYear}, the annual mean temperature in {city} has risen by about {slope} °C per decade, roughly {total} °C in total, according to ERA5 reanalysis.",
+  // Per-country live weather-extremes ranking (/weather-records/<country>).
+  "records.metaTitle": "{country} Weather Extremes — Hottest & Coldest Cities",
+  "records.metaDesc": "Live weather extremes across {country}: where it is hottest, coldest, windiest and wettest right now, ranked across its major cities.",
+  "records.home": "Home",
+  "records.crumb": "Weather extremes",
+  "records.h1": "Weather Extremes in {country} Right Now",
+  "records.h1Fallback": "Weather Extremes in {country}",
+  "records.unavailable": "Live data is temporarily unavailable. Please refresh in a moment.",
+  "records.summary": "Right now across {country}, {hot} is the hottest city at {hotT} °C and {cold} the coldest at {coldT} °C — a {spread} °C spread across {n} cities.",
+  "records.ex.hottest": "Hottest",
+  "records.ex.coldest": "Coldest",
+  "records.ex.windiest": "Windiest",
+  "records.ex.wettest": "Wettest",
+  "records.byTemp": "Cities by temperature",
+  "records.allTime": "All-time records by city",
+  "records.allTimeIntro": "The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city’s climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.",
+  "records.faq.extremeQ": "Which city in {country} has the most extreme weather right now?",
+  "records.faq.extremeA": "{summary} {windy} is the windiest at {windT} km/h and {wet} has the highest rain chance at {wetT} %.",
+  "records.faq.measuredQ": "How are these weather extremes measured?",
+  "records.faq.measuredA": "The hottest, coldest, windiest and wettest cities are picked live from the current conditions across {country}'s major cities, computed from numerical weather models via Open-Meteo and MET Norway.",
+  "records.faq.updateQ": "How often do the records update?",
+  "records.faq.updateA": "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records.",
+  "records.faq.allTimeQ": "Where can I find all-time weather records for {country}?",
+  "records.faq.allTimeA": "This page ranks the live extremes across {country}'s cities right now. For all-time records — the hottest, coldest and wettest days ever recorded — open the climate page of any city below: each one lists its historical extremes drawn from decades of ERA5 reanalysis data.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",
@@ -3649,6 +3674,11 @@ for (const [lang, m] of Object.entries(SURFSPOT_SST_LOCALES)) {
 
 // Native per-city climate page copy (climate.city.*) per language (climate-city-locales.ts).
 for (const [lang, m] of Object.entries(CLIMATE_CITY_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native per-country weather-extremes copy (records.*) per language (weather-records-locales.ts).
+for (const [lang, m] of Object.entries(WEATHER_RECORDS_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

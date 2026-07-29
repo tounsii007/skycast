@@ -24,6 +24,7 @@ import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
+import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
@@ -361,6 +362,10 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // language is advertised only once its native copy lands (matches climateCityMetadata). Placed
   // after the change-sub-page rule so the 3-segment paths above match first.
   if (/^\/climate\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasClimateCityLocale);
+  // Per-country live weather-extremes ranking (/weather-records/<country>): gate on its OWN
+  // translated-locale set so a language is advertised only once its native records.* copy lands
+  // (matches weatherRecordsMetadata).
+  if (/^\/weather-records\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasWeatherRecordsLocale);
   // Air-quality-history gates on its OWN authored-translation set (AIR_HISTORY_TRANSLATED):
   // untranslated languages canonicalise back to English, so only English (+ x-default) and the
   // authored locales are advertised — mirroring exactly the page's generateMetadata cluster.
