@@ -13,6 +13,7 @@ import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { SURFSPOT_LOCALES } from "./surfspot-locales";
 import { SURFSPOT_WIND_LOCALES } from "./surfspot-wind-locales";
+import { SURFSPOT_EXTRA_LOCALES } from "./surfspot-extra-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -3569,6 +3570,11 @@ for (const [lang, m] of Object.entries(SURFSPOT_LOCALES)) {
 
 // Native surfspot.wind.* (wind-vs-swell panel) strings per language (see surfspot-wind-locales.ts).
 for (const [lang, m] of Object.entries(SURFSPOT_WIND_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native surfspot tide / best-season / area-weather labels per language (surfspot-extra-locales.ts).
+for (const [lang, m] of Object.entries(SURFSPOT_EXTRA_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

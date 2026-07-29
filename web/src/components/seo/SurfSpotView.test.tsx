@@ -113,9 +113,11 @@ describe("SurfSpotView", () => {
     expect(html).not.toContain("5-day wave outlook");
   });
 
-  it("renders the NATIVE blurb, chrome and wind panel in a localized language (de)", async () => {
+  it("renders the NATIVE blurb, chrome, wind, tide, season and area link in a localized language (de)", async () => {
     getSurfCached.mockResolvedValue(surfData(true)); // swell from 220
     getSurfWindCached.mockResolvedValue({ speedKmh: 15, gustKmh: 22, dirFrom: 40 }); // offshore
+    getSurfTideCached.mockResolvedValue(tideFixture);
+    nearestNamedPlace.mockResolvedValue({ name: "Uluwatu", countryCode: "ID", slug: "uluwatu", lat: -8.8, lon: 115.1 });
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "de" }));
     // Localized break hook, not the English "Bukit reef wall".
     expect(html).toContain("Bukit-Reefwand");
@@ -123,9 +125,14 @@ describe("SurfSpotView", () => {
     // Native chrome around it (German H1 + break-type label).
     expect(html).toContain("Uluwatu Surfbericht");
     expect(html).toContain("Reefbreak");
-    // Native wind panel: German offshore band + heading, not the English words.
+    // Native wind panel: German offshore band, not the English word.
     expect(html).toContain("Ablandig");
     expect(html).not.toContain(">Offshore<");
+    // Native tide + season + area-weather labels.
+    expect(html).toContain("Gezeiten"); // tide heading
+    expect(html).toContain("Auflaufend"); // rising
+    expect(html).toContain("Beste Saison"); // best season
+    expect(html).toContain("Wetter in Uluwatu"); // area-weather link
   });
 
   it("renders the wind panel with an offshore read and a compass dial", async () => {
