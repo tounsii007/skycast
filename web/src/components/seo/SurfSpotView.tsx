@@ -12,6 +12,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
+import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
 import { slugify } from "@/lib/slug";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -143,7 +144,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
-        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-dim">{spot.blurb}</p>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-dim">{localizedSurfBlurb(spot.blurb, lang)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
             <span className="text-ink-dim">{p("surfspot.breakType")}:</span> {breakLabel}
