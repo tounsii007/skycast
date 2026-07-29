@@ -11,8 +11,10 @@ import { Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { Flag } from "@/components/ui/Flag";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fmtNum } from "@/lib/units";
+import type { RelatedHubs } from "@/lib/seo/region-related";
 
 export interface BeachSeed {
   slug: string;
@@ -27,13 +29,16 @@ export function BeachRegionHub({
   regionName,
   beaches,
   showCountry = false,
+  related,
 }: {
   lang: PageLang;
   regionName: string;
   beaches: BeachSeed[];
   showCountry?: boolean;
+  related?: RelatedHubs;
 }) {
   const rtl = isRtlLang(lang);
+  const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
   const t = hubStrings(lang);
   /** hubStrings has no placeholder interpolation — fill {tokens} here. */
@@ -105,6 +110,55 @@ export function BeachRegionHub({
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* Related beach hubs — foot-of-page internal linking: neighbouring countries (non-European
+          hubs only), European country hubs, and the continent hubs. */}
+      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
+
+          {related.neighbors.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.neighborHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.neighbors.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.european.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.europeHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.european.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.continents.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.continents.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
         </section>
       )}
 

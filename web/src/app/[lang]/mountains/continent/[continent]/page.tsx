@@ -35,5 +35,5 @@ export default async function LocalizedMountainsContinentPage({ params }: Props)
   if (!isSeoLang(lang)) notFound();
   const data = continentHub(continent, lang);
   if (!data) notFound();
-  return <MountainRegionHub lang={lang} regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} />;
+  return <MountainRegionHub lang={lang} regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} />;
 }

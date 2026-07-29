@@ -16,6 +16,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
 import { ps } from "./i18n-seo-pages";
+import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { PeakSeed } from "@/components/seo/MountainRegionHub";
 
@@ -38,6 +39,16 @@ export interface RegionHubData {
   regionName: string;
   peaks: PeakSeed[];
   showCountry: boolean;
+  related: RelatedHubs;
+}
+
+/** Related-hub inventory for the mountains vertical (country hubs ≥ gate, continent hubs ≥ gate). */
+function mountainRelated(ctx: { countryCc?: string; continentKey?: string }): RelatedHubs {
+  const countryHubs = mountainCountryCodes(COUNTRY_MIN_PEAKS).map((cc) => ({ cc, count: mountainsByCountry(cc).length }));
+  const continentHubs = mountainContinents()
+    .filter((c) => c.count >= CONTINENT_MIN_PEAKS)
+    .map((c) => ({ key: CONTINENT_KEY[c.continent], slug: c.slug, count: c.count }));
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
 }
 
 /** Resolve a continent sub-hub, or null when the slug is unknown / too sparse. */
@@ -46,7 +57,7 @@ export function continentHub(slug: string, lang: PageLang): RegionHubData | null
   if (!cont) return null;
   const peaks = mountainsByContinent(cont);
   if (peaks.length < 3) return null;
-  return { regionName: ps(lang, `summit.continent.${CONTINENT_KEY[cont]}`), peaks: peaks.map(toSeed), showCountry: true };
+  return { regionName: ps(lang, `summit.continent.${CONTINENT_KEY[cont]}`), peaks: peaks.map(toSeed), showCountry: true, related: mountainRelated({ continentKey: CONTINENT_KEY[cont] }) };
 }
 
 /** Resolve a country sub-hub, or null when the slug is unknown / below the peak gate. */
@@ -55,7 +66,7 @@ export function countryHub(slug: string, lang: PageLang): RegionHubData | null {
   if (!cc) return null;
   const peaks = mountainsByCountry(cc);
   if (peaks.length < COUNTRY_MIN_PEAKS) return null;
-  return { regionName: localizedCountry(cc, lang, countryName(cc)), peaks: peaks.map(toSeed), showCountry: false };
+  return { regionName: localizedCountry(cc, lang, countryName(cc)), peaks: peaks.map(toSeed), showCountry: false, related: mountainRelated({ countryCc: cc }) };
 }
 
 /** Minimum peaks for a CONTINENT sub-hub (keeps sparse Antarctica out of the index). */

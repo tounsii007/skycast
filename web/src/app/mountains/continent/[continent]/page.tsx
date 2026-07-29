@@ -37,5 +37,5 @@ export default async function MountainsContinentPage({ params }: Props) {
   const { continent } = await params;
   const data = continentHub(continent, "en");
   if (!data) notFound();
-  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} />;
+  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} />;
 }

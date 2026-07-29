@@ -9,6 +9,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
 import { hubStrings } from "./hub-i18n";
+import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { BeachSeed } from "@/components/seo/BeachRegionHub";
 
@@ -28,6 +29,7 @@ export interface BeachRegionData {
   regionName: string;
   beaches: BeachSeed[];
   showCountry: boolean;
+  related: RelatedHubs;
 }
 
 /** All beaches grouped by continent region (computed once). */
@@ -39,6 +41,19 @@ function beachesByRegion(): Map<Region, ReturnType<typeof beachSeeds>> {
     (by.get(r) ?? by.set(r, []).get(r)!).push(b);
   }
   return by;
+}
+
+/** Related-hub inventory for the beach vertical (country hubs ≥ gate, continent hubs ≥ gate). */
+function beachRelated(ctx: { countryCc?: string; continentKey?: string }): RelatedHubs {
+  const cc2n = new Map<string, number>();
+  for (const b of beachSeeds()) cc2n.set(b.cc, (cc2n.get(b.cc) ?? 0) + 1);
+  const countryHubs = [...cc2n.entries()].filter(([, n]) => n >= BEACH_COUNTRY_MIN).map(([cc, count]) => ({ cc, count }));
+  const by = beachesByRegion();
+  const continentHubs = (Object.keys(SLUG_REGION) as string[])
+    .map((slug) => ({ slug, region: SLUG_REGION[slug], count: by.get(SLUG_REGION[slug])?.length ?? 0 }))
+    .filter((c) => c.count >= BEACH_CONTINENT_MIN)
+    .map((c) => ({ key: REGION_KEY[c.region], slug: c.slug, count: c.count }));
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
 }
 
 /** Title + description for a beach region hub (hubStrings has no {token} interpolation). */
@@ -61,7 +76,7 @@ export function continentBeachHub(slug: string, lang: PageLang): BeachRegionData
   const beaches = beachesByRegion().get(region) ?? [];
   if (beaches.length < BEACH_CONTINENT_MIN) return null;
   const regionName = hubStrings(lang)(`beach.continent.${REGION_KEY[region]}`);
-  return { regionName, beaches: beaches.map(toSeed), showCountry: true };
+  return { regionName, beaches: beaches.map(toSeed), showCountry: true, related: beachRelated({ continentKey: REGION_KEY[region] }) };
 }
 
 export function countryBeachHub(slug: string, lang: PageLang): BeachRegionData | null {
@@ -69,7 +84,7 @@ export function countryBeachHub(slug: string, lang: PageLang): BeachRegionData |
   if (!cc) return null;
   const beaches = beachSeeds().filter((b) => b.cc === cc);
   if (beaches.length < BEACH_COUNTRY_MIN) return null;
-  return { regionName: localizedCountry(cc, lang, countryName(cc)), beaches: beaches.map(toSeed), showCountry: false };
+  return { regionName: localizedCountry(cc, lang, countryName(cc)), beaches: beaches.map(toSeed), showCountry: false, related: beachRelated({ countryCc: cc }) };
 }
 
 export function beachContinentParams(): Array<{ continent: string }> {
