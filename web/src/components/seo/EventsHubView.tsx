@@ -4,7 +4,7 @@
 // dates, lifecycle phase, countdown) and emits English JSON-LD; this view renders the cards
 // in the app locale. Events are pre-sorted by the server (soonest first), so the hub always
 // leads with what's happening now or next.
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
@@ -76,6 +76,16 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
   const t = lang ? tFor(lang) : loc.t;
   const tag = lang ? localeTag(lang) : loc.tag;
   const reduce = useReducedMotion() ?? false;
+  // localizedCity/localizedCountry use Intl.DisplayNames, whose ICU data differs between Node (SSR)
+  // and the browser for some places (e.g. "Hong Kong SAR China" vs "Hong Kong") — which would
+  // hydration-mismatch and force React to regenerate the whole tree (replaying the entrance
+  // animation, a visible flash). So render the server-provided English seed names on SSR + the
+  // first client paint, then localize after mount. Mirrors CountriesExplorer / BeachHubView.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const item = {
     hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 10 },
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.35, ease: [0.2, 0.8, 0.2, 1] as const } },
@@ -150,7 +160,7 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
             <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
               <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
-              <span className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
+              <span className="truncate">{dateLabel(c)} · {mounted ? localizedCity(c.city, code) : c.city}, {mounted ? localizedCountry(c.countryCode, code, c.country) : c.country}</span>
             </div>
           </div>
           <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
