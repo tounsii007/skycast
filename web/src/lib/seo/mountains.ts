@@ -71,6 +71,43 @@ export function mountainsByTier(tier: MountainTier): Mountain[] {
   return MOUNTAINS.filter((m) => m.tier === tier).sort((a, b) => b.summitM - a.summitM);
 }
 
+// ── Regional sub-hubs (top mountains by continent / by country) ────────────────────────────────
+const CONTINENT_SLUG: Record<Mountain["continent"], string> = {
+  Europe: "europe",
+  Asia: "asia",
+  Africa: "africa",
+  "North America": "north-america",
+  "South America": "south-america",
+  Oceania: "oceania",
+  Antarctica: "antarctica",
+};
+const SLUG_CONTINENT: Record<string, Mountain["continent"]> = Object.fromEntries(
+  Object.entries(CONTINENT_SLUG).map(([c, s]) => [s, c as Mountain["continent"]]),
+) as Record<string, Mountain["continent"]>;
+
+export function continentSlug(c: Mountain["continent"]): string {
+  return CONTINENT_SLUG[c];
+}
+export function continentFromSlug(slug: string): Mountain["continent"] | null {
+  return SLUG_CONTINENT[slug] ?? null;
+}
+
+/** Continents that actually hold curated peaks, with their slug + count (highest first by count). */
+export function mountainContinents(): Array<{ continent: Mountain["continent"]; slug: string; count: number }> {
+  const by = new Map<Mountain["continent"], number>();
+  for (const m of MOUNTAINS) by.set(m.continent, (by.get(m.continent) ?? 0) + 1);
+  return [...by.entries()]
+    .map(([continent, count]) => ({ continent, slug: CONTINENT_SLUG[continent], count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+/** Country codes with at least `minPeaks` curated peaks — the quality gate for a country sub-hub. */
+export function mountainCountryCodes(minPeaks = 5): string[] {
+  const by = new Map<string, number>();
+  for (const m of MOUNTAINS) by.set(m.countryCode, (by.get(m.countryCode) ?? 0) + 1);
+  return [...by.entries()].filter(([, n]) => n >= minPeaks).map(([cc]) => cc);
+}
+
 const R = (d: number): number => (d * Math.PI) / 180;
 
 /** Great-circle distance in km between two coordinates. */

@@ -27,6 +27,7 @@ import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { airHistoryLanguages } from "@/lib/seo/air-history-i18n";
 import { floodLanguages, summitLanguages } from "@/lib/seo/i18n-seo-pages";
 import { mountainSlugs } from "@/lib/seo/mountains";
+import { continentParams, countryParams } from "@/lib/seo/mountains-region";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { COUNTRY_CODES } from "@/lib/country-geo";
@@ -133,7 +134,12 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const mountain = topCities.map((p) => p.replace("/weather/", "/mountain-weather/"));
   // Per-summit pages for named peaks (⭐⭐⭐⭐⭐) — the curated global mountain dataset. The hub
   // plus one indexable page per summit; hreflang gated on SUMMIT_TRANSLATED (see sitemapHreflang).
-  const summits = ["/mountains", ...mountainSlugs().map((s) => `/mountains/${s}`)];
+  const summits = [
+    "/mountains",
+    ...mountainSlugs().map((s) => `/mountains/${s}`),
+    ...continentParams().map((c) => `/mountains/continent/${c.continent}`),
+    ...countryParams().map((c) => `/mountains/country/${c.country}`),
+  ];
   // Further pro-Open-Meteo per-city views — global forecast coverage, same substantial-city floor.
   const nowcast = topCities.map((p) => p.replace("/weather/", "/rain-nowcast/"));
   const soaring = topCities.map((p) => p.replace("/weather/", "/soaring-weather/"));

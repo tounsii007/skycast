@@ -1,0 +1,114 @@
+"use client";
+
+// Reusable regional mountains sub-hub (top mountains in a continent or a country). A client
+// component so the peak list is searchable. The server route resolves the (quality-gated) peak
+// seeds + the localized region name and passes them in; this renders the ViewHero, a search box
+// and flag chips. Peak names localize deterministically from a static map; the COUNTRY name uses
+// Intl.DisplayNames (Node↔browser ICU differs), so it renders the static English name on SSR + the
+// first client paint and localizes after mount — no hydration mismatch (see EventsHubView).
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { Flag } from "@/components/ui/Flag";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { fmtNum } from "@/lib/units";
+import { localizedMountainName } from "@/lib/seo/mountains-l10n";
+import { localizedCountry } from "@/lib/place-i18n";
+
+export interface PeakSeed {
+  slug: string;
+  cc: string;
+  name: string;
+  /** Static English country name (from the dataset) — safe to render on SSR without Intl. */
+  country: string;
+  summitM: number;
+}
+
+export function MountainRegionHub({
+  lang,
+  regionName,
+  peaks,
+  showCountry = false,
+}: {
+  lang: PageLang;
+  regionName: string;
+  peaks: PeakSeed[];
+  showCountry?: boolean;
+}) {
+  const bcp = BCP47[lang];
+  const rtl = isRtlLang(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
+  const m = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`;
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+
+  const rows = useMemo(
+    () =>
+      peaks.map((pk) => ({
+        ...pk,
+        label: localizedMountainName(pk.slug, pk.name, lang),
+        countryLabel: mounted ? localizedCountry(pk.cc, lang, pk.country) : pk.country,
+      })),
+    [peaks, mounted, lang],
+  );
+  const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/mountains`} className="transition hover:text-ink">{p("breadcrumb")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{regionName}</span>
+      </nav>
+
+      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: peaks.length })} dir={rtl ? "rtl" : "ltr"} />
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={p("search")}
+          aria-label={p("search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{p("none")}</p>
+      ) : (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex flex-wrap gap-2">
+            {filtered.map((r) => (
+              <Link
+                key={r.slug}
+                href={`${prefix}/mountains/${r.slug}`}
+                className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                  <Flag code={r.cc} />
+                </span>
+                <span className="font-medium">{r.label}</span>
+                <span className="text-ink-dim">· {showCountry ? `${r.countryLabel} · ${m(r.summitM)}` : m(r.summitM)}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Link href={`${prefix}/mountains`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("hubH1")}</Link>
+    </div>
+  );
+}
