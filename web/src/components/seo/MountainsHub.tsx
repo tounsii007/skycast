@@ -2,13 +2,17 @@
 // Lists the curated peaks — national highpoints, the highest summits, and by-continent groups —
 // each linking to its /mountains/<slug> page. All copy localised via ps("…","summit.*").
 import Link from "next/link";
+import { Mountain as MountainIcon } from "lucide-react";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { nationalPeaks, highestMountains, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
@@ -44,8 +48,27 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
     faqLd(faqs),
   ]);
 
-  const Chip = ({ href, label }: { href: string; label: string }) => (
-    <Link href={href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{label}</Link>
+  // A peak chip: country flag + localized mountain name + a dim meta line (country/elevation).
+  const PeakChip = ({ href, cc, name, meta }: { href: string; cc: string; name: string; meta: string }) => (
+    <Link
+      href={href}
+      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+    >
+      <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+        <Flag code={cc} />
+      </span>
+      <span className="font-medium">{name}</span>
+      <span className="text-ink-dim">· {meta}</span>
+    </Link>
+  );
+  const SectionHead = ({ title, note }: { title: string; note?: string }) => (
+    <>
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+        <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
+        {title}
+      </h2>
+      {note && <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{note}</p>}
+    </>
   );
 
   return (
@@ -58,28 +81,24 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("hubH1")}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{p("hubLead", { count: MOUNTAIN_COUNT })}</p>
-      </header>
+      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("hubH1")} summary={p("hubLead", { count: MOUNTAIN_COUNT })} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* National highpoints */}
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{p("hubNational")}</h2>
-        <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{p("hubNationalNote")}</p>
+        <SectionHead title={p("hubNational")} note={p("hubNationalNote")} />
         <div className="flex flex-wrap gap-2">
           {national.map((mt) => (
-            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
+            <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={`${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
           ))}
         </div>
       </section>
 
       {/* Highest summits */}
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{p("hubHighest")}</h2>
+        <SectionHead title={p("hubHighest")} />
         <div className="mt-3 flex flex-wrap gap-2">
           {highest.map((mt) => (
-            <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${m(mt.summitM)}`} />
+            <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={m(mt.summitM)} />
           ))}
         </div>
       </section>
@@ -89,10 +108,10 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       {/* By continent */}
       {groups.map((g) => (
         <section key={g.continent} className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)}</h2>
+          <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
           <div className="mt-3 flex flex-wrap gap-2">
             {g.peaks.map((mt) => (
-              <Chip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} label={`${localizedMountainName(mt.slug, mt.name, lang)} · ${m(mt.summitM)}`} />
+              <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={m(mt.summitM)} />
             ))}
           </div>
         </section>
