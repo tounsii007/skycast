@@ -46,6 +46,20 @@ export const SURF_SEASONS: Record<string, number[]> = {
   // South & East Asia
   "arugam-bay": [5, 6, 7, 8, 9], "weligama": [11, 12, 1, 2, 3], "cokes": [4, 5, 6, 7, 8, 9],
   "cloud-9": [9, 10, 11], "riyue-bay": [10, 11, 12, 1], "ichinomiya": [8, 9, 10], "kugenuma": [8, 9, 10], "jungmun": [8, 9, 10],
+  // Expansion batch
+  "coxos": [9, 10, 11, 12], "guincho": [10, 11, 12, 1, 2], "el-palmar": [10, 11, 12, 1, 2], "somo": [9, 10, 11],
+  "pantin": [9, 10, 11], "les-cavaliers": [9, 10], "klitmoller": [9, 10, 11], "sylt": [9, 10, 11],
+  "scheveningen": [9, 10, 11], "porthleven": [10, 11, 12, 1, 2], "croyde": [9, 10, 11], "easkey": [9, 10, 11],
+  "safi": [11, 12, 1, 2], "tamri": [11, 12, 1, 2], "robertsport": [5, 6, 7, 8, 9], "ngor-right": [11, 12, 1, 2, 3],
+  "nahoon-reef": [5, 6, 7, 8], "cape-st-francis": [6, 7, 8, 9], "victoria-bay": [5, 6, 7, 8],
+  "windansea": [11, 12, 1, 2], "ventura-point": [11, 12, 1, 2], "cardiff-reef": [11, 12, 1, 2],
+  "cox-bay": [10, 11, 12, 1, 2], "lawrencetown": [8, 9, 10, 11], "folly-beach": [8, 9, 10], "rockaway-beach": [8, 9, 10, 11],
+  "barra-de-la-cruz": [5, 6, 7, 8, 9], "troncones": [5, 6, 7, 8, 9], "witchs-rock": [5, 6, 7, 8], "playa-venao": [5, 6, 7, 8, 9],
+  "paunch": [12, 1, 2, 3], "lobitos": [4, 5, 6, 7, 8, 9], "cabo-blanco": [11, 12, 1, 2, 3], "el-gringo": [5, 6, 7, 8],
+  "saquarema": [4, 5, 6, 7], "burleigh-heads": [12, 1, 2, 3], "duranbah": [12, 1, 2, 3], "crescent-head": [2, 3, 4, 5],
+  "cronulla": [3, 4, 5], "yallingup": [3, 4, 5], "shipstern-bluff": [5, 6, 7, 8], "whangamata": [3, 4, 5],
+  "papara": [5, 6, 7, 8], "medewi": [5, 6, 7, 8, 9], "lakey-peak": [5, 6, 7, 8, 9], "pasta-point": [4, 5, 6, 7, 8, 9],
+  "kata-beach": [5, 6, 7, 8, 9],
 };
 
 /** Peak months (1–12) for a break slug, or null when none is curated. */
