@@ -77,8 +77,9 @@ describe("SurfSpotView", () => {
     expect(html).not.toContain("5-day wave outlook");
   });
 
-  it("renders the NATIVE blurb (and native chrome) in a localized language (de)", async () => {
-    getSurfCached.mockResolvedValue(surfData(true));
+  it("renders the NATIVE blurb, chrome and wind panel in a localized language (de)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true)); // swell from 220
+    getSurfWindCached.mockResolvedValue({ speedKmh: 15, gustKmh: 22, dirFrom: 40 }); // offshore
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "de" }));
     // Localized break hook, not the English "Bukit reef wall".
     expect(html).toContain("Bukit-Reefwand");
@@ -86,6 +87,9 @@ describe("SurfSpotView", () => {
     // Native chrome around it (German H1 + break-type label).
     expect(html).toContain("Uluwatu Surfbericht");
     expect(html).toContain("Reefbreak");
+    // Native wind panel: German offshore band + heading, not the English words.
+    expect(html).toContain("Ablandig");
+    expect(html).not.toContain(">Offshore<");
   });
 
   it("renders the wind panel with an offshore read and a compass dial", async () => {

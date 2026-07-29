@@ -12,6 +12,7 @@ import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { SURFSPOT_LOCALES } from "./surfspot-locales";
+import { SURFSPOT_WIND_LOCALES } from "./surfspot-wind-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -3551,6 +3552,11 @@ for (const [lang, m] of Object.entries(SOLAR_PS_LOCALES)) {
 // EN base above is the fallback for any language not yet filled; SURFSPOT_TRANSLATED (surfspot-i18n)
 // is derived from the same maps so the hreflang gate never drifts from the copy.
 for (const [lang, m] of Object.entries(SURFSPOT_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native surfspot.wind.* (wind-vs-swell panel) strings per language (see surfspot-wind-locales.ts).
+for (const [lang, m] of Object.entries(SURFSPOT_WIND_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 
