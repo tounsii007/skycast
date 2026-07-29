@@ -12,8 +12,10 @@ import { nearestNamedPlace } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
+import { getSurfTideCached } from "@/lib/seo/surf-tide-cached";
 import { windShore, type WindShore } from "@/lib/surf-wind";
 import { SurfWindDial } from "@/components/seo/SurfWindDial";
+import { SurfTideCurve } from "@/components/seo/SurfTideCurve";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
@@ -66,9 +68,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const dir = (v: number | null) => (v == null ? "—" : compass(v));
 
   const path = `${prefix}/surf-spots/${slug}`;
-  const [data, wind, nearestCity] = await Promise.all([
+  const [data, wind, tide, nearestCity] = await Promise.all([
     getSurfCached(spot.lat, spot.lon),
     getSurfWindCached(spot.lat, spot.lon),
+    getSurfTideCached(spot.lat, spot.lon),
     nearestNamedPlace(spot.lat, spot.lon).catch(() => null), // DB down → no area link
   ]);
   const rtl = isRtlLang(lang);
@@ -115,6 +118,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const sh = windShore(windFrom, swellFrom);
   const shMeta = sh ? SHORE_META[sh.shore] : null;
   const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
+  const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
 
   const updatedIso = new Date().toISOString();
 
@@ -267,6 +271,38 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               )}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* ── Tide ────────────────────────────────────────────────────────────── */}
+      {tide && (
+        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.tide.heading")}>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">{p("surfspot.tide.heading")}</h2>
+            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
+              {p(`surfspot.tide.${tide.trend}`)}
+            </span>
+          </div>
+          <div className="text-ink-soft">
+            <SurfTideCurve tide={tide} color={SEA} ariaLabel={`${p("surfspot.tide.heading")} — ${p(`surfspot.tide.${tide.trend}`)}`} />
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.now")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{mtr(tide.levelM)}</div>
+            </div>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.nextHigh")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextHigh ? hm(tide.nextHigh.time) : "—"}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextHigh ? mtr(tide.nextHigh.m) : ""}</div>
+            </div>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.nextLow")}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextLow ? hm(tide.nextLow.time) : "—"}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextLow ? mtr(tide.nextLow.m) : ""}</div>
+            </div>
+          </div>
+          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.tide.note")}</p>
         </section>
       )}
 

@@ -9,9 +9,11 @@ import type { SurfData } from "@/lib/surf-server";
 
 const getSurfCached = vi.hoisted(() => vi.fn());
 const getSurfWindCached = vi.hoisted(() => vi.fn());
+const getSurfTideCached = vi.hoisted(() => vi.fn());
 const nearestNamedPlace = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
 vi.mock("@/lib/seo/surf-wind-cached", () => ({ getSurfWindCached }));
+vi.mock("@/lib/seo/surf-tide-cached", () => ({ getSurfTideCached }));
 vi.mock("@/lib/db/seo", () => ({ nearestNamedPlace }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
 vi.mock("@/lib/place-i18n", () => ({
@@ -50,8 +52,24 @@ describe("SurfSpotView", () => {
   // Defaults: no wind read (panel absent) and no nearest town (area link absent) unless a test opts in.
   beforeEach(() => {
     getSurfWindCached.mockResolvedValue(null);
+    getSurfTideCached.mockResolvedValue(null);
     nearestNamedPlace.mockResolvedValue(null);
   });
+
+  const tideFixture = {
+    levelM: 0.8,
+    trend: "rising" as const,
+    nextHigh: { time: "2026-07-25T15:00", m: 1.2 },
+    nextLow: { time: "2026-07-25T21:00", m: -1.0 },
+    minM: -1.0,
+    maxM: 1.2,
+    series: [
+      { time: "2026-07-25T12:00", m: 0.6 },
+      { time: "2026-07-25T13:00", m: 0.8 },
+      { time: "2026-07-25T14:00", m: 1.1 },
+      { time: "2026-07-25T15:00", m: 1.2 },
+    ],
+  };
 
   it("renders the break identity, sea state, outlook, nearby list and FAQ with data (Uluwatu)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
@@ -125,6 +143,23 @@ describe("SurfSpotView", () => {
     nearestNamedPlace.mockResolvedValue(null);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
     expect(html).not.toContain("Weather in");
+  });
+
+  it("renders the tide module (curve + trend + next high/low) when tide data exists", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfTideCached.mockResolvedValue(tideFixture);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain('aria-label="Tide"'); // module heading section
+    expect(html).toContain("Rising"); // trend
+    expect(html).toContain("Next high");
+    expect(html).toContain("<polyline"); // the tide curve
+  });
+
+  it("omits the tide module when the marine model has no tide", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfTideCached.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).not.toContain("Next high");
   });
 
   it("omits the wind panel when there is no wind read", async () => {
