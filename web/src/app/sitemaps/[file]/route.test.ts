@@ -59,7 +59,11 @@ describe("sitemap chunk route", () => {
   });
 
   it("leaves a non-localizable URL without alternates", async () => {
-    const { xml } = await body("news-0.xml");
+    // Forecast variants (/outdoor-weather, /faq, /weather-history per city) are EN-only by design
+    // — not in the localizable set and matched by no hreflang rule — so they carry no alternates.
+    // (weather-news / weather-records / climate/<city> USED to be the example here, but each now
+    // has localized /<lang> twins and a gated hreflang cluster.)
+    const { xml } = await body("variants-0.xml");
     expect(xml).toContain("<loc>");
     expect(xml).not.toContain("<xhtml:link");
   });

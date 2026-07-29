@@ -52,9 +52,19 @@ const H: Record<string, { rank: string; city: string; cond: string; hilo: string
   fa: { rank: "#", city: "شهر", cond: "وضعیت", hilo: "بیشینه / کمینه", wind: "باد", temp: "اکنون", hottest: "گرم‌ترین شهرها در این لحظه", windiest: "بادخیزترین شهرها در این لحظه" },
 };
 
-export function NewsRanking({ rows, metric }: { rows: NewsRow[]; metric: "heat" | "wind" }) {
+// ja/zh/ko/vi ranking headers (appended so the big literal above stays untouched).
+Object.assign(H, {
+  ja: { rank: "#", city: "都市", cond: "天気", hilo: "最高/最低", wind: "風", temp: "現在", hottest: "今最も暑い都市", windiest: "今最も風が強い都市" },
+  zh: { rank: "#", city: "城市", cond: "天况", hilo: "最高/最低", wind: "风力", temp: "当前", hottest: "此刻最热城市", windiest: "此刻风力最强城市" },
+  ko: { rank: "#", city: "도시", cond: "날씨", hilo: "최고/최저", wind: "바람", temp: "현재", hottest: "지금 가장 더운 도시", windiest: "지금 바람이 가장 강한 도시" },
+  vi: { rank: "#", city: "Thành phố", cond: "Thời tiết", hilo: "Cao / Thấp", wind: "Gió", temp: "Hiện tại", hottest: "Thành phố nóng nhất lúc này", windiest: "Thành phố gió mạnh nhất lúc này" },
+});
+
+export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "heat" | "wind"; lang?: string }) {
+  // `lang` (passed by the /<lang> SEO twin) forces SSR into that language for crawlers; without it
+  // (the English root) we localize to the app language on the client via useLocale.
   const { locale } = useLocale();
-  const lc = locale.code;
+  const lc = lang ?? locale.code;
   const h = H[lc] ?? H.en;
   const isWind = metric === "wind";
   // Extreme thresholds trigger the red, blinking alarm.

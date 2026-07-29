@@ -18,6 +18,7 @@ import { SURFSPOT_CURRENT_LOCALES } from "./surfspot-current-locales";
 import { SURFSPOT_SST_LOCALES } from "./surfspot-sst-locales";
 import { CLIMATE_CITY_LOCALES } from "./climate-city-locales";
 import { WEATHER_RECORDS_LOCALES } from "./weather-records-locales";
+import { NEWS_TOPICS_LOCALES } from "./news-topics-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -589,6 +590,27 @@ const EN: Record<string, string> = {
   "records.faq.updateA": "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records.",
   "records.faq.allTimeQ": "Where can I find all-time weather records for {country}?",
   "records.faq.allTimeA": "This page ranks the live extremes across {country}'s cities right now. For all-time records — the hottest, coldest and wettest days ever recorded — open the climate page of any city below: each one lists its historical extremes drawn from decades of ERA5 reanalysis data.",
+  // Live weather-news topic pages (/weather-news/<topic>): SSR chrome, metadata & JSON-LD leads.
+  // (The hero H1/lead and ranking headers are localized separately in the NewsHeader/NewsRanking
+  // client components, keyed by the same languages.)
+  "news.crumbHome": "Home",
+  "news.crumb": "News",
+  "news.explore": "Explore live weather",
+  "news.link.rainMap": "Rain map",
+  "news.link.tempMap": "Temperature map",
+  "news.link.bestRankings": "Best weather rankings",
+  "news.more": "More weather news",
+  "news.weather.metaTitle": "Weather News — Live Conditions & Global Extremes",
+  "news.weather.metaDesc": "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio.",
+  "news.weather.label": "Weather News",
+  "news.heat.metaTitle": "Heatwave in Europe — Live Temperatures",
+  "news.heat.metaDesc": "Tracking the current heat across Europe: the hottest cities right now, live and updated hourly.",
+  "news.heat.label": "Heatwave in Europe",
+  "news.heat.lead": "Europe's hottest major city right now is {city} at {value} °C. Here is the live heat ranking across {count} European cities, updated hourly.",
+  "news.storm.metaTitle": "Storms in Germany — Live Wind & Rain",
+  "news.storm.metaDesc": "Tracking stormy weather across Germany: the windiest and wettest cities right now, live and updated hourly.",
+  "news.storm.label": "Storms in Germany",
+  "news.storm.lead": "The windiest German city right now is {city} at {value} km/h. Here is the live wind & rain ranking across {count} German cities, updated hourly.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",
@@ -3679,6 +3701,11 @@ for (const [lang, m] of Object.entries(CLIMATE_CITY_LOCALES)) {
 
 // Native per-country weather-extremes copy (records.*) per language (weather-records-locales.ts).
 for (const [lang, m] of Object.entries(WEATHER_RECORDS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native weather-news chrome/metadata copy (news.*) per language (news-topics-locales.ts).
+for (const [lang, m] of Object.entries(NEWS_TOPICS_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 
