@@ -13,7 +13,7 @@ export function ViewHero({
   dir = "ltr",
 }: {
   view: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   summary?: string;
   dir?: "ltr" | "rtl";
@@ -32,14 +32,16 @@ export function ViewHero({
       {/* A thin accent hairline along the top edge. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${t.from}, ${t.to})` }} />
       <div className="relative">
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
-          style={{ background: tint(t.from, 16), color: t.from }}
-        >
-          <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: t.from }} />
-          {eyebrow}
-        </span>
-        <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+        {eyebrow && (
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide"
+            style={{ background: tint(t.from, 16), color: t.from }}
+          >
+            <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: t.from }} />
+            {eyebrow}
+          </span>
+        )}
+        <h1 className={`text-2xl font-semibold tracking-tight text-ink sm:text-3xl ${eyebrow ? "mt-2.5" : ""}`}>{title}</h1>
         {summary && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{summary}</p>}
       </div>
     </header>

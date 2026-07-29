@@ -35,6 +35,7 @@ export const VIEW_THEME: Record<string, ViewTheme> = {
   pollen: { from: ACCENTS.mod, to: ACCENTS.good, accent: ACCENTS.mod }, // pollen amber → grass green
   "climate-risk": { from: ACCENTS.hot, to: ACCENTS.extreme, accent: ACCENTS.hot }, // warming orange → violet
   summit: { from: ACCENTS.info, to: ACCENTS.cold, accent: ACCENTS.info }, // sky → alpine cold
+  events: { from: ACCENTS.mod, to: ACCENTS.extreme, accent: ACCENTS.extreme }, // festive amber → violet
 };
 
 /** Theme for a view key, falling back to a neutral brand-cyan gradient for unlisted views. */

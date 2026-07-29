@@ -8,6 +8,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
@@ -177,10 +178,9 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
         <span className="text-ink-soft">{t("evh.heading")}</span>
       </motion.nav>
 
-      <motion.header variants={item}>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("evh.heading")}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("evh.intro")}</p>
-      </motion.header>
+      <motion.div variants={item}>
+        <ViewHero view="events" title={t("evh.heading")} summary={t("evh.intro")} />
+      </motion.div>
 
       {/* Search — filters by event name, city or country. */}
       <motion.div variants={item} className="relative">
