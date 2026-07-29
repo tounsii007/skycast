@@ -35,5 +35,5 @@ export default async function EventContinentPage({ params }: Props) {
   const { continent } = await params;
   const data = continentEventHub(continent, "en");
   if (!data) notFound();
-  return <EventsHubView cards={data.cards} regionName={data.regionName} />;
+  return <EventsHubView cards={data.cards} regionName={data.regionName} related={data.related} />;
 }

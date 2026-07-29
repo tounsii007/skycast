@@ -33,5 +33,5 @@ export default async function LocalizedEventContinentPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = continentEventHub(continent, lang as PageLang);
   if (!data) notFound();
-  return <EventsHubView cards={data.cards} lang={lang} regionName={data.regionName} />;
+  return <EventsHubView cards={data.cards} lang={lang} regionName={data.regionName} related={data.related} />;
 }

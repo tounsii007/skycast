@@ -35,5 +35,5 @@ export default async function EventCountryPage({ params }: Props) {
   const { country } = await params;
   const data = countryEventHub(country, "en");
   if (!data) notFound();
-  return <EventsHubView cards={data.cards} regionName={data.regionName} />;
+  return <EventsHubView cards={data.cards} regionName={data.regionName} related={data.related} />;
 }

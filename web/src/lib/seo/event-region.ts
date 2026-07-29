@@ -1,12 +1,14 @@
 import "server-only";
 // Server helpers for the regional event sub-hubs (top events by continent / by top country).
 import { buildEventCards } from "./event-cards";
-import type { HubCard } from "@/components/seo/EventsHubView";
+import type { HubCard, RelatedEventHubs, RelatedCountryLink, RelatedContinentLink } from "@/components/seo/EventsHubView";
 import { tstr } from "@/lib/i18n-server";
 import { countryName } from "./place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
+import { continentOf } from "@/lib/continents";
+import { landNeighbors } from "@/lib/geo/country-borders";
 import type { PageLang } from "./i18n-seo";
 
 /** A country needs at least this many events for its own hub — "the countries with the most events". */
@@ -28,6 +30,50 @@ const KEY_TO_SLUG: Record<string, string> = Object.fromEntries(Object.entries(SL
 export interface EventRegionData {
   regionName: string;
   cards: HubCard[];
+  related: RelatedEventHubs;
+}
+
+/**
+ * Build the three related-hub lists from the FULL event set (a sub-hub only holds its own cards, so
+ * these can't be derived client-side). `ctx` names the current hub so it is excluded from its lists
+ * and so neighbours are only offered for a non-European country hub.
+ */
+export function relatedEventHubs(ctx: { countryCc?: string; continentKey?: string }): RelatedEventHubs {
+  const cards = buildEventCards();
+  const ccCounts = new Map<string, number>();
+  const regionCounts = new Map<string, number>();
+  for (const c of cards) {
+    ccCounts.set(c.countryCode, (ccCounts.get(c.countryCode) ?? 0) + 1);
+    regionCounts.set(c.region, (regionCounts.get(c.region) ?? 0) + 1);
+  }
+  // Use the canonical country name, NOT the card's free-text `country` (a few multi-country events
+  // carry strings like "Spain, Portugal & Morocco" that would otherwise leak in as the label).
+  const countryLink = (cc: string): RelatedCountryLink => ({
+    cc,
+    slug: countrySlugFromCode(cc),
+    name: countryName(cc),
+    count: ccCounts.get(cc) ?? 0,
+  });
+
+  const continents: RelatedContinentLink[] = [...regionCounts.entries()]
+    .filter(([key, n]) => n >= EVENT_CONTINENT_MIN && key in KEY_TO_SLUG && key !== ctx.continentKey)
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, n]) => ({ key, slug: KEY_TO_SLUG[key], count: n }));
+
+  const european: RelatedCountryLink[] = [...ccCounts.entries()]
+    .filter(([cc, n]) => n >= EVENT_COUNTRY_MIN && continentOf(cc) === "Europe" && cc !== ctx.countryCc)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cc]) => countryLink(cc));
+
+  let neighbors: RelatedCountryLink[] = [];
+  if (ctx.countryCc && continentOf(ctx.countryCc) !== "Europe") {
+    const nb = new Set(landNeighbors(ctx.countryCc));
+    neighbors = [...ccCounts.entries()]
+      .filter(([cc, n]) => n >= EVENT_COUNTRY_MIN && nb.has(cc))
+      .sort((a, b) => b[1] - a[1])
+      .map(([cc]) => countryLink(cc));
+  }
+  return { neighbors, european, continents };
 }
 
 /** Title + description for an event region hub (app i18n has no {token} interpolation). */
@@ -48,7 +94,7 @@ export function continentEventHub(slug: string, lang: PageLang): EventRegionData
   if (!key) return null;
   const cards = buildEventCards().filter((c) => c.region === key);
   if (cards.length < EVENT_CONTINENT_MIN) return null;
-  return { regionName: tstr(lang, `evh.reg.${key}`), cards };
+  return { regionName: tstr(lang, `evh.reg.${key}`), cards, related: relatedEventHubs({ continentKey: key }) };
 }
 
 export function countryEventHub(slug: string, lang: PageLang): EventRegionData | null {
@@ -56,7 +102,7 @@ export function countryEventHub(slug: string, lang: PageLang): EventRegionData |
   if (!cc) return null;
   const cards = buildEventCards().filter((c) => c.countryCode === cc);
   if (cards.length < EVENT_COUNTRY_MIN) return null;
-  return { regionName: localizedCountry(cc, lang, countryName(cc)), cards };
+  return { regionName: localizedCountry(cc, lang, countryName(cc)), cards, related: relatedEventHubs({ countryCc: cc }) };
 }
 
 export function eventContinentParams(): Array<{ continent: string }> {
