@@ -28,6 +28,7 @@ import { airHistoryLanguages } from "@/lib/seo/air-history-i18n";
 import { floodLanguages, summitLanguages } from "@/lib/seo/i18n-seo-pages";
 import { mountainSlugs } from "@/lib/seo/mountains";
 import { continentParams, countryParams } from "@/lib/seo/mountains-region";
+import { beachContinentParams, beachCountryParams } from "@/lib/seo/beach-region";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { COUNTRY_CODES } from "@/lib/country-geo";
@@ -239,6 +240,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   }
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
   for (const s of beachSlugs()) travel.push(`/beach-weather/${s}`);
+  // Regional beach sub-hubs (top beaches by continent / by country) — quality-gated.
+  for (const c of beachContinentParams()) travel.push(`/beach-weather/continent/${c.continent}`);
+  for (const c of beachCountryParams()) travel.push(`/beach-weather/country/${c.country}`);
   // Famous holiday islands/regions (bali, mallorca, sardinia, …) — best-time guides that
   // aren't a top-2000 city slug, so list them explicitly for discovery.
   for (const s of vacationSlugs()) travel.push(`/best-time-to-visit/${s}`);

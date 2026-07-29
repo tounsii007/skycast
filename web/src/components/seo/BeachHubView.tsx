@@ -15,11 +15,16 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
+import { continentOf } from "@/lib/travel";
+import { countrySlugFromCode } from "@/lib/slug";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+/** Continent-region → URL slug + label key, for the "explore by region" sub-hub links. */
+const REGION_SLUG: Record<"EU" | "AS" | "AF" | "AMER" | "OC", string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
+const REGION_MIN = 4;
 /** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
 const initialOf = (s: string): string => {
   const ch = s.trim().charAt(0).toUpperCase();
@@ -87,6 +92,25 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
   }, [groups, letter, q]);
   const totalBeaches = filtered.reduce((n, g) => n + g.items.length, 0);
 
+  // Region sub-hub links (top beaches by continent / by country), computed from the seeds.
+  const regionCounts = new Map<string, number>();
+  const countryCounts = new Map<string, string>(); // cc → country (English)
+  const ccCounts = new Map<string, number>();
+  for (const pl of places) {
+    const r = continentOf(pl.cc);
+    if (r) regionCounts.set(r, (regionCounts.get(r) ?? 0) + 1);
+    ccCounts.set(pl.cc, (ccCounts.get(pl.cc) ?? 0) + 1);
+    countryCounts.set(pl.cc, pl.country);
+  }
+  const continentLinks = (Object.keys(REGION_SLUG) as Array<keyof typeof REGION_SLUG>)
+    .map((r) => ({ slug: REGION_SLUG[r], label: t(`beach.continent.${REGION_SLUG[r]}`), count: regionCounts.get(r) ?? 0 }))
+    .filter((c) => c.count >= REGION_MIN)
+    .sort((a, b) => b.count - a.count);
+  const countryLinks = [...ccCounts.entries()]
+    .filter(([, n]) => n >= REGION_MIN)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: localizedCountry(cc, loc, countryCounts.get(cc) ?? cc), count: n }));
+
   return (
     <div dir={dir} className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
@@ -114,6 +138,28 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
 
       <AdBanner />
       <AdMobileBanner />
+
+      {/* ── Explore by region — continent + country sub-hubs ──────────────── */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
+        <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+        <div className="flex flex-wrap gap-2">
+          {continentLinks.map((c) => (
+            <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              {c.label} <span className="text-ink-dim">{c.count}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
+        <div className="flex flex-wrap gap-2">
+          {countryLinks.map((c) => (
+            <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+              {c.label} <span className="text-ink-dim">{c.count}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">

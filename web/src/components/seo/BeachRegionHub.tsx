@@ -1,0 +1,114 @@
+"use client";
+
+// Reusable regional beach sub-hub (top beaches in a continent or a country). Client component so
+// the list is searchable. The server route passes the quality-gated beach seeds + the localized
+// region name. Beach names localize deterministically (localizedCity map); the COUNTRY name uses
+// Intl.DisplayNames (Node↔browser ICU differs) so it renders the static English name on SSR + the
+// first client paint and localizes after mount — no hydration mismatch.
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { Flag } from "@/components/ui/Flag";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+
+export interface BeachSeed {
+  slug: string;
+  cc: string;
+  name: string;
+  /** Static English country name (from the dataset) — safe to render on SSR without Intl. */
+  country: string;
+}
+
+export function BeachRegionHub({
+  lang,
+  regionName,
+  beaches,
+  showCountry = false,
+}: {
+  lang: PageLang;
+  regionName: string;
+  beaches: BeachSeed[];
+  showCountry?: boolean;
+}) {
+  const rtl = isRtlLang(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const t = hubStrings(lang);
+  /** hubStrings has no placeholder interpolation — fill {tokens} here. */
+  const tv = (k: string, vars: Record<string, string | number>) => {
+    let s = t(k);
+    for (const [kk, v] of Object.entries(vars)) s = s.split(`{${kk}}`).join(String(v));
+    return s;
+  };
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+
+  const rows = useMemo(
+    () =>
+      beaches.map((b) => ({
+        ...b,
+        label: localizedCity(b.name, lang),
+        countryLabel: mounted ? localizedCountry(b.cc, lang, b.country) : b.country,
+      })),
+    [beaches, mounted, lang],
+  );
+  const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/beach-weather`} className="transition hover:text-ink">{t("beach.crumb")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{regionName}</span>
+      </nav>
+
+      <ViewHero view="beach" eyebrow={t("beach.crumb")} title={tv("beach.regionH1", { region: regionName })} summary={tv("beach.regionLead", { region: regionName, count: beaches.length })} dir={rtl ? "rtl" : "ltr"} />
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("beach.search")}
+          aria-label={t("beach.search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
+      ) : (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex flex-wrap gap-2">
+            {filtered.map((r) => (
+              <Link
+                key={r.slug}
+                href={`${prefix}/beach-weather/${r.slug}`}
+                className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                  <Flag code={r.cc} />
+                </span>
+                <span className="font-medium">{r.label}</span>
+                {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Link href={`${prefix}/beach-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("beach.h1")}</Link>
+    </div>
+  );
+}

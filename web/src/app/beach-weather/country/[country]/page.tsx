@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SITE_URL } from "@/lib/site";
+import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { countryBeachHub, beachCountryParams, beachRegionMeta } from "@/lib/seo/beach-region";
+import { BeachRegionHub } from "@/components/seo/BeachRegionHub";
+
+export const revalidate = 86400;
+
+interface Props {
+  params: Promise<{ country: string }>;
+}
+
+export function generateStaticParams(): Array<{ country: string }> {
+  return beachCountryParams();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { country } = await params;
+  const data = countryBeachHub(country, "en");
+  if (!data) return { title: "Beaches — country not found" };
+  const { title, description } = beachRegionMeta(data, "en");
+  const path = `/beach-weather/country/${country}`;
+  const canonical = `${SITE_URL}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function BeachCountryPage({ params }: Props) {
+  const { country } = await params;
+  const data = countryBeachHub(country, "en");
+  if (!data) notFound();
+  return <BeachRegionHub lang="en" regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} />;
+}

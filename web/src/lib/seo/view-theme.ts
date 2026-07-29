@@ -36,6 +36,7 @@ export const VIEW_THEME: Record<string, ViewTheme> = {
   "climate-risk": { from: ACCENTS.hot, to: ACCENTS.extreme, accent: ACCENTS.hot }, // warming orange → violet
   summit: { from: ACCENTS.info, to: ACCENTS.cold, accent: ACCENTS.info }, // sky → alpine cold
   events: { from: ACCENTS.mod, to: ACCENTS.extreme, accent: ACCENTS.extreme }, // festive amber → violet
+  beach: { from: ACCENTS.teal, to: ACCENTS.mod, accent: ACCENTS.teal }, // sea teal → sand gold
 };
 
 /** Theme for a view key, falling back to a neutral brand-cyan gradient for unlisted views. */
