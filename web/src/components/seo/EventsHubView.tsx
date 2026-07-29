@@ -13,6 +13,8 @@ import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countrySlugFromCode } from "@/lib/slug";
+import { Flag as CountryFlag } from "@/components/ui/Flag";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -66,12 +68,17 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 
+// Region key → URL slug for the "explore by region" sub-hub links (must match lib/seo/event-region).
+const REGION_KEY_TO_SLUG: Record<string, string> = { europe: "europe", africa: "africa", northAmerica: "north-america", southAmerica: "south-america", asia: "asia", oceania: "oceania" };
+const EVENT_REGION_MIN = 4;
+const EVENT_COUNTRY_MIN = 8;
+
 // `lang` (optional): passed by the localized /<lang>/event-weather route. The provider resolves
 // the visitor's language in a layout effect, so useLocale() returns "en" during SSR — which a
 // visitor never sees but a crawler only ever sees. With an explicit lang the ~12,000 words of
 // SSR HTML are already in the route's language. The un-prefixed /event-weather omits it and keeps
 // the client-localized behaviour unchanged.
-export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; children?: React.ReactNode; lang?: string }) {
+export function EventsHubView({ cards, children, lang, regionName }: { cards: HubCard[]; children?: React.ReactNode; lang?: string; regionName?: string }) {
   const loc = useLocale();
   const code = lang ?? loc.code;
   const t = lang ? tFor(lang) : loc.t;
@@ -144,6 +151,25 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
   // have no prefixed route.
   const langPrefix = code === "en" || code === "en-US" ? "" : `/${code}`;
 
+  // Region sub-hub cross-links (top events by continent / by top country), from the cards. Only
+  // shown on the main hub (not the region sub-hubs, which pass regionName).
+  const regionCounts = new Map<string, number>();
+  const ccCounts = new Map<string, number>();
+  const ccCountry = new Map<string, string>();
+  for (const c of cards) {
+    regionCounts.set(c.region, (regionCounts.get(c.region) ?? 0) + 1);
+    ccCounts.set(c.countryCode, (ccCounts.get(c.countryCode) ?? 0) + 1);
+    ccCountry.set(c.countryCode, c.country);
+  }
+  const continentLinks = Object.entries(REGION_KEY_TO_SLUG)
+    .map(([key, slug]) => ({ slug, label: t(`evh.reg.${key}`), count: regionCounts.get(key) ?? 0 }))
+    .filter((c) => c.count >= EVENT_REGION_MIN)
+    .sort((a, b) => b.count - a.count);
+  const countryLinks = [...ccCounts.entries()]
+    .filter(([, n]) => n >= EVENT_COUNTRY_MIN)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: mounted ? localizedCountry(cc, code, ccCountry.get(cc) ?? cc) : ccCountry.get(cc) ?? cc, count: n }));
+
   const renderCard = (c: HubCard) => {
     const ui = THEME_UI[c.theme] ?? THEME_UI.default;
     return (
@@ -175,11 +201,24 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{t("evh.heading")}</span>
+        {regionName ? (
+          <>
+            <Link href={`${langPrefix}/event-weather`} className="transition hover:text-ink">{t("evh.heading")}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+            <span className="text-ink-soft">{regionName}</span>
+          </>
+        ) : (
+          <span className="text-ink-soft">{t("evh.heading")}</span>
+        )}
       </motion.nav>
 
       <motion.div variants={item}>
-        <ViewHero view="events" title={t("evh.heading")} summary={t("evh.intro")} />
+        <ViewHero
+          view="events"
+          eyebrow={regionName ? t("evh.heading") : undefined}
+          title={regionName ? interp(t("evh.regionH1"), { region: regionName }) : t("evh.heading")}
+          summary={regionName ? interp(t("evh.regionLead"), { region: regionName, count: String(cards.length) }) : t("evh.intro")}
+        />
       </motion.div>
 
       {/* Search — filters by event name, city or country. */}
@@ -213,6 +252,38 @@ export function EventsHubView({ cards, children, lang }: { cards: HubCard[]; chi
           );
         })}
       </motion.div>
+
+      {/* Explore by region — continent + top-country sub-hubs (main hub only). */}
+      {!regionName && (continentLinks.length > 0 || countryLinks.length > 0) && (
+        <motion.section variants={item} className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("evh.regionExplore")}</h2>
+          {continentLinks.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {continentLinks.map((c) => (
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {c.label} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+          {countryLinks.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byCountry")}</p>
+              <div className="flex flex-wrap gap-2">
+                {countryLinks.map((c) => (
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
+                    {c.label} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </motion.section>
+      )}
 
       {/* Region jump-nav — anchors to each continent section. */}
       {groups.length > 1 && (

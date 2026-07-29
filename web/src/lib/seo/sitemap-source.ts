@@ -17,6 +17,7 @@ import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
+import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
@@ -212,7 +213,12 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Events: the hub AND every detail page now have a /<lang>/ twin for all 33 languages, with a
   // reciprocal hreflang cluster on the page. Declaring them localizable makes the sitemap say the
   // same thing — one <url> entry per event carrying its 34 alternates.
-  const events = ["/event-weather", ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`)];
+  const events = [
+    "/event-weather",
+    ...EVENT_SLUGS.map((ev) => `/event-weather/${ev}`),
+    ...eventContinentParams().map((c) => `/event-weather/continent/${c.continent}`),
+    ...eventCountryParams().map((c) => `/event-weather/country/${c.country}`),
+  ];
   for (const p of events) localizable.add(p);
 
   // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is

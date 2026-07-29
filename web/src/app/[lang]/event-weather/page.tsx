@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang, localizedHreflang, OG_LOCALE, BCP47, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { EVENTS } from "@/lib/seo/events";
-import { continentOf } from "@/lib/continents";
-import { currentEdition as currentEventEdition, editionPhase, daysUntil } from "@/lib/seo/event-schedule";
-import { currentEdition as oktoberfestEdition } from "@/lib/seo/oktoberfest";
-import { resolveEventTheme } from "@/lib/seo/event-theme";
 import { collectionPageLd, itemListLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { EventsHubView, type HubCard } from "@/components/seo/EventsHubView";
+import { EventsHubView } from "@/components/seo/EventsHubView";
+import { buildEventCards } from "@/lib/seo/event-cards";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { eventHubStrings, EVENT_HUB_EN } from "@/lib/seo/event-hub-i18n";
 
@@ -24,11 +20,6 @@ import { eventHubStrings, EVENT_HUB_EN } from "@/lib/seo/event-hub-i18n";
 // reading useLocale). What this route adds is the SSR layer around it: metadata, a self-canonical,
 // a reciprocal hreflang cluster and a JSON-LD graph in the route's language.
 export const revalidate = 3600;
-
-const REGION_KEY: Record<string, string> = {
-  Europe: "europe", Africa: "africa", "North America": "northAmerica",
-  "South America": "southAmerica", Asia: "asia", Oceania: "oceania",
-};
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -74,33 +65,8 @@ export default async function LocalizedEventHubPage({ params }: { params: Promis
   const l = lang as PageLang;
   const t = eventHubStrings(l);
 
-  // Same edition maths as the English hub: current edition per event, concluded one-time events
-  // dropped (their detail pages redirect), soonest first.
-  const cards: HubCard[] = [];
-  for (const e of Object.values(EVENTS)) {
-    let start: string, end: string, year: number, days: number, phase;
-    if (e.slug === "oktoberfest") {
-      const ed = oktoberfestEdition();
-      start = ed.start; end = ed.end; year = ed.year;
-      const edObj = { year, start, end, exact: true, concluded: false };
-      phase = editionPhase(edObj);
-      days = Math.max(daysUntil(edObj), 0);
-    } else {
-      const ed = currentEventEdition(e.schedule);
-      if (e.schedule.kind === "oneTime" && ed.concluded) continue;
-      start = ed.start; end = ed.end; year = ed.year;
-      phase = editionPhase(ed);
-      days = Math.max(daysUntil(ed), 0);
-    }
-    const theme = resolveEventTheme(e.name, e.eventType, e.theme);
-    const category = e.eventType === "SportsEvent" ? "sports" : theme === "music" ? "music" : "festivals";
-    cards.push({
-      slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode,
-      country: e.country, region: REGION_KEY[continentOf(e.countryCode)] ?? "other",
-      theme, category, start, end, year, phase, daysUntil: days,
-    });
-  }
-  cards.sort((a, b) => a.daysUntil - b.daysUntil || a.name.localeCompare(b.name));
+  // Same edition maths as the English hub — shared builder (concluded one-time events dropped).
+  const cards = buildEventCards();
 
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: `/${lang}` }, { name: t.heading, url: `/${lang}/event-weather` }]),

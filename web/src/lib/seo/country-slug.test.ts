@@ -19,6 +19,10 @@ describe("country-slug reverse map", () => {
     expect(ccs[0]).toBe("CD"); // canonical first
     // Myanmar shares "myanmar-burma" with the deprecated BU; the array must include MM.
     expect(countryCcsFromSlug("myanmar-burma")).toContain("MM");
+    // Regression: East Germany's deprecated DD sorts before DE but must never shadow it — this 404'd
+    // the German region hubs (/event-weather/country/germany etc.).
+    expect(countryCcFromSlug("germany")).toBe("DE");
+    expect(countryCcsFromSlug("germany")).toContain("DD");
   });
 
   it("round-trips every real country: countrySlugFromCode(cc) → cc", () => {

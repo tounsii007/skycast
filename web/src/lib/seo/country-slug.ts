@@ -10,9 +10,18 @@
 // pulling the heavy places dataset, and without a circular import between them.
 import { slugify } from "@/lib/slug";
 
-// Multiple codes can share one Intl slug (CD+ZR → "congo-kinshasa", MM+BU → "myanmar-burma")
-// because CLDR keeps deprecated/aliased codes; store ALL and let callers try each, so a deprecated
-// code the DB doesn't stock (BU, ZR) can't shadow the canonical one (MM, CD).
+// CLDR keeps deprecated region codes whose English name equals a still-assigned country's, so they
+// slugify identically: DD (East Germany) → "germany" like DE, ZR (Zaire) → "congo-kinshasa" like CD,
+// BU (Burma) → "myanmar-burma" like MM, etc. Because the map is built by iterating AA…ZZ, an alias
+// that sorts BEFORE the live code (DD before DE) would otherwise land at [0] and shadow it — which
+// 404'd the German region hubs. Keep these last so [0] is always the canonical, currently-assigned code.
+const DEPRECATED_CCS = new Set([
+  "AN", "BU", "CS", "DD", "FX", "NT", "QU", "SU", "TP", "UK", "YD", "YU", "ZR",
+]);
+
+// Multiple codes can share one Intl slug; store ALL (canonical first, deprecated aliases after) and
+// let callers try each, so a deprecated code the DB doesn't stock (BU, ZR, DD) can't shadow the
+// canonical one (MM, CD, DE).
 const SLUG_TO_CCS: Map<string, string[]> = (() => {
   const m = new Map<string, string[]>();
   let names: Intl.DisplayNames | null = null;
@@ -42,6 +51,10 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
           m.set(slug, [cc]);
         }
       }
+    }
+    // Push deprecated aliases (DD, ZR, BU…) after live codes so [0] is always the canonical country.
+    for (const arr of m.values()) {
+      if (arr.length > 1) arr.sort((x, y) => Number(DEPRECATED_CCS.has(x)) - Number(DEPRECATED_CCS.has(y)));
     }
   }
   return m;
