@@ -1,0 +1,79 @@
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { SurfData } from "@/lib/surf-server";
+
+// Server-render the named surf-break page (an async server component) with mocked marine data, so a
+// composition regression is caught without a browser or a live Open-Meteo call. We assert the
+// break-identity chrome (H1, break type, skill), the live sea-state tiles, the 5-day outlook, the
+// curated nearby list and the FAQ — plus the graceful "unavailable" fallback when there is no data.
+
+const getSurfCached = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
+vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
+vi.mock("@/lib/place-i18n", () => ({ localizedCountry: (_cc: string, _l: string, fb: string) => fb }));
+vi.mock("@/lib/seo/jsonld", () => ({
+  trailLd: () => ({}), webPageLd: () => ({}), datasetLd: () => ({}), faqLd: () => ({}), jsonLdScript: () => "{}",
+}));
+vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
+vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
+vi.mock("@/components/ui/chart-tooltip", () => ({ HoverTip: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("@/components/ui/ScrubOverlay", () => ({ ScrubOverlay: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("@/components/seo/ViewHero", () => ({
+  ViewHero: ({ title, summary }: { title: string; summary: string }) => <div data-hero><h1>{title}</h1><p>{summary}</p></div>,
+}));
+vi.mock("@/components/seo/FaqList", () => ({
+  FaqList: ({ faqs }: { faqs: Array<{ q: string; a: string }> }) => <div data-faq>{faqs.map((f) => <h3 key={f.q}>{f.q}</h3>)}</div>,
+}));
+
+const { SurfSpotView } = await import("./SurfSpotView");
+
+function surfData(hasData: boolean): SurfData {
+  const dates = ["2026-07-25", "2026-07-26", "2026-07-27", "2026-07-28", "2026-07-29"];
+  return {
+    latitude: -8.815, longitude: 115.088, timezone: "Asia/Makassar",
+    current: { waveH: 1.8, waveP: 13, waveDir: 225, swellH: 1.6, swellP: 14, swellDir: 220, windWaveH: 0.4, windWaveP: 5, sst: 27 },
+    quality: hasData ? { score: 72, tier: "good" } : null,
+    hasSurfData: hasData,
+    hours: [],
+    days: dates.map((date, i) => ({ date, waveMaxM: 1.5 + i * 0.2, wavePeriodMaxS: 12 + i, waveDirDeg: 225 })),
+  };
+}
+
+describe("SurfSpotView", () => {
+  it("renders the break identity, sea state, outlook, nearby list and FAQ with data (Uluwatu)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+
+    // Break identity
+    expect(html).toContain("Uluwatu surf report");
+    expect(html).toContain("Reef break"); // break-type label
+    expect(html).toContain("Advanced surfers"); // skill label
+    expect(html).toContain("Bukit reef wall"); // blurb
+    // Live sea state
+    expect(html).toContain("Wave height");
+    expect(html).toContain("Swell");
+    expect(html).toContain("1.8 m");
+    // 5-day outlook
+    expect(html).toContain("5-day wave outlook");
+    // Curated nearby (Padang Padang / Bingin are the closest Bali reefs)
+    expect(html).toContain("Surf spots nearby");
+    expect(html).toMatch(/Padang Padang|Bingin/);
+    // FAQ present
+    expect(html).toContain("What is the surf like at Uluwatu today?");
+  });
+
+  it("renders the graceful unavailable notice (and nearby) when the marine grid has no sea state", async () => {
+    getSurfCached.mockResolvedValue(surfData(false));
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain("Uluwatu surf report");
+    expect(html).toContain("no sea state"); // from surfspot.unavailable copy
+    expect(html).toContain("Surf spots nearby");
+    // The live "now" tiles must NOT render without data.
+    expect(html).not.toContain("5-day wave outlook");
+  });
+
+  it("returns null for an unknown slug (route calls notFound before this)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    expect(await SurfSpotView({ slug: "not-a-break", lang: "en" })).toBeNull();
+  });
+});

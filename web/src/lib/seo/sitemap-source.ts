@@ -15,6 +15,7 @@ import { SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
+import { surfSpotSlugs } from "@/lib/seo/surf-spots";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
@@ -56,6 +57,7 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/weather-cities", priority: 0.7 },
   { path: "/beach-weather", priority: 0.7 },
   { path: "/ski-weather", priority: 0.7 },
+  { path: "/surf-spots", priority: 0.7 },
   { path: "/best-time-to-visit", priority: 0.7 },
   { path: "/flood-risk", priority: 0.6 },
   { path: "/river-weather", priority: 0.6 },
@@ -246,6 +248,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   }
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
   for (const s of beachSlugs()) travel.push(`/beach-weather/${s}`);
+  // Named surf breaks (curated entity vertical, EN-canonical for now → no hreflang cluster yet).
+  for (const s of surfSpotSlugs()) travel.push(`/surf-spots/${s}`);
   // Regional beach sub-hubs (top beaches by continent / by country) — quality-gated.
   for (const c of beachContinentParams()) travel.push(`/beach-weather/continent/${c.continent}`);
   for (const c of beachCountryParams()) travel.push(`/beach-weather/country/${c.country}`);

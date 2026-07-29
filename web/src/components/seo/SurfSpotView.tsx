@@ -1,0 +1,300 @@
+// Named surf-break entity page body — rendered by /surf-spots/<slug> and its /<lang>/ twins.
+// Server component, ISR. A curated break (see lib/seo/surf-spots.ts) with its own editorial
+// identity — break type, skill level, a short hook — over the SAME Open-Meteo marine sea-state the
+// coordinate-driven /surf-weather/<city> pages use (getSurfCached): total wave height & period,
+// swell split from wind-wave, wave direction and sea-surface temperature, a coarse surf-quality
+// read and a 5-day wave outlook. Marine labels come from the shared surf.* keys; the break-identity
+// chrome from surfspot.*. English is canonical; untranslated languages fall back through ps().
+import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { countryName } from "@/lib/seo/place-format";
+import { localizedCountry } from "@/lib/place-i18n";
+import { getSurfCached } from "@/lib/seo/surf-cached";
+import { hasSurfData } from "@/lib/seo/data-quality";
+import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
+import { slugify } from "@/lib/slug";
+import { compass, fmtNum } from "@/lib/units";
+import { ACCENTS, tint } from "@/lib/colors";
+import { HoverTip } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { trailLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { SITE_URL } from "@/lib/site";
+
+const SEA = ACCENTS.teal;
+const SWELL = ACCENTS.info;
+
+/** Localized, lowercased break/skill phrases for inline use in prose (summary + FAQ). */
+function inlineBreak(spot: SurfSpot, lang: PageLang): string {
+  return ps(lang, `surfspot.break.${spot.break}`).toLowerCase();
+}
+function inlineSkill(spot: SurfSpot, lang: PageLang): string {
+  return ps(lang, `surfspot.skill.${spot.skill}`).toLowerCase();
+}
+
+export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLang }) {
+  const spot = resolveSurfSpot(slug);
+  if (!spot) return null; // the route calls notFound() before rendering; this satisfies the type
+
+  const bcp = BCP47[lang];
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const country = localizedCountry(spot.countryCode, lang, countryName(spot.countryCode));
+  const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
+  const s = (k: string, vars?: Record<string, string | number>) => ps(lang, `surf.${k}`, vars);
+  const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
+  const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
+  const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
+  const dir = (v: number | null) => (v == null ? "—" : compass(v));
+
+  const path = `${prefix}/surf-spots/${slug}`;
+  const data = await getSurfCached(spot.lat, spot.lon);
+  const rtl = isRtlLang(lang);
+
+  const breakLabel = p(`surfspot.break.${spot.break}`);
+  const skillLabel = p(`surfspot.skill.${spot.skill}`);
+  const nearby = nearbySurfSpots(spot.lat, spot.lon, 8, spot.name);
+
+  // No sea state (sheltered / micro-scale break, or the marine grid missed it) → a friendly notice
+  // plus the nearby list, rather than an empty page. The metadata gate noindexes this case.
+  if (!data || !hasSurfData(data)) {
+    return (
+      <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+        <SetPagePlace name={spot.name} countryCode={spot.countryCode} />
+        <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={p("surfspot.unavailable", { spot: spot.name })} dir={rtl ? "rtl" : "ltr"} />
+        {nearby.length > 0 && (
+          <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} />
+        )}
+      </div>
+    );
+  }
+
+  const cur = data.current;
+  const q = data.quality;
+  const qTier = q?.tier ?? "flat";
+  const qLabel = s(`quality.${qTier}`);
+
+  const summary = p("surfspot.summary", {
+    spot: spot.name,
+    country,
+    quality: qLabel.toLowerCase(),
+    wave: mtr(cur.waveH),
+    period: sec(cur.waveP),
+  });
+
+  const updatedIso = new Date().toISOString();
+
+  const faqs = [
+    { q: p("surfspot.faqQ1", { spot: spot.name }), a: p("surfspot.faqA1", { spot: spot.name, wave: mtr(cur.waveH), period: sec(cur.waveP), quality: qLabel.toLowerCase(), break: inlineBreak(spot, lang), skill: inlineSkill(spot, lang) }) },
+    { q: p("surfspot.faqQ2", { spot: spot.name }), a: p("surfspot.faqA2", { spot: spot.name, country, break: inlineBreak(spot, lang) }) },
+    { q: p("surfspot.faqQ3", { spot: spot.name }), a: p("surfspot.faqA3", { spot: spot.name }) },
+  ];
+
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: p("surfspot.breadcrumb"), url: `${prefix}/surf-spots` },
+      { name: spot.name, url: path },
+    ]),
+    webPageLd({ path, name: p("surfspot.h1", { spot: spot.name }), dateModified: updatedIso, inLanguage: bcp }),
+    datasetLd({
+      name: `${spot.name} surf forecast — wave height, swell & sea temperature`,
+      description: `Surf and marine sea-state for the ${spot.name} surf break, ${countryName(spot.countryCode)}, from the Open-Meteo marine model: significant wave height and period, swell versus wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook.`,
+      path,
+      variables: ["Wave height (m)", "Wave period (s)", "Swell height (m)", "Wind-wave height (m)", "Sea-surface temperature (°C)"],
+      dateModified: updatedIso,
+    }),
+    faqLd(faqs),
+  ]);
+
+  // 5-day wave outlook scrub columns (same shape as SurfWeather).
+  const days = data.days.filter((d) => d.waveMaxM != null);
+  const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
+  const outlookCols: ScrubCol[] = days.map((d, i) => ({
+    xPct: ((i + 0.5) / days.length) * 100,
+    accent: SEA,
+    content: {
+      label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+      value: mtr(d.waveMaxM),
+      sub: `${s("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
+      accent: SEA,
+    },
+  }));
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <SetPagePlace name={spot.name} countryCode={spot.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/surf-spots`} className="transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{spot.name}</span>
+      </nav>
+
+      <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+
+      {/* ── About the break ─────────────────────────────────────────────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
+        <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-dim">{spot.blurb}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
+            <span className="text-ink-dim">{p("surfspot.breakType")}:</span> {breakLabel}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SWELL, 16) }}>
+            <span className="text-ink-dim">{p("surfspot.skillLevel")}:</span> {skillLabel}
+          </span>
+          <span className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft">
+            {country}
+          </span>
+        </div>
+      </section>
+
+      {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
+      <section className="rounded-3xl glass p-5" aria-label={s("nowHeading")}>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
+            {s("qualityLabel")}: {qLabel}
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <HoverTip className="block" ariaLabel={s("waveHeight")} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("waveHeight")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={s("swell")} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("swell")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={s("windWave")} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("windWave")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
+            </div>
+          </HoverTip>
+          <HoverTip className="block" ariaLabel={s("waterTemp")} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
+            <div className="metric-tile px-3.5 py-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("waterTemp")}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}: {dir(cur.waveDir)}</div>
+            </div>
+          </HoverTip>
+        </div>
+        <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{s("splitNote")}</p>
+      </section>
+
+      <AdInArticle />
+
+      {/* ── 5-day wave outlook ──────────────────────────────────────────────── */}
+      {days.length >= 2 && (
+        <section className="rounded-3xl glass p-5" aria-label={s("outlookHeading")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
+          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
+          <ScrubOverlay ariaLabel={s("outlookHeading")} cols={outlookCols}>
+            <div className="flex items-end justify-between gap-2" dir="ltr">
+              {days.map((d) => {
+                const wave = d.waveMaxM ?? 0;
+                const longPeriod = (d.wavePeriodMaxS ?? 0) >= 11;
+                return (
+                  <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
+                    <span className="tnum text-[11px] font-semibold text-ink">{mtr(d.waveMaxM)}</span>
+                    <div className="flex h-28 w-full items-end justify-center">
+                      <div
+                        className="w-full max-w-[2.5rem] rounded-t-md"
+                        style={{
+                          height: `${Math.max(6, (wave / maxWave) * 100)}%`,
+                          background: `linear-gradient(to top, ${longPeriod ? SWELL : SEA}, ${tint(longPeriod ? SWELL : SEA, 45)})`,
+                        }}
+                      />
+                    </div>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="tnum text-[9px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrubOverlay>
+          <div className="mt-2 text-[10px] text-ink-dim">{s("waveHeight")} · {s("period")}</div>
+        </section>
+      )}
+
+      {/* ── Nearby surf spots + hub cross-links ─────────────────────────────── */}
+      {nearby.length > 0 && <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} />}
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{p("surfspot.moreLinks")}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}/surf-spots`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
+          <Link href={`${prefix}/surf-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("breadcrumb")}</Link>
+          <Link href={`${prefix}/beach-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("beachLink")}</Link>
+        </div>
+      </section>
+
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{s("source")}</p>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+    </div>
+  );
+}
+
+/** Curated "surf spots nearby" chip list. */
+function NearbySection({ spots, prefix, heading }: { spots: SurfSpot[]; prefix: string; heading: string }) {
+  return (
+    <section className="rounded-3xl glass p-5">
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {spots.map((sp) => (
+          <Link key={sp.name} href={`${prefix}/surf-spots/${slugify(sp.name)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {sp.name}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Page metadata for a surf-break slug. index only when the marine model actually resolves a sea
+ *  state here; otherwise noindex the thin fallback. EN-canonical for now (localized twins land in a
+ *  later iteration), so the alternates stay self-canonical without a hreflang cluster yet. */
+export async function surfSpotMetadata(slug: string, lang: PageLang) {
+  const spot = resolveSurfSpot(slug);
+  if (!spot) return { title: "Surf spot not found" };
+  const country = countryName(spot.countryCode);
+  const title = ps(lang, "surfspot.metaTitle", { spot: spot.name });
+  const description = ps(lang, "surfspot.metaDesc", { spot: spot.name, country });
+  const canonical = `${SITE_URL}${lang === "en" ? "" : `/${lang}`}/surf-spots/${slug}`;
+  const data = await getSurfCached(spot.lat, spot.lon);
+  const noindex = !data || !hasSurfData(data);
+  const images = [
+    {
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spot.name)}&subtitle=${encodeURIComponent(country)}`,
+      width: 1200,
+      height: 630,
+      alt: title,
+    },
+  ];
+  return {
+    title,
+    description,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" as const, images },
+    twitter: { card: "summary_large_image" as const, title, description, images },
+  };
+}
