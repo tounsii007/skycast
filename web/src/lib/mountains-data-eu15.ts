@@ -1,0 +1,42 @@
+// European depth extension — iteration 15: deepening Greece. The Pindus, central Greece
+// (Giona, Vardousia), the Peloponnese (Helmos, Kyllini, Erymanthos), Macedonia/Thrace
+// (Voras, Falakro, Vermio), the Cretan ranges (Lefka Ori, Dikti) and Mount Athos, the
+// Holy Mountain. Web-knowledge curated and validated (real names, plausible summit
+// coordinates/elevations, unique slugs, deduped against earlier datasets). No blurb by
+// design; native NAME localization for the nine non-Latin scripts (incl. native Greek)
+// is in mountains-l10n.ts. No nationalPeak (GR has Mount Olympus).
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_EU15: Mountain[] = [
+  // ---- Pindus & north-west ----
+  { name: "Gramos", slug: "gramos", lat: 40.3444, lon: 20.7883, summitM: 2520, prominenceM: 1164, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", alsoCountryCodes: ["AL"], continent: "Europe", tier: 1 },
+  { name: "Tymfi", slug: "tymfi", lat: 39.9830, lon: 20.7833, summitM: 2497, prominenceM: 1234, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["gamila"] },
+  { name: "Vasilitsa", slug: "vasilitsa", lat: 39.9333, lon: 21.1333, summitM: 2249, prominenceM: 500, valleyM: 1200, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+
+  // ---- Central Greece ----
+  { name: "Giona", slug: "giona", lat: 38.6333, lon: 22.2833, summitM: 2510, prominenceM: 1613, valleyM: 500, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Vardousia", slug: "vardousia", lat: 38.7000, lon: 22.1333, summitM: 2495, prominenceM: 1150, valleyM: 500, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Oiti", slug: "oiti", lat: 38.8167, lon: 22.2667, summitM: 2152, prominenceM: 950, valleyM: 400, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Dirfys", slug: "dirfys", lat: 38.6333, lon: 23.8500, summitM: 1743, prominenceM: 1400, valleyM: 100, range: "Euboea", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Pelion", slug: "pelion", lat: 39.4167, lon: 23.0333, summitM: 1624, prominenceM: 1300, valleyM: 5, range: "Thessaly", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["mount-pelion"] },
+  { name: "Ossa", slug: "ossa-kissavos", lat: 39.7967, lon: 22.6833, summitM: 1978, prominenceM: 1400, valleyM: 5, range: "Thessaly", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["kissavos"] },
+
+  // ---- Peloponnese ----
+  { name: "Kyllini", slug: "kyllini", lat: 37.9333, lon: 22.4000, summitM: 2376, prominenceM: 1520, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["ziria"] },
+  { name: "Helmos", slug: "helmos", lat: 37.9833, lon: 22.1833, summitM: 2355, prominenceM: 1367, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["aroania"] },
+  { name: "Erymanthos", slug: "erymanthos", lat: 37.9500, lon: 21.8333, summitM: 2224, prominenceM: 1240, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Mainalo", slug: "mainalo", lat: 37.6333, lon: 22.2833, summitM: 1981, prominenceM: 900, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Panachaiko", slug: "panachaiko", lat: 38.2167, lon: 21.8500, summitM: 1926, prominenceM: 1200, valleyM: 100, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+
+  // ---- Macedonia & Thrace ----
+  { name: "Voras", slug: "voras-kaimaktsalan", lat: 40.9830, lon: 21.8080, summitM: 2524, prominenceM: 1673, valleyM: 600, range: "Macedonia", country: "Greece", countryCode: "GR", alsoCountryCodes: ["MK"], continent: "Europe", tier: 1, aliases: ["kaimaktsalan"] },
+  { name: "Falakro", slug: "falakro", lat: 41.2833, lon: 24.0500, summitM: 2232, prominenceM: 1350, valleyM: 500, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Vermio", slug: "vermio", lat: 40.5333, lon: 22.1500, summitM: 2052, prominenceM: 1300, valleyM: 500, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Pieria", slug: "pieria", lat: 40.2833, lon: 22.2000, summitM: 2190, prominenceM: 1200, valleyM: 400, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["pierian-mountains"] },
+  { name: "Pangaion", slug: "pangaion", lat: 40.9333, lon: 24.0833, summitM: 1956, prominenceM: 1500, valleyM: 100, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["pangaion-hills"] },
+  { name: "Mount Athos", slug: "mount-athos", lat: 40.1572, lon: 24.3269, summitM: 2033, prominenceM: 2012, valleyM: 0, range: "Chalkidiki", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["athos", "agion-oros"] },
+
+  // ---- Crete ----
+  { name: "Pachnes", slug: "pachnes", lat: 35.3000, lon: 24.0170, summitM: 2453, prominenceM: 2453, valleyM: 300, range: "Lefka Ori", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["lefka-ori", "white-mountains-crete"] },
+  { name: "Dikti", slug: "dikti", lat: 35.1000, lon: 25.4833, summitM: 2148, prominenceM: 1600, valleyM: 800, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["spathi"] },
+];
