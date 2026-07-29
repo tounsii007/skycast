@@ -5,6 +5,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -52,10 +53,7 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{ps(lang, "nowcast.breadcrumb")}</span>
       </nav>
-      <header className="mb-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "nowcast.hubH1")}</h1>
-        <p className="mt-0.5 text-sm text-ink-soft">{ps(lang, "nowcast.hubTagline")}</p>
-      </header>
+      <ViewHero view="nowcast" eyebrow={ps(lang, "nowcast.breadcrumb")} title={ps(lang, "nowcast.hubH1")} summary={ps(lang, "nowcast.hubTagline")} />
       <ViewIntro view="nowcast" lang={lang} />
       <AdBanner />
       <AdMobileBanner />

@@ -5,6 +5,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -52,10 +53,7 @@ export default async function LocalizedFireWeatherHubPage({ params }: Props) {
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{ps(lang, "fire.breadcrumb")}</span>
       </nav>
-      <header className="mb-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "fire.hubH1")}</h1>
-        <p className="mt-0.5 text-sm text-ink-soft">{ps(lang, "fire.hubTagline")}</p>
-      </header>
+      <ViewHero view="fire" eyebrow={ps(lang, "fire.breadcrumb")} title={ps(lang, "fire.hubH1")} summary={ps(lang, "fire.hubTagline")} />
       <ViewIntro view="fire" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
