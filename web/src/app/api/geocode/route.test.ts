@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET } from "./route";
+import { GET, rankBackendGeo } from "./route";
 
 // /api/geocode?q&lang — same-origin proxy for Open-Meteo geocoding search. The
 // query is length-validated (2..120) and the lang is sanitised before any
@@ -91,5 +91,40 @@ describe("GET /api/geocode", () => {
 
     vi.stubGlobal("fetch", vi.fn(async () => new Response("err", { status: 500 })));
     expect((await GET(get("q=Vienna"))).status).toBe(502);
+  });
+});
+
+describe("rankBackendGeo (population-0 admin-seat re-rank)", () => {
+  const marburgDE = { name: "Marburg", latitude: 50.8, longitude: 8.77, countryCode: "DE", population: 0, featureCode: "PPLA3" };
+  const marburgAU = { name: "Marburg", latitude: -27.56, longitude: 152.6, countryCode: "AU", population: 885, featureCode: "PPL" };
+
+  it("lifts a population-0 administrative seat above a same-named hamlet that carries a number", () => {
+    // Backend order is population-first, so the 885-person Queensland hamlet leads and the German
+    // Kreisstadt (stored as population 0) trails — the exact Marburg bug.
+    const ranked = rankBackendGeo([marburgAU, marburgDE]);
+    expect(ranked.map((p) => p.countryCode)).toEqual(["DE", "AU"]);
+  });
+
+  it("never demotes a row that carries a real population", () => {
+    // A genuine 40k town must still beat a population-0 third-order seat (floor 8k).
+    const town = { name: "Foo", latitude: 0, longitude: 0, countryCode: "XX", population: 40_000, featureCode: "PPL" };
+    const seat = { name: "Foo", latitude: 1, longitude: 1, countryCode: "YY", population: 0, featureCode: "PPLA3" };
+    expect(rankBackendGeo([seat, town]).map((p) => p.population)).toEqual([40_000, 0]);
+  });
+
+  it("is a stable no-op when every row carries a real population", () => {
+    const rows = [
+      { name: "A", latitude: 0, longitude: 0, population: 900_000, featureCode: "PPL" },
+      { name: "B", latitude: 0, longitude: 0, population: 500_000, featureCode: "PPLC" },
+      { name: "C", latitude: 0, longitude: 0, population: 100_000, featureCode: "PPL" },
+    ];
+    expect(rankBackendGeo(rows)).toEqual(rows);
+  });
+
+  it("ranks admin seats by their tier when several have no population", () => {
+    const ppla3 = { name: "X", latitude: 0, longitude: 0, population: 0, featureCode: "PPLA3" };
+    const pplc = { name: "X", latitude: 0, longitude: 0, population: 0, featureCode: "PPLC" };
+    const ppl0 = { name: "X", latitude: 0, longitude: 0, population: 0, featureCode: "PPL" };
+    expect(rankBackendGeo([ppl0, ppla3, pplc]).map((p) => p.featureCode)).toEqual(["PPLC", "PPLA3", "PPL"]);
   });
 });
