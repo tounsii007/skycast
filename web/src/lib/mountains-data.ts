@@ -14,6 +14,7 @@
 // Israel (countryCode "IL") is intentionally excluded, consistent with travel-data.ts.
 
 import { MOUNTAINS_EXTRA } from "./mountains-data-extra";
+import { MOUNTAINS_EXTRA2 } from "./mountains-data-extra2";
 
 export type MountainTier = 1 | 2 | 3;
 
@@ -196,7 +197,7 @@ const CORE_MOUNTAINS: Mountain[] = [
 
 /** The full curated dataset: the hand-authored core plus the researched extension
  *  (mountains-data-extra.ts — additional national high points and popular peaks). */
-export const MOUNTAINS: Mountain[] = [...CORE_MOUNTAINS, ...MOUNTAINS_EXTRA];
+export const MOUNTAINS: Mountain[] = [...CORE_MOUNTAINS, ...MOUNTAINS_EXTRA, ...MOUNTAINS_EXTRA2];
 
 /** Total curated peaks — handy for hub copy. */
 export const MOUNTAIN_COUNT = MOUNTAINS.length;
