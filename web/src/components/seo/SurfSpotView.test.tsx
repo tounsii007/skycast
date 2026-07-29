@@ -72,6 +72,17 @@ describe("SurfSpotView", () => {
     expect(html).not.toContain("5-day wave outlook");
   });
 
+  it("renders the NATIVE blurb (and native chrome) in a localized language (de)", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "de" }));
+    // Localized break hook, not the English "Bukit reef wall".
+    expect(html).toContain("Bukit-Reefwand");
+    expect(html).not.toContain("Bukit reef wall");
+    // Native chrome around it (German H1 + break-type label).
+    expect(html).toContain("Uluwatu Surfbericht");
+    expect(html).toContain("Reefbreak");
+  });
+
   it("returns null for an unknown slug (route calls notFound before this)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
     expect(await SurfSpotView({ slug: "not-a-break", lang: "en" })).toBeNull();
