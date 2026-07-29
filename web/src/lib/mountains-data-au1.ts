@@ -1,0 +1,42 @@
+// Oceania depth extension — iteration 16 (Australia). The Snowy Mountains (NSW), the
+// Victorian Alps, the Tasmanian wilderness peaks, Queensland summits, the Flinders and
+// Stirling ranges and the world-famous Red Centre monoliths Uluru and Kata Tjuta.
+// Web-knowledge curated and validated (real names, plausible summit coordinates/
+// elevations, unique slugs, deduped against earlier datasets). No blurb by design; native
+// NAME localization for the nine non-Latin scripts is in mountains-l10n.ts. No
+// nationalPeak (AU has Mount Kosciuszko).
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_AU1: Mountain[] = [
+  // ---- Snowy Mountains (NSW) ----
+  { name: "Mount Twynam", slug: "mount-twynam", lat: -36.4083, lon: 148.2670, summitM: 2196, prominenceM: 120, valleyM: 1500, range: "Snowy Mountains", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Rams Head", slug: "rams-head", lat: -36.4667, lon: 148.2833, summitM: 2190, prominenceM: 120, valleyM: 1500, range: "Snowy Mountains", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Carruthers Peak", slug: "carruthers-peak", lat: -36.4167, lon: 148.3000, summitM: 2145, prominenceM: 100, valleyM: 1500, range: "Snowy Mountains", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+
+  // ---- Victorian Alps ----
+  { name: "Mount Hotham", slug: "mount-hotham", lat: -36.9761, lon: 147.1360, summitM: 1861, prominenceM: 300, valleyM: 700, range: "Victorian Alps", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Buller", slug: "mount-buller", lat: -37.1467, lon: 146.4370, summitM: 1805, prominenceM: 500, valleyM: 300, range: "Victorian Alps", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Buffalo", slug: "mount-buffalo", lat: -36.7333, lon: 146.8000, summitM: 1723, prominenceM: 600, valleyM: 300, range: "Victorian Alps", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["the-horn"] },
+  { name: "Mount Baw Baw", slug: "mount-baw-baw", lat: -37.8347, lon: 146.2710, summitM: 1567, prominenceM: 400, valleyM: 300, range: "Victorian Alps", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+
+  // ---- Tasmania ----
+  { name: "Frenchmans Cap", slug: "frenchmans-cap", lat: -42.2333, lon: 145.8330, summitM: 1446, prominenceM: 700, valleyM: 200, range: "Tasmanian Wilderness", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Anne", slug: "mount-anne", lat: -42.9333, lon: 146.4170, summitM: 1423, prominenceM: 900, valleyM: 300, range: "Tasmanian Wilderness", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Federation Peak", slug: "federation-peak", lat: -43.2667, lon: 146.4500, summitM: 1224, prominenceM: 500, valleyM: 200, range: "Arthur Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2 },
+  { name: "Ben Lomond", slug: "ben-lomond-tasmania", lat: -41.5333, lon: 147.6500, summitM: 1572, prominenceM: 700, valleyM: 600, range: "Ben Lomond", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["legges-tor"] },
+
+  // ---- Queensland ----
+  { name: "Mount Bellenden Ker", slug: "mount-bellenden-ker", lat: -17.2603, lon: 145.8530, summitM: 1593, prominenceM: 400, valleyM: 100, range: "Bellenden Ker Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Barney", slug: "mount-barney", lat: -28.2833, lon: 152.7000, summitM: 1359, prominenceM: 900, valleyM: 300, range: "Scenic Rim", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Warning", slug: "mount-warning", lat: -28.3987, lon: 153.2680, summitM: 1159, prominenceM: 900, valleyM: 50, range: "Tweed Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["wollumbin"] },
+
+  // ---- South & Western Australia ----
+  { name: "St Mary Peak", slug: "st-mary-peak", lat: -31.4667, lon: 138.5830, summitM: 1171, prominenceM: 700, valleyM: 300, range: "Flinders Ranges", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["ngarri-mudlanha"] },
+  { name: "Mount Augustus", slug: "mount-augustus", lat: -24.3333, lon: 116.8330, summitM: 1105, prominenceM: 860, valleyM: 450, range: "Gascoyne", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["burringurrah"] },
+  { name: "Toolbrunup", slug: "toolbrunup", lat: -34.3833, lon: 118.1500, summitM: 1052, prominenceM: 500, valleyM: 250, range: "Stirling Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+
+  // ---- Northern Territory (Red Centre) ----
+  { name: "Mount Sonder", slug: "mount-sonder", lat: -23.6167, lon: 132.5500, summitM: 1380, prominenceM: 500, valleyM: 600, range: "West MacDonnell Ranges", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["rwetyepme"] },
+  { name: "Uluru", slug: "uluru", lat: -25.3444, lon: 131.0369, summitM: 863, prominenceM: 348, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["ayers-rock"] },
+  { name: "Kata Tjuta", slug: "kata-tjuta", lat: -25.2989, lon: 130.7370, summitM: 1066, prominenceM: 550, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["mount-olga", "the-olgas"] },
+];
