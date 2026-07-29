@@ -7,6 +7,7 @@
 // multi-day outlook and sun/moon astronomy. All copy localised via ps("…","summit.*").
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { getSummitCached } from "@/lib/seo/summit-cached";
@@ -175,16 +176,13 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <span className="text-ink-soft">{displayName}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { mountain: displayName })}</h1>
-        <p className="mt-1 text-[13px] text-ink-soft">
-          <span className="tnum font-semibold">{m(mt.summitM)}</span>
-          {mt.range ? <> · {mt.range}</> : null} · {country}
-          {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
-          <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{displayBlurb ? `${displayBlurb} ` : ""}{summary}</p>
-      </header>
+      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("h1", { mountain: displayName })} summary={`${displayBlurb ? `${displayBlurb} ` : ""}${summary}`} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <p className="px-1 text-[13px] text-ink-soft" dir="ltr">
+        <span className="tnum font-semibold">{m(mt.summitM)}</span>
+        {mt.range ? <> · {mt.range}</> : null} · {country}
+        {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
+        <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
+      </p>
 
       {/* ── Now: summit vs valley, wind, freezing, snow line ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

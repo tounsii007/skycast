@@ -29,6 +29,12 @@ export const VIEW_THEME: Record<string, ViewTheme> = {
   uv: { from: ACCENTS.extreme, to: ACCENTS.warn, accent: ACCENTS.extreme }, // UV violet → orange
   flood: { from: BRAND2, to: ACCENTS.bad, accent: ACCENTS.info }, // water blue → flood-risk red
   river: { from: BRAND2, to: ACCENTS.teal, accent: ACCENTS.info }, // deep water blue → river teal
+  solar: { from: ACCENTS.hot, to: ACCENTS.mod, accent: ACCENTS.hot }, // sun orange → gold
+  "air-quality": { from: ACCENTS.good, to: ACCENTS.mod, accent: ACCENTS.good }, // clean green → hazy amber
+  "air-history": { from: ACCENTS.teal, to: ACCENTS.info, accent: ACCENTS.teal }, // reanalysis teal → cyan
+  pollen: { from: ACCENTS.mod, to: ACCENTS.good, accent: ACCENTS.mod }, // pollen amber → grass green
+  "climate-risk": { from: ACCENTS.hot, to: ACCENTS.extreme, accent: ACCENTS.hot }, // warming orange → violet
+  summit: { from: ACCENTS.info, to: ACCENTS.cold, accent: ACCENTS.info }, // sky → alpine cold
 };
 
 /** Theme for a view key, falling back to a neutral brand-cyan gradient for unlisted views. */

@@ -3,6 +3,7 @@
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -155,10 +156,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         <span className="text-ink-soft">{ps(lang, "aqi.breadcrumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-      </header>
+      <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         {/* Visible H2 over the AQI block — the section previously led straight into the

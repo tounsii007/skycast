@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -161,10 +162,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "pollen.h1", { city: cityName, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{advice}</p>
-      </header>
+      <ViewHero view="pollen" eyebrow={ps(lang, "pollen.breadcrumb")} title={ps(lang, "pollen.h1", { city: cityName, country })} summary={advice} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {hasData && (
         <section className="rounded-3xl glass p-5">

@@ -16,6 +16,7 @@ import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewHero } from "@/components/seo/ViewHero";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 
@@ -122,10 +123,7 @@ export function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: C
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{fillCr(t.h1, { city: city.name, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-      </header>
+      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: city.name, country })} summary={summary} />
 
       <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={city.name} />
 
@@ -207,10 +205,7 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{fillCr(t.h1, { city: city.name, country })}</h1>
-        <p className="mt-2 max-w-2xl text-sm text-ink-soft">{fillCr(t.fallbackLead, { city: city.name })}</p>
-      </header>
+      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: city.name, country })} summary={fillCr(t.fallbackLead, { city: city.name })} />
       <div className="flex flex-wrap gap-2">
         <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
         <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
