@@ -6,10 +6,10 @@
 // and BEACH names to the visitor's APP language — so a German user on /beach sees German without
 // a redirect. The server page passes lightweight English-name seeds + emits the JSON-LD, so the
 // 187 KB travel-data + the locations dataset never reach the client bundle. Mirrors SkiHubView.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
-import { ArrowUpRight, Waves } from "lucide-react";
+import { ArrowUpRight, Search, Waves } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -18,6 +18,13 @@ import { continentAccent } from "@/lib/seo/continent-accent";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+/** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
+const initialOf = (s: string): string => {
+  const ch = s.trim().charAt(0).toUpperCase();
+  return ch >= "A" && ch <= "Z" ? ch : "#";
+};
 
 /** English-name seed for one curated beach/island — the server resolves these; client localizes. */
 export interface PlaceSeed {
@@ -53,6 +60,33 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
   }
   const groups = [...byCountry.values()].sort((a, b) => a.country.localeCompare(b.country, localeTag));
 
+  // ── Interactive A–Z country filter + beach/country search (client-only; SSR shows everything) ──
+  const [query, setQuery] = useState("");
+  const [letter, setLetter] = useState<string | null>(null);
+  const q = query.trim().toLowerCase();
+  const availableLetters = useMemo(() => {
+    const set = new Set<string>();
+    for (const g of groups) set.add(initialOf(g.country));
+    return set;
+  }, [groups]);
+  // A letter filters to countries whose (localized) name starts with it; the search box matches a
+  // beach OR a country name — a country hit keeps all its beaches, else only the matching beaches.
+  const filtered = useMemo(() => {
+    let gs = groups;
+    if (letter) gs = gs.filter((g) => initialOf(g.country) === letter);
+    if (q) {
+      gs = gs
+        .map((g) => {
+          const countryHit = g.country.toLowerCase().includes(q);
+          const items = countryHit ? g.items : g.items.filter((it) => it.name.toLowerCase().includes(q));
+          return items.length ? { ...g, items } : null;
+        })
+        .filter((g): g is (typeof groups)[number] => g != null);
+    }
+    return gs;
+  }, [groups, letter, q]);
+  const totalBeaches = filtered.reduce((n, g) => n + g.items.length, 0);
+
   return (
     <div dir={dir} className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
@@ -81,8 +115,53 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       <AdBanner />
       <AdMobileBanner />
 
+      {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+          <input
+            suppressHydrationWarning
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
+            placeholder={t("beach.search")}
+            aria-label={t("beach.search")}
+            className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          />
+        </div>
+        <div className="flex flex-wrap gap-1" role="group" aria-label={t("beach.crumb")}>
+          <button
+            type="button"
+            onClick={() => { setLetter(null); setQuery(""); }}
+            aria-pressed={!letter && !q}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter && !q ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+          >
+            {t("beach.all")}
+          </button>
+          {ALPHABET.map((L) => {
+            const has = availableLetters.has(L);
+            const sel = letter === L;
+            return (
+              <button
+                key={L}
+                type="button"
+                disabled={!has}
+                onClick={() => { setLetter(sel ? null : L); setQuery(""); }}
+                aria-pressed={sel}
+                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink" : "cursor-default text-ink-dim/30"}`}
+              >
+                {L}
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-xs text-ink-dim tabular-nums">{t("beach.countCountries").replace("{countries}", String(filtered.length)).replace("{beaches}", String(totalBeaches))}</p>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
+      ) : (
       <div className="grid gap-3 lg:grid-cols-2">
-        {groups.map((g) => {
+        {filtered.map((g) => {
           const accent = continentAccent(g.cc);
           return (
             <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5">
@@ -119,6 +198,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
           );
         })}
       </div>
+      )}
 
       {/* Ad zone 2 — tablet/desktop rectangle between the country grid and the FAQ.
           Adds the 2nd unit large screens get (mobile keeps just the banner above). */}
