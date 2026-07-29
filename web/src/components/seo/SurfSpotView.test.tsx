@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SurfData } from "@/lib/surf-server";
 
@@ -8,7 +8,9 @@ import type { SurfData } from "@/lib/surf-server";
 // curated nearby list and the FAQ — plus the graceful "unavailable" fallback when there is no data.
 
 const getSurfCached = vi.hoisted(() => vi.fn());
+const getSurfWindCached = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/seo/surf-cached", () => ({ getSurfCached }));
+vi.mock("@/lib/seo/surf-wind-cached", () => ({ getSurfWindCached }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasSurfData: (d: SurfData | null) => !!d && d.hasSurfData }));
 vi.mock("@/lib/place-i18n", () => ({ localizedCountry: (_cc: string, _l: string, fb: string) => fb }));
 vi.mock("@/lib/seo/jsonld", () => ({
@@ -40,6 +42,9 @@ function surfData(hasData: boolean): SurfData {
 }
 
 describe("SurfSpotView", () => {
+  // Default: no wind read → the wind panel stays absent unless a test opts in.
+  beforeEach(() => getSurfWindCached.mockResolvedValue(null));
+
   it("renders the break identity, sea state, outlook, nearby list and FAQ with data (Uluwatu)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
@@ -81,6 +86,25 @@ describe("SurfSpotView", () => {
     // Native chrome around it (German H1 + break-type label).
     expect(html).toContain("Uluwatu Surfbericht");
     expect(html).toContain("Reefbreak");
+  });
+
+  it("renders the wind panel with an offshore read and a compass dial", async () => {
+    getSurfCached.mockResolvedValue(surfData(true)); // swell from 220
+    // Wind from ~40 is opposite the swell (≈180° apart) → offshore.
+    getSurfWindCached.mockResolvedValue({ speedKmh: 18, gustKmh: 26, dirFrom: 40 });
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).toContain("Wind &amp; swell"); // panel heading
+    expect(html).toContain("Offshore"); // classification band
+    expect(html).toContain("18 km/h"); // wind speed
+    expect(html).toContain("<svg"); // the compass dial rendered
+    expect(html).toContain("against the swell"); // offshore explanatory note
+  });
+
+  it("omits the wind panel when there is no wind read", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    getSurfWindCached.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(html).not.toContain("Wind &amp; swell");
   });
 
   it("returns null for an unknown slug (route calls notFound before this)", async () => {

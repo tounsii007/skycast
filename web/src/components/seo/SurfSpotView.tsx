@@ -10,6 +10,9 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
+import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
+import { windShore, type WindShore } from "@/lib/surf-wind";
+import { SurfWindDial } from "@/components/seo/SurfWindDial";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { resolveSurfSpot, nearbySurfSpots, type SurfSpot } from "@/lib/seo/surf-spots";
 import { localizedSurfBlurb } from "@/lib/seo/surfspot-blurbs";
@@ -29,6 +32,15 @@ import { SITE_URL } from "@/lib/site";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
+
+// Shore band → tint colour, i18n label suffix and note family (green offshore → red onshore).
+const SHORE_META: Record<WindShore, { color: string; band: string; note: "offshore" | "cross" | "onshore" }> = {
+  offshore: { color: ACCENTS.good, band: "offshore", note: "offshore" },
+  "cross-offshore": { color: ACCENTS.teal, band: "crossOffshore", note: "offshore" },
+  cross: { color: ACCENTS.mod, band: "cross", note: "cross" },
+  "cross-onshore": { color: ACCENTS.warn, band: "crossOnshore", note: "onshore" },
+  onshore: { color: ACCENTS.bad, band: "onshore", note: "onshore" },
+};
 
 /** Localized, lowercased break/skill phrases for inline use in prose (summary + FAQ). */
 function inlineBreak(spot: SurfSpot, lang: PageLang): string {
@@ -53,7 +65,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const dir = (v: number | null) => (v == null ? "—" : compass(v));
 
   const path = `${prefix}/surf-spots/${slug}`;
-  const data = await getSurfCached(spot.lat, spot.lon);
+  const [data, wind] = await Promise.all([getSurfCached(spot.lat, spot.lon), getSurfWindCached(spot.lat, spot.lon)]);
   const rtl = isRtlLang(lang);
 
   const breakLabel = p(`surfspot.break.${spot.break}`);
@@ -86,6 +98,14 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
     wave: mtr(cur.waveH),
     period: sec(cur.waveP),
   });
+
+  // Wind vs swell → offshore/onshore. Reference the swell direction (fall back to total wave, then
+  // the day's dominant), so a flat, direction-less sea simply yields no read.
+  const swellFrom = cur.swellDir ?? cur.waveDir ?? data.days.find((d) => d.waveDirDeg != null)?.waveDirDeg ?? null;
+  const windFrom = wind?.dirFrom ?? null;
+  const sh = windShore(windFrom, swellFrom);
+  const shMeta = sh ? SHORE_META[sh.shore] : null;
+  const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} km/h`);
 
   const updatedIso = new Date().toISOString();
 
@@ -198,6 +218,48 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         </div>
         <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{s("splitNote")}</p>
       </section>
+
+      {/* ── Wind vs swell: offshore / onshore ───────────────────────────────── */}
+      {(windFrom != null || sh) && (
+        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.wind.heading")}>
+          <h2 className="mb-4 text-sm font-semibold text-ink">{p("surfspot.wind.heading")}</h2>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            {sh && swellFrom != null && windFrom != null && shMeta && (
+              <div className="mx-auto text-ink-soft sm:mx-0" dir="ltr">
+                <SurfWindDial windFrom={windFrom} swellFrom={swellFrom} windColor={shMeta.color} swellColor={SEA} windLabel={p("surfspot.wind.windLabel")} swellLabel={p("surfspot.wind.swellLabel")} />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              {shMeta && (
+                <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold text-ink" style={{ background: tint(shMeta.color, 22) }}>
+                  {p(`surfspot.wind.band.${shMeta.band}`)}
+                </span>
+              )}
+              <div className="mt-3 grid grid-cols-3 gap-3">
+                <div className="metric-tile px-3.5 py-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.speed")}</div>
+                  <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.speedKmh)}</div>
+                </div>
+                <div className="metric-tile px-3.5 py-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.gust")}</div>
+                  <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.gustKmh)}</div>
+                </div>
+                <div className="metric-tile px-3.5 py-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.direction")}</div>
+                  <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom) : "—"}</div>
+                </div>
+              </div>
+              <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{shMeta ? p(`surfspot.wind.note.${shMeta.note}`) : p("surfspot.wind.none")}</p>
+              {sh && windFrom != null && swellFrom != null && shMeta && (
+                <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-ink-dim">
+                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: shMeta.color }} />{p("surfspot.wind.windLabel")} · {compass(windFrom)}</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SEA }} />{p("surfspot.wind.swellLabel")} · {compass(swellFrom)}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <AdInArticle />
 
