@@ -60,6 +60,19 @@ export const SURF_SEASONS: Record<string, number[]> = {
   "cronulla": [3, 4, 5], "yallingup": [3, 4, 5], "shipstern-bluff": [5, 6, 7, 8], "whangamata": [3, 4, 5],
   "papara": [5, 6, 7, 8], "medewi": [5, 6, 7, 8, 9], "lakey-peak": [5, 6, 7, 8, 9], "pasta-point": [4, 5, 6, 7, 8, 9],
   "kata-beach": [5, 6, 7, 8, 9],
+  // Expansion batch 2
+  "la-zurriola": [9, 10, 11], "menakoz": [10, 11, 12, 1, 2], "sopelana": [9, 10, 11], "arrifana": [9, 10, 11, 12],
+  "amado": [10, 11, 12, 1], "la-torche": [9, 10, 11], "belharra": [11, 12, 1, 2], "sennen-cove": [9, 10, 11],
+  "saltburn": [9, 10, 11], "hoddevik": [9, 10, 11], "spanish-point": [9, 10, 11],
+  "kommetjie": [5, 6, 7, 8], "llandudno": [5, 6, 7, 8], "cintsa": [4, 5, 6, 7, 8], "tofo": [5, 6, 7, 8],
+  "the-wedge": [7, 8, 9], "pleasure-point": [11, 12, 1, 2], "makaha": [11, 12, 1, 2], "ala-moana-bowls": [5, 6, 7, 8, 9],
+  "rocky-point": [11, 12, 1, 2], "wrightsville-beach": [8, 9, 10],
+  "pascuales": [5, 6, 7, 8, 9], "punta-mita": [6, 7, 8, 9], "nexpa": [5, 6, 7, 8, 9], "el-sunzal": [4, 5, 6, 7, 8],
+  "playa-grande": [12, 1, 2, 3], "dominical": [5, 6, 7, 8, 9],
+  "huanchaco": [4, 5, 6, 7, 8, 9], "pico-alto": [4, 5, 6, 7, 8], "garopaba": [4, 5, 6, 7],
+  "north-narrabeen": [3, 4, 5], "maroubra": [3, 4, 5], "red-bluff": [4, 5, 6, 7, 8], "stent-road": [5, 6, 7, 8],
+  "wainui-beach": [3, 4, 5], "hikkaduwa": [11, 12, 1, 2, 3], "varkala": [10, 11, 12, 1, 2], "mulki": [9, 10, 11],
+  "t-land": [5, 6, 7, 8, 9], "balangan": [5, 6, 7, 8, 9],
 };
 
 /** Peak months (1–12) for a break slug, or null when none is curated. */
