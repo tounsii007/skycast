@@ -415,6 +415,55 @@ export const RIVERS: RiverEntry[] = [
   { slug: "corantijn", name: "Corantijn", countryCode: "SR", country: "suriname", lat: 5.94, lon: -56.97 }, // Nieuw Nickerie
   { slug: "suriname-river", name: "Suriname", countryCode: "SR", country: "suriname", lat: 5.85, lon: -55.15 }, // Paramaribo
   { slug: "maroni", name: "Maroni", countryCode: "GF", country: "french-guiana", lat: 5.50, lon: -54.03 }, // Saint-Laurent-du-Maroni
+  // ── Expansion 12: world-icon gaps + previously-uncovered countries (GloFAS-validated anchors) ──
+  // World icons
+  { slug: "colorado", name: "Colorado", countryCode: "US", country: "united-states", lat: 39.06, lon: -108.55 }, // Grand Junction (Grand Canyon river)
+  { slug: "rio-grande", name: "Rio Grande", countryCode: "US", country: "united-states", lat: 35.08, lon: -106.65 }, // Albuquerque
+  { slug: "jordan", name: "Jordan", countryCode: "JO", country: "jordan", lat: 31.85, lon: 35.52 }, // Jericho
+  { slug: "volta", name: "Volta", countryCode: "GH", country: "ghana", lat: 6.10, lon: 0.11 }, // Akuse (below Akosombo)
+  { slug: "tarim", name: "Tarim", countryCode: "CN", country: "china", lat: 41.17, lon: 84.28 }, // Alar (Aksu confluence)
+  // Japan
+  { slug: "tone", name: "Tone", countryCode: "JP", country: "japan", lat: 36.13, lon: 139.70 }, // Kurihashi (Tokyo)
+  { slug: "shinano", name: "Shinano", countryCode: "JP", country: "japan", lat: 37.55, lon: 138.87 }, // Nagaoka
+  { slug: "ishikari", name: "Ishikari", countryCode: "JP", country: "japan", lat: 43.22, lon: 141.35 }, // Ishikari (Sapporo)
+  // Bangladesh (Ganges/Brahmaputra distributaries — world's largest flood delta)
+  { slug: "padma", name: "Padma", countryCode: "BD", country: "bangladesh", lat: 23.83, lon: 89.75 }, // Goalando
+  { slug: "jamuna", name: "Jamuna", countryCode: "BD", country: "bangladesh", lat: 25.18, lon: 89.67 }, // Bahadurabad
+  { slug: "meghna", name: "Meghna", countryCode: "BD", country: "bangladesh", lat: 23.24, lon: 90.64 }, // Chandpur
+  // Nepal (Himalayan headwaters)
+  { slug: "kosi", name: "Koshi", countryCode: "NP", country: "nepal", lat: 26.87, lon: 87.15 }, // Chatara
+  { slug: "gandaki", name: "Gandaki", countryCode: "NP", country: "nepal", lat: 27.70, lon: 84.43 }, // Narayanghat
+  { slug: "karnali", name: "Karnali", countryCode: "NP", country: "nepal", lat: 28.64, lon: 81.28 }, // Chisapani
+  // Cambodia & Laos (Mekong per-country, like the Danube pattern)
+  { slug: "mekong", name: "Mekong", countryCode: "KH", country: "cambodia", lat: 11.57, lon: 104.93 }, // Phnom Penh
+  { slug: "tonle-sap", name: "Tonle Sap", countryCode: "KH", country: "cambodia", lat: 12.15, lon: 104.20 }, // Kampong Chhnang
+  { slug: "mekong", name: "Mekong", countryCode: "LA", country: "laos", lat: 17.96, lon: 102.61 }, // Vientiane
+  // Philippines
+  { slug: "cagayan", name: "Cagayan", countryCode: "PH", country: "philippines", lat: 17.61, lon: 121.73 }, // Tuguegarao
+  { slug: "mindanao-river", name: "Mindanao", countryCode: "PH", country: "philippines", lat: 7.21, lon: 124.25 }, // Cotabato
+  { slug: "agusan", name: "Agusan", countryCode: "PH", country: "philippines", lat: 8.95, lon: 125.53 }, // Butuan
+  // Malaysia
+  { slug: "rajang", name: "Rajang", countryCode: "MY", country: "malaysia", lat: 2.29, lon: 111.83 }, // Sibu
+  { slug: "pahang", name: "Pahang", countryCode: "MY", country: "malaysia", lat: 3.55, lon: 103.20 }, // Pekan
+  { slug: "kinabatangan", name: "Kinabatangan", countryCode: "MY", country: "malaysia", lat: 5.55, lon: 118.14 }, // Sandakan
+  // Turkey
+  { slug: "kizilirmak", name: "Kızılırmak", countryCode: "TR", country: "turkey", lat: 40.98, lon: 34.80 }, // Osmancık
+  { slug: "sakarya", name: "Sakarya", countryCode: "TR", country: "turkey", lat: 41.13, lon: 30.62 }, // Karasu
+  { slug: "seyhan", name: "Seyhan", countryCode: "TR", country: "turkey", lat: 36.99, lon: 35.32 }, // Adana
+  // Morocco
+  { slug: "sebou", name: "Sebou", countryCode: "MA", country: "morocco", lat: 34.26, lon: -6.58 }, // Kenitra
+  { slug: "oum-er-rbia", name: "Oum Er-Rbia", countryCode: "MA", country: "morocco", lat: 33.30, lon: -8.34 }, // Azemmour
+  // Algeria
+  { slug: "chelif", name: "Chelif", countryCode: "DZ", country: "algeria", lat: 36.02, lon: 0.14 }, // Chlef
+  // Syria (Euphrates per-country)
+  { slug: "euphrates", name: "Euphrates", countryCode: "SY", country: "syria", lat: 35.34, lon: 40.14 }, // Deir ez-Zor
+  // Angola
+  { slug: "kwanza", name: "Kwanza", countryCode: "AO", country: "angola", lat: -9.30, lon: 14.50 }, // Dondo
+  // Namibia
+  { slug: "cunene", name: "Cunene", countryCode: "NA", country: "namibia", lat: -17.40, lon: 14.20 }, // Ruacana
+  // Zambia (Zambezi per-country + Kafue)
+  { slug: "zambezi", name: "Zambezi", countryCode: "ZM", country: "zambia", lat: -17.92, lon: 25.86 }, // Victoria Falls (Livingstone)
+  { slug: "kafue", name: "Kafue", countryCode: "ZM", country: "zambia", lat: -15.77, lon: 28.19 }, // Kafue
 ];
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
