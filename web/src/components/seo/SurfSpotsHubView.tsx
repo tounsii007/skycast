@@ -5,7 +5,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ViewHero } from "@/components/seo/ViewHero";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { SURF_SPOTS } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { countryName } from "@/lib/seo/place-format";
@@ -81,7 +81,12 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
         <p className="max-w-3xl text-[13px] leading-relaxed text-ink-dim">{p("surfspot.hubIntro")}</p>
       </section>
 
+      {/* Ad zone 1 — viewport-exclusive pair right after the intro, so phone and
+          tablet/desktop get the ad in the SAME position (previously the desktop banner
+          sat here at the top while the only mobile unit was stranded at the very bottom
+          — different placement per viewport). */}
       <AdBanner />
+      <AdMobileBanner />
 
       {groups.map((g) => (
         <section key={g.cc} className="rounded-3xl glass p-5">
@@ -96,7 +101,15 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
         </section>
       ))}
 
+      {/* Ad zone 2 — tablet/desktop rectangle + a phone banner after the country groups,
+          matching the beach / ski hubs so surf-spots is no longer under-monetised (it used
+          to carry a single ad). */}
+      <AdRectangle />
       <AdMobileBanner />
+
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens,
+          as on the sister hubs). */}
+      <AdBanner visibilityClassName="hidden lg:block" />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("surf.source")}</p>
     </div>
   );

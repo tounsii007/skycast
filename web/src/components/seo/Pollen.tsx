@@ -260,11 +260,19 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       <WorldAirStrip kind="pollen" heading={pollenUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} europeOnly />
 
       {/* 2 ads on small/medium for this content page: in-article (above) + a
-          mobile banner here (the desktop banner is hidden on mobile). */}
-      <AdInArticle />
+          mobile banner here (the desktop banner is hidden on mobile). Only when the
+          page actually has pollen data — outside the CAMS-Europe grid the page is
+          noindexed and shows the "no data" notice, so it must not carry ads on that
+          thin/empty state (matches the early-return-without-ads of the sibling
+          air-quality / outdoor / mountain views). */}
+      {hasData && <AdInArticle />}
     <FaqList faqs={faqs} lang={lang} />
-      <AdBanner />
-      <AdMobileBanner />
+      {hasData && (
+        <>
+          <AdBanner />
+          <AdMobileBanner />
+        </>
+      )}
       {/* Source/methodology attribution (CAMS Europe) — an E-E-A-T trust cue (K25). */}
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "pollen.source")}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>

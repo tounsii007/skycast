@@ -246,15 +246,16 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       </div>
       )}
 
-      {/* Ad zone 2 — tablet/desktop rectangle between the country grid and the FAQ.
-          Adds the 2nd unit large screens get (mobile keeps just the banner above). */}
-      <AdRectangle />
-
-      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
-          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
-          three quarters of the visits are. Placed between the listing and the FAQ, so it
-          separates two sections instead of interrupting either. */}
-      <AdMobileBanner />
+      {/* Ad zone 2 — tablet/desktop rectangle + a phone banner between the country grid and
+          the FAQ (the rectangle is invisible on phones, where ~three quarters of the visits
+          are). Suppressed when the continent filter matches no countries: an empty "none"
+          listing must not carry ads. */}
+      {filtered.length > 0 && (
+        <>
+          <AdRectangle />
+          <AdMobileBanner />
+        </>
+      )}
 
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
       <section className="rounded-3xl glass p-5" aria-label={t("beach.faqTitle")}>
@@ -269,8 +270,9 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
         </div>
       </section>
 
-      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
-      <AdBanner visibilityClassName="hidden lg:block" />
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens).
+          Also gated on a non-empty listing, so the "none" state stays ad-free. */}
+      {filtered.length > 0 && <AdBanner visibilityClassName="hidden lg:block" />}
     </div>
   );
 }

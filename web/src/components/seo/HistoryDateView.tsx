@@ -13,7 +13,7 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const pretty = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -172,6 +172,7 @@ export async function HistoryDateView({ city, date }: { city: City; date: string
       </section>
       <FaqList faqs={faqs} />
       <AdBanner />
+      <AdMobileBanner />
     </div>
   );
 }

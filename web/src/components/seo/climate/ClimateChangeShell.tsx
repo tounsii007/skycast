@@ -13,7 +13,7 @@ import { CLIMATE_SUBPAGES } from "@/lib/seo/climate-change";
 import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { trailLd, placeLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 const fmtWhen = (iso: string, lang: string): string => {
@@ -155,6 +155,7 @@ export function ClimateChangeShell({
 
       <FaqList faqs={faqs} />
       <AdBanner />
+      <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">
         {fmt(d.footer.sources, { models: modelCount })}{when ? ` · ${fmt(d.footer.computed, { when })}` : ""}.
       </p>

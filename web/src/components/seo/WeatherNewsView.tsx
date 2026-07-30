@@ -169,7 +169,10 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         </section>
       )}
 
-      <AdInArticle />
+      {/* Only carry an ad on the indexable, data-backed ranking. The generic "weather"
+          topic and any data-down topic render just the "Explore" fallback and are
+          noindex,follow — no ad on that thin/unindexed state. */}
+      {ranked.length > 0 && <AdInArticle />}
 
       <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
         <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>

@@ -273,8 +273,10 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
 
       {/* These "best weather for <activity>" pages answer concrete, high-intent queries
           and drive long sessions → one native in-article unit between the ranking and
-          the related-links block (all viewports). */}
-      <AdInArticle />
+          the related-links block (all viewports). Skipped on total upstream failure
+          (ranked === []), where the page is noindexed and degrades to the shared
+          keyword-swap template — no ad on that thin/unindexed state. */}
+      {ranked.length > 0 && <AdInArticle />}
 
       {/* Interlink the activity family so none of the five rankings is orphaned. */}
       <section className="rounded-3xl glass p-5" aria-label={S.otherAria}>
