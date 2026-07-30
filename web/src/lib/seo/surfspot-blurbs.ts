@@ -1,5 +1,6 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { SURFSPOT_BLURBS_C1 } from "@/lib/seo/surfspot-blurbs-c1";
+import { SURFSPOT_BLURBS_C2 } from "@/lib/seo/surfspot-blurbs-c2";
 
 // Native translations of the curated surf-break blurbs — the short editorial hooks like
 // "Bukit reef wall" / "Banzai barrel" shown in the break-info panel of /surf-spots/<slug>, in all
@@ -5988,6 +5989,11 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
 // localizedSurfBlurb resolves them exactly like the original set (any missing entry falls back to
 // the English original).
 for (const [lang, m] of Object.entries(SURFSPOT_BLURBS_C1)) {
+  SURFSPOT_BLURBS[lang as PageLang] = { ...(SURFSPOT_BLURBS[lang as PageLang] ?? {}), ...m };
+}
+
+// Expansion batch C2 (+44 breaks, 268 total) — same merge as C1.
+for (const [lang, m] of Object.entries(SURFSPOT_BLURBS_C2)) {
   SURFSPOT_BLURBS[lang as PageLang] = { ...(SURFSPOT_BLURBS[lang as PageLang] ?? {}), ...m };
 }
 
