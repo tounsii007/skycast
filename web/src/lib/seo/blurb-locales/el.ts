@@ -3368,5 +3368,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Αστική παραλία προστατευμένη από ύφαλο",
   "Old-town-view pebble beach": "Παραλία με βότσαλα και θέα στην παλιά πόλη",
   "Hidden Hvar pebble cove": "Κρυφός όρμος με βότσαλα στο Χβαρ",
+  "Charleston surf edge": "Ακτή surf του Τσάρλστον",
+  "Barrier-island resort calm": "Ήσυχο θέρετρο σε νησί-φράγμα",
+  "Outer-Banks lighthouse coast": "Ακτή με φάρους στο Άουτερ Μπανκς",
+  "Jockey's Ridge dune shore": "Αμμόλοφη ακτή στο Τζόκις Ριτζ",
+  "Crystal-Coast family sands": "Οικογενειακή άμμος στην Κρίσταλ Κόουστ",
+  "Quiet Virginia dune coast": "Ήσυχη αμμόλοφη ακτή της Βιρτζίνια",
+  "Gulf-front sugar sand": "Ζαχαρένια λευκή άμμος στον Κόλπο",
 };
 export default d;

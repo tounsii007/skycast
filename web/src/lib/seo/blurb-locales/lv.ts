@@ -3358,5 +3358,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Rifa aizsargāta pilsētas pludmale",
   "Old-town-view pebble beach": "Oļu pludmale ar skatu uz vecpilsētu",
   "Hidden Hvar pebble cove": "Slēpts oļu līcītis Hvarā",
+  "Charleston surf edge": "Čārlstonas sērfošanas piekraste",
+  "Barrier-island resort calm": "Kluss kūrorts uz barjersalas",
+  "Outer-Banks lighthouse coast": "Outer Banks bāku piekraste",
+  "Jockey's Ridge dune shore": "Kāpu piekraste pie Jockey's Ridge",
+  "Crystal-Coast family sands": "Crystal Coast ģimenes smiltis",
+  "Quiet Virginia dune coast": "Klusa Virdžīnijas kāpu piekraste",
+  "Gulf-front sugar sand": "Cukurbaltas smiltis pie Līča",
 };
 export default d;

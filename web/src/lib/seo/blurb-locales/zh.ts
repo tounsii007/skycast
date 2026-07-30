@@ -3369,5 +3369,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "礁石庇护的城市海滩",
   "Old-town-view pebble beach": "可眺望老城的卵石海滩",
   "Hidden Hvar pebble cove": "赫瓦尔岛的隐秘卵石湾",
+  "Charleston surf edge": "查尔斯顿冲浪海岸",
+  "Barrier-island resort calm": "堰洲岛上的宁静度假地",
+  "Outer-Banks lighthouse coast": "外班克斯的灯塔海岸",
+  "Jockey's Ridge dune shore": "骑师岭的沙丘海岸",
+  "Crystal-Coast family sands": "水晶海岸的亲子沙滩",
+  "Quiet Virginia dune coast": "弗吉尼亚宁静的沙丘海岸",
+  "Gulf-front sugar sand": "海湾边糖白细沙",
 };
 export default d;

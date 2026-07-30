@@ -3353,5 +3353,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Borgarströnd í skjóli við rif",
   "Old-town-view pebble beach": "Malarströnd með útsýni yfir gamla bæinn",
   "Hidden Hvar pebble cove": "Falin malarvík á Hvar",
+  "Charleston surf edge": "Brimströnd við Charleston",
+  "Barrier-island resort calm": "Rólegt dvalarsvæði á rifeyju",
+  "Outer-Banks lighthouse coast": "Vitaströnd á Outer Banks",
+  "Jockey's Ridge dune shore": "Sandhólaströnd við Jockey's Ridge",
+  "Crystal-Coast family sands": "Fjölskylduströnd á Crystal Coast",
+  "Quiet Virginia dune coast": "Kyrrlát sandhólaströnd í Virginíu",
+  "Gulf-front sugar sand": "Sykurhvítur sandur við Flóann",
 };
 export default d;

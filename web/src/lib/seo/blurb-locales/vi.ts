@@ -3352,5 +3352,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Bãi biển thành phố khuất sau rạn san hô",
   "Old-town-view pebble beach": "Bãi sỏi nhìn ra phố cổ",
   "Hidden Hvar pebble cove": "Vũng sỏi ẩn mình ở Hvar",
+  "Charleston surf edge": "Bờ lướt sóng Charleston",
+  "Barrier-island resort calm": "Khu nghỉ yên bình trên đảo chắn",
+  "Outer-Banks lighthouse coast": "Bờ hải đăng Outer Banks",
+  "Jockey's Ridge dune shore": "Bờ cồn cát Jockey's Ridge",
+  "Crystal-Coast family sands": "Bãi cát gia đình Crystal Coast",
+  "Quiet Virginia dune coast": "Bờ cồn cát yên tĩnh Virginia",
+  "Gulf-front sugar sand": "Cát trắng như đường bên Vịnh",
 };
 export default d;

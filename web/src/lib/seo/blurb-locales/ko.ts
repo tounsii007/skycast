@@ -3364,5 +3364,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "암초가 감싸는 도심 해변",
   "Old-town-view pebble beach": "구시가지가 보이는 자갈 해변",
   "Hidden Hvar pebble cove": "흐바르섬의 숨은 자갈 만",
+  "Charleston surf edge": "찰스턴의 서핑 해변",
+  "Barrier-island resort calm": "배리어섬의 조용한 리조트",
+  "Outer-Banks lighthouse coast": "아우터뱅크스의 등대 해안",
+  "Jockey's Ridge dune shore": "조키스리지의 모래언덕 해변",
+  "Crystal-Coast family sands": "크리스털코스트의 가족 모래사장",
+  "Quiet Virginia dune coast": "버지니아의 조용한 모래언덕 해안",
+  "Gulf-front sugar sand": "만에 면한 설탕처럼 흰 모래",
 };
 export default d;

@@ -3348,5 +3348,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Zátony védte városi strand",
   "Old-town-view pebble beach": "Kavicsos strand óvárosi kilátással",
   "Hidden Hvar pebble cove": "Rejtett kavicsos öböl Hvaron",
+  "Charleston surf edge": "Charleston szörfös partja",
+  "Barrier-island resort calm": "Csendes üdülő a turzásszigeten",
+  "Outer-Banks lighthouse coast": "Az Outer Banks világítótornyos partja",
+  "Jockey's Ridge dune shore": "Dűnés part a Jockey's Ridge-nél",
+  "Crystal-Coast family sands": "Családi homok a Crystal Coaston",
+  "Quiet Virginia dune coast": "Virginia csendes dűnés partja",
+  "Gulf-front sugar sand": "Cukorfehér homok az Öbölnél",
 };
 export default d;

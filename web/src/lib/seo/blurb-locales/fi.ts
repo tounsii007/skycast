@@ -3342,5 +3342,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Riutan suojaama kaupunkiranta",
   "Old-town-view pebble beach": "Kivikkoranta vanhankaupungin näkymin",
   "Hidden Hvar pebble cove": "Piilotettu kivikkopoukama Hvarilla",
+  "Charleston surf edge": "Charlestonin surffirannikko",
+  "Barrier-island resort calm": "Rauhallinen lomakeskus vallisaarella",
+  "Outer-Banks lighthouse coast": "Outer Banksin majakkarannikko",
+  "Jockey's Ridge dune shore": "Dyynirannikko Jockey's Ridgen luona",
+  "Crystal-Coast family sands": "Crystal Coastin perhehiekat",
+  "Quiet Virginia dune coast": "Virginian rauhallinen dyynirannikko",
+  "Gulf-front sugar sand": "Sokerinvalkoista hiekkaa lahdella",
 };
 export default d;

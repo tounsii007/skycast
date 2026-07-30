@@ -3339,5 +3339,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Stadsstrand beschut door een rif",
   "Old-town-view pebble beach": "Kiezelstrand met uitzicht op de oude stad",
   "Hidden Hvar pebble cove": "Verborgen kiezelbaai op Hvar",
+  "Charleston surf edge": "Surfkust van Charleston",
+  "Barrier-island resort calm": "Rustig resort op een barrière-eiland",
+  "Outer-Banks lighthouse coast": "Vuurtorenkust van de Outer Banks",
+  "Jockey's Ridge dune shore": "Duinkust bij Jockey's Ridge",
+  "Crystal-Coast family sands": "Familiestrand aan de Crystal Coast",
+  "Quiet Virginia dune coast": "Rustige duinkust van Virginia",
+  "Gulf-front sugar sand": "Suikerwit zand aan de Golf",
 };
 export default d;

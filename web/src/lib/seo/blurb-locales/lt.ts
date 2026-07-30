@@ -3361,5 +3361,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Rifo saugomas miesto paplūdimys",
   "Old-town-view pebble beach": "Akmenukų paplūdimys su senamiesčio vaizdu",
   "Hidden Hvar pebble cove": "Slapta akmenukų įlankėlė Hvare",
+  "Charleston surf edge": "Čarlstono banglenčių pakrantė",
+  "Barrier-island resort calm": "Rami kurortinė barjerinė sala",
+  "Outer-Banks lighthouse coast": "Outer Banks švyturių pakrantė",
+  "Jockey's Ridge dune shore": "Kopų pakrantė prie Jockey's Ridge",
+  "Crystal-Coast family sands": "Crystal Coast šeimų smėlis",
+  "Quiet Virginia dune coast": "Rami Virdžinijos kopų pakrantė",
+  "Gulf-front sugar sand": "Cukraus baltumo smėlis prie Įlankos",
 };
 export default d;

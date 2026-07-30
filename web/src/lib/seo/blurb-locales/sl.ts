@@ -3355,5 +3355,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Mestna plaža v zavetju grebena",
   "Old-town-view pebble beach": "Prodnata plaža s pogledom na staro mesto",
   "Hidden Hvar pebble cove": "Skrit prodnat zaliv na Hvaru",
+  "Charleston surf edge": "Surfarska obala Charlestona",
+  "Barrier-island resort calm": "Mirno letovišče na pregradnem otoku",
+  "Outer-Banks lighthouse coast": "Obala svetilnikov Outer Banks",
+  "Jockey's Ridge dune shore": "Sipinasta obala pri Jockey's Ridge",
+  "Crystal-Coast family sands": "Družinske peščine Crystal Coast",
+  "Quiet Virginia dune coast": "Mirna sipinasta obala Virginije",
+  "Gulf-front sugar sand": "Sladkorno bel pesek ob Zalivu",
 };
 export default d;

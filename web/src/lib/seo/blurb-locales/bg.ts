@@ -3368,5 +3368,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Градски плаж, защитен от риф",
   "Old-town-view pebble beach": "Чакълест плаж с изглед към стария град",
   "Hidden Hvar pebble cove": "Скрит чакълест залив на Хвар",
+  "Charleston surf edge": "Сърф крайбрежие на Чарлстън",
+  "Barrier-island resort calm": "Спокоен курорт на бариерен остров",
+  "Outer-Banks lighthouse coast": "Крайбрежие с фарове на Аутър Банкс",
+  "Jockey's Ridge dune shore": "Дюнно крайбрежие при Джокис Ридж",
+  "Crystal-Coast family sands": "Семейни пясъци на Кристал Коуст",
+  "Quiet Virginia dune coast": "Тихо дюнно крайбрежие във Вирджиния",
+  "Gulf-front sugar sand": "Захарнобял пясък край Залива",
 };
 export default d;

@@ -3343,5 +3343,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Spiaggia urbana riparata da una scogliera",
   "Old-town-view pebble beach": "Spiaggia di ciottoli con vista sul centro storico",
   "Hidden Hvar pebble cove": "Cala di ciottoli nascosta a Hvar",
+  "Charleston surf edge": "Costa da surf di Charleston",
+  "Barrier-island resort calm": "Resort tranquillo sull'isola-barriera",
+  "Outer-Banks lighthouse coast": "Costa dei fari degli Outer Banks",
+  "Jockey's Ridge dune shore": "Costa dunale di Jockey's Ridge",
+  "Crystal-Coast family sands": "Sabbia per famiglie della Crystal Coast",
+  "Quiet Virginia dune coast": "Tranquilla costa dunale della Virginia",
+  "Gulf-front sugar sand": "Sabbia zuccherina sul Golfo",
 };
 export default d;

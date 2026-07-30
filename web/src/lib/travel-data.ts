@@ -2904,6 +2904,39 @@ export const BEACHES: Destination[] = [
   { name: "Playa de las Canteras", country: "Spain", countryCode: "ES", lat: 28.1387, lon: -15.4362, blurb: "Urban reef-sheltered city beach" },
   { name: "Banje Beach (Dubrovnik)", country: "Croatia", countryCode: "HR", lat: 42.6407, lon: 18.1156, blurb: "Old-town-view pebble beach" },
   { name: "Dubovica (Hvar)", country: "Croatia", countryCode: "HR", lat: 43.1256, lon: 16.5619, blurb: "Hidden Hvar pebble cove" },
+  // ——— Popular US Atlantic & Gulf beaches, batch 6 ———
+  // South Carolina
+  { name: "Folly Beach", country: "USA", countryCode: "US", lat: 32.6552, lon: -79.9403, blurb: "Charleston surf edge" },
+  { name: "Isle of Palms", country: "USA", countryCode: "US", lat: 32.7866, lon: -79.7906, blurb: "Barrier-island resort calm" },
+  // North Carolina
+  { name: "Cape Hatteras", country: "USA", countryCode: "US", lat: 35.2510, lon: -75.5290, blurb: "Outer-Banks lighthouse coast" },
+  { name: "Nags Head", country: "USA", countryCode: "US", lat: 35.9575, lon: -75.6240, blurb: "Jockey's Ridge dune shore" },
+  { name: "Emerald Isle", country: "USA", countryCode: "US", lat: 34.6640, lon: -77.0570, blurb: "Crystal-Coast family sands" },
+  // Virginia
+  { name: "Sandbridge Beach", country: "USA", countryCode: "US", lat: 36.7080, lon: -75.9370, blurb: "Quiet Virginia dune coast" },
+  // Alabama
+  { name: "Orange Beach", country: "USA", countryCode: "US", lat: 30.2694, lon: -87.5636, blurb: "Gulf-front sugar sand" },
+  // ——— Asia & Indian Ocean vacation beaches, batch 7 ———
+  // Thailand
+  { name: "Lamai (Koh Samui)", country: "Thailand", countryCode: "TH", lat: 9.4667, lon: 100.0500, blurb: "Laid-back Samui strand" },
+  // Philippines
+  { name: "Las Cabañas (El Nido)", country: "Philippines", countryCode: "PH", lat: 11.1636, lon: 119.3792, blurb: "Sunset-zipline El Nido bay" },
+  { name: "Malcapuya (Coron)", country: "Philippines", countryCode: "PH", lat: 11.7920, lon: 120.0580, blurb: "Powder-sand island hop" },
+  { name: "Banul (Coron)", country: "Philippines", countryCode: "PH", lat: 12.0210, lon: 120.1830, blurb: "Limestone-cradled Coron cove" },
+  // Indonesia (Bali)
+  { name: "Bali (Bingin)", country: "Indonesia", countryCode: "ID", lat: -8.8095, lon: 115.1130, blurb: "Cliff-stair surf cove" },
+  { name: "Bali (Dreamland)", country: "Indonesia", countryCode: "ID", lat: -8.8145, lon: 115.1030, blurb: "Cliff-backed Bali surf" },
+  // Vietnam
+  { name: "Bai Sao (Phu Quoc)", country: "Vietnam", countryCode: "VN", lat: 10.0430, lon: 104.0270, blurb: "Powder-white south-island bay" },
+  // Japan (Okinawa)
+  { name: "Kondoi (Taketomi)", country: "Japan", countryCode: "JP", lat: 24.3270, lon: 124.0850, blurb: "Shallow star-sand lagoon" },
+  { name: "Sunayama (Miyako)", country: "Japan", countryCode: "JP", lat: 24.8760, lon: 125.2660, blurb: "Sand-arch dune beach" },
+  // India (Goa)
+  { name: "Vagator (Goa)", country: "India", countryCode: "IN", lat: 15.5994, lon: 73.7440, blurb: "Red-cliff North-Goa sand" },
+  // Maldives
+  { name: "Veligandu Island", country: "Maldives", countryCode: "MV", lat: 4.0648, lon: 72.9576, blurb: "Sandbank honeymoon isle" },
+  { name: "Meeru Island", country: "Maldives", countryCode: "MV", lat: 4.4667, lon: 73.6972, blurb: "Lagoon-ringed resort isle" },
+  { name: "Baros Island", country: "Maldives", countryCode: "MV", lat: 4.2833, lon: 73.4264, blurb: "House-reef luxury isle" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is

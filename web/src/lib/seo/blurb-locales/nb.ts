@@ -3334,5 +3334,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Bystrand i le av et rev",
   "Old-town-view pebble beach": "Steinstrand med utsikt til gamlebyen",
   "Hidden Hvar pebble cove": "Skjult steinvik på Hvar",
+  "Charleston surf edge": "Surfekyst i Charleston",
+  "Barrier-island resort calm": "Rolig feriested på barriereøya",
+  "Outer-Banks lighthouse coast": "Fyrkyst på Outer Banks",
+  "Jockey's Ridge dune shore": "Dynekyst ved Jockey's Ridge",
+  "Crystal-Coast family sands": "Familiestrand på Crystal Coast",
+  "Quiet Virginia dune coast": "Stille dynekyst i Virginia",
+  "Gulf-front sugar sand": "Sukkerhvit sand ved Gulfen",
 };
 export default d;

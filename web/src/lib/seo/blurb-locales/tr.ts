@@ -3338,5 +3338,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Resifle korunan şehir plajı",
   "Old-town-view pebble beach": "Eski şehir manzaralı çakıl plaj",
   "Hidden Hvar pebble cove": "Hvar'da gizli çakıl koyu",
+  "Charleston surf edge": "Charleston sörf kıyısı",
+  "Barrier-island resort calm": "Bariyer adasında sakin tatil beldesi",
+  "Outer-Banks lighthouse coast": "Outer Banks deniz feneri kıyısı",
+  "Jockey's Ridge dune shore": "Jockey's Ridge kumul kıyısı",
+  "Crystal-Coast family sands": "Crystal Coast aile kumsalı",
+  "Quiet Virginia dune coast": "Virginia'nın sakin kumul kıyısı",
+  "Gulf-front sugar sand": "Körfez kıyısında pudra gibi kum",
 };
 export default d;

@@ -3345,5 +3345,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Městská pláž chráněná útesem",
   "Old-town-view pebble beach": "Oblázková pláž s výhledem na staré město",
   "Hidden Hvar pebble cove": "Skrytá oblázková zátoka na Hvaru",
+  "Charleston surf edge": "Surfařské pobřeží Charlestonu",
+  "Barrier-island resort calm": "Klidný resort na bariérovém ostrově",
+  "Outer-Banks lighthouse coast": "Pobřeží majáků Outer Banks",
+  "Jockey's Ridge dune shore": "Dunové pobřeží u Jockey's Ridge",
+  "Crystal-Coast family sands": "Rodinné pláže Crystal Coast",
+  "Quiet Virginia dune coast": "Tiché dunové pobřeží Virginie",
+  "Gulf-front sugar sand": "Cukrově bílý písek u Zálivu",
 };
 export default d;

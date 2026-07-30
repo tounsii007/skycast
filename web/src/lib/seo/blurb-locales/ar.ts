@@ -3369,5 +3369,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "شاطئ مدينة محمي بشعاب مرجانية",
   "Old-town-view pebble beach": "شاطئ حصوي يطل على البلدة القديمة",
   "Hidden Hvar pebble cove": "خليج حصوي مخفي في هفار",
+  "Charleston surf edge": "ساحل ركوب الأمواج في تشارلستون",
+  "Barrier-island resort calm": "منتجع هادئ على جزيرة حاجزة",
+  "Outer-Banks lighthouse coast": "ساحل المنارات في أوتر بانكس",
+  "Jockey's Ridge dune shore": "ساحل كثبان جوكيز ريدج",
+  "Crystal-Coast family sands": "رمال عائلية على كريستال كوست",
+  "Quiet Virginia dune coast": "ساحل كثبان هادئ في فرجينيا",
+  "Gulf-front sugar sand": "رمال بيضاء ناعمة على الخليج",
 };
 export default d;

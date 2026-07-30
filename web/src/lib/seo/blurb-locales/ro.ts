@@ -3356,5 +3356,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Plajă urbană adăpostită de un recif",
   "Old-town-view pebble beach": "Plajă cu pietriș și vedere spre orașul vechi",
   "Hidden Hvar pebble cove": "Golfuleț ascuns cu pietriș pe Hvar",
+  "Charleston surf edge": "Coastă de surf la Charleston",
+  "Barrier-island resort calm": "Stațiune liniștită pe insula-barieră",
+  "Outer-Banks lighthouse coast": "Coasta farurilor din Outer Banks",
+  "Jockey's Ridge dune shore": "Coastă cu dune la Jockey's Ridge",
+  "Crystal-Coast family sands": "Nisip de familie pe Crystal Coast",
+  "Quiet Virginia dune coast": "Coastă liniștită cu dune în Virginia",
+  "Gulf-front sugar sand": "Nisip fin ca zahărul la Golf",
 };
 export default d;

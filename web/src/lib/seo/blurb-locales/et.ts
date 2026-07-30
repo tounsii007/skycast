@@ -3338,5 +3338,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "Rifi varjatud linnarand",
   "Old-town-view pebble beach": "Kivirand vanalinna vaatega",
   "Hidden Hvar pebble cove": "Varjatud kivilaht Hvaril",
+  "Charleston surf edge": "Charlestoni surfirannik",
+  "Barrier-island resort calm": "Rahulik kuurort barjäärisaarel",
+  "Outer-Banks lighthouse coast": "Outer Banksi tuletornirannik",
+  "Jockey's Ridge dune shore": "Luiterannik Jockey's Ridge'i lähedal",
+  "Crystal-Coast family sands": "Crystal Coasti pererannad",
+  "Quiet Virginia dune coast": "Virginia vaikne luiterannik",
+  "Gulf-front sugar sand": "Suhkruvalge liiv lahe ääres",
 };
 export default d;

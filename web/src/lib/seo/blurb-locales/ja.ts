@@ -3368,5 +3368,12 @@ const d: BlurbDict = {
   "Urban reef-sheltered city beach": "サンゴ礁に守られた都市のビーチ",
   "Old-town-view pebble beach": "旧市街を望む小石のビーチ",
   "Hidden Hvar pebble cove": "フヴァル島の隠れた小石の入り江",
+  "Charleston surf edge": "チャールストンのサーフ海岸",
+  "Barrier-island resort calm": "バリアー島の静かなリゾート",
+  "Outer-Banks lighthouse coast": "アウターバンクスの灯台海岸",
+  "Jockey's Ridge dune shore": "ジョッキーズリッジの砂丘海岸",
+  "Crystal-Coast family sands": "クリスタルコーストの家族向けビーチ",
+  "Quiet Virginia dune coast": "バージニアの静かな砂丘海岸",
+  "Gulf-front sugar sand": "湾に面した砂糖のように白い砂",
 };
 export default d;
