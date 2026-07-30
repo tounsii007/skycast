@@ -1,0 +1,416 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weathervio — Tiefenanalyse: Ranking, Datenbasis, Monetarisierung & Wettbewerb</title>
+<style>
+  :root{
+    --bg:#0b0f17;--card:#121826;--card2:#0f1420;--line:#1f2937;--ink:#e7edf6;--ink2:#aab6c8;--ink3:#6b7688;
+    --accent:#5b9cff;--good:#31c48d;--mod:#f0a33e;--warn:#f0a33e;--bad:#f2545b;--teal:#2dd4bf;--violet:#a78bfa;
+  }
+  :root[data-theme="light"]{--bg:#f6f8fc;--card:#fff;--card2:#f0f3f9;--line:#e2e8f0;--ink:#0f1826;--ink2:#425066;--ink3:#8695ab;}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:16px;height:54px}
+  .brandmark{font-weight:700;letter-spacing:-.01em;font-size:15px}
+  nav.anchors{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  nav.anchors a{color:var(--ink2);text-decoration:none;font-size:12.5px;padding:6px 9px;border-radius:8px}
+  nav.anchors a:hover{background:var(--card);color:var(--ink)}
+  button.theme{background:var(--card);color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+  .hero{padding:40px 0 8px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.2;margin:12px 0 8px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:6px 0 4px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:0}
+  .lead{font-size:15.5px;color:var(--ink2);max-width:80ch}
+  .meta-line{margin-top:16px;font-size:12.5px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 6px}
+  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .k-label{font-size:11.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+  .k-val{font-size:26px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .k-val.small{font-size:19px}
+  .k-sub{font-size:12px;color:var(--ink2);margin-top:3px}
+  section.blk{padding:30px 0;border-top:1px solid var(--line)}
+  .intro{font-size:14.5px;color:var(--ink2);max-width:82ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .scroll{overflow-x:auto}
+  .bar{height:9px;border-radius:5px;background:var(--card2);overflow:hidden;min-width:60px}
+  .bar > i{display:block;height:100%}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .p-H{background:rgba(49,196,141,.16);color:var(--good)}
+  .p-MH{background:rgba(45,212,191,.16);color:var(--teal)}
+  .p-M{background:rgba(240,163,62,.16);color:var(--mod)}
+  .p-LM{background:rgba(167,139,250,.16);color:var(--violet)}
+  .p-L{background:rgba(242,84,91,.16);color:var(--bad)}
+  .datagrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+  @media(max-width:720px){.datagrid{grid-template-columns:1fr}}
+  .dbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+  .dbar .lbl{width:120px;color:var(--ink2);flex-shrink:0}
+  .dbar .track{flex:1;height:14px;background:var(--card2);border-radius:7px;overflow:hidden}
+  .dbar .track > i{display:block;height:100%;background:var(--accent);border-radius:7px}
+  .dbar .val{width:66px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .adm td.c{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+  .adm .hi{color:var(--good)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--ink2);border:1px solid var(--line)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+  .filters button{background:var(--card);color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--accent);color:#031428;border-color:var(--accent);font-weight:700}
+  .cmp{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+  .cmp-lead{background:rgba(49,196,141,.16);color:var(--good)}
+  .cmp-eq{background:rgba(91,156,255,.16);color:var(--accent)}
+  .cmp-lag{background:rgba(242,84,91,.15);color:var(--bad)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:10px 2px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .sc{background:var(--card2);border-radius:12px;padding:14px}
+  .sc-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+  .sc dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12.5px}
+  .sc dt{color:var(--ink3)} .sc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+  .reco{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:14px}
+  @media(max-width:720px){.reco{grid-template-columns:1fr}}
+  .r{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+  .r b{display:block;font-size:14px}
+  .r span{font-size:13px;color:var(--ink2)}
+  .disclaimer{font-size:12px;color:var(--ink3);margin-top:14px;max-width:82ch}
+  .toggles{margin-left:auto;display:flex;gap:6px}
+  .toggles button{background:var(--card);color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer}
+  .toggles button[aria-pressed="true"]{background:var(--accent);color:#031428;font-weight:700}
+  .chart-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  foot,.foot{display:block;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;padding:22px 0 40px}
+  .sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<div class="top"><div class="wrap">
+  <span class="brandmark">Weathervio · Tiefenanalyse</span>
+  <nav class="anchors">
+    <a href="#daten">Datenbasis</a>
+    <a href="#ads">Monetarisierung</a>
+    <a href="#i18n">Übersetzung</a>
+    <a href="#score">Scorecard</a>
+    <a href="#wett">Wettbewerb</a>
+    <a href="#umsatz">Einnahmen</a>
+    <a href="#fazit">Fazit</a>
+  </nav>
+  <button class="theme" id="themeBtn">Hell/Dunkel</button>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Multi-Kriterien-Analyse · v1.16.27</div>
+    <h1>Ranking, Datenbasis & Monetarisierung — Ansicht für Ansicht, gegen die Welt und gegen Deutschland</h1>
+    <p class="lead">Code-verankerte Tiefenanalyse aller Routen-Familien: pro Ansicht/Hub eine Ranking-Note aus 8 Kriterien (Inhaltstiefe, lokale Datenbasis, Übersetzungsqualität, Ad-Monetarisierung je Bildschirmgröße, SEO-Technik, Wettbewerb weltweit + Deutschland, Suchintent). Dazu die kuratierten Datenmengen (Berge, Flüsse, Orte …), die Ad-Dichte je View × Screen, ein neu gerechnetes Einnahmenmodell und ein Feature-Wettbewerbsvergleich gegen die globalen und deutschen Platzhirsche.</p>
+    <div class="meta-line"><span>Methode: read-only Code-Audit (4 Agenten)</span><span>Basis: 34 Sprachen</span><span>Stand: 2026-07-30</span></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k-label">Kuratierte Entity-Datenpunkte</div><div class="k-val" id="kpiEntities">–</div><div class="k-sub">Berge+Strände+Ski+Flüsse+Surf+Events+Flughäfen</div></div>
+    <div class="kpi"><div class="k-label">Orte-Datenbank</div><div class="k-val small">~5 Mio.</div><div class="k-sub">Zeilen; ~1,15 Mio. beworben, indexierbar dynamisch (Pop ≥ 2.000)</div></div>
+    <div class="kpi"><div class="k-label">Ø Ranking-Note</div><div class="k-val small" id="kpiAvg">–</div><div class="k-sub">gewichtet über alle Ansichten</div></div>
+    <div class="kpi"><div class="k-label">Umsatz 48 Mo. (kumuliert)</div><div class="k-val small">$12k – $714k</div><div class="k-sub">Konservativ → Optimistisch</div></div>
+  </div>
+</div>
+
+<section class="blk" id="daten"><div class="wrap">
+  <div class="eyebrow">Datenbasis</div>
+  <h2>Was die Seiten trägt — kuratierte lokale Daten weltweit</h2>
+  <p class="intro">Der eigentliche Ranking-Rohstoff sind einzigartige, standort-genaue Datenpunkte. Jede Zahl ist am Quellcode gezählt (Array-Länge bzw. DB-Kommentar), nicht geschätzt. Die Orte-DB (~5 Mio.) ist Java/Postgres-backed; die kuratierten Entity-Listen sind statische, hand-gepflegte Arrays.</p>
+  <div class="card"><div id="dataBars"></div></div>
+  <p class="intro" style="margin-top:12px">Diese Tiefe ist der Kern der Differenzierung: kein einzelner Wettbewerber deckt benannte Surf-Breaks <b>und</b> Gipfel <b>und</b> Strände <b>und</b> Skigebiete <b>und</b> Events <b>und</b> Flughäfen mit je einer eigenen, in 34 Sprachen lokalisierten Seite ab.</p>
+</div></section>
+
+<section class="blk" id="ads"><div class="wrap">
+  <div class="eyebrow">Monetarisierung</div>
+  <h2>Anzahl Ads pro Ansicht und pro Bildschirmgröße</h2>
+  <p class="intro">Ad-Sichtbarkeit ist zentral in <code>adConfig.ts</code> je Format definiert (Tailwind-Breakpoints sm=640, md=768, lg=1024). Ein per <code>display:none</code> verborgener Slot feuert keine Ad-Anfrage — die Sichtbarkeitsklasse ist das echte Gate je Screen. Ads rendern auch ohne Consent (dann nicht-personalisiert); keine Bot-Unterdrückung.</p>
+  <div class="card">
+    <h3>Sichtbarkeit der Ad-Formate je Breakpoint</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Format</th><th>AdSense-Einheit</th><th>Mobil ~375</th><th>Tablet ~768</th><th>Desktop ~1280</th></tr></thead>
+      <tbody id="adFmt"></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Sichtbare Ads pro Seite je View-Typ × Screen</h3>
+    <div class="scroll"><table class="adm">
+      <thead><tr><th>View-Typ</th><th>Platzierte Slots</th><th class="num">Mobil</th><th class="num">Tablet</th><th class="num">Desktop</th></tr></thead>
+      <tbody id="adMatrix"></tbody>
+    </table></div>
+    <p class="intro" style="margin-top:10px">Inhaltsstarke Ansichten mit <b>zwei</b> In-Article-Einheiten (Surf/Solar/Mountain/Wind/Surfspot) liegen je Screen +1 (3/3/3). Der Home-Dashboard ist die einzige Seite mit Desktop-Sidebar (300×600).</p>
+  </div>
+</div></section>
+
+<section class="blk" id="i18n"><div class="wrap">
+  <div class="eyebrow">Übersetzungsqualität</div>
+  <h2>34 Sprachen — Native-Tier vs. Machine-Tier</h2>
+  <p class="intro">Zwei-Stufen-Qualitätsmodell, im Code dokumentiert: die Mehrheit der Sprachen ist hand-kuratiert „native quality", die vier CJK+Vietnamesisch-Sprachen (ja/zh/ko/vi) sind agent/maschinell übersetzt mit der Code-Direktive „refine via native review". Qualität wird mechanisch über ~12 Coverage-Guard-Tests erzwungen (jede SEO-Sprache muss je Familie vorhanden sein).</p>
+  <div class="datagrid">
+    <div class="sc"><div class="sc-h"><span class="dot" style="background:var(--good)"></span>Native-Tier (29 Sprachen)</div>
+      <p class="intro" style="margin-top:8px">de, es, fr, it, pt, nl, pl, ru, uk, ro, el, sk, sv, fi, nb, bg, hr, lv, et, ca, is, tr, ar, cs, hu, da, sl, lt, fa — hand-kuratiert; EN+DE oft inline als Quelle. RTL: ar, fa.</p></div>
+    <div class="sc"><div class="sc-h"><span class="dot" style="background:var(--mod)"></span>Machine-Tier (4 Sprachen)</div>
+      <p class="intro" style="margin-top:8px">ja, zh, ko, vi — agent-übersetzte Templates + rechnerische Builder; im Code als „pending native review" markiert. Funktional vollständig (Coverage-Guards grün), aber Politur ausstehend.</p></div>
+  </div>
+  <div class="chips" style="margin-top:14px">
+    <span class="chip">33 SEO-Sprachen + EN x-default = 34</span>
+    <span class="chip">44 Locale-Shard-Dateien</span>
+    <span class="chip">15 <code>has*Locale</code>-Gates</span>
+    <span class="chip">~89 <code>[lang]</code>-Twin-Routen</span>
+    <span class="chip">~12 Coverage-Guard-Tests</span>
+    <span class="chip" style="color:var(--bad)">EN-only ohne Twin: airport-weather, faq, search</span>
+  </div>
+</div></section>
+
+<section class="blk" id="score"><div class="wrap">
+  <div class="eyebrow">Multi-Kriterien-Scorecard</div>
+  <h2>Ranking-Note pro Ansicht & Hub — aus 8 Kriterien</h2>
+  <p class="intro">Jede Ansicht 1–5 je Kriterium bewertet; die Gesamt-Note ist der gewichtete Mittelwert (Suchintent 20 %, Datenbasis 14 %, Inhaltstiefe 14 %, Übersetzung 12 %, Wettbewerb Welt 12 %, SEO-Technik 12 %, Wettbewerb DE 8 %, Ad-Monetarisierung 8 %) → H/MH/M/LM/L. Sortiert nach Gesamt-Note.</p>
+  <div class="legend">
+    <span><span class="pill p-H">Hoch</span></span><span><span class="pill p-MH">Mittel-Hoch</span></span>
+    <span><span class="pill p-M">Mittel</span></span><span><span class="pill p-LM">Niedrig-Mittel</span></span><span><span class="pill p-L">Niedrig</span></span>
+  </div>
+  <div class="filters" id="scoreFilters"></div>
+  <div class="card scroll">
+    <table>
+      <thead><tr>
+        <th>Ansicht</th><th>Typ</th>
+        <th class="num" title="Datenbasis">Dat</th><th class="num" title="Inhaltstiefe">Tief</th>
+        <th class="num" title="Übersetzung">Übs</th><th class="num" title="Ads/Monetarisierung">Ads</th>
+        <th class="num" title="SEO-Technik">SEO</th><th class="num" title="Wettbewerb weltweit">Welt</th>
+        <th class="num" title="Wettbewerb Deutschland">DE</th><th class="num" title="Suchintent/Volumen">Int</th>
+        <th class="num">Ø</th><th>Note</th>
+      </tr></thead>
+      <tbody id="scoreBody"></tbody>
+    </table>
+  </div>
+  <p class="disclaimer">Dat=Datenbasis · Tief=Inhaltstiefe · Übs=Übersetzungsqualität · Ads=Monetarisierung je Screen · SEO=Technik (Index-Gate/hreflang/Canonical/Structured Data) · Welt/DE=Wettbewerbsposition · Int=Suchintent/Volumen. Skala 1–5. Bewertung = Experten-Einschätzung auf Code-Basis, kein exaktes Google-Ranking.</p>
+</div></section>
+
+<section class="blk" id="wett"><div class="wrap">
+  <div class="eyebrow">Wettbewerbsvergleich</div>
+  <h2>Jede Funktionalität — gegen die Welt und gegen Deutschland</h2>
+  <p class="intro">Position je Feature gegen die globalen Platzhirsche (weather.com/AccuWeather/meteoblue/Windy/Yr) und die deutschen (DWD, wetter.com, wetteronline, kachelmannwetter). <span class="cmp cmp-lead">Führend</span> = einzigartig oder tiefer als die meisten · <span class="cmp cmp-eq">Ebenbürtig</span> = konkurrenzfähig · <span class="cmp cmp-lag">Nachzügler</span> = etablierte Anbieter dominieren.</p>
+  <div class="card scroll"><table>
+    <thead><tr><th>Funktionalität</th><th>Welt</th><th>Referenz weltweit</th><th>DE</th><th>Referenz Deutschland</th></tr></thead>
+    <tbody id="cmpBody"></tbody>
+  </table></div>
+</div></section>
+
+<section class="blk" id="umsatz"><div class="wrap">
+  <div class="eyebrow">Einnahmen — neu gerechnet</div>
+  <h2>Umsatzmodell, verankert an Ad-Dichte × Geräte-Mix</h2>
+  <p class="intro">Der Seiten-RPM ist jetzt von unten hergeleitet: sichtbare Ad-Impressions/Pageview aus der Ad-Matrix oben × Geräte-Mix (mobil 62 % / desktop 33 % / tablet 5 %, wetter-typisch mobil-lastig) × Roh-eCPM × Realisierung (Fill/Adblock/Consent). Traffic folgt einer logistischen SEO-Kurve; Umsatz = Pageviews ÷ 1000 × RPM.</p>
+  <div class="datagrid" id="assump"></div>
+  <div class="card">
+    <div class="chart-head"><h3 id="chartTitle">Monatlicher Umsatz (USD)</h3>
+      <div class="toggles"><button data-mode="monthly" aria-pressed="true">Monatlich</button><button data-mode="cumulative" aria-pressed="false">Kumuliert</button></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <svg id="chart" viewBox="0 0 900 300" preserveAspectRatio="none" role="img" aria-label="Umsatzverlauf 48 Monate"></svg>
+  </div>
+  <div class="card">
+    <h3>RPM-Zerlegung (Moderat)</h3>
+    <div class="datagrid" id="rpmDecomp" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>Umsatz-Zusammensetzung nach Ansichts-Kategorie (Moderat, Plateau/Mo.)</h3>
+    <div class="scroll"><table><thead><tr><th>Kategorie</th><th class="num">PV-Anteil</th><th class="num">RPM</th><th class="num">Umsatz/Mo.</th><th class="num">Anteil</th></tr></thead><tbody id="compBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Sensitivität — kumulierter 48-Mo.-Umsatz (Moderat) bei ±25 % RPM × Traffic</h3>
+    <div class="scroll"><table><tbody id="sensBody"></tbody></table></div>
+  </div>
+  <p class="disclaimer">Modell-Annahmen, keine Garantie. Reale Ergebnisse hängen von Domain-Autorität, Backlinks, Indexierungstempo, Google-Updates, Ad-Policy/-Platzierung, EU-Consent-Raten und Wettbewerb ab. RPM im Wetter-Segment ist volatil und stark geo-abhängig; die App bedient viele Niedrig-CPM-Märkte, daher konservative Werte.</p>
+</div></section>
+
+<section class="blk" id="fazit"><div class="wrap">
+  <div class="eyebrow">Fazit & Hebel</div>
+  <h2>Wo Weathervio gewinnt — und was den größten Hebel bringt</h2>
+  <div class="reco" id="reco"></div>
+</div></section>
+
+<footer class="foot"><div class="wrap">Weathervio — code-verankerte Tiefenanalyse (Datenvolumen, Ad-Dichte je Screen, 34-Sprachen-Lokalisierung, 8-Kriterien-Scorecard, Wettbewerb weltweit + DE, 48-Monats-Umsatzmodell). Ranking-Noten sind Experten-Einschätzungen auf Basis der On-Page-Faktoren und Datenbasis; sie sagen kein exaktes Google-Ranking voraus.</div></footer>
+
+<script>
+const q=s=>'«'+s+'»';
+const RL={H:'Hoch',MH:'Mittel-Hoch',M:'Mittel',LM:'Niedrig-Mittel',L:'Niedrig'};
+const fmt=n=>'$'+Math.round(n).toLocaleString('de-DE');
+const fmtk=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mio.':Math.round(n/1000)+'k';
+
+/* ---------- Datenbasis ---------- */
+const data=[['Flughäfen',8606],['Strände',2055],['Berge/Gipfel',1319],['Events',724],['Ski-Gebiete',603],['Flüsse',351],['Surf-Breaks',308],['Länder',248]];
+const dmax=Math.max(...data.map(d=>d[1]));
+document.getElementById('dataBars').innerHTML=data.map(d=>'<div class="dbar"><span class="lbl">'+d[0]+'</span><span class="track"><i style="width:'+(d[1]/dmax*100)+'%"></i></span><span class="val">'+d[1].toLocaleString('de-DE')+'</span></div>').join('')
+ +'<div class="dbar"><span class="lbl">Orte (DB)</span><span class="track"><i style="width:100%;background:var(--violet)"></i></span><span class="val">~5 Mio.</span></div>';
+document.getElementById('kpiEntities').textContent=(data.slice(0,7).reduce((s,d)=>s+d[1],0)).toLocaleString('de-DE');
+
+/* ---------- Ad-Formate + Matrix ---------- */
+const V=(b)=>b?'<span style="color:var(--good)">sichtbar</span>':'<span style="color:var(--ink3)">verborgen</span>';
+const adFmt=[
+ ['AdBanner','banner · Leaderboard auto ≤970px',0,1,1],
+ ['AdMobileBanner','mobile · Inline ≤480px',1,0,0],
+ ['AdInArticle','in-article · fluid nativ ≤720px',1,1,1],
+ ['AdRectangle','rectangle · MPU 300×250',0,1,1],
+ ['AdSidebar','sidebar · 300×600 (nur Home)',0,0,1],
+];
+document.getElementById('adFmt').innerHTML=adFmt.map(r=>'<tr><td><code>'+r[0]+'</code></td><td>'+r[1]+'</td><td>'+V(r[2])+'</td><td>'+V(r[3])+'</td><td>'+V(r[4])+'</td></tr>').join('');
+const adMatrix=[
+ ['Content-SEO-Seite','InArticle + Banner + MobileBanner',2,2,2],
+ ['Content-SEO (2× In-Article)','2× InArticle + Banner + MobileBanner',3,3,3],
+ ['Hub / Verzeichnis','2× Banner + Rectangle + 2× MobileBanner',2,2,3],
+ ['Stadt-Prognose-Seite','2× Banner + InArticle + MobileBanner',2,3,3],
+];
+document.getElementById('adMatrix').innerHTML=adMatrix.map(r=>'<tr><td>'+r[0]+'</td><td style="color:var(--ink2)">'+r[1]+'</td><td class="c">'+r[2]+'</td><td class="c">'+r[3]+'</td><td class="c">'+r[4]+'</td></tr>').join('');
+
+/* ---------- Scorecard ---------- */
+const W={data:.14,depth:.14,i18n:.12,ads:.08,seo:.12,cw:.12,cde:.08,intent:.20};
+const grade=v=>v>=4.3?'H':v>=3.7?'MH':v>=2.9?'M':v>=2.1?'LM':'L';
+// [name, route, cat(entity|percity|hub), {data,depth,i18n,ads,seo,cw,cde,intent}]
+const rows=[
+ ['Event-Weather (Detail)','/event-weather/[slug]','entity',{data:5,depth:5,i18n:5,ads:4,seo:5,cw:5,cde:5,intent:4}],
+ ['Surfspots (Detail)','/surf-spots/[slug]','entity',{data:5,depth:5,i18n:5,ads:5,seo:5,cw:4,cde:5,intent:4}],
+ ['Mountains (Detail)','/mountains/[slug]','entity',{data:5,depth:5,i18n:5,ads:4,seo:5,cw:4,cde:4,intent:4}],
+ ['Climate (Stadt)','/climate/[slug]','percity',{data:5,depth:5,i18n:5,ads:4,seo:5,cw:3,cde:4,intent:4}],
+ ['Climate-Risk (Detail)','/climate-risk/[slug]','entity',{data:4,depth:5,i18n:5,ads:4,seo:5,cw:4,cde:4,intent:3}],
+ ['Country','/country/[slug]','hub',{data:5,depth:4,i18n:5,ads:3,seo:5,cw:3,cde:4,intent:4}],
+ ['Beach (Detail)','/beach-weather/[slug]','entity',{data:5,depth:4,i18n:5,ads:4,seo:5,cw:3,cde:4,intent:4}],
+ ['Weather-Countries','/weather-countries','hub',{data:5,depth:3,i18n:5,ads:3,seo:5,cw:3,cde:3,intent:4}],
+ ['Ski (Detail)','/ski-weather/[slug]','entity',{data:4,depth:4,i18n:5,ads:4,seo:5,cw:3,cde:4,intent:4}],
+ ['Weather-Cities','/weather-cities','hub',{data:5,depth:3,i18n:5,ads:3,seo:5,cw:3,cde:3,intent:4}],
+ ['City-Weather (Kern)','/weather/[...slug]','percity',{data:5,depth:5,i18n:5,ads:5,seo:5,cw:2,cde:2,intent:5}],
+ ['Severe-Weather (Land)','/severe-weather/[country]','hub',{data:4,depth:3,i18n:2,ads:3,seo:4,cw:2,cde:2,intent:5}],
+ ['Air-Quality','/air-quality/[...slug]','percity',{data:5,depth:4,i18n:5,ads:4,seo:4,cw:3,cde:3,intent:4}],
+ ['Weather-Records (Land)','/weather-records/[country]','hub',{data:4,depth:3,i18n:5,ads:3,seo:4,cw:3,cde:3,intent:3}],
+ ['Airport-Weather','/airport-weather/[iata]','entity',{data:5,depth:4,i18n:1,ads:3,seo:4,cw:3,cde:3,intent:3}],
+ ['Weather-History','/weather-history/[...slug]','percity',{data:5,depth:4,i18n:2,ads:4,seo:4,cw:3,cde:3,intent:4}],
+ ['Forecast-Varianten','/weather/{city}/{hourly,14-days}','percity',{data:5,depth:4,i18n:5,ads:5,seo:4,cw:2,cde:2,intent:4}],
+ ['Best-Time-to-Visit','/best-time-to-visit/[...slug]','percity',{data:4,depth:4,i18n:5,ads:3,seo:3,cw:3,cde:3,intent:4}],
+ ['UV-Index','/uv-index/[...slug]','percity',{data:5,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:3,intent:4}],
+ ['Rain-Nowcast','/rain-nowcast/[...slug]','percity',{data:5,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:2,intent:4}],
+ ['Pollen','/pollen/[...slug]','percity',{data:4,depth:4,i18n:5,ads:4,seo:4,cw:3,cde:2,intent:3}],
+ ['Long-Range-Forecast','/long-range-forecast/[...slug]','percity',{data:4,depth:3,i18n:2,ads:4,seo:4,cw:2,cde:2,intent:3}],
+ ['Mountain-Weather (Stadt)','/mountain-weather/[...slug]','percity',{data:4,depth:4,i18n:5,ads:4,seo:4,cw:3,cde:3,intent:2}],
+ ['Surf-Weather (Stadt)','/surf-weather/[...slug]','percity',{data:4,depth:4,i18n:5,ads:5,seo:4,cw:3,cde:3,intent:2}],
+ ['Flood-Risk','/flood-risk/[...slug]','percity',{data:4,depth:4,i18n:5,ads:4,seo:4,cw:3,cde:3,intent:3}],
+ ['Weather-Compare (Detail)','/weather-compare/[slug]','percity',{data:5,depth:3,i18n:3,ads:4,seo:4,cw:4,cde:4,intent:2}],
+ ['Aviation-Weather (Hub)','/aviation-weather','hub',{data:5,depth:4,i18n:5,ads:3,seo:4,cw:3,cde:3,intent:3}],
+ ['Weather-Copilot','/weather-copilot','hub',{data:4,depth:4,i18n:5,ads:3,seo:3,cw:4,cde:4,intent:2}],
+ ['Weather-Map(s)','/weather-map · /weather-maps/[layer]','hub',{data:4,depth:3,i18n:5,ads:3,seo:4,cw:1,cde:2,intent:4}],
+ ['Professional','/professional-weather','hub',{data:4,depth:4,i18n:5,ads:3,seo:4,cw:3,cde:3,intent:2}],
+ ['FAQ (Stadt)','/faq/[...slug]','percity',{data:4,depth:3,i18n:1,ads:3,seo:3,cw:2,cde:2,intent:3}],
+ ['Hourly / Travel (Hub)','/hourly-weather · /travel-weather','hub',{data:3,depth:3,i18n:5,ads:3,seo:4,cw:2,cde:2,intent:3}],
+ ['River-Weather','/river-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:3,cde:3,intent:2}],
+ ['Solar-Weather','/solar-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:3,cde:3,intent:2}],
+ ['Farming-Weather','/farming-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:3,cde:2,intent:2}],
+ ['Heat-Stress','/heat-stress/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:3,cde:2,intent:2}],
+ ['Fire-Weather','/fire-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:2,intent:2}],
+ ['Wind-Energy','/wind-energy/[...slug]','percity',{data:4,depth:3,i18n:5,ads:5,seo:4,cw:3,cde:2,intent:2}],
+ ['Outdoor-Weather','/outdoor-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:2,cw:2,cde:2,intent:2}],
+ ['Weather-News','/weather-news/[slug]','hub',{data:3,depth:3,i18n:5,ads:3,seo:3,cw:2,cde:2,intent:2}],
+ ['Air-Quality-History','/air-quality-history/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:2,intent:1}],
+ ['Soaring-Weather','/soaring-weather/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:2,intent:1}],
+ ['Forecast-Confidence','/forecast-confidence/[...slug]','percity',{data:4,depth:3,i18n:5,ads:4,seo:4,cw:2,cde:2,intent:1}],
+];
+rows.forEach(r=>{const s=r[3];r.ov=Object.keys(W).reduce((a,k)=>a+s[k]*W[k],0);r.g=grade(r.ov);});
+rows.sort((a,b)=>b.ov-a.ov);
+const CATL={all:'Alle',entity:'Entity-Vertikalen',percity:'Pro-Stadt-Ansichten',hub:'Hubs & Tools'};
+let scFilter='all';
+const cell=v=>{const c=v>=4.5?'var(--good)':v>=3.5?'var(--teal)':v>=2.5?'var(--mod)':v>=1.5?'var(--violet)':'var(--bad)';return '<td class="num"><span class="bar" style="display:inline-block;width:34px;vertical-align:middle"><i style="width:'+(v/5*100)+'%;background:'+c+'"></i></span></td>';};
+function renderScore(){
+  const body=document.getElementById('scoreBody');
+  const list=rows.filter(r=>scFilter==='all'||r[2]===scFilter);
+  body.innerHTML=list.map(r=>{const s=r[3];return '<tr><td style="font-weight:600">'+r[0]+'</td><td style="color:var(--ink3);font-size:11px">'+({entity:'Entity',percity:'Pro-Stadt',hub:'Hub'})[r[2]]+'</td>'
+    +cell(s.data)+cell(s.depth)+cell(s.i18n)+cell(s.ads)+cell(s.seo)+cell(s.cw)+cell(s.cde)+cell(s.intent)
+    +'<td class="num" style="font-weight:700">'+r.ov.toFixed(1).replace('.',',')+'</td><td><span class="pill p-'+r.g+'">'+RL[r.g]+'</span></td></tr>';}).join('');
+}
+document.getElementById('scoreFilters').innerHTML=Object.keys(CATL).map(k=>'<button data-f="'+k+'" aria-pressed="'+(k==='all')+'">'+CATL[k]+'</button>').join('');
+document.querySelectorAll('#scoreFilters button').forEach(b=>b.addEventListener('click',()=>{scFilter=b.dataset.f;document.querySelectorAll('#scoreFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderScore();}));
+renderScore();
+document.getElementById('kpiAvg').textContent=(rows.reduce((a,r)=>a+r.ov,0)/rows.length).toFixed(1).replace('.',',')+' / 5';
+
+/* ---------- Wettbewerbsvergleich ---------- */
+const CT={lead:'cmp-lead',eq:'cmp-eq',lag:'cmp-lag'},CN={lead:'Führend',eq:'Ebenbürtig',lag:'Nachzügler'};
+const cmp=[
+ ['Benannte Surf-Breaks (308)','lead','Surfline (Paywall, kein 34-Spr.)','lead','kein DE-Anbieter'],
+ ['Benannte Gipfel (1.319)','lead','PeakVisor/Fatmap (App, kein SEO-Long-Tail)','lead','kein DE-Äquivalent'],
+ ['Event-Wetter (724)','lead','vereinzelt, nie 34-sprachig','lead','—'],
+ ['Klima-Risiko bis 2050','lead','Climate Central (US-zentriert)','eq','—'],
+ ['Strände (2.055) / Ski (603)','eq','beachadvisor/snow-forecast (je Vertikale)','lead','kein kombiniertes DE-Angebot'],
+ ['Stadt-Klima-Normalwerte','eq','meteoblue, timeanddate','eq','wetterkontor'],
+ ['Historie mehrjährig + Datum','eq','timeanddate (stark)','eq','DWD-Archiv (roh)'],
+ ['Kern-Prognose (Stadt)','lag','weather.com, AccuWeather, Yr','lag','wetter.com, wetteronline, DWD'],
+ ['Wetterkarten (Radar/Wind)','lag','Windy, Ventusky (dominieren)','lag','Regenradar wetteronline/DWD'],
+ ['Amtliche Warnungen','eq','MeteoAlarm/NWS sind Quelle; wir spiegeln','lag','DWD/Kachelmann sind Autorität'],
+ ['Luftqualität / Pollen','eq','IQAir, Plume','lag','DWD-Pollenflug (Autorität)'],
+ ['Regen-Nowcast','eq','RainViewer, weather.com','lag','Regenradar (etabliert)'],
+ ['UV-Index','eq','weather.com','eq','DWD/wetter.com'],
+ ['Beste-Reisezeit','lead','wenige mit Komfort-Score + 34 Spr.','eq','vereinzelt'],
+ ['Städte-Vergleich (paarweise)','lead','kaum jemand pro Paar-URL','lead','—'],
+ ['Solar/Wind/Farming/Hitze','eq','meteoblue (agrar), few','eq','DWD-Agrarwetter'],
+ ['AI-Wetter-Copilot','lead','tomorrow.io (B2B), few B2C','lead','kein DE-Anbieter'],
+ ['34-Sprachen-Lokalisierung','lead','die meisten decken <15 tief ab','lead','DE-Anbieter meist de/en'],
+];
+document.getElementById('cmpBody').innerHTML=cmp.map(r=>'<tr><td style="font-weight:600">'+r[0]+'</td><td><span class="cmp '+CT[r[1]]+'">'+CN[r[1]]+'</span></td><td style="color:var(--ink2);font-size:12px">'+r[2]+'</td><td><span class="cmp '+CT[r[3]]+'">'+CN[r[3]]+'</span></td><td style="color:var(--ink2);font-size:12px">'+r[4]+'</td></tr>').join('');
+
+/* ---------- Einnahmen ---------- */
+const SCEN=[
+ {key:'kons',name:'Konservativ',L:250000,k:0.13,mid:30,rpm:2.5,color:'#8b98a8'},
+ {key:'mod',name:'Moderat',L:1200000,k:0.16,mid:26,rpm:4.0,color:'#5b9cff'},
+ {key:'opt',name:'Optimistisch',L:4500000,k:0.18,mid:22,rpm:6.0,color:'#31c48d'},
+];
+const series=s=>{const o=[];let cum=0;for(let m=1;m<=48;m++){const pv=s.L/(1+Math.exp(-s.k*(m-s.mid)));const rev=pv/1000*s.rpm;cum+=rev;o.push({m,pv,rev,cum});}return o;};
+SCEN.forEach(s=>s.data=series(s));
+document.getElementById('assump').innerHTML=SCEN.map(s=>{const l=s.data[47];return '<div class="sc"><div class="sc-h"><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</div><dl><dt>Plateau PV/Mo.</dt><dd>'+fmtk(s.L)+'</dd><dt>Seiten-RPM</dt><dd>$'+s.rpm.toFixed(1).replace('.',',')+'</dd><dt>Wendepunkt</dt><dd>Monat '+s.mid+'</dd><dt>Umsatz Mo. 48</dt><dd>'+fmt(l.rev)+'</dd><dt>Kumuliert 48 Mo.</dt><dd style="color:'+s.color+';font-weight:700">'+fmt(l.cum)+'</dd></dl></div>';}).join('');
+
+const dec=[
+ {h:'Ad-Impressions/PV',rows:[['Content: sichtbar mobil/desktop','2 / 2'],['Geräte-Mix','62% mobil · 33% desktop'],['gewichtete Impr./PV','≈ 2,0']]},
+ {h:'Brutto',rows:[['Roh-eCPM (Geo-Mix)','$3,20'],['× Impressions/PV','× 2,0'],['= Brutto-RPM','$6,40']]},
+ {h:'Realisierung → Blended',rows:[['Fill 85% · Adblock 88% · Consent 92%','× 0,69'],['effektiver RPM','$4,40'],['konservativ angesetzt','$4,00']]},
+];
+document.getElementById('rpmDecomp').innerHTML=dec.map(d=>'<div class="sc"><div class="sc-h">'+d.h+'</div><dl>'+d.rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl></div>').join('');
+
+const Lm=SCEN[1].L;
+const cats=[['Benannte Entity-Vertikalen',0.34,5.40],['City-Family (pro Ort)',0.42,3.70],['Hubs · Maps · Tools',0.24,2.70]];
+const cr=cats.map(c=>({name:c[0],pv:Lm*c[1],rpm:c[2],rev:Lm*c[1]/1000*c[2],share:c[1]}));
+const tot=cr.reduce((s,c)=>s+c.rev,0);
+document.getElementById('compBody').innerHTML=cr.map(c=>'<tr><td>'+c.name+'</td><td class="num">'+Math.round(c.share*100)+' %</td><td class="num">$'+c.rpm.toFixed(2).replace('.',',')+'</td><td class="num">'+fmt(c.rev)+'</td><td class="num">'+Math.round(c.rev/tot*100)+' %</td></tr>').join('')
+ +'<tr style="border-top:2px solid var(--line)"><td style="font-weight:700">Blended</td><td class="num">100 %</td><td class="num" style="color:var(--accent);font-weight:700">$'+(tot/(Lm/1000)).toFixed(2).replace('.',',')+'</td><td class="num" style="font-weight:700">'+fmt(tot)+'</td><td class="num">100 %</td></tr>';
+
+const baseCum=SCEN[1].data[47].cum,facs=[0.75,1,1.25],flab={0.75:'−25 %',1:'Basis',1.25:'+25 %'};
+document.getElementById('sensBody').innerHTML='<tr><th>RPM \\ Traffic</th>'+facs.map(f=>'<th class="num">'+flab[f]+'</th>').join('')+'</tr>'
+ +facs.map(fr=>'<tr><td>RPM '+flab[fr]+'</td>'+facs.map(ft=>{const base=fr===1&&ft===1;return '<td class="num"'+(base?' style="color:var(--accent);font-weight:700"':'')+'>'+fmt(baseCum*fr*ft)+'</td>';}).join('')+'</tr>').join('');
+
+/* chart */
+const svg=document.getElementById('chart'),CW=900,CH=300,PL=64,PR=16,PT=14,PB=28;let mode='monthly';
+function rc(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';}
+function draw(){
+  const key=mode==='monthly'?'rev':'cum';let max=0;SCEN.forEach(s=>s.data.forEach(d=>{if(d[key]>max)max=d[key];}));if(!max)max=1;
+  const x=m=>PL+(m-1)/47*(CW-PL-PR),y=v=>CH-PB-(v/max)*(CH-PT-PB);
+  const cG=rc('--line'),cI=rc('--ink3');let g='';
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);g+='<line x1="'+PL+'" y1="'+yy.toFixed(1)+'" x2="'+(CW-PR)+'" y2="'+yy.toFixed(1)+'" stroke="'+cG+'" stroke-width="1"/><text x="'+(PL-8)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+cI+'" font-family="monospace">'+fmt(v)+'</text>';}
+  [1,12,24,36,48].forEach(m=>{g+='<text x="'+x(m).toFixed(1)+'" y="'+(CH-8)+'" text-anchor="middle" font-size="10" fill="'+cI+'">M'+m+'</text>';});
+  SCEN.forEach(s=>{const pts=s.data.map(d=>x(d.m).toFixed(1)+','+y(d[key]).toFixed(1));g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+s.color+'" stroke-width="2.2" stroke-linejoin="round"/><circle cx="'+x(48).toFixed(1)+'" cy="'+y(s.data[47][key]).toFixed(1)+'" r="3.4" fill="'+s.color+'"/>';});
+  svg.innerHTML=g;
+}
+document.getElementById('legend').innerHTML=SCEN.map(s=>'<span><span class="dot" style="background:'+s.color+'"></span>'+s.name+'</span>').join('');
+draw();
+document.querySelectorAll('.toggles button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.toggles button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('chartTitle').textContent=mode==='monthly'?'Monatlicher Umsatz (USD)':'Kumulierter Umsatz (USD)';draw();}));
+
+/* Fazit */
+const reco=[
+ ['Stärke ausspielen: Entity-Tiefe','Die benannten Vertikalen (Surf/Berge/Events/Klima-Risiko) sind weltweit führend und tragen den höchsten RPM — weiter ausbauen + lokalisieren schlägt jede generische Tool-Seite.'],
+ ['EN-only-Lücken schließen','airport-weather, faq, weather-history, long-range, severe-weather Detail sind EN-only → 34-Sprachen-Reichweite ungenutzt. Größter reiner Reichweiten-Hebel.'],
+ ['Machine-Tier veredeln','ja/zh/ko/vi sind maschinell + „pending native review" — Native-Review hebt Qualität in vier großen Märkten (hoher CPM-Anteil in JP/KR).'],
+ ['Thin-Content-Risiko entschärfen','best-time-to-visit & outdoor-weather Leaves haben KEIN Robots-Gate → jede Stadt-URL indexierbar. cityDataRobots angleichen.'],
+ ['Kern-Prognose: Off-Page','Bei /weather ist die Decke Domain-Autorität, nicht On-Page. Backlinks/PR zu den Entity-Hubs statt mehr Tool-Seiten.'],
+ ['Monetarisierung: Content vor Dichte','Entity-Seiten tragen ~50 % des Umsatzes bei 34 % Traffic — In-Content-Platzierung dort wertvoller als mehr Slots auf Hubs (CLS/Content-Ratio wahren).'],
+];
+document.getElementById('reco').innerHTML=reco.map(r=>'<div class="r"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
+
+/* theme */
+document.getElementById('themeBtn').addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme');const sd=matchMedia('(prefers-color-scheme:dark)').matches;const next=cur?(cur==='dark'?'light':'dark'):(sd?'light':'dark');document.documentElement.setAttribute('data-theme',next);draw();});
+</script>
