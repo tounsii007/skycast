@@ -1,0 +1,198 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityServer } from "@/lib/seo/resolve-city-server";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getForecastCached } from "@/lib/seo/air-cached";
+import { getClimateCached } from "@/lib/seo/climate-cached";
+import { buildLongRange } from "@/lib/long-range";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { tempColor, fmtNum } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { lrStr, hasLongRangeLocale } from "@/lib/seo/longrange-locales";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
+
+const round = (n: number) => Math.round(n);
+const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
+const dDow = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", timeZone: "UTC" });
+const weekRange = (from: string, to: string, bcp: string) => {
+  const f = new Date(`${from}T00:00:00Z`), t = new Date(`${to}T00:00:00Z`);
+  const day = (d: Date) => d.getUTCDate();
+  const mon = (d: Date) => d.toLocaleDateString(bcp, { month: "short", timeZone: "UTC" });
+  return f.getUTCMonth() === t.getUTCMonth() ? `${day(f)}–${day(t)} ${mon(t)}` : `${day(f)} ${mon(f)} – ${day(t)} ${mon(t)}`;
+};
+
+const resolve = async (segs: string[]) => (await resolveCityLoose(segs))?.city ?? (await resolveCityServer(segs));
+async function load(segs: string[]) {
+  const city = await resolve(segs);
+  if (!city) return null;
+  const [forecast, climate] = await Promise.all([getForecastCached(city.lat, city.lon), getClimateCached(city.lat, city.lon, new Date().getUTCFullYear())]);
+  return { city, lr: buildLongRange(forecast, climate) };
+}
+
+export async function longRangeMetadata(segs: string[], lang: PageLang): Promise<Metadata> {
+  const r = await load(segs);
+  if (!r) return { title: "Long-range forecast — location not found" };
+  const { city, lr } = r;
+  const s = (k: string, v?: Record<string, string | number>) => lrStr(lang, k, v);
+  const cityLoc = localizedCity(city.name, lang);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const enPath = cityPath(city).replace("/weather/", "/long-range-forecast/");
+  const translated = lang !== "en" && hasLongRangeLocale(lang);
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const robots = cityDataRobots(city, !!lr);
+  const title = s("metaTitle", { city: cityLoc });
+  const description = s("metaDesc", { city: cityLoc, country });
+  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasLongRangeLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: PageLang }) {
+  const r = await load(segs);
+  if (!r) notFound();
+  const { city, lr } = r;
+  const bcp = BCP47[lang];
+  const rtl = isRtlLang(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const s = (k: string, v?: Record<string, string | number>) => lrStr(lang, k, v);
+  const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
+  const cityLoc = localizedCity(city.name, lang);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const path = `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`;
+
+  if (!lr) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
+      placeLd(city, prefix),
+      webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    ]);
+    return (
+      <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{s("fallbackBody")}</p>
+      </div>
+    );
+  }
+
+  const bars = lr.days.map((d) => ({ label: dDow(d.date, bcp), value: round(d.tempMax), color: tempColor(d.tempMax) }));
+  const outlookMean = lr.outlook.length ? round(lr.outlook.reduce((a, w) => a + w.normalMeanC, 0) / lr.outlook.length) : null;
+  const summary =
+    s("summaryBase", { city: cityLoc, country, forecastTo: dShort(lr.forecastTo, bcp) }) +
+    " " +
+    (lr.outlook.length && outlookMean != null
+      ? s("summaryOutlook", { outlookTo: dShort(lr.outlookTo!, bcp), mean: num(outlookMean) })
+      : s("summaryNoOutlook"));
+
+  const faqs = [
+    { q: s("faqQ1", { city: cityLoc }), a: summary },
+    { q: s("faqQ2", { city: cityLoc }), a: s("faqA2") },
+    ...(lr.outlook.length && outlookMean != null ? [{ q: s("faqQ3", { city: cityLoc }), a: s("faqA3", { city: cityLoc, mean: num(outlookMean) }) }] : []),
+  ];
+  const ld = jsonLdScript([
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
+    placeLd(city, prefix),
+    webPageLd({ path, name: `${city.name} Long-Range Forecast`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{s("crumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5" aria-label={s("forecastHigh")}>
+        <h2 className="text-sm font-semibold text-ink">{s("forecastHigh")}</h2>
+        <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>
+        <h2 className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[440px] text-sm">
+            <thead>
+              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-dim">
+                <th className="pb-2 font-semibold">{s("thDay")}</th>
+                <th className="pb-2 font-semibold">{s("thConditions")}</th>
+                <th className="pb-2 text-right font-semibold">{s("thHigh")}</th>
+                <th className="pb-2 text-right font-semibold">{s("thLow")}</th>
+                <th className="pb-2 text-right font-semibold">{s("thRain")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {lr.days.map((d) => (
+                <tr key={d.date}>
+                  <td className="py-2 text-ink">{dDow(d.date, bcp)} {dShort(d.date, bcp)}</td>
+                  <td className="py-2 text-ink-soft">{conditionLabel(weatherInfo(d.code).kind, lang)}</td>
+                  <td className="tnum py-2 text-right font-medium" style={{ color: tempColor(d.tempMax) }}>{num(d.tempMax)} °C</td>
+                  <td className="tnum py-2 text-right text-ink-soft">{num(d.tempMin)} °C</td>
+                  <td className="tnum py-2 text-right text-ink-soft">{num(d.precipProb)} %</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <AdInArticle />
+
+      {lr.outlook.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={s("outlookTitle")}>
+          <h2 className="text-sm font-semibold text-ink">{s("outlookTitle")}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-soft">{s("outlookNote", { city: cityLoc })}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {lr.outlook.map((w) => (
+              <div key={w.from} className="inset-surface rounded-2xl px-3 py-3">
+                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
+                <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempColor(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
+                <dd className="text-[10px] text-ink-dim">{s("outlookRain", { mm: num(w.normalPrecipMm) })}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
+          <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
+        </div>
+      </section>
+      <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
+      <AdMobileBanner />
+      <FreshnessNote lang={lang} />
+    </div>
+  );
+}
