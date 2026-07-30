@@ -6,6 +6,8 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 
 export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
   "ar": {
+    "sulphur-mountain": "جبل سَلفَر",
+    "blackcomb-peak": "قمة بلاكوم",
     "volcan-de-agua": "بولكان دي أغوا",
     "volcan-atitlan": "بركان أتيتلان",
     "concepcion": "كونسيبسيون",
@@ -1329,6 +1331,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "zugspitze": "تسوغشبيتسه",
   },
   "bg": {
+    "sulphur-mountain": "Съфър Маунтин",
+    "blackcomb-peak": "Връх Блекком",
     "volcan-de-agua": "Вулкан де Агуа",
     "volcan-atitlan": "Вулкан Атитлан",
     "concepcion": "Консепсион",
@@ -2672,6 +2676,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vesuv",
   },
   "el": {
+    "sulphur-mountain": "Όρος Σάλφουρ",
+    "blackcomb-peak": "Κορυφή Μπλάκκομ",
     "volcan-de-agua": "Βολκάν ντε Άγουα",
     "volcan-atitlan": "Βολκάν Ατιτλάν",
     "concepcion": "Κονσεψιόν",
@@ -4009,6 +4015,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vesuuv",
   },
   "fa": {
+    "sulphur-mountain": "کوه سالفر",
+    "blackcomb-peak": "قلهٔ بلک‌کام",
     "volcan-de-agua": "بولکان د آگوا",
     "volcan-atitlan": "آتش‌فشان آتیتلان",
     "concepcion": "کنسپسیون",
@@ -5364,6 +5372,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vesuvio",
   },
   "ja": {
+    "sulphur-mountain": "サルファー・マウンテン",
+    "blackcomb-peak": "ブラックコム・ピーク",
     "volcan-de-agua": "ボルカン・デ・アグア",
     "volcan-atitlan": "アティトラン火山",
     "concepcion": "コンセプシオン",
@@ -6686,6 +6696,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "zugspitze": "ツークシュピッツェ",
   },
   "ko": {
+    "sulphur-mountain": "설퍼산",
+    "blackcomb-peak": "블랙콤봉",
     "volcan-de-agua": "볼칸데아과",
     "volcan-atitlan": "아티틀란 화산",
     "concepcion": "콘셉시온",
@@ -8055,6 +8067,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vezuviu",
   },
   "ru": {
+    "sulphur-mountain": "Сульфур-Маунтин",
+    "blackcomb-peak": "Пик Блэккомб",
     "volcan-de-agua": "Вулкан-де-Агуа",
     "volcan-atitlan": "Вулкан Атитлан",
     "concepcion": "Консепсьон",
@@ -9399,6 +9413,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vezüv",
   },
   "uk": {
+    "sulphur-mountain": "Сульфур-Маунтин",
+    "blackcomb-peak": "Пік Блеккомб",
     "volcan-de-agua": "Вулкан-де-Агуа",
     "volcan-atitlan": "Вулкан Атітлан",
     "concepcion": "Консепсьйон",
@@ -10729,6 +10745,8 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "olympus": "Núi Olympus",
   },
   "zh": {
+    "sulphur-mountain": "硫磺山",
+    "blackcomb-peak": "黑梳峰",
     "volcan-de-agua": "阿瓜火山",
     "volcan-atitlan": "阿蒂特兰火山",
     "concepcion": "康塞普西翁火山",
@@ -12055,6 +12073,9 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
 
 export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> = {
   "ar": {
+    "sulphur-mountain": "معلم من معالم بانف يُوصَل إليه بالتلفريك، ويفتح ممشاه البانورامي عند القمة إطلالات واسعة على وادي بو وجبال روكي الكندية المحيطة.",
+    "blackcomb-peak": "أعلى نقطة في جبل بلاكوم، أحد نصفَي منتجع التزلج الشاسع ويسلر بلاكوم في الجبال الساحلية بكولومبيا البريطانية.",
+    "mount-victoria-rockies": "الهرم الجليدي القائم على خط تقسيم المياه القاري، يعلو فوق المياه الفيروزية لبحيرة لويز.",
     "acatenango": "رحلة سير ليلية شائعة بإطلالة أمامية على ثوران بركان دي فويغو.",
     "aconcagua": "أعلى قمة في الأمريكتين ونصف الكرة الجنوبي.",
     "adams-peak": "قمة حج مقدّسة بشروق شمس شهير.",
@@ -12334,6 +12355,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "أعلى جبل في ألمانيا، على الحدود البافارية التيرولية.",
   },
   "bg": {
+    "sulphur-mountain": "Забележителност на Банф, до която се стига с кабинков лифт; панорамната пътека на върха разкрива широки гледки към долината Боу и околните канадски Скалисти планини.",
+    "blackcomb-peak": "Най-високата точка на планината Блекком, едната от двете части на обширния ски курорт Уистлър Блекком в Крайбрежните планини на Британска Колумбия.",
+    "mount-victoria-rockies": "Ледниковата пирамида на Континенталния вододел, извисяваща се над тюркоазените води на езерото Луиз.",
     "acatenango": "Популярен нощен преход с гледка от първи ред към изригващия вулкан Фуего.",
     "aconcagua": "Най-високият връх на Америките и на Южното полукълбо.",
     "adams-peak": "Свещен поклоннически връх с прочут изгрев.",
@@ -12613,6 +12637,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Най-високата планина на Германия, на границата между Бавария и Тирол.",
   },
   "ca": {
+    "sulphur-mountain": "Un emblema de Banff al qual s'arriba en telefèric, la passarel·la panoràmica del cim del qual obre vistes sobre la vall del Bow i les Muntanyes Rocalloses canadenques del voltant.",
+    "blackcomb-peak": "El punt culminant de Blackcomb Mountain, una de les dues meitats de la vasta estació d'esquí de Whistler Blackcomb, a les Muntanyes Costaneres de la Colúmbia Britànica.",
+    "mount-victoria-rockies": "La piràmide glacial sobre la Divisòria Continental, que s'alça per damunt de les aigües turqueses del llac Louise.",
     "acatenango": "Popular travessa nocturna amb vistes de primera fila al Volcán de Fuego en erupció.",
     "aconcagua": "El cim més alt d'Amèrica i de l'hemisferi sud.",
     "adams-peak": "Un sagrat cim de pelegrinatge, famós per la seva sortida de sol.",
@@ -12892,6 +12919,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "La muntanya més alta d'Alemanya, a la frontera bavaresa-tirolesa.",
   },
   "cs": {
+    "sulphur-mountain": "Dominanta Banffu, k níž se dostanete lanovkou; panoramatická lávka na vrcholu otevírá široké výhledy na údolí Bow a okolní kanadské Skalnaté hory.",
+    "blackcomb-peak": "Nejvyšší bod hory Blackcomb, jedné ze dvou polovin rozlehlého lyžařského střediska Whistler Blackcomb v Pobřežních horách Britské Kolumbie.",
+    "mount-victoria-rockies": "Ledovcová pyramida na Kontinentálním rozvodí, tyčící se nad tyrkysovými vodami jezera Louise.",
     "acatenango": "Oblíbený noční trek s výhledem z první řady na erupce sopky Fuego.",
     "aconcagua": "Nejvyšší vrchol obou Amerik a jižní polokoule.",
     "adams-peak": "Posvátný poutní vrchol s proslulým východem slunce.",
@@ -13171,6 +13201,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Nejvyšší hora Německa na bavorsko-tyrolské hranici.",
   },
   "da": {
+    "sulphur-mountain": "Et vartegn i Banff, som man når med gondol, hvor den panoramiske gangbro på toppen åbner vide udsigter over Bow-dalen og de omkringliggende canadiske Rocky Mountains.",
+    "blackcomb-peak": "Det højeste punkt på Blackcomb Mountain, den ene af de to halvdele af det vidtstrakte skiområde Whistler Blackcomb i British Columbias Coast Mountains.",
+    "mount-victoria-rockies": "Den gletsjerdækkede pyramide på den kontinentale vandskel, der rager op over Lake Louises turkise vande.",
     "acatenango": "Populær vandring med overnatning og førsteparket til det udbrydende Volcán de Fuego.",
     "aconcagua": "Den højeste top i Amerika og på den sydlige halvkugle.",
     "adams-peak": "En hellig valfartstop med en berømt solopgang.",
@@ -13450,6 +13483,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Tysklands højeste bjerg, på grænsen mellem Bayern og Tyrol.",
   },
   "el": {
+    "sulphur-mountain": "Ένα ορόσημο του Μπανφ στο οποίο φτάνει κανείς με τελεφερίκ· ο πανοραμικός διάδρομος στην κορυφή αποκαλύπτει ευρείες θέες προς την κοιλάδα Μπόου και τα γύρω Καναδικά Βραχώδη Όρη.",
+    "blackcomb-peak": "Το ψηλότερο σημείο του βουνού Μπλάκκομ, του ενός από τα δύο μισά του απέραντου χιονοδρομικού κέντρου Ουίστλερ Μπλάκκομ, στα Παράκτια Όρη της Βρετανικής Κολομβίας.",
+    "mount-victoria-rockies": "Η παγετώδης πυραμίδα πάνω στην Ηπειρωτική Υδροκρισία, που υψώνεται πάνω από τα τιρκουάζ νερά της λίμνης Λουίζ.",
     "acatenango": "Δημοφιλής ολονύκτια πεζοπορία με πρώτης σειράς θέα στο ηφαίστειο Φουέγο που εκρήγνυται.",
     "aconcagua": "Η ψηλότερη κορυφή της Αμερικής και του Νότιου Ημισφαιρίου.",
     "adams-peak": "Μια ιερή κορυφή προσκυνήματος με περίφημη ανατολή.",
@@ -13729,6 +13765,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Το ψηλότερο βουνό της Γερμανίας, στα σύνορα Βαυαρίας–Τιρόλου.",
   },
   "es": {
+    "sulphur-mountain": "Un emblema de Banff al que se llega en teleférico, cuya pasarela panorámica en la cima abre vistas sobre el valle de Bow y las Montañas Rocosas canadienses circundantes.",
+    "blackcomb-peak": "El punto culminante de Blackcomb Mountain, una de las dos mitades de la vasta estación de esquí Whistler Blackcomb, en las montañas costeras de la Columbia Británica.",
+    "mount-victoria-rockies": "La pirámide glaciar sobre la Divisoria Continental, que se alza majestuosa por encima de las aguas turquesas del lago Louise.",
     "acatenango": "Popular travesía nocturna con vistas de primera fila al erupcionante Volcán de Fuego.",
     "aconcagua": "La cumbre más alta de América y del hemisferio sur.",
     "adams-peak": "Una cumbre de peregrinación sagrada con un famoso amanecer.",
@@ -14008,6 +14047,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "La montaña más alta de Alemania, en la frontera bávaro-tirolesa.",
   },
   "et": {
+    "sulphur-mountain": "Banffi maamärk, kuhu pääseb gondliliftiga; tipu panoraamne laudtee avab avarad vaated Bow' orule ja ümbritsevatele Kanada Kaljumägedele.",
+    "blackcomb-peak": "Blackcombi mäe kõrgeim punkt, üks kahest poolest tohutu suurest Whistler Blackcombi suusakuurordist Briti Columbia Rannikumägedes.",
+    "mount-victoria-rockies": "Liustikuga kaetud püramiid Mandri veelahkmel, mis kõrgub Louise'i järve türkiissiniste vete kohal.",
     "acatenango": "Populaarne öine matk esireavaatega purskavale Fuego vulkaanile.",
     "aconcagua": "Mõlema Ameerika ja lõunapoolkera kõrgeim tipp.",
     "adams-peak": "Püha palverännakutipp kuulsa päikesetõusuga.",
@@ -14287,6 +14329,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Saksamaa kõrgeim mägi, Baieri ja Tirooli piiril.",
   },
   "fa": {
+    "sulphur-mountain": "نمادی از بانف که با تله‌کابین به آن می‌رسند و گذرگاه چوبی پانورامیک قله‌اش چشم‌اندازهای گسترده‌ای بر درهٔ بو و کوه‌های راکی کانادا در پیرامون می‌گشاید.",
+    "blackcomb-peak": "بلندترین نقطهٔ کوه بلک‌کام، یکی از دو نیمهٔ پیست اسکی پهناور ویسلر بلک‌کام در کوه‌های ساحلی بریتیش کلمبیا.",
+    "mount-victoria-rockies": "هرم یخچالی بر روی خط تقسیم آب‌های قاره‌ای، که بر فراز آب‌های فیروزه‌ای دریاچهٔ لوئیز سر برافراشته است.",
     "acatenango": "پیاده‌روی شبانه محبوب با نمای نزدیک از فوران آتشفشان فوئگو.",
     "aconcagua": "بلندترین قله قاره آمریکا و نیمکره جنوبی.",
     "adams-peak": "قله زیارتی مقدس با طلوع آفتابی مشهور.",
@@ -14566,6 +14611,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "بلندترین کوه آلمان، بر مرز باواریا و تیرول.",
   },
   "fi": {
+    "sulphur-mountain": "Banffin maamerkki, jonne pääsee gondolihissillä; huipun panoraamakävelysilta avaa laajat näkymät Bow'n laaksoon ja ympäröiville Kanadan Kalliovuorille.",
+    "blackcomb-peak": "Blackcomb Mountainin korkein kohta, toinen puolisko laajasta Whistler Blackcombin hiihtokeskuksesta Brittiläisen Kolumbian rannikkovuorilla.",
+    "mount-victoria-rockies": "Jäätikön peittämä pyramidi mannervedenjakajalla, kohoten Louise-järven turkoosien vesien yläpuolelle.",
     "acatenango": "Suosittu yöretki, jolta on eturivin näkymä purkautuvalle Fuego-tulivuorelle.",
     "aconcagua": "Amerikan ja eteläisen pallonpuoliskon korkein huippu.",
     "adams-peak": "Pyhä pyhiinvaellushuippu kuuluisine auringonnousuineen.",
@@ -14845,6 +14893,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Saksan korkein vuori, Baijerin ja Tirolin rajalla.",
   },
   "fr": {
+    "sulphur-mountain": "Un emblème de Banff accessible en télécabine, dont la passerelle panoramique au sommet ouvre des vues sur la vallée de la Bow et les Rocheuses canadiennes environnantes.",
+    "blackcomb-peak": "Le point culminant du mont Blackcomb, l'une des deux moitiés de la vaste station de ski Whistler Blackcomb, dans les montagnes côtières de la Colombie-Britannique.",
+    "mount-victoria-rockies": "La pyramide glaciaire sur la ligne de partage des eaux, dominant les eaux turquoise du lac Louise.",
     "acatenango": "Populaire trek en bivouac avec vue au premier rang sur le Volcán de Fuego en éruption.",
     "aconcagua": "Le plus haut sommet des Amériques et de l'hémisphère sud.",
     "adams-peak": "Un sommet de pèlerinage sacré, célèbre pour son lever de soleil.",
@@ -15124,6 +15175,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
   },
     "roys-peak": "Une classique randonnée d'une journée au-dessus du lac Wanaka, qui s'achève à l'un des points de vue les plus photographiés de Nouvelle-Zélande.",
   "hr": {
+    "sulphur-mountain": "Znamenitost Banffa do koje se stiže gondolom, čija panoramska šetnica na vrhu otvara široke poglede na dolinu Bow i okolne kanadske Stjenjak.",
+    "blackcomb-peak": "Najviša točka planine Blackcomb, jedne od dviju polovica prostranog skijališta Whistler Blackcomb u Obalnom gorju Britanske Kolumbije.",
+    "mount-victoria-rockies": "Ledenjačka piramida na Kontinentalnom razvođu, koja se uzdiže nad tirkiznim vodama jezera Louise.",
     "acatenango": "Popularan noćni uspon s pogledom iz prvog reda na erupcije vulkana Fuego.",
     "aconcagua": "Najviši vrh obiju Amerika i južne polutke.",
     "adams-peak": "Sveti hodočasnički vrh s glasovitim izlaskom sunca.",
@@ -15402,6 +15456,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Najviša planina Njemačke, na bavarsko-tirolskoj granici.",
   },
   "hu": {
+    "sulphur-mountain": "Banff egyik jelképe, amelyet gondolával lehet megközelíteni; a csúcson húzódó panorámapallóról széles kilátás nyílik a Bow-völgyre és a környező kanadai Sziklás-hegységre.",
+    "blackcomb-peak": "A Blackcomb-hegy legmagasabb pontja, a hatalmas Whistler Blackcomb síterep egyik fele Brit Columbia Parti-hegységében.",
+    "mount-victoria-rockies": "A kontinentális vízválasztón álló gleccserrel borított piramis, amely a Louise-tó türkizkék vize fölé magasodik.",
     "acatenango": "Népszerű éjszakai túra, első soros kilátással a kitörő Fuego tűzhányóra.",
     "aconcagua": "Amerika és a déli félteke legmagasabb csúcsa.",
     "roys-peak": "Klasično jednodnevno planinarenje iznad jezera Wanaka koje završava na jednom od najfotografiranijih vidikovaca Novog Zelanda.",
@@ -15681,6 +15738,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Németország legmagasabb hegye, a bajor–tiroli határon.",
   },
   "is": {
+    "sulphur-mountain": "Kennileiti Banff sem komist er að með kláf, en útsýnispallurinn á tindinum opnar víðáttumikið útsýni yfir Bow-dalinn og Kanadísku Klettafjöllin í kring.",
+    "blackcomb-peak": "Hæsti punktur Blackcomb-fjalls, annar af tveimur hlutum hins víðfeðma Whistler Blackcomb skíðasvæðis í Strandfjöllum Bresku Kólumbíu.",
+    "mount-victoria-rockies": "Jöklum þakinn píramídinn á meginvatnaskilunum, sem gnæfir yfir túrkíslituðu vötnum Louise-vatns.",
     "acatenango": "Vinsæl næturganga með fremstu sæti að gjósandi Volcán de Fuego.",
     "aconcagua": "Hæsti tindur Ameríku og suðurhvels jarðar.",
     "adams-peak": "Helgur pílagrímstindur með frægri sólarupprás.",
@@ -15960,6 +16020,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Hæsta fjall Þýskalands, á mörkum Bæjaralands og Týról.",
   },
   "it": {
+    "sulphur-mountain": "Un simbolo di Banff raggiungibile in cabinovia, la cui passerella panoramica in vetta apre ampie vedute sulla Bow Valley e sulle circostanti Montagne Rocciose canadesi.",
+    "blackcomb-peak": "Il punto più alto della Blackcomb Mountain, una delle due metà della vasta stazione sciistica di Whistler Blackcomb, nelle Coast Mountains della Columbia Britannica.",
+    "mount-victoria-rockies": "La piramide glaciale sullo spartiacque continentale, che si erge sopra le acque turchesi del lago Louise.",
     "acatenango": "Popolare trekking notturno con vista in prima fila sull'eruttante Volcán de Fuego.",
     "aconcagua": "La vetta più alta delle Americhe e dell'emisfero australe.",
     "adams-peak": "Una sacra vetta di pellegrinaggio, celebre per la sua alba.",
@@ -16239,6 +16302,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "La montagna più alta della Germania, sul confine bavaro-tirolese.",
   },
   "ja": {
+    "sulphur-mountain": "ゴンドラでアクセスできるバンフの名所で、山頂の遊歩道からはボウ・バレーと周囲のカナディアン・ロッキーを一望できます。",
+    "blackcomb-peak": "ブリティッシュコロンビア州の海岸山脈にある広大なウィスラー・ブラックコム・スキーリゾートの片翼、ブラックコム山の最高地点。",
+    "mount-victoria-rockies": "大陸分水嶺にそびえる氷河をまとったピラミッド状の峰で、レイク・ルイーズのターコイズブルーの水面を見下ろしています。",
     "acatenango": "噴火するフエゴ火山を間近に望む、人気の一泊トレッキング。",
     "aconcagua": "南北アメリカおよび南半球の最高峰。",
     "adams-peak": "有名な日の出を望む、神聖な巡礼の山。",
@@ -16518,6 +16584,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "バイエルンとチロルの境にあるドイツ最高峰。",
   },
   "ko": {
+    "sulphur-mountain": "곤돌라로 오르는 밴프의 명소로, 정상의 파노라마 산책로에서 보우 밸리와 주변 캐나다 로키산맥을 한눈에 조망할 수 있습니다.",
+    "blackcomb-peak": "브리티시컬럼비아주 코스트산맥에 자리한 광대한 휘슬러 블랙콤 스키 리조트의 한 축인 블랙콤산의 최고봉.",
+    "mount-victoria-rockies": "대륙 분수령 위에 솟은 빙하로 덮인 피라미드 봉우리로, 레이크 루이스의 청록빛 수면 위로 우뚝 솟아 있습니다.",
     "acatenango": "분화하는 푸에고 화산을 코앞에서 볼 수 있는 인기 있는 1박 트레킹.",
     "aconcagua": "아메리카 대륙과 남반구의 최고봉.",
     "adams-peak": "유명한 일출로 이름난 신성한 순례의 봉우리.",
@@ -16797,6 +16866,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "바이에른과 티롤 경계에 있는 독일 최고봉.",
   },
   "lt": {
+    "sulphur-mountain": "Banfo simbolis, pasiekiamas gondola; viršūnės apžvalgos takas atveria plačius vaizdus į Bow slėnį ir aplinkinius Kanados Uolinius kalnus.",
+    "blackcomb-peak": "Aukščiausias Blackcombo kalno taškas, viena iš dviejų didžiulio Whistler Blackcombo slidinėjimo kurorto pusių Britų Kolumbijos Pakrantės kalnuose.",
+    "mount-victoria-rockies": "Ledynų dengta piramidė ant Kontinentinės vandenskyros, iškilusi virš turkio spalvos Luizos ežero vandenų.",
     "acatenango": "Populiarus naktinis žygis su vaizdu iš pirmos eilės į išsiveržiantį Fuego ugnikalnį.",
     "aconcagua": "Aukščiausia abiejų Amerikų ir pietų pusrutulio viršukalnė.",
     "adams-peak": "Šventa piligrimystės viršukalnė su garsiu saulėtekiu.",
@@ -17076,6 +17148,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Aukščiausias Vokietijos kalnas, ties Bavarijos ir Tirolio siena.",
   },
   "lv": {
+    "sulphur-mountain": "Banfas orientieris, kas sasniedzams ar gondolu; virsotnes panorāmas laipa paver plašus skatus uz Bovas ieleju un apkārtējiem Kanādas Klinšu kalniem.",
+    "blackcomb-peak": "Blekombas kalna augstākais punkts, viena no divām plašā Visleras–Blekombas slēpošanas kūrorta pusēm Britu Kolumbijas Piekrastes kalnos.",
+    "mount-victoria-rockies": "Ledāja piramīda uz Kontinentālās ūdensšķirtnes, kas paceļas virs Luīzas ezera tirkīzzilajiem ūdeņiem.",
     "acatenango": "Iecienīts nakts pārgājiens ar skatu no pirmās rindas uz izvirstošo Fuego vulkānu.",
     "aconcagua": "Abu Ameriku un dienvidu puslodes augstākā virsotne.",
     "adams-peak": "Svēta svētceļojumu virsotne ar slavenu saullēktu.",
@@ -17355,6 +17430,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Vācijas augstākais kalns, uz Bavārijas un Tiroles robežas.",
   },
   "nb": {
+    "sulphur-mountain": "Et landemerke i Banff som nås med gondol, hvor den panoramiske gangbroen på toppen åpner vide utsikter over Bow-dalen og de omkringliggende kanadiske Rocky Mountains.",
+    "blackcomb-peak": "Det høyeste punktet på Blackcomb Mountain, den ene halvdelen av det enorme skianlegget Whistler Blackcomb i British Columbias Coast Mountains.",
+    "mount-victoria-rockies": "Den isbredekte pyramiden på den kontinentale vannskillet, som rager over de turkise vannene i Lake Louise.",
     "acatenango": "Populær vandring med overnatting og førsteklasses utsikt til den utbrytende Volcán de Fuego.",
     "aconcagua": "Den høyeste toppen i Amerika og på den sørlige halvkule.",
     "adams-peak": "En hellig pilegrimstopp med en berømt soloppgang.",
@@ -17634,6 +17712,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Tysklands høyeste fjell, på grensen mellom Bayern og Tirol.",
   },
   "nl": {
+    "sulphur-mountain": "Een herkenningspunt van Banff dat per gondel te bereiken is, met een panoramische vlonder op de top die weidse uitzichten opent over de Bow Valley en de omringende Canadese Rocky Mountains.",
+    "blackcomb-peak": "Het hoogste punt van Blackcomb Mountain, een van de twee helften van het uitgestrekte skigebied Whistler Blackcomb in de Coast Mountains van Brits-Columbia.",
+    "mount-victoria-rockies": "De met gletsjers bedekte piramide op de Continental Divide, die hoog boven het turkooizen water van Lake Louise uittorent.",
     "acatenango": "Populaire meerdaagse trektocht met eersterangs uitzicht op de uitbarstende Volcán de Fuego.",
     "aconcagua": "Hoogste top van Amerika en het zuidelijk halfrond.",
     "adams-peak": "Een heilige bedevaartstop met een beroemde zonsopgang.",
@@ -17913,6 +17994,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "De hoogste berg van Duitsland, op de Beiers-Tiroolse grens.",
   },
   "pl": {
+    "sulphur-mountain": "Znak rozpoznawczy Banff, na który dociera się kolejką gondolową, a jego panoramiczny pomost na szczycie otwiera rozległe widoki na dolinę Bow i otaczające Góry Skaliste Kanady.",
+    "blackcomb-peak": "Najwyższy punkt góry Blackcomb, jednej z dwóch części rozległego ośrodka narciarskiego Whistler Blackcomb w Górach Nadbrzeżnych Kolumbii Brytyjskiej.",
+    "mount-victoria-rockies": "Lodowcowa piramida na Wielkim Dziale Wodnym, wznosząca się ponad turkusowe wody jeziora Louise.",
     "acatenango": "Popularny nocny trekking z widokiem z pierwszego rzędu na erupcje Volcán de Fuego.",
     "aconcagua": "Najwyższy szczyt obu Ameryk i półkuli południowej.",
     "adams-peak": "Święty szczyt pielgrzymkowy ze słynnym wschodem słońca.",
@@ -18192,6 +18276,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Najwyższa góra Niemiec, na granicy bawarsko-tyrolskiej.",
   },
   "pt": {
+    "sulphur-mountain": "Um marco de Banff alcançado por teleférico, cuja passarela panorâmica no cume abre vistas amplas sobre o vale do Bow e as Montanhas Rochosas canadianas em redor.",
+    "blackcomb-peak": "O ponto culminante da Blackcomb Mountain, uma das duas metades da vasta estância de esqui Whistler Blackcomb, nas Coast Mountains da Colúmbia Britânica.",
+    "mount-victoria-rockies": "A pirâmide glaciar sobre a Divisória Continental, erguendo-se sobre as águas turquesa do lago Louise.",
     "acatenango": "Popular caminhada de uma noite com vista na primeira fila para o Volcán de Fuego em erupção.",
     "aconcagua": "O cume mais alto das Américas e do hemisfério sul.",
     "adams-peak": "Um sagrado cume de peregrinação, célebre pelo seu nascer do sol.",
@@ -18471,6 +18558,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "A montanha mais alta da Alemanha, na fronteira bávaro-tirolesa.",
   },
   "ro": {
+    "sulphur-mountain": "Un reper al orașului Banff, la care se ajunge cu telegondola, a cărui pasarelă panoramică din vârf deschide priveliști ample asupra văii Bow și a Munților Stâncoși canadieni din jur.",
+    "blackcomb-peak": "Punctul culminant al muntelui Blackcomb, una dintre cele două jumătăți ale vastei stațiuni de schi Whistler Blackcomb, din Munții de Coastă ai Columbiei Britanice.",
+    "mount-victoria-rockies": "Piramida glaciară de pe Cumpăna Apelor Continentală, înălțându-se deasupra apelor turcoaz ale lacului Louise.",
     "acatenango": "Populară drumeție cu înnoptare, cu vedere din primul rând spre erupția vulcanului Fuego.",
     "aconcagua": "Cel mai înalt vârf al Americilor și al emisferei sudice.",
     "adams-peak": "Un sacru vârf de pelerinaj, faimos pentru răsăritul său de soare.",
@@ -18750,6 +18840,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Cel mai înalt munte al Germaniei, la granița bavaro-tiroleză.",
   },
   "ru": {
+    "sulphur-mountain": "Достопримечательность Банфа, к которой ведёт гондольная дорога; панорамный настил на вершине открывает широкие виды на долину Боу и окружающие Канадские Скалистые горы.",
+    "blackcomb-peak": "Высшая точка горы Блэккомб, одной из двух частей обширного горнолыжного курорта Уистлер-Блэккомб в Береговых горах Британской Колумбии.",
+    "mount-victoria-rockies": "Ледниковая пирамида на Континентальном водоразделе, возвышающаяся над бирюзовыми водами озера Луиз.",
     "acatenango": "Популярный ночной поход с видами на извержения вулкана Фуэго прямо перед глазами.",
     "aconcagua": "Высочайшая вершина Америк и Южного полушария.",
     "adams-peak": "Священная паломническая вершина со знаменитым рассветом.",
@@ -19029,6 +19122,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Высочайшая гора Германии на баварско-тирольской границе.",
   },
   "sk": {
+    "sulphur-mountain": "Dominanta Banffu, ku ktorej sa dostanete lanovkou; panoramatický chodník na vrchole otvára široké výhľady na údolie Bow a okolité kanadské Skalnaté hory.",
+    "blackcomb-peak": "Najvyšší bod hory Blackcomb, jednej z dvoch polovíc rozľahlého lyžiarskeho strediska Whistler Blackcomb v Pobrežných horách Britskej Kolumbie.",
+    "mount-victoria-rockies": "Ľadovcová pyramída na Kontinentálnom rozvodí, týčiaca sa nad tyrkysovými vodami jazera Louise.",
     "acatenango": "Obľúbený nočný trek s výhľadom z prvého radu na erupcie sopky Fuego.",
     "aconcagua": "Najvyšší vrchol oboch Amerík a južnej pologule.",
     "adams-peak": "Posvätný pútnický vrchol s povestným východom slnka.",
@@ -19308,6 +19404,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Najvyššia hora Nemecka na bavorsko-tirolskej hranici.",
   },
   "sl": {
+    "sulphur-mountain": "Znamenitost Banffa, do katere se pripeljete z gondolo; panoramska brv na vrhu odpira širne razglede na dolino Bow in okoliško kanadsko Skalno gorovje.",
+    "blackcomb-peak": "Najvišja točka gore Blackcomb, ene od dveh polovic obsežnega smučišča Whistler Blackcomb v Obalnem gorovju Britanske Kolumbije.",
+    "mount-victoria-rockies": "Ledeniška piramida na celinski razvodnici, ki se dviga nad turkiznimi vodami jezera Louise.",
     "acatenango": "Priljubljen nočni pohod z razgledom iz prve vrste na izbruhe ognjenika Fuego.",
     "aconcagua": "Najvišji vrh obeh Amerik in južne poloble.",
     "adams-peak": "Sveti romarski vrh z znamenitim sončnim vzhodom.",
@@ -19587,6 +19686,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Najvišja gora Nemčije, na bavarsko-tirolski meji.",
   },
   "sv": {
+    "sulphur-mountain": "Ett landmärke i Banff som nås med linbana, där den panoramautsikt som toppens spångbrygga erbjuder öppnar sig över Bowdalen och de omgivande kanadensiska Klippiga bergen.",
+    "blackcomb-peak": "Den högsta punkten på Blackcomb Mountain, en av de två halvorna av den vidsträckta skidorten Whistler Blackcomb i British Columbias Coast Mountains.",
+    "mount-victoria-rockies": "Den glaciärtäckta pyramiden på den kontinentala vattendelaren, som reser sig högt över Lake Louises turkosa vatten.",
     "acatenango": "Populär vandring med övernattning och främsta parkett till utbrottande Volcán de Fuego.",
     "aconcagua": "Amerikas och södra halvklotets högsta topp.",
     "adams-peak": "En helig vallfärdstopp med en berömd soluppgång.",
@@ -19866,6 +19968,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Tysklands högsta berg, vid gränsen mellan Bayern och Tyrolen.",
   },
   "tr": {
+    "sulphur-mountain": "Teleferikle ulaşılan bir Banff simgesi; zirvedeki panoramik yürüme yolu, Bow Vadisi ve çevredeki Kanada Kayalık Dağları üzerine geniş manzaralar açar.",
+    "blackcomb-peak": "Britanya Kolumbiyası'nın Kıyı Dağları'ndaki geniş Whistler Blackcomb kayak merkezinin iki yarısından biri olan Blackcomb Dağı'nın en yüksek noktası.",
+    "mount-victoria-rockies": "Kıtasal Su Bölümü üzerindeki buzul kaplı piramit; Louise Gölü'nün turkuaz sularının üzerinde yükselir.",
     "acatenango": "Patlayan Fuego Yanardağının ön sıra manzarasıyla popüler gecelik bir yürüyüş.",
     "aconcagua": "Amerika kıtasının ve Güney Yarımkürenin en yüksek zirvesi.",
     "adams-peak": "Ünlü gün doğumuyla kutsal bir hac zirvesi.",
@@ -20145,6 +20250,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Almanyanın en yüksek dağı, Bavyera–Tirol sınırında.",
   },
   "uk": {
+    "sulphur-mountain": "Визначна памʼятка Банфа, до якої дістаються гондольною дорогою; панорамний настил на вершині відкриває широкі краєвиди на долину Боу та навколишні Канадські Скелясті гори.",
+    "blackcomb-peak": "Найвища точка гори Блеккомб, однієї з двох частин величезного гірськолижного курорту Вістлер-Блеккомб у Прибережних горах Британської Колумбії.",
+    "mount-victoria-rockies": "Льодовикова піраміда на Континентальному вододілі, що височіє над бірюзовими водами озера Луїз.",
     "acatenango": "Популярний нічний похід з видами на виверження вулкана Фуеґо просто перед очима.",
     "aconcagua": "Найвища вершина Америк і Південної півкулі.",
     "adams-peak": "Священна паломницька вершина зі славетним світанком.",
@@ -20424,6 +20532,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Найвища гора Німеччини на баварсько-тірольському кордоні.",
   },
   "vi": {
+    "sulphur-mountain": "Một địa danh nổi bật của Banff mà du khách đến bằng cáp treo; lối đi bộ ngắm cảnh trên đỉnh mở ra tầm nhìn bao quát thung lũng Bow và dãy núi Rocky của Canada xung quanh.",
+    "blackcomb-peak": "Điểm cao nhất của núi Blackcomb, một nửa của khu nghỉ dưỡng trượt tuyết rộng lớn Whistler Blackcomb thuộc dãy núi Coast của British Columbia.",
+    "mount-victoria-rockies": "Kim tự tháp phủ băng trên Đường phân thủy Lục địa, vươn cao trên mặt nước xanh ngọc của hồ Louise.",
     "acatenango": "Chuyến trek qua đêm nổi tiếng với tầm nhìn cận cảnh núi lửa Fuego đang phun trào.",
     "aconcagua": "Đỉnh cao nhất châu Mỹ và Nam bán cầu.",
     "adams-peak": "Đỉnh hành hương linh thiêng nổi tiếng với cảnh bình minh.",
@@ -20703,6 +20814,9 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "zugspitze": "Đỉnh cao nhất nước Đức, trên biên giới Bayern–Tyrol.",
   },
   "zh": {
+    "sulphur-mountain": "班夫的地标，可乘缆车抵达，山顶的观景栈道展开一览无余的景致，尽揽弓河谷与周围的加拿大落基山脉。",
+    "blackcomb-peak": "布莱克科姆山的最高点，是不列颠哥伦比亚省海岸山脉中辽阔的惠斯勒黑梳山滑雪度假区的一半。",
+    "mount-victoria-rockies": "耸立于大陆分水岭之上的冰川金字塔峰，高踞于露易丝湖的碧绿水面之上。",
     "acatenango": "热门的过夜徒步线，可近距离观赏喷发中的富埃戈火山。",
     "aconcagua": "美洲及南半球的最高峰。",
     "adams-peak": "一座朝圣圣山，以著名的日出闻名。",

@@ -24,7 +24,7 @@ export const MOUNTAINS_NAMER2: Mountain[] = [
   { name: "North Twin", slug: "north-twin", lat: 52.1800, lon: -117.4200, summitM: 3731, prominenceM: 700, valleyM: 1500, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
   { name: "Mount Forbes", slug: "mount-forbes", lat: 51.8500, lon: -116.9300, summitM: 3612, prominenceM: 1100, valleyM: 1500, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
   { name: "Mount Athabasca", slug: "mount-athabasca", lat: 52.1830, lon: -117.2500, summitM: 3491, prominenceM: 600, valleyM: 1900, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
-  { name: "Mount Victoria", slug: "mount-victoria-rockies", lat: 51.3900, lon: -116.2700, summitM: 3464, prominenceM: 500, valleyM: 1700, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
+  { name: "Mount Victoria", slug: "mount-victoria-rockies", lat: 51.3900, lon: -116.2700, summitM: 3464, prominenceM: 500, valleyM: 1700, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 2, aliases: ["lake-louise"], blurb: "The glaciated pyramid on the Continental Divide, towering above the turquoise waters of Lake Louise." },
   { name: "Mount Andromeda", slug: "mount-andromeda", lat: 52.1600, lon: -117.2400, summitM: 3450, prominenceM: 400, valleyM: 1900, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
 
   // ---- The Selkirks & Purcells ----
@@ -33,4 +33,8 @@ export const MOUNTAINS_NAMER2: Mountain[] = [
 
   // ---- The Coast Mountains ----
   { name: "Mount Garibaldi", slug: "mount-garibaldi", lat: 49.8500, lon: -123.0040, summitM: 2678, prominenceM: 1500, valleyM: 200, range: "Coast Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
+  { name: "Blackcomb Peak", slug: "blackcomb-peak", lat: 50.0814, lon: -122.8708, summitM: 2436, valleyM: 650, range: "Coast Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 2, aliases: ["blackcomb-mountain"], blurb: "The high point of Blackcomb Mountain, half of the vast Whistler Blackcomb ski resort in British Columbia's Coast Mountains." },
+
+  // ---- Banff tourist landmark ----
+  { name: "Sulphur Mountain", slug: "sulphur-mountain", lat: 51.1236, lon: -115.5558, summitM: 2451, prominenceM: 271, valleyM: 1400, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 2, aliases: ["sanson-peak"], blurb: "A Banff landmark reached by gondola, its summit boardwalk opening panoramic views over the Bow Valley and the surrounding Canadian Rockies." },
 ];
