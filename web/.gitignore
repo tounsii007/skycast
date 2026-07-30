@@ -67,6 +67,9 @@ next-env.d.ts
 
 # editor / agent local tooling (not part of the project)
 /.claude/
+# throwaway generation/audit scratch files (peaks lists, name-translation shards,
+# one-off assemble scripts) — working artifacts only, never part of the repo
+/scratchpad/
 
 # playwright e2e output
 /test-results/
