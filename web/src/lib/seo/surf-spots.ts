@@ -261,6 +261,61 @@ export const SURF_SPOTS: SurfSpot[] = [
   { name: "Mulki", country: "India", countryCode: "IN", lat: 13.0900, lon: 74.7900, blurb: "Karnataka rivermouth", break: "rivermouth", skill: "intermediate" },
   { name: "T-Land", country: "Indonesia", countryCode: "ID", lat: -10.9200, lon: 123.0800, blurb: "Rote long left", break: "point", skill: "intermediate" },
   { name: "Balangan", country: "Indonesia", countryCode: "ID", lat: -8.7920, lon: 115.1220, blurb: "Bukit reef left", break: "reef", skill: "intermediate" },
+
+  // ── Expansion batch C1 — deeper global coverage ──
+  // ── Pacific ──
+  { name: "Restaurants", country: "Fiji", countryCode: "FJ", lat: -17.8550, lon: 177.1920, blurb: "Tavarua reef left", break: "reef", skill: "advanced" },
+  { name: "Ha'atafu", country: "Tonga", countryCode: "TO", lat: -21.0800, lon: -175.3400, blurb: "Tongatapu reef peak", break: "reef", skill: "intermediate" },
+  { name: "Boulders", country: "Samoa", countryCode: "WS", lat: -14.0300, lon: -171.5000, blurb: "Upolu reef right", break: "reef", skill: "advanced" },
+  // ── North America — Hawaii ──
+  { name: "Haleiwa", country: "USA", countryCode: "US", lat: 21.5880, lon: -158.1080, blurb: "North Shore contest reef", break: "reef", skill: "advanced" },
+  { name: "Velzyland", country: "USA", countryCode: "US", lat: 21.6780, lon: -158.0280, blurb: "North Shore right reef", break: "reef", skill: "advanced" },
+  // ── North America — US mainland ──
+  { name: "Salt Creek", country: "USA", countryCode: "US", lat: 33.4760, lon: -117.7270, blurb: "Dana Point peak", break: "beach", skill: "intermediate" },
+  { name: "Cocoa Beach", country: "USA", countryCode: "US", lat: 28.3200, lon: -80.6070, blurb: "Florida's playful beachbreak", break: "beach", skill: "beginner" },
+  { name: "New Smyrna Beach", country: "USA", countryCode: "US", lat: 29.0250, lon: -80.9050, blurb: "Florida peaky beachbreak", break: "beach", skill: "intermediate" },
+  { name: "Sheboygan", country: "USA", countryCode: "US", lat: 43.7500, lon: -87.6900, blurb: "Great Lakes freshwater peak", break: "beach", skill: "intermediate" },
+  { name: "South Padre Island", country: "USA", countryCode: "US", lat: 26.1080, lon: -97.1680, blurb: "Gulf Coast beachbreak", break: "beach", skill: "beginner" },
+  { name: "Short Sands", country: "USA", countryCode: "US", lat: 45.7620, lon: -123.9650, blurb: "Oregon cove beachbreak", break: "beach", skill: "intermediate" },
+  { name: "Westport", country: "USA", countryCode: "US", lat: 46.8880, lon: -124.1130, blurb: "Washington jetty peak", break: "beach", skill: "intermediate" },
+  // ── North America — Mexico ──
+  { name: "Todos Santos", country: "Mexico", countryCode: "MX", lat: 31.8020, lon: -116.7950, blurb: "Killers big-wave island", break: "reef", skill: "pro" },
+  { name: "La Ticla", country: "Mexico", countryCode: "MX", lat: 18.4380, lon: -103.5480, blurb: "Michoacán rivermouth left", break: "rivermouth", skill: "intermediate" },
+  // ── Central America & Caribbean ──
+  { name: "Santa Catalina", country: "Panama", countryCode: "PA", lat: 7.6200, lon: -81.2700, blurb: "Panama's premier point", break: "point", skill: "intermediate" },
+  { name: "Playa Colorado", country: "Nicaragua", countryCode: "NI", lat: 11.4200, lon: -86.0520, blurb: "Nicaragua hollow beachbreak", break: "beach", skill: "advanced" },
+  { name: "Tres Palmas", country: "Puerto Rico", countryCode: "PR", lat: 18.3500, lon: -67.2700, blurb: "Rincón big-wave reef", break: "reef", skill: "advanced" },
+  { name: "Playa Encuentro", country: "Dominican Republic", countryCode: "DO", lat: 19.7920, lon: -70.5240, blurb: "Cabarete reef peaks", break: "reef", skill: "intermediate" },
+  // ── South America ──
+  { name: "Maresias", country: "Brazil", countryCode: "BR", lat: -23.7900, lon: -45.5550, blurb: "São Paulo powerful beachbreak", break: "beach", skill: "intermediate" },
+  { name: "Itamambuca", country: "Brazil", countryCode: "BR", lat: -23.3830, lon: -45.0000, blurb: "Ubatuba beachbreak", break: "beach", skill: "intermediate" },
+  // ── Africa ──
+  { name: "Boilers", country: "Morocco", countryCode: "MA", lat: 30.6330, lon: -9.8620, blurb: "Taghazout reef point", break: "point", skill: "advanced" },
+  { name: "Cabo Ledo", country: "Angola", countryCode: "AO", lat: -9.6800, lon: 13.2000, blurb: "Angolan left point", break: "point", skill: "intermediate" },
+  { name: "Ponta do Ouro", country: "Mozambique", countryCode: "MZ", lat: -26.8450, lon: 32.8950, blurb: "Mozambique right point", break: "point", skill: "intermediate" },
+  // ── Europe ──
+  { name: "Aileens", country: "Ireland", countryCode: "IE", lat: 52.9720, lon: -9.4300, blurb: "Cliffs of Moher big-wave", break: "reef", skill: "pro" },
+  { name: "Freshwater West", country: "United Kingdom", countryCode: "GB", lat: 51.6800, lon: -5.0600, blurb: "Welsh beachbreak", break: "beach", skill: "intermediate" },
+  { name: "Guéthary", country: "France", countryCode: "FR", lat: 43.4230, lon: -1.6100, blurb: "Basque reef point", break: "reef", skill: "advanced" },
+  { name: "Capo Mannu", country: "Italy", countryCode: "IT", lat: 40.0280, lon: 8.3780, blurb: "Sardinian left point", break: "point", skill: "advanced" },
+  { name: "Levanto", country: "Italy", countryCode: "IT", lat: 44.1700, lon: 9.6100, blurb: "Ligurian beachbreak", break: "beach", skill: "beginner" },
+  { name: "Jardim do Mar", country: "Portugal", countryCode: "PT", lat: 32.7420, lon: -17.1700, blurb: "Madeira right point", break: "point", skill: "advanced" },
+  { name: "Santa Bárbara", country: "Portugal", countryCode: "PT", lat: 37.8200, lon: -25.5500, blurb: "Azores beachbreak", break: "beach", skill: "intermediate" },
+  { name: "El Confital", country: "Spain", countryCode: "ES", lat: 28.1520, lon: -15.4320, blurb: "Las Palmas reef right", break: "reef", skill: "advanced" },
+  { name: "La Santa", country: "Spain", countryCode: "ES", lat: 29.1100, lon: -13.6600, blurb: "Lanzarote reef left", break: "reef", skill: "advanced" },
+  // ── Asia ──
+  { name: "Baler", country: "Philippines", countryCode: "PH", lat: 15.7400, lon: 121.5800, blurb: "Aurora reef right", break: "reef", skill: "advanced" },
+  { name: "Jinzun", country: "Taiwan", countryCode: "TW", lat: 22.8800, lon: 121.2000, blurb: "Taitung right point", break: "point", skill: "intermediate" },
+  { name: "Nusa Lembongan", country: "Indonesia", countryCode: "ID", lat: -8.6800, lon: 115.4500, blurb: "Lembongan reef peaks", break: "reef", skill: "intermediate" },
+  { name: "Ekas", country: "Indonesia", countryCode: "ID", lat: -8.8700, lon: 116.4300, blurb: "Lombok reef left", break: "reef", skill: "advanced" },
+  { name: "Niijima", country: "Japan", countryCode: "JP", lat: 34.3700, lon: 139.2700, blurb: "Izu island beachbreak", break: "beach", skill: "intermediate" },
+  // ── Oceania — Australia & New Zealand ──
+  { name: "Gnaraloo", country: "Australia", countryCode: "AU", lat: -23.9000, lon: 113.5100, blurb: "Remote WA reef", break: "reef", skill: "pro" },
+  { name: "North Point", country: "Australia", countryCode: "AU", lat: -33.8600, lon: 114.9800, blurb: "Gracetown right reef", break: "reef", skill: "advanced" },
+  { name: "Cabarita Beach", country: "Australia", countryCode: "AU", lat: -28.3350, lon: 153.5750, blurb: "Norries Head point", break: "point", skill: "intermediate" },
+  { name: "Merewether", country: "Australia", countryCode: "AU", lat: -32.9450, lon: 151.7600, blurb: "Newcastle beachbreak", break: "beach", skill: "intermediate" },
+  { name: "Whale Bay", country: "New Zealand", countryCode: "NZ", lat: -37.8150, lon: 174.8080, blurb: "Raglan point section", break: "point", skill: "advanced" },
+  { name: "St Clair", country: "New Zealand", countryCode: "NZ", lat: -45.9130, lon: 170.4870, blurb: "Dunedin beachbreak", break: "beach", skill: "intermediate" },
 ];
 
 // ── Resolver + helpers (mirror the curated beach/ski pattern) ─────────────────
