@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityLoose } from "@/lib/db/seo";
+import { cityDataRobots } from "@/lib/seo/robots";
+import { getForecastCached } from "@/lib/seo/air-cached";
+import { hasForecastData } from "@/lib/seo/data-quality";
+import { generateCityFaqs } from "@/lib/seo/faq-gen";
+import { SITE_URL } from "@/lib/site";
+import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fqStr, hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { AdInArticle, AdMobileBanner } from "@/components/ads";
+
+export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
+  const r = await resolveCityLoose(slug);
+  if (!r) return { title: "Weather FAQ — location not found" };
+  const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
+  const cityLoc = localizedCity(r.city.name, lang);
+  const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
+  const enPath = cityPath(r.city).replace("/weather/", "/faq/");
+  const translated = lang !== "en" && hasFaqCityLocale(lang);
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), undefined, "FAQ");
+  const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
+  const robots = cityDataRobots(r.city, hasForecastData(fc));
+  const title = s("metaTitle", { city: cityLoc });
+  const description = s("metaDesc", { city: cityLoc, country });
+  return {
+    robots,
+    title,
+    description,
+    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasFaqCityLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLang }) {
+  const r = await resolveCityLoose(slug);
+  if (!r) notFound();
+  const { city } = r;
+  const bcp = BCP47[lang];
+  const rtl = isRtlLang(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
+  const cityLoc = localizedCity(city.name, lang);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const faqPath = `${prefix}${cityPath(city).replace("/weather/", "/faq/")}`;
+
+  const fc = await getForecastCached(city.lat, city.lon, city.timezone);
+
+  if (!fc || !hasForecastData(fc)) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
+      placeLd(city, prefix),
+      webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    ]);
+    return (
+      <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{s("fallbackBody")}</p>
+      </div>
+    );
+  }
+
+  const faqs = generateCityFaqs(cityLoc, country, fc, lang);
+  const ld = jsonLdScript([
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
+    placeLd(city, prefix),
+    webPageLd({ path: faqPath, name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{s("crumb")}</span>
+      </nav>
+
+      <header className="animate-rise">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
+      </header>
+
+      <FaqAccordion items={faqs} />
+      <AdMobileBanner />
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkOutdoor")}</Link>
+        </div>
+      </section>
+
+      <AdInArticle />
+      <FreshnessNote lang={lang} />
+    </div>
+  );
+}

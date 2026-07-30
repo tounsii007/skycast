@@ -29,6 +29,7 @@ import { hasSevereLocale } from "@/lib/seo/severe-locales";
 import { hasHistoryLocale } from "@/lib/seo/history-locales";
 import { hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { hasAirportLocale } from "@/lib/seo/airport-locales";
+import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
@@ -395,6 +396,8 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   if (/^\/long-range-forecast\/[^/]/.test(path)) return localizedHreflang(path, siteUrl, hasLongRangeLocale);
   // Per-airport aviation page (/airport-weather/<iata>): gate on hasAirportLocale.
   if (/^\/airport-weather\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasAirportLocale);
+  // Per-city weather FAQ (/faq/<country>/<city>): gate on hasFaqCityLocale.
+  if (/^\/faq\//.test(path)) return localizedHreflang(path, siteUrl, hasFaqCityLocale);
   // Live weather-news topic pages (/weather-news/<topic>): gate on the translated-locale set so a
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
