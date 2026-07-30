@@ -174,7 +174,7 @@
     <div class="eyebrow">On-Page-SEO-Bewertung · Ranking-Potenzial · Umsatzprognose 48 Monate</div>
     <h1>Wie gut kann Weathervio bei Google ranken &mdash; und was bringt es ein?</h1>
     <p class="lead">Tiefenpr&uuml;fung aller ~50 Routen-Familien direkt am Quellcode: Indexierbarkeit, Titel/Meta, H1, SSR-Inhaltstiefe, strukturierte Daten, hreflang und Suchintent &mdash; pro Ansicht mit Ranking-Einsch&auml;tzung und konkreter L&uuml;cke. Dazu ein durchgerechnetes Einnahmen-Modell in drei realistischen Szenarien, Monat f&uuml;r Monat bis Monat 48.</p>
-    <div class="meta-line"><span>Stand: v1.16.22 &middot; Remediation abgeschlossen</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
+    <div class="meta-line"><span>Stand: v1.16.27 &middot; Remediation + Tier-1-Ausbau abgeschlossen</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="k-label">Analysierte Routen-Familien</div><div class="k-val">&asymp; 50</div><div class="k-sub">City-Family, Vertikalen, Hubs, Maps, Events, Legal</div></div>
@@ -293,7 +293,7 @@ const entity=[
  ['Surf-Weather (Stadt)','/surf-weather/[...slug]','idx*','M','mittel','Küsten-Koordinaten (Orts-Query) vs. benannte Surfspots (Marken-Query) — distinkte Entitäten ({city} vs. {spot}). Titel-Feinschliff «Forecast» vs. «Report» noch offen (leichte Term-Überlappung).'],
  ['UV-Index','/uv-index + /[slug]','idx*','M','mittel-hoch','Höheres Volumen ('+q('UV index')+'); konkurriert mit weather.com/Behörden.'],
  ['Rain-Nowcast','/rain-nowcast + /[slug]','idx*','M','hoch',q('will it rain')+' hohes Volumen, aber Head-Term von Platzhirschen dominiert.'],
- ['Severe-Weather','/severe-weather','idx','M','hoch','Live-Board client-gated; crawlbarer Body ist generische Editorial, keine echten Warnungen.'],
+ ['Severe-Weather','/severe-weather','idx','MH','hoch','✓ Per-Land-Seiten /severe-weather/<country> mit echten amtlichen Warnungen SSR (EUMETNET/Meteoalarm, ~35 EU-Länder, ein nationaler Feed/Land) + Hub-Distributor (v1.16.27). '+q('{country} weather warnings')+' hochintent, event-getrieben.'],
  ['Mountain-Weather (Stadt)','/mountain-weather + /[slug]','idx*','M','mittel','✓ Titel bereits klar getrennt: «{city} Mountain Weather — Freezing Level & Snow Line» (Orts-Query) vs. «{mountain} — Summit Forecast & Hiking Score» (benannter Gipfel) → geringe Kannibalisierung.'],
  ['Flood-Risk','/flood-risk + /[...]','idx*','M','mittel-hoch','Benannte Fluss-Routen sind die wertvollsten; nur autorisierte Sprachen lokalisiert.'],
  ['Solar-Weather','/solar-weather + /[slug]','idx*','LM','nische','✓ hreflang auf tatsächlich übersetzte Sprachen gegated (v1.16.16) → kein Duplicate-across-hreflang mehr. Volumen bleibt Nische.'],
@@ -302,7 +302,7 @@ const entity=[
  ['Heat-Stress','/heat-stress + /[slug]','idx*','LM','nische','WBGT-nah, Nischen-Query; dünne lokalisierte Hubs.'],
  ['Wind-Energy','/wind-energy + /[slug]','idx*','LM','nische','Generische Turbinen-Kurve, nicht standort-spezifisch.'],
  ['River-Weather','/river-weather + /[...]','idx*','LM','nische','Near-Duplicate von Flood-Risk (gleiche GloFAS-Daten).'],
- ['Weather-History (Stadt)','/weather-history/[...slug]','idx*','LM','mittel','Nur 3 Wochen; unterbedient '+q('historical weather {city}')+' (Jahre/Daten).'],
+ ['Weather-History (Stadt)','/weather-history/[...slug]','idx*','M','mittel','✓ Vertieft (v1.16.24–25): 3 Wochen → 12-Monats-Rückblick aus ERA5 (Monatstabelle+Rekorde) + Datum-Seiten /weather-history/<city>/<date> (Thin-Guard ≤730 Tage). Bedient '+q('historical weather {city}')+' + '+q('weather in {city} on {date}')+' jetzt echt.'],
  ['Outdoor-Weather','/outdoor-weather/[...slug]','idx*','LM','nische','EN-only, geringe Nachfrage nach '+q('outdoor score')+'.'],
  ['Air-Quality-History','/air-quality-history/[...slug]','idx*','LM','gering','Sehr geringes Volumen; Sitemap listet viele dünne Reanalyse-Seiten.'],
  ['Soaring-Weather','/soaring-weather + /[slug]','idx*','L','kleine nische','Segelflug-Publikum minimal.'],
@@ -320,7 +320,7 @@ const city=[
  ['FAQ (Stadt)','/faq/[...slug]','idx*','M','mittel','Daten-gegated, EN-konsolidiert — solide.'],
  ['Hourly-Hub','/hourly-weather','idx','L','mittel','Generische Tool-Seite, kein Orts-Content; nur Head-Term.'],
  ['Travel-Hub','/travel-weather','idx','L','gering','Kein Per-Stadt-Travel-Blatt existiert; nur Hub.'],
- ['Long-Range-Hub','/long-range-forecast','idx','L','gering','Kein Per-Stadt-Langfrist-Blatt; nur Beispiel.'],
+ ['Long-Range-Forecast','/long-range-forecast + /[city]','idx*','M','mittel','✓ Per-Stadt-Blätter (v1.16.26): 16-Tage-Modellprognose + Klimatologie-Ausblick Wochen 3–6 (ERA5-Normalwerte, klar getrennt) + Hub-Distributor. Toter Hub → indexierbares Korpus für '+q('long range forecast {city}')+'.'],
 ];
 const hub=[
  ['Weather-Countries','/weather-countries','idx','H','mittel-hoch','Starker Distributor (Root→Hub→Land, 2 Klicks), voller reziproker Cluster.'],

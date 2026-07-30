@@ -18,6 +18,7 @@ import { SURFSPOT_CURRENT_LOCALES } from "./surfspot-current-locales";
 import { SURFSPOT_SST_LOCALES } from "./surfspot-sst-locales";
 import { CLIMATE_CITY_LOCALES } from "./climate-city-locales";
 import { WEATHER_RECORDS_LOCALES } from "./weather-records-locales";
+import { OUTDOOR_LOCALES } from "./outdoor-locales";
 import { NEWS_TOPICS_LOCALES } from "./news-topics-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
@@ -590,6 +591,30 @@ const EN: Record<string, string> = {
   "records.faq.updateA": "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records.",
   "records.faq.allTimeQ": "Where can I find all-time weather records for {country}?",
   "records.faq.allTimeA": "This page ranks the live extremes across {country}'s cities right now. For all-time records — the hottest, coldest and wettest days ever recorded — open the climate page of any city below: each one lists its historical extremes drawn from decades of ERA5 reanalysis data.",
+  // Per-city outdoor activity scores (/outdoor-weather/<city>): live hiking/running/cycling/
+  // camping/grilling scores + the best day this week. Numbers arrive pre-formatted.
+  "outdoor.metaTitle": "{city} Outdoor Score — Hiking, Running & Cycling",
+  "outdoor.metaDesc": "Is it good weather to be outside in {city}, {country}? Live outdoor activity scores for hiking, running, cycling, camping and grilling, plus the best day this week.",
+  "outdoor.home": "Home",
+  "outdoor.crumb": "Outdoor",
+  "outdoor.h1": "Outdoor Weather Score for {city}, {country}",
+  "outdoor.h1Fallback": "Outdoor Weather in {city}, {country}",
+  "outdoor.unavailable": "Live data is temporarily unavailable. Please refresh in a moment.",
+  "outdoor.summary": "Outdoor conditions in {city}, {country} right now. {top} scores best today — {topScore}/100 ({band}). Live scores for hiking, running, cycling, camping and grilling, each with the best day this week.",
+  "outdoor.bestDay": "Best day:",
+  "outdoor.methodology": "Scores blend the ideal temperature for each activity with rain probability, wind and cloud cover. 100 = perfect conditions.",
+  "outdoor.act.hiking": "Hiking",
+  "outdoor.act.running": "Running",
+  "outdoor.act.cycling": "Cycling",
+  "outdoor.act.camping": "Camping",
+  "outdoor.act.grilling": "Grilling",
+  "outdoor.band.excellent": "Excellent",
+  "outdoor.band.good": "Good",
+  "outdoor.band.fair": "Fair",
+  "outdoor.band.poor": "Poor",
+  "outdoor.faq.bestQ": "What is the best outdoor activity in {city} today?",
+  "outdoor.faq.hikingQ": "Is it good weather for hiking in {city}?",
+  "outdoor.faq.hikingA": "Hiking scores {score}/100 in {city} today ({band}).",
   // Live weather-news topic pages (/weather-news/<topic>): SSR chrome, metadata & JSON-LD leads.
   // (The hero H1/lead and ranking headers are localized separately in the NewsHeader/NewsRanking
   // client components, keyed by the same languages.)
@@ -3701,6 +3726,11 @@ for (const [lang, m] of Object.entries(CLIMATE_CITY_LOCALES)) {
 
 // Native per-country weather-extremes copy (records.*) per language (weather-records-locales.ts).
 for (const [lang, m] of Object.entries(WEATHER_RECORDS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native per-city outdoor activity copy (outdoor.*) per language (outdoor-locales.ts).
+for (const [lang, m] of Object.entries(OUTDOOR_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

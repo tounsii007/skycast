@@ -11,7 +11,7 @@ import {
   cityCounts,
 } from "@/lib/db/seo";
 import { cityPath, citySlug } from "@/lib/seo/place-format";
-import { SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
+import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
@@ -137,6 +137,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Secondary per-city page types — only substantial cities (pop>=50k), so no sub-threshold URL
   // (all gated) and the sitemap stays a sane size. Split into named categories.
   const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 50_000);
+  // Micro-niche routes (soaring / forecast-confidence / air-quality-history) are gated far harder
+  // than the other secondary routes — only genuine top cities (pop >= MICRO_NICHE_MIN_POP) — so the
+  // sitemap mirrors their page-level microNicheRobots gate and crawl budget stays on the strong
+  // pages instead of being spent on ~50k thin niche URLs each.
+  const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 50_000);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
@@ -154,24 +159,26 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   ];
   // Further pro-Open-Meteo per-city views — global forecast coverage, same substantial-city floor.
   const nowcast = topCities.map((p) => p.replace("/weather/", "/rain-nowcast/"));
-  const soaring = topCities.map((p) => p.replace("/weather/", "/soaring-weather/"));
+  // soaring: micro-niche crawl-budget floor (top cities only) — see topMicroCities above.
+  const soaring = topMicroCities.map((p) => p.replace("/weather/", "/soaring-weather/"));
   const heatstress = topCities.map((p) => p.replace("/weather/", "/heat-stress/"));
   const farming = topCities.map((p) => p.replace("/weather/", "/farming-weather/"));
   // Surf is coastal-only in practice; page-level robots noindex inland cells (hasSurfData).
   const surf = topCities.map((p) => p.replace("/weather/", "/surf-weather/"));
   // Wind-energy per-city pages (hub-height wind + capacity factor) — global forecast coverage.
   const windenergy = topCities.map((p) => p.replace("/weather/", "/wind-energy/"));
-  // Forecast-confidence per-city pages (ensemble spread) — global ensemble coverage.
-  const confidence = topCities.map((p) => p.replace("/weather/", "/forecast-confidence/"));
+  // Forecast-confidence per-city pages (ensemble spread) — micro-niche crawl-budget floor.
+  const confidence = topMicroCities.map((p) => p.replace("/weather/", "/forecast-confidence/"));
   // Fire-weather per-city pages (derived wildfire-danger score) — global forecast coverage.
   const fire = topCities.map((p) => p.replace("/weather/", "/fire-weather/"));
   // UV-index per-city pages (sun-safety) — global forecast coverage.
   const uv = topCities.map((p) => p.replace("/weather/", "/uv-index/"));
-  // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis, effectively global
-  // coverage, so it mirrors the live air-quality corpus. Page-level robots still noindex any
+  // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis. A micro-niche route:
+  // gated to the top-city floor (topMicroCities) so its evergreen-but-thin-demand trend pages don't
+  // spend crawl budget the live AQI corpus needs. Page-level microNicheRobots still noindex any
   // city whose reanalysis record is too thin (hasAirHistoryData). Own named sitemap so Search
-  // Console tracks these evergreen trend pages separately from the live AQI pages.
-  const airHistory = topCities.map((p) => p.replace("/weather/", "/air-quality-history/")); // ⭐⭐⭐⭐
+  // Console tracks these trend pages separately from the live AQI pages.
+  const airHistory = topMicroCities.map((p) => p.replace("/weather/", "/air-quality-history/")); // ⭐⭐⭐⭐
   // (flood-risk / river-weather per-city lists are built below from riverPaths — see editorialCities.)
   // The editorial climate/travel/pollen lists share the same secondary-city floor as their
   // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
@@ -192,7 +199,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Curated named-river head-term routes (/flood-risk/germany/rhine …) are prepended — these are
   // the highest-value flood URLs and always carry real discharge (major rivers through cities).
   const floodRisk = [...riverPaths("flood-risk"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/flood-risk/"))]; // ⭐⭐⭐⭐
-  const riverWeather = [...riverPaths("river-weather"), ...editorialCities.map((c) => cityPath(c).replace("/weather/", "/river-weather/"))]; // ⭐⭐⭐⭐
+  // river-weather per-city/named-river URLs are OMITTED from the sitemap on purpose: they now
+  // cross-canonicalise to their /flood-risk twin (same GloFAS data), so listing them would point
+  // Google at canonicalised-away duplicates. The /river-weather hub stays (STATIC_PATHS) and the
+  // per-city pages remain crawlable via the RiverFlood cross-links + on-demand ISR.
 
   // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
@@ -309,7 +319,6 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["air-quality-history", 0.7, airHistory],
     ["pollen", 0.8, pollen],
     ["flood-risk", 0.6, floodRisk],
-    ["river-weather", 0.6, riverWeather],
     ["travel", 0.8, travel],
     ["maps", 0.7, maps],
     ["variants", 0.7, variants],

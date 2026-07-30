@@ -23,7 +23,7 @@ export interface OutdoorItem {
   days: Array<{ label: string; score: number; color: string }>;
 }
 
-export function OutdoorBoard({ items }: { items: OutdoorItem[] }) {
+export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: OutdoorItem[]; bestDayLabel?: string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {items.map((it, idx) => {
@@ -52,7 +52,7 @@ export function OutdoorBoard({ items }: { items: OutdoorItem[] }) {
                   <Icon className="size-4 shrink-0" style={{ color: it.color }} aria-hidden="true" />
                   {it.label}
                 </div>
-                <div className="mt-0.5 text-[11px] text-ink-dim">Best day: <span className="font-medium text-ink-soft">{it.bestDayLabel}</span></div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">{bestDayLabel} <span className="font-medium text-ink-soft">{it.bestDayLabel}</span></div>
                 {/* 7-day score strip — animated bars, height = score. */}
                 <div className="mt-2 flex items-end gap-1" aria-hidden="true">
                   {it.days.map((d, di) => (
