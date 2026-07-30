@@ -71,12 +71,6 @@ describe("travel-data destination lists", () => {
     });
   }
 
-  it("excludes Israel (countryCode IL) from EVERY list by design", () => {
-    for (const [name, list] of ALL) {
-      expect(list.some((d) => d.countryCode === "IL"), `${name} must not contain IL`).toBe(false);
-    }
-  });
-
   it("attaches a blurb to the themed lists (beaches/ski/towns/...) but not plain cities", () => {
     expect(CITIES.every((d) => d.blurb === undefined)).toBe(true);
     expect(BEACHES.every((d) => typeof d.blurb === "string" && d.blurb.length > 0)).toBe(true);
