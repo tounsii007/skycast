@@ -198,6 +198,7 @@
     <div class="eyebrow">Ranking-Verteilung</div>
     <h2>Wo Weathervio stark ist &mdash; und wo nicht</h2>
     <p class="intro">Die benannten Entity-Vertikalen (Surfspots, Berge, Str&auml;nde, Skigebiete, Events) sind die klaren Gewinner: einzigartige, tiefe Seiten mit vollem hreflang-Cluster und hoher Suchintention. Die generischen Tool-Hubs und Nischen-Vertikalen ranken naturgem&auml;&szlig; schw&auml;cher.</p>
+    <p class="intro" style="border-left:3px solid var(--accent);padding-left:14px;background:var(--card);border-radius:0 10px 10px 0"><b>Wie die Remediation die Bewertung bewegt.</b> Das Ranking-Urteil misst das <b>Pro-Seite-Potenzial</b> (Suchvolumen &times; Wettbewerb &times; On-Page-Qualit&auml;t) &mdash; nicht die Reichweite. Die Lokalisierungs-Arbeit dieser Iterationen multipliziert vor allem die <b>Reichweite</b> (jetzt 33&ndash;34 M&auml;rkte statt nur Englisch): eine bereits mit <b>H</b> bewertete Seite wie <i>Climate</i> oder <i>Surfspots</i> kann den Buchstaben nicht &uuml;berschreiten, ihr adressierbarer Markt w&auml;chst aber um das ~34-fache (bei Surfspots zus&auml;tzlich 181&rarr;308 Seiten). Der Buchstabe stieg dort, wo ein <b>behobener Bug das Urteil tats&auml;chlich gedr&uuml;ckt</b> hatte: <b>Climate-Risk-Hub M&rarr;MH</b> (hreflang-Reziprozit&auml;t) und <b>Weather-News L&rarr;LM</b> (war d&uuml;nn/EN-only, jetzt lokalisiert), plus die neu bewertete Zeile <b>Weather-Records MH</b>. Nischen-Ansichten (Solar/Fire/Farming&hellip;) bleiben bei <b>LM</b> &mdash; ihr Deckel ist das Suchvolumen, nicht die (jetzt bereinigte) On-Page-Technik.</p>
     <div class="rankdist" id="rankdist"></div>
   </div>
   <div class="wrap">
@@ -325,6 +326,7 @@ const hub=[
  ['Weather-Countries','/weather-countries','idx','H','mittel-hoch','Starker Distributor (Root→Hub→Land, 2 Klicks), voller reziproker Cluster.'],
  ['Weather-Cities','/weather-cities','idx','H','mittel','Guter City-Distributor; verlinkt Countries gegen Kannibalisierung.'],
  ['Country','/country/[slug]','idx','H','hoch','Jedes Land indexierbar, exzellenter Distributor (60 prerendert, Rest ISR).'],
+ ['Weather-Records (Land)','/weather-records/[country]','idx*','MH','mittel-hoch','✓ Neu bewertet + in 33 Sprachen lokalisiert (v1.16.18): Live-Extreme je Land (heißeste/kälteste/windigste Stadt jetzt), Dataset+ItemList+FAQ, gegatetes hreflang, Thin-Data-noindex. Verlinkt City-Prognosen + Climate-Seiten (starker Distributor). '+q('hottest city in {country}')+'-Intent.'],
  ['Beach-Hub','/beach-weather','idx','H','hoch (saison.)','ItemList+FAQ, voller Cluster — solide.'],
  ['Ski-Hub','/ski-weather','idx','H','hoch (saison.)','Analog Beach; stark.'],
  ['Best-Time-Hub','/best-time-to-visit','idx','H','hoch','96 Ziele, FAQ-LD in Sync — stark.'],
