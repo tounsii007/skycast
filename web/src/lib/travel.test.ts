@@ -329,8 +329,11 @@ describe("regions", () => {
     expect(unmapped).toEqual([]);
   });
 
-  it("includes Israel (IL), maps it to Asia, and keeps it out of the Arab overlay", () => {
-    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(true);
+  it("excludes Israel (IL) from the destination catalogue, but the geo classifier still maps it to Asia (not Arab)", () => {
+    // Operator policy: IL is excluded from ALL curated destination lists (not just nearby). The
+    // country-geo classifier is independent of the catalogue, so IL still resolves to Asia and stays
+    // out of the Arab overlay — factual geography, unaffected by the catalogue exclusion.
+    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(false);
     expect(continentOf("IL")).toBe("AS");
     expect(inRegion("IL", "asia")).toBe(true);
     expect(inRegion("IL", "arab")).toBe(false);

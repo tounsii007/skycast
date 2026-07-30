@@ -135,8 +135,6 @@ export const CITIES: Destination[] = [
   { name: "Montevideo", country: "Uruguay", countryCode: "UY", lat: -34.9011, lon: -56.1645 },
   { name: "São Paulo", country: "Brazil", countryCode: "BR", lat: -23.5505, lon: -46.6333 },
   { name: "Rio de Janeiro", country: "Brazil", countryCode: "BR", lat: -22.9068, lon: -43.1729 },
-  { name: "Tel Aviv", country: "Israel", countryCode: "IL", lat: 32.0853, lon: 34.7818 },
-  { name: "Jerusalem", country: "Israel", countryCode: "IL", lat: 31.7683, lon: 35.2137 },
 ];
 
 export const BEACHES: Destination[] = [
@@ -2955,12 +2953,6 @@ export const BEACHES: Destination[] = [
   // Jordan (Dead Sea)
   { name: "Amman Beach (Dead Sea)", country: "Jordan", countryCode: "JO", lat: 31.5000, lon: 35.5500, blurb: "Buoyant salt-lake shore" },
   // Israel
-  { name: "Gordon Beach (Tel Aviv)", country: "Israel", countryCode: "IL", lat: 32.0850, lon: 34.7660, blurb: "Tel Aviv promenade beach" },
-  { name: "Frishman Beach", country: "Israel", countryCode: "IL", lat: 32.0810, lon: 34.7670, blurb: "Central Tel Aviv sands" },
-  { name: "Hilton Beach (Tel Aviv)", country: "Israel", countryCode: "IL", lat: 32.0900, lon: 34.7710, blurb: "North Tel Aviv beach" },
-  { name: "Bat Galim (Haifa)", country: "Israel", countryCode: "IL", lat: 32.8300, lon: 34.9800, blurb: "Haifa bayfront promenade" },
-  { name: "Coral Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.5060, lon: 34.9200, blurb: "Red-Sea reef reserve" },
-  { name: "Princess Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.4900, lon: 34.9100, blurb: "Southern Eilat cove" },
   // ——— Missing worldwide vacation beaches, batch 9 (reader-flagged gaps) ———
   // Belize
   { name: "Secret Beach (Ambergris Caye)", country: "Belize", countryCode: "BZ", lat: 17.9530, lon: -87.9670, blurb: "Ambergris-Caye lagoon bar" },
@@ -3104,7 +3096,6 @@ export const SKI: Destination[] = [
   { name: "Hotham", country: "Australia", countryCode: "AU", lat: -36.9761, lon: 147.1339, blurb: "Victorian summit" },
   { name: "Charlotte Pass", country: "Australia", countryCode: "AU", lat: -36.4333, lon: 148.3333, blurb: "Highest resort" },
   // ---- Middle East ----
-  { name: "Mount Hermon (Neve Ativ)", country: "Israel", countryCode: "IL", lat: 33.3050, lon: 35.7860, blurb: "Israel's only ski slopes" },
 ];
 
 // Cities steeped in history — ancient capitals, sacred sites, old quarters.
@@ -3214,9 +3205,6 @@ export const HISTORIC: Destination[] = [
   { name: "Bukhoro (Khiva)", country: "Uzbekistan", countryCode: "UZ", lat: 41.378, lon: 60.3639, blurb: "Walled Silk Road city" },
   { name: "Aleppo", country: "Syria", countryCode: "SY", lat: 36.2021, lon: 37.1343, blurb: "Ancient citadel" },
   { name: "Sanaa (Old City)", country: "Yemen", countryCode: "YE", lat: 15.3547, lon: 44.2066, blurb: "Tower-house medina" },
-  { name: "Jerusalem", country: "Israel", countryCode: "IL", lat: 31.7767, lon: 35.2345, blurb: "Thrice-holy old city" },
-  { name: "Acre (Akko)", country: "Israel", countryCode: "IL", lat: 32.9281, lon: 35.0818, blurb: "Crusader-walled port" },
-  { name: "Nazareth", country: "Israel", countryCode: "IL", lat: 32.7009, lon: 35.2035, blurb: "Galilean pilgrimage town" },
 ];
 
 // Cities cradled by famous lakes — alpine shores, waterfront skylines.
@@ -3322,7 +3310,6 @@ export const LAKE: Destination[] = [
   { name: "Naivasha", country: "Kenya", countryCode: "KE", lat: -0.7167, lon: 36.4333, blurb: "Rift Valley lake" },
   { name: "Bled-area (Jezersko)", country: "Slovenia", countryCode: "SI", lat: 46.4006, lon: 14.5197, blurb: "Glacial mountain lake" },
   { name: "Skadar (Virpazar)", country: "Montenegro", countryCode: "ME", lat: 42.2447, lon: 19.0958, blurb: "Largest Balkan lake" },
-  { name: "Tiberias", country: "Israel", countryCode: "IL", lat: 32.7959, lon: 35.5300, blurb: "Sea of Galilee shore" },
 ];
 
 // FIFA World Cup host cities — every edition (1930-2026). Each blurb lists the
@@ -3623,7 +3610,6 @@ export const INDUSTRIAL: Destination[] = [
   { name: "Gebze", country: "Türkiye", countryCode: "TR", lat: 40.8028, lon: 29.4307, blurb: "Marmara factory belt" },
   { name: "Vadodara", country: "India", countryCode: "IN", lat: 22.3072, lon: 73.1812, blurb: "Petrochemical Gujarat" },
   { name: "Coatzacoalcos", country: "Mexico", countryCode: "MX", lat: 18.1345, lon: -94.4585, blurb: "Gulf petrochemical hub" },
-  { name: "Haifa", country: "Israel", countryCode: "IL", lat: 32.7940, lon: 34.9896, blurb: "Port, refineries and tech" },
 ];
 
 // Cities cradled by mountains — alpine towns & high-altitude capitals, ranked for
@@ -3657,7 +3643,6 @@ export const MOUNTAINS: Destination[] = [
   { name: "Queenstown", country: "New Zealand", countryCode: "NZ", lat: -45.0312, lon: 168.6626, blurb: "Southern Alps resort" },
   { name: "Almaty", country: "Kazakhstan", countryCode: "KZ", lat: 43.222, lon: 76.8512, blurb: "Below the Tian Shan" },
   { name: "Tbilisi", country: "Georgia", countryCode: "GE", lat: 41.7151, lon: 44.8271, blurb: "Caucasus capital" },
-  { name: "Safed (Tzfat)", country: "Israel", countryCode: "IL", lat: 32.9646, lon: 35.4960, blurb: "Kabbalah hilltop town" },
 ];
 
 // Middle East — Gulf, Levant, Iran/Iraq, Turkiye, Israel.
@@ -3741,9 +3726,6 @@ export const MIDDLE_EAST: Destination[] = [
   { name: "Gaziantep", country: "Turkiye", countryCode: "TR", lat: 37.07, lon: 37.38, blurb: "Southeastern food capital" },
   { name: "Konya", country: "Turkiye", countryCode: "TR", lat: 37.87, lon: 32.49, blurb: "Whirling dervish city" },
   { name: "Trabzon", country: "Turkiye", countryCode: "TR", lat: 41, lon: 39.72, blurb: "Black Sea port" },
-  { name: "Tel Aviv", country: "Israel", countryCode: "IL", lat: 32.0853, lon: 34.7818, blurb: "Mediterranean tech metropolis" },
-  { name: "Jerusalem", country: "Israel", countryCode: "IL", lat: 31.7683, lon: 35.2137, blurb: "Ancient holy capital" },
-  { name: "Haifa", country: "Israel", countryCode: "IL", lat: 32.7940, lon: 34.9896, blurb: "Bay-city port and tech" },
 ];
 
 // African cities across the whole continent.
@@ -3977,7 +3959,6 @@ export const HOTTEST: Destination[] = [
   { name: "Bandar Abbas", country: "Iran", countryCode: "IR", lat: 27.18, lon: 56.27, blurb: "Humid Gulf port" },
   { name: "Termez", country: "Uzbekistan", countryCode: "UZ", lat: 37.22, lon: 67.28, blurb: "Central Asia's hottest" },
   { name: "Nouakchott", country: "Mauritania", countryCode: "MR", lat: 18.08, lon: -15.98, blurb: "Saharan coastal capital" },
-  { name: "Eilat", country: "Israel", countryCode: "IL", lat: 29.5577, lon: 34.9519, blurb: "Arava desert heat" },
 ];
 
 // The world's coldest inhabited cities — ranked live by temperature.
@@ -4067,7 +4048,6 @@ export const PARTY: Destination[] = [
   { name: "Naples", country: "Italy", countryCode: "IT", lat: 40.85, lon: 14.27, blurb: "Gritty southern energy" },
   { name: "Tijuana", country: "Mexico", countryCode: "MX", lat: 32.51, lon: -117.04, blurb: "Border party nights" },
   { name: "Hammamet", country: "Tunisia", countryCode: "TN", lat: 36.4, lon: 10.6167, blurb: "Tunisian beach-resort nightlife" },
-  { name: "Tel Aviv", country: "Israel", countryCode: "IL", lat: 32.0853, lon: 34.7818, blurb: "Nonstop nightlife beach city" },
 ];
 
 // Famous islands & island cities worldwide — ranked by current weather.
