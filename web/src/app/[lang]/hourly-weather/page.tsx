@@ -11,6 +11,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { CityDistributor } from "@/components/seo/CityDistributor";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getForecastDirect } from "@/lib/forecast-server";
@@ -80,6 +81,8 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
           <AdMobileBanner />
         </div>
       </DashboardGate>
+      {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
+      <CityDistributor lang={lang} kind="hourly" />
       <ViewFaq view="hourly" lang={lang} />
       <ViewExplore view="hourly" lang={lang} />
     </div>

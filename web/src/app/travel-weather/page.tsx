@@ -6,6 +6,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { CityDistributor } from "@/components/seo/CityDistributor";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function TravelPage() {
@@ -18,6 +19,8 @@ export default function TravelPage() {
       {/* Backend /explore — live "best weather today" quick picks (cities/beaches/ski). */}
       <ExploreSection />
       <TravelExplorer />
+      {/* Distributor: crawlable destination index → per-city /best-time-to-visit/<city> leaves. */}
+      <CityDistributor lang="en" kind="travel" />
       {/* Ad — below the travel ranking grid, before the footer. */}
       <AdBanner />
       <AdMobileBanner />
