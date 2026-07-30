@@ -1,0 +1,36 @@
+// Andes depth — iteration 19: the volcanoes of Ecuador — the Avenue of the Volcanoes
+// around the already-cored Chimborazo and Cotopaxi: the twin Illinizas, active Sangay
+// and Reventador, the Pichinchas above Quito, and the inter-Andean cones (Cotacachi,
+// Imbabura, Corazón, Rumiñahui). Chimborazo, Cotopaxi, Cayambe, Antisana, El Altar and
+// Tungurahua are already in the dataset. Web-knowledge curated and validated (real
+// names, plausible summit coordinates/elevations, unique slugs, deduped). No blurb by
+// design; native NAME localization for the nine non-Latin scripts is in mountains-l10n.ts.
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_ANDES7: Mountain[] = [
+  // ---- The high volcanoes ----
+  { name: "Illiniza Sur", slug: "illiniza-sur", lat: -0.6600, lon: -78.7100, summitM: 5248, prominenceM: 800, valleyM: 2900, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, aliases: ["iliniza-sur"] },
+  { name: "Illiniza Norte", slug: "illiniza-norte", lat: -0.6500, lon: -78.7100, summitM: 5126, prominenceM: 400, valleyM: 2900, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, aliases: ["iliniza-norte"] },
+  { name: "Sangay", slug: "sangay", lat: -2.0050, lon: -78.3410, summitM: 5230, prominenceM: 1600, valleyM: 1500, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2 },
+  { name: "Carihuairazo", slug: "carihuairazo", lat: -1.4000, lon: -78.7500, summitM: 5018, prominenceM: 700, valleyM: 3400, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Sara Urco", slug: "sara-urco", lat: -0.2000, lon: -78.0000, summitM: 4676, prominenceM: 900, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+
+  // ---- The Pichinchas (above Quito) ----
+  { name: "Guagua Pichincha", slug: "guagua-pichincha", lat: -0.1710, lon: -78.6000, summitM: 4784, prominenceM: 1600, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2, aliases: ["pichincha"] },
+  { name: "Rucu Pichincha", slug: "rucu-pichincha", lat: -0.1700, lon: -78.5300, summitM: 4696, prominenceM: 500, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Atacazo", slug: "atacazo", lat: -0.3500, lon: -78.6200, summitM: 4463, prominenceM: 900, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+
+  // ---- The Cotopaxi ring ----
+  { name: "Sincholagua", slug: "sincholagua", lat: -0.5300, lon: -78.3700, summitM: 4873, prominenceM: 900, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Rumiñahui", slug: "ruminahui", lat: -0.6600, lon: -78.4300, summitM: 4721, prominenceM: 700, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Corazón", slug: "corazon", lat: -0.5400, lon: -78.6600, summitM: 4790, prominenceM: 900, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Pasochoa", slug: "pasochoa", lat: -0.4700, lon: -78.4800, summitM: 4200, prominenceM: 600, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Quilotoa", slug: "quilotoa", lat: -0.8580, lon: -78.9000, summitM: 3914, prominenceM: 700, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Reventador", slug: "reventador", lat: -0.0780, lon: -77.6560, summitM: 3562, prominenceM: 1300, valleyM: 1000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+
+  // ---- The northern inter-Andean cones ----
+  { name: "Cotacachi", slug: "cotacachi", lat: 0.3600, lon: -78.3400, summitM: 4944, prominenceM: 1600, valleyM: 2400, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Imbabura", slug: "imbabura", lat: 0.2600, lon: -78.1800, summitM: 4621, prominenceM: 1700, valleyM: 2200, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Fuya Fuya", slug: "fuya-fuya", lat: 0.1300, lon: -78.2800, summitM: 4263, prominenceM: 500, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Chiles", slug: "chiles", lat: 0.8200, lon: -77.9400, summitM: 4723, prominenceM: 1200, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", alsoCountryCodes: ["CO"], continent: "South America", tier: 1 },
+];
