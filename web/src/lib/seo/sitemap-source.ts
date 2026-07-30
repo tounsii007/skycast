@@ -25,6 +25,7 @@ import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
+import { hasSevereLocale } from "@/lib/seo/severe-locales";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
@@ -381,6 +382,9 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // translated-locale set so a language is advertised only once its native records.* copy lands
   // (matches weatherRecordsMetadata).
   if (/^\/weather-records\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasWeatherRecordsLocale);
+  // Per-country official warnings (/severe-weather/<country>): gate on hasSevereLocale so a language
+  // is advertised only once its native severe.* chrome lands (matches countryWarningsMetadata).
+  if (/^\/severe-weather\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasSevereLocale);
   // Live weather-news topic pages (/weather-news/<topic>): gate on the translated-locale set so a
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
