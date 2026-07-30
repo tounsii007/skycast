@@ -3343,5 +3343,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Esőerdei luxusöböl",
   "Backpacker crescent bay": "Hátizsákos félhold-öböl",
   "Long horse-ride strand": "Hosszú lovaglópart",
+  "Pine-backed Capdepera bay": "Fenyővel szegélyezett Capdepera-öböl",
+  "Long east-Mallorca resort sand": "Hosszú üdülőstrand Kelet-Mallorcán",
+  "Urban reef-sheltered city beach": "Zátony védte városi strand",
+  "Old-town-view pebble beach": "Kavicsos strand óvárosi kilátással",
+  "Hidden Hvar pebble cove": "Rejtett kavicsos öböl Hvaron",
 };
 export default d;

@@ -3334,5 +3334,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Luxebaai aan regenwoud",
   "Backpacker crescent bay": "Sikkelvormige backpackersbaai",
   "Long horse-ride strand": "Lang strand om te paardrijden",
+  "Pine-backed Capdepera bay": "Baai van Capdepera omzoomd door pijnbomen",
+  "Long east-Mallorca resort sand": "Lang toeristenstrand in het oosten van Mallorca",
+  "Urban reef-sheltered city beach": "Stadsstrand beschut door een rif",
+  "Old-town-view pebble beach": "Kiezelstrand met uitzicht op de oude stad",
+  "Hidden Hvar pebble cove": "Verborgen kiezelbaai op Hvar",
 };
 export default d;

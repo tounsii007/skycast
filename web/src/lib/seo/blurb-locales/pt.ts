@@ -3329,5 +3329,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Baía de luxo na floresta tropical",
   "Backpacker crescent bay": "Baía em meia-lua de mochileiros",
   "Long horse-ride strand": "Longa praia para andar a cavalo",
+  "Pine-backed Capdepera bay": "Baía de Capdepera rodeada de pinheiros",
+  "Long east-Mallorca resort sand": "Longa praia de resort no leste de Maiorca",
+  "Urban reef-sheltered city beach": "Praia urbana abrigada por um recife",
+  "Old-town-view pebble beach": "Praia de seixos com vista para a cidade velha",
+  "Hidden Hvar pebble cove": "Enseada de seixos escondida em Hvar",
 };
 export default d;

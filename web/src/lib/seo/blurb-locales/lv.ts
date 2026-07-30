@@ -3353,5 +3353,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Lietus mežu greznuma līcis",
   "Backpacker crescent bay": "Ceļotāju pusmēness līcis",
   "Long horse-ride strand": "Gara jāšanas pludmale",
+  "Pine-backed Capdepera bay": "Priežu ieskauts Kapdeperas līcis",
+  "Long east-Mallorca resort sand": "Gara kūrorta pludmale Maljorkas austrumos",
+  "Urban reef-sheltered city beach": "Rifa aizsargāta pilsētas pludmale",
+  "Old-town-view pebble beach": "Oļu pludmale ar skatu uz vecpilsētu",
+  "Hidden Hvar pebble cove": "Slēpts oļu līcītis Hvarā",
 };
 export default d;

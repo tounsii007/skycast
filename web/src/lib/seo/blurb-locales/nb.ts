@@ -3329,5 +3329,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Luksusbukt ved regnskog",
   "Backpacker crescent bay": "Sigdformet backpackerbukt",
   "Long horse-ride strand": "Lang strand for rideturer",
+  "Pine-backed Capdepera bay": "Furukranset Capdepera-bukt",
+  "Long east-Mallorca resort sand": "Lang feriestrand øst på Mallorca",
+  "Urban reef-sheltered city beach": "Bystrand i le av et rev",
+  "Old-town-view pebble beach": "Steinstrand med utsikt til gamlebyen",
+  "Hidden Hvar pebble cove": "Skjult steinvik på Hvar",
 };
 export default d;

@@ -3340,5 +3340,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Luxusní zátoka v deštném pralese",
   "Backpacker crescent bay": "Srpkovitá zátoka batůžkářů",
   "Long horse-ride strand": "Dlouhá pláž pro jízdu na koni",
+  "Pine-backed Capdepera bay": "Zátoka Capdepera lemovaná borovicemi",
+  "Long east-Mallorca resort sand": "Dlouhá letoviskový pláž na východě Mallorky",
+  "Urban reef-sheltered city beach": "Městská pláž chráněná útesem",
+  "Old-town-view pebble beach": "Oblázková pláž s výhledem na staré město",
+  "Hidden Hvar pebble cove": "Skrytá oblázková zátoka na Hvaru",
 };
 export default d;

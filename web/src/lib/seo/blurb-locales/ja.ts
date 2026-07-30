@@ -3363,5 +3363,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "熱帯雨林の高級リゾート湾",
   "Backpacker crescent bay": "バックパッカーの三日月湾",
   "Long horse-ride strand": "乗馬で人気の長い浜",
+  "Pine-backed Capdepera bay": "松林に囲まれたカプデペラ湾",
+  "Long east-Mallorca resort sand": "マヨルカ島東部の長いリゾートビーチ",
+  "Urban reef-sheltered city beach": "サンゴ礁に守られた都市のビーチ",
+  "Old-town-view pebble beach": "旧市街を望む小石のビーチ",
+  "Hidden Hvar pebble cove": "フヴァル島の隠れた小石の入り江",
 };
 export default d;

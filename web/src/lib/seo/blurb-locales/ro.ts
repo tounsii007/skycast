@@ -3351,5 +3351,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Golf de lux în pădurea tropicală",
   "Backpacker crescent bay": "Golf în semilună pentru rucsacari",
   "Long horse-ride strand": "Plajă lungă pentru călărie",
+  "Pine-backed Capdepera bay": "Golful Capdepera străjuit de pini",
+  "Long east-Mallorca resort sand": "Plajă lungă de stațiune în estul Mallorcăi",
+  "Urban reef-sheltered city beach": "Plajă urbană adăpostită de un recif",
+  "Old-town-view pebble beach": "Plajă cu pietriș și vedere spre orașul vechi",
+  "Hidden Hvar pebble cove": "Golfuleț ascuns cu pietriș pe Hvar",
 };
 export default d;

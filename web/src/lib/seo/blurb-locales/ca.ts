@@ -3340,5 +3340,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Badia de luxe entre selva",
   "Backpacker crescent bay": "Badia en mitja lluna motxillera",
   "Long horse-ride strand": "Platja llarga per anar a cavall",
+  "Pine-backed Capdepera bay": "Badia de Capdepera vorejada de pins",
+  "Long east-Mallorca resort sand": "Llarga platja turística de l'est de Mallorca",
+  "Urban reef-sheltered city beach": "Platja urbana arrecerada per un escull",
+  "Old-town-view pebble beach": "Platja de còdols amb vista al nucli antic",
+  "Hidden Hvar pebble cove": "Cala de còdols amagada a Hvar",
 };
 export default d;

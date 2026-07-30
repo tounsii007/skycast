@@ -3364,5 +3364,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "雨林奢华海湾",
   "Backpacker crescent bay": "背包客月牙湾",
   "Long horse-ride strand": "骑马漫步的长滩",
+  "Pine-backed Capdepera bay": "松林环抱的卡普德佩拉海湾",
+  "Long east-Mallorca resort sand": "马略卡岛东部绵长度假沙滩",
+  "Urban reef-sheltered city beach": "礁石庇护的城市海滩",
+  "Old-town-view pebble beach": "可眺望老城的卵石海滩",
+  "Hidden Hvar pebble cove": "赫瓦尔岛的隐秘卵石湾",
 };
 export default d;

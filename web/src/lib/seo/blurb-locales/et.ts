@@ -3333,5 +3333,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Vihmametsa luksuslaht",
   "Backpacker crescent bay": "Seljakotirändurite poolkuulaht",
   "Long horse-ride strand": "Pikk ratsutamisrand",
+  "Pine-backed Capdepera bay": "Mändidega ääristatud Capdepera laht",
+  "Long east-Mallorca resort sand": "Pikk kuurortrand Mallorca idarannikul",
+  "Urban reef-sheltered city beach": "Rifi varjatud linnarand",
+  "Old-town-view pebble beach": "Kivirand vanalinna vaatega",
+  "Hidden Hvar pebble cove": "Varjatud kivilaht Hvaril",
 };
 export default d;

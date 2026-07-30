@@ -3363,5 +3363,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Πολυτελής κόλπος στο τροπικό δάσος",
   "Backpacker crescent bay": "Ημισεληνοειδής κόλπος των σακιδιούχων",
   "Long horse-ride strand": "Μακριά ακτή για ιππασία",
+  "Pine-backed Capdepera bay": "Κόλπος Καπντεπέρα με πεύκα",
+  "Long east-Mallorca resort sand": "Μακριά τουριστική παραλία ανατολικής Μαγιόρκα",
+  "Urban reef-sheltered city beach": "Αστική παραλία προστατευμένη από ύφαλο",
+  "Old-town-view pebble beach": "Παραλία με βότσαλα και θέα στην παλιά πόλη",
+  "Hidden Hvar pebble cove": "Κρυφός όρμος με βότσαλα στο Χβαρ",
 };
 export default d;

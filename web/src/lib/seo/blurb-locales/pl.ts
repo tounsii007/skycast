@@ -3338,5 +3338,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Luksusowa zatoka w dżungli",
   "Backpacker crescent bay": "Sierpowata zatoka backpackerów",
   "Long horse-ride strand": "Długa plaża do konnej jazdy",
+  "Pine-backed Capdepera bay": "Zatoka Capdepera otoczona sosnami",
+  "Long east-Mallorca resort sand": "Długa plaża kurortowa wschodniej Majorki",
+  "Urban reef-sheltered city beach": "Miejska plaża osłonięta rafą",
+  "Old-town-view pebble beach": "Kamienista plaża z widokiem na stare miasto",
+  "Hidden Hvar pebble cove": "Ukryta kamienista zatoczka na Hvarze",
 };
 export default d;

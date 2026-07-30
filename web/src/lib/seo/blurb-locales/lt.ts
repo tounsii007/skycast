@@ -3356,5 +3356,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Atogrąžų miško prabangos įlanka",
   "Backpacker crescent bay": "Keliautojų pusmėnulio įlanka",
   "Long horse-ride strand": "Ilgas jodinėjimo paplūdimys",
+  "Pine-backed Capdepera bay": "Pušimis apsupta Capdeperos įlanka",
+  "Long east-Mallorca resort sand": "Ilgas kurortinis paplūdimys rytų Maljorkoje",
+  "Urban reef-sheltered city beach": "Rifo saugomas miesto paplūdimys",
+  "Old-town-view pebble beach": "Akmenukų paplūdimys su senamiesčio vaizdu",
+  "Hidden Hvar pebble cove": "Slapta akmenukų įlankėlė Hvare",
 };
 export default d;

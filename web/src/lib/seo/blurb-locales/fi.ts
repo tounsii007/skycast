@@ -3337,5 +3337,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Sademetsän luksuslahti",
   "Backpacker crescent bay": "Reppureissaajien puolikuunlahti",
   "Long horse-ride strand": "Pitkä ratsastusranta",
+  "Pine-backed Capdepera bay": "Mäntyjen reunustama Capdeperan lahti",
+  "Long east-Mallorca resort sand": "Pitkä lomaranta Itä-Mallorcalla",
+  "Urban reef-sheltered city beach": "Riutan suojaama kaupunkiranta",
+  "Old-town-view pebble beach": "Kivikkoranta vanhankaupungin näkymin",
+  "Hidden Hvar pebble cove": "Piilotettu kivikkopoukama Hvarilla",
 };
 export default d;

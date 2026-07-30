@@ -3333,5 +3333,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Yağmur ormanlı lüks koy",
   "Backpacker crescent bay": "Sırt çantalıların hilal koyu",
   "Long horse-ride strand": "Ata binilen uzun sahil",
+  "Pine-backed Capdepera bay": "Çamlarla çevrili Capdepera koyu",
+  "Long east-Mallorca resort sand": "Doğu Mayorka'da uzun tatil plajı",
+  "Urban reef-sheltered city beach": "Resifle korunan şehir plajı",
+  "Old-town-view pebble beach": "Eski şehir manzaralı çakıl plaj",
+  "Hidden Hvar pebble cove": "Hvar'da gizli çakıl koyu",
 };
 export default d;

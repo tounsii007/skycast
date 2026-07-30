@@ -3347,5 +3347,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Vịnh sang trọng giữa rừng nhiệt đới",
   "Backpacker crescent bay": "Vịnh lưỡi liềm dân phượt",
   "Long horse-ride strand": "Bãi dài cưỡi ngựa",
+  "Pine-backed Capdepera bay": "Vịnh Capdepera viền thông",
+  "Long east-Mallorca resort sand": "Bãi biển nghỉ dưỡng dài phía đông Mallorca",
+  "Urban reef-sheltered city beach": "Bãi biển thành phố khuất sau rạn san hô",
+  "Old-town-view pebble beach": "Bãi sỏi nhìn ra phố cổ",
+  "Hidden Hvar pebble cove": "Vũng sỏi ẩn mình ở Hvar",
 };
 export default d;

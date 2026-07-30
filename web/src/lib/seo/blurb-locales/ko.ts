@@ -3359,5 +3359,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "열대우림 럭셔리 만",
   "Backpacker crescent bay": "배낭여행자 초승달 만",
   "Long horse-ride strand": "승마로 유명한 긴 해변",
+  "Pine-backed Capdepera bay": "소나무에 둘러싸인 카프데페라 만",
+  "Long east-Mallorca resort sand": "마요르카 동부의 긴 리조트 해변",
+  "Urban reef-sheltered city beach": "암초가 감싸는 도심 해변",
+  "Old-town-view pebble beach": "구시가지가 보이는 자갈 해변",
+  "Hidden Hvar pebble cove": "흐바르섬의 숨은 자갈 만",
 };
 export default d;

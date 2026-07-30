@@ -3348,5 +3348,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Lúxusvík við regnskóg",
   "Backpacker crescent bay": "Hálfmánalaga bakpokavík",
   "Long horse-ride strand": "Löng strönd fyrir útreiðar",
+  "Pine-backed Capdepera bay": "Furuvaxin Capdepera-vík",
+  "Long east-Mallorca resort sand": "Löng orlofsströnd á austur-Mallorca",
+  "Urban reef-sheltered city beach": "Borgarströnd í skjóli við rif",
+  "Old-town-view pebble beach": "Malarströnd með útsýni yfir gamla bæinn",
+  "Hidden Hvar pebble cove": "Falin malarvík á Hvar",
 };
 export default d;

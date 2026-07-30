@@ -3356,5 +3356,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "Розкішна затока біля тропічного лісу",
   "Backpacker crescent bay": "Серпоподібна затока для бекпекерів",
   "Long horse-ride strand": "Довгий пляж для кінних прогулянок",
+  "Pine-backed Capdepera bay": "Оточена соснами затока Капдепера",
+  "Long east-Mallorca resort sand": "Довгий курортний пляж на сході Майорки",
+  "Urban reef-sheltered city beach": "Міський пляж під захистом рифу",
+  "Old-town-view pebble beach": "Галечний пляж із видом на старе місто",
+  "Hidden Hvar pebble cove": "Прихована галечна бухта на Хварі",
 };
 export default d;

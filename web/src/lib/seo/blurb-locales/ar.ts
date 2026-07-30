@@ -3364,5 +3364,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "خليج فاخر تحت الغابة المطيرة",
   "Backpacker crescent bay": "خليج هلالي للرحّالة",
   "Long horse-ride strand": "شاطئ طويل لركوب الخيل",
+  "Pine-backed Capdepera bay": "خليج كابديبيرا المحاط بالصنوبر",
+  "Long east-Mallorca resort sand": "شاطئ منتجع رملي طويل شرق مايوركا",
+  "Urban reef-sheltered city beach": "شاطئ مدينة محمي بشعاب مرجانية",
+  "Old-town-view pebble beach": "شاطئ حصوي يطل على البلدة القديمة",
+  "Hidden Hvar pebble cove": "خليج حصوي مخفي في هفار",
 };
 export default d;

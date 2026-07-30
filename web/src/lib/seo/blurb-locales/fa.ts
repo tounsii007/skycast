@@ -3364,5 +3364,10 @@ const d: BlurbDict = {
   "Rainforest luxury bay": "خلیج لوکس در دل جنگل بارانی",
   "Backpacker crescent bay": "خلیج هلالی کوله‌گردان",
   "Long horse-ride strand": "ساحل بلند اسب‌سواری",
+  "Pine-backed Capdepera bay": "خلیج کاپدپرا در میان کاج‌ها",
+  "Long east-Mallorca resort sand": "ساحل تفریحی بلند شرق مایورکا",
+  "Urban reef-sheltered city beach": "ساحل شهری پناه‌گرفته پشت صخره",
+  "Old-town-view pebble beach": "ساحل سنگریزه‌ای با نمای شهر قدیم",
+  "Hidden Hvar pebble cove": "خلیج سنگریزه‌ای پنهان در هوار",
 };
 export default d;
