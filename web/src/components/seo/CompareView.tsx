@@ -12,6 +12,8 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { useLocale } from "@/lib/i18n";
+import { tstr } from "@/lib/i18n-server";
+import { BCP47 } from "@/lib/seo/i18n-seo";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -131,8 +133,16 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
   ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
 };
 
-export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]> }) {
-  const { t, code, tag } = useLocale();
+export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string }) {
+  // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
+  // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
+  // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
+  // survives SSR (useLocale would render English until hydration). On the app route no
+  // `lang` is passed, so it behaves exactly as before (follows the user's locale).
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const tag = lang ? (BCP47[lang as keyof typeof BCP47] ?? lang) : loc.tag;
+  const t = lang ? (k: string) => tstr(lang, k) : loc.t;
   const [copied, setCopied] = useState(false);
   const share = SHARE_I18N[code] ?? SHARE_I18N.en;
   const onShare = async () => {

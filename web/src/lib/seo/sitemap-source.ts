@@ -30,6 +30,7 @@ import { hasHistoryLocale } from "@/lib/seo/history-locales";
 import { hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { hasAirportLocale } from "@/lib/seo/airport-locales";
 import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
+import { hasCompareLocale } from "@/components/seo/CompareDetailView";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
@@ -398,6 +399,10 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   if (/^\/airport-weather\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasAirportLocale);
   // Per-city weather FAQ (/faq/<country>/<city>): gate on hasFaqCityLocale.
   if (/^\/faq\//.test(path)) return localizedHreflang(path, siteUrl, hasFaqCityLocale);
+  // Per-pair weather-compare (/weather-compare/<a>-vs-<b>): the `cmp.*` copy ships in every
+  // language, so the full cluster applies (localizedHreflang + hasCompareLocale). The bare
+  // /weather-compare hub is handled by localizableSet below (no `-vs-`, so it won't match).
+  if (/^\/weather-compare\/[^/]+-vs-[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasCompareLocale);
   // Live weather-news topic pages (/weather-news/<topic>): gate on the translated-locale set so a
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
