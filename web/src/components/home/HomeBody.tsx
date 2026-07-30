@@ -114,10 +114,11 @@ export function HomeBody({ lang }: { lang: PageLang }) {
             path, and it carries the highest eCPM of any format we place. */}
         <AdSidebar />
         <TravelCard />
-        {/* Fills the sidebar's remaining space below the travel card with a compact 300×250.
-            Desktop only (hidden lg:block), so neither unit appears on mobile/tablet where the
-            columns stack — there the inline mobile banners below carry the load instead. */}
-        <AdRectangle visibilityClassName="hidden lg:block" />
+        {/* The sidebar carries a SINGLE unit — the 300×600 skyscraper above (highest eCPM
+            of any format we place). A second 300×250 below the travel card was removed: it
+            sat far down the column with only the travel card between it and the skyscraper,
+            competing for the same lower-fold impressions, and pushed the desktop homepage to
+            5 ads. One skyscraper keeps the sidebar clean and the desktop total at 4. */}
       </div>
     </div>
     {/* Surroundings FIRST — the selected city's immediate area (closest villages /

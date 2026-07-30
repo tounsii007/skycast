@@ -10,6 +10,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { CityDistributor } from "@/components/seo/CityDistributor";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized twin of /travel-weather — see app/[lang]/hourly/page.tsx for the pattern.
@@ -29,6 +30,8 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <ViewIntro view="travel" lang={lang} />
       <ExploreSection lang={lang} />
       <TravelExplorer lang={lang} />
+      {/* Distributor: crawlable destination index → per-city /best-time-to-visit/<city> leaves. */}
+      <CityDistributor lang={lang} kind="travel" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="travel" lang={lang} />

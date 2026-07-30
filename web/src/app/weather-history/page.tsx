@@ -20,8 +20,11 @@ export default function HistoryPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="history" />
-      {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links. */}
+      {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links, plus a
+          second mobile banner so phones get the same 2-ad coverage as the sister hubs
+          (weather-copilot / climate); previously phones dropped to a single ad here. */}
       <AdRectangle />
+      <AdMobileBanner />
       <ViewExplore view="history" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (3rd unit on large screens). */}
       <AdBanner visibilityClassName="hidden lg:block" />

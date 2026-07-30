@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { topCityPaths } from "@/lib/db/seo";
 import { LongrangeView } from "@/components/longrange/LongrangeView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
@@ -9,7 +11,15 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-export default function LongrangePage() {
+const titleize = (seg: string) => seg.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+export default async function LongrangePage() {
+  // Crawlable index of per-city long-range leaves (turns the hub into a real distributor rather
+  // than a lone head-term page). Bounded to the top cities; empty-safe if the store is unreachable.
+  const cityLinks = (await topCityPaths(30).catch(() => []))
+    .map((p) => ({ href: p.replace("/weather/", "/long-range-forecast/"), label: titleize(p.split("/").pop() ?? "") }))
+    .filter((c) => c.label);
+
   return (
     <div className="pb-6">
       <ViewJsonLd view="longrange" />
@@ -20,6 +30,17 @@ export default function LongrangePage() {
       <ViewExampleForecast variant="outlook" days={14} heading="Example 14-day outlook" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
+      {cityLinks.length > 0 && (
+        <section className="mb-4 rounded-3xl glass p-5" aria-label="Long-range forecasts by city">
+          <h2 className="text-sm font-semibold text-ink">Long-range forecasts by city</h2>
+          <p className="mt-1 text-sm text-ink-soft">A detailed 16-day forecast plus a seasonal outlook for weeks 3–6, for major cities:</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {cityLinks.map((c) => (
+              <Link key={c.href} href={c.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{c.label}</Link>
+            ))}
+          </div>
+        </section>
+      )}
       <LongrangeView />
       {/* Ad — below the 16-day trend + confidence cone, before the footer. */}
       <AdBanner />

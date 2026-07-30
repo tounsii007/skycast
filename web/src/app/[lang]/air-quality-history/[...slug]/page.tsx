@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
 import { hasAirHistoryData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const translated = isAirHistoryTranslated(lang);
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : enUrl;
   const h = await getAirHistoryCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasAirHistoryData(h));
+  const robots = microNicheRobots(city, hasAirHistoryData(h));
   return {
     robots,
     title,

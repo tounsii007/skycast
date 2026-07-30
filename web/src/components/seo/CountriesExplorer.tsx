@@ -6,7 +6,7 @@
 // temperature (the old client /api/briefs batch was capped and dropped the long tail). This
 // client component localizes the names, shows a flag + temp, and adds search + a continent
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
 import { useLocale, tFor, localeTag } from "@/lib/i18n";
@@ -299,11 +299,20 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
         // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy
         // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {visible.map((c) => {
+          {visible.map((c, i) => {
             const temp = effTemps[c.cc];
             return (
+              <Fragment key={c.slug}>
+              {/* In-feed native ad at the grid midpoint — separated by ~half the country
+                  cards on either side, so it no longer stacks against the footer units
+                  (this used to be a 3-ad cluster with no content between them). Full-width
+                  row via col-span so it doesn't sit inside a 2/3/4-col cell. */}
+              {i === (visible.length >> 1) && visible.length >= 12 && (
+                <div className="col-span-2 sm:col-span-3 lg:col-span-4">
+                  <AdInArticle />
+                </div>
+              )}
               <Link
-                key={c.slug}
                 href={`${seoPrefix}/country/${c.slug}`}
                 // content-visibility:auto cheaply "virtualizes" this ~250-card grid:
                 // the browser skips layout/paint AND defers the flag <img> for cards
@@ -331,23 +340,26 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
                   </span>
                 )}
               </Link>
+              </Fragment>
             );
           })}
         </div>
       )}
 
-      {/* Responsive ad cluster below the country grid — the ad COUNT scales with the
-          viewport: phone gets the native in-article unit only, tablet adds a rectangle,
-          desktop adds a before-footer leaderboard (1 · 2 · 3). Never over the grid data. */}
-      <AdInArticle />
-      <AdRectangle />
-
-      {/* Second mobile unit — the tablet/desktop rectangle above is invisible on phones, so
-          without this the page dropped from 3 units on desktop to 1 on mobile, where almost
-          three quarters of the visits are. Placed between the country list and the FAQ, so it
-          separates two sections instead of interrupting either. */}
-      <AdMobileBanner />
-      <AdBanner visibilityClassName="hidden lg:block" />
+      {/* Footer ad cluster below the grid — only when there ARE countries (an empty filter
+          result must not carry ads on a "none" page). The in-article unit now lives mid-grid
+          (above), so the footer holds the tablet/desktop rectangle + a phone banner + a
+          desktop leaderboard: on any single viewport at most two show, and they're separated
+          from the mid-grid unit by half the country list. */}
+      {visible.length > 0 && (
+        <>
+          <AdRectangle />
+          {/* Phone-only unit — the rectangle + leaderboard are invisible on phones, where
+              almost three quarters of the visits are. */}
+          <AdMobileBanner />
+          <AdBanner visibilityClassName="hidden lg:block" />
+        </>
+      )}
     </div>
   );
 }

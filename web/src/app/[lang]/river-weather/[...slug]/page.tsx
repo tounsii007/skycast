@@ -7,7 +7,7 @@ import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
-import { ps, floodLanguages, isFloodTranslated } from "@/lib/seo/i18n-seo-pages";
+import { ps, isFloodTranslated } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { RiverFlood } from "@/components/seo/RiverFlood";
@@ -27,17 +27,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: city.name });
   const description = ps(lang, "river.metaDesc", { city: city.name, country });
-  const path = `/river-weather/${slug.join("/")}`;
-  const enUrl = `${SITE_URL}${path}`;
+  // Cross-canonical to the flood-risk Fluss-Seite (same GloFAS data): translated languages point
+  // to their flood-risk /<lang> twin, untranslated ones to the English flood-risk URL. river-weather
+  // never enters the index on its own — all signals consolidate onto flood-risk. No hreflang here.
+  const floodPath = `/flood-risk/${slug.join("/")}`;
   const translated = isFloodTranslated(lang);
-  const canonical = translated ? `${SITE_URL}/${lang}${path}` : enUrl;
+  const canonical = translated ? `${SITE_URL}/${lang}${floodPath}` : `${SITE_URL}${floodPath}`;
   const data = await getFloodCached(city.lat, city.lon);
   const robots = cityDataRobots(city, hasFloodData(data));
   return {
     robots,
     title,
     description,
-    alternates: !robots && translated ? { canonical, languages: floodLanguages(path, SITE_URL) } : { canonical },
+    alternates: { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title) },
   };

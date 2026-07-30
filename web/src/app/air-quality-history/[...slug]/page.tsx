@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
 import { hasAirHistoryData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = `/air-quality-history/${slug.join("/")}`;
   const canonical = `${SITE_URL}${path}`;
   const h = await getAirHistoryCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasAirHistoryData(h));
+  const robots = microNicheRobots(city, hasAirHistoryData(h));
   return {
     robots,
     title,

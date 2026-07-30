@@ -49,6 +49,25 @@ export function cityIndexRobots(
   return seoRobots(city.pop, threshold);
 }
 
+/**
+ * Crawl-budget floor for the MICRO-NICHE routes (soaring-weather / forecast-confidence /
+ * air-quality-history). These carry thin, highly specialised demand, so fanning them out across
+ * every 50k city spends crawl equity that belongs on the strong pages. Only genuine top cities stay
+ * indexable — a much higher population floor than the secondary routes — and, deliberately, WITHOUT
+ * the admin-seat exemption cityIndexRobots grants: a tiny district capital has real forecast demand
+ * but no soaring / ensemble-spread / AQI-trend demand. Below the floor (or shadowed, or no data):
+ * noindex,follow — still crawled so its outgoing links are followed, just kept out of the index.
+ */
+export const MICRO_NICHE_MIN_POP = 300_000;
+
+export function microNicheRobots(
+  city: { pop: number; shadowed?: boolean },
+  hasData: boolean,
+): Metadata["robots"] {
+  if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
+  return hasData ? undefined : { index: false, follow: true };
+}
+
 /** Combines the stable city-value gate with a page-specific data-availability gate. A route
  * that can only render an unavailable/empty fallback must not remain indexable. */
 export function cityDataRobots(
