@@ -8,6 +8,7 @@ import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
+import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
 import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
@@ -28,6 +29,7 @@ interface Props {
 
 const round = (n: number) => Math.round(n);
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" });
+const fmtDateY = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "narrow", timeZone: "UTC" });
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
@@ -43,15 +45,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = (await resolveCityLoose(slug))?.city ?? (await resolveCityServer(slug));
   if (!city) return { title: "Weather history — location not found" };
   const country = countryName(city.countryCode);
-  const title = `${city.name} Weather History — Past 3 Weeks`;
-  const description = `Recent weather history for ${city.name}, ${country}: daily highs and lows, total rainfall and the warmest, coldest and wettest days of the last three weeks.`;
+  const title = `${city.name} Weather History — Past 12 Months & Records`;
+  const description = `Historical weather for ${city.name}, ${country}: month-by-month average highs, lows and rainfall over the past year, the warmest, coldest and wettest days on record, plus a day-by-day recap of the last three weeks.`;
   const path = cityPath(city).replace("/weather/", "/weather-history/");
   const canonical = `${SITE_URL}${path}`;
-  // Also noindex when the recent history is unavailable/empty (transient failure → thin
-  // fallback), on top of the population gate. Shared per-request fetch, reused by the page.
-  const h = await getHistoryCached(city.lat, city.lon, 21);
-  const hasHistory = hasHistoryData(h);
-  const robots = cityDataRobots(city, hasHistory);
+  // Index when EITHER the fresh recent window OR the past-year archive resolves (on top of the
+  // population gate). Both fetches are shared per-request (React cache) with the page.
+  const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
+  const hasData = hasHistoryData(h) || !!year;
+  const robots = cityDataRobots(city, hasData);
   return {
     robots,
     title,
@@ -68,60 +70,79 @@ export default async function HistoryPage({ params }: Props) {
   if (!city) notFound();
   const country = countryName(city.countryCode);
 
-  // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
-  const h = await getHistoryCached(city.lat, city.lon, 21);
+  // Shared per-request fetches (see air-cached / history-year-server) — generateMetadata gated on these.
+  const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
+  const hasRecent = !!h && hasHistoryData(h);
+  const historyPath = cityPath(city).replace("/weather/", "/weather-history/");
 
-  if (!h || !hasHistoryData(h)) {
+  if (!hasRecent && !year) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/weather-history/") }]),
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: historyPath }]),
       placeLd(city),
-      webPageLd({ path: cityPath(city).replace("/weather/", "/weather-history/"), name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+      webPageLd({ path: historyPath, name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     ]);
     return (
       <div className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather History</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Recent history is temporarily unavailable. Please refresh in a moment.</p>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Weather history is temporarily unavailable. Please refresh in a moment.</p>
       </div>
     );
   }
 
-  const t = historyTrends(h);
-  const bars = h.days.map((d) => ({ label: fmtDay(d.date), value: round(d.tempMax), color: tempColor(d.tempMax) }));
-  const trendWord = t.tempChange >= 0.5 ? "warming" : t.tempChange <= -0.5 ? "cooling" : "steady";
+  // ── Past 12 months (ERA5 actuals) ──
+  const monthBars = year
+    ? year.months.map((m) => ({ label: m.label.split(" ")[0], value: round(m.avgMax), color: tempColor(m.avgMax) }))
+    : [];
+  const yearRecords: Array<{ label: string; value: string; date: string; accent: string }> = year
+    ? [
+        ...(year.warmest ? [{ label: "Hottest day", value: `${round(year.warmest.value)}°C`, date: fmtDateY(year.warmest.date), accent: ACCENTS.bad }] : []),
+        ...(year.coldest ? [{ label: "Coldest day", value: `${round(year.coldest.value)}°C`, date: fmtDateY(year.coldest.date), accent: "#56b4e9" }] : []),
+        ...(year.wettest ? [{ label: "Wettest day", value: `${round(year.wettest.value)} mm`, date: fmtDateY(year.wettest.date), accent: ACCENTS.mod }] : []),
+      ]
+    : [];
+  const yearSummary = year
+    ? `Over the past 12 months in ${city.name}, ${country}, daily highs averaged ${round(year.avgMax)}°C and lows ${round(year.avgMin)}°C, with about ${round(year.totalPrecip)} mm of rain in total` +
+      (year.warmest ? `. The hottest day reached ${round(year.warmest.value)}°C (${fmtDateY(year.warmest.date)})` : "") +
+      (year.coldest ? ` and the coldest fell to ${round(year.coldest.value)}°C (${fmtDateY(year.coldest.date)}).` : ".")
+    : "";
 
-  const summary =
-    `Over the last ${h.days.length} days in ${city.name}, ${country} the average temperature was ${round(t.meanTemp)}°C with ${round(t.totalPrecip)} mm of rain. ` +
-    `The trend has been ${trendWord}. ` +
-    (t.warmest ? `The warmest day reached ${round(t.warmest.tempMax)}°C (${fmtDate(t.warmest.date)})` : "") +
-    (t.coldest ? ` and the coldest dropped to ${round(t.coldest.tempMin)}°C (${fmtDate(t.coldest.date)}).` : ".");
+  // ── Recent 3 weeks (fresh forecast past_days) ──
+  const t = hasRecent ? historyTrends(h!) : null;
+  const recentBars = hasRecent ? h!.days.map((d) => ({ label: fmtDay(d.date), value: round(d.tempMax), color: tempColor(d.tempMax) })) : [];
+  const trendWord = t ? (t.tempChange >= 0.5 ? "warming" : t.tempChange <= -0.5 ? "cooling" : "steady") : "steady";
+  const recentSummary = t
+    ? `In the last ${h!.days.length} days the average temperature was ${round(t.meanTemp)}°C with ${round(t.totalPrecip)} mm of rain, and the trend has been ${trendWord}.`
+    : "";
+  const recentRecords: Array<{ label: string; value: string; date: string; accent: string }> = t
+    ? [
+        ...(t.warmest ? [{ label: "Warmest day", value: `${round(t.warmest.tempMax)}°C`, date: fmtDate(t.warmest.date), accent: ACCENTS.bad }] : []),
+        ...(t.coldest ? [{ label: "Coldest day", value: `${round(t.coldest.tempMin)}°C`, date: fmtDate(t.coldest.date), accent: "#56b4e9" }] : []),
+        ...(t.wettest ? [{ label: "Wettest day", value: `${round(t.wettest.precipitationSum)} mm`, date: fmtDate(t.wettest.date), accent: ACCENTS.mod }] : []),
+        ...(t.windiest ? [{ label: "Windiest day", value: `${round(t.windiest.windMax)} km/h`, date: fmtDate(t.windiest.date), accent: ACCENTS.warn }] : []),
+      ]
+    : [];
 
-  const records: Array<{ label: string; value: string; date: string; accent: string }> = [
-    ...(t.warmest ? [{ label: "Warmest day", value: `${round(t.warmest.tempMax)}°C`, date: fmtDate(t.warmest.date), accent: ACCENTS.bad }] : []),
-    ...(t.coldest ? [{ label: "Coldest day", value: `${round(t.coldest.tempMin)}°C`, date: fmtDate(t.coldest.date), accent: "#56b4e9" }] : []),
-    ...(t.wettest ? [{ label: "Wettest day", value: `${round(t.wettest.precipitationSum)} mm`, date: fmtDate(t.wettest.date), accent: ACCENTS.mod }] : []),
-    ...(t.windiest ? [{ label: "Windiest day", value: `${round(t.windiest.windMax)} km/h`, date: fmtDate(t.windiest.date), accent: ACCENTS.warn }] : []),
-  ];
+  const headline = year ? yearSummary : recentSummary;
 
   const faqs = [
-    { q: `What has the weather been like in ${city.name} recently?`, a: summary },
-    { q: `How much has it rained in ${city.name} in the last 3 weeks?`, a: `${city.name} has had ${round(t.totalPrecip)} mm of rain over the last ${h.days.length} days.` },
-    { q: `Where can I find long-term or all-time weather history for ${city.name}?`, a: `This page covers the last three weeks day by day. For the long-term picture — month-by-month averages and the hottest, coldest and wettest days on record over decades — see the climate page for ${city.name}, built from ERA5 reanalysis.` },
+    { q: `What has the weather been like in ${city.name} over the past year?`, a: year ? yearSummary : recentSummary },
+    ...(hasRecent ? [{ q: `What has the weather been like in ${city.name} recently?`, a: recentSummary }] : []),
+    ...(year ? [{ q: `What were the temperature extremes in ${city.name} this year?`, a: `${year.warmest ? `The hottest day hit ${round(year.warmest.value)}°C on ${fmtDateY(year.warmest.date)}` : ""}${year.coldest ? `, and the coldest dropped to ${round(year.coldest.value)}°C on ${fmtDateY(year.coldest.date)}` : ""}. Over the year the wettest single day brought ${year.wettest ? round(year.wettest.value) : 0} mm of rain.` }] : []),
+    { q: `Where can I find the long-term climate averages for ${city.name}?`, a: `This page shows what the weather ACTUALLY was — month by month over the past year and day by day over the last three weeks. For the long-term picture — 10-year monthly normals and all-time records — see the climate page for ${city.name}, built from ERA5 reanalysis.` },
   ];
-  const historyPath = cityPath(city).replace("/weather/", "/weather-history/");
+
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: historyPath }]),
     placeLd(city),
     webPageLd({ path: historyPath, name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }),
-    // The daily history IS a structured dataset (like the climate page) — model it as one
-    // so it's eligible for Google Dataset Search. temporalCoverage = the covered window.
     datasetLd({
-      name: `${city.name} recent weather history — daily highs, lows & rainfall`,
-      description: summary,
+      name: `${city.name} weather history — monthly & daily highs, lows and rainfall`,
+      description: headline,
       path: historyPath,
-      temporalCoverage: `P${h.days.length}D`,
+      temporalCoverage: year ? "P1Y" : `P${h!.days.length}D`,
       spatialPlace: `${city.name}, ${country}`,
-      variables: ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Daily maximum wind speed (km/h)"],
+      variables: ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Monthly mean temperature (°C)"],
       dateModified: new Date().toISOString(),
     }),
     faqLd(faqs),
@@ -140,42 +161,100 @@ export default async function HistoryPage({ params }: Props) {
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather History — Past 3 Weeks</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather History — Past 12 Months</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{headline}</p>
       </header>
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">Daily high temperature</h2>
-        <div className="mt-3">
-          <AnimatedBars bars={bars} unit="°" height={72} />
-        </div>
-      </section>
+      {year && (
+        <>
+          <section className="rounded-3xl glass p-5" aria-label="Monthly average high temperature">
+            <h2 className="text-sm font-semibold text-ink">Average high by month — past 12 months</h2>
+            <div className="mt-3">
+              <AnimatedBars bars={monthBars} unit="°" height={72} />
+            </div>
+          </section>
 
-      {records.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label="Period records">
-          <h2 className="text-sm font-semibold text-ink">Notable days</h2>
-          <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {records.map((rec) => (
-              <div key={rec.label} className="inset-surface rounded-2xl px-3 py-3">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
-                <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
-                <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+          <section className="rounded-3xl glass p-5" aria-label="Month-by-month history">
+            <h2 className="text-sm font-semibold text-ink">Month by month in {city.name}</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[420px] text-sm">
+                <thead>
+                  <tr className="text-left text-[11px] uppercase tracking-wide text-ink-dim">
+                    <th className="pb-2 font-semibold">Month</th>
+                    <th className="pb-2 text-right font-semibold">Avg high</th>
+                    <th className="pb-2 text-right font-semibold">Avg low</th>
+                    <th className="pb-2 text-right font-semibold">Rainfall</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {year.months.map((m) => (
+                    <tr key={m.ym}>
+                      <td className="py-2 text-ink">{m.label}</td>
+                      <td className="tnum py-2 text-right font-medium" style={{ color: tempColor(m.avgMax) }}>{round(m.avgMax)}°C</td>
+                      <td className="tnum py-2 text-right text-ink-soft">{round(m.avgMin)}°C</td>
+                      <td className="tnum py-2 text-right text-ink-soft">{round(m.totalPrecip)} mm</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {yearRecords.length > 0 && (
+            <section className="rounded-3xl glass p-5" aria-label="Records over the past year">
+              <h2 className="text-sm font-semibold text-ink">Extremes of the past year</h2>
+              <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {yearRecords.map((rec) => (
+                  <div key={rec.label} className="inset-surface rounded-2xl px-3 py-3">
+                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
+                    <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
+                    <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </>
+      )}
+
+      <AdInArticle />
+
+      {hasRecent && (
+        <>
+          <section className="rounded-3xl glass p-5" aria-label="Recent daily high temperature">
+            <h2 className="text-sm font-semibold text-ink">Last 3 weeks — daily high</h2>
+            {recentSummary && <p className="mt-1 max-w-3xl text-sm text-ink-soft">{recentSummary}</p>}
+            <div className="mt-3">
+              <AnimatedBars bars={recentBars} unit="°" height={72} />
+            </div>
+          </section>
+
+          {recentRecords.length > 0 && (
+            <section className="rounded-3xl glass p-5" aria-label="Notable days in the last three weeks">
+              <h2 className="text-sm font-semibold text-ink">Notable days (last 3 weeks)</h2>
+              <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {recentRecords.map((rec) => (
+                  <div key={rec.label} className="inset-surface rounded-2xl px-3 py-3">
+                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
+                    <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
+                    <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </>
       )}
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">This page covers the last three weeks. For month-by-month averages and all-time records over decades, open the climate page.</p>
+        <p className="mt-1 max-w-3xl text-sm text-ink-soft">This page shows the weather that actually happened. For long-term month-by-month averages and all-time records over decades, open the climate page.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
           <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">Climate &amp; all-time records &rarr;</Link>
         </div>
       </section>
-      <AdInArticle />
-    <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} />
       <AdBanner />
       {/* second mobile ad — content-heavy page shows 2 on small/medium */}
       <AdMobileBanner />
