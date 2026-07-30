@@ -5,7 +5,7 @@
 import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EXTRA: Mountain[] = [
-  { name: "Nanda Devi", slug: "nanda-devi", lat: 30.3758, lon: 79.9708, summitM: 7817, prominenceM: 3139, valleyM: 1900, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "The highest mountain lying entirely within India." },
+  { name: "Nanda Devi", slug: "nanda-devi", lat: 30.3758, lon: 79.9708, summitM: 7817, prominenceM: 3139, valleyM: 1900, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, nationalPeak: true, blurb: "The highest mountain lying entirely within India." },
   { name: "Gangkhar Puensum", slug: "gangkhar-puensum", lat: 28.0483, lon: 90.4542, summitM: 7570, prominenceM: 2995, valleyM: 2500, range: "Himalaya", country: "Bhutan", countryCode: "BT", continent: "Asia", tier: 2, nationalPeak: true, blurb: "The highest unclimbed mountain on Earth and Bhutan's highest point." },
   { name: "Ismoil Somoni Peak", slug: "ismoil-somoni", lat: 38.9433, lon: 72.0161, summitM: 7495, prominenceM: 3402, valleyM: 3000, range: "Pamir Mountains", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 2, nationalPeak: true, aliases: ["communism-peak"], blurb: "Tajikistan's highest peak, the roof of the Pamirs." },
   { name: "Noshaq", slug: "noshaq", lat: 36.4317, lon: 71.8283, summitM: 7492, prominenceM: 2024, valleyM: 3000, range: "Hindu Kush", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1, nationalPeak: true, blurb: "Afghanistan's highest peak, in the Hindu Kush." },
