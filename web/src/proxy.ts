@@ -39,6 +39,9 @@ export const SEO_NATIVE = new Set([
   // twin under app/[lang]/mountains). Untranslated langs consolidate to the EN URL via the
   // SUMMIT_TRANSLATED gate, like flood-risk/river-weather.
   "mountains",
+  // Named surf breaks (/surf-spots/<slug>): full native subtree (hub + [slug] twin under
+  // app/[lang]/surf-spots). Untranslated langs consolidate to the EN URL via hasSurfSpotLocale.
+  "surf-spots",
   // Further pro-Open-Meteo per-city views (localized SSR + reciprocal hreflang).
   "rain-nowcast", "soaring-weather", "heat-stress", "farming-weather", "surf-weather", "wind-energy", "forecast-confidence", "fire-weather", "uv-index",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
@@ -77,6 +80,15 @@ export const SEO_NATIVE = new Set([
 // (localized [slug] pages now exist under app/[lang], see SEO_NATIVE), so their sub-paths route
 // natively. The mechanism stays for any future view that localizes only its hub.
 export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
+
+// The INVERSE of hub-only: SEO views whose BARE hub is client-localized (English SSR, no native
+// hub twin), but whose per-place SUB-pages ship a localized twin under app/[lang]/<view>/<param>.
+// For these, /<lang>/<view> falls through to the un-prefixed rewrite (English hub, self-canonical),
+// while /<lang>/<view>/<slug> renders the native localized twin (self-canonical + gated hreflang).
+// These views therefore stay in APP_VIEWS (for the bare hub) and are NOT in SEO_NATIVE.
+// (faq and outdoor-weather also have localized sub-page twins but are intentionally held out —
+// their per-city ×33 index surface is a pending operator decision.)
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-records", "weather-news", "airport-weather"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
@@ -194,7 +206,10 @@ function route(req: NextRequest): NextResponse {
     // render `/`, which served the ENGLISH title, description and H1 on every localized home URL
     // — the exact text a search result shows, on the site's most authoritative page. It now has a
     // native twin (app/[lang]/page.tsx) with its own metadata and hreflang cluster.
-    if (SEO_LANGS.has(seg1) && (SEO_NATIVE.has(seg2) || seg2 === "")) {
+    // Sub-page-only native: the BARE hub is client-localized (falls through to the rewrite), but a
+    // per-place sub-path renders its localized twin under app/[lang]/<view>/<param>.
+    const subPageNative = SEO_NATIVE_SUBPAGE_ONLY.has(seg2) && parts.length > 3;
+    if (SEO_LANGS.has(seg1) && (SEO_NATIVE.has(seg2) || seg2 === "" || subPageNative)) {
       // Hub-only native views localize the BARE hub only; a sub-path (…/<view>/<slug>) has no
       // localized twin, so let it fall through to the rewrite below (serves the English sub-page,
       // which self-canonicalises) rather than 404 under app/[lang].

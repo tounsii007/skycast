@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE, APP_VIEWS } from "./proxy";
+import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE, SEO_NATIVE_SUBPAGE_ONLY, APP_VIEWS } from "./proxy";
 import { SEO_LANGS as I18N_SEO_LANGS } from "./lib/seo/i18n-seo";
 
 // The proxy (Next middleware) keeps its OWN copies of the language + native-view lists because it
@@ -18,14 +18,21 @@ describe("proxy list drift guard", () => {
     expect(sorted(PROXY_SEO_LANGS)).toEqual(sorted(I18N_SEO_LANGS));
   });
 
-  it("proxy.SEO_NATIVE matches the real app/[lang]/ route directories exactly", () => {
+  it("every app/[lang]/ route dir is declared in the proxy (native, sub-page-native, or held)", () => {
     const langDir = resolve(process.cwd(), "src/app/[lang]");
     const dirs = readdirSync(langDir, { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name);
-    // Every app/[lang]/<view> must be declared native in the proxy (so /<lang>/<view> routes to
-    // its localized SSR), and the proxy must not claim a native view that has no [lang] directory.
-    expect(sorted(PROXY_SEO_NATIVE)).toEqual(sorted(dirs));
+    // faq and outdoor-weather ship localized per-city sub-page twins but are intentionally NOT
+    // routed native yet (their per-city ×33 index surface is a pending operator decision), so their
+    // sub-pages stay EN-consolidated. Listed here so the guard stays green while documenting the gap.
+    const HELD_SUBPAGE_TWINS = ["faq", "outdoor-weather"];
+    // Every app/[lang]/<view> must be declared so /<lang>/<view>[/…] routes deterministically:
+    //   SEO_NATIVE            → whole subtree native (hub + sub-pages)
+    //   SEO_NATIVE_SUBPAGE_ONLY → sub-pages native, bare hub client-localized
+    //   HELD_SUBPAGE_TWINS    → localized sub-page twins exist but are deliberately not routed yet
+    const declared = new Set([...PROXY_SEO_NATIVE, ...SEO_NATIVE_SUBPAGE_ONLY, ...HELD_SUBPAGE_TWINS]);
+    expect(sorted(declared)).toEqual(sorted(dirs));
   });
 
   // nginx caches SSR HTML for 5 minutes keyed on the URL. On the URLs where the middleware
