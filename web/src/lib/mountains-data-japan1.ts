@@ -1,0 +1,39 @@
+// World-ranges depth — iteration 25: the famous mountains of Japan (the Hyakumeizan) —
+// the high peaks of the Japanese Alps around the already-cored Fuji, Kita, Yari, Ontake,
+// Tate, Haku and Aso: Hotaka, Aino, Tsurugi, Norikura, Akaishi and the Southern Alps
+// giants, the active volcanoes (Asama, Sakurajima, Kirishima) and the highpoints of
+// Hokkaido (Asahi-dake), Chugoku (Daisen) and Shikoku (Ishizuchi). Web-knowledge curated
+// and validated (real names, plausible summit coordinates/elevations, unique slugs,
+// deduped). No blurb by design; native NAME localization for the nine non-Latin scripts
+// is in mountains-l10n.ts.
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_JAPAN1: Mountain[] = [
+  // ---- The Northern Japanese Alps (Hida) ----
+  { name: "Hotaka-dake", slug: "hotaka-dake", lat: 36.2894, lon: 137.6478, summitM: 3190, prominenceM: 1500, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["oku-hotaka", "hotakadake"] },
+  { name: "Tsurugi-dake", slug: "tsurugi-dake", lat: 36.6236, lon: 137.6169, summitM: 2999, prominenceM: 400, valleyM: 1000, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Norikura", slug: "norikura", lat: 36.1061, lon: 137.5539, summitM: 3026, prominenceM: 1400, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["norikura-dake"] },
+  { name: "Kasa-ga-take", slug: "kasa-ga-take", lat: 36.3500, lon: 137.5700, summitM: 2898, prominenceM: 700, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+
+  // ---- The Southern Japanese Alps (Akaishi) ----
+  { name: "Aino-dake", slug: "aino-dake", lat: 35.6461, lon: 138.2283, summitM: 3189, prominenceM: 400, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Akaishi-dake", slug: "akaishi-dake", lat: 35.4600, lon: 138.1600, summitM: 3121, prominenceM: 1000, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Warusawa-dake", slug: "warusawa-dake", lat: 35.5000, lon: 138.1800, summitM: 3141, prominenceM: 900, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["arakawa-dake"] },
+  { name: "Shiomi-dake", slug: "shiomi-dake", lat: 35.5700, lon: 138.1400, summitM: 3052, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Senjo-ga-take", slug: "senjo-ga-take", lat: 35.7100, lon: 138.1800, summitM: 3033, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Kaikoma-ga-take", slug: "kaikoma-ga-take", lat: 35.7580, lon: 138.2360, summitM: 2967, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Kiso-Komagatake", slug: "kiso-komagatake", lat: 35.7890, lon: 137.8040, summitM: 2956, prominenceM: 1300, valleyM: 1000, range: "Kiso Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Yatsugatake", slug: "yatsugatake", lat: 35.9710, lon: 138.3700, summitM: 2899, prominenceM: 1200, valleyM: 1000, range: "Yatsugatake", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["aka-dake"] },
+
+  // ---- The active volcanoes ----
+  { name: "Asama", slug: "asama", lat: 36.4061, lon: 138.5231, summitM: 2568, prominenceM: 900, valleyM: 1000, range: "Honshu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["mount-asama"] },
+  { name: "Chokai", slug: "chokai", lat: 39.0990, lon: 140.0490, summitM: 2236, prominenceM: 2000, valleyM: 100, range: "Dewa", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["mount-chokai"] },
+  { name: "Sakurajima", slug: "sakurajima", lat: 31.5800, lon: 130.6570, summitM: 1117, prominenceM: 1117, valleyM: 5, range: "Kyushu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Kirishima", slug: "kirishima", lat: 31.9340, lon: 130.8620, summitM: 1700, prominenceM: 900, valleyM: 300, range: "Kyushu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["karakuni-dake"] },
+
+  // ---- Hokkaido, Chugoku & Shikoku highpoints ----
+  { name: "Asahi-dake", slug: "asahi-dake", lat: 43.6636, lon: 142.8544, summitM: 2291, prominenceM: 1891, valleyM: 500, range: "Daisetsuzan", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["daisetsuzan"] },
+  { name: "Mount Yotei", slug: "yotei", lat: 42.8267, lon: 140.8114, summitM: 1898, prominenceM: 1700, valleyM: 200, range: "Hokkaido", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["ezo-fuji"] },
+  { name: "Daisen", slug: "daisen", lat: 35.3710, lon: 133.5460, summitM: 1729, prominenceM: 1634, valleyM: 100, range: "Chugoku", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Ishizuchi", slug: "ishizuchi", lat: 33.7686, lon: 133.1147, summitM: 1982, prominenceM: 1745, valleyM: 300, range: "Shikoku", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+];
