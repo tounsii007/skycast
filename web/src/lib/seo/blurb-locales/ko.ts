@@ -3399,5 +3399,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "하이파 만안 산책로",
   "Red-Sea reef reserve": "홍해 산호초 보호구역",
   "Southern Eilat cove": "에일라트 남단 만",
+  "Ambergris-Caye lagoon bar": "앰버그리스 케이 석호 모래톱",
+  "Barrier-reef island sand": "산호초 모래섬",
+  "Nadi black-sand sunset bay": "난디 검은 모래 일몰 만",
+  "Moorea's best public sand": "모오레아 최고의 공공 해변",
+  "Maupiti wade-across lagoon": "걸어서 건너는 마우피티 석호",
+  "Tahiti white-sand cove": "타히티 백사장 작은 만",
+  "Table-Mountain view beach": "테이블마운틴 전망 해변",
+  "Garden-Route surf strand": "가든 루트 서핑 해변",
+  "Inhambane peninsula dunes": "이냠바느 반도 모래언덕",
+  "Calm Punta-del-Este bay": "잔잔한 푼타델에스테 만",
+  "Turquoise Atacama cove": "터콰이즈빛 아타카마 작은 만",
 };
 export default d;

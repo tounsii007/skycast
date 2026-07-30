@@ -3387,5 +3387,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Lối dạo ven vịnh Haifa",
   "Red-Sea reef reserve": "Khu bảo tồn rạn san hô Biển Đỏ",
   "Southern Eilat cove": "Vịnh nhỏ nam Eilat",
+  "Ambergris-Caye lagoon bar": "Doi cát đầm phá Ambergris Caye",
+  "Barrier-reef island sand": "Đảo cát rạn san hô chắn",
+  "Nadi black-sand sunset bay": "Vịnh hoàng hôn cát đen Nadi",
+  "Moorea's best public sand": "Bãi công cộng đẹp nhất Moorea",
+  "Maupiti wade-across lagoon": "Đầm phá lội qua Maupiti",
+  "Tahiti white-sand cove": "Vũng cát trắng Tahiti",
+  "Table-Mountain view beach": "Bãi biển ngắm Núi Bàn",
+  "Garden-Route surf strand": "Bãi lướt sóng Garden Route",
+  "Inhambane peninsula dunes": "Đồi cát bán đảo Inhambane",
+  "Calm Punta-del-Este bay": "Vịnh lặng Punta del Este",
+  "Turquoise Atacama cove": "Vũng biển xanh ngọc Atacama",
 };
 export default d;

@@ -3403,5 +3403,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "ハイファの湾岸プロムナード",
   "Red-Sea reef reserve": "紅海のサンゴ礁保護区",
   "Southern Eilat cove": "エイラート南端の入り江",
+  "Ambergris-Caye lagoon bar": "アンバーグリス・キーの砂州ラグーン",
+  "Barrier-reef island sand": "バリアリーフの砂の島",
+  "Nadi black-sand sunset bay": "ナンディの黒砂サンセット湾",
+  "Moorea's best public sand": "モーレア随一の公共ビーチ",
+  "Maupiti wade-across lagoon": "歩いて渡れるマウピティのラグーン",
+  "Tahiti white-sand cove": "タヒチの白砂の入り江",
+  "Table-Mountain view beach": "テーブルマウンテンを望むビーチ",
+  "Garden-Route surf strand": "ガーデンルートのサーフビーチ",
+  "Inhambane peninsula dunes": "イニャンバネ半島の砂丘",
+  "Calm Punta-del-Este bay": "穏やかなプンタ・デル・エステ湾",
+  "Turquoise Atacama cove": "ターコイズブルーのアタカマの入り江",
 };
 export default d;

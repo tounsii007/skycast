@@ -3388,5 +3388,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Flóastrandgata í Haifa",
   "Red-Sea reef reserve": "Rifjafriðland við Rauðahafið",
   "Southern Eilat cove": "Vík syðst í Eilat",
+  "Ambergris-Caye lagoon bar": "Sandrif í lóni við Ambergris Caye",
+  "Barrier-reef island sand": "Sandey á kóralrifinu",
+  "Nadi black-sand sunset bay": "Svartsands-sólsetursvík við Nadi",
+  "Moorea's best public sand": "Besta almenningsströnd Moorea",
+  "Maupiti wade-across lagoon": "Vaðlón á Maupiti",
+  "Tahiti white-sand cove": "Hvítsandsvík á Tahítí",
+  "Table-Mountain view beach": "Strönd með útsýni til Taflfjalls",
+  "Garden-Route surf strand": "Brimströnd á Garden Route",
+  "Inhambane peninsula dunes": "Sandöldur á Inhambane-skaganum",
+  "Calm Punta-del-Este bay": "Kyrr vík við Punta del Este",
+  "Turquoise Atacama cove": "Túrkíslituð Atacama-vík",
 };
 export default d;

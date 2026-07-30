@@ -3393,5 +3393,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Haifas līča promenāde",
   "Red-Sea reef reserve": "Sarkanās jūras rifu rezervāts",
   "Southern Eilat cove": "Līcis Eilatas dienvidos",
+  "Ambergris-Caye lagoon bar": "Ambergris Caye lagūnas sēre",
+  "Barrier-reef island sand": "Barjerrifa salas smiltis",
+  "Nadi black-sand sunset bay": "Nadi melnās smilts saulrieta līcis",
+  "Moorea's best public sand": "Moorea labākā publiskā smiltis",
+  "Maupiti wade-across lagoon": "Pārbrienama Maupiti lagūna",
+  "Tahiti white-sand cove": "Tahiti baltās smilts līcītis",
+  "Table-Mountain view beach": "Pludmale ar Galdakalna skatu",
+  "Garden-Route surf strand": "Garden Route sērfa pludmale",
+  "Inhambane peninsula dunes": "Inhambanes pussalas kāpas",
+  "Calm Punta-del-Este bay": "Mierīgais Punta del Este līcis",
+  "Turquoise Atacama cove": "Tirkīzzilais Atakamas līcītis",
 };
 export default d;

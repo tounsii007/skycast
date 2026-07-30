@@ -3390,5 +3390,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Zalivska promenada Haife",
   "Red-Sea reef reserve": "Grebenski rezervat Rdečega morja",
   "Southern Eilat cove": "Zaliv na jugu Eilata",
+  "Ambergris-Caye lagoon bar": "Plitvina lagune Ambergris Caye",
+  "Barrier-reef island sand": "Peščeni otoček koralnega grebena",
+  "Nadi black-sand sunset bay": "Črnopeščeni zaliv sončnih zahodov pri Nadiju",
+  "Moorea's best public sand": "Najlepša javna plaža Mooree",
+  "Maupiti wade-across lagoon": "Plitva laguna Maupiti za prebroditev",
+  "Tahiti white-sand cove": "Belopeščena zatoka Tahitija",
+  "Table-Mountain view beach": "Plaža s pogledom na Namizno goro",
+  "Garden-Route surf strand": "Surfarska plaža Garden Route",
+  "Inhambane peninsula dunes": "Sipine polotoka Inhambane",
+  "Calm Punta-del-Este bay": "Mirni zaliv Punta del Este",
+  "Turquoise Atacama cove": "Turkizna zatoka Atacame",
 };
 export default d;

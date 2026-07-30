@@ -3377,5 +3377,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Zálivová promenáda Haify",
   "Red-Sea reef reserve": "Útesová rezervácia Červeného mora",
   "Southern Eilat cove": "Zátoka na juhu Eilatu",
+  "Ambergris-Caye lagoon bar": "Plytčina lagúny Ambergris Caye",
+  "Barrier-reef island sand": "Piesočnatý ostrovček bariérového útesu",
+  "Nadi black-sand sunset bay": "Čiernopiesočnatá zátoka západov slnka pri Nadi",
+  "Moorea's best public sand": "Najlepšia verejná pláž Moorey",
+  "Maupiti wade-across lagoon": "Plytká lagúna Maupiti na prebrodenie",
+  "Tahiti white-sand cove": "Bielopiesočnatá zátoka Tahiti",
+  "Table-Mountain view beach": "Pláž s výhľadom na Stolovú horu",
+  "Garden-Route surf strand": "Surfová pláž Garden Route",
+  "Inhambane peninsula dunes": "Duny polostrova Inhambane",
+  "Calm Punta-del-Este bay": "Pokojná zátoka Punta del Este",
+  "Turquoise Atacama cove": "Tyrkysová zátoka Atacamy",
 };
 export default d;

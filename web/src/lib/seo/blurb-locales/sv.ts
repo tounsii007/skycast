@@ -3359,5 +3359,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Vikpromenad i Haifa",
   "Red-Sea reef reserve": "Revreservat vid Röda havet",
   "Southern Eilat cove": "Vik i södra Eilat",
+  "Ambergris-Caye lagoon bar": "Lagunsandbank vid Ambergris Caye",
+  "Barrier-reef island sand": "Sandö vid barriärrevet",
+  "Nadi black-sand sunset bay": "Svartsandsbukt med solnedgång vid Nadi",
+  "Moorea's best public sand": "Mooreas bästa allmänna strand",
+  "Maupiti wade-across lagoon": "Vadbar lagun på Maupiti",
+  "Tahiti white-sand cove": "Vitsandsvik på Tahiti",
+  "Table-Mountain view beach": "Strand med utsikt över Taffelberget",
+  "Garden-Route surf strand": "Surfstrand vid Garden Route",
+  "Inhambane peninsula dunes": "Sanddyner på Inhambanehalvön",
+  "Calm Punta-del-Este bay": "Lugn vik vid Punta del Este",
+  "Turquoise Atacama cove": "Turkos Atacamavik",
 };
 export default d;

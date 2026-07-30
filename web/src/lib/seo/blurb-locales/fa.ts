@@ -3404,5 +3404,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "گردشگاه خلیج حیفا",
   "Red-Sea reef reserve": "ذخیره‌گاه صخره‌های دریای سرخ",
   "Southern Eilat cove": "خلیج جنوب ایلات",
+  "Ambergris-Caye lagoon bar": "پشته شنی تالاب آمبرگریس کای",
+  "Barrier-reef island sand": "شن جزیره صخره‌ای ساحلی",
+  "Nadi black-sand sunset bay": "خلیج شن سیاه نادی",
+  "Moorea's best public sand": "بهترین ساحل عمومی موریا",
+  "Maupiti wade-across lagoon": "تالاب کم‌عمق ماوپیتی",
+  "Tahiti white-sand cove": "خلیجک شن سفید تاهیتی",
+  "Table-Mountain view beach": "ساحل با نمای تیبل ماونتن",
+  "Garden-Route surf strand": "ساحل موج‌سواری گاردن روت",
+  "Inhambane peninsula dunes": "تپه‌های شنی شبه‌جزیره اینهامبانه",
+  "Calm Punta-del-Este bay": "خلیج آرام پونتا دل استه",
+  "Turquoise Atacama cove": "خلیجک فیروزه‌ای آتاکاما",
 };
 export default d;

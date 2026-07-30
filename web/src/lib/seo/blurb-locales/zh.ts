@@ -3404,5 +3404,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "海法湾畔长廊",
   "Red-Sea reef reserve": "红海珊瑚礁保护区",
   "Southern Eilat cove": "埃拉特南端海湾",
+  "Ambergris-Caye lagoon bar": "安伯格里斯岛的潟湖沙洲",
+  "Barrier-reef island sand": "堡礁沙岛",
+  "Nadi black-sand sunset bay": "楠迪黑沙日落湾",
+  "Moorea's best public sand": "摩尔亚最佳公共海滩",
+  "Maupiti wade-across lagoon": "可涉水而过的毛皮蒂潟湖",
+  "Tahiti white-sand cove": "塔希提白沙小湾",
+  "Table-Mountain view beach": "眺望桌山的海滩",
+  "Garden-Route surf strand": "花园大道冲浪海滩",
+  "Inhambane peninsula dunes": "伊尼扬巴内半岛沙丘",
+  "Calm Punta-del-Este bay": "埃斯特角平静海湾",
+  "Turquoise Atacama cove": "阿塔卡马绿松石色小湾",
 };
 export default d;

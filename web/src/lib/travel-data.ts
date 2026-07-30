@@ -2959,6 +2959,25 @@ export const BEACHES: Destination[] = [
   { name: "Bat Galim (Haifa)", country: "Israel", countryCode: "IL", lat: 32.8300, lon: 34.9800, blurb: "Haifa bayfront promenade" },
   { name: "Coral Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.5060, lon: 34.9200, blurb: "Red-Sea reef reserve" },
   { name: "Princess Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.4900, lon: 34.9100, blurb: "Southern Eilat cove" },
+  // ——— Missing worldwide vacation beaches, batch 9 (reader-flagged gaps) ———
+  // Belize
+  { name: "Secret Beach (Ambergris Caye)", country: "Belize", countryCode: "BZ", lat: 17.9530, lon: -87.9670, blurb: "Ambergris-Caye lagoon bar" },
+  { name: "South Water Caye", country: "Belize", countryCode: "BZ", lat: 16.8130, lon: -88.0810, blurb: "Barrier-reef island sand" },
+  // Fiji
+  { name: "Wailoaloa Beach (Nadi)", country: "Fiji", countryCode: "FJ", lat: -17.7660, lon: 177.4210, blurb: "Nadi black-sand sunset bay" },
+  // French Polynesia
+  { name: "Temae Beach (Moorea)", country: "French Polynesia", countryCode: "PF", lat: -17.4970, lon: -149.7620, blurb: "Moorea's best public sand" },
+  { name: "Tereia Beach (Maupiti)", country: "French Polynesia", countryCode: "PF", lat: -16.4570, lon: -152.2670, blurb: "Maupiti wade-across lagoon" },
+  { name: "Plage de Maui (Tahiti)", country: "French Polynesia", countryCode: "PF", lat: -17.7530, lon: -149.2860, blurb: "Tahiti white-sand cove" },
+  // South Africa
+  { name: "Bloubergstrand", country: "South Africa", countryCode: "ZA", lat: -33.8110, lon: 18.4680, blurb: "Table-Mountain view beach" },
+  { name: "Wilderness Beach", country: "South Africa", countryCode: "ZA", lat: -34.0020, lon: 22.5830, blurb: "Garden-Route surf strand" },
+  // Mozambique
+  { name: "Barra Beach (Inhambane)", country: "Mozambique", countryCode: "MZ", lat: -23.7970, lon: 35.5350, blurb: "Inhambane peninsula dunes" },
+  // Uruguay
+  { name: "Playa Mansa (Punta del Este)", country: "Uruguay", countryCode: "UY", lat: -34.9490, lon: -54.9350, blurb: "Calm Punta-del-Este bay" },
+  // Chile
+  { name: "Playa La Virgen", country: "Chile", countryCode: "CL", lat: -26.2670, lon: -70.6730, blurb: "Turquoise Atacama cove" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is

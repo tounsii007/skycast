@@ -3391,5 +3391,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Promenada de pe malul golfului din Haifa",
   "Red-Sea reef reserve": "Rezervație de recif la Marea Roșie",
   "Southern Eilat cove": "Golful sudic al Eilatului",
+  "Ambergris-Caye lagoon bar": "Banc de nisip în laguna Ambergris Caye",
+  "Barrier-reef island sand": "Nisip de insuliță pe bariera de corali",
+  "Nadi black-sand sunset bay": "Golf cu nisip negru la apus, Nadi",
+  "Moorea's best public sand": "Cea mai frumoasă plajă publică din Moorea",
+  "Maupiti wade-across lagoon": "Laguna Maupiti de traversat pe jos",
+  "Tahiti white-sand cove": "Golfuleț cu nisip alb în Tahiti",
+  "Table-Mountain view beach": "Plajă cu vedere la Table Mountain",
+  "Garden-Route surf strand": "Plajă de surf pe Garden Route",
+  "Inhambane peninsula dunes": "Dune pe peninsula Inhambane",
+  "Calm Punta-del-Este bay": "Golf liniștit la Punta del Este",
+  "Turquoise Atacama cove": "Golfuleț turcoaz în Atacama",
 };
 export default d;

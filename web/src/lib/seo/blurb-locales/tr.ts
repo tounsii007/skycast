@@ -3373,5 +3373,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Hayfa körfez sahil promenadı",
   "Red-Sea reef reserve": "Kızıldeniz resif koruma alanı",
   "Southern Eilat cove": "Güney Eylat koyu",
+  "Ambergris-Caye lagoon bar": "Ambergris Caye lagün kumsalı",
+  "Barrier-reef island sand": "Set resifi adası kumu",
+  "Nadi black-sand sunset bay": "Nadi siyah kumlu gün batımı koyu",
+  "Moorea's best public sand": "Moorea'nın en iyi halka açık kumsalı",
+  "Maupiti wade-across lagoon": "Yürüyerek geçilen Maupiti lagünü",
+  "Tahiti white-sand cove": "Tahiti beyaz kumlu koyu",
+  "Table-Mountain view beach": "Table Mountain manzaralı plaj",
+  "Garden-Route surf strand": "Garden Route sörf plajı",
+  "Inhambane peninsula dunes": "Inhambane yarımadası kumulları",
+  "Calm Punta-del-Este bay": "Sakin Punta del Este koyu",
+  "Turquoise Atacama cove": "Turkuaz Atacama koyu",
 };
 export default d;

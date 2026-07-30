@@ -3371,5 +3371,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Paseo junto a la bahía de Haifa",
   "Red-Sea reef reserve": "Reserva coralina del mar Rojo",
   "Southern Eilat cove": "Cala del sur de Eilat",
+  "Ambergris-Caye lagoon bar": "Banco de arena de la laguna de Ambergris Caye",
+  "Barrier-reef island sand": "Arena de cayo en la barrera de coral",
+  "Nadi black-sand sunset bay": "Bahía de arena negra al atardecer, Nadi",
+  "Moorea's best public sand": "La mejor playa pública de Moorea",
+  "Maupiti wade-across lagoon": "Laguna de Maupiti para cruzar a pie",
+  "Tahiti white-sand cove": "Cala de arena blanca en Tahití",
+  "Table-Mountain view beach": "Playa con vista a la Montaña de la Mesa",
+  "Garden-Route surf strand": "Playa de surf de la Garden Route",
+  "Inhambane peninsula dunes": "Dunas de la península de Inhambane",
+  "Calm Punta-del-Este bay": "Bahía tranquila de Punta del Este",
+  "Turquoise Atacama cove": "Cala turquesa de Atacama",
 };
 export default d;

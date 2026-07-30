@@ -3396,5 +3396,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Затокова набережна Хайфи",
   "Red-Sea reef reserve": "Рифовий заповідник Червоного моря",
   "Southern Eilat cove": "Бухта на півдні Ейлата",
+  "Ambergris-Caye lagoon bar": "Мілина лагуни Амбергріс-Кей",
+  "Barrier-reef island sand": "Піщаний острівець бар'єрного рифу",
+  "Nadi black-sand sunset bay": "Чорнопіщана затока заходів сонця біля Нанді",
+  "Moorea's best public sand": "Найкращий громадський пляж Мореа",
+  "Maupiti wade-across lagoon": "Мілка лагуна Маупіті для переходу вбрід",
+  "Tahiti white-sand cove": "Білопіщана бухта Таїті",
+  "Table-Mountain view beach": "Пляж із видом на Столову гору",
+  "Garden-Route surf strand": "Серф-пляж Гарден-Рут",
+  "Inhambane peninsula dunes": "Дюни півострова Іньямбане",
+  "Calm Punta-del-Este bay": "Тиха затока Пунта-дель-Есте",
+  "Turquoise Atacama cove": "Бірюзова бухта Атаками",
 };
 export default d;

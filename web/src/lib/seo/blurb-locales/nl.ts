@@ -3374,5 +3374,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Baaipromenade in Haifa",
   "Red-Sea reef reserve": "Rifreservaat aan de Rode Zee",
   "Southern Eilat cove": "Baai in het zuiden van Eilat",
+  "Ambergris-Caye lagoon bar": "Lagunezandbank bij Ambergris Caye",
+  "Barrier-reef island sand": "Zandeiland aan het barrièrerif",
+  "Nadi black-sand sunset bay": "Zwartzand-zonsondergangbaai bij Nadi",
+  "Moorea's best public sand": "Moorea's beste openbare strand",
+  "Maupiti wade-across lagoon": "Doorwaadbare lagune van Maupiti",
+  "Tahiti white-sand cove": "Witzandbaai op Tahiti",
+  "Table-Mountain view beach": "Strand met uitzicht op de Tafelberg",
+  "Garden-Route surf strand": "Surfstrand aan de Garden Route",
+  "Inhambane peninsula dunes": "Duinen van het schiereiland Inhambane",
+  "Calm Punta-del-Este bay": "Rustige baai van Punta del Este",
+  "Turquoise Atacama cove": "Turquoise Atacama-baai",
 };
 export default d;

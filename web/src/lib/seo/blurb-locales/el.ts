@@ -3403,5 +3403,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Παραλιακός περίπατος κόλπου Χάιφα",
   "Red-Sea reef reserve": "Θαλάσσιο πάρκο υφάλων Ερυθράς",
   "Southern Eilat cove": "Νότιος όρμος Εϊλάτ",
+  "Ambergris-Caye lagoon bar": "Αμμοσύρτη λιμνοθάλασσας Ambergris Caye",
+  "Barrier-reef island sand": "Άμμος νησιού στον φραγματικό ύφαλο",
+  "Nadi black-sand sunset bay": "Κόλπος με μαύρη άμμο στο Nadi",
+  "Moorea's best public sand": "Η καλύτερη δημόσια παραλία της Moorea",
+  "Maupiti wade-across lagoon": "Ρηχή λιμνοθάλασσα της Maupiti",
+  "Tahiti white-sand cove": "Όρμος με λευκή άμμο στην Tahiti",
+  "Table-Mountain view beach": "Παραλία με θέα στο Table Mountain",
+  "Garden-Route surf strand": "Παραλία σέρφινγκ στην Garden Route",
+  "Inhambane peninsula dunes": "Αμμόλοφοι της χερσονήσου Inhambane",
+  "Calm Punta-del-Este bay": "Ήρεμος κόλπος στην Punta del Este",
+  "Turquoise Atacama cove": "Τιρκουάζ όρμος στην Atacama",
 };
 export default d;

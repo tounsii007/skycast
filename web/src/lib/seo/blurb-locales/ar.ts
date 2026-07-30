@@ -3404,5 +3404,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "كورنيش خليج حيفا",
   "Red-Sea reef reserve": "محمية شعاب البحر الأحمر",
   "Southern Eilat cove": "خليج جنوب إيلات",
+  "Ambergris-Caye lagoon bar": "حاجز رملي في بحيرة أمبرغريس كاي",
+  "Barrier-reef island sand": "رمال جزيرة الحاجز المرجاني",
+  "Nadi black-sand sunset bay": "خليج الرمال السوداء عند نادي",
+  "Moorea's best public sand": "أفضل شاطئ عام في موريا",
+  "Maupiti wade-across lagoon": "بحيرة موبيتي الضحلة للخوض",
+  "Tahiti white-sand cove": "خليج الرمال البيضاء في تاهيتي",
+  "Table-Mountain view beach": "شاطئ بإطلالة على تيبل ماونتن",
+  "Garden-Route surf strand": "شاطئ ركوب الأمواج في غاردن روت",
+  "Inhambane peninsula dunes": "كثبان شبه جزيرة إنهامباني",
+  "Calm Punta-del-Este bay": "خليج بونتا ديل إستي الهادئ",
+  "Turquoise Atacama cove": "خليج أتاكاما الفيروزي",
 };
 export default d;

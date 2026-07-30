@@ -3377,5 +3377,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Haifan lahtirantakatu",
   "Red-Sea reef reserve": "Punaisenmeren riuttasuojelualue",
   "Southern Eilat cove": "Etelä-Eilatin poukama",
+  "Ambergris-Caye lagoon bar": "Ambergris Cayen laguunisärkkä",
+  "Barrier-reef island sand": "Valliriutan saarihiekka",
+  "Nadi black-sand sunset bay": "Nadin mustan hiekan auringonlaskulahti",
+  "Moorea's best public sand": "Moorean paras yleinen hiekka",
+  "Maupiti wade-across lagoon": "Kahlattava Maupitin laguuni",
+  "Tahiti white-sand cove": "Tahitin valkohiekkainen poukama",
+  "Table-Mountain view beach": "Taffelbergin näköalaranta",
+  "Garden-Route surf strand": "Garden Routen surffiranta",
+  "Inhambane peninsula dunes": "Inhambanen niemimaan dyynit",
+  "Calm Punta-del-Este bay": "Tyyni Punta del Esten lahti",
+  "Turquoise Atacama cove": "Turkoosi Atacaman poukama",
 };
 export default d;

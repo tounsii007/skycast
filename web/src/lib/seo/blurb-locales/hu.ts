@@ -3383,5 +3383,16 @@ const d: BlurbDict = {
   "Haifa bayfront promenade": "Haifai öbölparti sétány",
   "Red-Sea reef reserve": "Vörös-tengeri zátonyrezervátum",
   "Southern Eilat cove": "Dél-eilati öböl",
+  "Ambergris-Caye lagoon bar": "Ambergris Caye-i lagúnazátony",
+  "Barrier-reef island sand": "Gátzátony-szigeti homok",
+  "Nadi black-sand sunset bay": "Nadi fekete homokos naplementeöböl",
+  "Moorea's best public sand": "Moorea legjobb nyilvános homokja",
+  "Maupiti wade-across lagoon": "Átgázolható Maupiti-lagúna",
+  "Tahiti white-sand cove": "Tahiti fehérhomokos öböl",
+  "Table-Mountain view beach": "Asztalhegyre néző strand",
+  "Garden-Route surf strand": "Garden Route-i szörfstrand",
+  "Inhambane peninsula dunes": "Inhambane-félszigeti dűnék",
+  "Calm Punta-del-Este bay": "Nyugodt Punta del Este-i öböl",
+  "Turquoise Atacama cove": "Türkizkék Atacama-öböl",
 };
 export default d;
