@@ -26,6 +26,7 @@ import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
+import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
@@ -37,6 +38,7 @@ import { continentParams, countryParams } from "@/lib/seo/mountains-region";
 import { beachContinentParams, beachCountryParams } from "@/lib/seo/beach-region";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
+import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
@@ -121,6 +123,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     localizable.add(`/best-weather/${s}`);
     const cc = countryCcFromSlug(s);
     if (cc && (countsByCountry[cc] ?? 0) >= 5) bestWeather.push(`/weather-records/${s}`);
+    // Per-country official warnings page — only EUMETNET/Meteoalarm members (one national feed).
+    if (cc && cc in MA) bestWeather.push(`/severe-weather/${s}`);
   }
   for (const a of ACTIVITIES) bestWeather.push(`/best-weather-for-${a}`);
 
@@ -372,6 +376,10 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
   if (/^\/weather-news\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasNewsLocale);
+  // Per-city outdoor activity scores (/outdoor-weather/<country>/<city>): gate on its OWN
+  // translated-locale set so a language is advertised only once its native outdoor.* copy lands
+  // (matches outdoorWeatherMetadata).
+  if (path.startsWith("/outdoor-weather/")) return localizedHreflang(path, siteUrl, hasOutdoorLocale);
   // Air-quality-history gates on its OWN authored-translation set (AIR_HISTORY_TRANSLATED):
   // untranslated languages canonicalise back to English, so only English (+ x-default) and the
   // authored locales are advertised — mirroring exactly the page's generateMetadata cluster.

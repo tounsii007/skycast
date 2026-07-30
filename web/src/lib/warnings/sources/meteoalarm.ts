@@ -52,6 +52,48 @@ function maFeedUrl(slug: string): string {
     : `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`;
 }
 
+/**
+ * Parse ALL currently-active warnings from a national Meteoalarm Atom feed (no point filtering) —
+ * the data behind the per-country /severe-weather/<country> page. Pure (xml + now in) so it
+ * unit-tests without a network. Deduped by area+event; onset/expiry window matches meteoalarm().
+ */
+export function parseMeteoalarmCountry(xml: string, now: number): Warn[] {
+  const out: Warn[] = [];
+  const seen = new Set<string>();
+  for (const e of xml.split("<entry>").slice(1)) {
+    const expires = Date.parse(grab(e, /<cap:expires>([^<]*)</));
+    const onset = Date.parse(grab(e, /<cap:onset>([^<]*)</));
+    if (Number.isFinite(expires) && expires < now) continue;
+    if (Number.isFinite(onset) && onset > now + 36 * 3600_000) continue;
+    const area = grab(e, /<cap:areaDesc>([^<]*)</);
+    const event = grab(e, /<cap:event>([^<]*)</);
+    const key = `${area}|${event}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const title = grab(e, /<title>([^<]*)</);
+    out.push({
+      id: grab(e, /<cap:identifier>([^<]*)</) || key,
+      severity: sevFromColor(title) ?? sevFromWord(grab(e, /<cap:severity>([^<]*)</)),
+      icon: iconFor(`${event} ${title}`),
+      title: title.replace(/\s+issued for[\s\S]*$/i, "").trim() || event,
+      detail: area ? `${area} — ${event}` : event,
+      source: "Meteoalarm",
+      kind: classifyWarnKind(`${event} ${title}`),
+      area,
+    });
+  }
+  return finalize(out);
+}
+
+/** Fetch every active warning for a EUMETNET member country (one national feed). [] if not a
+ *  member or on any failure. */
+export async function meteoalarmCountry(country: string, signal?: AbortSignal): Promise<Warn[]> {
+  const slug = MA[country];
+  if (!slug) return [];
+  const xml = await cachedText(maFeedUrl(slug), { signal });
+  return parseMeteoalarmCountry(xml, Date.now());
+}
+
 export async function meteoalarm(ctx: WarnCtx): Promise<Warn[]> {
   const slug = MA[ctx.country];
   if (!slug) return [];
