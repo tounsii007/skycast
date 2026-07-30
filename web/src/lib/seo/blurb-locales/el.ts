@@ -3414,5 +3414,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Αμμόλοφοι της χερσονήσου Inhambane",
   "Calm Punta-del-Este bay": "Ήρεμος κόλπος στην Punta del Este",
   "Turquoise Atacama cove": "Τιρκουάζ όρμος στην Atacama",
+  "Israel's only ski slopes": "Οι μοναδικές πίστες σκι του Ισραήλ",
+  "Thrice-holy old city": "Τρισάγια παλιά πόλη",
+  "Crusader-walled port": "Σταυροφορικό τειχισμένο λιμάνι",
+  "Galilean pilgrimage town": "Προσκυνηματική πόλη της Γαλιλαίας",
+  "Sea of Galilee shore": "Ακτή της Λίμνης Γεννησαρέτ",
+  "Port, refineries and tech": "Λιμάνι, διυλιστήρια και τεχνολογία",
+  "Kabbalah hilltop town": "Πόλη της Καμπάλα σε λόφο",
+  "Mediterranean tech metropolis": "Μεσογειακή τεχνολογική μητρόπολη",
+  "Ancient holy capital": "Αρχαία ιερή πρωτεύουσα",
+  "Bay-city port and tech": "Πόλη κόλπου, λιμάνι και τεχνολογία",
+  "Arava desert heat": "Ζέστη της ερήμου Αραβά",
+  "Nonstop nightlife beach city": "Παραλιακή πόλη με ασταμάτητη νυχτερινή ζωή",
 };
 export default d;

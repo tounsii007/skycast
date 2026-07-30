@@ -3414,5 +3414,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Дюните на полуостров Иньямбане",
   "Calm Punta-del-Este bay": "Спокойният залив на Пунта-дел-Есте",
   "Turquoise Atacama cove": "Тюркоазен залив на Атакама",
+  "Israel's only ski slopes": "Единствените ски писти в Израел",
+  "Thrice-holy old city": "Три пъти свещен стар град",
+  "Crusader-walled port": "Пристанище в кръстоносни стени",
+  "Galilean pilgrimage town": "Галилейски поклоннически град",
+  "Sea of Galilee shore": "Брегът на Галилейското езеро",
+  "Port, refineries and tech": "Пристанище, рафинерии и технологии",
+  "Kabbalah hilltop town": "Кабалистичен град на хълм",
+  "Mediterranean tech metropolis": "Средиземноморска технологична метрополия",
+  "Ancient holy capital": "Древна свещена столица",
+  "Bay-city port and tech": "Пристанище и технологии в залива",
+  "Arava desert heat": "Жегата на пустиня Арава",
+  "Nonstop nightlife beach city": "Крайморски град с непрестанен нощен живот",
 };
 export default d;

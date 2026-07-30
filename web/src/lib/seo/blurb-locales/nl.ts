@@ -3385,5 +3385,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Duinen van het schiereiland Inhambane",
   "Calm Punta-del-Este bay": "Rustige baai van Punta del Este",
   "Turquoise Atacama cove": "Turquoise Atacama-baai",
+  "Israel's only ski slopes": "Israëls enige skipistes",
+  "Thrice-holy old city": "Drievoudig heilige oude stad",
+  "Crusader-walled port": "Ommuurde kruisvaardershaven",
+  "Galilean pilgrimage town": "Galilese bedevaartsstad",
+  "Sea of Galilee shore": "Oever van het Meer van Galilea",
+  "Port, refineries and tech": "Haven, raffinaderijen en tech",
+  "Kabbalah hilltop town": "Kabbala-bergstadje",
+  "Mediterranean tech metropolis": "Mediterrane tech-metropool",
+  "Ancient holy capital": "Oude heilige hoofdstad",
+  "Bay-city port and tech": "Baaistad, haven en tech",
+  "Arava desert heat": "Arava-woestijnhitte",
+  "Nonstop nightlife beach city": "Strandstad met non-stop nachtleven",
 };
 export default d;

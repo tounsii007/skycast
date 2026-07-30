@@ -3389,5 +3389,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Wydmy półwyspu Inhambane",
   "Calm Punta-del-Este bay": "Spokojna zatoka Punta del Este",
   "Turquoise Atacama cove": "Turkusowa zatoczka Atacamy",
+  "Israel's only ski slopes": "Jedyne stoki narciarskie w Izraelu",
+  "Thrice-holy old city": "Trzykroć święte stare miasto",
+  "Crusader-walled port": "Port w murach krzyżowców",
+  "Galilean pilgrimage town": "Galilejskie miasto pielgrzymkowe",
+  "Sea of Galilee shore": "Brzeg Jeziora Galilejskiego",
+  "Port, refineries and tech": "Port, rafinerie i technologie",
+  "Kabbalah hilltop town": "Miasteczko kabały na wzgórzu",
+  "Mediterranean tech metropolis": "Śródziemnomorska metropolia technologii",
+  "Ancient holy capital": "Starożytna święta stolica",
+  "Bay-city port and tech": "Port i technologie miasta nad zatoką",
+  "Arava desert heat": "Upał pustyni Arawa",
+  "Nonstop nightlife beach city": "Nadmorskie miasto niekończącego się nocnego życia",
 };
 export default d;

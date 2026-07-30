@@ -3410,5 +3410,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "이냠바느 반도 모래언덕",
   "Calm Punta-del-Este bay": "잔잔한 푼타델에스테 만",
   "Turquoise Atacama cove": "터콰이즈빛 아타카마 작은 만",
+  "Israel's only ski slopes": "이스라엘 유일의 스키장",
+  "Thrice-holy old city": "세 종교의 성지 구시가",
+  "Crusader-walled port": "십자군 성벽의 항구",
+  "Galilean pilgrimage town": "갈릴리의 순례 도시",
+  "Sea of Galilee shore": "갈릴리 호숫가 마을",
+  "Port, refineries and tech": "항구, 정유소, 기술",
+  "Kabbalah hilltop town": "카발라의 언덕 마을",
+  "Mediterranean tech metropolis": "지중해의 기술 대도시",
+  "Ancient holy capital": "고대의 성스러운 수도",
+  "Bay-city port and tech": "만안 도시의 항구와 기술",
+  "Arava desert heat": "아라바 사막의 열기",
+  "Nonstop nightlife beach city": "밤이 끝없는 해변 도시",
 };
 export default d;

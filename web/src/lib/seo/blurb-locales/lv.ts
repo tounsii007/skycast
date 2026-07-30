@@ -3404,5 +3404,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Inhambanes pussalas kāpas",
   "Calm Punta-del-Este bay": "Mierīgais Punta del Este līcis",
   "Turquoise Atacama cove": "Tirkīzzilais Atakamas līcītis",
+  "Israel's only ski slopes": "Vienīgās slēpošanas nogāzes Izraēlā",
+  "Thrice-holy old city": "Trīskārt svētā vecpilsēta",
+  "Crusader-walled port": "Osta krustnešu mūros",
+  "Galilean pilgrimage town": "Galilejas svētceļnieku pilsēta",
+  "Sea of Galilee shore": "Galilejas jūras krasts",
+  "Port, refineries and tech": "Osta, naftas pārstrāde un tehnoloģijas",
+  "Kabbalah hilltop town": "Kabalas pilsētiņa kalnā",
+  "Mediterranean tech metropolis": "Vidusjūras tehnoloģiju metropole",
+  "Ancient holy capital": "Senā svētā galvaspilsēta",
+  "Bay-city port and tech": "Līča pilsētas osta un tehnoloģijas",
+  "Arava desert heat": "Aravas tuksneša karstums",
+  "Nonstop nightlife beach city": "Nepārtrauktas naktsdzīves piejūras pilsēta",
 };
 export default d;

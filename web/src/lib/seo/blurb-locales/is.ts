@@ -3399,5 +3399,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Sandöldur á Inhambane-skaganum",
   "Calm Punta-del-Este bay": "Kyrr vík við Punta del Este",
   "Turquoise Atacama cove": "Túrkíslituð Atacama-vík",
+  "Israel's only ski slopes": "Einu skíðabrekkur Ísraels",
+  "Thrice-holy old city": "Þríheilög gamla borg",
+  "Crusader-walled port": "Múrgirt krossfarahöfn",
+  "Galilean pilgrimage town": "Galílverskur pílagrímsbær",
+  "Sea of Galilee shore": "Strönd Galíleuvatns",
+  "Port, refineries and tech": "Höfn, olíuhreinsun og tækni",
+  "Kabbalah hilltop town": "Kabbala-fjallabær",
+  "Mediterranean tech metropolis": "Tæknistórborg við Miðjarðarhaf",
+  "Ancient holy capital": "Forn helg höfuðborg",
+  "Bay-city port and tech": "Flóaborg, höfn og tækni",
+  "Arava desert heat": "Hiti Arava-eyðimerkur",
+  "Nonstop nightlife beach city": "Strandborg með stanslaust næturlíf",
 };
 export default d;

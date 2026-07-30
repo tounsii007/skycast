@@ -329,8 +329,11 @@ describe("regions", () => {
     expect(unmapped).toEqual([]);
   });
 
-  it("never excludes a city from Israel by region (IL is absent from the data by design)", () => {
-    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(false);
+  it("includes Israel (IL), maps it to Asia, and keeps it out of the Arab overlay", () => {
+    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(true);
+    expect(continentOf("IL")).toBe("AS");
+    expect(inRegion("IL", "asia")).toBe(true);
+    expect(inRegion("IL", "arab")).toBe(false);
   });
 
   it("'worldwide' matches every country", () => {

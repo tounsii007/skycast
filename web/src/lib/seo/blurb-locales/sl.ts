@@ -3401,5 +3401,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Sipine polotoka Inhambane",
   "Calm Punta-del-Este bay": "Mirni zaliv Punta del Este",
   "Turquoise Atacama cove": "Turkizna zatoka Atacame",
+  "Israel's only ski slopes": "Edino smučišče v Izraelu",
+  "Thrice-holy old city": "Trikrat sveto staro mesto",
+  "Crusader-walled port": "Pristanišče v križarskem obzidju",
+  "Galilean pilgrimage town": "Galilejsko romarsko mesto",
+  "Sea of Galilee shore": "Obala Galilejskega jezera",
+  "Port, refineries and tech": "Pristanišče, rafinerije in tehnologija",
+  "Kabbalah hilltop town": "Kabalistično mesto na hribu",
+  "Mediterranean tech metropolis": "Sredozemska tehnološka metropola",
+  "Ancient holy capital": "Starodavna sveta prestolnica",
+  "Bay-city port and tech": "Pristanišče in tehnologija mesta ob zalivu",
+  "Arava desert heat": "Vročina puščave Arava",
+  "Nonstop nightlife beach city": "Obmorsko mesto neustavljivega nočnega življenja",
 };
 export default d;

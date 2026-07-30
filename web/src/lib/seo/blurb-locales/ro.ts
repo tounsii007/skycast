@@ -3402,5 +3402,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Dune pe peninsula Inhambane",
   "Calm Punta-del-Este bay": "Golf liniștit la Punta del Este",
   "Turquoise Atacama cove": "Golfuleț turcoaz în Atacama",
+  "Israel's only ski slopes": "Singurele pârtii de schi din Israel",
+  "Thrice-holy old city": "Oraș vechi de trei ori sfânt",
+  "Crusader-walled port": "Port fortificat al cruciaților",
+  "Galilean pilgrimage town": "Oraș de pelerinaj în Galileea",
+  "Sea of Galilee shore": "Țărmul Mării Galileei",
+  "Port, refineries and tech": "Port, rafinării și tehnologie",
+  "Kabbalah hilltop town": "Orășel al Cabalei pe deal",
+  "Mediterranean tech metropolis": "Metropolă tehnologică mediteraneană",
+  "Ancient holy capital": "Veche capitală sfântă",
+  "Bay-city port and tech": "Oraș-golf, port și tehnologie",
+  "Arava desert heat": "Arșița deșertului Arava",
+  "Nonstop nightlife beach city": "Oraș de plajă cu viață de noapte non-stop",
 };
 export default d;

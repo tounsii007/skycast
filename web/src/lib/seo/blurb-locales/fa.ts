@@ -3415,5 +3415,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "تپه‌های شنی شبه‌جزیره اینهامبانه",
   "Calm Punta-del-Este bay": "خلیج آرام پونتا دل استه",
   "Turquoise Atacama cove": "خلیجک فیروزه‌ای آتاکاما",
+  "Israel's only ski slopes": "تنها پیست‌های اسکی اسرائیل",
+  "Thrice-holy old city": "شهر کهن سه‌بار مقدس",
+  "Crusader-walled port": "بندر با حصار صلیبی",
+  "Galilean pilgrimage town": "شهر زیارتی جلیل",
+  "Sea of Galilee shore": "ساحل دریاچه طبریه",
+  "Port, refineries and tech": "بندر، پالایشگاه و فناوری",
+  "Kabbalah hilltop town": "شهر تپه‌ای کابالا",
+  "Mediterranean tech metropolis": "کلان‌شهر فناوری مدیترانه‌ای",
+  "Ancient holy capital": "پایتخت کهن و مقدس",
+  "Bay-city port and tech": "شهر خلیجی، بندر و فناوری",
+  "Arava desert heat": "گرمای صحرای عربه",
+  "Nonstop nightlife beach city": "شهر ساحلی با شب‌زنده‌داری بی‌وقفه",
 };
 export default d;

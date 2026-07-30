@@ -3384,5 +3384,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Inhambane yarımadası kumulları",
   "Calm Punta-del-Este bay": "Sakin Punta del Este koyu",
   "Turquoise Atacama cove": "Turkuaz Atacama koyu",
+  "Israel's only ski slopes": "İsrail'in tek kayak pistleri",
+  "Thrice-holy old city": "Üç kez kutsal eski şehir",
+  "Crusader-walled port": "Haçlı surlu liman",
+  "Galilean pilgrimage town": "Celile hac kasabası",
+  "Sea of Galilee shore": "Celile Denizi kıyısı",
+  "Port, refineries and tech": "Liman, rafineriler ve teknoloji",
+  "Kabbalah hilltop town": "Kabala tepe kasabası",
+  "Mediterranean tech metropolis": "Akdeniz teknoloji metropolü",
+  "Ancient holy capital": "Kadim kutsal başkent",
+  "Bay-city port and tech": "Körfez kenti limanı ve teknoloji",
+  "Arava desert heat": "Arava çölü sıcağı",
+  "Nonstop nightlife beach city": "Gece hayatı bitmeyen sahil şehri",
 };
 export default d;

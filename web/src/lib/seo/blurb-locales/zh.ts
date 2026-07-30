@@ -3415,5 +3415,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "伊尼扬巴内半岛沙丘",
   "Calm Punta-del-Este bay": "埃斯特角平静海湾",
   "Turquoise Atacama cove": "阿塔卡马绿松石色小湾",
+  "Israel's only ski slopes": "以色列唯一的滑雪场",
+  "Thrice-holy old city": "三教圣地老城",
+  "Crusader-walled port": "十字军城墙环绕的港口",
+  "Galilean pilgrimage town": "加利利的朝圣之城",
+  "Sea of Galilee shore": "加利利海之滨",
+  "Port, refineries and tech": "港口、炼油厂与科技",
+  "Kabbalah hilltop town": "卡巴拉山城",
+  "Mediterranean tech metropolis": "地中海科技都会",
+  "Ancient holy capital": "古老的圣都",
+  "Bay-city port and tech": "海湾港城与科技",
+  "Arava desert heat": "阿拉瓦沙漠的酷热",
+  "Nonstop nightlife beach city": "夜生活不夜的海滨之城",
 };
 export default d;

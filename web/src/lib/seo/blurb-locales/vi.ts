@@ -3398,5 +3398,17 @@ const d: BlurbDict = {
   "Inhambane peninsula dunes": "Đồi cát bán đảo Inhambane",
   "Calm Punta-del-Este bay": "Vịnh lặng Punta del Este",
   "Turquoise Atacama cove": "Vũng biển xanh ngọc Atacama",
+  "Israel's only ski slopes": "Khu trượt tuyết duy nhất của Israel",
+  "Thrice-holy old city": "Phố cổ thiêng của ba tôn giáo",
+  "Crusader-walled port": "Cảng tường thành Thập Tự Chinh",
+  "Galilean pilgrimage town": "Thị trấn hành hương xứ Galilee",
+  "Sea of Galilee shore": "Bờ Biển hồ Galilee",
+  "Port, refineries and tech": "Cảng, nhà máy lọc dầu và công nghệ",
+  "Kabbalah hilltop town": "Thị trấn Kabbalah trên đồi",
+  "Mediterranean tech metropolis": "Đô thị công nghệ Địa Trung Hải",
+  "Ancient holy capital": "Cố đô linh thiêng",
+  "Bay-city port and tech": "Thành phố vịnh: cảng và công nghệ",
+  "Arava desert heat": "Cái nóng sa mạc Arava",
+  "Nonstop nightlife beach city": "Thành phố biển tiệc tùng thâu đêm",
 };
 export default d;

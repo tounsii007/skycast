@@ -348,9 +348,9 @@ const OCEANIA_CC = new Set([
 ]);
 
 // The 22 Arab League members — a cross-continent overlay spanning Western Asia
-// and North Africa. Israel (IL) is excluded from the travel data entirely by
-// design and is not in any list here; Palestine (PS) is included for correctness
-// but never appears in the data.
+// and North Africa. Israel (IL) is not an Arab-League member, so it is absent
+// here even though it now appears in the travel data (it maps to Asia via
+// continentOf). Palestine (PS) is included for correctness.
 const ARAB_CC = new Set([
   "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY", "MA", "MR", "OM", "PS", "QA",
   "SA", "SD", "SO", "SY", "TN", "YE",
