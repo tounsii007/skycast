@@ -9,6 +9,8 @@ import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
+import { isIsoDate } from "@/lib/history-day";
+import { HistoryDateView, historyDateMetadata } from "@/components/seo/HistoryDateView";
 import { hasHistoryData } from "@/lib/seo/data-quality";
 import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
@@ -37,13 +39,21 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return await topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 
+/** Split a trailing ISO date off the slug: /weather-history/<city…>/<YYYY-MM-DD>. */
+function splitDate(slug: string[]): { citySegs: string[]; date: string | null } {
+  const last = slug[slug.length - 1];
+  return slug.length >= 2 && isIsoDate(last) ? { citySegs: slug.slice(0, -1), date: last } : { citySegs: slug, date: null };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const { citySegs, date } = splitDate(slug);
   // resolveCityLoose (Java) MISSES Intl-vs-Java country-slug mismatches (congo-kinshasa,
   // turkiye, …); resolveCityServer recovers them deterministically so the history page
   // resolves for the same places the weather page does (no 404 mismatch).
-  const city = (await resolveCityLoose(slug))?.city ?? (await resolveCityServer(slug));
+  const city = (await resolveCityLoose(citySegs))?.city ?? (await resolveCityServer(citySegs));
   if (!city) return { title: "Weather history — location not found" };
+  if (date) return historyDateMetadata(city, date); // date-specific page
   const country = countryName(city.countryCode);
   const title = `${city.name} Weather History — Past 12 Months & Records`;
   const description = `Historical weather for ${city.name}, ${country}: month-by-month average highs, lows and rainfall over the past year, the warmest, coldest and wettest days on record, plus a day-by-day recap of the last three weeks.`;
@@ -66,8 +76,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HistoryPage({ params }: Props) {
   const { slug } = await params;
-  const city = (await resolveCityLoose(slug))?.city ?? (await resolveCityServer(slug));
+  const { citySegs, date } = splitDate(slug);
+  const city = (await resolveCityLoose(citySegs))?.city ?? (await resolveCityServer(citySegs));
   if (!city) notFound();
+  if (date) return <HistoryDateView city={city} date={date} />; // date-specific page
   const country = countryName(city.countryCode);
 
   // Shared per-request fetches (see air-cached / history-year-server) — generateMetadata gated on these.
@@ -94,11 +106,11 @@ export default async function HistoryPage({ params }: Props) {
   const monthBars = year
     ? year.months.map((m) => ({ label: m.label.split(" ")[0], value: round(m.avgMax), color: tempColor(m.avgMax) }))
     : [];
-  const yearRecords: Array<{ label: string; value: string; date: string; accent: string }> = year
+  const yearRecords: Array<{ label: string; value: string; date: string; iso: string; accent: string }> = year
     ? [
-        ...(year.warmest ? [{ label: "Hottest day", value: `${round(year.warmest.value)}°C`, date: fmtDateY(year.warmest.date), accent: ACCENTS.bad }] : []),
-        ...(year.coldest ? [{ label: "Coldest day", value: `${round(year.coldest.value)}°C`, date: fmtDateY(year.coldest.date), accent: "#56b4e9" }] : []),
-        ...(year.wettest ? [{ label: "Wettest day", value: `${round(year.wettest.value)} mm`, date: fmtDateY(year.wettest.date), accent: ACCENTS.mod }] : []),
+        ...(year.warmest ? [{ label: "Hottest day", value: `${round(year.warmest.value)}°C`, date: fmtDateY(year.warmest.date), iso: year.warmest.date, accent: ACCENTS.bad }] : []),
+        ...(year.coldest ? [{ label: "Coldest day", value: `${round(year.coldest.value)}°C`, date: fmtDateY(year.coldest.date), iso: year.coldest.date, accent: "#56b4e9" }] : []),
+        ...(year.wettest ? [{ label: "Wettest day", value: `${round(year.wettest.value)} mm`, date: fmtDateY(year.wettest.date), iso: year.wettest.date, accent: ACCENTS.mod }] : []),
       ]
     : [];
   const yearSummary = year
@@ -203,13 +215,14 @@ export default async function HistoryPage({ params }: Props) {
           {yearRecords.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label="Records over the past year">
               <h2 className="text-sm font-semibold text-ink">Extremes of the past year</h2>
+              <p className="mt-1 text-xs text-ink-dim">Open a record day for its full recap.</p>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {yearRecords.map((rec) => (
-                  <div key={rec.label} className="inset-surface rounded-2xl px-3 py-3">
+                  <Link key={rec.label} href={`${historyPath}/${rec.iso}`} className="inset-surface group rounded-2xl px-3 py-3 transition hover:ring-1 hover:ring-brand/30">
                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
                     <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
-                    <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
-                  </div>
+                    <dd className="text-[10px] text-ink-dim group-hover:text-brand">{rec.date} &rarr;</dd>
+                  </Link>
                 ))}
               </dl>
             </section>
