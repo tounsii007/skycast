@@ -174,7 +174,7 @@
     <div class="eyebrow">On-Page-SEO-Bewertung · Ranking-Potenzial · Umsatzprognose 48 Monate</div>
     <h1>Wie gut kann Weathervio bei Google ranken &mdash; und was bringt es ein?</h1>
     <p class="lead">Tiefenpr&uuml;fung aller ~50 Routen-Familien direkt am Quellcode: Indexierbarkeit, Titel/Meta, H1, SSR-Inhaltstiefe, strukturierte Daten, hreflang und Suchintent &mdash; pro Ansicht mit Ranking-Einsch&auml;tzung und konkreter L&uuml;cke. Dazu ein durchgerechnetes Einnahmen-Modell in drei realistischen Szenarien, Monat f&uuml;r Monat bis Monat 48.</p>
-    <div class="meta-line"><span>Stand: v1.16.27 &middot; Remediation + Tier-1-Ausbau abgeschlossen</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
+    <div class="meta-line"><span>Stand: v1.16.28 &middot; Remediation + Tier-1-Ausbau + Tier-2-Reichweite abgeschlossen</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="k-label">Analysierte Routen-Familien</div><div class="k-val">&asymp; 50</div><div class="k-sub">City-Family, Vertikalen, Hubs, Maps, Events, Legal</div></div>
@@ -303,7 +303,7 @@ const entity=[
  ['Wind-Energy','/wind-energy + /[slug]','idx*','LM','nische','Generische Turbinen-Kurve, nicht standort-spezifisch.'],
  ['River-Weather','/river-weather + /[...]','idx*','LM','nische','Near-Duplicate von Flood-Risk (gleiche GloFAS-Daten).'],
  ['Weather-History (Stadt)','/weather-history/[...slug]','idx*','M','mittel','✓ Vertieft (v1.16.24–25): 3 Wochen → 12-Monats-Rückblick aus ERA5 (Monatstabelle+Rekorde) + Datum-Seiten /weather-history/<city>/<date> (Thin-Guard ≤730 Tage). Bedient '+q('historical weather {city}')+' + '+q('weather in {city} on {date}')+' jetzt echt.'],
- ['Outdoor-Weather','/outdoor-weather/[...slug]','idx*','LM','nische','EN-only, geringe Nachfrage nach '+q('outdoor score')+'.'],
+ ['Outdoor-Weather','/outdoor-weather/[...slug]','idx*','LM','mittel','✓ In 33 Sprachen lokalisiert (Tier-2 P4, v1.16.26): geteilte OutdoorWeatherView + [lang]-Twins + gegatetes hreflang + Sitemap-Case + Render-Test. War EN-only — jetzt in allen Märkten indexierbar ('+q('outdoor score {city}')+', Live-Aktivitäts-Scores Wandern/Laufen/Radfahren/Camping/Grillen).'],
  ['Air-Quality-History','/air-quality-history/[...slug]','idx*','LM','gering','Sehr geringes Volumen; Sitemap listet viele dünne Reanalyse-Seiten.'],
  ['Soaring-Weather','/soaring-weather + /[slug]','idx*','L','kleine nische','Segelflug-Publikum minimal.'],
  ['Forecast-Confidence','/forecast-confidence + /[slug]','idx*','L','sehr klein','Konzept-Query, kaum Suchnachfrage.'],
@@ -318,8 +318,8 @@ const city=[
  ['Forecast-Varianten','/weather/{city}/{hourly,14-days}','idx*','M','mittel-hoch','✓ Kein Duplicate: jede Variante rendert einen dedizierten, fenster-exklusiven Body (nur Stunden- bzw. 16-Tage-Modul) + data-sparse-Early-Return + Self-Canonical + Pop-Gate.'],
  ['Weather-Compare (Detail)','/weather-compare/[slug]','idx*','M','long-tail','✓ SSR-Render-Test bestätigt: Metrik-Tabelle + Stadt-/Paar-Links stehen im initialen HTML (kein Client-only-Gate) (v1.16.20).'],
  ['FAQ (Stadt)','/faq/[...slug]','idx*','M','mittel','Daten-gegated, EN-konsolidiert — solide.'],
- ['Hourly-Hub','/hourly-weather','idx','L','mittel','Generische Tool-Seite, kein Orts-Content; nur Head-Term.'],
- ['Travel-Hub','/travel-weather','idx','L','gering','Kein Per-Stadt-Travel-Blatt existiert; nur Hub.'],
+ ['Hourly-Hub','/hourly-weather','idx','LM','mittel-hoch','✓ Zum Distributor gemacht (Tier-2 P5, v1.16.28): crawlbarer, lokalisierter Städte-Index (CityDistributor, 72 Städte, reines SSR) → verlinkt die Per-Stadt-Leaves /weather/{city}/hourly und hebt sie via interner Verlinkung. War generische Tool-Seite ohne Orts-Content.'],
+ ['Travel-Hub','/travel-weather','idx','LM','mittel','✓ Zum Distributor gemacht (Tier-2 P5, v1.16.28): crawlbarer Ziele-Index (CityDistributor) → verlinkt die bestehenden Per-Stadt-Leaves /best-time-to-visit/{city}. War nur Hub ohne Blatt-Verlinkung.'],
  ['Long-Range-Forecast','/long-range-forecast + /[city]','idx*','M','mittel','✓ Per-Stadt-Blätter (v1.16.26): 16-Tage-Modellprognose + Klimatologie-Ausblick Wochen 3–6 (ERA5-Normalwerte, klar getrennt) + Hub-Distributor. Toter Hub → indexierbares Korpus für '+q('long range forecast {city}')+'.'],
 ];
 const hub=[
@@ -357,6 +357,7 @@ const issues=[
  ['med','Compare & Compare-Hub rendern Kern-Content client-seitig','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.20</span><b>Verifiziert per Render-Test:</b> obwohl <code>CompareView</code> ein Client-Component ist, hat es kein Mount-Gate — Metrik-Tabelle und alle Links werden aus Server-Props ins initiale SSR-HTML gerendert (einziger Client-State ist der Teilen-Button). Kein Kern-Modul fehlt im Index. Ursprünglich: Die Vergleichstabelle bzw. Paar-Links liegen im Client-Component; SSR-HTML trägt nur Verdikt/FAQ bzw. JSON-LD. Prüfen, dass crawlbare Links/Tabellen im initialen HTML stehen, sonst fehlt das Kern-Modul im Index.'],
  ['med','Nischen-Hubs tragen unverhältnismäßiges Crawl-Gewicht','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(139,152,168,.18);color:var(--ink-3);margin-right:6px">○ Offen · niedrigste Prio</span>Bereits durch Thin-Data-noindex + gegatetes hreflang gemildert (der Long-Tail bleibt aus dem Index); reiner Feinschliff-Posten ohne Ranking-Blocker. Ursprünglich: forecast-confidence, soaring-weather, heat-stress, wind-energy führen volle Per-Stadt-Korpora + 33 hreflang-Alternativen bei sehr geringem Suchvolumen. Thin-Data-noindex mildert den Tail, die Hubs bleiben aber dünn außer en/de.'],
  ['med','EN-only-Seiten mit Non-EN-Nachfrage','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.18/19</span>Beide in 33 Sprachen lokalisiert: <code>/weather-records/{country}</code> (v1.16.18, geteilte View + [lang]-Twins + gegatetes hreflang + Render-Test) und <code>/weather-news</code> (v1.16.19). Ursprünglich: beide komplett EN-only ohne <code>[lang]</code>-Route.'],
+ ['med','Tier-2 Reichweite: EN-only-Outdoor + tote Tool-Hubs','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.26/28</span><b>P4:</b> <code>/outdoor-weather/{city}</code> in 33 Sprachen lokalisiert (geteilte View + [lang]-Twins + gegatetes hreflang + Render-Test) — EN-only-Begrenzung entfernt. <b>P5:</b> <code>/hourly-weather</code> und <code>/travel-weather</code> zu Distributoren gemacht — reines-SSR <code>CityDistributor</code> (72 Städte, gebündelt statisch, kein Backend-Call) verlinkt die bestehenden Leaves <code>/weather/{city}/hourly</code> bzw. <code>/best-time-to-visit/{city}</code> und hebt sie via interner Verlinkung. Ursprünglich: outdoor EN-only + beide Hubs ohne Blatt-Verlinkung.'],
 ];
 
 const reco=[
