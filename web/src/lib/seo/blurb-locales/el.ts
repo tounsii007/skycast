@@ -2088,7 +2088,7 @@ const d: BlurbDict = {
   "Powder-white north-Nha-Trang": "Πουδρόλευκη βόρεια Νατράνγκ",
   "Powder-white reef sand": "Πουδρόλευκη άμμος με ύφαλο",
   "Praslin granite icon": "Το γρανιτένιο σύμβολο του Πράσλιν",
-  "Pristine-reef 'sleeping lady'": "Η \"κοιμωμένη κυρία\" με τον παρθένο ύφαλο",
+  "Pristine-reef 'sleeping lady'": "Η «κοιμωμένη κυρία» με τον παρθένο ύφαλο",
   "Private-curve resort sand": "Αμμουδιά θερέτρου σε ιδιωτικό κόλπο",
   "Private-island resort sand": "Αμμουδιά θερέτρου σε ιδιωτικό νησί",
   "Private-island strand": "Αμμουδιά ιδιωτικού νησιού",

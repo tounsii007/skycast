@@ -2096,7 +2096,7 @@ const d: BlurbDict = {
   "Powder-white north-Nha-Trang": "Pudderhvidt nord-Nha-Trang",
   "Powder-white reef sand": "Pudderhvidt revsand",
   "Praslin granite icon": "Praslins granit-ikon",
-  "Pristine-reef 'sleeping lady'": "Uberørt rev-\"sovende dame\"",
+  "Pristine-reef 'sleeping lady'": "Uberørt rev-„sovende dame”",
   "Private-curve resort sand": "Privat-bue badesand",
   "Private-island resort sand": "Privatø-badesand",
   "Private-island strand": "Privatø-strand",

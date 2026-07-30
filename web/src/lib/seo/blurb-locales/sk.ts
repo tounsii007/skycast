@@ -534,7 +534,7 @@ const d: BlurbDict = {
   "CSN steel town": "Oceliarske mesto CSN",
   "Cabo de Gata coast": "Pobrežie Cabo de Gata",
   "Cabot-Trail Cape-Breton cove": "Zátoka Cape Breton na trase Cabot",
-  "Cagayan 'boracay of north'": "Cagayan, „Boracay severu\"",
+  "Cagayan 'boracay of north'": "Cagayan, „Boracay severu”",
   "Calabrian cliff sands": "Kalábrijské útesové piesky",
   "Calanques city coast": "Mestské pobrežie calanques",
   "Calanques coves": "Zátoky calanques",

@@ -2091,7 +2091,7 @@ const d: BlurbDict = {
   "Powder-white north-Nha-Trang": "Prašnobeli sever Nha Tranga",
   "Powder-white reef sand": "Prašnobeli grebenski pesek",
   "Praslin granite icon": "Granitna ikona Praslina",
-  "Pristine-reef 'sleeping lady'": "\"Speča dama\" z netaknjenim grebenom",
+  "Pristine-reef 'sleeping lady'": "„Speča dama” z netaknjenim grebenom",
   "Private-curve resort sand": "Zasebna vijugasta letoviška plaža",
   "Private-island resort sand": "Letoviška plaža zasebnega otoka",
   "Private-island strand": "Peščina zasebnega otoka",

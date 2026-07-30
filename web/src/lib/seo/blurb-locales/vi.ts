@@ -3186,7 +3186,7 @@ const d: BlurbDict = {
   "Pinnacle cove": "Vịnh tháp đá vôi",
   "Cave-backed crescent": "Bãi lưỡi liềm tựa hang động",
   "Shifting golden horn": "Doi cát vàng dịch chuyển",
-  "The Beach lagoon": "Đầm phá phim \"The Beach\"",
+  "The Beach lagoon": "Đầm phá phim “The Beach”",
   "Limestone cave shrine": "Đền thờ trong hang đá vôi",
   "Surfer's rock gateway": "Cổng đá của dân lướt sóng",
   "T-Rex cliff cove": "Vịnh vách đá khủng long",

@@ -40,7 +40,9 @@ import vi from "./blurb-locales/vi";
 import zh from "./blurb-locales/zh";
 
 // ——— registered languages (auto-generated) ———
-const DICTS: Record<string, BlurbDict> = {
+// Exported so the coverage test (blurb-locales.coverage.test.ts) can assert that every
+// curated beach/ski blurb is translated in every registered language.
+export const DICTS: Record<string, BlurbDict> = {
   ar,
   bg,
   ca,
