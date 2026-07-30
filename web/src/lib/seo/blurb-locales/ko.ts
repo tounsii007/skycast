@@ -3,6 +3,10 @@
 import type { BlurbDict } from "./_types";
 
 const d: BlurbDict = {
+  "Balcón de Europa": "발콘 데 에우로파",
+  "Costa de la Luz": "코스타 데 라 루스",
+  "Via Lattea": "비아 라테아",
+  "San Martín de los Andes": "산마르틴 데 로스 안데스",
   "'Bitcoin Beach' surf town": "'비트코인 비치' 서핑 마을",
   "'Crocodile' quiet shore": "'악어' 고요한 해변",
   "'Endless-summer' surf point": "'끝없는 여름' 서핑 포인트",

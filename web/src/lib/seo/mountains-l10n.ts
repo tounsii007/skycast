@@ -5372,6 +5372,7 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "vesuvius": "Vesuvio",
   },
   "ja": {
+    "k2": "K2",
     "sulphur-mountain": "サルファー・マウンテン",
     "blackcomb-peak": "ブラックコム・ピーク",
     "volcan-de-agua": "ボルカン・デ・アグア",
@@ -6696,6 +6697,7 @@ export const MOUNTAIN_NAMES: Partial<Record<PageLang, Record<string, string>>> =
     "zugspitze": "ツークシュピッツェ",
   },
   "ko": {
+    "k2": "K2",
     "sulphur-mountain": "설퍼산",
     "blackcomb-peak": "블랙콤봉",
     "volcan-de-agua": "볼칸데아과",

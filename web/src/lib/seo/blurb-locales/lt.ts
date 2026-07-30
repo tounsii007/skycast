@@ -3,6 +3,13 @@
 import type { BlurbDict } from "./_types";
 
 const d: BlurbDict = {
+  "Cap d'Antibes": "Cap d'Antibes",
+  "Balcón de Europa": "Balcón de Europa",
+  "Costa de la Luz": "Costa de la Luz",
+  "Hahnenkamm": "Hahnenkamm",
+  "Sella Ronda": "Sella Ronda",
+  "Via Lattea": "Via Lattea",
+  "San Martín de los Andes": "San Martín de los Andes",
   "'Bitcoin Beach' surf town": "„Bitcoin Beach\" banglenčių miestelis",
   "'Crocodile' quiet shore": "„Krokodilo\" ramus krantas",
   "'Endless-summer' surf point": "„Amžinos vasaros\" banglenčių taškas",
