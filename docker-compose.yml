@@ -83,7 +83,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 12
-    networks: [internal]
+    networks:
+      internal:
+        # Explicit service-name alias: Docker 28+/29 no longer auto-adds the compose
+        # service name as a network alias when container_name is set, so the api/wetter-getter
+        # DB pool (POSTGRES_HOST: postgres) got UnknownHostException: postgres. Pin it here.
+        aliases: [postgres]
     restart: unless-stopped
 
   # REDIS — SHARED Next.js ISR / fetch cache across the frontend + backend replicas (cache-handler.cjs).
