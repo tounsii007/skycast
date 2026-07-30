@@ -1,0 +1,55 @@
+import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+
+// Guard: every backend API route is call-counted so it shows up in /api/stats. Wrapping a handler
+// with withApiCounter is manual and easy to forget when a new endpoint is added — and nothing fails
+// loudly, the route just stays invisible in the stats dashboard. This test makes that omission a
+// failure: every src/app/api/**/route.ts must either call withApiCounter(...) or be listed in the
+// META allowlist below (telemetry ingest, health, internal warmer, and the stats readers
+// themselves — which must NOT count their own reads).
+const META_ALLOWLIST = new Set([
+  "src/app/api/feedback/route.ts",     // anonymous feedback ingest
+  "src/app/api/healthz/route.ts",      // liveness probe
+  "src/app/api/indexnow/route.ts",     // IndexNow ping
+  "src/app/api/seo/dashboard/route.ts",// reads the SEO dashboard
+  "src/app/api/seo/ingest/route.ts",   // ingests GSC/AdSense data
+  "src/app/api/stats/route.ts",        // reads api stats (must not inflate them)
+  "src/app/api/views/pages/route.ts",  // reads page stats
+  "src/app/api/views/stats/route.ts",  // reads view stats
+  "src/app/api/vitals/route.ts",       // web-vitals beacon
+  "src/app/api/warm-targets/route.ts", // internal ISR warmer
+]);
+
+function routeFiles(dir: string, base: string): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(resolve(base, dir), { withFileTypes: true })) {
+    const rel = join(dir, e.name).replace(/\\/g, "/");
+    if (e.isDirectory()) out.push(...routeFiles(rel, base));
+    else if (e.name === "route.ts") out.push(rel);
+  }
+  return out;
+}
+
+describe("api-counter coverage", () => {
+  const base = process.cwd();
+  const routes = routeFiles("src/app/api", base);
+
+  it("finds the API routes", () => {
+    expect(routes.length).toBeGreaterThan(30);
+  });
+
+  it("every non-meta API route is wrapped with withApiCounter", () => {
+    const unwrapped = routes.filter(
+      (r) => !META_ALLOWLIST.has(r) && !/withApiCounter\s*\(/.test(readFileSync(resolve(base, r), "utf8")),
+    );
+    expect(unwrapped, `these routes are invisible in /api/stats — wrap them with withApiCounter (or add to META_ALLOWLIST): ${JSON.stringify(unwrapped)}`).toEqual([]);
+  });
+
+  it("the META allowlist has no stale entries (every listed route still exists and is still unwrapped)", () => {
+    const stale = [...META_ALLOWLIST].filter(
+      (r) => !routes.includes(r) || /withApiCounter\s*\(/.test(readFileSync(resolve(base, r), "utf8")),
+    );
+    expect(stale, `META_ALLOWLIST is stale — remove: ${JSON.stringify(stale)}`).toEqual([]);
+  });
+});

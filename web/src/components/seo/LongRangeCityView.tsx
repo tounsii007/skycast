@@ -36,7 +36,7 @@ const resolve = async (segs: string[]) => (await resolveCityLoose(segs))?.city ?
 async function load(segs: string[]) {
   const city = await resolve(segs);
   if (!city) return null;
-  const [forecast, climate] = await Promise.all([getForecastCached(city.lat, city.lon), getClimateCached(city.lat, city.lon, new Date().getUTCFullYear())]);
+  const [forecast, climate] = await Promise.all([getForecastCached(city.lat, city.lon, city.timezone), getClimateCached(city.lat, city.lon, new Date().getUTCFullYear())]);
   return { city, lr: buildLongRange(forecast, climate) };
 }
 

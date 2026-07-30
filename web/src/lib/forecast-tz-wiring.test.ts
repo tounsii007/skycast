@@ -16,9 +16,11 @@ const CALLERS = [
   "src/components/seo/ViewExampleForecast.tsx",
   "src/components/seo/BeachView.tsx",
   "src/components/seo/BestTimeView.tsx",
-  "src/app/airport-weather/[iata]/page.tsx",
-  "src/app/faq/[...slug]/page.tsx",
-  "src/app/outdoor-weather/[...slug]/page.tsx",
+  // Per-place forecast fetching moved out of the route files and into these view components.
+  "src/components/seo/AirportWeatherView.tsx",
+  "src/components/seo/FaqCityView.tsx",
+  "src/components/seo/OutdoorWeatherView.tsx",
+  "src/components/seo/LongRangeCityView.tsx",
   // The event detail page's data fetching moved into the module both its routes share.
   "src/lib/seo/event-page.tsx",
   "src/app/hourly-weather/page.tsx",
