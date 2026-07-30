@@ -385,8 +385,6 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
         </section>
       )}
 
-      <AdInArticle />
-
       {/* ── Irradiance components now ────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "solar.componentsHeading")}</h2>
@@ -416,6 +414,12 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
           </div>
         </section>
       )}
+
+      {/* Native in-article unit AFTER the live "now" blocks (irradiance components +
+          satellite nowcast), before the modelled-array / cross-link tail — so it
+          separates live data from the outlook instead of splitting the two live
+          sections apart (matches the sibling verticals). */}
+      <AdInArticle />
 
       {/* ── Modelled array + cross-links ─────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5">
@@ -452,6 +456,10 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       )}
       <SolarCityLinks heading={ps(lang, "solar.worldwide")} cities={worldCities} />
 
+      {/* Second native unit deep in this long page (before the FAQ): a 3rd ad on desktop
+          AND mobile, well separated from the first (which sits up by the live blocks) by
+          the modelled-array + cross-link mesh. Long, high-intent solar sessions justify it. */}
+      <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

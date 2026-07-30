@@ -245,6 +245,9 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
         </section>
       )}
 
+      {/* Second native unit before the FAQ — a 3rd ad on desktop AND mobile for this long,
+          high-intent page, well separated from the first in-article unit up by the live data. */}
+      <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
