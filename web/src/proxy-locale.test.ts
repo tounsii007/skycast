@@ -163,17 +163,19 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(res.headers.get("location")).toBe("https://weathervio.com/fr/airport-weather");
   });
 
-  it("hub-only native: the bare /<lang>/climate renders the twin, /<lang>/climate/<city> rewrites", () => {
-    // The bare hub has a localized twin (200, no rewrite). A per-place sub-path has none, so it
-    // must fall through to the un-prefixed rewrite (the English sub-page) rather than 404.
+  it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {
+    // climate/weather-history/weather-compare graduated from hub-only: both the bare hub AND the
+    // per-place sub-path have localized twins under app/[lang], so both render natively (200, no
+    // rewrite) instead of the old EN-consolidating rewrite of the sub-path.
     const bare = proxy(req("/de/climate", al("de")));
     expect(bare.status).toBe(200);
     expect(bare.headers.get("x-middleware-rewrite")).toBeNull();
 
     const sub = proxy(req("/de/climate/berlin", al("de")));
-    expect(sub.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/climate/berlin");
+    expect(sub.status).toBe(200);
+    expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
-    // A whole-subtree native view (weather, not hub-only) keeps its sub-paths native.
+    // A whole-subtree native view (weather) keeps its sub-paths native too.
     const weatherSub = proxy(req("/de/weather/germany/berlin", al("de")));
     expect(weatherSub.headers.get("x-middleware-rewrite")).toBeNull();
   });

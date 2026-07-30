@@ -56,9 +56,11 @@ export const SEO_NATIVE = new Set([
   // The countries hub: title/description/heading + FAQ localized in all 33 languages
   // (countries-hub-i18n), so its twin is natively indexable too.
   "weather-countries",
-  // Hub-only native (see SEO_NATIVE_HUB_ONLY): the BARE /<lang>/<view> renders a localized twin,
-  // but the per-place sub-pages (/<lang>/<view>/<slug>) keep their EN-consolidated rewrite — they
-  // have no localized [slug] twin, so routing them natively would 404.
+  // Full native (hub + per-place): the BARE /<lang>/<view> AND the per-place sub-pages
+  // (/<lang>/<view>/<slug>) render localized SSR with reciprocal hreflang. climate/<city>,
+  // weather-history/<city|date> and weather-compare/<pair> each ship a localized [slug] twin under
+  // app/[lang], gated (cityDataRobots / indexThis) to self-canonical+indexable only where native
+  // copy and real data exist; thin pages stay noindex. (These graduated from SEO_NATIVE_HUB_ONLY.)
   "climate", "weather-history", "weather-compare",
   // Full native (hub + per-city): /<lang>/climate-risk AND /<lang>/climate-risk/<city> render
   // localized SSR with reciprocal hreflang (per-city twin under app/[lang]/climate-risk/[slug]).
@@ -69,10 +71,12 @@ export const SEO_NATIVE = new Set([
 ]);
 
 // SEO_NATIVE views whose LOCALIZED twin covers ONLY the bare hub (app/[lang]/<view>/page.tsx),
-// not the per-place sub-routes. For these, /<lang>/<view> renders the twin, but
-// /<lang>/<view>/<anything> falls through to the un-prefixed rewrite (the English sub-page, which
-// self-canonicalises). Everything else in SEO_NATIVE owns its whole /<lang>/<view>/… subtree.
-export const SEO_NATIVE_HUB_ONLY = new Set(["climate", "weather-history", "weather-compare"]);
+// not the per-place sub-routes: /<lang>/<view> renders the twin, but /<lang>/<view>/<anything>
+// falls through to the un-prefixed rewrite (the English sub-page, which self-canonicalises).
+// Currently EMPTY — climate, weather-history and weather-compare graduated to full native twins
+// (localized [slug] pages now exist under app/[lang], see SEO_NATIVE), so their sub-paths route
+// natively. The mechanism stays for any future view that localizes only its hub.
+export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
