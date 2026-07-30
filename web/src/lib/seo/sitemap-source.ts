@@ -197,6 +197,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     variants.push(p.replace("/weather/", "/outdoor-weather/"));
     variants.push(p.replace("/weather/", "/faq/"));
     variants.push(p.replace("/weather/", "/weather-history/"));
+    variants.push(p.replace("/weather/", "/long-range-forecast/")); // per-city long-range leaves (bounded to top cities)
   }
   // Forecast variants only for cities with real search demand (≥ VARIANT_MIN_POP) —
   // gating the tail out of the sitemap mirrors the page-level noindex so the ~2M
