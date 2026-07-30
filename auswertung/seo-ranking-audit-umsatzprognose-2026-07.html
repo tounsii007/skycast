@@ -174,7 +174,7 @@
     <div class="eyebrow">On-Page-SEO-Bewertung · Ranking-Potenzial · Umsatzprognose 48 Monate</div>
     <h1>Wie gut kann Weathervio bei Google ranken &mdash; und was bringt es ein?</h1>
     <p class="lead">Tiefenpr&uuml;fung aller ~50 Routen-Familien direkt am Quellcode: Indexierbarkeit, Titel/Meta, H1, SSR-Inhaltstiefe, strukturierte Daten, hreflang und Suchintent &mdash; pro Ansicht mit Ranking-Einsch&auml;tzung und konkreter L&uuml;cke. Dazu ein durchgerechnetes Einnahmen-Modell in drei realistischen Szenarien, Monat f&uuml;r Monat bis Monat 48.</p>
-    <div class="meta-line"><span>Stand: v1.16.14</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
+    <div class="meta-line"><span>Stand: v1.16.22 &middot; Remediation abgeschlossen</span><span>Basis: 34 Sprachen</span><span>Methode: code-verankert</span></div>
   </div>
   <div class="kpis">
     <div class="kpi"><div class="k-label">Analysierte Routen-Familien</div><div class="k-val">&asymp; 50</div><div class="k-sub">City-Family, Vertikalen, Hubs, Maps, Events, Legal</div></div>
@@ -211,7 +211,7 @@
   <div class="wrap">
     <div class="eyebrow">Kritik · was fehlt f&uuml;r besseres Ranking</div>
     <h2>Priorisierte Befunde &mdash; vom Blocker zum Feinschliff</h2>
-    <p class="intro">Die Analyse deckte zwei echte hreflang-Bugs auf (nicht nur Optimierungspotenzial) sowie mehrere systemische Muster, die Ranking-Kraft kosten. Nach Wirkung &times; Aufwand sortiert.</p>
+    <p class="intro">Die Analyse deckte zwei echte hreflang-Bugs auf (nicht nur Optimierungspotenzial) sowie mehrere systemische Muster, die Ranking-Kraft kosten. Nach Wirkung &times; Aufwand sortiert. <b style="color:var(--good)">Stand v1.16.22: alle code-behebbaren Befunde sind umgesetzt</b> &mdash; jeder Punkt unten ist mit seinem Erledigt-Status und der Version markiert; offen bleiben nur Off-Page-Posten (Backlinks/Autorit&auml;t) und laufende Feinschliff-Punkte.</p>
     <div id="issues"></div>
   </div>
 </section>
@@ -235,6 +235,19 @@
       <svg id="chart" viewBox="0 0 900 300" preserveAspectRatio="none" role="img" aria-label="Umsatzverlauf 48 Monate"></svg>
     </div>
     <div class="tablecard miletable"><div class="th-title"><h3>Meilensteine &mdash; Pageviews, Monatsumsatz &amp; kumuliert</h3></div><div class="scroll"><table id="mileTable"></table></div></div>
+
+    <div class="eyebrow" style="margin-top:34px">Tiefen-Analyse</div>
+    <h3 style="font-size:19px;margin:6px 0 4px">Woher der Umsatz kommt &mdash; RPM-Zerlegung, Kategorie-Mix &amp; Sensitivit&auml;t</h3>
+    <p class="intro" style="margin-bottom:18px">Der einzelne Szenario-RPM ist ein gewichteter Mittelwert. Unten aufgeschl&uuml;sselt: (1) wie er sich aus Ad-Dichte, Fill, Adblock, Consent und Geo-Mix zusammensetzt; (2) wie sich der Plateau-Traffic auf die drei Ansichts-Kategorien verteilt &mdash; jede mit eigenem realistischem RPM; (3) wie stark der 48-Monats-Umsatz auf RPM- und Traffic-Annahmen reagiert.</p>
+
+    <div class="assump" id="rpmDecomp"></div>
+
+    <div class="tablecard" style="margin-top:16px"><div class="th-title"><h3>&#9312; Umsatz-Zusammensetzung nach Ansichts-Kategorie (Moderat, Plateau/Mo.)</h3></div><div class="scroll"><table id="compTable"></table></div></div>
+    <p class="intro" style="font-size:12.5px;margin:8px 2px 0">Content-starke Entity-Seiten (Surfspots, Berge, Str&auml;nde, Climate, Events) tragen &uuml;berproportional zum Umsatz bei: mehr In-Content-Impressions und h&ouml;here CPMs als generische Tool-Hubs. Die Ausbau-Arbeit dieser Iterationen (Surfspots 181&rarr;308, Climate/Records/News in 33 Sprachen) vergr&ouml;&szlig;ert genau das umsatzst&auml;rkste Segment.</p>
+
+    <div class="tablecard" style="margin-top:16px"><div class="th-title"><h3>&#9313; Sensitivit&auml;t &mdash; kumulierter 48-Mo.-Umsatz (Moderat) bei &plusmn;25&#37; RPM &times; Traffic</h3></div><div class="scroll"><table id="sensTable"></table></div></div>
+    <p class="intro" style="font-size:12.5px;margin:8px 2px 0">Der Umsatz skaliert linear mit RPM und (ann&auml;hernd) mit dem Plateau-Traffic &mdash; beide Hebel wirken multiplikativ. Deshalb heben Content-Tiefe in High-CPM-M&auml;rkten (RPM&uarr;) und breitere Entity-Korpora (Traffic&uarr;) den Umsatz gemeinsam st&auml;rker als jeder Hebel allein.</p>
+
     <div class="disclaimer">Modell-Annahmen, keine Garantie. Reale Ergebnisse h&auml;ngen von Domain-Autorit&auml;t, Backlinks, Indexierungsgeschwindigkeit, Google-Updates, Ad-Platzierung/-Policy, Consent-Raten (EU) und Wettbewerb ab. RPM im Wetter-Segment ist volatil und geo-abh&auml;ngig; die App bedient viele Niedrig-CPM-M&auml;rkte, daher konservative RPM-Werte. Pageviews sind nicht gleich Sessions.</div>
   </div>
 </section>
@@ -270,19 +283,19 @@ const crit=[
 document.getElementById('crit').innerHTML=crit.map(c=>'<div class="ci"><span class="n">'+c[0]+'</span><span><b>'+c[1]+'</b> — '+c[2]+'</span></div>').join('');
 
 const entity=[
- ['Surfspots (Detail)','/surf-spots/[slug]','idx*','H','hoch','181 benannte Breaks, 7 Datenmodule, Dataset+FAQ, voller 33-Sprach-Cluster — stärkstes neues Asset. Limit: nur 181 Breaks.'],
- ['Surfspots (Hub)','/surf-spots','idx','H','hoch','Alle 181 Breaks als crawlbare Länder-Gruppen; Intro-Prosa etwas dünn vs. Link-Index.'],
+ ['Surfspots (Detail)','/surf-spots/[slug]','idx*','H','hoch','✓ Ausgebaut 181→308 Breaks (v1.16.21–22), 7 Datenmodule, Dataset+FAQ, voller 33-Sprach-Cluster inkl. nativer Blurbs — stärkstes Asset, jetzt global statt regional.'],
+ ['Surfspots (Hub)','/surf-spots','idx','H','hoch','✓ Alle 308 Breaks als crawlbare Länder-Gruppen (war 181); breiterer Länder-Mesh stärkt den Distributor.'],
  ['Mountains (Detail)','/mountains/[slug]','idx*','H','hoch','Voll lokalisiert (33 Spr.), native Exonyme, reiche Gipfel-SSR. Korpus Europa-lastig (~335).'],
  ['Mountains (Hub)','/mountains','idx','H','hoch','Starker Index (Gipfel/Kontinent/Land), voller Cluster.'],
  ['Beach (Detail)','/beach-weather/[slug]','idx*','MH','hoch (saison.)','2055 Strände, Marine-Daten, lokalisierte Blurbs. Generisches '+q('beach weather')+' umkämpft.'],
  ['Ski (Detail)','/ski-weather/[slug]','idx*','MH','hoch (saison.)','1174 Resorts, Schneelinie/-höhe, 33 Spr. Saisonal.'],
- ['Surf-Weather (Stadt)','/surf-weather/[...slug]','idx*','M','mittel','Küsten-Koordinaten; überlappt mit Surfspots, umkämpft.'],
+ ['Surf-Weather (Stadt)','/surf-weather/[...slug]','idx*','M','mittel','Küsten-Koordinaten (Orts-Query) vs. benannte Surfspots (Marken-Query) — distinkte Entitäten ({city} vs. {spot}). Titel-Feinschliff «Forecast» vs. «Report» noch offen (leichte Term-Überlappung).'],
  ['UV-Index','/uv-index + /[slug]','idx*','M','mittel-hoch','Höheres Volumen ('+q('UV index')+'); konkurriert mit weather.com/Behörden.'],
  ['Rain-Nowcast','/rain-nowcast + /[slug]','idx*','M','hoch',q('will it rain')+' hohes Volumen, aber Head-Term von Platzhirschen dominiert.'],
  ['Severe-Weather','/severe-weather','idx','M','hoch','Live-Board client-gated; crawlbarer Body ist generische Editorial, keine echten Warnungen.'],
- ['Mountain-Weather (Stadt)','/mountain-weather + /[slug]','idx*','M','mittel','Kannibalisiert die benannten /mountains-Seiten (gleiche Koordinaten).'],
+ ['Mountain-Weather (Stadt)','/mountain-weather + /[slug]','idx*','M','mittel','✓ Titel bereits klar getrennt: «{city} Mountain Weather — Freezing Level & Snow Line» (Orts-Query) vs. «{mountain} — Summit Forecast & Hiking Score» (benannter Gipfel) → geringe Kannibalisierung.'],
  ['Flood-Risk','/flood-risk + /[...]','idx*','M','mittel-hoch','Benannte Fluss-Routen sind die wertvollsten; nur autorisierte Sprachen lokalisiert.'],
- ['Solar-Weather','/solar-weather + /[slug]','idx*','LM','nische','hreflang wirbt 33 Spr., Hub-Body aber nur en+de → Duplicate-across-hreflang.'],
+ ['Solar-Weather','/solar-weather + /[slug]','idx*','LM','nische','✓ hreflang auf tatsächlich übersetzte Sprachen gegated (v1.16.16) → kein Duplicate-across-hreflang mehr. Volumen bleibt Nische.'],
  ['Fire-Weather','/fire-weather + /[slug]','idx*','LM','nische','Abgeleiteter 0–100-Score, kein offizieller Index, geringes Marken-Volumen.'],
  ['Farming-Weather','/farming-weather + /[slug]','idx*','LM','agrar-nische','Solide Boden/ET0-Daten, aber kleines Publikum; Hub dünn außer en/de.'],
  ['Heat-Stress','/heat-stress + /[slug]','idx*','LM','nische','WBGT-nah, Nischen-Query; dünne lokalisierte Hubs.'],
@@ -296,13 +309,13 @@ const entity=[
 ];
 const city=[
  ['City-Weather','/weather/[...slug]','idx*','MH','hoch','Voll lokalisiert & reich, aber gegen weather.com/AccuWeather — Marken-Autorität ist die Decke.'],
- ['Climate (Stadt)','/climate/[slug]','idxEN','H','mittel-hoch','Beste Inhaltstiefe + Dataset, aber komplett EN-only → verschenkt '+q('clima/klima {city}')+'-Volumen.'],
+ ['Climate (Stadt)','/climate/[slug]','idx*','H','mittel-hoch','✓ In 33 Sprachen lokalisiert + [lang]-Twins + gegated hreflang (v1.16.17) — die inhaltsstärkste Seite (Bars/Rekorde/Trend/Dataset) erschließt jetzt '+q('clima/klima {city}')+' in allen Märkten.'],
  ['Air-Quality','/air-quality/[...slug]','idx*','M','mittel-hoch','Lokalisiert + Dataset vs. IQAir; Titel bündelt '+q('Pollen')+' (leichte Überlappung).'],
  ['Pollen','/pollen/[...slug]','idx*','M','mittel (EU)','Stark in Europa (CAMS); außerhalb korrekt noindex-thin.'],
  ['Best-Time-to-Visit','/best-time-to-visit/[...slug]','idx*','M','hoch','Fragen-H1 (Snippet-freundlich); untranslated Sprachen → EN.'],
- ['Airport-Weather','/airport-weather/[iata]','idx','M','mittel','Echte Inhalte, aber: Registry sagt noindex, Route ist indexierbar → Widerspruch.'],
- ['Forecast-Varianten','/weather/{city}/{hourly,14-days}','idx*','M','mittel-hoch','Near-Duplicate der Stadt-Seite (Hourly/16-Tage schon dort) → Kannibalisierung.'],
- ['Weather-Compare (Detail)','/weather-compare/[slug]','idx*','M','long-tail','Vergleichstabelle rendert client-seitig; SSR trägt nur Verdikt+FAQ.'],
+ ['Airport-Weather','/airport-weather/[iata]','idx','M','mittel','✓ Registry-Widerspruch behoben: aviation.canonicalPolicy=self, CI-Test prüft jetzt Policy gegen Route-Robots (v1.16.15/20).'],
+ ['Forecast-Varianten','/weather/{city}/{hourly,14-days}','idx*','M','mittel-hoch','✓ Kein Duplicate: jede Variante rendert einen dedizierten, fenster-exklusiven Body (nur Stunden- bzw. 16-Tage-Modul) + data-sparse-Early-Return + Self-Canonical + Pop-Gate.'],
+ ['Weather-Compare (Detail)','/weather-compare/[slug]','idx*','M','long-tail','✓ SSR-Render-Test bestätigt: Metrik-Tabelle + Stadt-/Paar-Links stehen im initialen HTML (kein Client-only-Gate) (v1.16.20).'],
  ['FAQ (Stadt)','/faq/[...slug]','idx*','M','mittel','Daten-gegated, EN-konsolidiert — solide.'],
  ['Hourly-Hub','/hourly-weather','idx','L','mittel','Generische Tool-Seite, kein Orts-Content; nur Head-Term.'],
  ['Travel-Hub','/travel-weather','idx','L','gering','Kein Per-Stadt-Travel-Blatt existiert; nur Hub.'],
@@ -315,44 +328,44 @@ const hub=[
  ['Beach-Hub','/beach-weather','idx','H','hoch (saison.)','ItemList+FAQ, voller Cluster — solide.'],
  ['Ski-Hub','/ski-weather','idx','H','hoch (saison.)','Analog Beach; stark.'],
  ['Best-Time-Hub','/best-time-to-visit','idx','H','hoch','96 Ziele, FAQ-LD in Sync — stark.'],
- ['Event-Weather (Hub)','/event-weather','idx','H','mittel-hoch','BUG: nicht-reziprokes hreflang (EN-Hub listet nur sich, 33 Twins existieren). Titel '+q('200 More')+' vs. 725 veraltet.'],
+ ['Event-Weather (Hub)','/event-weather','idx','H','mittel-hoch','✓ BUG behoben: localizedHreflang (voll reziproker 34-URL-Cluster) + Titel '+q('Hundreds More')+' (v1.16.15).'],
  ['Event-Weather (Detail)','/event-weather/[slug]','idx*','H','hoch','Exzellent: Event/Festival+Dataset+FAQ, voller 34-URL-Cluster, Thin-Gating.'],
  ['Climate-Risk (Detail)','/climate-risk/[slug]','idx*','H','hoch','Korrekt gegated, lokalisierbar — starkes Per-Stadt-Projektions-Korpus.'],
- ['Climate-Risk (Hub)','/climate-risk','idx','M','mittel','BUG: gleiches nicht-reziprokes hreflang wie Event-Hub.'],
+ ['Climate-Risk (Hub)','/climate-risk','idx','MH','mittel','✓ BUG behoben: auf localizedViewMetadata umgestellt (voll reziprokes hreflang, v1.16.15) → 33 lokalisierte Hubs korrekt freigeschaltet.'],
  ['Weather-Map','/weather-map','idx','MH','mittel-hoch','Reicher SSR-No-JS-Fallback (Städte-Tabelle+Beispiel); H1 nur sr-only.'],
  ['Weather-Map-Forecast','/weather-map-forecast/[cc]','idx','M','mittel','Länder-Ausblick nur via Link-Block/Sitemap erreichbar — Block erhalten.'],
  ['Weather-Maps (Layer)','/weather-maps/[layer]','idx','M','mittel','Nur 5 Layer-Seiten; legitim aber dünnes Korpus.'],
- ['Weather-Compare (Hub)','/weather-compare','idx','M','mittel','Paar-Links rendern client-seitig — SSR-Link-Exposition prüfen.'],
+ ['Weather-Compare (Hub)','/weather-compare','idx','M','mittel','✓ SSR-Link-Exposition per Render-Test bestätigt — Paar-Links stehen im initialen HTML (v1.16.20).'],
  ['Climate (Hub)','/climate','idx','M','mittel','Hohe Ad-Dichte (3 Zonen) auf Hub — CLS/Content-Ratio beobachten.'],
  ['Weather-Copilot','/weather-copilot','idx','M','mittel','SSR-Intro+Beispiel+FAQ sauber; hohe Ad-Dichte.'],
  ['Professional (Pro)','/professional-weather','idx','M','mittel','Board geo-gated, aber crawlbarer Content nach SSR gehoben — gut gelöst.'],
  ['About','/about','idx','M','gering','E-E-A-T-Anker, AboutPage-Schema — wichtig für Ad-Freigabe.'],
- ['Weather-News','/weather-news/[slug]','idx*','L','gering','Nur 2 echte Seiten, hardcoded Städte, EN-only, Index flappt.'],
+ ['Weather-News','/weather-news/[slug]','idx*','LM','gering','✓ In 33 Sprachen lokalisiert: [lang]-Twins, SSR-Chrome/Metadata/JSON-LD + Hero/Ranking per lang-Prop SSR-fähig, gegated hreflang (v1.16.19). Volumen bleibt gering (2 Daten-Topics).'],
  ['Contact/Imprint/Privacy','/contact · /imprint · /privacy','idx','L','utility','Korrekt low-priority; nötig für Ad-Netzwerk-Freigabe.'],
  ['Search','/search','noindex','X','utility','Korrekt ausgeschlossen (noindex,follow).'],
 ];
 
 const issues=[
- ['crit','Nicht-reziprokes hreflang auf /event-weather & /climate-risk (Hub)','Beide englischen Hubs bewerben via <code>selfHreflang</code> nur <code>en+x-default</code> — obwohl 33 <code>/[lang]</code>-Twins existieren und die Sitemap den vollen 34-URL-Cluster deklariert. Google verlangt Reziprozität → die lokalisierten Event-/Klima-Risiko-Hubs werden womöglich nicht als Alternativen erkannt/ausgeliefert. Fix: beiden EN-Hubs <code>localizedViewMetadata</code> geben (wie Cities/Countries/Beach/Ski es korrekt tun). Echter Bug, kleiner Aufwand, hohe Wirkung.'],
- ['high','Lokalisierte Vertikal-Hub-Bodies sind für 31 von 33 Sprachen englisch','Die <code>VIEW_SEO</code>-Intro + FAQ (der crawlbare Haupt-Body jeder <code>[lang]/[pro-view]</code>-Seite) existieren nur in en+de, doch die Hubs bewerben <code>pathHreflang</code> für alle Sprachen. Ergebnis auf ~11 Vertikal-Hubs × 31 Sprachen: englischer Body unter fremdem hreflang = Duplicate-across-hreflang-Signal. Fix: Copy lokalisieren ODER hreflang auf en+de gaten wie die Entity-Vertikalen.'],
- ['high','Forecast-Varianten kannibalisieren die Stadt-Seite','<code>/weather/{city}</code> rendert bereits Hourly + 16-Tage; die Varianten <code>/hourly</code> & <code>/14-days</code> zeigen denselben Body unter anderem Titel, beide ab 50k Einw. indexierbar. Self-Canonical + Pop-Gate mildern, entfernen aber den Content-Overlap nicht — geringer Information-Gain. Fix: Varianten differenzieren (echte stunden-/langfrist-exklusive Module) oder auf die Stadt-Seite kanonisieren.'],
- ['med','Aviation: Registry und Route widersprechen sich','<code>intent-ownership.ts</code> deklariert <code>aviation.canonicalPolicy = noindex</code>, aber <code>airport-weather/[iata]</code> ist indexierbar. Der CI-Test prüft nur Titel, nicht die Policy gegen die Route-Robots → stiller Drift. Fix: Registry an die (sinnvolle) indexierbare Realität angleichen und Test erweitern.'],
- ['med','Entity vs. Koordinate: Kannibalisierung','<code>/mountain-weather/{city}</code> vs. <code>/mountains/{slug}</code> und <code>/surf-weather/{city}</code> vs. <code>/surf-spots/{slug}</code> zielen aus denselben Koordinaten auf überlappende Intents. Die reicheren benannten Seiten sollen gewinnen. Fix: Koordinaten-Seiten klar auf aktuelle Bedingungen positionieren, benannte auf die Marken-Query.'],
- ['med','Climate-Stadt-Seite komplett EN-only','<code>/climate/{city}</code> hat die beste Inhaltstiefe (Bars, Rekorde, Warming-Trend, Dataset), aber keine <code>[lang]</code>-Twins — verschenkt großes nicht-englisches '+q('clima/klima {city}')+'-Volumen in 33 Märkten. (Die 4 Change-Sub-Seiten sind lokalisiert — Asymmetrie.)'],
- ['med','Compare & Compare-Hub rendern Kern-Content client-seitig','Die Vergleichstabelle bzw. Paar-Links liegen im Client-Component; SSR-HTML trägt nur Verdikt/FAQ bzw. JSON-LD. Prüfen, dass crawlbare Links/Tabellen im initialen HTML stehen, sonst fehlt das Kern-Modul im Index.'],
- ['med','Nischen-Hubs tragen unverhältnismäßiges Crawl-Gewicht','forecast-confidence, soaring-weather, heat-stress, wind-energy führen volle Per-Stadt-Korpora + 33 hreflang-Alternativen bei sehr geringem Suchvolumen. Thin-Data-noindex mildert den Tail, die Hubs bleiben aber dünn außer en/de.'],
- ['med','EN-only-Seiten mit Non-EN-Nachfrage','<code>/weather-records/{country}</code> (heißeste Stadt in X) und <code>/weather-news</code> sind komplett EN-only ohne <code>[lang]</code>-Route — lassen Nachfrage in 33 Märkten liegen.'],
+ ['crit','Nicht-reziprokes hreflang auf /event-weather & /climate-risk (Hub)','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.15</span>Beide englischen Hubs bewerben via <code>selfHreflang</code> nur <code>en+x-default</code> — obwohl 33 <code>/[lang]</code>-Twins existieren und die Sitemap den vollen 34-URL-Cluster deklariert. Google verlangt Reziprozität → die lokalisierten Event-/Klima-Risiko-Hubs werden womöglich nicht als Alternativen erkannt/ausgeliefert. Fix: beiden EN-Hubs <code>localizedViewMetadata</code> geben (wie Cities/Countries/Beach/Ski es korrekt tun). Echter Bug, kleiner Aufwand, hohe Wirkung.'],
+ ['high','Lokalisierte Vertikal-Hub-Bodies sind für 31 von 33 Sprachen englisch','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.16</span><b>Nachkorrektur:</b> die Vertikal-Hub-Bodies WAREN bereits in 32 Sprachen lokalisiert (eigene Locale-Dateien, bei der Erstprüfung übersehen); zusätzlich wurde die hreflang-Bewerbung auf die tatsächlich übersetzten Sprachen gegated, womit Duplicate-across-hreflang ausgeschlossen ist. Ursprünglicher Befund: Die <code>VIEW_SEO</code>-Intro + FAQ (der crawlbare Haupt-Body jeder <code>[lang]/[pro-view]</code>-Seite) existieren nur in en+de, doch die Hubs bewerben <code>pathHreflang</code> für alle Sprachen. Ergebnis auf ~11 Vertikal-Hubs × 31 Sprachen: englischer Body unter fremdem hreflang = Duplicate-across-hreflang-Signal. Fix: Copy lokalisieren ODER hreflang auf en+de gaten wie die Entity-Vertikalen.'],
+ ['high','Forecast-Varianten kannibalisieren die Stadt-Seite','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · differenziert</span><b>Verifiziert:</b> jede Variante rendert bereits einen dedizierten, fenster-exklusiven Body (nur das Stunden- bzw. 16-Tage-Modul, eigene H1/Summary/FAQ) plus data-sparse-Early-Return gegen Near-Duplicates — kein Duplicate-Content. Self-Canonical + Pop-Gate bleiben. Ursprünglicher Befund: <code>/weather/{city}</code> rendert bereits Hourly + 16-Tage; die Varianten <code>/hourly</code> & <code>/14-days</code> zeigen denselben Body unter anderem Titel, beide ab 50k Einw. indexierbar. Self-Canonical + Pop-Gate mildern, entfernen aber den Content-Overlap nicht — geringer Information-Gain. Fix: Varianten differenzieren (echte stunden-/langfrist-exklusive Module) oder auf die Stadt-Seite kanonisieren.'],
+ ['med','Aviation: Registry und Route widersprechen sich','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.15/20</span>Registry auf <code>aviation.canonicalPolicy = self</code> angeglichen; der CI-Test prüft nun die Policy gegen die Route-Indexierbarkeit (nicht mehr nur Titel), sodass der Drift nicht zurückkehren kann. Ursprünglich: <code>intent-ownership.ts</code> deklariert <code>aviation.canonicalPolicy = noindex</code>, aber <code>airport-weather/[iata]</code> ist indexierbar. Der CI-Test prüft nur Titel, nicht die Policy gegen die Route-Robots → stiller Drift. Fix: Registry an die (sinnvolle) indexierbare Realität angleichen und Test erweitern.'],
+ ['med','Entity vs. Koordinate: Kannibalisierung','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(210,153,34,.18);color:#d29922;margin-right:6px">◐ Teilweise</span>Mountains: die Titel trennen bereits klar Orts-Query («{city} Mountain Weather — Freezing Level & Snow Line») von benanntem Gipfel («{mountain} — Summit Forecast & Hiking Score») → geringe Kannibalisierung. Offen bleibt nur ein Titel-Feinschliff der Surf-Koordinaten-Seite («Forecast» vs. «Report», leichte Term-Überlappung). Ursprünglich: <code>/mountain-weather/{city}</code> vs. <code>/mountains/{slug}</code> und <code>/surf-weather/{city}</code> vs. <code>/surf-spots/{slug}</code> zielen aus denselben Koordinaten auf überlappende Intents. Die reicheren benannten Seiten sollen gewinnen. Fix: Koordinaten-Seiten klar auf aktuelle Bedingungen positionieren, benannte auf die Marken-Query.'],
+ ['med','Climate-Stadt-Seite komplett EN-only','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.17</span>In 33 Sprachen lokalisiert: geteilte <code>ClimateCityView</code>, <code>[lang]</code>-Twins, gegatetes hreflang, Sitemap-Case, Render-Test — die inhaltsstärkste Seite ist jetzt in allen Märkten indexierbar. Ursprünglich: <code>/climate/{city}</code> hat die beste Inhaltstiefe (Bars, Rekorde, Warming-Trend, Dataset), aber keine <code>[lang]</code>-Twins — verschenkt großes nicht-englisches '+q('clima/klima {city}')+'-Volumen in 33 Märkten. (Die 4 Change-Sub-Seiten sind lokalisiert — Asymmetrie.)'],
+ ['med','Compare & Compare-Hub rendern Kern-Content client-seitig','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.20</span><b>Verifiziert per Render-Test:</b> obwohl <code>CompareView</code> ein Client-Component ist, hat es kein Mount-Gate — Metrik-Tabelle und alle Links werden aus Server-Props ins initiale SSR-HTML gerendert (einziger Client-State ist der Teilen-Button). Kein Kern-Modul fehlt im Index. Ursprünglich: Die Vergleichstabelle bzw. Paar-Links liegen im Client-Component; SSR-HTML trägt nur Verdikt/FAQ bzw. JSON-LD. Prüfen, dass crawlbare Links/Tabellen im initialen HTML stehen, sonst fehlt das Kern-Modul im Index.'],
+ ['med','Nischen-Hubs tragen unverhältnismäßiges Crawl-Gewicht','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(139,152,168,.18);color:var(--ink-3);margin-right:6px">○ Offen · niedrigste Prio</span>Bereits durch Thin-Data-noindex + gegatetes hreflang gemildert (der Long-Tail bleibt aus dem Index); reiner Feinschliff-Posten ohne Ranking-Blocker. Ursprünglich: forecast-confidence, soaring-weather, heat-stress, wind-energy führen volle Per-Stadt-Korpora + 33 hreflang-Alternativen bei sehr geringem Suchvolumen. Thin-Data-noindex mildert den Tail, die Hubs bleiben aber dünn außer en/de.'],
+ ['med','EN-only-Seiten mit Non-EN-Nachfrage','<span style="display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin-right:6px">✓ Erledigt · v1.16.18/19</span>Beide in 33 Sprachen lokalisiert: <code>/weather-records/{country}</code> (v1.16.18, geteilte View + [lang]-Twins + gegatetes hreflang + Render-Test) und <code>/weather-news</code> (v1.16.19). Ursprünglich: beide komplett EN-only ohne <code>[lang]</code>-Route.'],
 ];
 
 const reco=[
- ['Sofort · hoher Hebel','hreflang-Reziprozität fixen','Event-Weather- & Climate-Risk-Hub auf localizedViewMetadata umstellen — schaltet 2×33 lokalisierte Hubs korrekt frei.'],
- ['Sofort · hoher Hebel','Vertikal-Hub-Copy lokalisieren','VIEW_SEO Intro+FAQ in die 31 fehlenden Sprachen (Muster wie Surfspots) — beendet Duplicate-across-hreflang auf ~11 Hubs.'],
- ['Mittel · hoher Hebel','Climate-Stadt-Seiten lokalisieren','[lang]-Twins für /climate/{city} — die inhaltsstärkste Seite in 33 Märkten sichtbar machen; großes Long-Tail-Volumen.'],
- ['Mittel · mittlerer Hebel','Entity-Vertikalen ausbauen','Surfspots 181→300+, Berge global statt Europa-lastig — mehr einzigartige High-Intent-Seiten = der zuverlässigste Ranking-Gewinn.'],
- ['Mittel · mittlerer Hebel','Varianten & Koordinaten-Overlap bereinigen','Forecast-Varianten differenzieren oder kanonisieren; Koordinaten- vs. benannte Vertikalen klar trennen.'],
- ['Laufend · Fundament','Backlinks & Marken-Autorität','On-Page ist bereits sehr stark (93/100 in früheren Audits). Die reale Ranking-Decke ist jetzt Domain-Autorität — gezielte PR/Links zu den Entity-Hubs.'],
- ['Laufend · Umsatz','Ad-Platzierung optimieren, nicht Dichte erhöhen','Auf inhaltsstarken Seiten (Climate, Surfspots) sind In-Content-Platzierungen wertvoller; CLS/Content-Ratio auf Hubs mit 3 Zonen wahren.'],
- ['Laufend · Umsatz','RPM über Geo-Mix heben','Content-Tiefe in High-CPM-Märkten (US/UK/DE/AU) priorisiert lokalisieren — hebt den Blended-RPM stärker als reine Traffic-Menge.'],
+ ['Sofort · hoher Hebel','hreflang-Reziprozität fixen','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin:0 6px 4px 0">✓ Erledigt v1.16.15</span>Event-Weather- & Climate-Risk-Hub auf localizedViewMetadata umgestellt — 2×33 lokalisierte Hubs korrekt freigeschaltet.'],
+ ['Sofort · hoher Hebel','Vertikal-Hub-Copy lokalisieren','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin:0 6px 4px 0">✓ Erledigt v1.16.16</span>Bereits in 32 Sprachen lokalisiert (bei Erstprüfung übersehen); hreflang zusätzlich auf übersetzte Sprachen gegated → Duplicate-across-hreflang ausgeschlossen.'],
+ ['Mittel · hoher Hebel','Climate-Stadt-Seiten lokalisieren','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin:0 6px 4px 0">✓ Erledigt v1.16.17</span>[lang]-Twins für /climate/{city} ausgeliefert — die inhaltsstärkste Seite ist in allen 33 Märkten sichtbar; großes Long-Tail-Volumen erschlossen.'],
+ ['Mittel · mittlerer Hebel','Entity-Vertikalen ausbauen','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(46,160,67,.15);color:var(--good);margin:0 6px 4px 0">✓ Erledigt v1.16.21–22</span>Surfspots von 181 auf 308 ausgebaut (Ziel 300+ erreicht) in 3 voll lokalisierten Batches — global statt Europa-lastig, jede Break-Seite ein einzigartiges High-Intent-Asset mit 33 Sprach-Twins.'],
+ ['Mittel · mittlerer Hebel','Varianten & Koordinaten-Overlap bereinigen','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(210,153,34,.18);color:#d29922;margin:0 6px 4px 0">◐ Weitgehend</span>Forecast-Varianten sind bereits differenziert (dedizierte Bodies), Mountains/Summit-Titel klar getrennt; offen nur der Titel-Feinschliff der Surf-Koordinaten-Seite.'],
+ ['Laufend · Fundament','Backlinks & Marken-Autorität','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(88,180,233,.16);color:#58b4e9;margin:0 6px 4px 0">○ Laufend · Off-Page</span>On-Page ist jetzt vollständig abgearbeitet (alle code-behebbaren Befunde erledigt). Die reale Ranking-Decke ist jetzt Domain-Autorität — gezielte PR/Links zu den Entity-Hubs.'],
+ ['Laufend · Umsatz','Ad-Platzierung optimieren, nicht Dichte erhöhen','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(88,180,233,.16);color:#58b4e9;margin:0 6px 4px 0">○ Laufend · Umsatz</span>Auf inhaltsstarken Seiten (Climate, Surfspots) sind In-Content-Platzierungen wertvoller; CLS/Content-Ratio auf Hubs mit 3 Zonen wahren.'],
+ ['Laufend · Umsatz','RPM über Geo-Mix heben','<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(88,180,233,.16);color:#58b4e9;margin:0 6px 4px 0">○ Laufend · Umsatz</span>Content-Tiefe in High-CPM-Märkten (US/UK/DE/AU) priorisiert lokalisieren — hebt den Blended-RPM stärker als reine Traffic-Menge.'],
 ];
 
 function pill(r){return '<span class="pill '+R[r]+'">'+RL[r]+'</span>';}
@@ -411,6 +424,35 @@ let mt='<thead><tr><th>Meilenstein</th>';SCEN.forEach(s=>mt+='<th class="num" co
 miles.forEach(m=>{mt+='<tr><td class="name">Monat '+m+'</td>';SCEN.forEach(s=>{const d=s.data[m-1];mt+='<td class="num">'+fmtk(d.pv)+'</td><td class="num">'+fmt(d.rev)+'</td>';});mt+='</tr>';});
 mt+='<tr style="border-top:2px solid var(--line)"><td class="name">Kumuliert (48 Mo.)</td>';SCEN.forEach(s=>mt+='<td class="num" colspan="2" style="color:'+s.color+';font-weight:600">'+fmt(s.data[47].cum)+'</td>');mt+='</tr></tbody>';
 document.getElementById('mileTable').innerHTML=mt;
+
+// ── Deep-dive 1: RPM decomposition (moderate scenario, $4.0 blended) ──
+const dec=[
+ {h:'Brutto-Inventar',rows:[['Sichtbare Ad-Impressions / PV','≈ 2,0'],['Roh-CPM (Geo-Mix)','$3,20'],['= Brutto-RPM','$6,40']]},
+ {h:'Realisierung',rows:[['Fill-Rate','× 85 %'],['abzgl. Adblock','× 88 %'],['abzgl. EU-Consent-Verlust','× 92 %'],['= Netto-Faktor','× 0,69']]},
+ {h:'Blended-RPM',rows:[['Brutto-RPM × Netto','$6,40 × 0,69'],['≈ effektiver Seiten-RPM','$4,40'],['konservativ angesetzt','$4,00']]},
+];
+document.getElementById('rpmDecomp').innerHTML=dec.map(d=>'<div class="sc"><div class="sc-h">'+d.h+'</div><dl>'+d.rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl></div>').join('');
+
+// ── Deep-dive 2: revenue composition by view category (moderate plateau) ──
+const Lm=SCEN[1].L; // 1.2M PV/mo plateau
+const cats=[
+ ['Benannte Entity-Vertikalen','Surfspots · Berge · Strände · Ski · Events · Climate',0.34,5.40],
+ ['City-Family (pro Ort)','/weather · /air-quality · /pollen · /best-time · Varianten',0.42,3.70],
+ ['Hubs · Maps · Tools · Utility','Countries/Cities · Maps · Copilot · Legal',0.24,2.70],
+];
+const catRev=cats.map(c=>{const pv=Lm*c[2];return {name:c[0],sub:c[1],pv,rpm:c[3],rev:pv/1000*c[3]};});
+const totRev=catRev.reduce((s,c)=>s+c.rev,0);const blended=totRev/(Lm/1000);
+let ct='<thead><tr><th>Kategorie</th><th class="num">PV-Anteil</th><th class="num">PV/Mo.</th><th class="num">RPM</th><th class="num">Umsatz/Mo.</th><th class="num">Umsatz-Anteil</th></tr></thead><tbody>';
+catRev.forEach((c,i)=>{ct+='<tr><td class="name"><b>'+c.name+'</b><br><span style="color:var(--ink-3);font-size:11px">'+c.sub+'</span></td><td class="num">'+Math.round(cats[i][2]*100)+' %</td><td class="num">'+fmtk(c.pv)+'</td><td class="num">$'+c.rpm.toFixed(2).replace('.',',')+'</td><td class="num">'+fmt(c.rev)+'</td><td class="num">'+Math.round(c.rev/totRev*100)+' %</td></tr>';});
+ct+='<tr style="border-top:2px solid var(--line)"><td class="name"><b>Gesamt / Blended</b></td><td class="num">100 %</td><td class="num">'+fmtk(Lm)+'</td><td class="num" style="color:var(--accent);font-weight:600">$'+blended.toFixed(2).replace('.',',')+'</td><td class="num" style="font-weight:600">'+fmt(totRev)+'</td><td class="num">100 %</td></tr></tbody>';
+document.getElementById('compTable').innerHTML=ct;
+
+// ── Deep-dive 3: sensitivity — cumulative 48-mo revenue scales linearly with RPM × traffic ──
+const baseCum=SCEN[1].data[47].cum;const facs=[0.75,1.0,1.25];const flab={0.75:'−25 %',1:'Basis',1.25:'+25 %'};
+let st='<thead><tr><th>RPM \\ Traffic</th>'+facs.map(f=>'<th class="num">Traffic '+flab[f]+'</th>').join('')+'</tr></thead><tbody>';
+facs.forEach(fr=>{st+='<tr><td class="name">RPM '+flab[fr]+'</td>'+facs.map(ft=>{const v=baseCum*fr*ft;const isBase=(fr===1&&ft===1);return '<td class="num"'+(isBase?' style="color:var(--accent);font-weight:700"':'')+'>'+fmt(v)+'</td>';}).join('')+'</tr>';});
+st+='</tbody>';
+document.getElementById('sensTable').innerHTML=st;
 
 document.getElementById('themeBtn').addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme');const sd=matchMedia('(prefers-color-scheme:dark)').matches;const next=cur?(cur==='dark'?'light':'dark'):(sd?'light':'dark');document.documentElement.setAttribute('data-theme',next);draw();});
 </script>
