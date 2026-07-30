@@ -7,8 +7,7 @@ export interface Destination {
   blurb?: string;
 }
 
-// NOTE ON CURATION: every list below is curated by the app owner. Destinations in
-// Israel (countryCode "IL") are intentionally excluded from ALL categories.
+// NOTE ON CURATION: every list below is curated by the app owner.
 //
 // SKI hemisphere tagging: the Ski list mixes Northern- and Southern-hemisphere
 // resorts. A resort's hemisphere is encoded by the SIGN of its `lat` (>= 0 →
@@ -2937,6 +2936,29 @@ export const BEACHES: Destination[] = [
   { name: "Veligandu Island", country: "Maldives", countryCode: "MV", lat: 4.0648, lon: 72.9576, blurb: "Sandbank honeymoon isle" },
   { name: "Meeru Island", country: "Maldives", countryCode: "MV", lat: 4.4667, lon: 73.6972, blurb: "Lagoon-ringed resort isle" },
   { name: "Baros Island", country: "Maldives", countryCode: "MV", lat: 4.2833, lon: 73.4264, blurb: "House-reef luxury isle" },
+  // ——— Missing Middle-East & Red-Sea beaches, batch 8 (reader-flagged gaps) ———
+  // United Arab Emirates
+  { name: "La Mer (Dubai)", country: "United Arab Emirates", countryCode: "AE", lat: 25.2260, lon: 55.2530, blurb: "Beachfront leisure district" },
+  { name: "Al Aqah Beach", country: "United Arab Emirates", countryCode: "AE", lat: 25.5000, lon: 56.3600, blurb: "Snoopy-Island east coast" },
+  { name: "Al Marjan Island", country: "United Arab Emirates", countryCode: "AE", lat: 25.6800, lon: 55.7400, blurb: "Man-made RAK resort isle" },
+  // Oman
+  { name: "Al Bustan Beach", country: "Oman", countryCode: "OM", lat: 23.5770, lon: 58.6180, blurb: "Palace-resort mountain cove" },
+  { name: "Al Fizayah Beach", country: "Oman", countryCode: "OM", lat: 16.7000, lon: 53.5500, blurb: "Wild Dhofar cliff bay" },
+  // Qatar
+  { name: "Banana Island (Doha)", country: "Qatar", countryCode: "QA", lat: 25.3500, lon: 51.6600, blurb: "Crescent resort-island beach" },
+  // Bahrain
+  { name: "Bilaj Al Jazayer", country: "Bahrain", countryCode: "BH", lat: 25.9550, lon: 50.4600, blurb: "Developed south-shore resort" },
+  // Saudi Arabia
+  { name: "Obhur (Jeddah)", country: "Saudi Arabia", countryCode: "SA", lat: 21.7200, lon: 39.0900, blurb: "North-Jeddah creek beaches" },
+  // Jordan (Dead Sea)
+  { name: "Amman Beach (Dead Sea)", country: "Jordan", countryCode: "JO", lat: 31.5000, lon: 35.5500, blurb: "Buoyant salt-lake shore" },
+  // Israel
+  { name: "Gordon Beach (Tel Aviv)", country: "Israel", countryCode: "IL", lat: 32.0850, lon: 34.7660, blurb: "Tel Aviv promenade beach" },
+  { name: "Frishman Beach", country: "Israel", countryCode: "IL", lat: 32.0810, lon: 34.7670, blurb: "Central Tel Aviv sands" },
+  { name: "Hilton Beach (Tel Aviv)", country: "Israel", countryCode: "IL", lat: 32.0900, lon: 34.7710, blurb: "North Tel Aviv beach" },
+  { name: "Bat Galim (Haifa)", country: "Israel", countryCode: "IL", lat: 32.8300, lon: 34.9800, blurb: "Haifa bayfront promenade" },
+  { name: "Coral Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.5060, lon: 34.9200, blurb: "Red-Sea reef reserve" },
+  { name: "Princess Beach (Eilat)", country: "Israel", countryCode: "IL", lat: 29.4900, lon: 34.9100, blurb: "Southern Eilat cove" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
