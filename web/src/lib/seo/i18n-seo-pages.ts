@@ -19,6 +19,7 @@ import { SURFSPOT_SST_LOCALES } from "./surfspot-sst-locales";
 import { CLIMATE_CITY_LOCALES } from "./climate-city-locales";
 import { WEATHER_RECORDS_LOCALES } from "./weather-records-locales";
 import { OUTDOOR_LOCALES } from "./outdoor-locales";
+import { DIST_LOCALES } from "./dist-locales";
 import { NEWS_TOPICS_LOCALES } from "./news-topics-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
@@ -454,7 +455,7 @@ const EN: Record<string, string> = {
   "farming.faqA2": "The water balance is total rainfall minus reference evapotranspiration (ET0, the crop water demand) over the outlook. A negative balance means the crop is losing more water than rain supplies, so the soil dries and irrigation may be needed; a positive balance means fields are gaining water.",
   "farming.faqQ3": "Is this specific to a particular crop in {city}?",
   "farming.faqA3": "No — it is the general agronomic state for {city}: soil temperature and moisture by depth, reference ET0 and the rain-minus-demand balance. Crop-specific thresholds (germination temperature, wilting point) vary, so read the depth nearest your crop's root zone. Figures are model guidance, updated through the day.",
-  "surf.metaTitle": "{city} Surf Forecast — Wave Height, Swell & Sea Temperature",
+  "surf.metaTitle": "{city} Surf Conditions — Live Waves, Swell & Sea State by the Coast",
   "surf.metaDesc": "Surf and marine forecast for {city}, {country}: live wave height and period, swell versus wind-wave, wave direction and sea temperature, plus a 5-day wave outlook.",
   "surf.h1": "Surf Forecast for {city}, {country}",
   "surf.breadcrumb": "Surf forecast",
@@ -615,6 +616,18 @@ const EN: Record<string, string> = {
   "outdoor.faq.bestQ": "What is the best outdoor activity in {city} today?",
   "outdoor.faq.hikingQ": "Is it good weather for hiking in {city}?",
   "outdoor.faq.hikingA": "Hiking scores {score}/100 in {city} today ({band}).",
+  // Crawlable city indexes on the /hourly-weather and /travel-weather distributor pages — a
+  // localized heading + intro per index, plus the region group labels.
+  "dist.hourly.heading": "Hourly forecast by city",
+  "dist.hourly.intro": "Jump straight to the hour-by-hour forecast for a major city.",
+  "dist.travel.heading": "Best time to visit — popular destinations",
+  "dist.travel.intro": "Discover the best months to visit these popular destinations.",
+  "dist.region.europe": "Europe",
+  "dist.region.northAmerica": "North America",
+  "dist.region.southAmerica": "South America",
+  "dist.region.asia": "Asia",
+  "dist.region.mea": "Middle East & Africa",
+  "dist.region.oceania": "Oceania",
   // Live weather-news topic pages (/weather-news/<topic>): SSR chrome, metadata & JSON-LD leads.
   // (The hero H1/lead and ranking headers are localized separately in the NewsHeader/NewsRanking
   // client components, keyed by the same languages.)
@@ -1444,7 +1457,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "farming.faqA2": "Die Wasserbilanz ist der Gesamtniederschlag minus die Referenzverdunstung (ET0, der Wasserbedarf der Pflanzen) über den Vorhersagezeitraum. Eine negative Bilanz bedeutet, die Pflanze verliert mehr Wasser, als Regen liefert — der Boden trocknet und Bewässerung kann nötig werden; eine positive Bilanz bedeutet, die Felder gewinnen Wasser.",
     "farming.faqQ3": "Gilt das für eine bestimmte Kultur in {city}?",
     "farming.faqA3": "Nein — es ist der allgemeine agronomische Zustand für {city}: Bodentemperatur und -feuchte nach Tiefe, Referenz-ET0 und die Bilanz aus Regen minus Bedarf. Kulturspezifische Schwellen (Keimtemperatur, Welkepunkt) variieren, daher die Tiefe nahe der Wurzelzone der Kultur lesen. Die Werte sind modellgestützte Orientierung, über den Tag aktualisiert.",
-    "surf.metaTitle": "{city} Surf-Vorhersage — Wellenhöhe, Dünung & Wassertemperatur",
+    "surf.metaTitle": "{city} Surf-Bedingungen — Live-Wellen, Dünung & Seegang an der Küste",
     "surf.metaDesc": "Surf- und Seegang-Vorhersage für {city}, {country}: Live-Wellenhöhe und -periode, Dünung gegenüber Windsee, Wellenrichtung und Wassertemperatur, plus 5-Tage-Wellen-Ausblick.",
     "surf.h1": "Surf-Vorhersage für {city}, {country}",
     "surf.breadcrumb": "Surf-Vorhersage",
@@ -3731,6 +3744,11 @@ for (const [lang, m] of Object.entries(WEATHER_RECORDS_LOCALES)) {
 
 // Native per-city outdoor activity copy (outdoor.*) per language (outdoor-locales.ts).
 for (const [lang, m] of Object.entries(OUTDOOR_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Native distributor city-index heading copy (dist.*) per language (dist-locales.ts).
+for (const [lang, m] of Object.entries(DIST_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { microNicheRobots } from "@/lib/seo/robots";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
 import { hasSoaringData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(city).replace("/weather/", "/soaring-weather/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getSoaringCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasSoaringData(data));
+  const robots = microNicheRobots(city, hasSoaringData(data));
   return {
     robots,
     title,

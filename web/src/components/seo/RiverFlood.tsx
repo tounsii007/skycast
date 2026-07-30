@@ -46,11 +46,13 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const cityName = river ? localizedRiverName(city.slug ?? slug[slug.length - 1] ?? city.name, lang) : localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
-  // The two views draw the SAME GloFAS discharge data but frame it differently, so the pages are
-  // not near-duplicates: /flood-risk foregrounds the DANGER angle (the 2/5/20-year flood-return
-  // thresholds on the scale, then the ensemble outlook toward those thresholds), while
-  // /river-weather foregrounds the everyday CONDITIONS angle (where the flow sits in its normal
-  // range, then the seasonal pattern — what the river is typically like at this time of year).
+  // The two views draw the SAME GloFAS discharge data and frame it differently — /flood-risk
+  // foregrounds the DANGER angle (2/5/20-year flood-return thresholds, then the ensemble outlook
+  // toward them), /river-weather the everyday CONDITIONS angle (where the flow sits in its normal
+  // range, then the seasonal pattern). Because the underlying data is identical, /flood-risk is the
+  // single canonical Fluss-Seite: /river-weather still renders this richer everyday framing for
+  // users but cross-canonicalises to its flood-risk twin (see the route metadata) so the two never
+  // self-cannibalise in search.
   const isFlood = variant === "flood";
   const pv = (k: string, vars?: Record<string, string | number>) => ps(lang, `${kp}.${k}`, vars);
   const h = (k: string, vars?: Record<string, string | number>) => ps(lang, `hydro.${k}`, vars);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { seoRobots, cityDataRobots, cityIndexRobots, SECONDARY_CITY_MIN_POP } from "./robots";
+import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "./robots";
 
 describe("seoRobots — population-aware noindex gate", () => {
   it("returns undefined (indexable, inherits the site default) at/above the threshold", () => {
@@ -72,5 +72,46 @@ describe("cityDataRobots — value plus substantive-data gate", () => {
   it("cannot override a population or shadowed-place noindex", () => {
     expect(cityDataRobots({ pop: 499 }, true)).toEqual({ index: false, follow: true });
     expect(cityDataRobots({ pop: 50_000, shadowed: true }, true)).toEqual({ index: false, follow: true });
+  });
+});
+
+describe("microNicheRobots — hard crawl-budget floor for the thin-demand routes", () => {
+  it("floor is much higher than the secondary route floor", () => {
+    expect(MICRO_NICHE_MIN_POP).toBe(300_000);
+    expect(MICRO_NICHE_MIN_POP).toBeGreaterThan(SECONDARY_CITY_MIN_POP);
+  });
+
+  it("indexes only a genuine top city that also has data", () => {
+    expect(microNicheRobots({ pop: 300_000 }, true)).toBeUndefined();
+    expect(microNicheRobots({ pop: 1_000_000 }, true)).toBeUndefined();
+  });
+
+  it("treats the population floor as INCLUSIVE (>=) and gates just below it", () => {
+    expect(microNicheRobots({ pop: 300_000 }, true)).toBeUndefined();
+    expect(microNicheRobots({ pop: 299_999 }, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("gates a substantial 50k+ city that the secondary routes WOULD index", () => {
+    // Deliberately stricter: a city big enough for /air-quality is still too small for a
+    // micro-niche page, so crawl equity stays on the strong pages.
+    expect(cityDataRobots({ pop: 120_000 }, true)).toBeUndefined();
+    expect(microNicheRobots({ pop: 120_000 }, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("does NOT grant the admin-seat exemption — a tiny district capital stays noindex", () => {
+    // cityIndexRobots would index this by administrative STATUS; the micro-niche gate must not.
+    expect(microNicheRobots({ pop: 5_000 }, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("forces noindex for a shadowed place regardless of population", () => {
+    expect(microNicheRobots({ pop: 2_000_000, shadowed: true }, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("noindexes a qualifying top city when its page data is unavailable", () => {
+    expect(microNicheRobots({ pop: 1_000_000 }, false)).toEqual({ index: false, follow: true });
+  });
+
+  it("fails SAFE (noindex) for a NaN population", () => {
+    expect(microNicheRobots({ pop: Number.NaN }, true)).toEqual({ index: false, follow: true });
   });
 });

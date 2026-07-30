@@ -9,7 +9,7 @@ import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
-import { ps, floodLanguages } from "@/lib/seo/i18n-seo-pages";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { RiverFlood } from "@/components/seo/RiverFlood";
@@ -34,15 +34,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   const title = riverCity ? ps("en", "river.metaTitleRiver", { river: city.name }) : ps("en", "river.metaTitle", { city: city.name });
   const description = ps("en", "river.metaDesc", { city: city.name, country });
-  const path = `/river-weather/${slug.join("/")}`;
-  const canonical = `${SITE_URL}${path}`;
+  // Cross-canonical: /flood-risk is the single canonical Fluss-Seite — same GloFAS discharge,
+  // rendered by the same component. river-weather stays live and crawlable but consolidates ALL
+  // ranking signals to its flood-risk twin so the two never self-cannibalise. No hreflang cluster
+  // here: the canonical target owns the language cluster.
+  const canonical = `${SITE_URL}/flood-risk/${slug.join("/")}`;
   const data = await getFloodCached(city.lat, city.lon);
   const robots = cityDataRobots(city, hasFloodData(data));
   return {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: floodLanguages(path, SITE_URL) },
+    alternates: { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title) },
   };
