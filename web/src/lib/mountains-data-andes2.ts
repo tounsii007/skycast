@@ -1,0 +1,40 @@
+// Andes depth — iteration 14: the rest of the Peruvian Andes — the compact, ferocious
+// Cordillera Huayhuash (Yerupajá, Peru's second-highest, and Siula Grande of Touching
+// the Void), the sacred Ausangate and the Salcantay massif near Cusco, and the great
+// volcanoes of Arequipa (Coropuna — Peru's highest volcano — Ampato, Chachani,
+// Sabancaya). El Misti is already in the core. Web-knowledge curated and validated
+// (real names, plausible summit coordinates/elevations, unique slugs, deduped). No
+// blurb by design; native NAME localization for the nine non-Latin scripts is in
+// mountains-l10n.ts.
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_ANDES2: Mountain[] = [
+  // ---- Cordillera Huayhuash ----
+  { name: "Yerupajá", slug: "yerupaja", lat: -10.2900, lon: -76.9100, summitM: 6635, prominenceM: 2841, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Siula Grande", slug: "siula-grande", lat: -10.2900, lon: -76.9000, summitM: 6344, prominenceM: 750, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Jirishanca", slug: "jirishanca", lat: -10.2700, lon: -76.9300, summitM: 6094, prominenceM: 700, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Rasac", slug: "rasac", lat: -10.3200, lon: -76.9400, summitM: 6017, prominenceM: 600, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Sarapo", slug: "sarapo", lat: -10.3100, lon: -76.8900, summitM: 6127, prominenceM: 500, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Rondoy", slug: "rondoy", lat: -10.2200, lon: -76.9500, summitM: 5870, prominenceM: 600, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Carnicero", slug: "carnicero", lat: -10.3300, lon: -76.8800, summitM: 5960, prominenceM: 500, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+
+  // ---- Cordillera Vilcanota (Cusco) ----
+  { name: "Ausangate", slug: "ausangate", lat: -13.7900, lon: -71.2300, summitM: 6384, prominenceM: 2094, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Callangate", slug: "callangate", lat: -13.7000, lon: -71.1500, summitM: 6110, prominenceM: 800, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Colque Cruz", slug: "colque-cruz", lat: -13.7500, lon: -71.0500, summitM: 6102, prominenceM: 700, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+
+  // ---- Cordillera Vilcabamba (Machu Picchu) ----
+  { name: "Salcantay", slug: "salcantay", lat: -13.3336, lon: -72.5450, summitM: 6271, prominenceM: 2541, valleyM: 3900, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["salkantay"] },
+  { name: "Pumasillo", slug: "pumasillo", lat: -13.2500, lon: -72.7000, summitM: 5991, prominenceM: 1400, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Sacsarayoc", slug: "sacsarayoc", lat: -13.3000, lon: -72.6500, summitM: 5990, prominenceM: 900, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+
+  // ---- The volcanoes of Arequipa ----
+  { name: "Coropuna", slug: "coropuna", lat: -15.5200, lon: -72.6500, summitM: 6377, prominenceM: 2900, valleyM: 4200, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["nevado-coropuna"] },
+  { name: "Ampato", slug: "ampato", lat: -15.8200, lon: -71.8600, summitM: 6288, prominenceM: 1900, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Chachani", slug: "chachani", lat: -16.1900, lon: -71.5300, summitM: 6057, prominenceM: 1900, valleyM: 2400, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Sabancaya", slug: "sabancaya", lat: -15.7870, lon: -71.8570, summitM: 5976, prominenceM: 600, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Hualca Hualca", slug: "hualca-hualca", lat: -15.7200, lon: -71.8700, summitM: 6025, prominenceM: 1300, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+
+  // ---- Cordillera Central ----
+  { name: "Pariacaca", slug: "pariacaca", lat: -12.0500, lon: -75.9000, summitM: 5750, prominenceM: 1300, valleyM: 3800, range: "Cordillera Central", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+];
