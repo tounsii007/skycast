@@ -49,6 +49,14 @@ const cache = new Map<string, Entry>();
 // replica's warm result serves ALL replicas and survives restarts. Past years are immutable → cached
 // 30 days in Redis (memory-conscious vs the 1-year L1); current/future year uses the short window.
 const PAST_REDIS_TTL_S = Number(process.env.CLIMATE_PAST_REDIS_TTL_S) > 0 ? Number(process.env.CLIMATE_PAST_REDIS_TTL_S) : 30 * 24 * 60 * 60;
+
+// Negative-cache TTL (seconds) for a TRANSIENT upstream failure (keyless-ERA5 rate-limit / 5xx).
+// The climate brief streams inside a Suspense boundary and re-runs on every render, so during an
+// Open-Meteo throttle EVERY streamed render of every climate/best-time/event page otherwise re-runs
+// the full retry-with-backoff sequence (~2.5 s) AND re-hammers the rate-limited archive — a feedback
+// loop that both slows the page and prolongs the throttle. A short negative cache makes concurrent
+// renders fast-fail into the graceful-degradation UI instead. Short so recovery is picked up quickly.
+const MISS_TTL_S = Number(process.env.CLIMATE_MISS_TTL_S) > 0 ? Number(process.env.CLIMATE_MISS_TTL_S) : 120;
 /** Whole-operation deadline for the proxied climate brief. Next replaces the build-time global
  * fetch wrapper while installing its cache, so the signal must originate here to guarantee that
  * an unreachable SITE_URL cannot hold an SSG worker until Next's 300-second page timeout. */
@@ -102,6 +110,9 @@ export async function getClimateBrief(
       cache.set(key, { brief: shared, expires: now + ttlMs });
       return shared;
     }
+    // A very recent transient upstream failure is negative-cached — fast-fail into the caller's
+    // graceful-degradation path instead of re-running the retry storm on this streamed render.
+    if (await cacheGet<number>(`clim-miss:${key}`)) throw new ClimateFetchError(429);
   }
 
   // Apply one deadline to the complete compute/retry sequence. Passing it into getClimate means
@@ -114,16 +125,25 @@ export async function getClimateBrief(
   // propagate immediately.
   const delays = [0, 700, 1800];
   let climate: Climate | null = null;
-  for (let i = 0; i < delays.length; i++) {
-    if (fetchSignal.aborted) throw fetchSignal.reason;
-    if (delays[i]) await sleep(delays[i], fetchSignal);
-    try {
-      climate = await getClimate(lat, lon, year, fetchSignal, new Date(), origin, core ? { skipTrend: true } : undefined);
-      break;
-    } catch (e) {
-      const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);
-      if (!retriable || i === delays.length - 1) throw e;
+  try {
+    for (let i = 0; i < delays.length; i++) {
+      if (fetchSignal.aborted) throw fetchSignal.reason;
+      if (delays[i]) await sleep(delays[i], fetchSignal);
+      try {
+        climate = await getClimate(lat, lon, year, fetchSignal, new Date(), origin, core ? { skipTrend: true } : undefined);
+        break;
+      } catch (e) {
+        const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);
+        if (!retriable || i === delays.length - 1) throw e;
+      }
     }
+  } catch (e) {
+    // Negative-cache a TRANSIENT upstream failure (rate-limit / 5xx) — not a bad-coord/abort — so the
+    // next streamed renders during the throttle skip this whole retry sequence (see MISS_TTL_S).
+    if (e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500)) {
+      await cacheSet(`clim-miss:${key}`, 1, MISS_TTL_S).catch(() => {});
+    }
+    throw e;
   }
   const brief: ClimateBrief = { ...climate!, computedAt: new Date().toISOString() };
 
@@ -187,6 +207,14 @@ export async function getClimateBriefDirect(
     cache.set(key, { brief: shared, expires: now + ttlMs });
     return shared;
   }
+  // A very recent transient failure is negative-cached (see MISS_TTL_S): the streamed climate
+  // Suspense re-runs per render, so without this every render during an Open-Meteo throttle re-runs
+  // the whole retry sequence AND re-hammers the rate-limited archive. Prefer a stale brief if we have
+  // one; otherwise fast-fail into the caller's graceful-degradation path instead of the retry storm.
+  if (await cacheGet<number>(`clim-miss:${key}`)) {
+    if (hit) return hit.brief;
+    throw new ClimateFetchError(429);
+  }
 
   const currentYear = new Date().getUTCFullYear();
   const yearEnd = year < currentYear ? `${year}-12-31` : new Date().toISOString().slice(0, 10);
@@ -223,6 +251,10 @@ export async function getClimateBriefDirect(
       const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);
       if (!retriable || i === delays.length - 1) {
         if (hit) return hit.brief; // stale-but-useful beats an empty page
+        // No stale to serve → negative-cache a transient failure so the next render fast-fails.
+        if (e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500)) {
+          await cacheSet(`clim-miss:${key}`, 1, MISS_TTL_S).catch(() => {});
+        }
         throw e;
       }
     }

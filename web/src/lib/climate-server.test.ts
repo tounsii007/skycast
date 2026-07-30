@@ -17,8 +17,8 @@ vi.mock("./climate", () => ({
 }));
 
 import { getClimate, getClimateTrend, ClimateFetchError } from "./climate";
-import { getClimateBrief, getClimateTrendBrief, __clearClimateBriefCache } from "./climate-server";
-import { __clearKvMem } from "@/lib/server/kv-cache";
+import { getClimateBrief, getClimateBriefDirect, getClimateTrendBrief, __clearClimateBriefCache } from "./climate-server";
+import { __clearKvMem, cacheSet } from "@/lib/server/kv-cache";
 
 const gc = vi.mocked(getClimate);
 const gt = vi.mocked(getClimateTrend);
@@ -145,5 +145,23 @@ describe("getClimateTrendBrief", () => {
     const brief = await getClimateTrendBrief("o", 3, 4);
     expect(brief.trend).toBeNull();
     expect(brief.computedAt).toBeTruthy();
+  });
+});
+
+describe("climate brief — negative cache (throttle protection)", () => {
+  it("getClimateBrief negative-caches a transient 429 so the NEXT render skips the retry storm", async () => {
+    gc.mockRejectedValue(new ClimateFetchError(429));
+    await expect(getClimateBrief("o", 50, 10, PAST)).rejects.toThrow(); // exhausts retries → sets the marker
+    expect(gc).toHaveBeenCalledTimes(3);
+    gc.mockClear();
+    // Second streamed render during the same throttle window: fast-fail via the marker, NO retry storm.
+    await expect(getClimateBrief("o", 50, 10, PAST)).rejects.toBeInstanceOf(ClimateFetchError);
+    expect(gc).not.toHaveBeenCalled();
+  });
+
+  it("getClimateBriefDirect (best-time path) fast-fails on a negative-cached coord — no upstream pull", async () => {
+    // getClimateBriefDirect keys as `${lat}...,${year}:d`. Seed a recent transient failure for it.
+    await cacheSet("clim-miss:40.000,25.000,2020:d", 1, 120);
+    await expect(getClimateBriefDirect(40, 25, 2020)).rejects.toBeInstanceOf(ClimateFetchError);
   });
 });
