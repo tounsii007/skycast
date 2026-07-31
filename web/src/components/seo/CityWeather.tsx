@@ -165,9 +165,25 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     }));
   nearScored.sort((a, b) => b.dTemp - a.dTemp || b.dKind - a.dKind);
   const nearSel = nearScored.slice(0, NEAR_SHOW);
-  // Two index-aligned arrays the chips + BestWeatherRanking consume in lockstep.
+  // Two index-aligned arrays the BestWeatherRanking consumes in lockstep (needs live briefs).
   const near = nearSel.map((x) => x.n);
   const bwNearBriefs = nearSel.map((x) => x.b);
+
+  // Chip strips get their own list: the brief-ranked neighbours FIRST, then any remaining nearby
+  // candidates (name only) to top up to NEAR_SHOW. This is what stops the "Städte in der Nähe" card
+  // from rendering EMPTY when the weather upstream is throttled and every neighbour's brief came
+  // back null (line above filters those out) — the strip still lists real nearby cities, just
+  // without a temperature. Temps are looked up per-city so the two lists need not stay index-aligned.
+  const briefByCity = new Map(nearCandidates.map((n, i) => [n, nearCandBriefs[i]] as const));
+  const nearChips: City[] = (() => {
+    const out = [...near];
+    const used = new Set<City>(out);
+    for (const n of nearCandidates) {
+      if (out.length >= NEAR_SHOW) break;
+      if (!used.has(n)) { out.push(n); used.add(n); }
+    }
+    return out;
+  })();
 
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const today = fc.daily[0];
@@ -781,11 +797,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <AdBanner />
 
+        {nearChips.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
           <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {near.map((n, i) => {
-              const b = bwNearBriefs[i];
+            {nearChips.map((n) => {
+              const b = briefByCity.get(n);
               return (
                 <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink">
                   <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
@@ -796,6 +813,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             })}
           </div>
         </section>
+        )}
 
         <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
         <AdInArticle />
@@ -1033,11 +1051,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </section>
 
+      {nearChips.length > 0 && (
       <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
         <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {near.map((n, i) => {
-            const b = bwNearBriefs[i];
+          {nearChips.map((n) => {
+            const b = briefByCity.get(n);
             return (
               <Link
                 key={`${n.name}-${n.lat}-${n.lon}`}
@@ -1052,6 +1071,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           })}
         </div>
       </section>
+      )}
 
       {/* "Worldwide" — a rotating dozen of global metropolises + holiday destinations,
           crawlable <Link>s (deterministic set in SSR, reshuffled on every refresh), with the
