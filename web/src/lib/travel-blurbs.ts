@@ -4,11 +4,13 @@
 // scratchpad wire_travel.py. Do not hand-edit.
 import { tidyBlurb } from "./seo/blurb-normalize";
 import { BLURB_AR } from "./travel-blurbs-data";
+import { BLURB_BG } from "./travel-blurbs-data-bg";
 import { BLURB_CS } from "./travel-blurbs-data-cs";
 import { BLURB_DA } from "./travel-blurbs-data-da";
 import { BLURB_DE } from "./travel-blurbs-data-de";
 import { BLURB_ES } from "./travel-blurbs-data-es";
 import { BLURB_FR } from "./travel-blurbs-data-fr";
+import { BLURB_HR } from "./travel-blurbs-data-hr";
 import { BLURB_HU } from "./travel-blurbs-data-hu";
 import { BLURB_IT } from "./travel-blurbs-data-it";
 import { BLURB_JA } from "./travel-blurbs-data-ja";
@@ -19,6 +21,7 @@ import { BLURB_PL } from "./travel-blurbs-data-pl";
 import { BLURB_PT } from "./travel-blurbs-data-pt";
 import { BLURB_RU } from "./travel-blurbs-data-ru";
 import { BLURB_SK } from "./travel-blurbs-data-sk";
+import { BLURB_SL } from "./travel-blurbs-data-sl";
 import { BLURB_SV } from "./travel-blurbs-data-sv";
 import { BLURB_TR } from "./travel-blurbs-data-tr";
 import { BLURB_UK } from "./travel-blurbs-data-uk";
@@ -26,11 +29,13 @@ import { BLURB_ZH } from "./travel-blurbs-data-zh";
 
 const DICTS: Record<string, Record<string, string>> = {
   ar: BLURB_AR,
+  bg: BLURB_BG,
   cs: BLURB_CS,
   da: BLURB_DA,
   de: BLURB_DE,
   es: BLURB_ES,
   fr: BLURB_FR,
+  hr: BLURB_HR,
   hu: BLURB_HU,
   it: BLURB_IT,
   ja: BLURB_JA,
@@ -41,6 +46,7 @@ const DICTS: Record<string, Record<string, string>> = {
   pt: BLURB_PT,
   ru: BLURB_RU,
   sk: BLURB_SK,
+  sl: BLURB_SL,
   sv: BLURB_SV,
   tr: BLURB_TR,
   uk: BLURB_UK,
@@ -51,7 +57,7 @@ const DICTS: Record<string, Record<string, string>> = {
 export const TRAVEL_BLURB_DICTS = DICTS;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
-export const TRAVEL_BLURB_LANGS = ["cs", "da", "de", "es", "fr", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ru", "sk", "sv", "tr", "uk", "zh"] as const;
+export const TRAVEL_BLURB_LANGS = ["bg", "cs", "da", "de", "es", "fr", "hr", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ru", "sk", "sl", "sv", "tr", "uk", "zh"] as const;
 
 /** Localize a travel-card tagline into `locale`, or return the English caption on any miss. */
 export function localizedBlurb(blurb: string | undefined, locale: string): string {
