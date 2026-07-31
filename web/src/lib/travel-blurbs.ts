@@ -11,6 +11,9 @@ import { BLURB_IT } from "./travel-blurbs-data-it";
 import { BLURB_NL } from "./travel-blurbs-data-nl";
 import { BLURB_PL } from "./travel-blurbs-data-pl";
 import { BLURB_PT } from "./travel-blurbs-data-pt";
+import { BLURB_RU } from "./travel-blurbs-data-ru";
+import { BLURB_TR } from "./travel-blurbs-data-tr";
+import { BLURB_UK } from "./travel-blurbs-data-uk";
 
 const DICTS: Record<string, Record<string, string>> = {
   ar: BLURB_AR,
@@ -21,13 +24,16 @@ const DICTS: Record<string, Record<string, string>> = {
   nl: BLURB_NL,
   pl: BLURB_PL,
   pt: BLURB_PT,
+  ru: BLURB_RU,
+  tr: BLURB_TR,
+  uk: BLURB_UK,
 };
 
 /** Exposed for the coverage test. Do not mutate. */
 export const TRAVEL_BLURB_DICTS = DICTS;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
-export const TRAVEL_BLURB_LANGS = ["de", "es", "fr", "it", "nl", "pl", "pt"] as const;
+export const TRAVEL_BLURB_LANGS = ["de", "es", "fr", "it", "nl", "pl", "pt", "ru", "tr", "uk"] as const;
 
 /** Localize a travel-card tagline into `locale`, or return the English caption on any miss. */
 export function localizedBlurb(blurb: string | undefined, locale: string): string {
