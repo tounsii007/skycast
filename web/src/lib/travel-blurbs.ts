@@ -5,9 +5,11 @@
 import { tidyBlurb } from "./seo/blurb-normalize";
 import { BLURB_AR } from "./travel-blurbs-data";
 import { BLURB_BG } from "./travel-blurbs-data-bg";
+import { BLURB_CA } from "./travel-blurbs-data-ca";
 import { BLURB_CS } from "./travel-blurbs-data-cs";
 import { BLURB_DA } from "./travel-blurbs-data-da";
 import { BLURB_DE } from "./travel-blurbs-data-de";
+import { BLURB_EL } from "./travel-blurbs-data-el";
 import { BLURB_ES } from "./travel-blurbs-data-es";
 import { BLURB_FR } from "./travel-blurbs-data-fr";
 import { BLURB_HR } from "./travel-blurbs-data-hr";
@@ -19,6 +21,7 @@ import { BLURB_NB } from "./travel-blurbs-data-nb";
 import { BLURB_NL } from "./travel-blurbs-data-nl";
 import { BLURB_PL } from "./travel-blurbs-data-pl";
 import { BLURB_PT } from "./travel-blurbs-data-pt";
+import { BLURB_RO } from "./travel-blurbs-data-ro";
 import { BLURB_RU } from "./travel-blurbs-data-ru";
 import { BLURB_SK } from "./travel-blurbs-data-sk";
 import { BLURB_SL } from "./travel-blurbs-data-sl";
@@ -30,9 +33,11 @@ import { BLURB_ZH } from "./travel-blurbs-data-zh";
 const DICTS: Record<string, Record<string, string>> = {
   ar: BLURB_AR,
   bg: BLURB_BG,
+  ca: BLURB_CA,
   cs: BLURB_CS,
   da: BLURB_DA,
   de: BLURB_DE,
+  el: BLURB_EL,
   es: BLURB_ES,
   fr: BLURB_FR,
   hr: BLURB_HR,
@@ -44,6 +49,7 @@ const DICTS: Record<string, Record<string, string>> = {
   nl: BLURB_NL,
   pl: BLURB_PL,
   pt: BLURB_PT,
+  ro: BLURB_RO,
   ru: BLURB_RU,
   sk: BLURB_SK,
   sl: BLURB_SL,
@@ -57,7 +63,7 @@ const DICTS: Record<string, Record<string, string>> = {
 export const TRAVEL_BLURB_DICTS = DICTS;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
-export const TRAVEL_BLURB_LANGS = ["bg", "cs", "da", "de", "es", "fr", "hr", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ru", "sk", "sl", "sv", "tr", "uk", "zh"] as const;
+export const TRAVEL_BLURB_LANGS = ["bg", "ca", "cs", "da", "de", "el", "es", "fr", "hr", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "zh"] as const;
 
 /** Localize a travel-card tagline into `locale`, or return the English caption on any miss. */
 export function localizedBlurb(blurb: string | undefined, locale: string): string {
