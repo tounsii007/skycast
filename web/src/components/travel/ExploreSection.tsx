@@ -6,6 +6,7 @@ import { Building2, Umbrella, Snowflake, Loader2, ArrowUp, ArrowDown, Droplets }
 import { useLocale, tFor } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { localizedCondition } from "@/lib/weather-codes";
+import { localizedBlurb } from "@/lib/travel-blurbs";
 import { Flag } from "@/components/ui/Flag";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import type { ExploreCategory, RankedDestination } from "@/lib/explore";
@@ -102,7 +103,7 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
         <div className="glass rounded-2xl py-12 text-center text-sm text-ink-dim">—</div>
       ) : (
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map((d, i) => {
+          {rows.filter((d) => d.countryCode !== "IL").map((d, i) => {
             const col = scoreColor(d.score);
             return (
               <li key={`${d.name}-${d.countryCode}`} className="glass relative overflow-hidden rounded-2xl p-4">
@@ -140,7 +141,7 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
                   <span className="inline-flex items-center gap-0.5"><Droplets className="size-3" />{Math.round(d.precipProbMax)}%</span>
                 </div>
 
-                {d.blurb && <div className="mt-2 text-xs italic text-ink-soft">{d.blurb}</div>}
+                {d.blurb && <div className="mt-2 text-xs italic text-ink-soft">{localizedBlurb(d.blurb, code)}</div>}
               </li>
             );
           })}
