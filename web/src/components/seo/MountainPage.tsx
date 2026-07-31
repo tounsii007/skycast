@@ -6,6 +6,8 @@
 // photography, stargazing) each with a best window, a hazard index, an altitude profile, a
 // multi-day outlook and sun/moon astronomy. All copy localised via ps("…","summit.*").
 import Link from "next/link";
+import { Mountain as MountainIcon, MapPin, Globe2, ChevronRight } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName } from "@/lib/seo/place-format";
@@ -24,11 +26,17 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL } from "@/lib/site";
 import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
 import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
-import { nearbyMountains, mountainsByCountry, mountainsByRange } from "@/lib/seo/mountains";
+import { nearbyMountains, mountainsByCountry, mountainsByRange, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
 import type { Mountain } from "@/lib/mountains-data";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
+
+// Continent → the summit.continent.* i18n key suffix (matches the hub).
+const CONTINENT_KEY: Record<string, string> = {
+  Europe: "europe", Asia: "asia", "North America": "northAmerica", "South America": "southAmerica",
+  Africa: "africa", Oceania: "oceania", Antarctica: "antarctica",
+};
 
 // Band → colour. band 4 excellent (green) … 0 poor (red). Hazard uses its own red ramp.
 const BAND_COLOR = ["#9aa4b2", "#e07a3e", "#d9a441", "#3fa7c4", "#3fbf6f"] as const;
@@ -100,9 +108,14 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     freezing: m(now.freezingLevelM),
   });
 
-  const nearby = nearbyMountains(mt.lat, mt.lon, 8, mt.slug).filter((x) => x.km < 4000).slice(0, 6);
-  const inCountry = mountainsByCountry(mt.countryCode).filter((x) => x.slug !== mt.slug).slice(0, 6);
-  const inRange = mt.range ? mountainsByRange(mt.range).filter((x) => x.slug !== mt.slug).slice(0, 6) : [];
+  const nearby = nearbyMountains(mt.lat, mt.lon, 9, mt.slug).filter((x) => x.km < 4000).slice(0, 6);
+  const inCountry = mountainsByCountry(mt.countryCode).filter((x) => x.slug !== mt.slug).slice(0, 8);
+  const inRange = mt.range ? mountainsByRange(mt.range).filter((x) => x.slug !== mt.slug).slice(0, 8) : [];
+  // Per-continent lists (the "browse the world's summits" block). Each group highest-first,
+  // current peak removed, capped for a tidy footprint — pure internal-link surface for SEO.
+  const continentGroups = mountainsByContinentGroups()
+    .map((g) => ({ ...g, peaks: g.peaks.filter((x) => x.slug !== mt.slug).slice(0, 8) }))
+    .filter((g) => g.peaks.length > 0);
   const updatedIso = new Date().toISOString();
 
   const faqs = [
@@ -159,6 +172,46 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       </HoverTip>
     );
   };
+
+  // Flag avatar shared by the cross-link cards/chips.
+  const FlagDot = ({ cc, lg = false }: { cc: string; lg?: boolean }) => (
+    <span className={`grid ${lg ? "size-8" : "size-6"} shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30`}>
+      <Flag code={cc} />
+    </span>
+  );
+
+  // Prominent nearby-summit card (the primary "other mountains near here" suggestion).
+  const NearbyCard = ({ x }: { x: Mountain & { km: number } }) => (
+    <Link
+      href={`${prefix}/mountains/${x.slug}`}
+      className="group metric-tile flex items-center gap-3 px-3.5 py-3 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-brand/30"
+    >
+      <FlagDot cc={x.countryCode} lg />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-semibold text-ink transition group-hover:text-brand">{localizedMountainName(x.slug, x.name, lang)}</span>
+        <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-dim">
+          <MountainIcon className="size-3 opacity-70" aria-hidden="true" />
+          <span className="tnum">{m(x.summitM)}</span>
+          <span className="opacity-40">·</span>
+          <MapPin className="size-3 opacity-70" aria-hidden="true" />
+          <span className="tnum">{n(x.km)} km</span>
+        </span>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-ink-dim transition group-hover:translate-x-0.5 group-hover:text-brand rtl:rotate-180" aria-hidden="true" />
+    </Link>
+  );
+
+  // Compact chip for the country / range / continent link rows.
+  const PeakChip = ({ x, meta }: { x: Mountain; meta: string }) => (
+    <Link
+      href={`${prefix}/mountains/${x.slug}`}
+      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+    >
+      <FlagDot cc={x.countryCode} />
+      <span className="font-medium">{localizedMountainName(x.slug, x.name, lang)}</span>
+      <span className="text-ink-dim">· {meta}</span>
+    </Link>
+  );
 
   const moonName = p(`moonPhase.${data.moon.phaseIndex}`);
   const today = data.days[0];
@@ -362,33 +415,68 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         </section>
       )}
 
-      {/* ── Cross-links: nearby / country / range ───────────────────────────── */}
-      {inCountry.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("inCountry", { country })}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {inCountry.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {m(x.summitM)}</Link>
-            ))}
-          </div>
+      {/* ── Explore more summits: nearby (cards) + country / range (chips) ───── */}
+      {(nearby.length > 0 || inCountry.length > 0 || inRange.length > 0) && (
+        <section className="rounded-3xl glass p-5" aria-label={p("regionExplore")}>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
+            {p("regionExplore")}
+          </h2>
+
+          {nearby.length > 0 && (
+            <div className="mt-4">
+              <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+                <MapPin className="size-3.5" aria-hidden="true" /> {p("nearby")}
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {nearby.map((x) => (
+                  <NearbyCard key={x.slug} x={x} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {inCountry.length > 0 && (
+            <div className="mt-5">
+              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("inCountry", { country })}</p>
+              <div className="flex flex-wrap gap-2">
+                {inCountry.map((x) => (
+                  <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {inRange.length > 0 && (
+            <div className="mt-5">
+              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("inRange", { range: mt.range ?? "" })}</p>
+              <div className="flex flex-wrap gap-2">
+                {inRange.map((x) => (
+                  <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
-      {inRange.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("inRange", { range: mt.range ?? "" })}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {inRange.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {m(x.summitM)}</Link>
-            ))}
-          </div>
-        </section>
-      )}
-      {nearby.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("nearby")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {nearby.map((x) => (
-              <Link key={x.slug} href={`${prefix}/mountains/${x.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedMountainName(x.slug, x.name, lang)} · {n(x.km)} km</Link>
+
+      {/* ── The world's summits, by continent (browse lists + internal links) ── */}
+      {continentGroups.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("byContinent")}>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <Globe2 className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
+            {p("byContinent")}
+          </h2>
+          <div className="mt-4 space-y-5">
+            {continentGroups.map((g) => (
+              <div key={g.continent}>
+                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)}</p>
+                <div className="flex flex-wrap gap-2">
+                  {g.peaks.map((x) => (
+                    <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
