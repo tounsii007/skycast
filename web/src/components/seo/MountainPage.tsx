@@ -6,8 +6,6 @@
 // photography, stargazing) each with a best window, a hazard index, an altitude profile, a
 // multi-day outlook and sun/moon astronomy. All copy localised via ps("…","summit.*").
 import Link from "next/link";
-import { Mountain as MountainIcon, MapPin, Globe2, ChevronRight } from "lucide-react";
-import { Flag } from "@/components/ui/Flag";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName } from "@/lib/seo/place-format";
@@ -28,6 +26,7 @@ import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, typ
 import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
 import { nearbyMountains, mountainsByCountry, mountainsByRange, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
+import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
@@ -108,14 +107,62 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     freezing: m(now.freezingLevelM),
   });
 
-  const nearby = nearbyMountains(mt.lat, mt.lon, 9, mt.slug).filter((x) => x.km < 4000).slice(0, 6);
-  const inCountry = mountainsByCountry(mt.countryCode).filter((x) => x.slug !== mt.slug).slice(0, 8);
-  const inRange = mt.range ? mountainsByRange(mt.range).filter((x) => x.slug !== mt.slug).slice(0, 8) : [];
-  // Per-continent lists (the "browse the world's summits" block). Each group highest-first,
-  // current peak removed, capped for a tidy footprint — pure internal-link surface for SEO.
-  const continentGroups = mountainsByContinentGroups()
-    .map((g) => ({ ...g, peaks: g.peaks.filter((x) => x.slug !== mt.slug).slice(0, 8) }))
-    .filter((g) => g.peaks.length > 0);
+  // ── Suggestion pools (mutually exclusive → a peak appears in exactly ONE group; the client
+  //    component re-samples each on load for variety). Consumed by specificity so nothing repeats:
+  //    same range → same country → geographically nearby → the rest of each continent. ────────────
+  const used = new Set<string>([mt.slug]);
+  const take = <T extends Mountain>(arr: T[], cap: number): T[] => {
+    const out: T[] = [];
+    for (const x of arr) {
+      if (used.has(x.slug)) continue;
+      used.add(x.slug);
+      out.push(x);
+      if (out.length >= cap) break;
+    }
+    return out;
+  };
+  // Country list = PRIMARY country only (a border peak whose primary country is elsewhere must not
+  // show under this country's heading, e.g. Canadian peaks under "Highest peaks in United States").
+  const rangePool = mt.range ? take(mountainsByRange(mt.range), 18) : [];
+  const countryPool = take(mountainsByCountry(mt.countryCode).filter((x) => x.countryCode === mt.countryCode), 18);
+  const nearbyPool = take(nearbyMountains(mt.lat, mt.lon, 80, mt.slug).filter((x) => x.km < 4000), 14);
+
+  // Diversify a continent's remaining peaks across COUNTRIES (round-robin, highest-first within each)
+  // so a continent list spans many nations instead of one range. Capped — client samples from this.
+  const diversifyByCountry = (list: Mountain[], cap: number): Mountain[] => {
+    const by = new Map<string, Mountain[]>();
+    for (const x of list) {
+      const l = by.get(x.countryCode);
+      if (l) l.push(x);
+      else by.set(x.countryCode, [x]);
+    }
+    const ccs = [...by.keys()].sort((a, b) => by.get(b)![0].summitM - by.get(a)![0].summitM);
+    const out: Mountain[] = [];
+    let round = 0;
+    let added = true;
+    while (out.length < cap && added) {
+      added = false;
+      for (const cc of ccs) {
+        const it = by.get(cc)![round];
+        if (it) {
+          out.push(it);
+          added = true;
+          if (out.length >= cap) break;
+        }
+      }
+      round++;
+    }
+    return out;
+  };
+
+  const chip = (x: Mountain): SuggestItem => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, meta: m(x.summitM), rank: -x.summitM });
+  const nearbyCards: SuggestCard[] = nearbyPool.map((x) => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, elev: m(x.summitM), dist: `${n(x.km)} km`, rank: x.km }));
+  const countryChips: SuggestItem[] = countryPool.map(chip);
+  const rangeChips: SuggestItem[] = rangePool.map(chip);
+  const continentPools: ContinentGroup[] = mountainsByContinentGroups()
+    .map((g) => ({ key: CONTINENT_KEY[g.continent] ?? "europe", title: p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`), peaks: diversifyByCountry(g.peaks.filter((x) => !used.has(x.slug)), 24) }))
+    .filter((g) => g.peaks.length > 0)
+    .map((g) => ({ key: g.key, title: g.title, items: g.peaks.map(chip) }));
   const updatedIso = new Date().toISOString();
 
   const faqs = [
@@ -172,46 +219,6 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       </HoverTip>
     );
   };
-
-  // Flag avatar shared by the cross-link cards/chips.
-  const FlagDot = ({ cc, lg = false }: { cc: string; lg?: boolean }) => (
-    <span className={`grid ${lg ? "size-8" : "size-6"} shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30`}>
-      <Flag code={cc} />
-    </span>
-  );
-
-  // Prominent nearby-summit card (the primary "other mountains near here" suggestion).
-  const NearbyCard = ({ x }: { x: Mountain & { km: number } }) => (
-    <Link
-      href={`${prefix}/mountains/${x.slug}`}
-      className="group metric-tile flex items-center gap-3 px-3.5 py-3 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-brand/30"
-    >
-      <FlagDot cc={x.countryCode} lg />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-semibold text-ink transition group-hover:text-brand">{localizedMountainName(x.slug, x.name, lang)}</span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-dim">
-          <MountainIcon className="size-3 opacity-70" aria-hidden="true" />
-          <span className="tnum">{m(x.summitM)}</span>
-          <span className="opacity-40">·</span>
-          <MapPin className="size-3 opacity-70" aria-hidden="true" />
-          <span className="tnum">{n(x.km)} km</span>
-        </span>
-      </span>
-      <ChevronRight className="size-4 shrink-0 text-ink-dim transition group-hover:translate-x-0.5 group-hover:text-brand rtl:rotate-180" aria-hidden="true" />
-    </Link>
-  );
-
-  // Compact chip for the country / range / continent link rows.
-  const PeakChip = ({ x, meta }: { x: Mountain; meta: string }) => (
-    <Link
-      href={`${prefix}/mountains/${x.slug}`}
-      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
-    >
-      <FlagDot cc={x.countryCode} />
-      <span className="font-medium">{localizedMountainName(x.slug, x.name, lang)}</span>
-      <span className="text-ink-dim">· {meta}</span>
-    </Link>
-  );
 
   const moonName = p(`moonPhase.${data.moon.phaseIndex}`);
   const today = data.days[0];
@@ -415,72 +422,21 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         </section>
       )}
 
-      {/* ── Explore more summits: nearby (cards) + country / range (chips) ───── */}
-      {(nearby.length > 0 || inCountry.length > 0 || inRange.length > 0) && (
-        <section className="rounded-3xl glass p-5" aria-label={p("regionExplore")}>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-            {p("regionExplore")}
-          </h2>
-
-          {nearby.length > 0 && (
-            <div className="mt-4">
-              <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
-                <MapPin className="size-3.5" aria-hidden="true" /> {p("nearby")}
-              </p>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {nearby.map((x) => (
-                  <NearbyCard key={x.slug} x={x} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {inCountry.length > 0 && (
-            <div className="mt-5">
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("inCountry", { country })}</p>
-              <div className="flex flex-wrap gap-2">
-                {inCountry.map((x) => (
-                  <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {inRange.length > 0 && (
-            <div className="mt-5">
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("inRange", { range: mt.range ?? "" })}</p>
-              <div className="flex flex-wrap gap-2">
-                {inRange.map((x) => (
-                  <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* ── The world's summits, by continent (browse lists + internal links) ── */}
-      {continentGroups.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("byContinent")}>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <Globe2 className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-            {p("byContinent")}
-          </h2>
-          <div className="mt-4 space-y-5">
-            {continentGroups.map((g) => (
-              <div key={g.continent}>
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)}</p>
-                <div className="flex flex-wrap gap-2">
-                  {g.peaks.map((x) => (
-                    <PeakChip key={x.slug} x={x} meta={m(x.summitM)} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* ── Explore more summits (nearby cards + country/range chips) + by-continent lists.
+             Client component so a refresh re-samples each group; pools are mutually exclusive. ── */}
+      <MountainSuggestions
+        prefix={prefix}
+        regionTitle={p("regionExplore")}
+        continentTitle={p("byContinent")}
+        nearbyTitle={p("nearby")}
+        nearby={nearbyCards}
+        countryTitle={p("inCountry", { country })}
+        country={countryChips}
+        rangeTitle={p("inRange", { range: mt.range ?? "" })}
+        range={rangeChips}
+        continents={continentPools}
+        show={{ nearby: 6, country: 8, range: 8, continent: 8 }}
+      />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
