@@ -198,6 +198,12 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/weather-map", label: "Live radar map" },
   ],
+  "climate-risk": [
+    { href: "/climate", label: "Climate averages" },
+    { href: "/flood-risk", label: "Flood risk" },
+    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/weather-history", label: "Weather history" },
+  ],
 };
 
 /** Deep-link target for a popular city under a given view. /hourly has a per-city leaf
