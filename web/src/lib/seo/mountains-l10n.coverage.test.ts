@@ -3,16 +3,17 @@ import { MOUNTAIN_NAMES, MOUNTAIN_BLURBS, SUMMIT_LABEL_L10N, localizedMountainNa
 import { MOUNTAINS } from "@/lib/mountains-data";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 
-// Guards for the iter-5 name/blurb localization. Blurbs must be complete for every non-DE SEO
-// language; the nine non-Latin-script languages must carry a native name for (almost) every peak.
+// Guards for the name/blurb localization. Blurbs must be complete for EVERY SEO language
+// (German included — its native blurbs live in MOUNTAIN_BLURBS.de, no longer an English fallback);
+// the nine non-Latin-script languages must carry a native name for (almost) every peak.
 const NON_DE = TRANSLATION_LANGS.filter((l) => l !== "de");
 const NON_LATIN = ["ru", "uk", "bg", "el", "ar", "fa", "ja", "zh", "ko"] as const;
 const blurbSlugs = MOUNTAINS.filter((m) => m.blurb).map((m) => m.slug);
 const noQuote = (v: string) => !v.includes('"');
 
 describe("mountains-l10n coverage", () => {
-  it("every non-DE SEO language translates all blurbs", () => {
-    for (const l of NON_DE) {
+  it("every SEO language (incl. German) translates all blurbs", () => {
+    for (const l of TRANSLATION_LANGS) {
       const map = MOUNTAIN_BLURBS[l] ?? {};
       const missing = blurbSlugs.filter((s) => !map[s]);
       expect(missing.length, `${l} missing ${missing.length} blurbs (e.g. ${missing.slice(0, 3)})`).toBe(0);
