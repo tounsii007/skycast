@@ -18,7 +18,10 @@ export interface PopularCity {
 }
 
 // Grouped by region so the index reads as a scannable, editorially-ordered list. The order is
-// stable (crawlers see a deterministic list); marquee metros lead each region.
+// stable (crawlers see a deterministic list); marquee metros lead each region. Curated so EVERY
+// region carries the SAME number of cities (8), spread across many countries, with AT MOST 3
+// cities per country — no single nation dominates a list. Israel (IL) is excluded to match the
+// rest of the travel catalogue (operator policy; see nearby.ts / travel-data.test.ts).
 export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCity[] }> = [
   {
     region: "Europe",
@@ -26,26 +29,11 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
       { name: "London", cc: "GB", slug: "london" },
       { name: "Paris", cc: "FR", slug: "paris" },
       { name: "Berlin", cc: "DE", slug: "berlin" },
-      { name: "Madrid", cc: "ES", slug: "madrid" },
       { name: "Rome", cc: "IT", slug: "rome" },
+      { name: "Madrid", cc: "ES", slug: "madrid" },
       { name: "Amsterdam", cc: "NL", slug: "amsterdam" },
-      { name: "Barcelona", cc: "ES", slug: "barcelona" },
       { name: "Vienna", cc: "AT", slug: "vienna" },
-      { name: "Munich", cc: "DE", slug: "munich" },
-      { name: "Milan", cc: "IT", slug: "milan" },
       { name: "Lisbon", cc: "PT", slug: "lisbon" },
-      { name: "Prague", cc: "CZ", slug: "prague" },
-      { name: "Warsaw", cc: "PL", slug: "warsaw" },
-      { name: "Budapest", cc: "HU", slug: "budapest" },
-      { name: "Dublin", cc: "IE", slug: "dublin" },
-      { name: "Copenhagen", cc: "DK", slug: "copenhagen" },
-      { name: "Stockholm", cc: "SE", slug: "stockholm" },
-      { name: "Oslo", cc: "NO", slug: "oslo" },
-      { name: "Helsinki", cc: "FI", slug: "helsinki" },
-      { name: "Zurich", cc: "CH", slug: "zurich" },
-      { name: "Brussels", cc: "BE", slug: "brussels" },
-      { name: "Athens", cc: "GR", slug: "athens" },
-      { name: "Istanbul", cc: "TR", slug: "istanbul" },
     ],
   },
   {
@@ -54,15 +42,11 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
       { name: "New York", cc: "US", slug: "new-york" },
       { name: "Los Angeles", cc: "US", slug: "los-angeles" },
       { name: "Chicago", cc: "US", slug: "chicago" },
-      { name: "San Francisco", cc: "US", slug: "san-francisco" },
-      { name: "Miami", cc: "US", slug: "miami" },
-      { name: "Boston", cc: "US", slug: "boston" },
-      { name: "Seattle", cc: "US", slug: "seattle" },
-      { name: "Las Vegas", cc: "US", slug: "las-vegas" },
       { name: "Toronto", cc: "CA", slug: "toronto" },
       { name: "Vancouver", cc: "CA", slug: "vancouver" },
-      { name: "Montreal", cc: "CA", slug: "montreal" },
       { name: "Mexico City", cc: "MX", slug: "mexico-city" },
+      { name: "Havana", cc: "CU", slug: "havana" },
+      { name: "Panama City", cc: "PA", slug: "panama-city" },
     ],
   },
   {
@@ -73,6 +57,9 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
       { name: "Buenos Aires", cc: "AR", slug: "buenos-aires" },
       { name: "Lima", cc: "PE", slug: "lima" },
       { name: "Santiago", cc: "CL", slug: "santiago" },
+      { name: "Bogotá", cc: "CO", slug: "bogota" },
+      { name: "Quito", cc: "EC", slug: "quito" },
+      { name: "Montevideo", cc: "UY", slug: "montevideo" },
     ],
   },
   {
@@ -80,18 +67,12 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
     cities: [
       { name: "Tokyo", cc: "JP", slug: "tokyo" },
       { name: "Osaka", cc: "JP", slug: "osaka" },
-      { name: "Singapore", cc: "SG", slug: "singapore" },
-      { name: "Hong Kong", cc: "HK", slug: "hong-kong" },
-      { name: "Bangkok", cc: "TH", slug: "bangkok" },
-      { name: "Dubai", cc: "AE", slug: "dubai" },
       { name: "Seoul", cc: "KR", slug: "seoul" },
+      { name: "Singapore", cc: "SG", slug: "singapore" },
+      { name: "Bangkok", cc: "TH", slug: "bangkok" },
       { name: "Mumbai", cc: "IN", slug: "mumbai" },
-      { name: "Delhi", cc: "IN", slug: "delhi" },
       { name: "Shanghai", cc: "CN", slug: "shanghai" },
-      { name: "Beijing", cc: "CN", slug: "beijing" },
-      { name: "Kuala Lumpur", cc: "MY", slug: "kuala-lumpur" },
       { name: "Jakarta", cc: "ID", slug: "jakarta" },
-      { name: "Manila", cc: "PH", slug: "manila" },
     ],
   },
   {
@@ -99,12 +80,12 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
     cities: [
       { name: "Cairo", cc: "EG", slug: "cairo" },
       { name: "Cape Town", cc: "ZA", slug: "cape-town" },
-      { name: "Johannesburg", cc: "ZA", slug: "johannesburg" },
       { name: "Nairobi", cc: "KE", slug: "nairobi" },
       { name: "Casablanca", cc: "MA", slug: "casablanca" },
-      { name: "Marrakesh", cc: "MA", slug: "marrakesh" },
+      { name: "Dubai", cc: "AE", slug: "dubai" },
       { name: "Doha", cc: "QA", slug: "doha" },
-      { name: "Tel Aviv", cc: "IL", slug: "tel-aviv" },
+      { name: "Lagos", cc: "NG", slug: "lagos" },
+      { name: "Addis Ababa", cc: "ET", slug: "addis-ababa" },
     ],
   },
   {
@@ -113,8 +94,11 @@ export const POPULAR_CITIES_BY_REGION: Array<{ region: string; cities: PopularCi
       { name: "Sydney", cc: "AU", slug: "sydney" },
       { name: "Melbourne", cc: "AU", slug: "melbourne" },
       { name: "Brisbane", cc: "AU", slug: "brisbane" },
-      { name: "Perth", cc: "AU", slug: "perth" },
       { name: "Auckland", cc: "NZ", slug: "auckland" },
+      { name: "Wellington", cc: "NZ", slug: "wellington" },
+      { name: "Suva", cc: "FJ", slug: "suva" },
+      { name: "Nouméa", cc: "NC", slug: "noumea" },
+      { name: "Port Moresby", cc: "PG", slug: "port-moresby" },
     ],
   },
 ];
