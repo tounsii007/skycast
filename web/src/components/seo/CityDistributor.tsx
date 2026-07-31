@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flag } from "@/components/ui/Flag";
 import { countrySlug } from "@/lib/seo/place-format";
 import { localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -47,8 +48,11 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
                 <Link
                   key={`${c.cc}/${c.slug}`}
                   href={href(c)}
-                  className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+                  className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
+                  <span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[11px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                    <Flag code={c.cc} />
+                  </span>
                   {localizedCity(c.name, lang)}
                 </Link>
               ))}
