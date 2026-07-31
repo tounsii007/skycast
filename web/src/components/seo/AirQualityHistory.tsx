@@ -107,12 +107,21 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   // ── city comparison (nearby cities, last complete year) ──
   const compareYear = [...h.yearly].reverse().find((y) => y.complete)?.year ?? h.lastYear ?? null;
   const thisMean = (compareYear && h.yearly.find((y) => y.year === compareYear)?.pm25) || pm25;
-  let compareRows: Array<{ name: string; value: number; self: boolean }> = [];
+  let compareRows: Array<{ name: string; value: number; self: boolean; href?: string }> = [];
   if (compareYear) {
     const nearby = (await topCitiesOf(city.countryCode, 10)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 6);
     const means = await getAirAnnualMeans(nearby.map((c) => ({ lat: c.lat, lon: c.lon })), compareYear);
-    const others = nearby.map((c, i) => ({ name: localizedCity(c.name, lang), value: means[i], self: false }))
-      .filter((r): r is { name: string; value: number; self: false } => r.value != null);
+    const others = nearby.map((c, i) => ({
+      name: localizedCity(c.name, lang),
+      value: means[i],
+      self: false,
+      // Sideways internal link into the SAME view for each neighbouring city, so this high-volume
+      // per-city page feeds crawl equity to its siblings instead of dead-ending the comparison as
+      // plain text. Mirrors viewCityTarget's /weather → /<view> rewrite; locale-prefixed to keep a
+      // language cluster from leaking to the English twin.
+      href: `${prefix}${cityPath(c).replace("/weather/", "/air-quality-history/")}`,
+    }))
+      .filter((r): r is { name: string; value: number; self: false; href: string } => r.value != null);
     if (others.length >= 2) compareRows = [...others, { name: cityName, value: thisMean, self: true }].sort((a, b) => a.value - b.value);
   }
   const compareMax = Math.max(1, ...compareRows.map((r) => r.value));
@@ -320,7 +329,11 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
           <div className="mt-4 space-y-2" dir="ltr">
             {compareRows.map((r) => (
               <div key={r.name + (r.self ? "-self" : "")} className="flex items-center gap-3">
-                <span className={`w-28 shrink-0 truncate text-xs ${r.self ? "font-semibold text-ink" : "text-ink-soft"}`}>{r.name}</span>
+                {r.href ? (
+                  <Link href={r.href} className="w-28 shrink-0 truncate text-xs text-ink-soft transition hover:text-ink hover:underline">{r.name}</Link>
+                ) : (
+                  <span className={`w-28 shrink-0 truncate text-xs ${r.self ? "font-semibold text-ink" : "text-ink-soft"}`}>{r.name}</span>
+                )}
                 <HoverTip
                   className="flex-1"
                   ariaLabel={`${r.name} ${fmtNum(round1(r.value), bcp)} µg/m³`}
