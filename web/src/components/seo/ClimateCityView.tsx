@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { cityDataRobots } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
+import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -237,6 +238,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
         </div>
       </section>
+      <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}/climate/${citySlug(c)}`} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
