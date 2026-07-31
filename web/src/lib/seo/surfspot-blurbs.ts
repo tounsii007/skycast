@@ -1,4 +1,5 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { tidyBlurb } from "./blurb-normalize";
 import { SURFSPOT_BLURBS_C1 } from "@/lib/seo/surfspot-blurbs-c1";
 import { SURFSPOT_BLURBS_C2 } from "@/lib/seo/surfspot-blurbs-c2";
 import { SURFSPOT_BLURBS_C3 } from "@/lib/seo/surfspot-blurbs-c3";
@@ -6006,6 +6007,6 @@ for (const [lang, m] of Object.entries(SURFSPOT_BLURBS_C3)) {
 /** Localize a curated surf-break blurb into `lang`, or return the English original (en / unknown
  *  lang / untranslated entry). Pure + synchronous — usable in both metadata and the async view. */
 export function localizedSurfBlurb(blurb: string | undefined, lang: string): string {
-  if (!blurb || lang === "en") return blurb ?? "";
-  return SURFSPOT_BLURBS[lang as PageLang]?.[blurb] ?? blurb;
+  if (!blurb) return "";
+  return tidyBlurb(lang === "en" ? blurb : (SURFSPOT_BLURBS[lang as PageLang]?.[blurb] ?? blurb));
 }

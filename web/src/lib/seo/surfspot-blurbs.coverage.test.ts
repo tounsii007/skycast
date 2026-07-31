@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SURFSPOT_BLURBS, localizedSurfBlurb } from "./surfspot-blurbs";
+import { tidyBlurb } from "./blurb-normalize";
 import { SURF_SPOTS } from "./surf-spots";
 import type { PageLang } from "./i18n-seo";
 
@@ -34,8 +35,8 @@ describe("surf-break blurb localization coverage", () => {
 
   it("localizedSurfBlurb returns English as-is and a real translation otherwise", () => {
     const sample = BLURBS[0];
-    expect(localizedSurfBlurb(sample, "en")).toBe(sample); // English unchanged
-    expect(localizedSurfBlurb(sample, "de")).toBe(SURFSPOT_BLURBS.de![sample]);
+    expect(localizedSurfBlurb(sample, "en")).toBe(tidyBlurb(sample)); // English, dash-normalized
+    expect(localizedSurfBlurb(sample, "de")).toBe(tidyBlurb(SURFSPOT_BLURBS.de![sample]));
     expect(localizedSurfBlurb(undefined, "de")).toBe(""); // undefined → empty
     expect(localizedSurfBlurb("not-a-blurb", "de")).toBe("not-a-blurb"); // unknown → fallback
   });

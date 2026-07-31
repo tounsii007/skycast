@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DICTS, localizedBlurb } from "./blurb-i18n";
+import { tidyBlurb } from "./blurb-normalize";
 import { beachSlugs, skiSlugs, resolveBeach, resolveSki } from "./curated";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 
@@ -45,8 +46,8 @@ describe("beach/ski blurb localization coverage", () => {
 
   it("localizedBlurb returns English as-is and a real translation otherwise", () => {
     const sample = BLURBS[0];
-    expect(localizedBlurb(sample, "en")).toBe(sample); // English unchanged
-    expect(localizedBlurb(sample, "de")).toBe(DICTS.de![sample]);
+    expect(localizedBlurb(sample, "en")).toBe(tidyBlurb(sample)); // English, dash-normalized
+    expect(localizedBlurb(sample, "de")).toBe(tidyBlurb(DICTS.de![sample]));
     expect(localizedBlurb(undefined, "de")).toBe(""); // undefined → empty
     expect(localizedBlurb("not-a-real-blurb", "de")).toBe("not-a-real-blurb"); // unknown → fallback
   });

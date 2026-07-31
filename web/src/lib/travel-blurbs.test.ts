@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as TD from "@/lib/travel-data";
 import { localizedBlurb, TRAVEL_BLURB_DICTS, TRAVEL_BLURB_LANGS } from "./travel-blurbs";
+import { tidyBlurb } from "./seo/blurb-normalize";
 
 // The distinct English travel-card taglines actually used across every Destination array in
 // travel-data.ts. localizedBlurb() silently falls back to English on a miss, so this coverage
@@ -45,8 +46,8 @@ describe("travel-card blurb localization coverage", () => {
     expect(localizedBlurb(undefined, "de")).toBe("");
     expect(localizedBlurb("not-a-real-blurb", "de")).toBe("not-a-real-blurb"); // unknown → fallback
     const sample = BLURBS[0];
-    expect(localizedBlurb(sample, "en")).toBe(sample); // English unchanged
+    expect(localizedBlurb(sample, "en")).toBe(tidyBlurb(sample)); // English, dash-normalized
     const l = TRAVEL_BLURB_LANGS[0];
-    expect(localizedBlurb(sample, l)).toBe(TRAVEL_BLURB_DICTS[l]![sample]);
+    expect(localizedBlurb(sample, l)).toBe(tidyBlurb(TRAVEL_BLURB_DICTS[l]![sample]));
   });
 });
