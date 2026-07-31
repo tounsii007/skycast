@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { tint } from "@/lib/colors";
+import { slugify } from "@/lib/slug";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Building2, Umbrella, Snowflake, Loader2, ArrowUp, ArrowDown, Droplets } from "lucide-react";
 import { useLocale, tFor } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
@@ -45,6 +48,10 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
   const loc = useLocale();
   const code = lang ?? loc.code;
   const tr = lang ? tFor(lang) : loc.t;
+  // Locale prefix for the destination links: /best-time-to-visit has localized twins only for the
+  // SEO languages, so prefix only for those (never leak a language cluster to the English twin).
+  const linkLang = (SEO_LANGS as readonly string[]).includes(code) ? code : "en";
+  const prefix = linkLang === "en" ? "" : `/${linkLang}`;
   const { units } = useLocation();
   const toDisp = (c: number) => (units === "imperial" ? Math.round((c * 9) / 5 + 32) : Math.round(c));
   const [category, setCategory] = useState<ExploreCategory>("cities");
@@ -106,7 +113,11 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
           {rows.filter((d) => d.countryCode !== "IL").map((d, i) => {
             const col = scoreColor(d.score);
             return (
-              <li key={`${d.name}-${d.countryCode}`} className="glass relative overflow-hidden rounded-2xl p-4">
+              <li key={`${d.name}-${d.countryCode}`} className="glass relative overflow-hidden rounded-2xl">
+                {/* The ranking card was a dead display-only <li> (0 crawlable links). It now links
+                    to the destination's best-time-to-visit leaf — same target CityDistributor uses
+                    for travel — so the flagship explore grid feeds internal links and is navigable. */}
+                <Link href={`${prefix}/best-time-to-visit/${slugify(d.name)}`} className="block p-4 transition hover:bg-veil">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
                     <span
@@ -142,6 +153,7 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
                 </div>
 
                 {d.blurb && <div className="mt-2 text-xs italic text-ink-soft">{localizedBlurb(d.blurb, code)}</div>}
+                </Link>
               </li>
             );
           })}

@@ -25,6 +25,8 @@ import {
   type TravelRegion,
 } from "@/lib/travel";
 import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
+import { slugify } from "@/lib/slug";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -253,6 +255,11 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const t = lang ? tFor(lang) : loc.t;
   const tag = lang ? localeTag(lang) : loc.tag;
   const router = useRouter();
+  // Destination cards stay an interactive picker (click loads the place on the home dashboard) but
+  // now carry a real href too — so crawlers, middle-click and open-in-new-tab reach the best-time
+  // leaf instead of hitting a dead <button>. Prefix only for SEO languages (no cluster leak).
+  const linkLang = (SEO_LANGS as readonly string[]).includes(code) ? code : "en";
+  const linkPrefix = linkLang === "en" ? "" : `/${linkLang}`;
   // One pointer handler shared across every ranked card (only one is hovered at
   // a time) — drives the spotlight edge's --mx/--my so the hotspot follows the
   // cursor along the card's border.
@@ -580,9 +587,13 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                   className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300"
                 >
                   <CardEdge variant="spotlight" color={sl.color} />
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <a
+                    href={`${linkPrefix}/best-time-to-visit/${slugify(r.dest.name)}`}
+                    onClick={(e) => {
+                      // Plain left-click keeps the SPA behaviour (load on the home dashboard);
+                      // modified clicks / middle-click fall through to the real href.
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
                       setPlace(gp);
                       router.push("/");
                     }}
@@ -706,10 +717,10 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                     <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
                     {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{localizedBlurb(r.dest.blurb, code)}</span>}
                   </div>
-                  </button>
+                  </a>
 
-                  {/* Favorite star — sibling of the navigation button (no nested
-                      buttons), stops propagation so starring never navigates. The
+                  {/* Favorite star — sibling of the navigation link (not nested inside
+                      the anchor), stops propagation so starring never navigates. The
                       header reserves its corner (pe-8) so it never overlaps text.
                       The Top-pick badge now lives in-flow under the name. */}
                   <FavoriteStar
