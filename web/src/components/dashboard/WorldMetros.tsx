@@ -22,6 +22,7 @@ import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
 import { CITIES, type Destination } from "@/lib/travel-data";
+import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
@@ -65,14 +66,25 @@ export function WorldMetros() {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
 
+  // Exclude metros already offered by the nearby lists so no city appears twice on the overview
+  // (e.g. Frankfurt as both a nearby city and a worldwide metro). Coordinate-matched (~25 km) so
+  // it works across the two datasets despite differing names. Empty on SSR/first paint (no
+  // geolocation yet) → the deterministic spread + its crawlable links are unaffected.
+  const shownNearby = useShownCities();
+  const eligible = useMemo(
+    () => (shownNearby.length === 0 ? CITIES : CITIES.filter((c) => !shownNearby.some((s) => withinKm(c.lat, c.lon, s.lat, s.lon, 25)))),
+    [shownNearby],
+  );
+
   // Start from the DETERMINISTIC spread so the server render and first client render agree
   // (a Math.random pick during SSR would desync them) and the links are in the SSR HTML;
-  // then reroll to a random dozen AFTER hydration for per-load variety.
+  // then reroll to a random dozen AFTER hydration for per-load variety — re-rolling again from
+  // `eligible` whenever the nearby lists report what they show, dropping any duplicate.
   const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setPicks(pickRandom(CITIES, SHOW)));
+    const frame = requestAnimationFrame(() => setPicks(pickRandom(eligible, SHOW)));
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [eligible]);
 
   const pool = picks;
   const { data: briefData } = useDestinationBriefs(pool);

@@ -27,6 +27,7 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { nearestDeduped, coordKey, SURROUNDINGS_SHOW } from "./CitySurroundings";
 import { useLocationGate } from "@/lib/location-gate";
+import { useRegisterShownCities } from "@/lib/shown-cities";
 
 const POOL = 30; // rank a generous nearby set, then temp-filter down to SHOW
 const SHOW = 12;
@@ -79,6 +80,9 @@ export function NearbyCities() {
 
   const { data: briefData } = useDestinationBriefs(pool);
   const { forecast } = useForecastData();
+
+  // Register the nearby candidate set so the "Worldwide" strip never re-offers a nearby city.
+  useRegisterShownCities("nearby", useMemo(() => pool.map((d) => ({ lat: d.lat, lon: d.lon })), [pool]));
 
   const tempByKey = useMemo(() => {
     const m = new Map<string, number>();

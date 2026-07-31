@@ -23,6 +23,7 @@ import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendati
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
+import { ShownCitiesProvider } from "@/lib/shown-cities";
 import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 
 /**
@@ -121,15 +122,20 @@ export function HomeBody({ lang }: { lang: PageLang }) {
             5 ads. One skyscraper keeps the sidebar clean and the desktop total at 4. */}
       </div>
     </div>
-    {/* Surroundings FIRST — the selected city's immediate area (closest villages /
-        suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
-    <CitySurroundings />
-    {/* Cities nearby — the complementary outer ring (25–70 km); click switches the
-        live city. Lazy (dynamic world-cities import). */}
-    <NearbyCities />
-    {/* …plus a rotating set of famous world metropolises (different dozen each page
-        load) so the overview always offers somewhere new to explore, not just nearby. */}
-    <WorldMetros />
+    {/* The three suggestion lists share a registry so no city is offered twice: surroundings
+        and nearby register what they show; the worldwide strip drops any coinciding metro. */}
+    <ShownCitiesProvider>
+      {/* Surroundings FIRST — the selected city's immediate area (closest villages /
+          suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
+      <CitySurroundings />
+      {/* Cities nearby — the complementary outer ring (25–70 km); click switches the
+          live city. Lazy (dynamic world-cities import). */}
+      <NearbyCities />
+      {/* …plus a rotating set of famous world metropolises (different dozen each page
+          load) so the overview always offers somewhere new to explore, not just nearby —
+          excluding any already shown above. */}
+      <WorldMetros />
+    </ShownCitiesProvider>
     {/* Final ad before the footer: a wide banner on tablet/desktop, an inline
         mobile banner on phones (never sticky — the bottom nav stays clear). */}
     <AdBanner />

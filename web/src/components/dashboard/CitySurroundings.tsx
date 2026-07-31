@@ -32,6 +32,7 @@ import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { useLocationGate } from "@/lib/location-gate";
+import { useRegisterShownCities } from "@/lib/shown-cities";
 
 // How many closest places the surroundings list shows — and, in NearbyCities, how
 // many nearest places to SKIP so the two lists don't overlap.
@@ -122,6 +123,9 @@ export function CitySurroundings() {
     for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
     return m;
   }, [briefData]);
+
+  // Register the shown cities so the "Worldwide" strip can avoid duplicating them.
+  useRegisterShownCities("surroundings", useMemo(() => pool.map((d) => ({ lat: d.lat, lon: d.lon })), [pool]));
 
   if (pool.length === 0) return null;
 
