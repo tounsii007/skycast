@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import * as TD from "@/lib/travel-data";
 import { localizedBlurb, TRAVEL_BLURB_DICTS, TRAVEL_BLURB_LANGS } from "./travel-blurbs";
 import { tidyBlurb } from "./seo/blurb-normalize";
+import { TRANSLATION_LANGS } from "./seo/i18n-seo";
 
 // The distinct English travel-card taglines actually used across every Destination array in
 // travel-data.ts. localizedBlurb() silently falls back to English on a miss, so this coverage
@@ -16,6 +17,12 @@ const BLURBS = [
 ];
 
 describe("travel-card blurb localization coverage", () => {
+  it("covers every SEO translation language (33/33)", () => {
+    const covered = new Set<string>(TRAVEL_BLURB_LANGS);
+    const missing = TRANSLATION_LANGS.filter((l) => !covered.has(l));
+    expect(missing, `travel-blurb locales missing: ${JSON.stringify(missing)}`).toEqual([]);
+  });
+
   it("has a non-empty blurb set and at least one rolled-out locale", () => {
     expect(BLURBS.length).toBeGreaterThan(1000);
     expect(TRAVEL_BLURB_LANGS.length).toBeGreaterThan(0);

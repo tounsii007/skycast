@@ -3,7 +3,7 @@
 // without a translation, and normalizes it (tidyBlurb) to drop em-dashes. Regenerate via
 // scratchpad wire_travel.py. Do not hand-edit.
 import { tidyBlurb } from "./seo/blurb-normalize";
-import { BLURB_AR } from "./travel-blurbs-data";
+import { BLURB_AR } from "./travel-blurbs-data-ar";
 import { BLURB_BG } from "./travel-blurbs-data-bg";
 import { BLURB_CA } from "./travel-blurbs-data-ca";
 import { BLURB_CS } from "./travel-blurbs-data-cs";
@@ -12,6 +12,7 @@ import { BLURB_DE } from "./travel-blurbs-data-de";
 import { BLURB_EL } from "./travel-blurbs-data-el";
 import { BLURB_ES } from "./travel-blurbs-data-es";
 import { BLURB_ET } from "./travel-blurbs-data-et";
+import { BLURB_FA } from "./travel-blurbs-data-fa";
 import { BLURB_FI } from "./travel-blurbs-data-fi";
 import { BLURB_FR } from "./travel-blurbs-data-fr";
 import { BLURB_HR } from "./travel-blurbs-data-hr";
@@ -46,6 +47,7 @@ const DICTS: Record<string, Record<string, string>> = {
   el: BLURB_EL,
   es: BLURB_ES,
   et: BLURB_ET,
+  fa: BLURB_FA,
   fi: BLURB_FI,
   fr: BLURB_FR,
   hr: BLURB_HR,
@@ -75,7 +77,7 @@ const DICTS: Record<string, Record<string, string>> = {
 export const TRAVEL_BLURB_DICTS = DICTS;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
-export const TRAVEL_BLURB_LANGS = ["bg", "ca", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "is", "it", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi", "zh"] as const;
+export const TRAVEL_BLURB_LANGS = ["ar", "bg", "ca", "cs", "da", "de", "el", "es", "et", "fa", "fi", "fr", "hr", "hu", "is", "it", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi", "zh"] as const;
 
 /** Localize a travel-card tagline into `locale`, or return the English caption on any miss. */
 export function localizedBlurb(blurb: string | undefined, locale: string): string {
