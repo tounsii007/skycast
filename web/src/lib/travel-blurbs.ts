@@ -11,12 +11,15 @@ import { BLURB_DA } from "./travel-blurbs-data-da";
 import { BLURB_DE } from "./travel-blurbs-data-de";
 import { BLURB_EL } from "./travel-blurbs-data-el";
 import { BLURB_ES } from "./travel-blurbs-data-es";
+import { BLURB_ET } from "./travel-blurbs-data-et";
 import { BLURB_FR } from "./travel-blurbs-data-fr";
 import { BLURB_HR } from "./travel-blurbs-data-hr";
 import { BLURB_HU } from "./travel-blurbs-data-hu";
 import { BLURB_IT } from "./travel-blurbs-data-it";
 import { BLURB_JA } from "./travel-blurbs-data-ja";
 import { BLURB_KO } from "./travel-blurbs-data-ko";
+import { BLURB_LT } from "./travel-blurbs-data-lt";
+import { BLURB_LV } from "./travel-blurbs-data-lv";
 import { BLURB_NB } from "./travel-blurbs-data-nb";
 import { BLURB_NL } from "./travel-blurbs-data-nl";
 import { BLURB_PL } from "./travel-blurbs-data-pl";
@@ -39,12 +42,15 @@ const DICTS: Record<string, Record<string, string>> = {
   de: BLURB_DE,
   el: BLURB_EL,
   es: BLURB_ES,
+  et: BLURB_ET,
   fr: BLURB_FR,
   hr: BLURB_HR,
   hu: BLURB_HU,
   it: BLURB_IT,
   ja: BLURB_JA,
   ko: BLURB_KO,
+  lt: BLURB_LT,
+  lv: BLURB_LV,
   nb: BLURB_NB,
   nl: BLURB_NL,
   pl: BLURB_PL,
@@ -63,7 +69,7 @@ const DICTS: Record<string, Record<string, string>> = {
 export const TRAVEL_BLURB_DICTS = DICTS;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
-export const TRAVEL_BLURB_LANGS = ["bg", "ca", "cs", "da", "de", "el", "es", "fr", "hr", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "zh"] as const;
+export const TRAVEL_BLURB_LANGS = ["bg", "ca", "cs", "da", "de", "el", "es", "et", "fr", "hr", "hu", "it", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "zh"] as const;
 
 /** Localize a travel-card tagline into `locale`, or return the English caption on any miss. */
 export function localizedBlurb(blurb: string | undefined, locale: string): string {
