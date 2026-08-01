@@ -16,6 +16,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { localizedCountry } from "@/lib/place-i18n";
+import { regionHubLd } from "@/lib/seo/jsonld";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
 export interface PeakSeed {
@@ -65,8 +66,20 @@ export function MountainRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's peaks.
+  const ld = regionHubLd({
+    homeLabel: ps(lang, "common.weatherForecast"),
+    homeUrl: prefix || "/",
+    hubLabel: p("breadcrumb"),
+    hubUrl: `${prefix}/mountains`,
+    regionName,
+    listName: p("regionH1", { region: regionName }),
+    items: peaks.map((pk) => ({ name: localizedMountainName(pk.slug, pk.name, lang), url: `${prefix}/mountains/${pk.slug}` })),
+  });
+
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>

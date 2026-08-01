@@ -265,6 +265,42 @@ export function itemListLd(
   };
 }
 
+/** Combined ItemList + BreadcrumbList JSON-LD string for a vertical's regional sub-hub
+ *  (beach/ski/surf/mountains country|continent). The trail is Home → vertical hub → region,
+ *  and the region's entities become a crawlable ItemList. All urls are relative and already
+ *  carry any /<lang> prefix; itemListLd/trailLd resolve them against SITE_URL. */
+export function regionHubLd(opts: {
+  homeLabel: string;
+  homeUrl: string;
+  hubLabel: string;
+  hubUrl: string;
+  regionName: string;
+  /** The region hub's own URL. Optional — when omitted the final breadcrumb crumb is emitted
+   *  without an `item` (valid: the last crumb is the current page), so a caller that doesn't
+   *  know its own slug (a client hub) can still emit a correct trail. */
+  regionUrl?: string;
+  listName: string;
+  items: Array<{ name: string; url: string }>;
+}): string {
+  const abs = (u: string) => (u.startsWith("http") ? u : `${SITE_URL}${u}`);
+  const crumbs: Array<{ name: string; url?: string }> = [
+    { name: opts.homeLabel, url: opts.homeUrl },
+    { name: opts.hubLabel, url: opts.hubUrl },
+    { name: opts.regionName, ...(opts.regionUrl ? { url: opts.regionUrl } : {}) },
+  ];
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.url ? { item: abs(c.url) } : {}),
+    })),
+  };
+  return jsonLdScript([breadcrumb, itemListLd(opts.listName, opts.items)]);
+}
+
 /** Generic BreadcrumbList from an explicit trail. Each url is relative ("/x") and
  *  resolved against SITE_URL (or absolute if it already starts with http). */
 export function trailLd(items: Array<{ name: string; url: string }>): object {

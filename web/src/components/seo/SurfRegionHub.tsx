@@ -9,6 +9,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { regionHubLd } from "@/lib/seo/jsonld";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { SurfSeed } from "@/lib/seo/surf-region";
@@ -33,8 +34,20 @@ export function SurfRegionHub({
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
 
+  // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's breaks.
+  const ld = regionHubLd({
+    homeLabel: ps(lang, "common.weatherForecast"),
+    homeUrl: prefix || "/",
+    hubLabel: p("surfspot.breadcrumb"),
+    hubUrl: `${prefix}${HUB_PATH}`,
+    regionName,
+    listName: p("surfspot.regionH1", { region: regionName }),
+    items: spots.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${s.slug}` })),
+  });
+
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>

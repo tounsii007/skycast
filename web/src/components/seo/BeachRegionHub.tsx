@@ -14,6 +14,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtNum } from "@/lib/units";
+import { regionHubLd } from "@/lib/seo/jsonld";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 
 export interface BeachSeed {
@@ -67,8 +68,21 @@ export function BeachRegionHub({
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
+  // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's beaches
+  // (localizedCity is a static map, so it is deterministic on SSR — no hydration concern).
+  const ld = regionHubLd({
+    homeLabel: t("home"),
+    homeUrl: prefix || "/",
+    hubLabel: t("beach.crumb"),
+    hubUrl: `${prefix}/beach-weather`,
+    regionName,
+    listName: tv("beach.regionH1", { region: regionName }),
+    items: beaches.map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach-weather/${b.slug}` })),
+  });
+
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
