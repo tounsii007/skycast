@@ -161,6 +161,10 @@ export function SeoFooter() {
     [hubStrings(code)("ski.crumb"), "/ski-weather"],
     [hubStrings(code)("bt.crumb"), "/best-time-to-visit"],
   ];
+  // Show as many popular cities / countries as the Explore column has entries, so all three
+  // footer columns are the same length (balanced) instead of two short columns beside a long one.
+  // Both pools are larger than this, so the rotation still surfaces a fresh slice each refresh.
+  const colCount = explore.length;
 
   return (
     <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-[13px] sm:px-6 sm:text-sm lg:pb-10" aria-label={t("foot.explore")}>
@@ -168,12 +172,12 @@ export function SeoFooter() {
           bottom bar), three on ≥sm. */}
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-8">
         <Column title={t("foot.popularCities")}>
-          {rotate(CITY_POOL, 10, off).map(([name, path]) => (
+          {rotate(CITY_POOL, colCount, off).map(([name, path]) => (
             <FootLink key={path} href={`${seoPrefix}${path}`} label={interp(cityWeather, { city: localizedCity(name, code) })} />
           ))}
         </Column>
         <Column title={t("foot.topCountries")}>
-          {rotate(COUNTRY_POOL, 10, off).map(([cc, name, slug]) => (
+          {rotate(COUNTRY_POOL, colCount, off).map(([cc, name, slug]) => (
             <FootLink key={slug} href={`${seoPrefix}/country/${slug}`} label={localizedCountry(cc, code, name)} />
           ))}
         </Column>
