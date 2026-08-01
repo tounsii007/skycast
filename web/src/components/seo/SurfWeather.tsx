@@ -17,6 +17,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -226,6 +227,8 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       {/* Second native unit before the FAQ — a 3rd ad on desktop AND mobile for this long,
           high-intent page, well separated from the first in-article unit up by the live data. */}
       <AdInArticle />
+      <WorldViewStrip lang={lang} view="surf-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
+
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

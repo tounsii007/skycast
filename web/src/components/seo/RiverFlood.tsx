@@ -21,6 +21,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -431,6 +432,8 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           </div>
         </section>
       )}
+
+      <WorldViewStrip lang={lang} view={thisView} heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

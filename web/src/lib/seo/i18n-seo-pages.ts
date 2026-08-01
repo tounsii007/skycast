@@ -39,6 +39,7 @@ const EN: Record<string, string> = {
   "home.intro": "Fast, ad-light weather forecasts for over a million places: current conditions, an hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
   "common.weatherForecast": "Weather forecast",
   "common.breadcrumb": "Breadcrumb",
+  "common.worldwide": "Worldwide",
   "common.pollenForecast": "Pollen forecast",
   "common.airQuality": "Air quality",
   "common.moreFor": "More for {city}",
@@ -1068,6 +1069,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "de": {
     "common.weatherForecast": "Wettervorhersage",
     "common.breadcrumb": "Navigationspfad",
+    "common.worldwide": "Weltweit",
     "common.pollenForecast": "Pollenflug",
     "common.airQuality": "Luftqualität",
     "common.moreFor": "Mehr für {city}",

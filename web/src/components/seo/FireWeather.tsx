@@ -18,6 +18,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -228,6 +229,8 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
           </div>
         </section>
       )}
+
+      <WorldViewStrip lang={lang} view="fire-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

@@ -16,6 +16,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -288,6 +289,8 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
           </div>
         </section>
       )}
+
+      <WorldViewStrip lang={lang} view="farming-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
