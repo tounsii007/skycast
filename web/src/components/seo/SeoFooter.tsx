@@ -132,9 +132,12 @@ export function SeoFooter() {
   // Rotated best-time examples + city comparisons, so the Explore column also varies per
   // refresh (fresh countries/islands + matchups each time), not just the two static links.
   const bt = bestTimeStrings(code);
+  // Hrefs here are stored UN-prefixed; the render applies `seoPrefix` uniformly to the whole
+  // Explore column, so a visitor in an SEO language stays in that language when navigating on
+  // (all of these routes have a /<lang> twin) instead of dropping back to the English URL.
   const btLinks: Array<[string, string]> = rotate(BESTTIME_POOL, 4, off).map(([cc, name, slug]) => [
     bt("crumb", { name: cc ? localizedCountry(cc, code, name) : localizedCity(name, code) }),
-    `${seoPrefix}/best-time-to-visit/${slug}`,
+    `/best-time-to-visit/${slug}`,
   ]);
   const cmpLinks: Array<[string, string]> = rotate(COMPARE_POOL, 2, off).map(([a, b, slug]) => [
     `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
@@ -154,9 +157,9 @@ export function SeoFooter() {
     [t("evh.heading"), "/event-weather"],
     // The vertical index hubs (list ALL curated destinations) — better link targets
     // than a single example slug, and localized per language.
-    [hubStrings(code)("beach.crumb"), `${seoPrefix}/beach-weather`],
-    [hubStrings(code)("ski.crumb"), `${seoPrefix}/ski-weather`],
-    [hubStrings(code)("bt.crumb"), `${seoPrefix}/best-time-to-visit`],
+    [hubStrings(code)("beach.crumb"), "/beach-weather"],
+    [hubStrings(code)("ski.crumb"), "/ski-weather"],
+    [hubStrings(code)("bt.crumb"), "/best-time-to-visit"],
   ];
 
   return (
@@ -175,7 +178,7 @@ export function SeoFooter() {
           ))}
         </Column>
         <Column title={t("foot.explore")} wide>
-          {explore.map(([label, href]) => <FootLink key={href} href={href} label={label} />)}
+          {explore.map(([label, href]) => <FootLink key={href} href={`${seoPrefix}${href}`} label={label} />)}
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
