@@ -445,8 +445,9 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
 
   return (
     <div>
-      {/* All categories in ONE horizontally-scrollable row — no more show-more/less
-          toggle, so every category is reachable at a glance without expanding. */}
+      {/* All categories wrap across as many rows as needed, so every category is
+          visible at a glance without horizontal scrolling (Segmented without `scroll`
+          uses flex-wrap). */}
       <div className="mb-4">
         <Segmented
           items={tabItems}
@@ -454,7 +455,6 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           onChange={setCat}
           ariaLabel={t("travel.categories")}
           variant="pills"
-          scroll
           idBase="travel-tab"
           controls="travel-tabpanel"
         />
