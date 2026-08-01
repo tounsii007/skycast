@@ -14,7 +14,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -141,6 +141,16 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
     trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
     placeLd(city),
     webPageLd({ path: `${prefix}${outdoorPath}`, name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: bcp }),
+    // Dataset LD for the per-activity suitability scores this page renders — the structured-data
+    // gap that held it below its sibling per-city views (climate/air-quality all ship Dataset).
+    datasetLd({
+      name: `Outdoor activity conditions for ${city.name}`,
+      description: `Daily outdoor activity suitability scores for ${city.name}, ${countryName(city.countryCode)}: a 0–100 rating per activity (hiking, running, cycling and more) derived from temperature, wind, precipitation, cloud cover and UV, with a multi-day outlook.`,
+      path: `${prefix}${outdoorPath}`,
+      spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
+      variables: ["Outdoor activity suitability score", "Temperature", "Wind speed", "Precipitation", "Cloud cover", "UV index"],
+      dateModified: new Date().toISOString(),
+    }),
     faqLd(faqs),
   ]);
 
