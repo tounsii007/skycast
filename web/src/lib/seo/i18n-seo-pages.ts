@@ -1868,6 +1868,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "es": {
     "common.weatherForecast": "Previsión meteorológica",
     "common.breadcrumb": "Ruta de navegación",
+    "common.worldwide": "Todo el mundo",
     "common.pollenForecast": "Previsión de polen",
     "common.airQuality": "Calidad del aire",
     "common.moreFor": "Más sobre {city}",
@@ -1932,6 +1933,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "fr": {
     "common.weatherForecast": "Prévisions météo",
     "common.breadcrumb": "Fil d'Ariane",
+    "common.worldwide": "Monde entier",
     "common.pollenForecast": "Prévisions polliniques",
     "common.airQuality": "Qualité de l'air",
     "common.moreFor": "Plus d'infos sur {city}",
@@ -1996,6 +1998,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "it": {
     "common.weatherForecast": "Previsioni meteo",
     "common.breadcrumb": "Percorso di navigazione",
+    "common.worldwide": "Tutto il mondo",
     "common.pollenForecast": "Previsioni pollini",
     "common.airQuality": "Qualità dell'aria",
     "common.moreFor": "Altro per {city}",
@@ -2060,6 +2063,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "pt": {
     "common.weatherForecast": "Previsão meteorológica",
     "common.breadcrumb": "Caminho de navegação",
+    "common.worldwide": "Mundo inteiro",
     "common.pollenForecast": "Previsão de pólen",
     "common.airQuality": "Qualidade do ar",
     "common.moreFor": "Mais sobre {city}",
@@ -2124,6 +2128,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "nl": {
     "common.weatherForecast": "Weersverwachting",
     "common.breadcrumb": "Kruimelpad",
+    "common.worldwide": "Wereldwijd",
     "common.pollenForecast": "Pollenverwachting",
     "common.airQuality": "Luchtkwaliteit",
     "common.moreFor": "Meer voor {city}",
@@ -2188,6 +2193,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "pl": {
     "common.weatherForecast": "Prognoza pogody",
     "common.breadcrumb": "Ścieżka nawigacyjna",
+    "common.worldwide": "Na całym świecie",
     "common.pollenForecast": "Prognoza pyłkowa",
     "common.airQuality": "Jakość powietrza",
     "common.moreFor": "Więcej dla {city}",
@@ -2252,6 +2258,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "cs": {
     "common.weatherForecast": "Předpověď počasí",
     "common.breadcrumb": "Drobečková navigace",
+    "common.worldwide": "Celosvětově",
     "common.pollenForecast": "Pylová předpověď",
     "common.airQuality": "Kvalita ovzduší",
     "common.moreFor": "Více pro {city}",
@@ -2316,6 +2323,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "sk": {
     "common.weatherForecast": "Predpoveď počasia",
     "common.breadcrumb": "Omrvinková navigácia",
+    "common.worldwide": "Celosvetovo",
     "common.pollenForecast": "Peľová predpoveď",
     "common.airQuality": "Kvalita ovzdušia",
     "common.moreFor": "Viac pre {city}",
@@ -2380,6 +2388,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "sl": {
     "common.weatherForecast": "Vremenska napoved",
     "common.breadcrumb": "Navigacijska pot",
+    "common.worldwide": "Po vsem svetu",
     "common.pollenForecast": "Napoved cvetnega prahu",
     "common.airQuality": "Kakovost zraka",
     "common.moreFor": "Več za {city}",
@@ -2444,6 +2453,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "ru": {
     "common.weatherForecast": "Прогноз погоды",
     "common.breadcrumb": "Навигационная цепочка",
+    "common.worldwide": "По всему миру",
     "common.pollenForecast": "Прогноз пыльцы",
     "common.airQuality": "Качество воздуха",
     "common.moreFor": "Больше для {city}",
@@ -2508,6 +2518,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "uk": {
     "common.weatherForecast": "Прогноз погоди",
     "common.breadcrumb": "Навігаційний шлях",
+    "common.worldwide": "У всьому світі",
     "common.pollenForecast": "Прогноз пилку",
     "common.airQuality": "Якість повітря",
     "common.moreFor": "Більше для {city}",
@@ -2572,6 +2583,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "bg": {
     "common.weatherForecast": "Прогноза за времето",
     "common.breadcrumb": "Навигационна пътека",
+    "common.worldwide": "По целия свят",
     "common.pollenForecast": "Прогноза за полени",
     "common.airQuality": "Качество на въздуха",
     "common.moreFor": "Още за {city}",
@@ -2636,6 +2648,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "ro": {
     "common.weatherForecast": "Prognoza meteo",
     "common.breadcrumb": "Cale de navigare",
+    "common.worldwide": "În toată lumea",
     "common.pollenForecast": "Prognoza polenului",
     "common.airQuality": "Calitatea aerului",
     "common.moreFor": "Mai multe pentru {city}",
@@ -2700,6 +2713,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "ca": {
     "common.weatherForecast": "Previsió meteorològica",
     "common.breadcrumb": "Ruta de navegació",
+    "common.worldwide": "Tot el món",
     "common.pollenForecast": "Previsió de pol·len",
     "common.airQuality": "Qualitat de l'aire",
     "common.moreFor": "Més per a {city}",
@@ -2764,6 +2778,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "el": {
     "common.weatherForecast": "Πρόγνωση καιρού",
     "common.breadcrumb": "Διαδρομή πλοήγησης",
+    "common.worldwide": "Παγκοσμίως",
     "common.pollenForecast": "Πρόγνωση γύρης",
     "common.airQuality": "Ποιότητα αέρα",
     "common.moreFor": "Περισσότερα για {city}",
@@ -2828,6 +2843,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "sv": {
     "common.weatherForecast": "Väderprognos",
     "common.breadcrumb": "Brödsmulor",
+    "common.worldwide": "Världen över",
     "common.pollenForecast": "Pollenprognos",
     "common.airQuality": "Luftkvalitet",
     "common.moreFor": "Mer för {city}",
@@ -2892,6 +2908,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "nb": {
     "common.weatherForecast": "Værvarsel",
     "common.breadcrumb": "Brødsmulesti",
+    "common.worldwide": "Hele verden",
     "common.pollenForecast": "Pollenvarsel",
     "common.airQuality": "Luftkvalitet",
     "common.moreFor": "Mer for {city}",
@@ -2956,6 +2973,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "da": {
     "common.weatherForecast": "Vejrudsigt",
     "common.breadcrumb": "Brødkrummesti",
+    "common.worldwide": "Hele verden",
     "common.pollenForecast": "Pollenvarsel",
     "common.airQuality": "Luftkvalitet",
     "common.moreFor": "Mere for {city}",
@@ -3020,6 +3038,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "fi": {
     "common.weatherForecast": "Sääennuste",
     "common.breadcrumb": "Navigointipolku",
+    "common.worldwide": "Maailmanlaajuisesti",
     "common.pollenForecast": "Siitepölyennuste",
     "common.airQuality": "Ilmanlaatu",
     "common.moreFor": "Lisää kohteelle {city}",
@@ -3084,6 +3103,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "et": {
     "common.weatherForecast": "Ilmaprognoos",
     "common.breadcrumb": "Navigeerimisrada",
+    "common.worldwide": "Kogu maailmas",
     "common.pollenForecast": "Õietolmu prognoos",
     "common.airQuality": "Õhukvaliteet",
     "common.moreFor": "Rohkem: {city}",
@@ -3148,6 +3168,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "is": {
     "common.weatherForecast": "Veðurspá",
     "common.breadcrumb": "Brauðmolar",
+    "common.worldwide": "Um allan heim",
     "common.pollenForecast": "Frjókornaspá",
     "common.airQuality": "Loftgæði",
     "common.moreFor": "Meira fyrir {city}",
@@ -3212,6 +3233,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "lv": {
     "common.weatherForecast": "Laika prognoze",
     "common.breadcrumb": "Navigācijas ceļš",
+    "common.worldwide": "Visā pasaulē",
     "common.pollenForecast": "Putekšņu prognoze",
     "common.airQuality": "Gaisa kvalitāte",
     "common.moreFor": "Vairāk par {city}",
@@ -3276,6 +3298,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "lt": {
     "common.weatherForecast": "Orų prognozė",
     "common.breadcrumb": "Naršymo kelias",
+    "common.worldwide": "Visame pasaulyje",
     "common.pollenForecast": "Žiedadulkių prognozė",
     "common.airQuality": "Oro kokybė",
     "common.moreFor": "Daugiau apie {city}",
@@ -3340,6 +3363,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "hu": {
     "common.weatherForecast": "Időjárás-előrejelzés",
     "common.breadcrumb": "Morzsamenü",
+    "common.worldwide": "Világszerte",
     "common.pollenForecast": "Pollenelőrejelzés",
     "common.airQuality": "Levegőminőség",
     "common.moreFor": "Továbbiak – {city}",
@@ -3404,6 +3428,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "tr": {
     "common.weatherForecast": "Hava durumu tahmini",
     "common.breadcrumb": "Gezinme yolu",
+    "common.worldwide": "Dünya geneli",
     "common.pollenForecast": "Polen tahmini",
     "common.airQuality": "Hava kalitesi",
     "common.moreFor": "{city} için daha fazlası",
@@ -3468,6 +3493,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "hr": {
     "common.weatherForecast": "Vremenska prognoza",
     "common.breadcrumb": "Navigacijska putanja",
+    "common.worldwide": "Diljem svijeta",
     "common.pollenForecast": "Prognoza peludi",
     "common.airQuality": "Kvaliteta zraka",
     "common.moreFor": "Više za {city}",
@@ -3532,6 +3558,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "ar": {
     "common.weatherForecast": "توقعات الطقس",
     "common.breadcrumb": "مسار التنقل",
+    "common.worldwide": "حول العالم",
     "common.pollenForecast": "توقعات حبوب اللقاح",
     "common.airQuality": "جودة الهواء",
     "common.moreFor": "المزيد عن {city}",
@@ -3596,6 +3623,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   "fa": {
     "common.weatherForecast": "پیش‌بینی آب‌وهوا",
     "common.breadcrumb": "مسیر ناوبری",
+    "common.worldwide": "سراسر جهان",
     "common.pollenForecast": "پیش‌بینی گرده",
     "common.airQuality": "کیفیت هوا",
     "common.moreFor": "بیشتر دربارهٔ {city}",
