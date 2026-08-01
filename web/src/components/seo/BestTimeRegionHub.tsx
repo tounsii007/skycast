@@ -1,0 +1,172 @@
+"use client";
+
+// Regional best-time-to-visit sub-hub (top destinations in a continent or a country). Mirrors
+// SkiRegionHub: a client component so the list is searchable; the server route passes the
+// quality-gated destination seeds + the localized region name. Destination names localize
+// deterministically (localizedCity map); the COUNTRY name uses Intl.DisplayNames (Node↔browser
+// ICU differs) so it renders the static English name on SSR + first paint and localizes after
+// mount — no hydration mismatch. Continent labels reuse the vertical-agnostic beach.continent.*
+// / beach.byContinent keys (all 34 languages). Emits ItemList + BreadcrumbList JSON-LD.
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { Flag } from "@/components/ui/Flag";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fmtNum } from "@/lib/units";
+import { regionHubLd } from "@/lib/seo/jsonld";
+import type { BestTimeSeed } from "@/lib/seo/besttime-region";
+import type { RelatedHubs } from "@/lib/seo/region-related";
+
+export function BestTimeRegionHub({
+  lang,
+  regionName,
+  dests,
+  showCountry = false,
+  related,
+}: {
+  lang: PageLang;
+  regionName: string;
+  dests: BestTimeSeed[];
+  showCountry?: boolean;
+  related?: RelatedHubs;
+}) {
+  const rtl = isRtlLang(lang);
+  const bcp = BCP47[lang];
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const t = hubStrings(lang);
+  const tv = (k: string, vars: Record<string, string | number>) => {
+    let s = t(k);
+    for (const [kk, v] of Object.entries(vars)) s = s.split(`{${kk}}`).join(String(v));
+    return s;
+  };
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+
+  const rows = useMemo(
+    () =>
+      dests.map((d) => ({
+        ...d,
+        label: localizedCity(d.name, lang),
+        countryLabel: mounted ? localizedCountry(d.cc, lang, d.country) : d.country,
+      })),
+    [dests, mounted, lang],
+  );
+  const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
+
+  const ld = regionHubLd({
+    homeLabel: t("home"),
+    homeUrl: prefix || "/",
+    hubLabel: t("bt.crumb"),
+    hubUrl: `${prefix}/best-time-to-visit`,
+    regionName,
+    listName: tv("bt.regionH1", { region: regionName }),
+    items: dests.map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` })),
+  });
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/best-time-to-visit`} className="transition hover:text-ink">{t("bt.crumb")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{regionName}</span>
+      </nav>
+
+      <ViewHero view="best-time" eyebrow={t("bt.crumb")} title={tv("bt.regionH1", { region: regionName })} summary={tv("bt.regionLead", { region: regionName, count: dests.length })} dir={rtl ? "rtl" : "ltr"} />
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("dir.search")}
+          aria-label={t("dir.search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{t("dir.none")}</p>
+      ) : (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex flex-wrap gap-2">
+            {filtered.map((r) => (
+              <Link
+                key={r.slug}
+                href={`${prefix}/best-time-to-visit/${r.slug}`}
+                className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                  <Flag code={r.cc} />
+                </span>
+                <span className="font-medium">{r.label}</span>
+                {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
+
+          {related.neighbors.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.neighborHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.neighbors.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.european.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.europeHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.european.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.continents.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.continents.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
+      <Link href={`${prefix}/best-time-to-visit`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("bt.crumb")}</Link>
+    </div>
+  );
+}

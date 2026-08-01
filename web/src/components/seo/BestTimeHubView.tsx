@@ -9,13 +9,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
+import { continentOf } from "@/lib/travel";
+import { countrySlugFromCode } from "@/lib/slug";
+import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
+
+/** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
+ *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
+const REGION_SLUG: Record<"EU" | "AS" | "AF" | "AMER" | "OC", string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
+const REGION_MIN = 3;
 
 export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }) {
   const { code } = useLocale();
@@ -31,6 +39,26 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
   const t = hubStrings(loc);
   const prefix = (SEO_LANGS as readonly string[]).includes(loc) && loc !== "en" ? `/${loc}` : "";
   const dir = isRtlLang(loc) ? "rtl" : "ltr";
+
+  // "Explore by region" links, computed client-side from the seeds, gated identically to the
+  // generated country/continent hubs so every link resolves.
+  const regionCounts = new Map<string, number>();
+  const ccCounts = new Map<string, number>();
+  const ccEnName = new Map<string, string>();
+  for (const d of dests) {
+    const reg = continentOf(d.cc);
+    if (reg) regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + 1);
+    ccCounts.set(d.cc, (ccCounts.get(d.cc) ?? 0) + 1);
+    if (!ccEnName.has(d.cc)) ccEnName.set(d.cc, countryName(d.cc));
+  }
+  const continentLinks = (Object.keys(REGION_SLUG) as Array<keyof typeof REGION_SLUG>)
+    .map((r) => ({ slug: REGION_SLUG[r], label: t(`beach.continent.${REGION_SLUG[r]}`), count: regionCounts.get(r) ?? 0 }))
+    .filter((c) => c.count >= REGION_MIN)
+    .sort((a, b) => b.count - a.count);
+  const countryLinks = [...ccCounts.entries()]
+    .filter(([, n]) => n >= REGION_MIN)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: localizedCountry(cc, loc, ccEnName.get(cc) ?? cc), count: n }));
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
@@ -58,6 +86,38 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
 
       <AdBanner />
       <AdMobileBanner />
+
+      {/* ── Explore by region — continent + country sub-hubs (crawlable internal linking) ── */}
+      {(continentLinks.length > 0 || countryLinks.length > 0) && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
+          {continentLinks.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {continentLinks.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {c.label} <span className="text-ink-dim">{c.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+          {countryLinks.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
+              <div className="flex flex-wrap gap-2">
+                {countryLinks.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {c.label} <span className="text-ink-dim">{c.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
 
       <section aria-label={t("bt.h1")}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
