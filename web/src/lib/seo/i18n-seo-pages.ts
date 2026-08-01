@@ -540,6 +540,16 @@ const EN: Record<string, string> = {
   "surfspot.continent.africa": "Africa",
   "surfspot.continent.americas": "Americas",
   "surfspot.continent.oceania": "Oceania",
+  // Hub search + FAQ (main hub and region sub-hubs). Shown SSR; faqLd mirrors the FAQ copy.
+  "surfspot.search": "Search spots or countries…",
+  "surfspot.none": "No surf spots match your search.",
+  "surfspot.hubFaqTitle": "Frequently asked questions",
+  "surfspot.hubFaqQ1": "Which surf spot has the best waves right now?",
+  "surfspot.hubFaqA1": "Every break in the list shows its live wave height, swell period and wind, so you can compare the world's most famous surf spots at a glance and open any one for the full surf report and 5-day wave forecast.",
+  "surfspot.hubFaqQ2": "What do the surf spot pages show?",
+  "surfspot.hubFaqA2": "Each break reports wave height and swell period, the ground swell separated from local wind-chop, wind direction relative to the shore, water temperature, tide and the break type and skill level, so you can judge conditions before you paddle out.",
+  "surfspot.hubFaqQ3": "How current is the surf forecast?",
+  "surfspot.hubFaqA3": "Wave, swell, wind and sea-surface temperature refresh through the day from the Open-Meteo marine model, reflecting the current sea state rather than seasonal averages.",
   // Per-city climate page (/climate/<city>). English canonical; localized via CLIMATE_CITY_LOCALES.
   "climate.city.metaTitle": "{city} Climate — Monthly Averages, Records & Trends",
   "climate.city.metaDesc": "The climate of {city}, {country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.",

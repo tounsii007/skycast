@@ -1,0 +1,110 @@
+"use client";
+
+// Searchable surf-break list shared by the /surf-spots hub (grouped by country) and the regional
+// sub-hubs (flat, optional country label). A client island so the list is filterable, but it still
+// SSRs every break (crawlable) — search just narrows what's shown. Country names use Intl
+// (Node↔browser ICU differs), so they render the static English name on SSR + first paint and
+// localize after mount — no hydration mismatch (same guard as BeachRegionHub).
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { localizedCountry } from "@/lib/place-i18n";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+
+export interface SurfSearchItem {
+  name: string;
+  slug: string;
+  cc: string;
+  /** Static English country name — safe to render on SSR without Intl. */
+  country: string;
+}
+
+const HUB_PATH = "/surf-spots";
+
+export function SurfSpotSearch({
+  lang,
+  spots,
+  grouped = false,
+  showCountry = false,
+}: {
+  lang: PageLang;
+  spots: SurfSearchItem[];
+  /** true → group chips under localized country headings (main hub); false → one flat list. */
+  grouped?: boolean;
+  /** flat mode only → append the country to each chip (continent sub-hubs span many countries). */
+  showCountry?: boolean;
+}) {
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const f = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(f);
+  }, []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+
+  const rows = useMemo(
+    () => spots.map((s) => ({ ...s, countryLabel: mounted ? localizedCountry(s.cc, lang, s.country) : s.country })),
+    [spots, mounted, lang],
+  );
+  type Row = (typeof rows)[number];
+  const filtered = q ? rows.filter((r) => r.name.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
+
+  const groups = useMemo(() => {
+    if (!grouped) return null;
+    const by = new Map<string, { cc: string; country: string; items: Row[] }>();
+    for (const r of filtered) {
+      const g = by.get(r.cc) ?? { cc: r.cc, country: r.countryLabel, items: [] };
+      g.items.push(r);
+      by.set(r.cc, g);
+    }
+    return [...by.values()].sort((a, b) => b.items.length - a.items.length || a.country.localeCompare(b.country));
+  }, [grouped, filtered]);
+
+  const chip = (r: Row) => (
+    <Link
+      key={r.slug}
+      href={`${prefix}${HUB_PATH}/${r.slug}`}
+      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+    >
+      <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+        <Flag code={r.cc} />
+      </span>
+      <span className="font-medium">{r.name}</span>
+      {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+    </Link>
+  );
+
+  return (
+    <div className="space-y-4">
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={ps(lang, "surfspot.search")}
+          aria-label={ps(lang, "surfspot.search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{ps(lang, "surfspot.none")}</p>
+      ) : grouped && groups ? (
+        groups.map((g) => (
+          <section key={g.cc} className="rounded-3xl glass p-5">
+            <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
+            <div className="mt-3 flex flex-wrap gap-2">{g.items.map(chip)}</div>
+          </section>
+        ))
+      ) : (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex flex-wrap gap-2">{filtered.map(chip)}</div>
+        </section>
+      )}
+    </div>
+  );
+}

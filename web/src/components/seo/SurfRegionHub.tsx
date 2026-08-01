@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
+import { SurfSpotSearch } from "@/components/seo/SurfSpotSearch";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -61,23 +62,7 @@ export function SurfRegionHub({
       <AdBanner />
       <AdMobileBanner />
 
-      <section className="rounded-3xl glass p-5">
-        <div className="flex flex-wrap gap-2">
-          {spots.map((s) => (
-            <Link
-              key={s.slug}
-              href={`${prefix}${HUB_PATH}/${s.slug}`}
-              className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
-            >
-              <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
-                <Flag code={s.cc} />
-              </span>
-              <span className="font-medium">{s.name}</span>
-              {showCountry && <span className="text-ink-dim">· {localizedCountry(s.cc, lang, s.country)}</span>}
-            </Link>
-          ))}
-        </div>
-      </section>
+      <SurfSpotSearch lang={lang} spots={spots} showCountry={showCountry} />
 
       {/* Related surf hubs — foot-of-page internal linking: neighbouring countries (non-European
           hubs only), European country hubs, and the continent hubs. */}

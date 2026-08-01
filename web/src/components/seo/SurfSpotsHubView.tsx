@@ -9,11 +9,11 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { SURF_SPOTS } from "@/lib/seo/surf-spots";
 import { surfRegionLinks } from "@/lib/seo/surf-region";
 import { slugify } from "@/lib/slug";
-import { countryName } from "@/lib/seo/place-format";
-import { localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
+import { FaqList } from "@/components/seo/FaqList";
+import { SurfSpotSearch } from "@/components/seo/SurfSpotSearch";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { webPageLd, itemListLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { webPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { OG_LOCALE, isRtlLang, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
@@ -37,24 +37,13 @@ export function surfSpotsHubMetadata(lang: PageLang): Metadata {
   };
 }
 
-/** Group the curated breaks by localized country name, countries sorted by their break count. */
-function groupByCountry(lang: PageLang) {
-  const by = new Map<string, { country: string; cc: string; spots: typeof SURF_SPOTS }>();
-  for (const s of SURF_SPOTS) {
-    const g = by.get(s.countryCode) ?? { country: localizedCountry(s.countryCode, lang, countryName(s.countryCode)), cc: s.countryCode, spots: [] as typeof SURF_SPOTS };
-    g.spots.push(s);
-    by.set(s.countryCode, g);
-  }
-  return [...by.values()].sort((a, b) => b.spots.length - a.spots.length || a.country.localeCompare(b.country));
-}
-
 export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
-  const groups = groupByCountry(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const rtl = isRtlLang(lang);
   const { continents, countries } = surfRegionLinks(lang);
 
+  const faqs = [1, 2, 3].map((n) => ({ q: p(`surfspot.hubFaqQ${n}`), a: p(`surfspot.hubFaqA${n}`) }));
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
@@ -66,6 +55,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
       SURF_SPOTS.map((s) => ({ name: s.name, url: `${prefix}${HUB_PATH}/${slugify(s.name)}` })),
       SITE_URL,
     ),
+    faqLd(faqs),
   ]);
 
   return (
@@ -123,18 +113,14 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
         </section>
       )}
 
-      {groups.map((g) => (
-        <section key={g.cc} className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {g.spots.map((s) => (
-              <Link key={s.name} href={`${prefix}${HUB_PATH}/${slugify(s.name)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
-                {s.name}
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <SurfSpotSearch
+        lang={lang}
+        grouped
+        spots={SURF_SPOTS.map((s) => ({ name: s.name, slug: slugify(s.name), cc: s.countryCode, country: s.country }))}
+      />
+
+      {/* FAQ — crawlable Q&A matching the faqLd() above. */}
+      <FaqList faqs={faqs} lang={lang} />
 
       {/* Ad zone 2 — tablet/desktop rectangle + a phone banner after the country groups,
           matching the beach / ski hubs so surf-spots is no longer under-monetised (it used
