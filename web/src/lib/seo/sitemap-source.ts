@@ -43,6 +43,7 @@ import { mountainSlugs } from "@/lib/seo/mountains";
 import { continentParams, countryParams } from "@/lib/seo/mountains-region";
 import { beachContinentParams, beachCountryParams } from "@/lib/seo/beach-region";
 import { skiContinentParams, skiCountryParams } from "@/lib/seo/ski-region";
+import { surfContinentParams, surfCountryParams } from "@/lib/seo/surf-region";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
@@ -283,6 +284,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Regional ski sub-hubs (top resorts by continent / by country) — quality-gated.
   for (const c of skiContinentParams()) travel.push(`/ski-weather/continent/${c.continent}`);
   for (const c of skiCountryParams()) travel.push(`/ski-weather/country/${c.country}`);
+  // Regional surf sub-hubs (top breaks by continent / by country) — quality-gated, EN-canonical
+  // for now (region copy authored EN; localized twins consolidate via hasSurfSpotLocale).
+  for (const c of surfContinentParams()) travel.push(`/surf-spots/continent/${c.continent}`);
+  for (const c of surfCountryParams()) travel.push(`/surf-spots/country/${c.country}`);
   // Famous holiday islands/regions (bali, mallorca, sardinia, …) — best-time guides that
   // aren't a top-2000 city slug, so list them explicitly for discovery.
   for (const s of vacationSlugs()) travel.push(`/best-time-to-visit/${s}`);

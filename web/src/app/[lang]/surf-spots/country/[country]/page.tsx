@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { isSeoLang, OG_LOCALE, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
+import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
+import { countrySurfHub, surfRegionMeta } from "@/lib/seo/surf-region";
+import { SurfRegionHub } from "@/components/seo/SurfRegionHub";
+
+export const revalidate = 86400;
+
+interface Props {
+  params: Promise<{ lang: string; country: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, country } = await params;
+  if (!isSeoLang(lang)) return { title: "Surf spots — not found" };
+  // Untranslated languages consolidate onto the English URL (per-key EN fallback in the copy), so
+  // the region copy is metadata-generated in the language that will actually be indexed.
+  const translated = hasSurfSpotLocale(lang);
+  const metaLang: PageLang = translated ? (lang as PageLang) : "en";
+  const data = countrySurfHub(country, metaLang);
+  if (!data) return { title: "Surf spots — country not found" };
+  const { title, description } = surfRegionMeta(data, metaLang);
+  const path = `/surf-spots/country/${country}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: localizedHreflang(path, SITE_URL, hasSurfSpotLocale) },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE[metaLang], type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function LocalizedSurfCountryPage({ params }: Props) {
+  const { lang, country } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const l: PageLang = hasSurfSpotLocale(lang) ? (lang as PageLang) : "en";
+  const data = countrySurfHub(country, l);
+  if (!data) notFound();
+  return <SurfRegionHub lang={l} regionName={data.regionName} spots={data.spots} showCountry={data.showCountry} related={data.related} />;
+}

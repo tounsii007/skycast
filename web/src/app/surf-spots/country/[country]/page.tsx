@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { OG_LOCALE, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
+import { countrySurfHub, surfCountryParams, surfRegionMeta } from "@/lib/seo/surf-region";
+import { SurfRegionHub } from "@/components/seo/SurfRegionHub";
+
+export const revalidate = 86400;
+
+interface Props {
+  params: Promise<{ country: string }>;
+}
+
+export function generateStaticParams(): Array<{ country: string }> {
+  return surfCountryParams();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { country } = await params;
+  const data = countrySurfHub(country, "en");
+  if (!data) return { title: "Surf spots — country not found" };
+  const { title, description } = surfRegionMeta(data, "en");
+  const path = `/surf-spots/country/${country}`;
+  const canonical = `${SITE_URL}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: localizedHreflang(path, SITE_URL, hasSurfSpotLocale) },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function SurfCountryPage({ params }: Props) {
+  const { country } = await params;
+  const data = countrySurfHub(country, "en");
+  if (!data) notFound();
+  return <SurfRegionHub lang="en" regionName={data.regionName} spots={data.spots} showCountry={data.showCountry} related={data.related} />;
+}

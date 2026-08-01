@@ -526,6 +526,20 @@ const EN: Record<string, string> = {
   "surfspot.hubH1": "Surf spots worldwide",
   "surfspot.hubTagline": "Wave height, swell and sea state for the world's best-known breaks.",
   "surfspot.hubIntro": "Named surf breaks with their own live sea state and 5-day wave outlook — the swell that makes rideable waves split from the local wind-wave chop, the water temperature that decides your wetsuit, and each break's type and skill level. Pick a break to see its surf report.",
+  "surfspot.regionMetaTitle": "Surf Spots in {region} — Wave & Swell Forecast",
+  "surfspot.regionMetaDesc": "The best surf breaks in {region}: live wave height, swell period, wind and water temperature. {count} spots.",
+  "surfspot.regionH1": "Surf Spots in {region}",
+  "surfspot.regionLead": "The most famous surf breaks in {region} — each with its own live sea state and a 5-day wave forecast. {count} spots.",
+  "surfspot.regionExplore": "Explore surf spots by region",
+  "surfspot.neighborHubs": "Surf spots in neighbouring countries",
+  "surfspot.europeHubs": "Surf spots in European countries",
+  // Continent names for the surf region hubs. Own keys (not summit.continent.*) because the surf
+  // vertical buckets the whole Americas together, whereas the mountains table splits N/S America.
+  "surfspot.continent.europe": "Europe",
+  "surfspot.continent.asia": "Asia",
+  "surfspot.continent.africa": "Africa",
+  "surfspot.continent.americas": "Americas",
+  "surfspot.continent.oceania": "Oceania",
   // Per-city climate page (/climate/<city>). English canonical; localized via CLIMATE_CITY_LOCALES.
   "climate.city.metaTitle": "{city} Climate — Monthly Averages, Records & Trends",
   "climate.city.metaDesc": "The climate of {city}, {country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.",

@@ -7,9 +7,11 @@ import type { Metadata } from "next";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { SURF_SPOTS } from "@/lib/seo/surf-spots";
+import { surfRegionLinks } from "@/lib/seo/surf-region";
 import { slugify } from "@/lib/slug";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
+import { Flag } from "@/components/ui/Flag";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { webPageLd, itemListLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
@@ -51,6 +53,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const rtl = isRtlLang(lang);
+  const { continents, countries } = surfRegionLinks(lang);
 
   const ld = jsonLdScript([
     trailLd([
@@ -87,6 +90,38 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
           — different placement per viewport). */}
       <AdBanner />
       <AdMobileBanner />
+
+      {/* ── Explore by region — continent + country sub-hubs (crawlable internal linking) ── */}
+      {(continents.length > 0 || countries.length > 0) && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{p("surfspot.regionExplore")}</h2>
+          {continents.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {continents.map((c) => (
+                  <Link key={c.slug} href={`${prefix}${HUB_PATH}/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {c.label} <span className="text-ink-dim">{c.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+          {countries.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byCountry")}</p>
+              <div className="flex flex-wrap gap-2">
+                {countries.map((c) => (
+                  <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {c.label} <span className="text-ink-dim">{c.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
 
       {groups.map((g) => (
         <section key={g.cc} className="rounded-3xl glass p-5">
