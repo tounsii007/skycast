@@ -1,0 +1,162 @@
+"use client";
+
+// Reusable regional ski sub-hub (top resorts in a continent or a country). Mirrors BeachRegionHub:
+// client component so the list is searchable; the server route passes the quality-gated resort
+// seeds + localized region name. Resort names localize deterministically (localizedCity map); the
+// COUNTRY name uses Intl.DisplayNames (Node↔browser ICU differs) so it renders the static English
+// name on SSR + the first client paint and localizes after mount — no hydration mismatch. Continent
+// labels reuse the vertical-agnostic beach.continent.* / beach.byContinent keys (all 34 languages).
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { ViewHero } from "@/components/seo/ViewHero";
+import { Flag } from "@/components/ui/Flag";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fmtNum } from "@/lib/units";
+import type { ResortSeed } from "@/components/seo/SkiHubView";
+import type { RelatedHubs } from "@/lib/seo/region-related";
+
+export function SkiRegionHub({
+  lang,
+  regionName,
+  resorts,
+  showCountry = false,
+  related,
+}: {
+  lang: PageLang;
+  regionName: string;
+  resorts: ResortSeed[];
+  showCountry?: boolean;
+  related?: RelatedHubs;
+}) {
+  const rtl = isRtlLang(lang);
+  const bcp = BCP47[lang];
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const t = hubStrings(lang);
+  /** hubStrings has no placeholder interpolation — fill {tokens} here. */
+  const tv = (k: string, vars: Record<string, string | number>) => {
+    let s = t(k);
+    for (const [kk, v] of Object.entries(vars)) s = s.split(`{${kk}}`).join(String(v));
+    return s;
+  };
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+
+  const rows = useMemo(
+    () =>
+      resorts.map((r) => ({
+        ...r,
+        label: localizedCity(r.name, lang),
+        countryLabel: mounted ? localizedCountry(r.cc, lang, r.country) : r.country,
+      })),
+    [resorts, mounted, lang],
+  );
+  const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
+
+  return (
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+        <Link href={prefix || "/"} className="transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/ski-weather`} className="transition hover:text-ink">{t("ski.crumb")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{regionName}</span>
+      </nav>
+
+      <ViewHero view="ski" eyebrow={t("ski.crumb")} title={tv("ski.regionH1", { region: regionName })} summary={tv("ski.regionLead", { region: regionName, count: resorts.length })} dir={rtl ? "rtl" : "ltr"} />
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <input
+          suppressHydrationWarning
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("ski.search")}
+          aria-label={t("ski.search")}
+          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-12 text-center text-sm text-ink-dim">{t("ski.none")}</p>
+      ) : (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex flex-wrap gap-2">
+            {filtered.map((r) => (
+              <Link
+                key={r.slug}
+                href={`${prefix}/ski-weather/${r.slug}`}
+                className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                  <Flag code={r.cc} />
+                </span>
+                <span className="font-medium">{r.label}</span>
+                {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related ski hubs — foot-of-page internal linking: neighbouring countries (non-European
+          hubs only), European country hubs, and the continent hubs. */}
+      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("ski.regionExplore")}</h2>
+
+          {related.neighbors.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("ski.neighborHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.neighbors.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.european.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("ski.europeHubs")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.european.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {related.continents.length > 0 && (
+            <>
+              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <div className="flex flex-wrap gap-2">
+                {related.continents.map((c) => (
+                  <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
+      <Link href={`${prefix}/ski-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("ski.h1")}</Link>
+    </div>
+  );
+}
