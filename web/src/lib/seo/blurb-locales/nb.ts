@@ -3773,5 +3773,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Vulkanski i Aspte",
   "Fukushima highland runs": "Høylandsløyper i Fukushima",
   "Bandai north face": "Bandais nordvegg",
+  "Osorno volcano slopes": "Bakker i Osorno-vulkanen",
+  "Lakes region cone": "Vulkankjegle i innsjøområdet",
+  "Rancagua mountain resort": "Fjelldestinasjon i Rancagua",
+  "Cajón del Maipo slopes": "Bakker i Cajón del Maipo",
+  "Active volcano skiing": "Skikjøring på aktiv vulkan",
+  "Cat-skiing Andes bowls": "Cat-skiing i Andesfjellenes skåler",
+  "Villa La Angostura views": "Utsikt over Villa La Angostura",
+  "Aconcagua-close slopes": "Bakker nær Aconcagua",
+  "El Bolsón mountain snow": "Fjellsnø i El Bolsón",
+  "Mapuche volcano park": "Mapuche vulkanpark",
+  "World's highest ski area": "Verdens høyeste skiområde",
 };
 export default d;

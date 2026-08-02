@@ -3779,5 +3779,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Ски край вулкана Аспте",
   "Fukushima highland runs": "Планински писти във Фукушима",
   "Bandai north face": "Северният склон на Бандай",
+  "Osorno volcano slopes": "Склонове на вулкана Осорно",
+  "Lakes region cone": "Конус в езерния регион",
+  "Rancagua mountain resort": "Планински курорт Ранкагуа",
+  "Cajón del Maipo slopes": "Склонове на Кахон дел Майпо",
+  "Active volcano skiing": "Ски на действащ вулкан",
+  "Cat-skiing Andes bowls": "Кет-ски в чашите на Андите",
+  "Villa La Angostura views": "Гледки към Виля Ла Ангостура",
+  "Aconcagua-close slopes": "Склонове близо до Аконкагуа",
+  "El Bolsón mountain snow": "Планински сняг в Ел Болсон",
+  "Mapuche volcano park": "Вулканичен парк на мапуче",
+  "World's highest ski area": "Най-високият ски район в света",
 };
 export default d;

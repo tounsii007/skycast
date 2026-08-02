@@ -3780,5 +3780,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "تزلج بركان أسبتي",
   "Fukushima highland runs": "مسارات مرتفعات فوكوشيما",
   "Bandai north face": "الواجهة الشمالية لجبل بانداي",
+  "Osorno volcano slopes": "منحدرات بركان أوسورنو",
+  "Lakes region cone": "مخروط منطقة البحيرات",
+  "Rancagua mountain resort": "منتجع رانكاغوا الجبلي",
+  "Cajón del Maipo slopes": "منحدرات كاخون ديل مايبو",
+  "Active volcano skiing": "تزلج على بركان نشط",
+  "Cat-skiing Andes bowls": "تزلج بالجرافات في أحواض الأنديز",
+  "Villa La Angostura views": "إطلالات فيّا لا أنغوستورا",
+  "Aconcagua-close slopes": "منحدرات قرب أكونكاغوا",
+  "El Bolsón mountain snow": "ثلوج جبال إل بولسون",
+  "Mapuche volcano park": "متنزه بركان المابوتشي",
+  "World's highest ski area": "أعلى منطقة تزلج في العالم",
 };
 export default d;

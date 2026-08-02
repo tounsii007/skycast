@@ -3768,5 +3768,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Esquí al volcà Aspte",
   "Fukushima highland runs": "Pistes de muntanya de Fukushima",
   "Bandai north face": "Cara nord de Bandai",
+  "Osorno volcano slopes": "Pistes del volcà Osorno",
+  "Lakes region cone": "Con de la regió dels llacs",
+  "Rancagua mountain resort": "Estació de muntanya de Rancagua",
+  "Cajón del Maipo slopes": "Pistes del Cajón del Maipo",
+  "Active volcano skiing": "Esquí en volcà actiu",
+  "Cat-skiing Andes bowls": "Cat-skiing als circs dels Andes",
+  "Villa La Angostura views": "Vistes de Villa La Angostura",
+  "Aconcagua-close slopes": "Pistes prop de l'Aconcagua",
+  "El Bolsón mountain snow": "Neu de muntanya a El Bolsón",
+  "Mapuche volcano park": "Parc del volcà Mapuche",
+  "World's highest ski area": "L'àrea d'esquí més alta del món",
 };
 export default d;

@@ -3779,5 +3779,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Σκι σε ηφαίστειο στο Άσπτε",
   "Fukushima highland runs": "Ορεινές πίστες της Φουκουσίμα",
   "Bandai north face": "Βόρεια πλαγιά του Μπαντάι",
+  "Osorno volcano slopes": "Πλαγιές του ηφαιστείου Οσόρνο",
+  "Lakes region cone": "Κώνος της περιοχής των λιμνών",
+  "Rancagua mountain resort": "Ορεινό θέρετρο Ρανκάγουα",
+  "Cajón del Maipo slopes": "Πλαγιές του Καχόν δελ Μάιπο",
+  "Active volcano skiing": "Σκι σε ενεργό ηφαίστειο",
+  "Cat-skiing Andes bowls": "Cat-skiing στις λεκάνες των Άνδεων",
+  "Villa La Angostura views": "Θέα της Βίγια Λα Ανγκοστούρα",
+  "Aconcagua-close slopes": "Πλαγιές κοντά στον Ακονκάγουα",
+  "El Bolsón mountain snow": "Ορεινό χιόνι του Ελ Μπολσόν",
+  "Mapuche volcano park": "Ηφαιστειακό πάρκο Μαπούτσε",
+  "World's highest ski area": "Το υψηλότερο χιονοδρομικό στον κόσμο",
 };
 export default d;

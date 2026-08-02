@@ -3777,5 +3777,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Schi pe vulcanul Aspte",
   "Fukushima highland runs": "Trasee montane în Fukushima",
   "Bandai north face": "Fața nordică a muntelui Bandai",
+  "Osorno volcano slopes": "Pârtiile vulcanului Osorno",
+  "Lakes region cone": "Conul din regiunea lacurilor",
+  "Rancagua mountain resort": "Stațiune montană la Rancagua",
+  "Cajón del Maipo slopes": "Pârtiile din Cajón del Maipo",
+  "Active volcano skiing": "Schi pe vulcan activ",
+  "Cat-skiing Andes bowls": "Cat-skiing în căldările din Anzi",
+  "Villa La Angostura views": "Priveliști la Villa La Angostura",
+  "Aconcagua-close slopes": "Pârtii aproape de Aconcagua",
+  "El Bolsón mountain snow": "Zăpadă montană la El Bolsón",
+  "Mapuche volcano park": "Parc vulcanic Mapuche",
+  "World's highest ski area": "Cel mai înalt domeniu schiabil din lume",
 };
 export default d;

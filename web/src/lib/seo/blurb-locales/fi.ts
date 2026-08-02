@@ -3777,5 +3777,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Aspten tulivuorihiihto",
   "Fukushima highland runs": "Fukushiman ylänkörinteet",
   "Bandai north face": "Bandain pohjoisseinämä",
+  "Osorno volcano slopes": "Osornon tulivuoren rinteet",
+  "Lakes region cone": "Järvialueen kartio",
+  "Rancagua mountain resort": "Rancaguan vuoristohiihtokeskus",
+  "Cajón del Maipo slopes": "Cajón del Maipon rinteet",
+  "Active volcano skiing": "Hiihtoa aktiivisella tulivuorella",
+  "Cat-skiing Andes bowls": "Cat-hiihtoa Andien lumikuiluissa",
+  "Villa La Angostura views": "Villa La Angosturan näkymät",
+  "Aconcagua-close slopes": "Rinteet lähellä Aconcaguaa",
+  "El Bolsón mountain snow": "El Bolsónin vuoristolumi",
+  "Mapuche volcano park": "Mapuche-tulivuoripuisto",
+  "World's highest ski area": "Maailman korkein hiihtoalue",
 };
 export default d;

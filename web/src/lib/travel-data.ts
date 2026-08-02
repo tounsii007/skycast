@@ -3480,6 +3480,18 @@ export const SKI: Destination[] = [
   { name: "Hachimantai", country: "Japan", countryCode: "JP", lat: 39.95, lon: 140.86, blurb: "Aspte volcano skiing" },
   { name: "Aizu Kogen", country: "Japan", countryCode: "JP", lat: 37.1, lon: 139.85, blurb: "Fukushima highland runs" },
   { name: "Nekoma", country: "Japan", countryCode: "JP", lat: 37.63, lon: 140.05, blurb: "Bandai north face" },
+  // ---- Expansion 11 — South America ----
+  { name: "Antillanca", country: "Chile", countryCode: "CL", lat: -40.77, lon: -72.15, blurb: "Osorno volcano slopes" },
+  { name: "Volcán Osorno", country: "Chile", countryCode: "CL", lat: -41.1, lon: -72.49, blurb: "Lakes region cone" },
+  { name: "Chapa Verde", country: "Chile", countryCode: "CL", lat: -34.28, lon: -70.28, blurb: "Rancagua mountain resort" },
+  { name: "Lagunillas", country: "Chile", countryCode: "CL", lat: -33.62, lon: -70.25, blurb: "Cajón del Maipo slopes" },
+  { name: "Villarrica-Pucón", country: "Chile", countryCode: "CL", lat: -39.42, lon: -71.94, blurb: "Active volcano skiing" },
+  { name: "Ski Arpa", country: "Chile", countryCode: "CL", lat: -32.82, lon: -70.28, blurb: "Cat-skiing Andes bowls" },
+  { name: "Cerro Bayo", country: "Argentina", countryCode: "AR", lat: -40.75, lon: -71.62, blurb: "Villa La Angostura views" },
+  { name: "Penitentes", country: "Argentina", countryCode: "AR", lat: -32.88, lon: -69.95, blurb: "Aconcagua-close slopes" },
+  { name: "Cerro Perito Moreno", country: "Argentina", countryCode: "AR", lat: -41.95, lon: -71.53, blurb: "El Bolsón mountain snow" },
+  { name: "Batea Mahuida", country: "Argentina", countryCode: "AR", lat: -38.82, lon: -71.02, blurb: "Mapuche volcano park" },
+  { name: "Chacaltaya", country: "Bolivia", countryCode: "BO", lat: -16.35, lon: -68.12, blurb: "World's highest ski area" },
   // ---- Middle East ----
 ];
 

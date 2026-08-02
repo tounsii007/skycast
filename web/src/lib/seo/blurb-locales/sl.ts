@@ -3778,5 +3778,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Smučanje na ognjeniku Aspte",
   "Fukushima highland runs": "Visokogorske proge Fukushima",
   "Bandai north face": "Severna stena Bandai",
+  "Osorno volcano slopes": "Smučišča vulkana Osorno",
+  "Lakes region cone": "Vulkanski stožec jezerske pokrajine",
+  "Rancagua mountain resort": "Gorsko smučišče Rancagua",
+  "Cajón del Maipo slopes": "Smučišča Cajón del Maipo",
+  "Active volcano skiing": "Smučanje na dejavnem vulkanu",
+  "Cat-skiing Andes bowls": "Ratrak smučanje po kotanjah Andov",
+  "Villa La Angostura views": "Razgledi Ville La Angostura",
+  "Aconcagua-close slopes": "Smučišča blizu Aconcague",
+  "El Bolsón mountain snow": "Gorski sneg pri El Bolsónu",
+  "Mapuche volcano park": "Vulkanski park Mapuche",
+  "World's highest ski area": "Najvišje smučišče na svetu",
 };
 export default d;

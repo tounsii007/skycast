@@ -3780,5 +3780,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Aspte火山滑雪",
   "Fukushima highland runs": "Fukushima高原雪道",
   "Bandai north face": "Bandai北壁",
+  "Osorno volcano slopes": "Osorno火山雪道",
+  "Lakes region cone": "湖区火山锥",
+  "Rancagua mountain resort": "Rancagua山地度假胜地",
+  "Cajón del Maipo slopes": "Cajón del Maipo雪道",
+  "Active volcano skiing": "活火山滑雪",
+  "Cat-skiing Andes bowls": "雪地车滑雪，畅享安第斯雪盆",
+  "Villa La Angostura views": "Villa La Angostura美景",
+  "Aconcagua-close slopes": "紧邻Aconcagua的雪道",
+  "El Bolsón mountain snow": "El Bolsón山间飞雪",
+  "Mapuche volcano park": "Mapuche火山公园",
+  "World's highest ski area": "全球最高的滑雪区",
 };
 export default d;

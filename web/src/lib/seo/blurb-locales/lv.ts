@@ -3779,5 +3779,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "Slēpošana pie Aspte vulkāna",
   "Fukushima highland runs": "Fukushima augstienes trases",
   "Bandai north face": "Bandai ziemeļu siena",
+  "Osorno volcano slopes": "Osorno vulkāna nogāzes",
+  "Lakes region cone": "Ezeru reģiona vulkāna konuss",
+  "Rancagua mountain resort": "Rancagua kalnu kūrorts",
+  "Cajón del Maipo slopes": "Cajón del Maipo nogāzes",
+  "Active volcano skiing": "Slēpošana aktīvā vulkānā",
+  "Cat-skiing Andes bowls": "Ratraka slēpošana Andu ieplakās",
+  "Villa La Angostura views": "Villa La Angostura skati",
+  "Aconcagua-close slopes": "Nogāzes pie Aconcagua",
+  "El Bolsón mountain snow": "El Bolsón kalnu sniegs",
+  "Mapuche volcano park": "Mapuche vulkāna parks",
+  "World's highest ski area": "Pasaules augstākā slēpošanas zona",
 };
 export default d;

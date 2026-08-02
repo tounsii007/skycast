@@ -3780,5 +3780,16 @@ const d: BlurbDict = {
   "Aspte volcano skiing": "اسکی آتشفشان آسپته",
   "Fukushima highland runs": "مسیرهای کوهستانی فوکوشیما",
   "Bandai north face": "دیواره شمالی باندای",
+  "Osorno volcano slopes": "پیست‌های آتشفشان اوسورنو",
+  "Lakes region cone": "مخروط منطقه دریاچه‌ها",
+  "Rancagua mountain resort": "پیست کوهستانی رانکاگوا",
+  "Cajón del Maipo slopes": "پیست‌های کاخون دل مایپو",
+  "Active volcano skiing": "اسکی روی آتشفشان فعال",
+  "Cat-skiing Andes bowls": "کت‌اسکی در دره‌های آند",
+  "Villa La Angostura views": "چشم‌اندازهای ویا لا آنگوستورا",
+  "Aconcagua-close slopes": "پیست‌های نزدیک آکونکاگوا",
+  "El Bolsón mountain snow": "برف کوهستانی ال بولسون",
+  "Mapuche volcano park": "پارک آتشفشانی ماپوچه",
+  "World's highest ski area": "مرتفع‌ترین منطقه اسکی جهان",
 };
 export default d;
