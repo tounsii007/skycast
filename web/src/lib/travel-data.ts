@@ -3151,6 +3151,66 @@ export const SKI: Destination[] = [
   { name: "Parnassos", country: "Greece", countryCode: "GR", lat: 38.5333, lon: 22.5833, blurb: "Slopes above Delphi" },
   { name: "Uludağ", country: "Türkiye", countryCode: "TR", lat: 40.0833, lon: 29.2167, blurb: "Bursa mountain resort" },
   { name: "Palandöken", country: "Türkiye", countryCode: "TR", lat: 39.8667, lon: 41.2333, blurb: "Erzurum steep pistes" },
+  // ---- Expansion 2: further resorts — France ----
+  { name: "Châtel", country: "France", countryCode: "FR", lat: 46.2639, lon: 6.8397, blurb: "Portes du Soleil border" },
+  { name: "Les Gets", country: "France", countryCode: "FR", lat: 46.1583, lon: 6.6672, blurb: "Family Portes du Soleil" },
+  { name: "Montgenèvre", country: "France", countryCode: "FR", lat: 44.9319, lon: 6.7239, blurb: "Via Lattea gateway" },
+  { name: "La Rosière", country: "France", countryCode: "FR", lat: 45.6231, lon: 6.8517, blurb: "Franco-Italian sunshine" },
+  // ---- Expansion 2 — Austria ----
+  { name: "Serfaus-Fiss-Ladis", country: "Austria", countryCode: "AT", lat: 47.0464, lon: 10.6042, blurb: "Family Tyrol terrace" },
+  { name: "Stubai Glacier", country: "Austria", countryCode: "AT", lat: 47.05, lon: 11.1167, blurb: "Tyrol's largest glacier" },
+  { name: "Kaprun", country: "Austria", countryCode: "AT", lat: 47.2708, lon: 12.7583, blurb: "Kitzsteinhorn glacier" },
+  { name: "Flachau", country: "Austria", countryCode: "AT", lat: 47.3453, lon: 13.3906, blurb: "Ski amadé heart" },
+  // ---- Expansion 2 — Switzerland ----
+  { name: "Lenzerheide", country: "Switzerland", countryCode: "CH", lat: 46.7292, lon: 9.5583, blurb: "Arosa Lenzerheide link" },
+  { name: "Villars", country: "Switzerland", countryCode: "CH", lat: 46.2978, lon: 7.0567, blurb: "Vaud Alps balcony" },
+  { name: "Klosters", country: "Switzerland", countryCode: "CH", lat: 46.8681, lon: 9.8797, blurb: "Prättigau royal resort" },
+  { name: "Aletsch Arena", country: "Switzerland", countryCode: "CH", lat: 46.3931, lon: 8.0281, blurb: "Great Aletsch Glacier views" },
+  // ---- Expansion 2 — Italy ----
+  { name: "Kronplatz", country: "Italy", countryCode: "IT", lat: 46.7378, lon: 11.9539, blurb: "Plan de Corones panorama" },
+  { name: "Passo Tonale", country: "Italy", countryCode: "IT", lat: 46.2597, lon: 10.5844, blurb: "Snow-sure Adamello pass" },
+  { name: "Bardonecchia", country: "Italy", countryCode: "IT", lat: 45.0783, lon: 6.7031, blurb: "Freestyle Piedmont valley" },
+  { name: "San Martino di Castrozza", country: "Italy", countryCode: "IT", lat: 46.2611, lon: 11.8006, blurb: "Pale di San Martino" },
+  // ---- Expansion 2 — Germany ----
+  { name: "Winterberg", country: "Germany", countryCode: "DE", lat: 51.195, lon: 8.5306, blurb: "Sauerland ski hub" },
+  { name: "Feldberg", country: "Germany", countryCode: "DE", lat: 47.8759, lon: 8.0044, blurb: "Black Forest summit" },
+  // ---- Expansion 2 — Spain ----
+  { name: "Formigal", country: "Spain", countryCode: "ES", lat: 42.7828, lon: -0.3936, blurb: "Vast Pyrenean domain" },
+  { name: "Cerler", country: "Spain", countryCode: "ES", lat: 42.5497, lon: 0.5389, blurb: "Highest Pyrenean village" },
+  // ---- Expansion 2 — North America ----
+  { name: "Snowmass", country: "USA", countryCode: "US", lat: 39.2097, lon: -106.9494, blurb: "Aspen's biggest mountain" },
+  { name: "Copper Mountain", country: "USA", countryCode: "US", lat: 39.5022, lon: -106.1517, blurb: "Naturally divided terrain" },
+  { name: "Keystone", country: "USA", countryCode: "US", lat: 39.6084, lon: -105.9437, blurb: "Night-lit Colorado runs" },
+  { name: "Heavenly", country: "USA", countryCode: "US", lat: 38.9353, lon: -119.94, blurb: "Lake Tahoe panorama" },
+  { name: "Mount Bachelor", country: "USA", countryCode: "US", lat: 43.9793, lon: -121.6884, blurb: "Oregon volcano skiing" },
+  { name: "Crystal Mountain", country: "USA", countryCode: "US", lat: 46.9356, lon: -121.4744, blurb: "Washington's highest lifts" },
+  { name: "Marmot Basin", country: "Canada", countryCode: "CA", lat: 52.8003, lon: -118.0836, blurb: "Jasper alpine snow" },
+  { name: "Panorama", country: "Canada", countryCode: "CA", lat: 50.4597, lon: -116.2378, blurb: "Purcell Mountains vertical" },
+  { name: "Mont Sainte-Anne", country: "Canada", countryCode: "CA", lat: 47.075, lon: -70.9042, blurb: "Quebec granite slopes" },
+  // ---- Expansion 2 — Japan & Asia ----
+  { name: "Naeba", country: "Japan", countryCode: "JP", lat: 36.7869, lon: 138.7889, blurb: "Niigata night runs" },
+  { name: "Kiroro", country: "Japan", countryCode: "JP", lat: 43.0653, lon: 140.9928, blurb: "Hokkaido deep snow" },
+  { name: "Appi Kogen", country: "Japan", countryCode: "JP", lat: 40.0136, lon: 140.9556, blurb: "Tohoku quality snow" },
+  { name: "High1", country: "South Korea", countryCode: "KR", lat: 37.2119, lon: 128.8267, blurb: "Gangwon high resort" },
+  { name: "Thaiwoo", country: "China", countryCode: "CN", lat: 40.9789, lon: 115.4114, blurb: "Chongli modern resort" },
+  { name: "Tochal", country: "Iran", countryCode: "IR", lat: 35.8833, lon: 51.4167, blurb: "Tehran's city slopes" },
+  { name: "Kartalkaya", country: "Türkiye", countryCode: "TR", lat: 40.5417, lon: 31.7833, blurb: "Bolu forest pistes" },
+  { name: "Mzaar Kfardebian", country: "Lebanon", countryCode: "LB", lat: 34.0, lon: 35.8333, blurb: "Largest Mideast resort" },
+  // ---- Expansion 2 — Nordics & Eastern Europe ----
+  { name: "Geilo", country: "Norway", countryCode: "NO", lat: 60.5339, lon: 8.2069, blurb: "Hardangervidda gateway" },
+  { name: "Hafjell", country: "Norway", countryCode: "NO", lat: 61.2333, lon: 10.4667, blurb: "Lillehammer Olympic hill" },
+  { name: "Sälen", country: "Sweden", countryCode: "SE", lat: 61.1567, lon: 13.2606, blurb: "Sweden's family slopes" },
+  { name: "Ruka", country: "Finland", countryCode: "FI", lat: 66.1667, lon: 29.15, blurb: "Kuusamo long season" },
+  { name: "Ylläs", country: "Finland", countryCode: "FI", lat: 67.5589, lon: 24.2439, blurb: "Lapland's longest runs" },
+  { name: "Szczyrk", country: "Poland", countryCode: "PL", lat: 49.7203, lon: 19.0361, blurb: "Beskids modern lifts" },
+  { name: "Štrbské Pleso", country: "Slovakia", countryCode: "SK", lat: 49.1206, lon: 20.0619, blurb: "High Tatras lake resort" },
+  { name: "Krvavec", country: "Slovenia", countryCode: "SI", lat: 46.2967, lon: 14.5333, blurb: "Ljubljana's near slopes" },
+  { name: "Vogel", country: "Slovenia", countryCode: "SI", lat: 46.2597, lon: 13.8403, blurb: "Bohinj lake panorama" },
+  { name: "Sinaia", country: "Romania", countryCode: "RO", lat: 45.35, lon: 25.55, blurb: "Bucegi mountain slopes" },
+  // ---- Expansion 2 — Southern hemisphere ----
+  { name: "Whakapapa", country: "New Zealand", countryCode: "NZ", lat: -39.2547, lon: 175.5578, blurb: "Mt Ruapehu volcano" },
+  { name: "La Parva", country: "Chile", countryCode: "CL", lat: -33.3333, lon: -70.2833, blurb: "Andes weekend slopes" },
+  { name: "La Hoya", country: "Argentina", countryCode: "AR", lat: -42.8167, lon: -71.2, blurb: "Esquel dry snow" },
   // ---- Middle East ----
 ];
 
