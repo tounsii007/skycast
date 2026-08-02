@@ -3095,6 +3095,62 @@ export const SKI: Destination[] = [
   { name: "Mt. Hutt", country: "New Zealand", countryCode: "NZ", lat: -43.4711, lon: 171.5306, blurb: "Canterbury heights" },
   { name: "Hotham", country: "Australia", countryCode: "AU", lat: -36.9761, lon: 147.1339, blurb: "Victorian summit" },
   { name: "Charlotte Pass", country: "Australia", countryCode: "AU", lat: -36.4333, lon: 148.3333, blurb: "Highest resort" },
+  // ---- Expansion: further famous resorts — France ----
+  { name: "Val d'Isère", country: "France", countryCode: "FR", lat: 45.4489, lon: 6.9797, blurb: "Espace Killy legend" },
+  { name: "Serre Chevalier", country: "France", countryCode: "FR", lat: 44.9339, lon: 6.55, blurb: "Sunlit Southern Alps" },
+  { name: "Avoriaz", country: "France", countryCode: "FR", lat: 46.1917, lon: 6.7717, blurb: "Car-free clifftop village" },
+  { name: "Morzine", country: "France", countryCode: "FR", lat: 46.1792, lon: 6.7089, blurb: "Portes du Soleil hub" },
+  { name: "Les Menuires", country: "France", countryCode: "FR", lat: 45.3247, lon: 6.5344, blurb: "Belleville valley snow" },
+  { name: "La Clusaz", country: "France", countryCode: "FR", lat: 45.9047, lon: 6.4239, blurb: "Aravis village charm" },
+  { name: "Flaine", country: "France", countryCode: "FR", lat: 46.0028, lon: 6.6906, blurb: "Grand Massif snow bowl" },
+  // ---- Expansion — Austria ----
+  { name: "Zell am See", country: "Austria", countryCode: "AT", lat: 47.3232, lon: 12.7938, blurb: "Lakeside glacier duo" },
+  { name: "Hintertux", country: "Austria", countryCode: "AT", lat: 47.0667, lon: 11.6667, blurb: "Year-round glacier" },
+  { name: "Bad Gastein", country: "Austria", countryCode: "AT", lat: 47.1147, lon: 13.1344, blurb: "Belle Époque spa slopes" },
+  { name: "Obertauern", country: "Austria", countryCode: "AT", lat: 47.2517, lon: 13.5578, blurb: "Snow-sure high bowl" },
+  { name: "Zürs", country: "Austria", countryCode: "AT", lat: 47.1697, lon: 10.1747, blurb: "Arlberg exclusivity" },
+  { name: "Seefeld", country: "Austria", countryCode: "AT", lat: 47.3294, lon: 11.1883, blurb: "Sunny Nordic plateau" },
+  // ---- Expansion — Switzerland ----
+  { name: "Andermatt", country: "Switzerland", countryCode: "CH", lat: 46.6339, lon: 8.5944, blurb: "Gotthard freeride revival" },
+  { name: "Laax", country: "Switzerland", countryCode: "CH", lat: 46.8069, lon: 9.2589, blurb: "Freestyle snowpark mecca" },
+  { name: "Gstaad", country: "Switzerland", countryCode: "CH", lat: 46.4756, lon: 7.2861, blurb: "Alpine chic retreat" },
+  { name: "Arosa", country: "Switzerland", countryCode: "CH", lat: 46.7828, lon: 9.68, blurb: "Sunny Grisons bowl" },
+  { name: "Adelboden", country: "Switzerland", countryCode: "CH", lat: 46.4922, lon: 7.5606, blurb: "World Cup slalom stage" },
+  { name: "Wengen", country: "Switzerland", countryCode: "CH", lat: 46.6053, lon: 7.9219, blurb: "Lauberhorn classic" },
+  // ---- Expansion — Italy ----
+  { name: "La Thuile", country: "Italy", countryCode: "IT", lat: 45.7139, lon: 6.9528, blurb: "Little St Bernard snow" },
+  { name: "Alagna", country: "Italy", countryCode: "IT", lat: 45.8542, lon: 7.9364, blurb: "Monterosa freeride" },
+  { name: "Alta Badia", country: "Italy", countryCode: "IT", lat: 46.56, lon: 11.885, blurb: "Sella Ronda gourmet" },
+  { name: "Champoluc", country: "Italy", countryCode: "IT", lat: 45.8281, lon: 7.7292, blurb: "Monterosa sunny side" },
+  // ---- Expansion — North America ----
+  { name: "Alta", country: "USA", countryCode: "US", lat: 40.5883, lon: -111.6386, blurb: "Legendary Utah snow" },
+  { name: "Deer Valley", country: "USA", countryCode: "US", lat: 40.6374, lon: -111.4783, blurb: "Ski-only luxury" },
+  { name: "Beaver Creek", country: "USA", countryCode: "US", lat: 39.6042, lon: -106.5165, blurb: "Groomed Colorado elegance" },
+  { name: "Palisades Tahoe", country: "USA", countryCode: "US", lat: 39.1968, lon: -120.2356, blurb: "1960 Olympic terrain" },
+  { name: "Taos", country: "USA", countryCode: "US", lat: 36.5958, lon: -105.4547, blurb: "Steep New Mexico" },
+  { name: "Crested Butte", country: "USA", countryCode: "US", lat: 38.8992, lon: -106.9653, blurb: "Extreme Colorado peak" },
+  { name: "Winter Park", country: "USA", countryCode: "US", lat: 39.8869, lon: -105.7625, blurb: "Mary Jane moguls" },
+  { name: "Kicking Horse", country: "Canada", countryCode: "CA", lat: 51.2981, lon: -117.0472, blurb: "Champagne powder ridges" },
+  { name: "Sun Peaks", country: "Canada", countryCode: "CA", lat: 50.8836, lon: -119.8853, blurb: "BC interior village" },
+  { name: "Big White", country: "Canada", countryCode: "CA", lat: 49.7167, lon: -118.9333, blurb: "Okanagan snow ghosts" },
+  // ---- Expansion — Japan ----
+  { name: "Rusutsu", country: "Japan", countryCode: "JP", lat: 42.7597, lon: 140.9036, blurb: "Hokkaido tree runs" },
+  { name: "Shiga Kogen", country: "Japan", countryCode: "JP", lat: 36.7167, lon: 138.5167, blurb: "Japan's largest area" },
+  { name: "Myoko Kogen", country: "Japan", countryCode: "JP", lat: 36.8917, lon: 138.1806, blurb: "Deep Niigata snow" },
+  // ---- Expansion — China ----
+  { name: "Chongli", country: "China", countryCode: "CN", lat: 40.9667, lon: 115.2833, blurb: "Beijing 2022 slopes" },
+  { name: "Yabuli", country: "China", countryCode: "CN", lat: 44.7333, lon: 128.6333, blurb: "China's biggest resort" },
+  // ---- Expansion — Iran ----
+  { name: "Dizin", country: "Iran", countryCode: "IR", lat: 36.05, lon: 51.4167, blurb: "Alborz high slopes" },
+  { name: "Shemshak", country: "Iran", countryCode: "IR", lat: 35.9333, lon: 51.5333, blurb: "Tehran night skiing" },
+  // ---- Expansion — Balkans & Southeast Europe ----
+  { name: "Jahorina", country: "Bosnia and Herzegovina", countryCode: "BA", lat: 43.7167, lon: 18.5667, blurb: "Sarajevo Olympic slopes" },
+  { name: "Bjelašnica", country: "Bosnia and Herzegovina", countryCode: "BA", lat: 43.7, lon: 18.2667, blurb: "1984 Olympic runs" },
+  { name: "Kopaonik", country: "Serbia", countryCode: "RS", lat: 43.2833, lon: 20.8167, blurb: "Serbia's sunny peak" },
+  { name: "Špindlerův Mlýn", country: "Czechia", countryCode: "CZ", lat: 50.7256, lon: 15.6106, blurb: "Giant Mountains resort" },
+  { name: "Parnassos", country: "Greece", countryCode: "GR", lat: 38.5333, lon: 22.5833, blurb: "Slopes above Delphi" },
+  { name: "Uludağ", country: "Türkiye", countryCode: "TR", lat: 40.0833, lon: 29.2167, blurb: "Bursa mountain resort" },
+  { name: "Palandöken", country: "Türkiye", countryCode: "TR", lat: 39.8667, lon: 41.2333, blurb: "Erzurum steep pistes" },
   // ---- Middle East ----
 ];
 
