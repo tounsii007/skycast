@@ -10,7 +10,7 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getNowcastCached } from "@/lib/seo/nowcast-cached";
 import { hasNowcastData } from "@/lib/seo/data-quality";
-import type { RainIntensity } from "@/lib/nowcast-server";
+import type { RainIntensity, PrecipPhase } from "@/lib/nowcast-server";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -31,6 +31,15 @@ const INTENSITY_COLOR: Record<RainIntensity, string> = {
   heavy: "#2563eb",
 };
 
+/** Precipitation-phase accents: liquid rain stays blue (uses the intensity ramp), a wintry mix
+ *  reads violet, snow reads pale ice-blue. */
+const PHASE_COLOR: Record<PrecipPhase, string> = {
+  none: "#9fb2d8",
+  rain: "#4f9bff",
+  sleet: "#8b7bd8",
+  snow: "#a9c7ff",
+};
+
 export async function RainNowcast({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
@@ -42,6 +51,8 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   const clock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
   const hourClock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(t));
   const intensityLabel = (i: RainIntensity) => p(`intensity_${i}`);
+  const phaseLabel = (ph: PrecipPhase) => p(`phase_${ph}`);
+  const isFrozen = (ph: PrecipPhase) => ph === "snow" || ph === "sleet";
 
   const data = await getNowcastCached(city.lat, city.lon);
 
@@ -64,7 +75,8 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   // Short summary sentence, composed from the current state + the next transition.
   let summary: string;
   if (cur.rainingNow) {
-    summary = p("summaryRainingNow", { city: cityName, intensity: intensityLabel(cur.intensity) });
+    const base = cur.phase === "snow" ? "summarySnowNow" : cur.phase === "sleet" ? "summarySleetNow" : "summaryRainingNow";
+    summary = p(base, { city: cityName, intensity: intensityLabel(cur.intensity) });
     summary += " " + (data.stopsInMin != null ? p("summaryStopsIn", { min: data.stopsInMin }) : p("summaryContinues"));
   } else if (data.startsInMin != null) {
     summary = p("summaryStartsIn", { city: cityName, min: data.startsInMin });
@@ -107,14 +119,17 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   // Scrub columns for the 15-minute timeline.
   const stepCols: ScrubCol[] = steps.map((s, i) => {
     const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
+    const active = (s.precipMm != null && s.precipMm > 0) || s.phase !== "none";
+    const accent = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
+    const bandLabel = !active ? intensityLabel("none") : isFrozen(s.phase) ? phaseLabel(s.phase) : intensityLabel(intensityOf(rate));
     return {
       xPct: steps.length > 1 ? ((i + 0.5) / steps.length) * 100 : 50,
-      accent: INTENSITY_COLOR[s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none"],
+      accent,
       content: {
         label: clock(s.time),
         value: `${nMm(s.precipMm)} ${p("mm")}`,
-        sub: `${intensityLabel(s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none")}${s.snowfallCm && s.snowfallCm > 0 ? ` · ${n(s.snowfallCm, 1)} cm ${p("snow")}` : ""}`,
-        accent: INTENSITY_COLOR[s.precipMm && s.precipMm > 0 ? intensityOf(rate) : "none"],
+        sub: `${bandLabel}${s.snowfallCm && s.snowfallCm > 0 ? ` · ${n(s.snowfallCm, 1)} cm ${p("snow")}` : ""}`,
+        accent,
       },
     };
   });
@@ -122,7 +137,12 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   const startIdx = data.startsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.startsInMin as number)) : -1;
   const stopIdx = data.stopsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.stopsInMin as number)) : -1;
 
-  const statusColor = cur.rainingNow ? INTENSITY_COLOR[cur.intensity === "none" ? "light" : cur.intensity] : ACCENTS.good;
+  const statusColor = cur.rainingNow
+    ? (isFrozen(cur.phase) ? PHASE_COLOR[cur.phase] : INTENSITY_COLOR[cur.intensity === "none" ? "light" : cur.intensity])
+    : ACCENTS.good;
+  // Phase-aware wording: "Raining" / "Snowing" / "Wintry mix" and a matching headline word.
+  const precipStatusLabel = cur.phase === "snow" ? p("statusSnowing") : cur.phase === "sleet" ? p("statusSleet") : p("statusRaining");
+  const precipHeadline = isFrozen(cur.phase) ? phaseLabel(cur.phase) : intensityLabel(cur.intensity);
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -145,14 +165,14 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip
             className="block sm:col-span-2 lg:col-span-2"
-            ariaLabel={cur.rainingNow ? p("statusRaining") : p("statusDry")}
-            tip={{ label: cur.rainingNow ? p("statusRaining") : p("statusDry"), value: cur.rainingNow ? intensityLabel(cur.intensity) : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
+            ariaLabel={cur.rainingNow ? precipStatusLabel : p("statusDry")}
+            tip={{ label: cur.rainingNow ? precipStatusLabel : p("statusDry"), value: cur.rainingNow ? precipHeadline : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
           >
             <div className="metric-tile flex items-center gap-3 px-4 py-4" style={{ borderColor: tint(statusColor, 40) }}>
               <span className="size-3 shrink-0 rounded-full" style={{ background: statusColor, boxShadow: `0 0 10px 1px ${statusColor}` }} />
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{cur.rainingNow ? p("statusRaining") : p("statusDry")}</div>
-                <div className="mt-0.5 text-2xl font-semibold text-ink">{cur.rainingNow ? intensityLabel(cur.intensity) : p("statusDryHeadline")}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{cur.rainingNow ? precipStatusLabel : p("statusDry")}</div>
+                <div className="mt-0.5 text-2xl font-semibold text-ink">{cur.rainingNow ? precipHeadline : p("statusDryHeadline")}</div>
                 <div className="mt-0.5 text-[11px] text-ink-dim">
                   {cur.rainingNow
                     ? data.stopsInMin != null ? p("stopsIn", { min: data.stopsInMin }) : p("summaryContinues")
@@ -185,7 +205,8 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
               {steps.map((s, i) => {
                 const val = s.precipMm ?? 0;
                 const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
-                const col = INTENSITY_COLOR[val > 0 ? intensityOf(rate) : "none"];
+                const active = val > 0 || s.phase !== "none";
+                const col = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
                 const isStart = i === startIdx;
                 const isStop = i === stopIdx;
                 return (

@@ -20,6 +20,10 @@ const MAX_HOURS = 12;
 
 export type RainIntensity = "none" | "light" | "moderate" | "heavy";
 
+/** Precipitation PHASE — liquid rain, a wintry rain/snow mix (sleet), or snow. Drives the
+ *  "it's actually sleet right now" wording the raw precipitation total can't express. */
+export type PrecipPhase = "none" | "rain" | "sleet" | "snow";
+
 /** One point of the fine-grained nowcast series. `mm` is the precipitation total for the interval
  *  (mm per `stepMinutes`); `snowfallCm` is the frozen fraction when the model reports it. */
 export interface NowcastStep {
@@ -27,6 +31,8 @@ export interface NowcastStep {
   precipMm: number | null;
   snowfallCm: number | null;
   weatherCode: number | null;
+  /** Rain / sleet / snow for this step — from the liquid-vs-total split (or the code when degraded). */
+  phase: PrecipPhase;
   /** Minutes from "now" (Open-Meteo's own `current.time`) to this step; ≥ 0. */
   minFromNow: number;
 }
@@ -57,6 +63,8 @@ export interface NowcastData {
     isDay: boolean;
     rainingNow: boolean;
     intensity: RainIntensity;
+    /** Precipitation phase right now — rain, sleet (wintry mix) or snow. */
+    phase: PrecipPhase;
   };
   /** The fine-grained series from "now" forward (≈ next 2 h). */
   steps: NowcastStep[];
@@ -91,6 +99,43 @@ export function rainIntensity(mmPerHour: number | null): RainIntensity {
   if (mmPerHour < 2.5) return "light";
   if (mmPerHour < 7.6) return "moderate";
   return "heavy";
+}
+
+/** Snow / sleet / freezing-rain WMO weather codes — the phase fallback when the model gives no
+ *  liquid/total split (the hourly-degraded path carries only a weather_code). */
+const SNOW_CODES = new Set([71, 73, 75, 77, 85, 86]);
+const SLEET_CODES = new Set([56, 57, 66, 67]); // freezing drizzle / freezing rain
+
+/** Classify precipitation PHASE from the liquid-vs-total split. `precipMm` is the total water
+ *  equivalent, `rainMm` the liquid-only part; their difference (plus any reported snowfall) is the
+ *  frozen fraction that separates rain → sleet → snow. Trace amounts stay "none". */
+export function precipPhase(
+  precipMm: number | null,
+  rainMm: number | null,
+  snowfallCm: number | null,
+): PrecipPhase {
+  const total = finite(precipMm) ? precipMm : null;
+  const hasSnow = finite(snowfallCm) && snowfallCm > 0;
+  if ((total == null || total < 0.05) && !hasSnow) return "none";
+  const liquid = finite(rainMm) ? Math.max(0, rainMm) : null;
+  let frozenFrac: number;
+  if (total != null && total > 0 && liquid != null) {
+    frozenFrac = Math.max(0, Math.min(1, (total - liquid) / total));
+  } else {
+    frozenFrac = hasSnow ? 1 : 0;
+  }
+  if (frozenFrac >= 0.65) return "snow";
+  if (frozenFrac >= 0.15) return "sleet";
+  return "rain";
+}
+
+/** Phase fallback for the hourly-degraded path (no liquid/total split, only a weather_code). */
+function phaseFromCode(code: number | null, precipMm: number | null): PrecipPhase {
+  if (precipMm == null || precipMm < 0.05) return "none";
+  if (code == null) return "rain";
+  if (SNOW_CODES.has(code)) return "snow";
+  if (SLEET_CODES.has(code)) return "sleet";
+  return "rain";
 }
 
 /** Index of the "now" slot in a local time series, using Open-Meteo's own `current.time` (same local
@@ -157,6 +202,7 @@ export async function getNowcastDirect(lat: number, lon: number, revalidate = 18
   const mObj = d.minutely_15 ?? {};
   const mTimes = arrS(mObj, "time");
   const mPrecip = arrN(mObj, "precipitation");
+  const mRain = arrN(mObj, "rain");
   const mSnow = arrN(mObj, "snowfall");
   const mCode = arrN(mObj, "weather_code");
   const hasMinutely = mTimes.length > 0 && mPrecip.some((v) => finite(v));
@@ -167,13 +213,18 @@ export async function getNowcastDirect(lat: number, lon: number, revalidate = 18
 
   if (hasMinutely) {
     const mNow = nowIndex(mTimes, currentTime);
-    steps = mTimes.slice(mNow, mNow + MAX_STEPS).map((time, i) => ({
-      time,
-      precipMm: mm1(mPrecip[mNow + i]),
-      snowfallCm: cm1(mSnow[mNow + i]),
-      weatherCode: mCode[mNow + i] ?? null,
-      minFromNow: minsBetween(currentTime ?? mTimes[mNow], time),
-    }));
+    steps = mTimes.slice(mNow, mNow + MAX_STEPS).map((time, i) => {
+      const precipMm = mm1(mPrecip[mNow + i]);
+      const snowfallCm = cm1(mSnow[mNow + i]);
+      return {
+        time,
+        precipMm,
+        snowfallCm,
+        weatherCode: mCode[mNow + i] ?? null,
+        phase: precipPhase(precipMm, mm1(mRain[mNow + i]), snowfallCm),
+        minFromNow: minsBetween(currentTime ?? mTimes[mNow], time),
+      };
+    });
   } else {
     // Degrade: build coarse steps from the hourly precipitation series.
     degraded = true;
@@ -183,6 +234,7 @@ export async function getNowcastDirect(lat: number, lon: number, revalidate = 18
       precipMm: hr.precipMm,
       snowfallCm: null,
       weatherCode: hr.weatherCode,
+      phase: phaseFromCode(hr.weatherCode, hr.precipMm),
       minFromNow: minsBetween(currentTime ?? hours[0]?.time ?? hr.time, hr.time),
     }));
   }
@@ -213,6 +265,11 @@ export async function getNowcastDirect(lat: number, lon: number, revalidate = 18
   // Current intensity: prefer the fine "now" step's rate; else the current-conditions precipitation.
   const nowRate = steps.length && steps[0].precipMm != null ? (steps[0].precipMm / stepMinutes) * 60 : cn("precipitation");
   const intensity = rainIntensity(nowRate);
+  // Current phase: prefer the first fine step (it carries the liquid/total split + snowfall); else
+  // derive from the current-conditions precipitation vs rain split.
+  const phase: PrecipPhase = steps.length && steps[0].phase !== "none"
+    ? steps[0].phase
+    : precipPhase(cn("precipitation"), cn("rain"), null);
 
   return {
     latitude: lat,
@@ -230,6 +287,7 @@ export async function getNowcastDirect(lat: number, lon: number, revalidate = 18
       isDay: c.is_day !== 0,
       rainingNow,
       intensity,
+      phase,
     },
     steps,
     startsInMin,
