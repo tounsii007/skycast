@@ -348,23 +348,33 @@ export function mapClimate(
   });
   const biggestSwing = extreme(nDates, swings, "max");
 
-  // Reference-year PRECIPITATION anomaly vs the baseline annual total. Only meaningful for a
-  // (near-)complete year — a partial year's running total would always read "far below normal" —
-  // so it is gated on ~360 days of data. The reference-year `precipitation_sum` was previously
-  // fetched but never read (baseline precip drove only the monthly normal + the wettest-day record).
-  const yPrecipNums = nums(arr(yearRaw, "precipitation_sum"));
-  const yearComplete = yPrecipNums.length >= 360;
-  const refYearPrecip = yPrecipNums.length ? Math.round(yPrecipNums.reduce((a, b) => a + b, 0)) : null;
+  // Reference-year PRECIPITATION anomaly vs the baseline — PERIOD-MATCHED (like the temperature
+  // anomaly above): the reference year's total up to its last day-of-year is compared to each
+  // baseline year's total over that SAME calendar span, so a year-to-date total is never measured
+  // against a full-year normal. The reference-year `precipitation_sum` was previously fetched but
+  // never read (baseline precip drove only the monthly normal + the wettest-day record).
+  const yPrecip = arr(yearRaw, "precipitation_sum");
+  const yPrecipFinite: Array<{ md: string; v: number }> = [];
+  for (let i = 0; i < yDates.length; i++) {
+    const v = yPrecip[i];
+    if (v != null && Number.isFinite(Number(v))) yPrecipFinite.push({ md: yDates[i].slice(5), v: Number(v) });
+  }
+  // The last calendar day (MM-DD) present in the reference year — the period boundary.
+  const lastMd = yPrecipFinite.reduce<string | null>((mx, p) => (mx == null || p.md > mx ? p.md : mx), null);
+  const refYearPrecip = yPrecipFinite.length ? Math.round(yPrecipFinite.reduce((s, p) => s + p.v, 0)) : null;
   const basePrecipByYear = new Map<number, number>();
-  for (let i = 0; i < nDates.length; i++) {
-    const v = nPrecip[i];
-    if (v == null || !Number.isFinite(Number(v))) continue;
-    const y = yearOf(nDates[i]);
-    basePrecipByYear.set(y, (basePrecipByYear.get(y) ?? 0) + Number(v));
+  if (lastMd) {
+    for (let i = 0; i < nDates.length; i++) {
+      const v = nPrecip[i];
+      if (v == null || !Number.isFinite(Number(v)) || nDates[i].slice(5) > lastMd) continue;
+      const y = yearOf(nDates[i]);
+      basePrecipByYear.set(y, (basePrecipByYear.get(y) ?? 0) + Number(v));
+    }
   }
   const basePrecipTotals = [...basePrecipByYear.values()];
   const baselinePrecip = basePrecipTotals.length ? Math.round(mean(basePrecipTotals)) : null;
-  const precipAnomalyPct = yearComplete && refYearPrecip != null && baselinePrecip && baselinePrecip > 0
+  // Guard against a near-empty early-January year: need a meaningful span before the % is stable.
+  const precipAnomalyPct = yPrecipFinite.length >= 20 && refYearPrecip != null && baselinePrecip && baselinePrecip > 0
     ? Math.round(((refYearPrecip - baselinePrecip) / baselinePrecip) * 100)
     : null;
 

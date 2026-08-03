@@ -156,6 +156,35 @@ describe("mapClimate — end-to-end", () => {
     expect(["above", "muchAbove"]).toContain(c.anomalyClass);
   });
 
+  it("computes the reference-year precipitation anomaly PERIOD-MATCHED (partial year)", () => {
+    // Baseline 2 mm/day; reference year 3 mm/day → +50 %, regardless of how much of the year is
+    // present — a partial YTD sum must be compared to the baseline over the SAME calendar span,
+    // never the full-year total (which would read a spurious ~−26 % for a half-year).
+    const normals = archive(2016, 2025, { precip: 2 });
+    const year = archive(2026, 2026, { precip: 3 });
+    const half = 181; // Jan 1 .. Jun 30
+    year.daily.time = year.daily.time!.slice(0, half);
+    for (const k of ["temperature_2m_mean", "temperature_2m_max", "temperature_2m_min", "precipitation_sum"] as const) {
+      (year.daily as unknown as Record<string, number[]>)[k] = (year.daily as unknown as Record<string, number[]>)[k].slice(0, half);
+    }
+    const c = mapClimate(normals, year, null, 2026);
+    expect(c.refYearPrecip).toBe(half * 3); // 543 mm YTD
+    expect(c.baselinePrecip).toBeGreaterThan(350); // same Jan–Jun span, ~362 mm
+    expect(c.baselinePrecip).toBeLessThan(375);
+    expect(c.precipAnomalyPct).toBe(50); // +50 %, NOT negative
+  });
+
+  it("gates the precipitation anomaly to null for a near-empty early-year window", () => {
+    const normals = archive(2016, 2025, { precip: 2 });
+    const year = archive(2026, 2026, { precip: 3 });
+    year.daily.time = year.daily.time!.slice(0, 10); // only 10 days present (< 20)
+    for (const k of ["temperature_2m_mean", "temperature_2m_max", "temperature_2m_min", "precipitation_sum"] as const) {
+      (year.daily as unknown as Record<string, number[]>)[k] = (year.daily as unknown as Record<string, number[]>)[k].slice(0, 10);
+    }
+    const c = mapClimate(normals, year, null, 2026);
+    expect(c.precipAnomalyPct).toBeNull();
+  });
+
   it("survives a missing trend pull (trend → null) and partial reference year", () => {
     const normals = archive(1991, 2020);
     const year = archive(2024, 2024);
