@@ -80,6 +80,18 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     const v = h.usAqi ?? 0;
     return { t: h.t, pct: Math.max(6, Math.round((v / trendMax) * 100)), color: aqiBand(v, lang).color, label: `${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}` };
   });
+  // European AQI (EAQI) 48-hour trend — the EU-standard counterpart to the US-AQI strip, coloured
+  // by the CAMS band (Good/Fair/Moderate/Poor folded onto our shared 0–3 ramp). Uses the hourly
+  // european_aqi series from the same fetch.
+  const euBandColor = (v: number): string => AQ_COLORS[v < 20 ? 0 : v < 60 ? 1 : v < 80 ? 2 : 3];
+  const euTrendMax = Math.max(60, ...ext.euAqiHours.map((h) => h.euAqi ?? 0));
+  const euBars: HourBar[] = ext.euAqiHours
+    .filter((h) => h.euAqi != null)
+    .map((h) => {
+      const v = h.euAqi as number;
+      return { t: h.t, pct: Math.max(6, Math.round((v / euTrendMax) * 100)), color: euBandColor(v), label: `${h.t.slice(11, 16)} · ${aqiUi(lang, "euAqi")} ${fmtNum(round(v), bcp)}` };
+    });
+
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
   const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}. ${advice}`;
 
@@ -205,6 +217,13 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         {/* 24-hour US-AQI trend — hourly bars coloured by band, with a hover/focus tooltip that
             reveals each hour's exact reading (improving or worsening through the day). */}
         <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={trendBars} />
+
+        {/* 48-hour European AQI (EAQI) trend — the standard Europeans read, on a longer window. */}
+        {euBars.length >= 6 && (
+          <div className="mt-4">
+            <HourlyBarStrip heading={`${aqiUi(lang, "euAqi")} · 48 h`} bars={euBars} />
+          </div>
+        )}
 
         <div className="mb-2 mt-5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "pollutants")}</div>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">

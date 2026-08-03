@@ -234,6 +234,11 @@ export interface AirHour {
   so2: number | null;
   co: number | null;
 }
+/** One hour of the European AQI (EAQI) trend — the CAMS dual-standard index, on its own longer window. */
+export interface EuAqiPoint {
+  t: string; // ISO local hour
+  euAqi: number | null;
+}
 /** Per-allergen grains/m³ for one hour or one day (daily = that day's peak). */
 export interface PollenPoint {
   key: string; // ISO hour ("…T14:00") for hours, or "YYYY-MM-DD" for days
@@ -252,6 +257,8 @@ export interface AirQualityExtended {
   euAqi: number | null;
   /** Hourly pollutant + US-AQI trend from the current hour forward (~24 h). */
   hours: AirHour[];
+  /** Hourly European AQI (EAQI) from the current hour forward (~48 h) — the EU-standard trend. */
+  euAqiHours: EuAqiPoint[];
   /** Hourly pollen from the current hour forward (~24 h) — today's rise/fall per allergen. */
   pollenHours: PollenPoint[];
   /** Per-day pollen PEAK per allergen (several days) — the pollen outlook. */
@@ -321,6 +328,14 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
     });
   }
 
+  // European AQI (EAQI) trend on a longer 48 h window — the EU-standard counterpart to the US-AQI
+  // trend above, from the same fetch (hourly european_aqi was previously requested but unused).
+  const EU_H = 48;
+  const euAqiHours: EuAqiPoint[] = [];
+  for (let i = start; i < Math.min(start + EU_H, times.length); i++) {
+    euAqiHours.push({ t: times[i], euAqi: at(h.european_aqi, i) });
+  }
+
   // Per-day pollen PEAK per allergen across the whole fetched window (today forward).
   const byDay = new Map<string, PollenPoint>();
   const bump = (row: PollenPoint, k: keyof Omit<PollenPoint, "key">, v: number | null) => {
@@ -338,7 +353,7 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   }
   const pollenDays = [...byDay.values()].sort((a, b) => a.key.localeCompare(b.key)).slice(0, 4);
 
-  return { current, euAqi, hours, pollenHours, pollenDays };
+  return { current, euAqi, hours, euAqiHours, pollenHours, pollenDays };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
