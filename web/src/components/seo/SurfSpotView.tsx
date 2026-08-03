@@ -355,6 +355,14 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.now")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{mtr(tide.levelM)}</div>
+              {/* Fullness bar: where the live level sits between the local low and high. */}
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ background: tint(SEA, 14) }}>
+                <div className="h-full rounded-full" style={{ width: `${tide.fillPct}%`, background: SEA }} />
+              </div>
+              <div className="mt-1 flex items-center justify-between text-[10px] text-ink-dim">
+                <span>{tide.trend === "rising" ? "▲" : "▼"} {p(`surfspot.tide.${tide.trend}`)}</span>
+                <span className="tnum">{Math.round(tide.fillPct)}%</span>
+              </div>
             </div>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.nextHigh")}</div>

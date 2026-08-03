@@ -20,11 +20,12 @@ export async function getSurfTideDirect(lat: number, lon: number, revalidate = 1
   const res = await ssrFetch(url, { revalidate });
   if (!res.ok) throw new Error(`surftide_${res.status}`);
   const d = (await res.json()) as {
-    current?: { time?: string };
+    current?: { time?: string; sea_level_height_msl?: number | null };
     hourly?: { time?: string[]; sea_level_height_msl?: Array<number | null> };
   };
   const times = Array.isArray(d.hourly?.time) ? (d.hourly!.time as string[]) : [];
   const vals = Array.isArray(d.hourly?.sea_level_height_msl) ? (d.hourly!.sea_level_height_msl as Array<number | null>) : [];
   if (!times.length || !vals.some(finite)) return null;
-  return computeTide(times, vals, typeof d.current?.time === "string" ? d.current.time : undefined);
+  const currentLevel = finite(d.current?.sea_level_height_msl) ? d.current!.sea_level_height_msl! : null;
+  return computeTide(times, vals, typeof d.current?.time === "string" ? d.current.time : undefined, currentLevel);
 }
