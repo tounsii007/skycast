@@ -31,6 +31,7 @@ import { WINDENERGY_PS_LOCALES } from "./windenergy-locales";
 import { CONFIDENCE_PS_LOCALES } from "./confidence-locales";
 import { FIRE_PS_LOCALES } from "./fire-locales";
 import { UV_PS_LOCALES } from "./uv-locales";
+import { I18N_GAPFILL_LOCALES } from "./i18n-gapfill-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide",
@@ -3880,5 +3881,11 @@ for (const [lang, m] of Object.entries(FIRE_PS_LOCALES)) {
 
 // The /uv-index view's ps.* strings natively translated into the 32 non-EN/DE languages.
 for (const [lang, m] of Object.entries(UV_PS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Parity gap-fill: 6 shared hydro.* strings + common.worldwide (ja/zh/ko/vi) that the ps() audit
+// found still falling back to English. Merged last so it augments every locale.
+for (const [lang, m] of Object.entries(I18N_GAPFILL_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
