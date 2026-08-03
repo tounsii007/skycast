@@ -1,0 +1,116 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Ad-Umsatz je Ansicht · erste 6 Monate · Szenarien</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#0b1020;color:#e7ecf7;font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em} h2{font-size:18px;margin:34px 0 12px;letter-spacing:-.01em}
+.sub{color:#9fb0d0;margin:0 0 8px} .muted{color:#9fb0d0}
+.card{background:#141a2e;border:1px solid #232c46;border-radius:16px;padding:18px 20px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} @media(max-width:720px){.grid3{grid-template-columns:1fr}}
+.kpi{font-size:30px;font-weight:700;letter-spacing:-.02em} .kpi small{font-size:14px;font-weight:500;color:#9fb0d0}
+table{width:100%;border-collapse:collapse;font-size:13.5px} th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #232c46}
+th:first-child,td:first-child{text-align:left} thead th{color:#9fb0d0;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+tbody tr:hover{background:#1a2138} tfoot td{font-weight:700;border-top:2px solid #232c46}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.bar{height:10px;border-radius:6px;background:#5b9bff} .barwrap{background:#1a2138;border-radius:6px;overflow:hidden;min-width:60px}
+.chip{font-size:12px;color:#9fb0d0} .pill{border:1px solid #232c46;border-radius:10px;padding:10px 12px}
+.note{border-left:3px solid #5b9bff;padding:6px 0 6px 14px;margin:10px 0;color:#9fb0d0}
+.warnbox{background:#2a1c10;border:1px solid #5a3c1a;border-radius:12px;padding:14px 16px;margin:14px 0;color:#ffd9a8}
+ul{margin:8px 0;padding-left:20px} li{margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:12px;color:#9fb0d0}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+code{background:#0f1526;border:1px solid #232c46;border-radius:6px;padding:1px 6px;font-size:12.5px}
+</style></head><body><div class="wrap">
+
+<h1>Ad-Umsatz je Ansicht — erste 6 Monate</h1>
+<p class="sub">Weathervio (AdSense) · granulare Szenario-Analyse · verankert in den vorhandenen Modellen unter <code>auswertung/</code></p>
+<p class="muted" style="font-size:13px">Währung EUR (USD→EUR ≈ 0,92). Basis-Rampe aus <code>ad-revenue-36mo-dashboard</code>, RPM-Anker aus <code>seo-bewertung-alle-ansichten</code> (City €3,99), Seitenzahlen gemessen (DB/Sitemaps), Ad-Dichte aus dem Platzierungs-Audit v1.16.29/56.</p>
+
+<div class="warnbox">
+<b>⚠ Voraussetzung Nr. 1 — sonst €0:</b> Ads rendern nur bei <code>NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED=true</code> <i>und</i> echten AdSense-IDs. Ohne das laufen ausschließlich Dev-Platzhalter — jede RPM-/Platzierungs-Optimierung ist dann wertlos. Das Modell unten setzt „Ads live ab Monat 1" voraus.
+</div>
+
+<h2>Das Kernergebnis zuerst</h2>
+<div class="card">
+<p style="margin:0 0 10px">Die ersten 6 Monate eines neuen SEO-Sites sind eine <b>Indexierungs- und Ranking-Rampe</b>, kein Umsatzzeitraum. Bei ~800 → 48.000 PV/Monat ist der Ad-Umsatz <b>zwangsläufig klein</b> — unabhängig von 142k indexierbaren Seiten. Der dominante Hebel ist <b>Traffic (Indexierung × Ranking)</b>, nicht die RPM je Ansicht. Erst ab Monat ~12–30 (Wendepunkt der S-Kurve) skaliert der Umsatz spürbar.</p>
+<div class="grid3">
+<div class="pill"><div class="chip">Konservativ</div>
+<div class="kpi" style="color:#ffb54d">€90,6 <small>kumuliert 6 Mon.</small></div>
+<div class="muted" style="font-size:13px;margin-top:4px">Lauf­rate Monat 6: <b style="color:#e7ecf7">€45,2/Mon.</b></div></div><div class="pill"><div class="chip">Basis</div>
+<div class="kpi" style="color:#5b9bff">€348 <small>kumuliert 6 Mon.</small></div>
+<div class="muted" style="font-size:13px;margin-top:4px">Lauf­rate Monat 6: <b style="color:#e7ecf7">€174/Mon.</b></div></div><div class="pill"><div class="chip">Optimistisch</div>
+<div class="kpi" style="color:#37d39b">€1.359 <small>kumuliert 6 Mon.</small></div>
+<div class="muted" style="font-size:13px;margin-top:4px">Lauf­rate Monat 6: <b style="color:#e7ecf7">€677/Mon.</b></div></div>
+</div>
+<p class="muted" style="font-size:12.5px;margin:12px 0 0">Blended RPM Basis ≈ <b>3.62 €</b>/1000 PV · Traffic-Multiplikatoren ×0,4 / ×1,0 / ×2,6 · RPM-Multiplikatoren ×0,65 / ×1,0 / ×1,5.</p>
+</div>
+
+<h2>Monatlicher Verlauf (Gesamt, alle Ansichten)</h2>
+<div class="card">
+<div class="legend" style="margin-bottom:10px"><span><i class="dot" style="background:#ffb54d"></i>Konservativ</span><span><i class="dot" style="background:#5b9bff"></i>Basis</span><span><i class="dot" style="background:#37d39b"></i>Optimistisch</span></div>
+<table><thead><tr><th>Szenario</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th><th>Σ 6 Mon.</th></tr></thead>
+<tbody>
+<tr><td><span class="tag" style="background:#ffb54d22;color:#ffb54d">Konservativ</span></td><td>€0,8</td><td>€2,4</td><td>€5,6</td><td>€12,2</td><td>€24,5</td><td>€45,2</td><td><b>€90,6</b></td></tr><tr><td><span class="tag" style="background:#5b9bff22;color:#5b9bff">Basis</span></td><td>€2,9</td><td>€9</td><td>€21,7</td><td>€47</td><td>€94,1</td><td>€174</td><td><b>€348</b></td></tr><tr><td><span class="tag" style="background:#37d39b22;color:#37d39b">Optimistisch</span></td><td>€11,3</td><td>€35,3</td><td>€84,7</td><td>€183</td><td>€367</td><td>€677</td><td><b>€1.359</b></td></tr>
+</tbody></table>
+<div style="margin-top:14px">
+<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div class="chip" style="width:96px">Konservativ</div><div style="flex:1;display:flex;gap:4px"><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.25" title="M: €0,8"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.25" title="M: €2,4"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.26" title="M: €5,6"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.26" title="M: €12,2"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.28" title="M: €24,5"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#ffb54d;opacity:0.30" title="M: €45,2"></div></div></div></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div class="chip" style="width:96px">Basis</div><div style="flex:1;display:flex;gap:4px"><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.25" title="M: €2,9"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.26" title="M: €9"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.27" title="M: €21,7"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.30" title="M: €47"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.35" title="M: €94,1"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#5b9bff;opacity:0.44" title="M: €174"></div></div></div></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div class="chip" style="width:96px">Optimistisch</div><div style="flex:1;display:flex;gap:4px"><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:0.26" title="M: €11,3"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:0.29" title="M: €35,3"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:0.34" title="M: €84,7"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:0.45" title="M: €183"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:0.66" title="M: €367"></div></div><div class="barwrap" style="flex:1"><div class="bar" style="height:22px;width:100%;background:#37d39b;opacity:1.00" title="M: €677"></div></div></div></div>
+<div class="chip" style="text-align:right;margin-top:4px">Balkenhöhe/Deckkraft ∝ Monatsumsatz (M1→M6)</div>
+</div>
+</div>
+
+<h2>Umsatz je Ansicht — Basis-Szenario (M1–M6)</h2>
+<div class="card">
+<table><thead><tr><th>Ansicht (Gruppe)</th><th>Ind. Seiten</th><th>Traffic-Anteil</th><th>RPM €/1k</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th><th>Σ 6M</th><th>% Umsatz</th></tr></thead>
+<tbody>
+<tr><td>City-Wetter /weather/*</td><td>128.662</td><td>46%</td><td>3.99</td><td>€1,5</td><td>€4,6</td><td>€11</td><td>€23,9</td><td>€47,7</td><td>€88,1</td><td><b>€177</b></td><td>50.7%</td></tr><tr><td>Luftqualität /air-quality</td><td>49.941</td><td>13%</td><td>3.20</td><td>€0,3</td><td>€1</td><td>€2,5</td><td>€5,4</td><td>€10,8</td><td>€20</td><td><b>€40,1</b></td><td>11.5%</td></tr><tr><td>Klima /climate</td><td>1.976</td><td>7%</td><td>4.00</td><td>€0,2</td><td>€0,7</td><td>€1,7</td><td>€3,6</td><td>€7,3</td><td>€13,4</td><td><b>€27</b></td><td>7.7%</td></tr><tr><td>Wetter-Historie /weather-history</td><td>1.976</td><td>6%</td><td>3.20</td><td>€0,2</td><td>€0,5</td><td>€1,2</td><td>€2,5</td><td>€5</td><td>€9,2</td><td><b>€18,5</b></td><td>5.3%</td></tr><tr><td>Pollen /pollen</td><td>309</td><td>5%</td><td>3.30</td><td>€0,1</td><td>€0,4</td><td>€1</td><td>€2,1</td><td>€4,3</td><td>€7,9</td><td><b>€15,9</b></td><td>4.6%</td></tr><tr><td>Named-Entity (Surf·Berge·Beach·Ski·Events·Flüsse)</td><td>7.060</td><td>6%</td><td>4.20</td><td>€0,2</td><td>€0,6</td><td>€1,5</td><td>€3,3</td><td>€6,6</td><td>€12,1</td><td><b>€24,3</b></td><td>7.0%</td></tr><tr><td>Reise/Best-Time/Outdoor</td><td>4.157</td><td>4%</td><td>3.20</td><td>€0,1</td><td>€0,3</td><td>€0,8</td><td>€1,7</td><td>€3,3</td><td>€6,1</td><td><b>€12,3</b></td><td>3.5%</td></tr><tr><td>App-Views (hourly·severe·flood·uv·…)</td><td>3.000</td><td>3%</td><td>3.00</td><td>€0,1</td><td>€0,2</td><td>€0,5</td><td>€1,2</td><td>€2,3</td><td>€4,3</td><td><b>€8,7</b></td><td>2.5%</td></tr><tr><td>Land·Rekorde·Best-Weather</td><td>957</td><td>3%</td><td>3.00</td><td>€0,1</td><td>€0,2</td><td>€0,5</td><td>€1,2</td><td>€2,3</td><td>€4,3</td><td><b>€8,7</b></td><td>2.5%</td></tr><tr><td>Home·Hubs·Karten·Tools</td><td>70</td><td>3%</td><td>2.60</td><td>€0,1</td><td>€0,2</td><td>€0,5</td><td>€1</td><td>€2</td><td>€3,7</td><td><b>€7,5</b></td><td>2.2%</td></tr><tr><td>Vergleich /weather-compare</td><td>1.024</td><td>2%</td><td>2.60</td><td>€0</td><td>€0,1</td><td>€0,3</td><td>€0,7</td><td>€1,4</td><td>€2,5</td><td><b>€5</b></td><td>1.4%</td></tr><tr><td>News·FAQ·Event</td><td>9.000</td><td>2%</td><td>2.00</td><td>€0</td><td>€0,1</td><td>€0,2</td><td>€0,5</td><td>€1</td><td>€1,9</td><td><b>€3,9</b></td><td>1.1%</td></tr>
+</tbody>
+<tfoot><tr><td>Gesamt</td><td>208.132</td><td>100%</td><td>3.62</td><td>€2,9</td><td>€9</td><td>€21,7</td><td>€47</td><td>€94,1</td><td>€174</td><td>€348</td><td>100%</td></tr></tfoot>
+</table>
+<p class="muted" style="font-size:12.5px;margin:12px 0 0">In M1–6 ist der Absolutumsatz je Ansicht winzig — die Tabelle zeigt v.a. die <b>Beitrags-Struktur</b>: City-Wetter trägt ~46 %, Luftqualität + Klima + Historie zusammen ~26 %.</p>
+</div>
+
+<h2>Ertrags­kraft je Ansicht bei Reife (Kontext)</h2>
+<div class="card">
+<p class="muted" style="margin:0 0 10px;font-size:13.5px">Weil die 6-Monats-Beträge von der Rampe gedeckelt sind, hier die <b>reife Lauf­rate</b> je Gruppe — was sie bei einem Site mit <b>100.000 PV/Monat</b> einbrächte (≈ Monat 15–16 im Basis-Pfad). Das zeigt den langfristigen Wert je Ansicht.</p>
+<table><thead><tr><th>Ansicht</th><th>RPM €/1k</th><th>Anteil</th><th>€/Monat @100k PV</th><th></th></tr></thead>
+<tbody>
+<tr><td>City-Wetter /weather/*</td><td>3.99</td><td>46%</td><td><b>€184</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:100%"></div></div></td></tr><tr><td>Luftqualität /air-quality</td><td>3.20</td><td>13%</td><td><b>€41,6</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:23%"></div></div></td></tr><tr><td>Klima /climate</td><td>4.00</td><td>7%</td><td><b>€28</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:15%"></div></div></td></tr><tr><td>Named-Entity (Surf·Berge·Beach·Ski·Events·Flüsse)</td><td>4.20</td><td>6%</td><td><b>€25,2</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:14%"></div></div></td></tr><tr><td>Wetter-Historie /weather-history</td><td>3.20</td><td>6%</td><td><b>€19,2</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:10%"></div></div></td></tr><tr><td>Pollen /pollen</td><td>3.30</td><td>5%</td><td><b>€16,5</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:9%"></div></div></td></tr><tr><td>Reise/Best-Time/Outdoor</td><td>3.20</td><td>4%</td><td><b>€12,8</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:7%"></div></div></td></tr><tr><td>App-Views (hourly·severe·flood·uv·…)</td><td>3.00</td><td>3%</td><td><b>€9</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:5%"></div></div></td></tr><tr><td>Land·Rekorde·Best-Weather</td><td>3.00</td><td>3%</td><td><b>€9</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:5%"></div></div></td></tr><tr><td>Home·Hubs·Karten·Tools</td><td>2.60</td><td>3%</td><td><b>€7,8</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:4%"></div></div></td></tr><tr><td>Vergleich /weather-compare</td><td>2.60</td><td>2%</td><td><b>€5,2</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:3%"></div></div></td></tr><tr><td>News·FAQ·Event</td><td>2.00</td><td>2%</td><td><b>€4</b></td><td style="width:180px"><div class="barwrap"><div class="bar" style="height:12px;width:2%"></div></div></td></tr>
+</tbody></table>
+</div>
+
+<h2>Wie die RPM je Ansicht zustande kommt</h2>
+<div class="card">
+<p style="margin:0 0 8px">Page-RPM = (sichtbare Ad-Impressionen je PV) × eCPM je Format. Eingangsgrößen (aus dem Platzierungs-Audit + Doc #5):</p>
+<ul class="muted" style="font-size:13.5px">
+<li><b>Geräte-Mix:</b> Mobil 72 % · Tablet 8 % · Desktop 20 % · <b>Viewability 62 %</b></li>
+<li><b>eCPM je Format (€/1000 sichtbar):</b> Banner 1,30 · Rectangle 1,60 · Sidebar 2,00 · Mobile 1,10 · In-Article 1,70</li>
+<li><b>Ad-Dichte je View-Typ (Mobil/Tablet/Desktop):</b> Lange Vertikale Surf/Solar/Wind/Berge 3/3/3 · City-Wetter 2/3/3 · Standard-Vertikale 2/2/2 · Home 2/2/4 (einziges Sidebar-Unit) · Hubs 2/2/3 · FAQ 1/1/1</li>
+<li>Kein Viewport überschreitet 3 Anzeigen (CWV/CLS = 0, Lazy-Load 600px).</li>
+</ul>
+<p class="note">Zwei RPM-Regime existieren in den Alt-Modellen: „nur 1 Mobile-Ad" (≈ $0,46/View, Doc #2) vs. aktuelle 2–3-Ad-Dichte (€3–4/View, Doc #1/#5). Nach v1.16.56 (2. In-Article auf langen Vertikalen, Mobil 2→3) gilt das dichtere Regime — deshalb ist es der <b>Basis</b>-Fall; das dünne Regime ist faktisch der <b>Konservativ</b>-Boden.</p>
+</div>
+
+<h2>Sensitivität &amp; Hebel (in dieser Reihenfolge)</h2>
+<div class="card">
+<ul>
+<li><b>1. Ads live schalten (Monat 0):</b> Der größte Einzel-Hebel. Jeder Monat Verzug = 100 % Umsatzverlust dieses Monats. Prüfen: <code>ADS_ENABLED=true</code> + echte Slot-IDs + AdSense-Freigabe.</li>
+<li><b>2. Indexierungs-Geschwindigkeit:</b> ±1 Monat frühere Indexierung verschiebt die gesamte Kurve — in M1–6 wirkt Traffic linear, ×0,4…×2,6 zwischen den Szenarien. Sitemaps, interne Verlinkung, IndexNow, Core Web Vitals.</li>
+<li><b>3. Geo-Mix / Sprache:</b> Tier-1-Traffic (DE/US/UK) hat 3–5× den eCPM von Tier-3. 34 Sprachen → RPM ist bereits gemischt; mehr Tier-1-Ranking hebt den RPM-Multiplikator.</li>
+<li><b>4. Ad-Dichte (bereits weitgehend ausgereizt):</b> Von 2→3 Ads (v1.16.56) brachte ~+30–50 % Page-RPM auf langen Vertikalen. Weiter erhöhen gefährdet CWV/UX — geringe Restreserve.</li>
+<li><b>Randnotiz:</b> Doc #4 rechnet <b>wettergetter.de</b> (DE-only, Tier-1, €6,0 RPM) separat und deutlich höher als Weathervio-global — der DE-Markt ist je Visit am wertvollsten.</li>
+</ul>
+</div>
+
+<h2>Ehrliche Vorbehalte</h2>
+<div class="card muted" style="font-size:13.5px">
+<ul>
+<li><b>Unsicherheitsband ±Faktor 3</b> auf Reichweite und eCPM (so auch in den Alt-Modellen) — die 6-Monats-Summen sind Größenordnungen, keine Punktprognosen.</li>
+<li>Die <b>Traffic-Anteile je Ansicht</b> sind aus Doc #2 abgeleitet und für den frühen Zustand angepasst (City-Familie rankt zuerst); Named-Entity-Vertikale (Surf/Berge) ranken langsamer und tragen in M1–6 real noch weniger.</li>
+<li><b>Saisonalität ±20 %</b> (Pollen im Frühjahr, Ski/Wärme je nach Halbkugel) ist in M1–6 vom Rampen-Effekt überlagert und hier nicht separat modelliert.</li>
+<li>Nicht enthalten: <b>Premium/Affiliate</b> (+20–50 % möglich laut Doc #4), Infrastrukturkosten (~€50–300/Mon. brutto vor Kosten).</li>
+<li>Der „Realismus-Kritiker" in Doc #2 gab dem Base-Modell 67/100 und ein unabhängiges M36-Band von $700–$2.800/Mon. — konsistent mit hier.</li>
+</ul>
+</div>
+
+<p class="muted" style="font-size:12px;margin-top:24px">Erstellt aus den Repo-Modellen (<code>ad-revenue-36mo-dashboard</code>, <code>seo-bewertung-alle-ansichten</code>, <code>tiefenanalyse-ranking-monetarisierung</code>, <code>umsatzprognose-36-monate</code>) + Ad-Platzierungs-Audit. Keine externen Datenquellen; alle Zahlen aus dem Modell oben ableitbar.</p>
+</div></body></html>
