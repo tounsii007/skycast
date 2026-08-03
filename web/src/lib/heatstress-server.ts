@@ -70,6 +70,8 @@ export interface HeatStressHour {
   humidity: number | null;
   uv: number | null;
   isDay: boolean;
+  /** WMO weather code for the hour — sky context (sun/cloud/storm) alongside the heat level. */
+  weatherCode: number | null;
   level: HeatStressLevel;
 }
 
@@ -146,6 +148,7 @@ export async function getHeatStressDirect(lat: number, lon: number, revalidate =
   const rh = arr(h, "relative_humidity_2m");
   const uv = arr(h, "uv_index");
   const isDay = arr(h, "is_day");
+  const wc = arr(h, "weather_code");
 
   const hours: HeatStressHour[] = times.map((time, i) => {
     const apparentC = round1(at[i]);
@@ -158,6 +161,7 @@ export async function getHeatStressDirect(lat: number, lon: number, revalidate =
       humidity: round(rh[i]),
       uv: round1(uv[i]),
       isDay: isDay[i] === 1,
+      weatherCode: wc[i] ?? null,
       level: heatStressLevel(wetBulbC, apparentC),
     };
   });

@@ -20,6 +20,8 @@ import { FaqList } from "@/components/seo/FaqList";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { localizedCondition } from "@/lib/weather-codes";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -107,7 +109,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
     content: {
       label: new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time)),
       value: deg(hh.apparentC, 0),
-      sub: `${levelName(hh.level)}${hh.wetBulbC != null ? ` · ${p("wetBulb")} ${deg(hh.wetBulbC, 0)}` : ""}`,
+      sub: `${hh.weatherCode != null ? `${localizedCondition(hh.weatherCode, lang)} · ` : ""}${levelName(hh.level)}${hh.wetBulbC != null ? ` · ${p("wetBulb")} ${deg(hh.wetBulbC, 0)}` : ""}`,
       accent: LEVEL_ACCENT[hh.level],
     },
   }));
@@ -221,9 +223,23 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
               )}
             </svg>
           </ScrubOverlay>
+          {/* Sky-context strip: WMO weather icon every 3rd hour, aligned under the timeline. */}
+          <div className="mt-2 flex justify-between gap-0.5" dir="ltr" aria-hidden>
+            {win.map((hh, i) => (
+              <div key={hh.time} className="flex flex-1 flex-col items-center gap-0.5">
+                {i % 3 === 0 && hh.weatherCode != null ? (
+                  <>
+                    <WeatherIcon code={hh.weatherCode} isDay={hh.isDay} className="size-3.5 text-ink-soft" strokeWidth={1.6} />
+                    <span className="tnum text-[9px] text-ink-dim">{new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(hh.time))}</span>
+                  </>
+                ) : null}
+              </div>
+            ))}
+          </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.hot }} /> {p("apparent")}</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.info }} /> {p("wetBulb")}</span>
+            <span className="inline-flex items-center gap-1.5"><WeatherIcon code={0} isDay className="size-3 text-ink-dim" strokeWidth={1.6} /> {p("skyLabel")}</span>
             <span className="tnum">{deg(yMin, 0)} – {deg(yMax, 0)}</span>
           </div>
         </section>
