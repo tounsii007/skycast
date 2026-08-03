@@ -111,6 +111,16 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const anomalyText = Number.isFinite(anomaly)
     ? p("climate.city.anomaly", { year, val: num(Math.abs(anomaly), 1), dir: anomaly >= 0 ? p("climate.city.above") : p("climate.city.below"), baseline: clim.baseline })
     : "";
+
+  // Reference-year PRECIPITATION anomaly vs the baseline annual total (only for a ~complete year).
+  const precipPct = clim.precipAnomalyPct;
+  const precipAnomalyText = precipPct != null && clim.refYearPrecip != null
+    ? p("climate.city.precipAnomaly", {
+        year, mm: num(clim.refYearPrecip), val: num(Math.abs(precipPct)),
+        dir: precipPct >= 0 ? p("climate.city.wetter") : p("climate.city.drier"), baseline: clim.baseline,
+      })
+    : "";
+  const precipAccent = precipPct != null && precipPct < 0 ? ACCENTS.warn : ACCENTS.info;
   const summary = p("climate.city.summary", {
     city: cityLoc, country,
     warmMonth: MONTHS_LONG[warmest.m], warmT: num(warmest.t),
@@ -179,6 +189,23 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>
         <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
       </section>
+
+      {precipAnomalyText && precipPct != null && (
+        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.precipHeading")}>
+          <h2 className="text-sm font-semibold text-ink">{p("climate.city.precipHeading")}</h2>
+          <div className="mt-3 flex items-center gap-4">
+            <div className="tnum shrink-0 text-3xl font-bold" style={{ color: precipAccent }}>
+              {precipPct >= 0 ? "+" : "−"}{num(Math.abs(precipPct))}%
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm text-ink-soft">{precipAnomalyText}</p>
+              {clim.baselinePrecip != null && (
+                <p className="mt-0.5 text-[11px] text-ink-dim">{p("climate.city.precipNormal", { baseline: clim.baseline, mm: num(clim.baselinePrecip) })}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="rounded-3xl glass p-5" aria-label={p("climate.city.records")}>
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.records")}</h2>

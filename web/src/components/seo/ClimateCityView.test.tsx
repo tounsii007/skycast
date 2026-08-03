@@ -45,6 +45,7 @@ function climate(): Climate {
     monthlyTempThisYear: Array(12).fill(10),
     monthlyAnomaly: Array(12).fill(0.5),
     annualAnomaly: 1.2, anomalyClass: "above",
+    refYearPrecip: 720, baselinePrecip: 640, precipAnomalyPct: 13,
     warmest: rec("2019-06-26", 37.1),
     coldest: rec("1996-12-27", -18.2),
     wettest: rec("2016-06-01", 51),

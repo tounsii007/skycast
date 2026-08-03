@@ -202,6 +202,13 @@ export interface Climate {
   monthlyAnomaly: Array<number | null>;
   annualAnomaly: number; // refYear annual mean − baseline annual mean
   anomalyClass: PercentileClass;
+  /** Reference-year total precipitation (mm) over the fetched days; null when no data. */
+  refYearPrecip: number | null;
+  /** Baseline mean ANNUAL total precipitation (mm) across the baseline years; null when no data. */
+  baselinePrecip: number | null;
+  /** Reference-year precipitation anomaly vs the baseline annual total, in % — only for a
+   *  (near-)complete year (a partial year's running sum would always read far below normal). */
+  precipAnomalyPct: number | null;
   warmest: ClimateRecord | null;
   coldest: ClimateRecord | null;
   wettest: ClimateRecord | null;
@@ -341,6 +348,26 @@ export function mapClimate(
   });
   const biggestSwing = extreme(nDates, swings, "max");
 
+  // Reference-year PRECIPITATION anomaly vs the baseline annual total. Only meaningful for a
+  // (near-)complete year — a partial year's running total would always read "far below normal" —
+  // so it is gated on ~360 days of data. The reference-year `precipitation_sum` was previously
+  // fetched but never read (baseline precip drove only the monthly normal + the wettest-day record).
+  const yPrecipNums = nums(arr(yearRaw, "precipitation_sum"));
+  const yearComplete = yPrecipNums.length >= 360;
+  const refYearPrecip = yPrecipNums.length ? Math.round(yPrecipNums.reduce((a, b) => a + b, 0)) : null;
+  const basePrecipByYear = new Map<number, number>();
+  for (let i = 0; i < nDates.length; i++) {
+    const v = nPrecip[i];
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    const y = yearOf(nDates[i]);
+    basePrecipByYear.set(y, (basePrecipByYear.get(y) ?? 0) + Number(v));
+  }
+  const basePrecipTotals = [...basePrecipByYear.values()];
+  const baselinePrecip = basePrecipTotals.length ? Math.round(mean(basePrecipTotals)) : null;
+  const precipAnomalyPct = yearComplete && refYearPrecip != null && baselinePrecip && baselinePrecip > 0
+    ? Math.round(((refYearPrecip - baselinePrecip) / baselinePrecip) * 100)
+    : null;
+
   // Degree days + threshold days: reference year vs the baseline average — but
   // PERIOD-MATCHED. The reference year holds only `presentMonths` (year-to-date
   // for the current year), so we accumulate the baseline over those SAME months
@@ -384,6 +411,9 @@ export function mapClimate(
     monthlyAnomaly,
     annualAnomaly,
     anomalyClass,
+    refYearPrecip,
+    baselinePrecip,
+    precipAnomalyPct,
     warmest,
     coldest,
     wettest,
