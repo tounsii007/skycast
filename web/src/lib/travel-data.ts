@@ -3620,6 +3620,47 @@ export const SKI: Destination[] = [
   { name: "Cerro Perito Moreno", country: "Argentina", countryCode: "AR", lat: -41.95, lon: -71.53, blurb: "El Bolsón mountain snow" },
   { name: "Batea Mahuida", country: "Argentina", countryCode: "AR", lat: -38.82, lon: -71.02, blurb: "Mapuche volcano park" },
   { name: "Chacaltaya", country: "Bolivia", countryCode: "BO", lat: -16.35, lon: -68.12, blurb: "World's highest ski area" },
+  // ---- Expansion 12 — missing ski nations: UK/Scotland ----
+  { name: "Cairngorm", country: "UK", countryCode: "GB", lat: 57.1333, lon: -3.6699, blurb: "Cairngorms funicular" },
+  { name: "Glenshee", country: "UK", countryCode: "GB", lat: 56.8868, lon: -3.4148, blurb: "Cairnwell snow bowls" },
+  { name: "Nevis Range", country: "UK", countryCode: "GB", lat: 56.8517, lon: -5.0004, blurb: "Aonach Mor gondola" },
+  { name: "Glencoe Mountain", country: "UK", countryCode: "GB", lat: 56.6319, lon: -4.8264, blurb: "Scotland's first slopes" },
+  { name: "The Lecht", country: "UK", countryCode: "GB", lat: 57.2009, lon: -3.2480, blurb: "Grampian family runs" },
+  // ---- Expansion 12 — Ukraine & the Carpathians ----
+  { name: "Bukovel", country: "Ukraine", countryCode: "UA", lat: 48.3603, lon: 24.3922, blurb: "Carpathians' biggest resort" },
+  { name: "Dragobrat", country: "Ukraine", countryCode: "UA", lat: 48.2492, lon: 24.2472, blurb: "Highest Carpathian snow" },
+  // ---- Expansion 12 — Caucasus & Central Asia ----
+  { name: "Karakol", country: "Kyrgyzstan", countryCode: "KG", lat: 42.4084, lon: 78.4662, blurb: "Tian Shan powder" },
+  { name: "Shahdag", country: "Azerbaijan", countryCode: "AZ", lat: 41.3198, lon: 48.1494, blurb: "Shahdag Caucasus resort" },
+  { name: "Tufandag", country: "Azerbaijan", countryCode: "AZ", lat: 41.0072, lon: 47.8801, blurb: "Gabala gondola slopes" },
+  { name: "Tsaghkadzor", country: "Armenia", countryCode: "AM", lat: 40.5346, lon: 44.6970, blurb: "Armenian ropeway pistes" },
+  { name: "Jermuk", country: "Armenia", countryCode: "AM", lat: 39.8310, lon: 45.6738, blurb: "Spa-town slopes" },
+  // ---- Expansion 12 — Iceland ----
+  { name: "Bláfjöll", country: "Iceland", countryCode: "IS", lat: 63.9846, lon: -21.6482, blurb: "Reykjavik's home hill" },
+  { name: "Hlíðarfjall", country: "Iceland", countryCode: "IS", lat: 65.6624, lon: -18.2113, blurb: "Arctic fjord skiing" },
+  // ---- Expansion 12 — Cyprus & the Balkans ----
+  { name: "Troodos", country: "Cyprus", countryCode: "CY", lat: 34.9312, lon: 32.8682, blurb: "Mediterranean mountain snow" },
+  { name: "Mavrovo", country: "North Macedonia", countryCode: "MK", lat: 41.6485, lon: 20.7361, blurb: "Bistra mountain runs" },
+  { name: "Popova Šapka", country: "North Macedonia", countryCode: "MK", lat: 42.0125, lon: 20.8798, blurb: "Shar Mountains slopes" },
+  { name: "Kolašin 1450", country: "Montenegro", countryCode: "ME", lat: 42.8290, lon: 19.6330, blurb: "Bjelasica snow bowls" },
+  { name: "Savin Kuk", country: "Montenegro", countryCode: "ME", lat: 43.1223, lon: 19.1033, blurb: "Durmitor peak runs" },
+  { name: "Brezovica", country: "Kosovo", countryCode: "XK", lat: 42.1820, lon: 21.0335, blurb: "Kosovo alpine bowl" },
+  // ---- Expansion 12 — South & East Asia ----
+  { name: "Malam Jabba", country: "Pakistan", countryCode: "PK", lat: 34.7997, lon: 72.5717, blurb: "Swat Valley slopes" },
+  { name: "Naltar", country: "Pakistan", countryCode: "PK", lat: 36.1653, lon: 74.1783, blurb: "Karakoram powder valley" },
+  { name: "Sky Resort", country: "Mongolia", countryCode: "MN", lat: 47.9055, lon: 106.9742, blurb: "Ulaanbaatar city slopes" },
+  { name: "Yanqing", country: "China", countryCode: "CN", lat: 40.5446, lon: 115.7996, blurb: "Olympic alpine centre" },
+  { name: "Changbaishan", country: "China", countryCode: "CN", lat: 42.1000, lon: 127.5000, blurb: "Volcano-side powder" },
+  // ---- Expansion 12 — Russia (deep) ----
+  { name: "Rosa Khutor", country: "Russia", countryCode: "RU", lat: 43.6718, lon: 40.2980, blurb: "Sochi Olympic resort" },
+  { name: "Sheregesh", country: "Russia", countryCode: "RU", lat: 52.9309, lon: 87.8877, blurb: "Siberian powder haven" },
+  { name: "Dombay", country: "Russia", countryCode: "RU", lat: 43.2905, lon: 41.6269, blurb: "Western Caucasus classic" },
+  // ---- Expansion 12 — Poland & Czechia (deep) ----
+  { name: "Białka Tatrzańska", country: "Poland", countryCode: "PL", lat: 49.3900, lon: 20.0978, blurb: "Tatra foothill runs" },
+  { name: "Harrachov", country: "Czechia", countryCode: "CZ", lat: 50.7726, lon: 15.4257, blurb: "Giant Mountains ski town" },
+  { name: "Klínovec", country: "Czechia", countryCode: "CZ", lat: 50.4038, lon: 12.9381, blurb: "Ore Mountains summit" },
+  // ---- Expansion 12 — Southern hemisphere: South Africa ----
+  { name: "Tiffindell", country: "South Africa", countryCode: "ZA", lat: -30.6508, lon: 27.9263, blurb: "Southern Drakensberg snow" },
   // ---- Middle East ----
 ];
 
