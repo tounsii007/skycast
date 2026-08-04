@@ -171,7 +171,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.metaTitleRiver": "{river} — 하천 날씨, 유량 및 흐름 전망",
     "river.h1River": "{river}의 하천 날씨",
     "river.faqQ1River": "{river}의 하천 상태는 어떤가요?",
-    "river.faqA1River": "{river}은(는) 약 {flow} m³/s로 흐르고 있으며, {stand}. 흐름 상태는 {risk}입니다. 수치는 GloFAS 수문 모델로 모의되며 매일 업데이트됩니다.",
+    "river.faqA1River": "{river}강은 약 {flow} m³/s로 흐르고 있으며, {stand}. 흐름 상태는 {risk}입니다. 수치는 GloFAS 수문 모델로 모의되며 매일 업데이트됩니다.",
   },
   lt: {
     "flood.metaTitleRiver": "{river} – potvynių rizika, debitas ir prognozė",

@@ -365,7 +365,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     summer: { tropical: "덥고 습하며 비가 잦고", subtropical: "덥고 대체로 건조하며", temperate: "따뜻하고", cold: "짧고 온화하며", polar: "짧고 서늘하며" },
     winter: { tropical: "따뜻하고 다소 건조합니다", subtropical: "온화합니다", temperate: "선선하거나 춥습니다", cold: "길고 춥습니다", polar: "길고 어두우며 혹한입니다" },
     monthsSummerN: "6월~8월", monthsWinterN: "12월~2월",
-    openings: ["{name}은(는) {climate}입니다", "{Climate}가 {country} {name}의 날씨를 형성합니다", "{Climate}가 {name}의 계절을 규정합니다", "{country} {name}에서는 {climate}를 만나게 됩니다"],
+    openings: ["{name} 지역은 {climate}입니다", "{Climate}가 {country} {name}의 날씨를 형성합니다", "{Climate}가 {name}의 계절을 규정합니다", "{country} {name}에서는 {climate}를 만나게 됩니다"],
     seasons: "여름({summerMonths})은 {summer}, 겨울({winterMonths})은 {winter}",
     closing: "아래 예보는 {name}의 오늘 실시간 상황이 그 계절 평균과 어떻게 비교되는지 시간별로, 그리고 향후 16일에 걸쳐 보여줍니다.",
   },

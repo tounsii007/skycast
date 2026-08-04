@@ -1234,7 +1234,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "新雪、積雪深、気温、風の状況によります（いずれも上に表示されています）。氷点下の気温での新雪と弱い風の組み合わせが最も好条件です。お出かけ前には、必ずスキー場の公式な積雪・雪崩情報をご確認ください。",
   },
   "ko": {
-    "blurbLead": "{name}은(는) {blurb}로 유명합니다.",
+    "blurbLead": "{name} 지역은 {blurb}로 유명합니다.",
     "season": "{name}의 스키 시즌은 보통 {from}부터 {to}까지입니다.",
     "altAllSnow": "설선이 베이스보다 낮음 — 전 구간 눈",
     "altBare": "노출",
@@ -1290,7 +1290,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "liftNote": "리프트 운행 상태는 운영사와 날짜에 따라 다릅니다 — 운영 중인 리프트와 슬로프는 리조트의 공식 안내를 확인하세요.",
     "metaDesc": "{name}({country})의 실시간 스키 날씨: 적설량, 이번 주 신설, 기온, 슬로프 상태.",
     "metaTitle": "{name} 적설 정보 & 스키 날씨 — 적설량과 신설",
-    "offSeason": "현재 {name}은(는) 비수기입니다 — 슬로프에 눈이 없고 기온이 높습니다. 적설량과 신설 예보는 겨울 시즌에 다시 제공됩니다. 아래의 실시간 기온과 바람은 연중 정확합니다.",
+    "offSeason": "현재 {name} 지역은 비수기입니다 — 슬로프에 눈이 없고 기온이 높습니다. 적설량과 신설 예보는 겨울 시즌에 다시 제공됩니다. 아래의 실시간 기온과 바람은 연중 정확합니다.",
     "outlookTitle": "7일 슬로프 전망",
     "powderAlert": "파우더 알림 — 이번 주 신설 {cm} cm 예상",
     "powderNone": "향후 7일간 신설이 거의 없을 전망",

@@ -1358,7 +1358,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.crumb": `기후`,
     "climate.city.h1": `{country} {city}의 기후`,
     "climate.city.summary": `{country} {city}의 기후: 가장 따뜻한 달은 {warmMonth}(평균 {warmT} °C), 가장 시원한 달은 {coolMonth}(평균 {coolT} °C)입니다. {anomaly}아래의 월별 평년값과 역대 기록은 {baseline} ERA5 재분석 자료로 산출했습니다.`,
-    "climate.city.anomaly": `{year}은(는) 지금까지 {baseline} 평년값보다 {val} °C {dir} 추이를 보이고 있습니다. `,
+    "climate.city.anomaly": `{year}년은 지금까지 {baseline} 평년값보다 {val} °C {dir} 추이를 보이고 있습니다. `,
     "climate.city.above": `높은`,
     "climate.city.below": `낮은`,
     "climate.city.precipHeading": `강수량 대비 평년`,

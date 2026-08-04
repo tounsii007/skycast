@@ -759,7 +759,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.h1": `{country} {city} 야외활동 날씨 지수`,
     "outdoor.h1Fallback": `{country} {city} 야외 날씨`,
     "outdoor.unavailable": `실시간 데이터를 일시적으로 불러올 수 없습니다. 잠시 후 새로고침해 주세요.`,
-    "outdoor.summary": `{country} {city}의 현재 야외활동 여건입니다. 오늘은 {top}이(가) 가장 좋아요 — {topScore}/100 ({band}). 하이킹, 러닝, 사이클링, 캠핑, 바비큐의 실시간 지수를 이번 주 최적일과 함께 확인하세요.`,
+    "outdoor.summary": `{country} {city}의 현재 야외활동 여건입니다. 오늘은 {top} 활동이 가장 좋아요 — {topScore}/100 ({band}). 하이킹, 러닝, 사이클링, 캠핑, 바비큐의 실시간 지수를 이번 주 최적일과 함께 확인하세요.`,
     "outdoor.bestDay": `최적일:`,
     "outdoor.methodology": `각 활동에 이상적인 기온과 강수 확률, 바람, 구름량을 종합해 산출합니다. 100 = 완벽한 조건.`,
     "outdoor.act.hiking": `하이킹`,
@@ -772,7 +772,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.band.fair": `보통`,
     "outdoor.band.poor": `나쁨`,
     "outdoor.faq.bestQ": `오늘 {city}에서 가장 좋은 야외활동은 무엇인가요?`,
-    "outdoor.faq.hikingQ": `{city}은(는) 하이킹하기 좋은 날씨인가요?`,
+    "outdoor.faq.hikingQ": `{city} 지역은 하이킹하기 좋은 날씨인가요?`,
     "outdoor.faq.hikingA": `오늘 {city}의 하이킹 지수는 {score}/100 ({band})입니다.`,
   },
   vi: {
