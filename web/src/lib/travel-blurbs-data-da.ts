@@ -3888,7 +3888,7 @@ export const BLURB_DA: Record<string, string> = {
   "Bistra mountain runs": "Pister på bjerget Bistra",
   "Shar Mountains slopes": "Pister i Šar-bjergene",
   "Bjelasica snow bowls": "Bjelasicas snekedler",
-  "Durmitor peak runs": "Topppister i Durmitor",
+  "Durmitor peak runs": "Toppister i Durmitor",
   "Kosovo alpine bowl": "Kosovos alpine snekedel",
   "Swat Valley slopes": "Pister i Swat-dalen",
   "Karakoram powder valley": "Pudderdal i Karakoram",

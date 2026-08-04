@@ -3893,7 +3893,7 @@ export const BLURB_VI: Record<string, string> = {
   "Swat Valley slopes": "Đường trượt thung lũng Swat",
   "Karakoram powder valley": "Thung lũng tuyết bột Karakoram",
   "Ulaanbaatar city slopes": "Đường trượt ngoại ô Ulaanbaatar",
-  "Olympic alpine centre": "Trung tâm trượt núi Olympic Diên Khánh",
+  "Olympic alpine centre": "Trung tâm trượt tuyết núi cao Olympic Diên Khánh",
   "Volcano-side powder": "Tuyết bột chân núi lửa Trường Bạch",
   "Sochi Olympic resort": "Khu trượt Olympic Sochi",
   "Siberian powder haven": "Thiên đường tuyết bột Siberia",

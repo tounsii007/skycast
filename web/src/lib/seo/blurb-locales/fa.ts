@@ -3899,7 +3899,7 @@ const d: BlurbDict = {
   "Highest Carpathian snow": "بلندترین برف کارپات",
   "Tian Shan powder": "پودر برف تیان‌شان",
   "Shahdag Caucasus resort": "پیست شاهداغ در قفقاز",
-  "Gabala gondola slopes": "پیست‌های گوندولای قبله",
+  "Gabala gondola slopes": "پیست‌های گوندولای گابالا",
   "Armenian ropeway pistes": "پیست‌های تله‌کابین ارمنستان",
   "Spa-town slopes": "پیست‌های شهر آبگرم",
   "Reykjavik's home hill": "تپه محلی ریکیاویک",
@@ -3920,7 +3920,7 @@ const d: BlurbDict = {
   "Western Caucasus classic": "کلاسیک قفقاز غربی",
   "Tatra foothill runs": "مسیرهای دامنه تاترا",
   "Giant Mountains ski town": "شهر اسکی کوه‌های غول‌پیکر",
-  "Ore Mountains summit": "قله کوه‌های اره",
+  "Ore Mountains summit": "قله کوه‌های سنگ‌معدن",
   "Southern Drakensberg snow": "برف دراکنزبرگ جنوبی",
   "Mount Helmos slopes": "پیست‌های کوه هلموس",
   "Pindus powder": "پودر پیندوس",
@@ -3958,7 +3958,7 @@ const d: BlurbDict = {
   "Beijing day resort": "پیست یک‌روزه پکن",
   "Chongli powder resort": "پیست برف پودری چونگ‌لی",
   "Jilin big-mountain runs": "مسیرهای کوهستان بزرگ جیلین",
-  "Songhua Lake slopes": "شیب‌های دریاچه سونگ‌هوا",
+  "Songhua Lake slopes": "پیست‌های دریاچه سونگ‌هوا",
   "Xinjiang Silk Road snow": "برف جاده ابریشم سین‌کیانگ",
 };
 export default d;

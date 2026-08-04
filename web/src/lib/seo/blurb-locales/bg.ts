@@ -3919,7 +3919,7 @@ const d: BlurbDict = {
   "Western Caucasus classic": "Класика на Западен Кавказ",
   "Tatra foothill runs": "Писти в подножието на Татрите",
   "Giant Mountains ski town": "Ски градче в Крконоше",
-  "Ore Mountains summit": "Върхът на Рудни планини",
+  "Ore Mountains summit": "Върхът на Рудните планини",
   "Southern Drakensberg snow": "Сняг в южните Драконови планини",
   "Mount Helmos slopes": "Склонове на връх Хелмос",
   "Pindus powder": "Пухкав сняг в Пинд",

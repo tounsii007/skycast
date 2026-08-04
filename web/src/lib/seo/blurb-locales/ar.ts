@@ -3899,7 +3899,7 @@ const d: BlurbDict = {
   "Highest Carpathian snow": "أعلى ثلوج الكاربات",
   "Tian Shan powder": "ثلج تيان شان الناعم",
   "Shahdag Caucasus resort": "منتجع شاهداغ في القوقاز",
-  "Gabala gondola slopes": "منحدرات تلفريك قبالة",
+  "Gabala gondola slopes": "منحدرات تلفريك غابالا",
   "Armenian ropeway pistes": "بيست التلفريك الأرمني",
   "Spa-town slopes": "منحدرات مدينة المنتجعات",
   "Reykjavik's home hill": "تلة ريكيافيك المحلية",

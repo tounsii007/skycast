@@ -3955,6 +3955,6 @@ const d: BlurbDict = {
   "Chongli powder resort": "Stazione con neve fresca di Chongli",
   "Jilin big-mountain runs": "Piste d'alta montagna di Jilin",
   "Songhua Lake slopes": "Piste del lago Songhua",
-  "Xinjiang Silk Road snow": "Neve della via della Seta nel Xinjiang",
+  "Xinjiang Silk Road snow": "Neve della via della Seta nello Xinjiang",
 };
 export default d;
