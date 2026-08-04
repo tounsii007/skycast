@@ -1,0 +1,36 @@
+// World-ranges depth — iteration 36: North & West Africa. Morocco is one of the continent's
+// great trekking destinations, so the High Atlas is deepened well beyond the cored Toubkal,
+// M'Goun and Ayachi — the Toubkal-massif neighbour Ouanoukrim, Aksoual and Angour, the Central
+// Atlas Tignousti, Jbel Rat and Igdet, the Anti-Atlas volcano Siroua and Jbel Saghro/Aklim, the
+// Middle Atlas Bou Naceur and Bou Iblane, and the Rif high point Tidighine. Algeria's Hoggar
+// (Assekrem, Ilamane) and Aurès (Chélia), plus a new national high point for Mauritania (Kediet
+// ej Jill). Web-knowledge curated and validated (real names, plausible summit coordinates/
+// elevations, unique slugs, deduped, one nationalPeak per country).
+import type { Mountain } from "./mountains-data";
+
+export const MOUNTAINS_AFR2: Mountain[] = [
+  // ---- Morocco — High Atlas ----
+  { name: "Ouanoukrim", slug: "ouanoukrim", lat: 31.0486, lon: -7.9330, summitM: 4089, prominenceM: 500, valleyM: 1800, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["timzguida", "ras-ouanoukrim"] },
+  { name: "Aksoual", slug: "aksoual", lat: 31.1300, lon: -7.8600, summitM: 3847, prominenceM: 700, valleyM: 1700, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jbel-aksoual"] },
+  { name: "Tignousti", slug: "tignousti", lat: 31.5200, lon: -6.4300, summitM: 3819, prominenceM: 900, valleyM: 1800, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jbel-tignousti"] },
+  { name: "Jbel Rat", slug: "jbel-rat", lat: 31.4700, lon: -6.5500, summitM: 3797, prominenceM: 900, valleyM: 1800, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jebel-rat"] },
+  { name: "Jbel Igdet", slug: "jbel-igdet", lat: 30.9800, lon: -8.1000, summitM: 3616, prominenceM: 1000, valleyM: 1500, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jebel-igdet"] },
+  { name: "Angour", slug: "angour", lat: 31.2100, lon: -7.7800, summitM: 3616, prominenceM: 600, valleyM: 2600, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jbel-angour", "oukaimeden-angour"] },
+
+  // ---- Morocco — Anti-Atlas & Middle Atlas & Rif ----
+  { name: "Jbel Siroua", slug: "jbel-siroua", lat: 30.8500, lon: -7.6000, summitM: 3305, prominenceM: 2200, valleyM: 1500, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["sirwa", "jbel-sirwa"] },
+  { name: "Jbel Saghro", slug: "jbel-saghro", lat: 31.1500, lon: -5.9000, summitM: 2712, prominenceM: 1300, valleyM: 1200, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["amalou-n-mansour", "jebel-saghro"] },
+  { name: "Jbel Aklim", slug: "jbel-aklim", lat: 30.3000, lon: -8.3000, summitM: 2531, prominenceM: 1300, valleyM: 1000, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jebel-aklim"] },
+  { name: "Jbel Bou Naceur", slug: "jbel-bou-naceur", lat: 33.2500, lon: -4.0800, summitM: 3340, prominenceM: 1700, valleyM: 1300, range: "Middle Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["bou-naceur"] },
+  { name: "Jbel Bou Iblane", slug: "jbel-bou-iblane", lat: 33.5800, lon: -4.0500, summitM: 3081, prominenceM: 1200, valleyM: 1300, range: "Middle Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["bou-iblane"] },
+  { name: "Jbel Tidighine", slug: "jbel-tidighine", lat: 34.8500, lon: -4.5500, summitM: 2456, prominenceM: 1800, valleyM: 600, range: "Rif Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["tidiquin", "jbel-tidiquin"] },
+
+  // ---- Algeria — Hoggar & Aurès & Saharan Atlas ----
+  { name: "Assekrem", slug: "assekrem", lat: 23.2700, lon: 5.6300, summitM: 2728, prominenceM: 500, valleyM: 1400, range: "Hoggar", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["mount-assekrem"] },
+  { name: "Ilamane", slug: "ilamane", lat: 23.2500, lon: 5.5500, summitM: 2760, prominenceM: 700, valleyM: 1400, range: "Hoggar", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["adrar-ilamane"] },
+  { name: "Djebel Chélia", slug: "djebel-chelia", lat: 35.3200, lon: 6.6300, summitM: 2328, prominenceM: 1600, valleyM: 900, range: "Aurès", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["chelia", "mount-chelia"] },
+  { name: "Djebel Aïssa", slug: "djebel-aissa", lat: 32.8500, lon: -0.3000, summitM: 2236, prominenceM: 1000, valleyM: 1200, range: "Saharan Atlas", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["jbel-aissa"] },
+
+  // ---- Mauritania (new national high point) ----
+  { name: "Kediet ej Jill", slug: "kediet-ej-jill", lat: 22.6500, lon: -12.7500, summitM: 915, prominenceM: 700, valleyM: 300, range: "Kediet ej Jill", country: "Mauritania", countryCode: "MR", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["kediet-ijill", "kedia-idjil"] },
+];
