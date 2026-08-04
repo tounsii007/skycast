@@ -1048,7 +1048,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "ja": {
     "intro": {
-      "lead": "太陽光予報は、最新の日射モデルを、PVオーナーが計画に本当に必要とする情報へと変換します — 屋根上システムが本日どれだけ発電するか、雲が晴天と比べてどれだけの損失を生むか、そして大電力機器のタイミングを合わせるべき時間帯です。すべての数値はkWpあたりで正規化されているため、どんなシステムにも適用でき、Open-Meteo からリアルタイムで届きます — 全地域で世界の予報モデルを使用し、利用可能な地域では EUMETSAT/JMA の衛星日射量を重ねています。3つのテーマ：",
+      "lead": "太陽光予報は、最新の日射モデルを、PVオーナーが計画に本当に必要とする情報へと変換します — 屋根上の太陽光システムが本日どれだけ発電するか、雲が晴天と比べてどれだけの損失を生むか、そして大電力機器のタイミングを合わせるべき時間帯です。すべての数値はkWpあたりで正規化されているため、どんなシステムにも適用でき、Open-Meteo からリアルタイムで届きます — 全地域で全球予報モデルを使用し、利用可能な地域では EUMETSAT/JMA の衛星日射量を重ねています。3つのテーマ：",
       "groups": [
         {
           "label": "発電量と損失",
@@ -1108,11 +1108,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "什么是晴空指数和云层损失？",
-        "a": "晴空指数将实际太阳辐照度与同一时刻完全晴空所能提供的辐照度进行比较。“云层损失”是它在全天的另一面：云层削减的潜在发电量百分比。云层损失越低，意味着光伏表现越强的一天。"
+        "a": "晴空指数将实际太阳辐照度与同一时刻完全晴空所能提供的辐照度进行比较。“云层损失”是它在全天的另一面：云层削减的潜在发电量百分比。较低的云层损失意味着这是光伏表现强劲的一天。"
       },
       {
-        "q": "今天使用光伏电的最佳时间是什么时候？",
-        "a": "最佳时段数值突出显示峰值出力的连续小时 — 即直接用光伏板运行EV充电器、洗碗机、洗衣机或热水器，以最大化自用而非从电网取电的时段。"
+        "q": "今天使用光伏发电的最佳时间是什么时候？",
+        "a": "最佳时段数值突出显示峰值出力的连续时段 — 即直接用光伏板运行EV充电器、洗碗机、洗衣机或热水器，以最大化自用而非从电网取电的时段。"
       },
       {
         "q": "光伏数据来自哪里？",
@@ -1126,7 +1126,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       "groups": [
         {
           "label": "발전량과 손실",
-          "text": "오늘의 kWp당 예상 발전량, 그 배후의 청천 시 잠재량, 그리고 구름이 깎아내는 비율 — 오늘이 태양광에 좋은 날인지 알려주는 단일 수치입니다."
+          "text": "오늘의 kWp당 예상 발전량, 그 이면의 청천 시 잠재량, 그리고 구름이 깎아내는 비율 — 오늘이 태양광에 좋은 날인지 알려주는 단일 수치입니다."
         },
         {
           "label": "자가소비",
@@ -1141,11 +1141,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "오늘 제 태양광 패널은 전기를 얼마나 생산하나요?",
-        "a": "이 페이지는 오늘의 예상 발전량을 설치 용량 kWp당 kWh로 표시합니다 — 표준적인 \"비발전량\" 수치입니다. 이를 어레이 규모(예: 6 kWp 지붕)에 곱하면 자신의 kWh를 추정할 수 있습니다. 방향이 최적화된 고정식 어레이를 일반적인 성능비로, 실시간 일사량에서 모델링한 값이므로 계량기 실측값이 아니라 근거 있는 추정값으로 보시기 바랍니다."
+        "a": "이 페이지는 오늘의 예상 발전량을 설치 용량 kWp당 kWh로 표시합니다 — 표준적인 \"비발전량\" 수치입니다. 이를 어레이 규모(예: 6 kWp 지붕)에 곱하면 자신의 kWh를 추정할 수 있습니다. 방향이 최적화된 고정식 어레이에 대해 일반적인 성능비로 실시간 일사량에서 모델링한 값이므로 계량기 실측값이 아니라 근거 있는 추정값으로 보시기 바랍니다."
       },
       {
         "q": "청천 지수와 구름 손실이란 무엇인가요?",
-        "a": "청천 지수는 실제 태양 일사량을 같은 순간에 완전히 맑은 하늘이 제공했을 값과 비교합니다. \"구름 손실\"은 하루에 걸친 그 반대면으로, 구름이 제거하는 잠재 발전량의 비율입니다. 구름 손실이 낮을수록 태양광이 강한 날을 의미합니다."
+        "a": "청천 지수는 실제 태양 일사량을 같은 순간에 완전히 맑은 하늘이 제공했을 값과 비교합니다. \"구름 손실\"은 하루에 걸친 그 반대면으로, 구름이 제거하는 잠재 발전량의 비율입니다. 구름 손실이 낮으면 태양광이 강한 날이라는 뜻입니다."
       },
       {
         "q": "오늘 태양광을 사용하기 가장 좋은 시간은 언제인가요?",
@@ -1178,7 +1178,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hôm nay các tấm pin mặt trời của tôi sẽ tạo ra bao nhiêu điện?",
-        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số \"sản lượng riêng\" tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu ở tỷ số hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên đồng hồ."
+        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số \"sản lượng riêng\" tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu ở tỷ số hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên công tơ điện."
       },
       {
         "q": "Chỉ số trời quang và tổn thất do mây là gì?",
