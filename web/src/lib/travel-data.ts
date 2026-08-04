@@ -3047,6 +3047,37 @@ export const BEACHES: Destination[] = [
   { name: "Isla Múcura", country: "Colombia", countryCode: "CO", lat: 9.7700, lon: -75.8500, blurb: "San-Bernardo island calm" },
   { name: "Cabo de la Vela", country: "Colombia", countryCode: "CO", lat: 12.2200, lon: -72.1500, blurb: "Desert-meets-sea Wayuu coast" },
   { name: "Sapzurro", country: "Colombia", countryCode: "CO", lat: 8.6600, lon: -77.3600, blurb: "Darién-border hidden cove" },
+
+  // ——— High-potential depth, iteration 4: worldwide famous-beach gaps ———
+  // Greece
+  { name: "Elafonisi", country: "Greece", countryCode: "GR", lat: 35.2710, lon: 23.5400, blurb: "Pink-sand Crete lagoon" },
+  { name: "Plaka (Naxos)", country: "Greece", countryCode: "GR", lat: 37.0600, lon: 25.3600, blurb: "Long dune-backed Naxos sand" },
+  // Italy
+  { name: "Torre dell'Orso", country: "Italy", countryCode: "IT", lat: 40.2700, lon: 18.4300, blurb: "Salento twin-tower bay" },
+  // Croatia
+  { name: "Punta Rata (Brela)", country: "Croatia", countryCode: "HR", lat: 43.3700, lon: 16.9300, blurb: "Pine-framed Makarska pebble" },
+  // Australia
+  { name: "Hellfire Bay (Cape Le Grand)", country: "Australia", countryCode: "AU", lat: -34.0000, lon: 122.1700, blurb: "White-sand Esperance cove" },
+  { name: "Wharton Beach", country: "Australia", countryCode: "AU", lat: -33.8800, lon: 122.5300, blurb: "Squeaky-white Esperance bay" },
+  // India (Goa + Andaman depth)
+  { name: "Butterfly Beach (Goa)", country: "India", countryCode: "IN", lat: 15.0200, lon: 74.0300, blurb: "Hidden South-Goa cove" },
+  { name: "Ashwem", country: "India", countryCode: "IN", lat: 15.6600, lon: 73.7100, blurb: "Quiet North-Goa palm sand" },
+  { name: "Cola Beach (Goa)", country: "India", countryCode: "IN", lat: 15.0500, lon: 74.0350, blurb: "Lagoon-backed secluded cove" },
+  { name: "Morjim", country: "India", countryCode: "IN", lat: 15.6300, lon: 73.7300, blurb: "Turtle-nesting North-Goa sand" },
+  { name: "Mandrem", country: "India", countryCode: "IN", lat: 15.6700, lon: 73.7000, blurb: "Serene North-Goa strand" },
+  { name: "Bharatpur (Neil Island)", country: "India", countryCode: "IN", lat: 11.8300, lon: 93.0300, blurb: "Andaman turquoise reef beach" },
+  // Philippines
+  { name: "White Beach (Boracay)", country: "Philippines", countryCode: "PH", lat: 11.9660, lon: 121.9250, blurb: "Boracay's famous white strip" },
+  { name: "Diniwid Beach (Boracay)", country: "Philippines", countryCode: "PH", lat: 11.9750, lon: 121.9200, blurb: "Quiet Boracay north cove" },
+  // Thailand
+  { name: "Surin Beach (Phuket)", country: "Thailand", countryCode: "TH", lat: 7.9800, lon: 98.2800, blurb: "Upscale west-Phuket bay" },
+  { name: "Koh Kradan", country: "Thailand", countryCode: "TH", lat: 7.3000, lon: 99.2500, blurb: "Trang reef-fringed isle" },
+  { name: "Sunset Beach (Koh Lipe)", country: "Thailand", countryCode: "TH", lat: 6.4920, lon: 99.2980, blurb: "West-facing Lipe cove" },
+  { name: "Sairee Beach (Koh Tao)", country: "Thailand", countryCode: "TH", lat: 10.1000, lon: 99.8300, blurb: "Dive-island main strand" },
+  // Sri Lanka
+  { name: "Talalla", country: "Sri Lanka", countryCode: "LK", lat: 5.9500, lon: 80.5600, blurb: "Crescent south-coast calm bay" },
+  // Indonesia
+  { name: "Ngurbloat (Kei Islands)", country: "Indonesia", countryCode: "ID", lat: -5.7000, lon: 132.7000, blurb: "Flour-fine Maluku sand" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
