@@ -24,9 +24,9 @@ interface Entry {
 // Google rejects any single sitemap file over 50 MB (uncompressed) or 50 000 URLs. We
 // warn at 90% of each ceiling so an inflating chunk is caught in the logs LONG before
 // rejection. The byte limit is the binding one for hreflang-heavy chunks: cities-0 carries
-// 35 <xhtml:link> alternates on each top-10k-city URL (~3.5 KB/URL), so it runs ~38 MB /
-// 76% today while holding only 25 000 URLs. If this ever fires, the fix is to lower CHUNK
-// or the localizable-city cap (topCityPaths) — see docs/seo for the size analysis.
+// 35 <xhtml:link> alternates on each top-10k-city URL (~3.5 KB/URL). At CHUNK=8000 a fully
+// heavy chunk runs ~28 MB / 56% of the ceiling (was ~38 MB / 76% at CHUNK=25000). If this
+// ever fires, lower CHUNK again or the localizable-city cap (topCityPaths) — see docs/seo.
 const SITEMAP_WARN_BYTES = 45 * 1024 * 1024; // 45 MB (90% of the 50 MB ceiling)
 const SITEMAP_WARN_URLS = 45_000; // 90% of the 50 000-URL ceiling
 

@@ -50,8 +50,15 @@ import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 
-// Google caps a sitemap at 50 000 URLs; we chunk well under that.
-export const CHUNK = 25000;
+// Google caps a sitemap at 50 000 URLs AND 50 MB (uncompressed) per file. For the
+// hreflang-heavy `cities` category the BYTE ceiling binds first: the top-10k localizable
+// cities each carry 35 <xhtml:link> alternates (~3.5 KB/URL) and stream front-loaded into
+// the first chunk(s). At CHUNK=25000 that put cities-0 at ~38 MB / 76% of the ceiling —
+// one extra language would have tipped it over and de-indexed the whole chunk. A chunk can
+// hold at most CHUNK heavy URLs, so CHUNK is the hard cap on per-file bytes: 8000 heavy
+// URLs ≈ 28 MB (56%), leaving durable headroom for added languages/fields. Lowering it
+// only adds more (smaller) chunk files to the flat index — well under the 50k-<sitemap> cap.
+export const CHUNK = 8000;
 
 export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },

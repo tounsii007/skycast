@@ -1,6 +1,4 @@
 import "server-only";
-import { appendFile, mkdir } from "node:fs/promises";
-import { hostname } from "node:os";
 
 // Dependency-free server-side file logger for the Next tiers, split by CONTEXT:
 //
@@ -19,11 +17,18 @@ import { hostname } from "node:os";
 // which Docker captures anyway. Logging must never break a request.
 
 const LOG_DIR = (process.env.LOG_DIR ?? "/logs/web").replace(/\/+$/, "");
-const HOST = hostname(); // distinguishes the scaled replicas appending to the same file
+// Container id when present (Docker sets HOSTNAME) — distinguishes scaled replicas appending to
+// the same daily file. Read from env, NOT node:os, so this module stays importable from the Edge
+// instrumentation bundle (onRequestError), where node built-ins are absent.
+const HOST = process.env.HOSTNAME ?? "";
+// File logging is a Node-tier concern. instrumentation.ts (which imports this) is ALSO compiled
+// for the Edge runtime, where node:fs does not exist — there we degrade to the console line only
+// (Docker captures stdout anyway) and never touch node:fs, keeping the edge bundle clean.
+const IS_NODE = process.env.NEXT_RUNTIME !== "edge";
 
 type Kind = "app" | "error" | "http-errors";
 
-let fileLoggingEnabled = true;
+let fileLoggingEnabled = IS_NODE;
 let dirReady: Promise<void> | null = null;
 
 /** UTC calendar date — the rotation key AND the file-name suffix. */
@@ -31,17 +36,16 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-async function ensureDir(): Promise<void> {
-  dirReady ??= mkdir(LOG_DIR, { recursive: true }).then(() => undefined);
-  await dirReady;
-}
-
 /** Append one line; disables itself permanently on the first failure (no log spam, no throw). */
 function write(kind: Kind, line: string): void {
   if (!fileLoggingEnabled) return;
   void (async () => {
     try {
-      await ensureDir();
+      // Lazy — node:fs is imported only when a write actually happens on the Node tier, so the
+      // module carries no static Node dependency into the Edge instrumentation bundle.
+      const { appendFile, mkdir } = await import("node:fs/promises");
+      dirReady ??= mkdir(LOG_DIR, { recursive: true }).then(() => undefined);
+      await dirReady;
       await appendFile(`${LOG_DIR}/${kind}-${today()}.log`, line + "\n", "utf8");
     } catch {
       fileLoggingEnabled = false; // unwritable target → console-only from here on

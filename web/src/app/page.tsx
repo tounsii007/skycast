@@ -7,7 +7,7 @@ import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { HomeBody } from "@/components/home/HomeBody";
 const HOME_TITLE = "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide";
 const HOME_DESC =
-  "Fast, ad-light weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.";
+  "Fast, accurate weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.";
 
 // The homepage is the site's most authoritative URL but its dashboard is client-
 // geolocation-gated (no stable SSR content). Give crawlers (1) explicit, keyword-rich

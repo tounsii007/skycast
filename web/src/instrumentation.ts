@@ -27,20 +27,27 @@ export async function register(): Promise<void> {
  * original, so it is logged alongside.
  */
 export const onRequestError: Instrumentation.onRequestError = async (err, request, context) => {
-  // Imported lazily: instrumentation is also loaded in non-node runtimes, where node:fs is absent.
-  const { logHttpError } = await import("@/lib/server-logger");
   const digest =
     typeof err === "object" && err !== null && "digest" in err ? String(err.digest) : undefined;
-  logHttpError({
-    method: request.method,
-    link: request.path,
-    status: 500,
-    err,
-    meta: {
-      routePath: context.routePath,
-      routeType: context.routeType,
-      renderSource: context.renderSource,
-      digest,
-    },
-  });
+  // The file logger imports node:fs, which the Edge runtime lacks. NEXT_RUNTIME is replaced with a
+  // per-bundle literal at build time, so in the EDGE instrumentation bundle this branch is dead code
+  // and the logger import is eliminated (no node:fs trace, no build error). Edge-route errors fall
+  // through to console.error, which Docker still captures. The Node tier gets the full file log.
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { logHttpError } = await import("@/lib/server-logger");
+    logHttpError({
+      method: request.method,
+      link: request.path,
+      status: 500,
+      err,
+      meta: {
+        routePath: context.routePath,
+        routeType: context.routeType,
+        renderSource: context.renderSource,
+        digest,
+      },
+    });
+    return;
+  }
+  console.error(`[onRequestError] ${request.method} ${request.path} -> 500`, err);
 };

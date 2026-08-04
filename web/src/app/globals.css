@@ -95,6 +95,12 @@
      before the shell mounts (or with no forecast) stays on-brand. */
   --accent-now: var(--color-brand);
 
+  /* Keyboard focus ring — deliberately NOT the weather-reactive --accent-now: on a clear
+     day that resolves to the heatmap gold (#ffd24c), which fails the 3:1 focus-indicator
+     contrast on light glass (WCAG 2.4.11). Bound to --color-brand instead, which is fixed
+     per theme (bright cyan on dark, darkened #0a5a8c on light — both contrast-pinned). */
+  --focus-ring: var(--color-brand);
+
   /* Faint static grain — a tiny tiling SVG fractal-noise data URI, applied at
      low opacity on glass surfaces to kill gradient banding. Static image, so it
      is reduced-motion safe and effectively free to composite. */
@@ -816,13 +822,12 @@ button.inset-surface:focus-visible {
   }
 }
 
-/* Visible keyboard focus on the dark glass theme (WCAG 2.4.7). The ring reads on
-   translucent/overlapping surfaces; only shown for keyboard users. Tinted by the
-   live weather accent (`--accent-now`, which defaults to the brand cyan before
-   the shell mounts) so the focus ring belongs to the same themed family as the
-   card sheen + hero glow, instead of an always-cyan outlier. */
+/* Visible keyboard focus (WCAG 2.4.7 / 2.4.11). Uses the theme-fixed --focus-ring, NOT
+   the weather-reactive accent, so the indicator keeps a guaranteed ≥3:1 contrast on both
+   themes regardless of the live conditions (a clear-day gold accent would have failed on
+   light glass). Only shown for keyboard users. */
 :focus-visible {
-  outline: 2px solid var(--accent-now);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 8px;
 }
