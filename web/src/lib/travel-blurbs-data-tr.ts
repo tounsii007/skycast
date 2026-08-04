@@ -3799,7 +3799,7 @@ export const BLURB_TR: Record<string, string> = {
   "Cap-Bon tip and sea caves": "Cap Bon ucu ve deniz mağaraları",
   "Low-lying palm archipelago": "Alçak palmiyeli takımadalar",
   "Whitewashed clifftop village coast": "Bembeyaz yamaç köyünün kıyısı",
-  "Easternmost Sahel headland": "Sahil'in en doğu burnu",
+  "Easternmost Sahel headland": "Sahel'in en doğu burnu",
   "Lagoon and Ottoman-fort beach": "Lagün ve Osmanlı kalesi plajı",
   "Gulf-of-Tunis resort strand": "Tunus Körfezi tatil plajı",
   "Airport-side Monastir sands": "Havalimanı yanında Monastir kumları",

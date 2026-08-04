@@ -3829,7 +3829,7 @@ export const BLURB_EL: Record<string, string> = {
   "Quiet Yucatán fishing coast": "Ήσυχη ψαράδικη ακτή του Γιουκατάν",
   "Flamingo-lagoon Gulf beach": "Παραλία κόλπου με λιμνοθάλασσα φλαμίνγκο",
   "Tayrona twin-bay cove": "Δίδυμος όρμος της Ταϊρόνα",
-  "Pacific whale-watch coast": "Ειρηνική ακτή παρατήρησης φαλαινών",
+  "Pacific whale-watch coast": "Ακτή παρατήρησης φαλαινών στον Ειρηνικό",
   "San-Bernardo island calm": "Γαλήνη στα νησιά Σαν Μπερνάρδο",
   "Desert-meets-sea Wayuu coast": "Ακτή Γουαγιού όπου έρημος συναντά θάλασσα",
   "Darién-border hidden cove": "Κρυφός όρμος στα σύνορα του Νταριέν",

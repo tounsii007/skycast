@@ -3772,7 +3772,7 @@ export const BLURB_JA: Record<string, string> = {
   "Mapuche volcano park": "マプチェの火山パーク",
   "World's highest ski area": "世界最高所のスキー場",
   "Laid-back car-free Gili isle": "車のないのんびりギリ島",
-  "Quietest honeymoon Gili": "静かな新婚ギリ島",
+  "Quietest honeymoon Gili": "静かなハネムーンのギリ島",
   "Mushroom-bay day-trip isle": "マッシュルーム湾の日帰り島",
   "Blue-lagoon cliff-jump islet": "青い礁湖の断崖飛び込み島",
   "Cliff-backed Bukit surf sand": "断崖のブキット・サーフ浜",

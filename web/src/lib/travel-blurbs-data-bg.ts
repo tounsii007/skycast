@@ -3785,7 +3785,7 @@ export const BLURB_BG: Record<string, string> = {
   "Davao-gulf resort isle": "Курортен остров в залива Давао",
   "Quiet Palawan bay town": "Тихо градче край залива Палаван",
   "Island-hop Palawan bay": "Залив Палаван с множество островчета",
-  "Pine-cove volcanic-ash sand": "Борист залив с вулканичен пясък",
+  "Pine-cove volcanic-ash sand": "Боров залив с вулканичен пясък",
   "Mango-island turquoise cove": "Тюркоазен залив на острова манго",
   "Sandbar-and-forest islet": "Островче с пясъчна коса и гора",
   "Onuk-island turquoise flats": "Тюркоазени плитчини на остров Онук",
@@ -3869,5 +3869,5 @@ export const BLURB_BG: Record<string, string> = {
   "Kerala drive-in beach": "Плаж за автомобили в Керала",
   "Persian-Gulf dolphin isle": "Делфинов остров в Персийския залив",
   "Hidden Dubrovnik-view cove": "Скрит залив с гледка към Дубровник",
-  "Quiet Trang mainland beach": "Тих крайбрежен плаж Транг",
+  "Quiet Trang mainland beach": "Тих континентален плаж Транг",
 };

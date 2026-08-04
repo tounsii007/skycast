@@ -3834,7 +3834,7 @@ const d: BlurbDict = {
   "Bohemian Bahia clifftop sands": "Bohemskie plaże na klifie Bahia",
   "Car-free river-mouth village": "Wioska bez aut u ujścia rzeki",
   "Dune-and-lagoon desert coast": "Pustynne wybrzeże wydm i lagun",
-  "Buggy-ride dunes near Natal": "Wydmy buggy koło Natal",
+  "Buggy-ride dunes near Natal": "Wydmy na buggy koło Natal",
   "Amazon-river white sand": "Biały piasek Amazonki",
   "Cliff-and-lagoon Alagoas bay": "Zatoka klifów i lagun Alagoas",
   "Atlantic-forest island resort": "Wyspa w lesie atlantyckim",

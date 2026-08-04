@@ -3829,7 +3829,7 @@ export const BLURB_FA: Record<string, string> = {
   "Quiet Yucatán fishing coast": "ساحل ماهیگیری آرام یوکاتان",
   "Flamingo-lagoon Gulf beach": "ساحل خلیج با مرداب فلامینگو",
   "Tayrona twin-bay cove": "خلیج دوقلوی تایرونا",
-  "Pacific whale-watch coast": "ساحل تماشای نهنگ آرام",
+  "Pacific whale-watch coast": "ساحل تماشای نهنگ اقیانوس آرام",
   "San-Bernardo island calm": "آرامش جزایر سان برناردو",
   "Desert-meets-sea Wayuu coast": "ساحل وایو، دیدار کویر و دریا",
   "Darién-border hidden cove": "خلیج پنهان مرز داریین",
