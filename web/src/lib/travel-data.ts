@@ -2972,6 +2972,30 @@ export const BEACHES: Destination[] = [
   { name: "Playa Mansa (Punta del Este)", country: "Uruguay", countryCode: "UY", lat: -34.9490, lon: -54.9350, blurb: "Calm Punta-del-Este bay" },
   // Chile
   { name: "Playa La Virgen", country: "Chile", countryCode: "CL", lat: -26.2670, lon: -70.6730, blurb: "Turquoise Atacama cove" },
+
+  // ——— High-potential depth, iteration 1: Indonesia & Philippines island nations ———
+  // Indonesia (17,000-island archipelago — deep beyond Bali/Lombok)
+  { name: "Gili Air", country: "Indonesia", countryCode: "ID", lat: -8.3585, lon: 116.0847, blurb: "Laid-back car-free Gili isle" },
+  { name: "Gili Meno", country: "Indonesia", countryCode: "ID", lat: -8.3490, lon: 116.0560, blurb: "Quietest honeymoon Gili" },
+  { name: "Nusa Lembongan", country: "Indonesia", countryCode: "ID", lat: -8.6790, lon: 115.4470, blurb: "Mushroom-bay day-trip isle" },
+  { name: "Nusa Ceningan", country: "Indonesia", countryCode: "ID", lat: -8.6920, lon: 115.4560, blurb: "Blue-lagoon cliff-jump islet" },
+  { name: "Balangan Beach (Bali)", country: "Indonesia", countryCode: "ID", lat: -8.7920, lon: 115.1230, blurb: "Cliff-backed Bukit surf sand" },
+  { name: "Melasti Beach (Bali)", country: "Indonesia", countryCode: "ID", lat: -8.8480, lon: 115.1620, blurb: "White-cliff Ungasan cove" },
+  { name: "Senggigi (Lombok)", country: "Indonesia", countryCode: "ID", lat: -8.4920, lon: 116.0430, blurb: "Lombok west-coast resort strand" },
+  { name: "Tanjung Bira (Sulawesi)", country: "Indonesia", countryCode: "ID", lat: -5.6100, lon: 120.4600, blurb: "South-Sulawesi white-sand tip" },
+  { name: "Ora Beach (Seram)", country: "Indonesia", countryCode: "ID", lat: -2.9800, lon: 129.6500, blurb: "Overwater Maluku clear lagoon" },
+  { name: "Togean Islands (Sulawesi)", country: "Indonesia", countryCode: "ID", lat: -0.4000, lon: 121.9000, blurb: "Coral-triangle jungle isles" },
+  // Philippines (7,641 islands — deep beyond Boracay/Palawan/Cebu)
+  { name: "Siquijor (Paliton Beach)", country: "Philippines", countryCode: "PH", lat: 9.2140, lon: 123.4870, blurb: "Mystic-island palm cove" },
+  { name: "Samal Island (Davao)", country: "Philippines", countryCode: "PH", lat: 7.0500, lon: 125.7200, blurb: "Davao-gulf resort isle" },
+  { name: "Port Barton (Palawan)", country: "Philippines", countryCode: "PH", lat: 10.4880, lon: 119.2270, blurb: "Quiet Palawan bay town" },
+  { name: "Honda Bay (Puerto Princesa)", country: "Philippines", countryCode: "PH", lat: 9.8500, lon: 118.8000, blurb: "Island-hop Palawan bay" },
+  { name: "Anawangin Cove (Zambales)", country: "Philippines", countryCode: "PH", lat: 14.9270, lon: 120.1140, blurb: "Pine-cove volcanic-ash sand" },
+  { name: "Guimaras (Alubihod)", country: "Philippines", countryCode: "PH", lat: 10.5300, lon: 122.5300, blurb: "Mango-island turquoise cove" },
+  { name: "Cresta de Gallo (Romblon)", country: "Philippines", countryCode: "PH", lat: 12.4300, lon: 122.6400, blurb: "Sandbar-and-forest islet" },
+  { name: "Balabac (Palawan)", country: "Philippines", countryCode: "PH", lat: 7.9900, lon: 117.0600, blurb: "Onuk-island turquoise flats" },
+  { name: "Nagsasa Cove (Zambales)", country: "Philippines", countryCode: "PH", lat: 14.8700, lon: 120.0900, blurb: "Remote Zambales ash-sand cove" },
+  { name: "Cagbalete Island (Quezon)", country: "Philippines", countryCode: "PH", lat: 14.1600, lon: 121.7300, blurb: "Wide-tide sandbar isle" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
