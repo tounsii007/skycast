@@ -4,12 +4,12 @@ import type { BlurbDict } from "./_types";
 
 const d: BlurbDict = {
   "Cap d'Antibes": "Кап-д'Антіб",
-  "Balcón de Europa": "Balcón de Europa",
-  "Costa de la Luz": "Costa de la Luz",
-  "Hahnenkamm": "Hahnenkamm",
-  "Sella Ronda": "Sella Ronda",
-  "Via Lattea": "Via Lattea",
-  "San Martín de los Andes": "San Martín de los Andes",
+  "Balcón de Europa": "Балкон Європи",
+  "Costa de la Luz": "Коста-де-ла-Лус",
+  "Hahnenkamm": "Ганенкамм",
+  "Sella Ronda": "Селла-Ронда",
+  "Via Lattea": "Віа-Латтеа",
+  "San Martín de los Andes": "Сан-Мартін-де-лос-Андес",
   "'Bitcoin Beach' surf town": "Серф-містечко «Bitcoin Beach»",
   "'Crocodile' quiet shore": "Тихий берег «Крокодил»",
   "'Endless-summer' surf point": "Серф-спот «нескінченного літа»",

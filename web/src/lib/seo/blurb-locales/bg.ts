@@ -2347,7 +2347,7 @@ const d: BlurbDict = {
   "Royal Wawel": "Кралският Вавел",
   "Royal seaside": "Кралски морски бряг",
   "Rubber City": "Каучуковият град",
-  "Rugged rock-formation coast": "Дивo крайбрежие със скални образувания",
+  "Rugged rock-formation coast": "Диво крайбрежие със скални образувания",
   "Ruhr coal & steel": "Въглища и стомана на Рур",
   "Ruhr steel heart": "Стоманеното сърце на Рур",
   "Ruin bar culture": "Култура на баровете руини",
