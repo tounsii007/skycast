@@ -49,7 +49,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "fr": {
     "intro": {
-      "lead": "La prévision solaire transforme les derniers modèles d'irradiance en ce dont un propriétaire de PV a réellement besoin pour s'organiser : combien un toit produira aujourd'hui, combien les nuages coûtent par rapport à un ciel clair, et les heures autour desquelles il vaut la peine de programmer les gros consommateurs. Chaque chiffre est normalisé par kWc afin de s'adapter à n'importe quelle installation, et provient en direct d'Open-Meteo — modèles de prévision globaux partout, avec l'irradiance satellite EUMETSAT/JMA superposée là où elle est disponible. Trois thèmes :",
+      "lead": "La prévision solaire transforme les derniers modèles d'irradiance en ce dont le propriétaire d'une installation PV a réellement besoin pour s'organiser : combien un toit produira aujourd'hui, combien les nuages coûtent par rapport à un ciel clair, et les heures autour desquelles il vaut la peine de programmer les gros consommateurs. Chaque chiffre est normalisé par kWc afin de s'adapter à n'importe quelle installation, et provient en direct d'Open-Meteo — modèles de prévision globaux partout, avec l'irradiance satellite EUMETSAT/JMA superposée là où elle est disponible. Trois thèmes :",
       "groups": [
         {
           "label": "Production & pertes",
@@ -505,7 +505,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Наукастинг и прогноз",
-          "text": "Спутниковое сравнение наблюдение против прогноза там, где есть покрытие, плюс прогноз выработки на 7 дней, чтобы одним взглядом увидеть солнечные и пасмурные дни впереди."
+          "text": "Спутниковое сравнение наблюдений с прогнозом там, где есть покрытие, плюс прогноз выработки на 7 дней, чтобы одним взглядом увидеть солнечные и пасмурные дни впереди."
         }
       ]
     },
@@ -524,7 +524,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Откуда берутся данные о солнечной генерации?",
-        "a": "Инсоляция и оценки выработки СЭС рассчитываются по численным моделям погоды через Open-Meteo, по всему миру. Там, где есть спутниковое покрытие (Европа, Африка, Азия и Океания), добавляется наблюдаемый наукастинг инсоляции EUMETSAT/JMA для сравнения наблюдение против прогноза; Северная Америка сейчас не имеет спутникового покрытия по излучению, поэтому там используются только прогностические модели."
+        "a": "Инсоляция и оценки выработки СЭС рассчитываются по численным моделям погоды через Open-Meteo, по всему миру. Там, где есть спутниковое покрытие (Европа, Африка, Азия и Океания), добавляется наблюдаемый наукастинг инсоляции EUMETSAT/JMA для сравнения наблюдений с прогнозом; Северная Америка сейчас не имеет спутникового покрытия по излучению, поэтому там используются только прогностические модели."
       }
     ]
   },
