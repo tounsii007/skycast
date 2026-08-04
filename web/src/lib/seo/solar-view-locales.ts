@@ -653,7 +653,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast in obeti",
-          "text": "Satelitski odčitek opazovano proti napovedi, kjer je pokritost, ter 7-dnevni obeti proizvodnje, da na prvi pogled vidite sončne in oblačne dni pred seboj."
+          "text": "Satelitski odčitek, ki opazovane vrednosti primerja z napovedjo, kjer je pokritost, ter 7-dnevni obeti proizvodnje, da na prvi pogled vidite sončne in oblačne dni pred seboj."
         }
       ]
     },
@@ -672,7 +672,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Od kod prihajajo sončni podatki?",
-        "a": "Obsevanost in ocene SE so izračunane iz numeričnih vremenskih modelov prek Open-Meteo, po vsem svetu. Kjer obstaja satelitska pokritost (Evropa, Afrika, Azija in Oceanija), se doda opazovani nowcast obsevanosti EUMETSAT/JMA za odčitek opazovano proti napovedi; Severna Amerika trenutno nima satelitske pokritosti sevanja, zato uporablja le napovedne modele."
+        "a": "Obsevanost in ocene SE so izračunane iz numeričnih vremenskih modelov prek Open-Meteo, po vsem svetu. Kjer obstaja satelitska pokritost (Evropa, Afrika, Azija in Oceanija), se doda opazovani nowcast obsevanosti EUMETSAT/JMA za primerjavo opazovanih vrednosti z napovedanimi; Severna Amerika trenutno nima satelitske pokritosti sevanja, zato uporablja le napovedne modele."
       }
     ]
   },
@@ -764,7 +764,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Tūlītējā prognoze un izredzes",
-          "text": "Satelīta novērotā pret prognozēto vērtība, kur ir pārklājums, kā arī 7 dienu ražošanas prognoze, lai vienā acu uzmetienā redzētu priekšā gaidāmās saulainās un blāvās dienas."
+          "text": "Satelīta novērotās un prognozētās vērtības salīdzinājums, kur ir pārklājums, kā arī 7 dienu ražošanas prognoze, lai vienā acu uzmetienā redzētu priekšā gaidāmās saulainās un blāvās dienas."
         }
       ]
     },
@@ -783,7 +783,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "No kurienes nāk saules dati?",
-        "a": "Starojums un PV aplēses tiek aprēķinātas no skaitliskiem laika modeļiem, izmantojot Open-Meteo, visā pasaulē. Kur ir satelīta pārklājums (Eiropa, Āfrika, Āzija un Okeānija), tiek pievienota novērotā EUMETSAT/JMA starojuma tūlītējā prognoze novērotā pret prognozēto salīdzinājumam; Ziemeļamerikā pašlaik nav satelīta starojuma pārklājuma, tāpēc izmanto tikai prognožu modeļus."
+        "a": "Starojums un PV aplēses tiek aprēķinātas no skaitliskiem laika modeļiem, izmantojot Open-Meteo, visā pasaulē. Kur ir satelīta pārklājums (Eiropa, Āfrika, Āzija un Okeānija), tiek pievienota novērotā EUMETSAT/JMA starojuma tūlītējā prognoze novērotā un prognozētā salīdzinājumam; Ziemeļamerikā pašlaik nav satelīta starojuma pārklājuma, tāpēc izmanto tikai prognožu modeļus."
       }
     ]
   },
@@ -801,7 +801,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Lühiprognoos ja väljavaade",
-          "text": "Satelliidi vaadeldud-vs-prognoositud näit seal, kus on kaetus, pluss 7 päeva tootmisprognoos, et näha ette ootavaid päikeselisi ja tuhme päevi ühe pilguga."
+          "text": "Satelliidi vaadeldud ja prognoositud väärtuse võrdlus seal, kus on kaetus, pluss 7 päeva tootmisprognoos, et näha ette ootavaid päikeselisi ja tuhme päevi ühe pilguga."
         }
       ]
     },
@@ -820,7 +820,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kust pärinevad päikeseandmed?",
-        "a": "Kiirgus ja PV-hinnangud arvutatakse numbriliste ilmamudelite põhjal Open-Meteo kaudu üle kogu maailma. Kus on satelliidikaetus (Euroopa, Aafrika, Aasia ja Okeaania), lisatakse vaadeldud EUMETSAT/JMA kiirguse lühiprognoos vaadeldud-vs-prognoositud näiduks; Põhja-Ameerikas praegu satelliidi kiirguse katvust ei ole, seega kasutatakse ainult prognoosimudeleid."
+        "a": "Kiirgus ja PV-hinnangud arvutatakse numbriliste ilmamudelite põhjal Open-Meteo kaudu üle kogu maailma. Kus on satelliidikaetus (Euroopa, Aafrika, Aasia ja Okeaania), lisatakse vaadeldud EUMETSAT/JMA kiirguse lühiprognoos, mis annab vaatluse ja prognoosi võrdluse; Põhja-Ameerikas praegu satelliidi kiirguse katvust ei ole, seega kasutatakse ainult prognoosimudeleid."
       }
     ]
   },
@@ -838,7 +838,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Momentinė prognozė ir perspektyva",
-          "text": "Palydovo stebėta-prieš-prognozuotą reikšmė ten, kur yra aprėptis, plius 7 dienų gamybos prognozė, kad iš karto matytumėte laukiančias saulėtas ir blankias dienas."
+          "text": "Palydovinis stebėtų ir prognozuotų verčių palyginimas ten, kur yra aprėptis, ir 7 dienų gamybos prognozė, kad iš karto matytumėte laukiančias saulėtas ir blankias dienas."
         }
       ]
     },
@@ -857,7 +857,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Iš kur gaunami saulės duomenys?",
-        "a": "Apšvita ir PV įverčiai apskaičiuojami iš skaitmeninių orų modelių per Open-Meteo visame pasaulyje. Ten, kur yra palydovinė aprėptis (Europa, Afrika, Azija ir Okeanija), pridedama stebėta EUMETSAT/JMA apšvitos momentinė prognozė stebėta-prieš-prognozuotą palyginimui; Šiaurės Amerikoje šiuo metu palydovinės spinduliuotės aprėpties nėra, todėl naudojami tik prognozės modeliai."
+        "a": "Apšvita ir PV įverčiai apskaičiuojami iš skaitmeninių orų modelių per Open-Meteo visame pasaulyje. Ten, kur yra palydovinė aprėptis (Europa, Afrika, Azija ir Okeanija), pridedama stebėta EUMETSAT/JMA apšvitos momentinė prognozė stebėtų ir prognozuotų verčių palyginimui; Šiaurės Amerikoje šiuo metu palydovinės spinduliuotės aprėpties nėra, todėl naudojami tik prognozės modeliai."
       }
     ]
   },
@@ -912,7 +912,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Άμεση πρόγνωση & προοπτική",
-          "text": "Μια δορυφορική ένδειξη παρατηρούμενου έναντι πρόγνωσης όπου υπάρχει κάλυψη, συν μια πρόγνωση παραγωγής 7 ημερών ώστε να βλέπετε με μια ματιά τις ηλιόλουστες και τις θαμπές μέρες που έρχονται."
+          "text": "Μια δορυφορική ένδειξη παρατηρήσεων έναντι πρόγνωσης όπου υπάρχει κάλυψη, συν μια πρόγνωση παραγωγής 7 ημερών ώστε να βλέπετε με μια ματιά τις ηλιόλουστες και τις θαμπές μέρες που έρχονται."
         }
       ]
     },
@@ -931,7 +931,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Από πού προέρχονται τα ηλιακά δεδομένα;",
-        "a": "Η ακτινοβολία και οι εκτιμήσεις PV υπολογίζονται από αριθμητικά μοντέλα καιρού μέσω του Open-Meteo, παγκοσμίως. Όπου υπάρχει δορυφορική κάλυψη (Ευρώπη, Αφρική, Ασία και Ωκεανία), προστίθεται μια παρατηρούμενη άμεση πρόγνωση ακτινοβολίας EUMETSAT/JMA για μια σύγκριση παρατηρούμενου έναντι πρόγνωσης· η Βόρεια Αμερική δεν έχει επί του παρόντος δορυφορική κάλυψη ακτινοβολίας, οπότε χρησιμοποιεί μόνο τα μοντέλα πρόγνωσης."
+        "a": "Η ακτινοβολία και οι εκτιμήσεις PV υπολογίζονται από αριθμητικά μοντέλα καιρού μέσω του Open-Meteo, παγκοσμίως. Όπου υπάρχει δορυφορική κάλυψη (Ευρώπη, Αφρική, Ασία και Ωκεανία), προστίθεται μια παρατηρούμενη άμεση πρόγνωση ακτινοβολίας EUMETSAT/JMA για μια σύγκριση παρατηρήσεων έναντι πρόγνωσης· η Βόρεια Αμερική δεν έχει επί του παρόντος δορυφορική κάλυψη ακτινοβολίας, οπότε χρησιμοποιεί μόνο τα μοντέλα πρόγνωσης."
       }
     ]
   },
