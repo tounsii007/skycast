@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
+import { countryName, cityPath, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
@@ -104,7 +104,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
     const regPath = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}${regPath}`;
-    const indexable = (await citiesInRegion(reg.countryCode, reg.regionSlug, 5)).length >= 5;
+    const indexable =
+      (await citiesInRegion(reg.countryCode, reg.regionSlug, REGION_HUB_MIN_CITIES)).length >= REGION_HUB_MIN_CITIES;
     return {
       title,
       description,

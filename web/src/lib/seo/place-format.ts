@@ -53,6 +53,13 @@ export function cityPath(c: PlaceLike): string {
  * enough demand and content depth to justify a standalone landing page. */
 export const PRIMARY_CITY_MIN_POP = 2_000;
 
+/** A /weather/<country>/<region> hub is a pure-template aggregation page ("<Region> Weather —
+ * Forecasts for Every City"). It only earns an index slot when it actually aggregates a
+ * meaningful list of cities; a hub with a handful of places is thin and near-duplicates the
+ * country page. Below this it goes noindex,follow — still crawled, so the city links it exposes
+ * are followed, but kept out of the index. Was an inline `>= 5`. */
+export const REGION_HUB_MIN_CITIES = 10;
+
 /**
  * GeoNames feature codes for places that are the SEAT of an administrative division: a national
  * capital, or the capital of a first-, second- or third-order division (district, county, commune).

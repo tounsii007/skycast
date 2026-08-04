@@ -1,8 +1,17 @@
 // Dynamic Index Value Score — decides how much SEO value a page (primarily a city) really
 // has, so we index/link/sitemap by VALUE, not merely by technical availability. This is a
 // PURE, additive layer: it does not remove or replace the existing population/flag gate
-// (locations.cityIsIndexable, db/seo indexable WHERE). It computes a score → tier → decision
-// that a LATER iteration wires into the sitemap split and internal-link priority.
+// (locations.cityIsIndexable, db/seo indexable WHERE). It computes a score → tier → decision.
+//
+// WIRED (do not mistake this for dead code): `indexDecision` is consumed by the per-city
+// robots gate in seo/robots.ts (cityIndexRobots/cityDataRobots), which deliberately honours
+// ONLY the hard `isShadowed` → tier-D signal today. The full score is NOT yet flipped onto
+// the primary index decision on purpose: with only population + shadow signals available at
+// request time (no GSC demand/history), the default weights would noindex everything under
+// ~33k population — a large ranking regression. The demand-driven half (retire zero-impression
+// pages after a grace window; re-tune weights from real CTR) unlocks once the GSC store + cron
+// land — see seo-dashboard. Until then the proxies below keep the score meaningful for the
+// admin audit trail and internal-link priority without risking live rankings.
 //
 // No server-only import (usable in tests + client). Signals that need real field data
 // (GSC search demand, historical performance) are OPTIONAL; before we have them we derive a
