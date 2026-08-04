@@ -3661,6 +3661,51 @@ export const SKI: Destination[] = [
   { name: "Klínovec", country: "Czechia", countryCode: "CZ", lat: 50.4038, lon: 12.9381, blurb: "Ore Mountains summit" },
   // ---- Expansion 12 — Southern hemisphere: South Africa ----
   { name: "Tiffindell", country: "South Africa", countryCode: "ZA", lat: -30.6508, lon: 27.9263, blurb: "Southern Drakensberg snow" },
+  // ---- Expansion 13 — deepening thin nations: Greece ----
+  { name: "Kalavryta", country: "Greece", countryCode: "GR", lat: 38.0058, lon: 22.1976, blurb: "Mount Helmos slopes" },
+  { name: "Vasilitsa", country: "Greece", countryCode: "GR", lat: 40.0559, lon: 21.0835, blurb: "Pindus powder" },
+  { name: "3-5 Pigadia", country: "Greece", countryCode: "GR", lat: 40.6390, lon: 21.9676, blurb: "Naoussa mountain runs" },
+  { name: "Karpenisi", country: "Greece", countryCode: "GR", lat: 38.9467, lon: 21.8081, blurb: "Velouchi mountain runs" },
+  { name: "Seli", country: "Greece", countryCode: "GR", lat: 40.5438, lon: 22.0126, blurb: "Vermio plateau slopes" },
+  // ---- Expansion 13 — Romania ----
+  { name: "Straja", country: "Romania", countryCode: "RO", lat: 45.3190, lon: 23.2371, blurb: "Jiu Valley slopes" },
+  { name: "Predeal", country: "Romania", countryCode: "RO", lat: 45.4963, lon: 25.5805, blurb: "Clabucet family runs" },
+  { name: "Rânca", country: "Romania", countryCode: "RO", lat: 45.2914, lon: 23.6903, blurb: "Transalpina snow" },
+  // ---- Expansion 13 — Slovakia ----
+  { name: "Tatranská Lomnica", country: "Slovakia", countryCode: "SK", lat: 49.1665, lon: 20.2704, blurb: "High Tatras peaks" },
+  { name: "Vrátna", country: "Slovakia", countryCode: "SK", lat: 49.2084, lon: 19.0424, blurb: "Mala Fatra runs" },
+  { name: "Donovaly", country: "Slovakia", countryCode: "SK", lat: 48.8781, lon: 19.2358, blurb: "Family snow park" },
+  // ---- Expansion 13 — India ----
+  { name: "Solang", country: "India", countryCode: "IN", lat: 32.3169, lon: 77.1573, blurb: "Manali snow valley" },
+  { name: "Kufri", country: "India", countryCode: "IN", lat: 31.0979, lon: 77.2678, blurb: "Shimla hill slopes" },
+  { name: "Narkanda", country: "India", countryCode: "IN", lat: 31.2585, lon: 77.4560, blurb: "Himachal ridge runs" },
+  // ---- Expansion 13 — Serbia ----
+  { name: "Stara Planina", country: "Serbia", countryCode: "RS", lat: 43.3638, lon: 22.5828, blurb: "Babin Zub slopes" },
+  { name: "Tornik", country: "Serbia", countryCode: "RS", lat: 43.6547, lon: 19.6392, blurb: "Zlatibor highlands" },
+  // ---- Expansion 13 — Georgia (deep) ----
+  { name: "Goderdzi", country: "Georgia", countryCode: "GE", lat: 41.6326, lon: 42.5101, blurb: "Adjara powder" },
+  { name: "Hatsvali", country: "Georgia", countryCode: "GE", lat: 43.0295, lon: 42.7341, blurb: "Svaneti mountain runs" },
+  // ---- Expansion 13 — Central Asia (deep) ----
+  { name: "Ak Bulak", country: "Kazakhstan", countryCode: "KZ", lat: 43.2703, lon: 77.3642, blurb: "Almaty foothill runs" },
+  { name: "Amirsoy", country: "Uzbekistan", countryCode: "UZ", lat: 41.4875, lon: 69.9421, blurb: "Chatkal range resort" },
+  { name: "Beldersay", country: "Uzbekistan", countryCode: "UZ", lat: 41.4792, lon: 69.9768, blurb: "Beldersay long piste" },
+  // ---- Expansion 13 — Bulgaria (deep) ----
+  { name: "Vitosha", country: "Bulgaria", countryCode: "BG", lat: 42.5825, lon: 23.2922, blurb: "Sofia's mountain slopes" },
+  // ---- Expansion 13 — Türkiye (deep) ----
+  { name: "Sarıkamış", country: "Türkiye", countryCode: "TR", lat: 40.3192, lon: 42.6159, blurb: "Kars crystal snow" },
+  { name: "Davraz", country: "Türkiye", countryCode: "TR", lat: 37.7733, lon: 30.7493, blurb: "Isparta lake slopes" },
+  // ---- Expansion 13 — South Korea (deep) ----
+  { name: "Muju Deogyusan", country: "South Korea", countryCode: "KR", lat: 35.8816, lon: 127.7391, blurb: "Deogyusan resort runs" },
+  { name: "Vivaldi Park", country: "South Korea", countryCode: "KR", lat: 37.6452, lon: 127.6821, blurb: "Seoul-close snow park" },
+  // ---- Expansion 13 — Iran (deep) ----
+  { name: "Darbandsar", country: "Iran", countryCode: "IR", lat: 36.0213, lon: 51.4658, blurb: "Alborz powder slopes" },
+  // ---- Expansion 13 — Albania (new nation) ----
+  { name: "Dardhë", country: "Albania", countryCode: "AL", lat: 40.5208, lon: 20.7997, blurb: "Albanian mountain snow" },
+  // ---- Expansion 13 — Poland & Czechia (deep) ----
+  { name: "Karpacz", country: "Poland", countryCode: "PL", lat: 50.7576, lon: 15.7283, blurb: "Karkonosze slopes" },
+  { name: "Pec pod Sněžkou", country: "Czechia", countryCode: "CZ", lat: 50.6806, lon: 15.7198, blurb: "Snezka mountain resort" },
+  // ---- Expansion 13 — Kyrgyzstan (deep) ----
+  { name: "Jyrgalan", country: "Kyrgyzstan", countryCode: "KG", lat: 42.6084, lon: 79.0097, blurb: "Jyrgalan freeride valley" },
   // ---- Middle East ----
 ];
 
