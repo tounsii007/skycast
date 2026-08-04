@@ -3022,6 +3022,31 @@ export const BEACHES: Destination[] = [
   { name: "Haifa (Dado Beach)", country: "Israel", countryCode: "IL", lat: 32.8100, lon: 34.9550, blurb: "Carmel-foot bay beach" },
   { name: "Nahariya", country: "Israel", countryCode: "IL", lat: 33.0060, lon: 35.0940, blurb: "Northern Galilee resort coast" },
   { name: "Dead Sea (Ein Bokek)", country: "Israel", countryCode: "IL", lat: 31.2000, lon: 35.3600, blurb: "Buoyant salt-sea resort shore" },
+
+  // ——— High-potential depth, iteration 3: Latin America (Brazil, Mexico, Colombia) ———
+  // Brazil (beyond Rio/Northeast staples)
+  { name: "Fernando de Noronha (Baía do Sancho)", country: "Brazil", countryCode: "BR", lat: -3.8540, lon: -32.4410, blurb: "World-ranked island bay" },
+  { name: "Trancoso", country: "Brazil", countryCode: "BR", lat: -16.5900, lon: -39.0950, blurb: "Bohemian Bahia clifftop sands" },
+  { name: "Caraíva", country: "Brazil", countryCode: "BR", lat: -16.8050, lon: -39.1470, blurb: "Car-free river-mouth village" },
+  { name: "Atins (Lençóis Maranhenses)", country: "Brazil", countryCode: "BR", lat: -2.5780, lon: -42.7340, blurb: "Dune-and-lagoon desert coast" },
+  { name: "Genipabu", country: "Brazil", countryCode: "BR", lat: -5.7200, lon: -35.1900, blurb: "Buggy-ride dunes near Natal" },
+  { name: "Alter do Chão", country: "Brazil", countryCode: "BR", lat: -2.5100, lon: -54.9500, blurb: "Amazon-river white sand" },
+  { name: "Praia do Gunga", country: "Brazil", countryCode: "BR", lat: -9.9700, lon: -35.8300, blurb: "Cliff-and-lagoon Alagoas bay" },
+  { name: "Ilhabela", country: "Brazil", countryCode: "BR", lat: -23.7780, lon: -45.3580, blurb: "Atlantic-forest island resort" },
+  { name: "Ubatuba", country: "Brazil", countryCode: "BR", lat: -23.4340, lon: -45.0710, blurb: "Green-coast surf town" },
+  // Mexico (beyond Riviera Maya / Los Cabos staples)
+  { name: "Akumal", country: "Mexico", countryCode: "MX", lat: 20.3970, lon: -87.3180, blurb: "Turtle-snorkel Riviera bay" },
+  { name: "Chacahua", country: "Mexico", countryCode: "MX", lat: 15.9600, lon: -97.7000, blurb: "Oaxaca lagoon and dunes" },
+  { name: "Tecolote (La Paz)", country: "Mexico", countryCode: "MX", lat: 24.3400, lon: -110.3200, blurb: "Sea-of-Cortez calm bay" },
+  { name: "El Cuyo", country: "Mexico", countryCode: "MX", lat: 21.5100, lon: -87.6800, blurb: "Yucatán kite-surf flats" },
+  { name: "Sisal", country: "Mexico", countryCode: "MX", lat: 21.1650, lon: -90.0300, blurb: "Quiet Yucatán fishing coast" },
+  { name: "Celestún", country: "Mexico", countryCode: "MX", lat: 20.8600, lon: -90.4000, blurb: "Flamingo-lagoon Gulf beach" },
+  // Colombia (Caribbean + Pacific depth)
+  { name: "Cabo San Juan (Tayrona)", country: "Colombia", countryCode: "CO", lat: 11.3100, lon: -74.0500, blurb: "Tayrona twin-bay cove" },
+  { name: "Nuquí", country: "Colombia", countryCode: "CO", lat: 5.7000, lon: -77.2700, blurb: "Pacific whale-watch coast" },
+  { name: "Isla Múcura", country: "Colombia", countryCode: "CO", lat: 9.7700, lon: -75.8500, blurb: "San-Bernardo island calm" },
+  { name: "Cabo de la Vela", country: "Colombia", countryCode: "CO", lat: 12.2200, lon: -72.1500, blurb: "Desert-meets-sea Wayuu coast" },
+  { name: "Sapzurro", country: "Colombia", countryCode: "CO", lat: 8.6600, lon: -77.3600, blurb: "Darién-border hidden cove" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
