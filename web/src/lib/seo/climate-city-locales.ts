@@ -450,7 +450,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.above": `acima`,
     "climate.city.below": `abaixo`,
     "climate.city.precipHeading": `Precipitação vs. normal`,
-    "climate.city.precipAnomaly": `Até agora em {year}: {mm} mm de precipitação — {val}% {dir} a média de {baseline} para o mesmo período.`,
+    "climate.city.precipAnomaly": `Até agora em {year}: {mm} mm de precipitação — {val}% {dir} média de {baseline} para o mesmo período.`,
     "climate.city.precipNormal": `Média de {baseline} para o mesmo período: {mm} mm`,
     "climate.city.wetter": `acima da`,
     "climate.city.drier": `abaixo da`,
