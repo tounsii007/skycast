@@ -468,7 +468,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast i prognoza",
-          "text": "Satelitarny odczyt obserwacja kontra prognoza tam, gdzie jest zasięg, oraz 7-dniowa prognoza produkcji, dzięki której jednym rzutem oka zobaczysz słoneczne i pochmurne dni."
+          "text": "Satelitarny odczyt porównujący obserwacje z prognozą tam, gdzie jest zasięg, oraz 7-dniowa prognoza produkcji, dzięki której jednym rzutem oka zobaczysz słoneczne i pochmurne dni."
         }
       ]
     },
@@ -487,7 +487,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Skąd pochodzą dane o energii słonecznej?",
-        "a": "Nasłonecznienie i szacunki PV są obliczane na podstawie numerycznych modeli pogody za pośrednictwem Open-Meteo, na całym świecie. Tam, gdzie istnieje zasięg satelitarny (Europa, Afryka, Azja i Oceania), nakładany jest zaobserwowany nowcast nasłonecznienia EUMETSAT/JMA dla odczytu obserwacja kontra prognoza; Ameryka Północna nie ma obecnie satelitarnego zasięgu promieniowania, więc korzysta wyłącznie z modeli prognostycznych."
+        "a": "Nasłonecznienie i szacunki PV są obliczane na podstawie numerycznych modeli pogody za pośrednictwem Open-Meteo, na całym świecie. Tam, gdzie istnieje zasięg satelitarny (Europa, Afryka, Azja i Oceania), nakładany jest zaobserwowany nowcast nasłonecznienia EUMETSAT/JMA dla porównania obserwacji z prognozą; Ameryka Północna nie ma obecnie satelitarnego zasięgu promieniowania, więc korzysta wyłącznie z modeli prognostycznych."
       }
     ]
   },
@@ -542,7 +542,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Наукастинг і прогноз",
-          "text": "Супутникове порівняння спостереження проти прогнозу там, де є покриття, плюс прогноз виробітку на 7 днів, щоб одним поглядом побачити сонячні та похмурі дні попереду."
+          "text": "Супутникове порівняння спостережень і прогнозу там, де є покриття, плюс прогноз виробітку на 7 днів, щоб одним поглядом побачити сонячні та похмурі дні попереду."
         }
       ]
     },
@@ -561,7 +561,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Звідки беруться дані про сонячну генерацію?",
-        "a": "Інсоляція та оцінки виробітку СЕС розраховуються за чисельними моделями погоди через Open-Meteo, по всьому світу. Там, де є супутникове покриття (Європа, Африка, Азія та Океанія), додається спостережений наукастинг інсоляції EUMETSAT/JMA для порівняння спостереження проти прогнозу; Північна Америка наразі не має супутникового покриття за випромінюванням, тож там використовуються лише прогностичні моделі."
+        "a": "Інсоляція та оцінки виробітку СЕС розраховуються за чисельними моделями погоди через Open-Meteo, по всьому світу. Там, де є супутникове покриття (Європа, Африка, Азія та Океанія), додається спостережений наукастинг інсоляції EUMETSAT/JMA для порівняння спостережень із прогнозом; Північна Америка наразі не має супутникового покриття за випромінюванням, тож там використовуються лише прогностичні моделі."
       }
     ]
   },
@@ -616,7 +616,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcasting a výhľad",
-          "text": "Satelitné čítanie pozorovanie verzus predpoveď tam, kde je pokrytie, plus 7-dňový výhľad výroby, aby ste na prvý pohľad videli slnečné a zamračené dni pred sebou."
+          "text": "Satelitné porovnanie pozorovania s predpoveďou tam, kde je pokrytie, plus 7-dňový výhľad výroby, aby ste na prvý pohľad videli slnečné a zamračené dni pred sebou."
         }
       ]
     },
@@ -635,7 +635,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Odkiaľ pochádzajú solárne údaje?",
-        "a": "Ožiarenie a odhady FVE sa počítajú z numerických predpovedných modelov prostredníctvom Open-Meteo, po celom svete. Tam, kde existuje satelitné pokrytie (Európa, Afrika, Ázia a Oceánia), sa pridáva pozorovaný nowcasting ožiarenia EUMETSAT/JMA pre čítanie pozorovanie verzus predpoveď; Severná Amerika nemá v súčasnosti satelitné pokrytie žiarenia, a preto používa len predpovedné modely."
+        "a": "Ožiarenie a odhady FVE sa počítajú z numerických predpovedných modelov prostredníctvom Open-Meteo, po celom svete. Tam, kde existuje satelitné pokrytie (Európa, Afrika, Ázia a Oceánia), sa pridáva pozorovaný nowcasting ožiarenia EUMETSAT/JMA pre porovnanie pozorovania s predpoveďou; Severná Amerika nemá v súčasnosti satelitné pokrytie žiarenia, a preto používa len predpovedné modely."
       }
     ]
   },
