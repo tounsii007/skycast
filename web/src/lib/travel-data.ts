@@ -2996,6 +2996,32 @@ export const BEACHES: Destination[] = [
   { name: "Balabac (Palawan)", country: "Philippines", countryCode: "PH", lat: 7.9900, lon: 117.0600, blurb: "Onuk-island turquoise flats" },
   { name: "Nagsasa Cove (Zambales)", country: "Philippines", countryCode: "PH", lat: 14.8700, lon: 120.0900, blurb: "Remote Zambales ash-sand cove" },
   { name: "Cagbalete Island (Quezon)", country: "Philippines", countryCode: "PH", lat: 14.1600, lon: 121.7300, blurb: "Wide-tide sandbar isle" },
+
+  // ——— High-potential depth, iteration 2: Tunisia & Israel ———
+  // Tunisia (deeper Cap-Bon, Sahel & northern coast)
+  { name: "Port El Kantaoui", country: "Tunisia", countryCode: "TN", lat: 35.8930, lon: 10.5950, blurb: "Marina resort north of Sousse" },
+  { name: "La Marsa", country: "Tunisia", countryCode: "TN", lat: 36.8780, lon: 10.3250, blurb: "Leafy Tunis seaside suburb" },
+  { name: "Raoued", country: "Tunisia", countryCode: "TN", lat: 36.9560, lon: 10.2440, blurb: "Long sandy Tunis-north coast" },
+  { name: "Korbous", country: "Tunisia", countryCode: "TN", lat: 36.8270, lon: 10.5680, blurb: "Thermal-spring Cap-Bon shore" },
+  { name: "Rafraf", country: "Tunisia", countryCode: "TN", lat: 37.1900, lon: 10.1830, blurb: "Fine-sand bay below Ras Zebib" },
+  { name: "El Haouaria", country: "Tunisia", countryCode: "TN", lat: 37.0500, lon: 11.0100, blurb: "Cap-Bon tip and sea caves" },
+  { name: "Kerkennah Islands", country: "Tunisia", countryCode: "TN", lat: 34.6800, lon: 11.1000, blurb: "Low-lying palm archipelago" },
+  { name: "Hergla", country: "Tunisia", countryCode: "TN", lat: 36.0300, lon: 10.5100, blurb: "Whitewashed clifftop village coast" },
+  { name: "Chebba", country: "Tunisia", countryCode: "TN", lat: 35.2370, lon: 11.1150, blurb: "Easternmost Sahel headland" },
+  { name: "Ghar El Melh", country: "Tunisia", countryCode: "TN", lat: 37.1670, lon: 10.1900, blurb: "Lagoon and Ottoman-fort beach" },
+  { name: "Amilcar (Sidi Bou Said)", country: "Tunisia", countryCode: "TN", lat: 36.8620, lon: 10.3300, blurb: "Gulf-of-Tunis resort strand" },
+  { name: "Skanès (Monastir)", country: "Tunisia", countryCode: "TN", lat: 35.7660, lon: 10.7900, blurb: "Airport-side Monastir sands" },
+  // Israel (first-time coverage: Mediterranean coast + Red Sea + Dead Sea)
+  { name: "Tel Aviv (Gordon Beach)", country: "Israel", countryCode: "IL", lat: 32.0850, lon: 34.7680, blurb: "Mediterranean city-front sand" },
+  { name: "Herzliya", country: "Israel", countryCode: "IL", lat: 32.1660, lon: 34.7960, blurb: "Marina resort north of Tel Aviv" },
+  { name: "Netanya", country: "Israel", countryCode: "IL", lat: 32.3300, lon: 34.8530, blurb: "Cliff-backed Sharon coast" },
+  { name: "Eilat", country: "Israel", countryCode: "IL", lat: 29.5540, lon: 34.9520, blurb: "Red Sea reef and diving" },
+  { name: "Caesarea", country: "Israel", countryCode: "IL", lat: 32.5000, lon: 34.8920, blurb: "Roman-ruins seaside sands" },
+  { name: "Bat Yam", country: "Israel", countryCode: "IL", lat: 32.0170, lon: 34.7440, blurb: "South Tel-Aviv promenade beach" },
+  { name: "Ashkelon", country: "Israel", countryCode: "IL", lat: 31.6690, lon: 34.5560, blurb: "Southern national-park sands" },
+  { name: "Haifa (Dado Beach)", country: "Israel", countryCode: "IL", lat: 32.8100, lon: 34.9550, blurb: "Carmel-foot bay beach" },
+  { name: "Nahariya", country: "Israel", countryCode: "IL", lat: 33.0060, lon: 35.0940, blurb: "Northern Galilee resort coast" },
+  { name: "Dead Sea (Ein Bokek)", country: "Israel", countryCode: "IL", lat: 31.2000, lon: 35.3600, blurb: "Buoyant salt-sea resort shore" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
