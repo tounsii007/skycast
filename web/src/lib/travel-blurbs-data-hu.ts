@@ -3933,4 +3933,11 @@ export const BLURB_HU: Record<string, string> = {
   "Karkonosze slopes": "Óriás-hegység lejtői",
   "Snezka mountain resort": "Snyezska hegyi üdülő",
   "Jyrgalan freeride valley": "Jyrgalan freeride-völgy",
+  "Takob valley resort": "Takob-völgyi síközpont",
+  "Masik Pass resort": "Masik-hágói síközpont",
+  "Beijing day resort": "Pekingi egynapos síközpont",
+  "Chongli powder resort": "Chongli porhavas síközpont",
+  "Jilin big-mountain runs": "Jilini nagyhegyi pályák",
+  "Songhua Lake slopes": "Songhua-tavi lejtők",
+  "Xinjiang Silk Road snow": "Xinjiangi Selyemút hava",
 };

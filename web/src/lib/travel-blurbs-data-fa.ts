@@ -3933,4 +3933,11 @@ export const BLURB_FA: Record<string, string> = {
   "Karkonosze slopes": "پیست‌های کارکونوشه",
   "Snezka mountain resort": "پیست کوهستانی اسنژکا",
   "Jyrgalan freeride valley": "دره فری‌راید جیرگالان",
+  "Takob valley resort": "پیست دره تاکوب",
+  "Masik Pass resort": "پیست گردنه ماسیک",
+  "Beijing day resort": "پیست یک‌روزه پکن",
+  "Chongli powder resort": "پیست برف پودری چونگ‌لی",
+  "Jilin big-mountain runs": "مسیرهای کوهستان بزرگ جیلین",
+  "Songhua Lake slopes": "شیب‌های دریاچه سونگ‌هوا",
+  "Xinjiang Silk Road snow": "برف جاده ابریشم سین‌کیانگ",
 };

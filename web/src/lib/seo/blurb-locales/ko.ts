@@ -3952,5 +3952,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "카르코노셰 슬로프",
   "Snezka mountain resort": "스녜슈카산 리조트",
   "Jyrgalan freeride valley": "지르갈란 프리라이드 계곡",
+  "Takob valley resort": "타코브 계곡 리조트",
+  "Masik Pass resort": "마식령 스키 리조트",
+  "Beijing day resort": "베이징 당일 스키장",
+  "Chongli powder resort": "충리 파우더 리조트",
+  "Jilin big-mountain runs": "지린 대형 슬로프",
+  "Songhua Lake slopes": "송화호 슬로프",
+  "Xinjiang Silk Road snow": "신장 실크로드 설원",
 };
 export default d;

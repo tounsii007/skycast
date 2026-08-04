@@ -3933,4 +3933,11 @@ export const BLURB_NL: Record<string, string> = {
   "Karkonosze slopes": "Pistes in het Reuzengebergte",
   "Snezka mountain resort": "Skigebied bij de Sněžka",
   "Jyrgalan freeride valley": "Jyrgalan-freeridedal",
+  "Takob valley resort": "Skigebied in het Takobdal",
+  "Masik Pass resort": "Skigebied op de Masikpas",
+  "Beijing day resort": "Dagskigebied bij Peking",
+  "Chongli powder resort": "Poederskigebied in Chongli",
+  "Jilin big-mountain runs": "Big-mountain-afdalingen bij Jilin",
+  "Songhua Lake slopes": "Pistes aan het Songhuameer",
+  "Xinjiang Silk Road snow": "Zijderoutesneeuw in Xinjiang",
 };

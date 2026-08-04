@@ -3933,4 +3933,11 @@ export const BLURB_CS: Record<string, string> = {
   "Karkonosze slopes": "Svahy Krkonoš",
   "Snezka mountain resort": "Horské středisko pod Sněžkou",
   "Jyrgalan freeride valley": "Freeridové údolí Jyrgalan",
+  "Takob valley resort": "Středisko v údolí Takob",
+  "Masik Pass resort": "Středisko na průsmyku Masik",
+  "Beijing day resort": "Denní středisko u Pekingu",
+  "Chongli powder resort": "Prašanové středisko v Chongli",
+  "Jilin big-mountain runs": "Velehorské sjezdovky u Jilinu",
+  "Songhua Lake slopes": "Svahy u jezera Songhua",
+  "Xinjiang Silk Road snow": "Sníh Hedvábné stezky, Sin-ťiang",
 };

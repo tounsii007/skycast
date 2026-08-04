@@ -3950,5 +3950,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "Pârtiile Karkonosze",
   "Snezka mountain resort": "Stațiune montană la Sněžka",
   "Jyrgalan freeride valley": "Valea de freeride Jyrgalan",
+  "Takob valley resort": "Stațiune în valea Takob",
+  "Masik Pass resort": "Stațiune la pasul Masik",
+  "Beijing day resort": "Stațiune de o zi lângă Beijing",
+  "Chongli powder resort": "Stațiune cu zăpadă pudră în Chongli",
+  "Jilin big-mountain runs": "Pârtii de munte înalt la Jilin",
+  "Songhua Lake slopes": "Pârtii la lacul Songhua",
+  "Xinjiang Silk Road snow": "Zăpada Drumului Mătăsii în Xinjiang",
 };
 export default d;

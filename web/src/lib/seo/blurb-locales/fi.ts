@@ -3950,5 +3950,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "Karkonoszen rinteet",
   "Snezka mountain resort": "Sněžkan vuoristokeskus",
   "Jyrgalan freeride valley": "Jyrgalanin freeride-laakso",
+  "Takob valley resort": "Takobin laakson hiihtokeskus",
+  "Masik Pass resort": "Masikin solan hiihtokeskus",
+  "Beijing day resort": "Pekingin päivähiihtokeskus",
+  "Chongli powder resort": "Chonglin puuterihiihtokeskus",
+  "Jilin big-mountain runs": "Jilinin suurvuoririnteet",
+  "Songhua Lake slopes": "Songhua-järven rinteet",
+  "Xinjiang Silk Road snow": "Xinjiangin Silkkitien lumet",
 };
 export default d;

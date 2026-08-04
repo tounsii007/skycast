@@ -3706,6 +3706,16 @@ export const SKI: Destination[] = [
   { name: "Pec pod Sněžkou", country: "Czechia", countryCode: "CZ", lat: 50.6806, lon: 15.7198, blurb: "Snezka mountain resort" },
   // ---- Expansion 13 — Kyrgyzstan (deep) ----
   { name: "Jyrgalan", country: "Kyrgyzstan", countryCode: "KG", lat: 42.6084, lon: 79.0097, blurb: "Jyrgalan freeride valley" },
+  // ---- Expansion 14 — Tajikistan (new nation) ----
+  { name: "Safed Dara", country: "Tajikistan", countryCode: "TJ", lat: 38.8600, lon: 68.9900, blurb: "Takob valley resort" },
+  // ---- Expansion 14 — North Korea (new nation) ----
+  { name: "Masikryong", country: "North Korea", countryCode: "KP", lat: 39.0532, lon: 127.2500, blurb: "Masik Pass resort" },
+  // ---- Expansion 14 — China (deep) ----
+  { name: "Nanshan", country: "China", countryCode: "CN", lat: 40.3293, lon: 116.8552, blurb: "Beijing day resort" },
+  { name: "Wanlong", country: "China", countryCode: "CN", lat: 40.9617, lon: 115.3865, blurb: "Chongli powder resort" },
+  { name: "Beidahu", country: "China", countryCode: "CN", lat: 43.4187, lon: 126.6156, blurb: "Jilin big-mountain runs" },
+  { name: "Songhua Lake", country: "China", countryCode: "CN", lat: 43.7386, lon: 126.6836, blurb: "Songhua Lake slopes" },
+  { name: "Silk Road (Urumqi)", country: "China", countryCode: "CN", lat: 43.4479, lon: 87.4155, blurb: "Xinjiang Silk Road snow" },
   // ---- Middle East ----
 ];
 

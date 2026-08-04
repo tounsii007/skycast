@@ -3950,5 +3950,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "Stoki Karkonoszy",
   "Snezka mountain resort": "Górski ośrodek pod Śnieżką",
   "Jyrgalan freeride valley": "Dolina freeride Jyrgalan",
+  "Takob valley resort": "Ośrodek w dolinie Takob",
+  "Masik Pass resort": "Ośrodek na przełęczy Masik",
+  "Beijing day resort": "Jednodniowy ośrodek pod Pekinem",
+  "Chongli powder resort": "Puchowy ośrodek w Chongli",
+  "Jilin big-mountain runs": "Wielkogórskie trasy pod Jilinem",
+  "Songhua Lake slopes": "Stoki nad jeziorem Songhua",
+  "Xinjiang Silk Road snow": "Śnieg Jedwabnego szlaku, Xinjiang",
 };
 export default d;

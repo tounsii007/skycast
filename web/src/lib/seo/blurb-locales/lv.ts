@@ -3952,5 +3952,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "Karkonošu nogāzes",
   "Snezka mountain resort": "Sņežkas kalnu kūrorts",
   "Jyrgalan freeride valley": "Jyrgalanas frīraida ieleja",
+  "Takob valley resort": "Takobas ielejas kūrorts",
+  "Masik Pass resort": "Masikas pārejas kūrorts",
+  "Beijing day resort": "Pekinas dienas kūrorts",
+  "Chongli powder resort": "Čongli pūksniega kūrorts",
+  "Jilin big-mountain runs": "Dzilinas lielo kalnu trases",
+  "Songhua Lake slopes": "Songhua ezera nogāzes",
+  "Xinjiang Silk Road snow": "Siņdzjanas Zīda ceļa sniegs",
 };
 export default d;

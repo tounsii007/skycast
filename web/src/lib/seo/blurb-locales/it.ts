@@ -3949,5 +3949,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "Piste dei Karkonosze",
   "Snezka mountain resort": "Stazione montana della Sněžka",
   "Jyrgalan freeride valley": "Valle freeride di Jyrgalan",
+  "Takob valley resort": "Stazione della valle di Takob",
+  "Masik Pass resort": "Stazione del passo Masik",
+  "Beijing day resort": "Stazione giornaliera vicino a Pechino",
+  "Chongli powder resort": "Stazione con neve fresca di Chongli",
+  "Jilin big-mountain runs": "Piste d'alta montagna di Jilin",
+  "Songhua Lake slopes": "Piste del lago Songhua",
+  "Xinjiang Silk Road snow": "Neve della via della Seta nel Xinjiang",
 };
 export default d;

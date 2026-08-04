@@ -3933,4 +3933,11 @@ export const BLURB_TR: Record<string, string> = {
   "Karkonosze slopes": "Karkonosze yamaçları",
   "Snezka mountain resort": "Snezka Dağı kayak merkezi",
   "Jyrgalan freeride valley": "Jyrgalan serbest sürüş vadisi",
+  "Takob valley resort": "Takob vadisi kayak merkezi",
+  "Masik Pass resort": "Masik Geçidi kayak merkezi",
+  "Beijing day resort": "Pekin günübirlik kayak merkezi",
+  "Chongli powder resort": "Chongli toz kar merkezi",
+  "Jilin big-mountain runs": "Jilin büyük dağ pistleri",
+  "Songhua Lake slopes": "Songhua Gölü yamaçları",
+  "Xinjiang Silk Road snow": "Sincan İpek Yolu karı",
 };

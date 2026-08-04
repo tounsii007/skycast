@@ -3952,5 +3952,12 @@ const d: BlurbDict = {
   "Karkonosze slopes": "カルコノシェのゲレンデ",
   "Snezka mountain resort": "スネジュカ山のリゾート",
   "Jyrgalan freeride valley": "ジルガランのフリーライド渓谷",
+  "Takob valley resort": "タコブ渓谷リゾート",
+  "Masik Pass resort": "馬息嶺スキーリゾート",
+  "Beijing day resort": "北京の日帰りリゾート",
+  "Chongli powder resort": "崇礼のパウダーリゾート",
+  "Jilin big-mountain runs": "吉林の大規模ゲレンデ",
+  "Songhua Lake slopes": "松花湖のゲレンデ",
+  "Xinjiang Silk Road snow": "新疆シルクロードの雪",
 };
 export default d;
