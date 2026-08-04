@@ -308,7 +308,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "da": {
     "intro": {
-      "lead": "Solprognosen omsætter de nyeste instrålingsmodeller til det, en solcelleejer reelt har brug for at planlægge efter: hvor meget et taganlæg producerer i dag, hvor meget skyerne koster i forhold til en klar himmel, og de timer det betaler sig at time tunge forbrugere efter. Hvert tal er normaliseret per kWp, så det skalerer til ethvert anlæg, og kommer i realtid fra Open-Meteo — globale prognosemodeller overalt, suppleret med EUMETSAT/JMA-satellitinstråling hvor den findes. Tre temaer:",
+      "lead": "Solprognosen omsætter de nyeste indstrålingsmodeller til det, en solcelleejer reelt har brug for at planlægge efter: hvor meget et taganlæg producerer i dag, hvor meget skyerne koster i forhold til en klar himmel, og de timer det betaler sig at time tunge forbrugere efter. Hvert tal er normaliseret per kWp, så det skalerer til ethvert anlæg, og kommer i realtid fra Open-Meteo — globale prognosemodeller overalt, suppleret med EUMETSAT/JMA-satellitindstråling hvor den findes. Tre temaer:",
       "groups": [
         {
           "label": "Udbytte & tab",
@@ -320,18 +320,18 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast & udsigt",
-          "text": "En satellitaflæsning af observeret mod prognose hvor der er dækning, plus en 7-dages produktionsudsigt, så du kan se de solrige og grå dage forude med et enkelt blik."
+          "text": "En satellitaflæsning af observeret kontra prognose hvor der er dækning, plus en 7-dages produktionsudsigt, så du kan se de solrige og grå dage forude med et enkelt blik."
         }
       ]
     },
     "faq": [
       {
         "q": "Hvor meget strøm producerer mine solpaneler i dag?",
-        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet — standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra instråling i realtid for et optimalt orienteret fast anlæg ved et typisk ydelsesforhold, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
+        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet — standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra indstråling i realtid for et optimalt orienteret fast anlæg ved et typisk ydelsesforhold, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
       },
       {
         "q": "Hvad er klarhimmelsindeks og skytab?",
-        "a": "Klarhimmelsindeks sammenligner den faktiske solinstråling med, hvad en helt klar himmel ville levere i samme øjeblik. „Skytab“ er bagsiden set over døgnet: den procentdel af det potentielle udbytte, skyerne fjerner. Et lavt skytab betyder en stærk soldag."
+        "a": "Klarhimmelsindeks sammenligner den faktiske solindstråling med, hvad en helt klar himmel ville levere i samme øjeblik. „Skytab“ er bagsiden set over døgnet: den procentdel af det potentielle udbytte, skyerne fjerner. Et lavt skytab betyder en stærk soldag."
       },
       {
         "q": "Hvornår er det bedst at bruge solstrøm i dag?",
@@ -339,7 +339,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Hvor kommer soldataene fra?",
-        "a": "Instråling og PV-estimaterne beregnes ud fra numeriske vejrmodeller via Open-Meteo, verden over. Hvor der er satellitdækning (Europa, Afrika, Asien og Oceanien), lægges en observeret EUMETSAT/JMA-instrålings-nowcast oveni til en sammenligning af observeret mod prognose; Nordamerika har i øjeblikket ingen satellitdækning for stråling og bruger derfor kun prognosemodellerne."
+        "a": "Indstråling og PV-estimaterne beregnes ud fra numeriske vejrmodeller via Open-Meteo, verden over. Hvor der er satellitdækning (Europa, Afrika, Asien og Oceanien), lægges en observeret EUMETSAT/JMA-indstrålings-nowcast oveni til en sammenligning af observeret kontra prognose; Nordamerika har i øjeblikket ingen satellitdækning for stråling og bruger derfor kun prognosemodellerne."
       }
     ]
   },
@@ -431,7 +431,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast & ennuste",
-          "text": "Satelliitin havaittu-vastaan-ennuste-lukema siellä missä kattavuutta on, sekä 7 päivän tuotantoennuste, jotta näet aurinkoiset ja pilviset päivät yhdellä silmäyksellä."
+          "text": "Satelliittihavaintojen ja ennusteen vertailu siellä missä kattavuutta on, sekä 7 päivän tuotantoennuste, jotta näet aurinkoiset ja pilviset päivät yhdellä silmäyksellä."
         }
       ]
     },
@@ -450,7 +450,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Mistä aurinkotiedot ovat peräisin?",
-        "a": "Säteily ja PV-arviot lasketaan numeerisista säämalleista Open-Meteon kautta, maailmanlaajuisesti. Siellä missä satelliittikattavuutta on (Eurooppa, Afrikka, Aasia ja Oseania), havaittu EUMETSAT/JMA-säteilyn nowcast lisätään päälle havaittu-vastaan-ennuste-vertailua varten; Pohjois-Amerikassa ei tällä hetkellä ole säteilyn satelliittikattavuutta, joten se käyttää vain ennustemalleja."
+        "a": "Säteily ja PV-arviot lasketaan numeerisista säämalleista Open-Meteon kautta, maailmanlaajuisesti. Siellä missä satelliittikattavuutta on (Eurooppa, Afrikka, Aasia ja Oseania), havaittu EUMETSAT/JMA-säteilyn nowcast lisätään päälle havaitun ja ennusteen vertailua varten; Pohjois-Amerikassa ei tällä hetkellä ole säteilyn satelliittikattavuutta, joten se käyttää vain ennustemalleja."
       }
     ]
   },
