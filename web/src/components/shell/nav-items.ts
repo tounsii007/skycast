@@ -12,11 +12,16 @@ import {
   LayoutDashboard,
   LineChart,
   MapPinned,
+  Mountain,
+  PartyPopper,
   Plane,
   PlaneTakeoff,
   Scale,
   Siren,
   Sparkles,
+  Sprout,
+  Sun,
+  Thermometer,
   Trophy,
   Waves,
   Wind,
@@ -65,6 +70,8 @@ export const PRO_NAV: NavItem[] = [
   { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
+  // Heat-stress (city-contextual, redirects to the user's place like air-quality/pollen).
+  { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: Thermometer, accent: "hot" },
   // River-discharge (GloFAS) views. Labels reuse the page.* title keys, which are already
   // translated in all 33 SEO languages, so the menu is native everywhere with no new strings.
   { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets, accent: "info" },
@@ -72,7 +79,12 @@ export const PRO_NAV: NavItem[] = [
   // — Specialist tools.
   { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
   { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
+  // Renewables & agriculture — reuse the already-localized nav.solar / nav.farming labels.
+  { href: "/solar-weather", key: "nav.solar", shortKey: "nav.solar", icon: Sun, accent: "mod" },
+  { href: "/farming-weather", key: "nav.farming", shortKey: "nav.farming", icon: Sprout, accent: "good" },
   // — Explore & compare: discover somewhere new, then rank/contrast places.
+  { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain, accent: "teal" },
+  { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper, accent: "extreme" },
   { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
   { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
   // Compare two cities head-to-head — /compare redirects to the user's city vs a

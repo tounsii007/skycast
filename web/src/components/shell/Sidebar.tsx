@@ -111,6 +111,11 @@ export function Sidebar() {
         </span>
       </Link>
 
+      {/* Logo and version stay pinned; everything between them (the nav + the favourites/
+          history lists) scrolls as ONE region, so a long nav never clips the lower rows or
+          the version footer on a short viewport. */}
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto no-scrollbar">
+
       {(() => {
         // One sidebar row, shared by the everyday + Profi groups. The active-rail
         // layoutId is shared so it springs between any two routes.
@@ -162,7 +167,7 @@ export function Sidebar() {
         );
       })()}
 
-      <div className="flex-1 overflow-y-auto no-scrollbar">
+      <div>
         {/* Favoriten — the user's starred places. The header always shows so a
             new user gets a localized hint instead of an empty gap; the star on
             each row un-favorites it. */}
@@ -194,6 +199,7 @@ export function Sidebar() {
             <p className="px-2 pb-1 text-xs text-ink-dim">{t("sidebar.recentEmpty")}</p>
           )}
         </section>
+      </div>
       </div>
 
       {/* App version (single source of truth: lib/version.ts). */}
