@@ -1420,7 +1420,7 @@ const d: BlurbDict = {
   "Lagoon-park sands": "Piesky lagúnového parku",
   "Lagoon-reef west beach": "Západná pláž pri lagúne a útese",
   "Lagoon-reef west coast": "Západné pobrežie s lagúnou a útesom",
-  "Lagoon-resort marina beach": "Pláž mariny lagúnového rezortu",
+  "Lagoon-resort marina beach": "Pláž maríny lagúnového rezortu",
   "Lagoon-sheltered beach": "Pláž chránená lagúnou",
   "Lagoon-side Simpson Bay strip": "Lagúnový pás Simpson Bay",
   "Lagoon-side resort coast": "Rekreačné pobrežie pri lagúne",

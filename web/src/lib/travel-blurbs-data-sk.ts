@@ -1512,7 +1512,7 @@ export const BLURB_SK: Record<string, string> = {
   "Lagoon-park sands": "Piesky lagúnového parku",
   "Lagoon-reef west beach": "Západná pláž lagúnového útesu",
   "Lagoon-reef west coast": "Západné pobrežie lagúnového útesu",
-  "Lagoon-resort marina beach": "Prístavná pláž lagúnového letoviska",
+  "Lagoon-resort marina beach": "Pláž maríny lagúnového rezortu",
   "Lagoon-ringed resort isle": "Letoviskový ostrov obklopený lagúnou",
   "Lagoon-sheltered beach": "Pláž chránená lagúnou",
   "Lagoon-side Simpson Bay strip": "Promenáda pri lagúne Simpson Bay",
