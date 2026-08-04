@@ -992,7 +992,7 @@ export const legal: Record<string, string> = {
  "privacy.thirdH": "第三方数据来源",
  "privacy.thirdBody": "为提供预报和地图，您的请求会触发对天气和地图提供商（例如 Open-Meteo、MET Norway 以及地图瓦片提供商）的调用。这些提供商会收到提供响应所需的技术请求数据。我们选择负责任地处理数据的提供商。",
  "privacy.rightsH": "您的权利",
- "privacy.rightsBody": "根据 GDPR，您有权访问、更正、删除、限制处理、数据可携，以及反对处理，并有权向监管机构投诉。如需行使任何权利，请使用法律声明中的联系方式与我们联系。",
+ "privacy.rightsBody": "根据 GDPR，您有权访问、更正、删除、限制处理、数据可携性，以及反对处理，并有权向监管机构投诉。如需行使任何权利，请使用法律声明中的联系方式与我们联系。",
  "privacy.basisH": "法律依据",
  "privacy.basisBody": "我们基于运营安全、可用服务的合法利益（GDPR 第 6(1)(f) 条），以及在适用情况下您的同意（GDPR 第 6(1)(a) 条）来处理数据，您可随时撤回同意。",
  "privacy.retentionH": "数据保留",

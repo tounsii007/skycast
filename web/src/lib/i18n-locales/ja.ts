@@ -1003,7 +1003,7 @@ export const legal: Record<string, string> = {
  "privacy.contactBody": "プライバシーに関するご質問やご要望は、運営者情報に記載の連絡先までお願いいたします。",
  "cookie.title": "プライバシーとCookie",
  "cookie.msg": "Weathervioはお客様の設定を端末内に保存し、トラッキングは行いません。お客様の同意がある場合に限り、当方とGoogleはパーソナライズ広告のためにCookieを使用します。同意がない場合でも、非パーソナライズ広告は表示されます。設定はいつでも変更できます。",
- "cookie.accept": "すべて受け入れる",
+ "cookie.accept": "すべて同意する",
  "cookie.reject": "必須のみ",
  "cookie.learnMore": "プライバシーポリシー"
 };
