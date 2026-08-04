@@ -3078,6 +3078,28 @@ export const BEACHES: Destination[] = [
   { name: "Talalla", country: "Sri Lanka", countryCode: "LK", lat: 5.9500, lon: 80.5600, blurb: "Crescent south-coast calm bay" },
   // Indonesia
   { name: "Ngurbloat (Kei Islands)", country: "Indonesia", countryCode: "ID", lat: -5.7000, lon: 132.7000, blurb: "Flour-fine Maluku sand" },
+
+  // ——— High-potential depth, iteration 5: Tunisia sub-coasts + worldwide gaps ———
+  // Tunisia (Djerba, Sfax, Gabès & Kerkennah depth)
+  { name: "Aghir (Djerba)", country: "Tunisia", countryCode: "TN", lat: 33.7500, lon: 11.0300, blurb: "South-east Djerba resort sands" },
+  { name: "Sidi Mahrez (Djerba)", country: "Tunisia", countryCode: "TN", lat: 33.8800, lon: 10.9500, blurb: "Djerba's long north-shore beach" },
+  { name: "Ras Rmel (Djerba)", country: "Tunisia", countryCode: "TN", lat: 33.8900, lon: 11.0200, blurb: "Djerba flamingo sandspit" },
+  { name: "Sidi Mansour (Sfax)", country: "Tunisia", countryCode: "TN", lat: 34.8100, lon: 10.8100, blurb: "Sfax northern beach suburb" },
+  { name: "Ghannouch (Gabès)", country: "Tunisia", countryCode: "TN", lat: 33.9300, lon: 10.0700, blurb: "Gulf-of-Gabès coast" },
+  { name: "Sidi Frej (Kerkennah)", country: "Tunisia", countryCode: "TN", lat: 34.6500, lon: 11.1500, blurb: "Kerkennah lagoon beach" },
+  // Egypt (Red Sea + Sinai depth)
+  { name: "Somabay", country: "Egypt", countryCode: "EG", lat: 26.8400, lon: 33.9900, blurb: "Red Sea peninsula resort" },
+  { name: "Ras Sudr", country: "Egypt", countryCode: "EG", lat: 29.6000, lon: 32.7200, blurb: "Sinai windsurf gulf coast" },
+  // Worldwide gaps
+  { name: "Socotra (Qalansiyah)", country: "Yemen", countryCode: "YE", lat: 12.6800, lon: 53.4700, blurb: "Detwah-lagoon island beach" },
+  { name: "Astola Island", country: "Pakistan", countryCode: "PK", lat: 25.1200, lon: 63.8500, blurb: "Arabian-Sea island off Pakistan" },
+  { name: "Shimoda", country: "Japan", countryCode: "JP", lat: 34.6700, lon: 138.9450, blurb: "Izu-peninsula white sand" },
+  { name: "Kashid", country: "India", countryCode: "IN", lat: 18.4300, lon: 72.8900, blurb: "Konkan white-sand cove" },
+  { name: "Ganpatipule", country: "India", countryCode: "IN", lat: 17.1450, lon: 73.2670, blurb: "Konkan temple-town beach" },
+  { name: "Muzhappilangad", country: "India", countryCode: "IN", lat: 11.8100, lon: 75.4600, blurb: "Kerala drive-in beach" },
+  { name: "Hengam Island", country: "Iran", countryCode: "IR", lat: 26.6400, lon: 55.8800, blurb: "Persian-Gulf dolphin isle" },
+  { name: "Sveti Jakov (Dubrovnik)", country: "Croatia", countryCode: "HR", lat: 42.6300, lon: 18.1300, blurb: "Hidden Dubrovnik-view cove" },
+  { name: "Yong Ling (Trang)", country: "Thailand", countryCode: "TH", lat: 7.3600, lon: 99.4000, blurb: "Quiet Trang mainland beach" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
