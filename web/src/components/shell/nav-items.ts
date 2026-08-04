@@ -2,10 +2,14 @@ import type { ComponentType, CSSProperties } from "react";
 import type { ACCENTS } from "@/lib/colors";
 import { stripLocale } from "@/lib/seo-url";
 import {
+  Award,
+  CalendarCheck,
   CalendarClock,
   Clock3,
   Droplets,
+  Fan,
   Flag,
+  Flame,
   Flower2,
   Globe2,
   History,
@@ -16,13 +20,18 @@ import {
   PartyPopper,
   Plane,
   PlaneTakeoff,
+  Radar,
   Scale,
+  ShieldAlert,
   Siren,
+  Snowflake,
   Sparkles,
   Sprout,
   Sun,
+  SunMedium,
   Thermometer,
   Trophy,
+  Umbrella,
   Waves,
   Wind,
 } from "lucide-react";
@@ -60,6 +69,7 @@ export const PRO_NAV: NavItem[] = [
   // — Forecast horizon: extend the time axis beyond the overview's "now/today".
   // Detailed 48-hour table — moved off the overview into its own view (short label
   // nav.hourly so it doesn't wrap; the long "sec.hourly" stays a section title).
+  { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: Radar, accent: "info" },
   { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
   { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
   // — Looking back: the past days + the long-term climate normals.
@@ -70,8 +80,10 @@ export const PRO_NAV: NavItem[] = [
   { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
-  // Heat-stress (city-contextual, redirects to the user's place like air-quality/pollen).
+  // Heat-stress / fire / UV — all city-contextual, redirect to the user's place like air-quality/pollen.
   { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: Thermometer, accent: "hot" },
+  { href: "/fire-weather", key: "nav.fire", shortKey: "nav.fire", icon: Flame, accent: "bad" },
+  { href: "/uv-index", key: "nav.uv", shortKey: "nav.uv", icon: SunMedium, accent: "warn" },
   // River-discharge (GloFAS) views. Labels reuse the page.* title keys, which are already
   // translated in all 33 SEO languages, so the menu is native everywhere with no new strings.
   { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets, accent: "info" },
@@ -79,12 +91,20 @@ export const PRO_NAV: NavItem[] = [
   // — Specialist tools.
   { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
   { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
-  // Renewables & agriculture — reuse the already-localized nav.solar / nav.farming labels.
+  // Renewables & agriculture.
   { href: "/solar-weather", key: "nav.solar", shortKey: "nav.solar", icon: Sun, accent: "mod" },
+  { href: "/wind-energy", key: "nav.windEnergy", shortKey: "nav.windEnergy", icon: Fan, accent: "cold" },
   { href: "/farming-weather", key: "nav.farming", shortKey: "nav.farming", icon: Sprout, accent: "good" },
-  // — Explore & compare: discover somewhere new, then rank/contrast places.
+  // — Outdoor & leisure: activity/holiday verticals.
   { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain, accent: "teal" },
+  { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: Umbrella, accent: "warn" },
+  { href: "/ski-weather", key: "nav.ski", shortKey: "nav.ski", icon: Snowflake, accent: "cold" },
+  { href: "/surf-weather", key: "nav.surf", shortKey: "nav.surf", icon: Waves, accent: "teal" },
+  // — Explore & compare: discover somewhere new, then rank/contrast places.
+  { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck, accent: "good" },
   { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper, accent: "extreme" },
+  { href: "/climate-risk", key: "nav.climateRisk", shortKey: "nav.climateRisk", icon: ShieldAlert, accent: "bad" },
+  { href: "/weather-records", key: "nav.records", shortKey: "nav.records", icon: Award, accent: "mod" },
   { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
   { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
   // Compare two cities head-to-head — /compare redirects to the user's city vs a
