@@ -36,8 +36,8 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "hydro.ensembleFanNote": "Iga 50 GloFAS-i ansambliliikmest, igaüks usutav vooluhulga kulg. Seal, kus niidid püsivad tihedalt koos, on prognoos kindel; seal, kus need laiali hargnevad, on see ebakindel. Jäme joon on liikmete mediaan.",
   },
   fa: {
-    "hydro.members": "۵۰ عضو گروه",
-    "hydro.ensembleFanNote": "هر یک از ۵۰ عضو گروه GloFAS، هرکدام یک مسیر محتمل دبی. جایی که رشته‌ها نزدیک به هم می‌مانند، پیش‌بینی مطمئن است؛ جایی که پراکنده می‌شوند، نامطمئن است. خط پررنگ میانهٔ اعضاست.",
+    "hydro.members": "50 عضو گروه",
+    "hydro.ensembleFanNote": "هر یک از 50 عضو گروه GloFAS، هرکدام یک مسیر محتمل دبی. جایی که رشته‌ها نزدیک به هم می‌مانند، پیش‌بینی مطمئن است؛ جایی که پراکنده می‌شوند، نامطمئن است. خط پررنگ میانهٔ اعضاست.",
   },
   fi: {
     "hydro.members": "50 ensemble-jäsentä",

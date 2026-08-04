@@ -2389,7 +2389,7 @@ export const STRINGS: Record<string, Dict> = {
     "nav.travelShort": "سفر",
     "nav.cities": "نقشهٔ شهرها",
     "nav.citiesShort": "شهرها",
-    "nav.outlook": "پیش‌بینی ۱۶ روزه",
+    "nav.outlook": "پیش‌بینی 16 روزه",
     "nav.outlookShort": "چشم‌انداز",
     "nav.proShort": "حرفه‌ای",
     "act.search": "جستجو",
