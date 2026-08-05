@@ -1,0 +1,14 @@
+# PRODUCTION overlay — loaded ONLY on the server via COMPOSE_FILE in .env
+# (e.g. COMPOSE_FILE=docker-compose.yml:docker-compose.override.yml:docker-compose.prod.yml).
+# NOT auto-loaded in local dev, so it never publishes port 80 on a developer's machine.
+#
+# It publishes nginx on the public HTTP port so the proxy can (a) answer the Let's Encrypt
+# http-01 challenge for webroot-based cert renewal and (b) 301-redirect all plain HTTP to
+# HTTPS. The ACME webroot (./deploy/acme) is where `certbot --webroot` drops challenge files;
+# nginx serves them from /var/www/acme (see the :80 default_server in deploy/nginx.conf).
+services:
+  proxy:
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/acme:/var/www/acme:ro
