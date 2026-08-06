@@ -202,7 +202,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                 style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
                 aria-hidden="true"
               />
-              <span className="hidden w-full truncate text-center min-[480px]:block">{label}</span>
+              <span className="w-full truncate text-center leading-none">{label}</span>
             </Link>
           );
         })}
@@ -234,7 +234,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
             )}
             aria-hidden="true"
           />
-          <span className="hidden w-full truncate text-center min-[480px]:block">{t("nav.more")}</span>
+          <span className="w-full truncate text-center leading-none">{t("nav.more")}</span>
         </button>
       </nav>
 

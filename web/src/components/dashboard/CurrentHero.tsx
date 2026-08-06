@@ -312,6 +312,21 @@ export function CurrentHero() {
             className="mt-4"
           />
         )}
+        {/* Static legend so the two lines read at a glance without hovering: the bright
+            brand line is the actual temperature, the muted line is "feels like". Reuses
+            existing strings (hist.temperature / lbl.feelsLike) — no new i18n keys. */}
+        {hasTrend && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-0.5 w-3.5 rounded-full" style={{ background: BRAND }} aria-hidden="true" />
+              {t("hist.temperature")}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-0.5 w-3.5 rounded-full" style={{ background: "rgba(148,168,214,0.55)" }} aria-hidden="true" />
+              {t("lbl.feelsLike")}
+            </span>
+          </div>
+        )}
 
         {/* Auto-fit columns: each tile is at least wide enough for a long metric
             label (e.g. German "Luftfeuchtigkeit"), so the panel is never narrower

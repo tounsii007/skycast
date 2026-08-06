@@ -46,6 +46,10 @@ export interface NavItem {
   /** Per-item accent (key into ACCENTS) — tints the icon so the menu reads as a
    *  colourful, glanceable set rather than a monochrome list. */
   accent: keyof typeof ACCENTS;
+  /** First item of an intent cluster — the sidebar draws a faint divider above it so the
+   *  long Profi list reads as scannable chunks (forecast · looking back · health & hazards ·
+   *  pro & industry · outdoor · explore) instead of one flat 30-item wall. No new strings. */
+  startsGroup?: boolean;
 }
 
 /** Everyday consumer views — always in the mobile bottom bar. */
@@ -73,11 +77,11 @@ export const PRO_NAV: NavItem[] = [
   { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
   { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
   // — Looking back: the past days + the long-term climate normals.
-  { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
+  { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal", startsGroup: true },
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
   // — Health & hazards: what affects safety and wellbeing today. The air-quality and
   // pollen entries redirect (LocationRedirect) to the SEO page for the user's city.
-  { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
+  { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad", startsGroup: true },
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
   // Heat-stress / fire / UV — all city-contextual, redirect to the user's place like air-quality/pollen.
@@ -89,19 +93,19 @@ export const PRO_NAV: NavItem[] = [
   { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets, accent: "info" },
   { href: "/river-weather", key: "page.riverWeatherTitle", shortKey: "page.riverWeatherTitle", icon: Waves, accent: "teal" },
   // — Specialist tools.
-  { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
+  { href: "/aviation-weather", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold", startsGroup: true },
   { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
   // Renewables & agriculture.
   { href: "/solar-weather", key: "nav.solar", shortKey: "nav.solar", icon: Sun, accent: "mod" },
   { href: "/wind-energy", key: "nav.windEnergy", shortKey: "nav.windEnergy", icon: Fan, accent: "cold" },
   { href: "/farming-weather", key: "nav.farming", shortKey: "nav.farming", icon: Sprout, accent: "good" },
   // — Outdoor & leisure: activity/holiday verticals.
-  { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain, accent: "teal" },
+  { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain, accent: "teal", startsGroup: true },
   { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: Umbrella, accent: "warn" },
   { href: "/ski-weather", key: "nav.ski", shortKey: "nav.ski", icon: Snowflake, accent: "cold" },
   { href: "/surf-weather", key: "nav.surf", shortKey: "nav.surf", icon: Waves, accent: "teal" },
   // — Explore & compare: discover somewhere new, then rank/contrast places.
-  { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck, accent: "good" },
+  { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck, accent: "good", startsGroup: true },
   { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper, accent: "extreme" },
   { href: "/climate-risk", key: "nav.climateRisk", shortKey: "nav.climateRisk", icon: ShieldAlert, accent: "bad" },
   { href: "/weather-records", key: "nav.records", shortKey: "nav.records", icon: Award, accent: "mod" },

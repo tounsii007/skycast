@@ -13,6 +13,7 @@ import { SITE_NAME } from "@/lib/site";
  * once installed or dismissed (localStorage), and sits above the mobile bottom nav.
  */
 const DISMISS_KEY = "weathervio.install.dismissed";
+const VISITS_KEY = "weathervio.visits";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,6 +23,10 @@ interface BeforeInstallPromptEvent extends Event {
 export function InstallPrompt() {
   const { t } = useLocale();
   const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null);
+  // Engagement gate: the FIRST visit already juggles the cookie banner + the geolocation
+  // prompt, so a third "install me" bar on top reads as first-run clutter. Hold the prompt
+  // until the visitor has settled — from the SECOND visit on, and a few seconds in.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     // Already installed (standalone display mode / iOS standalone) → never show.
@@ -33,15 +38,28 @@ export function InstallPrompt() {
     } catch {
       /* storage blocked — fine, just show */
     }
+    // Count visits; only surface from the 2nd visit on so the first run stays calm.
+    let visits = 2;
+    try {
+      visits = (parseInt(localStorage.getItem(VISITS_KEY) || "0", 10) || 0) + 1;
+      localStorage.setItem(VISITS_KEY, String(visits));
+    } catch {
+      /* storage blocked — treat as a returning visitor so the prompt can still appear */
+    }
     const onBip = (e: Event) => {
       e.preventDefault(); // keep the browser's mini-infobar; we render our own UI
       setEvt(e as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", onBip);
-    return () => window.removeEventListener("beforeinstallprompt", onBip);
+    // Reveal only after the visitor has settled (never simultaneous with first-paint prompts).
+    const timer = visits >= 2 ? window.setTimeout(() => setReady(true), 12_000) : undefined;
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBip);
+      if (timer) window.clearTimeout(timer);
+    };
   }, []);
 
-  if (!evt) return null;
+  if (!evt || !ready) return null;
 
   const remember = () => {
     try {

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -162,7 +163,19 @@ export function Sidebar() {
             </div>
             {/* Pollen is CAMS-Europe data (a lat/lon box, not political) → hide the entry where there
                 is no coverage, so a Spanish-but-southern place like Tenerife doesn't open an empty page. */}
-            {(isPollenCoverage(place?.latitude, place?.longitude) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen")).map((item, i) => renderNavRow(item, PRIMARY_NAV.length + i))}
+            {(isPollenCoverage(place?.latitude, place?.longitude) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen")).map((item, i) =>
+              // A faint hairline before each intent cluster turns the long Profi list into
+              // scannable chunks (forecast · looking back · health & hazards · specialist ·
+              // outdoor · explore) without adding any visible headings or new strings.
+              item.startsGroup ? (
+                <Fragment key={item.href}>
+                  <div className="mx-3.5 my-1 h-px bg-border/50" aria-hidden="true" />
+                  {renderNavRow(item, PRIMARY_NAV.length + i)}
+                </Fragment>
+              ) : (
+                renderNavRow(item, PRIMARY_NAV.length + i)
+              ),
+            )}
           </nav>
         );
       })()}
