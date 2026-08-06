@@ -3,7 +3,7 @@ package com.weathervio.api.service;
 import com.weathervio.api.exception.UpstreamException;
 import com.weathervio.api.client.OpenMeteoUrls;
 import com.weathervio.api.config.WeathervioProperties;
-import com.weathervio.api.persistence.ArchiveCacheRepository;
+import com.weathervio.api.persistence.UpstreamCacheRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
@@ -73,25 +73,25 @@ public class UpstreamProxyService {
 
     private final RestClient http;
     private final String openMeteoApiKey;
-    /** #3 durable L2 cache for immutable ERA5 archive bodies; null in unit tests (→ upstream only). */
-    private final ArchiveCacheRepository archiveCache;
+    /** #3 durable L2 cache for immutable upstream bodies (archive/climate/flood); null in unit tests. */
+    private final UpstreamCacheRepository upstreamCache;
 
     @Autowired
     public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props,
-                                ArchiveCacheRepository archiveCache) {
-        this(builder, props.upstream() == null ? null : props.upstream().apiKey(), archiveCache);
+                                UpstreamCacheRepository upstreamCache) {
+        this(builder, props.upstream() == null ? null : props.upstream().apiKey(), upstreamCache);
     }
 
-    /** Backwards-compatible constructor for focused unit tests (free-tier URLs, no L2 archive cache). */
+    /** Backwards-compatible constructor for focused unit tests (free-tier URLs, no L2 cache). */
     public UpstreamProxyService(RestClient.Builder builder) {
         this(builder, (String) null, null);
     }
 
     private UpstreamProxyService(RestClient.Builder builder, String openMeteoApiKey,
-                                 ArchiveCacheRepository archiveCache) {
+                                 UpstreamCacheRepository upstreamCache) {
         this.http = builder.build();
         this.openMeteoApiKey = openMeteoApiKey;
-        this.archiveCache = archiveCache;
+        this.upstreamCache = upstreamCache;
     }
 
     /**
@@ -133,24 +133,31 @@ public class UpstreamProxyService {
     public ResponseEntity<String> fetchArchive(String query) {
         // #3 two-level cache: Caffeine L1 (this @Cacheable) → durable Postgres L2 → Open-Meteo. Only
         // IMMUTABLE ranges (end_date well in the past) are persisted; recent/incomplete ranges keep the
-        // L1-only path since the reanalysis can still revise them. L2 makes each immutable query hit
-        // Open-Meteo at most once ever, and survives api restarts (no cold-cache re-fetch storm).
-        boolean immutable = archiveCache != null && isImmutableArchive(query);
+        // L1-only path since the reanalysis can still revise them.
+        boolean immutable = upstreamCache != null && isImmutableArchive(query);
+        return l2("archive", query, immutable, Host.ARCHIVE);
+    }
+
+    /**
+     * #3 durable L2 read-through: on an immutable query, serve from Postgres if present; otherwise fetch
+     * upstream and persist a 2xx body. Non-immutable queries pass straight through. The @Cacheable L1 on
+     * the caller sits in front of this, so this only runs on an L1 miss. */
+    private ResponseEntity<String> l2(String source, String query, boolean immutable, Host host) {
         String hash = immutable ? sha256(query) : null;
         if (immutable) {
-            String cached = archiveCache.get(hash);
+            String cached = upstreamCache.get(source, hash);
             if (cached != null) {
                 return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(cached);
             }
         }
-        ResponseEntity<String> res = doFetch(Host.ARCHIVE, query);
+        ResponseEntity<String> res = doFetch(host, query);
         if (immutable && res.getStatusCode().is2xxSuccessful() && res.getBody() != null) {
-            archiveCache.put(hash, res.getBody());
+            upstreamCache.put(source, hash, res.getBody());
         }
         return res;
     }
 
-    /** True when the archive query's end_date is old enough that ERA5 no longer revises it. */
+    /** True when the query's end_date is old enough that the reanalysis/archive no longer revises it. */
     private static boolean isImmutableArchive(String query) {
         if (query == null) return false;
         Matcher m = END_DATE.matcher(query);
@@ -161,6 +168,11 @@ public class UpstreamProxyService {
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /** A flood query carrying forecast/past-day params is a live forecast (changes daily) → NOT immutable. */
+    private static boolean hasForecastParams(String query) {
+        return query != null && (query.contains("forecast_days") || query.contains("past_days"));
     }
 
     /** SHA-256 hex of the raw query — a short, btree-index-safe primary key for the L2 archive cache. */
@@ -248,15 +260,24 @@ public class UpstreamProxyService {
     }
 
     /**
-     * Cached + concurrency-capped FLOOD (GloFAS river-discharge) passthrough (#4/#6). GloFAS refreshes
-     * about once a day, so a multi-hour cache de-dupes the flood-risk/river-weather renders. Like
-     * ensemble, flood-api has NO customer-* host, so it shares {@link #HEAVY_GATE} and sheds with 503
-     * on saturation. Only 2xx bodies cached. */
+     * Cached + concurrency-capped FLOOD (GloFAS river-discharge) passthrough (#4/#6/#3). GloFAS forecast
+     * refreshes about once a day (L1 cache); flood-api has NO customer-* host, so it shares
+     * {@link #HEAVY_GATE} and sheds with 503 on saturation. The HISTORICAL discharge queries (old
+     * end_date, no forecast params) are IMMUTABLE and additionally persisted in the durable L2 so they
+     * are fetched at most once ever (checked BEFORE the gate, so an L2 hit costs no permit). */
     @Cacheable(cacheNames = "om-flood", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetchFlood(String query) {
+        boolean immutable = upstreamCache != null && isImmutableArchive(query) && !hasForecastParams(query);
+        String hash = immutable ? sha256(query) : null;
+        if (immutable) {
+            String cached = upstreamCache.get("flood", hash);
+            if (cached != null) {
+                return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(cached);
+            }
+        }
         boolean acquired;
         try {
             acquired = HEAVY_GATE.tryAcquire(6, java.util.concurrent.TimeUnit.SECONDS);
@@ -268,22 +289,28 @@ public class UpstreamProxyService {
             return ResponseEntity.status(503).body("{\"error\":\"flood_busy\"}");
         }
         try {
-            return doFetch(Host.FLOOD, query);
+            ResponseEntity<String> res = doFetch(Host.FLOOD, query);
+            if (immutable && res.getStatusCode().is2xxSuccessful() && res.getBody() != null) {
+                upstreamCache.put("flood", hash, res.getBody());
+            }
+            return res;
         } finally {
             HEAVY_GATE.release();
         }
     }
 
     /**
-     * Cached CLIMATE (CMIP6 projection) passthrough (#4). The multi-model climate projections are
-     * effectively static per model release, so a long TTL keeps the /climate-risk renders off the
-     * upstream almost entirely. Only 2xx bodies cached. */
+     * Cached CLIMATE (CMIP6 projection) passthrough (#4/#3). The multi-model climate projections are
+     * FIXED per model release, so they are ALWAYS immutable — beyond the L1 TTL they are persisted in the
+     * durable L2 (keyed "climate"), making each /climate-risk coordinate hit Open-Meteo at most once ever
+     * and survive restarts. (The future end_date up to 2050 is NOT a reason to skip persistence.) */
     @Cacheable(cacheNames = "om-climate", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetchClimate(String query) {
-        return doFetch(Host.CLIMATE, query);
+        boolean immutable = upstreamCache != null && query != null && !query.isBlank();
+        return l2("climate", query, immutable, Host.CLIMATE);
     }
 
     /**
