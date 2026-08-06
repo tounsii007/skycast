@@ -304,6 +304,11 @@ services:
       NODE_TLS_REJECT_UNAUTHORIZED: ${WEATHERVIO_WARM_TLS_INSECURE:-1}
       BACKEND_ORIGIN: http://api:8080
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
+      # Warm-loop tunables (#2 upstream-load control). Env-overridable via .env so the
+      # Open-Meteo call rate can be dialled without a rebuild. Defaults preserve prior behaviour.
+      WARM_TOP: ${WARM_TOP:-200}
+      WARM_INTERVAL: ${WARM_INTERVAL:-240}
+      WARM_CONCURRENCY: ${WARM_CONCURRENCY:-6}
     depends_on:
       frontend:
         condition: service_healthy
