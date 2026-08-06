@@ -180,20 +180,32 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(weatherSub.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
-  it("sub-page-only native: /<lang>/weather-records/<country> renders the twin, the bare hub rewrites", () => {
-    // weather-records/weather-news/airport-weather have a localized per-place sub-page twin but a
-    // client-localized (English SSR) hub. The bare hub falls through to the un-prefixed rewrite;
-    // the per-place sub-path renders its native localized twin.
-    const bare = proxy(req("/de/weather-records", al("de")));
-    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/weather-records");
+  it("sub-page-only native: /<lang>/weather-news/<topic> renders the twin, the bare hub rewrites", () => {
+    // weather-news/airport-weather have a localized per-place sub-page twin but a client-localized
+    // (English SSR) hub. The bare hub falls through to the un-prefixed rewrite; the per-place
+    // sub-path renders its native localized twin.
+    const bare = proxy(req("/de/weather-news", al("de")));
+    expect(bare.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/weather-news");
 
-    const sub = proxy(req("/de/weather-records/germany", al("de")));
+    const sub = proxy(req("/de/weather-news/heatwave", al("de")));
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
     // faq/outdoor-weather are intentionally NOT sub-page-native yet → their sub-paths still rewrite.
     const faqSub = proxy(req("/de/faq/berlin", al("de")));
     expect(faqSub.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/faq/berlin");
+  });
+
+  it("weather-records is full native now (hub + [country] twin), graduated from sub-page-only", () => {
+    // The hub gained a localized twin (app/[lang]/weather-records/page.tsx), so BOTH the bare hub
+    // and the per-country sub-path render their native twin — neither falls through to the EN rewrite.
+    const hub = proxy(req("/de/weather-records", al("de")));
+    expect(hub.status).toBe(200);
+    expect(hub.headers.get("x-middleware-rewrite")).toBeNull();
+
+    const sub = proxy(req("/de/weather-records/germany", al("de")));
+    expect(sub.status).toBe(200);
+    expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
   it("surf-spots is full native (hub + [slug] twin) and its un-prefixed URL stays EN x-default", () => {

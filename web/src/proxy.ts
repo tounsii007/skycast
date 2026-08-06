@@ -59,6 +59,10 @@ export const SEO_NATIVE = new Set([
   // The countries hub: title/description/heading + FAQ localized in all 33 languages
   // (countries-hub-i18n), so its twin is natively indexable too.
   "weather-countries",
+  // Weather-records: FULL native now that the HUB twin exists (app/[lang]/weather-records/page.tsx,
+  // localized via nav.records + localizedCountry) alongside the per-country [country] twin. Graduated
+  // from SEO_NATIVE_SUBPAGE_ONLY, where it lived while only the leaves had a localized twin.
+  "weather-records",
   // Full native (hub + per-place): the BARE /<lang>/<view> AND the per-place sub-pages
   // (/<lang>/<view>/<slug>) render localized SSR with reciprocal hreflang. climate/<city>,
   // weather-history/<city|date> and weather-compare/<pair> each ship a localized [slug] twin under
@@ -88,7 +92,7 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // These views therefore stay in APP_VIEWS (for the bare hub) and are NOT in SEO_NATIVE.
 // (faq and outdoor-weather also have localized sub-page twins but are intentionally held out —
 // their per-city ×33 index surface is a pending operator decision.)
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-records", "weather-news", "airport-weather"]);
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
