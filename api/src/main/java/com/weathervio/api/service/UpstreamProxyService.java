@@ -3,15 +3,24 @@ package com.weathervio.api.service;
 import com.weathervio.api.exception.UpstreamException;
 import com.weathervio.api.client.OpenMeteoUrls;
 import com.weathervio.api.config.WeathervioProperties;
+import com.weathervio.api.persistence.ArchiveCacheRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Generic same-shape passthrough to upstream providers the Weathervio clients
@@ -64,20 +73,25 @@ public class UpstreamProxyService {
 
     private final RestClient http;
     private final String openMeteoApiKey;
+    /** #3 durable L2 cache for immutable ERA5 archive bodies; null in unit tests (→ upstream only). */
+    private final ArchiveCacheRepository archiveCache;
 
     @Autowired
-    public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props) {
-        this(builder, props.upstream() == null ? null : props.upstream().apiKey());
+    public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props,
+                                ArchiveCacheRepository archiveCache) {
+        this(builder, props.upstream() == null ? null : props.upstream().apiKey(), archiveCache);
     }
 
-    /** Backwards-compatible constructor for focused unit tests (free-tier URLs). */
+    /** Backwards-compatible constructor for focused unit tests (free-tier URLs, no L2 archive cache). */
     public UpstreamProxyService(RestClient.Builder builder) {
-        this(builder, (String) null);
+        this(builder, (String) null, null);
     }
 
-    private UpstreamProxyService(RestClient.Builder builder, String openMeteoApiKey) {
+    private UpstreamProxyService(RestClient.Builder builder, String openMeteoApiKey,
+                                 ArchiveCacheRepository archiveCache) {
         this.http = builder.build();
         this.openMeteoApiKey = openMeteoApiKey;
+        this.archiveCache = archiveCache;
     }
 
     /**
@@ -108,12 +122,60 @@ public class UpstreamProxyService {
      * brief cache is per-replica and lost on restart, which is why a cold archive pull (~5–6 s each)
      * was showing up on every deploy. Keyed by the raw query; only 2xx bodies are cached (a 429/5xx
      * must not be pinned). Same resilience wrappers as {@link #fetch}. */
+    /** An archive end_date older than this is treated as immutable ERA5 (safe to persist forever). */
+    private static final long IMMUTABLE_BEFORE_DAYS = 30;
+    private static final Pattern END_DATE = Pattern.compile("(?:^|&)end_date=(\\d{4}-\\d{2}-\\d{2})");
+
     @Cacheable(cacheNames = "om-archive", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetchArchive(String query) {
-        return doFetch(Host.ARCHIVE, query);
+        // #3 two-level cache: Caffeine L1 (this @Cacheable) → durable Postgres L2 → Open-Meteo. Only
+        // IMMUTABLE ranges (end_date well in the past) are persisted; recent/incomplete ranges keep the
+        // L1-only path since the reanalysis can still revise them. L2 makes each immutable query hit
+        // Open-Meteo at most once ever, and survives api restarts (no cold-cache re-fetch storm).
+        boolean immutable = archiveCache != null && isImmutableArchive(query);
+        String hash = immutable ? sha256(query) : null;
+        if (immutable) {
+            String cached = archiveCache.get(hash);
+            if (cached != null) {
+                return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(cached);
+            }
+        }
+        ResponseEntity<String> res = doFetch(Host.ARCHIVE, query);
+        if (immutable && res.getStatusCode().is2xxSuccessful() && res.getBody() != null) {
+            archiveCache.put(hash, res.getBody());
+        }
+        return res;
+    }
+
+    /** True when the archive query's end_date is old enough that ERA5 no longer revises it. */
+    private static boolean isImmutableArchive(String query) {
+        if (query == null) return false;
+        Matcher m = END_DATE.matcher(query);
+        if (!m.find()) return false;
+        try {
+            LocalDate end = LocalDate.parse(m.group(1));
+            return end.isBefore(LocalDate.now(ZoneOffset.UTC).minusDays(IMMUTABLE_BEFORE_DAYS));
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** SHA-256 hex of the raw query — a short, btree-index-safe primary key for the L2 archive cache. */
+    private static String sha256(String s) {
+        try {
+            byte[] d = MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder(64);
+            for (byte b : d) {
+                sb.append(Character.forDigit((b >> 4) & 0xF, 16));
+                sb.append(Character.forDigit(b & 0xF, 16));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return Integer.toHexString(s.hashCode());
+        }
     }
 
     /**
