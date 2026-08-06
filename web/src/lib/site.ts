@@ -20,7 +20,7 @@ export const SITE_NAME = "Weathervio";
 // is intentionally empty by default — set NEXT_PUBLIC_SITE_ADDRESS to a real postal
 // address before going live (a German §5 TMG imprint legally requires one).
 export const SITE_OPERATOR = process.env.NEXT_PUBLIC_SITE_OPERATOR ?? "Weathervio";
-export const SITE_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "abderrahmen.ridha@gmail.com";
+export const SITE_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@weathervio.com";
 export const SITE_ADDRESS = process.env.NEXT_PUBLIC_SITE_ADDRESS ?? "";
 
 /** Public brand profiles (X/Twitter, Facebook, LinkedIn, Wikidata, …) for the

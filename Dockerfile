@@ -31,6 +31,9 @@ ENV NODE_OPTIONS="--max-old-space-size=6144 --require /app/patch-fetch.cjs"
 # the app then uses its same-origin /api/* proxy routes exclusively.
 ARG NEXT_PUBLIC_WEATHERVIO_API=
 ENV NEXT_PUBLIC_WEATHERVIO_API=$NEXT_PUBLIC_WEATHERVIO_API
+# Public contact email (imprint / contact mailto). NEXT_PUBLIC_* is inlined at build time.
+ARG NEXT_PUBLIC_CONTACT_EMAIL=
+ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
 # SSG build parallelism (next.config reads NEXT_BUILD_CPUS). Default 3 fits a 16 GB
 # builder; drop to 1 on a RAM-constrained one so page-data collection runs in the main
 # process (which honors the 6 GB NODE_OPTIONS cap) instead of ~2 GB-capped worker_threads:
