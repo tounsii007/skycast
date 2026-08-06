@@ -31,20 +31,24 @@ services:
         reservations: { memory: 960M }
   frontend:
     environment:
-      NODE_OPTIONS: --max-old-space-size=896
+      NODE_OPTIONS: --max-old-space-size=1152
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
-        # 1.0→1.5 CPU/replica: full-page render/serialize was CPU-bound (~22 req/s plateau at 1 CPU).
-        # Vertical bump (not a 3rd replica) keeps RAM flat on this tight-free-RAM host. Memory unchanged.
-        limits: { cpus: "1.5", memory: 1152M }
+        # 1.5→2.0 CPU + 1152→1536M/replica (2026-08-06): frontend is the MEASURED bottleneck — CPU hit
+        # the 1.5 cap under load AND RAM ran at ~85-90% of 1152M (OOM/GC-pressure risk). Node heap 896→
+        # 1152 so the tier actually uses the headroom. Budget freed by stopping wetter-getter
+        # (WETTER_GETTER_REPLICAS=0) more than covers it.
+        limits: { cpus: "2.0", memory: 1536M }
         reservations: { memory: 320M }
   backend:
     environment:
-      NODE_OPTIONS: --max-old-space-size=512
+      NODE_OPTIONS: --max-old-space-size=640
     deploy:
       resources:
-        limits: { cpus: "0.6", memory: 640M }
+        # 640→768M + heap 512→640 (2026-08-06): backend ran at ~82% of 640M. Modest bump into the
+        # freed wetter-getter budget for headroom.
+        limits: { cpus: "0.6", memory: 768M }
         reservations: { memory: 224M }
   wetter-getter:
     environment:
