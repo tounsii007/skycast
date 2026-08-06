@@ -25,6 +25,26 @@ afterEach(() => __setBreakerClock(null));
 
 const tick = (ms: number) => (now += ms);
 
+describe("circuits are isolated per family", () => {
+  // The reason this exists: with a commercial key, `air`/`forecast` are on a 5M/mo budget but
+  // `ensemble`/`flood` have no customer-* host and still 429 daily. A shared circuit would let a
+  // flood throttle reject air. Trip `flood` hard; `air` must stay wide open.
+  it("a tripped free family does not block a paid family", () => {
+    for (let i = 0; i < 5; i++) noteUpstreamThrottled(600, "flood");
+    expect(upstreamBlockedMs("flood")).toBeGreaterThan(0);
+    expect(breakerStatus("flood").open).toBe(true);
+    // The paid family never saw a throttle → its circuit is closed.
+    expect(upstreamBlockedMs("air-quality")).toBe(0);
+    expect(breakerStatus("air-quality").open).toBe(false);
+  });
+
+  it("a success on one family leaves another family's open circuit intact", () => {
+    for (let i = 0; i < 5; i++) noteUpstreamThrottled(600, "ensemble");
+    noteUpstreamOk("forecast"); // healthy forecast must not close the ensemble circuit
+    expect(upstreamBlockedMs("ensemble")).toBeGreaterThan(0);
+  });
+});
+
 describe("a passing burst does not trip the circuit", () => {
   it("tolerates throttles below the threshold", () => {
     noteUpstreamThrottled();

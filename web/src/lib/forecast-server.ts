@@ -49,15 +49,15 @@ export async function getForecastDirect(
   // Skip Open-Meteo entirely while the circuit is open: it has already refused us repeatedly, and
   // the attempt costs a full upstream round-trip (up to the 12 s timeout) before we reach the
   // MET Norway fallback that was going to serve this page anyway.
-  if (upstreamBlockedMs() === 0) {
+  if (upstreamBlockedMs("forecast") === 0) {
     try {
       const res = await ssrFetch(url, { revalidate });
       // Collapse per-model keys → blended base keys before the (unchanged) mapper.
       if (res.ok) {
-        noteUpstreamOk();
+        noteUpstreamOk("forecast");
         return withTz(mapRawForecast(blendForecastBody(await res.json()) as RawForecast));
       }
-      if (res.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+      if (res.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")), "forecast");
     } catch {
       /* circuit open / timeout / network → MET Norway below */
     }
@@ -188,7 +188,9 @@ async function ssrFetchRetry(url: string, revalidate: number, label = "upstream"
   // upstream has cut us off for the day — then every attempt, and every backoff between them, is
   // spent to be refused again. This is the SSR half of the same circuit the /api routes use, and
   // it is where the seconds actually went: a cold city page took 10.5 s, a compare page 13.3 s.
-  if (upstreamBlockedMs() > 0) throw new Error(`${label}_cooldown`);
+  // Circuit keyed by `label` (air / history / snow / solar / …) so each single-source SEO family
+  // fails independently — a throttled one never blocks the others.
+  if (upstreamBlockedMs(label) > 0) throw new Error(`${label}_cooldown`);
 
   let lastStatus = "unreachable";
   for (let attempt = 0; attempt < tries; attempt++) {
@@ -196,14 +198,14 @@ async function ssrFetchRetry(url: string, revalidate: number, label = "upstream"
     try {
       const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
-        noteUpstreamOk();
+        noteUpstreamOk(label);
         return res;
       }
       lastStatus = String(res.status);
       if (res.status === 429) {
-        noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+        noteUpstreamThrottled(Number(res.headers.get("retry-after")), label);
         // Re-check: this throttle may have been the one that tripped the circuit.
-        if (upstreamBlockedMs() > 0) break;
+        if (upstreamBlockedMs(label) > 0) break;
       }
     } catch {
       /* circuit_open / timeout → retry */

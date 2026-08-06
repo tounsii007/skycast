@@ -110,6 +110,26 @@ export function applyOpenMeteoKey(url: string): string {
   }
 }
 
+/** The Open-Meteo family a URL targets, used to key the per-family circuit breaker so a free-tier
+ *  family (ensemble / flood — no customer-* host) can't trip the circuit for the paid families
+ *  (forecast / air-quality / archive / …). Works for both the backend-proxied form
+ *  (`…/api/v1/om/<family>`) and a direct host (`<family>-api.open-meteo.com`, or the bare
+ *  `api.open-meteo.com` = forecast). Anything else → "default" (its own shared bucket). */
+export function omFamily(url: string): string {
+  try {
+    const u = new URL(url);
+    const viaBackend = u.pathname.match(/\/api\/v1\/om\/([a-z-]+)/i);
+    if (viaBackend) return viaBackend[1].toLowerCase();
+    const h = u.hostname;
+    if (h === "api.open-meteo.com") return "forecast";
+    const m = h.match(/^(?:customer-)?([a-z-]+)-api\.open-meteo\.com$/i);
+    if (m) return m[1].toLowerCase();
+  } catch {
+    /* not a parseable URL — fall through */
+  }
+  return "default";
+}
+
 /** Wall-clock budget for a single upstream call before we give up with a 504. */
 export const UPSTREAM_TIMEOUT_MS = 12_000;
 
@@ -181,8 +201,10 @@ export async function proxyJson(
   const composed = signal ? anySignal([signal, timeout]) : timeout;
 
   // While the circuit is open the upstream has told us, repeatedly, that it will refuse us.
-  // Answering instantly beats spending the round-trip to hear it again.
-  const blocked = upstreamBlockedMs();
+  // Answering instantly beats spending the round-trip to hear it again. Keyed per family so a
+  // throttled free family (ensemble / flood) never short-circuits a paid one (air / forecast).
+  const family = omFamily(url);
+  const blocked = upstreamBlockedMs(family);
   if (blocked > 0) {
     return new Response(errBody("rate_limited"), {
       status: 429,
@@ -201,9 +223,9 @@ export async function proxyJson(
     return jsonError("upstream_unreachable", 502);
   }
 
-  if (res.ok) noteUpstreamOk();
+  if (res.ok) noteUpstreamOk(family);
   if (res.status === 429) {
-    noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+    noteUpstreamThrottled(Number(res.headers.get("retry-after")), family);
     // Surface the throttle (and any Retry-After) so the client's existing
     // backoff-retry treats it exactly as it did the direct call.
     const ra = res.headers.get("retry-after");
@@ -333,8 +355,10 @@ export async function proxyJsonResilient(
   let res: Response | undefined;
   let errName: string | undefined;
   // Circuit open → don't spend the round-trip. Fall straight through to the stale net below,
-  // which is exactly what we would have done after the upstream refused us anyway.
-  const blocked = upstreamBlockedMs();
+  // which is exactly what we would have done after the upstream refused us anyway. Per-family
+  // (see omFamily) so ensemble/flood throttles stay off the paid families' circuits.
+  const family = omFamily(url);
+  const blocked = upstreamBlockedMs(family);
   if (blocked === 0) {
     try {
       res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
@@ -343,8 +367,8 @@ export async function proxyJsonResilient(
       // A real client cancel: the caller is gone, so there's nothing to serve.
       if (errName === "AbortError" && signal?.aborted) return jsonError("aborted", 504);
     }
-    if (res?.ok) noteUpstreamOk();
-    else if (res?.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")));
+    if (res?.ok) noteUpstreamOk(family);
+    else if (res?.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")), family);
   }
 
   // --- success: cache + return live ---
