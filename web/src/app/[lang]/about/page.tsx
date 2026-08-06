@@ -20,7 +20,7 @@ export default async function LocalizedAboutViewPage({ params }: { params: Promi
   return (
     <div className="space-y-5 pb-6">
       <AboutView />
-      <LegalLinks current="about" />
+      <LegalLinks current="about" lang={lang} />
     </div>
   );
 }

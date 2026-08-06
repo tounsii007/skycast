@@ -20,7 +20,7 @@ export default async function LocalizedPrivacyViewPage({ params }: { params: Pro
   return (
     <div className="space-y-5 pb-6">
       <PrivacyView />
-      <LegalLinks current="privacy" />
+      <LegalLinks current="privacy" lang={lang} />
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default async function LocalizedImprintViewPage({ params }: { params: Pro
   return (
     <div className="space-y-5 pb-6">
       <ImprintView />
-      <LegalLinks current="imprint" />
+      <LegalLinks current="imprint" lang={lang} />
     </div>
   );
 }

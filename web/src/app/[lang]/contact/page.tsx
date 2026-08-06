@@ -20,7 +20,7 @@ export default async function LocalizedContactViewPage({ params }: { params: Pro
   return (
     <div className="space-y-5 pb-6">
       <ContactView />
-      <LegalLinks current="contact" />
+      <LegalLinks current="contact" lang={lang} />
     </div>
   );
 }

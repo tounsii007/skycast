@@ -260,7 +260,9 @@ function InfoMenu() {
             {items.map((it) => (
               <Link
                 key={it.href}
-                href={it.href}
+                // Keep the visitor in their language: prefix the legal routes with the active
+                // locale (/de/contact, …) instead of dropping them onto the English canonical.
+                href={localePath(it.href, code)}
                 role="menuitem"
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-veil hover:text-ink"
