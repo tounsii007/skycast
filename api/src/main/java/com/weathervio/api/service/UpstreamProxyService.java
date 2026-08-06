@@ -54,6 +54,11 @@ public class UpstreamProxyService {
         }
     }
 
+    /** #6 Concurrency cap on the heavy, un-keyable ENSEMBLE upstream: ensemble-api has NO
+     *  customer-* host, so a paid key can't lift its 429 ceiling. This bounds simultaneous in-flight
+     *  ensemble calls so a crawl/warm burst can't open dozens at once and trip the shared quota. */
+    private static final java.util.concurrent.Semaphore ENSEMBLE_GATE = new java.util.concurrent.Semaphore(4);
+
     private final RestClient http;
     private final String openMeteoApiKey;
 
@@ -134,6 +139,47 @@ public class UpstreamProxyService {
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetchAirPass(String query) {
         return doFetch(Host.AIR_QUALITY, query);
+    }
+
+    /**
+     * Cached + concurrency-capped ENSEMBLE passthrough (#4/#6). Ensemble members (the long-range
+     * confidence cone, flood/river seasonal outlook) refresh only a few times a day, so a multi-hour
+     * cache (om-ensemble) de-dupes the HEAVY responses across renders and both frontend replicas.
+     * ensemble-api has NO customer-* host → a paid key can't lift its 429 ceiling, so a small
+     * semaphore ({@link #ENSEMBLE_GATE}) caps in-flight ensemble calls; on saturation it sheds with a
+     * 503 (the client degrades) instead of piling threads onto the throttled upstream. Only 2xx cached. */
+    @Cacheable(cacheNames = "om-ensemble", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchEnsemble(String query) {
+        boolean acquired;
+        try {
+            acquired = ENSEMBLE_GATE.tryAcquire(6, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return ResponseEntity.status(503).body("{\"error\":\"interrupted\"}");
+        }
+        if (!acquired) {
+            return ResponseEntity.status(503).body("{\"error\":\"ensemble_busy\"}");
+        }
+        try {
+            return doFetch(Host.ENSEMBLE, query);
+        } finally {
+            ENSEMBLE_GATE.release();
+        }
+    }
+
+    /**
+     * Cached MARINE passthrough (#4). Wave/marine data changes slowly, so a short TTL (om-marine)
+     * de-dupes the bursty beach/surf renders into one upstream call — marine-api is easily throttled
+     * (it showed 429s under the warm+crawl load). Only 2xx bodies cached. */
+    @Cacheable(cacheNames = "om-marine", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchMarine(String query) {
+        return doFetch(Host.MARINE, query);
     }
 
     /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain

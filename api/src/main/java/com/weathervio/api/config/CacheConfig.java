@@ -37,6 +37,15 @@ public class CacheConfig {
         register(mgr, "om-forecast-pass", c.forecastPass());
         // Air-quality passthrough (pollen source) — short TTL, de-dupes bursty renders.
         register(mgr, "om-air-pass", c.airPass());
+        // Ensemble passthrough (#4) — members refresh only a few times/day; a multi-hour TTL de-dupes
+        // the HEAVY long-range/flood/river renders across replicas. ensemble-api has no customer-* host,
+        // so caching (not a paid key) is the only lever. Bounded size keeps the big bodies off the heap.
+        mgr.registerCustomCache("om-ensemble", Caffeine.newBuilder()
+                .expireAfterWrite(Duration.ofHours(3)).maximumSize(150).recordStats().build());
+        // Marine passthrough (#4) — waves change slowly; short TTL de-dupes bursty beach/surf renders
+        // so fewer requests hit the easily-throttled marine-api quota.
+        mgr.registerCustomCache("om-marine", Caffeine.newBuilder()
+                .expireAfterWrite(Duration.ofMinutes(30)).maximumSize(400).recordStats().build());
         return mgr;
     }
 

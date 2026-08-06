@@ -47,9 +47,9 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/om/marine")
-    @Operation(summary = "Open-Meteo marine passthrough")
+    @Operation(summary = "Open-Meteo marine passthrough (short-TTL cached — de-dupes beach/surf renders)")
     public ResponseEntity<String> marine(HttpServletRequest request) {
-        return json(proxy.fetch(Host.MARINE, request.getQueryString()));
+        return json(proxy.fetchMarine(request.getQueryString()));
     }
 
     @GetMapping("/om/archive")
@@ -59,9 +59,9 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/om/ensemble")
-    @Operation(summary = "Open-Meteo ensemble passthrough")
+    @Operation(summary = "Open-Meteo ensemble passthrough (multi-hour cached + concurrency-capped)")
     public ResponseEntity<String> ensemble(HttpServletRequest request) {
-        return json(proxy.fetch(Host.ENSEMBLE, request.getQueryString()));
+        return json(proxy.fetchEnsemble(request.getQueryString()));
     }
 
     @GetMapping("/om/geocoding")
