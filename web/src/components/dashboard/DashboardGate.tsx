@@ -38,6 +38,10 @@ export function DashboardGate({ children }: { children: ReactNode }) {
     );
   }
 
-  if (error) return <ErrorState onRetry={retry} className="min-h-[60vh]" />;
+  // No cached forecast to fall back on: show a COMPACT, recoverable error card — never a
+  // 60vh black void. A transient upstream hiccup (e.g. an Open-Meteo 429) then reads as a
+  // small "couldn't load, retry" chip, and the page's SSR content below stays visible,
+  // instead of a huge empty gap that reads as a broken page.
+  if (error) return <ErrorState onRetry={retry} className="min-h-[220px]" />;
   return <>{children}</>;
 }
