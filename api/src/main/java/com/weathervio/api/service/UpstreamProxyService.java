@@ -34,6 +34,9 @@ public class UpstreamProxyService {
         MARINE("https://marine-api.open-meteo.com/v1/marine", true),
         ARCHIVE("https://archive-api.open-meteo.com/v1/archive", true),
         ENSEMBLE("https://ensemble-api.open-meteo.com/v1/ensemble", true),
+        FLOOD("https://flood-api.open-meteo.com/v1/flood", true),
+        CLIMATE("https://climate-api.open-meteo.com/v1/climate", true),
+        SATELLITE("https://satellite-api.open-meteo.com/v1/archive", true),
         GEOCODING("https://geocoding-api.open-meteo.com/v1/search", true),
         // Other keyless providers
         MET_NO("https://api.met.no/weatherapi/locationforecast/2.0/compact"),
@@ -54,10 +57,10 @@ public class UpstreamProxyService {
         }
     }
 
-    /** #6 Concurrency cap on the heavy, un-keyable ENSEMBLE upstream: ensemble-api has NO
-     *  customer-* host, so a paid key can't lift its 429 ceiling. This bounds simultaneous in-flight
-     *  ensemble calls so a crawl/warm burst can't open dozens at once and trip the shared quota. */
-    private static final java.util.concurrent.Semaphore ENSEMBLE_GATE = new java.util.concurrent.Semaphore(4);
+    /** #6 Concurrency cap shared by the heavy, un-keyable upstreams (ENSEMBLE + FLOOD/GloFAS): neither
+     *  has a customer-* host, so a paid key can't lift their 429 ceiling. This bounds simultaneous
+     *  in-flight heavy calls so a crawl/warm burst can't open dozens at once and trip the shared quota. */
+    private static final java.util.concurrent.Semaphore HEAVY_GATE = new java.util.concurrent.Semaphore(4);
 
     private final RestClient http;
     private final String openMeteoApiKey;
@@ -146,7 +149,7 @@ public class UpstreamProxyService {
      * confidence cone, flood/river seasonal outlook) refresh only a few times a day, so a multi-hour
      * cache (om-ensemble) de-dupes the HEAVY responses across renders and both frontend replicas.
      * ensemble-api has NO customer-* host → a paid key can't lift its 429 ceiling, so a small
-     * semaphore ({@link #ENSEMBLE_GATE}) caps in-flight ensemble calls; on saturation it sheds with a
+     * semaphore ({@link #HEAVY_GATE}) caps in-flight ensemble calls; on saturation it sheds with a
      * 503 (the client degrades) instead of piling threads onto the throttled upstream. Only 2xx cached. */
     @Cacheable(cacheNames = "om-ensemble", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
@@ -155,7 +158,7 @@ public class UpstreamProxyService {
     public ResponseEntity<String> fetchEnsemble(String query) {
         boolean acquired;
         try {
-            acquired = ENSEMBLE_GATE.tryAcquire(6, java.util.concurrent.TimeUnit.SECONDS);
+            acquired = HEAVY_GATE.tryAcquire(6, java.util.concurrent.TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return ResponseEntity.status(503).body("{\"error\":\"interrupted\"}");
@@ -166,7 +169,7 @@ public class UpstreamProxyService {
         try {
             return doFetch(Host.ENSEMBLE, query);
         } finally {
-            ENSEMBLE_GATE.release();
+            HEAVY_GATE.release();
         }
     }
 
@@ -180,6 +183,55 @@ public class UpstreamProxyService {
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetchMarine(String query) {
         return doFetch(Host.MARINE, query);
+    }
+
+    /**
+     * Cached + concurrency-capped FLOOD (GloFAS river-discharge) passthrough (#4/#6). GloFAS refreshes
+     * about once a day, so a multi-hour cache de-dupes the flood-risk/river-weather renders. Like
+     * ensemble, flood-api has NO customer-* host, so it shares {@link #HEAVY_GATE} and sheds with 503
+     * on saturation. Only 2xx bodies cached. */
+    @Cacheable(cacheNames = "om-flood", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchFlood(String query) {
+        boolean acquired;
+        try {
+            acquired = HEAVY_GATE.tryAcquire(6, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return ResponseEntity.status(503).body("{\"error\":\"interrupted\"}");
+        }
+        if (!acquired) {
+            return ResponseEntity.status(503).body("{\"error\":\"flood_busy\"}");
+        }
+        try {
+            return doFetch(Host.FLOOD, query);
+        } finally {
+            HEAVY_GATE.release();
+        }
+    }
+
+    /**
+     * Cached CLIMATE (CMIP6 projection) passthrough (#4). The multi-model climate projections are
+     * effectively static per model release, so a long TTL keeps the /climate-risk renders off the
+     * upstream almost entirely. Only 2xx bodies cached. */
+    @Cacheable(cacheNames = "om-climate", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchClimate(String query) {
+        return doFetch(Host.CLIMATE, query);
+    }
+
+    /**
+     * Cached SATELLITE (archive) passthrough (#4). Short TTL — de-dupes bursty renders. Only 2xx cached. */
+    @Cacheable(cacheNames = "om-satellite", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchSatellite(String query) {
+        return doFetch(Host.SATELLITE, query);
     }
 
     /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain

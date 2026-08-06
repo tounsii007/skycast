@@ -46,6 +46,16 @@ public class CacheConfig {
         // so fewer requests hit the easily-throttled marine-api quota.
         mgr.registerCustomCache("om-marine", Caffeine.newBuilder()
                 .expireAfterWrite(Duration.ofMinutes(30)).maximumSize(400).recordStats().build());
+        // Flood/GloFAS passthrough (#4) — river discharge refreshes ~daily; multi-hour TTL de-dupes
+        // the flood-risk/river-weather renders. No customer-* host, so caching is the only lever.
+        mgr.registerCustomCache("om-flood", Caffeine.newBuilder()
+                .expireAfterWrite(Duration.ofHours(3)).maximumSize(200).recordStats().build());
+        // CMIP6 climate projections (#4) — effectively static per model release → long TTL.
+        mgr.registerCustomCache("om-climate", Caffeine.newBuilder()
+                .expireAfterWrite(Duration.ofHours(24)).maximumSize(300).recordStats().build());
+        // Satellite archive passthrough (#4) — short TTL de-dupes bursty renders.
+        mgr.registerCustomCache("om-satellite", Caffeine.newBuilder()
+                .expireAfterWrite(Duration.ofMinutes(5)).maximumSize(64).recordStats().build());
         return mgr;
     }
 

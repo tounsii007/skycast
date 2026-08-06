@@ -64,6 +64,24 @@ public class UpstreamProxyController {
         return json(proxy.fetchEnsemble(request.getQueryString()));
     }
 
+    @GetMapping("/om/flood")
+    @Operation(summary = "Open-Meteo flood/GloFAS passthrough (multi-hour cached + concurrency-capped)")
+    public ResponseEntity<String> flood(HttpServletRequest request) {
+        return json(proxy.fetchFlood(request.getQueryString()));
+    }
+
+    @GetMapping("/om/climate")
+    @Operation(summary = "Open-Meteo CMIP6 climate-projection passthrough (long-TTL cached)")
+    public ResponseEntity<String> climate(HttpServletRequest request) {
+        return json(proxy.fetchClimate(request.getQueryString()));
+    }
+
+    @GetMapping("/om/satellite")
+    @Operation(summary = "Open-Meteo satellite archive passthrough (short-TTL cached)")
+    public ResponseEntity<String> satellite(HttpServletRequest request) {
+        return json(proxy.fetchSatellite(request.getQueryString()));
+    }
+
     @GetMapping("/om/geocoding")
     @Operation(summary = "Open-Meteo geocoding passthrough")
     public ResponseEntity<String> geocoding(HttpServletRequest request) {
