@@ -17,13 +17,14 @@ services:
         limits: { cpus: "1.0", memory: 2304M }
         reservations: { memory: 1792M }
   # Redis ISR cache — maxmemory + overhead; LRU-bounded so it can't exceed this. 512M thrashed hard
-  # in prod (553k evictions/17h, ~34% hit rate → warm pages re-rendered + Open-Meteo re-fetched),
-  # so REDIS_MAXMEMORY raised to 1gb (.env) with the container at 1280M (1024 + LRU/frag overhead).
-  # The budget was freed by stopping wetter-getter. Tune REDIS_MAXMEMORY on a smaller box.
+  # (553k evictions/17h, 34% hit); 1gb helped (evictions -80%, hit 44%) but still ran 100% full and
+  # evicted ~6.3k/h with frag_ratio<1 (spilling to swap). Raised to REDIS_MAXMEMORY=1536mb (.env) with
+  # the container at 1920M (1536 + ~25% LRU/frag/buffer headroom). Budget freed by stopping
+  # wetter-getter. Tune REDIS_MAXMEMORY on a smaller box.
   redis:
     deploy:
       resources:
-        limits: { cpus: "0.3", memory: 1280M }
+        limits: { cpus: "0.3", memory: 1920M }
         reservations: { memory: 96M }
   api:
     deploy:
