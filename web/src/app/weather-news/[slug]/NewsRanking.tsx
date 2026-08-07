@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
+import { tempColor } from "@/lib/units";
+
+const windColor = (w: number) => (w >= 50 ? ACCENTS.bad : w >= 35 ? ACCENTS.warn : w >= 20 ? ACCENTS.mod : ACCENTS.teal);
 
 export interface NewsRow {
   name: string;
@@ -69,6 +72,11 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "
   const isWind = metric === "wind";
   // Extreme thresholds trigger the red, blinking alarm.
   const alarm = (r: NewsRow) => (isWind ? r.wind >= 50 : r.temp >= 33);
+  // Bar domain for the lead-value column (so the ranking reads as a chart, not just numbers).
+  const vals = rows.map((r) => (isWind ? r.wind : r.temp));
+  const vMax = Math.max(...vals), vMin = Math.min(...vals);
+  const span = Math.max(1, vMax - vMin);
+  const barPct = (v: number) => 15 + ((v - vMin) / span) * 85;
 
   return (
     <section className="overflow-hidden rounded-3xl glass" aria-label={isWind ? h.windiest : h.hottest}>
@@ -99,13 +107,18 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "
                 <td className="hidden px-2 py-2.5 text-ink-dim sm:table-cell">{conditionLabel(weatherInfo(r.code).kind, lc)}</td>
                 <td className="hidden px-2 py-2.5 text-right tnum text-ink-soft md:table-cell">{round(r.tempMax)}° / {round(r.tempMin)}°</td>
                 <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{round(r.wind)} km/h</td>
-                <td className="py-2.5 pl-2 pr-5 text-right">
-                  <span
-                    className={`tnum font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
-                    style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? (isWind ? ACCENTS.warn : ACCENTS.bad) : undefined }}
-                  >
-                    {lead}
-                  </span>
+                <td className="py-2.5 pl-2 pr-5">
+                  <div className="flex items-center justify-end gap-2">
+                    <span className="relative hidden h-2 w-14 shrink-0 overflow-hidden rounded-full bg-white/[0.06] sm:block lg:w-20">
+                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(isWind ? r.wind : r.temp)}%`, background: isWind ? windColor(r.wind) : tempColor(r.temp) }} />
+                    </span>
+                    <span
+                      className={`tnum w-16 text-right font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
+                      style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? (isWind ? ACCENTS.warn : ACCENTS.bad) : undefined }}
+                    >
+                      {lead}
+                    </span>
+                  </div>
                 </td>
               </tr>
             );
