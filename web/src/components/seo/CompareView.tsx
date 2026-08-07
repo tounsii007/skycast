@@ -12,6 +12,7 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { tstr } from "@/lib/i18n-server";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { useLocation } from "@/lib/location-context";
@@ -180,7 +181,7 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
     return cs && city ? `${cs}_${city}` : city;
   };
   const go = (an: string, acc: string, bn: string, bcc: string) =>
-    router.push(`/weather-compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`);
+    router.push(localePath(`/weather-compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`, code));
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { localizedCity } from "@/lib/place-i18n";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
@@ -63,7 +64,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
     // /compare has NO localized ([lang]) route — the detail page is a single canonical
     // surface. Route to the unprefixed /compare/<slug> so a non-English user's "compare my
     // city" click doesn't land on a /<lang>/compare 404.
-    router.push(`/weather-compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+    router.push(localePath(`/weather-compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`, code));
   };
 
   return (
