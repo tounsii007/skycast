@@ -4,7 +4,7 @@
 // hasSurfSpotLocale), mirroring the summit / beach hubs.
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ViewHero } from "@/components/seo/ViewHero";
+import { SurfWaveHero } from "@/components/seo/SurfWaveHero";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { SURF_SPOTS } from "@/lib/seo/surf-spots";
 import { surfRegionLinks } from "@/lib/seo/surf-region";
@@ -68,7 +68,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
         <span className="text-ink-soft">{p("surfspot.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.hubH1")} summary={p("surfspot.hubTagline")} dir={rtl ? "rtl" : "ltr"} />
+      <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.hubH1")} summary={p("surfspot.hubTagline")} dir={rtl ? "rtl" : "ltr"} />
 
       <section className="rounded-3xl glass p-5">
         <p className="max-w-3xl text-[13px] leading-relaxed text-ink-dim">{p("surfspot.hubIntro")}</p>
