@@ -386,7 +386,43 @@ export async function localizableSet(): Promise<Set<string>> {
  *  - the uniformly-translated families already in the localizable set (country,
  *    best-weather/<country>, top cities) carry ALL SEO languages (pathHreflang).
  */
+// The homepage + the static hubs that have a self-canonical /<lang><path> twin in EVERY SEO
+// language and emit the COMPLETE pathHreflang cluster on-page (verified against the live HTML).
+// These paths were falling through to `null` below, so the sitemap shipped the site's most
+// authoritative URLs with NO hreflang annotation — exactly the pages where Google most needs the
+// signal to serve a searcher their own language (e.g. show /de, not the English root, on de-DE).
+// Mirror each page's on-page cluster EXACTLY (pathHreflang → en + x-default at the bare EN path,
+// plus /<lang><path> for all SEO languages).
+//   DELIBERATELY EXCLUDED: the bare /climate, /weather-history, /flood-risk, /river-weather hubs —
+//   their EN pages emit no on-page hreflang, so advertising alternates here would be non-reciprocal
+//   and Google would drop the whole cluster. (Their per-city DETAIL pages are handled by the rules
+//   inside sitemapHreflang, which gate on each family's own translated-locale set.)
+const LOCALIZED_STATIC_HUBS = new Set<string>([
+  "/weather-map",
+  "/weather-map-forecast",
+  "/travel-weather",
+  "/professional-weather",
+  "/weather-copilot",
+  "/hourly-weather",
+  "/aviation-weather",
+  "/severe-weather",
+  "/long-range-forecast",
+  "/weather-compare",
+  "/weather-countries",
+  "/weather-cities",
+  "/climate-risk",
+  "/about",
+  "/privacy",
+  "/imprint",
+  "/contact",
+]);
+
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
+  // Homepage: pass the EMPTY EN path (not "/"), so the alternates are `${siteUrl}` and
+  // `${siteUrl}/<lang>` — matching the `/` route's on-page cluster exactly. pathHreflang("/")
+  // would append a trailing slash (`${siteUrl}/de/`) and desync from the page.
+  if (path === "/") return pathHreflang("", siteUrl);
+  if (LOCALIZED_STATIC_HUBS.has(path)) return pathHreflang(path, siteUrl);
   if (path === "/beach-weather" || path === "/ski-weather" || path === "/best-time-to-visit")
     return localizedHreflang(path, siteUrl, hasHubLocale);
   if (path.startsWith("/beach-weather/")) return localizedHreflang(path, siteUrl, hasBeachLocale);

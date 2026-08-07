@@ -21,6 +21,7 @@ vi.mock("@/lib/db/seo", () => ({
     Array.from({ length: Math.min(n, 20) }, (_, i) => ({
       name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
     })),
+  looseCitySlug: async (c: { slug: string }) => c.slug,
 }));
 
 import {
@@ -63,6 +64,43 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     expect(rootLangs).toContain("x-default");
     expect(detailLangs).toContain("x-default");
   });
+
+  // Regression: the homepage and the fully-localized static hubs used to fall through to `null`,
+  // so the sitemap shipped the site's most authoritative URLs with no hreflang — the one place
+  // Google most needs it to serve a searcher their own-language result instead of the English root.
+  it("homepage carries the full cluster at the BARE path (no trailing slash)", async () => {
+    const h = (await sitemapHreflang("/", URL))!;
+    expect(h).not.toBeNull();
+    // en + x-default point at the bare origin, never `${URL}/` — matching the `/` route on-page.
+    expect(h["x-default"]).toBe(URL);
+    expect(h["en"]).toBe(URL);
+    expect(h["de"]).toBe(`${URL}/de`);
+    // Every SEO language present, none with a stray trailing slash.
+    for (const [lang, url] of Object.entries(h)) {
+      if (lang === "x-default" || lang === "en") continue;
+      expect(url).toBe(`${URL}/${lang}`);
+    }
+  });
+
+  it.each(["/weather-map", "/travel-weather", "/weather-countries", "/climate-risk", "/about", "/contact"])(
+    "static hub %s carries the full pathHreflang cluster (was null before)",
+    async (path) => {
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(h).not.toBeNull();
+      expect(h["x-default"]).toBe(`${URL}${path}`);
+      expect(h["en"]).toBe(`${URL}${path}`);
+      expect(h["de"]).toBe(`${URL}/de${path}`);
+    },
+  );
+
+  // The bare hubs whose EN page emits NO on-page hreflang must STAY null — advertising alternates
+  // the page doesn't reciprocate would make Google drop the whole cluster.
+  it.each(["/climate", "/weather-history", "/flood-risk", "/river-weather"])(
+    "non-reciprocal bare hub %s stays null",
+    async (path) => {
+      expect(await sitemapHreflang(path, URL)).toBeNull();
+    },
+  );
 });
 
 describe("categoryChunkCount — chunk boundary maths", () => {
