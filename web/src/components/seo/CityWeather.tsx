@@ -593,7 +593,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <header>
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
-          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+          <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </header>
 
         {/* Variant tabs — active state + a back-link to the overview. */}
@@ -685,7 +685,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {variant === "14-days" && (
           <>
-            <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{detail14}</p>
+            <p data-speakable className="text-sm leading-relaxed text-ink-soft">{detail14}</p>
             <section className="rounded-3xl glass p-5">
               <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -793,7 +793,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           </section>
         )}
 
-        {vProvenance && <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{vProvenance}</p>}
+        {vProvenance && <p className="text-xs leading-relaxed text-ink-soft">{vProvenance}</p>}
 
         <AdBanner />
 
@@ -843,7 +843,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
-          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+          <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
 
@@ -1063,9 +1063,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           Climate intro · quick-facts · data provenance · notable insights. Kept for SEO /
           answer-engines (distinguishing prose + machine-extractable facts) but placed last so a
           visitor never scrolls past text to reach the weather. All blocks are localized and
-          responsive (max-w-3xl prose; the facts grid is 2→3→5 columns by breakpoint). */}
+          responsive (prose; the facts grid is 2→3→5 columns by breakpoint). */}
       {climateText && (
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{climateText}</p>
+        <p data-speakable className="text-sm leading-relaxed text-ink-soft">{climateText}</p>
       )}
 
       {factsLabels && today && (
@@ -1079,7 +1079,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       )}
 
       {provenance && (
-        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{provenance}</p>
+        <p className="text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
 
       {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
