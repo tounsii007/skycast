@@ -20,6 +20,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { WarmingStripes } from "@/components/seo/WarmingStripes";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 const round = (n: number) => Math.round(n);
@@ -243,7 +244,12 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       {trend && (
         <section className="rounded-3xl glass p-5" aria-label={p("climate.city.warmingTrend")}>
           <h2 className="text-sm font-semibold text-ink">{p("climate.city.warmingTrend")}</h2>
-          <p className="mt-1 max-w-3xl text-sm text-ink-soft">
+          {trend.annualMeans.length > 2 && (
+            <div className="mt-3">
+              <WarmingStripes stripes={trend.annualMeans} ariaLabel={p("climate.city.warmingTrend")} firstLabel={String(trend.firstYear)} lastLabel={String(trend.lastYear)} />
+            </div>
+          )}
+          <p className="mt-3 max-w-3xl text-sm text-ink-soft">
             {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
           </p>
           <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-white/15 transition hover:bg-white/15">
