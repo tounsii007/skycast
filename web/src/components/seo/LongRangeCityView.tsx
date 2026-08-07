@@ -8,7 +8,6 @@ import { cityDataRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
-import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { tempColor, fmtNum } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
@@ -19,7 +18,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
-import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 const round = (n: number) => Math.round(n);
@@ -92,7 +91,15 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     );
   }
 
-  const bars = lr.days.map((d) => ({ label: dDow(d.date, bcp), value: round(d.tempMax), color: tempColor(d.tempMax) }));
+  const rangeDays = lr.days.map((d) => ({
+    label: dDow(d.date, bcp),
+    sublabel: dShort(d.date, bcp),
+    high: round(d.tempMax),
+    low: round(d.tempMin),
+    highLabel: `${num(d.tempMax)}°`,
+    lowLabel: `${num(d.tempMin)}°`,
+    precipLabel: `${num(d.precipProb)}%`,
+  }));
   const outlookMean = lr.outlook.length ? round(lr.outlook.reduce((a, w) => a + w.normalMeanC, 0) / lr.outlook.length) : null;
   const summary =
     s("summaryBase", { city: cityLoc, country, forecastTo: dShort(lr.forecastTo, bcp) }) +
@@ -130,37 +137,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
-      <section className="rounded-3xl glass p-5" aria-label={s("forecastHigh")}>
-        <h2 className="text-sm font-semibold text-ink">{s("forecastHigh")}</h2>
-        <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
-      </section>
-
       <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>
         <h2 className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[440px] text-sm">
-            <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-dim">
-                <th className="pb-2 font-semibold">{s("thDay")}</th>
-                <th className="pb-2 font-semibold">{s("thConditions")}</th>
-                <th className="pb-2 text-right font-semibold">{s("thHigh")}</th>
-                <th className="pb-2 text-right font-semibold">{s("thLow")}</th>
-                <th className="pb-2 text-right font-semibold">{s("thRain")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {lr.days.map((d) => (
-                <tr key={d.date}>
-                  <td className="py-2 text-ink">{dDow(d.date, bcp)} {dShort(d.date, bcp)}</td>
-                  <td className="py-2 text-ink-soft">{conditionLabel(weatherInfo(d.code).kind, lang)}</td>
-                  <td className="tnum py-2 text-right font-medium" style={{ color: tempColor(d.tempMax) }}>{num(d.tempMax)} °C</td>
-                  <td className="tnum py-2 text-right text-ink-soft">{num(d.tempMin)} °C</td>
-                  <td className="tnum py-2 text-right text-ink-soft">{num(d.precipProb)} %</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <div className="mt-4"><DayRangeChart days={rangeDays} ariaLabel={s("dayByDay")} /></div>
       </section>
 
       <AdInArticle />
@@ -171,7 +150,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
           <p className="mt-1 max-w-3xl text-sm text-ink-soft">{s("outlookNote", { city: cityLoc })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {lr.outlook.map((w) => (
-              <div key={w.from} className="inset-surface rounded-2xl px-3 py-3">
+              <div key={w.from} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
+                <span className="absolute inset-x-0 top-0 h-1" style={{ background: tempColor(w.normalMeanC) }} aria-hidden="true" />
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
                 <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempColor(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
                 <dd className="text-[10px] text-ink-dim">{s("outlookRain", { mm: num(w.normalPrecipMm) })}</dd>
