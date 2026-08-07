@@ -19,6 +19,7 @@ import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, faqLd, jsonLdScri
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
+import { RecordsRanking } from "@/components/seo/RecordsRanking";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const RECORDS_N = 50;
@@ -176,22 +177,20 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       <AdInArticle />
 
       <section className="rounded-3xl glass p-5" aria-label={p("records.byTemp")}>
-        <h2 className="text-sm font-semibold text-ink">{p("records.byTemp")}</h2>
-        <ol className="mt-3 divide-y divide-white/5">
-          {ranked.slice(0, 20).map((r, i) => {
-            const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
-            return (
-              <li key={r.name} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.025, 0.5)}s` }}>
-                <Link href={`${prefix}/weather/${cs}/${r.slug}`} className="group -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-white/[0.035]">
-                  <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{num(i + 1)}</span>
-                  <span className="flex-1 truncate text-ink group-hover:text-brand">{localizedCity(r.name, lang)}</span>
-                  <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, lang)}</span>
-                  <span className="tnum w-12 text-right font-medium text-ink">{num(r.temp)} °C</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+        <h2 className="mb-3 text-sm font-semibold text-ink">{p("records.byTemp")}</h2>
+        <RecordsRanking
+          ariaLabel={p("records.byTemp")}
+          min={coldest.temp}
+          max={hottest.temp}
+          rows={ranked.slice(0, 20).map((r, i) => ({
+            city: localizedCity(r.name, lang),
+            cond: conditionLabel(weatherInfo(r.code).kind, lang),
+            temp: r.temp,
+            tempLabel: `${num(r.temp)}°`,
+            href: `${prefix}/weather/${cs}/${r.slug}`,
+            rankLabel: num(i + 1),
+          }))}
+        />
       </section>
 
       <section className="rounded-3xl glass p-5" aria-label={p("records.allTime")}>
