@@ -76,12 +76,14 @@ export default async function OutlookPage({
       ) : (
         <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
       )}
-      <ViewIntro view="outlook" />
+      {/* The interactive outlook comes FIRST — a visitor sees the map/heatmap without scrolling
+          past the description; the evergreen intro prose moves below the FAQ. */}
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       {/* Ad — below the country outlook heatmap + day cards, never over the map. */}
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="outlook" />
+      <ViewIntro view="outlook" />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks current={slug?.[0]} />
       <ViewExplore view="outlook" />

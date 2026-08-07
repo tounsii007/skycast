@@ -57,11 +57,12 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       ) : (
         <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" lang={lang} />
       )}
-      <ViewIntro view="outlook" lang={lang} />
+      {/* Interactive outlook FIRST (no scrolling past prose); the intro moves below the FAQ. */}
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="outlook" lang={lang} />
+      <ViewIntro view="outlook" lang={lang} />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks lang={lang} current={slug?.[0]} />
       <ViewExplore view="outlook" lang={lang} />
