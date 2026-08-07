@@ -374,6 +374,19 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <section className="rounded-3xl glass p-5">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
         <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: clim.baseline })}</p>
+        {/* One-glance 12-month comfort heat-strip (band-coloured; the best months ringed). */}
+        <div className="mt-3 flex gap-1">
+          {evals.map((e) => (
+            <div key={e.m} className="flex flex-1 flex-col items-center gap-1">
+              <span
+                className={`h-9 w-full rounded-md ${bestMonths.includes(e.m) ? "ring-2 ring-white/70" : "ring-1 ring-inset ring-white/10"}`}
+                style={{ background: nn(e.temp) ? BAND_COLOR[e.band] : "rgba(255,255,255,0.05)" }}
+                title={`${MONTHS_LONG[e.m]} · ${t(`band.${e.band}`)}`}
+              />
+              <span className="text-[9px] font-medium text-ink-dim">{MONTHS_SHORT[e.m].slice(0, 1)}</span>
+            </div>
+          ))}
+        </div>
         <ol className="mt-3 space-y-1.5">
           {evals.map((e) => {
             const bar = BAND_COLOR[e.band];
