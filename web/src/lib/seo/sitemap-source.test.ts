@@ -93,12 +93,21 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     },
   );
 
-  // The bare hubs whose EN page emits NO on-page hreflang must STAY null — advertising alternates
-  // the page doesn't reciprocate would make Google drop the whole cluster.
+  // The /climate, /weather-history, /flood-risk, /river-weather hubs USED to stay null because their
+  // EN page emitted no on-page hreflang. Their EN layout now uses the same localizedViewMetadata
+  // builder as the /<lang>/ twins (33/33 languages natively translated), so the on-page cluster is
+  // the full pathHreflang set — and the sitemap must now advertise the same reciprocal cluster.
   it.each(["/climate", "/weather-history", "/flood-risk", "/river-weather"])(
-    "non-reciprocal bare hub %s stays null",
+    "newly-reciprocal bare hub %s carries the full pathHreflang cluster (was null before)",
     async (path) => {
-      expect(await sitemapHreflang(path, URL)).toBeNull();
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(h).not.toBeNull();
+      expect(h["x-default"]).toBe(`${URL}${path}`);
+      expect(h["en"]).toBe(`${URL}${path}`);
+      expect(h["de"]).toBe(`${URL}/de${path}`);
+      // Every SEO language present at /<lang><path> — matching the on-page localizedViewMetadata
+      // cluster exactly (and NOT intercepted by the per-city /<family>/<…> rules below it).
+      expect(h["ja"]).toBe(`${URL}/ja${path}`);
     },
   );
 

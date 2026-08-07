@@ -1,11 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Climate Explorer — Normals, Records & Trends",
-  description: "Explore the climate of any city: month-by-month temperature and rainfall normals, all-time records and the warming trend from ERA5.",
+// English x-default for the /climate HUB. Same builder as the localized /<lang>/climate twins →
+// reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/climate). The
+// per-city /climate/<city> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "climate",
+  lang: "en",
+  titleKey: "page.climateTitle",
+  descKey: "page.climateDesc",
   path: "/climate",
-  og: { eyebrow: "Climate & Averages", title: "Monthly normals", subtitle: "Temperature · rainfall · records · trend" },
+  ogEyebrow: "Climate & Averages",
+  ogSubtitle: "Temperature · rainfall · records · trend",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

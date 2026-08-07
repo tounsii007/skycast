@@ -1,11 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Weather History — Recent Conditions",
-  description: "Recent weather history: the last weeks of daily highs, lows, rainfall and the warmest, coldest and wettest days.",
+// English x-default for the /weather-history HUB. Same builder as the localized /<lang>/weather-history
+// twins → reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/weather-history).
+// The per-city /weather-history/<…> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "history",
+  lang: "en",
+  titleKey: "page.historyTitle",
+  descKey: "page.historyDesc",
   path: "/weather-history",
-  og: { eyebrow: "Weather History", title: "Recent conditions", subtitle: "Daily highs · lows · rainfall" },
+  ogEyebrow: "Weather History",
+  ogSubtitle: "Recent conditions · past weeks",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

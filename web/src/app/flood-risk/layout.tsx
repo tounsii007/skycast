@@ -1,13 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-// Crawlable "flood risk" hub metadata. The per-city /flood-risk/<…> pages set their own.
-export const metadata = viewMetadata({
-  title: "River Flood Risk — Live Discharge & Outlook by City",
-  description:
-    "River flood risk for any place worldwide: current simulated discharge, deviation from the seasonal normal, 7/30/90-day trend, the GloFAS ensemble spread and seasonal flood risk. Model guidance — not an official warning.",
+// English x-default for the /flood-risk HUB. Same builder as the localized /<lang>/flood-risk twins →
+// reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/flood-risk). The
+// per-city /flood-risk/<…> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "flood-risk",
+  lang: "en",
+  titleKey: "page.floodRiskTitle",
+  descKey: "page.floodRiskDesc",
   path: "/flood-risk",
-  og: { eyebrow: "Flood Risk", title: "River flood risk", subtitle: "GloFAS discharge · ensemble · return levels" },
+  ogEyebrow: "Flood Risk",
+  ogSubtitle: "GloFAS discharge · ensemble · return levels",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

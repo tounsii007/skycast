@@ -1,13 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-// Crawlable "river weather" hub metadata. The per-city /river-weather/<…> pages set their own.
-export const metadata = viewMetadata({
-  title: "River Weather — Live Discharge & Flow Outlook by City",
-  description:
-    "River conditions for any place worldwide: current simulated discharge, flow versus the seasonal normal, 7/30/90-day trend, the GloFAS ensemble forecast and the monthly high-water / low-water pattern from a multi-decade record.",
+// English x-default for the /river-weather HUB. Same builder as the localized /<lang>/river-weather twins →
+// reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/river-weather). The
+// per-city /river-weather/<…> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "river-weather",
+  lang: "en",
+  titleKey: "page.riverWeatherTitle",
+  descKey: "page.riverWeatherDesc",
   path: "/river-weather",
-  og: { eyebrow: "River Weather", title: "River weather", subtitle: "GloFAS discharge · ensemble · seasonal flow" },
+  ogEyebrow: "River Weather",
+  ogSubtitle: "Discharge · flow vs. normal · ensemble",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

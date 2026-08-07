@@ -393,16 +393,23 @@ export async function localizableSet(): Promise<Set<string>> {
 // signal to serve a searcher their own language (e.g. show /de, not the English root, on de-DE).
 // Mirror each page's on-page cluster EXACTLY (pathHreflang → en + x-default at the bare EN path,
 // plus /<lang><path> for all SEO languages).
-//   DELIBERATELY EXCLUDED: the bare /climate, /weather-history, /flood-risk, /river-weather hubs —
-//   their EN pages emit no on-page hreflang, so advertising alternates here would be non-reciprocal
-//   and Google would drop the whole cluster. (Their per-city DETAIL pages are handled by the rules
-//   inside sitemapHreflang, which gate on each family's own translated-locale set.)
+//   The bare /climate, /weather-history, /flood-risk, /river-weather hubs now belong here too: their
+//   EN layout metadata uses the SAME localizedViewMetadata builder as the /<lang>/ twins, so the EN
+//   page emits the full reciprocal on-page cluster and every SEO language is natively translated
+//   (intro + FAQ, 33/33 → isViewTranslated true for all), i.e. the on-page cluster equals pathHreflang.
+//   (Their per-city DETAIL pages are still handled by the rules inside sitemapHreflang, which gate on
+//   each family's own translated-locale set — those rules only match paths WITH extra segments, so
+//   they never intercept these bare hubs, which the exact-match check below resolves first.)
 const LOCALIZED_STATIC_HUBS = new Set<string>([
   "/weather-map",
   "/weather-map-forecast",
   "/travel-weather",
   "/professional-weather",
   "/weather-copilot",
+  "/climate",
+  "/weather-history",
+  "/flood-risk",
+  "/river-weather",
   "/hourly-weather",
   "/aviation-weather",
   "/severe-weather",
