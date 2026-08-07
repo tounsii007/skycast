@@ -38,11 +38,11 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" lang={lang} />
       <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" lang={lang} />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
-      <ViewIntro view="flood-risk" lang={lang} />
       <HubGuide view="flood-risk" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="flood-risk" lang={lang} />
+      <ViewIntro view="flood-risk" lang={lang} />
       <ViewExplore view="flood-risk" lang={lang} />
     </div>
   );

@@ -46,10 +46,10 @@ export default function ForecastConfidenceHubPage() {
         <span className="text-ink-soft">{ps("en", "confidence.breadcrumb")}</span>
       </nav>
       <ViewHero view="confidence" eyebrow={ps("en", "confidence.breadcrumb")} title={ps("en", "confidence.hubH1")} summary={ps("en", "confidence.hubTagline")} />
-      <ViewIntro view="confidence" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="confidence" lang="en" />
+      <ViewIntro view="confidence" lang="en" />
       <ViewExplore view="confidence" lang="en" />
     </div>
   );

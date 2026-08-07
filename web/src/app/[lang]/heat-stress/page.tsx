@@ -55,10 +55,10 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "heatstress.breadcrumb")}</span>
       </nav>
       <ViewHero view="heatstress" eyebrow={ps(lang, "heatstress.breadcrumb")} title={ps(lang, "heatstress.hubH1")} summary={ps(lang, "heatstress.hubTagline")} />
-      <ViewIntro view="heatstress" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="heatstress" lang={lang} />
+      <ViewIntro view="heatstress" lang={lang} />
       <ViewExplore view="heatstress" lang={lang} />
     </div>
   );

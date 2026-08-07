@@ -60,7 +60,6 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       <ViewJsonLd view="hourly" lang={lang} />
       <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" lang={lang} />
-      <ViewIntro view="hourly" lang={lang} />
       <FreshnessNote lang={lang} className="mb-4" />
       {exampleRows.length > 0 && (
         <ExampleUntilLocated>
@@ -84,6 +83,7 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
       <CityDistributor lang={lang} kind="hourly" />
       <ViewFaq view="hourly" lang={lang} />
+      <ViewIntro view="hourly" lang={lang} />
       <ViewExplore view="hourly" lang={lang} />
     </div>
   );

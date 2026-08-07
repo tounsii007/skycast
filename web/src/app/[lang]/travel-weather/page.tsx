@@ -27,7 +27,6 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <ViewJsonLd view="travel" lang={lang} />
       <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" lang={lang} />
-      <ViewIntro view="travel" lang={lang} />
       <ExploreSection lang={lang} />
       <TravelExplorer lang={lang} />
       {/* Distributor: crawlable destination index → per-city /best-time-to-visit/<city> leaves. */}
@@ -35,6 +34,7 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="travel" lang={lang} />
+      <ViewIntro view="travel" lang={lang} />
       <ViewExplore view="travel" lang={lang} />
     </div>
   );

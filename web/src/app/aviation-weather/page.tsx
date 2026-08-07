@@ -15,7 +15,6 @@ export default function FlugwetterPage() {
       <ViewBreadcrumb titleKey="page.flightTitle" className="mb-2" />
       <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" />
       {/* Crawlable intro above the client/geolocation-gated briefing (SSR content). */}
-      <ViewIntro view="aviation" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       <FlugwetterView />
@@ -24,6 +23,7 @@ export default function FlugwetterPage() {
       <AdMobileBanner />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes on the client). */}
       <ViewFaq view="aviation" />
+      <ViewIntro view="aviation" />
       <ViewExplore view="aviation" />
     </div>
   );

@@ -18,10 +18,10 @@ export default function FloodRiskIndexPage() {
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" />
       <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
-      <ViewIntro view="flood-risk" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="flood-risk" />
+      <ViewIntro view="flood-risk" />
       <ViewExplore view="flood-risk" />
     </div>
   );

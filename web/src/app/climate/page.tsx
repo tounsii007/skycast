@@ -14,7 +14,6 @@ export default function ClimatePage() {
       <ViewJsonLd view="climate" />
       <ViewBreadcrumb titleKey="page.climateTitle" className="mb-2" />
       <PageHeading view="climate-risk" titleKey="page.climateTitle" descKey="page.climateDesc" />
-      <ViewIntro view="climate" />
       <HubGuide view="climate" />
       <ClimateView />
       {/* Ad zone 1 — below the climate explorer. Count scales with viewport
@@ -22,6 +21,7 @@ export default function ClimatePage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="climate" />
+      <ViewIntro view="climate" />
       {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links. */}
       <AdRectangle />
 

@@ -55,10 +55,10 @@ export default async function LocalizedSolarHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "solar.breadcrumb")}</span>
       </nav>
       <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.hubH1")} summary={ps(lang, "solar.hubTagline")} />
-      <ViewIntro view="solar" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="solar" lang={lang} />
+      <ViewIntro view="solar" lang={lang} />
       <ViewExplore view="solar" lang={lang} />
     </div>
   );

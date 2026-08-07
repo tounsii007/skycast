@@ -26,13 +26,13 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       <ViewJsonLd view="copilot" lang={lang} />
       <ViewBreadcrumb titleKey="page.copilotTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" lang={lang} />
-      <ViewIntro view="copilot" lang={lang} />
       <FreshnessNote lang={lang} className="mb-4" />
       <CopilotClient />
       {/* Ad count scales with the viewport (phone 1 · tablet 2 · desktop 3) — see /weather-copilot. */}
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="copilot" lang={lang} />
+      <ViewIntro view="copilot" lang={lang} />
       <AdRectangle />
 
       {/* Second mobile unit — the rectangle above is tablet/desktop only, so without this the

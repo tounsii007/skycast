@@ -25,7 +25,6 @@ export default function SeverePage() {
       <ViewJsonLd view="severe" />
       <ViewBreadcrumb titleKey="page.severeTitle" className="mb-2" />
       <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" />
-      <ViewIntro view="severe" />
       {/* SSR wind/gust/UV example so a crawler sees hazard DATA, not just a description. */}
       <ViewExampleForecast variant="hazard" heading="Example 10-day hazard outlook" />
       <section className="mb-4 rounded-3xl glass p-5" aria-label="Official weather warnings by country">
@@ -42,6 +41,7 @@ export default function SeverePage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="severe" />
+      <ViewIntro view="severe" />
       <ViewExplore view="severe" />
     </div>
   );

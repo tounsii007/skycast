@@ -26,11 +26,11 @@ export default async function LocalizedHistoryPage({ params }: { params: Promise
       <ViewJsonLd view="history" lang={lang} />
       <ViewBreadcrumb titleKey="page.historyTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" lang={lang} />
-      <ViewIntro view="history" lang={lang} />
       <HistoryView />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="history" lang={lang} />
+      <ViewIntro view="history" lang={lang} />
       <AdRectangle />
       <ViewExplore view="history" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />

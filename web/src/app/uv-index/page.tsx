@@ -46,10 +46,10 @@ export default function UvIndexHubPage() {
         <span className="text-ink-soft">{ps("en", "uv.breadcrumb")}</span>
       </nav>
       <ViewHero view="uv" eyebrow={ps("en", "uv.breadcrumb")} title={ps("en", "uv.hubH1")} summary={ps("en", "uv.hubTagline")} />
-      <ViewIntro view="uv" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="uv" lang="en" />
+      <ViewIntro view="uv" lang="en" />
       <ViewExplore view="uv" lang="en" />
     </div>
   );

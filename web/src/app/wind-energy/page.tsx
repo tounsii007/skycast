@@ -46,10 +46,10 @@ export default function WindEnergyHubPage() {
         <span className="text-ink-soft">{ps("en", "windenergy.breadcrumb")}</span>
       </nav>
       <ViewHero view="windenergy" eyebrow={ps("en", "windenergy.breadcrumb")} title={ps("en", "windenergy.hubH1")} summary={ps("en", "windenergy.hubTagline")} />
-      <ViewIntro view="windenergy" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="windenergy" lang="en" />
+      <ViewIntro view="windenergy" lang="en" />
       <ViewExplore view="windenergy" lang="en" />
     </div>
   );

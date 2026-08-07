@@ -20,11 +20,11 @@ export default function PollenIndexPage() {
       <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" />
       <PageHeading view="pollen" titleKey="page.pollenTitle" descKey="page.pollenDesc" />
       <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
-      <ViewIntro view="pollen" />
       <HubGuide view="pollen" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="pollen" />
+      <ViewIntro view="pollen" />
       <ViewExplore view="pollen" />
     </div>
   );

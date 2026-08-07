@@ -46,10 +46,10 @@ export default function MountainHubPage() {
         <span className="text-ink-soft">{ps("en", "surf.breadcrumb")}</span>
       </nav>
       <ViewHero view="surf" eyebrow={ps("en", "surf.breadcrumb")} title={ps("en", "surf.hubH1")} summary={ps("en", "surf.hubTagline")} />
-      <ViewIntro view="surf" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="surf" lang="en" />
+      <ViewIntro view="surf" lang="en" />
       <ViewExplore view="surf" lang="en" />
     </div>
   );

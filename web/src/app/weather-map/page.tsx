@@ -60,13 +60,13 @@ export default async function MapPage() {
       <AdMobileBanner />
       {/* Crawlable intro + FAQ BELOW the map so the sticky map still pins to the top
           (a visible block above it would push it down). Still in the SSR HTML. */}
-      <ViewIntro view="map" />
       {/* SSR daily strip via getForecastDirect (met.no fallback) — carries data even when
           the city-strip batch above returns empty on an exhausted Open-Meteo quota. */}
       <ViewExampleForecast variant="conditions" heading="Example daily conditions" />
       {/* SSR data + no-JS alternative to the WebGL map: current conditions in major cities. */}
       <MajorCitiesTable rows={cityRows} lang="en" caption="Current weather in major cities" />
       <ViewFaq view="map" />
+      <ViewIntro view="map" />
       <ViewExplore view="map" />
     </div>
   );

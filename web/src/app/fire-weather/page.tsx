@@ -46,10 +46,10 @@ export default function FireWeatherHubPage() {
         <span className="text-ink-soft">{ps("en", "fire.breadcrumb")}</span>
       </nav>
       <ViewHero view="fire" eyebrow={ps("en", "fire.breadcrumb")} title={ps("en", "fire.hubH1")} summary={ps("en", "fire.hubTagline")} />
-      <ViewIntro view="fire" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="fire" lang="en" />
+      <ViewIntro view="fire" lang="en" />
       <ViewExplore view="fire" lang="en" />
     </div>
   );

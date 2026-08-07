@@ -46,10 +46,10 @@ export default function MountainHubPage() {
         <span className="text-ink-soft">{ps("en", "heatstress.breadcrumb")}</span>
       </nav>
       <ViewHero view="heatstress" eyebrow={ps("en", "heatstress.breadcrumb")} title={ps("en", "heatstress.hubH1")} summary={ps("en", "heatstress.hubTagline")} />
-      <ViewIntro view="heatstress" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="heatstress" lang="en" />
+      <ViewIntro view="heatstress" lang="en" />
       <ViewExplore view="heatstress" lang="en" />
     </div>
   );

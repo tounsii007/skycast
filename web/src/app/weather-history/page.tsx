@@ -13,13 +13,13 @@ export default function HistoryPage() {
       <ViewJsonLd view="history" />
       <ViewBreadcrumb titleKey="page.historyTitle" className="mb-2" />
       <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" />
-      <ViewIntro view="history" />
       <HistoryView />
       {/* Ad zone 1 — below the history explorer. Count scales with viewport
           (phone shows the mobile banner, sm+ the leaderboard). Never over data. */}
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="history" />
+      <ViewIntro view="history" />
       {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links, plus a
           second mobile banner so phones get the same 2-ad coverage as the sister hubs
           (weather-copilot / climate); previously phones dropped to a single ad here. */}

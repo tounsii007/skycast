@@ -38,11 +38,11 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" lang={lang} />
       <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" lang={lang} />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
-      <ViewIntro view="river-weather" lang={lang} />
       <HubGuide view="river-weather" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="river-weather" lang={lang} />
+      <ViewIntro view="river-weather" lang={lang} />
       <ViewExplore view="river-weather" lang={lang} />
     </div>
   );

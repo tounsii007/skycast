@@ -15,7 +15,6 @@ export default function TravelPage() {
       <ViewJsonLd view="travel" />
       <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" />
-      <ViewIntro view="travel" />
       {/* Backend /explore — live "best weather today" quick picks (cities/beaches/ski). */}
       <ExploreSection />
       <TravelExplorer />
@@ -25,6 +24,7 @@ export default function TravelPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="travel" />
+      <ViewIntro view="travel" />
       <ViewExplore view="travel" />
     </div>
   );

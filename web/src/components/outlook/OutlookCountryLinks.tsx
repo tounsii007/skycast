@@ -67,10 +67,13 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
         <summary className="cursor-pointer list-none text-xs font-semibold text-ink-dim transition hover:text-ink">
           {tstr(lang, "foot.allCountries")} →
         </summary>
-        <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-ink-soft">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-soft">
           {all.map(({ cc, name }) => (
             <li key={cc}>
-              <Link href={href(cc)} className="hover:text-ink">{name}</Link>
+              <Link href={href(cc)} className="inline-flex items-center gap-1.5 transition hover:text-ink">
+                <Flag code={cc} className="size-4 shrink-0 overflow-hidden rounded-[3px]" />
+                {name}
+              </Link>
             </li>
           ))}
         </ul>

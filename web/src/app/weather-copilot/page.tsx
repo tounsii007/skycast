@@ -18,7 +18,6 @@ export default function CopilotPage() {
       <ViewJsonLd view="copilot" />
       <ViewBreadcrumb titleKey="page.copilotTitle" className="mb-2" />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" />
-      <ViewIntro view="copilot" />
       {/* SSR daily conditions so the copilot page is not a data-free description. */}
       <ViewExampleForecast variant="conditions" heading="Example conditions the copilot reads" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
@@ -29,6 +28,7 @@ export default function CopilotPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="copilot" />
+      <ViewIntro view="copilot" />
       {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
       <AdRectangle />
 

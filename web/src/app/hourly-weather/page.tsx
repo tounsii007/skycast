@@ -47,7 +47,6 @@ export default async function HourlyPage() {
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" />
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
-      <ViewIntro view="hourly" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       {exampleRows.length > 0 && (
@@ -77,6 +76,7 @@ export default async function HourlyPage() {
       {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
       <CityDistributor lang="en" kind="hourly" />
       <ViewFaq view="hourly" />
+      <ViewIntro view="hourly" />
       <ViewExplore view="hourly" />
     </div>
   );

@@ -46,10 +46,10 @@ export default function SolarHubPage() {
         <span className="text-ink-soft">{ps("en", "solar.breadcrumb")}</span>
       </nav>
       <ViewHero view="solar" eyebrow={ps("en", "solar.breadcrumb")} title={ps("en", "solar.hubH1")} summary={ps("en", "solar.hubTagline")} />
-      <ViewIntro view="solar" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="solar" lang="en" />
+      <ViewIntro view="solar" lang="en" />
       <ViewExplore view="solar" lang="en" />
     </div>
   );

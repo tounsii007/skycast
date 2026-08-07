@@ -44,10 +44,10 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
       <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" lang={lang} />
       <PageHeading view="air-quality" titleKey="page.airQualityTitle" descKey="page.airQualityDesc" lang={lang} />
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
-      <ViewIntro view="air-quality" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="air-quality" lang={lang} />
+      <ViewIntro view="air-quality" lang={lang} />
       <ViewExplore view="air-quality" lang={lang} />
     </div>
   );

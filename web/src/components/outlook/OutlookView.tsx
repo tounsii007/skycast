@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { m as motion } from "framer-motion";
 import { CloudRain, Cloudy, Thermometer, Wind } from "lucide-react";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/lib/open-meteo";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
 import { citiesOf, pickInitialCountry, spreadCities, COUNTRY_CODES } from "@/lib/country-geo";
@@ -102,6 +103,13 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const { place, units } = useLocation();
   const { t } = useLocale();
   const router = useRouter();
+  const pathname = usePathname();
+  // Preserve the CURRENT URL's language prefix on every client navigation. Without this, a visitor
+  // on /<lang>/weather-map-forecast was bounced to the un-prefixed (English) country route — losing
+  // their language. Bare routes have no prefix and stay bare. (seg is the lang only when it's a real
+  // SEO lang, so /weather-map-forecast/de — where "de" is the COUNTRY — is untouched.)
+  const seg = pathname.split("/")[1] ?? "";
+  const langPrefix = isSeoLang(seg) ? `/${seg}` : "";
 
   // The URL is the source of truth: /16-day-forecast/<cc>/<day>. Country + day are
   // derived from the route params (so links and back/forward just work).
@@ -119,8 +127,8 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     if (validCc) return;
     const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
     const resolved = (normCc(saved) ?? pickInitialCountry(place.countryCode)).toLowerCase();
-    router.replace(`/weather-map-forecast/${resolved}/${DAY_SLUGS[0]}`);
-  }, [validCc, place.countryCode, router]);
+    router.replace(`${langPrefix}/weather-map-forecast/${resolved}/${DAY_SLUGS[0]}`);
+  }, [validCc, place.countryCode, router, langPrefix]);
 
   // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
   const selectCountry = (next: string) => {
@@ -130,11 +138,11 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
       /* ignore */
     }
     setFallbackCc(next.toUpperCase()); // instant feedback; the route confirms it
-    router.push(`/weather-map-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
+    router.push(`${langPrefix}/weather-map-forecast/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
   };
   // Switch day → replace the URL (no history spam); no refetch (data has 3 days).
   const selectDay = (i: number) => {
-    router.replace(`/weather-map-forecast/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
+    router.replace(`${langPrefix}/weather-map-forecast/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
   };
 
   const [shape, setShape] = useState<CountryShape | null>(null);

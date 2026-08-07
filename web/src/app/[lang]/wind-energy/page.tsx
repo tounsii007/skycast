@@ -55,10 +55,10 @@ export default async function LocalizedWindEnergyHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "windenergy.breadcrumb")}</span>
       </nav>
       <ViewHero view="windenergy" eyebrow={ps(lang, "windenergy.breadcrumb")} title={ps(lang, "windenergy.hubH1")} summary={ps(lang, "windenergy.hubTagline")} />
-      <ViewIntro view="windenergy" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="windenergy" lang={lang} />
+      <ViewIntro view="windenergy" lang={lang} />
       <ViewExplore view="windenergy" lang={lang} />
     </div>
   );

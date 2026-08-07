@@ -55,10 +55,10 @@ export default async function LocalizedUvIndexHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "uv.breadcrumb")}</span>
       </nav>
       <ViewHero view="uv" eyebrow={ps(lang, "uv.breadcrumb")} title={ps(lang, "uv.hubH1")} summary={ps(lang, "uv.hubTagline")} />
-      <ViewIntro view="uv" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="uv" lang={lang} />
+      <ViewIntro view="uv" lang={lang} />
       <ViewExplore view="uv" lang={lang} />
     </div>
   );

@@ -55,10 +55,10 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "mountain.breadcrumb")}</span>
       </nav>
       <ViewHero view="mountain" eyebrow={ps(lang, "mountain.breadcrumb")} title={ps(lang, "mountain.hubH1")} summary={ps(lang, "mountain.hubTagline")} />
-      <ViewIntro view="mountain" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="mountain" lang={lang} />
+      <ViewIntro view="mountain" lang={lang} />
       <ViewExplore view="mountain" lang={lang} />
     </div>
   );

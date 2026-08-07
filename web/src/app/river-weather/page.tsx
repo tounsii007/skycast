@@ -17,10 +17,10 @@ export default function RiverWeatherIndexPage() {
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" />
       <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
-      <ViewIntro view="river-weather" />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="river-weather" />
+      <ViewIntro view="river-weather" />
       <ViewExplore view="river-weather" />
     </div>
   );

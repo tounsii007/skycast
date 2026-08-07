@@ -55,10 +55,10 @@ export default async function LocalizedForecastConfidenceHubPage({ params }: Pro
         <span className="text-ink-soft">{ps(lang, "confidence.breadcrumb")}</span>
       </nav>
       <ViewHero view="confidence" eyebrow={ps(lang, "confidence.breadcrumb")} title={ps(lang, "confidence.hubH1")} summary={ps(lang, "confidence.hubTagline")} />
-      <ViewIntro view="confidence" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="confidence" lang={lang} />
+      <ViewIntro view="confidence" lang={lang} />
       <ViewExplore view="confidence" lang={lang} />
     </div>
   );
