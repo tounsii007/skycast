@@ -5,9 +5,9 @@ import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
 import { cityDataRobots } from "@/lib/seo/robots";
-import { tempColor, fmtNum } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import type { WeatherKind } from "@/lib/types";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -15,7 +15,14 @@ import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
+
+// Emoji per weather kind — a small, script-independent condition glyph for the day chip.
+const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
+  clear: "☀️", partly: "⛅", cloudy: "☁️", fog: "🌫️", drizzle: "🌦️",
+  rain: "🌧️", snow: "❄️", thunder: "⛈️",
+};
 
 const round = (n: number) => Math.round(n);
 const pretty = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -90,13 +97,6 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const wind = Number.isFinite(day.wind) ? s("dateLeadWind", { w: num(day.wind) }) : "";
   const lead = s("dateLead", { date: pretty(date, bcp), city: cityLoc, country, max: num(day.max), min: num(day.min), cond, precip: num(day.precip), wind });
 
-  const stats: Array<{ label: string; value: string; accent: string }> = [
-    { label: s("dateHigh"), value: `${num(day.max)} °C`, accent: ACCENTS.bad },
-    { label: s("dateLow"), value: `${num(day.min)} °C`, accent: "#56b4e9" },
-    { label: s("dateRain"), value: `${num(day.precip)} mm`, accent: ACCENTS.mod },
-    ...(Number.isFinite(day.wind) ? [{ label: s("dateWind"), value: `${num(day.wind)} km/h`, accent: ACCENTS.warn }] : []),
-  ];
-
   const faqs = [
     { q: s("dateFaqQ1", { city: cityLoc, date: pretty(date, bcp) }), a: lead },
     { q: s("dateFaqQ2", { city: cityLoc }), a: s("dateFaqA2", { city: cityLoc, max: num(day.max), min: num(day.min), date: pretty(date, bcp) }) },
@@ -129,42 +129,18 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
       </header>
 
-      <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label={s("dateMetaTitle", { city: cityLoc, date: shortD(date, bcp) })}>
-        {stats.map((st) => (
-          <div key={st.label} className="rounded-3xl glass p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{st.label}</div>
-            <div className="tnum mt-1 text-2xl font-bold" style={{ color: st.accent }}>{st.value}</div>
-          </div>
-        ))}
-      </section>
-
-      {day.strip.length > 1 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("dateAround", { date: shortD(date, bcp) })}>
-          <h2 className="text-sm font-semibold text-ink">{s("dateAround", { date: shortD(date, bcp) })}</h2>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[360px] text-sm">
-              <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wide text-ink-dim">
-                  <th className="pb-2 font-semibold">{s("thMonth") === "Month" ? "Day" : s("crumb")}</th>
-                  <th className="pb-2 text-right font-semibold">{s("dateHigh")}</th>
-                  <th className="pb-2 text-right font-semibold">{s("dateLow")}</th>
-                  <th className="pb-2 text-right font-semibold">{s("thRain")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {day.strip.map((st) => (
-                  <tr key={st.date} className={st.date === date ? "font-semibold" : undefined}>
-                    <td className="py-2 text-ink">{shortD(st.date, bcp)}{st.date === date ? " ·" : ""}</td>
-                    <td className="tnum py-2 text-right" style={{ color: tempColor(st.max) }}>{num(st.max)} °C</td>
-                    <td className="tnum py-2 text-right text-ink-soft">{num(st.min)} °C</td>
-                    <td className="tnum py-2 text-right text-ink-soft">{num(st.precip)} mm</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
+      <HistoryDayViz
+        condIcon={day.code != null ? KIND_EMOJI[weatherInfo(day.code).kind] : undefined}
+        condLabel={day.code != null ? conditionLabel(weatherInfo(day.code).kind, lang) : undefined}
+        high={day.max}
+        low={day.min}
+        highLabel={`${num(day.max)} °C`}
+        lowLabel={`${num(day.min)} °C`}
+        rainLabel={`${num(day.precip)} mm`}
+        windLabel={Number.isFinite(day.wind) ? `${num(day.wind)} km/h` : undefined}
+        labels={{ high: s("dateHigh"), low: s("dateLow"), rain: s("dateRain"), wind: s("dateWind"), around: s("dateAround", { date: shortD(date, bcp) }) }}
+        strip={day.strip.map((st) => ({ label: shortD(st.date, bcp), high: st.max, low: st.min, highLabel: `${num(st.max)}°`, focus: st.date === date }))}
+      />
 
       <AdInArticle />
 
