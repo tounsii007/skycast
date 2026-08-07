@@ -163,6 +163,17 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityName, country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
+        <div
+          className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"
+          style={{ background: `color-mix(in oklab, ${top.color} 12%, transparent)`, ["--tw-ring-color" as string]: `color-mix(in oklab, ${top.color} 40%, transparent)` }}
+        >
+          <span className="tnum grid size-9 shrink-0 place-items-center rounded-xl text-sm font-bold" style={{ background: `color-mix(in oklab, ${top.color} 22%, transparent)`, color: top.color }}>{top.today}</span>
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold text-ink">{top.label}</span>
+            <span className="block text-xs" style={{ color: top.color }}>{top.bandLabel}</span>
+          </span>
+        </div>
       </header>
 
       <OutdoorBoard items={items} bestDayLabel={p("outdoor.bestDay")} />
