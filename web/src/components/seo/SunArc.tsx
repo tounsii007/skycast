@@ -4,17 +4,18 @@ import { useEffect, useState } from "react";
 import { minutesOfDayInZone } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 
-// Iteration 4 (+ compacting) — the live daylight arc: a flat, elegant sunrise→sunset curve with the
-// sun riding it at the airport's REAL local time (mount-gated so SSR and first paint match; ticks
-// each minute). The SVG is WIDTH-CAPPED and centred (max-w-md) so it never balloons to full panel
-// height on desktop — the viewBox aspect ratio (≈3.6:1) keeps it ~120–130 px tall at most and
-// shrinks fluidly on narrow screens. Endpoint labels come pre-formatted from the server.
-export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel }: {
+// Iteration 4 (modernised) — the live daylight arc. A flat, width-capped sunrise→sunset curve with
+// a warm sky-fill beneath it, subtle hour ticks along the path, and the sun (or moon at night)
+// riding it at the airport's REAL local time. The daylight DURATION sits at the crown; a small
+// "now" time floats by the sun. Mount-gated so SSR and first paint match; ticks each minute. All
+// labels arrive pre-formatted from the server (no i18n here).
+export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel, daylightLabel }: {
   sunriseMin: number;
   sunsetMin: number;
   tz: string;
   riseLabel: string;
   setLabel: string;
+  daylightLabel: string;
 }) {
   const [nowMin, setNowMin] = useState<number | null>(null);
   useEffect(() => {
@@ -24,8 +25,7 @@ export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel }: {
     return () => clearInterval(id);
   }, [tz]);
 
-  // Flat, wide arc: peak sits well below the top so the whole thing is short.
-  const W = 320, H = 88, cx = 160, base = 66, rx = 150, ry = 46;
+  const W = 320, H = 104, cx = 160, base = 74, rx = 150, ry = 50;
   const at = (frac: number) => {
     const th = Math.PI * Math.min(1, Math.max(0, frac));
     return [cx - rx * Math.cos(th), base - ry * Math.sin(th)];
@@ -36,44 +36,70 @@ export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel }: {
   const [sx, sy] = at(frac == null ? 0.5 : Math.min(1, Math.max(0, frac)));
   const [x0, y0] = at(0);
   const [x1, y1] = at(1);
+  const [, peakY] = at(0.5);
+
+  // Hour ticks along the path (every whole hour of daylight).
+  const ticks: Array<[number, number]> = [];
+  const firstHour = Math.ceil(sunriseMin / 60);
+  for (let m = firstHour * 60; m < sunsetMin; m += 60) {
+    ticks.push(at((m - sunriseMin) / span) as [number, number]);
+  }
+
+  const nowLabel = nowMin == null ? "" : `${String(Math.floor(nowMin / 60)).padStart(2, "0")}:${String(nowMin % 60).padStart(2, "0")}`;
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={daylightLabel}>
         <defs>
           <linearGradient id="sa-arc" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor={ACCENTS.mod} stopOpacity="0.55" />
+            <stop offset="0%" stopColor={ACCENTS.mod} />
             <stop offset="50%" stopColor={ACCENTS.warn} />
-            <stop offset="100%" stopColor={ACCENTS.hot} stopOpacity="0.55" />
+            <stop offset="100%" stopColor={ACCENTS.hot} />
           </linearGradient>
           <linearGradient id="sa-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={ACCENTS.warn} stopOpacity="0.14" />
+            <stop offset="0%" stopColor={ACCENTS.warn} stopOpacity="0.22" />
             <stop offset="100%" stopColor={ACCENTS.warn} stopOpacity="0" />
           </linearGradient>
+          <radialGradient id="sa-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fff" />
+            <stop offset="45%" stopColor={ACCENTS.warn} />
+            <stop offset="100%" stopColor={ACCENTS.hot} />
+          </radialGradient>
         </defs>
-        {/* soft daylight fill under the arc */}
+
+        {/* warm daylight fill under the arc */}
         <path d={`M ${x0} ${base} A ${rx} ${ry} 0 0 1 ${x1} ${base} Z`} fill="url(#sa-fill)" />
         {/* horizon */}
-        <line x1="10" y1={base} x2={W - 10} y2={base} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+        <line x1="8" y1={base} x2={W - 8} y2={base} stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
         {/* the daylight arc */}
         <path d={`M ${x0} ${y0} A ${rx} ${ry} 0 0 1 ${x1} ${y1}`} fill="none" stroke="url(#sa-arc)" strokeWidth="2.5" strokeLinecap="round" />
+        {/* hour ticks */}
+        {ticks.map(([tx, ty], i) => (
+          <circle key={i} cx={tx} cy={ty} r="1.6" fill="rgba(255,255,255,0.45)" />
+        ))}
         {/* endpoints */}
-        <circle cx={x0} cy={base} r="2.5" fill={ACCENTS.mod} />
-        <circle cx={x1} cy={base} r="2.5" fill={ACCENTS.hot} />
-        {/* sun / moon marker */}
+        <circle cx={x0} cy={base} r="3" fill={ACCENTS.mod} />
+        <circle cx={x1} cy={base} r="3" fill={ACCENTS.hot} />
+
+        {/* daylight duration at the crown */}
+        <text x={cx} y={peakY - 8} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--color-ink, #e8eefb)" className="tnum">{daylightLabel}</text>
+
+        {/* sun (day) or moon (night) marker */}
         {nowMin != null && (
           isDay ? (
             <g suppressHydrationWarning>
-              <circle cx={sx} cy={sy} r="5.5" fill={ACCENTS.warn} style={{ filter: `drop-shadow(0 0 6px ${ACCENTS.warn})` }} />
-              <circle cx={sx} cy={sy} r="8.5" fill="none" stroke={ACCENTS.warn} strokeOpacity="0.35" strokeWidth="1.25" />
+              <circle cx={sx} cy={sy} r="12" fill={ACCENTS.warn} opacity="0.18" />
+              <circle cx={sx} cy={sy} r="6.5" fill="url(#sa-sun)" style={{ filter: `drop-shadow(0 0 7px ${ACCENTS.warn})` }} />
+              <text x={sx} y={sy - 15} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-soft, #9fb0cf)" className="tnum">{nowLabel}</text>
             </g>
           ) : (
-            <circle cx={frac != null && frac < 0 ? x0 : x1} cy={base + 7} r="4" fill="rgba(159,176,214,0.7)" suppressHydrationWarning />
+            <circle cx={frac != null && frac < 0 ? x0 : x1} cy={base + 8} r="4.5" fill="rgba(159,176,214,0.75)" suppressHydrationWarning />
           )
         )}
+
         {/* end labels */}
-        <text x={x0} y={base + 13} textAnchor="middle" fontSize="8.5" fill="var(--color-ink-dim, #6b7c9c)" className="tnum">{riseLabel}</text>
-        <text x={x1} y={base + 13} textAnchor="middle" fontSize="8.5" fill="var(--color-ink-dim, #6b7c9c)" className="tnum">{setLabel}</text>
+        <text x={x0} y={base + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-dim, #6b7c9c)" className="tnum">{riseLabel}</text>
+        <text x={x1} y={base + 14} textAnchor="middle" fontSize="9" fill="var(--color-ink-dim, #6b7c9c)" className="tnum">{setLabel}</text>
       </svg>
     </div>
   );

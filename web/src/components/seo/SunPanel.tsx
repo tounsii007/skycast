@@ -31,6 +31,9 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
 
   const riseStr = hhmm(rise);
   const setStr = hhmm(set);
+  // Daylight length (h m) — shown at the crown of the arc. Wrap-safe for polar edge cases.
+  const dayMin = (((set - rise) % 1440) + 1440) % 1440;
+  const daylightLabel = `${Math.floor(dayMin / 60)}h ${dayMin % 60}m`;
 
   const rows: Array<{ Icon: typeof Sun; label: string; value: string; color: string }> = [
     { Icon: Sunrise, label: s("sunriseLabel"), value: riseStr, color: ACCENTS.mod },
@@ -48,19 +51,23 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
         </span>
       </div>
 
-      <div className="mt-3">
-        <SunArc sunriseMin={rise} sunsetMin={set} tz={tz} riseLabel={riseStr} setLabel={setStr} />
+      <div className="mt-2">
+        <SunArc sunriseMin={rise} sunsetMin={set} tz={tz} riseLabel={riseStr} setLabel={setStr} daylightLabel={daylightLabel} />
       </div>
 
       <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {rows.map(({ Icon, label, value, color }) => (
-          <div key={label} className="inset-surface flex items-center gap-3 rounded-2xl px-3 py-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(color, 12) }}>
+          <div
+            key={label}
+            className="flex items-center gap-3 rounded-2xl px-3 py-2.5"
+            style={{ background: `linear-gradient(180deg, ${tint(color, 10)}, ${tint(color, 3)})`, border: `1px solid ${tint(color, 16)}` }}
+          >
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(color, 15), boxShadow: `inset 0 0 0 1px ${tint(color, 24)}` }}>
               <Icon className="size-4" style={{ color }} aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
-              <dd className="tnum truncate text-sm font-medium text-ink" dir="ltr">{value}</dd>
+              <dd className="tnum truncate text-sm font-semibold" style={{ color }} dir="ltr">{value}</dd>
             </div>
           </div>
         ))}
