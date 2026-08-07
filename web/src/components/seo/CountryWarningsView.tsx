@@ -17,6 +17,7 @@ import { trailLd, countryLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/js
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { WarningsBoard } from "@/components/severe/WarningsBoard";
 
 const SEV_ORDER: Severity[] = ["warning", "watch", "advisory"];
 const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCENTS.warn, advisory: ACCENTS.mod };
@@ -74,6 +75,17 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
     faqLd(faqs),
   ]);
 
+  // Data for the modernised warnings board (traffic-light status + count bar + accented cards).
+  const clear = warns.length === 0;
+  const presentSev = SEV_ORDER.filter((sev) => bySev[sev].length > 0);
+  const topSev = presentSev[0]; // SEV_ORDER is warning > watch > advisory, so the first present is the top tier
+  const statusColor = clear ? ACCENTS.good : SEV_COLOR[topSev];
+  const boardCounts = presentSev.map((sev) => ({ key: sev, label: SEV_LABEL[sev], color: SEV_COLOR[sev], n: bySev[sev].length, nLabel: num(bySev[sev].length) }));
+  const boardGroups = presentSev.map((sev) => ({
+    key: sev, label: SEV_LABEL[sev], color: SEV_COLOR[sev], countLabel: num(bySev[sev].length),
+    items: bySev[sev].map((w) => ({ id: w.id, icon: w.icon, title: w.title, area: w.area })),
+  }));
+
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -88,40 +100,18 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
-      {warns.length > 0 ? (
-        SEV_ORDER.filter((sev) => bySev[sev].length > 0).map((sev) => (
-          <section key={sev} className="rounded-3xl glass p-5" aria-label={SEV_LABEL[sev]}>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SEV_COLOR[sev] }} />
-              {SEV_LABEL[sev]} · {num(bySev[sev].length)}
-            </h2>
-            <ul className="mt-3 space-y-2">
-              {bySev[sev].map((w) => (
-                <li key={w.id} className="inset-surface rounded-2xl px-3.5 py-3">
-                  <div className="flex items-start gap-2.5">
-                    <span aria-hidden className="text-lg leading-none">{w.icon}</span>
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium text-ink">{w.title}</div>
-                      {w.area && <div className="mt-0.5 text-xs text-ink-soft">{w.area}</div>}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      ) : (
-        <section className="rounded-3xl glass p-5">
-          <div className="flex items-center gap-2.5">
-            <span aria-hidden className="text-lg">✅</span>
-            <h2 className="text-sm font-semibold text-ink">{s("noneTitle")}</h2>
-          </div>
-          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{s("noneBody", { country })}</p>
-        </section>
-      )}
+      <WarningsBoard
+        clear={clear}
+        statusColor={statusColor}
+        statusIcon={clear ? "✅" : "⚠️"}
+        statusTitle={clear ? s("noneTitle") : SEV_LABEL[topSev]}
+        statusDesc={clear ? s("noneBody", { country }) : summary}
+        total={warns.length}
+        counts={boardCounts}
+        groups={boardGroups}
+      />
 
       <AdInArticle />
 
