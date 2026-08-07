@@ -67,6 +67,9 @@ async function urlset(entries: Entry[], lastmod: string, changefreq: string): Pr
     .join("\n");
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    // Browser-only pretty-print: crawlers ignore this PI and read the raw XML; browsers render
+    // /sitemap.xsl so a human opening the file sees a styled table, not Chrome's raw-source fallback.
+    `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     `${rows}\n</urlset>\n`
   );

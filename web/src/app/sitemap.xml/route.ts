@@ -53,6 +53,8 @@ export async function GET(): Promise<Response> {
     .join("\n");
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    // Browser-only pretty-print (see /sitemap.xsl) — crawlers ignore this PI and read the raw index.
+    `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     `${entries}\n` +
     `</sitemapindex>\n`;
