@@ -20,7 +20,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
-import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 const round = (n: number) => Math.round(n);
@@ -88,7 +88,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   }
 
   // ── Past 12 months ──
-  const monthBars = year ? year.months.map((m) => ({ label: monthShort(m.ym, bcp), value: round(m.avgMax), color: tempColor(m.avgMax) })) : [];
+  const monthRange = year
+    ? year.months.map((m) => ({ label: monthShort(m.ym, bcp), high: round(m.avgMax), low: round(m.avgMin), highLabel: `${num(m.avgMax)}°`, lowLabel: `${num(m.avgMin)}°`, precipLabel: `${num(m.totalPrecip)}mm` }))
+    : [];
   const yearRecords = year
     ? [
         year.warmest && { label: s("recHottest"), value: `${num(year.warmest.value)} °C`, date: dOf(year.warmest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.warmest.date, accent: ACCENTS.bad },
@@ -107,7 +109,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
   // ── Recent 3 weeks ──
   const t = hasRecent ? historyTrends(h!) : null;
-  const recentBars = hasRecent ? h!.days.map((d) => ({ label: dOf(d.date, bcp, { weekday: "narrow" }), value: round(d.tempMax), color: tempColor(d.tempMax) })) : [];
+  const recentRange = hasRecent
+    ? h!.days.map((d) => ({ label: dOf(d.date, bcp, { weekday: "narrow" }), high: round(d.tempMax), low: round(d.tempMin), highLabel: `${num(d.tempMax)}°`, lowLabel: `${num(d.tempMin)}°` }))
+    : [];
   const trendWord = t ? s(t.tempChange >= 0.5 ? "trendWarming" : t.tempChange <= -0.5 ? "trendCooling" : "trendSteady") : "";
   const recentSummary = t ? s("recentSummary", { n: num(h!.days.length), mean: num(t.meanTemp), precip: num(t.totalPrecip), trend: trendWord }) : "";
   const recentRecords = t
@@ -164,35 +168,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
       {year && (
         <>
-          <section className="rounded-3xl glass p-5" aria-label={s("monthlyHigh")}>
-            <h2 className="text-sm font-semibold text-ink">{s("monthlyHigh")}</h2>
-            <div className="mt-3"><AnimatedBars bars={monthBars} unit="°" height={72} /></div>
-          </section>
-
           <section className="rounded-3xl glass p-5" aria-label={s("monthByMonth", { city: cityLoc })}>
             <h2 className="text-sm font-semibold text-ink">{s("monthByMonth", { city: cityLoc })}</h2>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[420px] text-sm">
-                <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wide text-ink-dim">
-                    <th className="pb-2 font-semibold">{s("thMonth")}</th>
-                    <th className="pb-2 text-right font-semibold">{s("thHigh")}</th>
-                    <th className="pb-2 text-right font-semibold">{s("thLow")}</th>
-                    <th className="pb-2 text-right font-semibold">{s("thRain")}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {year.months.map((m) => (
-                    <tr key={m.ym}>
-                      <td className="py-2 text-ink">{new Date(Date.UTC(Number(m.ym.split("-")[0]), Number(m.ym.split("-")[1]) - 1, 1)).toLocaleDateString(bcp, { month: "short", year: "numeric", timeZone: "UTC" })}</td>
-                      <td className="tnum py-2 text-right font-medium" style={{ color: tempColor(m.avgMax) }}>{num(m.avgMax)} °C</td>
-                      <td className="tnum py-2 text-right text-ink-soft">{num(m.avgMin)} °C</td>
-                      <td className="tnum py-2 text-right text-ink-soft">{num(m.totalPrecip)} mm</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <div className="mt-4"><DayRangeChart days={monthRange} ariaLabel={s("monthByMonth", { city: cityLoc })} /></div>
           </section>
 
           {yearRecords.length > 0 && (
@@ -201,7 +179,8 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
               <p className="mt-1 text-xs text-ink-dim">{s("extremesHint")}</p>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {yearRecords.map((rec) => (
-                  <Link key={rec.label} href={`${histPrefixPath}/${rec.iso}`} className="inset-surface group rounded-2xl px-3 py-3 transition hover:ring-1 hover:ring-brand/30">
+                  <Link key={rec.label} href={`${histPrefixPath}/${rec.iso}`} className="group relative inset-surface overflow-hidden rounded-2xl px-3 py-3 transition hover:ring-1 hover:ring-brand/30">
+                    <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
                     <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
                     <dd className="text-[10px] text-ink-dim group-hover:text-brand">{rec.date} &rarr;</dd>
@@ -220,7 +199,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
           <section className="rounded-3xl glass p-5" aria-label={s("last3wTitle")}>
             <h2 className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
             {recentSummary && <p className="mt-1 max-w-3xl text-sm text-ink-soft">{recentSummary}</p>}
-            <div className="mt-3"><AnimatedBars bars={recentBars} unit="°" height={72} /></div>
+            <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} /></div>
           </section>
 
           {recentRecords.length > 0 && (
@@ -228,7 +207,8 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
               <h2 className="text-sm font-semibold text-ink">{s("notableTitle")}</h2>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {recentRecords.map((rec) => (
-                  <div key={rec.label} className="inset-surface rounded-2xl px-3 py-3">
+                  <div key={rec.label} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
+                    <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
                     <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
                     <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
