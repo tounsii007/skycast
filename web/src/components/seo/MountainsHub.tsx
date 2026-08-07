@@ -9,6 +9,7 @@ import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { Flag } from "@/components/ui/Flag";
+import { ElevationRanking } from "@/components/seo/ElevationRanking";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -121,14 +122,21 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         </div>
       </section>
 
-      {/* Highest summits */}
+      {/* Highest summits — ranked by elevation with an altitude-tinted bar chart. */}
       <section className="rounded-3xl glass p-5">
         <SectionHead title={p("hubHighest")} />
-        <div className="mt-3 flex flex-wrap gap-2">
-          {highest.map((mt) => (
-            <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={m(mt.summitM)} />
-          ))}
-        </div>
+        <ElevationRanking
+          ariaLabel={p("hubHighest")}
+          max={highest.length ? highest[0].summitM : 1}
+          rows={highest.map((mt, i) => ({
+            name: localizedMountainName(mt.slug, mt.name, lang),
+            cc: mt.countryCode,
+            elevM: mt.summitM,
+            elevLabel: m(mt.summitM),
+            href: `${prefix}/mountains/${mt.slug}`,
+            rankLabel: fmtNum(i + 1, bcp),
+          }))}
+        />
       </section>
 
       <AdInArticle />
