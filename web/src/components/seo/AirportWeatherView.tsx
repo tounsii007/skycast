@@ -171,9 +171,6 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         </div>
       </header>
 
-      <AdBanner />
-      <AdMobileBanner />
-
       {/* Iteration 6 — modernised, animated flight-category + conditions panel. */}
       <AirportConditions
         category={cat}
@@ -212,6 +209,11 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <SunPanel lang={lang} sunriseIso={day0.sunrise} sunsetIso={day0.sunset} uvMax={day0.uvIndexMax ?? c.uvIndex} tz={fc.timezone} />
       )}
 
+      {/* Mid-content ad — between the sun panel and the runway/info block, never over the
+          weather data or the hero (AdBanner = desktop, AdMobileBanner = mobile). */}
+      <AdBanner />
+      <AdMobileBanner />
+
       {/* Iteration 5 — airport info (ICAO/elevation/coords/tz) + runways + active-runway crosswind. */}
       {rwyData && (
         <AirportRunways lang={lang} iata={a.iata} data={rwyData} lat={a.lat} lon={a.lon} tzLabel={fc.timezone} windDir={c.windDirection} windKmh={c.windSpeed} />
@@ -247,6 +249,10 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
           ))}
         </div>
       </section>
+
+      {/* Pre-footer ad — after the FAQ, at the very end of the view. */}
+      <AdBanner />
+      <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
   );
