@@ -847,34 +847,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </header>
 
-      {climateText && (
-        // Evergreen, non-live climate context (latitude/hemisphere-seeded, varied per city)
-        // so each indexable page carries distinguishing prose beyond the interpolated live
-        // numbers — the mitigation for Google's "templated at scale" Helpful-Content signal.
-        // Now localized for every translated language (was EN-only), lifting the /<lang>/
-        // pages out of thin-content territory.
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{climateText}</p>
-      )}
-
-      {factsLabels && today && (
-        // Quick facts — compact, machine-extractable key/value pairs for answer engines
-        // and featured snippets (stable place facts + current conditions). Labels localized;
-        // country + condition values already localized above.
-        <dl className="inset-surface grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl p-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
-          <div><dt className="text-xs text-ink-soft">{factsLabels.country}</dt><dd className="text-ink">{countryLoc}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.coordinates}</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.timezone}</dt><dd className="text-ink">{fc.timezone}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.now}</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.today}</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
-        </dl>
-      )}
-
-      {provenance && (
-        // E-E-A-T: data provenance (models + provider), update cadence + editorial owner.
-        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{provenance}</p>
-      )}
-
-      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
+      {/* The evergreen SEO prose (climate context · quick-facts · provenance · insights) is
+          rendered AFTER the FAQ (see the "evergreen context" block near the bottom) so a visitor
+          sees the LIVE weather first instead of a wall of text — no scrolling for the data. */}
 
       {!variant && consensus && <ForecastConfidenceCard consensus={consensus} lang={lang} />}
 
@@ -1083,6 +1058,31 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           long, content-heavy page, placed deep in the content. */}
       <AdInArticle />
     <FaqList faqs={faqs} lang={lang} />
+
+      {/* ── Evergreen context, moved BELOW the live weather + FAQ ──────────────────────────
+          Climate intro · quick-facts · data provenance · notable insights. Kept for SEO /
+          answer-engines (distinguishing prose + machine-extractable facts) but placed last so a
+          visitor never scrolls past text to reach the weather. All blocks are localized and
+          responsive (max-w-3xl prose; the facts grid is 2→3→5 columns by breakpoint). */}
+      {climateText && (
+        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{climateText}</p>
+      )}
+
+      {factsLabels && today && (
+        <dl className="inset-surface grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl p-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
+          <div><dt className="text-xs text-ink-soft">{factsLabels.country}</dt><dd className="text-ink">{countryLoc}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.coordinates}</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.timezone}</dt><dd className="text-ink">{fc.timezone}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.now}</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.today}</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
+        </dl>
+      )}
+
+      {provenance && (
+        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{provenance}</p>
+      )}
+
+      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
       {/* Final banner before the footer (tablet/desktop) + a SECOND mobile ad
           (this is a long page, so it carries 2 ads on small/medium: the in-article
           unit above + this mobile banner). */}
