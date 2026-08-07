@@ -1813,7 +1813,7 @@ export const STRINGS: Record<string, Dict> = {
     "nav.compare": "Palyginti",
     "nav.compareShort": "Palyginti",
     "nav.radar": "Radaras ir sluoksniai",
-    "nav.ai": "Orų pilotas",
+    "nav.ai": "Orų kopilotas",
     "nav.travel": "Kelionių orai",
     "nav.pro": "Profesionalūs orai",
     "nav.home": "Pradžia",
