@@ -1024,12 +1024,12 @@ export const conditions: { conditions: Record<string, string>; uv: string[]; aqi
   "中程度",
   "強い",
   "非常に強い",
-  "極端"
+  "極端に強い"
  ],
  "aqi": [
   "良好",
   "中程度",
-  "敏感な人に不健康",
+  "敏感な人に有害",
   "不健康",
   "非常に不健康",
   "危険"
