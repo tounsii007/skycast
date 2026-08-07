@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Trophy } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
 import { allCountriesDetailed } from "@/lib/db/seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { continentOf } from "@/lib/travel";
+import { continentAccent } from "@/lib/seo/continent-accent";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
+import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Hub / distributor for the per-country /weather-records/<slug> leaves. The PRO_NAV "records"
 // entry links to /weather-records, but only the country leaves existed — so the hub itself 404'd
 // (unlike every sibling hub: severe-weather, weather-countries, best-weather all ship an index).
-// This restores it. Shared by the bare EN route and its /<lang>/ twin. Fully localized with no new
-// i18n keys: the H1/section title reuse nav.records (all 33 langs) and the country names are
-// localized via localizedCountry — mirroring the severe-weather hub's country-list pattern.
+// This restores it. Shared by the bare EN route and its /<lang>/ twin. Localized via nav.records +
+// records.hubIntro + the beach.continent.* headings, and country names via localizedCountry.
 
 const PATH = "/weather-records";
+
+// continentOf() region code → localized-heading slug + display order (Europe first, then the
+// Americas, Asia, Africa, Oceania — matches the outlook / beach hubs).
+const REGION_SLUG: Record<string, string> = { EU: "europe", AMER: "americas", AS: "asia", AF: "africa", OC: "oceania" };
+const REGION_ORDER = ["EU", "AMER", "AS", "AF", "OC"];
 
 /** Translated exactly where the country LEAVES are (so the hub's hreflang cluster matches its
  *  children); English is the canonical base. */
@@ -27,49 +36,96 @@ const recordsHubTranslated = (l: string): boolean => l !== "en" && hasWeatherRec
  *  everything else canonicalises back to the English /weather-records. */
 export function weatherRecordsHubMetadata(lang: string): Metadata {
   const translated = recordsHubTranslated(lang);
-  const title = `${tstr(lang, "nav.records")} — Weathervio`;
+  // Bare title — the root layout's `%s — Weathervio` template adds the brand suffix to the
+  // document <title>; OG/Twitter get the branded form explicitly (no template applies there).
+  const title = tstr(lang, "nav.records");
+  const branded = `${title} — Weathervio`;
   const description = `Live weather extremes by country — the hottest, coldest, windiest and wettest cities right now, ranked. Pick a country for its current records.`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
   return {
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(PATH, SITE_URL, recordsHubTranslated) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title: branded, description, url: canonical, siteName: "Weathervio", type: "website" },
+    twitter: { card: "summary_large_image", title: branded, description },
   };
 }
 
-/** The hub body — an SSR example outlook (so a crawler sees DATA, not just links) plus the
- *  crawlable, name-sorted country grid that bridges to every /weather-records/<slug> leaf. */
+/** The hub body — a gradient hero, an SSR example outlook (so a crawler sees DATA, not just links),
+ *  and the crawlable country grid grouped by continent with flags, bridging to every leaf. */
 export async function WeatherRecordsHub({ lang }: { lang: string }) {
   const countries = (await allCountriesDetailed())
-    .map((c) => ({ slug: c.slug, name: localizedCountry(c.cc, lang, c.name) }))
+    .map((c) => ({ slug: c.slug, cc: c.cc, name: localizedCountry(c.cc, lang, c.name) }))
     .filter((c) => c.slug && c.name)
     .sort((a, b) => a.name.localeCompare(b.name));
   const prefix = lang === "en" ? "" : `/${lang}`;
+  const t = hubStrings(lang);
   const title = tstr(lang, "nav.records");
+
+  // Group the countries by continent, preserving the name-sort inside each group.
+  const byRegion = new Map<string, typeof countries>();
+  for (const c of countries) {
+    const r = continentOf(c.cc) as string;
+    if (!REGION_SLUG[r]) continue;
+    let arr = byRegion.get(r);
+    if (!arr) { arr = []; byRegion.set(r, arr); }
+    arr.push(c);
+  }
+  const groups = REGION_ORDER.filter((r) => (byRegion.get(r)?.length ?? 0) > 0).map((r) => ({
+    key: r,
+    label: t(`beach.continent.${REGION_SLUG[r]}`),
+    items: byRegion.get(r)!,
+  }));
+
   return (
-    <div className="pb-6">
-      <ViewBreadcrumb titleKey="nav.records" className="mb-2" lang={lang === "en" ? undefined : lang} />
-      <header className="relative mb-4 overflow-hidden rounded-3xl glass p-5 sm:p-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+    <div className="space-y-5 pb-6">
+      <ViewBreadcrumb titleKey="nav.records" lang={lang === "en" ? undefined : lang} />
+
+      {/* Hero — warm records/podium gradient with an award glyph. */}
+      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
+        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, #ff9d3d33, #ff54701f 45%, transparent)" }}>
+          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, #ff9d3d55, transparent 70%)" }} aria-hidden="true" />
+          <div className="relative flex h-full flex-col justify-end gap-2">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#ff9d3d26", color: "#ff9d3d" }}>
+                <Trophy className="size-6" aria-hidden="true" />
+              </span>
+              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>
+            </div>
+            <p className="max-w-3xl text-sm text-ink-soft">{t("records.hubIntro")}</p>
+          </div>
+        </div>
       </header>
+
       {/* SSR live example so the hub carries real forecast DATA (non-thin), like the severe hub. */}
       <ViewExampleForecast variant="conditions" heading={title} />
-      <section className="mb-4 rounded-3xl glass p-5" aria-label={title}>
-        <h2 className="text-sm font-semibold text-ink">{title}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {countries.map((c) => (
-            <Link
-              key={c.slug}
-              href={`${prefix}${PATH}/${c.slug}`}
-              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
-            >
-              {c.name}
-            </Link>
-          ))}
-        </div>
-      </section>
+
+      <AdBanner />
+      <AdMobileBanner />
+
+      {/* Country grid grouped by continent, each pill a flag + name with a continent-accent edge. */}
+      {groups.map((g, gi) => (
+        <section key={g.key} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${gi * 0.05}s` }} aria-label={g.label}>
+          <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-dim">{g.label}</h2>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {g.items.map((c) => {
+              const accent = continentAccent(c.cc);
+              return (
+                <Link
+                  key={c.slug}
+                  href={`${prefix}${PATH}/${c.slug}`}
+                  className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white/[0.03] py-2.5 pe-3 ps-3.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+                >
+                  <span className="absolute inset-y-0 start-0 w-1 rounded-e" style={{ background: accent }} aria-hidden="true" />
+                  <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
       <AdBanner />
       <AdMobileBanner />
     </div>

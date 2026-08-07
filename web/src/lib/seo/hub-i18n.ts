@@ -324,6 +324,48 @@ for (const [lang, m] of Object.entries(HUB_FAQ_LOCALES)) {
   T[lang] = { ...(T[lang] ?? {}), ...m };
 }
 
+// Hero subtitle for the /weather-records hub (records.hubIntro). One string, 33 languages;
+// unlisted languages fall back to EN per key via hubStrings().
+const RECORDS_HUB_INTRO: Record<string, string> = {
+  en: "The hottest, coldest, windiest and wettest cities right now — pick a country for its live weather records.",
+  de: "Die heißesten, kältesten, windigsten und regenreichsten Städte – gerade jetzt. Wähle ein Land für seine Live-Wetterrekorde.",
+  es: "Las ciudades más calurosas, frías, ventosas y lluviosas ahora mismo: elige un país para ver sus récords meteorológicos en directo.",
+  fr: "Les villes les plus chaudes, froides, venteuses et pluvieuses en ce moment — choisissez un pays pour ses records météo en direct.",
+  it: "Le città più calde, fredde, ventose e piovose in questo momento — scegli un paese per i suoi record meteo in tempo reale.",
+  pt: "As cidades mais quentes, frias, ventosas e chuvosas agora mesmo — escolha um país para ver os seus recordes meteorológicos ao vivo.",
+  nl: "De heetste, koudste, winderigste en natste steden op dit moment — kies een land voor zijn actuele weerrecords.",
+  pl: "Najcieplejsze, najzimniejsze, najbardziej wietrzne i najbardziej deszczowe miasta w tej chwili — wybierz kraj i poznaj jego rekordy pogodowe na żywo.",
+  ru: "Самые жаркие, холодные, ветреные и дождливые города прямо сейчас — выберите страну и узнайте её погодные рекорды в реальном времени.",
+  uk: "Найспекотніші, найхолодніші, найвітряніші та найдощовіші міста просто зараз — оберіть країну, щоб побачити її погодні рекорди в реальному часі.",
+  ro: "Cele mai calde, reci, vântoase și ploioase orașe chiar acum — alege o țară pentru recordurile ei meteo în timp real.",
+  el: "Οι πιο ζεστές, κρύες, ανεμώδεις και βροχερές πόλεις αυτή τη στιγμή — διάλεξε μια χώρα για τα ζωντανά καιρικά της ρεκόρ.",
+  sk: "Najteplejšie, najchladnejšie, najveternejšie a najdaždivejšie mestá práve teraz — vyberte si krajinu a pozrite jej živé poveternostné rekordy.",
+  sv: "De hetaste, kallaste, blåsigaste och blötaste städerna just nu – välj ett land för dess väderrekord i realtid.",
+  fi: "Kuumimmat, kylmimmät, tuulisimmat ja sateisimmat kaupungit juuri nyt – valitse maa ja katso sen reaaliaikaiset sääennätykset.",
+  nb: "De varmeste, kaldeste, mest vindfulle og våteste byene akkurat nå – velg et land for værrekordene i sanntid.",
+  bg: "Най-горещите, най-студените, най-ветровитите и най-дъждовните градове точно сега — изберете държава за нейните метеорологични рекорди на живо.",
+  hr: "Najtopliji, najhladniji, najvjetrovitiji i najkišovitiji gradovi upravo sada — odaberite državu za njezine vremenske rekorde uživo.",
+  lv: "Karstākās, aukstākās, vējainākās un lietainākās pilsētas tieši tagad — izvēlieties valsti, lai redzētu tās laikapstākļu rekordus tiešraidē.",
+  et: "Kuumimad, külmimad, tuulisimad ja vihmasemad linnad just praegu — vali riik ja vaata selle ilmarekordeid reaalajas.",
+  ca: "Les ciutats més caloroses, fredes, ventoses i plujoses ara mateix — tria un país per veure els seus rècords meteorològics en directe.",
+  is: "Heitustu, köldustu, vindasömustu og votustu borgirnar núna — veldu land til að sjá veðurmet þess í rauntíma.",
+  tr: "Şu anda en sıcak, en soğuk, en rüzgârlı ve en yağışlı şehirler — bir ülke seçin, canlı hava rekorlarını görün.",
+  ar: "أكثر المدن حرارةً وبرودةً ورياحًا وأمطارًا الآن — اختر دولة لتطّلع على أرقامها القياسية الجوية المباشرة.",
+  cs: "Nejteplejší, nejchladnější, největrnější a nejdeštivější města právě teď — vyberte zemi a prohlédněte si její živé povětrnostní rekordy.",
+  hu: "A legmelegebb, leghidegebb, legszelesebb és legesősebb városok éppen most — válassz egy országot az élő időjárási rekordjaiért.",
+  da: "De varmeste, koldeste, mest blæsende og vådeste byer lige nu – vælg et land for dets vejrrekorder i realtid.",
+  sl: "Najtoplejša, najhladnejša, najvetrovnejša in najbolj deževna mesta prav zdaj — izberite državo za njene vremenske rekorde v živo.",
+  lt: "Karščiausi, šalčiausi, vėjuočiausi ir lietingiausi miestai kaip tik dabar — pasirinkite šalį ir pamatykite jos orų rekordus tiesiogiai.",
+  fa: "گرم‌ترین، سردترین، بادخیزترین و پرباران‌ترین شهرها همین حالا — کشوری را انتخاب کنید تا رکوردهای آب‌وهوایی زندهٔ آن را ببینید.",
+  ja: "いま最も暑い・寒い・風が強い・雨が多い都市。国を選んで、リアルタイムの気象記録をチェック。",
+  zh: "此刻最热、最冷、风最大、雨最多的城市——选择一个国家，查看它的实时天气纪录。",
+  ko: "지금 가장 덥고 춥고 바람 세고 비 많은 도시들 — 국가를 선택해 실시간 날씨 기록을 확인하세요.",
+  vi: "Những thành phố nóng nhất, lạnh nhất, nhiều gió nhất và mưa nhiều nhất ngay lúc này — chọn một quốc gia để xem kỷ lục thời tiết trực tiếp.",
+};
+for (const [lang, intro] of Object.entries(RECORDS_HUB_INTRO)) {
+  T[lang] = { ...(T[lang] ?? {}), "records.hubIntro": intro };
+}
+
 export function hasHubLocale(lang: string): boolean {
   return Object.prototype.hasOwnProperty.call(T, lang);
 }
