@@ -8,6 +8,8 @@ import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
+import { operability, delayRisk, aviationWarnings } from "@/lib/seo/aviation-ops";
+import { AirportOps } from "@/components/seo/AirportOps";
 import { dewPoint, compass, fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
@@ -85,6 +87,15 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const visKm = c.visibility > 0 ? round(c.visibility / 1000) : null;
 
+  // Iteration 1 — operational status derived from the surface forecast (pure, tested).
+  const opsInput = {
+    windKmh: c.windSpeed, gustKmh: c.windGusts, visM: c.visibility,
+    precipMm: c.precipitation, weatherCode: c.weatherCode, tempC: c.temperature,
+  };
+  const ops = operability(opsInput);
+  const delay = delayRisk(opsInput);
+  const warnings = aviationWarnings(opsInput);
+
   const summary = s("summary", {
     airport: a.name, iata: a.iata, country, temp: num(c.temperature), cond: cond.toLowerCase(),
     wind: num(c.windSpeed), dir: compass(c.windDirection),
@@ -158,6 +169,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         </dl>
         <p className="mt-3 text-[11px] text-ink-dim">{s("estimateNote")}</p>
       </section>
+
+      {/* Iteration 1 — takeoff/landing traffic light, delay-risk meter, animated warnings. */}
+      <AirportOps lang={lang} ops={ops} delay={delay} warnings={warnings} />
 
       <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>
         <h2 className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>

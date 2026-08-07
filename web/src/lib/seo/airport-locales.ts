@@ -44,6 +44,32 @@ export const AIRPORT_EN: Record<string, string> = {
   faqLocNear: ", near {city}",
   faqMetarQ: "What is the difference between a METAR and a TAF?",
   faqMetarA: "A METAR is the current observed weather report at an airport, updated about hourly; a TAF is the airport's official forecast for roughly the next 24–30 hours. Both are issued by aviation authorities — this page shows a model-based estimate for planning, so always read the official METAR and TAF before flight.",
+  // — Iteration 1: takeoff/landing operability · delay risk · weather warnings —
+  opsTitle: "Takeoff & landing conditions",
+  opsGood: "Very good",
+  opsLimited: "Limited",
+  opsCritical: "Critical",
+  opsClear: "No limiting factors right now.",
+  opsLimitedBy: "Affected by",
+  delayTitle: "Delay risk",
+  delayCaption: "Risk of weather-related delays",
+  delayVeryLow: "Very low",
+  delayLow: "Low",
+  delayMedium: "Medium",
+  delayHigh: "High",
+  warnTitle: "Weather warnings",
+  warnNone: "No weather warnings active.",
+  // Unified hazard labels — shared by the operability factors and the warning banners.
+  hazGusts: "Gusts",
+  hazWind: "Strong wind",
+  hazVisibility: "Low visibility",
+  hazThunderstorm: "Thunderstorm",
+  hazFog: "Fog",
+  hazSnow: "Snow",
+  hazFreezing: "Freezing precipitation",
+  hazHeat: "Heat",
+  hazCold: "Cold",
+  hazIce: "Ice",
 };
 
 export { AIRPORT_LOCALES };
