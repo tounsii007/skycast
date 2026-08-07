@@ -13,6 +13,8 @@ import { WindRose } from "@/components/seo/WindRose";
 import { MetarCard } from "@/components/seo/MetarCard";
 import { SunPanel } from "@/components/seo/SunPanel";
 import { AirportConditions, type AirportMetric } from "@/components/seo/AirportConditions";
+import { AirportRunways } from "@/components/seo/AirportRunways";
+import { airportRunways } from "@/lib/seo/airport-runways";
 import { dewPoint, compass, fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
@@ -113,6 +115,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   // Iteration 4 — sun panel data (first daily day carries sunrise/sunset/uvMax).
   const day0 = fc.daily?.[0];
 
+  // Iteration 5 — runway / ICAO / elevation data (OurAirports), null when we have none.
+  const rwyData = airportRunways(a.iata);
+
   // Iteration 6 — the modernised conditions grid (icons + accents + mini-viz), localized + formatted
   // server-side; `raw` drives the animated compass/ring/scale in the client component.
   const conditionMetrics: AirportMetric[] = [
@@ -205,6 +210,11 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       {/* Iteration 4 — sun & light (golden/blue hour, UV, pilot glare). */}
       {day0?.sunrise && day0?.sunset && (
         <SunPanel lang={lang} sunriseIso={day0.sunrise} sunsetIso={day0.sunset} uvMax={day0.uvIndexMax ?? c.uvIndex} tz={fc.timezone} />
+      )}
+
+      {/* Iteration 5 — airport info (ICAO/elevation/coords/tz) + runways + active-runway crosswind. */}
+      {rwyData && (
+        <AirportRunways lang={lang} iata={a.iata} data={rwyData} lat={a.lat} lon={a.lon} tzLabel={fc.timezone} windDir={c.windDirection} windKmh={c.windSpeed} />
       )}
 
       <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>

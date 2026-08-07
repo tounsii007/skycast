@@ -90,6 +90,20 @@ export const AIRPORT_EN: Record<string, string> = {
   sunBlue: "Blue hour",
   sunUv: "UV",
   sunGlare: "Low-sun glare — reduced forward visibility for pilots near sunrise and sunset.",
+  // — Iteration 5: airport info + runways + crosswind —
+  apInfoTitle: "Airport information",
+  infoElevation: "Elevation",
+  infoCoordinates: "Coordinates",
+  infoTimezone: "Time zone",
+  infoRunwayCount: "Runways",
+  runwaysTitle: "Runways & crosswind",
+  rwyActive: "Active runway",
+  rwyHeadwind: "Headwind",
+  rwyCrosswind: "Crosswind",
+  rwyTailwind: "Tailwind",
+  rwySideLeft: "from the left",
+  rwySideRight: "from the right",
+  rwyCalmAny: "Calm — any runway can be used.",
 };
 
 export { AIRPORT_LOCALES };
