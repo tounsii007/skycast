@@ -8,7 +8,7 @@
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
+import { Search, ArrowDownAZ, Thermometer, Globe } from "lucide-react";
 import { useLocale, tFor, localeTag } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
@@ -202,9 +202,18 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
         <span className="text-ink-soft">{t("ctry.title")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("ctry.title")}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("ctry.intro")}</p>
+      <header className="relative overflow-hidden rounded-3xl glass p-5 sm:p-6">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, #4aa3ff26, transparent 60%), linear-gradient(135deg, #5ad1b31f, transparent 55%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg, #4aa3ff, #5ad1b3)" }} />
+        <div className="relative flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
+            <Globe className="size-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("ctry.title")}</h1>
+            <p className="mt-1 max-w-3xl text-sm text-ink-soft">{t("ctry.intro")}</p>
+          </div>
+        </div>
       </header>
 
       <div className="relative">
