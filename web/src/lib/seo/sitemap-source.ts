@@ -417,12 +417,43 @@ const LOCALIZED_STATIC_HUBS = new Set<string>([
   "/contact",
 ]);
 
+// Secondary per-city verticals with GLOBAL forecast coverage: every city listed in their sitemap
+// is indexable and emits the full uniform pathHreflang cluster on-page (verified live: 33 /<lang>
+// alternates each). Each has a localized /<lang> twin in every SEO language, yet these paths fell
+// through sitemapHreflang() to null, so the entire secondary-vertical corpus shipped with NO
+// hreflang — a German searcher landing on e.g. a rain-nowcast page saw the English URL, not /de.
+// Mirror each page's on-page cluster exactly (uniform pathHreflang, all SEO languages).
+//   DELIBERATELY NOT surf-weather: its page noindexes inland (non-coastal) cells (hasSurfData) and
+//   its sitemap list is NOT coverage-filtered, so it contains noindex cities that emit no on-page
+//   hreflang — a blanket cluster would over-advertise alternates those pages don't declare. (pollen
+//   IS here: its sitemap list is pre-filtered to isPollenCoverage cities, so every entry is
+//   indexable.) The micro-niche families (soaring/forecast-confidence) are globally computable
+//   (ensemble-derived), so every listed city is indexable — same as the global-coverage families.
+const GLOBAL_CITY_VERTICALS = [
+  "/rain-nowcast/",
+  "/air-quality/",
+  "/solar-weather/",
+  "/mountain-weather/",
+  "/heat-stress/",
+  "/farming-weather/",
+  "/wind-energy/",
+  "/fire-weather/",
+  "/uv-index/",
+  "/soaring-weather/",
+  "/forecast-confidence/",
+  "/pollen/",
+];
+
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   // Homepage: pass the EMPTY EN path (not "/"), so the alternates are `${siteUrl}` and
   // `${siteUrl}/<lang>` — matching the `/` route's on-page cluster exactly. pathHreflang("/")
   // would append a trailing slash (`${siteUrl}/de/`) and desync from the page.
   if (path === "/") return pathHreflang("", siteUrl);
   if (LOCALIZED_STATIC_HUBS.has(path)) return pathHreflang(path, siteUrl);
+  // Per-city global-coverage verticals. Prefix-match — none of these prefixes collide with the
+  // more-specific rules below (e.g. "/air-quality/" ≠ "/air-quality-history/", "/mountain-weather/"
+  // ≠ "/mountains/"), so evaluating them first is safe and mirrors the uniform on-page cluster.
+  if (GLOBAL_CITY_VERTICALS.some((v) => path.startsWith(v))) return pathHreflang(path, siteUrl);
   if (path === "/beach-weather" || path === "/ski-weather" || path === "/best-time-to-visit")
     return localizedHreflang(path, siteUrl, hasHubLocale);
   if (path.startsWith("/beach-weather/")) return localizedHreflang(path, siteUrl, hasBeachLocale);

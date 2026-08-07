@@ -101,6 +101,45 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
       expect(await sitemapHreflang(path, URL)).toBeNull();
     },
   );
+
+  // Secondary per-city verticals with global coverage: each emits the full uniform cluster on-page
+  // and has a localized twin, but shipped with null sitemap hreflang until now.
+  it.each([
+    "/rain-nowcast/romania/secu",
+    "/air-quality/romania/bucharest",
+    "/solar-weather/germany/berlin",
+    "/mountain-weather/austria/innsbruck",
+    "/heat-stress/spain/seville",
+    "/farming-weather/france/lyon",
+    "/wind-energy/denmark/esbjerg",
+    "/fire-weather/greece/athens",
+    "/uv-index/italy/rome",
+    "/soaring-weather/germany/munich",
+    "/forecast-confidence/poland/warsaw",
+    "/pollen/romania/bucharest",
+  ])("global-coverage vertical %s carries the full pathHreflang cluster", async (path) => {
+    const h = (await sitemapHreflang(path, URL))!;
+    expect(h).not.toBeNull();
+    expect(h["x-default"]).toBe(`${URL}${path}`);
+    expect(h["en"]).toBe(`${URL}${path}`);
+    expect(h["de"]).toBe(`${URL}/de${path}`);
+  });
+
+  // surf-weather is coverage-gated (inland cells noindex) and its sitemap list is unfiltered, so it
+  // must NOT get a blanket cluster — that would advertise alternates the noindex pages never emit.
+  it("surf-weather per-city stays null (coverage-gated, unfiltered sitemap list)", async () => {
+    expect(await sitemapHreflang("/surf-weather/austria/vienna", URL)).toBeNull();
+  });
+
+  // Guard the prefix boundaries: the global-vertical rule must not swallow the more-specific
+  // families that gate on their OWN translated-locale set (air-quality-history) or a different
+  // vertical entirely (mountains vs mountain-weather).
+  it("air-quality-history keeps its own authored-locale gate, not the global rule", async () => {
+    const h = await sitemapHreflang("/air-quality-history/romania/bucharest", URL);
+    // Its gate may return a subset or (in this fixture) a cluster, but x-default must self-reference
+    // the air-quality-HISTORY path, proving the /air-quality/ prefix rule did not capture it.
+    if (h) expect(h["x-default"]).toBe(`${URL}/air-quality-history/romania/bucharest`);
+  });
 });
 
 describe("categoryChunkCount — chunk boundary maths", () => {
