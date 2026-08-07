@@ -10,6 +10,7 @@ import { tint } from "@/lib/colors";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon, Umbrella, Footprints, Banknote, Thermometer, Shirt, ChevronDown } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
@@ -171,7 +172,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`/country/germany`} className="transition hover:text-ink">{lCountry}</Link>
+        <Link href={localePath("/country/germany", code)} className="transition hover:text-ink">{lCountry}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("okt.crumb")} {year}</span>
       </motion.nav>

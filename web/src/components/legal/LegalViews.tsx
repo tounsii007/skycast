@@ -6,6 +6,7 @@
 // via legalT (lib/legal-i18n — English fallback for not-yet-translated locales).
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { legalT, LEGAL_UPDATED } from "@/lib/legal-i18n";
 import { SITE_OPERATOR, SITE_CONTACT_EMAIL, SITE_ADDRESS } from "@/lib/site";
 
@@ -74,7 +75,7 @@ export function ImprintView() {
         <p>{tt("imprint.links")}</p>
       </Card>
       <Card title={tt("imprint.dataH")} delay={6}>
-        <p>{tt("imprint.data")} <Link href="/privacy" className="text-accent hover:underline">{tt("foot.privacy")}</Link>.</p>
+        <p>{tt("imprint.data")} <Link href={localePath("/privacy", code)} className="text-accent hover:underline">{tt("foot.privacy")}</Link>.</p>
       </Card>
     </div>
   );
@@ -95,7 +96,7 @@ export function ContactView() {
         <p>{tt("contact.responseBody")}</p>
       </Card>
       <Card title={tt("contact.privacyH")} delay={3}>
-        <p>{tt("contact.privacyBody")} <Link href="/privacy" className="text-accent hover:underline">{tt("foot.privacy")}</Link>.</p>
+        <p>{tt("contact.privacyBody")} <Link href={localePath("/privacy", code)} className="text-accent hover:underline">{tt("foot.privacy")}</Link>.</p>
       </Card>
     </div>
   );
@@ -117,9 +118,9 @@ export function PrivacyView() {
           <p>{tt(`privacy.${s}Body`)}</p>
           {s === "contact" && (
             <p className="mt-1">
-              <Link href="/imprint" className="text-accent hover:underline">{tt("foot.imprint")}</Link>
+              <Link href={localePath("/imprint", code)} className="text-accent hover:underline">{tt("foot.imprint")}</Link>
               {" · "}
-              <Link href="/contact" className="text-accent hover:underline">{tt("contact.h1")}</Link>
+              <Link href={localePath("/contact", code)} className="text-accent hover:underline">{tt("contact.h1")}</Link>
             </p>
           )}
         </Card>

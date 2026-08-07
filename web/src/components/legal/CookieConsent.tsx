@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { getConsent, setConsent } from "@/lib/ads/consent";
 
@@ -49,7 +50,7 @@ export function CookieConsent() {
             <p className="text-sm font-semibold text-ink">{tt("cookie.title")}</p>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">
               {tt("cookie.msg")}{" "}
-              <Link href="/privacy" className="text-accent underline-offset-2 hover:underline">
+              <Link href={localePath("/privacy", code)} className="text-accent underline-offset-2 hover:underline">
                 {tt("cookie.learnMore")}
               </Link>
             </p>

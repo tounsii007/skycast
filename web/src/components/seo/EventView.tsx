@@ -14,6 +14,7 @@ import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Thermometer, Sun, Moon, Droplets, Wind, Shirt, Umbrella, Footprints, CalendarCheck } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { dtf } from "@/lib/intl-cache";
@@ -212,7 +213,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href="/event-weather" className="transition hover:text-ink">{t("evh.heading")}</Link>
+        <Link href={localePath("/event-weather", code)} className="transition hover:text-ink">{t("evh.heading")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{displayName}</span>
       </motion.nav>
