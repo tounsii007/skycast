@@ -10,6 +10,7 @@ import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { tstr } from "@/lib/i18n-server";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
 import { FaqList } from "@/components/seo/FaqList";
@@ -77,10 +78,9 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}/best-weather/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{ps(lang, "common.bestWeatherNow")} →</Link>
-          {/* weather-records is an EN-only family — link it from every country hub (EN). */}
-          {lang === "en" && (
-            <Link href={`/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Weather extremes in {country} →</Link>
-          )}
+          {/* weather-records graduated to full SEO_NATIVE (localized per-country twins),
+              so link it from every language's hub with the localized prefix + label. */}
+          <Link href={`${prefix}/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{tstr(lang, "nav.records")} →</Link>
         </div>
       </section>
 
@@ -115,14 +115,15 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         </section>
       )}
 
-      {/* Airport tier — EN-only family, so emitted on the EN hub (gives the airport
-          pages a real inbound HTML link instead of being sitemap-only). */}
-      {lang === "en" && airports.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label="Airports">
-          <h2 className="text-sm font-semibold text-ink">Airports in {country}</h2>
+      {/* Airport tier: airport-weather sub-pages ship a localized /<lang> twin
+          (SEO_NATIVE_SUBPAGE_ONLY), so link them from EVERY language's hub with the
+          localized prefix + heading — real inbound HTML links, not sitemap-only. */}
+      {airports.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.airports", { country })}>
+          <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {airports.map((a) => (
-              <Link key={a.iata} href={airportPath(a)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
                 {a.name} ({a.iata})
               </Link>
             ))}

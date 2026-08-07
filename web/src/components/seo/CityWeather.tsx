@@ -22,6 +22,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
+import { tstr } from "@/lib/i18n-server";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
@@ -1013,14 +1014,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               linked on EVERY language with the localized prefix + label — no longer
               gated to EN, which had starved the 33 localized city trees of this edge. */}
           <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
-          {/* outdoor / history / faq / climate are EN-only routes, so they're linked
-              only on the EN city page (avoids de→en cross-language links). */}
+          {/* climate + weather-history graduated to full SEO_NATIVE (localized per-city
+              twins), so link them on EVERY language with the localized prefix + label. */}
+          <Link href={`${weatherPrefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
+          <Link href={`${weatherPrefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>
+          {/* outdoor-weather + faq keep their per-city ×33 index surface held out (pending
+              operator decision), so they stay EN-only to avoid de→en cross-language links. */}
           {lang === "en" && (
             <>
               <Link href={cityPath(city).replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
-              <Link href={cityPath(city).replace("/weather/", "/weather-history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather history</Link>
               <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
-              <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate &amp; averages</Link>
             </>
           )}
         </div>
