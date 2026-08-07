@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports } from "@/lib/seo/airports";
@@ -8,8 +7,12 @@ import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
-import { operability, delayRisk, aviationWarnings } from "@/lib/seo/aviation-ops";
+import { operability, delayRisk, aviationWarnings, metarStyle } from "@/lib/seo/aviation-ops";
 import { AirportOps } from "@/components/seo/AirportOps";
+import { WindRose } from "@/components/seo/WindRose";
+import { MetarCard } from "@/components/seo/MetarCard";
+import { SunPanel } from "@/components/seo/SunPanel";
+import { AirportConditions, type AirportMetric } from "@/components/seo/AirportConditions";
 import { dewPoint, compass, fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
@@ -96,22 +99,38 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const delay = delayRisk(opsInput);
   const warnings = aviationWarnings(opsInput);
 
+  // Iteration 2 — wind-compass props (labels localized server-side, no SSR-English leak).
+  const windCalm = c.windSpeed < 2;
+  const windLabels = {
+    gusts: s("factGusts"), from: s("dirFrom"), calm: s("windCalm"),
+    n: s("dirN"), e: s("dirE"), s: s("dirS"), w: s("dirW"),
+  };
+  // Iteration 3 — METAR-style coded line from the model surface data.
+  const metar = metarStyle({
+    station: a.iata, windDir: c.windDirection, windKmh: c.windSpeed, gustKmh: c.windGusts,
+    visM: c.visibility, cloudPct: c.cloudCover, ceilingFt, tempC: c.temperature, dewC: dew, qnhHpa: c.pressure,
+  });
+  // Iteration 4 — sun panel data (first daily day carries sunrise/sunset/uvMax).
+  const day0 = fc.daily?.[0];
+
+  // Iteration 6 — the modernised conditions grid (icons + accents + mini-viz), localized + formatted
+  // server-side; `raw` drives the animated compass/ring/scale in the client component.
+  const conditionMetrics: AirportMetric[] = [
+    { key: "visibility", label: s("factVisibility"), value: visKm != null ? `${num(visKm)} km` : "—", raw: visKm != null ? Math.min(1, visKm / 20) : undefined },
+    { key: "ceiling", label: s("factCeiling"), value: Number.isFinite(ceilingFt) ? `${num(ceilingFt)} ft` : s("ceilingUnlimited") },
+    { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} km/h ${compass(c.windDirection)}`, raw: c.windDirection },
+    { key: "gusts", label: s("factGusts"), value: c.windGusts > c.windSpeed ? `${num(c.windGusts)} km/h` : "—" },
+    { key: "cloud", label: s("factCloud"), value: `${num(c.cloudCover)} %`, raw: c.cloudCover },
+    { key: "temp", label: s("factTemp"), value: `${num(c.temperature)} °C` },
+    { key: "dew", label: s("factDew"), value: `${num(dew)} °C` },
+    { key: "pressure", label: s("factPressure"), value: `${num(c.pressure)} hPa` },
+  ];
+
   const summary = s("summary", {
     airport: a.name, iata: a.iata, country, temp: num(c.temperature), cond: cond.toLowerCase(),
     wind: num(c.windSpeed), dir: compass(c.windDirection),
     vis: visKm != null ? s("visClause", { visKm: num(visKm) }) : "", catDesc,
   });
-
-  const facts: Array<[string, string]> = [
-    [s("factVisibility"), visKm != null ? `${num(visKm)} km` : "—"],
-    [s("factCeiling"), Number.isFinite(ceilingFt) ? `${num(ceilingFt)} ft` : s("ceilingUnlimited")],
-    [s("factWind"), `${num(c.windSpeed)} km/h ${compass(c.windDirection)}`],
-    [s("factGusts"), c.windGusts > c.windSpeed ? `${num(c.windGusts)} km/h` : "—"],
-    [s("factCloud"), `${num(c.cloudCover)} %`],
-    [s("factTemp"), `${num(c.temperature)} °C`],
-    [s("factDew"), `${num(dew)} °C`],
-    [s("factPressure"), `${num(c.pressure)} hPa`],
-  ];
 
   const faqs = [
     { q: s("faqCatQ", { airport: a.name, iata: a.iata }), a: s("faqCatA", { cat, catDesc }) },
@@ -150,28 +169,43 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <AdBanner />
       <AdMobileBanner />
 
-      <section className="rounded-3xl glass p-5" aria-label={s("flightCategory")}>
-        <div className="flex items-center gap-4">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight" style={{ background: `${tint(catColor, 12)}`, color: catColor }}>{cat}</span>
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("flightCategory")}</div>
-            <div className="text-lg font-semibold text-ink">{cat}</div>
-            <div className="text-sm text-ink-dim">{s("conditionsAre", { catDesc })}</div>
-          </div>
-        </div>
-        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {facts.map(([k, v], i) => (
-            <div key={k} className="inset-surface animate-rise rounded-2xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05]" style={{ animationDelay: `${i * 0.05}s` }}>
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
-              <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 text-[11px] text-ink-dim">{s("estimateNote")}</p>
-      </section>
+      {/* Iteration 6 — modernised, animated flight-category + conditions panel. */}
+      <AirportConditions
+        category={cat}
+        categoryColor={catColor}
+        categoryDesc={s("conditionsAre", { catDesc })}
+        categoryLabel={s("flightCategory")}
+        conditionsLabel={s("conditionsAre", { catDesc })}
+        note={s("estimateNote")}
+        metrics={conditionMetrics}
+      />
 
       {/* Iteration 1 — takeoff/landing traffic light, delay-risk meter, animated warnings. */}
       <AirportOps lang={lang} ops={ops} delay={delay} warnings={warnings} />
+
+      {/* Iteration 2 — animated wind compass. */}
+      <section className="rounded-3xl glass p-5" aria-label={s("windTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{s("windTitle")}</h2>
+        <div className="mt-3">
+          <WindRose
+            deg={c.windDirection}
+            speedText={num(c.windSpeed)}
+            gustText={c.windGusts > c.windSpeed ? num(c.windGusts) : null}
+            unit="km/h"
+            dirAbbr={compass(c.windDirection)}
+            calm={windCalm}
+            labels={windLabels}
+          />
+        </div>
+      </section>
+
+      {/* Iteration 3 — coded METAR-style observation. */}
+      <MetarCard lang={lang} code={metar} category={cat} categoryColor={catColor} />
+
+      {/* Iteration 4 — sun & light (golden/blue hour, UV, pilot glare). */}
+      {day0?.sunrise && day0?.sunset && (
+        <SunPanel lang={lang} sunriseIso={day0.sunrise} sunsetIso={day0.sunset} uvMax={day0.uvIndexMax ?? c.uvIndex} tz={fc.timezone} />
+      )}
 
       <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>
         <h2 className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>

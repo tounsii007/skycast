@@ -7,7 +7,7 @@
 // Units: inputs arrive in the app's native units (km/h, metres, °C, mm, WMO weather code);
 // wind is converted to KNOTS and visibility to STATUTE MILES internally because those are the
 // bands pilots actually reason in. NOT an operational product — advisory only.
-import { kmhToKt, mToSm } from "@/lib/flugwetter";
+import { kmhToKt, mToSm, oktaLabel } from "@/lib/flugwetter";
 
 /* ------------------------------- WMO code groups ------------------------------- */
 // Open-Meteo weather_code (WMO 4677 subset). Grouped so the thresholds read in plain terms.
@@ -116,4 +116,64 @@ export function aviationWarnings(i: OpsInput): Array<{ key: WarnKey; level: Warn
   if (isSnowCode(i.weatherCode)) out.push({ key: "snow", level: (isHeavyPrecipCode(i.weatherCode) ? 2 : 1) as WarnLevel });
   if (isFreezing(i.weatherCode)) out.push({ key: "ice", level: 2 });
   return out.sort((a, b) => b.level - a.level);
+}
+
+/* ---------------------------- METAR-style coded line --------------------------- */
+
+const pad = (n: number, w: number) => String(Math.max(0, Math.round(n))).padStart(w, "0");
+const tt = (c: number) => (c < 0 ? "M" : "") + String(Math.abs(Math.round(c))).padStart(2, "0");
+
+/**
+ * Compose a METAR-STYLE coded observation from the model surface data — the familiar
+ * `wind vis cloud temp/dew Qnnnn` string pilots read at a glance. NOT a real METAR (no official
+ * station report, no ICAO/time guarantee), so callers label it a model estimate. Wind in kt,
+ * visibility in metres (capped 9999), cloud as an okta group over the estimated ceiling.
+ */
+export function metarStyle(p: {
+  station: string;
+  windDir: number;
+  windKmh: number;
+  gustKmh: number;
+  visM: number;
+  cloudPct: number;
+  ceilingFt: number;
+  tempC: number;
+  dewC: number;
+  qnhHpa: number;
+}): string {
+  const windKt = kmhToKt(p.windKmh);
+  const gustKt = kmhToKt(p.gustKmh);
+  let wind: string;
+  if (windKt < 1) wind = "00000KT";
+  else {
+    let dir = Math.round(p.windDir / 10) * 10;
+    dir = ((dir % 360) + 360) % 360 || 360;
+    const g = gustKt > windKt + 1 ? `G${pad(gustKt, 2)}` : "";
+    wind = `${pad(dir, 3)}${pad(windKt, 2)}${g}KT`;
+  }
+  const vis = p.visM >= 9999 ? "9999" : pad(p.visM, 4);
+  let cloud: string;
+  if (!Number.isFinite(p.ceilingFt)) cloud = p.cloudPct < 12 ? "CAVOK" : "NSC";
+  else cloud = `${oktaLabel(p.cloudPct)}${pad(p.ceilingFt / 100, 3)}`;
+  return `${p.station.toUpperCase()} AUTO ${wind} ${vis} ${cloud} ${tt(p.tempC)}/${tt(p.dewC)} Q${pad(p.qnhHpa, 4)}`;
+}
+
+/* ------------------------------- sun / daylight -------------------------------- */
+
+/** Golden/blue-hour windows + a low-sun (pilot glare) flag, from sunrise/sunset in minutes-of-day
+ *  and the current minute-of-day. All windows are [startMin, endMin] pairs (may wrap past midnight
+ *  in principle, but sunrise/sunset never do here). `glare` is true while the sun sits low. */
+export function sunWindows(sunriseMin: number, sunsetMin: number, nowMin: number): {
+  goldenAM: [number, number]; goldenPM: [number, number];
+  blueAM: [number, number]; bluePM: [number, number];
+  isDay: boolean; glare: boolean;
+} {
+  const goldenAM: [number, number] = [sunriseMin, sunriseMin + 60];
+  const goldenPM: [number, number] = [sunsetMin - 60, sunsetMin];
+  const blueAM: [number, number] = [sunriseMin - 30, sunriseMin];
+  const bluePM: [number, number] = [sunsetMin, sunsetMin + 30];
+  const within = (w: [number, number]) => nowMin >= w[0] && nowMin <= w[1];
+  const isDay = nowMin >= sunriseMin && nowMin <= sunsetMin;
+  const glare = within(goldenAM) || within(goldenPM);
+  return { goldenAM, goldenPM, blueAM, bluePM, isDay, glare };
 }

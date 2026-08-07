@@ -70,6 +70,26 @@ export const AIRPORT_EN: Record<string, string> = {
   hazHeat: "Heat",
   hazCold: "Cold",
   hazIce: "Ice",
+  // — Iteration 2: wind compass —
+  windTitle: "Wind & compass",
+  dirFrom: "from",
+  windCalm: "Calm",
+  dirN: "N",
+  dirE: "E",
+  dirS: "S",
+  dirW: "W",
+  // — Iteration 3: coded METAR-style observation —
+  metarTitle: "Coded observation",
+  metarModel: "Model",
+  metarNote: "Model-derived METAR-style estimate — not an official METAR or TAF.",
+  // — Iteration 4: sun & light —
+  sunTitle: "Sun & light",
+  sunriseLabel: "Sunrise",
+  sunsetLabel: "Sunset",
+  sunGolden: "Golden hour",
+  sunBlue: "Blue hour",
+  sunUv: "UV",
+  sunGlare: "Low-sun glare — reduced forward visibility for pilots near sunrise and sunset.",
 };
 
 export { AIRPORT_LOCALES };
