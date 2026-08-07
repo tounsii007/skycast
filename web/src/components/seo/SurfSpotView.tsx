@@ -34,7 +34,7 @@ import { trailLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/js
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { ViewHero } from "@/components/seo/ViewHero";
+import { SurfWaveHero } from "@/components/seo/SurfWaveHero";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
@@ -106,7 +106,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <SetPagePlace name={spot.name} countryCode={spot.countryCode} />
-        <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={p("surfspot.unavailable", { spot: spot.name })} dir={rtl ? "rtl" : "ltr"} />
+        <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={p("surfspot.unavailable", { spot: spot.name })} dir={rtl ? "rtl" : "ltr"} />
         {nearby.length > 0 && (
           <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} />
         )}
@@ -198,7 +198,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         <span className="text-ink-soft">{spot.name}</span>
       </nav>
 
-      <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+      <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spot.name })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
