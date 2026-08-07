@@ -8,6 +8,7 @@ import { mapsStrings, hasMapsLocale } from "@/lib/seo/maps-i18n";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
+import { MapLayerPreview } from "@/components/seo/MapLayerPreview";
 
 /** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
  *  the WeatherMap ?overlay= key the CTA deep-links to. */
@@ -100,6 +101,9 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
         </div>
         <p className="mt-3 max-w-3xl text-sm text-ink-soft">{desc} {blurb}</p>
       </header>
+
+      {/* Animated preview of the overlay + its colour-ramp legend, so the page shows the layer. */}
+      <MapLayerPreview layer={layer} accent={s.accent} />
 
       <Link
         href={mapHref}
