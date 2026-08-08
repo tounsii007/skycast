@@ -82,12 +82,12 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
       <ViewBreadcrumb titleKey="nav.records" lang={lang === "en" ? undefined : lang} />
 
       {/* Hero — warm records/podium gradient with an award glyph. */}
-      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
+      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-veil-strong">
         <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, #ff9d3d33, #ff54701f 45%, transparent)" }}>
           <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, #ff9d3d55, transparent 70%)" }} aria-hidden="true" />
           <div className="relative flex h-full flex-col justify-end gap-2">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#ff9d3d26", color: "#ff9d3d" }}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "#ff9d3d26", color: "#ff9d3d" }}>
                 <Trophy className="size-6" aria-hidden="true" />
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>
@@ -114,10 +114,10 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
                 <Link
                   key={c.slug}
                   href={`${prefix}${PATH}/${c.slug}`}
-                  className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white/[0.03] py-2.5 pe-3 ps-3.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+                  className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-veil py-2.5 pe-3 ps-3.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil-strong hover:ring-1 hover:ring-veil-strong"
                 >
                   <span className="absolute inset-y-0 start-0 w-1 rounded-e" style={{ background: accent }} aria-hidden="true" />
-                  <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-lg bg-veil text-base ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.name}</span>
                 </Link>
               );

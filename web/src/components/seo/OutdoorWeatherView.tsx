@@ -181,8 +181,8 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
-          <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
+          <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
+          <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
         </div>
       </section>
 

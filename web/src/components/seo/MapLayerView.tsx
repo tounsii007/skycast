@@ -120,7 +120,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <section className="grid gap-3 sm:grid-cols-3">
         {features.map((f, i) => (
-          <div key={f} className="animate-rise rounded-3xl glass p-4 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/10" style={{ animationDelay: `${i * 0.06}s` }}>
+          <div key={f} className="animate-rise rounded-3xl glass p-4 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-veil-strong" style={{ animationDelay: `${i * 0.06}s` }}>
             <span className="mb-2 block size-1.5 rounded-full" style={{ background: s.accent, boxShadow: `0 0 8px ${s.accent}` }} />
             {f}
           </div>
@@ -147,7 +147,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <section className="rounded-3xl glass p-5" aria-label={t("faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-white/[0.06]">
+        <div className="mt-2 divide-y divide-veil-strong">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
@@ -161,7 +161,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
         <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {Object.keys(STRUCT).filter((k) => k !== layer).map((k) => (
-            <Link key={k} href={`${prefix}/weather-maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs capitalize text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{t(`${k}.name`)}</Link>
+            <Link key={k} href={`${prefix}/weather-maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs capitalize text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{t(`${k}.name`)}</Link>
           ))}
         </div>
       </section>

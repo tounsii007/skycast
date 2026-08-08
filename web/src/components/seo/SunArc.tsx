@@ -70,12 +70,12 @@ export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel, dayligh
         {/* warm daylight fill under the arc */}
         <path d={`M ${x0} ${base} A ${rx} ${ry} 0 0 1 ${x1} ${base} Z`} fill="url(#sa-fill)" />
         {/* horizon */}
-        <line x1="8" y1={base} x2={W - 8} y2={base} stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        <line x1="8" y1={base} x2={W - 8} y2={base} stroke="var(--color-veil-strong)" strokeWidth="1" />
         {/* the daylight arc */}
         <path d={`M ${x0} ${y0} A ${rx} ${ry} 0 0 1 ${x1} ${y1}`} fill="none" stroke="url(#sa-arc)" strokeWidth="2.5" strokeLinecap="round" />
         {/* hour ticks */}
         {ticks.map(([tx, ty], i) => (
-          <circle key={i} cx={tx} cy={ty} r="1.6" fill="rgba(255,255,255,0.45)" />
+          <circle key={i} cx={tx} cy={ty} r="1.6" fill="var(--color-ink-dim)" />
         ))}
         {/* endpoints */}
         <circle cx={x0} cy={base} r="3" fill={ACCENTS.mod} />

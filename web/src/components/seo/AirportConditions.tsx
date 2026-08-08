@@ -53,7 +53,7 @@ export function AirportConditions({
     <section
       className="relative overflow-hidden rounded-3xl glass-strong p-5 sm:p-6"
       aria-label={categoryLabel}
-      style={{ boxShadow: `inset 0 1px 0 rgba(255,255,255,0.06)` }}
+      style={{ boxShadow: `inset 0 1px 0 var(--color-veil-strong)` }}
     >
       {/* category-tinted aurora wash */}
       <div aria-hidden className="pointer-events-none absolute inset-0"
@@ -93,8 +93,8 @@ export function AirportConditions({
               whileHover={reduce ? undefined : { y: -3, boxShadow: `0 16px 38px -18px ${tint(accent, 40)}` }}
               className="relative overflow-hidden rounded-2xl px-3.5 py-3"
               style={{
-                background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02) 46%)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "linear-gradient(180deg, var(--color-veil-strong), var(--color-veil) 46%)",
+                border: "1px solid var(--color-veil-strong)",
               }}
             >
               <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />

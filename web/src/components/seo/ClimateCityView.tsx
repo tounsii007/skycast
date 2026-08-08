@@ -252,7 +252,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <p className="mt-3 max-w-3xl text-sm text-ink-soft">
             {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
           </p>
-          <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-white/15 transition hover:bg-white/15">
+          <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-veil px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-veil-strong transition hover:bg-veil-strong">
             {p("climate.city.projected", { city: cityLoc })}
           </Link>
         </section>

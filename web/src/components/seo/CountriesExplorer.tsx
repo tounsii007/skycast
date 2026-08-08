@@ -206,7 +206,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, #4aa3ff26, transparent 60%), linear-gradient(135deg, #5ad1b31f, transparent 55%)" }} />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg, #4aa3ff, #5ad1b3)" }} />
         <div className="relative flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
             <Globe className="size-6" aria-hidden="true" />
           </span>
           <div>
@@ -236,7 +236,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
               type="button"
               onClick={() => setRegion(r.key)}
               aria-pressed={sel}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink"}`}
             >
               {t(r.labelKey)}
             </button>
@@ -252,7 +252,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
             type="button"
             onClick={() => setLetter(null)}
             aria-pressed={!letter}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink"}`}
           >
             {t("beach.all")}
           </button>
@@ -266,7 +266,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
                 disabled={!has}
                 onClick={() => setLetter(sel ? null : L)}
                 aria-pressed={sel}
-                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink" : "cursor-default text-ink-dim/30"}`}
+                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink" : "cursor-default text-ink-dim/30"}`}
               >
                 {L}
               </button>
@@ -328,10 +328,10 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
                 // outside the viewport, so the initial render + load event no longer
                 // wait on ~220 offscreen cards. contain-intrinsic-size reserves each
                 // card's height so the scrollbar stays stable and find-in-page works.
-                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_44px] hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
+                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_44px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10 transition group-hover:scale-105 group-hover:ring-brand/30">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-veil-strong transition group-hover:scale-105 group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
                   <span className="truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.label}</span>

@@ -45,21 +45,21 @@ export function WindRose({ deg, speedText, gustText, unit, dirAbbr, calm, labels
       <svg viewBox="0 0 200 200" className="w-full" role="img" aria-label={`${labels.from} ${dirAbbr}, ${speedText} ${unit}`}>
         <defs>
           <radialGradient id="wr-hub" cx="50%" cy="45%" r="60%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+            <stop offset="0%" stopColor="var(--color-veil-strong)" />
+            <stop offset="100%" stopColor="var(--color-veil)" />
           </radialGradient>
         </defs>
 
         {/* outer ring */}
-        <circle cx={C} cy={C} r={R} fill="none" stroke="rgba(255,255,255,0.10)" strokeWidth="1.5" />
-        <circle cx={C} cy={C} r={R - 14} fill="url(#wr-hub)" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+        <circle cx={C} cy={C} r={R} fill="none" stroke="var(--color-veil-strong)" strokeWidth="1.5" />
+        <circle cx={C} cy={C} r={R - 14} fill="url(#wr-hub)" stroke="var(--color-veil-strong)" strokeWidth="1" />
 
         {/* tick marks — cardinals longer/brighter */}
         {ticks.map((a) => {
           const major = a % 90 === 0;
           const [x1, y1] = pt(a, R);
           const [x2, y2] = pt(a, R - (major ? 10 : 5));
-          return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke={major ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.2)"} strokeWidth={major ? 2 : 1} />;
+          return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke={major ? "var(--color-ink-dim)" : "var(--color-veil-strong)"} strokeWidth={major ? 2 : 1} />;
         })}
 
         {/* cardinal letters */}
@@ -82,7 +82,7 @@ export function WindRose({ deg, speedText, gustText, unit, dirAbbr, calm, labels
             {/* head (toward source, up) + short opposite tail */}
             <polygon points={`${C},${C - 62} ${C - 8},${C - 42} ${C + 8},${C - 42}`} fill={ACCENTS.info} style={{ filter: `drop-shadow(0 0 5px ${ACCENTS.info})` }} />
             <rect x={C - 2} y={C - 44} width="4" height="46" rx="2" fill={ACCENTS.info} />
-            <line x1={C} y1={C} x2={C} y2={C + 30} stroke="rgba(255,255,255,0.35)" strokeWidth="3" strokeLinecap="round" />
+            <line x1={C} y1={C} x2={C} y2={C + 30} stroke="var(--color-ink-dim)" strokeWidth="3" strokeLinecap="round" />
           </motion.g>
         )}
 

@@ -51,7 +51,7 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
                 <Link
                   key={cc}
                   href={href(cc)}
-                  className="inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+                  className="inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
                   <Flag code={cc} className="size-5 shrink-0 overflow-hidden rounded-full" />
                   {name}

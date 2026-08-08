@@ -105,7 +105,7 @@ export function AirportOps({
               key={seg}
               className="h-2.5 flex-1 rounded-full transition"
               style={{
-                background: seg <= delay.level ? DELAY_COLOR[delay.level] : "rgba(255,255,255,0.08)",
+                background: seg <= delay.level ? DELAY_COLOR[delay.level] : "var(--color-veil-strong)",
                 boxShadow: seg <= delay.level ? `0 0 8px -1px ${DELAY_COLOR[delay.level]}` : "none",
               }}
             />
