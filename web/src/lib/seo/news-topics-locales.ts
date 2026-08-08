@@ -200,7 +200,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.heat.metaTitle": `Onda de calor na Europa — Temperaturas ao vivo`,
     "news.heat.metaDesc": `Acompanhamento do calor atual na Europa: as cidades mais quentes neste momento, ao vivo e atualizadas a cada hora.`,
     "news.heat.label": `Onda de calor na Europa`,
-    "news.heat.lead": `A maior cidade mais quente da Europa neste momento é {city} com {value} °C. Esta é a classificação do calor ao vivo de {count} cidades europeias, atualizada a cada hora.`,
+    "news.heat.lead": `A grande cidade mais quente da Europa neste momento é {city} com {value} °C. Esta é a classificação do calor ao vivo de {count} cidades europeias, atualizada a cada hora.`,
     "news.storm.metaTitle": `Tempestades na Alemanha — Vento e chuva ao vivo`,
     "news.storm.metaDesc": `Acompanhamento do mau tempo na Alemanha: as cidades com mais vento e mais chuva neste momento, ao vivo e atualizadas a cada hora.`,
     "news.storm.label": `Tempestades na Alemanha`,
@@ -404,7 +404,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.storm.metaTitle": `Бури в Германия — вятър и дъжд на живо`,
     "news.storm.metaDesc": `Следим бурното време в Германия: най-ветровитите и най-дъждовните градове в момента, на живо и с обновяване на всеки час.`,
     "news.storm.label": `Бури в Германия`,
-    "news.storm.lead": `Най-ветровитият германски град в момента е {city} с {value} km/h. Ето класацията на вятъра и дъжда на живо за {count} германски града, обновявана всеки час.`,
+    "news.storm.lead": `Най-ветровитият германски град в момента е {city} с {value} км/ч. Ето класацията на вятъра и дъжда на живо за {count} германски града, обновявана всеки час.`,
   },
   lt: {
     "news.crumbHome": `Pradžia`,
