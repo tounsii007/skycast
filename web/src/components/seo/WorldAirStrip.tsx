@@ -11,7 +11,8 @@
 // lags the URL until hydration and would render the wrong language in the SSR HTML.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Globe2, MapPin } from "lucide-react";
+import { Globe2 } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
 import { aqiBand, fmtNum } from "@/lib/units";
@@ -107,7 +108,7 @@ export function WorldAirStrip({
               href={c.href}
               className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
             >
-              <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+              <Flag code={c.countryCode} className="-ms-0.5" />
               {c.label}
               {badge}
             </Link>

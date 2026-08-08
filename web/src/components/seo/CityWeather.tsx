@@ -41,7 +41,8 @@ import { classifyConsensus } from "@/lib/weather/model-consensus";
 import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
 import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
+import { Cloud, Droplets, Eye, Gauge as GaugeIcon, SunMedium, Thermometer, Wind } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 
 // Per-metric category colour + icon — shared language so the city-page facts read
 // identically to the home hero tiles (uniform across the app).
@@ -806,7 +807,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               const b = briefByCity.get(n);
               return (
                 <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
-                  <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                  <Flag code={n.countryCode} className="-ms-0.5" />
                   {localizedCity(n.name, lang)}
                   {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
                 </Link>
@@ -1041,7 +1042,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 href={`${weatherPrefix}${cityPath(n)}`}
                 className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
               >
-                <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                <Flag code={n.countryCode} className="-ms-0.5" />
                 {localizedCity(n.name, lang)}
                 {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
               </Link>

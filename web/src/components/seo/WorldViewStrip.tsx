@@ -6,7 +6,8 @@
 // temps): a deterministic spread across the region-clustered CITIES pool, so every link sits in
 // the SSR HTML. City names localize via the static map; the target view is a plain path rewrite.
 import Link from "next/link";
-import { Globe2, MapPin } from "lucide-react";
+import { Globe2 } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
 import { CITIES } from "@/lib/travel-data";
@@ -50,7 +51,7 @@ export function WorldViewStrip({
             href={`${prefix}${cityWeatherPath(d.name, d.countryCode).replace("/weather/", `/${view}/`)}`}
             className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
           >
-            <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+            <Flag code={d.countryCode} className="-ms-0.5" />
             {localizedCity(d.name, lang)}
           </Link>
         ))}

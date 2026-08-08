@@ -20,7 +20,8 @@
 // every page refresh) and fills in live temperatures for the chip badge + tooltip.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Globe2, MapPin } from "lucide-react";
+import { Globe2 } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { useLocation } from "@/lib/location-context";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { localeTag } from "@/lib/i18n";
@@ -106,7 +107,7 @@ export function SeoWorldStrip({
                 aria-label={tip}
                 className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
               >
-                <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                <Flag code={d.countryCode} className="-ms-0.5" />
                 {cityName}
                 {temp != null && (
                   <span className="tnum font-semibold text-ink">{fmtTemp(temp, units, true, tag)}</span>
