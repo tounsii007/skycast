@@ -40,7 +40,7 @@ export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLa
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-center gap-3">
           {condLabel && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] px-3 py-1.5 text-sm font-medium text-ink ring-1 ring-white/10">
+            <span className="inline-flex items-center gap-2 rounded-full bg-veil px-3 py-1.5 text-sm font-medium text-ink ring-1 ring-veil-strong">
               {condIcon && <span aria-hidden className="text-base leading-none">{condIcon}</span>}
               {condLabel}
             </span>
@@ -57,7 +57,7 @@ export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLa
 
         {/* min → max temperature range bar */}
         <div className="mt-5">
-          <div className="relative h-3 w-full rounded-full bg-white/[0.06]">
+          <div className="relative h-3 w-full rounded-full bg-veil-strong">
             <motion.div
               className="absolute inset-y-0 rounded-full"
               style={{ left: pct(low), background: `linear-gradient(90deg, ${tempColor(low)}, ${tempColor(high)})` }}

@@ -379,8 +379,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           {evals.map((e) => (
             <div key={e.m} className="flex flex-1 flex-col items-center gap-1">
               <span
-                className={`h-9 w-full rounded-md ${bestMonths.includes(e.m) ? "ring-2 ring-white/70" : "ring-1 ring-inset ring-white/10"}`}
-                style={{ background: nn(e.temp) ? BAND_COLOR[e.band] : "rgba(255,255,255,0.05)" }}
+                className={`h-9 w-full rounded-md ${bestMonths.includes(e.m) ? "ring-2 ring-ink/60" : "ring-1 ring-inset ring-veil-strong"}`}
+                style={{ background: nn(e.temp) ? BAND_COLOR[e.band] : "var(--color-veil)" }}
                 title={`${MONTHS_LONG[e.m]} · ${t(`band.${e.band}`)}`}
               />
               <span className="text-[9px] font-medium text-ink-dim">{MONTHS_SHORT[e.m].slice(0, 1)}</span>

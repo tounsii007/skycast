@@ -99,7 +99,7 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "
             // Podium colours for the top three, consistent with the best-weather rankings.
             const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
             return (
-              <tr key={r.name} className="border-t border-white/5 transition hover:bg-white/[0.03]">
+              <tr key={r.name} className="border-t border-veil-strong transition hover:bg-veil">
                 <td className={`py-2.5 pl-5 pr-2 text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</td>
                 <td className="px-2 py-2.5 font-medium text-ink">
                   {r.href ? <Link href={r.href} className="transition hover:underline">{r.name}</Link> : r.name}
@@ -109,7 +109,7 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "
                 <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{round(r.wind)} km/h</td>
                 <td className="py-2.5 pl-2 pr-5">
                   <div className="flex items-center justify-end gap-2">
-                    <span className="relative hidden h-2 w-14 shrink-0 overflow-hidden rounded-full bg-white/[0.06] sm:block lg:w-20">
+                    <span className="relative hidden h-2 w-14 shrink-0 overflow-hidden rounded-full bg-veil-strong sm:block lg:w-20">
                       <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(isWind ? r.wind : r.temp)}%`, background: isWind ? windColor(r.wind) : tempColor(r.temp) }} />
                     </span>
                     <span

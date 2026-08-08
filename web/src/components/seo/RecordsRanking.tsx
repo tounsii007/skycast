@@ -23,10 +23,10 @@ export function RecordsRanking({ rows, min, max, ariaLabel }: { rows: RankRow[];
         const medal = MEDAL[i];
         return (
           <li key={r.href}>
-            <Link href={r.href} className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-white/[0.035]">
+            <Link href={r.href} className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-veil">
               <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{r.rankLabel}</span>
               <span className="w-24 shrink-0 truncate text-sm text-ink group-hover:text-brand sm:w-32">{r.city}</span>
-              <span className="relative h-5 flex-1 overflow-hidden rounded-full bg-white/[0.05]">
+              <span className="relative h-5 flex-1 overflow-hidden rounded-full bg-veil-strong">
                 <motion.span
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{ background: `linear-gradient(90deg, ${tempColor(min)}55, ${tempColor(r.temp)})` }}

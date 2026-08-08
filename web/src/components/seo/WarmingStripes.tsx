@@ -40,7 +40,7 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Pr
 
   return (
     <div>
-      <div className="flex h-16 w-full overflow-hidden rounded-xl ring-1 ring-white/10" role="img" aria-label={ariaLabel}>
+      <div className="flex h-16 w-full overflow-hidden rounded-xl ring-1 ring-veil-strong" role="img" aria-label={ariaLabel}>
         {stripes.map((d, i) => (
           <motion.span
             key={d.year}

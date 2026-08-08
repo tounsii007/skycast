@@ -25,7 +25,7 @@ export function MapLayerPreview({ layer, accent }: { layer: string; accent: stri
   return (
     <div>
       <div
-        className="relative h-40 overflow-hidden rounded-3xl ring-1 ring-white/10"
+        className="relative h-40 overflow-hidden rounded-3xl ring-1 ring-veil-strong"
         style={{ background: `radial-gradient(120% 100% at 30% 0%, ${accent}26, transparent 60%), linear-gradient(160deg, ${accent}14, transparent)` }}
         aria-hidden="true"
       >
@@ -81,7 +81,7 @@ export function MapLayerPreview({ layer, accent }: { layer: string; accent: stri
         )}
       </div>
       {/* Colour-ramp legend — the overlay's scale, low → high. */}
-      <div className="mt-2 h-2.5 w-full rounded-full ring-1 ring-white/10" style={{ background: legendGradient(layer, accent) }} aria-hidden="true" />
+      <div className="mt-2 h-2.5 w-full rounded-full ring-1 ring-veil-strong" style={{ background: legendGradient(layer, accent) }} aria-hidden="true" />
     </div>
   );
 }

@@ -72,7 +72,7 @@ export function WarningsBoard({ clear, statusColor, statusIcon, statusTitle, sta
         {/* Animated severity-count bar. */}
         {total > 0 && (
           <div className="relative mt-4">
-            <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="flex h-3 w-full overflow-hidden rounded-full bg-veil-strong">
               {counts.map((c, i) => (
                 <motion.div
                   key={c.key}
