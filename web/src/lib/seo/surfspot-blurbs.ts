@@ -5574,7 +5574,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Border beachbreak": "بيتش بريك حدودي",
     "NSW longboard point": "بوينت لونغبورد في NSW",
     "Sydney beachbreak": "بيتش بريك في Sydney",
-    "WA reef & beach": "ريف & شاطئ في WA",
+    "WA reef & beach": "ريف وشاطئ في WA",
     "Tasmanian slab": "سلاب تسماني",
     "Coromandel bar": "بار في Coromandel",
     "Tahiti black-sand beachbreak": "بيتش بريك رملي أسود في Tahiti",
