@@ -130,8 +130,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
   },
   pt: {
     wind: ["Calmo", "Vento fraco", "Brisa", "Vento forte"],
-    humidity: ["Seco", "Confortável", "Úmido", "Abafado"],
-    dew: ["Ar seco", "Ar confortável", "Ar úmido", "Ar abafado"],
+    humidity: ["Seco", "Confortável", "Húmido", "Abafado"],
+    dew: ["Ar seco", "Ar confortável", "Ar húmido", "Ar abafado"],
     pressure: ["Abaixo da média", "Estável", "Acima da média", "Alta pressão"],
     cloud: ["Limpo", "Parcialmente nublado", "Nublado", "Encoberto"],
     visibility: ["Fraca", "Moderada", "Boa", "Excelente"],
@@ -209,7 +209,7 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     uv: ["Nízký", "Střední", "Vysoký", "Velmi vysoký"],
   },
   sk: {
-    wind: ["Bezvetrie", "Slabý vietor", "Vetríky", "Silný vietor"],
+    wind: ["Bezvetrie", "Slabý vietor", "Čerstvý vietor", "Silný vietor"],
     humidity: ["Sucho", "Príjemne", "Vlhko", "Dusno"],
     dew: ["Suchý vzduch", "Príjemný vzduch", "Vlhký vzduch", "Dusný vzduch"],
     pressure: ["Podpriemerný", "Ustálený", "Nadpriemerný", "Vysoký tlak"],
@@ -405,7 +405,7 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["평년 이하", "보통", "평년 이상", "고기압"],
     cloud: ["맑음", "구름 조금", "구름 많음", "흐림"],
     visibility: ["나쁨", "보통", "좋음", "매우 좋음"],
-    temp: ["추움", "선선", "따뜻", "더움"],
+    temp: ["추움", "선선함", "따뜻함", "더움"],
     uv: ["낮음", "보통", "높음", "매우 높음"],
   },
   vi: {

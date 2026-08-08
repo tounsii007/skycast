@@ -65,7 +65,7 @@ const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
   uk: { outlook: "Прогноз на 4 дні", inCountry: "Пилок у {country}", worldwide: "У всьому світі" }, cs: { outlook: "Předpověď na 4 dny", inCountry: "Pyl v {country}", worldwide: "Po celém světě" },
   sk: { outlook: "Predpoveď na 4 dni", inCountry: "Peľ v {country}", worldwide: "Celosvetovo" }, sl: { outlook: "4-dnevna napoved", inCountry: "Cvetni prah v {country}", worldwide: "Po svetu" },
   hr: { outlook: "Prognoza za 4 dana", inCountry: "Pelud u {country}", worldwide: "U svijetu" }, bg: { outlook: "Прогноза за 4 дни", inCountry: "Полен в {country}", worldwide: "По света" },
-  lv: { outlook: "4 dienu prognoze", inCountry: "Putekšņi {country}", worldwide: "Visā pasaulē" }, et: { outlook: "4 päeva prognoos", inCountry: "Õietolm riigis {country}", worldwide: "Üle maailma" },
+  lv: { outlook: "4 dienu prognoze", inCountry: "Ziedputekšņi {country}", worldwide: "Visā pasaulē" }, et: { outlook: "4 päeva prognoos", inCountry: "Õietolm riigis {country}", worldwide: "Üle maailma" },
   lt: { outlook: "4 dienų prognozė", inCountry: "Žiedadulkės {country}", worldwide: "Visame pasaulyje" }, hu: { outlook: "4 napos előrejelzés", inCountry: "Pollen itt: {country}", worldwide: "Világszerte" },
   el: { outlook: "Πρόγνωση 4 ημερών", inCountry: "Γύρη σε {country}", worldwide: "Παγκοσμίως" }, tr: { outlook: "4 günlük tahmin", inCountry: "{country} polen durumu", worldwide: "Dünya geneli" },
   ar: { outlook: "توقعات 4 أيام", inCountry: "حبوب اللقاح في {country}", worldwide: "حول العالم" }, fa: { outlook: "پیش‌بینی 4 روزه", inCountry: "گرده در {country}", worldwide: "سراسر جهان" },
