@@ -1242,7 +1242,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Fins a quin punt arriba la previsió?",
-        "a": "L'ensemble GloFAS arriba fins a uns set mesos. La vista mostra en detall la dispersió a curt termini i utilitza tot l'horitzó per al patró estacional, amb la incertesa eixamplant-se com més lluny mireu."
+        "a": "L'ensemble GloFAS arriba fins a uns set mesos. La vista mostra en detall la dispersió a curt termini i utilitza tot l'horitzó per al patró estacional, amb la incertesa eixamplant-se com més lluny mires."
       }
     ]
   },

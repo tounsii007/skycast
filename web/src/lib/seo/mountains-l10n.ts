@@ -14768,7 +14768,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "half-dome": "La icona de granit de la vall de Yosemite.",
     "hallasan": "Un volcà en escut i punt més alt de Corea del Sud, a Jeju.",
     "halti": "El punt més alt de Finlàndia, a la frontera noruega.",
-    "helvellyn": "Un clàssic fell del Lake District, famós per l'aèria grimpada de Striding Edge.",
+    "helvellyn": "Un clàssic cim del Lake District, famós per l'aèria grimpada de Striding Edge.",
     "hkakabo-razi": "La muntanya més alta del Sud-est Asiàtic.",
     "hoverla": "La muntanya més alta d'Ucraïna, als Txornohora.",
     "huascaran": "La muntanya més alta del Perú, a la Serralada Blanca.",

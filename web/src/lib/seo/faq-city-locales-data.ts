@@ -551,7 +551,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "aUvLow": ` A aquest nivell, la protecció solar no és imprescindible.`,
     "aUvPeak": ` Arriba al màxim d'uns {uvmax} cap al migdia.`,
     "qSun": `A quina hora són la sortida i la posta de sol a {city}?`,
-    "aSun": `Avui a {city} el sol surt a les {sunrise} i es pon a les {sunset}, cosa que dóna {dh} hores i {dm} minuts de llum.`,
+    "aSun": `Avui a {city} el sol surt a les {sunrise} i es pon a les {sunset}, cosa que dona {dh} hores i {dm} minuts de llum.`,
     "qAccuracy": `Quina fiabilitat té la previsió meteorològica per a {city}?`,
     "aAccuracy": `Weathervio combina els principals models globals (Open-Meteo / ECMWF & GFS). Les previsions per a {city} són molt fiables per als propers 1 a 3 dies, fiables fins a uns 7 dies i indicatives més enllà — la precisió disminueix de manera natural com més lluny es mira.`,
   },

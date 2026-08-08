@@ -470,7 +470,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Com canvia la demanda d'energia de refrigeració a {city}?",
     "faqCoolA": "Els graus-dia de refrigeració (un indicador aproximat de la demanda d'aire condicionat) passen d'uns {base} a {fut} — {word} —, mentre que la demanda de calefacció disminueix.",
     "faqSrcQ": "D'on provenen aquestes dades de risc climàtic?",
-    "faqSrcA": "Compara dues finestres de 30 anys de l'API climàtica CMIP6 reescalada d'Open-Meteo ({model}, resolució d'uns 20 km): un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Els indicadors segueixen les definicions estàndard de dies llindar de l'ETCCDI i de graus-dia de la WMO."
+    "faqSrcA": "Compara dues finestres de 30 anys de l'API climàtica CMIP6 reescalada d'Open-Meteo ({model}, resolució d'uns 20 km): un període de referència {b1}–{b2} i una projecció {f1}–{f2}. Els indicadors segueixen les definicions estàndard de dies llindar de l'ETCCDI i de graus-dia de l'OMM."
   },
   "cs": {
     "crumb": "Klimatické riziko",

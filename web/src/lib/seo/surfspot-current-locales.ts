@@ -122,7 +122,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Feble",
     "surfspot.current.band.moderate": "Moderat",
     "surfspot.current.band.strong": "Fort",
-    "surfspot.current.note": "El corrent de superfície al pic. Un corrent fort provoca deriva i corrents de retorn — tingues-ho en compte quan rems cap enfora i on et col·loques al line-up.",
+    "surfspot.current.note": "El corrent de superfície al pic. Un corrent fort provoca deriva i corrents de retorn — tingues-ho en compte quan remis cap enfora i on et col·loques al line-up.",
   },
   pl: {
     "surfspot.current.heading": "Prąd morski",
