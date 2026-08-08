@@ -17,6 +17,7 @@ import { lrStr, hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
@@ -179,7 +180,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
           <h2 className="text-sm font-semibold text-ink">{s("crumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
             ))}

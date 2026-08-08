@@ -83,13 +83,13 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   // add zero upstream load, while strengthening the internal-link graph across the worldwide
   // solar pages. A dead backend degrades the country list to empty (never throws).
   const linkFor = (weatherPath: string) => `${prefix}${weatherPath.replace("/weather/", "/solar-weather/")}`;
-  let countryCities: Array<{ name: string; href: string }> = [];
+  let countryCities: Array<{ name: string; href: string; cc?: string }> = [];
   try {
     const tops = await topCitiesOf(city.countryCode, 14);
     countryCities = tops
       .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
       .slice(0, 12)
-      .map((c) => ({ name: localizedCity(c.name, lang), href: linkFor(cityPath(c)) }));
+      .map((c) => ({ name: localizedCity(c.name, lang), href: linkFor(cityPath(c)), cc: city.countryCode }));
   } catch {
     countryCities = [];
   }

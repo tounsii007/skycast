@@ -16,6 +16,7 @@ import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
+import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -191,7 +192,8 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
           <h2 className="text-sm font-semibold text-ink">{t.crumb} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
             ))}
@@ -204,7 +206,8 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
           <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {world.map((c) => (
-              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                <Flag code={c.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
             ))}

@@ -16,6 +16,7 @@ import { fmtTemp } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCity, localizedRegion, placeContext } from "@/lib/place-i18n";
 import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
+import { Flag } from "@/components/ui/Flag";
 import { localizedCondition } from "@/lib/weather-codes";
 import { geocode } from "@/lib/open-meteo";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
@@ -108,12 +109,15 @@ export function CountryCities({
             {results.map((p, i) => (
               <motion.div key={`${p.name}-${p.latitude}-${i}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.02, 0.2), duration: 0.22 }}>
                 <Link href={`${prefix}/weather/${countrySlugFromCode(p.countryCode)}/${slugify(p.name)}`} className={cardCls}>
-                  <span className="min-w-0">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Flag code={p.countryCode} className="-ms-0.5 shrink-0" />
+                    <span className="min-w-0">
                     <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code)}</span>
                     {(() => {
                       const sub = [placeContext(p), localizedRegion(p.admin1, code)].filter(Boolean).join(", ");
                       return sub ? <span className="block truncate text-[11px] text-ink-dim">{sub}</span> : null;
                     })()}
+                    </span>
                   </span>
                 </Link>
               </motion.div>
@@ -151,7 +155,10 @@ export function CountryCities({
             return (
               <motion.div key={c.path} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i < 20 ? i * 0.012 : 0, duration: 0.25 }}>
                 <Link href={`${prefix}${c.path}`} className={cardCls}>
-                  <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code)}</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Flag code={c.cc} className="-ms-0.5 shrink-0" />
+                    <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code)}</span>
+                  </span>
                   {temp && (
                     <span className="flex shrink-0 items-center gap-1.5">
                       {temp.code != null && (

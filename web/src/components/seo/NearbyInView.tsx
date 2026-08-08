@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { nearbyCities } from "@/lib/db/seo";
 import { localizedCity } from "@/lib/place-i18n";
+import { Flag } from "@/components/ui/Flag";
 import { nearbyStrings } from "@/lib/seo/nearby-i18n";
 import type { City } from "@/lib/world-cities";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -43,8 +44,9 @@ export async function NearbyInView({
           <Link
             key={`${hrefFor(c)}-${i}`}
             href={hrefFor(c)}
-            className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
           >
+            <Flag code={c.countryCode} className="-ms-0.5" />
             {localizedCity(c.name, lang)}
           </Link>
         ))}

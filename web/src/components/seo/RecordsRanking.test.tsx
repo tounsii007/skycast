@@ -9,8 +9,8 @@ vi.mock("framer-motion", () => ({
 const { RecordsRanking } = await import("./RecordsRanking");
 
 const rows = [
-  { city: "Madrid", cond: "Clear", temp: 34, tempLabel: "34°", href: "/weather/es/madrid", rankLabel: "1" },
-  { city: "Seville", cond: "Sunny", temp: 33, tempLabel: "33°", href: "/weather/es/seville", rankLabel: "2" },
+  { city: "Madrid", cc: "es", cond: "Clear", temp: 34, tempLabel: "34°", href: "/weather/es/madrid", rankLabel: "1" },
+  { city: "Seville", cc: "es", cond: "Sunny", temp: 33, tempLabel: "33°", href: "/weather/es/seville", rankLabel: "2" },
 ];
 
 describe("RecordsRanking", () => {

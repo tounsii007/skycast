@@ -21,6 +21,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
 import { RecordsRanking } from "@/components/seo/RecordsRanking";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { Flag } from "@/components/ui/Flag";
 
 export const RECORDS_N = 50;
 const round = (n: number) => Math.round(n);
@@ -184,6 +185,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
           max={hottest.temp}
           rows={ranked.slice(0, 20).map((r, i) => ({
             city: localizedCity(r.name, lang),
+            cc,
             cond: conditionLabel(weatherInfo(r.code).kind, lang),
             temp: r.temp,
             tempLabel: `${num(r.temp)}°`,
@@ -198,7 +200,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ranked.slice(0, 12).map((r) => (
-            <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30">{localizedCity(r.name, lang)}</Link>
+            <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
           ))}
         </div>
       </section>

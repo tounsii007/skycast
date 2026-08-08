@@ -7,8 +7,9 @@
 import { m as motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { tempColor } from "@/lib/units";
+import { Flag } from "@/components/ui/Flag";
 
-export type RankRow = { city: string; cond: string; temp: number; tempLabel: string; href: string; rankLabel: string };
+export type RankRow = { city: string; cc: string; cond: string; temp: number; tempLabel: string; href: string; rankLabel: string };
 
 const MEDAL = ["#f5c451", "#cdd5e0", "#cd8e57"];
 
@@ -25,14 +26,17 @@ export function RecordsRanking({ rows, min, max, ariaLabel }: { rows: RankRow[];
           <li key={r.href}>
             <Link href={r.href} className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-veil">
               <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{r.rankLabel}</span>
-              <span className="w-24 shrink-0 truncate text-sm text-ink group-hover:text-brand sm:w-32">{r.city}</span>
+              <span className="flex w-24 shrink-0 items-center gap-1.5 text-sm text-ink group-hover:text-brand sm:w-32">
+                <Flag code={r.cc} className="shrink-0" />
+                <span className="truncate">{r.city}</span>
+              </span>
               <span className="relative h-5 flex-1 overflow-hidden rounded-full bg-veil-strong">
                 <motion.span
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{ background: `linear-gradient(90deg, ${tempColor(min)}55, ${tempColor(r.temp)})` }}
                   {...(reduce
                     ? { style: { width: `${pct(r.temp)}%`, background: `linear-gradient(90deg, ${tempColor(min)}55, ${tempColor(r.temp)})` } }
-                    : { initial: { width: 0 }, whileInView: { width: `${pct(r.temp)}%` }, viewport: { once: true }, transition: { duration: 0.6, delay: Math.min(i * 0.03, 0.5), ease: "easeOut" } })}
+                    : { initial: { width: 0 }, animate: { width: `${pct(r.temp)}%` }, transition: { duration: 0.6, delay: Math.min(i * 0.03, 0.5), ease: "easeOut" } })}
                 />
               </span>
               <span className="hidden w-24 shrink-0 truncate text-right text-xs text-ink-dim sm:inline">{r.cond}</span>
