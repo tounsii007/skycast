@@ -2,7 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, Flower2, Footprints, Leaf, Shirt, Sprout, Sun, TreeDeciduous, TreePine, Trees, Wheat, Wind, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -21,7 +21,9 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { pp } from "@/lib/seo/pollen-product-locales";
-import { hourLoads, pollenInsights } from "@/lib/seo/pollen-insights";
+import { hourLoads, pollenInsights, firstRainRelief, type RainHour } from "@/lib/seo/pollen-insights";
+import { PollenAmpel, type AmpelTone, type AmpelItem, type AmpelActivity } from "@/components/seo/PollenAmpel";
+import { getForecastCached } from "@/lib/seo/air-cached";
 import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
@@ -113,6 +115,14 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const peakTypeLabel = insights.peak ? ps(lang, `pollen.type.${insights.peak.topKey}`) : null;
   const lowRange = insights.low ? `${hm(insights.low.from)}–${hm(insights.low.to)}` : null;
 
+  // Rain relief (the pollen × weather combination that sets this page apart): the first upcoming
+  // hour with meaningful rain washes pollen out of the air. Best-effort weather fetch — the whole
+  // Ampel degrades gracefully to "no rain in sight" when the forecast is unavailable, and we only
+  // pay for it on pages that actually have pollen data.
+  const fc = hasData ? await getForecastCached(city.lat, city.lon, city.timezone) : null;
+  const rainHours: RainHour[] = (fc?.hourly ?? []).map((h) => ({ time: h.time, precipitation: h.precipitation, precipitationProbability: h.precipitationProbability }));
+  const rainReliefIso = hasData && loads[0] ? firstRainRelief(rainHours, loads[0].t) : null;
+
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
   const countrySrc = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
@@ -137,6 +147,25 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       : worst.rank === 2
         ? ps(lang, "pollen.adviceMod", { type: worst.label })
         : ps(lang, "pollen.adviceHigh", { type: worst.label });
+
+  // ── Allergiker-Ampel view-model ─────────────────────────────────────────────
+  // Day verdict from the dominant allergen's risk: ≤Low → good, Moderate → mixed, ≥High → tough.
+  const dayTone: AmpelTone = worst.rank >= 3 ? "poor" : worst.rank === 2 ? "mod" : "good";
+  const verdictLabel = dayTone === "good" ? pp(lang, "dayGood") : dayTone === "mod" ? pp(lang, "dayMod") : pp(lang, "dayPoor");
+  const ampelItems: AmpelItem[] = [
+    { label: pp(lang, "bestOutdoor"), value: lowRange ?? (insights.allLow ? pp(lang, "allDayLow") : "—"), tone: "good" },
+    ...(peakRange ? [{ label: pp(lang, "worstTime"), value: peakRange, tone: "poor" as const }] : []),
+    { label: pp(lang, "rainRelief"), value: rainReliefIso ? pp(lang, "fromTime", { t: hm(rainReliefIso) }) : pp(lang, "rainNone"), tone: rainReliefIso ? ("good" as const) : undefined },
+  ];
+  // Laundry is worst-of pollen (grains stick to fabric) and rain (won't dry / gets wet); the rest
+  // track the day verdict. Icons are language-neutral.
+  const laundryLevel: AmpelTone = worst.rank >= 2 ? "poor" : rainReliefIso ? "mod" : "good";
+  const ampelActivities: AmpelActivity[] = [
+    { label: pp(lang, "doJog"), level: dayTone, Icon: Footprints },
+    { label: pp(lang, "doWindows"), level: dayTone, Icon: Wind },
+    { label: pp(lang, "doLaundry"), level: laundryLevel, Icon: Shirt },
+    { label: pp(lang, "doOutdoor"), level: dayTone, Icon: Sun },
+  ];
 
   // Distinct FAQ: Q1 = the reading (dominant allergen + risk + count) when data exists, Q2 =
   // the allergy guidance, Q3 = the daily-peak explainer. Falls back to the "no data" answer.
@@ -242,6 +271,22 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
             ))}
           </div>
         </section>
+      )}
+
+      {/* Allergiker-Ampel — the decision-support hero: a day verdict plus the concrete
+          best/worst-time and rain-relief answers and everyday-activity chips. This is the
+          differentiator from a plain concentration table. */}
+      {hasData && (
+        <PollenAmpel
+          title={pp(lang, "ampelTitle")}
+          sub={pp(lang, "ampelSub")}
+          tone={dayTone}
+          verdict={verdictLabel}
+          advice={advice}
+          items={ampelItems}
+          activities={ampelActivities}
+          levelLabel={{ good: pp(lang, "lvlGood"), mod: pp(lang, "lvlMod"), poor: pp(lang, "lvlPoor") }}
+        />
       )}
 
       {/* 4-day outlook — worst allergen per day, so allergy sufferers can plan ahead
