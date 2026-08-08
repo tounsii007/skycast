@@ -271,7 +271,7 @@ export function CurrentHero() {
                   </span>
                 </div>
                 {today.tempMax > today.tempMin && (
-                  <div className="relative mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
+                  <div className="relative mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-veil" aria-hidden="true">
                     <motion.span
                       className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
                       style={{ background: BRAND, boxShadow: `0 0 6px ${BRAND}` }}

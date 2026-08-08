@@ -36,7 +36,7 @@ export function ShuffledDestinations({ items, basePath, count = 12 }: { items: D
         <Link
           key={d.slug}
           href={`${basePath}/${d.slug}`}
-          className="group animate-rise flex items-center gap-2 rounded-2xl bg-white/[0.03] px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+          className="group animate-rise flex items-center gap-2 rounded-2xl bg-veil px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/15"
           style={{ animationDelay: `${Math.min(i * 0.03, 0.3)}s` }}
         >
           <Flag code={d.cc} />

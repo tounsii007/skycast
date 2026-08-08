@@ -93,7 +93,7 @@ export function CityWeatherFallback({
         <button
           type="button"
           onClick={retry}
-          className="mt-3 inline-flex items-center gap-2 rounded-full inset-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-white/[0.06]"
+          className="mt-3 inline-flex items-center gap-2 rounded-full inset-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil"
         >
           <RefreshCw className="size-4" aria-hidden="true" />
           {labels.retry}
@@ -180,7 +180,7 @@ export function CityWeatherFallback({
       {fc.daily.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={labels.forecast16}>
           <h2 className="text-sm font-semibold text-ink">{labels.forecast16}</h2>
-          <ul className="mt-3 divide-y divide-white/[0.06]">
+          <ul className="mt-3 divide-y divide-veil-strong">
             {fc.daily.slice(0, 16).map((d) => {
               const dc = conditionLabel(weatherInfo(d.weatherCode).kind, lang as never);
               return (

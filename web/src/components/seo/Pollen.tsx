@@ -182,7 +182,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
             </div>
           </div>
           {/* Composition bar — each allergen contributes a slice proportional to its risk rank. */}
-          <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-veil">
             {rows.map((r) => (
               <span
                 key={r.key}

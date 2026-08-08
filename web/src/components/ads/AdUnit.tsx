@@ -150,7 +150,7 @@ function AdFrame({
       </div>
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-2xl border border-[--color-border] bg-white/[0.02]",
+          "relative w-full overflow-hidden rounded-2xl border border-[--color-border] bg-veil",
           meta.minHeightClass,
           placeholder && "border-dashed",
         )}

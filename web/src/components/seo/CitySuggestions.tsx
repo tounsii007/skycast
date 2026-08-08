@@ -38,7 +38,7 @@ export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en"
           <Link
             key={slug}
             href={`${basePath}/${slug}`}
-            className="group flex items-center gap-2.5 rounded-2xl bg-white/[0.03] px-3 py-2.5 transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+            className="group flex items-center gap-2.5 rounded-2xl bg-veil px-3 py-2.5 transition hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/15"
           >
             <Flag code={c.countryCode} />
             <span className="min-w-0 flex-1">

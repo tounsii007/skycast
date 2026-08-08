@@ -41,7 +41,7 @@ export function RankBadge({
     );
   }
   return (
-    <span className={`${base} bg-white/[0.06] text-ink-dim ring-1 ring-white/10`} {...a11y}>
+    <span className={`${base} bg-veil text-ink-dim ring-1 ring-white/10`} {...a11y}>
       {rank}
     </span>
   );

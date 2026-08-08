@@ -83,7 +83,7 @@ export function TenDay() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: Math.min(i * 0.03, 0.24), duration: 0.25 }}
-                className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-white/[0.03] sm:gap-3"
+                className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-veil sm:gap-3"
               >
                 <div>
                   <div className={`text-sm font-medium ${isToday ? "text-brand" : "text-ink"}`}>{name}</div>
@@ -105,7 +105,7 @@ export function TenDay() {
                 </span>
                 <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
                   <span className="tnum w-7 shrink-0 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units, true, tag)}</span>
-                  <div className="relative h-2 flex-1 rounded-full bg-white/[0.06]">
+                  <div className="relative h-2 flex-1 rounded-full bg-veil">
                     {/* Static bar + dot: they ride the row's single fade-in
                         rather than each running its own draw / spring. */}
                     <div

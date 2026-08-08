@@ -276,7 +276,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         <h2 className="text-sm font-semibold text-ink">{t("outlookTitle")}</h2>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
           {snow.days.map((d, i) => (
-            <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/[0.03] py-3">
+            <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-veil py-3">
               <span className="text-[11px] font-medium text-ink-dim">{fmtDay(d.date)}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} className="size-8" />
               <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.tempMax)}>{round(d.tempMax)}°</span>

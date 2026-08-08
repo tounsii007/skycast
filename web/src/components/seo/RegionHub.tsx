@@ -60,7 +60,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
             <Link
               key={`${c.name}-${c.lat}-${c.lon}`}
               href={`${prefix}${cityPath(c)}`}
-              className="inset-surface animate-rise rounded-xl px-3 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              className="inset-surface animate-rise rounded-xl px-3 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
               style={{ animationDelay: `${Math.min(i * 0.02, 0.5)}s` }}
             >
               {localizedCity(c.name, lang)}

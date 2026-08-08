@@ -83,7 +83,7 @@ function CityChip({ city, code }: { city: DirCity; code: string }) {
   return (
     <Link
       href={city.path}
-      className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+      className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
       {localizedCity(city.name, code)}
       <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
@@ -220,9 +220,9 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                 <Link
                   key={`${c.cc}-${c.slug}`}
                   href={c.path}
-                  className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+                  className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
-                  <span className="grid size-6 place-items-center rounded-full bg-white/[0.05] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} /></span>
                   {localizedCity(c.name, code)}
                 </Link>
               ))}
@@ -241,7 +241,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   type="button"
                   onClick={() => setRegion(r.key)}
                   aria-pressed={sel}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"}`}
                 >
                   {t(r.labelKey)}
                 </button>
@@ -265,7 +265,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "#ffd24a" }} aria-hidden="true" />{t("nav.favorites")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {favLinks.map((l) => (
-                  <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
+                  <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
                 ))}
               </div>
             </section>
@@ -275,7 +275,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Clock className="size-4" style={{ color: "#9a7bff" }} aria-hidden="true" />{h("dir.recent")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {recentLinks.map((l) => (
-                  <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
+                  <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
                 ))}
               </div>
             </section>
@@ -292,9 +292,9 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                 <Link
                   key={`pop-${c.cc}-${c.slug}`}
                   href={c.path}
-                  className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+                  className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
-                  <span className="grid size-6 place-items-center rounded-full bg-white/[0.05] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} /></span>
                   {localizedCity(c.name, code)}
                 </Link>
               ))}
@@ -350,7 +350,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                     {/* Kopf: große Flagge + großer, fetter Ländername + Abdeckungs-Badge */}
                     <div className="relative flex items-center justify-between gap-3">
                       <h3 className="flex min-w-0 items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-veil text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                           <Flag code={g.cc} />
                         </span>
                         <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
@@ -420,7 +420,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {/* FAQ */}
           <section className="rounded-3xl glass p-5" aria-label={h("dir.faqTitle")}>
             <h2 className="text-sm font-semibold text-ink">{h("dir.faqTitle")}</h2>
-            <div className="mt-2 divide-y divide-white/[0.06]">
+            <div className="mt-2 divide-y divide-veil-strong">
               {[["dir.faqQ1", "dir.faqA1"], ["dir.faqQ2", "dir.faqA2"], ["dir.faqQ3", "dir.faqA3"], ["dir.faqQ4", "dir.faqA4"], ["dir.faqQ5", "dir.faqA5"]].map(([qk, ak]) => (
                 <details key={qk} className="group py-3 first:pt-0 last:pb-0">
                   <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{h(qk)}</summary>

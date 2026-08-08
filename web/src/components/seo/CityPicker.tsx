@@ -89,7 +89,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
       {open && (
         <div className="absolute left-1/2 top-full z-40 mt-2 w-72 max-w-[82vw] -translate-x-1/2 rounded-2xl glass-strong p-2.5 text-left shadow-[0_24px_60px_-20px_rgba(2,6,16,0.9)] ring-1 ring-white/10">
           {/* Search field */}
-          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-white/10 transition focus-within:ring-brand/50">
+          <div className="flex items-center gap-2 rounded-xl bg-veil px-3 py-2.5 ring-1 ring-white/10 transition focus-within:ring-brand/50">
             <Search className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
             <input suppressHydrationWarning
               ref={inputRef}
@@ -120,9 +120,9 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                     setQ("");
                     onSelect(p);
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition hover:bg-white/[0.08] hover:ring-1 hover:ring-white/10"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition hover:bg-veil hover:ring-1 hover:ring-white/10"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-base">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-veil text-base">
                     <Flag code={p.countryCode} />
                   </span>
                   <span className="min-w-0 flex-1">

@@ -149,7 +149,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
               <div className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
@@ -161,8 +161,8 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
               <div className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
@@ -190,7 +190,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
             type="button"
             onClick={() => { setLetter(null); setQuery(""); }}
             aria-pressed={!letter && !q}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter && !q ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"}`}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter && !q ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"}`}
           >
             {t("beach.all")}
           </button>
@@ -204,7 +204,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
                 disabled={!has}
                 onClick={() => { setLetter(sel ? null : L); setQuery(""); }}
                 aria-pressed={sel}
-                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink" : "cursor-default text-ink-dim/30"}`}
+                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-veil text-ink-soft hover:bg-veil hover:text-ink" : "cursor-default text-ink-dim/30"}`}
               >
                 {L}
               </button>
@@ -228,7 +228,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
               {/* Kopf: große Flagge + fetter Ländername + Anzahl Skigebiete */}
               <div className="relative flex items-center justify-between gap-3">
                 <h2 className="flex min-w-0 items-center gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                     <Flag code={g.cc} />
                   </span>
                   <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.country}</span>
@@ -245,7 +245,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
               {/* Skigebiet-Chips */}
               <div className="relative flex flex-wrap gap-2">
                 {g.items.map((it) => (
-                  <Link key={it.slug} href={`${prefix}/ski-weather/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={it.slug} href={`${prefix}/ski-weather/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {it.name}
                     <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                   </Link>
@@ -271,7 +271,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
       <section className="rounded-3xl glass p-5" aria-label={t("ski.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("ski.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-white/[0.06]">
+        <div className="mt-2 divide-y divide-veil-strong">
           {[["ski.faqQ1", "ski.faqA1"], ["ski.faqQ2", "ski.faqA2"], ["ski.faqQ3", "ski.faqA3"]].map(([q, a]) => (
             <details key={q} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>

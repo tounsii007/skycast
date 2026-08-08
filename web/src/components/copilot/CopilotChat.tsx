@@ -204,7 +204,7 @@ const MessageBubble = memo(function MessageBubble({
       )}
       <div
         className={`group relative max-w-[88%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed md:max-w-[36rem] ${
-          m.role === "user" ? "bg-brand/20 text-ink" : "bg-white/[0.05] text-ink-soft"
+          m.role === "user" ? "bg-brand/20 text-ink" : "bg-veil text-ink-soft"
         }`}
       >
         {m.thinking ? (
@@ -670,7 +670,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
                     key={k}
                     onClick={() => send(t(k))}
                     disabled={busy}
-                    className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+                    className="rounded-full border border-border bg-veil px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
                   >
                     {t(k)}
                   </button>
@@ -733,14 +733,14 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           aria-label={t("chat.input")}
           aria-describedby={cooldownActive ? "copilot-cooldown" : undefined}
           placeholder={cooldownActive ? `${t("chat.rateLimit")} ${cooldownLeft}s` : t("cop.placeholder")}
-          className="max-h-[140px] flex-1 resize-none rounded-2xl bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-ink outline-none placeholder:text-ink-dim focus:bg-white/[0.07] disabled:cursor-not-allowed disabled:opacity-50"
+          className="max-h-[140px] flex-1 resize-none rounded-2xl bg-veil px-4 py-3 text-sm leading-relaxed text-ink outline-none placeholder:text-ink-dim focus:bg-veil disabled:cursor-not-allowed disabled:opacity-50"
         />
         {busy ? (
           <button
             type="button"
             onClick={stopGenerating}
             aria-label={t("chat.stop")}
-            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/[0.08] text-ink transition hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-veil text-ink transition hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
           >
             <Square className="size-4" fill="currentColor" strokeWidth={0} />
           </button>

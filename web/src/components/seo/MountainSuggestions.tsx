@@ -108,14 +108,14 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
   );
 
   const FlagDot = ({ cc, lg = false }: { cc: string; lg?: boolean }) => (
-    <span className={`grid ${lg ? "size-8" : "size-6"} shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30`}>
+    <span className={`grid ${lg ? "size-8" : "size-6"} shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30`}>
       <Flag code={cc} />
     </span>
   );
   const Chip = ({ x }: { x: SuggestItem }) => (
     <Link
       href={`${prefix}/mountains/${x.slug}`}
-      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
       <FlagDot cc={x.cc} />
       <span className="font-medium">{x.name}</span>

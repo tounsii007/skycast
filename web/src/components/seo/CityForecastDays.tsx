@@ -82,7 +82,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
               onClick={() => setOpen(isOpen ? null : d.date)}
               aria-expanded={isOpen}
               aria-label={`${d.dayLabel} — ${d.condLabel}. ${labels.expand}`}
-              className="flex w-full items-center gap-3 rounded-xl py-2 text-start transition hover:bg-white/[0.03]"
+              className="flex w-full items-center gap-3 rounded-xl py-2 text-start transition hover:bg-veil"
             >
               <span className="w-16 shrink-0 text-ink-soft sm:w-24">{d.dayLabel}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={d.windMax} label={d.condLabel} className="size-7 shrink-0" />
@@ -132,7 +132,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
       {/* Day temperature span, positioned within the 16-day min/max scale. */}
       <div className="flex items-center gap-2.5">
         <span className="tnum w-9 text-end text-xs text-ink-dim">{fmtNum(round(d.tempMin), tag)}°</span>
-        <div className="relative h-2 flex-1 rounded-full bg-white/[0.06]">
+        <div className="relative h-2 flex-1 rounded-full bg-veil">
           <div
             className="absolute h-full rounded-full"
             style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}

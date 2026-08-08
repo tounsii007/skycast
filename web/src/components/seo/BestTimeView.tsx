@@ -224,7 +224,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
               {fbOutlook.map((d, i) => {
                 const cond = conditionLabel(weatherInfo(d.code).kind, lang);
                 return (
-                  <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-white/[0.04] py-2">
+                  <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
                     <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
                     <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                     <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
@@ -358,7 +358,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
             {outlook.map((d, i) => {
               const cond = conditionLabel(weatherInfo(d.code).kind, lang);
               return (
-                <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-white/[0.04] py-2">
+                <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
                   <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
                   <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                   <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
@@ -392,7 +392,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
             const bar = BAND_COLOR[e.band];
             const tagCol = TAG_COLOR[e.tag] ?? bar;
             return (
-              <li key={e.m} className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-3 py-2 transition hover:bg-white/[0.06]">
+              <li key={e.m} className="flex items-center gap-3 rounded-xl bg-veil px-3 py-2 transition hover:bg-veil">
                 <span className="w-9 shrink-0 text-xs font-semibold text-ink-soft">{MONTHS_SHORT[e.m]}</span>
                 <span className="w-14 shrink-0 text-sm font-semibold tnum" style={hotStyle(e.temp ?? 0)}>{nn(e.temp) ? `${round(e.temp)}°` : "—"}</span>
                 <span className="hidden w-16 shrink-0 items-center gap-1 text-xs text-cold tnum sm:inline-flex"><Droplets className="size-3" aria-hidden="true" />{nn(e.rain) ? `${round(e.rain)}mm` : "—"}</span>
@@ -430,7 +430,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           {seasons.map((s) => {
             const col = BAND_COLOR[s.band];
             return (
-              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 15)}` }}>
+              <div key={s.name} className="rounded-2xl bg-veil p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 15)}` }}>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-ink">{s.name}</span>
                   <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${tint(col, 12)}`, color: col }}>{t(`band.${s.band}`)}</span>

@@ -110,7 +110,7 @@ export function BestWeatherRanking({
             <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.04, 0.3)}s` }}>
               <Link
                 href={`${prefix}${cityPath(r.city)}`}
-                className={`group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05] hover:ring-1 hover:ring-white/10 ${i === 0 ? "bg-[rgba(245,196,81,0.07)] ring-1 ring-[rgba(245,196,81,0.28)]" : "bg-white/[0.02]"}`}
+                className={`group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/10 ${i === 0 ? "bg-[rgba(245,196,81,0.07)] ring-1 ring-[rgba(245,196,81,0.28)]" : "bg-veil"}`}
               >
                 <RankBadge rank={i + 1} size="sm" />
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-8 shrink-0" />

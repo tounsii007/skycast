@@ -303,7 +303,7 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
           <span className="opacity-40">·</span>
           <span className="inline-flex items-center gap-1.5"><Flag code={b.countryCode} className="text-sm" /><span className="hidden text-ink-soft sm:inline">{bName}</span></span>
         </div>
-        <div className="divide-y divide-white/[0.06]">
+        <div className="divide-y divide-veil-strong">
           {rows.map((r, i) => {
             const span = r.hi != null && r.lo != null ? r.hi - r.lo : 1;
             const frac = (v: number) => Math.max(0.03, Math.min(1, (v - (r.lo ?? 0)) / (span || 1)));
@@ -326,7 +326,7 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
                 <div className="flex items-center gap-2.5">
                   <span className={`${valCls(r.aHot, r.better === "a")} text-right`} style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
                   {hasBar ? (
-                    <span className="relative h-2 flex-1 rounded-full bg-white/[0.05]" aria-hidden="true">
+                    <span className="relative h-2 flex-1 rounded-full bg-veil" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
                       {/* Bars grow out from the centre when the row scrolls into view. The
                           side with the HIGHER value gets the full, glowing colour; the
@@ -426,7 +426,7 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
       <AdMobileBanner />
 
       <section className="rounded-3xl glass p-5" aria-label="FAQ">
-        <div className="divide-y divide-white/[0.06]">
+        <div className="divide-y divide-veil-strong">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>

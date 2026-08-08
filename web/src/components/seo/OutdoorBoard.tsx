@@ -57,7 +57,7 @@ export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: Out
                 <div className="mt-2 flex items-end gap-1" aria-hidden="true">
                   {it.days.map((d, di) => (
                     <div key={di} className="flex flex-1 flex-col items-center gap-1" title={`${d.label}: ${d.score}/100`}>
-                      <div className="flex h-10 w-full items-end overflow-hidden rounded-[3px] bg-white/[0.05]">
+                      <div className="flex h-10 w-full items-end overflow-hidden rounded-[3px] bg-veil">
                         <motion.div
                           className="w-full rounded-[3px]"
                           style={{ background: d.color }}

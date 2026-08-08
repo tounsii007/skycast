@@ -101,8 +101,8 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkOutdoor")}</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkForecast")}</Link>
+          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkOutdoor")}</Link>
         </div>
       </section>
 

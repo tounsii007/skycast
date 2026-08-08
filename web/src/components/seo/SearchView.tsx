@@ -37,7 +37,7 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
           <h2 className="text-sm font-semibold text-ink">{t("foot.popularCities")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {popular.map((p) => (
-              <Link key={p.name} href={p.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              <Link key={p.name} href={p.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                 {p.name}
               </Link>
             ))}

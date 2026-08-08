@@ -471,7 +471,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       {/* FAQ — mirrors the JSON-LD emitted by the server (same templates, localized here). */}
       <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
         <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
-        <div className="mt-3 divide-y divide-white/[0.06]">
+        <div className="mt-3 divide-y divide-veil-strong">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>

@@ -561,7 +561,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
   const tempStr = `${Math.round(lvl.tempC) > 0 ? "+" : ""}${n0(lvl.tempC, tag)}°`;
   return (
     <motion.div
-      className="relative grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 outline-none transition hover:bg-white/[0.03] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-white/30"
+      className="relative grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 outline-none transition hover:bg-veil focus-visible:bg-veil focus-visible:ring-1 focus-visible:ring-white/30"
       initial={reduce ? false : { opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.35, delay: reduce ? 0 : index * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
@@ -866,7 +866,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             tip={{ label: d.label, value: `${n0(d.cover, tag)} %`, sub: oktaLabel(d.cover), accent: ACCENTS.info }}
           >
             <span className="w-14 shrink-0 text-xs font-medium text-ink-dim">{d.label}</span>
-            <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-veil">
               <motion.div
                 className="absolute inset-y-0 left-0 rounded-full"
                 style={{ background: `linear-gradient(90deg, ${tint(ACCENTS.info, 60)}, ${ACCENTS.info})` }}

@@ -84,12 +84,12 @@ export function CountryCities({
 
   const gridCls = "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4";
   const cardCls =
-    "group inset-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_-14px_rgba(0,0,0,0.6)] hover:ring-1 hover:ring-brand/30";
+    "group inset-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_8px_24px_-14px_rgba(0,0,0,0.6)] hover:ring-1 hover:ring-brand/30";
 
   return (
     <div className="space-y-3">
       {/* Search — this country only. */}
-      <div className="flex items-center gap-2 rounded-xl bg-white/[0.05] px-3 py-2 ring-1 ring-white/10 transition focus-within:ring-brand/50">
+      <div className="flex items-center gap-2 rounded-xl bg-veil px-3 py-2 ring-1 ring-white/10 transition focus-within:ring-brand/50">
         <Search className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
         <input suppressHydrationWarning
           ref={inputRef}

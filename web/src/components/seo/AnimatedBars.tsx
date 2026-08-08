@@ -28,7 +28,7 @@ export function AnimatedBars({ bars, height = 60, unit = "", tipUnit }: { bars: 
           tip={{ label: b.label, value: tipValue(b.value), accent: b.color }}
         >
           <span className="tnum text-[10px] text-ink-soft transition group-hover:text-ink">{b.value > 0 ? `${Math.round(b.value)}${unit}` : ""}</span>
-          <div className="flex w-full items-end overflow-hidden rounded bg-white/[0.05]" style={{ height }}>
+          <div className="flex w-full items-end overflow-hidden rounded bg-veil" style={{ height }}>
             <motion.div
               className="w-full rounded transition-[filter] duration-200 group-hover:brightness-125 group-hover:saturate-[1.4]"
               style={{ background: b.color }}

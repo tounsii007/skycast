@@ -297,7 +297,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
 
       <section className="rounded-3xl glass p-5" aria-label={S.faqHeading}>
         <h2 className="text-sm font-semibold text-ink">{S.faqHeading}</h2>
-        <div className="mt-2 divide-y divide-white/[0.06]">
+        <div className="mt-2 divide-y divide-veil-strong">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>

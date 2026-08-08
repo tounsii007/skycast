@@ -190,7 +190,7 @@ export function TravelCard() {
             aria-selected={tab === tb.key}
             onClick={() => setTab(tb.key)}
             className={`flex-1 rounded-xl px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-              tab === tb.key ? "bg-brand/20 text-brand" : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+              tab === tb.key ? "bg-brand/20 text-brand" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
             {tb.label}
@@ -212,7 +212,7 @@ export function TravelCard() {
               aria-pressed={on}
               onClick={() => setCrit(c.key)}
               className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-                on ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "bg-white/[0.03] text-ink-dim hover:bg-white/[0.07] hover:text-ink-soft"
+                on ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "bg-veil text-ink-dim hover:bg-veil hover:text-ink-soft"
               }`}
             >
               <Icon className="size-3" aria-hidden="true" />
@@ -286,7 +286,7 @@ export function TravelCard() {
 
       <Link
         href={localePath("/travel-weather", code)}
-        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-white/[0.05] px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-white/[0.1] hover:text-ink"
+        className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-veil px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-white/[0.1] hover:text-ink"
       >
         {t("sec.exploreTravel")} <ArrowRight className="size-4 rtl:-scale-x-100" />
       </Link>

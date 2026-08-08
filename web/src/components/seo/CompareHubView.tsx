@@ -105,7 +105,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
           {DIMS.map((d) => {
             const Icon = d.icon;
             return (
-              <div key={d.label} className="rounded-2xl bg-white/[0.03] p-4">
+              <div key={d.label} className="rounded-2xl bg-veil p-4">
                 <span className="grid size-8 place-items-center rounded-xl" style={{ background: `${tint(d.accent, 12)}`, color: d.accent }}><Icon className="size-4" aria-hidden="true" /></span>
                 <div className="mt-2.5 text-sm font-semibold text-ink">{t(d.label)}</div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-dim">{t(d.desc)}</p>
@@ -132,7 +132,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
             <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {g.pairs.map((p) => (
-                <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
                   <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 </Link>
@@ -145,7 +145,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
       {/* FAQ */}
       <section className="rounded-3xl glass p-5" aria-label={t("cmp.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("cmp.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-white/[0.06]">
+        <div className="mt-2 divide-y divide-veil-strong">
           {[["cmp.faqQ1", "cmp.faqA1"], ["cmp.faqQ2", "cmp.faqA2"], ["cmp.faqQ3", "cmp.faqA3"]].map(([q, a]) => (
             <details key={q} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>

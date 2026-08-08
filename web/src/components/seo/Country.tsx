@@ -77,10 +77,10 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}/best-weather/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{ps(lang, "common.bestWeatherNow")} →</Link>
+          <Link href={`${prefix}/best-weather/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{ps(lang, "common.bestWeatherNow")} →</Link>
           {/* weather-records graduated to full SEO_NATIVE (localized per-country twins),
               so link it from every language's hub with the localized prefix + label. */}
-          <Link href={`${prefix}/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{tstr(lang, "nav.records")} →</Link>
+          <Link href={`${prefix}/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{tstr(lang, "nav.records")} →</Link>
         </div>
       </section>
 
@@ -107,7 +107,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {regions.map((r) => (
-              <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                 {r.name}
               </Link>
             ))}
@@ -123,7 +123,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {airports.map((a) => (
-              <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+              <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                 {a.name} ({a.iata})
               </Link>
             ))}

@@ -294,7 +294,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           {outlook.map((d, i) => {
             const dc = scoreColor(d.s);
             return (
-              <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/[0.03] py-3">
+              <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-veil py-3">
                 <span className="text-[11px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
                 <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} className="size-8" />
                 <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.hi)}>{d.hi}°</span>

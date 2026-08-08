@@ -25,7 +25,7 @@ export function FaqAccordion({ items }: { items: QA[] }) {
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start outline-none transition hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-brand/50"
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start outline-none transition hover:bg-veil focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               <span className="text-sm font-medium text-ink">{it.q}</span>
               <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />

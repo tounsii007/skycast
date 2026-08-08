@@ -69,7 +69,7 @@ export function AirCityList({
             <Link
               key={`${c.name}-${c.lat}-${c.lon}`}
               href={c.href}
-              className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink"
+              className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
             >
               <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
               {c.label}

@@ -471,7 +471,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
               className={`tnum rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
                 y === wcYear
                   ? "bg-brand/20 text-brand ring-1 ring-brand/40"
-                  : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+                  : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
               }`}
             >
               {y}
@@ -497,12 +497,12 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                   selected
                     ? "bg-brand/20 text-brand ring-1 ring-brand/40"
                     : disabled
-                      ? "cursor-not-allowed bg-white/[0.02] text-ink-dim/50"
-                      : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+                      ? "cursor-not-allowed bg-veil text-ink-dim/50"
+                      : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
                 }`}
               >
                 {t(r.labelKey)}
-                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "bg-brand/25" : "bg-white/[0.06]"}`}>
+                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "bg-brand/25" : "bg-veil"}`}>
                   {fmtNum(n, tag)}
                 </span>
               </button>
@@ -524,7 +524,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                 className={`tnum rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
                   selected
                     ? "bg-brand/20 text-brand ring-1 ring-brand/40"
-                    : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+                    : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
                 }`}
               >
                 {fmtNum(val, tag)} {units === "imperial" ? "mi" : "km"}

@@ -247,7 +247,7 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
         <div key={s.season} className="flex items-center gap-3">
           <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
           <HoverTip
-            className="relative h-5 flex-1 overflow-hidden rounded bg-white/[0.05]"
+            className="relative h-5 flex-1 overflow-hidden rounded bg-veil"
             ariaLabel={`${labels[s.season]} ${signed(s.tempDelta)}°`}
             tip={{ label: labels[s.season], value: `${signed(s.tempDelta)} °C`, accent: anomalyColor(s.tempDelta) }}
           >
@@ -275,7 +275,7 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
   return (
     <div dir="ltr">
       <HoverTip
-        className="relative h-6 rounded-full bg-white/[0.05]"
+        className="relative h-6 rounded-full bg-veil"
         ariaLabel={fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}
         tip={{
           value: fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` }),

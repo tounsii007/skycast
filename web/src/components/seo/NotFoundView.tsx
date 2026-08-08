@@ -66,7 +66,7 @@ export function NotFoundView() {
           <Link
             key={href}
             href={href}
-            className="group inset-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+            className="group inset-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
           >
             <Icon className="size-4 shrink-0 transition-transform duration-200 group-hover:scale-110" style={{ color: accent }} aria-hidden="true" />
             {label}

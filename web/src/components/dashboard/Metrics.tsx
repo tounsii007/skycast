@@ -764,7 +764,7 @@ export function HumidityCard() {
         </span>
         <span className="mb-1 text-lg text-ink-soft">%</span>
       </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-veil">
         <div className="h-full rounded-full bg-gradient-to-r from-brand/60 to-brand" style={{ width: `${c.humidity}%` }} />
       </div>
       {/* Wrap instead of squeezing three labels onto one line (they collided and
@@ -909,7 +909,7 @@ export function VisibilityCard() {
           <span className="text-4xl font-semibold text-ink-dim">—</span>
         )}
       </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-veil">
         <motion.div
           className="h-full rounded-full bg-gradient-to-r from-brand/50 to-brand"
           initial={{ width: 0 }}

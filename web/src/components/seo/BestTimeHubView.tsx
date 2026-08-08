@@ -96,7 +96,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
               <div className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
@@ -108,8 +108,8 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
               <div className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white/[0.05] text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
@@ -127,10 +127,10 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               <Link
                 key={d.slug}
                 href={`${prefix}/best-time-to-visit/${d.slug}`}
-                className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white/[0.03] py-2.5 pl-3.5 pr-3 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_48px] hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+                className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-veil py-2.5 pl-3.5 pr-3 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_48px] hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/15"
               >
                 <span className="absolute inset-y-0 left-0 w-1 rounded-r" style={{ background: accent }} aria-hidden="true" />
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{localizedCity(d.name, loc)}</span>
                 <ArrowUpRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
               </Link>
@@ -169,7 +169,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
       <section className="rounded-3xl glass p-5" aria-label={t("bt.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("bt.faqTitle")}</h2>
-        <div className="mt-2 divide-y divide-white/[0.06]">
+        <div className="mt-2 divide-y divide-veil-strong">
           {[["bt.faqQ1", "bt.faqA1"], ["bt.faqQ2", "bt.faqA2"], ["bt.faqQ3", "bt.faqA3"], ["bt.faqQ4", "bt.faqA4"], ["bt.faqQ5", "bt.faqA5"]].map(([q, a]) => (
             <details key={q} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>

@@ -393,7 +393,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
 
       <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
         <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
-        <div className="mt-3 divide-y divide-white/[0.06]">
+        <div className="mt-3 divide-y divide-veil-strong">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">
               <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
