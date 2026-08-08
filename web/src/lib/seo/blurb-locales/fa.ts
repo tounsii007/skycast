@@ -2793,7 +2793,7 @@ const d: BlurbDict = {
   "Tiny offshore sandbar": "پشته شنی کوچک ساحلی",
   "Titlis off-piste": "خارج از پیست تیتلیس",
   "Tobago surf & reef": "موج و ریف توباگو",
-  "Tofino storm-watch surf": "موج‌سواری تماشای طوفان توفینو",
+  "Tofino storm-watch surf": "موج‌سواری تماشای توفان توفینو",
   "Tokyo-Bay-mouth resort sand": "شن تفریحی دهانه خلیج توکیو",
   "Tokyo-area island beach": "ساحل جزیره‌ای منطقه توکیو",
   "Tongan island capital": "پایتخت جزیره‌ای تونگا",
