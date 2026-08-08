@@ -64,7 +64,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     return { key, label: ps(lang, `pollen.type.${key}`), grains, rank, color: RANK_COLOR[rank], riskLabel: ps(lang, `pollen.risk.${rank}`) };
   });
   const hasData = rows.some((row) => row.grains != null);
-  const worst = rows.reduce((a, b) => (b.rank > a.rank ? b : a), rows[0]);
+  // Dominant allergen = highest risk rank, tie-broken by the higher grain count so the "strongest
+  // today" label never names a same-band allergen with fewer grains (e.g. Grass 5 over Mugwort 7).
+  const worst = rows.reduce((a, b) => (b.rank > a.rank || (b.rank === a.rank && (b.grains ?? 0) > (a.grains ?? 0)) ? b : a), rows[0]);
   // Aggregate stats across all allergens today.
   const activeCount = rows.filter((row) => row.rank >= 1).length;
 
