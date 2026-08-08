@@ -26,7 +26,7 @@ export const is: ClimateChangeDict = {
   },
   method: {
     title: "Hvernig þessar spár eru gerðar",
-    body: "Tölurnar bera framtíðartímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} háupplausnar CMIP6-loftslagslíkana sem eru tölfræðilega niðursköluð í um 10 km og skekkjuleiðrétt við ERA5-Land. Hver vísir er reiknaður sérstaklega fyrir hvert líkan og síðan er breytingin á milli líkana meðaltalin — með því að taka mismuninn fyrst núllast kerfisbundin skekkja hvers líkans út, þannig að spáða breytingin er mun traustari en algildi nokkurs eins líkans. „Líkanabilið“ sem sýnt er á hverju spjaldi er dreifingin milli einstakra líkana, heiðarlegur mælikvarði á óvissu; „samhljómur“ er hversu mörg þeirra eru sammála um breytingarstefnuna. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
+    body: "Tölurnar bera framtíðartímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} háupplausnar CMIP6-loftslagslíkana sem eru tölfræðilega niðursköluð í um 10 km og skekkjuleiðrétt við ERA5-Land. Hver vísir er reiknaður sérstaklega fyrir hvert líkan og síðan er tekið meðaltal af breytingunni milli líkana — með því að taka mismuninn fyrst núllast kerfisbundin skekkja hvers líkans út, þannig að spáða breytingin er mun traustari en algildi nokkurs eins líkans. „Líkanabilið“ sem sýnt er á hverju spjaldi er dreifingin milli einstakra líkana, heiðarlegur mælikvarði á óvissu; „samhljómur“ er hversu mörg þeirra eru sammála um breytingarstefnuna. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
   },
   explore: { title: "Kanna {city}", currentClimate: "Núverandi loftslag og met", forecast: "Veðurspá", bestTime: "Besti tími til að heimsækja" },
   footer: {
@@ -121,7 +121,7 @@ export const is: ClimateChangeDict = {
       { q: "Verður {city} blautara eða þurrara fyrir 2050?", a: "Spáð er að {city} verði {direction} — ársúrkoma breytist um um það bil {annPct} fyrir 2031–2050, úr um það bil {base} mm í {fut} mm á ári (líkanabil {low} til {high} mm)." },
       { q: "Eykst mikil rigning í {city}?", a: "Spáð er að stórrigningardagar (20 mm eða meira) breytist um um það bil {heavyDelta} á ári, og blautasti staki dagur ársins um {rxDelta} mm — hlýrra andrúmsloft heldur meiri raka, svo úrhelli hefur tilhneigingu til að magnast jafnvel þar sem ársheildir standa í stað." },
       { q: "Hvernig breytist úrkoma eftir árstíð í {city}?", a: "{seasonList} — spáð breyting á heildarúrkomu hverrar árstíðar fyrir 2031–2050." },
-      { q: "Þýðir minni rigning þurrkaáhætta?", a: "Lægri heildir ásamt meiri hita auka uppgufun og áhættu á þurrkaköflum; fleiri stórrigningardagar auka áhættu á skyndiflóðum. Bæði geta aukist samtímis þegar úrkoman þjappast í færri og ákafari atburði — þess vegna skipta árstíða- og ákafamælikvarðar jafn miklu máli og ársheildin." },
+      { q: "Þýðir minni rigning þurrkaáhættu?", a: "Lægri heildir ásamt meiri hita auka uppgufun og áhættu á þurrkaköflum; fleiri stórrigningardagar auka áhættu á skyndiflóðum. Bæði geta aukist samtímis þegar úrkoman þjappast í færri og ákafari atburði — þess vegna skipta árstíða- og ákafamælikvarðar jafn miklu máli og ársheildin." },
     ],
   },
   seasons: { DJF: "des–feb", MAM: "mar–maí", JJA: "jún–ágú", SON: "sep–nóv" },

@@ -12,7 +12,7 @@ export const uk: ClimateChangeDict = {
   },
   ui: {
     modelsRange: "моделі {low} … {high}",
-    agree: "{pct}% згодні",
+    agree: "{pct}% узгоджуються",
     baselineTag: "базовий період {value}",
     agreeTitle: "{n} із {total} моделей узгоджуються щодо напрямку зміни",
     ensembleMean: "середнє по ансамблю",

@@ -47,7 +47,7 @@ export const el: ClimateChangeDict = {
     wetDays: "Υγρές ημέρες", wetDaysSub: "Ημέρες με ≥ 1 mm, ανά έτος",
     wettestDay: "Πιο βροχερή ημέρα", wettestDaySub: "Ετήσια μέγιστη ημερήσια βροχόπτωση (Rx1day)",
     waterBalance: "Υδατικό ισοζύγιο", waterBalanceSub: "Ετήσια βροχόπτωση − εξάτμιση (mm)",
-    fireWeather: "Ημέρες πυρικού κινδύνου", fireWeatherSub: "Ζεστές, ξηρές & με άνεμο, ανά έτος",
+    fireWeather: "Ημέρες κινδύνου πυρκαγιάς", fireWeatherSub: "Ζεστές, ξηρές & με άνεμο, ανά έτος",
     warmSeasonRain: "Βροχή θερμής περιόδου", coldSeasonRain: "Βροχή ψυχρής περιόδου", seasonTotal: "σύνολο {months}",
     coolingDemand: "Ανάγκη ψύξης", coolingDemandSub: "Βαθμοημέρες ψύξης (βάση 18 °C)",
     heatingDemand: "Ανάγκη θέρμανσης", heatingDemandSub: "Βαθμοημέρες θέρμανσης (βάση 18 °C)",
@@ -90,7 +90,7 @@ export const el: ClimateChangeDict = {
   },
   heatRisk: {
     h1: "Μελλοντικός κίνδυνος καύσωνα στην πόλη {city}",
-    lead: "Έως το 2031–2050, η πόλη {city}, {country} προβλέπεται να δει περίπου {hotFut} θερμές ημέρες (άνω των 30 °C) και {tropFut} τροπικές νύχτες (άνω των 20 °C) τον χρόνο — από {hotBase} και {tropBase} στην περίοδο αναφοράς 1991–2020. Προβαλλόμενη έκθεση σε καύσωνα: {heatClass}. Με βάση σύνολο {models} μοντέλων.",
+    lead: "Έως το 2031–2050, η πόλη {city}, {country} προβλέπεται να καταγράψει περίπου {hotFut} θερμές ημέρες (άνω των 30 °C) και {tropFut} τροπικές νύχτες (άνω των 20 °C) τον χρόνο — από {hotBase} και {tropBase} στην περίοδο αναφοράς 1991–2020. Προβαλλόμενη έκθεση σε καύσωνα: {heatClass}. Με βάση σύνολο {models} μοντέλων.",
     exposureLabel: "Προβαλλόμενη έκθεση σε καύσωνα έως το 2031–2050",
     exposureIn: "Στην πόλη {city}, {note}.",
     hotDaysUnit: "θερμές ημέρες / έτος",

@@ -49,8 +49,8 @@ export const vi: ClimateChangeDict = {
     waterBalance: "Cân bằng nước", waterBalanceSub: "Lượng mưa năm − bốc hơi (mm)",
     fireWeather: "Ngày thời tiết cháy", fireWeatherSub: "Nóng, khô và gió, mỗi năm",
     warmSeasonRain: "Mưa mùa ấm", coldSeasonRain: "Mưa mùa lạnh", seasonTotal: "Tổng {months}",
-    coolingDemand: "Nhu cầu làm mát", coolingDemandSub: "Ngày-độ làm mát (mốc 18 °C)",
-    heatingDemand: "Nhu cầu sưởi ấm", heatingDemandSub: "Ngày-độ sưởi ấm (mốc 18 °C)",
+    coolingDemand: "Nhu cầu làm mát", coolingDemandSub: "Độ-ngày làm mát (mốc 18 °C)",
+    heatingDemand: "Nhu cầu sưởi ấm", heatingDemandSub: "Độ-ngày sưởi ấm (mốc 18 °C)",
   },
   future: {
     h1: "Biến đổi khí hậu tại {city} đến năm 2050",
@@ -63,7 +63,7 @@ export const vi: ClimateChangeDict = {
     trajectoryNote: "Các đường nét đứt đánh dấu trung bình nền tham chiếu 1991–2020 ({baseline}°C) và trung bình dự tính 2031–2050 ({future}°C). Thập niên 2021–2030 được lược bỏ để phép so sánh là sự tương phản gọn gàng giữa nền tham chiếu và tương lai.",
     seasonTitle: "Mùa nào ấm lên nhiều nhất",
     faq: [
-      { q: "{city} sẽ nóng hơn vào năm 2050 chứ?", a: "Có. Đến giai đoạn 2031–2050, nhiệt độ trung bình năm tại {city} được dự tính tăng khoảng {delta} °C so với nền tham chiếu 1991–2020 (khoảng mô hình {low} đến {high} °C), dựa trên một tổ hợp khí hậu gồm {models} mô hình — mức ấm lên {category}." },
+      { q: "{city} có nóng hơn vào năm 2050 không?", a: "Có. Đến giai đoạn 2031–2050, nhiệt độ trung bình năm tại {city} được dự tính tăng khoảng {delta} °C so với nền tham chiếu 1991–2020 (khoảng mô hình {low} đến {high} °C), dựa trên một tổ hợp khí hậu gồm {models} mô hình — mức ấm lên {category}." },
       { q: "{city} sẽ có thêm bao nhiêu ngày nóng?", a: "{city} được dự tính có thêm khoảng {hotDelta} ngày nóng (trên 30 °C) mỗi năm đến 2031–2050, tăng từ khoảng {hotBase} lên {hotFut} ngày mỗi năm. Số đêm nhiệt đới (trên 20 °C) thay đổi khoảng {tropDelta} mỗi năm." },
       { q: "{city} sẽ ẩm hơn hay khô hơn?", a: "Lượng mưa năm tại {city} được dự tính thay đổi khoảng {precipPct} đến 2031–2050 (từ khoảng {precipBase} mm lên {precipFut} mm mỗi năm). Cán cân theo mùa dịch chuyển ngay cả ở nơi tổng lượng mưa năm gần như không đổi." },
       { q: "Các dự tính này đáng tin cậy đến mức nào?", a: "Chúng đến từ {models} mô hình khí hậu độ phân giải cao độc lập. Mỗi chỉ số được tính theo từng mô hình rồi lấy trung bình các mức thay đổi, nên sai lệch của từng mô hình triệt tiêu lẫn nhau; khoảng mô hình trên mỗi số liệu cho thấy mức bất định còn lại. Các dự tính mô tả một khí hậu giữa thế kỷ hợp lý, không phải là dự báo cho một năm cụ thể." },
