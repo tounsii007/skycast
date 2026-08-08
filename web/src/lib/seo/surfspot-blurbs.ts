@@ -3524,7 +3524,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Sunshine Coast points": "Поинтове на Sunshine Coast",
     "Remote SA reefs": "Отдалечени рифове на SA",
     "Raglan long left point": "Дълъг ляв поинт на Раглан",
-    "Auckland black-sand beachbreak": "Черно-пясъчен бийчбрейк на Оукланд",
+    "Auckland black-sand beachbreak": "Чернопясъчен бийчбрейк на Окланд",
     "Northland left point": "Ляв поинт на Northland",
     "Bukit reef wall": "Рифова стена на Букит",
     "Balinese barrel": "Балийски тунел",
