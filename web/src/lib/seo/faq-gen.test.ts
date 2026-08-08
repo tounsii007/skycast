@@ -71,6 +71,40 @@ describe("wear advice temperature bands", () => {
   });
 });
 
+describe("sunrise/sunset + UV peak", () => {
+  it("adds a sunrise/sunset question with localized times and daylight length", () => {
+    const f = generateCityFaqs("Cairo", "Egypt", mk({}, [{ sunrise: "2026-08-08T06:05", sunset: "2026-08-08T20:45" }, {}]));
+    const sun = q(f, "sunrise and sunset in Cairo");
+    expect(sun?.a).toMatch(/06:05/);
+    expect(sun?.a).toMatch(/20:45/);
+    expect(sun?.a).toMatch(/14 hours and 40 minutes/);
+  });
+  it("omits the sunrise question when the day has no sun times", () => {
+    expect(hasQ(generateCityFaqs("X", "Y", mk({}, [{}, {}])), "sunrise and sunset")).toBe(false);
+  });
+  it("appends the UV peak clause only when the day's max exceeds the current index", () => {
+    expect(q(generateCityFaqs("Cairo", "Egypt", mk({ uvIndex: 3 }, [{ uvIndexMax: 9 }, {}])), "UV index")?.a).toMatch(/peaks at around 9/);
+    expect(q(generateCityFaqs("Oslo", "Norway", mk({ uvIndex: 3 }, [{ uvIndexMax: 3 }, {}])), "UV index")?.a).not.toMatch(/peaks/);
+  });
+  it("UV advice reflects the day's peak, not just the current reading", () => {
+    // current is low (2) but the day peaks at 8 → still recommend protection
+    expect(q(generateCityFaqs("X", "Y", mk({ uvIndex: 2 }, [{ uvIndexMax: 8 }, {}])), "UV index")?.a).toMatch(/recommended/);
+  });
+});
+
+describe("rain amount detail", () => {
+  it("appends the forecast rain amount when >= 1 mm", () => {
+    const wet = generateCityFaqs("Bergen", "Norway", mk({ weatherCode: 61 }, [{ precipitationSum: 8 }, {}]));
+    expect(q(wet, "Why is it raining in Bergen today?")?.a).toMatch(/8 mm/);
+    const tmr = generateCityFaqs("Bergen", "Norway", mk({ weatherCode: 0 }, [{}, { precipitationSum: 5 }]));
+    expect(q(tmr, "Will it rain in Bergen tomorrow?")?.a).toMatch(/5 mm/);
+  });
+  it("omits the rain amount below 1 mm (and when the field is absent)", () => {
+    expect(q(generateCityFaqs("X", "Y", mk({ weatherCode: 61 }, [{ precipitationSum: 0 }, {}])), "Why is it raining")?.a).not.toMatch(/mm/);
+    expect(q(generateCityFaqs("X", "Y", mk({ weatherCode: 0 }, [{}, {}])), "Will it rain in X tomorrow?")?.a).not.toMatch(/mm/);
+  });
+});
+
 describe("null-safety + universal invariants", () => {
   it("does not crash and degrades gracefully with NO daily data", () => {
     const f = generateCityFaqs("Reykjavik", "Iceland", mk({}, []));

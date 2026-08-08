@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { tstr } from "@/lib/i18n-server";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
@@ -100,9 +101,24 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
+        {/* Rich internal-linking cluster — every target is a per-city route with a localized
+            /<lang> twin and reciprocal hreflang (long-range, weather-history, climate, air-quality,
+            uv-index, rain-nowcast, outdoor-weather), so each chip carries the {prefix} on ALL
+            languages without leaking a cross-language link. Labels reuse the already-translated
+            nav.* strings via tstr, so no new i18n keys are needed. */}
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkOutdoor")}</Link>
+          {[
+            { href: `${prefix}${cityPath(city)}`, label: s("linkForecast") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
+            { href: `${prefix}/climate/${citySlug(city)}`, label: tstr(lang, "nav.climate") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}`, label: tstr(lang, "nav.airQuality") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/uv-index/")}`, label: tstr(lang, "nav.uv") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`, label: tstr(lang, "nav.nowcast") },
+            { href: `${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`, label: s("linkOutdoor") },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
+          ))}
         </div>
       </section>
 

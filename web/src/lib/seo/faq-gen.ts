@@ -3,7 +3,7 @@
 // not boilerplate. Fully localized: copy comes from faq-city-locales (fqStr); numbers via
 // fmtNum(BCP47), condition words + compass via the lang-aware helpers.
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, fmtZoned, clockMinutes } from "@/lib/units";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { fqStr } from "@/lib/seo/faq-city-locales";
 import type { Forecast } from "@/lib/types";
@@ -39,8 +39,10 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
     }),
   });
 
+  const rainAmt = (d?: typeof today) => (d && d.precipitationSum >= 1 ? s("aRainAmount", { mm: n(d.precipitationSum) }) : "");
+
   if (isWet) {
-    out.push({ q: s("qWhyRain"), a: s("aWhyRain", { cond, cloud: n(c.cloudCover), p: n(today?.precipitationProbability ?? 0), hum: n(c.humidity) }) });
+    out.push({ q: s("qWhyRain"), a: s("aWhyRain", { cond, cloud: n(c.cloudCover), p: n(today?.precipitationProbability ?? 0), hum: n(c.humidity) }) + rainAmt(today) });
   } else {
     out.push({
       q: s("qWillRainToday"),
@@ -51,7 +53,7 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
   out.push({
     q: s("qWillRainTomorrow"),
     a: tomorrow
-      ? s("aWillRainTomorrow", { cond: conditionLabel(weatherInfo(tomorrow.weatherCode).kind, lang).toLowerCase(), p: n(tomorrow.precipitationProbability), min: n(tomorrow.tempMin), max: n(tomorrow.tempMax) })
+      ? s("aWillRainTomorrow", { cond: conditionLabel(weatherInfo(tomorrow.weatherCode).kind, lang).toLowerCase(), p: n(tomorrow.precipitationProbability), min: n(tomorrow.tempMin), max: n(tomorrow.tempMax) }) + rainAmt(tomorrow)
       : s("aWillRainTomorrowNA"),
   });
 
@@ -65,7 +67,26 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
     a: c.windSpeed >= 30 ? s("aWindyYes", { wind: n(c.windSpeed), dir: compass(c.windDirection), gust: n(c.windGusts) }) : s("aWindyNo", { wind: n(c.windSpeed), dir: compass(c.windDirection) }),
   });
 
-  out.push({ q: s("qUv"), a: s("aUvBase", { uv: n(c.uvIndex) }) + (c.uvIndex >= 6 ? s("aUvHigh") : s("aUvLow")) });
+  const uvMax = today?.uvIndexMax;
+  const peak = typeof uvMax === "number" && uvMax >= c.uvIndex + 1 ? s("aUvPeak", { uvmax: n(uvMax) }) : "";
+  out.push({ q: s("qUv"), a: s("aUvBase", { uv: n(c.uvIndex) }) + peak + (Math.max(c.uvIndex, uvMax ?? 0) >= 6 ? s("aUvHigh") : s("aUvLow")) });
+
+  // Sunrise / sunset + daylight length — a high-intent question with a concrete, city-specific
+  // answer. Times render in the LOCATION's zone (fmtZoned + fc.timezone); daylight minutes come
+  // from the naive-local clock difference (clockMinutes), guarded for the polar day-rollover case.
+  const srMin = today ? clockMinutes(today.sunrise) : null;
+  const ssMin = today ? clockMinutes(today.sunset) : null;
+  if (today && srMin != null && ssMin != null) {
+    const mins = (ssMin - srMin + 1440) % 1440;
+    out.push({
+      q: s("qSun"),
+      a: s("aSun", {
+        sunrise: fmtZoned(today.sunrise, bcp, { hour: "2-digit", minute: "2-digit" }, fc.timezone),
+        sunset: fmtZoned(today.sunset, bcp, { hour: "2-digit", minute: "2-digit" }, fc.timezone),
+        dh: n(Math.floor(mins / 60)), dm: n(mins % 60),
+      }),
+    });
+  }
 
   out.push({ q: s("qAccuracy"), a: s("aAccuracy") });
 
