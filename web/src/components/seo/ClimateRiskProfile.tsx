@@ -5,13 +5,15 @@
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
-import { localizedCountry } from "@/lib/place-i18n";
+import { topCitiesOf, topWorldCities } from "@/lib/db/seo";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-projection";
 import type { ClimateRiskBrief } from "@/lib/climate-projection-server";
 import { crt, fillCr, type CrStrings } from "@/lib/seo/climate-risk-i18n";
 import { METRIC_GROUPS, fmtMetric, riskColor, senseBadgeClass, senseLabel, stripeColor } from "@/lib/seo/climate-risk-labels";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { BCP47 } from "@/lib/seo/i18n-seo";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -46,10 +48,21 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
   ];
 }
 
-export function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: City; slug: string; brief: ClimateRiskBrief; lang?: string }) {
+export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: City; slug: string; brief: ClimateRiskBrief; lang?: string }) {
   const t = crt(lang);
   const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  // Onward internal-linking pools — both use the single-slug /climate-risk/<citySlug> form the
+  // route (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const worldPool = (await topWorldCities(48)).filter((c) => c.countryCode !== city.countryCode);
+  const world = Array.from(
+    new Map(
+      Array.from({ length: Math.min(12, worldPool.length) }, (_, i) => worldPool[Math.floor((i * worldPool.length) / 12)])
+        .filter((c): c is City => !!c)
+        .map((c) => [citySlug(c), c] as const),
+    ).values(),
+  );
   const byKey = new Map(brief.metrics.map((m) => [m.key, m]));
   const warming = brief.warming;
   const nModels = brief.models.length;
@@ -172,6 +185,32 @@ export function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: C
           <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>
         </div>
       </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t.crumb} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {world.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={ps(lang as PageLang, "common.worldwide")}>
+          <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {world.map((c) => (
+              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <AdInArticle />
       <FaqList faqs={faqs} />

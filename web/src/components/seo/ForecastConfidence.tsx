@@ -17,6 +17,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -279,6 +280,8 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
           </div>
         </section>
       )}
+
+      <WorldViewStrip lang={lang} view="forecast-confidence" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

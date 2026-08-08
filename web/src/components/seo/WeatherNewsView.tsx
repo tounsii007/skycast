@@ -15,6 +15,7 @@ import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "@/app/weather-news/[slug]/NewsRanking";
 import { NewsHeader } from "@/app/weather-news/[slug]/NewsHeader";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdInArticle } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
@@ -156,23 +157,27 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
       <NewsHeader topic={slug} lang={heroLang} lead={ranked[0] ? { city: ranked[0].name, value: isWind ? ranked[0].wind : ranked[0].temp, count: ranked.length } : {}} />
 
-      {ranked.length > 0 ? (
-        <NewsRanking rows={ranked.slice(0, 30)} metric={isWind ? "wind" : "heat"} lang={heroLang} />
-      ) : (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("news.explore")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link href={`${prefix}/weather-maps/rain`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.rainMap")}</Link>
-            <Link href={`${prefix}/weather-maps/temperature`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.tempMap")}</Link>
-            <Link href={`${prefix}/best-weather-for-hiking`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.bestRankings")}</Link>
-          </div>
-        </section>
-      )}
+      {ranked.length > 0 && <NewsRanking rows={ranked.slice(0, 30)} metric={isWind ? "wind" : "heat"} lang={heroLang} />}
 
       {/* Only carry an ad on the indexable, data-backed ranking. The generic "weather"
-          topic and any data-down topic render just the "Explore" fallback and are
+          topic and any data-down topic render just the onward-links blocks and are
           noindex,follow — no ad on that thin/unindexed state. */}
       {ranked.length > 0 && <AdInArticle />}
+
+      {/* Explore live weather — now rendered on EVERY topic (was data-down-fallback only), so a
+          topic with a live ranking also carries a real onward-links block, not just sibling chips. */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{p("news.explore")}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}/weather-maps/rain`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.rainMap")}</Link>
+          <Link href={`${prefix}/weather-maps/temperature`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.tempMap")}</Link>
+          <Link href={`${prefix}/best-weather-for-hiking`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.bestRankings")}</Link>
+        </div>
+      </section>
+
+      {/* Worldwide city forecasts — a dozen crawlable, localized links into strong city pages
+          (each prefixed with the active /<lang>). Gives the news hub a geographic onward tier. */}
+      <WorldViewStrip lang={lang} view="weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
         <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>

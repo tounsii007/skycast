@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
@@ -17,9 +17,11 @@ import { lrStr, hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -108,6 +110,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       ? s("summaryOutlook", { outlookTo: dShort(lr.outlookTo!, bcp), mean: num(outlookMean) })
       : s("summaryNoOutlook"));
 
+  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+
   const faqs = [
     { q: s("faqQ1", { city: cityLoc }), a: summary },
     { q: s("faqQ2", { city: cityLoc }), a: s("faqA2") },
@@ -169,6 +173,22 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
           <Link href={`${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
         </div>
       </section>
+
+      {others.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{s("crumb")} · {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {others.map((c) => (
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {localizedCity(c.name, lang)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <WorldViewStrip lang={lang} view="long-range-forecast" heading={ps(lang, "common.worldwide")} prefix={prefix} />
+
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
