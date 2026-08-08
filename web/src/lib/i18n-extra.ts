@@ -8165,7 +8165,7 @@ export const EXTRA: Record<string, Dict> = {
     "home.d.hourly": "Předpověď hodinu po hodině na 48 hodin",
     "home.d.outlook": "Mapa počasí země s předpovědí na 3 dny",
     "home.d.longrange": "Sezonní a měsíční povětrnostní signály",
-    "home.d.besthiking": "Kde je ideálně na túry, běh, cyklistiku…",
+    "home.d.besthiking": "Kde jsou ideální podmínky na túry, běh, cyklistiku…",
     "home.d.travel": "Předpovědi připravené na cesty do oblíbených míst",
     "home.d.copilot": "Zeptejte se, co obléct, kdy vyrazit, co čekat",
     "home.d.pro": "Bez reklam, prémiové modely a pro nástroje",

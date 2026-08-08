@@ -2887,7 +2887,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Santa Cruz reef point": "Útesový point Santa Cruz",
     "West Oahu point": "Point západního Oahu",
     "Honolulu reef left": "Útesová levačka Honolulu",
-    "North Shore performance reef": "Závodní útes North Shore",
+    "North Shore performance reef": "Výkonný útes North Shore",
     "North Carolina beachbreak": "Beachbreak Severní Karolíny",
     "Colima heavy beachbreak": "Těžký beachbreak Colima",
     "Nayarit right point": "Pravý point Nayarit",

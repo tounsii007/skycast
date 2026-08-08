@@ -380,7 +380,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "cmp.dimSun": "Slunce",
     "cmp.dimSunD": "Oblačnost a slunce, abyste zamířili za jasnější oblohou.",
     "cmp.dimHumidity": "Vlhkost",
-    "cmp.dimHumidityD": "Jak je na každém místě dusno, či sucho — podle vlhkosti a rosného bodu.",
+    "cmp.dimHumidityD": "Jak je na každém místě dusno či sucho — podle vlhkosti a rosného bodu.",
     "cmp.dimBestTime": "Nejlepší doba na návštěvu",
     "cmp.dimBestTimeD": "Ideální měsíce k cestování pro každé město, porovnané na první pohled.",
     "cmp.dimMonthly": "Měsíc po měsíci",

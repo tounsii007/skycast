@@ -369,7 +369,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.visibility": "Viditelnost",
     "summit.snowDepthLead": "Na vrcholu leží aktuálně asi {depth} sněhu.",
     "summit.scoresHeading": "Skóre aktivit",
-    "summit.scoresNote": "Každé skóre hodnotí nejbližší den a půl na tomto vrcholu od 0 do 100 a zvažuje dohromady teplotu, vítr a nárazy, srážky, viditelnost a riziko bouřek — jeden špatný faktor (vichřice, whiteout, bouře) stáhne celé skóre dolů, stejně jako by pokazil den na hoře. „Nejlépe“ je okno, kdy jsou podmínky na vrcholu.",
+    "summit.scoresNote": "Každé skóre hodnotí nejbližší den a půl na tomto vrcholu od 0 do 100 a zvažuje dohromady teplotu, vítr a nárazy, srážky, viditelnost a riziko bouřek — jeden špatný faktor (vichřice, whiteout, bouře) stáhne celé skóre dolů, stejně jako by pokazil den na hoře. „Nejlépe“ je okno, kdy jsou podmínky na vrcholu nejlepší.",
     "summit.act.hiking": "Turistika",
     "summit.act.climbing": "Lezení",
     "summit.act.trailRunning": "Trailový běh",

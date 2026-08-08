@@ -1273,7 +1273,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Povětrnostní kopilot vám umožňuje ptát se na předpověď běžným jazykem — «budu dnes odpoledne potřebovat deštník?», «který den je tento týden nejlepší na natření plotu?» — a odpovídá z dat modelu v reálném čase namísto toho, aby vás nutil číst graf. Vedle odpovědí nabízí praktická doporučení pro váš den. Tři témata:",
+      lead: "Povětrnostní kopilot vám umožňuje ptát se na předpověď běžným jazykem — „budu dnes odpoledne potřebovat deštník?“, „který den je tento týden nejlepší na natření plotu?“ — a odpovídá z dat modelu v reálném čase namísto toho, aby vás nutil číst graf. Vedle odpovědí nabízí praktická doporučení pro váš den. Tři témata:",
       groups: [
         { label: "Ptejte se na cokoli", text: "Otázky běžným jazykem o teplotě, dešti, větru nebo nejlepším čase pro aktivitu s přímou odpovědí." },
         { label: "Podložené odpovědi", text: "Odpovědi se opírají o stejná data povětrnostních modelů v reálném čase jako zbytek aplikace, ne o dohady." },
