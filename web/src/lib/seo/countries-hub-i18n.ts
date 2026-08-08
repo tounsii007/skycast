@@ -74,7 +74,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     faq: [
       { q: "Per quanti paesi ci sono previsioni qui?", a: "Ogni paese del mondo ha il proprio portale meteo in tempo reale — circa 200 in tutto —, ciascuno con collegamenti alle sue città principali, regioni e aeroporti, con previsioni orarie e a 16 giorni complete." },
       { q: "Come trovo il meteo di un paese specifico?", a: "Cerca per nome o filtra per continente qui sopra, poi apri un paese per la sua griglia di città e le previsioni. Da lì ogni città ha la propria pagina di meteo in tempo reale, qualità dell'aria e pollini." },
-      { q: "Meglio la lista dei paesi o l'elenco delle città?", a: "Usa questa lista di paesi per partire da una nazione e scendere alle sue città, regioni e aeroporti. Se sai già quale città vuoi, l'elenco delle città ci porta dritto — sono ingressi complementari alle stesse previsioni." },
+      { q: "Meglio la lista dei paesi o l'elenco delle città?", a: "Usa questa lista di paesi per partire da una nazione e scendere alle sue città, regioni e aeroporti. Se sai già quale città vuoi, l'elenco delle città ti porta dritto — sono ingressi complementari alle stesse previsioni." },
       { q: "Da dove provengono i dati meteo?", a: "Condizioni e previsioni sono calcolate da modelli meteorologici numerici tramite Open-Meteo e MET Norway e aggiornate di continuo, così ogni paese e città riflette la situazione attuale." },
     ],
   },
@@ -97,7 +97,7 @@ const L10N: Record<string, CountriesHubStrings> = {
       { q: "Voor hoeveel landen zijn er hier verwachtingen?", a: "Elk land ter wereld heeft zijn eigen live-weerpagina — zo'n 200 in totaal —, elk met links naar zijn grote steden, regio's en luchthavens, met een volledige uur- en 16-daagse verwachting." },
       { q: "Hoe vind ik het weer voor een specifiek land?", a: "Zoek op naam of filter hierboven op continent en open een land voor zijn stedenraster en verwachtingen. Vandaar heeft elke stad een eigen pagina met live weer, luchtkwaliteit en pollen." },
       { q: "Gebruik ik de landenlijst of de stedengids?", a: "Gebruik deze landenlijst om vanuit een land af te dalen naar zijn steden, regio's en luchthavens. Ken je de stad al, dan gaat de stedengids er direct heen — beide zijn aanvullende ingangen tot dezelfde verwachtingen." },
-      { q: "Waar komen de weergegevens vandaan?", a: "Omstandigheden en verwachtingen worden berekend uit numerieke weermodellen via Open-Meteo en MET Norway en lopend bijgewerkt, zodat elk land en elke stad de actuele situatie toont." },
+      { q: "Waar komen de weergegevens vandaan?", a: "Omstandigheden en verwachtingen worden berekend uit numerieke weermodellen via Open-Meteo en MET Norway en doorlopend bijgewerkt, zodat elk land en elke stad de actuele situatie toont." },
     ],
   },
   pl: {
@@ -116,7 +116,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     metaDesc: "Смотрите погоду в реальном времени и прогноз на 16 дней по странам — каждая страна мира, с её крупными городами, регионами и аэропортами.",
     heading: "Погода по странам",
     faq: [
-      { q: "Для скольких стран здесь есть прогнозы?", a: "У каждой страны мира есть собственный портал погоды в реальном времени — всего около 200 —, каждый со ссылками на крупные города, регионы и аэропорты и полным почасовым и 16-дневным прогнозом." },
+      { q: "Для скольких стран здесь есть прогнозы?", a: "У каждой страны мира есть собственный портал погоды в реальном времени — всего около 200 — каждый со ссылками на крупные города, регионы и аэропорты и полным почасовым и 16-дневным прогнозом." },
       { q: "Как найти погоду в конкретной стране?", a: "Выше найдите по названию или отфильтруйте по континенту, затем откройте страну, чтобы увидеть её сетку городов и прогнозы. Оттуда у каждого города есть своя страница погоды, качества воздуха и пыльцы." },
       { q: "Что выбрать — список стран или каталог городов?", a: "Используйте этот список стран, чтобы от государства спуститься к его городам, регионам и аэропортам. Если город уже известен, каталог городов ведёт прямо к нему — это взаимодополняющие входы к одним и тем же прогнозам." },
       { q: "Откуда берутся данные о погоде?", a: "Условия и прогнозы рассчитываются по численным моделям погоды через Open-Meteo и MET Norway и обновляются непрерывно, поэтому каждая страна и город отражают текущую обстановку." },
@@ -127,7 +127,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     metaDesc: "Переглядайте погоду в реальному часі та прогноз на 16 днів за країнами — кожна країна світу, з її великими містами, регіонами й аеропортами.",
     heading: "Погода за країнами",
     faq: [
-      { q: "Для скількох країн тут є прогнози?", a: "Кожна країна світу має власний портал погоди в реальному часі — загалом близько 200 —, кожен із посиланнями на великі міста, регіони й аеропорти та повним погодинним і 16-денним прогнозом." },
+      { q: "Для скількох країн тут є прогнози?", a: "Кожна країна світу має власний портал погоди в реальному часі — загалом близько 200 — кожен із посиланнями на великі міста, регіони й аеропорти та повним погодинним і 16-денним прогнозом." },
       { q: "Як знайти погоду в конкретній країні?", a: "Вище знайдіть за назвою або відфільтруйте за континентом, потім відкрийте країну, щоб побачити її сітку міст і прогнози. Звідти кожне місто має власну сторінку погоди, якості повітря та пилку." },
       { q: "Що обрати — список країн чи каталог міст?", a: "Скористайтеся цим списком країн, щоб від держави спуститися до її міст, регіонів і аеропортів. Якщо місто вже відоме, каталог міст веде прямо до нього — це взаємодоповняльні входи до тих самих прогнозів." },
       { q: "Звідки беруться дані про погоду?", a: "Умови та прогнози обчислюються за чисельними моделями погоди через Open-Meteo і MET Norway та оновлюються безперервно, тож кожна країна й місто відображають поточну ситуацію." },
@@ -226,7 +226,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     metaDesc: "Bla gjennom sanntidsvær og 16-dagersvarsel etter land — hvert land i verden, med sine store byer, regioner og flyplasser.",
     heading: "Vær etter land",
     faq: [
-      { q: "For hvor mange land finnes det varsler her?", a: "Hvert land i verden har sin egen sanntids værside — rundt 200 til sammen —, hver med lenker til sine store byer, regioner og flyplasser, med fullt time- og 16-dagersvarsel." },
+      { q: "For hvor mange land finnes det varsler her?", a: "Hvert land i verden har sin egen sanntidsværside — rundt 200 til sammen — hver med lenker til sine store byer, regioner og flyplasser, med fullt time- og 16-dagersvarsel." },
       { q: "Hvordan finner jeg været for et bestemt land?", a: "Søk på navn eller filtrer på verdensdel ovenfor, og åpne et land for byrutenettet og varslene. Derfra har hver by sin egen side for sanntidsvær, luftkvalitet og pollen." },
       { q: "Bør jeg bruke landlisten eller bykatalogen?", a: "Bruk denne landlisten til å ta utgangspunkt i en nasjon og gå ned til byene, regionene og flyplassene. Vet du byen allerede, går bykatalogen rett dit — de er utfyllende innganger til de samme varslene." },
       { q: "Hvor kommer værdataene fra?", a: "Forhold og varsler beregnes fra numeriske værmodeller via Open-Meteo og MET Norway og oppdateres fortløpende, så hvert land og hver by gjenspeiler situasjonen akkurat nå." },
@@ -261,7 +261,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     faq: [
       { q: "Za koliko držav so tu napovedi?", a: "Vsaka država na svetu ima svoj portal vremena v živo — skupaj približno 200 —, vsak s povezavami do svojih velikih mest, regij in letališč, s polno urno in 16-dnevno napovedjo." },
       { q: "Kako najdem vreme za določeno državo?", a: "Zgoraj poiščite po imenu ali filtrirajte po celini in odprite državo za njeno mrežo mest in napovedi. Od tam ima vsako mesto svojo stran za vreme v živo, kakovost zraka in cvetni prah." },
-      { q: "Naj uporabim seznam držav ali imenik mest?", a: "S tem seznamom držav začnete pri državi in se spustite do njenih mest, regij in letališč. Če mesto že poznate, vas imenik mest pripelje naravnost tja — sta dopolnjujoča vhoda do istih napovedi." },
+      { q: "Naj uporabim seznam držav ali imenik mest?", a: "S tem seznamom držav začnete pri državi in se spustite do njenih mest, regij in letališč. Če mesto že poznate, vas imenik mest pripelje naravnost tja — sta dopolnjujoča se vhoda do istih napovedi." },
       { q: "Od kod prihajajo vremenski podatki?", a: "Razmere in napovedi se izračunavajo iz numeričnih vremenskih modelov prek Open-Meteo in MET Norway ter se sproti posodabljajo, tako da vsaka država in mesto odražata trenutne razmere." },
     ],
   },
@@ -316,7 +316,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     faq: [
       { q: "Fyrir hversu mörg lönd eru spár hér?", a: "Sérhvert land heims er með eigin rauntíma veðurgátt — um 200 alls —, hver með tenglum á helstu borgir, svæði og flugvelli, með fullri klukkustundar- og 16 daga spá." },
       { q: "Hvernig finn ég veðrið fyrir tiltekið land?", a: "Leitaðu eftir nafni eða síaðu eftir heimsálfu að ofan og opnaðu land til að sjá borganet þess og spár. Þaðan er hver borg með eigin síðu fyrir rauntímaveður, loftgæði og frjókorn." },
-      { q: "Á ég að nota landalistann eða borgaskrána?", a: "Notaðu þennan landalista til að byrja á þjóð og fara niður í borgir hennar, svæði og flugvelli. Ef þú veist borgina nú þegar fer borgaskráin beint þangað — þau eru hvor annað fyllandi inngangar að sömu spám." },
+      { q: "Á ég að nota landalistann eða borgaskrána?", a: "Notaðu þennan landalista til að byrja á þjóð og fara niður í borgir hennar, svæði og flugvelli. Ef þú veist borgina nú þegar fer borgaskráin beint þangað — þau eru tveir inngangar að sömu spám sem bæta hvort annað upp." },
       { q: "Hvaðan koma veðurgögnin?", a: "Aðstæður og spár eru reiknaðar úr tölulegum veðurlíkönum í gegnum Open-Meteo og MET Norway og uppfærast jafnóðum, svo að hvert land og borg endurspeglar núverandi stöðu." },
     ],
   },

@@ -49,7 +49,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   pt: {
     metaTitle: "Tempo em eventos — Oktoberfest, Wimbledon…",
-    metaDesc: "O tempo nos maiores eventos recorrentes do mundo: datas exactas, o clima a esperar e uma previsão em directo à medida que cada edição se aproxima.",
+    metaDesc: "O tempo nos maiores eventos recorrentes do mundo: datas exatas, o clima a esperar e uma previsão em direto à medida que cada edição se aproxima.",
     heading: "Tempo em eventos",
   },
   nl: {
@@ -94,7 +94,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   bg: {
     metaTitle: "Времето на събития — Октоберфест, Уимбълдън",
-    metaDesc: "Времето на най-големите повтарящи се събития в света: точни дати, очакваният климат и прогноза на живо, щом датата наближи.",
+    metaDesc: "Времето на най-големите повтарящи се събития в света: точни дати, очакван климат и прогноза на живо, щом датата наближи.",
     heading: "Времето на събития",
   },
   ro: {
