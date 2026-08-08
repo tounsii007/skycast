@@ -1213,7 +1213,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.rating.moderate": "توان متوسط",
     "windenergy.rating.strong": "توان زیاد",
     "windenergy.rating.excellent": "توان عالی",
-    "windenergy.rating.shutdown": "توقف به‌دلیل طوفان",
+    "windenergy.rating.shutdown": "توقف به‌دلیل توفان",
     "windenergy.profileHeading": "نیم‌رخ باد بر پایهٔ ارتفاع",
     "windenergy.profileNote": "سرعت باد در هر تراز از سطح زمین تا بالای روتور. با کاهش اصطکاک زمین، باد با ارتفاع قوی‌تر می‌شود — همان برش باد عمودی که توربین‌های بلند را باارزش می‌کند.",
     "windenergy.hubShort": "توپی",
