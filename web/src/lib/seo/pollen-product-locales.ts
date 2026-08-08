@@ -5,6 +5,7 @@
 // EXCEPT `en`, so the union stays build-safe while languages are filled in incrementally and
 // any unfilled locale renders the English source rather than a missing key.
 import type { PageLang } from "./i18n-seo";
+import { POLLEN_PROD_L10N } from "./pollen-product-l10n";
 
 export type PollenProdKey =
   // ── Summary panel (labelled headline stats) ──
@@ -118,11 +119,13 @@ const DE: Table = {
   a6rain: " Regen bringt voraussichtlich ab {t} Entlastung.",
 };
 
-// Optional locales — filled in incrementally by the native-review pass. Any missing locale (or
-// missing key within a locale) falls back to English via pp() below, so this stays build-safe.
+// en/de are hand-authored above; the other 32 locales come from the generated native-review
+// table. Any missing locale/key still falls back to English via pp() below, so this stays
+// build-safe even before every locale is filled.
 const LOCALES: Partial<Record<PageLang, Partial<Table>>> = {
   en: EN,
   de: DE,
+  ...POLLEN_PROD_L10N,
 };
 
 /** Localized product string for the pollen page, with {placeholder} interpolation and an
