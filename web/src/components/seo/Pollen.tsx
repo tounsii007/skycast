@@ -11,7 +11,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
-import { ACCENTS, tint } from "@/lib/colors";
+import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -20,6 +20,7 @@ import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { pp } from "@/lib/seo/pollen-product-locales";
 import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
@@ -63,7 +64,21 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const worst = rows.reduce((a, b) => (b.rank > a.rank ? b : a), rows[0]);
   // Aggregate stats across all allergens today.
   const activeCount = rows.filter((row) => row.rank >= 1).length;
-  const totalGrains = rows.reduce((s, row) => s + (row.grains ?? 0), 0);
+
+  // Grain display that never contradicts the risk band: a POSITIVE reading that rounds to 0
+  // (e.g. 0.4 grains/m³) is shown as "<1", not "0" — so an allergen ranked "Low" is never
+  // paired with a misleading "0/m³". An exact 0 (rank "None") still shows "0". This is the
+  // fix for the "Ragweed · Low · 0/m³" contradiction.
+  const fmtGrains = (g: number): string => {
+    if (g <= 0) return fmtNum(0, bcp);
+    const r = round(g);
+    return r === 0 ? `<${fmtNum(1, bcp)}` : fmtNum(r, bcp);
+  };
+  // The dominant allergen's OWN current reading + today's peak (from the daily-peak row) — the
+  // two numbers the redesigned summary labels explicitly, replacing the unlabelled "3/6 · 7/m³".
+  const worstCurrent = worst.grains ?? 0;
+  const todayPeaks = ext?.pollenDays?.[0];
+  const worstDailyMax = todayPeaks ? todayPeaks[worst.key] : null;
 
   // Multi-day outlook: for each forecast day, the WORST allergen (highest risk rank) — the
   // at-a-glance "is it getting better or worse" strip that a current-only page can't show.
@@ -166,23 +181,46 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
 
       {hasData && (
         <section className="rounded-3xl glass p-5">
-          <div className="flex items-center justify-between gap-3">
-            {/* Dominant allergen + overall risk today. */}
+          {/* Dominant allergen — its risk band, then THREE explicitly-labelled numbers so the
+              reader knows exactly what each value means (the old header stacked an unlabelled
+              "3/6" active-count against a "7/m³" total, which read as a mystery index). */}
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: tint(worst.color, 15), border: `2px solid ${worst.color}` }}>
+              <Flower2 className="size-5" style={{ color: worst.color }} aria-hidden="true" />
+            </span>
             <div className="min-w-0">
-              <div className="text-2xl font-semibold leading-tight" style={{ color: worst.color }}>{worst.riskLabel}</div>
-              <div className="mt-0.5 truncate text-xs text-ink-dim">{worst.label}</div>
-            </div>
-            {/* Aggregate counts: how many allergens are active + the total grain load. */}
-            <div className="flex shrink-0 items-center gap-3 text-xs text-ink-dim">
-              <span className="inline-flex items-center gap-1.5">
-                <Flower2 className="size-4" style={{ color: ACCENTS.good }} aria-hidden="true" />
-                <span className="tnum text-sm font-semibold text-ink">{fmtNum(activeCount, bcp)}/{TYPES.length}</span>
-              </span>
-              <span className="tnum">{fmtNum(round(totalGrains), bcp)}/m³</span>
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "strongestToday")}</div>
+              <div className="flex flex-wrap items-baseline gap-x-2 leading-tight">
+                <span className="text-xl font-semibold" style={{ color: worst.color }}>{worst.riskLabel}</span>
+                <span className="truncate text-sm text-ink-soft">{worst.label}</span>
+              </div>
             </div>
           </div>
+
+          <dl className="mt-4 grid grid-cols-3 gap-2">
+            {/* Current reading of the dominant allergen. */}
+            <div className="metric-tile px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "currentLoad")}</dt>
+              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstCurrent)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/m³</span></dd>
+            </div>
+            {/* Today's forecast peak for that allergen. */}
+            <div className="metric-tile px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "dailyMax")}</dt>
+              <dd className="mt-0.5">
+                {worstDailyMax != null
+                  ? <><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstDailyMax)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/m³</span></>
+                  : <span className="text-base text-ink-dim">—</span>}
+              </dd>
+            </div>
+            {/* How many of the six allergens are active (rank ≥ Low) — now clearly a count. */}
+            <div className="metric-tile px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "activeTypes")}</dt>
+              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtNum(activeCount, bcp)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/ {fmtNum(TYPES.length, bcp)}</span></dd>
+            </div>
+          </dl>
+
           {/* Composition bar — each allergen contributes a slice proportional to its risk rank. */}
-          <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-veil">
+          <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-veil">
             {rows.map((r) => (
               <span
                 key={r.key}
@@ -236,7 +274,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
               <dd className="relative mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
-                {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtNum(round(row.grains), bcp)}/m³</span>}
+                {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtGrains(row.grains)}/m³</span>}
               </dd>
               <div className="relative"><LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} /></div>
             </div>
