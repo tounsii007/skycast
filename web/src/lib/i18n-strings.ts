@@ -2331,7 +2331,7 @@ export const STRINGS: Record<string, Dict> = {
     "m.pressure": "الضغط الجوي",
     "m.visibility": "الرؤية",
     "m.airQuality": "جودة الهواء",
-    "m.uvIndex": "مؤشر UV",
+    "m.uvIndex": "مؤشر الأشعة فوق البنفسجية",
     "m.sunrise": "الشروق",
     "m.sunset": "الغروب",
     "m.untilSunset": "حتى الغروب",
