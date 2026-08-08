@@ -128,7 +128,7 @@ export const LOC_GERMANIC: Record<string, Record<string, string>> = {
   },
   da: {
     metaTitle: "Luftkvalitetshistorik for {city} — tendenser, sæsoner & PM2,5",
-    metaDesc: "Historisk luftkvalitet for {city}, {country}: flerårige tendenser for PM2,5 og andre forureninger, de reneste og mest forurenede måneder, det daglige forureningsrytme, en sammenligning år for år og hvordan luften klarer sig mod WHO's og EU's grænseværdier.",
+    metaDesc: "Historisk luftkvalitet for {city}, {country}: flerårige tendenser for PM2,5 og andre forureninger, de reneste og mest forurenede måneder, den daglige forureningsrytme, en sammenligning år for år og hvordan luften klarer sig mod WHO's og EU's grænseværdier.",
     h1: "Luftkvalitetshistorik for {city}, {country}",
     breadcrumb: "Luftkvalitetshistorik",
     navMore: "Luftkvalitetshistorik",
@@ -176,7 +176,7 @@ export const LOC_GERMANIC: Record<string, Record<string, string>> = {
     guideWithin: "inden for retningslinjen",
     guideAbove: "over retningslinjen",
     guideNa: "ingen årlig retningslinje",
-    cycleIntro: "Gennemsnitlig PM2,5 pr. time på dagen på tværs af alle år — det typiske daglige forureningsrytme (trafikspidser, natlige inversioner).",
+    cycleIntro: "Gennemsnitlig PM2,5 pr. time på dagen på tværs af alle år — den typiske daglige forureningsrytme (trafikspidser, natlige inversioner).",
     calendarIntro: "Daglig gennemsnitlig US AQI over det seneste år — hver celle er én dag, farvet efter luftkvalitetsklasse.",
     compareIntro: "Langsigtet PM2,5-årsgennemsnit sammenlignet med nærliggende byer og globale referencepunkter.",
     compareThis: "denne by",

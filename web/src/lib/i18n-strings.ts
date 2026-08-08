@@ -1307,7 +1307,7 @@ export const STRINGS: Record<string, Dict> = {
     "search.placeholder": "Søg efter en by, et sted eller en landsby…",
     "search.h1": "Søg vejr",
     "search.intro": "Find det aktuelle vejr og en 16-dages udsigt for enhver by i verden.",
-    "search.noMatch": "Ingen by passede på “{query}”. Prøv en af disse, eller søg igen:",
+    "search.noMatch": "Ingen by passede til “{query}”. Prøv en af disse, eller søg igen:",
     "place.place": "Sted",
     "place.capital": "Hovedstad",
     "place.city": "By",

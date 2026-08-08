@@ -526,7 +526,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.faqQ1": "Hvor koldt er der på toppen af {mountain} lige nu?",
     "summit.faqA1": "Denne side interpolerer vejrmodellens temperaturer til den reelle tophøjde på {mountain} ({height}). Lige nu er det omkring {summitTemp} på toppen, mens dalbunden er nærmere {valleyTemp} — forskellen er temperaturgradienten hen over bjergets lodrette højdeforskel.",
     "summit.faqQ2": "Hvornår er det bedst at vandre på {mountain}?",
-    "summit.faqA2": "Vandrescoren for {mountain} er i øjeblikket {score}/100, og forholdene ser bedst ud omkring {window}. Scoren vejer toptemperatur, vind og vindstød, nedbør, sigtbarhed og tordenrisiko — så den markerer en storm eller et eftermiddagsvejr, selv når temperaturen ser behagelig ud.",
+    "summit.faqA2": "Vandrescoren for {mountain} er i øjeblikket {score}/100, og forholdene ser bedst ud omkring {window}. Scoren vejer toptemperatur, vind og vindstød, nedbør, sigtbarhed og tordenrisiko — så den markerer en storm eller et eftermiddagstordenvejr, selv når temperaturen ser behagelig ud.",
     "summit.faqQ3": "Hvordan beregnes aktivitetsscorerne?",
     "summit.faqA3": "Hver score ganger, hvor egnet hver vejrfaktor er (temperatur, vind, vindstød, nedbør, sigtbarhed, sne og tordenrisiko), skaleret 0–100. Multiplikationen er bevidst: på et bjerg ødelægger én dårlig faktor dagen, så ethvert alvorligt forhold trækker hele scoren ned i stedet for at blive midlet væk. Scorerne er modelvejledning, ikke en erstatning for lokale lavine- og bjergsikkerhedsbulletiner.",
     "summit.hubMetaTitle": "Bjergvejr — topprognoser & vandrescorer verden over",

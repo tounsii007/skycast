@@ -15390,7 +15390,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "mount-aspiring": "En gletsjerdækket pyramide kaldet Sydens Matterhorn, den højeste uden for Aoraki-regionen.",
     "mount-assiniboine": "Klippebjergenes Matterhorn, en slående pyramide på vandskellet mellem BC og Alberta.",
     "mount-baker": "Kraftigt gletsjerdækket vulkan i North Cascades i Washington, indehaver af snefaldsrekorder.",
-    "mount-bogong": "Victorias højeste top, en bred alpin kuppel i de snerige Victorianske Alper.",
+    "mount-bogong": "Victorias højeste top, en bred alpin kuppel i de snerige victorianske Alper.",
     "mount-bromo": "Et ikonisk rygende krater i et hav af vulkansk sand på Java.",
     "mount-cameroon": "En aktiv vulkan, der rejser sig direkte fra Atlanterhavskysten.",
     "mount-catherine": "Egyptens højeste bjerg, over Skt. Katharinaklosteret.",

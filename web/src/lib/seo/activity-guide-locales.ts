@@ -438,7 +438,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Tørt vejr – regn trækker scoren ned.",
     "desc.wind": "Vind – roligere luft giver højere score.",
     "desc.sun": "Sol – klarere himmel er et plus.",
-    method: "Rangeringen ovenfor vægter temperatur, regn, vind og sol sammen med aktivitetsspecifikke vægte og lægger derefter hårde fradrag til for tordenvejr, sne og regn – så den afspejler, hvad der faktisk betyder noget for {act}, ikke kun temperaturen på overfladen.",
+    method: "Rangeringen ovenfor vægter temperatur, regn, vind og sol sammen med aktivitetsspecifikke vægte og lægger derefter hårde fradrag til for tordenvejr, sne og regn – så den afspejler, hvad der faktisk betyder noget for {act}, ikke kun den umiddelbare temperatur.",
   },
   fi: {
     heading: "Mikä tekee hyvästä säästä sopivan lajille {act}?",
