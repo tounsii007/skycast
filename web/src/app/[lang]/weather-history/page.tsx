@@ -25,7 +25,7 @@ export default async function LocalizedHistoryPage({ params }: { params: Promise
     <div className="pb-6">
       <ViewJsonLd view="history" lang={lang} />
       <ViewBreadcrumb titleKey="page.historyTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" lang={lang} />
+      <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" lang={lang} withPlace />
       <HistoryView />
       <AdBanner />
       <AdMobileBanner />

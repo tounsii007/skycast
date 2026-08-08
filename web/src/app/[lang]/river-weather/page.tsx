@@ -36,7 +36,7 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
     <div className="pb-6">
       <ViewJsonLd view="river-weather" lang={lang} />
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" lang={lang} />
-      <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" lang={lang} />
+      <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" lang={lang} withPlace />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
       <HubGuide view="river-weather" />
       <AdBanner />

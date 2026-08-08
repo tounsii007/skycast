@@ -24,7 +24,7 @@ export default async function LocalizedSeverePage({ params }: { params: Promise<
     <div className="pb-6">
       <ViewJsonLd view="severe" lang={lang} />
       <ViewBreadcrumb titleKey="page.severeTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" lang={lang} />
+      <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" lang={lang} withPlace />
       <SevereView />
       <AdBanner />
       <AdMobileBanner />

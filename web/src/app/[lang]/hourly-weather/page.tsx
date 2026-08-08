@@ -59,7 +59,7 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
     <div className="pb-6">
       <ViewJsonLd view="hourly" lang={lang} />
       <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" lang={lang} />
+      <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" lang={lang} withPlace />
       <FreshnessNote lang={lang} className="mb-4" />
       {exampleRows.length > 0 && (
         <ExampleUntilLocated>

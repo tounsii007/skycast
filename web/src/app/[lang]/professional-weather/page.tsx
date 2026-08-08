@@ -58,7 +58,7 @@ export default async function LocalizedProPage({ params }: { params: Promise<{ l
     <div className="pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
       <ViewBreadcrumb titleKey="page.proTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.proTitle" descKey="page.proDesc" lang={lang} />
+      <PageHeading titleKey="page.proTitle" descKey="page.proDesc" lang={lang} withPlace />
       <ProIntro lang={lang} />
       <ProBoard />
       <ProFaq lang={lang} />

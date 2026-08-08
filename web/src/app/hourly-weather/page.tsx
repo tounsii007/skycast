@@ -44,7 +44,7 @@ export default async function HourlyPage() {
       <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" />
       {/* The single localized <h1> for this view — /hourly was the only app-view missing
           PageHeading (the others all render it), so it shipped H1-less HTML. */}
-      <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" />
+      <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" withPlace />
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}

@@ -38,7 +38,7 @@ export default function ProPage() {
     <div className="pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
       <ViewBreadcrumb titleKey="page.proTitle" className="mb-2" />
-      <PageHeading titleKey="page.proTitle" descKey="page.proDesc" />
+      <PageHeading titleKey="page.proTitle" descKey="page.proDesc" withPlace />
       {/* Crawlable lead + metric-group cards (SSR): real content above the
           client/geolocation-gated board, which only renders skeletons server-side. */}
       <ProIntro />

@@ -25,7 +25,7 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
     <div className="pb-6">
       <ViewJsonLd view="longrange" lang={lang} />
       <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" lang={lang} />
+      <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" lang={lang} withPlace />
       <FreshnessNote lang={lang} className="mb-4" />
       <LongrangeView />
       <AdBanner />

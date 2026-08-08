@@ -24,7 +24,7 @@ export default async function LongrangePage() {
     <div className="pb-6">
       <ViewJsonLd view="longrange" />
       <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" />
-      <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" />
+      <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" withPlace />
       {/* SSR two-week outlook so the page carries real temperature/rain figures. */}
       <ViewExampleForecast variant="outlook" days={14} heading="Example 14-day outlook" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}

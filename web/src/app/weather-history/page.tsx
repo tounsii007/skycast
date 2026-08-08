@@ -12,7 +12,7 @@ export default function HistoryPage() {
     <div className="pb-6">
       <ViewJsonLd view="history" />
       <ViewBreadcrumb titleKey="page.historyTitle" className="mb-2" />
-      <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" />
+      <PageHeading titleKey="page.historyTitle" descKey="page.historyDesc" withPlace />
       <HistoryView />
       {/* Ad zone 1 — below the history explorer. Count scales with viewport
           (phone shows the mobile banner, sm+ the leaderboard). Never over data. */}

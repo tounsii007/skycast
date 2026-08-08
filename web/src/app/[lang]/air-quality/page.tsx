@@ -42,7 +42,7 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
     <div className="pb-6">
       <ViewJsonLd view="air-quality" lang={lang} />
       <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" lang={lang} />
-      <PageHeading view="air-quality" titleKey="page.airQualityTitle" descKey="page.airQualityDesc" lang={lang} />
+      <PageHeading view="air-quality" titleKey="page.airQualityTitle" descKey="page.airQualityDesc" lang={lang} withPlace />
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
       <AdBanner />
       <AdMobileBanner />

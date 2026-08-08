@@ -36,7 +36,7 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
     <div className="pb-6">
       <ViewJsonLd view="flood-risk" lang={lang} />
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" lang={lang} />
-      <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" lang={lang} />
+      <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" lang={lang} withPlace />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
       <HubGuide view="flood-risk" />
       <AdBanner />
