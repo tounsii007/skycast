@@ -178,13 +178,13 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "A humidade do combustível decide se a vegetação se inflama e propaga o fogo. Um longo período seco resseca a erva, o mato e a manta morta em redor de {city} independentemente do tempo do dia, pelo que o perigo continua a subir mesmo num dia calmo — é por isso que o índice arrasta a secura (dias sem chuva) ao longo de toda a previsão."
   },
   "nl": {
-    "fire.metaTitle": "Natuurbrandweer voor {city} — index voor natuurbrandgevaar en vooruitzicht",
+    "fire.metaTitle": "Natuurbrandrisico voor {city} — gevarenindex en vooruitzicht",
     "fire.metaDesc": "Weer rond natuurbrandgevaar voor {city}, {country}: een index voor natuurbrandgevaar van 0–100 op basis van hitte, luchtvochtigheid, wind en droogte, met een vooruitzicht voor 7 dagen. Modelrichtlijn, geen officiële waarschuwing.",
-    "fire.h1": "Natuurbrandweer voor {city}, {country}",
-    "fire.breadcrumb": "Natuurbrandweer",
-    "fire.hubMetaTitle": "Natuurbrandweer — index voor natuurbrandgevaar, ingrediënten en vooruitzicht",
+    "fire.h1": "Natuurbrandrisico voor {city}, {country}",
+    "fire.breadcrumb": "Natuurbrandrisico",
+    "fire.hubMetaTitle": "Natuurbrandrisico — gevarenindex, ingrediënten en vooruitzicht",
     "fire.hubMetaDesc": "Weer rond natuurbrandgevaar voor elke locatie ter wereld: een index van 0–100 op basis van hitte, luchtvochtigheid, wind en dagen zonder regen, met een vooruitzicht voor 7 dagen. Modelrichtlijn, geen officiële waarschuwing.",
-    "fire.hubH1": "Natuurbrandweer wereldwijd",
+    "fire.hubH1": "Natuurbrandrisico wereldwijd",
     "fire.hubTagline": "Een afgeleide index voor natuurbrandgevaar, de ingrediënten ervan en een vooruitzicht voor 7 dagen voor elk punt op aarde.",
     "fire.unavailable": "Gegevens over natuurbrandweer zijn tijdelijk niet beschikbaar. Vernieuw de pagina zo dadelijk.",
     "fire.summary": "De index voor natuurbrandgevaar is {score}/100 — {level}, opgebouwd uit de hitte van vandaag, de luchtvochtigheid, de wind en hoelang het geleden is dat het regende. De ingrediënten en het vooruitzicht voor 7 dagen staan hieronder.",
