@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang, slug } = await params;
   const cc = outlookCc(slug);
   if (!cc) {
-    return localizedViewMetadata({ view: "outlook", lang, titleKey: "page.outlookTitle", descKey: "page.outlookDesc", path: "/weather-map-forecast", ogEyebrow: "16-Day Outlook", ogSubtitle: "Highs · lows · rain chance · heatmap" });
+    return localizedViewMetadata({ view: "outlook", lang, titleKey: "page.outlookTitle", descKey: "page.outlookDesc", path: "/weather-map-forecast", ogEyebrow: "Weather Forecast Map", ogSubtitle: "Temperature · rain · wind · 3-day forecast" });
   }
   const country = (l: string) => localizedCountry(cc, l, countryName(cc));
   return localizedViewMetadata({
@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     path: `/weather-map-forecast/${cc.toLowerCase()}`,
     titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: country(l) }),
     descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: country(l) }),
-    ogEyebrow: "16-Day Outlook",
-    ogSubtitle: "Country-wide two-week trend",
+    ogEyebrow: "Weather Forecast Map",
+    ogSubtitle: "Country-wide map & 3-day forecast",
   });
 }
 

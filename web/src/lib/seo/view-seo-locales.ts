@@ -73,11 +73,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "La vue perspectives présente les 16 prochains jours d'un pays entier d'un coup d'œil — une carte thermique des maximales, minimales, conditions et probabilité de pluie quotidiennes, avec une URL partageable pour chaque pays et chaque jour. C'est la vue pour décider quand et où un voyage fonctionne, et pas seulement ce que réserve aujourd'hui. Trois thèmes :",
+      lead: "La vue carte de prévision présente le temps d'un pays entier sur une seule carte interactive — basculez entre température, précipitations, nuages et vent, parcourez aujourd'hui, demain et après-demain, et lisez en dessous une prévision à trois jours pour le pays. Chaque pays et chaque jour possède sa propre URL partageable. Trois thèmes :",
       groups: [
-        { label: "Carte thermique à 16 jours", text: "La quinzaine à venir présentée en carte thermique colorée, pour que les épisodes chauds et froids à travers le pays ressortent immédiatement." },
-        { label: "Détail quotidien", text: "Maximales, minimales, conditions et probabilité de pluie pour chaque jour, sans perdre la vue d'ensemble." },
-        { label: "Liens partageables", text: "Chaque pays et chaque jour possède sa propre URL (par exemple /outlook/<pays>/tomorrow), de sorte qu'une perspective précise peut être mise en favori ou envoyée." },
+        { label: "Carte du pays et calques", text: "Le pays entier sur une seule carte, avec des calques de température, de pluie, de nuages et de vent que vous pouvez basculer pour saisir la configuration d'un coup d'œil." },
+        { label: "Prévision à trois jours", text: "Maximales, minimales, conditions et probabilité de pluie pour aujourd'hui, demain et après-demain — la carte et les tuiles évoluent ensemble lorsque vous changez de jour." },
+        { label: "Liens partageables", text: "Chaque pays et chaque jour possède sa propre URL (par exemple /weather-map-forecast/<pays>/tomorrow), de sorte qu'une carte précise peut être mise en favori ou envoyée." },
       ],
     },
     severe: {
@@ -171,11 +171,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "La vista de perspectivas muestra los próximos 16 días de un país entero de un vistazo: un mapa de calor de máximas, mínimas, condiciones y probabilidad de lluvia diarias, con una URL compartible para cada país y día. Es la vista para decidir cuándo y dónde funciona un viaje, y no solo lo que depara hoy. Tres temas:",
+      lead: "La vista de mapa de pronóstico muestra el tiempo de un país entero en un único mapa interactivo: cambia entre temperatura, precipitación, nubes y viento, recorre hoy, mañana y pasado mañana, y lee debajo un pronóstico a tres días para el país. Cada país y día tiene su propia URL compartible. Tres temas:",
       groups: [
-        { label: "Mapa de calor a 16 días", text: "La quincena venidera dispuesta como un mapa de calor de color, para que los episodios cálidos y fríos de todo el país resalten de inmediato." },
-        { label: "Detalle diario", text: "Máximas, mínimas, condiciones y probabilidad de lluvia para cada día, sin perder la visión de conjunto." },
-        { label: "Enlaces compartibles", text: "Cada país y día tiene su propia URL (por ejemplo, /outlook/<país>/tomorrow), de modo que una perspectiva concreta se puede guardar o enviar." },
+        { label: "Mapa del país y capas", text: "El país entero como un solo mapa, con capas de temperatura, lluvia, nubes y viento que puedes alternar para ver el patrón de un vistazo." },
+        { label: "Pronóstico a tres días", text: "Máximas, mínimas, condiciones y probabilidad de lluvia para hoy, mañana y pasado mañana: el mapa y las tarjetas cambian a la vez cuando cambias de día." },
+        { label: "Enlaces compartibles", text: "Cada país y día tiene su propia URL (por ejemplo, /weather-map-forecast/<país>/tomorrow), de modo que un mapa concreto se puede guardar o enviar." },
       ],
     },
     severe: {
@@ -269,11 +269,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "La vista prospettive mostra i prossimi 16 giorni di un intero Paese a colpo d'occhio: una mappa di calore di massime, minime, condizioni e probabilità di pioggia giornaliere, con un URL condivisibile per ogni Paese e giorno. È la vista per decidere quando e dove un viaggio funziona, non solo cosa riserva oggi. Tre temi:",
+      lead: "La vista mappa di previsione mostra il meteo di un intero Paese su un'unica mappa interattiva: passa tra temperatura, precipitazioni, nuvole e vento, scorri oggi, domani e dopodomani e leggi sotto una previsione a tre giorni per il Paese. Ogni Paese e giorno ha un proprio URL condivisibile. Tre temi:",
       groups: [
-        { label: "Mappa di calore a 16 giorni", text: "Le prossime due settimane disposte come mappa di calore a colori, così le fasi calde e fredde in tutto il Paese risaltano subito." },
-        { label: "Dettaglio giornaliero", text: "Massime, minime, condizioni e probabilità di pioggia per ogni giorno, senza perdere il quadro d'insieme." },
-        { label: "Link condivisibili", text: "Ogni Paese e giorno ha un proprio URL (ad esempio /outlook/<paese>/tomorrow), così una prospettiva specifica può essere salvata o inviata." },
+        { label: "Mappa del Paese e livelli", text: "L'intero Paese come un'unica mappa, con livelli di temperatura, pioggia, nuvole e vento che puoi alternare per cogliere lo schema a colpo d'occhio." },
+        { label: "Previsione a tre giorni", text: "Massime, minime, condizioni e probabilità di pioggia per oggi, domani e dopodomani: la mappa e le schede cambiano insieme quando cambi giorno." },
+        { label: "Link condivisibili", text: "Ogni Paese e giorno ha un proprio URL (ad esempio /weather-map-forecast/<paese>/tomorrow), così una mappa specifica può essere salvata o inviata." },
       ],
     },
     severe: {
@@ -367,11 +367,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "A vista de perspetivas mostra os próximos 16 dias de um país inteiro num relance: um mapa de calor de máximas, mínimas, condições e probabilidade de chuva diárias, com um URL partilhável para cada país e dia. É a vista para decidir quando e onde uma viagem resulta, e não apenas o que o dia de hoje reserva. Três temas:",
+      lead: "A vista de mapa de previsão mostra o tempo de um país inteiro num único mapa interativo: alterne entre temperatura, precipitação, nuvens e vento, percorra hoje, amanhã e depois de amanhã e leia abaixo uma previsão a três dias para o país. Cada país e dia tem o seu próprio URL partilhável. Três temas:",
       groups: [
-        { label: "Mapa de calor a 16 dias", text: "A quinzena seguinte disposta como um mapa de calor a cores, para que as fases quentes e frias em todo o país se destaquem de imediato." },
-        { label: "Detalhe diário", text: "Máximas, mínimas, condições e probabilidade de chuva para cada dia, sem perder a visão de conjunto." },
-        { label: "Ligações partilháveis", text: "Cada país e dia tem o seu próprio URL (por exemplo, /outlook/<país>/tomorrow), pelo que uma perspetiva específica pode ser guardada ou enviada." },
+        { label: "Mapa do país e camadas", text: "O país inteiro como um só mapa, com camadas de temperatura, chuva, nuvens e vento que pode alternar para ver o padrão num relance." },
+        { label: "Previsão a três dias", text: "Máximas, mínimas, condições e probabilidade de chuva para hoje, amanhã e depois de amanhã — o mapa e os cartões mudam em conjunto quando muda o dia." },
+        { label: "Ligações partilháveis", text: "Cada país e dia tem o seu próprio URL (por exemplo, /weather-map-forecast/<país>/tomorrow), pelo que um mapa específico pode ser guardado ou enviado." },
       ],
     },
     severe: {
@@ -465,11 +465,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "De vooruitzichtweergave toont de komende 16 dagen van een heel land in één oogopslag: een warmtekaart van dagelijkse maxima, minima, omstandigheden en regenkans, met een deelbare URL voor elk land en elke dag. Het is de weergave om te beslissen wanneer en waar een reis werkt, en niet alleen wat vandaag brengt. Drie thema's:",
+      lead: "De weerkaartweergave toont het weer van een heel land op één interactieve kaart: schakel tussen temperatuur, neerslag, bewolking en wind, blader door vandaag, morgen en overmorgen en lees daaronder een driedaagse verwachting voor het land. Elk land en elke dag heeft een eigen deelbare URL. Drie thema's:",
       groups: [
-        { label: "Warmtekaart tot 16 dagen", text: "De komende twee weken weergegeven als een gekleurde warmtekaart, zodat warme en koude fasen door het hele land meteen opvallen." },
-        { label: "Dagelijks detail", text: "Maxima, minima, omstandigheden en regenkans voor elke dag, zonder het totaalbeeld te verliezen." },
-        { label: "Deelbare links", text: "Elk land en elke dag heeft een eigen URL (bijvoorbeeld /outlook/<land>/tomorrow), zodat een specifiek vooruitzicht kan worden opgeslagen of verstuurd." },
+        { label: "Landkaart en lagen", text: "Het hele land als één kaart, met lagen voor temperatuur, regen, bewolking en wind die je kunt omschakelen om het patroon in één oogopslag te zien." },
+        { label: "Driedaagse verwachting", text: "Maxima, minima, omstandigheden en regenkans voor vandaag, morgen en overmorgen — de kaart en de tegels veranderen samen wanneer je van dag wisselt." },
+        { label: "Deelbare links", text: "Elk land en elke dag heeft een eigen URL (bijvoorbeeld /weather-map-forecast/<land>/tomorrow), zodat een specifieke kaart kan worden opgeslagen of verstuurd." },
       ],
     },
     severe: {
@@ -563,11 +563,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Widok perspektyw pokazuje najbliższe 16 dni całego kraju na jednym spojrzeniu: mapę ciepła dobowych maksimów, minimów, warunków i szansy na deszcz, z linkiem do udostępnienia dla każdego kraju i dnia. To widok do decydowania, kiedy i dokąd podróż ma sens, a nie tylko co przynosi dzisiaj. Trzy tematy:",
+      lead: "Widok mapy prognozy pokazuje pogodę całego kraju na jednej interaktywnej mapie: przełączaj między temperaturą, opadami, zachmurzeniem i wiatrem, przechodź przez dzisiaj, jutro i pojutrze oraz odczytaj poniżej trzydniową prognozę dla kraju. Każdy kraj i dzień ma własny adres URL do udostępnienia. Trzy tematy:",
       groups: [
-        { label: "Mapa ciepła do 16 dni", text: "Nadchodzące dwa tygodnie przedstawione jako kolorowa mapa ciepła, aby ciepłe i chłodne fazy w całym kraju od razu się wyróżniały." },
-        { label: "Szczegóły dzienne", text: "Maksima, minima, warunki i szansa na deszcz dla każdego dnia, bez utraty ogólnego obrazu." },
-        { label: "Linki do udostępnienia", text: "Każdy kraj i dzień ma własny adres URL (na przykład /outlook/<kraj>/tomorrow), więc konkretną perspektywę można zapisać lub wysłać." },
+        { label: "Mapa kraju i warstwy", text: "Cały kraj jako jedna mapa, z warstwami temperatury, deszczu, zachmurzenia i wiatru, które możesz przełączać, aby zobaczyć układ jednym spojrzeniem." },
+        { label: "Trzydniowa prognoza", text: "Maksima, minima, warunki i szansa na deszcz na dzisiaj, jutro i pojutrze — mapa i kafelki zmieniają się razem, gdy zmieniasz dzień." },
+        { label: "Linki do udostępnienia", text: "Każdy kraj i dzień ma własny adres URL (na przykład /weather-map-forecast/<kraj>/tomorrow), więc konkretną mapę można zapisać lub wysłać." },
       ],
     },
     severe: {
@@ -661,11 +661,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Представление перспективы показывает ближайшие 16 дней целой страны одним взглядом: тепловую карту суточных максимумов, минимумов, условий и вероятности дождя, со ссылкой для обмена для каждой страны и дня. Это вид, чтобы решать, когда и куда поездка удобна, а не только что несёт сегодня. Три темы:",
+      lead: "Представление карты прогноза показывает погоду целой страны на одной интерактивной карте: переключайтесь между температурой, осадками, облачностью и ветром, листайте сегодня, завтра и послезавтра и читайте ниже трёхдневный прогноз для страны. У каждой страны и дня свой URL для обмена. Три темы:",
       groups: [
-        { label: "Тепловая карта до 16 дней", text: "Предстоящие две недели в виде цветной тепловой карты, чтобы тёплые и холодные фазы по всей стране сразу выделялись." },
-        { label: "Суточная детализация", text: "Максимумы, минимумы, условия и вероятность дождя для каждого дня, не теряя общей картины." },
-        { label: "Ссылки для обмена", text: "У каждой страны и дня свой URL (например, /outlook/<страна>/tomorrow), так что конкретную перспективу можно сохранить или отправить." },
+        { label: "Карта страны и слои", text: "Вся страна как одна карта со слоями температуры, дождя, облачности и ветра, которые можно переключать, чтобы увидеть картину одним взглядом." },
+        { label: "Трёхдневный прогноз", text: "Максимумы, минимумы, условия и вероятность дождя на сегодня, завтра и послезавтра — карта и карточки меняются вместе, когда вы меняете день." },
+        { label: "Ссылки для обмена", text: "У каждой страны и дня свой URL (например, /weather-map-forecast/<страна>/tomorrow), так что конкретную карту можно сохранить или отправить." },
       ],
     },
     severe: {
@@ -759,11 +759,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Подання перспективи показує найближчі 16 днів цілої країни одним поглядом: теплову карту добових максимумів, мінімумів, умов та імовірності дощу, з посиланням для поширення для кожної країни й дня. Це вигляд, щоб вирішувати, коли й куди подорож зручна, а не лише що несе сьогодні. Три теми:",
+      lead: "Подання карти прогнозу показує погоду цілої країни на одній інтерактивній карті: перемикайтеся між температурою, опадами, хмарністю та вітром, гортайте сьогодні, завтра й післязавтра та читайте нижче тридобовий прогноз для країни. Кожна країна й день мають власний URL для поширення. Три теми:",
       groups: [
-        { label: "Теплова карта до 16 днів", text: "Прийдешні два тижні у вигляді кольорової теплової карти, щоб теплі й холодні фази по всій країні одразу вирізнялися." },
-        { label: "Добова деталізація", text: "Максимуми, мінімуми, умови та імовірність дощу для кожного дня, не втрачаючи загальної картини." },
-        { label: "Посилання для поширення", text: "Кожна країна й день мають власний URL (наприклад, /outlook/<країна>/tomorrow), тож конкретну перспективу можна зберегти або надіслати." },
+        { label: "Карта країни та шари", text: "Уся країна як одна карта з шарами температури, дощу, хмарності та вітру, які можна перемикати, щоб побачити картину одним поглядом." },
+        { label: "Тридобовий прогноз", text: "Максимуми, мінімуми, умови та імовірність дощу на сьогодні, завтра й післязавтра — карта й картки змінюються разом, коли ви змінюєте день." },
+        { label: "Посилання для поширення", text: "Кожна країна й день мають власний URL (наприклад, /weather-map-forecast/<країна>/tomorrow), тож конкретну карту можна зберегти або надіслати." },
       ],
     },
     severe: {
@@ -857,11 +857,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Vederea perspectivă arată următoarele 16 zile ale unei țări întregi dintr-o privire: o hartă de căldură a maximelor, minimelor, condițiilor și șansei de ploaie zilnice, cu un URL partajabil pentru fiecare țară și zi. Este vederea pentru a decide când și unde funcționează o călătorie, nu doar ce aduce azi. Trei teme:",
+      lead: "Vederea hărții de prognoză arată vremea unei țări întregi pe o singură hartă interactivă: comută între temperatură, precipitații, nori și vânt, parcurge azi, mâine și poimâine și citește dedesubt o prognoză pe trei zile pentru țară. Fiecare țară și zi are propriul URL partajabil. Trei teme:",
       groups: [
-        { label: "Hartă de căldură la 16 zile", text: "Următoarele două săptămâni prezentate ca o hartă de căldură colorată, astfel încât fazele calde și reci din toată țara să iasă imediat în evidență." },
-        { label: "Detaliu zilnic", text: "Maxime, minime, condiții și șansă de ploaie pentru fiecare zi, fără a pierde imaginea de ansamblu." },
-        { label: "Linkuri partajabile", text: "Fiecare țară și zi are propriul URL (de exemplu, /outlook/<țară>/tomorrow), astfel încât o perspectivă anume poate fi salvată sau trimisă." },
+        { label: "Harta țării și straturi", text: "Toată țara ca o singură hartă, cu straturi de temperatură, ploaie, nori și vânt pe care le poți comuta pentru a vedea tiparul dintr-o privire." },
+        { label: "Prognoză pe trei zile", text: "Maxime, minime, condiții și șansa de ploaie pentru azi, mâine și poimâine — harta și cardurile se schimbă împreună când schimbi ziua." },
+        { label: "Linkuri partajabile", text: "Fiecare țară și zi are propriul URL (de exemplu, /weather-map-forecast/<țară>/tomorrow), astfel încât o hartă anume poate fi salvată sau trimisă." },
       ],
     },
     severe: {
@@ -955,11 +955,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Utsiktsvyn visar ett helt lands kommande 16 dagar med en blick: en värmekarta över dygnsvisa max, min, förhållanden och regnrisk, med en delbar URL för varje land och dag. Det är vyn för att avgöra när och var en resa fungerar, inte bara vad dagen bjuder på. Tre teman:",
+      lead: "Prognoskartvyn visar ett helt lands väder på en enda interaktiv karta: växla mellan temperatur, nederbörd, moln och vind, bläddra genom i dag, i morgon och i övermorgon och läs en tredagarsprognos för landet nedanför. Varje land och dag har en egen delbar URL. Tre teman:",
       groups: [
-        { label: "16-dagars värmekarta", text: "De kommande två veckorna framställda som en färgad värmekarta, så att varma och kalla faser i hela landet genast framträder." },
-        { label: "Daglig detalj", text: "Max, min, förhållanden och regnrisk för varje dag, utan att tappa helhetsbilden." },
-        { label: "Delbara länkar", text: "Varje land och dag har en egen URL (till exempel /outlook/<land>/tomorrow), så att en viss utsikt kan sparas eller skickas." },
+        { label: "Landskarta och lager", text: "Hela landet som en enda karta, med lager för temperatur, regn, moln och vind som du kan växla mellan för att se mönstret med en blick." },
+        { label: "Tredagarsprognos", text: "Max, min, förhållanden och regnrisk för i dag, i morgon och i övermorgon — kartan och korten ändras tillsammans när du byter dag." },
+        { label: "Delbara länkar", text: "Varje land och dag har en egen URL (till exempel /weather-map-forecast/<land>/tomorrow), så att en viss karta kan sparas eller skickas." },
       ],
     },
     severe: {
@@ -1053,11 +1053,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Η προβολή προοπτικής δείχνει τις επόμενες 16 ημέρες μιας ολόκληρης χώρας με μια ματιά: έναν θερμικό χάρτη ημερήσιων μέγιστων, ελάχιστων, συνθηκών και πιθανότητας βροχής, με έναν σύνδεσμο προς κοινοποίηση για κάθε χώρα και ημέρα. Είναι η προβολή για να αποφασίσετε πότε και πού λειτουργεί ένα ταξίδι, όχι μόνο τι φέρνει το σήμερα. Τρία θέματα:",
+      lead: "Η προβολή χάρτη πρόγνωσης δείχνει τον καιρό μιας ολόκληρης χώρας σε έναν διαδραστικό χάρτη: εναλλάσσεστε ανάμεσα σε θερμοκρασία, βροχόπτωση, νέφωση και άνεμο, ξεφυλλίζετε σήμερα, αύριο και μεθαύριο και διαβάζετε από κάτω μια τριήμερη πρόγνωση για τη χώρα. Κάθε χώρα και ημέρα έχει τη δική της διεύθυνση URL προς κοινοποίηση. Τρία θέματα:",
       groups: [
-        { label: "Θερμικός χάρτης 16 ημερών", text: "Οι επόμενες δύο εβδομάδες αποτυπωμένες ως έγχρωμος θερμικός χάρτης, ώστε οι ζεστές και ψυχρές φάσεις σε όλη τη χώρα να ξεχωρίζουν αμέσως." },
-        { label: "Ημερήσια λεπτομέρεια", text: "Μέγιστες, ελάχιστες, συνθήκες και πιθανότητα βροχής για κάθε ημέρα, χωρίς να χάνετε τη συνολική εικόνα." },
-        { label: "Σύνδεσμοι προς κοινοποίηση", text: "Κάθε χώρα και ημέρα έχει τη δική της διεύθυνση URL (για παράδειγμα /outlook/<χώρα>/tomorrow), ώστε μια συγκεκριμένη προοπτική να μπορεί να αποθηκευτεί ή να σταλεί." },
+        { label: "Χάρτης χώρας και επίπεδα", text: "Ολόκληρη η χώρα ως ένας χάρτης, με επίπεδα θερμοκρασίας, βροχής, νέφωσης και ανέμου που μπορείτε να εναλλάσσετε για να δείτε το μοτίβο με μια ματιά." },
+        { label: "Τριήμερη πρόγνωση", text: "Μέγιστες, ελάχιστες, συνθήκες και πιθανότητα βροχής για σήμερα, αύριο και μεθαύριο — ο χάρτης και οι κάρτες αλλάζουν μαζί καθώς αλλάζετε ημέρα." },
+        { label: "Σύνδεσμοι προς κοινοποίηση", text: "Κάθε χώρα και ημέρα έχει τη δική της διεύθυνση URL (για παράδειγμα /weather-map-forecast/<χώρα>/tomorrow), ώστε ένας συγκεκριμένος χάρτης να μπορεί να αποθηκευτεί ή να σταλεί." },
       ],
     },
     severe: {
@@ -1151,11 +1151,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Zobrazenie výhľadu ukazuje najbližších 16 dní celej krajiny jedným pohľadom: tepelnú mapu denných maxím, miním, podmienok a šance na dážď, so zdieľateľnou adresou URL pre každú krajinu a deň. Je to pohľad na rozhodovanie, kedy a kam sa cesta hodí, nielen čo prináša dnešok. Tri témy:",
+      lead: "Zobrazenie mapy predpovede ukazuje počasie celej krajiny na jednej interaktívnej mape: prepínajte medzi teplotou, zrážkami, oblačnosťou a vetrom, listujte dnes, zajtra a pozajtra a čítajte pod tým trojdňovú predpoveď pre krajinu. Každá krajina a deň majú vlastnú zdieľateľnú adresu URL. Tri témy:",
       groups: [
-        { label: "16-dňová tepelná mapa", text: "Nadchádzajúce dva týždne zobrazené ako farebná tepelná mapa, aby teplé a studené fázy v celej krajine hneď vynikli." },
-        { label: "Denný detail", text: "Maximá, minimá, podmienky a šanca na dážď pre každý deň bez straty celkového obrazu." },
-        { label: "Zdieľateľné odkazy", text: "Každá krajina a deň majú vlastnú adresu URL (napríklad /outlook/<krajina>/tomorrow), takže konkrétny výhľad možno uložiť alebo poslať." },
+        { label: "Mapa krajiny a vrstvy", text: "Celá krajina ako jedna mapa s vrstvami teploty, dažďa, oblačnosti a vetra, ktoré môžete prepínať, aby ste videli obraz jedným pohľadom." },
+        { label: "Trojdňová predpoveď", text: "Maximá, minimá, podmienky a šanca na dážď na dnes, zajtra a pozajtra — mapa a karty sa menia spolu, keď zmeníte deň." },
+        { label: "Zdieľateľné odkazy", text: "Každá krajina a deň majú vlastnú adresu URL (napríklad /weather-map-forecast/<krajina>/tomorrow), takže konkrétnu mapu možno uložiť alebo poslať." },
       ],
     },
     severe: {
@@ -1249,11 +1249,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Zobrazení výhledu ukazuje nejbližších 16 dní celé země jedním pohledem: teplotní mapu denních maxim, minim, podmínek a šance na déšť, se sdílitelnou adresou URL pro každou zemi a den. Je to pohled pro rozhodování, kdy a kam se cesta hodí, nejen co přináší dnešek. Tři témata:",
+      lead: "Zobrazení mapy předpovědi ukazuje počasí celé země na jedné interaktivní mapě: přepínejte mezi teplotou, srážkami, oblačností a větrem, listujte dnes, zítra a pozítří a čtěte pod tím třídenní předpověď pro zemi. Každá země a den mají vlastní sdílitelnou adresu URL. Tři témata:",
       groups: [
-        { label: "16denní teplotní mapa", text: "Nadcházející dva týdny zobrazené jako barevná teplotní mapa, aby teplé a studené fáze v celé zemi hned vynikly." },
-        { label: "Denní detail", text: "Maxima, minima, podmínky a šance na déšť pro každý den bez ztráty celkového obrazu." },
-        { label: "Sdílitelné odkazy", text: "Každá země a den mají vlastní adresu URL (například /outlook/<země>/tomorrow), takže konkrétní výhled lze uložit nebo poslat." },
+        { label: "Mapa země a vrstvy", text: "Celá země jako jedna mapa s vrstvami teploty, deště, oblačnosti a větru, které můžete přepínat, abyste viděli obraz jedním pohledem." },
+        { label: "Třídenní předpověď", text: "Maxima, minima, podmínky a šance na déšť na dnes, zítra a pozítří — mapa a karty se mění společně, když změníte den." },
+        { label: "Sdílitelné odkazy", text: "Každá země a den mají vlastní adresu URL (například /weather-map-forecast/<země>/tomorrow), takže konkrétní mapu lze uložit nebo poslat." },
       ],
     },
     severe: {
@@ -1347,11 +1347,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Udsigtsvisningen viser et helt lands kommende 16 dage med et blik: et varmekort over daglige maksimum, minimum, forhold og regnchance, med en delbar URL for hvert land og hver dag. Det er visningen til at afgøre, hvornår og hvor en rejse fungerer, ikke kun hvad dagen byder på. Tre temaer:",
+      lead: "Prognosekortvisningen viser et helt lands vejr på ét interaktivt kort: skift mellem temperatur, nedbør, skyer og vind, bladr gennem i dag, i morgen og i overmorgen og læs en tredages prognose for landet nedenunder. Hvert land og hver dag har sin egen delbare URL. Tre temaer:",
       groups: [
-        { label: "16-dages varmekort", text: "De kommende to uger fremstillet som et farvet varmekort, så varme og kolde faser i hele landet straks træder frem." },
-        { label: "Daglig detalje", text: "Maksimum, minimum, forhold og regnchance for hver dag uden at miste helhedsbilledet." },
-        { label: "Delbare links", text: "Hvert land og hver dag har sin egen URL (for eksempel /outlook/<land>/tomorrow), så en bestemt udsigt kan gemmes eller sendes." },
+        { label: "Landskort og lag", text: "Hele landet som ét kort, med lag for temperatur, regn, skyer og vind, som du kan skifte mellem for at se mønstret med et blik." },
+        { label: "Tredages prognose", text: "Maksimum, minimum, forhold og regnchance for i dag, i morgen og i overmorgen — kortet og felterne ændres sammen, når du skifter dag." },
+        { label: "Delbare links", text: "Hvert land og hver dag har sin egen URL (for eksempel /weather-map-forecast/<land>/tomorrow), så et bestemt kort kan gemmes eller sendes." },
       ],
     },
     severe: {
@@ -1445,11 +1445,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Utsiktsvisningen viser et helt lands kommende 16 dager med et blikk: et varmekart over daglige maksimum, minimum, forhold og regnsjanse, med en delbar URL for hvert land og hver dag. Det er visningen for å avgjøre når og hvor en reise fungerer, ikke bare hva dagen byr på. Tre temaer:",
+      lead: "Prognosekartvisningen viser et helt lands vær på ett interaktivt kart: veksle mellom temperatur, nedbør, skyer og vind, bla gjennom i dag, i morgen og i overmorgen og les en tredagersprognose for landet nedenfor. Hvert land og hver dag har sin egen delbare URL. Tre temaer:",
       groups: [
-        { label: "16-dagers varmekart", text: "De kommende to ukene fremstilt som et farget varmekart, så varme og kalde faser i hele landet straks trer fram." },
-        { label: "Daglig detalj", text: "Maksimum, minimum, forhold og regnsjanse for hver dag uten å miste helhetsbildet." },
-        { label: "Delbare lenker", text: "Hvert land og hver dag har sin egen URL (for eksempel /outlook/<land>/tomorrow), så en bestemt utsikt kan lagres eller sendes." },
+        { label: "Landskart og lag", text: "Hele landet som ett kart, med lag for temperatur, regn, skyer og vind som du kan veksle mellom for å se mønsteret med et blikk." },
+        { label: "Tredagersprognose", text: "Maksimum, minimum, forhold og regnsjanse for i dag, i morgen og i overmorgen — kartet og feltene endres sammen når du bytter dag." },
+        { label: "Delbare lenker", text: "Hvert land og hver dag har sin egen URL (for eksempel /weather-map-forecast/<land>/tomorrow), så et bestemt kart kan lagres eller sendes." },
       ],
     },
     severe: {
@@ -1543,11 +1543,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Näkymäkatsaus näyttää kokonaisen maan seuraavat 16 päivää yhdellä silmäyksellä: lämpökartan päivittäisistä ylä-, ala-arvoista, oloista ja sateen mahdollisuudesta, jaettavalla URL-osoitteella kullekin maalle ja päivälle. Se on näkymä, jolla päätät, milloin ja minne matka sopii, ei vain mitä tämä päivä tuo. Kolme teemaa:",
+      lead: "Ennustekarttanäkymä näyttää kokonaisen maan sään yhdellä vuorovaikutteisella kartalla: vaihtele lämpötilan, sateen, pilvien ja tuulen välillä, selaa tänään, huomenna ja ylihuomenna ja lue alta maan kolmen päivän ennuste. Kullakin maalla ja päivällä on oma jaettava URL-osoitteensa. Kolme teemaa:",
       groups: [
-        { label: "16 päivän lämpökartta", text: "Tulevat kaksi viikkoa esitettynä värillisenä lämpökarttana, jotta lämpimät ja kylmät vaiheet koko maassa erottuvat heti." },
-        { label: "Päiväkohtainen tarkkuus", text: "Ylä-, ala-arvot, olot ja sateen mahdollisuus jokaiselle päivälle kokonaiskuvaa menettämättä." },
-        { label: "Jaettavat linkit", text: "Kullakin maalla ja päivällä on oma URL-osoitteensa (esimerkiksi /outlook/<maa>/tomorrow), joten tietty katsaus voidaan tallentaa tai lähettää." },
+        { label: "Maan kartta ja tasot", text: "Koko maa yhtenä karttana, jossa on lämpötilan, sateen, pilvien ja tuulen tasot, joita voit vaihdella nähdäksesi kuvion yhdellä silmäyksellä." },
+        { label: "Kolmen päivän ennuste", text: "Ylä-, ala-arvot, olot ja sateen mahdollisuus tänään, huomenna ja ylihuomenna — kartta ja ruudut vaihtuvat yhdessä, kun vaihdat päivää." },
+        { label: "Jaettavat linkit", text: "Kullakin maalla ja päivällä on oma URL-osoitteensa (esimerkiksi /weather-map-forecast/<maa>/tomorrow), joten tietty kartta voidaan tallentaa tai lähettää." },
       ],
     },
     severe: {
@@ -1641,11 +1641,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "A kilátás nézet egy egész ország következő 16 napját mutatja egy pillantással: a napi maximumok, minimumok, viszonyok és esőesély hőtérképét, minden országhoz és naphoz megosztható URL-lel. Ez az a nézet, amellyel eldöntheted, mikor és hová érdemes utazni, nem csak azt, mit hoz a mai nap. Három téma:",
+      lead: "Az előrejelzési térkép nézet egy egész ország időjárását mutatja egyetlen interaktív térképen: válts a hőmérséklet, a csapadék, a felhőzet és a szél között, lépkess a mai, a holnapi és a holnaputáni nap között, és olvasd el alatta az ország háromnapos előrejelzését. Minden országnak és napnak saját megosztható URL-je van. Három téma:",
       groups: [
-        { label: "16 napos hőtérkép", text: "A következő két hét színes hőtérképként megjelenítve, hogy az ország egészében a meleg és hideg szakaszok azonnal kitűnjenek." },
-        { label: "Napi részletek", text: "Maximumok, minimumok, viszonyok és esőesély minden napra, az összkép elvesztése nélkül." },
-        { label: "Megosztható linkek", text: "Minden országnak és napnak saját URL-je van (például /outlook/<ország>/tomorrow), így egy adott kilátás menthető vagy elküldhető." },
+        { label: "Országtérkép és rétegek", text: "Az egész ország egyetlen térképként, hőmérséklet-, eső-, felhőzet- és szélrétegekkel, amelyek között válthatsz, hogy egy pillantással lásd a mintázatot." },
+        { label: "Háromnapos előrejelzés", text: "Maximumok, minimumok, viszonyok és esőesély mára, holnapra és holnaputánra — a térkép és a kártyák együtt változnak, amikor napot váltasz." },
+        { label: "Megosztható linkek", text: "Minden országnak és napnak saját URL-je van (például /weather-map-forecast/<ország>/tomorrow), így egy adott térkép menthető vagy elküldhető." },
       ],
     },
     severe: {
@@ -1739,11 +1739,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Изгледът за перспектива показва следващите 16 дни на цяла държава с един поглед: топлинна карта на дневните максимуми, минимуми, условия и шанс за дъжд, със споделяем URL адрес за всяка държава и ден. Това е изгледът за решаване кога и къде едно пътуване работи, а не само какво носи днешният ден. Три теми:",
+      lead: "Изгледът с карта на прогнозата показва времето на цяла държава на една интерактивна карта: превключвайте между температура, валежи, облачност и вятър, прелиствайте днес, утре и вдругиден и четете отдолу тридневна прогноза за държавата. Всяка държава и ден имат собствен URL адрес за споделяне. Три теми:",
       groups: [
-        { label: "16-дневна топлинна карта", text: "Предстоящите две седмици, представени като цветна топлинна карта, така че топлите и студените фази в цялата държава веднага да изпъкнат." },
-        { label: "Дневна детайлност", text: "Максимуми, минимуми, условия и шанс за дъжд за всеки ден, без да губите цялостната картина." },
-        { label: "Споделяеми връзки", text: "Всяка държава и ден имат собствен URL адрес (например /outlook/<държава>/tomorrow), така че конкретна перспектива може да бъде запазена или изпратена." },
+        { label: "Карта на държавата и слоеве", text: "Цялата държава като една карта, със слоеве за температура, дъжд, облачност и вятър, които можете да превключвате, за да видите картината с един поглед." },
+        { label: "Тридневна прогноза", text: "Максимуми, минимуми, условия и шанс за дъжд за днес, утре и вдругиден — картата и плочките се променят заедно, когато смените деня." },
+        { label: "Споделяеми връзки", text: "Всяка държава и ден имат собствен URL адрес (например /weather-map-forecast/<държава>/tomorrow), така че конкретна карта може да бъде запазена или изпратена." },
       ],
     },
     severe: {
@@ -1837,11 +1837,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Prikaz izgleda pokazuje idućih 16 dana cijele zemlje jednim pogledom: toplinsku kartu dnevnih maksimuma, minimuma, uvjeta i šanse za kišu, s URL-om za dijeljenje za svaku zemlju i dan. To je prikaz za odluku kada i kamo putovanje ima smisla, a ne samo što donosi današnji dan. Tri teme:",
+      lead: "Prikaz karte prognoze pokazuje vrijeme cijele zemlje na jednoj interaktivnoj karti: prebacujte između temperature, oborine, naoblake i vjetra, listajte danas, sutra i prekosutra i pročitajte ispod trodnevnu prognozu za zemlju. Svaka zemlja i dan imaju vlastiti URL za dijeljenje. Tri teme:",
       groups: [
-        { label: "16-dnevna toplinska karta", text: "Nadolazeća dva tjedna prikazana kao toplinska karta u boji, da tople i hladne faze u cijeloj zemlji odmah izađu." },
-        { label: "Dnevni detalj", text: "Maksimumi, minimumi, uvjeti i šansa za kišu za svaki dan bez gubitka cjelovite slike." },
-        { label: "Veze za dijeljenje", text: "Svaka zemlja i dan imaju vlastiti URL (na primjer /outlook/<zemlja>/tomorrow), pa se određeni izgled može spremiti ili poslati." },
+        { label: "Karta zemlje i slojevi", text: "Cijela zemlja kao jedna karta, sa slojevima temperature, kiše, naoblake i vjetra koje možete prebacivati da uzorak vidite jednim pogledom." },
+        { label: "Trodnevna prognoza", text: "Maksimumi, minimumi, uvjeti i šansa za kišu za danas, sutra i prekosutra — karta i pločice mijenjaju se zajedno kad promijenite dan." },
+        { label: "Veze za dijeljenje", text: "Svaka zemlja i dan imaju vlastiti URL (na primjer /weather-map-forecast/<zemlja>/tomorrow), pa se određena karta može spremiti ili poslati." },
       ],
     },
     severe: {
@@ -1935,11 +1935,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Prikaz obetov prikaže naslednjih 16 dni celotne države z enim pogledom: toplotni zemljevid dnevnih najvišjih, najnižjih vrednosti, pogojev in možnosti dežja, s povezavo za deljenje za vsako državo in dan. To je pogled za odločitev, kdaj in kam se potovanje splača, ne le kaj prinaša današnji dan. Tri teme:",
+      lead: "Pogled zemljevida napovedi prikazuje vreme celotne države na enem interaktivnem zemljevidu: preklapljajte med temperaturo, padavinami, oblačnostjo in vetrom, listajte med danes, jutri in pojutrišnjim ter spodaj preberite trodnevno napoved za državo. Vsaka država in dan imata svoj URL za deljenje. Tri teme:",
       groups: [
-        { label: "16-dnevni toplotni zemljevid", text: "Prihajajoča dva tedna, prikazana kot barvni toplotni zemljevid, da tople in hladne faze po vsej državi takoj izstopijo." },
-        { label: "Dnevne podrobnosti", text: "Najvišje, najnižje vrednosti, pogoji in možnost dežja za vsak dan, ne da bi izgubili celotno sliko." },
-        { label: "Povezave za deljenje", text: "Vsaka država in dan imata svoj URL (na primer /outlook/<država>/tomorrow), tako da je določene obete mogoče shraniti ali poslati." },
+        { label: "Zemljevid države in sloji", text: "Celotna država kot en zemljevid, s sloji temperature, dežja, oblačnosti in vetra, ki jih lahko preklapljate, da vzorec vidite z enim pogledom." },
+        { label: "Trodnevna napoved", text: "Najvišje, najnižje vrednosti, pogoji in možnost dežja za danes, jutri in pojutrišnjim — zemljevid in ploščice se spremenijo skupaj, ko zamenjate dan." },
+        { label: "Povezave za deljenje", text: "Vsaka država in dan imata svoj URL (na primer /weather-map-forecast/<država>/tomorrow), tako da je določen zemljevid mogoče shraniti ali poslati." },
       ],
     },
     severe: {
@@ -2033,11 +2033,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Väljavaate vaade näitab terve riigi järgmisi 16 päeva ühe pilguga: päevaste maksimumide, miinimumide, tingimuste ja vihma tõenäosuse soojuskaarti, jagatava URL-iga iga riigi ja päeva jaoks. See on vaade otsustamaks, millal ja kuhu reis sobib, mitte ainult mida toob tänane päev. Kolm teemat:",
+      lead: "Prognoosikaardi vaade näitab terve riigi ilma ühel interaktiivsel kaardil: lülitu temperatuuri, sademete, pilvisuse ja tuule vahel, keri läbi tänase, homse ja ülehomse ning loe all riigi kolme päeva prognoosi. Igal riigil ja päeval on oma jagatav URL. Kolm teemat:",
       groups: [
-        { label: "16 päeva soojuskaart", text: "Eelseisvad kaks nädalat värvilise soojuskaardina, et soojad ja külmad faasid üle kogu riigi kohe silma paistaksid." },
-        { label: "Päevane detail", text: "Maksimumid, miinimumid, tingimused ja vihma tõenäosus iga päeva kohta, ilma üldpilti kaotamata." },
-        { label: "Jagatavad lingid", text: "Igal riigil ja päeval on oma URL (näiteks /outlook/<riik>/tomorrow), nii et kindlat väljavaadet saab salvestada või saata." },
+        { label: "Riigi kaart ja kihid", text: "Kogu riik ühe kaardina, temperatuuri, vihma, pilvisuse ja tuule kihtidega, mille vahel saad lülitada, et mustrit ühe pilguga näha." },
+        { label: "Kolme päeva prognoos", text: "Maksimumid, miinimumid, tingimused ja vihma tõenäosus tänaseks, homseks ja ülehomseks — kaart ja plaadid muutuvad koos, kui päeva vahetad." },
+        { label: "Jagatavad lingid", text: "Igal riigil ja päeval on oma URL (näiteks /weather-map-forecast/<riik>/tomorrow), nii et kindlat kaarti saab salvestada või saata." },
       ],
     },
     severe: {
@@ -2131,11 +2131,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Perspektīvas skats rāda veselas valsts nākamās 16 dienas ar vienu skatienu: ikdienas maksimumu, minimumu, apstākļu un lietus iespējamības siltumkarti ar kopīgojamu URL katrai valstij un dienai. Tas ir skats, lai izlemtu, kad un kurp ceļojums der, nevis tikai to, ko nes šodiena. Trīs tēmas:",
+      lead: "Prognozes kartes skats rāda veselas valsts laikapstākļus vienā interaktīvā kartē: pārslēdzieties starp temperatūru, nokrišņiem, mākoņainību un vēju, šķirstiet šodienu, rītdienu un parītdienu un lasiet zemāk valsts trīs dienu prognozi. Katrai valstij un dienai ir savs kopīgojams URL. Trīs tēmas:",
       groups: [
-        { label: "16 dienu siltumkarte", text: "Gaidāmās divas nedēļas attēlotas kā krāsaina siltumkarte, lai siltās un aukstās fāzes visā valstī uzreiz izceltos." },
-        { label: "Ikdienas detaļas", text: "Maksimumi, minimumi, apstākļi un lietus iespējamība katrai dienai, nezaudējot kopainu." },
-        { label: "Kopīgojamas saites", text: "Katrai valstij un dienai ir savs URL (piemēram, /outlook/<valsts>/tomorrow), tā ka konkrētu perspektīvu var saglabāt vai nosūtīt." },
+        { label: "Valsts karte un slāņi", text: "Visa valsts kā viena karte ar temperatūras, lietus, mākoņainības un vēja slāņiem, kurus var pārslēgt, lai redzētu ainu ar vienu skatienu." },
+        { label: "Trīs dienu prognoze", text: "Maksimumi, minimumi, apstākļi un lietus iespējamība šodienai, rītdienai un parītdienai — karte un elementi mainās kopā, kad maināt dienu." },
+        { label: "Kopīgojamas saites", text: "Katrai valstij un dienai ir savs URL (piemēram, /weather-map-forecast/<valsts>/tomorrow), tā ka konkrētu karti var saglabāt vai nosūtīt." },
       ],
     },
     severe: {
@@ -2229,11 +2229,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Perspektyvos vaizdas rodo visos šalies artimiausias 16 dienų vienu žvilgsniu: dienos maksimumų, minimumų, sąlygų ir lietaus tikimybės šilumos žemėlapį su bendrinama nuoroda kiekvienai šaliai ir dienai. Tai vaizdas, skirtas nuspręsti, kada ir kur kelionė tinka, o ne tik ką atneša šiandiena. Trys temos:",
+      lead: "Prognozės žemėlapio rodinys rodo visos šalies orus viename interaktyviame žemėlapyje: perjunkite tarp temperatūros, kritulių, debesuotumo ir vėjo, slinkite per šiandieną, rytojų ir poryt ir žemiau skaitykite šalies trijų dienų prognozę. Kiekviena šalis ir diena turi savo bendrinamą URL. Trys temos:",
       groups: [
-        { label: "16 dienų šilumos žemėlapis", text: "Artėjančios dvi savaitės pateiktos kaip spalvotas šilumos žemėlapis, kad šiltos ir šaltos fazės visoje šalyje iškart išsiskirtų." },
-        { label: "Dienos detalės", text: "Maksimumai, minimumai, sąlygos ir lietaus tikimybė kiekvienai dienai, neprarandant bendro vaizdo." },
-        { label: "Bendrinamos nuorodos", text: "Kiekviena šalis ir diena turi savo URL (pavyzdžiui, /outlook/<šalis>/tomorrow), tad konkrečią perspektyvą galima išsaugoti ar išsiųsti." },
+        { label: "Šalies žemėlapis ir sluoksniai", text: "Visa šalis kaip vienas žemėlapis su temperatūros, lietaus, debesuotumo ir vėjo sluoksniais, kuriuos galite perjungti, kad vaizdą matytumėte vienu žvilgsniu." },
+        { label: "Trijų dienų prognozė", text: "Maksimumai, minimumai, sąlygos ir lietaus tikimybė šiandienai, rytojui ir poryt — žemėlapis ir kortelės keičiasi kartu, kai keičiate dieną." },
+        { label: "Bendrinamos nuorodos", text: "Kiekviena šalis ir diena turi savo URL (pavyzdžiui, /weather-map-forecast/<šalis>/tomorrow), tad konkretų žemėlapį galima išsaugoti ar išsiųsti." },
       ],
     },
     severe: {
@@ -2327,11 +2327,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "La vista de perspectiva mostra els propers 16 dies d'un país sencer d'un cop d'ull: un mapa de calor de màxims, mínims, condicions i probabilitat de pluja diaris, amb un URL per compartir per a cada país i dia. És la vista per decidir quan i on funciona un viatge, no només què porta el dia d'avui. Tres temes:",
+      lead: "La vista de mapa de pronòstic mostra el temps d'un país sencer en un únic mapa interactiu: canvia entre temperatura, precipitació, núvols i vent, recorre avui, demà i demà passat i llegeix a sota un pronòstic a tres dies per al país. Cada país i dia té la seva pròpia URL per compartir. Tres temes:",
       groups: [
-        { label: "Mapa de calor a 16 dies", text: "Les properes dues setmanes representades com un mapa de calor de colors, perquè les fases càlides i fredes de tot el país destaquin de seguida." },
-        { label: "Detall diari", text: "Màxims, mínims, condicions i probabilitat de pluja per a cada dia, sense perdre la visió de conjunt." },
-        { label: "Enllaços per compartir", text: "Cada país i dia té el seu propi URL (per exemple, /outlook/<país>/tomorrow), de manera que una perspectiva concreta es pot desar o enviar." },
+        { label: "Mapa del país i capes", text: "Tot el país com un sol mapa, amb capes de temperatura, pluja, núvols i vent que pots alternar per veure el patró d'un cop d'ull." },
+        { label: "Pronòstic a tres dies", text: "Màxims, mínims, condicions i probabilitat de pluja per a avui, demà i demà passat — el mapa i les targetes canvien alhora quan canvies de dia." },
+        { label: "Enllaços per compartir", text: "Cada país i dia té la seva pròpia URL (per exemple, /weather-map-forecast/<país>/tomorrow), de manera que un mapa concret es pot desar o enviar." },
       ],
     },
     severe: {
@@ -2425,11 +2425,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Horfusýnin sýnir næstu 16 daga heils lands með einu augnabliki: hitakort daglegra hámarka, lágmarka, aðstæðna og rigningarlíkinda, með deilanlegri vefslóð fyrir hvert land og dag. Það er sýnin til að ákveða hvenær og hvert ferð hentar, ekki bara hvað dagurinn í dag ber í skauti sér. Þrjú þemu:",
+      lead: "Spákortssýnin sýnir veður heils lands á einu gagnvirku korti: skiptu milli hita, úrkomu, skýja og vinds, flettu gegnum í dag, á morgun og hinn og lestu þriggja daga spá fyrir landið fyrir neðan. Hvert land og dagur hefur sína eigin deilanlegu vefslóð. Þrjú þemu:",
       groups: [
-        { label: "16 daga hitakort", text: "Komandi tvær vikur settar fram sem litað hitakort, svo hlýir og kaldir fasar um allt landið standi strax upp úr." },
-        { label: "Dagleg smáatriði", text: "Hámörk, lágmörk, aðstæður og rigningarlíkur fyrir hvern dag, án þess að missa heildarmyndina." },
-        { label: "Deilanlegir hlekkir", text: "Hvert land og dagur hefur sína eigin vefslóð (til dæmis /outlook/<land>/tomorrow), svo tilteknar horfur má vista eða senda." },
+        { label: "Landskort og lög", text: "Allt landið sem eitt kort, með lögum fyrir hita, rigningu, ský og vind sem þú getur skipt á milli til að sjá mynstrið með einu augnabliki." },
+        { label: "Þriggja daga spá", text: "Hámörk, lágmörk, aðstæður og rigningarlíkur fyrir í dag, á morgun og hinn — kortið og reitirnir breytast saman þegar þú skiptir um dag." },
+        { label: "Deilanlegir hlekkir", text: "Hvert land og dagur hefur sína eigin vefslóð (til dæmis /weather-map-forecast/<land>/tomorrow), svo tiltekið kort má vista eða senda." },
       ],
     },
     severe: {
@@ -2523,11 +2523,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Görünüm görünümü, bir ülkenin tamamının önümüzdeki 16 gününü tek bakışta gösterir: günlük en yüksek, en düşük değerlerin, koşulların ve yağmur olasılığının bir ısı haritası, her ülke ve gün için paylaşılabilir bir URL ile. Yalnızca bugünün ne getirdiğini değil, bir seyahatin ne zaman ve nereye uyduğunu kararlaştırmak için görünümdür. Üç tema:",
+      lead: "Tahmin haritası görünümü, bir ülkenin tamamının havasını tek bir etkileşimli haritada gösterir: sıcaklık, yağış, bulut ve rüzgâr arasında geçiş yapın, bugün, yarın ve öbür gün arasında ilerleyin ve altta ülke için üç günlük tahmini okuyun. Her ülke ve günün kendi paylaşılabilir URL'si vardır. Üç tema:",
       groups: [
-        { label: "16 günlük ısı haritası", text: "Önümüzdeki iki hafta renkli bir ısı haritası olarak sunulur; böylece ülke genelinde sıcak ve soğuk evreler hemen öne çıkar." },
-        { label: "Günlük ayrıntı", text: "Bütünsel görüntüyü kaybetmeden her gün için en yüksek, en düşük değerler, koşullar ve yağmur olasılığı." },
-        { label: "Paylaşılabilir bağlantılar", text: "Her ülke ve günün kendi URL'si vardır (örneğin /outlook/<ülke>/tomorrow); böylece belirli bir görünüm kaydedilebilir veya gönderilebilir." },
+        { label: "Ülke haritası ve katmanlar", text: "Tüm ülke tek bir harita olarak; deseni tek bakışta görmek için geçiş yapabileceğiniz sıcaklık, yağmur, bulut ve rüzgâr katmanlarıyla." },
+        { label: "Üç günlük tahmin", text: "Bugün, yarın ve öbür gün için en yüksek, en düşük değerler, koşullar ve yağmur olasılığı — günü değiştirdiğinizde harita ve kartlar birlikte değişir." },
+        { label: "Paylaşılabilir bağlantılar", text: "Her ülke ve günün kendi URL'si vardır (örneğin /weather-map-forecast/<ülke>/tomorrow); böylece belirli bir harita kaydedilebilir veya gönderilebilir." },
       ],
     },
     severe: {
@@ -2621,11 +2621,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Chế độ xem triển vọng cho thấy 16 ngày tới của cả một quốc gia trong một cái nhìn: một bản đồ nhiệt các mức cao, thấp, điều kiện và khả năng mưa hằng ngày, với URL chia sẻ cho từng quốc gia và ngày. Đó là chế độ xem để quyết định khi nào và nơi nào một chuyến đi phù hợp, không chỉ hôm nay mang lại gì. Ba chủ đề:",
+      lead: "Chế độ xem bản đồ dự báo cho thấy thời tiết của cả một quốc gia trên một bản đồ tương tác: chuyển giữa nhiệt độ, lượng mưa, mây và gió, lướt qua hôm nay, ngày mai và ngày kia, và đọc bên dưới bản dự báo ba ngày cho quốc gia. Mỗi quốc gia và ngày có URL chia sẻ riêng. Ba chủ đề:",
       groups: [
-        { label: "Bản đồ nhiệt 16 ngày", text: "Hai tuần tới được trình bày như một bản đồ nhiệt màu, để các pha ấm và lạnh trên khắp cả nước nổi bật ngay lập tức." },
-        { label: "Chi tiết hằng ngày", text: "Các mức cao, thấp, điều kiện và khả năng mưa cho từng ngày, mà không mất bức tranh tổng thể." },
-        { label: "Liên kết chia sẻ", text: "Mỗi quốc gia và ngày có URL riêng (ví dụ /outlook/<quốc-gia>/tomorrow), nên một triển vọng cụ thể có thể được lưu hoặc gửi." },
+        { label: "Bản đồ quốc gia và lớp phủ", text: "Toàn bộ quốc gia trên một bản đồ, với các lớp nhiệt độ, mưa, mây và gió mà bạn có thể chuyển đổi để thấy toàn cảnh trong một cái nhìn." },
+        { label: "Dự báo ba ngày", text: "Các mức cao, thấp, điều kiện và khả năng mưa cho hôm nay, ngày mai và ngày kia — bản đồ và các thẻ thay đổi cùng nhau khi bạn đổi ngày." },
+        { label: "Liên kết chia sẻ", text: "Mỗi quốc gia và ngày có URL riêng (ví dụ /weather-map-forecast/<quốc-gia>/tomorrow), nên một bản đồ cụ thể có thể được lưu hoặc gửi." },
       ],
     },
     severe: {
@@ -2719,11 +2719,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "見通しビューは、一国全体の今後 16 日を一目で示します。日別の最高・最低・状況・降水確率のヒートマップを、国と日ごとの共有可能な URL 付きで表示します。今日が何をもたらすかだけでなく、いつどこへの旅行が適するかを判断するためのビューです。3 つのテーマ：",
+      lead: "予報マップビューは、一国全体の天気を1枚のインタラクティブなマップで表示します。気温・降水・雲・風を切り替え、今日・明日・明後日を順に送り、その下で国の3日間予報を読めます。国と日ごとに、共有可能な独自の URL があります。3 つのテーマ：",
       groups: [
-        { label: "16 日ヒートマップ", text: "来る 2 週間をカラーのヒートマップとして提示。国全体の暖かい・寒い局面がすぐに際立ちます。" },
-        { label: "日別の詳細", text: "全体像を失わずに、各日の最高・最低・状況・降水確率。" },
-        { label: "共有可能なリンク", text: "各国と各日は独自の URL を持ち（例：/outlook/<国>/tomorrow）、特定の見通しを保存・送信できます。" },
+        { label: "国のマップとレイヤー", text: "国全体を1枚のマップで表示。気温・雨・雲・風のレイヤーを切り替えて、パターンを一目で把握できます。" },
+        { label: "3日間予報", text: "今日・明日・明後日の最高・最低・状況・降水確率。日を変えると、マップとカードが一緒に切り替わります。" },
+        { label: "共有可能なリンク", text: "国と日ごとに独自の URL を持ち（例：/weather-map-forecast/<国>/tomorrow）、特定のマップを保存・送信できます。" },
       ],
     },
     severe: {
@@ -2817,11 +2817,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "展望视图一眼呈现整个国家未来 16 天：每日最高、最低值、天气状况和降雨概率的热力图，并为每个国家和日期提供可分享的网址。它是用来决定何时、何地适合出行的视图，而不仅是今天带来什么。三个主题：",
+      lead: "预报地图视图在一张交互式地图上呈现整个国家的天气：在气温、降水、云和风之间切换，逐步浏览今天、明天和后天，并在下方查看该国的三天预报。每个国家和日期都有各自可分享的网址。三个主题：",
       groups: [
-        { label: "16 天热力图", text: "未来两周以彩色热力图呈现，让全国范围的暖冷阶段立即凸显。" },
-        { label: "每日细节", text: "每一天的最高、最低值、天气状况和降雨概率，同时不失整体图景。" },
-        { label: "可分享的链接", text: "每个国家和日期都有各自的网址（例如 /outlook/<国家>/tomorrow），因此可保存或发送特定的展望。" },
+        { label: "国家地图与图层", text: "整个国家汇于一张地图，可在气温、降雨、云和风图层之间切换，一眼看清态势。" },
+        { label: "三天预报", text: "今天、明天和后天的最高、最低值、天气状况和降雨概率——切换日期时，地图与卡片一同变化。" },
+        { label: "可分享的链接", text: "每个国家和日期都有各自的网址（例如 /weather-map-forecast/<国家>/tomorrow），因此可保存或发送特定的地图。" },
       ],
     },
     severe: {
@@ -2915,11 +2915,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "전망 보기는 한 나라 전체의 앞으로 16일을 한눈에 보여 줍니다. 일별 최고·최저값, 상태, 강수 확률의 히트맵을 나라와 날짜별 공유 가능한 URL과 함께 제공합니다. 오늘이 무엇을 가져오는지뿐 아니라, 여행이 언제 어디에 적합한지를 결정하기 위한 보기입니다. 세 가지 주제:",
+      lead: "예보 지도 보기는 한 나라 전체의 날씨를 하나의 인터랙티브 지도에 보여 줍니다. 기온·강수·구름·바람을 전환하고, 오늘·내일·모레를 넘겨 가며, 아래에서 나라의 3일 예보를 읽을 수 있습니다. 나라와 날짜마다 공유 가능한 고유 URL이 있습니다. 세 가지 주제:",
       groups: [
-        { label: "16일 히트맵", text: "다가오는 2주를 컬러 히트맵으로 제시하여, 나라 전역의 따뜻하고 추운 국면이 즉시 두드러집니다." },
-        { label: "일별 세부", text: "전체 그림을 잃지 않으면서 매일의 최고·최저값, 상태, 강수 확률." },
-        { label: "공유 가능한 링크", text: "각 나라와 날짜는 고유한 URL을 가지며(예: /outlook/<나라>/tomorrow), 특정 전망을 저장하거나 보낼 수 있습니다." },
+        { label: "나라 지도와 레이어", text: "나라 전체를 하나의 지도로, 기온·비·구름·바람 레이어를 전환해 패턴을 한눈에 볼 수 있습니다." },
+        { label: "3일 예보", text: "오늘·내일·모레의 최고·최저값, 상태, 강수 확률 — 날짜를 바꾸면 지도와 카드가 함께 바뀝니다." },
+        { label: "공유 가능한 링크", text: "나라와 날짜마다 고유한 URL이 있어(예: /weather-map-forecast/<나라>/tomorrow), 특정 지도를 저장하거나 보낼 수 있습니다." },
       ],
     },
     severe: {
@@ -3013,11 +3013,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "يعرض عرض التوقعات الأيام الـ16 القادمة لبلد كامل بنظرة واحدة: خريطة حرارية للقيم اليومية العظمى والصغرى والأحوال واحتمال المطر، مع رابط قابل للمشاركة لكل بلد ويوم. إنه العرض لتقرّر متى وأين تصلح رحلة، لا ما يحمله اليوم فحسب. ثلاثة محاور:",
+      lead: "يعرض عرض خريطة التوقعات طقس بلد كامل على خريطة تفاعلية واحدة: بدِّل بين الحرارة والهطول والغيوم والرياح، وتنقّل بين اليوم وغدًا وبعد غد، واقرأ أسفلها توقعًا لثلاثة أيام للبلد. لكل بلد ويوم رابط قابل للمشاركة خاص به. ثلاثة محاور:",
       groups: [
-        { label: "خريطة حرارية 16 يومًا", text: "الأسبوعان القادمان مُقدَّمان كخريطة حرارية ملوّنة، فتبرز المراحل الدافئة والباردة عبر البلد فورًا." },
-        { label: "التفصيل اليومي", text: "القيم العظمى والصغرى والأحوال واحتمال المطر لكل يوم، دون فقدان الصورة الكاملة." },
-        { label: "روابط قابلة للمشاركة", text: "لكل بلد ويوم رابط خاص (مثل /outlook/<البلد>/tomorrow)، فيمكن حفظ توقّع محدد أو إرساله." },
+        { label: "خريطة البلد والطبقات", text: "البلد كله كخريطة واحدة، مع طبقات للحرارة والمطر والغيوم والرياح يمكنك التبديل بينها لرؤية النمط بنظرة واحدة." },
+        { label: "توقّع لثلاثة أيام", text: "القيم العظمى والصغرى والأحوال واحتمال المطر لليوم وغدٍ وبعد غد — تتغيّر الخريطة والبطاقات معًا عند تغيير اليوم." },
+        { label: "روابط قابلة للمشاركة", text: "لكل بلد ويوم رابط خاص (مثل /weather-map-forecast/<البلد>/tomorrow)، فيمكن حفظ خريطة محددة أو إرسالها." },
       ],
     },
     severe: {
@@ -3111,11 +3111,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "نمای چشم‌انداز 16 روز آینده یک کشور کامل را با یک نگاه نشان می‌دهد: نقشه‌ای گرمایی از بیشینه‌ها، کمینه‌ها، شرایط و احتمال باران روزانه، با نشانیِ قابل‌اشتراک برای هر کشور و روز. نمایی است برای تصمیم درباره اینکه یک سفر کِی و کجا مناسب است، نه فقط اینکه امروز چه می‌آورد. سه محور:",
+      lead: "نمای نقشه پیش‌بینی، هوای یک کشور کامل را روی یک نقشه تعاملی نشان می‌دهد: میان دما، بارش، ابر و باد جابه‌جا شوید، امروز، فردا و پس‌فردا را ورق بزنید و در پایین، پیش‌بینی سه‌روزه کشور را بخوانید. هر کشور و روز نشانی قابل‌اشتراک خود را دارد. سه محور:",
       groups: [
-        { label: "نقشه گرمایی 16 روزه", text: "دو هفته پیش‌رو به‌صورت نقشه گرمایی رنگی، تا مراحل گرم و سرد در سراسر کشور بی‌درنگ برجسته شوند." },
-        { label: "جزئیات روزانه", text: "بیشینه‌ها، کمینه‌ها، شرایط و احتمال باران برای هر روز، بدون از دست دادن تصویر کلی." },
-        { label: "پیوندهای قابل‌اشتراک", text: "هر کشور و روز نشانی خاص خود را دارد (مثلاً /outlook/<کشور>/tomorrow)، تا یک چشم‌انداز مشخص ذخیره یا فرستاده شود." },
+        { label: "نقشه کشور و لایه‌ها", text: "کل کشور به‌صورت یک نقشه، با لایه‌های دما، باران، ابر و باد که می‌توانید میان آن‌ها جابه‌جا شوید تا الگو را با یک نگاه ببینید." },
+        { label: "پیش‌بینی سه‌روزه", text: "بیشینه‌ها، کمینه‌ها، شرایط و احتمال باران برای امروز، فردا و پس‌فردا — با تغییر روز، نقشه و کارت‌ها با هم تغییر می‌کنند." },
+        { label: "پیوندهای قابل‌اشتراک", text: "هر کشور و روز نشانی خاص خود را دارد (مثلاً /weather-map-forecast/<کشور>/tomorrow)، تا یک نقشه مشخص ذخیره یا فرستاده شود." },
       ],
     },
     severe: {
@@ -3189,9 +3189,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "D'où proviennent les données de la carte ?", a: "Les couches météo et les conditions des villes sont calculées à partir de données de modèles météo numériques via Open-Meteo ; le fond de carte est une carte vectorielle standard." },
     ],
     outlook: [
-      { q: "Qu'affiche la perspective à 16 jours ?", a: "Elle affiche une carte thermique à l'échelle d'un pays des 16 prochains jours — maximales, minimales, conditions et probabilité de pluie quotidiennes — pour comparer jours et régions d'un coup d'œil plutôt qu'un seul lieu à la fois." },
-      { q: "Puis-je créer un lien vers un pays et un jour précis ?", a: "Oui. La perspective utilise des URL partageables comme /outlook/<pays> et /outlook/<pays>/tomorrow, de sorte que toute vue pays-et-jour peut être mise en favori ou partagée." },
-      { q: "Quelle est la fiabilité de l'échéance lointaine de la perspective ?", a: "Comme pour toute prévision étendue, les premiers jours sont les plus fiables et la confiance diminue vers le 16e jour. Traitez les jours plus lointains comme une tendance de planification plutôt que comme une prévision précise." },
+      { q: "Qu'affiche cette vue ?", a: "Elle affiche une carte météo à l'échelle d'un pays que vous pouvez basculer entre température, précipitations, nuages et vent, ainsi qu'une prévision à trois jours — aujourd'hui, demain et après-demain — avec, pour chaque jour, les maximales, minimales, conditions et probabilité de pluie pour tout le pays." },
+      { q: "Puis-je créer un lien vers un pays et un jour précis ?", a: "Oui. La carte utilise des URL partageables comme /weather-map-forecast/<pays> et /weather-map-forecast/<pays>/tomorrow, de sorte que toute vue pays-et-jour peut être mise en favori ou partagée." },
+      { q: "Jusqu'où va la prévision ?", a: "La carte et les tuiles couvrent les trois prochains jours — aujourd'hui, demain et après-demain. Pour un horizon plus long, utilisez la prévision à long terme, et pour un radar de pluie en direct, la carte météo." },
     ],
     severe: [
       { q: "D'où proviennent les avertissements météo officiels ?", a: "Les alertes proviennent des services nationaux — DWD (Allemagne), NWS (États-Unis), JMA (Japon) et MeteoAlarm à travers l'Europe — avec des signaux dérivés ailleurs. Chaque alerte indique sa gravité et la fenêtre temporelle qu'elle couvre." },
@@ -3252,9 +3252,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "¿De dónde proceden los datos del mapa?", a: "Las capas meteorológicas y las condiciones de las ciudades se calculan a partir de datos de modelos meteorológicos numéricos vía Open-Meteo; el mapa base es un mapa vectorial estándar." },
     ],
     outlook: [
-      { q: "¿Qué muestra la perspectiva a 16 días?", a: "Muestra un mapa de calor a escala de país de los próximos 16 días —máximas, mínimas, condiciones y probabilidad de lluvia diarias— para comparar días y regiones de un vistazo en lugar de un solo lugar cada vez." },
-      { q: "¿Puedo enlazar a un país y un día concretos?", a: "Sí. La perspectiva usa URL compartibles como /outlook/<país> y /outlook/<país>/tomorrow, de modo que cualquier vista de país y día se puede guardar o compartir." },
-      { q: "¿Qué fiabilidad tiene el plazo lejano de la perspectiva?", a: "Como en cualquier pronóstico extendido, los primeros días son los más fiables y la confianza disminuye hacia el día 16. Trata los días más lejanos como una tendencia para planificar y no como un pronóstico preciso." },
+      { q: "¿Qué muestra esta vista?", a: "Muestra un mapa del tiempo a escala de país que puedes alternar entre temperatura, precipitación, nubes y viento, además de un pronóstico a tres días —hoy, mañana y pasado mañana— con las máximas, mínimas, condiciones y probabilidad de lluvia de cada día para todo el país." },
+      { q: "¿Puedo enlazar a un país y un día concretos?", a: "Sí. El mapa usa URL compartibles como /weather-map-forecast/<país> y /weather-map-forecast/<país>/tomorrow, de modo que cualquier vista de país y día se puede guardar o compartir." },
+      { q: "¿Hasta dónde llega el pronóstico?", a: "El mapa y las tarjetas abarcan los próximos tres días: hoy, mañana y pasado mañana. Para un horizonte más largo usa el pronóstico a largo plazo, y para radar de lluvia en vivo, el mapa meteorológico." },
     ],
     severe: [
       { q: "¿De dónde proceden los avisos meteorológicos oficiales?", a: "Las alertas proceden de los servicios nacionales —DWD (Alemania), NWS (EE. UU.), JMA (Japón) y MeteoAlarm en toda Europa— con señales derivadas en otros lugares. Cada alerta indica su gravedad y la ventana temporal que cubre." },
@@ -3315,9 +3315,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Da dove provengono i dati della mappa?", a: "I livelli meteo e le condizioni delle città sono calcolati da dati di modelli meteo numerici via Open-Meteo; la mappa di base è una mappa vettoriale standard." },
     ],
     outlook: [
-      { q: "Cosa mostra la prospettiva a 16 giorni?", a: "Mostra una mappa di calore su scala nazionale dei prossimi 16 giorni — massime, minime, condizioni e probabilità di pioggia giornaliere — per confrontare giorni e regioni a colpo d'occhio anziché un luogo alla volta." },
-      { q: "Posso creare un link a un Paese e un giorno specifici?", a: "Sì. La prospettiva usa URL condivisibili come /outlook/<paese> e /outlook/<paese>/tomorrow, così qualsiasi vista Paese-e-giorno può essere salvata o condivisa." },
-      { q: "Quanto è affidabile la scadenza lontana della prospettiva?", a: "Come per ogni previsione estesa, i primi giorni sono i più affidabili e la confidenza diminuisce verso il 16° giorno. Tratta i giorni più lontani come una tendenza per pianificare, non come una previsione precisa." },
+      { q: "Cosa mostra questa vista?", a: "Mostra una mappa meteo su scala nazionale che puoi alternare tra temperatura, precipitazioni, nuvole e vento, oltre a una previsione a tre giorni — oggi, domani e dopodomani — con massime, minime, condizioni e probabilità di pioggia di ogni giorno per l'intero Paese." },
+      { q: "Posso creare un link a un Paese e un giorno specifici?", a: "Sì. La mappa usa URL condivisibili come /weather-map-forecast/<paese> e /weather-map-forecast/<paese>/tomorrow, così qualsiasi vista Paese-e-giorno può essere salvata o condivisa." },
+      { q: "Fin dove arriva la previsione?", a: "La mappa e le schede coprono i prossimi tre giorni — oggi, domani e dopodomani. Per un orizzonte più lungo usa la previsione a lungo termine, e per il radar della pioggia in tempo reale la mappa meteo." },
     ],
     severe: [
       { q: "Da dove provengono gli avvisi meteo ufficiali?", a: "Gli avvisi provengono dai servizi nazionali — DWD (Germania), NWS (USA), JMA (Giappone) e MeteoAlarm in tutta Europa — con segnali derivati altrove. Ogni avviso indica la sua gravità e la finestra temporale che copre." },
@@ -3378,9 +3378,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "De onde vêm os dados do mapa?", a: "As camadas meteorológicas e as condições das cidades são calculadas a partir de dados de modelos meteorológicos numéricos via Open-Meteo; o mapa base é um mapa vetorial padrão." },
     ],
     outlook: [
-      { q: "O que mostra a perspetiva a 16 dias?", a: "Mostra um mapa de calor à escala de um país dos próximos 16 dias — máximas, mínimas, condições e probabilidade de chuva diárias — para comparar dias e regiões num relance, em vez de um local de cada vez." },
-      { q: "Posso ligar a um país e dia específicos?", a: "Sim. A perspetiva usa URL partilháveis como /outlook/<país> e /outlook/<país>/tomorrow, pelo que qualquer vista de país e dia pode ser guardada ou partilhada." },
-      { q: "Qual a fiabilidade do prazo distante da perspetiva?", a: "Como em qualquer previsão alargada, os primeiros dias são os mais fiáveis e a confiança diminui até ao 16.º dia. Trate os dias mais distantes como uma tendência para planear e não como uma previsão precisa." },
+      { q: "O que mostra esta vista?", a: "Mostra um mapa meteorológico à escala de um país que pode alternar entre temperatura, precipitação, nuvens e vento, além de uma previsão a três dias — hoje, amanhã e depois de amanhã — com as máximas, mínimas, condições e probabilidade de chuva de cada dia para todo o país." },
+      { q: "Posso ligar a um país e dia específicos?", a: "Sim. O mapa usa URL partilháveis como /weather-map-forecast/<país> e /weather-map-forecast/<país>/tomorrow, pelo que qualquer vista de país e dia pode ser guardada ou partilhada." },
+      { q: "Até onde vai a previsão?", a: "O mapa e os cartões cobrem os próximos três dias — hoje, amanhã e depois de amanhã. Para um horizonte mais longo, use a previsão a longo prazo, e para radar de chuva em direto, o mapa meteorológico." },
     ],
     severe: [
       { q: "De onde vêm os avisos meteorológicos oficiais?", a: "Os alertas provêm dos serviços nacionais — DWD (Alemanha), NWS (EUA), JMA (Japão) e MeteoAlarm em toda a Europa — com sinais derivados noutros locais. Cada alerta indica a sua gravidade e a janela temporal que cobre." },
@@ -3441,9 +3441,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Waar komen de kaartgegevens vandaan?", a: "De weerlagen en stadsomstandigheden worden berekend uit numerieke weermodelgegevens via Open-Meteo; de basiskaart is een standaard vectorkaart." },
     ],
     outlook: [
-      { q: "Wat toont het 16-daagse vooruitzicht?", a: "Het toont een landsdekkende warmtekaart van de komende 16 dagen — dagelijkse maxima, minima, omstandigheden en regenkans — om dagen en regio's in één oogopslag te vergelijken in plaats van één plaats tegelijk." },
-      { q: "Kan ik naar een specifiek land en een specifieke dag linken?", a: "Ja. Het vooruitzicht gebruikt deelbare URL's zoals /outlook/<land> en /outlook/<land>/tomorrow, zodat elke land-en-dagweergave kan worden opgeslagen of gedeeld." },
-      { q: "Hoe betrouwbaar is het verre einde van het vooruitzicht?", a: "Zoals bij elke verlengde verwachting zijn de eerste dagen het betrouwbaarst en neemt de betrouwbaarheid af richting dag 16. Behandel de verdere dagen als een trend om te plannen, niet als een precieze voorspelling." },
+      { q: "Wat toont deze weergave?", a: "Ze toont een landsdekkende weerkaart die je kunt omschakelen tussen temperatuur, neerslag, bewolking en wind, plus een driedaagse verwachting — vandaag, morgen en overmorgen — met per dag de maxima, minima, omstandigheden en regenkans voor het hele land." },
+      { q: "Kan ik naar een specifiek land en een specifieke dag linken?", a: "Ja. De kaart gebruikt deelbare URL's zoals /weather-map-forecast/<land> en /weather-map-forecast/<land>/tomorrow, zodat elke land-en-dagweergave kan worden opgeslagen of gedeeld." },
+      { q: "Hoe ver reikt de verwachting?", a: "De kaart en de tegels bestrijken de komende drie dagen — vandaag, morgen en overmorgen. Voor een langere horizon gebruik je de langetermijnverwachting, en voor live regenradar de weerkaart." },
     ],
     severe: [
       { q: "Waar komen de officiële weerwaarschuwingen vandaan?", a: "De waarschuwingen komen van nationale diensten — DWD (Duitsland), NWS (VS), JMA (Japan) en MeteoAlarm in heel Europa — met afgeleide signalen elders. Elke waarschuwing toont haar ernst en het tijdvenster dat ze bestrijkt." },
@@ -3504,9 +3504,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Skąd pochodzą dane mapy?", a: "Warstwy pogodowe i warunki miast są obliczane z danych numerycznych modeli pogody przez Open-Meteo; mapa bazowa to standardowa mapa wektorowa." },
     ],
     outlook: [
-      { q: "Co pokazuje perspektywa na 16 dni?", a: "Pokazuje ogólnokrajową mapę ciepła najbliższych 16 dni — dobowe maksima, minima, warunki i szansę na deszcz — aby porównywać dni i regiony jednym spojrzeniem zamiast jednego miejsca naraz." },
-      { q: "Czy mogę zalinkować do konkretnego kraju i dnia?", a: "Tak. Perspektywa używa linków do udostępnienia, takich jak /outlook/<kraj> i /outlook/<kraj>/tomorrow, więc dowolny widok kraju i dnia można zapisać lub udostępnić." },
-      { q: "Jak wiarygodny jest odległy koniec perspektywy?", a: "Jak w każdej wydłużonej prognozie pierwsze dni są najbardziej wiarygodne, a pewność maleje w stronę 16. dnia. Traktuj dalsze dni jako trend do planowania, a nie precyzyjną prognozę." },
+      { q: "Co pokazuje ten widok?", a: "Pokazuje ogólnokrajową mapę pogody, którą możesz przełączać między temperaturą, opadami, zachmurzeniem i wiatrem, a także trzydniową prognozę — dzisiaj, jutro i pojutrze — z maksimami, minimami, warunkami i szansą na deszcz każdego dnia dla całego kraju." },
+      { q: "Czy mogę zalinkować do konkretnego kraju i dnia?", a: "Tak. Mapa używa adresów URL do udostępnienia, takich jak /weather-map-forecast/<kraj> i /weather-map-forecast/<kraj>/tomorrow, więc dowolny widok kraju i dnia można zapisać lub udostępnić." },
+      { q: "Jak daleko sięga prognoza?", a: "Mapa i kafelki obejmują najbliższe trzy dni — dzisiaj, jutro i pojutrze. Aby uzyskać dłuższy horyzont, skorzystaj z prognozy długoterminowej, a dla radaru opadów na żywo — z mapy pogodowej." },
     ],
     severe: [
       { q: "Skąd pochodzą oficjalne ostrzeżenia pogodowe?", a: "Ostrzeżenia pochodzą ze służb krajowych — DWD (Niemcy), NWS (USA), JMA (Japonia) oraz MeteoAlarm w całej Europie — z sygnałami wyprowadzonymi gdzie indziej. Każde ostrzeżenie pokazuje swój stopień zagrożenia i okno czasowe, które obejmuje." },
@@ -3567,9 +3567,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Откуда берутся данные карты?", a: "Погодные слои и условия городов рассчитываются по данным численных моделей погоды через Open-Meteo; базовая карта — это стандартная векторная карта." },
     ],
     outlook: [
-      { q: "Что показывает перспектива на 16 дней?", a: "Она показывает общенациональную тепловую карту ближайших 16 дней — суточные максимумы, минимумы, условия и вероятность дождя — чтобы сравнивать дни и регионы одним взглядом, а не по одному месту за раз." },
-      { q: "Могу ли я сослаться на конкретную страну и день?", a: "Да. Перспектива использует ссылки для обмена, такие как /outlook/<страна> и /outlook/<страна>/tomorrow, так что любой вид страны-и-дня можно сохранить или отправить." },
-      { q: "Насколько надёжен дальний край перспективы?", a: "Как и в любом продлённом прогнозе, первые дни наиболее надёжны, а доверие снижается к 16-му дню. Воспринимайте более дальние дни как тенденцию для планирования, а не точный прогноз." },
+      { q: "Что показывает это представление?", a: "Оно показывает общенациональную карту погоды, которую можно переключать между температурой, осадками, облачностью и ветром, а также трёхдневный прогноз — сегодня, завтра и послезавтра — с максимумами, минимумами, условиями и вероятностью дождя на каждый день для всей страны." },
+      { q: "Могу ли я сослаться на конкретную страну и день?", a: "Да. Карта использует ссылки для обмена, такие как /weather-map-forecast/<страна> и /weather-map-forecast/<страна>/tomorrow, так что любой вид страны-и-дня можно сохранить или отправить." },
+      { q: "Насколько далеко идёт прогноз?", a: "Карта и карточки охватывают ближайшие три дня — сегодня, завтра и послезавтра. Для более длительного горизонта используйте долгосрочный прогноз, а для радара дождя в реальном времени — карту погоды." },
     ],
     severe: [
       { q: "Откуда берутся официальные метеопредупреждения?", a: "Предупреждения поступают от национальных служб — DWD (Германия), NWS (США), JMA (Япония) и MeteoAlarm по всей Европе — с производными сигналами в других местах. Каждое предупреждение показывает свою серьёзность и временное окно, которое оно охватывает." },
@@ -3630,9 +3630,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Звідки беруться дані карти?", a: "Погодні шари й умови міст обчислюються за даними чисельних моделей погоди через Open-Meteo; базова карта — це стандартна векторна карта." },
     ],
     outlook: [
-      { q: "Що показує перспектива на 16 днів?", a: "Вона показує загальнонаціональну теплову карту найближчих 16 днів — добові максимуми, мінімуми, умови та імовірність дощу — щоб порівнювати дні й регіони одним поглядом, а не по одному місцю за раз." },
-      { q: "Чи можу я послатися на конкретну країну й день?", a: "Так. Перспектива використовує посилання для поширення, як-от /outlook/<країна> і /outlook/<країна>/tomorrow, тож будь-який вигляд країни-й-дня можна зберегти або поширити." },
-      { q: "Наскільки надійний далекий край перспективи?", a: "Як і в будь-якому продовженому прогнозі, перші дні найнадійніші, а довіра знижується до 16-го дня. Сприймайте дальші дні як тенденцію для планування, а не точний прогноз." },
+      { q: "Що показує це подання?", a: "Воно показує загальнонаціональну карту погоди, яку можна перемикати між температурою, опадами, хмарністю та вітром, а також тридобовий прогноз — сьогодні, завтра й післязавтра — з максимумами, мінімумами, умовами та імовірністю дощу на кожен день для всієї країни." },
+      { q: "Чи можу я послатися на конкретну країну й день?", a: "Так. Карта використовує посилання для поширення, як-от /weather-map-forecast/<країна> і /weather-map-forecast/<країна>/tomorrow, тож будь-який вигляд країни-й-дня можна зберегти або поширити." },
+      { q: "Наскільки далеко сягає прогноз?", a: "Карта й картки охоплюють найближчі три дні — сьогодні, завтра й післязавтра. Для довшого горизонту скористайтеся довгостроковим прогнозом, а для радару дощу наживо — картою погоди." },
     ],
     severe: [
       { q: "Звідки беруться офіційні метеопопередження?", a: "Попередження надходять від національних служб — DWD (Німеччина), NWS (США), JMA (Японія) та MeteoAlarm по всій Європі — з похідними сигналами в інших місцях. Кожне попередження показує свою серйозність і часове вікно, яке воно охоплює." },
@@ -3693,9 +3693,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "De unde provin datele hărții?", a: "Straturile meteo și condițiile orașelor sunt calculate din date de modele meteo numerice prin Open-Meteo; harta de bază este o hartă vectorială standard." },
     ],
     outlook: [
-      { q: "Ce arată perspectiva pe 16 zile?", a: "Arată o hartă de căldură la scară de țară a următoarelor 16 zile — maxime, minime, condiții și șansa de ploaie zilnice — pentru a compara zile și regiuni dintr-o privire, în loc de un singur loc pe rând." },
-      { q: "Pot crea un link către o anumită țară și zi?", a: "Da. Perspectiva folosește URL-uri partajabile precum /outlook/<țară> și /outlook/<țară>/tomorrow, astfel încât orice vizualizare țară-și-zi poate fi salvată sau partajată." },
-      { q: "Cât de fiabil este capătul îndepărtat al perspectivei?", a: "Ca în orice prognoză extinsă, primele zile sunt cele mai fiabile, iar încrederea scade spre ziua 16. Tratează zilele mai îndepărtate ca o tendință pentru planificare, nu ca o prognoză precisă." },
+      { q: "Ce arată această vedere?", a: "Arată o hartă meteo la scară de țară pe care o poți comuta între temperatură, precipitații, nori și vânt, plus o prognoză pe trei zile — azi, mâine și poimâine — cu maximele, minimele, condițiile și șansa de ploaie ale fiecărei zile pentru toată țara." },
+      { q: "Pot crea un link către o anumită țară și zi?", a: "Da. Harta folosește URL-uri partajabile precum /weather-map-forecast/<țară> și /weather-map-forecast/<țară>/tomorrow, astfel încât orice vizualizare țară-și-zi poate fi salvată sau partajată." },
+      { q: "Cât de departe merge prognoza?", a: "Harta și cardurile acoperă următoarele trei zile — azi, mâine și poimâine. Pentru un orizont mai lung folosește prognoza pe termen lung, iar pentru radar de ploaie în timp real, harta meteo." },
     ],
     severe: [
       { q: "De unde provin avertizările meteo oficiale?", a: "Alertele provin de la serviciile naționale — DWD (Germania), NWS (SUA), JMA (Japonia) și MeteoAlarm în toată Europa — cu semnale derivate în alte locuri. Fiecare alertă își arată gravitatea și fereastra de timp pe care o acoperă." },
@@ -3756,9 +3756,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Var kommer kartdata ifrån?", a: "Väderlagren och städernas förhållanden beräknas ur numeriska vädermodelldata via Open-Meteo; baskartan är en vanlig vektorkarta." },
     ],
     outlook: [
-      { q: "Vad visar 16-dagarsutsikten?", a: "Den visar en rikstäckande värmekarta över de kommande 16 dagarna — dygnsvisa max, min, förhållanden och regnrisk — för att jämföra dagar och regioner med en blick i stället för en plats i taget." },
-      { q: "Kan jag länka till ett visst land och en viss dag?", a: "Ja. Utsikten använder delbara URL:er som /outlook/<land> och /outlook/<land>/tomorrow, så att vilken land-och-dag-vy som helst kan sparas eller delas." },
-      { q: "Hur tillförlitlig är utsiktens avlägsna ände?", a: "Som i varje förlängd prognos är de första dagarna mest tillförlitliga och konfidensen avtar mot dag 16. Behandla de senare dagarna som en trend för planering, inte en exakt förutsägelse." },
+      { q: "Vad visar den här vyn?", a: "Den visar en rikstäckande väderkarta som du kan växla mellan temperatur, nederbörd, moln och vind, plus en tredagarsprognos — i dag, i morgon och i övermorgon — med varje dags max, min, förhållanden och regnrisk för hela landet." },
+      { q: "Kan jag länka till ett visst land och en viss dag?", a: "Ja. Kartan använder delbara URL:er som /weather-map-forecast/<land> och /weather-map-forecast/<land>/tomorrow, så att vilken land-och-dag-vy som helst kan sparas eller delas." },
+      { q: "Hur långt fram sträcker sig prognosen?", a: "Kartan och korten täcker de kommande tre dagarna — i dag, i morgon och i övermorgon. För en längre horisont använder du långtidsprognosen, och för regnradar i realtid väderkartan." },
     ],
     severe: [
       { q: "Var kommer de officiella vädervarningarna ifrån?", a: "Varningarna kommer från nationella tjänster — DWD (Tyskland), NWS (USA), JMA (Japan) och MeteoAlarm i hela Europa — med härledda signaler på andra håll. Varje varning visar sin allvarlighetsgrad och det tidsfönster den omfattar." },
@@ -3819,9 +3819,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Από πού προέρχονται τα δεδομένα του χάρτη;", a: "Οι στρώσεις καιρού και οι συνθήκες των πόλεων υπολογίζονται από δεδομένα αριθμητικών μοντέλων καιρού μέσω Open-Meteo· ο βασικός χάρτης είναι ένας τυπικός διανυσματικός χάρτης." },
     ],
     outlook: [
-      { q: "Τι δείχνει η προοπτική 16 ημερών;", a: "Δείχνει έναν θερμικό χάρτη σε κλίμακα χώρας των επόμενων 16 ημερών — ημερήσιες μέγιστες, ελάχιστες, συνθήκες και πιθανότητα βροχής — για να συγκρίνετε ημέρες και περιοχές με μια ματιά αντί για έναν τόπο κάθε φορά." },
-      { q: "Μπορώ να συνδεθώ με μια συγκεκριμένη χώρα και ημέρα;", a: "Ναι. Η προοπτική χρησιμοποιεί συνδέσμους προς κοινοποίηση όπως /outlook/<χώρα> και /outlook/<χώρα>/tomorrow, ώστε οποιαδήποτε προβολή χώρας-και-ημέρας να μπορεί να αποθηκευτεί ή να κοινοποιηθεί." },
-      { q: "Πόσο αξιόπιστο είναι το μακρινό άκρο της προοπτικής;", a: "Όπως σε κάθε εκτεταμένη πρόγνωση, οι πρώτες ημέρες είναι οι πιο αξιόπιστες και η εμπιστοσύνη μειώνεται προς την 16η ημέρα. Αντιμετωπίστε τις πιο μακρινές ημέρες ως τάση για σχεδιασμό, όχι ως ακριβή πρόβλεψη." },
+      { q: "Τι δείχνει αυτή η προβολή;", a: "Δείχνει έναν χάρτη καιρού σε κλίμακα χώρας που μπορείτε να εναλλάσσετε ανάμεσα σε θερμοκρασία, βροχόπτωση, νέφωση και άνεμο, καθώς και μια τριήμερη πρόγνωση — σήμερα, αύριο και μεθαύριο — με τις μέγιστες, ελάχιστες, συνθήκες και πιθανότητα βροχής κάθε ημέρας για ολόκληρη τη χώρα." },
+      { q: "Μπορώ να συνδεθώ με μια συγκεκριμένη χώρα και ημέρα;", a: "Ναι. Ο χάρτης χρησιμοποιεί διευθύνσεις URL προς κοινοποίηση όπως /weather-map-forecast/<χώρα> και /weather-map-forecast/<χώρα>/tomorrow, ώστε οποιαδήποτε προβολή χώρας-και-ημέρας να μπορεί να αποθηκευτεί ή να κοινοποιηθεί." },
+      { q: "Πόσο μακριά φτάνει η πρόγνωση;", a: "Ο χάρτης και οι κάρτες καλύπτουν τις επόμενες τρεις ημέρες — σήμερα, αύριο και μεθαύριο. Για μεγαλύτερο ορίζοντα χρησιμοποιήστε τη μακροπρόθεσμη πρόγνωση και για ζωντανό ραντάρ βροχής τον χάρτη καιρού." },
     ],
     severe: [
       { q: "Από πού προέρχονται οι επίσημες προειδοποιήσεις καιρού;", a: "Οι προειδοποιήσεις προέρχονται από εθνικές υπηρεσίες — DWD (Γερμανία), NWS (ΗΠΑ), JMA (Ιαπωνία) και MeteoAlarm σε όλη την Ευρώπη — με παραγόμενα σήματα αλλού. Κάθε προειδοποίηση δείχνει τη σοβαρότητά της και το χρονικό παράθυρο που καλύπτει." },
@@ -3882,9 +3882,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odkiaľ pochádzajú údaje mapy?", a: "Poveternostné vrstvy a podmienky miest sa počítajú z údajov numerických modelov počasia cez Open-Meteo; základná mapa je štandardná vektorová mapa." },
     ],
     outlook: [
-      { q: "Čo zobrazuje 16-dňový výhľad?", a: "Zobrazuje celoštátnu tepelnú mapu najbližších 16 dní — denné maximá, minimá, podmienky a šancu na dážď — na porovnávanie dní a regiónov jedným pohľadom namiesto jedného miesta naraz." },
-      { q: "Môžem odkázať na konkrétnu krajinu a deň?", a: "Áno. Výhľad používa zdieľateľné adresy URL ako /outlook/<krajina> a /outlook/<krajina>/tomorrow, takže ľubovoľný pohľad krajiny a dňa možno uložiť alebo zdieľať." },
-      { q: "Nakoľko spoľahlivý je vzdialený koniec výhľadu?", a: "Ako pri každej predĺženej predpovedi sú prvé dni najspoľahlivejšie a istota klesá smerom k 16. dňu. Vzdialenejšie dni berte ako trend na plánovanie, nie ako presnú predpoveď." },
+      { q: "Čo zobrazuje toto zobrazenie?", a: "Zobrazuje celoštátnu mapu počasia, ktorú môžete prepínať medzi teplotou, zrážkami, oblačnosťou a vetrom, plus trojdňovú predpoveď — dnes, zajtra a pozajtra — s maximami, minimami, podmienkami a šancou na dážď každého dňa pre celú krajinu." },
+      { q: "Môžem odkázať na konkrétnu krajinu a deň?", a: "Áno. Mapa používa zdieľateľné adresy URL ako /weather-map-forecast/<krajina> a /weather-map-forecast/<krajina>/tomorrow, takže ľubovoľný pohľad krajiny a dňa možno uložiť alebo zdieľať." },
+      { q: "Ako ďaleko siaha predpoveď?", a: "Mapa a karty pokrývajú najbližšie tri dni — dnes, zajtra a pozajtra. Pre dlhší horizont použite dlhodobú predpoveď a pre živý dažďový radar mapu počasia." },
     ],
     severe: [
       { q: "Odkiaľ pochádzajú oficiálne výstrahy počasia?", a: "Výstrahy pochádzajú z národných služieb — DWD (Nemecko), NWS (USA), JMA (Japonsko) a MeteoAlarm v celej Európe — s odvodenými signálmi inde. Každá výstraha zobrazuje svoju závažnosť a časové okno, ktoré pokrýva." },
@@ -3945,9 +3945,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odkud pocházejí data mapy?", a: "Povětrnostní vrstvy a podmínky měst se počítají z dat numerických modelů počasí přes Open-Meteo; základní mapa je standardní vektorová mapa." },
     ],
     outlook: [
-      { q: "Co zobrazuje 16denní výhled?", a: "Zobrazuje celostátní teplotní mapu nejbližších 16 dní — denní maxima, minima, podmínky a šanci na déšť — pro porovnávání dnů a regionů jedním pohledem namísto jednoho místa naráz." },
-      { q: "Mohu odkázat na konkrétní zemi a den?", a: "Ano. Výhled používá sdílitelné adresy URL jako /outlook/<země> a /outlook/<země>/tomorrow, takže libovolný pohled země a dne lze uložit nebo sdílet." },
-      { q: "Jak spolehlivý je vzdálený konec výhledu?", a: "Jako u každé prodloužené předpovědi jsou první dny nejspolehlivější a jistota klesá směrem k 16. dni. Vzdálenější dny berte jako trend pro plánování, ne jako přesnou předpověď." },
+      { q: "Co zobrazuje toto zobrazení?", a: "Zobrazuje celostátní mapu počasí, kterou můžete přepínat mezi teplotou, srážkami, oblačností a větrem, plus třídenní předpověď — dnes, zítra a pozítří — s maximy, minimy, podmínkami a šancí na déšť každého dne pro celou zemi." },
+      { q: "Mohu odkázat na konkrétní zemi a den?", a: "Ano. Mapa používá sdílitelné adresy URL jako /weather-map-forecast/<země> a /weather-map-forecast/<země>/tomorrow, takže libovolný pohled země a dne lze uložit nebo sdílet." },
+      { q: "Jak daleko předpověď sahá?", a: "Mapa a karty pokrývají nejbližší tři dny — dnes, zítra a pozítří. Pro delší horizont použijte dlouhodobou předpověď a pro živý dešťový radar mapu počasí." },
     ],
     severe: [
       { q: "Odkud pocházejí oficiální výstrahy počasí?", a: "Výstrahy pocházejí z národních služeb — DWD (Německo), NWS (USA), JMA (Japonsko) a MeteoAlarm po celé Evropě — s odvozenými signály jinde. Každá výstraha zobrazuje svou závažnost a časové okno, které pokrývá." },
@@ -4008,9 +4008,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer kortdata fra?", a: "Vejrlagene og byernes forhold beregnes ud fra numeriske vejrmodeldata via Open-Meteo; basiskortet er et almindeligt vektorkort." },
     ],
     outlook: [
-      { q: "Hvad viser 16-dages udsigten?", a: "Den viser et landsdækkende varmekort over de kommende 16 dage — daglige maksimum, minimum, forhold og regnchance — så du kan sammenligne dage og regioner med et blik i stedet for ét sted ad gangen." },
-      { q: "Kan jeg linke til et bestemt land og en bestemt dag?", a: "Ja. Udsigten bruger delbare URL'er som /outlook/<land> og /outlook/<land>/tomorrow, så enhver land-og-dag-visning kan gemmes eller deles." },
-      { q: "Hvor pålidelig er udsigtens fjerne ende?", a: "Som i enhver forlænget prognose er de første dage mest pålidelige, og tilliden aftager mod dag 16. Behandl de fjernere dage som en tendens til planlægning, ikke en præcis forudsigelse." },
+      { q: "Hvad viser denne visning?", a: "Den viser et landsdækkende vejrkort, du kan skifte mellem temperatur, nedbør, skyer og vind, plus en tredages prognose — i dag, i morgen og i overmorgen — med hver dags maksimum, minimum, forhold og regnchance for hele landet." },
+      { q: "Kan jeg linke til et bestemt land og en bestemt dag?", a: "Ja. Kortet bruger delbare URL'er som /weather-map-forecast/<land> og /weather-map-forecast/<land>/tomorrow, så enhver land-og-dag-visning kan gemmes eller deles." },
+      { q: "Hvor langt frem går prognosen?", a: "Kortet og felterne dækker de kommende tre dage — i dag, i morgen og i overmorgen. For en længere horisont skal du bruge langtidsprognosen, og for live regnradar vejrkortet." },
     ],
     severe: [
       { q: "Hvor kommer de officielle vejrvarsler fra?", a: "Varslerne kommer fra nationale tjenester — DWD (Tyskland), NWS (USA), JMA (Japan) og MeteoAlarm i hele Europa — med afledte signaler andre steder. Hvert varsel viser sin alvorlighed og det tidsvindue, det dækker." },
@@ -4071,9 +4071,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer kartdataene fra?", a: "Værlagene og byenes forhold beregnes fra numeriske værmodelldata via Open-Meteo; grunnkartet er et vanlig vektorkart." },
     ],
     outlook: [
-      { q: "Hva viser 16-dagers utsikten?", a: "Den viser et landsdekkende varmekart over de kommende 16 dagene — daglige maksimum, minimum, forhold og regnsjanse — så du kan sammenligne dager og regioner med et blikk i stedet for ett sted om gangen." },
-      { q: "Kan jeg lenke til et bestemt land og en bestemt dag?", a: "Ja. Utsikten bruker delbare URL-er som /outlook/<land> og /outlook/<land>/tomorrow, så enhver land-og-dag-visning kan lagres eller deles." },
-      { q: "Hvor pålitelig er utsiktens fjerne ende?", a: "Som i enhver forlenget prognose er de første dagene mest pålitelige, og tilliten avtar mot dag 16. Behandle de fjernere dagene som en trend for planlegging, ikke en presis forutsigelse." },
+      { q: "Hva viser denne visningen?", a: "Den viser et landsdekkende værkart du kan veksle mellom temperatur, nedbør, skyer og vind, pluss en tredagersprognose — i dag, i morgen og i overmorgen — med hver dags maksimum, minimum, forhold og regnsjanse for hele landet." },
+      { q: "Kan jeg lenke til et bestemt land og en bestemt dag?", a: "Ja. Kartet bruker delbare URL-er som /weather-map-forecast/<land> og /weather-map-forecast/<land>/tomorrow, så enhver land-og-dag-visning kan lagres eller deles." },
+      { q: "Hvor langt fram går prognosen?", a: "Kartet og feltene dekker de kommende tre dagene — i dag, i morgen og i overmorgen. For en lengre horisont bruker du langtidsprognosen, og for sanntids regnradar værkartet." },
     ],
     severe: [
       { q: "Hvor kommer de offisielle værvarslene fra?", a: "Varslene kommer fra nasjonale tjenester — DWD (Tyskland), NWS (USA), JMA (Japan) og MeteoAlarm i hele Europa — med avledede signaler andre steder. Hvert varsel viser sin alvorlighetsgrad og tidsvinduet det dekker." },
@@ -4134,9 +4134,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Mistä kartan tiedot ovat peräisin?", a: "Säätasot ja kaupunkien olot lasketaan numeeristen säämallien datasta Open-Meteon kautta; peruskartta on tavallinen vektorikartta." },
     ],
     outlook: [
-      { q: "Mitä 16 päivän katsaus näyttää?", a: "Se näyttää maanlaajuisen lämpökartan seuraavista 16 päivästä — päivittäiset ylä-, ala-arvot, olot ja sateen mahdollisuuden — jotta voit vertailla päiviä ja alueita yhdellä silmäyksellä yhden paikan sijaan kerrallaan." },
-      { q: "Voinko linkittää tiettyyn maahan ja päivään?", a: "Kyllä. Katsaus käyttää jaettavia URL-osoitteita, kuten /outlook/<maa> ja /outlook/<maa>/tomorrow, joten mikä tahansa maa-ja-päivä-näkymä voidaan tallentaa tai jakaa." },
-      { q: "Kuinka luotettava katsauksen kaukainen pää on?", a: "Kuten missä tahansa pidennetyssä ennusteessa, ensimmäiset päivät ovat luotettavimpia ja luottamus heikkenee kohti päivää 16. Käsittele kaukaisempia päiviä suunnittelun trendinä, ei tarkkana ennusteena." },
+      { q: "Mitä tämä näkymä näyttää?", a: "Se näyttää maanlaajuisen sääkartan, jota voit vaihdella lämpötilan, sateen, pilvien ja tuulen välillä, sekä kolmen päivän ennusteen — tänään, huomenna ja ylihuomenna — kunkin päivän ylä-, ala-arvoineen, oloineen ja sateen mahdollisuuksineen koko maalle." },
+      { q: "Voinko linkittää tiettyyn maahan ja päivään?", a: "Kyllä. Kartta käyttää jaettavia URL-osoitteita, kuten /weather-map-forecast/<maa> ja /weather-map-forecast/<maa>/tomorrow, joten mikä tahansa maa-ja-päivä-näkymä voidaan tallentaa tai jakaa." },
+      { q: "Kuinka pitkälle ennuste ulottuu?", a: "Kartta ja ruudut kattavat seuraavat kolme päivää — tänään, huomenna ja ylihuomenna. Pidempää aikaväliä varten käytä pitkän aikavälin ennustetta ja reaaliaikaista sadetutkaa varten sääkarttaa." },
     ],
     severe: [
       { q: "Mistä viralliset säävaroitukset ovat peräisin?", a: "Varoitukset tulevat kansallisilta palveluilta — DWD (Saksa), NWS (USA), JMA (Japani) ja MeteoAlarm eri puolilla Eurooppaa — johdetuin signaalein muualla. Kukin varoitus näyttää vakavuutensa ja aikaikkunan, jonka se kattaa." },
@@ -4197,9 +4197,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak a térkép adatai?", a: "Az időjárási rétegeket és a városok viszonyait a numerikus időjárási modellek adataiból számítjuk az Open-Meteón keresztül; az alaptérkép egy szabványos vektortérkép." },
     ],
     outlook: [
-      { q: "Mit mutat a 16 napos kilátás?", a: "Országos léptékű hőtérképet mutat a következő 16 napról — napi maximumok, minimumok, viszonyok és esőesély —, hogy egy pillantással hasonlíts össze napokat és régiókat, ne pedig egyszerre egy helyet." },
-      { q: "Létrehozhatok linket egy adott országhoz és naphoz?", a: "Igen. A kilátás megosztható URL-eket használ, mint a /outlook/<ország> és a /outlook/<ország>/tomorrow, így bármely ország-és-nap nézet menthető vagy megosztható." },
-      { q: "Mennyire megbízható a kilátás távoli vége?", a: "Mint minden kiterjesztett előrejelzésnél, az első napok a legmegbízhatóbbak, és a megbízhatóság a 16. nap felé csökken. A távolabbi napokat tervezési trendként kezeld, ne pontos előrejelzésként." },
+      { q: "Mit mutat ez a nézet?", a: "Országos léptékű időjárási térképet mutat, amelyen válthatsz a hőmérséklet, a csapadék, a felhőzet és a szél között, valamint egy háromnapos előrejelzést — ma, holnap és holnapután —, minden nap maximumaival, minimumaival, viszonyaival és esőesélyével az egész országra." },
+      { q: "Létrehozhatok linket egy adott országhoz és naphoz?", a: "Igen. A térkép megosztható URL-eket használ, mint a /weather-map-forecast/<ország> és a /weather-map-forecast/<ország>/tomorrow, így bármely ország-és-nap nézet menthető vagy megosztható." },
+      { q: "Meddig tart előre az előrejelzés?", a: "A térkép és a kártyák a következő három napot fedik le — ma, holnap és holnapután. Hosszabb időtávhoz használd a hosszú távú előrejelzést, élő esőradarhoz pedig az időjárási térképet." },
     ],
     severe: [
       { q: "Honnan származnak a hivatalos időjárási figyelmeztetések?", a: "A figyelmeztetések nemzeti szolgálatoktól származnak — DWD (Németország), NWS (USA), JMA (Japán) és MeteoAlarm Európa-szerte —, máshol származtatott jelzésekkel. Minden figyelmeztetés mutatja a súlyosságát és az általa lefedett időablakot." },
@@ -4260,9 +4260,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Откъде идват данните на картата?", a: "Метеорологичните слоеве и условията на градовете се изчисляват от данни на числени метеорологични модели през Open-Meteo; базовата карта е стандартна векторна карта." },
     ],
     outlook: [
-      { q: "Какво показва 16-дневната перспектива?", a: "Показва топлинна карта в национален мащаб за следващите 16 дни — дневни максимуми, минимуми, условия и шанс за дъжд — за да сравнявате дни и региони с един поглед, вместо едно място наведнъж." },
-      { q: "Мога ли да направя връзка към конкретна държава и ден?", a: "Да. Перспективата използва споделяеми URL адреси като /outlook/<държава> и /outlook/<държава>/tomorrow, така че всеки изглед държава-и-ден може да бъде запазен или споделен." },
-      { q: "Колко надежден е далечният край на перспективата?", a: "Както при всяка удължена прогноза, първите дни са най-надеждни, а доверието намалява към 16-ия ден. Приемайте по-далечните дни като тенденция за планиране, а не като точна прогноза." },
+      { q: "Какво показва този изглед?", a: "Показва карта на времето в национален мащаб, която можете да превключвате между температура, валежи, облачност и вятър, плюс тридневна прогноза — днес, утре и вдругиден — с максимумите, минимумите, условията и шанса за дъжд за всеки ден за цялата държава." },
+      { q: "Мога ли да направя връзка към конкретна държава и ден?", a: "Да. Картата използва споделяеми URL адреси като /weather-map-forecast/<държава> и /weather-map-forecast/<държава>/tomorrow, така че всеки изглед държава-и-ден може да бъде запазен или споделен." },
+      { q: "Докъде стига прогнозата?", a: "Картата и плочките обхващат следващите три дни — днес, утре и вдругиден. За по-дълъг хоризонт използвайте дългосрочната прогноза, а за радар за дъжд на живо — картата на времето." },
     ],
     severe: [
       { q: "Откъде идват официалните метеорологични предупреждения?", a: "Предупрежденията идват от национални служби — DWD (Германия), NWS (САЩ), JMA (Япония) и MeteoAlarm в цяла Европа — с изведени сигнали другаде. Всяко предупреждение показва своята сериозност и времевия прозорец, който покрива." },
@@ -4323,9 +4323,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odakle dolaze podaci karte?", a: "Slojevi vremena i uvjeti gradova izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo; osnovna karta standardna je vektorska karta." },
     ],
     outlook: [
-      { q: "Što prikazuje 16-dnevni izgled?", a: "Prikazuje toplinsku kartu na razini zemlje za idućih 16 dana — dnevne maksimume, minimume, uvjete i šansu za kišu — da uspoređujete dane i regije jednim pogledom umjesto jednog mjesta odjednom." },
-      { q: "Mogu li povezati na određenu zemlju i dan?", a: "Da. Izgled koristi URL-ove za dijeljenje poput /outlook/<zemlja> i /outlook/<zemlja>/tomorrow, pa se svaki prikaz zemlje i dana može spremiti ili podijeliti." },
-      { q: "Koliko je pouzdan daleki kraj izgleda?", a: "Kao u svakoj produženoj prognozi, prvi su dani najpouzdaniji, a pouzdanost opada prema 16. danu. Dalje dane tretirajte kao trend za planiranje, a ne kao preciznu prognozu." },
+      { q: "Što prikazuje ovaj prikaz?", a: "Prikazuje kartu vremena na razini zemlje koju možete prebacivati između temperature, oborine, naoblake i vjetra, uz trodnevnu prognozu — danas, sutra i prekosutra — s maksimumima, minimumima, uvjetima i šansom za kišu svakog dana za cijelu zemlju." },
+      { q: "Mogu li povezati na određenu zemlju i dan?", a: "Da. Karta koristi URL-ove za dijeljenje poput /weather-map-forecast/<zemlja> i /weather-map-forecast/<zemlja>/tomorrow, pa se svaki prikaz zemlje i dana može spremiti ili podijeliti." },
+      { q: "Koliko daleko seže prognoza?", a: "Karta i pločice pokrivaju sljedeća tri dana — danas, sutra i prekosutra. Za dulji horizont upotrijebite dugoročnu prognozu, a za radar kiše uživo kartu vremena." },
     ],
     severe: [
       { q: "Odakle dolaze službena vremenska upozorenja?", a: "Upozorenja dolaze od nacionalnih službi — DWD (Njemačka), NWS (SAD), JMA (Japan) i MeteoAlarm diljem Europe — s izvedenim signalima drugdje. Svako upozorenje prikazuje svoju ozbiljnost i vremenski prozor koji pokriva." },
@@ -4386,9 +4386,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Od kod prihajajo podatki zemljevida?", a: "Vremenski sloji in pogoji mest se izračunajo iz podatkov numeričnih vremenskih modelov prek Open-Meteo; osnovni zemljevid je standardni vektorski zemljevid." },
     ],
     outlook: [
-      { q: "Kaj prikazuje 16-dnevni obet?", a: "Prikazuje toplotni zemljevid na ravni države za naslednjih 16 dni — dnevne najvišje, najnižje vrednosti, pogoje in možnost dežja — da primerjate dneve in regije z enim pogledom namesto enega kraja naenkrat." },
-      { q: "Ali lahko povežem na določeno državo in dan?", a: "Da. Obet uporablja povezave za deljenje, kot sta /outlook/<država> in /outlook/<država>/tomorrow, tako da je mogoče vsak pogled države in dneva shraniti ali deliti." },
-      { q: "Kako zanesljiv je daljni konec obetov?", a: "Kot pri vsaki podaljšani napovedi so prvi dnevi najbolj zanesljivi, zaupanje pa upada proti 16. dnevu. Bolj oddaljene dneve obravnavajte kot trend za načrtovanje, ne kot natančno napoved." },
+      { q: "Kaj prikazuje ta pogled?", a: "Prikazuje zemljevid vremena na ravni države, ki ga lahko preklapljate med temperaturo, padavinami, oblačnostjo in vetrom, ter trodnevno napoved — danes, jutri in pojutrišnjim — z najvišjimi, najnižjimi vrednostmi, pogoji in možnostjo dežja za vsak dan za celotno državo." },
+      { q: "Ali lahko povežem na določeno državo in dan?", a: "Da. Zemljevid uporablja povezave za deljenje, kot sta /weather-map-forecast/<država> in /weather-map-forecast/<država>/tomorrow, tako da je mogoče vsak pogled države in dneva shraniti ali deliti." },
+      { q: "Kako daleč sega napoved?", a: "Zemljevid in ploščice zajemajo naslednje tri dni — danes, jutri in pojutrišnjim. Za daljše obdobje uporabite dolgoročno napoved, za radar dežja v živo pa zemljevid vremena." },
     ],
     severe: [
       { q: "Od kod prihajajo uradna vremenska opozorila?", a: "Opozorila prihajajo od nacionalnih služb — DWD (Nemčija), NWS (ZDA), JMA (Japonska) in MeteoAlarm po vsej Evropi — z izpeljanimi signali drugod. Vsako opozorilo prikaže svojo resnost in časovno okno, ki ga pokriva." },
@@ -4449,9 +4449,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Kust kaardiandmed pärinevad?", a: "Ilmakihid ja linnade tingimused arvutatakse numbriliste ilmamudelite andmetest Open-Meteo kaudu; aluskaart on standardne vektorkaart." },
     ],
     outlook: [
-      { q: "Mida näitab 16 päeva väljavaade?", a: "See näitab riigiülest soojuskaarti järgmise 16 päeva kohta — päevased maksimumid, miinimumid, tingimused ja vihma tõenäosus — et võrrelda päevi ja piirkondi ühe pilguga, mitte ühte kohta korraga." },
-      { q: "Kas ma saan linkida kindlale riigile ja päevale?", a: "Jah. Väljavaade kasutab jagatavaid URL-e nagu /outlook/<riik> ja /outlook/<riik>/tomorrow, nii et iga riigi-ja-päeva vaadet saab salvestada või jagada." },
-      { q: "Kui usaldusväärne on väljavaate kauge ots?", a: "Nagu igas pikendatud prognoosis, on esimesed päevad kõige usaldusväärsemad ja usaldus väheneb 16. päeva poole. Käsitlege kaugemaid päevi planeerimistrendina, mitte täpse ennustusena." },
+      { q: "Mida see vaade näitab?", a: "See näitab riigiülest ilmakaarti, mille vahel saad lülitada temperatuuri, sademete, pilvisuse ja tuule vahel, ning kolme päeva prognoosi — täna, homme ja ülehomme — iga päeva maksimumide, miinimumide, tingimuste ja vihma tõenäosusega kogu riigi kohta." },
+      { q: "Kas ma saan linkida kindlale riigile ja päevale?", a: "Jah. Kaart kasutab jagatavaid URL-e nagu /weather-map-forecast/<riik> ja /weather-map-forecast/<riik>/tomorrow, nii et iga riigi-ja-päeva vaadet saab salvestada või jagada." },
+      { q: "Kui kaugele prognoos ulatub?", a: "Kaart ja plaadid katavad järgmised kolm päeva — täna, homme ja ülehomme. Pikema perioodi jaoks kasuta pikaajalist prognoosi ja reaalajas vihmaradari jaoks ilmakaarti." },
     ],
     severe: [
       { q: "Kust pärinevad ametlikud ilmahoiatused?", a: "Hoiatused pärinevad riiklikelt teenistustelt — DWD (Saksamaa), NWS (USA), JMA (Jaapan) ja MeteoAlarm üle kogu Euroopa — tuletatud signaalidega mujal. Iga hoiatus näitab oma raskusastet ja ajaakent, mida see katab." },
@@ -4512,9 +4512,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "No kurienes nāk kartes dati?", a: "Laika slāņi un pilsētu apstākļi tiek aprēķināti no skaitlisko laika modeļu datiem, izmantojot Open-Meteo; bāzes karte ir standarta vektorkarte." },
     ],
     outlook: [
-      { q: "Ko rāda 16 dienu perspektīva?", a: "Tā rāda valsts mēroga siltumkarti nākamajām 16 dienām — ikdienas maksimumus, minimumus, apstākļus un lietus iespējamību — lai salīdzinātu dienas un reģionus ar vienu skatienu, nevis vienu vietu reizē." },
-      { q: "Vai es varu izveidot saiti uz konkrētu valsti un dienu?", a: "Jā. Perspektīva izmanto kopīgojamus URL, piemēram, /outlook/<valsts> un /outlook/<valsts>/tomorrow, tā ka jebkuru valsts-un-dienas skatu var saglabāt vai kopīgot." },
-      { q: "Cik uzticams ir perspektīvas tālais gals?", a: "Tāpat kā jebkurā pagarinātā prognozē, pirmās dienas ir visuzticamākās, un uzticamība samazinās virzienā uz 16. dienu. Attieciet pret tālākajām dienām kā pret tendenci plānošanai, nevis precīzu prognozi." },
+      { q: "Ko rāda šis skats?", a: "Tas rāda valsts mēroga laika karti, kuru var pārslēgt starp temperatūru, nokrišņiem, mākoņainību un vēju, kā arī trīs dienu prognozi — šodien, rīt un parīt — ar katras dienas maksimumiem, minimumiem, apstākļiem un lietus iespējamību visai valstij." },
+      { q: "Vai es varu izveidot saiti uz konkrētu valsti un dienu?", a: "Jā. Karte izmanto kopīgojamus URL, piemēram, /weather-map-forecast/<valsts> un /weather-map-forecast/<valsts>/tomorrow, tā ka jebkuru valsts-un-dienas skatu var saglabāt vai kopīgot." },
+      { q: "Cik tālu sniedzas prognoze?", a: "Karte un elementi aptver nākamās trīs dienas — šodien, rīt un parīt. Ilgākam periodam izmantojiet ilgtermiņa prognozi, bet tiešraides lietus radaram — laika karti." },
     ],
     severe: [
       { q: "No kurienes nāk oficiālie laika brīdinājumi?", a: "Brīdinājumi nāk no nacionālajiem dienestiem — DWD (Vācija), NWS (ASV), JMA (Japāna) un MeteoAlarm visā Eiropā — ar atvasinātiem signāliem citur. Katrs brīdinājums rāda savu nopietnību un laika logu, ko tas aptver." },
@@ -4575,9 +4575,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Iš kur gaunami žemėlapio duomenys?", a: "Orų sluoksniai ir miestų sąlygos apskaičiuojami iš skaitinių orų modelių duomenų per Open-Meteo; pagrindinis žemėlapis yra standartinis vektorinis žemėlapis." },
     ],
     outlook: [
-      { q: "Ką rodo 16 dienų perspektyva?", a: "Ji rodo šalies masto šilumos žemėlapį artimiausioms 16 dienų — dienos maksimumus, minimumus, sąlygas ir lietaus tikimybę — kad palygintumėte dienas ir regionus vienu žvilgsniu, o ne po vieną vietą." },
-      { q: "Ar galiu susieti su konkrečia šalimi ir diena?", a: "Taip. Perspektyva naudoja bendrinamas nuorodas, tokias kaip /outlook/<šalis> ir /outlook/<šalis>/tomorrow, tad bet kokį šalies ir dienos vaizdą galima išsaugoti ar bendrinti." },
-      { q: "Kiek patikimas tolimas perspektyvos galas?", a: "Kaip ir bet kurioje pratęstoje prognozėje, pirmosios dienos patikimiausios, o pasitikėjimas mažėja link 16 dienos. Tolimesnes dienas laikykite planavimo tendencija, o ne tikslia prognoze." },
+      { q: "Ką rodo šis rodinys?", a: "Jis rodo šalies masto orų žemėlapį, kurį galite perjungti tarp temperatūros, kritulių, debesuotumo ir vėjo, taip pat trijų dienų prognozę — šiandien, rytoj ir poryt — su kiekvienos dienos maksimumais, minimumais, sąlygomis ir lietaus tikimybe visai šaliai." },
+      { q: "Ar galiu susieti su konkrečia šalimi ir diena?", a: "Taip. Žemėlapis naudoja bendrinamas nuorodas, tokias kaip /weather-map-forecast/<šalis> ir /weather-map-forecast/<šalis>/tomorrow, tad bet kokį šalies ir dienos vaizdą galima išsaugoti ar bendrinti." },
+      { q: "Kaip toli siekia prognozė?", a: "Žemėlapis ir kortelės apima artimiausias tris dienas — šiandien, rytoj ir poryt. Ilgesniam laikotarpiui naudokite ilgalaikę prognozę, o gyvam lietaus radarui — orų žemėlapį." },
     ],
     severe: [
       { q: "Iš kur gaunami oficialūs orų įspėjimai?", a: "Įspėjimai gaunami iš nacionalinių tarnybų — DWD (Vokietija), NWS (JAV), JMA (Japonija) ir MeteoAlarm visoje Europoje — su išvestais signalais kitur. Kiekvienas įspėjimas rodo savo rimtumą ir laiko langą, kurį apima." },
@@ -4638,9 +4638,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "D'on provenen les dades del mapa?", a: "Les capes meteorològiques i les condicions de les ciutats es calculen a partir de dades de models meteorològics numèrics mitjançant Open-Meteo; el mapa base és un mapa vectorial estàndard." },
     ],
     outlook: [
-      { q: "Què mostra la perspectiva a 16 dies?", a: "Mostra un mapa de calor a escala de país dels propers 16 dies — màxims, mínims, condicions i probabilitat de pluja diaris — per comparar dies i regions d'un cop d'ull en lloc d'un sol lloc alhora." },
-      { q: "Puc enllaçar a un país i dia concrets?", a: "Sí. La perspectiva utilitza URL per compartir com /outlook/<país> i /outlook/<país>/tomorrow, de manera que qualsevol vista de país i dia es pot desar o compartir." },
-      { q: "Com de fiable és l'extrem llunyà de la perspectiva?", a: "Com en qualsevol previsió estesa, els primers dies són els més fiables i la confiança disminueix cap al dia 16. Tracta els dies més llunyans com una tendència per planificar, no com una predicció precisa." },
+      { q: "Què mostra aquesta vista?", a: "Mostra un mapa del temps a escala de país que pots alternar entre temperatura, precipitació, núvols i vent, a més d'un pronòstic a tres dies —avui, demà i demà passat— amb els màxims, mínims, condicions i probabilitat de pluja de cada dia per a tot el país." },
+      { q: "Puc enllaçar a un país i dia concrets?", a: "Sí. El mapa utilitza URL per compartir com /weather-map-forecast/<país> i /weather-map-forecast/<país>/tomorrow, de manera que qualsevol vista de país i dia es pot desar o compartir." },
+      { q: "Fins on arriba el pronòstic?", a: "El mapa i les targetes cobreixen els propers tres dies —avui, demà i demà passat. Per a un horitzó més llarg, fes servir el pronòstic a llarg termini, i per a radar de pluja en directe, el mapa meteorològic." },
     ],
     severe: [
       { q: "D'on provenen els avisos meteorològics oficials?", a: "Els avisos provenen dels serveis nacionals — DWD (Alemanya), NWS (EUA), JMA (Japó) i MeteoAlarm arreu d'Europa — amb senyals derivats en altres llocs. Cada avís mostra la seva gravetat i la finestra temporal que cobreix." },
@@ -4701,9 +4701,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvaðan koma kortagögnin?", a: "Veðurlögin og aðstæður borga eru reiknuð úr gögnum tölulegra veðurlíkana gegnum Open-Meteo; grunnkortið er staðlað vigurkort." },
     ],
     outlook: [
-      { q: "Hvað sýna 16 daga horfurnar?", a: "Þær sýna landsdekkandi hitakort fyrir næstu 16 daga — dagleg hámörk, lágmörk, aðstæður og rigningarlíkur — til að bera saman daga og svæði með einu augnabliki í stað eins staðar í einu." },
-      { q: "Get ég tengt á tiltekið land og dag?", a: "Já. Horfurnar nota deilanlegar vefslóðir eins og /outlook/<land> og /outlook/<land>/tomorrow, svo hvaða lands-og-dags sýn sem er má vista eða deila." },
-      { q: "Hversu áreiðanlegur er fjarlægi endi horfanna?", a: "Eins og í öllum framlengdum spám eru fyrstu dagarnir áreiðanlegastir og öryggið minnkar í átt að degi 16. Meðhöndlaðu fjarlægari daga sem tilhneigingu til skipulagningar, ekki nákvæma forspá." },
+      { q: "Hvað sýnir þessi sýn?", a: "Hún sýnir landsdekkandi veðurkort sem þú getur skipt milli hita, úrkomu, skýja og vinds, ásamt þriggja daga spá — í dag, á morgun og hinn — með hámörkum, lágmörkum, aðstæðum og rigningarlíkum hvers dags fyrir allt landið." },
+      { q: "Get ég tengt á tiltekið land og dag?", a: "Já. Kortið notar deilanlegar vefslóðir eins og /weather-map-forecast/<land> og /weather-map-forecast/<land>/tomorrow, svo hvaða lands-og-dags sýn sem er má vista eða deila." },
+      { q: "Hversu langt fram nær spáin?", a: "Kortið og reitirnir ná yfir næstu þrjá daga — í dag, á morgun og hinn. Fyrir lengri tíma skaltu nota langtímaspána og fyrir rauntíma rigningarratsjá veðurkortið." },
     ],
     severe: [
       { q: "Hvaðan koma opinberar veðurviðvaranir?", a: "Viðvaranir koma frá innlendum stofnunum — DWD (Þýskaland), NWS (Bandaríkin), JMA (Japan) og MeteoAlarm um alla Evrópu — með leiddum merkjum annars staðar. Hver viðvörun sýnir alvarleika sinn og tímagluggann sem hún nær yfir." },
@@ -4764,9 +4764,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Harita verileri nereden gelir?", a: "Hava katmanları ve şehir koşulları, Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır; taban harita standart bir vektör haritasıdır." },
     ],
     outlook: [
-      { q: "16 günlük görünüm ne gösterir?", a: "Bir seferde tek bir yer yerine günleri ve bölgeleri tek bakışta karşılaştırmak için önümüzdeki 16 günün ülke çapında bir ısı haritasını gösterir — günlük en yüksek, en düşük değerler, koşullar ve yağmur olasılığı." },
-      { q: "Belirli bir ülke ve güne bağlantı verebilir miyim?", a: "Evet. Görünüm, /outlook/<ülke> ve /outlook/<ülke>/tomorrow gibi paylaşılabilir URL'ler kullanır; böylece herhangi bir ülke-ve-gün görünümü kaydedilebilir veya paylaşılabilir." },
-      { q: "Görünümün uzak ucu ne kadar güvenilirdir?", a: "Her uzatılmış tahminde olduğu gibi, ilk günler en güvenilirdir ve güven 16. güne doğru azalır. Daha uzak günleri planlama için bir eğilim olarak değerlendirin, kesin bir öngörü olarak değil." },
+      { q: "Bu görünüm ne gösterir?", a: "Sıcaklık, yağış, bulut ve rüzgâr arasında geçiş yapabileceğiniz ülke çapında bir hava durumu haritası ile üç günlük bir tahmini — bugün, yarın ve öbür gün — her günün en yüksek, en düşük değerleri, koşulları ve yağmur olasılığıyla tüm ülke için gösterir." },
+      { q: "Belirli bir ülke ve güne bağlantı verebilir miyim?", a: "Evet. Harita, /weather-map-forecast/<ülke> ve /weather-map-forecast/<ülke>/tomorrow gibi paylaşılabilir URL'ler kullanır; böylece herhangi bir ülke-ve-gün görünümü kaydedilebilir veya paylaşılabilir." },
+      { q: "Tahmin ne kadar ileriyi kapsar?", a: "Harita ve kartlar önümüzdeki üç günü kapsar — bugün, yarın ve öbür gün. Daha uzun bir ufuk için uzun vadeli tahmini, canlı yağmur radarı için hava haritasını kullanın." },
     ],
     severe: [
       { q: "Resmi hava uyarıları nereden gelir?", a: "Uyarılar ulusal servislerden gelir — DWD (Almanya), NWS (ABD), JMA (Japonya) ve Avrupa genelinde MeteoAlarm — başka yerlerde türetilmiş sinyallerle. Her uyarı ciddiyetini ve kapsadığı zaman penceresini gösterir." },
@@ -4827,9 +4827,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Dữ liệu bản đồ đến từ đâu?", a: "Các lớp thời tiết và điều kiện thành phố được tính từ dữ liệu mô hình thời tiết số qua Open-Meteo; bản đồ nền là bản đồ vector tiêu chuẩn." },
     ],
     outlook: [
-      { q: "Triển vọng 16 ngày cho thấy gì?", a: "Nó cho thấy một bản đồ nhiệt quy mô quốc gia của 16 ngày tới — các mức cao, thấp, điều kiện và khả năng mưa hằng ngày — để so sánh các ngày và vùng trong một cái nhìn thay vì từng địa điểm một." },
-      { q: "Tôi có thể liên kết đến một quốc gia và ngày cụ thể không?", a: "Có. Triển vọng dùng các URL chia sẻ như /outlook/<quốc-gia> và /outlook/<quốc-gia>/tomorrow, nên bất kỳ khung nhìn quốc-gia-và-ngày nào cũng có thể được lưu hoặc chia sẻ." },
-      { q: "Đầu xa của triển vọng đáng tin cậy đến mức nào?", a: "Như mọi dự báo mở rộng, những ngày đầu đáng tin cậy nhất và độ tin cậy giảm về phía ngày 16. Hãy coi những ngày xa hơn là một xu hướng để lập kế hoạch, không phải dự đoán chính xác." },
+      { q: "Chế độ xem này cho thấy gì?", a: "Nó cho thấy một bản đồ thời tiết quy mô quốc gia mà bạn có thể chuyển giữa nhiệt độ, lượng mưa, mây và gió, cùng một bản dự báo ba ngày — hôm nay, ngày mai và ngày kia — với các mức cao, thấp, điều kiện và khả năng mưa của mỗi ngày cho cả nước." },
+      { q: "Tôi có thể liên kết đến một quốc gia và ngày cụ thể không?", a: "Có. Bản đồ dùng các URL chia sẻ như /weather-map-forecast/<quốc-gia> và /weather-map-forecast/<quốc-gia>/tomorrow, nên bất kỳ khung nhìn quốc-gia-và-ngày nào cũng có thể được lưu hoặc chia sẻ." },
+      { q: "Dự báo xa đến mức nào?", a: "Bản đồ và các thẻ bao gồm ba ngày tới — hôm nay, ngày mai và ngày kia. Để có khoảng thời gian dài hơn, hãy dùng dự báo dài hạn, và để xem radar mưa trực tiếp, hãy dùng bản đồ thời tiết." },
     ],
     severe: [
       { q: "Cảnh báo thời tiết chính thức đến từ đâu?", a: "Cảnh báo đến từ các cơ quan quốc gia — DWD (Đức), NWS (Hoa Kỳ), JMA (Nhật Bản) và MeteoAlarm khắp châu Âu — với các tín hiệu suy ra ở nơi khác. Mỗi cảnh báo cho thấy mức nghiêm trọng và khung thời gian mà nó bao trùm." },
@@ -4890,9 +4890,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "地図データはどこから来ますか？", a: "気象レイヤーと都市の状況は Open-Meteo 経由の数値気象モデルデータから計算されます。ベースマップは標準的なベクター地図です。" },
     ],
     outlook: [
-      { q: "16 日の見通しは何を示しますか？", a: "今後 16 日の国規模のヒートマップ——日別の最高・最低・状況・降水確率——を示し、一度に 1 地点ではなく、日と地域を一目で比較できます。" },
-      { q: "特定の国と日にリンクできますか？", a: "はい。見通しは /outlook/<国> や /outlook/<国>/tomorrow のような共有可能な URL を使うので、任意の国と日のビューを保存・共有できます。" },
-      { q: "見通しの遠い端はどのくらい信頼できますか？", a: "どの延長予報でも、最初の数日が最も信頼でき、信頼度は 16 日目に向かって下がります。より遠い日は計画のための傾向として扱い、正確な予測とはしないでください。" },
+      { q: "このビューは何を示しますか？", a: "気温・降水・雲・風を切り替えられる国規模の天気マップに加え、3日間予報——今日・明日・明後日——を、各日の最高・最低・状況・降水確率とともに国全体で示します。" },
+      { q: "特定の国と日にリンクできますか？", a: "はい。マップは /weather-map-forecast/<国> や /weather-map-forecast/<国>/tomorrow のような共有可能な URL を使うので、任意の国と日のビューを保存・共有できます。" },
+      { q: "予報はどのくらい先まで届きますか？", a: "マップとカードは今後3日間——今日・明日・明後日——を対象とします。より長い期間には長期予報を、リアルタイムの雨レーダーには天気マップをお使いください。" },
     ],
     severe: [
       { q: "公式の気象警報はどこから来ますか？", a: "警報は各国機関——DWD（ドイツ）、NWS（米国）、JMA（日本）、欧州全域の MeteoAlarm——から来て、他の地域では派生シグナルを用います。各警報は深刻度と対象とする時間帯を示します。" },
@@ -4953,9 +4953,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "地图数据来自哪里？", a: "气象图层和城市状况由通过 Open-Meteo 的数值天气模式数据计算；底图为标准矢量地图。" },
     ],
     outlook: [
-      { q: "16 天展望显示什么？", a: "它显示未来 16 天的全国范围热力图——每日最高、最低值、天气状况和降雨概率——让你一眼比较不同日期和地区，而非一次只看一个地点。" },
-      { q: "我可以链接到特定的国家和日期吗？", a: "可以。展望使用可分享的网址，如 /outlook/<国家> 和 /outlook/<国家>/tomorrow，因此任意国家与日期的视图都可保存或分享。" },
-      { q: "展望的远端有多可靠？", a: "与任何延伸预报一样，最初几天最可靠，置信度向第 16 天下降。请把更远的日子当作用于规划的趋势，而非精确预测。" },
+      { q: "此视图显示什么？", a: "它显示一张可在气温、降水、云和风之间切换的全国范围天气地图，以及一份三天预报——今天、明天和后天——含每天面向全国的最高、最低值、天气状况和降雨概率。" },
+      { q: "我可以链接到特定的国家和日期吗？", a: "可以。地图使用可分享的网址，如 /weather-map-forecast/<国家> 和 /weather-map-forecast/<国家>/tomorrow，因此任意国家与日期的视图都可保存或分享。" },
+      { q: "预报能提前到多久？", a: "地图与卡片覆盖未来三天——今天、明天和后天。若需更长时段，请使用长期预报；若需实时降雨雷达，请使用天气地图。" },
     ],
     severe: [
       { q: "官方气象预警来自哪里？", a: "预警来自各国机构——DWD（德国）、NWS（美国）、JMA（日本）以及覆盖全欧洲的 MeteoAlarm——其他地区则使用派生信号。每条预警都显示其严重程度和所覆盖的时间窗。" },
@@ -5016,9 +5016,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "지도 데이터는 어디에서 오나요?", a: "기상 레이어와 도시 상태는 Open-Meteo를 통한 수치예보모델 데이터로 계산됩니다; 기본 지도는 표준 벡터 지도입니다." },
     ],
     outlook: [
-      { q: "16일 전망은 무엇을 보여 주나요?", a: "한 번에 한 장소가 아니라 날짜와 지역을 한눈에 비교하기 위해, 앞으로 16일의 국가 규모 히트맵 — 일별 최고·최저값, 상태, 강수 확률 — 을 보여 줍니다." },
-      { q: "특정 나라와 날짜로 링크할 수 있나요?", a: "네. 전망은 /outlook/<나라> 및 /outlook/<나라>/tomorrow 같은 공유 가능한 URL을 사용하므로, 어떤 나라·날짜 보기든 저장하거나 공유할 수 있습니다." },
-      { q: "전망의 먼 끝은 얼마나 신뢰할 수 있나요?", a: "여느 연장 예보와 마찬가지로 처음 며칠이 가장 신뢰할 만하고, 신뢰도는 16일째로 갈수록 낮아집니다. 더 먼 날은 계획을 위한 추세로 여기고, 정확한 예측으로 삼지 마세요." },
+      { q: "이 보기는 무엇을 보여 주나요?", a: "기온·강수·구름·바람을 전환할 수 있는 국가 규모의 날씨 지도와 함께, 3일 예보 — 오늘·내일·모레 — 를 각 날의 최고·최저값, 상태, 강수 확률과 함께 나라 전체에 대해 보여 줍니다." },
+      { q: "특정 나라와 날짜로 링크할 수 있나요?", a: "네. 지도는 /weather-map-forecast/<나라> 및 /weather-map-forecast/<나라>/tomorrow 같은 공유 가능한 URL을 사용하므로, 어떤 나라·날짜 보기든 저장하거나 공유할 수 있습니다." },
+      { q: "예보는 얼마나 먼 미래까지 다루나요?", a: "지도와 카드는 앞으로 3일 — 오늘·내일·모레 — 을 다룹니다. 더 긴 기간에는 장기 예보를, 실시간 강수 레이더에는 날씨 지도를 사용하세요." },
     ],
     severe: [
       { q: "공식 기상 경보는 어디에서 오나요?", a: "경보는 국가 기관 — DWD(독일), NWS(미국), JMA(일본) 및 유럽 전역의 MeteoAlarm — 에서 오며, 다른 지역에서는 파생 신호를 사용합니다. 각 경보는 심각도와 그것이 다루는 시간 창을 표시합니다." },
@@ -5079,9 +5079,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "من أين تأتي بيانات الخريطة؟", a: "تُحسب طبقات الطقس وأحوال المدن من بيانات نماذج الطقس العددية عبر Open-Meteo؛ وخريطة الأساس خريطة متجهية قياسية." },
     ],
     outlook: [
-      { q: "ماذا يعرض توقّع الـ16 يومًا؟", a: "يعرض خريطة حرارية على مستوى بلد للأيام الـ16 القادمة — القيم اليومية العظمى والصغرى والأحوال واحتمال المطر — لمقارنة الأيام والمناطق بنظرة واحدة بدلًا من مكان واحد في كل مرة." },
-      { q: "هل يمكنني الربط ببلد ويوم محددين؟", a: "نعم. يستخدم التوقّع روابط قابلة للمشاركة مثل /outlook/<البلد> و/outlook/<البلد>/tomorrow، فيمكن حفظ أي عرض لبلد ويوم أو مشاركته." },
-      { q: "ما مدى موثوقية الطرف البعيد من التوقّع؟", a: "كما في أي توقّع ممتد، تكون الأيام الأولى الأكثر موثوقية وتقل الثقة نحو اليوم 16. عامِل الأيام الأبعد كاتجاه للتخطيط، لا كتنبؤ دقيق." },
+      { q: "ماذا يعرض هذا العرض؟", a: "يعرض خريطة طقس على مستوى بلد يمكنك التبديل فيها بين الحرارة والهطول والغيوم والرياح، إضافةً إلى توقّع لثلاثة أيام — اليوم وغدًا وبعد غد — مع القيم العظمى والصغرى والأحوال واحتمال المطر لكل يوم للبلد كله." },
+      { q: "هل يمكنني الربط ببلد ويوم محددين؟", a: "نعم. تستخدم الخريطة روابط قابلة للمشاركة مثل /weather-map-forecast/<البلد> و/weather-map-forecast/<البلد>/tomorrow، فيمكن حفظ أي عرض لبلد ويوم أو مشاركته." },
+      { q: "إلى أي مدى تمتد التوقعات؟", a: "تغطي الخريطة والبطاقات الأيام الثلاثة القادمة — اليوم وغدًا وبعد غد. للحصول على مدى أطول استخدم التوقعات طويلة المدى، ولرادار المطر المباشر استخدم خريطة الطقس." },
     ],
     severe: [
       { q: "من أين تأتي تحذيرات الطقس الرسمية؟", a: "تأتي التحذيرات من الهيئات الوطنية — DWD (ألمانيا) وNWS (الولايات المتحدة) وJMA (اليابان) وMeteoAlarm في أنحاء أوروبا — مع إشارات مشتقة في أماكن أخرى. يعرض كل تحذير شدّته والنافذة الزمنية التي يغطيها." },
@@ -5142,9 +5142,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "داده‌های نقشه از کجا می‌آیند؟", a: "لایه‌های هوا و شرایط شهرها از داده‌های مدل‌های عددی هواشناسی از طریق Open-Meteo محاسبه می‌شوند؛ نقشه پایه یک نقشه برداریِ استاندارد است." },
     ],
     outlook: [
-      { q: "چشم‌انداز 16 روزه چه نشان می‌دهد؟", a: "یک نقشه گرمایی در مقیاس کشور از 16 روز آینده — بیشینه‌ها، کمینه‌ها، شرایط و احتمال باران روزانه — نشان می‌دهد تا روزها و مناطق را به‌جای یک مکان در هر بار، با یک نگاه مقایسه کنید." },
-      { q: "آیا می‌توانم به یک کشور و روز مشخص پیوند بدهم؟", a: "بله. چشم‌انداز از نشانی‌های قابل‌اشتراک مانند /outlook/<کشور> و /outlook/<کشور>/tomorrow بهره می‌برد، تا هر نمای کشور-و-روز ذخیره یا به اشتراک گذاشته شود." },
-      { q: "انتهای دور چشم‌انداز چقدر قابل‌اعتماد است؟", a: "مانند هر پیش‌بینی گسترش‌یافته، چند روز نخست قابل‌اعتمادترین‌اند و اطمینان به سوی روز 16 کاهش می‌یابد. روزهای دورتر را یک روند برای برنامه‌ریزی بدانید، نه یک پیش‌گویی دقیق." },
+      { q: "این نما چه نشان می‌دهد؟", a: "یک نقشه هوای در مقیاس کشور را نشان می‌دهد که می‌توانید میان دما، بارش، ابر و باد جابه‌جا کنید، به‌همراه یک پیش‌بینی سه‌روزه — امروز، فردا و پس‌فردا — با بیشینه‌ها، کمینه‌ها، شرایط و احتمال باران هر روز برای کل کشور." },
+      { q: "آیا می‌توانم به یک کشور و روز مشخص پیوند بدهم؟", a: "بله. نقشه از نشانی‌های قابل‌اشتراک مانند /weather-map-forecast/<کشور> و /weather-map-forecast/<کشور>/tomorrow بهره می‌برد، تا هر نمای کشور-و-روز ذخیره یا به اشتراک گذاشته شود." },
+      { q: "پیش‌بینی تا چه اندازه به جلو می‌رود؟", a: "نقشه و کارت‌ها سه روز آینده — امروز، فردا و پس‌فردا — را پوشش می‌دهند. برای بازه بلندتر از پیش‌بینی بلندمدت و برای رادار زنده باران از نقشه هوا استفاده کنید." },
     ],
     severe: [
       { q: "هشدارهای رسمی هوا از کجا می‌آیند؟", a: "هشدارها از سازمان‌های ملی می‌آیند — DWD (آلمان)، NWS (آمریکا)، JMA (ژاپن) و MeteoAlarm در سراسر اروپا — با سیگنال‌های مشتق‌شده در جاهای دیگر. هر هشدار شدت و بازه زمانی‌ای را که پوشش می‌دهد نشان می‌دهد." },

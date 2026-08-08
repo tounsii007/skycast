@@ -30,7 +30,7 @@ export const HOME_HUBS: HubLink[] = [
   { href: "/severe-weather", label: "Severe weather alerts", desc: "Official warnings for storms and extremes" },
   { href: "/weather-map", label: "Live weather radar", desc: "Rain, wind, temperature and cloud layers" },
   { href: "/hourly-weather", label: "Hourly forecast", desc: "48-hour hour-by-hour outlook" },
-  { href: "/weather-map-forecast", label: "16-day outlook", desc: "Two-week trend for any location" },
+  { href: "/weather-map-forecast", label: "Country forecast map", desc: "National weather map with a 3-day forecast" },
   { href: "/long-range-forecast", label: "Long-range forecast", desc: "Seasonal and monthly weather signals" },
   { href: "/best-weather-for-hiking", label: "Best weather now", desc: "Where it's ideal for hiking, running, cycling…" },
   { href: "/travel-weather", label: "Travel weather", desc: "Trip-ready forecasts for popular destinations" },
@@ -43,13 +43,13 @@ export const HOME_HUBS: HubLink[] = [
  *  own view. All targets are indexable. */
 export const VIEW_RELATED: Record<string, LinkItem[]> = {
   hourly: [
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/long-range-forecast", label: "Long-range forecast" },
     { href: "/weather-map", label: "Live radar map" },
     { href: "/severe-weather", label: "Severe weather" },
   ],
   longrange: [
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/climate", label: "Climate averages" },
     { href: "/weather-map", label: "Live radar map" },
@@ -63,26 +63,26 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   map: [
     { href: "/severe-weather", label: "Severe weather" },
     { href: "/hourly-weather", label: "Hourly forecast" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/aviation-weather", label: "Aviation weather" },
   ],
   severe: [
     { href: "/weather-map", label: "Live radar map" },
     { href: "/aviation-weather", label: "Aviation weather" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/hourly-weather", label: "Hourly forecast" },
   ],
   aviation: [
     { href: "/weather-map", label: "Live radar map" },
     { href: "/severe-weather", label: "Severe weather" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/hourly-weather", label: "Hourly forecast" },
   ],
   climate: [
     { href: "/best-time-to-visit", label: "Best time to visit" },
     { href: "/weather-history", label: "Weather history" },
     { href: "/weather-countries", label: "Weather by country" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
   ],
   pollen: [
     { href: "/air-quality", label: "Air quality" },
@@ -110,7 +110,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   ],
   history: [
     { href: "/climate", label: "Climate averages" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/long-range-forecast", label: "Long-range forecast" },
     { href: "/hourly-weather", label: "Hourly forecast" },
   ],
@@ -123,7 +123,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   copilot: [
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/weather-map", label: "Live radar map" },
-    { href: "/weather-map-forecast", label: "16-day outlook" },
+    { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/travel-weather", label: "Travel weather" },
   ],
   pro: [

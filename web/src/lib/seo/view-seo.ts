@@ -1025,45 +1025,46 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   },
   outlook: {
     app: {
-      name: "16-Day Country Outlook",
+      name: "Country Weather Forecast Map",
       path: "/weather-map-forecast",
       description:
-        "A country-wide 16-day weather outlook: daily highs, lows, conditions and rain chance as a shareable heatmap for any country and day.",
+        "An interactive country-wide weather map: temperature, precipitation, cloud and wind overlays with a today / tomorrow / day-after selector and a three-day forecast — highs, lows, conditions and rain chance — for any country, with shareable per-country, per-day URLs.",
       features: [
-        "Country-wide 16-day heatmap",
-        "Daily highs, lows & conditions",
-        "Rain chance per day",
+        "Country-wide interactive weather map",
+        "Temperature, rain, cloud & wind overlays",
+        "Today, tomorrow & day-after selector",
+        "3-day forecast: highs, lows & rain chance",
         "Shareable per-country, per-day URLs",
       ],
     },
     intro: {
       en: {
-        lead: "The outlook view gives a whole country's next 16 days at a glance — a heatmap of daily highs, lows, conditions and rain chance, with a shareable URL for each country and day. It is the view for deciding when and where a trip works, not just what today holds. Three themes:",
+        lead: "The forecast-map view shows a whole country's weather on one interactive map — switch between temperature, precipitation, cloud and wind, step through today, tomorrow and the day after, and read a three-day forecast for the country below. Each country and day has its own shareable URL. Three themes:",
         groups: [
-          { label: "16-day heatmap", text: "The fortnight ahead laid out as a colour heatmap, so warm and cold spells across the country jump out immediately." },
-          { label: "Daily detail", text: "Highs, lows, conditions and rain chance for each day, without losing the big picture." },
-          { label: "Shareable links", text: "Each country and day has its own URL (e.g. /outlook/<country>/tomorrow), so a specific outlook can be bookmarked or sent." },
+          { label: "Country map & overlays", text: "The whole country as one map, with temperature, rain, cloud and wind overlays you can switch between to see the pattern at a glance." },
+          { label: "Three-day forecast", text: "Highs, lows, conditions and rain chance for today, tomorrow and the day after — the map and the cards move together as you change the day." },
+          { label: "Shareable links", text: "Each country and day has its own URL (e.g. /weather-map-forecast/<country>/tomorrow), so a specific map can be bookmarked or sent." },
         ],
       },
       de: {
-        lead: "Die Outlook-Ansicht zeigt die nächsten 16 Tage eines ganzen Landes auf einen Blick — eine Heatmap aus täglichen Höchst-, Tiefstwerten, Bedingungen und Regenchance, mit teilbarer URL je Land und Tag. Es ist die Ansicht, um zu entscheiden, wann und wo eine Reise passt, nicht nur was heute ansteht. Drei Themen:",
+        lead: "Die Vorhersage-Karte zeigt das Wetter eines ganzen Landes auf einer interaktiven Karte — wechseln Sie zwischen Temperatur, Niederschlag, Wolken und Wind, blättern Sie durch heute, morgen und übermorgen und lesen Sie darunter die Drei-Tage-Vorhersage für das Land. Jedes Land und jeder Tag hat eine eigene teilbare URL. Drei Themen:",
         groups: [
-          { label: "16-Tage-Heatmap", text: "Die kommenden zwei Wochen als Farb-Heatmap, sodass warme und kalte Phasen im ganzen Land sofort auffallen." },
-          { label: "Tagesdetail", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance je Tag, ohne das Gesamtbild zu verlieren." },
-          { label: "Teilbare Links", text: "Jedes Land und jeder Tag hat eine eigene URL (z. B. /outlook/<land>/tomorrow), sodass ein bestimmter Ausblick gespeichert oder gesendet werden kann." },
+          { label: "Landeskarte & Ebenen", text: "Das ganze Land als eine Karte, mit umschaltbaren Ebenen für Temperatur, Regen, Wolken und Wind, sodass das Muster auf einen Blick sichtbar wird." },
+          { label: "Drei-Tage-Vorhersage", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance für heute, morgen und übermorgen — Karte und Kacheln wechseln gemeinsam, wenn Sie den Tag ändern." },
+          { label: "Teilbare Links", text: "Jedes Land und jeder Tag hat eine eigene URL (z. B. /weather-map-forecast/<land>/tomorrow), sodass eine bestimmte Karte gespeichert oder gesendet werden kann." },
         ],
       },
     },
     faq: {
       en: [
-        { q: "What does the 16-day outlook show?", a: "It shows a country-wide heatmap of the next 16 days — daily highs, lows, conditions and rain chance — so you can compare days and regions at a glance rather than one location at a time." },
-        { q: "Can I link to a specific country and day?", a: "Yes. The outlook uses shareable URLs like /outlook/<country> and /outlook/<country>/tomorrow, so any country-and-day view can be bookmarked or shared." },
-        { q: "How reliable is the far end of the outlook?", a: "As with any extended forecast, the first days are most reliable and confidence decreases toward day 16. Treat the later days as a trend for planning rather than a precise prediction." },
+        { q: "What does this view show?", a: "It shows a country-wide weather map you can switch between temperature, precipitation, cloud and wind, plus a three-day forecast — today, tomorrow and the day after — with each day's highs, lows, conditions and rain chance for the whole country." },
+        { q: "Can I link to a specific country and day?", a: "Yes. The map uses shareable URLs like /weather-map-forecast/<country> and /weather-map-forecast/<country>/tomorrow, so any country-and-day view can be bookmarked or shared." },
+        { q: "How far ahead does the forecast go?", a: "The map and cards cover the next three days — today, tomorrow and the day after. For a longer horizon use the long-range forecast, and for live rain radar use the weather map." },
       ],
       de: [
-        { q: "Was zeigt der 16-Tage-Ausblick?", a: "Er zeigt eine landesweite Heatmap der nächsten 16 Tage — tägliche Höchst-, Tiefstwerte, Bedingungen und Regenchance — sodass Sie Tage und Regionen auf einen Blick vergleichen können statt einen Ort nach dem anderen." },
-        { q: "Kann ich auf ein bestimmtes Land und einen Tag verlinken?", a: "Ja. Der Ausblick nutzt teilbare URLs wie /outlook/<land> und /outlook/<land>/tomorrow, sodass jede Land-und-Tag-Ansicht gespeichert oder geteilt werden kann." },
-        { q: "Wie zuverlässig ist das ferne Ende des Ausblicks?", a: "Wie bei jeder erweiterten Vorhersage sind die ersten Tage am zuverlässigsten und die Sicherheit nimmt zu Tag 16 hin ab. Behandeln Sie die späteren Tage als Trend zur Planung, nicht als präzise Vorhersage." },
+        { q: "Was zeigt diese Ansicht?", a: "Sie zeigt eine landesweite Wetterkarte, die Sie zwischen Temperatur, Niederschlag, Wolken und Wind umschalten können, dazu eine Drei-Tage-Vorhersage — heute, morgen und übermorgen — mit Höchst-, Tiefstwerten, Bedingungen und Regenchance je Tag für das ganze Land." },
+        { q: "Kann ich auf ein bestimmtes Land und einen Tag verlinken?", a: "Ja. Die Karte nutzt teilbare URLs wie /weather-map-forecast/<land> und /weather-map-forecast/<land>/tomorrow, sodass jede Land-und-Tag-Ansicht gespeichert oder geteilt werden kann." },
+        { q: "Wie weit reicht die Vorhersage?", a: "Karte und Kacheln decken die nächsten drei Tage ab — heute, morgen und übermorgen. Für einen längeren Zeitraum nutzen Sie die Langfristprognose, für Live-Regenradar die Wetterkarte." },
       ],
     },
   },

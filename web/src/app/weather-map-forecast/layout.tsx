@@ -12,8 +12,8 @@ const hub = localizedViewMetadata({
   titleKey: "page.outlookTitle",
   descKey: "page.outlookDesc",
   path: "/weather-map-forecast",
-  ogEyebrow: "16-Day Outlook",
-  ogSubtitle: "Highs · lows · rain chance · heatmap",
+  ogEyebrow: "Weather Forecast Map",
+  ogSubtitle: "Temperature · rain · wind · 3-day forecast",
 });
 
 export const metadata: Metadata = {

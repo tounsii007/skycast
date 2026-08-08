@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     path: `/weather-map-forecast/${cc.toLowerCase()}`,
     titleFor: (l) => interp(tstr(l, "outlook.countryTitle"), { country: localizedCountry(cc, l, countryName(cc)) }),
     descFor: (l) => interp(tstr(l, "outlook.countryDesc"), { country: localizedCountry(cc, l, countryName(cc)) }),
-    ogEyebrow: "16-Day Outlook",
-    ogSubtitle: "Country-wide two-week trend",
+    ogEyebrow: "Weather Forecast Map",
+    ogSubtitle: "Country-wide map & 3-day forecast",
   });
 }
 
@@ -70,8 +70,8 @@ export default async function OutlookPage({
           /16-day-forecast/<cc> is genuinely unique crawlable content, not a title-only duplicate. */}
       {country ? (
         <header className="mb-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{`${country} — 16-Day Weather Outlook`}</h1>
-          <p className="mt-0.5 text-sm text-ink-soft">{`A country-wide, day-by-day temperature and rain-chance heatmap for ${country} over the next two weeks.`}</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{`${country} — Weather Map & Forecast`}</h1>
+          <p className="mt-0.5 text-sm text-ink-soft">{`An interactive country-wide weather map for ${country} — temperature, rain, wind and cloud, with a day-by-day forecast for today, tomorrow and the day after.`}</p>
         </header>
       ) : (
         <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
