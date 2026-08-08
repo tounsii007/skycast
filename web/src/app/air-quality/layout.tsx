@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-// Crawlable "air quality" hub metadata (the head-term the per-city pages don't target).
-// The per-city /air-quality/<…> pages set their own metadata in their route.
-export const metadata = viewMetadata({
-  title: "Air Quality Index — Live Pollution & PM2.5 by City",
-  description:
-    "Live air quality for any city: the European Air Quality Index plus PM2.5, PM10, NO₂, O₃ and SO₂ levels, a plain-language health read and the 24-hour trend.",
+// English x-default for the /air-quality HUB. Same builder as the localized /<lang>/air-quality twins →
+// reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/air-quality). The
+// per-city /air-quality/<…> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "air-quality",
+  lang: "en",
+  titleKey: "page.airQualityTitle",
+  descKey: "page.airQualityDesc",
   path: "/air-quality",
-  og: { eyebrow: "Air Quality", title: "Air quality index", subtitle: "EAQI · PM2.5 · health read · 24-h trend" },
+  ogEyebrow: "Air Quality",
+  ogSubtitle: "EAQI · PM2.5 · health read · 24-h trend",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-// Crawlable "pollen forecast" hub metadata (the head-term landing the per-city pages
-// don't target). The per-city /pollen/<…> pages set their own metadata in their route.
-export const metadata = viewMetadata({
-  title: "Pollen Forecast — Grass, Birch & Ragweed Allergy Outlook",
-  description:
-    "Today's pollen count and the multi-day allergy outlook for anywhere in Europe: grass, birch, alder, mugwort, ragweed and olive pollen with a clear low-to-high risk.",
+// English x-default for the /pollen HUB. Same builder as the localized /<lang>/pollen twins →
+// reciprocal hreflang cluster (x-default + en + every natively translated /<lang>/pollen). The
+// per-city /pollen/<…> pages set their own metadata (they override this layout).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "pollen",
+  lang: "en",
+  titleKey: "page.pollenTitle",
+  descKey: "page.pollenDesc",
   path: "/pollen",
-  og: { eyebrow: "Pollen & Allergy", title: "Pollen forecast", subtitle: "Grass · birch · ragweed · risk & outlook" },
+  ogEyebrow: "Pollen & Allergy",
+  ogSubtitle: "Grass · birch · ragweed · risk & outlook",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

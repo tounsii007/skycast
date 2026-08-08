@@ -26,7 +26,7 @@ vi.mock("@/lib/db/seo", () => ({
 
 import {
   sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount,
-  CHUNK,
+  CHUNK, STATIC,
 } from "./sitemap-source";
 import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
@@ -110,6 +110,32 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
       expect(h["ja"]).toBe(`${URL}/ja${path}`);
     },
   );
+
+  // /air-quality and /pollen: fully-localized hub roots (33/33) whose EN layout now uses
+  // localizedViewMetadata. They were absent from the sitemap entirely; now listed in STATIC and,
+  // via LOCALIZED_STATIC_HUBS, carrying the full reciprocal cluster. The exact-match rule wins over
+  // the "/air-quality/" & "/pollen/" per-city GLOBAL_CITY_VERTICALS prefix rule (bare hub, no segment).
+  it.each(["/air-quality", "/pollen"])(
+    "fully-localized hub root %s is in STATIC and carries the full pathHreflang cluster",
+    async (path) => {
+      expect(STATIC.map((s) => s.path)).toContain(path);
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(h).not.toBeNull();
+      expect(h["x-default"]).toBe(`${URL}${path}`);
+      expect(h["en"]).toBe(`${URL}${path}`);
+      expect(h["de"]).toBe(`${URL}/de${path}`);
+      expect(h["ja"]).toBe(`${URL}/ja${path}`);
+    },
+  );
+
+  // Guard the boundary: the bare /air-quality hub must NOT be captured by the /air-quality-history/
+  // rule, and the per-city /air-quality/<…> form still resolves via the global-vertical prefix rule.
+  it("bare /air-quality hub is distinct from its per-city and -history forms", async () => {
+    const hub = (await sitemapHreflang("/air-quality", URL))!;
+    expect(hub["x-default"]).toBe(`${URL}/air-quality`);
+    const city = (await sitemapHreflang("/air-quality/romania/bucharest", URL))!;
+    expect(city["x-default"]).toBe(`${URL}/air-quality/romania/bucharest`);
+  });
 
   // Secondary per-city verticals with global coverage: each emits the full uniform cluster on-page
   // and has a localized twin, but shipped with null sitemap hreflang until now.

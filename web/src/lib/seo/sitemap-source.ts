@@ -74,6 +74,8 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/aviation-weather", priority: 0.6 },
   { path: "/severe-weather", priority: 0.6 },
   { path: "/long-range-forecast", priority: 0.6 },
+  { path: "/air-quality", priority: 0.7 },
+  { path: "/pollen", priority: 0.7 },
   { path: "/about", priority: 0.5 },
   { path: "/weather-countries", priority: 0.6 },
   { path: "/weather-cities", priority: 0.7 },
@@ -400,6 +402,10 @@ export async function localizableSet(): Promise<Set<string>> {
 //   (Their per-city DETAIL pages are still handled by the rules inside sitemapHreflang, which gate on
 //   each family's own translated-locale set — those rules only match paths WITH extra segments, so
 //   they never intercept these bare hubs, which the exact-match check below resolves first.)
+//   Likewise /air-quality and /pollen: their EN hub layout now uses localizedViewMetadata (33/33
+//   translated) and both were ADDED to the STATIC list above, so the hub root is now emitted as a
+//   sitemap <url> carrying this full cluster. The exact-match here wins over the "/air-quality/" and
+//   "/pollen/" per-city GLOBAL_CITY_VERTICALS prefix rule below (bare hub has no trailing segment).
 const LOCALIZED_STATIC_HUBS = new Set<string>([
   "/weather-map",
   "/weather-map-forecast",
@@ -410,6 +416,8 @@ const LOCALIZED_STATIC_HUBS = new Set<string>([
   "/weather-history",
   "/flood-risk",
   "/river-weather",
+  "/air-quality",
+  "/pollen",
   "/hourly-weather",
   "/aviation-weather",
   "/severe-weather",
