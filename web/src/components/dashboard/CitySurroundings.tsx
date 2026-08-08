@@ -18,7 +18,7 @@
 // ≥ 30k (lib/nearby-pool). Sub-30k villages/suburbs only appear once the Postgres
 // place store is reachable; here the "surroundings" are the nearest real towns.
 import { useEffect, useMemo, useState } from "react";
-import { MapPin } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -159,7 +159,7 @@ export function CitySurroundings() {
                 }}
                 className="inset-surface inline-flex items-center gap-1.5 rounded-full py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
               >
-                <MapPin className="size-3 opacity-60" />
+                <Flag code={d.countryCode} className="-ms-0.5" />
                 {cityName}
                 {temp != null && (
                   <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
