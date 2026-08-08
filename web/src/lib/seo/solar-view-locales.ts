@@ -179,7 +179,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Quanta electricitat produiran avui els meus panells solars?",
-        "a": "La pàgina mostra la producció prevista avui en kWh per kWp de potència instal·lada — la xifra estàndard de «producció específica». Multiplica-la per la mida de la teva instal·lació (per exemple, una teulada de 6 kWp) per estimar els teus kWh. Es modela a partir de la irradiància en directe per a una instal·lació fixa amb orientació òptima a un performance ratio típic, així que tracta-la com una estimació ben fonamentada, no com una lectura del comptador."
+        "a": "La pàgina mostra la producció prevista avui en kWh per kWp de potència instal·lada — la xifra estàndard de «producció específica». Multiplica-la per la mida de la teva instal·lació (per exemple, una teulada de 6 kWp) per estimar els teus kWh. Es modela a partir de la irradiància en directe per a una instal·lació fixa amb orientació òptima amb un coeficient de rendiment típic, així que tracta-la com una estimació ben fonamentada, no com una lectura del comptador."
       },
       {
         "q": "Què són l'índex de cel serè i la pèrdua per núvols?",
@@ -216,7 +216,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Câtă electricitate vor produce astăzi panourile mele solare?",
-        "a": "Pagina afișează producția estimată astăzi în kWh per kWp de putere instalată — cifra standard a «producției specifice». Înmulțește-o cu dimensiunea instalației tale (de exemplu, un acoperiș de 6 kWp) pentru a-ți estima kWh. Este modelată pe baza iradianței în timp real pentru o instalație fixă orientată optim la un performance ratio tipic, așa că tratează-o ca pe o estimare bine fundamentată, nu ca pe o citire de contor."
+        "a": "Pagina afișează producția estimată astăzi în kWh per kWp de putere instalată — cifra standard a «producției specifice». Înmulțește-o cu dimensiunea instalației tale (de exemplu, un acoperiș de 6 kWp) pentru a-ți estima kWh. Este modelată pe baza iradianței în timp real pentru o instalație fixă orientată optim la un raport de performanță (performance ratio) tipic, așa că tratează-o ca pe o estimare bine fundamentată, nu ca pe o citire de contor."
       },
       {
         "q": "Ce sunt indicele de cer senin și pierderea din cauza norilor?",
@@ -446,7 +446,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Milloin aurinkosähköä kannattaa käyttää tänään?",
-        "a": "Parhaan ikkunan luku korostaa yhtenäiset huipputehon tunnit — jakson, jolloin ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
+        "a": "Parhaan ikkunan luku korostaa yhtenäiset huipputehon tunnit — jakson, jolloin kannattaa ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
       },
       {
         "q": "Mistä aurinkotiedot ovat peräisin?",
@@ -501,7 +501,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Самопотребление",
-          "text": "Час пиковой мощности и лучшее непрерывное окно, чтобы запитать зарядку EV, стиральную машину или бойлер напрямую от солнца, а не от сети."
+          "text": "Час пиковой мощности и лучшее непрерывное окно, чтобы запитать зарядку электромобиля, стиральную машину или бойлер напрямую от солнца, а не от сети."
         },
         {
           "label": "Наукастинг и прогноз",
@@ -520,7 +520,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Когда сегодня лучше всего использовать солнечную энергию?",
-        "a": "Показатель лучшего окна выделяет непрерывные часы пиковой мощности — период, чтобы запитать зарядку EV, посудомоечную или стиральную машину либо бойлер напрямую от ваших панелей и максимизировать самопотребление вместо забора энергии из сети."
+        "a": "Показатель лучшего окна выделяет непрерывные часы пиковой мощности — период, чтобы запитать зарядку электромобиля, посудомоечную или стиральную машину либо бойлер напрямую от ваших панелей и максимизировать самопотребление вместо забора энергии из сети."
       },
       {
         "q": "Откуда берутся данные о солнечной генерации?",
@@ -586,11 +586,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kolik elektřiny dnes moje solární panely vyrobí?",
-        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu — standardní údaj „měrného výnosu”. Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
+        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu — standardní údaj „měrného výnosu\". Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
       },
       {
         "q": "Co je index jasné oblohy a ztráta oblačností?",
-        "a": "Index jasné oblohy porovnává skutečné ozáření s tím, co by ve stejném okamžiku dodala zcela jasná obloha. „Ztráta oblačností” je jeho odvrácená strana v měřítku dne: procento potenciálního výnosu, které oblačnost odebírá. Nízká ztráta oblačností znamená silný solární den."
+        "a": "Index jasné oblohy porovnává skutečné ozáření s tím, co by ve stejném okamžiku dodala zcela jasná obloha. „Ztráta oblačností\" je jeho odvrácená strana v měřítku dne: procento potenciálního výnosu, které oblačnost odebírá. Nízká ztráta oblačností znamená silný solární den."
       },
       {
         "q": "Kdy je dnes nejlepší čas využívat solární energii?",
@@ -623,11 +623,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koľko elektriny dnes moje solárne panely vyrobia?",
-        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu — štandardný údaj „merného výnosu”. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie odčítanie z elektromeru."
+        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu — štandardný údaj „merného výnosu“. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie odčítanie z elektromeru."
       },
       {
         "q": "Čo je index jasnej oblohy a strata oblačnosťou?",
-        "a": "Index jasnej oblohy porovnáva skutočné ožiarenie s tým, čo by v rovnakom okamihu dodala úplne jasná obloha. „Strata oblačnosťou” je jeho odvrátená strana v mierke dňa: percento potenciálneho výnosu, ktoré oblačnosť odoberá. Nízka strata oblačnosťou znamená silný solárny deň."
+        "a": "Index jasnej oblohy porovnáva skutočné ožiarenie s tým, čo by v rovnakom okamihu dodala úplne jasná obloha. „Strata oblačnosťou“ je jeho odvrátená strana v mierke dňa: percento potenciálneho výnosu, ktoré oblačnosť odoberá. Nízka strata oblačnosťou znamená silný solárny deň."
       },
       {
         "q": "Kedy je dnes najlepší čas využívať solárnu energiu?",
@@ -660,11 +660,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koliko električne energije bodo moji sončni paneli proizvedli danes?",
-        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči — standardni podatek „specifičnega donosa”. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem faktorju učinkovitosti, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
+        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči — standardni podatek „specifičnega donosa“. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem faktorju učinkovitosti, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
       },
       {
         "q": "Kaj sta indeks jasnega neba in izguba zaradi oblačnosti?",
-        "a": "Indeks jasnega neba primerja dejansko obsevanost s tem, kar bi v istem trenutku dalo popolnoma jasno nebo. „Izguba zaradi oblačnosti” je njegova nasprotna stran v merilu dneva: odstotek potencialnega donosa, ki ga odvzemajo oblaki. Nizka izguba zaradi oblačnosti pomeni močan sončni dan."
+        "a": "Indeks jasnega neba primerja dejansko obsevanost s tem, kar bi v istem trenutku dalo popolnoma jasno nebo. „Izguba zaradi oblačnosti“ je njegova nasprotna stran v merilu dneva: odstotek potencialnega donosa, ki ga odvzemajo oblaki. Nizka izguba zaradi oblačnosti pomeni močan sončni dan."
       },
       {
         "q": "Kdaj je danes najboljši čas za uporabo sončne energije?",
@@ -752,7 +752,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "lv": {
     "intro": {
-      "lead": "Saules prognoze pārvērš jaunākos starojuma modeļus tajā, kas PV īpašniekam patiešām jāzina plānošanai: cik daudz jumta sistēma saražos šodien, cik mākoņi izmaksā salīdzinājumā ar skaidrām debesīm un kuras stundas ir vērts izmantot lieliem patērētājiem. Katrs rādītājs ir normalizēts uz kWp, tāpēc tas piemērojams jebkurai sistēmai, un nāk tiešraidē no Open-Meteo — globāliem prognožu modeļiem visur, ar EUMETSAT/JMA satelīta starojumu, kur tas pieejams. Trīs tēmas:",
+      "lead": "Saules prognoze pārvērš jaunākos starojuma modeļus tajā, kas PV īpašniekam patiešām jāzina plānošanai: cik daudz jumta sistēma saražos šodien, cik mākoņi izmaksā salīdzinājumā ar skaidrām debesīm un kuras stundas ir vērts izmantot lieliem patērētājiem. Katrs rādītājs ir normalizēts uz kWp, tāpēc tas piemērojams jebkurai sistēmai, un nāk tiešsaistē no Open-Meteo — globāliem prognožu modeļiem visur, ar EUMETSAT/JMA satelīta starojumu, kur tas pieejams. Trīs tēmas:",
       "groups": [
         {
           "label": "Raža un zudumi",
@@ -808,7 +808,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kui palju elektrit toodavad mu päikesepaneelid täna?",
-        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta — standardne „spetsiifilise saagise” näitaja. Korrutage see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitlege seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
+        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta — standardne „spetsiifilise saagise” näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
       },
       {
         "q": "Mis on selge taeva indeks ja pilvekadu?",

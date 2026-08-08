@@ -221,7 +221,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Что такое коэффициент использования мощности?",
-        "a": "Это доля номинальной мощности турбины, которую она фактически вырабатывает при данном ветре. При 40% турбина выдаёт 40% своего максимума. Он получается прогоном ветра на высоте ступицы через типовую кривую мощности: ниже ~3 m/s нет ничего, мощность круто растёт до номинальной при ~12 m/s, а выше ~25 m/s турбина отключается, чтобы защитить себя."
+        "a": "Это доля номинальной мощности турбины, которую она фактически вырабатывает при данном ветре. При 40% турбина выдаёт 40% своего максимума. Он получается прогоном ветра на высоте ступицы через типовую кривую мощности: ниже ~3 м/с нет ничего, мощность круто растёт до номинальной при ~12 м/с, а выше ~25 м/с турбина отключается, чтобы защитить себя."
       },
       {
         "q": "Почему используется ветер на 120 м, а не у поверхности?",
@@ -254,7 +254,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Що таке коефіцієнт використання потужності?",
-        "a": "Це частка номінальної потужності турбіни, яку вона фактично виробляє за даного вітру. За 40% турбіна видає 40% свого максимуму. Він отримується проганянням вітру на висоті маточини через типову криву потужності: нижче ~3 m/s немає нічого, потужність круто зростає до номінальної за ~12 m/s, а вище ~25 m/s турбіна вимикається, щоб захистити себе."
+        "a": "Це частка номінальної потужності турбіни, яку вона фактично виробляє за даного вітру. За 40% турбіна видає 40% свого максимуму. Він отримується проганянням вітру на висоті маточини через типову криву потужності: нижче ~3 м/с немає нічого, потужність круто зростає до номінальної за ~12 м/с, а вище ~25 м/с турбіна вимикається, щоб захистити себе."
       },
       {
         "q": "Чому використовується вітер на 120 м, а не біля поверхні?",
@@ -400,7 +400,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "hu": {
     "intro": {
-      "lead": "A szélenergia az agymagasságban fújó szélről szól, nem a talaj közelében: egy modern turbina rotorja 100–180 m magasan helyezkedik el, ahol a szél erősebb és egyenletesebb, mint az általad érzett szellő. Ez a nézet leolvassa a szél sebességét és irányát 10, 80, 120 és 180 m magasságban, majd az agymagasságú szelet egy általános szárazföldi turbina teljesítménygörbéjén futtatja át a kapacitástényező becsléséhez. Minden érték élőben az Open-Meteótól származik, világszerte. Három dolgot érdemes megnézni:",
+      "lead": "A szélenergia az agymagasságban fújó szélről szól, nem a talaj közelében: egy modern turbina rotorja 100–180 m magasan helyezkedik el, ahol a szél erősebb és egyenletesebb, mint a felszínen érzett szellő. Ez a nézet leolvassa a szél sebességét és irányát 10, 80, 120 és 180 m magasságban, majd az agymagasságú szelet egy általános szárazföldi turbina teljesítménygörbéjén futtatja át a kapacitástényező becsléséhez. Minden érték élőben az Open-Meteótól származik, világszerte. Három dolgot érdemes megnézni:",
       "groups": [
         {
           "label": "Szélprofil magasság szerint",
@@ -610,7 +610,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Izgled proizvodnje",
-          "text": "7-dnevni izgled prosječnog dnevnog faktora kapaciteta i vjetra na glavčini, tako da su vjetroviti razdoblja s visokim prinosom i zatišja vidljivi na prvi pogled."
+          "text": "7-dnevni izgled prosječnog dnevnog faktora kapaciteta i vjetra na glavčini, tako da su vjetrovita razdoblja s visokim prinosom i zatišja vidljiva na prvi pogled."
         }
       ]
     },
@@ -631,7 +631,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "sl": {
     "intro": {
-      "lead": "Pri vetrni energiji gre predvsem za veter na višini pesta, ne pri tleh: rotor sodobne turbine je 100–180 m visoko, kjer je veter močnejši in enakomernejši od sape, ki jo občutite. Ta pogled bere hitrost in smer vetra na 10, 80, 120 in 180 m ter nato veter na višini pesta požene skozi krivuljo moči tipične kopenske turbine, da oceni faktor izkoriščenosti. Vsaka številka je v živo iz Open-Meteo, po vsem svetu. Tri stvari za preveriti:",
+      "lead": "Pri vetrni energiji gre predvsem za veter na višini pesta, ne pri tleh: rotor sodobne turbine je 100–180 m visoko, kjer je veter močnejši in enakomernejši od sape, ki jo občutite. Ta pogled bere hitrost in smer vetra na 10, 80, 120 in 180 m ter nato veter na višini pesta požene skozi krivuljo moči tipične kopenske turbine, da oceni faktor izkoriščenosti. Vsaka številka je v živo iz Open-Meteo, po vsem svetu. Tri stvari, ki jih velja preveriti:",
       "groups": [
         {
           "label": "Profil vetra po višini",
@@ -697,7 +697,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "lv": {
     "intro": {
-      "lead": "Vēja enerģija ir saistīta ar vēju rumbas augstumā, nevis pie zemes: mūsdienu turbīnas rotors atrodas 100–180 m augstumā, kur vējš ir spēcīgāks un vienmērīgāks nekā vēsma, ko tu jūti. Šis skats nolasa vēja ātrumu un virzienu 10, 80, 120 un 180 m augstumā un pēc tam laiž rumbas augstuma vēju caur parastas sauszemes turbīnas jaudas līkni, lai aplēstu jaudas koeficientu. Katrs skaitlis ir tiešraidē no Open-Meteo, visā pasaulē. Trīs lietas, ko pārbaudīt:",
+      "lead": "Vēja enerģija ir saistīta ar vēju rumbas augstumā, nevis pie zemes: mūsdienu turbīnas rotors atrodas 100–180 m augstumā, kur vējš ir spēcīgāks un vienmērīgāks nekā vēsma, ko tu jūti. Šis skats nolasa vēja ātrumu un virzienu 10, 80, 120 un 180 m augstumā un pēc tam laiž rumbas augstuma vēju caur parastas sauszemes turbīnas jaudas līkni, lai aplēstu jaudas koeficientu. Katrs skaitlis ir tiešsaistē no Open-Meteo, visā pasaulē. Trīs lietas, ko pārbaudīt:",
       "groups": [
         {
           "label": "Vēja profils pēc augstuma",
@@ -800,7 +800,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Vindsnið eftir hæð",
-          "text": "Vindhraði á hverju stigi frá 10 m upp í 180 m — lóðrétta vindsniðan sem sýnir hvers vegna vindmyllur eru háar og hversu miklu sterkari vindurinn er við spaðana en við yfirborðið."
+          "text": "Vindhraði á hverju stigi frá 10 m upp í 180 m — lóðrétta vindsniðið sem sýnir hvers vegna vindmyllur eru háar og hversu miklu sterkari vindurinn er við spaðana en við yfirborðið."
         },
         {
           "label": "Aflferill og nýtingarstuðull",
@@ -1002,7 +1002,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "출력 곡선과 이용률",
-          "text": "현재 허브 높이 바람이 터빈 출력 곡선 위 어디에 있는지: 시동 풍속 아래에서는 출력 없음, 정격 출력까지 3제곱으로 가파르게 상승, 평탄 구간에서 최대 출력, 그리고 정지 풍속을 넘으면 정지."
+          "text": "현재 허브 높이 바람이 터빈 출력 곡선 위 어디에 있는지: 시동 풍속 아래에서는 출력 없음, 정격 출력까지 세제곱으로 가파르게 상승, 평탄 구간에서 최대 출력, 그리고 정지 풍속을 넘으면 정지."
         },
         {
           "label": "발전 전망",

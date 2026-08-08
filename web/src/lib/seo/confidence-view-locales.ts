@@ -103,7 +103,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "pt": {
     "intro": {
-      "lead": "Toda previsão é uma melhor estimativa, e em alguns dias é uma estimativa mais segura do que noutros. Em vez de uma única execução do modelo, esta vista lê todo um ensemble de membros — pontos de partida ligeiramente diferentes executados em paralelo — e mede o quanto concordam. Quando os membros se agrupam de perto a previsão é fiável; quando se abrem em leque, considere-a com cautela. Tudo a partir do ensemble GEFS da Open-Meteo, em todo o mundo. Três coisas a verificar:",
+      "lead": "Toda a previsão é uma melhor estimativa, e em alguns dias é uma estimativa mais segura do que noutros. Em vez de uma única execução do modelo, esta vista lê todo um ensemble de membros — pontos de partida ligeiramente diferentes executados em paralelo — e mede o quanto concordam. Quando os membros se agrupam de perto a previsão é fiável; quando se abrem em leque, considere-a com cautela. Tudo a partir do ensemble GEFS da Open-Meteo, em todo o mundo. Três coisas a verificar:",
       "groups": [
         {
           "label": "Fiabilidade e dispersão",
@@ -111,7 +111,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Cone de incerteza de temperatura",
-          "text": "A máxima e a mínima diárias medianas com uma faixa sombreada mostrando o intervalo p10–p90 dos membros, para que veja exatamente que dias estão bem definidos e quais ainda estão em aberto."
+          "text": "A máxima e a mínima diárias medianas com uma faixa sombreada que mostra o intervalo p10–p90 dos membros, para que veja exatamente que dias estão bem definidos e quais ainda estão em aberto."
         },
         {
           "label": "Concordância sobre a chuva",
@@ -275,7 +275,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
           "text": "O evaluare a fiabilității ridicată/medie/scăzută pentru zilele următoare, din dispersia între membrii ansamblului — intervalul p10–p90 al maximei zilnice. Un interval strâns înseamnă că modelele sunt de acord; unul larg înseamnă incertitudine reală."
         },
         {
-          "label": "Con de incertitudine al temperaturii",
+          "label": "Conul de incertitudine al temperaturii",
           "text": "Maxima și minima zilnice mediane cu o bandă umbrită care arată intervalul p10–p90 al membrilor, ca să vezi exact care zile sunt bine stabilite și care sunt încă deschise."
         },
         {
@@ -658,7 +658,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je verjetnost padavin enaka kot pri običajni napovedi?",
-        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70% pomeni, da dežuje pri približno 7 od 10 članov — neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
+        "a": "Izpeljana je pošteno: je delež članov ansambla, pri katerih na tem mestu nastopi dan s padavinami. Verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov — neposredna mera ujemanja modelov, ne odgovor „da/ne“ enega samega zagona. Ob njej je prikazana mediana pričakovanih padavin."
       }
     ]
   },
@@ -672,7 +672,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Temperatūros neapibrėžtumo kūgis",
-          "text": "Mediana dienos maksimumo ir minimumo su šešėliuota juosta, rodančia p10–p90 narių diapazoną, kad tiksliai matytum, kurios dienos tvirtai nustatytos, o kurios dar neaiškios."
+          "text": "Mediana dienos maksimumo ir minimumo su šešėliuota juosta, rodančia p10–p90 narių diapazoną, kad tiksliai matytumėte, kurios dienos tvirtai nustatytos, o kurios dar neaiškios."
         },
         {
           "label": "Lietaus sutarimas",
@@ -687,7 +687,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kaip skaityti patikimumo įvertį?",
-        "a": "Jis kyla iš dienos maksimumo sklaidos tarp ansamblio narių — p10–p90 diapazono. Sklaida iki maždaug 2,5 °C yra aukštas patikimumas, iki maždaug 5 °C — vidutinis, o platesnė už tai — žemas. Aukštas patikimumas reiškia, kad skaičius patikimas; žemas — kad pagrindinę prognozę vertink kaip vieną iš kelių tikėtinų baigčių."
+        "a": "Jis kyla iš dienos maksimumo sklaidos tarp ansamblio narių — p10–p90 diapazono. Sklaida iki maždaug 2,5 °C yra aukštas patikimumas, iki maždaug 5 °C — vidutinis, o platesnė už tai — žemas. Aukštas patikimumas reiškia, kad skaičius patikimas; žemas — kad pagrindinę prognozę vertinkite kaip vieną iš kelių tikėtinų baigčių."
       },
       {
         "q": "Ar lietaus tikimybė yra tokia pati kaip įprastoje prognozėje?",

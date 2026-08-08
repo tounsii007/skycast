@@ -4,11 +4,11 @@ import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
 export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }> = {
   "fr": {
     "intro": {
-      "lead": "L'indice UV indique la puissance du rayonnement ultraviolet du soleil — la part qui brûle la peau et les yeux — sur une échelle où 3 et plus justifie déjà une protection et où 8 et plus est intense. Cette vue lit l'indice UV actuel, la référence par ciel clair, le pic du jour et son heure, les heures où protéger votre peau, ainsi que les maximums quotidiens de la semaine à venir, le tout sur l'échelle de couleur WHO. Le tout depuis Open-Meteo, dans le monde entier. Trois choses à vérifier :",
+      "lead": "L'indice UV indique la puissance du rayonnement ultraviolet du soleil — la part qui brûle la peau et les yeux — sur une échelle où 3 et plus justifie déjà une protection et où 8 et plus est intense. Cette vue lit l'indice UV actuel, la référence par ciel clair, le pic du jour et son heure, les heures où protéger votre peau, ainsi que les maximums quotidiens de la semaine à venir, le tout sur l'échelle de couleur de l'OMS. Le tout depuis Open-Meteo, dans le monde entier. Trois choses à vérifier :",
       "groups": [
         {
           "label": "UV actuel et catégorie",
-          "text": "L'indice UV du moment avec sa catégorie WHO (de faible à extrême) et le conseil de protection solaire correspondant, plus la valeur par ciel clair pour voir la part que les nuages retirent actuellement."
+          "text": "L'indice UV du moment avec sa catégorie OMS (de faible à extrême) et le conseil de protection solaire correspondant, plus la valeur par ciel clair pour voir la part que les nuages retirent actuellement."
         },
         {
           "label": "Pic et fenêtre de protection",
@@ -23,7 +23,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "À partir de quel indice UV faut-il se protéger du soleil ?",
-        "a": "À partir d'un UV de 3 (modéré), WHO conseille de se protéger : ombre en milieu de journée, crème solaire, chapeau et lunettes de soleil. À 6–7 (élevé) et surtout à 8+ (très élevé à extrême), la peau non protégée peut brûler vite, il faut donc limiter le soleil de midi. La page marque la fenêtre de protection — les heures où l'UV atteint 3 ou plus aujourd'hui."
+        "a": "À partir d'un UV de 3 (modéré), l'OMS conseille de se protéger : ombre en milieu de journée, crème solaire, chapeau et lunettes de soleil. À 6–7 (élevé) et surtout à 8+ (très élevé à extrême), la peau non protégée peut brûler vite, il faut donc limiter le soleil de midi. La page marque la fenêtre de protection — les heures où l'UV atteint 3 ou plus aujourd'hui."
       },
       {
         "q": "Pourquoi l'indice UV est-il élevé même quand il fait frais ?",
@@ -37,11 +37,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "es": {
     "intro": {
-      "lead": "El índice UV indica cómo de intensa es la radiación ultravioleta del sol —la parte que quema la piel y los ojos— en una escala en la que 3 o más ya exige protección y 8 o más es intensa. Esta vista muestra el índice UV actual, la referencia con cielo despejado, el pico de hoy y cuándo se alcanza, las horas en que debería proteger la piel y los máximos diarios de la próxima semana, todo en la escala de color WHO. Todo desde Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
+      "lead": "El índice UV indica cómo de intensa es la radiación ultravioleta del sol —la parte que quema la piel y los ojos— en una escala en la que 3 o más ya exige protección y 8 o más es intensa. Esta vista muestra el índice UV actual, la referencia con cielo despejado, el pico de hoy y cuándo se alcanza, las horas en que debería proteger la piel y los máximos diarios de la próxima semana, todo en la escala de color de la OMS. Todo desde Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
       "groups": [
         {
           "label": "UV actual y categoría",
-          "text": "El índice UV del momento con su categoría WHO (de bajo a extremo) y el consejo de protección solar correspondiente, más el valor con cielo despejado para ver cuánto están rebajando las nubes ahora mismo."
+          "text": "El índice UV del momento con su categoría de la OMS (de bajo a extremo) y el consejo de protección solar correspondiente, más el valor con cielo despejado para ver cuánto están rebajando las nubes ahora mismo."
         },
         {
           "label": "Pico y ventana de protección",
@@ -56,7 +56,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "¿A partir de qué índice UV necesito protección solar?",
-        "a": "A partir de un UV de 3 (moderado), WHO aconseja protegerse: sombra en torno al mediodía, crema solar, sombrero y gafas de sol. A 6–7 (alto) y sobre todo a 8+ (muy alto a extremo) la piel sin protección puede quemarse deprisa, así que limite el sol del mediodía. La página marca la ventana de protección: las horas en que el UV se sitúa en 3 o más hoy."
+        "a": "A partir de un UV de 3 (moderado), la OMS aconseja protegerse: sombra en torno al mediodía, crema solar, sombrero y gafas de sol. A 6–7 (alto) y sobre todo a 8+ (muy alto a extremo) la piel sin protección puede quemarse deprisa, así que limita el sol del mediodía. La página marca la ventana de protección: las horas en que el UV se sitúa en 3 o más hoy."
       },
       {
         "q": "¿Por qué el índice UV es alto aunque haga fresco?",
@@ -103,11 +103,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "pt": {
     "intro": {
-      "lead": "O índice UV indica a intensidade da radiação ultravioleta do sol — a parte que queima a pele e os olhos — numa escala em que 3 ou mais já exige proteção e 8 ou mais é intenso. Esta vista lê o índice UV atual, a referência com céu limpo, o pico de hoje e quando ocorre, as horas em que deve proteger a pele e os máximos diários da semana seguinte, tudo na escala de cor WHO. Tudo a partir do Open-Meteo, em todo o mundo. Três coisas a verificar:",
+      "lead": "O índice UV indica a intensidade da radiação ultravioleta do sol — a parte que queima a pele e os olhos — numa escala em que 3 ou mais já exige proteção e 8 ou mais é intenso. Esta vista lê o índice UV atual, a referência com céu limpo, o pico de hoje e quando ocorre, as horas em que deve proteger a pele e os máximos diários da semana seguinte, tudo na escala de cor da OMS. Tudo a partir do Open-Meteo, em todo o mundo. Três coisas a verificar:",
       "groups": [
         {
           "label": "UV atual e categoria",
-          "text": "O índice UV do momento com a sua categoria WHO (de baixo a extremo) e o conselho de proteção solar correspondente, mais o valor com céu limpo para ver quanto as nuvens estão a retirar neste momento."
+          "text": "O índice UV do momento com a sua categoria da OMS (de baixo a extremo) e o conselho de proteção solar correspondente, mais o valor com céu limpo para ver quanto as nuvens estão a retirar neste momento."
         },
         {
           "label": "Pico e janela de proteção",
@@ -122,7 +122,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Que índice UV significa que preciso de proteção solar?",
-        "a": "A partir de um UV de 3 (moderado), a WHO aconselha proteção: sombra por volta do meio-dia, protetor solar, chapéu e óculos de sol. A 6–7 (elevado) e sobretudo a 8+ (muito elevado a extremo) a pele desprotegida pode queimar depressa, por isso limite o sol do meio-dia. A página marca a janela de proteção — as horas em que o UV está em 3 ou mais hoje."
+        "a": "A partir de um UV de 3 (moderado), a OMS aconselha proteção: sombra por volta do meio-dia, protetor solar, chapéu e óculos de sol. A 6–7 (elevado) e sobretudo a 8+ (muito elevado a extremo) a pele desprotegida pode queimar depressa, por isso limite o sol do meio-dia. A página marca a janela de proteção — as horas em que o UV está em 3 ou mais hoje."
       },
       {
         "q": "Porque é que o índice UV é elevado mesmo quando está fresco?",
@@ -202,11 +202,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "ru": {
     "intro": {
-      "lead": "UV-индекс показывает, насколько сильно ультрафиолетовое излучение солнца — та его часть, что обжигает кожу и глаза — по шкале, где 3+ уже требует защиты, а 8+ интенсивно. Этот раздел считывает UV-индекс сейчас, эталон при ясном небе, сегодняшний пик и время его наступления, часы, когда стоит защищать кожу, и суточные максимумы на предстоящую неделю — всё по цветовой шкале WHO. Всё из Open-Meteo, по всему миру. Три вещи, которые стоит проверить:",
+      "lead": "UV-индекс показывает, насколько сильно ультрафиолетовое излучение солнца — та его часть, что обжигает кожу и глаза — по шкале, где 3+ уже требует защиты, а 8+ интенсивно. Этот раздел считывает UV-индекс сейчас, эталон при ясном небе, сегодняшний пик и время его наступления, часы, когда стоит защищать кожу, и суточные максимумы на предстоящую неделю — всё по цветовой шкале ВОЗ. Всё из Open-Meteo, по всему миру. Три вещи, которые стоит проверить:",
       "groups": [
         {
           "label": "UV сейчас и диапазон",
-          "text": "Текущий UV-индекс с его диапазоном WHO (от низкого до экстремального) и соответствующим советом по защите от солнца, а также значение при ясном небе, чтобы видеть, сколько сейчас забирают облака."
+          "text": "Текущий UV-индекс с его диапазоном ВОЗ (от низкого до экстремального) и соответствующим советом по защите от солнца, а также значение при ясном небе, чтобы видеть, сколько сейчас забирают облака."
         },
         {
           "label": "Пик и окно защиты",
@@ -221,7 +221,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Какой UV-индекс означает, что нужна защита от солнца?",
-        "a": "Начиная с UV 3 (умеренный) и выше WHO советует защиту: тень около полудня, солнцезащитный крем, головной убор и очки. При 6–7 (высокий) и особенно 8+ (от очень высокого до экстремального) незащищённая кожа может обгореть быстро, поэтому ограничьте пребывание на солнце в полдень. Страница отмечает окно защиты — часы, когда UV держится сегодня на 3 или выше."
+        "a": "Начиная с UV 3 (умеренный) и выше ВОЗ советует защиту: тень около полудня, солнцезащитный крем, головной убор и очки. При 6–7 (высокий) и особенно 8+ (от очень высокого до экстремального) незащищённая кожа может обгореть быстро, поэтому ограничьте пребывание на солнце в полдень. Страница отмечает окно защиты — часы, когда UV держится сегодня на 3 или выше."
       },
       {
         "q": "Почему UV-индекс высокий, даже когда прохладно?",
@@ -239,7 +239,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
       "groups": [
         {
           "label": "UV зараз і діапазон",
-          "text": "Поточний UV-індекс з його діапазоном WHO (від низького до екстремального) та відповідною порадою щодо захисту від сонця, а також значення за ясного неба, щоб бачити, скільки зараз забирають хмари."
+          "text": "Поточний UV-індекс з його діапазоном ВООЗ (від низького до екстремального) та відповідною порадою щодо захисту від сонця, а також значення за ясного неба, щоб бачити, скільки зараз забирають хмари."
         },
         {
           "label": "Пік і вікно захисту",
@@ -631,7 +631,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "sl": {
     "intro": {
-      "lead": "UV indeks pove, kako močno je ultravijolično sevanje sonca — tisti del, ki ožge kožo in oči — na lestvici, kjer 3+ že zahteva zaščito, 8+ pa je močno. Ta pogled prebere UV indeks zdaj, referenco pri jasnem nebu, današnji vrh in čas, ko nastopi, ure, ko bi morali zaščititi kožo, ter dnevne maksimume za prihodnji teden, vse na barvni lestvici WHO. Vse iz Open-Meteo, po vsem svetu. Tri stvari za preveriti:",
+      "lead": "UV indeks pove, kako močno je ultravijolično sevanje sonca — tisti del, ki ožge kožo in oči — na lestvici, kjer 3+ že zahteva zaščito, 8+ pa je močno. Ta pogled prebere UV indeks zdaj, referenco pri jasnem nebu, današnji vrh in čas, ko nastopi, ure, ko bi morali zaščititi kožo, ter dnevne maksimume za prihodnji teden, vse na barvni lestvici WHO. Vse iz Open-Meteo, po vsem svetu. Tri stvari, ki jih velja preveriti:",
       "groups": [
         {
           "label": "UV zdaj in pas",
@@ -664,7 +664,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "lt": {
     "intro": {
-      "lead": "UV indeksas nurodo, kokia stipri saulės ultravioletinė spinduliuotė — ta dalis, kuri degina odą ir akis — skalėje, kurioje jau 3+ verčia saugotis, o 8+ yra intensyvu. Ši rodinys pateikia UV indeksą dabar, giedro dangaus atskaitą, šiandienos piką ir jo laiką, valandas, kada reikia saugoti odą, bei ateinančios savaitės paros maksimumus — viską PSO spalvų skalėje. Visi duomenys iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta pasitikrinti:",
+      "lead": "UV indeksas nurodo, kokia stipri saulės ultravioletinė spinduliuotė — ta dalis, kuri degina odą ir akis — skalėje, kurioje jau 3+ verčia saugotis, o 8+ yra intensyvu. Šis rodinys pateikia UV indeksą dabar, giedro dangaus atskaitą, šiandienos piką ir jo laiką, valandas, kada reikia saugoti odą, bei ateinančios savaitės paros maksimumus — viską PSO spalvų skalėje. Visi duomenys iš Open-Meteo, visame pasaulyje. Trys dalykai, kuriuos verta pasitikrinti:",
       "groups": [
         {
           "label": "UV dabar ir juosta",
@@ -763,11 +763,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "ca": {
     "intro": {
-      "lead": "L'índex UV indica com d'intensa és la radiació ultraviolada del sol —la part que crema la pell i els ulls— en una escala on 3 o més ja demana protecció i 8 o més és intens. Aquesta vista llegeix l'índex UV actual, la referència amb cel serè, el pic d'avui i quan s'assoleix, les hores en què heu de protegir la pell i els màxims diaris de la setmana vinent, tot a l'escala de color WHO. Tot des d'Open-Meteo, a tot el món. Tres coses per comprovar:",
+      "lead": "L'índex UV indica com d'intensa és la radiació ultraviolada del sol —la part que crema la pell i els ulls— en una escala on 3 o més ja demana protecció i 8 o més és intens. Aquesta vista llegeix l'índex UV actual, la referència amb cel serè, el pic d'avui i quan s'assoleix, les hores en què heu de protegir la pell i els màxims diaris de la setmana vinent, tot a l'escala de color de l'OMS. Tot des d'Open-Meteo, a tot el món. Tres coses a comprovar:",
       "groups": [
         {
           "label": "UV actual i categoria",
-          "text": "L'índex UV del moment amb la seva categoria WHO (de baix a extrem) i el consell de protecció solar corresponent, més el valor amb cel serè per veure quant estan reduint els núvols ara mateix."
+          "text": "L'índex UV del moment amb la seva categoria de l'OMS (de baix a extrem) i el consell de protecció solar corresponent, més el valor amb cel serè per veure quant estan reduint els núvols ara mateix."
         },
         {
           "label": "Pic i finestra de protecció",
@@ -782,7 +782,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Quin índex UV vol dir que necessito protecció solar?",
-        "a": "A partir d'un UV de 3 (moderat), WHO aconsella protegir-se: ombra cap al migdia, crema solar, barret i ulleres de sol. A 6–7 (alt) i sobretot a 8+ (molt alt a extrem) la pell desprotegida es pot cremar de pressa, així que limiteu el sol del migdia. La pàgina marca la finestra de protecció: les hores en què l'UV es manté a 3 o més avui."
+        "a": "A partir d'un UV de 3 (moderat), l'OMS aconsella protegir-se: ombra cap al migdia, crema solar, barret i ulleres de sol. A 6–7 (alt) i sobretot a 8+ (molt alt a extrem) la pell desprotegida es pot cremar de pressa, així que limiteu el sol del migdia. La pàgina marca la finestra de protecció: les hores en què l'UV es manté a 3 o més avui."
       },
       {
         "q": "Per què l'índex UV és alt fins i tot quan fa fresca?",
@@ -885,7 +885,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
       },
       {
         "q": "لماذا يكون المؤشر مرتفعاً حتى عندما يكون الجو بارداً؟",
-        "a": "يعتمد المؤشر على زاوية الشمس وطبقة الأوزون، لا على درجة الحرارة. فقد يحمل يوم ربيعي بارد صافٍ في المرتفعات أو على الساحل مؤشراً أعلى من ظهيرة حارة ضبابية — ولهذا يكون المؤشر، لا الدفء، هو الدليل الصحيح للحماية من الشمس. كما يعكس الثلج والرمل والماء الأشعة فوق البنفسجية ويزيدان التعرض لها."
+        "a": "يعتمد المؤشر على زاوية الشمس وطبقة الأوزون، لا على درجة الحرارة. فقد يحمل يوم ربيعي بارد صافٍ في المرتفعات أو على الساحل مؤشراً أعلى من ظهيرة حارة ضبابية — ولهذا يكون المؤشر، لا الدفء، هو الدليل الصحيح للحماية من الشمس. كما يعكس الثلج والرمل والماء الأشعة فوق البنفسجية ويزيد التعرض لها."
       },
       {
         "q": "ما قيمة المؤشر تحت سماء صافية؟",
@@ -951,7 +951,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
       },
       {
         "q": "涼しく感じても紫外線指数が高いのはなぜ？",
-        "a": "紫外線は気温ではなく太陽の高度とオゾン層で決まります。高地や海岸の涼しく晴れた春の日は、かすんだ暑い午後よりも紫外線指数が高くなることがあります — だからこそ日焼け対策の正しい目安は暖かさではなく紫外線なのです。雪・砂・水も紫外線を反射して被ばくを高めます。"
+        "a": "紫外線は気温ではなく太陽の高度とオゾン層で決まります。高地や海岸の涼しく晴れた春の日は、かすんだ暑い午後よりも紫外線指数が高くなることがあります — だからこそ日焼け対策の正しい目安は暖かさではなく紫外線なのです。雪・砂・水も紫外線を反射して、浴びる紫外線量を増やします。"
       },
       {
         "q": "快晴時の紫外線の値とは何ですか？",

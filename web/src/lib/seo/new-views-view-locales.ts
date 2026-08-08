@@ -246,7 +246,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Momento de inicio y fin",
-            "text": "La línea de tiempo de 15 minutos muestra cuándo se espera que empiece la próxima lluvia y cuándo debería amainar, con marcadores en las barras para que el momento sea obvio de un vistazo."
+            "text": "La cronología de 15 minutos muestra cuándo se espera que empiece la próxima lluvia y cuándo debería amainar, con marcadores en las barras para que el momento sea obvio de un vistazo."
           },
           {
             "label": "Probabilidad horaria de lluvia",
@@ -755,7 +755,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "O que me diz a temperatura e a humidade do solo por profundidade?",
+          "q": "O que me dizem a temperatura e a humidade do solo por profundidade?",
           "a": "As camadas superficiais reagem depressa ao sol e à chuva, enquanto as camadas mais profundas (até aos 81 cm) mudam lentamente e mostram a verdadeira reserva de água na zona radicular. A temperatura do solo à profundidade de sementeira decide se as sementes germinam; a humidade profunda diz-lhe quanta margem a cultura tem antes de sentir a seca."
         },
         {
@@ -871,7 +871,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "Bij zweefvliegen draait alles om de opstijgende lucht. Deze weergave leest de hoogte van de convectieve grenslaag — hoe hoog thermiek een zweefvliegtuig of paraglider kan dragen voordat de stijgwind wegvalt — samen met hoe instabiel de lucht is (CAPE en de lifted index), de cumulus-wolkenbasis die het bruikbare band afdekt, en de wind op de niveaus waarop je daadwerkelijk vliegt. Alles wordt live berekend uit Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+        "lead": "Bij zweefvliegen draait alles om de opstijgende lucht. Deze weergave leest de hoogte van de convectieve grenslaag — hoe hoog thermiek een zweefvliegtuig of paraglider kan dragen voordat de stijgwind wegvalt — samen met hoe instabiel de lucht is (CAPE en de lifted index), de cumulus-wolkenbasis die de bruikbare band afdekt, en de wind op de niveaus waarop je daadwerkelijk vliegt. Alles wordt live berekend uit Open-Meteo, wereldwijd. Drie dingen om te controleren:",
         "groups": [
           {
             "label": "Thermiektop & sterkte",
@@ -890,7 +890,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Wat maakt een goede zweefvliegdag?",
-          "a": "Een diepe convectieve grenslaag (hoge thermiektop) samen met voldoende instabiliteit zodat de thermiek stijgkrachtig is, matige wind zodat ze niet uit elkaar wordt gescheurd, en een wolkenbasis die hoog genoeg is voor een bruikbaar werkband. Deze weergave toont alle vier, zodat je de dag in één oogopslag kunt beoordelen."
+          "a": "Een diepe convectieve grenslaag (hoge thermiektop) samen met voldoende instabiliteit zodat de thermiek stijgkrachtig is, matige wind zodat ze niet uit elkaar wordt gescheurd, en een wolkenbasis die hoog genoeg is voor een bruikbare werkband. Deze weergave toont alle vier, zodat je de dag in één oogopslag kunt beoordelen."
         },
         {
           "q": "Wat is de grenslaaghoogte en waarom is die belangrijk?",
@@ -1283,7 +1283,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Ветер на высоте",
-            "text": "Ветер у поверхности и на уровнях 925 и 850 hPa, чтобы вы могли оценить снос и то, рабочий ли день или на высоте всё раздуло."
+            "text": "Ветер у поверхности и на уровнях 925 и 850 гПа, чтобы вы могли оценить снос и то, рабочий ли день или на высоте всё раздуло."
           }
         ]
       },
@@ -1613,7 +1613,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Condițiile pe altitudini",
-            "text": "Temperatura și vântul pe fiecare bandă, de la altitudinea proprie a locului până la nivelurile de înaltă munte, ca să poți citi condițiile chiar la înălțimea către care te îndrepți efectiv."
+            "text": "Temperatura și vântul pe fiecare bandă, de la altitudinea proprie a locului până la nivelurile de mare altitudine, ca să poți citi condițiile chiar la înălțimea către care te îndrepți efectiv."
           },
           {
             "label": "Prognoza ninsorilor",
@@ -1671,7 +1671,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "Zborul termic ține totul de aerul care se ridică. Această vedere citește înălțimea stratului limită convectiv — cât de sus pot purta termicele un planor sau o parapantă înainte ca portanța să dispară — împreună cu cât de instabil este aerul (CAPE și indicele de ridicare), baza norilor cumulus care limitează banda utilă și vântul la nivelurile la care zbori efectiv. Totul este calculat în timp real de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
+        "lead": "Zborul termic ține în întregime de aerul care se ridică. Această vedere citește înălțimea stratului limită convectiv — cât de sus pot purta termicele un planor sau o parapantă înainte ca portanța să dispară — împreună cu cât de instabil este aerul (CAPE și indicele de ridicare), baza norilor cumulus care limitează banda utilă și vântul la nivelurile la care zbori efectiv. Totul este calculat în timp real de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Plafonul și intensitatea termicii",
@@ -1694,7 +1694,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Ce este înălțimea stratului limită și de ce contează?",
-          "a": "Este grosimea stratului de aer amestecat de termicele ascendente — în practică plafonul până la care o termică te poate purta înainte ca portanța să dispară. Un strat limită mai înalt înseamnă urcări mai mari și mai multă rezervă de planare între bărbile termice, de aceea este cifra de căpătâi pentru zborul termic."
+          "a": "Este grosimea stratului de aer amestecat de termicele ascendente — în practică plafonul până la care o termică te poate purta înainte ca portanța să dispară. Un strat limită mai înalt înseamnă urcări mai mari și mai multă rezervă de planare între termice, de aceea este cifra de căpătâi pentru zborul termic."
         },
         {
           "q": "De unde provin datele pentru zbor termic?",
@@ -1857,7 +1857,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Θα βρέξει την επόμενη ώρα;",
-          "a": "Ακριβώς γι' αυτό είναι η άμεση πρόγνωση. Η πλακέτα κατάστασης σας λέει αν πέφτει βροχή αυτή τη στιγμή, και αν είναι στεγνά, το χρονοδιάγραμμα εκτιμά σε πόσα λεπτά αναμένεται να αρχίσει η βροχή. Πέρα από τις δύο ώρες, χρησιμοποιήστε τις μπάρες ωριαίας πιθανότητας βροχής."
+          "a": "Ακριβώς γι' αυτό είναι η άμεση πρόγνωση. Η ένδειξη κατάστασης σας λέει αν πέφτει βροχή αυτή τη στιγμή, και αν είναι στεγνά, το χρονοδιάγραμμα εκτιμά σε πόσα λεπτά αναμένεται να αρχίσει η βροχή. Πέρα από τις δύο ώρες, χρησιμοποιήστε τις μπάρες ωριαίας πιθανότητας βροχής."
         },
         {
           "q": "Πόσο ακριβής είναι ο χρονισμός;",
@@ -2504,10 +2504,10 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "A hőség kevésbé a hőmérőn látható szám miatt veszélyes, hanem amiatt, amit a szervezettel tesz — és ez a páratartalomtól függ. Ez a nézet leolvassa a hőérzet szerinti hőmérsékletet és a nedves hőmérő szerinti hőmérsékletet, azt az értéket, amely eldönti, mennyire tud még hűteni az izzadás, és ezeket egy WBGT-közeli hőterhelési szintté olvasztja össze a nincstől a szélsőségesig. Mind az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
+        "lead": "A hőség nem annyira a hőmérőn látható szám miatt veszélyes, hanem amiatt, amit a szervezettel tesz — és ez a páratartalomtól függ. Ez a nézet leolvassa a hőérzet szerinti hőmérsékletet és a nedves hőmérő szerinti hőmérsékletet, azt az értéket, amely eldönti, mennyire tud még hűteni az izzadás, és ezeket egy WBGT-közeli hőterhelési szintté olvasztja össze a nincstől a szélsőségesig. Mind az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
         "groups": [
           {
-            "label": "Hőérzet a nedves hőmérő ellenében",
+            "label": "Hőérzet a nedves hőmérővel szemben",
             "text": "A hőérzet szerinti hőmérséklet beleszámítja a páratartalmat, szelet és napsütést; a nedves hőmérő szerinti hőmérséklet a kemény élettani határ — az a pont, amelyen túl az izzadás már nem tudja hűteni a testet. Együtt megmondják, hogyan érződik valójában a hőség, és mennyire kockázatos."
           },
           {
@@ -2694,7 +2694,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Vad är gränsskiktets höjd och varför spelar den roll?",
-          "a": "Det är djupet av luft som röras om av stigande termik — i praktiken taket en termikbubbla kan bära dig till innan lyftkraften avtar. Ett högre gränsskikt betyder högre stigningar och mer glidflygning mellan bubblorna, vilket är varför det är rubriktalet för segelflyg."
+          "a": "Det är djupet av luft som rörs om av stigande termik — i praktiken taket en termikbubbla kan bära dig till innan lyftkraften avtar. Ett högre gränsskikt betyder högre stigningar och mer glidflygning mellan bubblorna, vilket är varför det är rubriktalet för segelflyg."
         },
         {
           "q": "Varifrån kommer segelflygdatan?",
@@ -2832,7 +2832,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Er dette en udsigt for en bestemt bjergtop?",
-          "a": "Det er højdeprofilen over stedet: forhold i stedets egen højde plus hvert højere lag. For en bestemt top skal du læse det lag, der ligger nærmest dens topbestand. Alt er modelvejledning fra Open-Meteo, opdateret gennem dagen."
+          "a": "Det er højdeprofilen over stedet: forhold i stedets egen højde plus hvert højere lag. For en bestemt top skal du læse det lag, der ligger nærmest dens tophøjde. Alt er modelvejledning fra Open-Meteo, opdateret gennem dagen."
         }
       ]
     },
@@ -2970,7 +2970,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Surfudsigten aflæser havmodellen for en kystlinje og adskiller de dele af søen, der betyder noget for en surfer: den rene langperiodiske dønning, der skaber ridbare bølger, den lokale vindbølgekrap, der sidder oven på den, og vandtemperaturen, der afgør din våddragt. Hvert tal er live fra Open-Meteos havmodel, verden over langs kysterne. Tre ting at tjekke:",
+        "lead": "Surfudsigten aflæser havmodellen for en kystlinje og adskiller de dele af søen, der betyder noget for en surfer: den rene langperiodiske dønning, der skaber surfbare bølger, den lokale vindbølgekrap, der sidder oven på den, og vandtemperaturen, der afgør din våddragt. Hvert tal er live fra Open-Meteos havmodel, verden over langs kysterne. Tre ting at tjekke:",
         "groups": [
           {
             "label": "Bølger & kvalitet",
@@ -3104,7 +3104,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "Kuumuus on vaarallista vähemmän lämpömittarin luvun takia kuin sen vuoksi, mitä se tekee keholle — ja se riippuu kosteudesta. Tämä näkymä lukee tuntuu kuin -lämpötilan ja märkälämpötilan, luvun joka ratkaisee, kuinka hyvin hikoilu vielä viilentää sinua, ja yhdistää ne WBGT-tyyppiseksi lämpörasitustasoksi ei rasitusta -tasolta äärimmäiseen. Kaikki Open-Meteosta, maailmanlaajuisesti. Kolme asiaa tarkistettavaksi:",
+        "lead": "Kuumuus on vaarallista vähemmän lämpömittarin luvun takia kuin sen vuoksi, mitä se tekee keholle — ja se riippuu kosteudesta. Tämä näkymä lukee tuntuu kuin -lämpötilan ja märkälämpötilan, luvun, joka ratkaisee, kuinka hyvin hikoilu vielä viilentää sinua, ja yhdistää ne WBGT-tyyppiseksi lämpörasitustasoksi ei rasitusta -tasolta äärimmäiseen. Kaikki Open-Meteosta, maailmanlaajuisesti. Kolme asiaa tarkistettavaksi:",
         "groups": [
           {
             "label": "Tuntuu kuin vs. märkälämpötila",
@@ -3155,7 +3155,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Mitä maan lämpötila ja kosteus syvyyden mukaan kertoo minulle?",
+          "q": "Mitä maan lämpötila ja kosteus syvyyden mukaan kertovat minulle?",
           "a": "Pintakerrokset reagoivat nopeasti aurinkoon ja sateeseen, kun taas syvemmät kerrokset (81 cm:iin asti) muuttuvat hitaasti ja osoittavat todellisen vesivaraston juuristovyöhykkeessä. Maan lämpötila kylvösyvyydellä ratkaisee, itävätkö siemenet; syvä kosteus kertoo, kuinka paljon puskuria kasvilla on ennen kuin se kokee kuivuutta."
         },
         {
@@ -3275,7 +3275,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "Termikktopp og styrke",
-            "text": "Grensesjiktets høyde er taket termikken stiger til; sammen med instabiliteten gir det en rask vurdering fra svak til sterk av hvor høyt og hvor kraftig løften blir i dag."
+            "text": "Grensesjiktets høyde er taket termikken stiger til; sammen med ustabiliteten gir det en rask vurdering fra svak til sterk av hvor høyt og hvor kraftig løften blir i dag."
           },
           {
             "label": "Beste vindu",
@@ -3290,7 +3290,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Hva gjør en god termikkdag?",
-          "a": "Et dypt konvektivt grensesjikt (høy termikktopp) sammen med nok instabilitet til at termikken har oppdrift, moderat vind så den ikke rives i stykker, og en skybase høy nok til å gi et brukbart arbeidsbelte. Denne visningen viser alle fire så du kan vurdere dagen ved et raskt blikk."
+          "a": "Et dypt konvektivt grensesjikt (høy termikktopp) sammen med nok ustabilitet til at termikken har oppdrift, moderat vind så den ikke rives i stykker, og en skybase høy nok til å gi et brukbart arbeidsbelte. Denne visningen viser alle fire så du kan vurdere dagen ved et raskt blikk."
         },
         {
           "q": "Hva er grensesjiktets høyde og hvorfor er den viktig?",
@@ -3638,7 +3638,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "Kratkoročna prognoza kiše odgovara na jedno vrlo praktično pitanje: trebam li kišobran u sljedeći sat ili dva? Ovaj prikaz očitava Open-Meteove 15-minutne nizove oborine da vam kaže pada li kiša upravo sada, otprilike kada se očekuje njezin početak ili prestanak, koliko postaje jaka te vjerojatnost kiše iz sata u sat nakon toga. Diljem svijeta, a ondje gdje sitnozrnati podaci nisu objavljeni oslanja se na satnu prognozu. Tri stvari koje treba provjeriti:",
+        "lead": "Kratkoročna prognoza kiše odgovara na jedno vrlo praktično pitanje: trebam li kišobran u sljedeći sat ili dva? Ovaj prikaz očitava Open-Meteo 15-minutne nizove oborine da vam kaže pada li kiša upravo sada, otprilike kada se očekuje njezin početak ili prestanak, koliko postaje jaka te vjerojatnost kiše iz sata u sat nakon toga. Diljem svijeta, a ondje gdje sitnozrnati podaci nisu objavljeni oslanja se na satnu prognozu. Tri stvari koje treba provjeriti:",
         "groups": [
           {
             "label": "Pada li kiša sada?",
@@ -4378,7 +4378,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Brāzmu viļņi pret vēja viļņiem",
-            "text": "Dzelmes viļņu augstums un periods, atdalīts no vietēja vēja radītā viļņa, lai jūs varētu atšķirt tīru sērfošanu no pārpūsta vilnīša vienā acu uzmetienā."
+            "text": "Brāzmu viļņu augstums un periods, atdalīts no vietēja vēja radītā viļņa, lai jūs varētu atšķirt tīru sērfošanu no pārpūsta vilnīša vienā acu uzmetienā."
           },
           {
             "label": "Virziens un temperatūra",
@@ -4389,7 +4389,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Kas veido labu sērfošanas prognozes rādījumu?",
-          "a": "Meklējiet pienācīgu viļņu augstumu kopā ar garu periodu. 1,5 m brāzmu viļņi ar 14 sekundēm ir tīra, jaudīga sērfošana; tāds pats augstums ar 5 sekundēm ir īss, netīrs vēja vilnītis. Brāzmu viļņu pret vēja viļņiem sadalījums rāda, cik daudz jūras ir sakārtoti dzelmes viļņi."
+          "a": "Meklējiet pienācīgu viļņu augstumu kopā ar garu periodu. 1,5 m brāzmu viļņi ar 14 sekundēm ir tīra, jaudīga sērfošana; tāds pats augstums ar 5 sekundēm ir īss, netīrs vēja vilnītis. Brāzmu viļņu pret vēja viļņiem sadalījums rāda, cik daudz jūras ir sakārtoti brāzmu viļņi."
         },
         {
           "q": "Kāda ir atšķirība starp brāzmu viļņiem un vēja viļņiem?",
@@ -4570,34 +4570,34 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Surfiprognoos loeb rannajoone jaoks meremudelit ja eraldab mereosad, mis surfarile olulised on: puhta pika perioodiga sudu, mis loob sõidetavaid laineid, kohaliku tuulelaine lainetuse selle peal ning vee temperatuuri, mis otsustab su kalipso. Iga näitaja on reaalajas Open-Meteo meremudelist, kogu maailmas mööda rannikuid. Kolm asja, mida vaadata:",
+        "lead": "Surfiprognoos loeb rannajoone jaoks meremudelit ja eraldab mereosad, mis surfarile olulised on: puhta pika perioodiga põhjalaine, mis loob sõidetavaid laineid, kohaliku tuulelaine lainetuse selle peal ning vee temperatuuri, mis otsustab su kalipso. Iga näitaja on reaalajas Open-Meteo meremudelist, kogu maailmas mööda rannikuid. Kolm asja, mida vaadata:",
         "groups": [
           {
             "label": "Lained ja kvaliteet",
-            "text": "Oluline lainekõrgus ja periood pluss jäme surfikvaliteedi näit — pika perioodiga, mõõduka kõrgusega sudu skoorib parimalt, vaikne vesi või lühike tuulelainetus skoorib madalalt."
+            "text": "Oluline lainekõrgus ja periood pluss jäme surfikvaliteedi näit — pika perioodiga, mõõduka kõrgusega põhjalaine skoorib parimalt, vaikne vesi või lühike tuulelainetus skoorib madalalt."
           },
           {
-            "label": "Sudu vs tuulelaine",
+            "label": "Põhjalaine vs tuulelaine",
             "text": "Põhjalaine kõrgus ja periood eraldatuna kohalikust tuulest tekitatud lainest, et saaksid ühe pilguga eristada puhast surfi läbipuhutud lainetusest."
           },
           {
             "label": "Suund ja temperatuur",
-            "text": "Laine suund kompassil ja merepinna temperatuur, pluss 5-päevane laineprognoos, et saabuv sudu oleks ette näha."
+            "text": "Laine suund kompassil ja merepinna temperatuur, pluss 5-päevane laineprognoos, et saabuv põhjalaine oleks ette näha."
           }
         ]
       },
       "faq": [
         {
           "q": "Mis teeb hea surfiprognoosi näidu?",
-          "a": "Otsi korralikku lainekõrgust koos pika perioodiga. 1,5 m sudu 14 sekundiga on puhas, võimas surf; sama kõrgus 5 sekundiga on lühike, sasine tuulelaine. Sudu vs tuulelaine jaotus näitab, kui suur osa merest on korrastatud põhjalaine."
+          "a": "Otsi korralikku lainekõrgust koos pika perioodiga. 1,5 m põhjalaine 14 sekundiga on puhas, võimas surf; sama kõrgus 5 sekundiga on lühike, sasine tuulelaine. Põhjalaine vs tuulelaine jaotus näitab, kui suur osa merest on korrastatud põhjalaine."
         },
         {
-          "q": "Mis vahe on sudul ja tuulelainel?",
-          "a": "Sudu on pika perioodiga energia, mis on kaugetelt tormidelt kohale jõudnud ning saabub puhaste, korrastatud lainetena — hea surf. Tuulelaine on lühikese perioodiga lainetus, mille kohalik tuul selle peal tekitab. Suurem sudu osakaal tähendab puhtamaid, surfitavamaid laineid."
+          "q": "Mis vahe on põhjalainel ja tuulelainel?",
+          "a": "Põhjalaine on pika perioodiga energia, mis on kaugetelt tormidelt kohale jõudnud ning saabub puhaste, korrastatud lainetena — hea surf. Tuulelaine on lühikese perioodiga lainetus, mille kohalik tuul selle peal tekitab. Suurem põhjalaine osakaal tähendab puhtamaid, surfitavamaid laineid."
         },
         {
           "q": "Kust pärinevad surfi andmed?",
-          "a": "Lainekõrgus, periood, sudu, tuulelaine, suund ja merepinna temperatuur tulevad Open-Meteo meremudelist, mida uuendatakse päeva jooksul. See katab rannajooni ja avaookeani, seega sisemaa punktid andmeid ei näita."
+          "a": "Lainekõrgus, periood, põhjalaine, tuulelaine, suund ja merepinna temperatuur tulevad Open-Meteo meremudelist, mida uuendatakse päeva jooksul. See katab rannajooni ja avaookeani, seega sisemaa punktid andmeid ei näita."
         }
       ]
     }
@@ -4704,11 +4704,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "La calor és perillosa no tant per la xifra del termòmetre com pel que fa al cos — i això depèn de la humitat. Aquesta vista llegeix la temperatura aparent (sensació tèrmica) i la temperatura de bulb humit, la xifra que decideix com de bé pot refrigerar-vos encara la suor, i les fusiona en un nivell d'estrès per calor proper al WBGT, de cap a extrem. Tot d'Open-Meteo, arreu del món. Tres coses a comprovar:",
+        "lead": "La calor és perillosa no tant per la xifra del termòmetre com pel que li fa al cos — i això depèn de la humitat. Aquesta vista llegeix la temperatura aparent (sensació tèrmica) i la temperatura de bulb humit, la xifra que decideix com de bé pot refrigerar-vos encara la suor, i les fusiona en un nivell d'estrès per calor proper al WBGT, de cap a extrem. Tot d'Open-Meteo, arreu del món. Tres coses a comprovar:",
         "groups": [
           {
             "label": "Sensació tèrmica contra bulb humit",
-            "text": "La temperatura aparent incorpora la humitat, el vent i el sol; la temperatura de bulb humit és el límit fisiològic dur — el punt a partir del qual la suor ja no pot refrigerar el cos. Juntes indiquen com se sent realment la calor i com de arriscada és."
+            "text": "La temperatura aparent incorpora la humitat, el vent i el sol; la temperatura de bulb humit és el límit fisiològic dur — el punt a partir del qual la suor ja no pot refrigerar el cos. Juntes indiquen com se sent realment la calor i com d'arriscada és."
           },
           {
             "label": "Nivell hora a hora",
@@ -4842,7 +4842,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "Rignir núna?",
-            "text": "Skýr stöðulesing fyrir þessa stund, með núverandi ákefð — vægri, meðalmikilli eða mikilli — og úrkomuákefð í mm/klst."
+            "text": "Skýr stöðulesning fyrir þessa stund, með núverandi ákefð — vægri, meðalmikilli eða mikilli — og úrkomuákefð í mm/klst."
           },
           {
             "label": "Upphafs- og lokatímasetning",
@@ -4890,7 +4890,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Hvað gerir góðan svifflugsdag?",
-          "a": "Djúpt iðumarklag (hátt topp uppstreymis) ásamt nægum óstöðugleika svo uppstreymi sé kröftugt, hóflegur vindur svo það rifni ekki í sundur, og skýjabotn nógu hár til að gefa nothæft vinnubil. Þessi sýn sýnir allt fjögur svo þú getir metið daginn í einu vetfangi."
+          "a": "Djúpt iðumarklag (hátt topp uppstreymis) ásamt nægum óstöðugleika svo uppstreymi sé kröftugt, hóflegur vindur svo það rifni ekki í sundur, og skýjabotn nógu hár til að gefa nothæft vinnubil. Þessi sýn sýnir öll fjögur svo þú getir metið daginn í einu vetfangi."
         },
         {
           "q": "Hvað er hæð marklagsins og hvers vegna skiptir hún máli?",
@@ -4908,7 +4908,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "Hitakennd á móti votkúlu",
-            "text": "Upplifaði hitinn felur í sér raka, vind og sól; votkúluhitinn er hin harða lífeðlisfræðilegu mörk — punkturinn þar sem sviti getur ekki lengur kælt líkamann. Saman segja þau hvernig hitinn finnst raunverulega og hversu áhættusamur hann er."
+            "text": "Upplifaði hitinn felur í sér raka, vind og sól; votkúluhitinn er hin hörðu lífeðlisfræðilegu mörk — punkturinn þar sem sviti getur ekki lengur kælt líkamann. Saman segja þau hvernig hitinn finnst raunverulega og hversu áhættusamur hann er."
           },
           {
             "label": "Klukkustundarlegt stig",
@@ -4988,7 +4988,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Hvað gerir góða brimspárlesingu?",
+          "q": "Hvað gerir góða brimspárlesningu?",
           "a": "Leitaðu að þokkalegri ölduhæð ásamt langri lotu. 1,5 m undiralda á 14 sekúndum er hreint, kraftmikið brim; sama hæð á 5 sekúndum er stutt, sóðaleg vindalda. Undiralda-á-móti-vindöldu skiptingin sýnir hversu mikið af sjónum er skipulögð grunnalda."
         },
         {
@@ -5082,7 +5082,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
             "text": "Termikler yer ısındıkça oluşur ve akşama doğru söner — sayfa günün en iyi bitişik penceresini ve zirve yüksekliğini seçer, böylece ne zaman kalkacağınızı planlayabilirsiniz."
           },
           {
-            "label": "Yüksek rüzgâr",
+            "label": "Yüksekteki rüzgâr",
             "text": "Yüzeydeki ve 925 ile 850 hPa seviyelerindeki rüzgâr, böylece sürüklenmeyi ve günün uçulabilir mi yoksa yükseklikte fazla rüzgârlı mı olduğunu değerlendirebilirsiniz."
           }
         ]
@@ -5098,7 +5098,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Termik verileri nereden geliyor?",
-          "a": "Sınır tabakası yüksekliği, CAPE, lifted index ve yüksek rüzgârlar, Open-Meteo aracılığıyla sayısal hava modellerinden dünya genelinde hesaplanır. Bu, gün boyunca güncellenen model kılavuzudur — uçmadan önce daima resmî havacılık ve bölge tahminini kontrol edin."
+          "a": "Sınır tabakası yüksekliği, CAPE, lifted index ve yüksekteki rüzgârlar, Open-Meteo aracılığıyla sayısal hava modellerinden dünya genelinde hesaplanır. Bu, gün boyunca güncellenen model kılavuzudur — uçmadan önce daima resmî havacılık ve bölge tahminini kontrol edin."
         }
       ]
     },
@@ -5304,11 +5304,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "خطر الحرارة لا ينبع من الرقم على المحرار بقدر ما ينبع مما تفعله بالجسم — وذلك يتوقف على الرطوبة. يقرأ هذا العرض درجة الحرارة الظاهرية (المحسوسة) وحرارة المحبس الرطب، وهي الرقم الذي يحدّد مدى قدرة التعرّق على تبريدك، ويدمجهما في مستوى إجهاد حراري قريب من WBGT من لا شيء إلى شديد. كل ذلك من Open-Meteo، على مستوى العالم. ثلاثة أمور جديرة بالتحقق:",
+        "lead": "خطر الحرارة لا ينبع من الرقم على المحرار بقدر ما ينبع مما تفعله بالجسم — وذلك يتوقف على الرطوبة. يقرأ هذا العرض درجة الحرارة الظاهرية (المحسوسة) وحرارة البصيلة الرطبة، وهي الرقم الذي يحدّد مدى قدرة التعرّق على تبريدك، ويدمجهما في مستوى إجهاد حراري قريب من WBGT من لا شيء إلى شديد. كل ذلك من Open-Meteo، على مستوى العالم. ثلاثة أمور جديرة بالتحقق:",
         "groups": [
           {
-            "label": "المحسوسة مقابل المحبس الرطب",
-            "text": "الحرارة الظاهرية تدمج الرطوبة والرياح والشمس؛ أما حرارة المحبس الرطب فهي الحد الفسيولوجي الصارم — النقطة التي لم يعد التعرّق بعدها قادرًا على تبريد الجسم. معًا يبيّنان كيف تُحس الحرارة فعلًا وما مقدار خطورتها."
+            "label": "المحسوسة مقابل البصيلة الرطبة",
+            "text": "الحرارة الظاهرية تدمج الرطوبة والرياح والشمس؛ أما حرارة البصيلة الرطبة فهي الحد الفسيولوجي الصارم — النقطة التي لم يعد التعرّق بعدها قادرًا على تبريد الجسم. معًا يبيّنان كيف تُحس الحرارة فعلًا وما مقدار خطورتها."
           },
           {
             "label": "المستوى ساعةً بساعة",
@@ -5322,16 +5322,16 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "ما الفرق بين الحرارة المحسوسة وحرارة المحبس الرطب؟",
-          "a": "الحرارة المحسوسة (الظاهرية) هي مدى ما تبدو عليه الحرارة بعد دمج الرطوبة والرياح والشمس — رقم راحة. أما حرارة المحبس الرطب فهي حد فيزيائي: أبرد ما يمكن أن يبلغه الجسم بالتعرّق في ظل الرطوبة الحالية. الرطوبة العالية ترفع المحبس الرطب وتشلّ تبريد التعرّق، ولهذا هي، لا حرارة الهواء، ما يقود خطر الحرارة الحقيقي."
+          "q": "ما الفرق بين الحرارة المحسوسة وحرارة البصيلة الرطبة؟",
+          "a": "الحرارة المحسوسة (الظاهرية) هي مدى ما تبدو عليه الحرارة بعد دمج الرطوبة والرياح والشمس — رقم راحة. أما حرارة البصيلة الرطبة فهي حد فيزيائي: أبرد ما يمكن أن يبلغه الجسم بالتعرّق في ظل الرطوبة الحالية. الرطوبة العالية ترفع البصيلة الرطبة وتشلّ تبريد التعرّق، ولهذا هي، لا حرارة الهواء، ما يقود خطر الحرارة الحقيقي."
         },
         {
           "q": "ماذا يعني مستوى الإجهاد الحراري؟",
-          "a": "إنه مقياس قريب من WBGT من لا شيء مرورًا بمعتدل ومرتفع ومرتفع جدًا وصولًا إلى شديد، مستمد أساسًا من حرارة المحبس الرطب (أو الحرارة المحسوسة حيث تتعذر حرارة المحبس الرطب). المستويات الأعلى تعني أن الجسم يتخلص من الحرارة بفعالية أقل، فيصبح بذل الجهد خطِرًا أسرع — ويأتي كل مستوى بنصيحة صحية موائمة."
+          "a": "إنه مقياس قريب من WBGT من لا شيء مرورًا بمعتدل ومرتفع ومرتفع جدًا وصولًا إلى شديد، مستمد أساسًا من حرارة البصيلة الرطبة (أو الحرارة المحسوسة حيث تتعذر حرارة البصيلة الرطبة). المستويات الأعلى تعني أن الجسم يتخلص من الحرارة بفعالية أقل، فيصبح بذل الجهد خطِرًا أسرع — ويأتي كل مستوى بنصيحة صحية موائمة."
         },
         {
           "q": "من أين تأتي بيانات الإجهاد الحراري؟",
-          "a": "تُحسب الحرارة الظاهرية وحرارة المحبس الرطب والرطوبة والأشعة فوق البنفسجية من نماذج الطقس العددية عبر Open-Meteo، على مستوى العالم، ويُشتق مستوى الإجهاد الحراري منها. كل شيء إرشاد نموذجي يُحدَّث على مدار اليوم، وليس بديلًا عن التحذيرات الحرارية الرسمية."
+          "a": "تُحسب الحرارة الظاهرية وحرارة البصيلة الرطبة والرطوبة والأشعة فوق البنفسجية من نماذج الطقس العددية عبر Open-Meteo، على مستوى العالم، ويُشتق مستوى الإجهاد الحراري منها. كل شيء إرشاد نموذجي يُحدَّث على مدار اليوم، وليس بديلًا عن التحذيرات الحرارية الرسمية."
         }
       ]
     },
@@ -5378,7 +5378,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "الموج القادم مقابل موج الرياح",
-            "text": "ارتفاع موج القاع ودورته منفصلين عن الموج المحلي الذي تحدثه الرياح، لتميّز الركوب النظيف من التموّج العاصف في لمحة."
+            "text": "ارتفاع الموج القادم ودورته منفصلين عن الموج المحلي الذي تحدثه الرياح، لتميّز الركوب النظيف من التموّج العاصف في لمحة."
           },
           {
             "label": "الاتجاه والحرارة",
@@ -5389,7 +5389,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "ما الذي يصنع قراءة جيدة لتوقعات الأمواج؟",
-          "a": "ابحث عن ارتفاع موج معقول مقرون بدورة طويلة. موج قادم بارتفاع 1.5 m عند 14 ثانية ركوب نظيف وقوي؛ والارتفاع نفسه عند 5 ثوانٍ موج رياح قصير فوضوي. يبيّن تقسيم الموج القادم مقابل موج الرياح مقدار ما هو منظّم من موج القاع في البحر."
+          "a": "ابحث عن ارتفاع موج معقول مقرون بدورة طويلة. موج قادم بارتفاع 1.5 m عند 14 ثانية ركوب نظيف وقوي؛ والارتفاع نفسه عند 5 ثوانٍ موج رياح قصير فوضوي. يبيّن تقسيم الموج القادم مقابل موج الرياح مقدار ما هو منظّم من الموج القادم في البحر."
         },
         {
           "q": "ما الفرق بين الموج القادم وموج الرياح؟",
@@ -6271,7 +6271,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "Bay lượn là tất cả về không khí bốc lên. Chế độ xem này đọc độ cao lớp biên đối lưu — dòng thăng có thể đưa một tàu lượn hoặc dù lượn lên cao đến đâu trước khi lực nâng tắt — cùng với mức bất ổn định của không khí (CAPE và chỉ số nâng), chân mây tích giới hạn dải hữu dụng, và gió ở các mực bạn thực sự bay. Mọi thứ được tính trực tiếp từ Open-Meteo, trên toàn cầu. Ba điều cần xem:",
+        "lead": "Bay lượn cốt ở không khí bốc lên. Chế độ xem này đọc độ cao lớp biên đối lưu — dòng thăng có thể đưa một tàu lượn hoặc dù lượn lên cao đến đâu trước khi lực nâng tắt — cùng với mức bất ổn định của không khí (CAPE và chỉ số nâng), chân mây tích giới hạn dải hữu dụng, và gió ở các mực bạn thực sự bay. Mọi thứ được tính trực tiếp từ Open-Meteo, trên toàn cầu. Ba điều cần xem:",
         "groups": [
           {
             "label": "Đỉnh & cường độ dòng thăng",

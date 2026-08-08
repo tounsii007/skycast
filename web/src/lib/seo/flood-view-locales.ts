@@ -1318,7 +1318,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Ποιοι ποταμοί και τοποθεσίες καλύπτονται;",
-        "a": "Οποιαδήποτε τοποθεσία παγκοσμίως με μοντελοποιημένη κοίτη ποταμού κοντά. Οι μετρήσεις αντιστοιχίζονται στο πλησιέστερο κύτταρο κύριας κοίτης του GloFAS, ώστε μια πόλη λίγα χιλιόμετρα από έναν ποταμό να λαμβάνει και πάλι την παροχή αυτού του ποταμού."
+        "a": "Οποιαδήποτε τοποθεσία παγκοσμίως με μοντελοποιημένη κοίτη ποταμού κοντά. Οι μετρήσεις αντιστοιχίζονται στο πλησιέστερο κελί κύριας κοίτης του GloFAS, ώστε μια πόλη λίγα χιλιόμετρα από έναν ποταμό να λαμβάνει και πάλι την παροχή αυτού του ποταμού."
       }
     ],
     "river-weather": [
@@ -1508,7 +1508,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Je li ovo službena vodomjerna postaja?",
-        "a": "Ne. Vrijednosti simulira hidrološki model GloFAS putem Open-Metea, a nisu očitane s fizičke postaje. Dosljedne su u cijelom svijetu i ažuriraju se dnevno, no za službene vodostaje i upozorenja obratite se svojoj nacionalnoj hidrološkoj službi."
+        "a": "Ne. Vrijednosti simulira hidrološki model GloFAS putem Open-Meteo, a nisu očitane s fizičke postaje. Dosljedne su u cijelom svijetu i ažuriraju se dnevno, no za službene vodostaje i upozorenja obratite se svojoj nacionalnoj hidrološkoj službi."
       },
       {
         "q": "Koliko unaprijed seže prognoza?",
@@ -1894,7 +1894,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "river-weather": [
       {
         "q": "Что такое расход воды реки?",
-        "a": "Расход воды реки — это объём воды, проходящий через сечение за каждую секунду, измеряемый в кубических метрах в секунду (m³/s). Он растёт при дождях и снеготаянии и снижается в засушливые периоды, поэтому это прямая мера того, насколько полноводна река."
+        "a": "Расход воды реки — это объём воды, проходящий через сечение за каждую секунду, измеряемый в кубических метрах в секунду (м³/с). Он растёт при дождях и снеготаянии и снижается в засушливые периоды, поэтому это прямая мера того, насколько полноводна река."
       },
       {
         "q": "Это официальный водомерный пост?",
@@ -1992,7 +1992,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Hur långt fram sträcker sig prognosen?",
-        "a": "GloFAS ensemble sträcker sig ut till omkring sju månader. Vyn visar den kortsiktiga spridningen i detalj och använder hela horisonten för säsongsmönstret, med osäkerheten som vidgas ju längre fram du blickar."
+        "a": "GloFAS-ensemblen sträcker sig ut till omkring sju månader. Vyn visar den kortsiktiga spridningen i detalj och använder hela horisonten för säsongsmönstret, med osäkerheten som vidgas ju längre fram du blickar."
       }
     ]
   },

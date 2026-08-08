@@ -148,7 +148,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "Vooruitzicht voor 7 dagen",
-          "text": "De index voor natuurbrandgevaar geprojecteerd over de komende week, met de droogte meegenomen, zodat een opbouwende periode van natuurbrandweer zichtbaar is voordat die piekt."
+          "text": "De index voor natuurbrandgevaar geprojecteerd over de komende week, met de droogte meegenomen, zodat een opbouwende periode van brandgevaarlijk weer zichtbaar is voordat die piekt."
         }
       ]
     },
@@ -159,7 +159,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Is dit een officiële brandwaarschuwing?",
-        "a": "Nee. Het is een modelrichtlijn afgeleid van de voorspellingsgegevens van Open-Meteo om je te helpen de omstandigheden rond natuurbrandweer te begrijpen. Officiële klasseringen en verboden rond natuurbrandgevaar komen van nationale instanties (bijvoorbeeld een brandweerdienst of een bosbeheersautoriteit) en hebben altijd voorrang. Neem nooit beslissingen over veiligheid of stoken op basis van deze pagina alleen."
+        "a": "Nee. Het is een modelrichtlijn afgeleid van de voorspellingsgegevens van Open-Meteo om je te helpen de omstandigheden rond natuurbrandgevaar te begrijpen. Officiële klasseringen en verboden rond natuurbrandgevaar komen van nationale instanties (bijvoorbeeld een brandweerdienst of een bosbeheersautoriteit) en hebben altijd voorrang. Neem nooit beslissingen over veiligheid of stoken op basis van deze pagina alleen."
       },
       {
         "q": "Waarom zijn «dagen zonder regen» zo belangrijk?",
@@ -188,7 +188,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Jak wyliczany jest wskaźnik zagrożenia pożarowego?",
-        "a": "Łączy on składniki napędzające zachowanie pożarów w wskaźnik 0–100: niską wilgotność względną, silny wiatr, wysoką temperaturę i wcześniejszą suszę (dni od znaczącego deszczu), przy czym dzień z opadem gwałtownie go obniża. To przejrzysta, czytelna miara — z większą wagą dla wilgotności i wiatru — a nie oficjalny indeks jakiejkolwiek służby."
+        "a": "Łączy on składniki napędzające zachowanie pożarów we wskaźnik 0–100: niską wilgotność względną, silny wiatr, wysoką temperaturę i wcześniejszą suszę (dni od znaczącego deszczu), przy czym dzień z opadem gwałtownie go obniża. To przejrzysta, czytelna miara — z większą wagą dla wilgotności i wiatru — a nie oficjalny indeks jakiejkolwiek służby."
       },
       {
         "q": "Czy to oficjalne ostrzeżenie przed pożarem?",
@@ -591,7 +591,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Не. Това е моделно указание, изведено от прогнозните данни на Open-Meteo, за да ви помогне да разберете условията на пожароопасното време. Официалните оценки на пожарната опасност и забраните идват от националните служби (например пожарна служба или горско ведомство) и винаги имат предимство. Никога не вземайте решения за безопасност или палене само въз основа на тази страница."
       },
       {
-        "q": "Защо «дните без дъжд» са толкова важни?",
+        "q": "Защо „дните без дъжд“ са толкова важни?",
         "a": "Именно влажността на горимия материал решава дали растителността ще се възпламени и ще пренесе огъня. Дългата суша изсушава тревата, храстите и постелята независимо от времето през деня, така че опасността продължава да расте дори в спокоен ден — затова индексът пренася сушата, измерена в дни без дъжд, през цялата прогноза."
       }
     ]
@@ -757,7 +757,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Miks on 'päevi vihmast' nii oluline?",
-        "a": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja kariku olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval — seepärast kannab skoor vihmast möödunud päevade kuivust edasi läbi väljavaate."
+        "a": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja kõdu olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval — seepärast kannab skoor vihmast möödunud päevade kuivust edasi läbi väljavaate."
       }
     ]
   },
@@ -928,7 +928,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "ja": {
     "intro": {
-      "lead": "山火事は四つの要素がそろったときに発生し、広がります。暑さ、乾いた空気、風、そしてしばらく雨を見ていない植生です。そのための既製の単一指標は存在しないため、この画面はこれらの構成要素をあらゆる地点向けの解釈しやすい0–100の火災危険度スコアにまとめ、その背後の各要素を示し、危険度を今後1週間にわたって投影します。これは状況を理解するためのモデルの目安であり、公式の火災警報ではありません。確認すべき三点：",
+      "lead": "山火事は四つの要素がそろったときに発生し、広がります。暑さ、乾いた空気、風、そしてしばらく雨が降っていない植生です。そのための既製の単一指標は存在しないため、この画面はこれらの構成要素をあらゆる地点向けの解釈しやすい0–100の火災危険度スコアにまとめ、その背後の各要素を示し、危険度を今後1週間にわたって投影します。これは状況を理解するためのモデルの目安であり、公式の火災警報ではありません。確認すべき三点：",
       "groups": [
         {
           "label": "火災危険度スコア",
