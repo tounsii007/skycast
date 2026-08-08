@@ -40,17 +40,24 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Pr
 
   return (
     <div>
-      <div className="flex h-16 w-full overflow-hidden rounded-xl ring-1 ring-veil-strong" role="img" aria-label={ariaLabel}>
-        {stripes.map((d, i) => (
+      {/* Perf: ONE viewport observer on the container (variants + staggerChildren) instead of one
+          per stripe — a series can be 30–70 years, so this avoids dozens of IntersectionObservers. */}
+      <motion.div
+        className="flex h-16 w-full overflow-hidden rounded-xl ring-1 ring-veil-strong"
+        role="img"
+        aria-label={ariaLabel}
+        {...(reduce ? {} : { initial: "hidden", whileInView: "show", viewport: { once: true }, variants: { show: { transition: { staggerChildren: 0.012 } } } })}
+      >
+        {stripes.map((d) => (
           <motion.span
             key={d.year}
             className="h-full flex-1"
             style={{ background: divColor((d.value - mean) / maxAbs) }}
             title={`${d.year}: ${d.value.toFixed(1)} °C`}
-            {...(reduce ? {} : { initial: { opacity: 0 }, whileInView: { opacity: 1 }, viewport: { once: true }, transition: { duration: 0.35, delay: i * 0.012 } })}
+            {...(reduce ? {} : { variants: { hidden: { opacity: 0 }, show: { opacity: 1 } }, transition: { duration: 0.35 } })}
           />
         ))}
-      </div>
+      </motion.div>
       <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-ink-dim">
         <span>{firstLabel}</span>
         <span>{lastLabel}</span>

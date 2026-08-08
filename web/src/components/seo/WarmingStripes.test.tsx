@@ -1,10 +1,16 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
-vi.mock("framer-motion", () => ({
-  m: new Proxy({}, { get: () => (props: { children?: unknown }) => (props.children ?? null) }),
-  useReducedMotion: () => true,
-}));
+// Preserve props (role/aria-label live on the motion.div stagger container now). With
+// useReducedMotion=true the component passes only plain props (no variants), so createElement
+// renders a clean element for the assertions.
+vi.mock("framer-motion", async () => {
+  const React = await import("react");
+  return {
+    m: new Proxy({}, { get: (_t, tag: string) => (props: Record<string, unknown>) => React.createElement(tag, props, props.children as React.ReactNode) }),
+    useReducedMotion: () => true,
+  };
+});
 
 const { WarmingStripes } = await import("./WarmingStripes");
 
