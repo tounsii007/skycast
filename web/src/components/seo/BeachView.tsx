@@ -15,6 +15,7 @@ import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from 
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
+import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -192,7 +193,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // Unique per-beach descriptions for the structured data: the curated blurb sentence
   // describes the PLACE, and the meta-description (blurb + template) describes the PAGE.
   const locBlurb = r.blurb ? localizedBlurb(r.blurb, lang) : "";
-  const placeDesc = r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined;
+  // A hand-written lead sentence (per beach, per language) reads more naturally than the generic
+  // "{name} is known for {blurb}." template; fall back to that template when there's no override.
+  const descOverride = beachDescOverride(slug, lang, name);
+  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined);
+  const placeDesc = leadSentence;
   const metaDescription = t("metaDesc", { name, country });
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
@@ -238,7 +243,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         </div>
       </section>
 
-      {r.blurb && <p className="max-w-3xl text-sm font-medium text-ink">{t("blurbLead", { name, blurb: locBlurb })}</p>}
+      {leadSentence && <p className="max-w-3xl text-sm font-medium text-ink">{leadSentence}</p>}
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
       <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
 
