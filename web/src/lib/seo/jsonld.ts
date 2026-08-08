@@ -330,6 +330,7 @@ export function datasetLd(opts: {
   spatialPlace?: string;
   variables?: string[];
   dateModified?: string;
+  license?: string;
 }): object {
   return {
     "@context": "https://schema.org",
@@ -348,6 +349,10 @@ export function datasetLd(opts: {
     includedInDataCatalog: { "@type": "DataCatalog", name: SITE_NAME, url: SITE_URL },
     creator: { "@id": `${SITE_URL}/#org` },
     publisher: { "@id": `${SITE_URL}/#org` },
+    // GSC "Missing field 'license'": license is a recommended Dataset property. Our
+    // series are compiled from open sources (Open-Meteo, Copernicus ERA5/GloFAS), all
+    // attribution-only reuse — CC BY 4.0 models that honestly. Must be a URL, not text.
+    license: opts.license ?? "https://creativecommons.org/licenses/by/4.0/",
     isAccessibleForFree: true,
   };
 }

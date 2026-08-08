@@ -68,4 +68,23 @@ describe("datasetLd", () => {
     expect(ld.creator).toEqual({ "@id": expect.stringContaining("/#org") });
     expect(ld.publisher).toEqual({ "@id": expect.stringContaining("/#org") });
   });
+
+  // Regression: Google Search Console flagged "Missing field 'license'" on Dataset
+  // pages. license is a recommended property and must be a license URL.
+  it("emits a license URL by default and honours an override", () => {
+    const ld = datasetLd({
+      name: "Safi rain nowcast",
+      description: "15-minute precipitation & hourly rain probability",
+      path: "/rain-nowcast/malta/safi",
+    }) as Record<string, unknown>;
+    expect(ld.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+
+    const custom = datasetLd({
+      name: "x",
+      description: "y",
+      path: "/z",
+      license: "https://example.com/terms",
+    }) as Record<string, unknown>;
+    expect(custom.license).toBe("https://example.com/terms");
+  });
 });
