@@ -23,10 +23,11 @@ describe("proxy list drift guard", () => {
     const dirs = readdirSync(langDir, { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name);
-    // faq and outdoor-weather ship localized per-city sub-page twins but are intentionally NOT
-    // routed native yet (their per-city ×33 index surface is a pending operator decision), so their
-    // sub-pages stay EN-consolidated. Listed here so the guard stays green while documenting the gap.
-    const HELD_SUBPAGE_TWINS = ["faq", "outdoor-weather"];
+    // faq ships a localized per-city sub-page twin but is intentionally NOT routed native yet (its
+    // per-city ×33 index surface is a pending operator decision), so its sub-pages stay
+    // EN-consolidated. Listed here so the guard stays green while documenting the gap.
+    // (outdoor-weather graduated to SEO_NATIVE_SUBPAGE_ONLY — it now routes native.)
+    const HELD_SUBPAGE_TWINS = ["faq"];
     // Every app/[lang]/<view> must be declared so /<lang>/<view>[/…] routes deterministically:
     //   SEO_NATIVE            → whole subtree native (hub + sub-pages)
     //   SEO_NATIVE_SUBPAGE_ONLY → sub-pages native, bare hub client-localized

@@ -90,9 +90,11 @@ export const SEO_NATIVE_HUB_ONLY = new Set<string>([]);
 // For these, /<lang>/<view> falls through to the un-prefixed rewrite (English hub, self-canonical),
 // while /<lang>/<view>/<slug> renders the native localized twin (self-canonical + gated hreflang).
 // These views therefore stay in APP_VIEWS (for the bare hub) and are NOT in SEO_NATIVE.
-// (faq and outdoor-weather also have localized sub-page twins but are intentionally held out —
-// their per-city ×33 index surface is a pending operator decision.)
-export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather"]);
+// outdoor-weather graduated here (its full 33-language outdoor.* dictionary + per-city twin ship,
+// so /<lang>/outdoor-weather/<city> now serves the NATIVE localized page instead of the EN fallback).
+// (faq still has a localized sub-page twin but is intentionally held out — its per-city ×33 index
+// surface is a pending operator decision.)
+export const SEO_NATIVE_SUBPAGE_ONLY = new Set(["weather-news", "airport-weather", "outdoor-weather"]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
