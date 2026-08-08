@@ -3501,7 +3501,7 @@ export const BLURB_AR: Record<string, string> = {
   "Ljubljana's near slopes": "منحدرات قريبة من ليوبليانا",
   "Bohinj lake panorama": "بانوراما بحيرة بوهين",
   "Bucegi mountain slopes": "منحدرات جبل بوتشيجي",
-  "Mt Ruapehu volcano": "بركان جبل رواپيهو",
+  "Mt Ruapehu volcano": "بركان جبل روابيهو",
   "Andes weekend slopes": "منحدرات الأنديز لعطلة الأسبوع",
   "Esquel dry snow": "ثلوج إسكيل الجافة",
   "Schilthorn car-free heights": "مرتفعات شيلتهورن الخالية من السيارات",
