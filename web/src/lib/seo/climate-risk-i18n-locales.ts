@@ -388,7 +388,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "màx. diària ≥ 35 °C"
       },
       "humidHeat": {
-        "label": "Dies d’estrès per calor",
+        "label": "Dies d'estrès per calor",
         "sub": "≥ 30 °C amb humitat ≥ 60 %"
       },
       "aridity": {
@@ -396,7 +396,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "precipitació anual − evaporació"
       },
       "fireRisk": {
-        "label": "Dies de risc d’incendi",
+        "label": "Dies de risc d'incendi",
         "sub": "calorós, sec i ventós"
       },
       "snow": {
@@ -406,7 +406,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     },
     "assessTitle": "Què significa això per a {city}",
     "assessBody": "A mitjan segle, les pressions projectades més fortes per a {city} són {hazards}.{easing}",
-    "assessEasing": " Algunes pressions s’atenuen en el mateix període: {easing}.",
+    "assessEasing": " Algunes pressions s'atenuen en el mateix període: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "puja molt fortament",
@@ -1071,7 +1071,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     },
     "senseAdverse": "Riesgo al alza",
     "senseBenign": "En descenso",
-    "senseNeutral": "En cambio",
+    "senseNeutral": "En transición",
     "fromLabel": "desde {v}",
     "agreeLabel": "{n} de {m} modelos coinciden en la dirección",
     "howTitle": "Cómo se calculan estas cifras",
@@ -3878,7 +3878,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "senseBenign": "Ослабление",
     "senseNeutral": "Сдвиг",
     "fromLabel": "от {v}",
-    "agreeLabel": "{n} из {m} моделей согласны в направлении",
+    "agreeLabel": "{n} из {m} моделей согласуются по направлению",
     "howTitle": "Как рассчитаны эти показатели",
     "howBody": "Для города {city} извлекаются два 30-летних периода из детализированных климатических моделей CMIP6 сервиса Open-Meteo ({models}) с разрешением около 20 км: базовый период {b1}–{b2} и прогноз {f1}–{f2}. Каждый показатель рассчитывается по годам и усредняется за свой период{consensus} — подсчёт дней по порогам следует стандартным определениям ETCCDI («жаркий день» — суточный максимум 30 °C или выше, «тропическая ночь» — суточный минимум 20 °C или выше), а потребность в охлаждении и отоплении опирается на градусо-сутки относительно базовых 18 °C. Климатический прогноз — это правдоподобный сценарий, а не точное предсказание: воспринимайте как сигнал направление и относительную силу каждого сдвига, а не конкретное число.",
     "howConsensus": ", затем усредняется по моделям до консенсуса",
@@ -4440,7 +4440,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "0–10 cm hacimsel ortalama"
       },
       "veryHot": {
-        "label": "Aşırı sıcak günleri",
+        "label": "Aşırı sıcak günler",
         "sub": "günlük maks. ≥ 35 °C"
       },
       "humidHeat": {
@@ -4573,11 +4573,11 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "drought": {
         "label": "Найдовший бездощовий період",
-        "sub": "поспіль дні < 1 mm"
+        "sub": "дні поспіль < 1 мм"
       },
       "heavyRain": {
         "label": "Дні із сильними опадами",
-        "sub": "добова сума ≥ 20 mm"
+        "sub": "добова сума ≥ 20 мм"
       },
       "cooling": {
         "label": "Потреба в охолодженні",
@@ -4593,7 +4593,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "soilMoisture": {
         "label": "Вологість верхнього шару ґрунту",
-        "sub": "0–10 cm, об'ємне середнє"
+        "sub": "0–10 см, об'ємне середнє"
       },
       "veryHot": {
         "label": "Дні з екстремальною спекою",
@@ -4660,7 +4660,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "з {v}",
     "agreeLabel": "{n} з {m} моделей узгоджуються щодо напрямку",
     "howTitle": "Як розраховуються ці показники",
-    "howBody": "Для міста {city} беруться два 30-річні періоди з масштабованих кліматичних моделей CMIP6 від Open-Meteo ({models}) з роздільною здатністю близько 20 km: базовий період {b1}–{b2} і проєкція {f1}–{f2}. Кожен показник обчислюється за рік і усереднюється за своїм періодом{consensus} — підрахунки порогових днів відповідають усталеним визначенням ETCCDI («спекотний день» — це добовий максимум 30 °C або вище, «тропічна ніч» — добовий мінімум 20 °C або вище), а потреба в охолодженні / опаленні використовує градусо-дні відносно базового значення 18 °C. Кліматична проєкція — це вірогідний сценарій, а не прогноз: розглядайте напрямок і відносну силу кожної зміни як сигнал, а не точне число.",
+    "howBody": "Для міста {city} беруться два 30-річні періоди з масштабованих кліматичних моделей CMIP6 від Open-Meteo ({models}) з роздільною здатністю близько 20 км: базовий період {b1}–{b2} і проєкція {f1}–{f2}. Кожен показник обчислюється за рік і усереднюється за своїм періодом{consensus} — підрахунки порогових днів відповідають усталеним визначенням ETCCDI («спекотний день» — це добовий максимум 30 °C або вище, «тропічна ніч» — добовий мінімум 20 °C або вище), а потреба в охолодженні / опаленні використовує градусо-дні відносно базового значення 18 °C. Кліматична проєкція — це вірогідний сценарій, а не прогноз: розглядайте напрямок і відносну силу кожної зміни як сигнал, а не точне число.",
     "howConsensus": ", а потім усереднюється по моделях до консенсусу",
     "moreTitle": "Більше про {city}",
     "linkForecast": "Прогноз погоди",
@@ -4679,7 +4679,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Як зміниться потреба в енергії на охолодження в місті {city}?",
     "faqCoolA": "Градусо-дні охолодження (наближена оцінка потреби в кондиціюванні) зростають приблизно з {base} до {fut} — {word} — тоді як потреба в опаленні спадає.",
     "faqSrcQ": "Звідки надходять ці дані про кліматичний ризик?",
-    "faqSrcA": "Порівнюються два 30-річні періоди з масштабованого кліматичного API CMIP6 від Open-Meteo ({model}, роздільна здатність ~20 km): базовий період {b1}–{b2} і проєкція {f1}–{f2}. Індикатори відповідають усталеним визначенням порогових днів ETCCDI і градусо-днів WMO.",
+    "faqSrcA": "Порівнюються два 30-річні періоди з масштабованого кліматичного API CMIP6 від Open-Meteo ({model}, роздільна здатність ~20 км): базовий період {b1}–{b2} і проєкція {f1}–{f2}. Індикатори відповідають усталеним визначенням порогових днів ETCCDI і градусо-днів WMO.",
     "assessTitle": "Що це означає для {city}",
     "assessBody": "До середини століття найсильніші прогнозовані навантаження для {city} — це: {hazards}.{easing}",
     "assessEasing": " Деякі навантаження за той самий період послаблюються: {easing}."

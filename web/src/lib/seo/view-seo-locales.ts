@@ -3338,12 +3338,12 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
   pt: {
     "air-quality": [
       { q: "O que significa o Índice Europeu de Qualidade do Ar?", a: "Combina os principais poluentes numa única escala de boa a extremamente má, traduzindo várias concentrações num só nível de saúde legível." },
-      { q: "Que poluentes afectam mais a qualidade do ar?", a: "As partículas finas (PM2,5), o ozono troposférico e o dióxido de azoto são normalmente os principais factores. A vista mostra cada um e destaca o poluente dominante que define o índice global." },
+      { q: "Que poluentes afetam mais a qualidade do ar?", a: "As partículas finas (PM2,5), o ozono troposférico e o dióxido de azoto são normalmente os principais fatores. A vista mostra cada um e destaca o poluente dominante que define o índice global." },
       { q: "De onde vêm os dados de qualidade do ar?", a: "Do modelo europeu de qualidade do ar CAMS através do Open-Meteo, que fornece estimativas globais e coerentes em vez de depender de uma única estação de medição próxima." },
     ],
     pollen: [
       { q: "Que tipos de pólen cobre a previsão?", a: "Acompanha os principais pólenes alergénicos — gramíneas, bétula, amieiro, artemísia, ambrósia e oliveira — cada um com a sua concentração e nível de risco, porque cada pessoa reage a plantas diferentes." },
-      { q: "Como é calculado o nível de risco do pólen?", a: "As concentrações de grãos do modelo europeu CAMS são agrupadas em baixo, moderado, alto e muito alto, para obter um risco accionável em vez de um número bruto difícil de interpretar." },
+      { q: "Como é calculado o nível de risco do pólen?", a: "As concentrações de grãos do modelo europeu CAMS são agrupadas em baixo, moderado, alto e muito alto, para obter um risco acionável em vez de um número bruto difícil de interpretar." },
       { q: "Onde está disponível a previsão de pólen?", a: "Os dados vêm do conjunto europeu CAMS, pelo que a cobertura é mais forte na Europa; fora desse domínio a previsão não é mostrada em vez de ser adivinhada." },
     ],
     aviation: [
@@ -3410,7 +3410,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Waar is de pollenverwachting beschikbaar?", a: "De gegevens komen uit het Europese CAMS-ensemble, dus de dekking is het sterkst in Europa; buiten dat gebied wordt de verwachting niet getoond in plaats van geraden." },
     ],
     aviation: [
-      { q: "Wat betekenen de vluchtcategorieën VFR, MVFR, IFR en LIFR?", a: "Ze delen de vliegomstandigheden in op basis van het geschatte wolkenplafond en het zicht: VFR is helder, MVFR marginaal, IFR vereist instrumenten en LIFR is het meest beperkend. Het board toont altijd de meest beperkende van de twee." },
+      { q: "Wat betekenen de vluchtcategorieën VFR, MVFR, IFR en LIFR?", a: "Ze delen de vliegomstandigheden in op basis van het geschatte wolkenplafond en het zicht: VFR is helder, MVFR marginaal, IFR vereist instrumenten en LIFR is het meest beperkend. Het overzicht toont altijd de meest beperkende van de twee." },
       { q: "Hoe worden het plafond en het zicht geschat?", a: "Ze komen uit de uitvoer van numerieke weermodellen via Open-Meteo: wolkenbasishoogte en horizontaal zicht voor jouw exacte locatie. Het zijn modelschattingen voor planning, geen waargenomen METAR van het vliegveld." },
       { q: "Vervangt dit een officiële luchtvaartweerbriefing?", a: "Nee. Het is een planningshulp berekend uit voorspellingsmodellen. Vraag vóór de vlucht altijd de officiële METAR-, TAF- en NOTAM-briefing op bij je luchtvaartautoriteit." },
       { q: "Waar komen de gegevens vandaan en hoe vaak worden ze bijgewerkt?", a: "Ze worden berekend uit numerieke weermodelgegevens via Open-Meteo en werken automatisch bij, waarbij ze de nieuwste beschikbare modelrun voor de gekozen plaats weergeven." },
@@ -3504,7 +3504,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Skąd pochodzą dane mapy?", a: "Warstwy pogodowe i warunki miast są obliczane z danych numerycznych modeli pogody przez Open-Meteo; mapa bazowa to standardowa mapa wektorowa." },
     ],
     outlook: [
-      { q: "Co pokazuje perspektywa na 16 dni?", a: "Pokazuje ogólnokrajową mapę ciepła najbliższych 16 dni — dobowe maksima, minima, warunki i szansę na deszcz — aby porównywać dni i regiony na jednym spojrzeniu zamiast jednego miejsca naraz." },
+      { q: "Co pokazuje perspektywa na 16 dni?", a: "Pokazuje ogólnokrajową mapę ciepła najbliższych 16 dni — dobowe maksima, minima, warunki i szansę na deszcz — aby porównywać dni i regiony jednym spojrzeniem zamiast jednego miejsca naraz." },
       { q: "Czy mogę zalinkować do konkretnego kraju i dnia?", a: "Tak. Perspektywa używa linków do udostępnienia, takich jak /outlook/<kraj> i /outlook/<kraj>/tomorrow, więc dowolny widok kraju i dnia można zapisać lub udostępnić." },
       { q: "Jak wiarygodny jest odległy koniec perspektywy?", a: "Jak w każdej wydłużonej prognozie pierwsze dni są najbardziej wiarygodne, a pewność maleje w stronę 16. dnia. Traktuj dalsze dni jako trend do planowania, a nie precyzyjną prognozę." },
     ],
@@ -3607,7 +3607,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     climate: [
       { q: "Що таке кліматичні норми?", a: "Кліматичні норми — це багаторічні середні — зазвичай приблизно за 30 років — температури, опадів та інших змінних для місця. Вони описують звичайні умови кожного місяця, на відміну від конкретного прогнозу." },
       { q: "Чим це відрізняється від прогнозу?", a: "Прогноз передбачає фактичну погоду найближчих днів; подання клімату показує типові, усереднені умови кожного місяця. Використовуйте подання клімату для планування на місяці наперед, а прогноз — на найближчі дні." },
-      { q: "Звідки беруться кліматичні дані?", a: "Вони виводяться з даних реаналізу (ERA5) через Open-Meteo, які поєднують десятиліття спостережень і вихідних даних моделей у узгоджений багаторічний запис для будь-яких координат." },
+      { q: "Звідки беруться кліматичні дані?", a: "Вони виводяться з даних реаналізу (ERA5) через Open-Meteo, які поєднують десятиліття спостережень і вихідних даних моделей в узгоджений багаторічний запис для будь-яких координат." },
     ],
     history: [
       { q: "Як далеко сягає історія погоди?", a: "Це подання зосереджене на останніх тижнях добової погоди для вашого місця, виділяючи найтепліші, найхолодніші та найдощовіші дні цього періоду, щоб ви бачили, як минула нещодавня фаза." },
@@ -3662,7 +3662,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Unde este disponibilă prognoza de polen?", a: "Datele provin din ansamblul european CAMS, deci acoperirea este cea mai puternică în Europa; în afara acestui domeniu prognoza nu este afișată, în loc să fie ghicită." },
     ],
     aviation: [
-      { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul afișează întotdeauna pe cea mai restrictivă dintre cele două." },
+      { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul o afișează întotdeauna pe cea mai restrictivă dintre cele două." },
       { q: "Cum se estimează plafonul și vizibilitatea?", a: "Provin din ieșirile modelelor meteo numerice prin Open-Meteo: înălțimea bazei norilor și vizibilitatea orizontală pentru locația ta exactă. Sunt estimări de model pentru planificare, nu un METAR observat la aerodrom." },
       { q: "Înlocuiește aceasta un briefing meteorologic aeronautic oficial?", a: "Nu. Este un ajutor de planificare calculat din modele de prognoză. Obține întotdeauna briefingul oficial METAR, TAF și NOTAM de la autoritatea ta aeronautică înainte de zbor." },
       { q: "De unde provin datele și cât de des se actualizează?", a: "Sunt calculate din date de modele meteo numerice prin Open-Meteo și se actualizează automat, reflectând cea mai recentă rulare de model disponibilă pentru locul ales." },
@@ -3805,7 +3805,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     hourly: [
       { q: "Πόσες ώρες καλύπτει η ωριαία πρόγνωση;", a: "Καλύπτει τις επόμενες 48 ώρες σε βήματα μίας ώρας, με θερμοκρασία, αισθητή θερμοκρασία, πιθανότητα και ποσότητα βροχής, άνεμο, ριπές και διεύθυνση για κάθε ώρα." },
-      { q: "Μπορώ να εξαγάγω τα ωριαία δεδομένα;", a: "Ναι. Ο πλήρης ωριαίος πίνακας περιλαμβάνει εξαγωγή CSV για να ανοίξετε τις τιμές σε λογιστικό φύλλο ή να τις εντάξετε στις δικές σας αναλύσεις." },
+      { q: "Μπορώ να εξαγάγω τα ωριαία δεδομένα;", a: "Ναι. Ο πλήρης ωριαίος πίνακας περιλαμβάνει εξαγωγή CSV για να ανοίξετε τις τιμές σε υπολογιστικό φύλλο ή να τις εντάξετε στις δικές σας αναλύσεις." },
       { q: "Πόσο συχνά ενημερώνεται;", a: "Ενημερώνεται αυτόματα από την πιο πρόσφατη εκτέλεση του αριθμητικού μοντέλου καιρού μέσω Open-Meteo για την ακριβή σας τοποθεσία." },
     ],
     longrange: [
@@ -4066,7 +4066,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer dataene fra?", a: "Ensembletrenden beregnes fra numeriske værmodelldata via Open-Meteo og oppdateres automatisk for din nøyaktige plassering." },
     ],
     map: [
-      { q: "Hvilke lag kan værkartet vise?", a: "Det legger et animert nedbørsradar pluss lag for vind, temperatur og skyer over et interaktivt verdensomspennende grunnkart, med bymarkører for forholdene i sanntid. Grunnkartets stil og værlaget er uavhengige akser som du fritt kan kombinere." },
+      { q: "Hvilke lag kan værkartet vise?", a: "Det legger en animert nedbørsradar pluss lag for vind, temperatur og skyer over et interaktivt verdensomspennende grunnkart, med bymarkører for forholdene i sanntid. Grunnkartets stil og værlaget er uavhengige akser som du fritt kan kombinere." },
       { q: "Kan jeg dele en bestemt kartvisning?", a: "Ja. Stil, lag og uthevede byer lagres i URL-en, så du kan lagre eller sende en lenke som åpner nøyaktig det samme kartet igjen." },
       { q: "Hvor kommer kartdataene fra?", a: "Værlagene og byenes forhold beregnes fra numeriske værmodelldata via Open-Meteo; grunnkartet er et vanlig vektorkart." },
     ],
@@ -4104,7 +4104,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     aviation: [
       { q: "Mitä lentokategoriat VFR, MVFR, IFR ja LIFR tarkoittavat?", a: "Ne luokittelevat lento-olosuhteet arvioidun pilvikorkeuden ja näkyvyyden mukaan: VFR on selkeä, MVFR rajallinen, IFR vaatii mittareita ja LIFR on rajoittavin. Taulu näyttää aina näistä rajoittavamman." },
-      { q: "Miten pilvikorkeus ja näkyvyys arvioidaan?", a: "Ne tulevat numeeristen säämallien tulosteista Open-Meteon kautta: pilvien alarajan korkeus ja vaakanäkyvyys tarkalle sijainnillesi. Ne ovat mallin arvioita suunnitteluun, eivät lentokentältä havaittu METAR." },
+      { q: "Miten pilvikorkeus ja näkyvyys arvioidaan?", a: "Ne tulevat numeeristen säämallien tulosteista Open-Meteon kautta: pilvien alarajan korkeus ja vaakanäkyvyys tarkalle sijainnillesi. Ne ovat mallin arvioita suunnitteluun, eivät lentokentältä havaittuja METAR-sanomia." },
       { q: "Korvaako tämä virallisen lentosääbriiffauksen?", a: "Ei. Se on ennustemalleista laskettu suunnitteluapu. Hanki aina virallinen METAR-, TAF- ja NOTAM-briiffaus ilmailuviranomaiseltasi ennen lentoa." },
       { q: "Mistä tiedot ovat peräisin ja kuinka usein ne päivittyvät?", a: "Ne lasketaan numeeristen säämallien datasta Open-Meteon kautta ja päivittyvät automaattisesti, heijastaen uusinta saatavilla olevaa malliajoa valitulle paikalle." },
     ],
@@ -4162,7 +4162,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     pollen: [
       { q: "Mely pollentípusokat fedi le az előrejelzés?", a: "A fő allergén polleneket követi — fűfélék, nyír, éger, üröm, parlagfű és olajfa —, mindegyiket saját koncentrációval és kockázati szinttel, mert mindenki más növényre reagál." },
-      { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell szemkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázatot kap a nehezen értelmezhető nyers szám helyett." },
+      { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell pollenkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázatot kap a nehezen értelmezhető nyers szám helyett." },
       { q: "Hol érhető el a pollenelőrejelzés?", a: "Az adatok az európai CAMS-együttesből származnak, ezért a lefedettség Európában a legerősebb; azon kívül az előrejelzés inkább nem jelenik meg, mintsem hogy találgatnánk." },
     ],
     aviation: [
@@ -4356,7 +4356,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     aviation: [
       { q: "Kaj pomenijo letalske kategorije VFR, MVFR, IFR in LIFR?", a: "Razvrščajo pogoje leta glede na ocenjeno spodnjo mejo oblakov in vidljivost: VFR je jasno, MVFR mejno, IFR zahteva inštrumente, LIFR pa je najbolj omejujoč. Plošča vedno prikaže bolj omejujočo od obeh." },
-      { q: "Kako se ocenita spodnja meja oblakov in vidljivost?", a: "Izhajata iz rezultatov numeričnih vremenskih modelov prek Open-Meteo: višina spodnje meje oblakov in vodoravna vidljivost za vašo natančno lokacijo. To so modelne ocene za načrtovanje, ne opaženi METAR z letališča." },
+      { q: "Kako se ocenita spodnja meja oblakov in vidljivost?", a: "Izhajata iz rezultatov numeričnih vremenskih modelov prek Open-Meteo: višina spodnje meje oblakov in vodoravna vidljivost za vašo natančno lokacijo. To so modelske ocene za načrtovanje, ne opaženi METAR z letališča." },
       { q: "Ali to nadomešča uradni letalski vremenski briefing?", a: "Ne. To je pripomoček za načrtovanje, izračunan iz napovednih modelov. Pred letom vedno pridobite uradni briefing METAR, TAF in NOTAM pri svoji letalski oblasti." },
       { q: "Od kod prihajajo podatki in kako pogosto se posodabljajo?", a: "Izračunani so iz podatkov numeričnih vremenskih modelov prek Open-Meteo in se samodejno posodabljajo, pri čemer odražajo najnovejši razpoložljivi zagon modela za izbrani kraj." },
     ],
@@ -4497,7 +4497,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "No kurienes nāk dati?", a: "Vēsturiskās vērtības tiek nodrošinātas, izmantojot Open-Meteo atkārtotas analīzes arhīvu jūsu precīzajai atrašanās vietai." },
     ],
     hourly: [
-      { q: "Cik stundu aptver stundu prognoze?", a: "Tā aptver nākamās 48 stundas ar viena stundas soli, ar temperatūru, sajusto temperatūru, lietus varbūtību un daudzumu, vēju, brāzmām un virzienu katrai stundai." },
+      { q: "Cik stundu aptver stundu prognoze?", a: "Tā aptver nākamās 48 stundas ar vienas stundas soli, ar temperatūru, sajusto temperatūru, lietus varbūtību un daudzumu, vēju, brāzmām un virzienu katrai stundai." },
       { q: "Vai es varu eksportēt stundu datus?", a: "Jā. Pilnā stundu tabula ietver CSV eksportu, lai atvērtu vērtības izklājlapā vai iekļautu tās savās analīzēs." },
       { q: "Cik bieži tā tiek atjaunināta?", a: "Tā tiek atjaunināta automātiski no jaunākā skaitliskā laika modeļa palaidiena, izmantojot Open-Meteo, jūsu precīzajai atrašanās vietai." },
     ],
@@ -4602,7 +4602,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "D'on provenen les dades de qualitat de l'aire?", a: "Del model europeu de qualitat de l'aire CAMS a través d'Open-Meteo, que ofereix estimacions globals coherents en lloc de dependre d'una única estació de mesura propera." },
     ],
     pollen: [
-      { q: "Quins tipus de pol·len cobreix la previsió?", a: "Segueix els principals pol·lens al·lergògens —gramínies, bedoll, vern, artemisa, ambrosia i olivera—, cadascun amb la seva concentració i nivell de risc, perquè cada persona reacciona a plantes diferents." },
+      { q: "Quins tipus de pol·len cobreix la previsió?", a: "Segueix els principals pol·lens al·lergògens —gramínies, bedoll, vern, artemísia, ambrosia i olivera—, cadascun amb la seva concentració i nivell de risc, perquè cada persona reacciona a plantes diferents." },
       { q: "Com es calcula el nivell de risc del pol·len?", a: "Les concentracions de grans del model europeu CAMS s'agrupen en baix, moderat, alt i molt alt, de manera que obtens un risc utilitzable en lloc d'una xifra difícil d'interpretar." },
       { q: "On està disponible la previsió de pol·len?", a: "Les dades provenen del conjunt europeu CAMS, així que la cobertura és més sòlida a Europa; fora d'aquest domini la previsió no es mostra en lloc d'estimar-se." },
     ],
@@ -4667,7 +4667,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     pollen: [
       { q: "Hvaða frjótegundir nær spáin til?", a: "Hún fylgist með helstu ofnæmisvaldandi frjóum — grösum, birki, elri, malurt, ambrósíu og ólífu — hverju með eigin styrk og áhættustigi, því fólk bregst við ólíkum plöntum." },
       { q: "Hvernig er frjóáhættan reiknuð?", a: "Kornastyrkur úr evrópska CAMS-líkaninu er flokkaður í lágan, miðlungs, háan og mjög háan, svo þú færð nothæfa áhættu í stað hrárrar tölu sem erfitt er að túlka." },
-      { q: "Hvar er frjókornaspáin í boði?", a: "Gögnin koma úr evrópska CAMS-safninu, svo umfangið er sterkast í Evrópu; utan þess svæðis er spáin ekki sýnd fremur en að vera giskuð." },
+      { q: "Hvar er frjókornaspáin í boði?", a: "Gögnin koma úr evrópska CAMS-safninu, svo umfangið er sterkast í Evrópu; utan þess svæðis er spáin ekki sýnd frekar en að vera ágiskuð." },
     ],
     aviation: [
       { q: "Hvað þýða flugflokkarnir VFR, MVFR, IFR og LIFR?", a: "Þeir flokka flugaðstæður út frá áætluðum skýjabotni og skyggni: VFR er heiðskírt, MVFR jaðar, IFR krefst tækja og LIFR er mest takmarkandi. Taflan sýnir alltaf það takmarkandi af tvennu." },
@@ -4716,7 +4716,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvaðan koma gögnin?", a: "Allar aðstæður og raðanir eru reiknaðar úr gögnum tölulegra veðurlíkana gegnum Open-Meteo og uppfærast sjálfkrafa." },
     ],
     copilot: [
-      { q: "Hvað get ég spurt veðurmeðflugmanninn?", a: "Spyrðu hvers sem er um spána á venjulegu máli — hvort þú þurfir regnhlíf, besta daginn fyrir útivinnu, hvenær vindurinn lægir — og hann svarar beint út frá líkangögnum í rauntíma fyrir stað þinn." },
+      { q: "Hvað get ég spurt veðurmeðflugmanninn?", a: "Spyrðu hvers sem er um spána á venjulegu máli — hvort þú þurfir regnhlíf, besta daginn fyrir útivinnu, hvenær vindinn lægir — og hann svarar beint út frá líkangögnum í rauntíma fyrir stað þinn." },
       { q: "Byggja svörin á raunverulegum spágögnum?", a: "Já. Meðflugmaðurinn styðst við sömu tölulegu veðurlíkangögn (gegnum Open-Meteo) og restin af forritinu, svo svörin endurspegla raunverulega núverandi spá en ekki almennar ágiskanir." },
       { q: "Gefur hann líka ráðleggingar?", a: "Samhliða beinum svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn — eins og besta gluggann til að fara út — leiddar af núverandi spá." },
     ],
@@ -4730,7 +4730,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     pollen: [
       { q: "Tahmin hangi polen türlerini kapsıyor?", a: "Başlıca alerjen polenleri izler — çayır, huş, kızılağaç, pelin, ambrozya ve zeytin —, her biri kendi yoğunluğu ve risk düzeyiyle; çünkü herkes farklı bitkilere tepki verir." },
       { q: "Polen risk düzeyi nasıl belirlenir?", a: "Avrupa CAMS modelinden gelen tane yoğunlukları düşük, orta, yüksek ve çok yüksek olarak gruplanır; böylece yorumlaması zor ham sayı yerine uygulanabilir bir risk elde edersiniz." },
-      { q: "Polen tahmini nerede kullanılabilir?", a: "Veriler Avrupa CAMS topluluğundan gelir, bu yüzden kapsama Avrupa'da en güçlüdür; bu alan dışında tahmin tahmin edilmek yerine gösterilmez." },
+      { q: "Polen tahmini nerede kullanılabilir?", a: "Veriler Avrupa CAMS topluluğundan gelir, bu yüzden kapsama Avrupa'da en güçlüdür; bu alan dışında ise tahmin, kestirilmek yerine hiç gösterilmez." },
     ],
     aviation: [
       { q: "VFR, MVFR, IFR ve LIFR uçuş kategorileri ne anlama gelir?", a: "Uçuş koşullarını tahmini bulut tabanı ve görüşe göre sınıflandırır: VFR açık, MVFR sınırda, IFR alet gerektirir ve LIFR en kısıtlayıcıdır. Pano her zaman ikisinden daha kısıtlayıcı olanı gösterir." },
@@ -4791,7 +4791,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Dữ liệu chất lượng không khí lấy từ đâu?", a: "Từ mô hình chất lượng không khí CAMS châu Âu qua Open-Meteo, cung cấp ước tính mô hình toàn cầu nhất quán thay vì dựa vào một trạm đo gần đó." },
     ],
     pollen: [
-      { q: "Dự báo bao gồm những loại phấn hoa nào?", a: "Theo dõi các loại phấn gây dị ứng chính — cỏ, bạch dương, tổng quán sủi, ngải cứu, cỏ phấn hương và ô liu — mỗi loại có nồng độ và mức rủi ro riêng, vì mỗi người phản ứng với cây khác nhau." },
+      { q: "Dự báo bao gồm những loại phấn hoa nào?", a: "Theo dõi các loại phấn gây dị ứng chính — cỏ, bạch dương, tống quán sủi, ngải cứu, cỏ phấn hương và ô liu — mỗi loại có nồng độ và mức rủi ro riêng, vì mỗi người phản ứng với cây khác nhau." },
       { q: "Mức rủi ro phấn hoa được tính thế nào?", a: "Nồng độ hạt từ mô hình CAMS châu Âu được chia thành thấp, trung bình, cao và rất cao, nên bạn nhận được mức rủi ro dùng được thay vì con số thô khó hiểu." },
       { q: "Dự báo phấn hoa có ở đâu?", a: "Dữ liệu đến từ tổ hợp CAMS châu Âu nên độ phủ mạnh nhất ở châu Âu; ngoài phạm vi đó, dự báo không hiển thị thay vì phỏng đoán." },
     ],
@@ -5043,7 +5043,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "من أين تأتي بيانات جودة الهواء؟", a: "من نموذج CAMS الأوروبي لجودة الهواء عبر Open-Meteo، الذي يوفر تقديرات نموذجية عالمية متسقة بدل الاعتماد على محطة رصد واحدة قريبة." },
     ],
     pollen: [
-      { q: "ما أنواع حبوب اللقاح التي تشملها التوقعات؟", a: "ترصد أبرز أنواع اللقاح المسببة للحساسية — الأعشاب والبتولا والجار والشيح والأمبروزيا والزيتون — لكل منها تركيزه ومستوى خطره، لأن الناس يتفاعلون مع نباتات مختلفة." },
+      { q: "ما أنواع حبوب اللقاح التي تشملها التوقعات؟", a: "ترصد أبرز أنواع اللقاح المسببة للحساسية — الأعشاب والبتولا وجار الماء والشيح والأمبروزيا والزيتون — لكل منها تركيزه ومستوى خطره، لأن الناس يتفاعلون مع نباتات مختلفة." },
       { q: "كيف يُحدَّد مستوى خطر اللقاح؟", a: "تُصنَّف تركيزات الحبوب من نموذج CAMS الأوروبي إلى منخفض ومتوسط ومرتفع ومرتفع جدًا، فتحصل على خطر قابل للتصرف بدل رقم خام يصعب تفسيره." },
       { q: "أين تتوفر توقعات حبوب اللقاح؟", a: "تأتي البيانات من مجموعة CAMS الأوروبية، لذا فالتغطية أقوى ما تكون في أوروبا؛ وخارج هذا النطاق لا تُعرض التوقعات بدل أن تُخمَّن." },
     ],
