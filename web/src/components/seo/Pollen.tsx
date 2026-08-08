@@ -2,7 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import Link from "next/link";
-import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -21,6 +21,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { pp } from "@/lib/seo/pollen-product-locales";
+import { hourLoads, pollenInsights } from "@/lib/seo/pollen-insights";
 import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
@@ -101,6 +102,16 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     label: `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`,
   }));
   const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const hm = (iso: string) => iso.slice(11, 16); // "…T14:00" → "14:00"
+
+  // Decision-support insights derived from the hourly forecast: the peak window (+ allergen) and
+  // the calmest daytime window. Rendered as plain sentences so the page carries semantic,
+  // crawlable, screen-reader-friendly info beyond the bar chart alone.
+  const loads = hourLoads(ext?.pollenHours ?? []);
+  const insights = pollenInsights(loads);
+  const peakRange = insights.peak ? `${hm(insights.peak.from)}–${hm(insights.peak.to)}` : null;
+  const peakTypeLabel = insights.peak ? ps(lang, `pollen.type.${insights.peak.topKey}`) : null;
+  const lowRange = insights.low ? `${hm(insights.low.from)}–${hm(insights.low.to)}` : null;
 
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
@@ -252,9 +263,38 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       )}
 
       {/* Today's hourly pollen curve — total grain load per hour, coloured by the peak
-          allergen risk (pollen typically peaks in the late morning), with a hover tooltip. */}
+          allergen risk (pollen typically peaks in the late morning), with a hover tooltip.
+          Above the chart, a plain-language peak/calm callout so the key takeaway is readable
+          without decoding the bars (and crawlable / screen-reader friendly). */}
       {hasData && hourly.length > 1 && (
         <section className="rounded-3xl glass p-5">
+          {(peakRange || lowRange) && (
+            <div className="mb-4 flex flex-wrap gap-2">
+              {peakRange && peakTypeLabel && (
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-border-strong bg-veil px-3 py-2">
+                  <span className="grid size-6 place-items-center rounded-full" style={{ background: tint(RANK_COLOR[3], 18) }} aria-hidden="true">
+                    <ArrowUp className="size-3.5" style={{ color: RANK_COLOR[3] }} />
+                  </span>
+                  <span className="text-xs text-ink-soft">
+                    <span className="text-ink-dim">{pp(lang, "peakToday")}: </span>
+                    <span className="font-semibold text-ink">{peakTypeLabel}</span>
+                    <span className="tnum"> · {peakRange}</span>
+                  </span>
+                </div>
+              )}
+              {lowRange && (
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-border-strong bg-veil px-3 py-2">
+                  <span className="grid size-6 place-items-center rounded-full" style={{ background: tint(RANK_COLOR[1], 18) }} aria-hidden="true">
+                    <ArrowDown className="size-3.5" style={{ color: RANK_COLOR[1] }} />
+                  </span>
+                  <span className="text-xs text-ink-soft">
+                    <span className="text-ink-dim">{pp(lang, "lowestToday")}: </span>
+                    <span className="tnum font-semibold text-ink">{lowRange}</span>
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
           <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={hourlyBars} />
         </section>
       )}
