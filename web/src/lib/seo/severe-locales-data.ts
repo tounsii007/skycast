@@ -91,7 +91,7 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "linkGlobal": `Voldsomt vejr i verden`,
     "faqQ1": `Er der nogen vejrvarsler i {country} lige nu?`,
     "faqQ2": `Hvem udsender de officielle vejrvarsler for {country}?`,
-    "faqA2": `Officielle varsler for {country} offentliggøres via EUMETNET's Meteoalarm — det koordinerede europæiske system, der fødes af hvert lands nationale meteorologiske tjeneste. Denne side afspejler det feed.`,
+    "faqA2": `Officielle varsler for {country} offentliggøres via EUMETNET's Meteoalarm — det koordinerede europæiske system, der forsynes med data fra hvert lands nationale meteorologiske tjeneste. Denne side afspejler det feed.`,
     "faqQ3": `Hvad betyder varselsniveauerne?`,
     "faqA3": `Niveauerne stiger fra orientering (gul — vær opmærksom) over forvarsel (orange — vær forberedt) til varsel (rød — handl). Farverne følger Meteoalarm-standarden.`,
   },
