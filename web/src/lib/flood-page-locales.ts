@@ -35,7 +35,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "da": {
     "page.floodRiskTitle": "Oversvømmelsesrisiko",
-    "page.floodRiskDesc": "Oversvømmelsesrisiko for floden ethvert sted i verden: aktuel vandføring, afvigelse fra det normale, tendens, GloFAS-ensemblets spredning og sæsonbestemt oversvømmelsesrisiko — modelvejledning, ikke et officielt varsel.",
+    "page.floodRiskDesc": "Oversvømmelsesrisiko fra floder ethvert sted i verden: aktuel vandføring, afvigelse fra det normale, tendens, GloFAS-ensemblets spredning og sæsonbestemt oversvømmelsesrisiko — modelvejledning, ikke et officielt varsel.",
     "page.floodRiskLocalCta": "Se oversvømmelsesrisikoen, hvor du er",
     "page.riverWeatherTitle": "Flodvejr",
     "page.riverWeatherDesc": "Flodforhold ethvert sted i verden: aktuel vandføring, vandføring i forhold til sæsonnormalen, tendens, GloFAS-ensemblets prognose og det månedlige vandføringsmønster.",
@@ -46,7 +46,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Κίνδυνος πλημμύρας ποταμού για οποιαδήποτε τοποθεσία παγκοσμίως: τρέχουσα παροχή, απόκλιση από την κανονική τιμή, τάση, διασπορά του ensemble GloFAS και εποχιακός κίνδυνος πλημμύρας — εκτίμηση μοντέλου, όχι επίσημη προειδοποίηση.",
     "page.floodRiskLocalCta": "Δείτε τον κίνδυνο πλημμύρας εκεί που βρίσκεστε",
     "page.riverWeatherTitle": "Καιρός ποταμών",
-    "page.riverWeatherDesc": "Συνθήκες ποταμών για οποιαδήποτε τοποθεσία παγκοσμίως: τρέχουσα παροχή, ροή σε σχέση με την εποχιακή κανονική τιμή, τάση, η συνολική πρόγνωση GloFAS και το μηνιαίο μοτίβο ροής.",
+    "page.riverWeatherDesc": "Συνθήκες ποταμών για οποιαδήποτε τοποθεσία παγκοσμίως: τρέχουσα παροχή, ροή σε σχέση με την εποχιακή κανονική τιμή, τάση, η πρόγνωση ensemble GloFAS και το μηνιαίο μοτίβο ροής.",
     "page.riverWeatherLocalCta": "Δείτε τον ποταμό κοντά σας"
   },
   "es": {
@@ -62,7 +62,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Jõe üleujutusoht mis tahes koha jaoks maailmas: praegune vooluhulk, kõrvalekalle normist, suundumus, GloFAS-i ansambli hajuvus ja hooajaline üleujutusoht — mudeli prognoos, mitte ametlik hoiatus.",
     "page.floodRiskLocalCta": "Vaadake üleujutusohtu oma asukohas",
     "page.riverWeatherTitle": "Jõeilm",
-    "page.riverWeatherDesc": "Jõe olud mis tahes koha jaoks maailmas: praegune vooluhulk, vool võrreldes hooaja normiga, suundumus, GloFAS-i ansambelprognoos ja kuine voolumuster.",
+    "page.riverWeatherDesc": "Jõe olud mis tahes koha jaoks maailmas: praegune vooluhulk, vool võrreldes hooaja normiga, suundumus, GloFAS-i ansambliprognoos ja kuine voolumuster.",
     "page.riverWeatherLocalCta": "Vaadake jõge enda lähedal"
   },
   "fa": {
@@ -222,7 +222,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Översvämningsrisk för valfri plats i världen: aktuell vattenföring, avvikelse från normalen, trend, spridningen i GloFAS ensemble och säsongens översvämningsrisk — modellvägledning, inte en officiell varning.",
     "page.floodRiskLocalCta": "Se översvämningsrisken där du är",
     "page.riverWeatherTitle": "Flodväder",
-    "page.riverWeatherDesc": "Flodförhållanden för valfri plats i världen: aktuell vattenföring, flöde mot säsongsnormalen, trend, GloFAS ensembleprognos och det månadsvisa flödesmönstret.",
+    "page.riverWeatherDesc": "Flodförhållanden för valfri plats i världen: aktuell vattenföring, flöde mot säsongsnormalen, trend, GloFAS-ensembleprognos och det månadsvisa flödesmönstret.",
     "page.riverWeatherLocalCta": "Se floden nära dig"
   },
   "tr": {

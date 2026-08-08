@@ -33,7 +33,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   et: {
     "hydro.members": "50 ansambliliiget",
-    "hydro.ensembleFanNote": "Iga 50 GloFAS-i ansambliliikmest, igaüks usutav vooluhulga kulg. Seal, kus niidid püsivad tihedalt koos, on prognoos kindel; seal, kus need laiali hargnevad, on see ebakindel. Jäme joon on liikmete mediaan.",
+    "hydro.ensembleFanNote": "Kõik 50 GloFAS-i ansambliliiget, igaüks usutav vooluhulga kulg. Seal, kus niidid püsivad tihedalt koos, on prognoos kindel; seal, kus need laiali hargnevad, on see ebakindel. Jäme joon on liikmete mediaan.",
   },
   fa: {
     "hydro.members": "50 عضو گروه",
@@ -57,7 +57,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   is: {
     "hydro.members": "50 safnliðir",
-    "hydro.ensembleFanNote": "Hver af 50 GloFAS-safnliðunum, hver um sig líkleg rennslisferill. Þar sem þræðirnir haldast þéttir er spáin örugg; þar sem þeir breiðast út er hún óviss. Feita línan er miðgildi liðanna.",
+    "hydro.ensembleFanNote": "Hver af 50 GloFAS-safnliðunum, hver um sig líklegur rennslisferill. Þar sem þræðirnir haldast þéttir er spáin örugg; þar sem þeir breiðast út er hún óviss. Feita línan er miðgildi liðanna.",
   },
   it: {
     "hydro.members": "50 membri dell'ensemble",
@@ -77,7 +77,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   lv: {
     "hydro.members": "50 ansambļa dalībnieku",
-    "hydro.ensembleFanNote": "Katrs no 50 GloFAS ansambļa dalībniekiem, katrs ticama noteces trajektorija. Kur pavedieni paliek cieši kopā, prognoze ir droša; kur tie izvēršas, tā ir nedroša. Treknā līnija ir dalībnieku mediāna.",
+    "hydro.ensembleFanNote": "Katrs no 50 GloFAS ansambļa dalībniekiem, katrs ticama caurplūduma trajektorija. Kur pavedieni paliek cieši kopā, prognoze ir droša; kur tie izvēršas, tā ir nedroša. Treknā līnija ir dalībnieku mediāna.",
   },
   nb: {
     "hydro.members": "50 ensemblemedlemmer",
@@ -93,7 +93,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   pt: {
     "hydro.members": "50 membros do conjunto",
-    "hydro.ensembleFanNote": "Cada um dos 50 membros do conjunto GloFAS, cada um uma trajetória de vazão plausível. Onde os fios permanecem juntos, a previsão é confiável; onde se abrem em leque, é incerta. A linha em destaque é a mediana dos membros.",
+    "hydro.ensembleFanNote": "Cada um dos 50 membros do conjunto GloFAS, cada um uma trajetória de caudal plausível. Onde os fios permanecem juntos, a previsão é fiável; onde se abrem em leque, é incerta. A linha em destaque é a mediana dos membros.",
   },
   ro: {
     "hydro.members": "50 de membri ai ansamblului",
@@ -109,7 +109,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   sl: {
     "hydro.members": "50 članov ansambla",
-    "hydro.ensembleFanNote": "Vsak od 50 GloFAS članov ansambla, vsak verjetna pot pretoka. Kjer niti ostajajo tesno skupaj, je napoved zanesljiva; kjer se razpršijo, je negotova. Krepka črta je mediana članov.",
+    "hydro.ensembleFanNote": "Vsak od 50 članov ansambla GloFAS, vsak zase verjetna pot pretoka. Kjer niti ostajajo tesno skupaj, je napoved zanesljiva; kjer se razpršijo, je negotova. Krepka črta je mediana članov.",
   },
   sv: {
     "hydro.members": "50 ensemblemedlemmar",
