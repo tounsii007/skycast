@@ -9,7 +9,7 @@
 // route additionally sets `s-maxage` so a CDN caches the response. `computedAt`
 // is stamped once per entry and frozen, so the client can show "calculated N
 // minutes ago" — the freshness of the last real computation.
-import { getClimate, getClimateTrend, mapClimate, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
+import { getClimate, getClimateTrend, buildTrend, mapClimate, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { ssrFetch, SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS } from "@/lib/server/upstream";
 import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
@@ -193,27 +193,33 @@ export async function getClimateBriefDirect(
   lon: number,
   year: number,
   signal?: AbortSignal,
+  force = false,
+  core = false,
 ): Promise<ClimateBrief> {
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}:d`;
+  // `core` = the two-phase FAST brief (skips the slow 1960→ trend pull, trend null), cached under a
+  // separate key so it never overwrites the full brief. `force` (recompute) skips the warm caches.
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}:d${core ? ":core" : ""}`;
   const now = Date.now();
   const isPast = year < new Date().getUTCFullYear();
   const ttlMs = isPast ? PAST_TTL_MS : TTL_MS;
   const hit = cache.get(key); // L1 (in-process)
-  if (hit && hit.expires > now) return hit.brief;
+  if (!force && hit && hit.expires > now) return hit.brief;
   // L2 (shared Redis): a warm brief from another replica / before a restart. This is the heaviest
   // ERA5 consumer (best-time-to-visit), so sharing it across replicas + restarts matters most here.
-  const shared = await cacheGet<ClimateBrief>(`clim:${key}`);
-  if (shared) {
-    cache.set(key, { brief: shared, expires: now + ttlMs });
-    return shared;
-  }
-  // A very recent transient failure is negative-cached (see MISS_TTL_S): the streamed climate
-  // Suspense re-runs per render, so without this every render during an Open-Meteo throttle re-runs
-  // the whole retry sequence AND re-hammers the rate-limited archive. Prefer a stale brief if we have
-  // one; otherwise fast-fail into the caller's graceful-degradation path instead of the retry storm.
-  if (await cacheGet<number>(`clim-miss:${key}`)) {
-    if (hit) return hit.brief;
-    throw new ClimateFetchError(429);
+  if (!force) {
+    const shared = await cacheGet<ClimateBrief>(`clim:${key}`);
+    if (shared) {
+      cache.set(key, { brief: shared, expires: now + ttlMs });
+      return shared;
+    }
+    // A very recent transient failure is negative-cached (see MISS_TTL_S): the streamed climate
+    // Suspense re-runs per render, so without this every render during an Open-Meteo throttle re-runs
+    // the whole retry sequence AND re-hammers the rate-limited archive. Prefer a stale brief if we have
+    // one; otherwise fast-fail into the caller's graceful-degradation path instead of the retry storm.
+    if (await cacheGet<number>(`clim-miss:${key}`)) {
+      if (hit) return hit.brief;
+      throw new ClimateFetchError(429);
+    }
   }
 
   const currentYear = new Date().getUTCFullYear();
@@ -233,7 +239,9 @@ export async function getClimateBriefDirect(
   // after them — cold time drops from (normals∥yr) + trend to max(normals, yr, trend). It's
   // fire-and-forget (own .catch) so a throttle on it never blocks the page, and an early stale
   // return below simply leaves it to settle harmlessly in the background.
-  const trendP = fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
+  const trendP: Promise<ArchiveResponse | null> = core
+    ? Promise.resolve(null)
+    : fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
 
   const delays = [0, 600, 1500];
   let normals: ArchiveResponse | null = null;
@@ -296,6 +304,35 @@ export async function getClimateTrendBrief(
   if (!force && hit && hit.expires > now) return hit.brief;
 
   const trend = await getClimateTrend(lat, lon, signal, new Date(), origin);
+  const brief: ClimateTrendBrief = { trend, computedAt: new Date().toISOString() };
+
+  if (trendCache.size >= MAX_ENTRIES) {
+    const oldest = trendCache.keys().next().value;
+    if (oldest !== undefined) trendCache.delete(oldest);
+  }
+  trendCache.set(key, { brief, expires: now + (trend ? TREND_TTL_MS : 60_000) });
+  return brief;
+}
+
+/** Phase-2 trend loader fetched DIRECTLY from the ERA5 upstream (no `${origin}/api/climate` hop).
+ *  Same reliability rationale as getClimateBriefDirect: a server-side request's `url.origin` is not
+ *  a routable address from inside the container, so the proxy hop fails there. Coordinate-keyed
+ *  (year-independent), memoized under a ":d" key so it never collides with the hop variant. */
+export async function getClimateTrendBriefDirect(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+  force = false,
+): Promise<ClimateTrendBrief> {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}:d`;
+  const now = Date.now();
+  const hit = trendCache.get(key);
+  if (!force && hit && hit.expires > now) return hit.brief;
+
+  const trendEnd = `${new Date().getUTCFullYear() - 1}-12-31`;
+  const WEEK = 7 * 24 * 60 * 60;
+  const raw = await fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
+  const trend = buildTrend(raw);
   const brief: ClimateTrendBrief = { trend, computedAt: new Date().toISOString() };
 
   if (trendCache.size >= MAX_ENTRIES) {

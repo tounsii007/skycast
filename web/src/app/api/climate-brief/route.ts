@@ -6,7 +6,7 @@
 //   • ?part=trend → ONLY the warming trend (year-independent), fetched second
 //   • (no part)   → the FULLY COMPUTED brief (back-compat)
 import { withApiCounter } from "@/lib/api-stats";
-import { getClimateBrief, getClimateTrendBrief } from "@/lib/climate-server";
+import { getClimateBriefDirect, getClimateTrendBriefDirect } from "@/lib/climate-server";
 import { ClimateFetchError } from "@/lib/climate";
 import { clampLat, clampLon, jsonError } from "../_upstream";
 
@@ -26,7 +26,7 @@ async function __GET(req: Request): Promise<Response> {
   // cached a week on the CDN since the trend only shifts when a year completes.
   if (part === "trend") {
     try {
-      const tb = await getClimateTrendBrief(url.origin, lat, lon, req.signal, force);
+      const tb = await getClimateTrendBriefDirect(lat, lon, req.signal, force);
       return Response.json(tb, {
         headers: { "Cache-Control": force ? "no-store" : "public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400" },
       });
@@ -44,7 +44,7 @@ async function __GET(req: Request): Promise<Response> {
   if (!Number.isInteger(year) || year < 1950 || year > maxYear) return jsonError("bad_year", 400);
 
   try {
-    const brief = await getClimateBrief(url.origin, lat, lon, year, req.signal, force, part === "core");
+    const brief = await getClimateBriefDirect(lat, lon, year, req.signal, force, part === "core");
     // Past reference years are immutable (a finished year's ERA5 reanalysis never
     // changes) → cache them aggressively on the CDN so they never re-hit the
     // rate-limited archive. The current/future year keeps a short window.
