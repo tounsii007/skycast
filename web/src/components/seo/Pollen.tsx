@@ -167,14 +167,38 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     { label: pp(lang, "doOutdoor"), level: dayTone, Icon: Sun },
   ];
 
-  // Distinct FAQ: Q1 = the reading (dominant allergen + risk + count) when data exists, Q2 =
-  // the allergy guidance, Q3 = the daily-peak explainer. Falls back to the "no data" answer.
+  // Active allergens today, strongest first — feeds the "which pollen is flying" FAQ.
+  const activeRows = rows.filter((r) => r.rank >= 1).sort((a, b) => (b.grains ?? 0) - (a.grains ?? 0));
+
+  // Distinct FAQ. Static core: Q1 = the reading, Q2 = allergy guidance, Q3 = daily-peak explainer.
+  // Then up to three DYNAMIC, data-derived questions (which pollen is flying, the multi-day
+  // trend, the best time of day) that reuse the values already computed above — the kind of
+  // answer a plain template page can't give. Each is appended only when its data supports it.
   const faqs = hasData
-    ? [
-        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: faqx(lang, "pollenA1", { city: cityName, type: worst.label, risk: worst.riskLabel, count: fmtNum(round(worst.grains ?? 0), bcp) }) },
-        { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
-        { q: faqx(lang, "pollenQ3"), a: faqx(lang, "pollenA3") },
-      ]
+    ? (() => {
+        const list = [
+          { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: faqx(lang, "pollenA1", { city: cityName, type: worst.label, risk: worst.riskLabel, count: fmtNum(round(worst.grains ?? 0), bcp) }) },
+          { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
+          { q: faqx(lang, "pollenQ3"), a: faqx(lang, "pollenA3") },
+          {
+            q: pp(lang, "q4", { city: cityName }),
+            a: activeRows.length
+              ? pp(lang, "a4", { city: cityName, types: activeRows.map((r) => r.label).join(", "), type: worst.label, count: fmtGrains(worstCurrent), risk: worst.riskLabel })
+              : pp(lang, "a4None", { city: cityName }),
+          },
+        ];
+        // Multi-day trend — a compact "Mon: Low · Tue: Moderate · …" list from the outlook.
+        if (outlook.length > 1) {
+          const trend = outlook.map((d) => `${weekday(d.date)}: ${d.label}`).join(" · ");
+          list.push({ q: pp(lang, "q5", { city: cityName }), a: pp(lang, "a5", { city: cityName, list: trend }) });
+        }
+        // Best time of day — only when there is a real best-vs-worst contrast; add the rain clause.
+        if (peakRange && lowRange) {
+          const rain = rainReliefIso ? pp(lang, "a6rain", { t: hm(rainReliefIso) }) : "";
+          list.push({ q: pp(lang, "q6", { city: cityName }), a: pp(lang, "a6", { city: cityName, best: lowRange, worst: peakRange }) + rain });
+        }
+        return list;
+      })()
     : [
         { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: advice },
         { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
