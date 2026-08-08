@@ -1421,7 +1421,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "soaring.faqQ2": "Was ist die Thermik-Obergrenze (Grenzschichthöhe)?",
     "soaring.faqA2": "Es ist die Höhe der konvektiven Grenzschicht — die Mächtigkeit der Luftschicht, die von aufsteigender Thermik durchmischt wird. Praktisch ist es die Decke, bis zu der dich eine Thermik trägt, bevor der Aufwind endet: Eine höhere Grenzschicht bedeutet höhere Steigflüge und mehr Reserve für Gleitstrecken zwischen den Bärten.",
     "soaring.faqQ3": "Wann ist die beste Flugzeit in {city}?",
-    "soaring.faqA3": "Thermik baut sich nach der Erwärmung des Bodens auf und lässt gegen Abend nach, daher liegt das beste Fenster meist um die Mittagszeit. Die Seite hebt das beste Thermikfenster für {city} aus den Stunden mit der tiefsten Grenzschicht hervor. Es ist modellgestützte Orientierung von Open-Meteo — vor dem Start immer die offizielle Platz- und Flugvorhersage prüfen.",
+    "soaring.faqA3": "Thermik baut sich nach der Erwärmung des Bodens auf und lässt gegen Abend nach, daher liegt das beste Fenster meist um die Mittagszeit. Die Seite hebt das beste Thermikfenster für {city} aus den Stunden mit der höchsten Grenzschicht hervor. Es ist modellgestützte Orientierung von Open-Meteo — vor dem Start immer die offizielle Platz- und Flugvorhersage prüfen.",
     "heatstress.metaTitle": "{city} Hitzestress — Gefühlte & Feuchtkugel-Temperatur",
     "heatstress.metaDesc": "Hitzestress-Prognose für {city}, {country}: gefühlte Temperatur, Feuchtkugeltemperatur, Luftfeuchte und ein stündlicher Hitzestress-Grad mit Gesundheitshinweisen.",
     "heatstress.h1": "Hitzestress in {city}, {country}",

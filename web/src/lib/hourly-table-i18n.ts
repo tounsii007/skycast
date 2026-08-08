@@ -21,7 +21,7 @@ const EN: HourlyTableStrings = {
 
 const HT: Record<string, HourlyTableStrings> = {
   en: EN,
-  de: { exportCsv: "Als CSV exportieren", time: "Uhrzeit", temp: "Temperatur", rainChance: "Regenwahrscheinlichkeit", showMore: "Weiter anzeigen", showLess: "Weniger anzeigen" },
+  de: { exportCsv: "Als CSV exportieren", time: "Uhrzeit", temp: "Temperatur", rainChance: "Regenwahrscheinlichkeit", showMore: "Mehr anzeigen", showLess: "Weniger anzeigen" },
   fr: { exportCsv: "Exporter en CSV", time: "Heure", temp: "Température", rainChance: "Probabilité de pluie", showMore: "Afficher plus", showLess: "Afficher moins" },
   es: { exportCsv: "Exportar a CSV", time: "Hora", temp: "Temperatura", rainChance: "Probabilidad de lluvia", showMore: "Mostrar más", showLess: "Mostrar menos" },
   it: { exportCsv: "Esporta in CSV", time: "Ora", temp: "Temperatura", rainChance: "Probabilità di pioggia", showMore: "Mostra altro", showLess: "Mostra meno" },

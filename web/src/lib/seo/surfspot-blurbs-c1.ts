@@ -27,7 +27,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "Ubatuba beachbreak": `Ubatuba Beachbreak`,
     "Taghazout reef point": `Taghazout Reef-Point`,
     "Angolan left point": `Angolanischer Point links`,
-    "Mozambique right point": `Mozambique Point rechts`,
+    "Mozambique right point": `Mosambik Point rechts`,
     "Cliffs of Moher big-wave": `Cliffs of Moher Großwelle`,
     "Welsh beachbreak": `Walisischer Beachbreak`,
     "Basque reef point": `Baskischer Reef-Point`,

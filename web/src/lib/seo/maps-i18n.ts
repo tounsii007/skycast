@@ -149,7 +149,7 @@ const BASE: Record<string, Record<string, string>> = {
     // Leitfaden zum Lesen der Karte + eigenständige "Was zeigt sie?"-Antwort
     "rain.read1": "Die Farbe zeigt die Intensität — zartes Blau ist leichter Nieselregen, Grün steht für anhaltenden Regen, Gelb bis Rot für kräftige Schauer und Wolkenbrüche.",
     "rain.read2": "Zieh die Zeitleiste, um heranziehende Bänder zu beobachten; ihre Zugrichtung zeigt grob, wohin der Regen als Nächstes zieht.",
-    "rain.read3": "Die Lücken zwischen den Zellen sind deine trockenen Fenster — praktisch, um Spaziergang, Fahrt oder Arbeitsweg zu timen.",
+    "rain.read3": "Die Lücken zwischen den Zellen sind deine trockenen Zeitfenster — praktisch, um Spaziergang, Fahrt oder Arbeitsweg zu timen.",
     "rain.faqShowsA": "Sie zeigt die Live-Niederschlagsintensität weltweit, sodass du genau siehst, wo es gerade regnet, schauert oder stark schüttet — und in welche Richtung es zieht.",
     "wind.read1": "Stromlinien zeichnen die Windrichtung nach; ihre Farbe reicht von ruhigem Grün über frisches Gelb bis zu sturmstarkem Rot.",
     "wind.read2": "Dicht gedrängte, schnelle Linien bedeuten böige, exponierte Bedingungen — offene Küsten, Bergkämme und Lücken zwischen Hügeln.",
@@ -181,7 +181,7 @@ const BASE: Record<string, Record<string, string>> = {
     "faqLiveQ": "Ist diese Karte live?",
     "faqLiveA": "Ja — öffne die Live-Karte, um die aktuellste weltweite Ebene zu sehen, animiert und laufend aktualisiert.",
     "faqAccuracyQ": "Wie genau ist die {name}-Karte?",
-    "faqAccuracyA": "Sie gibt den neuesten Lauf globaler Wettermodelle wieder, die für das Gesamtbild und den kurzfristigen Trend zuverlässig sind. Für punktgenaue, minütliche Details vor Ort öffne die Live-Karte kurz bevor du losgehst und gleiche nahe Stationen ab.",
+    "faqAccuracyA": "Sie gibt den neuesten Lauf globaler Wettermodelle wieder, die für das Gesamtbild und den kurzfristigen Trend zuverlässig sind. Für punktgenaue, minütliche Details vor Ort öffne die Live-Karte kurz, bevor du losgehst, und gleiche nahe Stationen ab.",
     "faqUpdateQ": "Wie oft wird die Karte aktualisiert?",
     "faqUpdateA": "Die zugrunde liegenden Daten werden stündlich aktualisiert, und die Live-Karte animiert die neuesten Frames fortlaufend.",
   },

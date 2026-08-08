@@ -558,7 +558,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Die Flugwetter-Ansicht verdichtet die Vorhersage für einen Flugplatz oder beliebige Koordinaten auf die Signale, die ein Pilot vor dem Flug briefingt — die Flugkategorie, ihre Ursache und den Wind, in dem tatsächlich gelandet wird. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in drei Themen gruppiert:",
+        lead: "Die Flugwetter-Ansicht verdichtet die Vorhersage für einen Flugplatz oder beliebige Koordinaten auf die Signale, die ein Pilot vor dem Flug durchgeht — die Flugkategorie, ihre Ursache und den Wind, in dem tatsächlich gelandet wird. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in drei Themen gruppiert:",
         groups: [
           { label: "Flugkategorie", text: "VFR, MVFR, IFR oder LIFR aus geschätzter Wolkenuntergrenze und Sicht — angezeigt wird stets der einschränkendere der beiden Werte." },
           { label: "Untergrenze & Sicht", text: "Wolkenbasis-Höhe und horizontale Sicht, die beiden Größen, die über Sicht- oder Instrumentenflug entscheiden." },

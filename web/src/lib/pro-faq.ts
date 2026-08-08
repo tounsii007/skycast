@@ -353,7 +353,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
     ],
   },
   de: {
-    lead: "Das Pro-Wetterboard verwandelt die numerische Vorhersage für Ihren genauen Ort in 16 Fachwerte — die Signale, mit denen Solarbetreiber, Piloten, Landwirte, Segler und Platzwarte tatsächlich planen. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in fünf Themen gruppiert:",
+    lead: "Das Pro-Wetterboard verwandelt die numerische Vorhersage für Ihren genauen Ort in 16 Fachwerte – die Signale, mit denen Solarbetreiber, Piloten, Landwirte, Segler und Platzwarte tatsächlich planen. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in fünf Themen gruppiert:",
     groups: [
       { label: "Solar- & Windenergie", text: "Kurzwellige Solarstrahlung und eine PV-Ertragsschätzung, dazu Böen und 80-m-Wind für Turbinen- und Dachplanung." },
       { label: "Luftfahrt", text: "Flugkategorien VFR / MVFR / IFR / LIFR aus Wolkenuntergrenze und Sicht, dazu Gewitterenergie (CAPE), gedämpft durch die Regenwahrscheinlichkeit." },

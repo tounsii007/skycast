@@ -95,7 +95,7 @@ const BASE: Record<string, Record<string, string>> = {
     tipFresh: "Gesamter Neuschnee, der für die kommende Woche erwartet wird. Große Mengen bedeuten Powder-Tage; die tägliche Aufteilung zeigt das Diagramm unten.",
     tipTemp: "Heutiger Höchst- und Tiefstwert auf Talhöhe. Temperaturen unter null halten den Schnee fest und trocken; über dem Gefrierpunkt wird er sulzig.",
     tipSnowLine: "Die Höhe der Frostgrenze: darüber schneit es, darunter regnet es. Eine Schneegrenze unterhalb der Talstation bedeutet Schnee bis ganz unten.",
-    tipWind: "Wind an der Talstation und heutige Spitzenböe. Starker Wind schließt hohe Lifte und verfrachtet Schnee zu Windgangeln — ein wichtiger Lawinenfaktor.",
+    tipWind: "Wind an der Talstation und heutige Spitzenböe. Starker Wind schließt hohe Lifte und verfrachtet Schnee zu Triebschnee — ein wichtiger Lawinenfaktor.",
     avTitle: "Lawinengefahr",
     avEstimated: "geschätzt",
     avTip: "Eine wetterbasierte Schätzung auf der 5-stufigen europäischen Skala (1 Gering → 5 Sehr groß). Sie steigt bei viel Neuschnee, starker Windverfrachtung und rascher Erwärmung. Sie ist KEIN offizieller Lagebericht — prüfe vor Fahrten abseits der Piste immer deinen lokalen Lawinenwarndienst.",
