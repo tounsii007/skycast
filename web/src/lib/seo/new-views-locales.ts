@@ -6946,7 +6946,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.quality.good": "جيدة",
     "surf.quality.epic": "رائعة",
     "surf.waveHeight": "ارتفاع الموج",
-    "surf.waveHeightNote": "الارتفاع المُعتَدّ للبحر المُركَّب (الموج القادم + موج الرياح)",
+    "surf.waveHeightNote": "الارتفاع المُعتَدّ به للبحر المُركَّب (الموج القادم + موج الرياح)",
     "surf.period": "الدورة",
     "surf.swell": "الموج القادم",
     "surf.swellNote": "موج القاع طويل الدورة — الطاقة النظيفة التي تصنع أمواجًا قابلة للركوب",

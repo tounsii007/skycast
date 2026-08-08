@@ -1829,7 +1829,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.sunshine": "سطوع الشمس",
     "solar.peakPower": "الخرج الأقصى",
     "solar.co2Avoided": "CO₂ الموفّر اليوم",
-    "solar.co2Note": "قيمة استرشادية، لمثال المنزل بقدرة {kwp} kWp عند متوسط عالمي لكثافة انبعاثات الشبكة.",
+    "solar.co2Note": "قيمة استرشادية، لمنزل نموذجي بقدرة {kwp} kWp عند متوسط عالمي لكثافة انبعاثات الشبكة.",
     "solar.inCountry": "الطاقة الشمسية في {country}",
     "solar.worldwide": "الطاقة الشمسية حول العالم",
     "solar.at": "في {time}",

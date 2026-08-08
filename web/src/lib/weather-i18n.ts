@@ -97,7 +97,7 @@ export const AQI_LABELS: Record<string, string[]> = {
   'ca': ['Bona', 'Moderada', 'Insalubre (sens.)', 'Insalubre', 'Molt insalubre', 'Perillosa'],
   'is': ['Góð', 'Hófleg', 'Óholl (viðkv.)', 'Óholl', 'Mjög óholl', 'Hættuleg'],
   'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
-  'ar': ['جيدة', 'متوسطة', 'غير صحية (للفئات الحسّاسة)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
+  'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
   'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
 };
 
