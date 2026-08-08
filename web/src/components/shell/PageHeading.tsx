@@ -1,7 +1,10 @@
 "use client";
 
-import { useT } from "@/lib/i18n";
+import { useEffect, useState } from "react";
+import { useT, useLocale } from "@/lib/i18n";
 import { tstr } from "@/lib/i18n-server";
+import { useLocation } from "@/lib/location-context";
+import { localizedCity } from "@/lib/place-i18n";
 import { tint } from "@/lib/colors";
 import { viewTheme } from "@/lib/seo/view-theme";
 
@@ -19,15 +22,25 @@ export function PageHeading({
   className = "mb-4",
   lang: propLang,
   view,
+  withPlace = false,
 }: {
   titleKey: string;
   descKey: string;
   className?: string;
   lang?: string;
   view?: string;
+  /** Append the visitor's current location to the H1 (e.g. "Flugwetter · Butzbach").
+   *  Mount-gated so the SSR/first render stays the generic view title (stable canonical
+   *  H1 for SEO + no hydration mismatch); the place is added client-side after mount. */
+  withPlace?: boolean;
 }) {
   const t = useT();
+  const { code } = useLocale();
+  const { place } = useLocation();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const tr = (k: string) => (propLang ? tstr(propLang, k) : t(k));
+  const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code) : null;
   const th = viewTheme(view ?? "");
   return (
     <header className={`relative overflow-hidden rounded-3xl glass p-5 sm:p-6 ${className}`}>
@@ -38,7 +51,10 @@ export function PageHeading({
       />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${th.from}, ${th.to})` }} />
       <div className="relative">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{tr(titleKey)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {tr(titleKey)}
+          {placeName && <span className="text-ink-soft"> · {placeName}</span>}
+        </h1>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-soft">{tr(descKey)}</p>
       </div>
     </header>

@@ -13,7 +13,7 @@ export default function FlugwetterPage() {
     <div className="pb-6">
       <ViewJsonLd view="aviation" />
       <ViewBreadcrumb titleKey="page.flightTitle" className="mb-2" />
-      <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" />
+      <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" withPlace />
       {/* Crawlable intro above the client/geolocation-gated briefing (SSR content). */}
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />

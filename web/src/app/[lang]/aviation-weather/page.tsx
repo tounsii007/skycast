@@ -25,7 +25,7 @@ export default async function LocalizedAviationPage({ params }: { params: Promis
     <div className="pb-6">
       <ViewJsonLd view="aviation" lang={lang} />
       <ViewBreadcrumb titleKey="page.flightTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" lang={lang} />
+      <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" lang={lang} withPlace />
       <FreshnessNote lang={lang} className="mb-4" />
       <FlugwetterView />
       <AdBanner />
