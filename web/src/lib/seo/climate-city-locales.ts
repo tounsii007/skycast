@@ -1522,7 +1522,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.day.summer": `روزهای تابستانی`,
     "climate.city.day.frost": `شب‌های یخبندان`,
     "climate.city.day.tropical": `شب‌های حاره‌ای`,
-    "climate.city.day.ice": `روزهای یخبندان`,
+    "climate.city.day.ice": `روزهای یخی`,
     "climate.city.perYear": `/سال`,
     "climate.city.warmingTrend": `روند بلندمدت گرمایش`,
     "climate.city.trend": `از سال {firstYear}، میانگین دمای سالانهٔ {city} حدود {slope} °C در هر دهه تغییر کرده است — یعنی تقریباً {total} °C در طول {years} سال تا {lastYear}، بر پایهٔ بازتحلیل ERA5.`,
