@@ -341,7 +341,11 @@ export function datasetLd(opts: {
     ...(opts.spatialPlace ? { spatialCoverage: { "@type": "Place", name: opts.spatialPlace } } : {}),
     ...(opts.variables && opts.variables.length ? { variableMeasured: opts.variables } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
-    isPartOf: { "@id": `${SITE_URL}/#website` },
+    // Google's Dataset validator rejects isPartOf → WebSite ("Invalid object type
+    // for field isPartOf"): on a Dataset that field must point at a Collection/Dataset.
+    // includedInDataCatalog (→ DataCatalog) is Google's recommended catalog link and
+    // keeps the brand tie without the schema violation.
+    includedInDataCatalog: { "@type": "DataCatalog", name: SITE_NAME, url: SITE_URL },
     creator: { "@id": `${SITE_URL}/#org` },
     publisher: { "@id": `${SITE_URL}/#org` },
     isAccessibleForFree: true,

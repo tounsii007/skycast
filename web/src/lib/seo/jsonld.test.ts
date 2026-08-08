@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { jsonLdScript, webPageLd } from "./jsonld";
+import { jsonLdScript, webPageLd, datasetLd } from "./jsonld";
 
 // jsonLdScript is the XSS boundary for every inline <script type="application/ld+json">
 // across the SEO pages (20+ call sites). It must escape "<" so a value (e.g. a city
@@ -49,5 +49,23 @@ describe("webPageLd", () => {
     }) as Record<string, unknown>;
     expect(ld.speakable).toEqual({ "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] });
     expect(ld.primaryImageOfPage).toEqual({ "@type": "ImageObject", url: "https://weathervio.com/og/city?c=Paris" });
+  });
+});
+
+describe("datasetLd", () => {
+  // Regression: Google Search Console flagged "Invalid object type for field isPartOf"
+  // because a Dataset's isPartOf pointed at the WebSite node. A Dataset must not carry
+  // that; it links to its catalog via includedInDataCatalog (→ DataCatalog).
+  it("links its catalog via includedInDataCatalog and never emits isPartOf", () => {
+    const ld = datasetLd({
+      name: "Bouaké river discharge",
+      description: "GloFAS current level, ensemble forecast & climatology",
+      path: "/flood-risk/cote-divoire/bouake",
+    }) as Record<string, unknown>;
+    expect(ld["@type"]).toBe("Dataset");
+    expect(ld).not.toHaveProperty("isPartOf");
+    expect(ld.includedInDataCatalog).toMatchObject({ "@type": "DataCatalog" });
+    expect(ld.creator).toEqual({ "@id": expect.stringContaining("/#org") });
+    expect(ld.publisher).toEqual({ "@id": expect.stringContaining("/#org") });
   });
 });
