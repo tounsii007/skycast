@@ -25,6 +25,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AdInArticle } from "@/components/ads";
 import { EventDaysGrid } from "@/components/seo/EventDaysGrid";
 import { EventScene } from "@/components/seo/EventScene";
+import { EventCountdownRing } from "@/components/seo/EventCountdownRing";
 import { mattersKeyFor } from "@/lib/seo/event-theme";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
@@ -226,6 +227,9 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
         <div className="flex flex-wrap items-center gap-2">
           {/* Append the edition year unless the name already carries one (e.g. "FIFA World Cup 2026"). */}
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(displayName) ? displayName : `${displayName} ${edition.year}`}</h1>
+          {phase !== "running" && daysUntil >= 2 && (
+            <EventCountdownRing days={daysUntil} dayLabel={fmtNum(daysUntil, tag)} ariaLabel={badge} />
+          )}
           <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
         </div>
         {blurbSentence && <p className="mt-2 max-w-3xl text-sm font-medium text-ink-soft">{blurbSentence}</p>}
