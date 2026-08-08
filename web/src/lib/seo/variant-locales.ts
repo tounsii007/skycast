@@ -47,7 +47,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "faqQ.weekend": "كيف سيكون الطقس نهاية هذا الأسبوع في {c}؟",
   "faqQ.14-days": "ما هي توقعات الطقس لـ 14 يومًا في {c}؟",
   "faqQ.hourly": "ما هي توقعات الطقس بالساعة في {c}؟",
-  "detail.14-days": "خلال الأسبوعين المقبلين تتراوح درجات الحرارة العظمى النهارية بين {lo} و{hi}°م. أدفأ يوم هو {hiDay} بنحو {hiTemp}°م، وأبردها {loDay}. في {wet} من الأيام المقبلة احتمال حقيقي لهطول المطر.",
+  "detail.14-days": "خلال الأسبوعين المقبلين تتراوح درجات الحرارة العظمى النهارية بين {lo} و{hi}°C. أدفأ يوم هو {hiDay} بنحو {hiTemp}°C، وأبرد يوم {loDay}. في {wet} من الأيام المقبلة احتمال حقيقي لهطول المطر.",
  },
  "fa": {
   "metaTitle.tomorrow": "آب‌وهوای فردای {c} — پیش‌بینی ساعتی",
@@ -453,8 +453,8 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "hourlyLead": "Oras valanda po valandos mieste {c}, {co} artimiausias 24 valandas: temperatūra, kritulių tikimybė ir sąlygos. Šiuo metu {temp}, {cond}.",
   "faqQ.tomorrow": "Koks oras bus rytoj mieste {c}?",
   "faqQ.weekend": "Koks oras bus šį savaitgalį mieste {c}?",
-  "faqQ.14-days": "Kokia yra 14 dienų orų prognozė {c}?",
-  "faqQ.hourly": "Kokia yra valandinė orų prognozė {c}?",
+  "faqQ.14-days": "Kokia yra 14 dienų orų prognozė mieste {c}?",
+  "faqQ.hourly": "Kokia yra valandinė orų prognozė mieste {c}?",
   "detail.14-days": "Per artimiausias dvi savaites dienos maksimumai svyruoja nuo {lo} iki {hi}°C. Šilčiausia diena – {hiDay}, apie {hiTemp}°C, vėsiausia – {loDay}. {wet} iš artėjančių dienų yra reali lietaus tikimybė.",
  },
  "ru": {

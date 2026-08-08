@@ -50,7 +50,7 @@ export const SECONDARY_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "region.faqQ1": "Quel temps fait-il en {region} ?",
     "region.faqA1": "Weathervio affiche les conditions en direct et une prévision à 16 jours pour chaque ville de {region}, {country}. Choisissez une ville ci-dessous pour sa prévision complète, horaire et à 16 jours.",
     "region.faqQ2": "Quelles villes de {region} sont couvertes ?",
-    "region.faqA2": "Chaque ville et village de {region} dispose de sa propre page météo en direct. Les principales villes sont listées ici, et le moindre lieu plus petit est accessible par la recherche.",
+    "region.faqA2": "Chaque ville et village de {region} dispose de sa propre page météo en direct. Les principales villes sont listées ici, et le moindre petit lieu est accessible par la recherche.",
     "region.faqQ3": "À quelle fréquence la prévision de {region} est-elle mise à jour ?",
     "region.faqA3": "Les prévisions se rafraîchissent en continu à partir de modèles météo numériques via Open-Meteo et MET Norway, de sorte que chaque ville reflète la dernière sortie du modèle.",
     "aqi.source": "L'US AQI suit le standard de l'US EPA ; l'AQI européen, les polluants et les pollens proviennent de CAMS via Open-Meteo.",
@@ -634,7 +634,7 @@ export const SECONDARY_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "sl": {
     "best.faqTitle": "Pogosta vprašanja",
     "best.faqQ1": "Kako se izračuna razvrstitev najboljšega vremena za {country}?",
-    "best.faqA1": "Vsako mesto dobi oceno od 0–100, ki združuje prijetno temperaturo, nizko verjetnost dežja in jasno nebo, izračunano v živo iz najnovejšega vremenskega modela. Mesta so nato razvrščena od najboljšega do najslabšega, tako da je trenutno najprijetnejši kraj na vrhu.",
+    "best.faqA1": "Vsako mesto dobi oceno od 0 do 100, ki združuje prijetno temperaturo, nizko verjetnost dežja in jasno nebo, izračunano v živo iz najnovejšega vremenskega modela. Mesta so nato razvrščena od najboljšega do najslabšega, tako da je trenutno najprijetnejši kraj na vrhu.",
     "best.faqQ2": "Kako pogosto se posodablja razvrstitev?",
     "best.faqA2": "Razvrstitev se znova izračuna iz živih razmer in se osveži približno vsakih 30 minut, tako da odraža trenutno vreme po vsej državi {country} in ne sezonskih povprečij.",
     "best.faqQ3": "Katera mesta so vključena v razvrstitev?",

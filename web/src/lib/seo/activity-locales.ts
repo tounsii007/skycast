@@ -559,7 +559,7 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "faqHeading": "DUK",
   "faqQ1": "Kur šiuo metu geriausias oras {act}?",
   "faqQ2": "Kaip apskaičiuojamas {act} oro įvertis?",
-  "faqA2": "Kiekvienam miestui pagal esamas sąlygas — temperatūrą, lietaus tikimybę, vėją ir debesuotumą — skiriamas įvertis nuo 0 iki 100, atsižvelgiant į {act}. Reitingas atnaujinamas kas valandą.",
+  "faqA2": "Kiekvienam miestui pagal esamas sąlygas — temperatūrą, lietaus tikimybę, vėją ir debesuotumą — skiriamas įvertis nuo 0 iki 100, pritaikytas {act}. Reitingas atnaujinamas kas valandą.",
   "faqQ3": "Kurie miestai įtraukti į {act} reitingą?",
   "faqA3": "Tiesioginis viso pasaulio didžiųjų miestų reitingas pagal idealias {act} sąlygas, atnaujinamas kas valandą.",
   "band.excellent": "Puikus",
