@@ -170,7 +170,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <>
           <section className="rounded-3xl glass p-5" aria-label={s("monthByMonth", { city: cityLoc })}>
             <h2 className="text-sm font-semibold text-ink">{s("monthByMonth", { city: cityLoc })}</h2>
-            <div className="mt-4"><DayRangeChart days={monthRange} ariaLabel={s("monthByMonth", { city: cityLoc })} /></div>
+            <div className="mt-4"><DayRangeChart days={monthRange} ariaLabel={s("monthByMonth", { city: cityLoc })} colLabels={{ day: s("thMonth"), high: s("thHigh"), low: s("thLow"), precip: s("thRain") }} /></div>
           </section>
 
           {yearRecords.length > 0 && (
@@ -199,7 +199,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
           <section className="rounded-3xl glass p-5" aria-label={s("last3wTitle")}>
             <h2 className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
             {recentSummary && <p className="mt-1 max-w-3xl text-sm text-ink-soft">{recentSummary}</p>}
-            <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} /></div>
+            <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} colLabels={{ high: s("thHigh"), low: s("thLow") }} /></div>
           </section>
 
           {recentRecords.length > 0 && (

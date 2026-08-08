@@ -20,14 +20,42 @@ export type RangeDay = {
 
 const H = 132; // track height in px
 
-export function DayRangeChart({ days, ariaLabel }: { days: RangeDay[]; ariaLabel: string }) {
+// Optional localized column headers for the screen-reader / crawler table.
+export type RangeColLabels = { day?: string; high?: string; low?: string; precip?: string };
+
+export function DayRangeChart({ days, ariaLabel, colLabels }: { days: RangeDay[]; ariaLabel: string; colLabels?: RangeColLabels }) {
   const reduce = useReducedMotion();
   const dMin = Math.min(...days.map((d) => d.low)) - 2;
   const dMax = Math.max(...days.map((d) => d.high)) + 2;
   const span = Math.max(1, dMax - dMin);
   const y = (v: number) => H * (1 - (v - dMin) / span);
+  const hasPrecip = days.some((d) => d.precipLabel);
 
   return (
+    <>
+    {/* Screen-reader + crawler equivalent of the visual chart: the same values as a table
+        (the chart itself is role="img", so its inner text is not announced). */}
+    <table className="sr-only">
+      <caption>{ariaLabel}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{colLabels?.day ?? "Day"}</th>
+          <th scope="col">{colLabels?.high ?? "High"}</th>
+          <th scope="col">{colLabels?.low ?? "Low"}</th>
+          {hasPrecip && <th scope="col">{colLabels?.precip ?? "Precipitation"}</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {days.map((d, i) => (
+          <tr key={i}>
+            <th scope="row">{d.label}{d.sublabel ? ` ${d.sublabel}` : ""}</th>
+            <td>{d.highLabel}</td>
+            <td>{d.lowLabel}</td>
+            {hasPrecip && <td>{d.precipLabel ?? "—"}</td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
     <div className="overflow-x-auto" role="img" aria-label={ariaLabel}>
       <div className="flex min-w-max items-end gap-2 sm:gap-2.5">
         {days.map((d, i) => {
@@ -58,5 +86,6 @@ export function DayRangeChart({ days, ariaLabel }: { days: RangeDay[]; ariaLabel
         })}
       </div>
     </div>
+    </>
   );
 }

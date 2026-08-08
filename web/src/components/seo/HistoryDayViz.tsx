@@ -97,6 +97,18 @@ export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLa
               );
             })}
           </div>
+          {/* Screen-reader + crawler table for the ribbon (values, not just the visual bars). */}
+          <table className="sr-only">
+            <caption>{labels.around}</caption>
+            <thead>
+              <tr><th scope="col">&nbsp;</th><th scope="col">{labels.high}</th><th scope="col">{labels.low}</th></tr>
+            </thead>
+            <tbody>
+              {strip.map((d, i) => (
+                <tr key={i}><th scope="row">{d.label}</th><td>{d.highLabel}</td><td>{d.low}°</td></tr>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
     </div>

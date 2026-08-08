@@ -139,7 +139,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
 
       <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>
         <h2 className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
-        <div className="mt-4"><DayRangeChart days={rangeDays} ariaLabel={s("dayByDay")} /></div>
+        <div className="mt-4"><DayRangeChart days={rangeDays} ariaLabel={s("dayByDay")} colLabels={{ day: s("thDay"), high: s("thHigh"), low: s("thLow"), precip: s("thRain") }} /></div>
       </section>
 
       <AdInArticle />

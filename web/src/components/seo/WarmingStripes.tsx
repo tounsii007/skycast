@@ -55,6 +55,19 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Pr
         <span>{firstLabel}</span>
         <span>{lastLabel}</span>
       </div>
+      {/* Screen-reader + crawler equivalent — the stripes are role="img", so expose the
+          per-year annual means as a table. */}
+      <table className="sr-only">
+        <caption>{ariaLabel}</caption>
+        <tbody>
+          {stripes.map((d) => (
+            <tr key={d.year}>
+              <th scope="row">{d.year}</th>
+              <td>{d.value.toFixed(1)} °C</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
