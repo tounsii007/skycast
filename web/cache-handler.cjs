@@ -53,10 +53,30 @@ function redis() {
   }
 }
 
-// Buffers get serialized by JSON as { type: 'Buffer', data: [...] }; rebuild them on read.
-const encode = (entry) => JSON.stringify(entry);
+// Serialization for Redis. Two non-JSON-native types appear in a Next 16 cache entry and MUST be
+// preserved across the round-trip, or the deserialized entry is subtly broken:
+//   • Buffers (the RSC/HTML payloads) → JSON emits { type:'Buffer', data:[...] }, revived below.
+//   • Maps — Next 16's APP_PAGE entry carries `segmentData: Map<string, Buffer>` (the per-segment
+//     RSC prefetch payloads for PPR/segment prefetching). `JSON.stringify(new Map())` yields `{}`,
+//     so without special handling the entry comes back with segmentData as a PLAIN OBJECT and Next
+//     throws `q.segmentData.get is not a function` on EVERY `?_rsc=` segment-prefetch request (a 500
+//     flood + wasted renders). The in-memory fallback never hit this because it stores the entry object
+//     as-is (no serialization). Tag each Map on write and rebuild it on read; the reviver runs
+//     bottom-up so the Buffer values inside the Map are already revived when the Map is reconstructed.
+const encode = (entry) =>
+  JSON.stringify(entry, (_k, v) => {
+    if (v instanceof Map) return { __t: "Map", e: Array.from(v.entries()) };
+    if (v instanceof Set) return { __t: "Set", e: Array.from(v.values()) };
+    return v;
+  });
 const decode = (str) =>
-  JSON.parse(str, (_k, v) => (v && v.type === "Buffer" && Array.isArray(v.data) ? Buffer.from(v.data) : v));
+  JSON.parse(str, (_k, v) => {
+    if (!v || typeof v !== "object") return v;
+    if (v.type === "Buffer" && Array.isArray(v.data)) return Buffer.from(v.data);
+    if (v.__t === "Map" && Array.isArray(v.e)) return new Map(v.e);
+    if (v.__t === "Set" && Array.isArray(v.e)) return new Set(v.e);
+    return v;
+  });
 
 module.exports = class CacheHandler {
   constructor(options) {
