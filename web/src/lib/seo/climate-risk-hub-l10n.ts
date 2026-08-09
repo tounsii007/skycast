@@ -448,7 +448,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "sl": {
-    "lead": "Pogled na podnebno tveganje je v prihodnost usmerjen profil mesta: namesto zadnjih desetletij prikazuje, kako naj bi se vsakdanje podnebje predvidoma spremenilo do leta 2050. Primerja referenčno obdobje 1991–2020 s projekcijo 2021–2050 iz razmerno prilagojenega (downscaled) podnebnega modela CMIP6 in oceni vsak kazalnik — za popotnike, kupce nepremičnin, vrtnarje, načrtovanje energije in primerjave med mesti. Tri teme:",
+    "lead": "Pogled na podnebno tveganje je v prihodnost usmerjen profil mesta: namesto zadnjih desetletij prikazuje, kako naj bi se vsakdanje podnebje predvidoma spremenilo do leta 2050. Primerja referenčno obdobje 1991–2020 s projekcijo 2021–2050 iz prostorsko razčlenjenega (downscaled) podnebnega modela CMIP6 in oceni vsak kazalnik — za popotnike, kupce nepremičnin, vrtnarje, načrtovanje energije in primerjave med mesti. Tri teme:",
     "groups": [
       {
         "label": "Vročina in udobje",

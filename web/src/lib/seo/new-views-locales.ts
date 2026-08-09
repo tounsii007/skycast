@@ -5119,7 +5119,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "farming.faqQ1": "Kakšna so tla v kraju {city} prav zdaj?",
     "farming.faqA1": "V kraju {city} je površinska plast tal trenutno okoli {temp} z volumsko vlažnostjo {moisture} m³/m³. Celoten profil do 81 cm globine — ter kako topla in napolnjena je koreninska cona — je prikazan v talnem profilu zgoraj.",
     "farming.faqQ2": "Kaj je vodna bilanca in zakaj je pomembna?",
-    "farming.faqA2": "Vodna bilanca so skupne padavine minus referenčna evapotranspiracija (ET0, poraba vode rastlin) čez obdobje napovedi. Negativna bilanca pomeni, da rastlina izgublja več vode, kot je dovaja dež, zato se tla sušijo in namakanje utegne biti potrebno; pozitivna bilanca pomeni, da polja pridobivajo vodo.",
+    "farming.faqA2": "Vodna bilanca je skupna količina padavin minus referenčna evapotranspiracija (ET0, poraba vode rastlin) čez obdobje napovedi. Negativna bilanca pomeni, da rastlina izgublja več vode, kot je dovaja dež, zato se tla sušijo in namakanje utegne biti potrebno; pozitivna bilanca pomeni, da polja pridobivajo vodo.",
     "farming.faqQ3": "Ali je to specifično za določen posevek v kraju {city}?",
     "farming.faqA3": "Ne — to je splošno agronomsko stanje za {city}: temperatura in vlažnost tal po globini, referenčni ET0 in bilanca dež minus poraba. Za posevek značilni pragovi (temperatura kalitve, točka venenja) se razlikujejo, zato preberite globino, ki je najbližje koreninski coni vašega posevka. Vrednosti so modelska usmeritev, posodobljene čez dan.",
     "surf.metaTitle": "Razmere za deskanje v {city} — valovi v živo, mrtvo valovanje in stanje morja na obali",

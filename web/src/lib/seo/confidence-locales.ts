@@ -999,7 +999,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqQ2": "Kaj je vremenski ansambel?",
     "confidence.faqA2": "Namesto enkratnega zagona se model v ansamblu izvede večkrat (tukaj {count} članov) iz nekoliko različnih začetnih točk. Ko se člani ujemajo, je ozračje predvidljivo; ko se razhajajo, majhne razlike hitro rastejo in napoved je negotova. Razpršenost med člani je signal zanesljivosti.",
     "confidence.faqQ3": "Kako se izračuna verjetnost padavin za {city}?",
-    "confidence.faqA3": "To je delež članov ansambla, pri katerih v {city} nastopi dan s padavinami — torej verjetnost 70% pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
+    "confidence.faqA3": "To je delež članov ansambla, pri katerih v {city} nastopi dan s padavinami — torej verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
   },
   "lt": {
     "confidence.metaTitle": "{city} prognozės patikimumas — ansamblio sklaida ir tikimybė",

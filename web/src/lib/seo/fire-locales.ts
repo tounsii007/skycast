@@ -879,7 +879,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqQ2": "Ali je to uradno požarno opozorilo?",
     "fire.faqA2": "Ne — to je modelsko vodilo, izpeljano iz napovednih podatkov Open-Meteo, ki vam pomaga razumeti razmere požarnega vremena. Uradne ocene požarne nevarnosti, opozorila in prepovedi kurjenja izdajajo nacionalne službe in imajo vedno prednost pred to stranjo.",
     "fire.faqQ3": "Zakaj je suša tako pomembna za {city}?",
-    "fire.faqA3": "Vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje okoli {city} ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu — zato indeks prenaša suho, merjeno v dneh brez dežja, skozi vso napoved."
+    "fire.faqA3": "Vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje okoli {city} ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu — zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
   },
   "lt": {
     "fire.metaTitle": "{city} gaisrų oras — miško gaisrų pavojaus balas ir prognozė",

@@ -559,7 +559,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Letalstvo", text: "Letalske kategorije VFR / MVFR / IFR / LIFR glede na spodnjo mejo oblakov in vidljivost, z energijo neviht (CAPE), ublaženo z verjetnostjo dežja." },
       { label: "Kmetijstvo in tla", text: "Vlaga tal v koreninskem območju, temperatura tal na 6 cm, referenčna evapotranspiracija (ET₀) in primanjkljaj parnega tlaka (VPD), z jasnimi napotki za zalivanje, setev in košnjo." },
       { label: "Morsko", text: "Višina valov in mrtvega valovanja za obalne razmere in razmere na odprtem morju." },
-      { label: "Udobje in ozračje", text: "Občutena temperatura, vlažnost, tlak, vidljivost in kazalnik požarne ogroženosti." },
+      { label: "Udobje in ozračje", text: "Občutena temperatura, vlažnost, tlak, vidnost in kazalnik požarne ogroženosti." },
     ],
   },
   et: {

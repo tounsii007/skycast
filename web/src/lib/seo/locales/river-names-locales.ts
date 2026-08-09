@@ -10186,7 +10186,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "rhine": "Ren",
     "elbe": "Laba",
     "main": "Majna",
-    "weser": "Vezra",
+    "weser": "Vezera",
     "danube": "Donava",
     "thames": "Temza",
     "seine": "Sena",

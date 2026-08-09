@@ -658,7 +658,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Zakaj so „dnevi brez dežja“ tako pomembni?",
-        "a": "Prav vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu — zato indeks prenaša suho, merjeno v dneh brez dežja, skozi vso napoved."
+        "a": "Prav vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu — zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
       }
     ]
   },

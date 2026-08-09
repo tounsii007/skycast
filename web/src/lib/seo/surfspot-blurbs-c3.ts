@@ -798,7 +798,7 @@ export const SURFSPOT_BLURBS_C3: Partial<Record<PageLang, Record<string, string>
     "Chiba beachbreak": `Chiba beachbreak`,
     "Miyazaki beachbreak": `Miyazaki beachbreak`,
     "Yangyang beachbreak": `Yangyang beachbreak`,
-    "North Taiwan beach": `plaža, severni Taiwan`,
+    "North Taiwan beach": `plaža, severni Tajvan`,
     "Taranaki beachbreak": `Taranaki beachbreak`,
     "Fiji left reef": `levi reef, Fiji`,
   },

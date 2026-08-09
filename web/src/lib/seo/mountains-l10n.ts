@@ -22000,7 +22000,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "vignemale": "Najvišji francoski vrh Pirenejev.",
     "villarrica": "Eden najbolj dejavnih čilskih ognjenikov, z lavnim jezerom.",
     "vinson": "Najvišja točka Antarktike, globoko v gorovju Sentinel.",
-    "volcan-baru": "Najvišji vrh Paname; z vrha sta vidna Tihi in Karibski ocean.",
+    "volcan-baru": "Najvišji vrh Paname; z vrha sta vidna Tihi ocean in Karibsko morje.",
     "volcan-de-fuego": "Eden najbolj dejavnih ognjenikov Amerik, blizu Antigue v Gvatemali.",
     "volcan-irazu": "Najvišji dejavni ognjenik Kostarike, z zelenim kraterskim jezerom blizu Cartaga.",
     "volcan-pacaya": "Pogosto dejaven turistični ognjenik južno od mesta Gvatemala.",

@@ -13424,7 +13424,7 @@ export const EXTRA: Record<string, Dict> = {
     "cmp.faqQ2": "Kakšna je temperatura v {a} v primerjavi z {b}?",
     "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
     "foot.popularCities": "Priljubljena mesta",
-    "foot.topCountries": "Najpogostejše države",
+    "foot.topCountries": "Glavne države",
     "foot.explore": "Razišči",
     "foot.cityWeather": "Vreme: {city}",
     "foot.allCountries": "Vse države",
