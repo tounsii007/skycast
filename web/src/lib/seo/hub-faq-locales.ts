@@ -857,7 +857,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.faqQ4": "Vai ideālais periods katru gadu ir vienāds?",
     "bt.faqA4": "Ieteikums mainās tikai lēni, jo balstās desmit gadu vidējā, nevis vienā sezonā. Atsevišķi gadi tomēr atšķiras — lietains jūnijs vai agrs karstuma vilnis ir normāli —, tāpēc tuvu ceļojumam izšķirošā ir aktuālā prognoze.",
     "bt.faqQ5": "Kāpēc karsts galamērķis vasarā dažkārt saņem zemu vērtējumu?",
-    "bt.faqA5": "Tāpēc, ka vērtējums ir augstākais ap 20-25 °C, nevis vislielākajā karstumā. Vieta ar 38 °C maksimumu tiek uzskatīta par grūtāk baudāmu nekā tā pati vieta 25 grādos — tādēļ daudzi tropu un tuksneša galamērķi iesaka savus ziemas mēnešus.",
+    "bt.faqA5": "Tāpēc, ka vērtējums ir augstākais ap 20–25 °C, nevis vislielākajā karstumā. Vieta ar 38 °C maksimumu tiek uzskatīta par grūtāk baudāmu nekā tā pati vieta 25 grādos — tādēļ daudzi tropu un tuksneša galamērķi iesaka savus ziemas mēnešus.",
     "dir.aboutTitle": "Ko aptver šis katalogs",
     "dir.about": "Šī lapa ir pārlūkošanas slānis: izlase katrai valstij, kas divos klikšķos aizved līdz īstai prognozei. Tas nav pilnais katalogs — meklēšana sasniedz jebkuru apdzīvotu vietu, kas mums ir, un lielākā daļa ir pārāk maza, lai šeit tiktu uzskaitīta.",
     "dir.pick1L": "Kā tiek izvēlētas pilsētas",

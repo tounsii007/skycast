@@ -1670,7 +1670,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "hydro.monthlyMean": "Mēneša vidējais",
     "hydro.monthlyHigh": "Augstūdens (90. procentile)",
     "hydro.returnSection": "Plūdu atkārtošanās līmeņi",
-    "hydro.returnNote": "Novērtēts pēc gada maksimālajiem caurplūdumiem periodā {start}–{end}. \"2 gadu plūdi\" ir līmenis, kas vidēji tiek pārsniegts reizi divos gados. Tie ir statistiski novērtējumi no modeļa datiem, nevis oficiāli projektēšanas sliekšņi.",
+    "hydro.returnNote": "Novērtēts pēc gada maksimālajiem caurplūdumiem periodā {start}–{end}. „2 gadu plūdi” ir līmenis, kas vidēji tiek pārsniegts reizi divos gados. Tie ir statistiski novērtējumi no modeļa datiem, nevis oficiāli projektēšanas sliekšņi.",
     "hydro.return2": "2 gadu plūdi",
     "hydro.return5": "5 gadu plūdi",
     "hydro.return20": "20 gadu plūdi",

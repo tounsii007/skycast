@@ -1082,7 +1082,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "waves": "Viļņi",
     "wind": "Vējš",
     "faqQ4": "Kad ir labākais laiks doties uz pludmali {name}?",
-    "faqA4": "Vispatīkamākās stundas {name} parasti ir vēlā priekšpusdienā un vēlā pēcpusdienā, abpus UV starojuma dienas maksimumam. Lai izvēlētos savu laika logu, apskati jūras temperatūru un šodienas UV vērtību iepriekš.",
+    "faqA4": "Vispatīkamākās stundas {name} parasti ir vēlā priekšpusdienā un vēlā pēcpusdienā, abpus UV starojuma dienas maksimuma. Lai izvēlētos savu laika logu, apskati jūras temperatūru un šodienas UV vērtību iepriekš.",
   },
   "nb": {
     "season": "De mest pålitelige strandmånedene i {name} er fra {from} til {to}.",

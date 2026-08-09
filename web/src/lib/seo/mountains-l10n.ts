@@ -19640,7 +19640,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "mount-marcy": "Ņujorkas štata augstākais punkts, Adirondaku Augsto virsotņu kronis.",
     "mount-meharry": "Rietumaustrālijas augstākā virsotne, dziļi Pilbaras sarkanajā Hamerslijas grēdā.",
     "mount-merapi": "Viens no aktīvākajiem un bīstamākajiem Indonēzijas vulkāniem, netālu no Džogdžakartas.",
-    "mount-meru": "Iespaidīgs vulkāns un iecienīts iesildīšanās pirms Kilimandžāro.",
+    "mount-meru": "Iespaidīgs vulkāns un iecienīta iesildīšanās pirms Kilimandžāro.",
     "mount-mitchell": "ASV austrumu augstākā virsotne, egļu un baltegļu virsotne Ziemeļkarolīnas Melnajos kalnos.",
     "mount-moco": "Angolas augstākais kalns.",
     "mount-nanlaud": "Mikronēzijas augstākais punkts lietainajā Ponpejā, vienā no mitrākajām vietām uz Zemes.",

@@ -2822,7 +2822,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "h1": "Klimata riska profils — {city}, {country}",
     "metaTitle": "{city} klimata risks līdz 2050. gadam — karstums, sausums un nokrišņi",
     "metaDesc": "Kā prognozēts mainīsies {city} ({country}) klimats līdz 2050. gadam: karstuma un tropisko nakšu tendences, sausuma un stiprā lietus risks, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums — pēc detalizētiem CMIP6 klimata modeļiem.",
-    "summaryLead": "Līdz 2050. gadam {city}, {country} klimats gada vidējā izteiksmē prognozēts sasils par aptuveni {warming} °C, salīdzinot bāzes periodu {b1}–{b2} ar projekciju {f1}–{f2} no {model}.",
+    "summaryLead": "Līdz 2050. gadam prognozēts, ka {city}, {country} klimats gada vidējā izteiksmē sasils par aptuveni {warming} °C, salīdzinot bāzes periodu {b1}–{b2} ar projekciju {f1}–{f2} no {model}.",
     "summaryShifts": " Skaidrākās pārmaiņas: {movers}.",
     "heroEyebrow": "Prognozētā sasilšana līdz {year}. gadam",
     "heroSub": "gada vidējais, {b1}–{b2} → {f1}–{f2}",
