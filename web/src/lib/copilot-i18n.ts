@@ -906,7 +906,7 @@ registerPhrases({
     "r.act2.fogwalk.t": "Müstiline jalutuskäik", "r.act2.fogwalk.d": "Udu muudab tuttava paiga salapäraseks.",
     "r.act2.fogphoto.t": "Udufotograafia", "r.act2.fogphoto.d": "Meeleolukad ja pehme valgusega kaadrid udus.",
     "r.act2.yoga.t": "Jooga toas", "r.act2.yoga.d": "Rahulik trenn, kui väljas on hall.",
-    "r.act2.kite.t": "Lenna tuulelohet", "r.act2.kite.d": "Tugev tuul on selleks ideaalne.",
+    "r.act2.kite.t": "Lennuta tuulelohet", "r.act2.kite.d": "Tugev tuul on selleks ideaalne.",
     "r.act2.climbgym.t": "Seinaronimine sees", "r.act2.climbgym.d": "Väldi tuuleiile — roni sisetingimustes.",
     "r.act2.swim.t": "Mine ujuma", "r.act2.swim.d": "Jahuta end maha kuumal päeval.",
     "r.act2.shadepark.t": "Puhka varjus", "r.act2.shadepark.d": "Leia varjuline park ja võta rahulikult.",

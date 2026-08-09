@@ -16515,7 +16515,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "monte-rosa": "Šveitsi kõrgeim punkt, Monte Rosa massiivi Dufourspitze.",
     "mount-apo": "Filipiinide kõrgeim mägi.",
     "mount-aso": "Üks maailma suurimaid aktiivseid kalderaid, Kyūshūl.",
-    "mount-aspiring": "Liustikuline püramiid, hüütud Lõuna Matterhorniks, kõrgeim väljaspool Aoraki piirkonda.",
+    "mount-aspiring": "Liustikuline püramiid, hüütud Lõuna-Matterhorniks, kõrgeim väljaspool Aoraki piirkonda.",
     "mount-assiniboine": "Kaljumäestiku Matterhorn, silmapaistev püramiid Briti Columbia ja Alberta veelahkmel.",
     "mount-baker": "Tugevalt liustikuline Põhja-Kaskaadide vulkaan Washingtonis, lumesajurekordite hoidja.",
     "mount-bogong": "Victoria kõrgeim tipp, lai alpikuppel lumerohketes Victoria Alpides.",

@@ -1019,7 +1019,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "Angolan left point": `Angola vasak point`,
     "Mozambique right point": `Mozambique parem point`,
     "Cliffs of Moher big-wave": `Cliffs of Moher suured lained`,
-    "Welsh beachbreak": `Velsi beachbreak`,
+    "Welsh beachbreak": `Walesi beachbreak`,
     "Basque reef point": `Baski reef point`,
     "Sardinian left point": `Sardiinia vasak point`,
     "Ligurian beachbreak": `Liguuria beachbreak`,

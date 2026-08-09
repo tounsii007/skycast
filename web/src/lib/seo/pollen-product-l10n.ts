@@ -751,7 +751,7 @@ export const POLLEN_PROD_L10N: Partial<Record<PageLang, Record<PollenProdKey, st
     q5: "Kuidas õietolm linnas {city} lähipäevil muutub?",
     a5: "Õietolmu prognoos lähipäevadeks linnas {city}: {list}.",
     q6: "Milline on parim kellaaeg allergikutele linnas {city}?",
-    a6: "{city} on õietolmukoormus täna madalaim umbes {best} ja kõrgeim umbes {worst}.",
+    a6: "{city}s on õietolmukoormus täna madalaim umbes {best} ja kõrgeim umbes {worst}.",
     a6rain: " Vihm peaks seda leevendama alates {t}.",
   },
   lt: {

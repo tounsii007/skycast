@@ -979,7 +979,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.hubH1": "UV-indeks kogu maailmas",
     "uv.hubTagline": "UV-indeks, tipp, kaitseaken ja 7 päeva ülevaade ükskõik millise koha kohta Maal.",
     "uv.unavailable": "UV-indeksi andmed pole ajutiselt saadaval. Palun värskenda hetke pärast.",
-    "uv.summary": "UV-indeks on praegu {uv} — {band} —, tipuga {peak} umbes kell {time} täna. Kaitseaken ja 7 päeva ülevaade on allpool.",
+    "uv.summary": "UV-indeks on praegu {uv} — {band} — tipuga {peak} umbes kell {time} täna. Kaitseaken ja 7 päeva ülevaade on allpool.",
     "uv.nowHeading": "UV-indeks praegu",
     "uv.band.low": "Madal",
     "uv.band.moderate": "Mõõdukas",

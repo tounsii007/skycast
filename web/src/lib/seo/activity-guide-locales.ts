@@ -513,7 +513,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     method: "Iepriekš redzamais reāllaika vērtējums apvieno temperatūru, lietu, vēju un sauli ar katrai aktivitātei atbilstošu svaru un pēc tam piemēro stingrus soda punktus pērkona negaisam, sniegam un lietum – tā, lai tas atspoguļotu to, kas patiešām ir svarīgi aktivitātei {act}, nevis tikai virspusējo temperatūru.",
   },
   et: {
-    heading: "Mis teeb hea ilma tegevuseks {act}?",
+    heading: "Mis teeb ilma tegevuse {act} jaoks heaks?",
     lead: "Ideaalne vahemik tegevuseks {act} on {lo}–{hi}°C. Siin kõige olulisem tegur: {factor}.",
     "nuance.hiking": "Tundide jooksul rajal võidab ühtlane mugavus üksiku täiusliku tunni – seepärast on kõige olulisemad mahe temperatuurivahemik ja kuiv pinnas.",
     "nuance.running": "Jooksev keha toodab palju soojust ja vabaneb sellest soojas, niiskes õhus halvasti, nii et vahemiku jahedam ots võidab kuuma ja tuulevaikse päeva.",
@@ -528,7 +528,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Kuiv ilm – vihm langetab hinnet.",
     "desc.wind": "Tuul – vaiksem õhk saab kõrgema hinde.",
     "desc.sun": "Päike – selgem taevas on eelis.",
-    method: "Ülaltoodud reaalajas edetabel ühendab temperatuuri, vihma, tuule ja päikese tegevusepõhiste kaaludega ning rakendab seejärel karme trahve äikese, lume ja vihma eest – nii et see peegeldab seda, mis tegevuse {act} jaoks tegelikult loeb, mitte ainult pealispindset temperatuuri.",
+    method: "Ülaltoodud reaalajas edetabel ühendab temperatuuri, vihma, tuule ja päikese tegevusepõhiste kaaludega ning rakendab seejärel karme trahve äikese, lume ja vihma eest – nii et see peegeldab seda, mis tegevuse {act} jaoks tegelikult loeb, mitte ainult esiletõstetud temperatuuri.",
   },
   tr: {
     heading: "{act} için iyi hava nasıl olur?",
