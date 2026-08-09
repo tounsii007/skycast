@@ -243,7 +243,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.f3": "Elke maand komt uit op ideaal, goed, redelijk of beter vermijden, zodat een heel jaar in één oogopslag leesbaar is in plaats van twaalf getallen — en de ideale maanden zijn wat wij aanraden.",
     "bt.limits": "Wat de score niet meeneemt: drukte, prijzen, schoolvakanties of lokale evenementen en — omdat maandgemiddelden ze niet kunnen vangen — luchtvochtigheid, wind en kortstondige extremen. Zie het als de klimaathelft van je planning en bekijk vlak voor het boeken de actuele verwachting.",
     "bt.faqQ4": "Is het ideale venster elk jaar hetzelfde?",
-    "bt.faqA4": "De aanbeveling verschuift slechts langzaam, want ze komt uit een tienjarig gemiddelde en niet uit één seizoen. Afzonderlijke jaren verschillen wel — een natte juni of een vroege hittegolf is normaal —, dus vlak voor vertrek telt de actuele verwachting.",
+    "bt.faqA4": "De aanbeveling verschuift slechts langzaam, want ze komt uit een tienjarig gemiddelde en niet uit één seizoen. Afzonderlijke jaren verschillen wel — een natte juni of een vroege hittegolf is normaal — dus vlak voor vertrek telt de actuele verwachting.",
     "bt.faqQ5": "Waarom scoort een warme bestemming soms slecht in de zomer?",
     "bt.faqA5": "Omdat de score piekt rond 20 tot 25 °C en niet bij maximale hitte. Een plek met maxima van 38 °C geldt als lastiger te genieten dan dezelfde plek bij 25 °C — daarom raden veel tropische en woestijnbestemmingen hun wintermaanden aan.",
     "dir.aboutTitle": "Wat deze gids omvat",

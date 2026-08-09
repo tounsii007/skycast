@@ -56,7 +56,7 @@ export const SURFSPOT_BLURBS_C3: Partial<Record<PageLang, Record<string, string>
     "Ligurian reef": `Ligurische reef`,
     "Devon surf beach": `Devon surfstrand`,
     "Northern Irish beachbreak": `Noord-Ierse beachbreak`,
-    "Ghanaian beach": `Ghanese strand`,
+    "Ghanaian beach": `Ghanees strand`,
     "Gran Canaria wave reef": `Gran Canaria golfreef`,
     "Casamance beach": `Casamance strand`,
     "Cape Verde right point": `Cape Verde rechtse point`,

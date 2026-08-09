@@ -1196,7 +1196,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "waves": "Golven",
     "wind": "Wind",
     "faqQ4": "Wanneer kun je het best naar het strand bij {name}?",
-    "faqA4": "De aangenaamste uren bij {name} zijn meestal het late ochtenduur en de late namiddag, net voor en na de UV-piek rond het middaguur. Bekijk hierboven de zeewatertemperatuur en de UV-index van vandaag om je tijdvenster te kiezen.",
+    "faqA4": "De aangenaamste uren bij {name} zijn meestal de late ochtend en de late namiddag, net voor en na de UV-piek rond het middaguur. Bekijk hierboven de zeewatertemperatuur en de UV-index van vandaag om je tijdvenster te kiezen.",
   },
   "pl": {
     "season": "Najbardziej niezawodne miesiące plażowe w {name}: {from}–{to}.",

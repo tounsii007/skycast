@@ -2272,7 +2272,7 @@ registerPhrases({
     "r.act2.dawnwalk.t": "Wandel bij zonsopkomst", "r.act2.dawnwalk.d": "Wees de hitte en de felle middagzon voor.",
     "r.act2.icecream.t": "Haal een ijsje", "r.act2.icecream.d": "Een zoete manier om af te koelen.",
     "r.act2.skate.t": "Schaatsen", "r.act2.skate.d": "Heldere kou is gemaakt voor de ijsbaan.",
-    "r.act2.briskhike.t": "Stevige boswandeling", "r.act2.briskhike.d": "Blijf in beweging om warm te blijven.",
+    "r.act2.briskhike.t": "Stevige wandeltocht", "r.act2.briskhike.d": "Blijf in beweging om warm te blijven.",
     "r.act2.hike.t": "Maak een trektocht", "r.act2.hike.d": "Koel en fris, heerlijk voor de wandelpaden.",
     "r.act2.cycle.t": "Ga fietsen", "r.act2.cycle.d": "Aangename omstandigheden voor een ritje.",
     "r.act2.photo.t": "Fotowandeling", "r.act2.photo.d": "Het gelijkmatige licht is vriendelijk voor je camera.",

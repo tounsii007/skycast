@@ -53,7 +53,7 @@ export const SURFSPOT_BLURBS_C2: Partial<Record<PageLang, Record<string, string>
   nl: {
     "Landes beachbreak barrels": `Landes-beachbreak-barrels`,
     "Basque-coast beachbreak": `Baskische beachbreak`,
-    "Biscay beachbreak": `Biscaje-beachbreak`,
+    "Biscay beachbreak": `Biskaje-beachbreak`,
     "Galician beachbreak": `Galicische beachbreak`,
     "Ericeira-area beachbreak": `Beachbreak bij Ericeira`,
     "Algarve beachbreak": `Algarve-beachbreak`,

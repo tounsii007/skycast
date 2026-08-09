@@ -1611,7 +1611,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipDepth": "Sneeuw die nu op de grond ligt bij het dal. Ongeveer 30 cm+ is nodig voor een goede pisteonderlaag; dieper betekent meer geopende afdalingen en off-piste.",
     "tipFresh": "Totale nieuwe sneeuwval die voor de komende week wordt verwacht. Grote hoeveelheden betekenen powderdagen; de dagelijkse verdeling zie je in de grafiek hieronder.",
     "tipSnowLine": "De hoogte van de vriesgrens: erboven sneeuwt het, eronder regent het. Een sneeuwgrens onder het dalstation betekent sneeuw tot helemaal beneden.",
-    "tipTemp": "De hoogste en laagste temperatuur van vandaag op dalhoogte. Temperaturen onder nul houden de sneeuw stevig en droog; boven het vriespunt wordt hij smeltend.",
+    "tipTemp": "De hoogste en laagste temperatuur van vandaag op dalhoogte. Temperaturen onder nul houden de sneeuw stevig en droog; boven het vriespunt begint hij te smelten.",
     "tipWind": "Wind in het dal en de zwaarste windstoot van vandaag. Harde wind sluit hooggelegen liften en verwaait sneeuw tot windschijven — een belangrijke lawinefactor.",
     "unavailableBody": "Live sneeuwgegevens zijn tijdelijk niet beschikbaar. Vernieuw de pagina zo dadelijk opnieuw.",
     "wind": "Wind",

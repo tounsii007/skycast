@@ -21908,7 +21908,7 @@ const SEVERE_EXTRA: Record<string, Dict> = {
     "page.riverWeatherLocalCta": "Bekijk de rivier bij jou in de buurt",
     "cmp.metaTitle": "Weer {a} vs {b} — vergelijking naast elkaar",
     "cmp.metaDesc": "Vergelijk het weer in {a} en {b} nu: temperatuur, gevoelstemperatuur, wind, luchtvochtigheid, UV en regen — zie waar de omstandigheden vandaag beter zijn.",
-    "sev.outlook": "Convectieve outlook",
+    "sev.outlook": "Convectieve verwachting",
     "sev.tier.none": "Geen",
     "sev.tier.marginal": "Marginaal",
     "sev.tier.slight": "Gering",
