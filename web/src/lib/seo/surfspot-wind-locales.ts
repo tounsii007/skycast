@@ -426,10 +426,10 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.cross": "Parttal párhuzamos",
     "surfspot.wind.band.crossOnshore": "Ferdén part felé",
     "surfspot.wind.band.onshore": "Part felé",
-    "surfspot.wind.note.offshore": "A szél a part felől fúj a hullámzással szemben, felállítva és tisztán tartva a hullám falát — a legjobb szél, amit egy surfhely kaphat.",
+    "surfspot.wind.note.offshore": "A szél a part felől fúj a hullámzással szemben, felállítva és tisztán tartva a hullám falát — a legjobb szél, amit egy szörfhely kaphat.",
     "surfspot.wind.note.cross": "Parttal párhuzamos szél, amely a part mentén fúj, nem a hullámzásba vagy azzal szemben — sem simítja, sem rombolja a hullám falát.",
     "surfspot.wind.note.onshore": "A szél a hullámzással együtt befelé fúj, egyenesen a hullám falába — számíts göröngyös, morzsolódó, széltől gyűrt hullámokra.",
-    "surfspot.wind.none": "Most nincs széladat, vagy a tenger túl sima ahhoz, hogy meghatározzuk a hullámzás irányát — nézz vissza közelebb a sessionödhöz.",
+    "surfspot.wind.none": "Most nincs széladat, vagy a tenger túl sima ahhoz, hogy meghatározzuk a hullámzás irányát — nézz vissza közelebb a vízre szállásodhoz.",
   },
   el: {
     "surfspot.wind.heading": "Άνεμος και αποθαλασσία",

@@ -894,7 +894,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Honnan származnak a napenergia-adatok?",
-        "a": "A besugárzást és a PV-becsléseket numerikus időjárási modellekből számítjuk az Open-Meteo révén, világszerte. Ahol van műholdas lefedettség (Európa, Afrika, Ázsia és Óceánia), megfigyelt EUMETSAT/JMA besugárzási azonnali előrejelzést helyezünk rá a megfigyelt–előrejelzett összevetéshez; Észak-Amerikában jelenleg nincs műholdas sugárzási lefedettség, ezért csak az előrejelzési modelleket használja."
+        "a": "A besugárzást és a PV-becsléseket numerikus időjárási modellekből számítjuk az Open-Meteo révén, világszerte. Ahol van műholdas lefedettség (Európa, Afrika, Ázsia és Óceánia), megfigyelt EUMETSAT/JMA besugárzási azonnali előrejelzést helyezünk rá a megfigyelt–előrejelzett összevetéshez; Észak-Amerikában jelenleg nincs műholdas sugárzási lefedettség, ezért csak az előrejelzési modelleket használjuk."
       }
     ]
   },

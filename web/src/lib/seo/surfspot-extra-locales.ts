@@ -303,7 +303,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Következő apály",
     "surfspot.tide.note": "A tengerszint az átlagos tengerszinthez képest a következő órákban. Sok zátony és földnyelv csak az árapály egy adott szakaszában működik.",
     "surfspot.season.heading": "Legjobb évszak",
-    "surfspot.season.note": "Azok a hónapok, amikor ez a hullámtörő a legmegbízhatóbban működik, jellemző hullámérkezési ablaka és uralkodó szelei alapján — tervezési útmutató, nem garancia.",
+    "surfspot.season.note": "Azok a hónapok, amikor ez a törés a legmegbízhatóbban működik, jellemző hullámérkezési ablaka és uralkodó szelei alapján — tervezési útmutató, nem garancia.",
   },
   el: {
     "surfspot.areaWeather": "Καιρός στην περιοχή {place}",

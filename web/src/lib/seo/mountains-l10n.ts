@@ -17954,7 +17954,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "mount-nanlaud": "Mikronézia legmagasabb pontja az esős Pohnpein, a Föld egyik legnedvesebb helyén.",
     "mount-nyangani": "Zimbabwe legmagasabb csúcsa, a Keleti-felföldön.",
     "mount-olympus-washington": "A washingtoni Olympic-hegység legmagasabb és leggleccseresebb csúcsa.",
-    "mount-ontake": "Szent tűzhányó és Japán második legmagasabb csúcsa.",
+    "mount-ontake": "Szent tűzhányó és Japán második legmagasabb tűzhányója.",
     "mount-ossa": "Tasmania legmagasabb csúcsa.",
     "mount-pulag": "Luzon legmagasabb csúcsa, felhőtengeréről híres.",
     "mount-rainier": "Seattle fölött magasodó, gleccserrel borított rétegvulkán.",

@@ -1160,7 +1160,7 @@ export const STRINGS: Record<string, Dict> = {
     "wind.gusts": "lökések",
     "uv.adviceHigh": "Használj 30+ faktorszámú fényvédőt, délben pedig húzódj árnyékba.",
     "uv.adviceLow": "Alacsony kockázat a legtöbb bőrtípusnál.",
-    "nav.overview": "Időjárás áttekintés",
+    "nav.overview": "Időjárás-áttekintés",
     "nav.hourly": "Órák szerinti időjárás",
     "nav.compare": "Összehasonlítás",
     "nav.compareShort": "Összehasonlítás",
