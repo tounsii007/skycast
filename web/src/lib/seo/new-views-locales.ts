@@ -6601,7 +6601,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "heatstress.apparentNote": "Hissedilen sıcaklık — sıcaklık, nem, rüzgâr ve güneşin birleşimi",
     "heatstress.airTemp": "Hava sıcaklığı",
     "heatstress.wetBulb": "Islak termometre",
-    "heatstress.wetBulbNote": "Terlemenin artık aşağı soğutamadığı sıcaklık",
+    "heatstress.wetBulbNote": "Terlemenin artık soğutamadığı sıcaklık",
     "heatstress.humidity": "Nem",
     "heatstress.wind": "Rüzgâr",
     "heatstress.timelineHeading": "Bugünkü sıcaklık stresi zaman çizelgesi",

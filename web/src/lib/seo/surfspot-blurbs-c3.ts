@@ -1373,7 +1373,7 @@ export const SURFSPOT_BLURBS_C3: Partial<Record<PageLang, Record<string, string>
     "Vancouver Island cove": `Vancouver Island koyu`,
     "Northern Peru point": `Kuzey Peru point`,
     "Peruvian left point": `Perulu sol point`,
-    "Northern Chile reef": `Kuzey Chile resifi`,
+    "Northern Chile reef": `Kuzey Şili resifi`,
     "Uruguayan beachbreak": `Uruguaylı beachbreak`,
     "Uruguayan point": `Uruguaylı point`,
     "Rio-state beachbreak": `Rio eyaleti beachbreak`,

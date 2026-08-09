@@ -3163,7 +3163,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.hubFaqQ1": "Hangi dağlar kapsanıyor?",
     "summit.hubFaqA1": "{count} özenle seçilmiş zirve: her kıtanın en yüksek noktası, Himalaya ve Karakurum'un sekiz binlikleri, büyük Alp zirveleri ve birçok ülkenin en yüksek ve en çok ziyaret edilen dağı. Zamanla daha fazlası eklenir.",
     "summit.hubFaqQ2": "Bir zirve tahminini normal bir tahminden farklı kılan nedir?",
-    "summit.hubFaqA2": "Bir vadi tahmini ılıman olabilirken zirve kar fırtınasında olabilir. Bu sayfalar, modelin sıcaklık ve rüzgârlarını zirvenin gerçek yüksekliğine aradeğerler ve yükseklerde günün iyi olup olmadığını gerçekten belirleyen donma seviyesini, kar çizgisini ve etkinlik puanlarını ekler.",
+    "summit.hubFaqA2": "Bir vadi tahmini ılıman olabilirken zirve kar fırtınasında olabilir. Bu sayfalar, modelin sıcaklık ve rüzgârlarını zirvenin gerçek yüksekliğine enterpole eder ve yükseklerde günün iyi olup olmadığını gerçekten belirleyen donma seviyesini, kar çizgisini ve etkinlik puanlarını ekler.",
     "summit.hubFaqQ3": "Puanlar bir dağ güvenliği bülteninin yerini tutar mı?",
     "summit.hubFaqA3": "Hayır. Yürüyüş, kayak ve tehlike puanları planlama için model tabanlı rehberliktir. Yola çıkmadan önce her zaman bölgeye ait resmi çığ, hava durumu ve dağ güvenliği bültenlerini kontrol edin.",
   },

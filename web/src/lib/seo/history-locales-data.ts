@@ -2014,6 +2014,6 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "dateFaqQ2": `O gün {city} bölgesinde hava ne kadar ısındı?`,
     "dateFaqA2": `{city}, {date} tarihinde en yüksek {max} °C ve en düşük {min} °C sıcaklığa ulaştı.`,
     "dateFaqQ3": `{city} için daha fazla hava durumu geçmişini nerede görebilirim?`,
-    "dateFaqA3": `{city} hava durumu geçmişi sayfasında son 12 ay ay ay, ayrıca son üç hafta gün gün yer alır; iklim sayfasında ise 10 yıllık ortalamalar ve tüm zamanların rekorları bulunur.`,
+    "dateFaqA3": `{city} hava durumu geçmişi sayfasında son 12 ay boyunca ay ay, ayrıca son üç hafta gün gün yer alır; iklim sayfasında ise 10 yıllık ortalamalar ve tüm zamanların rekorları bulunur.`,
   },
 };

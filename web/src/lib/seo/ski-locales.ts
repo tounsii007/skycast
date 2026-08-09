@@ -2183,7 +2183,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "av.label.3": "Belirgin",
     "av.label.4": "Yüksek",
     "av.label.5": "Çok yüksek",
-    "avDisclaimerPost": ". Arka arazi tura çıkmadan önce daima yerel çığ servisinizi (örneğin bir EAWS üyesi) kontrol edin.",
+    "avDisclaimerPost": ". Arka arazi turuna çıkmadan önce daima yerel çığ servisinizi (örneğin bir EAWS üyesi) kontrol edin.",
     "avDisclaimerPre": "Taze kar, rüzgâr ve sıcaklıktan tahmin edilmiştir — ",
     "avEstimated": "tahmini",
     "avNotOfficial": "resmi bir bülten değildir",

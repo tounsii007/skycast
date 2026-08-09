@@ -123,7 +123,7 @@ const CITY_EXONYMS: Names[] = [
 
   /* ---- Middle East & North Africa (Arabic-first, the app's MENA pins) ---- */
   { en: "Tunis", fr: "Tunis", de: "Tunis", es: "Túnez", it: "Tunisi", pt: "Túnis", nl: "Tunis", ru: "Тунис", uk: "Туніс", el: "Τύνιδα", tr: "Tunus", ar: "تونس", fa: "تونس" },
-  { en: "Sfax", fr: "Sfax", de: "Sfax", es: "Sfax", it: "Sfax", ru: "Сфакс", tr: "Sefakis", ar: "صفاقس", fa: "صفاقس" },
+  { en: "Sfax", fr: "Sfax", de: "Sfax", es: "Sfax", it: "Sfax", ru: "Сфакс", tr: "Safakis", ar: "صفاقس", fa: "صفاقس" },
   { en: "Sousse", fr: "Sousse", de: "Sousse", es: "Susa", it: "Susa", ru: "Сус", tr: "Sus", ar: "سوسة" },
   { en: "Kairouan", fr: "Kairouan", de: "Kairouan", es: "Cairuán", it: "Kairouan", ru: "Кайруан", tr: "Kayravan", ar: "القيروان", fa: "قیروان" },
   { en: "Bizerte", fr: "Bizerte", de: "Bizerta", es: "Bizerta", it: "Biserta", ru: "Бизерта", ar: "بنزرت" },
@@ -143,7 +143,7 @@ const CITY_EXONYMS: Names[] = [
   { en: "Casablanca", fr: "Casablanca", de: "Casablanca", es: "Casablanca", it: "Casablanca", pt: "Casablanca", nl: "Casablanca", pl: "Casablanca", ru: "Касабланка", uk: "Касабланка", el: "Καζαμπλάνκα", tr: "Kazablanka", ar: "الدار البيضاء", fa: "کازابلانکا" },
   { en: "Rabat", fr: "Rabat", de: "Rabat", es: "Rabat", it: "Rabat", pt: "Rabat", ru: "Рабат", uk: "Рабат", el: "Ραμπάτ", tr: "Rabat", ar: "الرباط", fa: "رباط" },
   { en: "Marrakesh", fr: "Marrakech", de: "Marrakesch", es: "Marrakech", it: "Marrakech", pt: "Marraquexe", nl: "Marrakesh", pl: "Marrakesz", ru: "Марракеш", uk: "Марракеш", el: "Μαρακές", tr: "Marakeş", ar: "مراكش", fa: "مراکش" },
-  { en: "Fez", fr: "Fès", de: "Fès", es: "Fez", it: "Fès", pt: "Fez", ru: "Фес", uk: "Фес", tr: "Fas", ar: "فاس", fa: "فاس" },
+  { en: "Fez", fr: "Fès", de: "Fès", es: "Fez", it: "Fès", pt: "Fez", ru: "Фес", uk: "Фес", tr: "Fes", ar: "فاس", fa: "فاس" },
   { en: "Tangier", fr: "Tanger", de: "Tanger", es: "Tánger", it: "Tangeri", pt: "Tânger", nl: "Tanger", ru: "Танжер", uk: "Танжер", el: "Ταγγέρη", tr: "Tanca", ar: "طنجة", fa: "طنجه" },
   { en: "Agadir", fr: "Agadir", de: "Agadir", es: "Agadir", it: "Agadir", ru: "Агадир", ar: "أكادير", fa: "آگادیر" },
   { en: "Meknes", fr: "Meknès", de: "Meknès", es: "Mequinez", it: "Meknès", ru: "Мекнес", ar: "مكناس" },

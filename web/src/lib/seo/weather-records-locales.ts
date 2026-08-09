@@ -824,7 +824,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.allTime": `Şehre göre tüm zamanların rekorları`,
     "records.allTimeIntro": `Yukarıdaki sıralama canlıdır. Şimdiye dek kaydedilen en sıcak, en soğuk ve en yağışlı günler için bir şehrin iklim sayfasını açın — her biri, onlarca yıllık ERA5 yeniden analizinden çıkarılan tarihsel uçlarını listeler.`,
     "records.faq.extremeQ": `{country} içinde şu anda en aşırı havaya hangi şehir sahip?`,
-    "records.faq.extremeA": `{summary} {windy} {windT} km/h ile en rüzgârlı olan, {wet} ise {wetT} % ile en yüksek yağış olasılığına sahip şehirdir.`,
+    "records.faq.extremeA": `{summary} {windy} {windT} km/h ile en rüzgârlı olan, {wet} ise %{wetT} ile en yüksek yağış olasılığına sahip şehirdir.`,
     "records.faq.measuredQ": `Bu hava uçları nasıl ölçülür?`,
     "records.faq.measuredA": `En sıcak, en soğuk, en rüzgârlı ve en yağışlı şehirler, {country} başlıca şehirlerindeki güncel koşullardan canlı olarak seçilir ve Open-Meteo ile MET Norway üzerinden sayısal hava modellerinden hesaplanır.`,
     "records.faq.updateQ": `Rekorlar ne sıklıkla güncellenir?`,

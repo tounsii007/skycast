@@ -1451,7 +1451,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "North Shore contest reef": `North Shore yarışma resifi`,
     "North Shore right reef": `North Shore sağ resif`,
     "Dana Point peak": `Dana Point piki`,
-    "Florida's playful beachbreak": `Florida eğlenceli beachbreak`,
+    "Florida's playful beachbreak": `Florida'nın eğlenceli beachbreak'i`,
     "Florida peaky beachbreak": `Florida pikli beachbreak`,
     "Great Lakes freshwater peak": `Great Lakes tatlı su piki`,
     "Gulf Coast beachbreak": `Gulf Coast beachbreak`,
