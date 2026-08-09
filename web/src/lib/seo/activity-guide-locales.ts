@@ -474,7 +474,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Tørt vær – regn trekker ned poengsummen.",
     "desc.wind": "Vind – roligere luft gir høyere poeng.",
     "desc.sun": "Sol – klarere himmel er en bonus.",
-    method: "Rangeringen over vekter temperatur, regn, vind og sol med aktivitetsspesifikke vekter, og legger deretter på harde fradrag for tordenvær, snø og regn – slik at den gjenspeiler hva som faktisk betyr noe for {act}, ikke bare temperaturen på overflaten.",
+    method: "Rangeringen over vekter temperatur, regn, vind og sol med aktivitetsspesifikke vekter, og legger deretter på harde fradrag for tordenvær, snø og regn – slik at den gjenspeiler hva som faktisk betyr noe for {act}, ikke bare temperaturen alene.",
   },
   is: {
     heading: "Hvað einkennir gott veður fyrir {act}?",

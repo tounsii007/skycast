@@ -706,7 +706,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.faqQ5": "Hvorfor får et varmt reisemål noen ganger dårlig poengsum om sommeren?",
     "bt.faqA5": "Fordi poengsummen topper seg rundt 20-25 °C, ikke ved sterkest varme. Et sted med 38 °C som dagsmaksimum vurderes som mer anstrengende enn samme sted ved 25 °C — derfor anbefaler mange tropiske og ørkenpregede reisemål vintermånedene sine.",
     "dir.aboutTitle": "Hva denne katalogen dekker",
-    "dir.about": "Denne siden er blalaget: et utvalg per land som tar deg til et ekte varsel på to klikk. Det er ikke hele katalogen — søkefeltet når hvert eneste sted vi har, og de fleste er altfor små til å stå her.",
+    "dir.about": "Denne siden er til å bla i: et utvalg per land som tar deg til et ekte varsel på to klikk. Det er ikke hele katalogen — søkefeltet når hvert eneste sted vi har, og de fleste er altfor små til å stå her.",
     "dir.pick1L": "Slik velges byene",
     "dir.pick1": "Hvert land viser først de mest folkerike stedene sine, pluss administrasjonssentrene — en liten fylkeshovedstad står altså på listen selv når et dusin større forsteder mangler.",
     "dir.pick2L": "Utover listen",

@@ -2138,7 +2138,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.driver.snow": "kraftig snøfall",
     "summit.driver.uv": "ekstrem UV",
     "summit.altitudeHeading": "Forhold etter høyde",
-    "summit.altitudeNote": "Temperatur og vind fra dalbunnen opp til toppen, interpolert til hvert nivås reelle høyde ut fra modellens geopotensialhøyder — slik er topprad selve toppen, ikke den grove rutecellen nedenfor.",
+    "summit.altitudeNote": "Temperatur og vind fra dalbunnen opp til toppen, interpolert til hvert nivås reelle høyde ut fra modellens geopotensialhøyder — slik er toppraden selve toppen, ikke den grove rutecellen nedenfor.",
     "summit.outlookHeading": "{days}-dagersvarsel",
     "summit.snowfall": "Snøfall",
     "summit.astroHeading": "Sol & måne",
