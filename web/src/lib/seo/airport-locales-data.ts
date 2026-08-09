@@ -1276,7 +1276,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "sunGolden": `Золотой час`,
     "sunBlue": `Синий час`,
     "sunUv": `УФ`,
-    "sunGlare": `Слепящее низкое солнце — сниженная видимость вперёд для пилотов на восходе и закате.`,
+    "sunGlare": `Слепящее низкое солнце — сниженная видимость впереди для пилотов на восходе и закате.`,
     "apInfoTitle": `Информация об аэропорте`,
     "infoElevation": `Высота`,
     "infoCoordinates": `Координаты`,

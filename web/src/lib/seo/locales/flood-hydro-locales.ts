@@ -2176,7 +2176,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "hydro.soilSaturated": "Насыщенная",
     "hydro.soilMoist": "Влажная",
     "hydro.soilDry": "Сухая",
-    "hydro.driverRainLead": "В ближайшие 7 дней в районе реки прогнозируется около {rain} mm осадков.",
+    "hydro.driverRainLead": "В ближайшие 7 дней в районе реки прогнозируется около {rain} мм осадков.",
     "hydro.soilLeadSaturated": "Почва уже почти насыщена, поэтому дальнейшие осадки в основном стекают прямо в реку.",
     "hydro.soilLeadMoist": "Почва удерживает умеренную влагу — часть осадков впитывается, часть стекает.",
     "hydro.soilLeadDry": "Сухая почва может впитать значительную часть предстоящих осадков, смягчая отклик реки.",

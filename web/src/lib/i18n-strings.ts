@@ -653,7 +653,7 @@ export const STRINGS: Record<string, Dict> = {
   },
   ru: {
     "conf.high": "Высокая уверенность",
-    "conf.medium": "Средняя надёжность",
+    "conf.medium": "Средняя уверенность",
     "conf.low": "Низкая уверенность",
     "conf.modelAgreement": "Совпадение моделей",
     "search.placeholder": "Поиск города, посёлка или села…",
