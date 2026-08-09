@@ -891,7 +891,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "flood.faqQ3": "Mistä tulvadata on peräisin?",
     "flood.faqA3": "Joen virtaaman simuloi Copernicus Emergency Management Servicen Global Flood Awareness System (GloFAS), vuodesta 1984 alkava uudelleenanalyysi parviennusteineen, tarjottuna Open-Meteon kautta. Prosenttipisteet ja toistuvuustasot lasketaan jaksolta {start}–{end}.",
     "river.metaTitle": "{city} jokisää — virtaama ja virtausnäkymä",
-    "river.metaDesc": "Jokiolosuhteet kohteelle {city}, {country}: nykyinen virtaama, virtaus vs. kausikeskiarvo, 7/30/90 päivän trendi, GloFAS-parviennuste ja kuukausittainen virtauskuvio — päivittäin päivitettävää.",
+    "river.metaDesc": "Jokiolosuhteet kohteelle {city}, {country}: nykyinen virtaama, virtaus vs. kausikeskiarvo, 7/30/90 päivän trendi, GloFAS-parviennuste ja kuukausittainen virtauskuvio — päivitetään päivittäin.",
     "river.h1": "Jokisää — {city}, {country}",
     "river.breadcrumb": "Jokisää",
     "river.riskSection": "Virtaustilanne",

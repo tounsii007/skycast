@@ -1137,7 +1137,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.day.hot": `Hellepäivät`,
     "climate.city.day.summer": `Kesäpäivät`,
     "climate.city.day.frost": `Pakkasyöt`,
-    "climate.city.day.tropical": `Hellyöt`,
+    "climate.city.day.tropical": `Helleyöt`,
     "climate.city.day.ice": `Pakkaspäivät`,
     "climate.city.perYear": `/v`,
     "climate.city.warmingTrend": `Pitkän aikavälin lämpenemistrendi`,

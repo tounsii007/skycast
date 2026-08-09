@@ -725,7 +725,7 @@ export const LONGRANGE_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "fallbackH1": `{city} – pitkän aikavälin sääennuste`,
     "fallbackBody": `Pitkän aikavälin ennuste ei ole juuri nyt saatavilla. Päivitä sivu hetken kuluttua.`,
     "summaryBase": `16 päivän ennuste kohteelle {city}, {country} ulottuu {forecastTo} saakka.`,
-    "summaryOutlook": `Sen jälkeen, aina ajankohtaan {outlookTo} asti, olosuhteet ovat vuodenaikaan nähden tyypillisesti keskimäärin noin {mean} °C – alla se näkyy ilmastollisena ennakkokatsauksena, ei päiväkohtaisena ennusteena.`,
+    "summaryOutlook": `Sen jälkeen, aina ajankohtaan {outlookTo} asti, lämpötila on vuodenaikaan nähden tyypillisesti keskimäärin noin {mean} °C – alla se näkyy ilmastollisena ennakkokatsauksena, ei päiväkohtaisena ennusteena.`,
     "summaryNoOutlook": `Ilmastollinen ennakkokatsaus seuraaville viikoille ilmestyy, kun vuodenajan tilastolliset normaaliarvot ovat saatavilla.`,
     "forecastHigh": `16 päivän ennuste – päivän ylin lämpötila`,
     "dayByDay": `Päivä päivältä`,

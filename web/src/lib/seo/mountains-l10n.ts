@@ -17158,7 +17158,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "pico-do-fogo": "Aktiivinen saaritulivuori, Kap Verden korkein kohta.",
     "pico-duarte": "Karibian korkein huippu, Dominikaanisen tasavallan Cordillera Centralissa.",
     "pico-turquino": "Kuuban korkein vuori, kohoaa Sierra Maestran yllä lähellä rannikkoa.",
-    "pikes-peak": "«America the Beautiful» -laulun innoittaja, Colorado Springsin yläpuolella.",
+    "pikes-peak": "”America the Beautiful” -laulun innoittaja, Colorado Springsin yläpuolella.",
     "pilatus": "Luzernin lohikäärmevuori, saavutettavissa maailman jyrkimmällä hammasratasradalla.",
     "piz-bernina": "Alppien itäisin neljätuhatmetrinen huippu.",
     "popocatepetl": "Aktiivinen tulivuori Mexico Cityn ja Pueblan välissä.",

@@ -3976,7 +3976,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "vardar": "Vardar",
     "neretva": "Neretva",
     "bug": "Bug",
-    "dalalven": "Daalälven",
+    "dalalven": "Taalainjoki",
     "torne": "Tornionjoki",
     "kymijoki": "Kymijoki",
     "otra": "Otra",

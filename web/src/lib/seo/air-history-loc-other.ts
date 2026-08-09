@@ -71,7 +71,7 @@ export const LOC_OTHER: Record<string, Record<string, string>> = {
     navMore: "Ilmanlaadun historia",
     kicker: "Usean vuoden ilmanlaatuanalyysi",
     unavailable: "Tämän sijainnin ilmanlaadun historiatietoja valmistellaan. Uudelleenanalyysiaineisto ei vielä kata sitä riittävän kattavasti analyysin julkaisemiseksi.",
-    summaryTpl: "{years} vuoden uudelleenanalyysiaineiston perusteella {city} sai keskimäärin {pm25} µg/m³ PM2,5:tä — {whoTimes}× WHO:n vuosiohjearvo. Ilma on tyypillisesti puhtainta kuussa {cleanest} ja saastuneinta kuussa {worst}.",
+    summaryTpl: "{years} vuoden uudelleenanalyysiaineiston perusteella {city} sai keskimäärin {pm25} µg/m³ PM2,5:tä — {whoTimes}× WHO:n vuosiohjearvo. Ilma on tyypillisesti puhtainta kuukautena {cleanest} ja saastuneinta kuukautena {worst}.",
     periodTpl: "Perustuu {years} vuoden tuntikohtaiseen uudelleenanalyysiaineistoon ({first}–{last}).",
     coverageShort: "Maailmanlaajuinen uudelleenanalyysi alkaa noin vuonna 2022; eurooppalaiset kaupungit ulottuvat vuoteen 2013.",
     lYearsData: "vuotta dataa",

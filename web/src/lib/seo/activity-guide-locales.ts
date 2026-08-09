@@ -441,7 +441,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     method: "Rangeringen ovenfor vægter temperatur, regn, vind og sol sammen med aktivitetsspecifikke vægte og lægger derefter hårde fradrag til for tordenvejr, sne og regn – så den afspejler, hvad der faktisk betyder noget for {act}, ikke kun den umiddelbare temperatur.",
   },
   fi: {
-    heading: "Mikä tekee hyvästä säästä sopivan lajille {act}?",
+    heading: "Millainen sää on hyvää lajille {act}?",
     lead: "Ihanteellinen lämpötila-alue lajille {act} on {lo}–{hi}°C. Tässä eniten painava tekijä: {factor}.",
     "nuance.hiking": "Tuntien mittaan polulla tasainen mukavuus voittaa yhden täydellisen hetken – siksi leuto lämpötila-alue ja kuiva maa ovat tärkeintä.",
     "nuance.running": "Juokseva keho tuottaa paljon lämpöä ja luovuttaa sitä huonosti lämpimässä, kosteassa ilmassa, joten alueen viileämpi pää voittaa kuuman, tyynen päivän.",

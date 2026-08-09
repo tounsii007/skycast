@@ -1567,7 +1567,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Sääkopilotti antaa sinun kysyä ennusteesta tavallisella kielellä — «tarvitsenko sateenvarjon tänä iltapäivänä?», «mikä on tämän viikon paras päivä maalata aita?» — ja vastaa reaaliaikaisesta mallidatasta sen sijaan, että sinun pitäisi lukea kaaviota. Vastausten ohella se tarjoaa käytännön suosituksia päivääsi. Kolme teemaa:",
+      lead: "Sääkopilotti antaa sinun kysyä ennusteesta tavallisella kielellä — ”tarvitsenko sateenvarjon tänä iltapäivänä?”, ”mikä on tämän viikon paras päivä maalata aita?” — ja vastaa reaaliaikaisesta mallidatasta sen sijaan, että sinun pitäisi lukea kaaviota. Vastausten ohella se tarjoaa käytännön suosituksia päivääsi. Kolme teemaa:",
       groups: [
         { label: "Kysy mitä tahansa", text: "Kysymyksiä tavallisella kielellä lämpötilasta, sateesta, tuulesta tai parhaasta ajankohdasta toiminnalle, suoraan vastattuina." },
         { label: "Perustellut vastaukset", text: "Vastaukset nojaavat samaan reaaliaikaiseen säämallidataan kuin muu sovellus, eivät arvauksiin." },
