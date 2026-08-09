@@ -26,6 +26,7 @@ import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, typ
 import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
 import { nearbyMountains, mountainsByCountry, mountainsByRange, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
+import { mountainDescOverride } from "@/lib/seo/mountain-desc-overrides";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 
@@ -54,7 +55,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
-  const displayBlurb = localizedMountainBlurb(mt.slug, mt.blurb, lang);
+  const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
   const path = `${prefix}/mountains/${mt.slug}`;
 
   const data = await getSummitCached(mt);
