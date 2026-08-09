@@ -21,6 +21,10 @@ vi.mock("@/lib/db/seo", () => ({
     })),
   cityChunkBoundaries: async () => [],
   indexableCityPathsAfter: async () => ({ paths: [] }),
+  // travel-destinations.ts (pulled in via the best-time region category) resolves place slugs
+  // through this DB lookup; without it in the mock, building the non-city categories throws.
+  looseCitySlug: async (c: { slug: string }) => c.slug,
+  regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
 }));
 
 import { GET } from "./route";
@@ -59,17 +63,33 @@ describe("sitemap chunk route", () => {
   });
 
   it("leaves a non-localizable variant URL without alternates", async () => {
-    // The variants chunk is now MIXED: /faq, /weather-history and /long-range-forecast per city are
-    // EN-only (no hreflang rule, not in the localizable set), while /outdoor-weather is localized
-    // (own [lang] twin + a hasOutdoorLocale-gated cluster). So assert per-URL, not on the whole
-    // chunk: the EN-only variant carries no alternates, the localized one does.
+    // The variants chunk is MIXED: the time-window forecast variants (/weather/<city>/tomorrow,
+    // /weekend, /14-days, /hourly) are EN-only — no hreflang rule matches them and the suffixed
+    // path is not in the localizable set — while /outdoor-weather is localized (own [lang] twin +
+    // a hasOutdoorLocale-gated cluster). So assert per-URL, not on the whole chunk: the EN-only
+    // variant carries no alternates, the localized one does.
+    // (NOTE: /faq/<city> is NO LONGER a valid EN-only example — it is now localized behind
+    // hasFaqCityLocale, so it correctly carries a cluster; the forecast variant is used instead.)
     const { xml } = await body("variants-0.xml");
     const urlBlock = (loc: string) => xml.split("<url>").find((b) => b.includes(`<loc>${loc}</loc>`)) ?? "";
-    const faq = urlBlock("https://weathervio.com/faq/germany/city0");
-    expect(faq, "an EN-only faq variant must be present in the chunk").not.toBe("");
-    expect(faq, "an EN-only variant must carry no hreflang alternates").not.toContain("<xhtml:link");
+    const enOnly = urlBlock("https://weathervio.com/weather/germany/city0/tomorrow");
+    expect(enOnly, "an EN-only forecast variant must be present in the chunk").not.toBe("");
+    expect(enOnly, "an EN-only variant must carry no hreflang alternates").not.toContain("<xhtml:link");
     const outdoor = urlBlock("https://weathervio.com/outdoor-weather/germany/city0");
     expect(outdoor, "the localized outdoor-weather variant must carry a hreflang cluster").toContain("<xhtml:link");
+  });
+
+  it("emits the secondary-vertical hub roots in core-0 with their hreflang cluster", async () => {
+    const { status, xml } = await body("core-0.xml");
+    expect(status).toBe(200);
+    for (const hub of ["/mountain-weather", "/surf-weather", "/uv-index", "/weather-records"]) {
+      const block = xml.split("<url>").find((b) => b.includes(`<loc>https://weathervio.com${hub}</loc>`)) ?? "";
+      expect(block, `${hub} hub must be present in core-0`).not.toBe("");
+      // Always-present self-referencing x-default alternate proves the hreflang rule fired for the hub.
+      expect(block, `${hub} must carry an x-default alternate`).toContain(
+        `<xhtml:link rel="alternate" hreflang="x-default" href="https://weathervio.com${hub}"/>`,
+      );
+    }
   });
 
   it("404s an unknown category", async () => {

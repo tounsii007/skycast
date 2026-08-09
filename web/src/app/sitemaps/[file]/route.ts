@@ -1,7 +1,7 @@
-import { SITE_URL } from "@/lib/site";
-import { CHUNK, STATIC, nonCityCategories, sitemapHreflang } from "@/lib/seo/sitemap-source";
+import { CHUNK, STATIC, nonCityCategories } from "@/lib/seo/sitemap-source";
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
+import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
 
 /**
  * The URL-chunk sitemaps, served at /sitemaps/<category>-<chunk>.xml and listed by the
@@ -15,65 +15,6 @@ import { categorySitemapMeta } from "@/lib/seo/lastmod";
  * demand + a day's edge cache keeps the sitemap always-correct without a DB at build.
  */
 export const revalidate = 86400;
-
-interface Entry {
-  path: string;
-  priority: number;
-}
-
-// Google rejects any single sitemap file over 50 MB (uncompressed) or 50 000 URLs. We
-// warn at 90% of each ceiling so an inflating chunk is caught in the logs LONG before
-// rejection. The byte limit is the binding one for hreflang-heavy chunks: cities-0 carries
-// 35 <xhtml:link> alternates on each top-10k-city URL (~3.5 KB/URL). At CHUNK=8000 a fully
-// heavy chunk runs ~28 MB / 56% of the ceiling (was ~38 MB / 76% at CHUNK=25000). If this
-// ever fires, lower CHUNK again or the localizable-city cap (topCityPaths) — see docs/seo.
-const SITEMAP_WARN_BYTES = 45 * 1024 * 1024; // 45 MB (90% of the 50 MB ceiling)
-const SITEMAP_WARN_URLS = 45_000; // 90% of the 50 000-URL ceiling
-
-function warnIfNearLimit(file: string, body: string, urls: number): void {
-  const bytes = Buffer.byteLength(body, "utf8");
-  if (bytes > SITEMAP_WARN_BYTES || urls > SITEMAP_WARN_URLS) {
-    console.warn(
-      `[sitemap] ${file} approaching Google's per-file limit: ` +
-        `${(bytes / 1048576).toFixed(1)} MB / ${urls} URLs ` +
-        `(ceiling 50 MB / 50000) — lower CHUNK or the localizable-city cap.`,
-    );
-  }
-}
-
-function esc(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-async function urlset(entries: Entry[], lastmod: string, changefreq: string): Promise<string> {
-  // sitemapHreflang is async. It used to be called WITHOUT await, so `hl` was a Promise —
-  // always truthy, and Object.entries(promise) is [] — which meant every chunk shipped with
-  // zero <xhtml:link> alternates while looking like it emitted them. The xmlns is declared
-  // below and the tests assert the cluster, so nothing pointed at the gap.
-  const clusters = await Promise.all(entries.map((e) => sitemapHreflang(e.path, SITE_URL)));
-  const rows = entries
-    .map((e, i) => {
-      const hl = clusters[i];
-      const alts = hl
-        ? Object.entries(hl)
-            .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`)
-            .join("")
-        : "";
-      return (
-        `<url><loc>${esc(SITE_URL + e.path)}</loc><lastmod>${lastmod}</lastmod>` +
-        `<changefreq>${changefreq}</changefreq><priority>${e.priority}</priority>${alts}</url>`
-      );
-    })
-    .join("\n");
-  return (
-    `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    // Browser-only pretty-print: crawlers ignore this PI and read the raw XML; browsers render
-    // /sitemap.xsl so a human opening the file sees a styled table, not Chrome's raw-source fallback.
-    `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    `${rows}\n</urlset>\n`
-  );
-}
 
 /** Resolve one category chunk to its URL entries. Returns null for an unknown category. */
 async function entriesFor(category: string, chunk: number): Promise<Entry[] | null> {

@@ -250,6 +250,13 @@ export async function allRegionPaths(): Promise<string[]> {
   return (await placesApi.allRegionPaths()) ?? [];
 }
 
+/** INDEXABLE region-hub paths (`/weather/<country>/<region>`) with ≥ minCities places — the sitemap
+ *  counterpart to the page's citiesInRegion ≥ REGION_HUB_MIN_CITIES index gate (city-slug collisions
+ *  excluded backend-side). Empty on a backend outage (the region-hubs sitemap category degrades). */
+export async function regionHubPaths(minCities: number): Promise<string[]> {
+  return (await placesApi.regionHubPaths(minCities)) ?? [];
+}
+
 /** Every country as { slug, name, cc, lat, lon } — coords from the country's most populous
  *  place, name-sorted (for the /countries hub).
  *

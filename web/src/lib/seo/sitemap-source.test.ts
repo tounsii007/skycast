@@ -22,6 +22,7 @@ vi.mock("@/lib/db/seo", () => ({
       name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
     })),
   looseCitySlug: async (c: { slug: string }) => c.slug,
+  regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
 }));
 
 import {
@@ -242,5 +243,71 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     expect(paths).not.toContain("/pollen/germany/city0");
     expect(paths).not.toContain("/best-time-to-visit/city0");
     expect(paths).toContain("/climate/city1");
+  });
+});
+
+describe("secondary-vertical hub roots — emitted + correctly localized + globally unique", () => {
+  const HUBS = [
+    "/mountain-weather", "/rain-nowcast", "/solar-weather", "/heat-stress", "/farming-weather",
+    "/surf-weather", "/wind-energy", "/fire-weather", "/uv-index", "/forecast-confidence",
+    "/soaring-weather", "/weather-records",
+  ];
+
+  it("every hub root is emitted in the STATIC (core) sitemap set", () => {
+    const staticPaths = STATIC.map((s) => s.path);
+    for (const h of HUBS) expect(staticPaths, `${h} hub is missing from the sitemap`).toContain(h);
+  });
+
+  it("every hub root carries a self-referencing hreflang cluster mirroring its own gate", async () => {
+    for (const h of HUBS) {
+      const cluster = await sitemapHreflang(h, URL);
+      expect(cluster, `${h} must carry a hreflang cluster (not null)`).not.toBeNull();
+      // en + x-default self-reference the bare EN hub; every other alternate is /<lang><hub>.
+      expect(cluster!["x-default"]).toBe(`${URL}${h}`);
+      expect(cluster!["en"]).toBe(`${URL}${h}`);
+      for (const [lang, url] of Object.entries(cluster!)) {
+        if (lang === "x-default" || lang === "en") continue;
+        expect(url, `${h} alternate ${lang} has an unexpected shape`).toBe(`${URL}/${lang}${h}`);
+      }
+    }
+  });
+
+  // The user requirement: NO URL may appear in more than one sitemap file. STATIC (served as the
+  // `core` chunk) plus every non-city category must be globally unique — a hub added to STATIC must
+  // not also be produced by some category's build(). (City URLs live in a disjoint /weather/ namespace.)
+  it("no path appears in more than one sitemap file (core + all categories are globally unique)", async () => {
+    const all = [...STATIC.map((s) => s.path), ...(await nonCityPaths())];
+    const dupes = [...new Set(all.filter((p, i) => all.indexOf(p) !== i))];
+    expect(dupes, `duplicate sitemap URLs across files: ${dupes.join(", ")}`).toEqual([]);
+  });
+
+  // The sitemap INDEX hardcodes a single `core-0` entry, so STATIC must always fit in ONE chunk —
+  // otherwise a `core-1` overflow would be silently dropped from the index. Guard the invariant.
+  it("STATIC fits in a single core chunk (index lists only core-0)", () => {
+    expect(STATIC.length).toBeLessThanOrEqual(CHUNK);
+  });
+});
+
+describe("region hubs — wired into the sitemap with the page's index gate + localized", () => {
+  it("emits a region-hubs category with the paths from regionHubPaths", async () => {
+    const region = (await nonCityCategories()).find((c) => c.key === "region-hubs");
+    expect(region, "region-hubs category must exist").toBeTruthy();
+    const paths = region!.build();
+    expect(paths).toContain("/weather/germany/bavaria");
+    expect(paths).toContain("/weather/france/normandy");
+  });
+
+  it("region-hub URLs carry the full pathHreflang cluster (self-canonical, all SEO langs)", async () => {
+    const h = (await sitemapHreflang("/weather/germany/bavaria", URL))!;
+    expect(h).not.toBeNull();
+    // Mirrors the RegionHub page's on-page pathHreflang: en + x-default at the bare EN path, /<lang> for the rest.
+    expect(h["x-default"]).toBe(`${URL}/weather/germany/bavaria`);
+    expect(h["en"]).toBe(`${URL}/weather/germany/bavaria`);
+    expect(h["de"]).toBe(`${URL}/de/weather/germany/bavaria`);
+    expect(h["ja"]).toBe(`${URL}/ja/weather/germany/bavaria`);
+  });
+
+  it("region hubs are listed in nonCityPaths (and the global-uniqueness test guards against dupes)", async () => {
+    expect(await nonCityPaths()).toContain("/weather/germany/bavaria");
   });
 });

@@ -210,6 +210,13 @@ public class SeoController {
         return seo.allRegionPaths();
     }
 
+    @GetMapping("/region-hub-paths")
+    @Operation(summary = "INDEXABLE region-hub paths /weather/<country>/<region> with >= minCities "
+            + "places, excluding region slugs that collide with a city slug (city resolves first)")
+    public List<String> regionHubPaths(@RequestParam @Min(1) @Max(10_000) int minCities) {
+        return seo.regionHubPaths(minCities);
+    }
+
     @GetMapping("/top-paths")
     @Operation(summary = "Top-N canonical city paths by population")
     public List<String> topPaths(@RequestParam @Min(1) @Max(2_000_000) int n) {

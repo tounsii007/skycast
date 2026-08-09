@@ -170,6 +170,10 @@ export function nearestNamedPlace(lat: number, lon: number): Promise<PlaceJson |
 export function allRegionPaths(): Promise<string[] | null> {
   return get<string[]>("/region-paths", undefined, 86_400, BULK_TIMEOUT_MS);
 }
+/** Indexable region-hub paths (≥ minCities places, city-slug collisions excluded). Mirrors regionHubPaths. */
+export function regionHubPaths(minCities: number): Promise<string[] | null> {
+  return get<string[]>("/region-hub-paths", { minCities }, 86_400, BULK_TIMEOUT_MS);
+}
 export function topCityPaths(n: number): Promise<string[] | null> {
   return get<string[]>("/top-paths", { n }, 86_400, BULK_TIMEOUT_MS);
 }

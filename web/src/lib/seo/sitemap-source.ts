@@ -9,8 +9,9 @@ import {
   topCityPaths,
   cityPathsAbovePop,
   cityCounts,
+  regionHubPaths,
 } from "@/lib/db/seo";
-import { cityPath, citySlug } from "@/lib/seo/place-format";
+import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
@@ -22,6 +23,7 @@ import { EVENT_SLUGS } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { isViewTranslated } from "@/lib/seo/view-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
@@ -51,14 +53,21 @@ import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 
 // Google caps a sitemap at 50 000 URLs AND 50 MB (uncompressed) per file. For the
-// hreflang-heavy `cities` category the BYTE ceiling binds first: the top-10k localizable
-// cities each carry 35 <xhtml:link> alternates (~3.5 KB/URL) and stream front-loaded into
-// the first chunk(s). At CHUNK=25000 that put cities-0 at ~38 MB / 76% of the ceiling —
-// one extra language would have tipped it over and de-indexed the whole chunk. A chunk can
-// hold at most CHUNK heavy URLs, so CHUNK is the hard cap on per-file bytes: 8000 heavy
-// URLs ≈ 28 MB (56%), leaving durable headroom for added languages/fields. Lowering it
-// only adds more (smaller) chunk files to the flat index — well under the 50k-<sitemap> cap.
-export const CHUNK = 8000;
+// hreflang-heavy categories the BYTE ceiling binds first, and it binds far more widely than
+// just `cities`: every URL that carries the full ~34-language <xhtml:link> cluster costs
+// ~4 KB, so a full chunk's size is CHUNK × ~4 KB regardless of category. A live measurement
+// (Aug 2026) found the whole global-coverage vertical family (air-quality, mountain-weather,
+// forecast-confidence, uv-index, solar, …) AND compare / climate-change / airports / travel /
+// variants / cities-0 all sitting at ~29–32 MB per file (57–63% of the ceiling) at CHUNK=8000
+// — one added language would have tipped the heaviest over 50 MB and de-indexed a whole chunk
+// of 8000 URLs at once. A chunk holds at most CHUNK such URLs, so CHUNK is the hard cap on
+// per-file bytes: at 4000 the same heavy files are ~16 MB / 32%, durable headroom for added
+// languages/fields. This is a GLOBAL split (not a per-category heavy-list) on purpose: the
+// heavy set is more than half the multi-chunk categories and includes non-vertical ones a
+// hand-maintained list would miss. Halving CHUNK only doubles the flat index (~180 → ~360
+// files) — still 0.7% of the 50k-<sitemap> cap. Lower it further if the cluster grows; the
+// warnIfNearLimit guard (sitemap-render) logs at 45 MB long before rejection.
+export const CHUNK = 4000;
 
 export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
@@ -76,6 +85,24 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/long-range-forecast", priority: 0.6 },
   { path: "/air-quality", priority: 0.7 },
   { path: "/pollen", priority: 0.7 },
+  // Secondary-vertical HUB roots. Each renders a full indexable landing page (Hero/Intro/FAQ/JSON-LD)
+  // with a self-canonical + hreflang cluster, but only their per-CITY detail pages were ever in the
+  // sitemap — the hub itself was orphaned (discoverable only via internal links). This is the same
+  // retrofit that /air-quality and /pollen already got above; extend it to the rest of the family.
+  // Their per-URL hreflang is emitted by SECONDARY_HUB_VIEW / the weather-records rule in
+  // sitemapHreflang, mirroring each page's own isViewTranslated gate exactly.
+  { path: "/mountain-weather", priority: 0.6 },
+  { path: "/rain-nowcast", priority: 0.6 },
+  { path: "/solar-weather", priority: 0.6 },
+  { path: "/heat-stress", priority: 0.6 },
+  { path: "/farming-weather", priority: 0.6 },
+  { path: "/surf-weather", priority: 0.6 },
+  { path: "/wind-energy", priority: 0.6 },
+  { path: "/fire-weather", priority: 0.6 },
+  { path: "/uv-index", priority: 0.6 },
+  { path: "/forecast-confidence", priority: 0.6 },
+  { path: "/soaring-weather", priority: 0.6 },
+  { path: "/weather-records", priority: 0.6 },
   { path: "/about", priority: 0.5 },
   { path: "/weather-countries", priority: 0.6 },
   { path: "/weather-cities", priority: 0.7 },
@@ -149,17 +176,29 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Top cities are localizable (bounded) — declared before the category builds use them.
   for (const p of await topCityPaths(10000)) localizable.add(p);
 
+  // Region hubs (/weather/<country>/<region>): full indexable landing pages (RegionHub) emitting the
+  // complete pathHreflang cluster on-page, but they were in NO sitemap — the generator existed
+  // (allRegionPaths) yet was never wired. regionHubPaths adds the page's exact index gate
+  // (≥ REGION_HUB_MIN_CITIES places) AND excludes region slugs that collide with a city slug (those
+  // URLs resolve to the city, so the region hub is unreachable + already in the city stream). Mark
+  // localizable so sitemapHreflang emits the same pathHreflang cluster the page does.
+  const regionHubs = await regionHubPaths(REGION_HUB_MIN_CITIES);
+  for (const p of regionHubs) localizable.add(p);
+
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
 
   // Secondary per-city page types — only substantial cities (pop>=50k), so no sub-threshold URL
   // (all gated) and the sitemap stays a sane size. Split into named categories.
-  const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 50_000);
+  // cap 100k (was 50k): the eligible set (pop≥50k OR admin seat, see Java ELIGIBLE_P) is ~49.9k today
+  // — right at the old cap. Since admin seats sort LAST (pop 0), a binding cap would silently drop
+  // exactly them; 100k keeps the full indexable set as the dataset grows.
+  const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 100_000);
   // Micro-niche routes (soaring / forecast-confidence / air-quality-history) are gated far harder
   // than the other secondary routes — only genuine top cities (pop >= MICRO_NICHE_MIN_POP) — so the
   // sitemap mirrors their page-level microNicheRobots gate and crawl budget stays on the strong
   // pages instead of being spent on ~50k thin niche URLs each.
-  const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 50_000);
+  const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 100_000);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
@@ -325,6 +364,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const uniq = (a: string[]): string[] => Array.from(new Set(a));
   const defs: Array<[string, number, string[]]> = [
     ["countries", 0.9, countries],
+    ["region-hubs", 0.7, regionHubs],
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
@@ -459,12 +499,43 @@ const GLOBAL_CITY_VERTICALS = [
   "/pollen/",
 ];
 
+// Secondary-vertical HUB roots → the view key each page passes to isViewTranslated(). The bare hub
+// (no trailing segment) is NOT matched by the GLOBAL_CITY_VERTICALS per-city prefixes above (those
+// require a trailing "/"), so it needs its own rule. Each hub's on-page <head> emits
+// localizedHreflang(HUB_PATH, isViewTranslated("<key>")) — mirror that EXACTLY so the sitemap
+// cluster equals the page's, growing language-by-language as each view's native copy lands.
+// (weather-records is handled separately — its hub gates on hasWeatherRecordsLocale, not a view key.)
+const SECONDARY_HUB_VIEW: Record<string, string> = {
+  "/mountain-weather": "mountain",
+  "/rain-nowcast": "nowcast",
+  "/solar-weather": "solar",
+  "/heat-stress": "heatstress",
+  "/farming-weather": "farming",
+  "/surf-weather": "surf",
+  "/wind-energy": "windenergy",
+  "/fire-weather": "fire",
+  "/uv-index": "uv",
+  "/forecast-confidence": "confidence",
+  "/soaring-weather": "soaring",
+};
+
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   // Homepage: pass the EMPTY EN path (not "/"), so the alternates are `${siteUrl}` and
   // `${siteUrl}/<lang>` — matching the `/` route's on-page cluster exactly. pathHreflang("/")
   // would append a trailing slash (`${siteUrl}/de/`) and desync from the page.
   if (path === "/") return pathHreflang("", siteUrl);
   if (LOCALIZED_STATIC_HUBS.has(path)) return pathHreflang(path, siteUrl);
+  // Secondary-vertical hub roots (/mountain-weather, /rain-nowcast, …): gate on the hub's OWN
+  // isViewTranslated("<view>") set, mirroring each page's generateMetadata cluster exactly. Checked
+  // here (exact match) before the GLOBAL_CITY_VERTICALS prefix rule, which only matches /<vertical>/<city>.
+  {
+    const hubView = SECONDARY_HUB_VIEW[path];
+    if (hubView) return localizedHreflang(path, siteUrl, (l) => isViewTranslated(hubView, l));
+  }
+  // Per-country weather-records HUB root (distinct from the /weather-records/<country> leaves below):
+  // its cluster is translated exactly where the leaves are (matches weatherRecordsHubMetadata).
+  if (path === "/weather-records")
+    return localizedHreflang(path, siteUrl, (l) => l !== "en" && hasWeatherRecordsLocale(l));
   // Per-city global-coverage verticals. Prefix-match — none of these prefixes collide with the
   // more-specific rules below (e.g. "/air-quality/" ≠ "/air-quality-history/", "/mountain-weather/"
   // ≠ "/mountains/"), so evaluating them first is safe and mirrors the uniform on-page cluster.

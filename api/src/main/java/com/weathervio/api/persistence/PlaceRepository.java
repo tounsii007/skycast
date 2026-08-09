@@ -357,6 +357,25 @@ public class PlaceRepository {
                 (rs, i) -> rs.getString("path"));
     }
 
+    /** INDEXABLE region-hub paths (`/weather/<country>/<region>`) — the sitemap counterpart to the
+     *  page's index gate (`weather/[...slug]/page.tsx`: indexable iff citiesInRegion(...) has ≥
+     *  REGION_HUB_MIN_CITIES places). Two rules make the sitemap match reachability EXACTLY:
+     *   • HAVING count(*) >= minCities — same population/shadow-agnostic count as citiesInRegion.
+     *   • NOT EXISTS a place whose slug == the region_slug in the same country — because the city
+     *     resolver runs BEFORE resolveRegion, so `/weather/<c>/<slug>` where a same-slug CITY exists
+     *     renders that city (the region hub is unreachable) and its URL already lives in the city
+     *     stream; listing it here would be a phantom + a cross-file duplicate. */
+    public List<String> regionHubPaths(int minCities) {
+        return jdbc.query(
+                "SELECT '/weather/' || c.slug || '/' || p.region_slug AS path"
+                        + " FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " WHERE p.region_slug IS NOT NULL AND p.region_slug <> ''"
+                        + " AND NOT EXISTS (SELECT 1 FROM places pc"
+                        + "   WHERE pc.country_code = p.country_code AND pc.slug = p.region_slug)"
+                        + " GROUP BY c.slug, p.region_slug HAVING count(*) >= ?",
+                (rs, i) -> rs.getString("path"), minCities);
+    }
+
     /** Top-N canonical city paths by population (primary/non-shadowed per (country,slug)). */
     public List<String> topCityPaths(int n) {
         return jdbc.query(

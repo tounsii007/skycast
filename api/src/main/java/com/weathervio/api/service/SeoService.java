@@ -169,6 +169,8 @@ public class SeoService {
 
     public List<String> allRegionPaths() { return places.allRegionPaths(); }
 
+    public List<String> regionHubPaths(int minCities) { return places.regionHubPaths(minCities); }
+
     public List<String> topCityPaths(int n) { return places.topCityPaths(n); }
 
     public List<CityParam> topCityParams(int n) { return places.topCityParams(n); }
