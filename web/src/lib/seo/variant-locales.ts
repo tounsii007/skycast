@@ -623,7 +623,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "faqQ.weekend": "Hvordan blir været i helgen i {c}?",
   "faqQ.14-days": "Hvordan er 14-dagersvarselet for {c}?",
   "faqQ.hourly": "Hvordan er timesvarselet for {c}?",
-  "detail.14-days": "I de neste to ukene varierer dagens høyeste mellom {lo} og {hi}°C. Den varmeste dagen er {hiDay}, rundt {hiTemp}°C, og den kjøligste {loDay}. {wet} av de kommende dagene har en reell sjanse for regn.",
+  "detail.14-days": "I de neste to ukene varierer dagtemperaturene mellom {lo} og {hi}°C. Den varmeste dagen er {hiDay}, rundt {hiTemp}°C, og den kjøligste {loDay}. {wet} av de kommende dagene har en reell sjanse for regn.",
  },
  "is": {
   "metaTitle.tomorrow": "Veður í {c} á morgun — Klukkustundaspá",
