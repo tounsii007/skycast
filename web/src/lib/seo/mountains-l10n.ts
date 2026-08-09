@@ -21670,7 +21670,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "pico-do-fogo": "Činná ostrovná sopka, najvyšší bod Kapverd.",
     "pico-duarte": "Najvyšší vrchol Karibiku, v dominikánskej Cordillera Central.",
     "pico-turquino": "Najvyššia hora Kuby týčiaca sa nad Sierra Maestra pri pobreží.",
-    "pikes-peak": "Inšpirácia piesne „America the Beautiful” nad Colorado Springs.",
+    "pikes-peak": "Inšpirácia piesne „America the Beautiful“ nad Colorado Springs.",
     "pilatus": "Dračia hora Lucernu, na ktorú vedie najstrmšia ozubnicová železnica sveta.",
     "piz-bernina": "Najvýchodnejšia štvortisícovka Álp.",
     "popocatepetl": "Činná sopka medzi Ciudad de México a Pueblou.",

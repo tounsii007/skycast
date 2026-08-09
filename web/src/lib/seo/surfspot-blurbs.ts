@@ -3007,7 +3007,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Cantabrian beachbreak": "Kantabrijský beachbreak",
     "Galician contest beach": "Galícijská pretekárska pláž",
     "Anglet beachbreak": "Beachbreak v Anglet",
-    "Cold Hawaii": "Studené Havaje",
+    "Cold Hawaii": "Studená Havaj",
     "North Sea beachbreak": "Beachbreak Severného mora",
     "The Hague pier break": "Vlna pri móle v Haagu",
     "Cornish reef": "Cornwallský útes",

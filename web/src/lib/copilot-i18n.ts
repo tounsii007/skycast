@@ -2046,7 +2046,7 @@ registerPhrases({
     "r.act2.skate.t": "Korčuľovanie na ľade", "r.act2.skate.d": "Štipľavý mráz je ako stvorený pre klzisko.",
     "r.act2.briskhike.t": "Svižná túra", "r.act2.briskhike.d": "Buďte v pohybe, aby ste sa zahriali.",
     "r.act2.hike.t": "Vyrazte na túru", "r.act2.hike.d": "Chladný, svieži vzduch – ako stvorený pre chodníky.",
-    "r.act2.cycle.t": "Choďte na bicykel", "r.act2.cycle.d": "Príjemné podmienky na vyjazdenie sa.",
+    "r.act2.cycle.t": "Choďte na bicykel", "r.act2.cycle.d": "Príjemné podmienky na jazdu.",
     "r.act2.photo.t": "Fotoprechádzka", "r.act2.photo.d": "Rovnomerné svetlo lichotí každému záberu.",
     "r.act2.walk.t": "Vyjdite sa prejsť", "r.act2.walk.d": "Mierne a sivo – príjemné na prechádzku.",
     "r.act2.run.t": "Choďte si zabehať", "r.act2.run.d": "Skvelé podmienky na pohyb vonku.",

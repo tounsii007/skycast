@@ -10094,7 +10094,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "des-moines": "Des Moines",
     "yellowstone": "Yellowstone",
     "kansas": "Kansas",
-    "red-river-north": "Červená rieka severa",
+    "red-river-north": "Červená rieka severu",
     "connecticut": "Connecticut",
     "merrimack": "Merrimack",
     "allegheny": "Allegheny",
