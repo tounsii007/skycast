@@ -424,8 +424,20 @@ export function eventGraphLd(opts: {
   startDate: string;
   endDate: string;
   eventDescription: string;
-  /** The host CITY (already localized). The Place is named after the city, not the event. */
+  /** The Place's `name`. For a city-only event this is the host CITY (never the event's name);
+   *  for a fixed-venue event (Oktoberfest) it's the venue, e.g. "Theresienwiese". */
   placeName: string;
+  /** The city the Place sits in → PostalAddress.addressLocality. Defaults to `placeName`
+   *  (correct for the city-only case). For a venue, pass the host city separately. */
+  addressLocality?: string;
+  /** Fixed-venue street + postal code → a full PostalAddress. Omit for city-only events. */
+  street?: string;
+  postalCode?: string;
+  /** A REAL organizer only (e.g. Oktoberfest → City of Munich). Never fabricated for generic
+   *  events → omit and no `organizer` is emitted. */
+  organizer?: string;
+  /** Set true only where free admission is a verified fact (Oktoberfest entry is free). */
+  isAccessibleForFree?: boolean;
   countryCode: string;
   lat: number;
   lon: number;
@@ -459,7 +471,13 @@ export function eventGraphLd(opts: {
     "@type": "Place",
     "@id": id("place"),
     name: opts.placeName,
-    address: { "@type": "PostalAddress", addressLocality: opts.placeName, addressCountry: opts.countryCode },
+    address: {
+      "@type": "PostalAddress",
+      ...(opts.street ? { streetAddress: opts.street } : {}),
+      ...(opts.postalCode ? { postalCode: opts.postalCode } : {}),
+      addressLocality: opts.addressLocality ?? opts.placeName,
+      addressCountry: opts.countryCode,
+    },
     geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
     containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
   };
@@ -476,6 +494,8 @@ export function eventGraphLd(opts: {
     url: base,
     location: { "@id": id("place") },
     ...(imageNode ? { image: { "@id": id("primaryimage") } } : {}),
+    ...(opts.organizer ? { organizer: { "@type": "Organization", name: opts.organizer } } : {}),
+    ...(opts.isAccessibleForFree ? { isAccessibleForFree: true } : {}),
   };
 
   const datasetNode = opts.dataset

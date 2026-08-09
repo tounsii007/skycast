@@ -28,7 +28,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { BCP47, localizedHreflang, OG_LOCALE, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { eventMetaStrings } from "@/lib/seo/event-meta-i18n";
 import { eventCopy } from "@/lib/seo/event-copy";
-import { trailLd, faqLd, geoPlaceLd, webPageLd, festivalEventLd, datasetLd, eventGraphLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { eventGraphLd } from "@/lib/seo/jsonld";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -440,40 +440,48 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const ogDay = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const ogDayY = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: `${ogDay(ed.start)} – ${ogDayY(ed.end)}`, v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
-  const ld = jsonLdScript([
-    trailLd([
+  // Same connected @graph as the generic event pages, but with Oktoberfest's real specifics
+  // kept: the Place is the fixed VENUE (Theresienwiese, full street address), the Festival
+  // carries its genuine organizer (the City of Munich) and free-admission fact. All entities
+  // cross-reference by @id (WebPage → about Event / mainEntity Dataset; Dataset → about Event /
+  // spatialCoverage the venue Place; Event → location the same Place).
+  const nowIso = new Date().toISOString();
+  const ld = eventGraphLd({
+    path,
+    eventType: "Festival",
+    eventName: name,
+    startDate: ed.start,
+    endDate: ed.end,
+    eventDescription: description,
+    // The Place is the venue itself; the host city goes into addressLocality.
+    placeName: venueName,
+    addressLocality: lCity,
+    street,
+    postalCode,
+    organizer: `City of ${city}`,
+    isAccessibleForFree: true,
+    countryCode,
+    lat,
+    lon,
+    image: { url: ogImage, width: 1200, height: 630 },
+    webPageName: interp(m.crumbTpl, { name }),
+    inLanguage: tag,
+    dateModified: nowIso,
+    breadcrumb: [
       { name: tr(lang, "ev.home"), url: lang === "en" ? "" : `/${lang}` },
       { name: lCountry || countryName(countryCode), url: lang === "en" ? `/country/${countrySlug(countryCode)}` : `/${lang}/country/${countrySlug(countryCode)}` },
       { name: interp(m.crumbTpl, { name }), url: path },
-    ]),
-    festivalEventLd({
-      name,
-      path,
-      startDate: ed.start,
-      endDate: ed.end,
-      description,
-      venueName,
-      street,
-      postalCode,
-      city,
-      countryCode,
-      lat,
-      lon,
-      image: ogImage,
-    }),
-    geoPlaceLd({ type: "Place", name: `${venueName} (Oktoberfest)`, path, lat, lon, countryCode }),
-    webPageLd({ path, name: interp(m.crumbTpl, { name }), dateModified: new Date().toISOString(), inLanguage: tag }),
-    datasetLd({
-      name: interp(m.datasetTpl, { name }),
-      description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
-      path,
-      temporalCoverage: `${ed.start}/${ed.end}`,
-      spatialPlace: `${venueName}, ${lCity}, ${lCountry}`,
-      variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
-      dateModified: new Date().toISOString(),
-    }),
-    faqLd(faqs),
-  ]);
+    ],
+    dataset: days.length > 0
+      ? {
+          name: interp(m.datasetTpl, { name }),
+          description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
+          temporalCoverage: `${ed.start}/${ed.end}`,
+          variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
+        }
+      : undefined,
+    faqs,
+  });
 
   return (
     <>
