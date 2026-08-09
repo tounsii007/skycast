@@ -24744,7 +24744,7 @@ const LONGRANGE_EXTRA: Record<string, Dict> = {
     "lr.skillHorizon": "Horyzont użyteczności ~dzień {d} — dalej obowiązuje stożek",
     "lr.cone": "Stożek ufności",
     "lr.coneCaption": "Temperatura P10–P90 — stożek rozszerza się z czasem wyprzedzenia, gdy rośnie niepewność.",
-    "lr.spread": "spread",
+    "lr.spread": "rozrzut",
     "lr.noCone": "Dane ensemble niedostępne dla tej lokalizacji.",
     "lr.precipProb": "Prawdopodobieństwo deszczu",
     "lr.narrative": "Podsumowanie trendu przez AI",
@@ -24756,7 +24756,7 @@ const LONGRANGE_EXTRA: Record<string, Dict> = {
     "lr.warming": "ocieplenie",
     "lr.cooling": "ochłodzenie",
     "lr.steady": "bez zmian",
-    "lr.fallback": "Najbliższe 16 dni wskazuje na {trend} ({delta} K względem początku). Niepewność rośnie od dnia {horizon} (spread {spread} K). Pewność: {conf}.",
+    "lr.fallback": "Najbliższe 16 dni wskazuje na {trend} ({delta} K względem początku). Niepewność rośnie od dnia {horizon} (rozrzut {spread} K). Pewność: {conf}.",
     "lr.disclaimer": "Orientacja długoterminowa — poza ~2 tygodniami miarodajne są tylko prawdopodobieństwa ensemble, a nie linia deterministyczna. To nie jest oficjalna prognoza.",
   },
   "ru": {

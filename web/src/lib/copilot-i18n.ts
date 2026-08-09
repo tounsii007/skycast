@@ -139,7 +139,7 @@ const POLLEN: Record<string, Dict> = {
   it: { High: "Alto", Moderate: "Moderato", Low: "Basso", pollen: "polline", grain: "Conteggio ≈ {n}/m³." },
   pt: { High: "Alto", Moderate: "Moderado", Low: "Baixo", pollen: "pólen", grain: "Contagem ≈ {n}/m³." },
   nl: { High: "Hoog", Moderate: "Matig", Low: "Laag", pollen: "pollen", grain: "Telling ≈ {n}/m³." },
-  pl: { High: "Wysoki", Moderate: "Umiarkowany", Low: "Niski", pollen: "pyłki", grain: "Liczba ≈ {n}/m³." },
+  pl: { High: "Wysoki", Moderate: "Umiarkowany", Low: "Niski", pollen: "pyłki", grain: "Liczba ziaren ≈ {n}/m³." },
   ru: { High: "Высокий", Moderate: "Умеренный", Low: "Низкий", pollen: "пыльца", grain: "Концентрация ≈ {n}/м³." },
   uk: { High: "Високий", Moderate: "Помірний", Low: "Низький", pollen: "пилок", grain: "Концентрація ≈ {n}/м³." },
   ro: { High: "Ridicat", Moderate: "Moderat", Low: "Scăzut", pollen: "polen", grain: "Număr ≈ {n}/m³." },

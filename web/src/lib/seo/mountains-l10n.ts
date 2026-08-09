@@ -20340,7 +20340,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "balanesti": "Najwyższy punkt Mołdawii wśród zalesionych wzgórz Codri.",
     "barbeau-peak": "Najwyższy szczyt Nunavut i kanadyjskiej Arktyki, na odległej Ziemi Ellesmere'a.",
     "bartle-frere": "Najwyższy szczyt Queensland — spowity chmurami szczyt lasu deszczowego w Bellenden Ker Range.",
-    "batur": "Popularna wschodowa wędrówka na czynny wulkan nad jeziorem kraterowym na Bali.",
+    "batur": "Popularna wędrówka na wschód słońca na czynny wulkan nad jeziorem kraterowym na Bali.",
     "bazarduzu": "Najwyższy punkt Azerbejdżanu.",
     "ben-lomond": "Klasyczny jednodniowy szczyt Queenstown z rozległymi widokami na jezioro Wakatipu.",
     "ben-nevis": "Najwyższa góra Wielkiej Brytanii, nad Fort William.",

@@ -1545,7 +1545,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqQ1": "Jaki jest dziś surfing w {city}?",
     "surf.faqA1": "Fale w pobliżu {city} mają około {wave} przy okresie {period}, co ocenia się jako {quality} surfing. Dłuższe okresy oznaczają czystsze, potężniejsze fale; podział na martwą falę i falę wiatrową powyżej pokazuje, jak uporządkowane jest dziś morze.",
     "surf.faqQ2": "Jaka jest różnica między martwą falą a falą wiatrową?",
-    "surf.faqA2": "Martwa fala to długookresowa energia, która przywędrowała z odległych sztormów i dociera jako czyste, uporządkowane fale — dobry surfing. Fala wiatrowa to krótkookresowa chlupotanina wzniecona przez lokalny wiatr na jej wierzchu. Im większy udział martwej fali, tym czystszy surfing.",
+    "surf.faqA2": "Martwa fala to długookresowa energia, która przywędrowała z odległych sztormów i dociera jako czyste, uporządkowane fale — dobry surfing. Fala wiatrowa to krótkookresowa chlupotanina wzbudzona przez lokalny wiatr na jej wierzchu. Im większy udział martwej fali, tym czystszy surfing.",
     "surf.faqQ3": "Skąd pochodzi prognoza surfingowa dla {city}?",
     "surf.faqA3": "Wysokość fali, okres, martwa fala, fala wiatrowa, kierunek i temperatura morza pochodzą z morskiego modelu Open-Meteo, aktualizowanego w ciągu dnia. Obejmuje wybrzeża i otwarty ocean, więc punkty w głębi lądu nie pokazują danych."
   },

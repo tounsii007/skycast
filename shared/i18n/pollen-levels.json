@@ -53,7 +53,7 @@
     "Moderate": "Umiarkowany",
     "Low": "Niski",
     "pollen": "pyłki",
-    "grain": "Liczba ≈ {n}/m³."
+    "grain": "Liczba ziaren ≈ {n}/m³."
   },
   "ru": {
     "High": "Высокий",
