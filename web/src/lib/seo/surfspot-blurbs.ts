@@ -1812,7 +1812,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Peruvian big-wave reef": "Reef de ondas grandes peruano",
     "Santa Catarina beaches": "Praias de Santa Catarina",
     "Sydney contest beach": "Praia de competição de Sydney",
-    "Remote WA left point": "Point esquerda remota da Austrália Ocidental",
+    "Remote WA left point": "Point esquerda remoto da Austrália Ocidental",
     "Taranaki reef point": "Reef point de Taranaki",
     "Gisborne beachbreak": "Beachbreak de Gisborne",
     "South-coast reef": "Reef da costa sul",

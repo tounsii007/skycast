@@ -173,8 +173,8 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.onshore": "Onshore (maral)",
     "surfspot.wind.note.offshore": "O vento sopra de terra para o mar, contra a ondulação: segura a parede da onda e mantém-na limpa — o melhor vento que um pico pode ter.",
     "surfspot.wind.note.cross": "Um vento cruzado, que sopra ao longo da praia em vez de a favor ou contra a ondulação — não penteia nem estraga a parede.",
-    "surfspot.wind.note.onshore": "O vento sopra do mar a favor da ondulação, de frente para a parede — espera um mar picado, mole e estragado pelo vento.",
-    "surfspot.wind.none": "Sem leitura de vento neste momento, ou o mar está demasiado liso para fixar uma direção de ondulação — volta a verificar mais perto da tua sessão.",
+    "surfspot.wind.note.onshore": "O vento sopra do mar a favor da ondulação, de frente para a parede — espere um mar picado, mole e estragado pelo vento.",
+    "surfspot.wind.none": "Sem leitura de vento neste momento, ou o mar está demasiado liso para fixar uma direção de ondulação — volte a verificar mais perto da sua sessão.",
   },
   ro: {
     "surfspot.wind.heading": "Vânt și hulă",
