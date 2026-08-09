@@ -398,6 +398,159 @@ export function eventLd(opts: {
 }
 
 /**
+ * A single CONNECTED @graph for the curated /event-weather/<slug> pages. Instead of six
+ * disconnected top-level nodes, it emits ONE graph whose entities reference each other by
+ * @id, so Google reads a coherent statement rather than a pile of loose objects:
+ *
+ *   WebPage  ── about ──▶ Event      (the page is ABOUT the dated occurrence)
+ *      │      ── mainEntity ──▶ Dataset   (its information core is the weather series)
+ *      │      ── primaryImageOfPage ──▶ ImageObject
+ *   Dataset  ── about ──▶ Event, ── spatialCoverage ──▶ Place
+ *   Event    ── location ──▶ Place, ── image ──▶ ImageObject
+ *
+ * Design rules baked in:
+ *  • @type stays Festival / SportsEvent — precise, and still Event-rich-result eligible. The
+ *    generic `Event` would only lose specificity.
+ *  • The Place is the HOST CITY (name = city), never the event's own name. A Festival is not a
+ *    Place; the location Place and the Dataset's spatialCoverage are the SAME node by @id.
+ *  • offers / performer / organizer are intentionally omitted: the weather pages carry no
+ *    truthful ticket / line-up / organizer data, and structured data must mirror real content.
+ *    Their non-critical Search-Console warnings are expected and harmless.
+ */
+export function eventGraphLd(opts: {
+  path: string;
+  eventType: "Festival" | "SportsEvent" | "Event";
+  eventName: string;
+  startDate: string;
+  endDate: string;
+  eventDescription: string;
+  /** The host CITY (already localized). The Place is named after the city, not the event. */
+  placeName: string;
+  countryCode: string;
+  lat: number;
+  lon: number;
+  image?: { url: string; width?: number; height?: number };
+  webPageName: string;
+  webPageDescription?: string;
+  inLanguage?: string;
+  dateModified: string;
+  /** Breadcrumb crumbs; each url is relative ("/x") or "" for the site root (→ no `item`). */
+  breadcrumb: Array<{ name: string; url: string }>;
+  /** The per-day weather series, when present. Omitted → no Dataset node / mainEntity link. */
+  dataset?: { name: string; description: string; temporalCoverage: string; variables: string[] };
+  faqs: Array<{ q: string; a: string }>;
+}): string {
+  const base = `${SITE_URL}${opts.path}`;
+  const id = (frag: string) => `${base}#${frag}`;
+  const abs = (u: string) => (u.startsWith("http") ? u : `${SITE_URL}${u}`);
+
+  const imageNode = opts.image
+    ? {
+        "@type": "ImageObject",
+        "@id": id("primaryimage"),
+        url: opts.image.url,
+        contentUrl: opts.image.url,
+        ...(opts.image.width ? { width: opts.image.width } : {}),
+        ...(opts.image.height ? { height: opts.image.height } : {}),
+      }
+    : null;
+
+  const placeNode = {
+    "@type": "Place",
+    "@id": id("place"),
+    name: opts.placeName,
+    address: { "@type": "PostalAddress", addressLocality: opts.placeName, addressCountry: opts.countryCode },
+    geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
+    containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
+  };
+
+  const eventNode = {
+    "@type": opts.eventType,
+    "@id": id("event"),
+    name: opts.eventName,
+    startDate: opts.startDate,
+    endDate: opts.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: opts.eventDescription,
+    url: base,
+    location: { "@id": id("place") },
+    ...(imageNode ? { image: { "@id": id("primaryimage") } } : {}),
+  };
+
+  const datasetNode = opts.dataset
+    ? {
+        "@type": "Dataset",
+        "@id": id("weather"),
+        name: opts.dataset.name,
+        description: opts.dataset.description,
+        url: base,
+        about: { "@id": id("event") },
+        temporalCoverage: opts.dataset.temporalCoverage,
+        spatialCoverage: { "@id": id("place") },
+        variableMeasured: opts.dataset.variables,
+        dateModified: opts.dateModified,
+        includedInDataCatalog: { "@type": "DataCatalog", name: SITE_NAME, url: SITE_URL },
+        creator: { "@id": `${SITE_URL}/#org` },
+        publisher: { "@id": `${SITE_URL}/#org` },
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        isAccessibleForFree: true,
+      }
+    : null;
+
+  const webPageNode = {
+    "@type": "WebPage",
+    "@id": id("webpage"),
+    url: base,
+    name: opts.webPageName,
+    ...(opts.webPageDescription ? { description: opts.webPageDescription } : {}),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    about: { "@id": id("event") },
+    ...(datasetNode ? { mainEntity: { "@id": id("weather") } } : {}),
+    ...(imageNode ? { primaryImageOfPage: { "@id": id("primaryimage") } } : {}),
+    breadcrumb: { "@id": id("breadcrumb") },
+    dateModified: opts.dateModified,
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
+  };
+
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    "@id": id("breadcrumb"),
+    itemListElement: opts.breadcrumb.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.url ? { item: abs(c.url) } : {}),
+    })),
+  };
+
+  const faqNode = opts.faqs.length
+    ? {
+        "@type": "FAQPage",
+        "@id": id("faq"),
+        isPartOf: { "@id": id("webpage") },
+        mainEntity: opts.faqs.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      }
+    : null;
+
+  const graph = [
+    webPageNode,
+    ...(datasetNode ? [datasetNode] : []),
+    eventNode,
+    placeNode,
+    ...(imageNode ? [imageNode] : []),
+    breadcrumbNode,
+    ...(faqNode ? [faqNode] : []),
+  ];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
+/**
  * schema.org Festival (a subtype of Event) — for the dedicated Oktoberfest page. Carries
  * the real edition start/end dates, the fixed venue (with address + geo) and a short
  * description, so Google can show an event rich result / knowledge panel and understand the

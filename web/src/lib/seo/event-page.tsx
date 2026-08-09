@@ -28,7 +28,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { BCP47, localizedHreflang, OG_LOCALE, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { eventMetaStrings } from "@/lib/seo/event-meta-i18n";
 import { eventCopy } from "@/lib/seo/event-copy";
-import { trailLd, faqLd, geoPlaceLd, webPageLd, eventLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, festivalEventLd, datasetLd, eventGraphLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -302,46 +302,44 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     { q: interp(tr(lang, "ev.faqQ2"), fp), a: interp(tr(lang, "ev.faqA2"), fp) },
     ...(days.length > 0 && dRainProbs.length ? [{ q: interp(tr(lang, "ev.faqQ3"), fp), a: interp(tr(lang, "ev.faqA3"), fp) }] : []),
   ];
-  const ld = jsonLdScript([
-    trailLd([
+  // One CONNECTED entity graph (WebPage → about Event, mainEntity Dataset; Dataset → about
+  // Event, spatialCoverage Place; Event → location the SAME Place, image the OG card). This
+  // says precisely what the URL is — a weather page ABOUT a dated event — instead of six loose
+  // nodes. @type stays Festival/SportsEvent; offers/performer/organizer stay out (no truthful
+  // per-event data). Built locally here; the site-wide jsonLdScript renderer is untouched.
+  const nowIso = new Date().toISOString();
+  const ld = eventGraphLd({
+    path,
+    eventType: e.eventType,
+    eventName: name,
+    startDate: edition.start,
+    endDate: edition.end,
+    eventDescription: interp(tr(lang, "ev.datedLead"), fp),
+    // The Place is the HOST CITY (localized) — never the event's own name. A Festival is not a Place.
+    placeName: lCity,
+    countryCode: e.countryCode,
+    lat: e.primary.lat,
+    lon: e.primary.lon,
+    image: { url: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates), width: 1200, height: 630 },
+    webPageName: interp(m.crumbTpl, { name }),
+    inLanguage: BCP47[lang],
+    dateModified: nowIso,
+    breadcrumb: [
       { name: tr(lang, "ev.home"), url: lang === "en" ? "" : `/${lang}` },
       { name: lCountry || countryName(e.countryCode), url: lang === "en" ? `/country/${countrySlug(e.countryCode)}` : `/${lang}/country/${countrySlug(e.countryCode)}` },
       { name: interp(m.crumbTpl, { name }), url: path },
-    ]),
-    // A dated Event node (Festival / SportsEvent) with the CURRENT edition's start/end, so
-    // Google understands the page is about a specific, dated occurrence — not a year-less page.
-    eventLd({
-      name,
-      type: e.eventType,
-      path,
-      startDate: edition.start,
-      endDate: edition.end,
-      description: interp(tr(lang, "ev.datedLead"), fp),
-      city: e.primary.city,
-      countryCode: e.countryCode,
-      lat: e.primary.lat,
-      lon: e.primary.lon,
-      // The event's own OG card — the real, page-specific image the crawler already sees in the
-      // OpenGraph tags. Satisfies the Event `image` recommendation without fabricating an asset.
-      image: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates),
-    }),
-    geoPlaceLd({ type: "Place", name: copy.name, path, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
-    webPageLd({ path, name: interp(m.crumbTpl, { name }), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
-    // Per-day weather series → a Dataset node, so the day-by-day data is machine-readable.
-    // Only when the series is actually present.
-    ...(days.length > 0
-      ? [datasetLd({
+    ],
+    // Per-day weather series → a Dataset node, only when the series is actually present.
+    dataset: days.length > 0
+      ? {
           name: interp(m.datasetTpl, { name }),
           description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
-          path,
           temporalCoverage: `${edition.start}/${edition.end}`,
-          spatialPlace: `${lCity}, ${lCountry}`,
           variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
-          dateModified: new Date().toISOString(),
-        })]
-      : []),
-    faqLd(faqs),
-  ]);
+        }
+      : undefined,
+    faqs,
+  });
 
   return (
     <>
