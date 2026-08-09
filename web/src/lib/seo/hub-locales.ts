@@ -1168,7 +1168,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "beach.none": "Nijedna plaža ne odgovara vašoj pretrazi.",
     "beach.all": "Sve",
     "beach.countCountries": "{countries} država · {beaches} plaža",
-    "beach.regionMetaTitle": "Najbolje plaže u regiji {region} — temperatura mora, valovi & surf",
+    "beach.regionMetaTitle": "Najbolje plaže u regiji {region} — temperatura mora, valovi i surfanje",
     "beach.regionMetaDesc": "Najljepše plaže i otoci u regiji {region}: temperatura mora uživo, visina valova, vjetar, UV i dnevna ocjena udobnosti za kupanje. Broj plaža: {count}.",
     "beach.regionH1": "Najbolje plaže u regiji {region}",
     "beach.regionLead": "Najomiljenije plaže i otoci u regiji {region} — svaka s temperaturom mora uživo, visinom valova, vjetrom, UV-om i dnevnom ocjenom udobnosti za kupanje. Broj plaža: {count}.",

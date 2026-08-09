@@ -1656,7 +1656,7 @@ registerPhrases({
     "r.act2.cocoa.t": "Topli kakao u toplini doma", "r.act2.cocoa.d": "Zgrij se nakon hladnoće vani.",
     "r.act2.snowwalk.t": "Šetnja po snijegu", "r.act2.snowwalk.d": "Utopli se i uživaj u bijelom krajoliku.",
     "r.act2.snowphoto.t": "Fotografiranje snijega", "r.act2.snowphoto.d": "Meko svjetlo i bijeli prizori za uhvatiti.",
-    "r.act2.fogwalk.t": "Šetnja s atmosferom", "r.act2.fogwalk.d": "Magla poznato pretvara u tajanstveno.",
+    "r.act2.fogwalk.t": "Atmosferična šetnja", "r.act2.fogwalk.d": "Magla poznato pretvara u tajanstveno.",
     "r.act2.fogphoto.t": "Fotografiranje u magli", "r.act2.fogphoto.d": "Sjetni kadrovi pod mekim svjetlom u izmaglici.",
     "r.act2.yoga.t": "Joga u zatvorenom", "r.act2.yoga.d": "Smirena vježba dok je vani sivo.",
     "r.act2.kite.t": "Pusti zmaja", "r.act2.kite.d": "Jak vjetar je savršen za to.",

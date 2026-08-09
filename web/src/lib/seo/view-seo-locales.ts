@@ -1861,7 +1861,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Vremenski kopilot omogućuje vam da o prognozi pitate običnim jezikom — «trebam li kišobran danas poslijepodne?», «koji je najbolji dan ovaj tjedan za bojenje ograde?» — i odgovara iz podataka modela u stvarnom vremenu umjesto da vas tjera na čitanje grafikona. Uz odgovore nudi praktične preporuke za vaš dan. Tri teme:",
+      lead: "Vremenski kopilot omogućuje vam da o prognozi pitate običnim jezikom — „trebam li kišobran danas poslijepodne?“, „koji je najbolji dan ovaj tjedan za bojenje ograde?“ — i odgovara iz podataka modela u stvarnom vremenu umjesto da vas tjera na čitanje grafikona. Uz odgovore nudi praktične preporuke za vaš dan. Tri teme:",
       groups: [
         { label: "Pitajte bilo što", text: "Pitanja običnim jezikom o temperaturi, kiši, vjetru ili najboljem trenutku za aktivnost, s izravnim odgovorom." },
         { label: "Utemeljeni odgovori", text: "Odgovori se oslanjaju na iste podatke vremenskih modela u stvarnom vremenu kao i ostatak aplikacije, a ne na nagađanja." },
