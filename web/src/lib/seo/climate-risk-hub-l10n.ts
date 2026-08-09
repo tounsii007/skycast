@@ -244,7 +244,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "it": {
-    "lead": "La vista rischio climatico è un profilo previsionale per una città: non gli ultimi decenni, ma come si prevede che il clima quotidiano cambierà entro il 2050. Confronta un periodo di riferimento 1991–2020 con una proiezione 2021–2050 tratta da un modello climatico CMIP6 downscalato e valuta ogni indicatore — per chi viaggia, chi acquista casa, chi coltiva un giardino, per la pianificazione energetica e i confronti tra città. Tre temi:",
+    "lead": "La vista rischio climatico è un profilo previsionale per una città: non gli ultimi decenni, ma come si prevede che il clima quotidiano cambierà entro il 2050. Confronta un periodo di riferimento 1991–2020 con una proiezione 2021–2050 tratta da un modello climatico CMIP6 regionalizzato e valuta ogni indicatore — per chi viaggia, chi acquista casa, chi coltiva un giardino, per la pianificazione energetica e i confronti tra città. Tre temi:",
     "groups": [
       {
         "label": "Caldo e comfort",

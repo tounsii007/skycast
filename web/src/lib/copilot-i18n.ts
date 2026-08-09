@@ -2666,7 +2666,7 @@ registerPhrases({
   },
   it: {
     "s.condTemp": "{cond} e {temp} a {place}.",
-    "s.feels": "Percepiti più simili a {feels}.",
+    "s.feels": "Percepiti più vicini a {feels}.",
     "s.rain": "{prob}% di probabilità di {label} verso le {when} — tieni a portata un ombrello.",
     "s.noRain": "Nelle prossime ore non è prevista pioggia.",
     "s.today": "Oggi fino a circa {max}, minima di {min}.",

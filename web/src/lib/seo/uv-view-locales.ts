@@ -70,7 +70,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "it": {
     "intro": {
-      "lead": "L'indice UV indica quanto è intensa la radiazione ultravioletta del sole — la parte che scotta pelle e occhi — su una scala in cui 3 e oltre richiede già protezione e 8 e oltre è intenso. Questa vista legge l'indice UV attuale, il riferimento a cielo sereno, il picco di oggi e quando si verifica, le ore in cui proteggere la pelle e i massimi giornalieri della settimana a venire, tutto sulla scala di colore WHO. Il tutto da Open-Meteo, in tutto il mondo. Tre cose da controllare:",
+      "lead": "L'indice UV indica quanto è intensa la radiazione ultravioletta del sole — la parte che scotta pelle e occhi — su una scala in cui 3 e oltre richiede già protezione e 8 e oltre è intenso. Questa vista legge l'indice UV attuale, il riferimento a cielo sereno, il picco di oggi e quando si verifica, le ore in cui proteggere la pelle e i massimi giornalieri della settimana a venire, tutto sulla scala di colore OMS. Il tutto da Open-Meteo, in tutto il mondo. Tre cose da controllare:",
       "groups": [
         {
           "label": "UV attuale e categoria",

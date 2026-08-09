@@ -123,7 +123,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.todayHeading": "Curva UV di oggi",
     "uv.todayNote": "L'indice UV ora per ora nel corso della giornata: sale fino a un picco a mezzogiorno e cala verso sera.",
     "uv.outlookHeading": "Previsione UV a 7 giorni",
-    "uv.outlookNote": "L'indice UV massimo giornaliero per la settimana a venire sulla scala di colore WHO, così le giornate di sole intenso si individuano a colpo d'occhio.",
+    "uv.outlookNote": "L'indice UV massimo giornaliero per la settimana a venire sulla scala di colore OMS, così le giornate di sole intenso si individuano a colpo d'occhio.",
     "uv.outlookLegend": "UV massimo giornaliero",
     "uv.source": "L'indice UV e l'UV a cielo sereno provengono da modelli numerici di previsione meteorologica tramite Open-Meteo; le categorie seguono la scala mondiale dell'indice UV OMS/OMM. I consigli di protezione solare sono indicazioni generali.",
     "uv.faqQ1": "Qual è l'indice UV a {city} oggi?",

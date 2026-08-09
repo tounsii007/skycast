@@ -651,7 +651,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "soaring.faqA2": "È l'altezza dello strato limite convettivo — lo spessore d'aria rimescolato dalle termiche ascendenti. In pratica è il tetto a cui una termica può portarti prima che l'ascendenza svanisca, perciò uno strato limite più alto significa salite più alte e più margine per planare tra una termica e l'altra.",
     "soaring.faqQ3": "Qual è il momento migliore per volare a {city}?",
     "soaring.faqA3": "Le termiche si sviluppano dopo che il suolo si è riscaldato e si affievoliscono verso sera, perciò la migliore finestra è di solito la parte centrale della giornata. La pagina evidenzia la migliore finestra termica odierna per {city} a partire dalle ore con lo strato limite più profondo. È un'indicazione del modello Open-Meteo — verifica sempre le previsioni del sito e aeronautiche ufficiali prima di decollare.",
-    "heatstress.metaTitle": "Stress da caldo a {city} — Previsione percepita e temperatura di bulbo umido",
+    "heatstress.metaTitle": "Stress da caldo a {city} — Previsione del caldo percepito e temperatura di bulbo umido",
     "heatstress.metaDesc": "Previsione dello stress da caldo per {city}, {country}: temperatura percepita, temperatura di bulbo umido, umidità e un livello di stress da caldo ora per ora con consigli per la salute.",
     "heatstress.h1": "Stress da caldo a {city}, {country}",
     "heatstress.breadcrumb": "Stress da caldo",

@@ -109,7 +109,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.now": "Adesso",
     "surfspot.tide.nextHigh": "Prossima alta marea",
     "surfspot.tide.nextLow": "Prossima bassa marea",
-    "surfspot.tide.note": "Livello del mare rispetto al livello medio nelle prossime ore. Molte reef e punte funzionano solo in una precisa fase della marea.",
+    "surfspot.tide.note": "Livello del mare rispetto al livello medio nelle prossime ore. Molti reef e punte funzionano solo in una precisa fase della marea.",
     "surfspot.season.heading": "Stagione migliore",
     "surfspot.season.note": "I mesi in cui questo spot funziona in modo più affidabile, in base alla sua tipica finestra di mareggiata e ai venti prevalenti — una guida per pianificare, non una garanzia.",
   },

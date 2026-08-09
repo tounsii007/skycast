@@ -353,7 +353,7 @@ export const SURFSPOT_BLURBS_C3: Partial<Record<PageLang, Record<string, string>
     "Ghanaian beach": `Spiaggia ghanese`,
     "Gran Canaria wave reef": `Reef con onde di Gran Canaria`,
     "Casamance beach": `Spiaggia di Casamance`,
-    "Cape Verde right point": `Point destra di Cape Verde`,
+    "Cape Verde right point": `Point destra di Capo Verde`,
     "Wild Coast beach": `Spiaggia della Wild Coast`,
     "Oaxacan beachbreak": `Beachbreak di Oaxaca`,
     "Nayarit beachbreak": `Beachbreak di Nayarit`,

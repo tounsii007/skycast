@@ -394,7 +394,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "Sardinian left point": `Point sinistra sardo`,
     "Ligurian beachbreak": `Beachbreak ligure`,
     "Madeira right point": `Point destra di Madeira`,
-    "Azores beachbreak": `Beachbreak delle Azores`,
+    "Azores beachbreak": `Beachbreak delle Azzorre`,
     "Las Palmas reef right": `Reef destra di Las Palmas`,
     "Lanzarote reef left": `Reef sinistra di Lanzarote`,
     "Aurora reef right": `Reef destra di Aurora`,
