@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { OG_SIZE } from "@/lib/seo/og-weather";
+import { OG_SIZE, ogSafe } from "@/lib/seo/og-weather";
 
 // Generic themed social card for /event-weather/<slug> (everything except Oktoberfest, which
 // has its own Bavarian card). A dark weather card tinted by the event's theme accent, leading
@@ -23,8 +23,15 @@ export function renderEventOg({
   /** Small uppercase eyebrow, e.g. "Sport · Melbourne". */
   eyebrow: string;
 }): ImageResponse {
+  // next/og (Satori) has no Arabic-script/Hebrew font, so a localized ar/fa/ur/he name/venue/eyebrow
+  // would make the render throw (502). Strip unsupported-script runs to a safe fallback — same guard
+  // as og-weather's renderWeatherOg. Dates are the route's pre-formatted English range (Latin digits).
+  const safeName = ogSafe(name, "Event weather");
+  const safeVenue = ogSafe(venue);
+  const safeEyebrow = ogSafe(eyebrow);
+  const safeDates = ogSafe(dates);
   // Scale the headline down for long names so it stays inside the 1008px content width.
-  const headlineSize = name.length > 40 ? 58 : name.length > 30 ? 68 : name.length > 22 ? 80 : 92;
+  const headlineSize = safeName.length > 40 ? 58 : safeName.length > 30 ? 68 : safeName.length > 22 ? 80 : 92;
 
   const res = new ImageResponse(
     (
@@ -55,19 +62,19 @@ export function renderEventOg({
           }}
         >
           <div style={{ width: 20, height: 20, transform: "rotate(45deg)", backgroundColor: accent }} />
-          {eyebrow}
+          {safeEyebrow}
         </div>
 
         {/* Headline */}
         <div style={{ display: "flex", marginTop: 26, fontSize: headlineSize, fontWeight: 800, letterSpacing: "-2px", lineHeight: 1.05, color: "#ffffff" }}>
-          {name}
+          {safeName}
         </div>
 
         {/* Dates */}
-        <div style={{ display: "flex", marginTop: 24, fontSize: 46, fontWeight: 600, color: accent }}>{dates}</div>
+        <div style={{ display: "flex", marginTop: 24, fontSize: 46, fontWeight: 600, color: accent }}>{safeDates}</div>
 
         {/* Venue */}
-        <div style={{ display: "flex", marginTop: 14, fontSize: 34, color: "#aebfe0" }}>{venue}</div>
+        <div style={{ display: "flex", marginTop: 14, fontSize: 34, color: "#aebfe0" }}>{safeVenue}</div>
 
         {/* Accent band */}
         <div style={{ display: "flex", marginTop: 40, height: 10, width: 320, borderRadius: 8, backgroundColor: accent }} />

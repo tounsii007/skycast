@@ -18,7 +18,7 @@ export const OG_CONTENT_TYPE = "image/png";
 // Samaritan/Mandaic/Arabic-Ext + the Hebrew/Arabic presentation forms; leaves CJK, Cyrillic,
 // Greek, Latin untouched.
 const OG_UNSUPPORTED = new RegExp("[\\u0590-\\u08FF\\uFB1D-\\uFDFF\\uFE70-\\uFEFF]", "g");
-function ogSafe(s: string, fallback = ""): string {
+export function ogSafe(s: string, fallback = ""): string {
   const stripped = (s || "").replace(OG_UNSUPPORTED, "").replace(/\s+/g, " ").trim();
   return stripped || fallback;
 }
