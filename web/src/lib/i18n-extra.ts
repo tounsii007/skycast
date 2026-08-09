@@ -25806,7 +25806,7 @@ const NOWCAST_EXTRA: Record<string, Record<string, string>> = {
   en: { "sev.rainStoppedAgo": "Rain stopped {n} min ago" },
   de: { "sev.rainStoppedAgo": "Regen endete vor {n} Min" },
   fr: { "sev.rainStoppedAgo": "Pluie terminée il y a {n} min" },
-  es: { "sev.rainStoppedAgo": "Lluvia cesó hace {n} min" },
+  es: { "sev.rainStoppedAgo": "La lluvia cesó hace {n} min" },
   it: { "sev.rainStoppedAgo": "Pioggia finita {n} min fa" },
   pt: { "sev.rainStoppedAgo": "Chuva parou há {n} min" },
   nl: { "sev.rainStoppedAgo": "Regen stopte {n} min geleden" },

@@ -52,10 +52,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "es": {
     "page.floodRiskTitle": "Riesgo de inundación",
     "page.floodRiskDesc": "Riesgo de inundación fluvial para cualquier lugar del mundo: caudal actual, desviación respecto al normal, tendencia, dispersión del conjunto GloFAS y riesgo de inundación estacional — orientación del modelo, no un aviso oficial.",
-    "page.floodRiskLocalCta": "Consulte el riesgo de inundación donde se encuentra",
+    "page.floodRiskLocalCta": "Consulta el riesgo de inundación donde te encuentras",
     "page.riverWeatherTitle": "Estado del río",
     "page.riverWeatherDesc": "Condiciones del río para cualquier lugar del mundo: caudal actual, flujo respecto al normal estacional, tendencia, pronóstico por conjuntos GloFAS y patrón mensual de caudal.",
-    "page.riverWeatherLocalCta": "Consulte el río más cercano"
+    "page.riverWeatherLocalCta": "Consulta el río más cercano"
   },
   "et": {
     "page.floodRiskTitle": "Üleujutusoht",

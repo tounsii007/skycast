@@ -648,7 +648,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "beach.none": "Ninguna playa coincide con tu búsqueda.",
     "beach.all": "Todas",
     "beach.countCountries": "{countries} países · {beaches} playas",
-    "beach.regionMetaTitle": "Mejores playas de {region} — temperatura del mar, olas & surf",
+    "beach.regionMetaTitle": "Mejores playas de {region} — temperatura del mar, olas y surf",
     "beach.regionMetaDesc": "Las mejores playas e islas de {region}: temperatura del mar en directo, altura de las olas, viento, UV y un índice diario de confort para el baño. {count} playas.",
     "beach.regionH1": "Mejores playas de {region}",
     "beach.regionLead": "Las playas e islas más queridas de {region} — cada una con temperatura del mar en directo, altura de las olas, viento, UV y un índice diario de confort para el baño. {count} playas.",

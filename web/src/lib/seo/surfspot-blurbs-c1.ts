@@ -334,7 +334,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "Washington jetty peak": `Peak de espigón de Washington`,
     "Killers big-wave island": `Killers, isla de grandes olas`,
     "Michoacán rivermouth left": `Izquierda de desembocadura de Michoacán`,
-    "Panama's premier point": `Point principal de Panama`,
+    "Panama's premier point": `Point principal de Panamá`,
     "Nicaragua hollow beachbreak": `Beachbreak hueco nicaragüense`,
     "Rincón big-wave reef": `Reef de grandes olas de Rincón`,
     "Cabarete reef peaks": `Reef peaks de Cabarete`,

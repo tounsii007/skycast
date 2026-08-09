@@ -1328,7 +1328,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Baja long right point": "Larga derecha de la Baja",
     "Consistent Pacific beachbreak": "Beachbreak constante del Pacífico",
     "Nicoya beachbreak": "Beachbreak de Nicoya",
-    "Marathon left point": "Point izquierda de maratón",
+    "Marathon left point": "Point izquierda de Marathon",
     "Offshore-all-day reef": "Reef con offshore todo el día",
     "La Libertad right point": "Point derecha de La Libertad",
     "Bathsheba reef right": "Derecha de reef de Bathsheba",

@@ -2732,7 +2732,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "ijssel": "IJssel",
     "lek": "Lek",
     "salween": "Salween",
-    "red-river": "río Rojo",
+    "red-river": "Río Rojo",
     "han": "Han",
     "nakdong": "Nakdong",
     "songhua": "Songhua",
