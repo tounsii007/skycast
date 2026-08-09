@@ -11,6 +11,7 @@
 /* ------------------------------- countries ------------------------------- */
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
+import { DEST_EXONYMS } from "./place-dest-exonyms";
 
 const regionCache = new Map<string, Intl.DisplayNames | null>();
 function regionNames(locale: string): Intl.DisplayNames | null {
@@ -286,6 +287,19 @@ for (const entry of [...CITY_EXONYMS, ...LOCALITY_EXONYMS]) {
     const key = spelling.toLowerCase();
     if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, entry);
   }
+}
+
+// Curated island / archipelago / country beach-destination exonyms (beach verticals):
+// localize the VISIBLE name — "Crete" → de "Kreta", el "Κρήτη" — while the URL slug stays
+// English. Parenthetical curated names ("Cyprus (Ayia Napa)") resolve via localizedCity's
+// base-strip ("Cyprus" → "Zypern", re-appending "(Ayia Napa)"). Verified above to not collide
+// with any existing CITY/LOCALITY/MENA English key; the base key is force-set so it wins.
+for (const entry of DEST_EXONYMS) {
+  for (const spelling of Object.values(entry)) {
+    const key = spelling.toLowerCase();
+    if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, entry);
+  }
+  CITY_LOOKUP.set(entry.en.toLowerCase(), entry);
 }
 
 // CJK + Vietnamese exonyms (agent-translated, machine-first — refine via native review).
