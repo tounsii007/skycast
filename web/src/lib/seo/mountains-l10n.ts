@@ -22069,7 +22069,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "doi-inthanon": "Thailands tak, landets högsta berg.",
     "dom": "Den högsta toppen som ligger helt inom Schweiz.",
     "dzyarzhynskaya-hara": "En bred moränkulle väster om Minsk — Belarus högsta punkt.",
-    "eiger": "Odjuret — dess milshöga nordvägg är en bergsklättrarlegend.",
+    "eiger": "Odjuret — dess kilometerhöga nordvägg är en bergsklättrarlegend.",
     "el-capitan": "Ikonisk granitvägg som reser sig över Yosemitedalen, ett mecka för klippklättrare.",
     "el-misti": "Ikonisk symmetrisk vulkan som tornar över staden Arequipa i Peru.",
     "elbrus": "Europas högsta berg, en kaukasisk vulkan med två toppar.",

@@ -468,7 +468,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Shonan beachbreak": "Shonan-beachbreak",
     "Jeju beachbreak": "Jeju-beachbreak",
     "Ericeira power point": "Ericeira powerpoint",
-    "Cascais wind-swept beach": "Cascais vindpiskade strand",
+    "Cascais wind-swept beach": "Cascais vindpiskad strand",
     "Cádiz beachbreak": "Cádiz beachbreak",
     "Cantabrian beachbreak": "Kantabrisk beachbreak",
     "Galician contest beach": "Galiciens conteststrand",

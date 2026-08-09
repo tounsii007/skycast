@@ -2985,7 +2985,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.visibility": "Sikt",
     "summit.snowDepthLead": "Just nu ligger det omkring {depth} snö på marken på toppen.",
     "summit.scoresHeading": "Aktivitetspoäng",
-    "summit.scoresNote": "Varje poäng bedömer det kommande dygnet och halva till på denna topp från 0 till 100 och väger samman temperatur, vind och byar, nederbörd, sikt och åskrisk — en enda dålig faktor (en storm, en whiteout, ett åskväder) drar ner hela poängen, precis som den skulle förstöra dagen på berget. ”Bäst” är fönstret då förhållandena är som bäst.",
+    "summit.scoresNote": "Varje poäng bedömer det kommande dygnet och ett halvt till på denna topp från 0 till 100 och väger samman temperatur, vind och byar, nederbörd, sikt och åskrisk — en enda dålig faktor (en storm, en whiteout, ett åskväder) drar ner hela poängen, precis som den skulle förstöra dagen på berget. ”Bäst” är fönstret då förhållandena är som bäst.",
     "summit.act.hiking": "Vandring",
     "summit.act.climbing": "Klättring",
     "summit.act.trailRunning": "Terränglöpning",

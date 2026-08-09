@@ -50,7 +50,7 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.offshore": "Frånland",
     "surfspot.wind.band.crossOffshore": "Snett frånland",
     "surfspot.wind.band.cross": "Sidvind",
-    "surfspot.wind.band.crossOnshore": "Snett pålands",
+    "surfspot.wind.band.crossOnshore": "Snett påland",
     "surfspot.wind.band.onshore": "Påland",
     "surfspot.wind.note.offshore": "Vinden blåser frånland mot svallet, håller vågväggen upprätt och ren — den bästa vind en surfspot kan få.",
     "surfspot.wind.note.cross": "En sidvind som blåser längs stranden i stället för in i eller mot svallet — den varken formar eller förstör vågväggen.",

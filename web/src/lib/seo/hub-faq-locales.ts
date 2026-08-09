@@ -602,7 +602,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.faqQ4": "Är det idealiska fönstret detsamma varje år?",
     "bt.faqA4": "Rekommendationen rör sig bara långsamt, eftersom den kommer ur ett tioårsmedel och inte ur en enda säsong. Enskilda år skiljer sig ändå — en blöt juni eller en tidig värmebölja är normalt — så nära inpå resan är det den aktuella prognosen som gäller.",
     "bt.faqQ5": "Varför får en het destination ibland dåliga poäng på sommaren?",
-    "bt.faqA5": "För att poängen toppar kring 20-25 °C, inte vid högsta värme. En plats med 38 °C som dagshögsta bedöms som jobbigare än samma plats vid 25 °C — därför rekommenderar många tropiska och ökenartade destinationer sina vintermånader.",
+    "bt.faqA5": "För att poängen toppar kring 20–25 °C, inte vid högsta värme. En plats med 38 °C som dagshögsta bedöms som jobbigare än samma plats vid 25 °C — därför rekommenderar många tropiska och ökenartade destinationer sina vintermånader.",
     "dir.aboutTitle": "Vad den här katalogen omfattar",
     "dir.about": "Den här sidan är bläddringslagret: ett urval per land som tar dig till en riktig prognos på två klick. Det är inte hela katalogen — sökrutan når varje ort vi har, och de flesta är alldeles för små för att listas här.",
     "dir.pick1L": "Så väljs städerna",
