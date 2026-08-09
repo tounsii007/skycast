@@ -268,7 +268,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "ro": {
     "intro": {
-      "lead": "Indicele UV arată cât de puternică este radiația ultravioletă a soarelui — partea care arde pielea și ochii — pe o scală în care 3 sau mai mult impune deja protecție, iar 8 sau mai mult este intens. Această vizualizare citește indicele UV actual, referința pe cer senin, vârful de azi și când survine, orele în care ar trebui să vă protejați pielea și maximele zilnice ale săptămânii care vine, totul pe scala de culoare WHO. Totul de la Open-Meteo, la nivel mondial. Trei lucruri de verificat:",
+      "lead": "Indicele UV arată cât de puternică este radiația ultravioletă a soarelui — partea care arde pielea și ochii — pe o scală în care 3 sau mai mult impune deja protecție, iar 8 sau mai mult este intens. Această vizualizare citește indicele UV actual, referința pe cer senin, vârful de azi și când survine, orele în care ar trebui să vă protejați pielea și maximele zilnice ale săptămânii care vine, totul pe scala de culoare OMS. Totul de la Open-Meteo, la nivel mondial. Trei lucruri de verificat:",
       "groups": [
         {
           "label": "UV acum și categoria",

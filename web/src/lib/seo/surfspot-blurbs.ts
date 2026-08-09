@@ -1956,7 +1956,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Sydney beachbreak": "Beachbreak la Sydney",
     "WA reef & beach": "Reef & plajă în Australia de Vest",
     "Tasmanian slab": "Slab tasmanian",
-    "Coromandel bar": "Bară la Coromandel",
+    "Coromandel bar": "Banc de nisip la Coromandel",
     "Tahiti black-sand beachbreak": "Beachbreak cu nisip negru la Tahiti",
     "Bali beginner beachbreak": "Beachbreak pentru începători la Bali",
     "Long Balinese left": "Stânga lungă balineză",

@@ -445,7 +445,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.f2": "Cantitatea medie lunară de precipitații formează restul de 40 %: o lună uscată își păstrează punctajul, una musonică pierde cea mai mare parte. Exact asta desparte două luni la fel de calde din zona tropicală.",
     "bt.f3L": "Împărțite în patru trepte",
     "bt.f3": "Fiecare lună ajunge ideală, bună, acceptabilă sau mai bine de evitat — un an întreg se citește dintr-o privire în loc de douăsprezece cifre, iar lunile ideale sunt cele pe care le recomandăm.",
-    "bt.limits": "Ce nu include punctajul: aglomerația, prețurile, vacanțele școlare sau evenimentele locale și — pentru că mediile lunare nu le pot surprinde — umiditatea, vântul și extremele de scurtă durată. Priviți-l ca jumătatea climatică a planificării și verificați prognoza în timp real înainte de rezervare.",
+    "bt.limits": "Ce nu include punctajul: aglomerația, prețurile, vacanțele școlare sau evenimentele locale și — pentru că mediile lunare nu le pot surprinde — umiditatea, vântul și extremele de scurtă durată. Priviți-l ca pe jumătatea climatică a planificării și verificați prognoza în timp real înainte de rezervare.",
     "bt.faqQ4": "Fereastra ideală este aceeași în fiecare an?",
     "bt.faqA4": "Recomandarea se deplasează doar lent, fiindcă provine dintr-o medie pe zece ani, nu dintr-un singur sezon. Anii individuali diferă totuși — un iunie ploios sau un val de căldură timpuriu sunt normale —, așa că aproape de plecare contează prognoza în timp real.",
     "bt.faqQ5": "De ce o destinație fierbinte are uneori punctaj slab vara?",

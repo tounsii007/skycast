@@ -448,7 +448,7 @@ export const SURFSPOT_BLURBS_C3: Partial<Record<PageLang, Record<string, string>
     "Florida beachbreak": `Beachbreak Florida`,
     "Vancouver Island cove": `Golfuleț Vancouver Island`,
     "Northern Peru point": `Point nordul Perului`,
-    "Peruvian left point": `Point stânga peruvian`,
+    "Peruvian left point": `Point stânga peruan`,
     "Northern Chile reef": `Reef nordul statului Chile`,
     "Uruguayan beachbreak": `Beachbreak uruguayan`,
     "Uruguayan point": `Point uruguayan`,

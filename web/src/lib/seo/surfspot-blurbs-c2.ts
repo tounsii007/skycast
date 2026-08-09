@@ -491,7 +491,7 @@ export const SURFSPOT_BLURBS_C2: Partial<Record<PageLang, Record<string, string>
     "Guiones beginner beach": `Plajă pentru începători în Guiones`,
     "Guanacaste reef barrel": `Barrel de reef în Guanacaste`,
     "Isabela reef peak": `Peak de reef în Isabela`,
-    "Long Peruvian left": `Left lung peruvian`,
+    "Long Peruvian left": `Stângă lungă peruană`,
     "Lima contest beach": `Plajă de concurs în Lima`,
     "Chilean left point": `Point left chilian`,
     "Santa Catarina beach": `Plajă în Santa Catarina`,

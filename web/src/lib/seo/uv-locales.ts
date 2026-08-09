@@ -387,7 +387,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.todayHeading": "Curba UV de azi",
     "uv.todayNote": "Indicele UV oră de oră de-a lungul zilei — urcă spre un vârf la prânz și scade spre seară.",
     "uv.outlookHeading": "Prognoză UV pe 7 zile",
-    "uv.outlookNote": "Indicele UV maxim zilnic pentru săptămâna următoare pe scala de culoare WHO, astfel încât zilele cu soare intens să fie ușor de reperat.",
+    "uv.outlookNote": "Indicele UV maxim zilnic pentru săptămâna următoare pe scala de culoare OMS, astfel încât zilele cu soare intens să fie ușor de reperat.",
     "uv.outlookLegend": "UV maxim zilnic",
     "uv.source": "Indicele UV și UV pe cer senin provin din modele numerice de prognoză meteorologică prin Open-Meteo; categoriile urmează scala mondială a indicelui UV OMS/OMM. Sfaturile de protecție solară sunt îndrumări generale.",
     "uv.faqQ1": "Care este indicele UV în {city} astăzi?",

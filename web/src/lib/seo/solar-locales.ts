@@ -405,7 +405,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.orientation": "Orientare",
     "solar.orientation.south": "Orientată spre sud",
     "solar.orientation.north": "Orientată spre nord",
-    "solar.source": "Iradianța și estimările FV sunt modelate pe baza Open-Meteo — modele de prognoză din întreaga lume, plus iradianța prin satelit EUMETSAT/JMA acolo unde este disponibilă. Producțiile presupun o instalație fixă orientată optim la un performance ratio de {pr}; producția ta reală depinde de propriul sistem.",
+    "solar.source": "Iradianța și estimările FV sunt modelate pe baza Open-Meteo — modele de prognoză din întreaga lume, plus iradianța prin satelit EUMETSAT/JMA acolo unde este disponibilă. Producțiile presupun o instalație fixă orientată optim la un raport de performanță de {pr}; producția ta reală depinde de propriul sistem.",
     "solar.climoHeading": "Producție tipică și randament anual",
     "solar.climoNote": "Resursa solară a acestui loc de-a lungul unui an tipic, dintr-un istoric de {years} ani — și producția pe care o poate aștepta o instalație bine orientată.",
     "solar.annualYield": "Producție anuală est.",

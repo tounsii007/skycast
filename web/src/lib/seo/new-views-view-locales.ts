@@ -1770,7 +1770,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Prognoza de surf citește modelul marin pentru o coastă și separă părțile mării care contează pentru un surfer: hula curată cu perioadă lungă care face valurile propice surfului, clăpăneala valului de vânt care stă deasupra ei și temperatura apei care decide costumul de neopren. Fiecare cifră este în timp real din modelul marin Open-Meteo, în întreaga lume de-a lungul coastelor. Trei lucruri de verificat:",
+        "lead": "Prognoza de surf citește modelul marin pentru o coastă și separă părțile mării care contează pentru un surfer: hula curată cu perioadă lungă care face valurile propice surfului, clipoceala valului de vânt care stă deasupra ei și temperatura apei care decide costumul de neopren. Fiecare cifră este în timp real din modelul marin Open-Meteo, în întreaga lume de-a lungul coastelor. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Valuri și calitate",
