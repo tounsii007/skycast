@@ -949,7 +949,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "aWillRainTomorrowNA": `Išsami rytojaus prognozė {city} pateikiama miesto orų puslapyje.`,
     "qWear": `Ką šiandien apsirengti {city}?`,
     "wear28": `Lengvi, orui laidūs drabužiai ir apsauga nuo saulės`,
-    "wear20": `Lengvi sluoksniai — marškinėliai bus patogu`,
+    "wear20": `Lengvi sluoksniai — marškinėliai bus patogūs`,
     "wear12": `Lengva striukė arba megztinis`,
     "wear4": `Šiltas paltas ir sluoksniuota apranga`,
     "wear0": `Storas žieminis paltas, kepurė ir pirštinės`,

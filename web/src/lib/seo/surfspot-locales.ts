@@ -1117,7 +1117,7 @@ export const SURFSPOT_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "surfspot.hubMetaDesc": "Tiesioginės bangų ataskaitos ir 5 dienų prognozės garsiausioms pasaulio banglenčių vietoms — nuo Pipeline ir Teahupoʻo iki Nazaré, Uluwatu ir Jeffreys Bay.",
     "surfspot.hubH1": "Banglenčių vietos visame pasaulyje",
     "surfspot.hubTagline": "Bangų aukštis, bangavimas ir jūros būklė garsiausiems pasaulio lūžiams.",
-    "surfspot.hubIntro": "Įvardintos banglenčių vietos su savo tiesiogine jūros būkle ir 5 dienų bangų perspektyva — gruntinė banga, kurianti tinkamas jojimui bangas, atskirta nuo vietinės vėjo bangos, vandens temperatūra, lemianti hidrokostiumo pasirinkimą, ir kiekvienos vietos lūžio tipas bei sudėtingumas. Pasirinkite lūžį, kad pamatytumėte jo bangų ataskaitą.",
+    "surfspot.hubIntro": "Įvardytos banglenčių vietos su savo tiesiogine jūros būkle ir 5 dienų bangų perspektyva — gruntinė banga, kurianti tinkamas jojimui bangas, atskirta nuo vietinės vėjo bangos, vandens temperatūra, lemianti hidrokostiumo pasirinkimą, ir kiekvienos vietos lūžio tipas bei sudėtingumas. Pasirinkite lūžį, kad pamatytumėte jo bangų ataskaitą.",
   },
   lv: {
     "surfspot.search": "Meklējiet vietas vai valstis…",

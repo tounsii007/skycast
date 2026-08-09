@@ -2253,7 +2253,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Orų antrasis pilotas leidžia klausti apie prognozę įprasta kalba — «ar man šią popietę reikės skėčio?», «kuri diena šią savaitę geriausia tvorai nudažyti?» — ir atsako iš modelio duomenų tikruoju laiku, užuot vertęs skaityti grafiką. Šalia atsakymų jis siūlo praktines rekomendacijas jūsų dienai. Trys temos:",
+      lead: "Orų antrasis pilotas leidžia klausti apie prognozę įprasta kalba — „ar man šią popietę reikės skėčio?“, „kuri diena šią savaitę geriausia tvorai nudažyti?“ — ir atsako iš modelio duomenų tikruoju laiku, užuot vertęs skaityti grafiką. Šalia atsakymų jis siūlo praktines rekomendacijas jūsų dienai. Trys temos:",
       groups: [
         { label: "Klauskite bet ko", text: "Klausimai įprasta kalba apie temperatūrą, lietų, vėją ar geriausią laiką veiklai, su tiesioginiu atsakymu." },
         { label: "Pagrįsti atsakymai", text: "Atsakymai remiasi tais pačiais orų modelių duomenimis tikruoju laiku kaip ir likusi programėlė, o ne spėjimais." },

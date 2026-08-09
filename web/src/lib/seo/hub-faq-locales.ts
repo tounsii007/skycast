@@ -1367,7 +1367,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.faqQ4": "Ar idealus laikotarpis kasmet toks pat?",
     "bt.faqA4": "Rekomendacija slenka tik lėtai, nes remiasi dešimties metų vidurkiu, o ne vienu sezonu. Atskiri metai vis tiek skiriasi — lietingas birželis ar ankstyva karščio banga yra įprasta — tad prieš pat kelionę lemia naujausia prognozė.",
     "bt.faqQ5": "Kodėl karšta kryptis vasarą kartais įvertinama prastai?",
-    "bt.faqA5": "Nes įvertinimas didžiausias apie 20-25 °C, o ne per didžiausią karštį. Vieta, kurios aukščiausia temperatūra 38 °C, laikoma sunkesne nei ta pati vieta esant 25 laipsniams — todėl daugelis atogrąžų ir dykumų krypčių rekomenduoja savo žiemos mėnesius.",
+    "bt.faqA5": "Nes įvertinimas didžiausias apie 20–25 °C, o ne per didžiausią karštį. Vieta, kurios aukščiausia temperatūra 38 °C, laikoma sunkesne nei ta pati vieta esant 25 laipsniams — todėl daugelis atogrąžų ir dykumų krypčių rekomenduoja savo žiemos mėnesius.",
     "dir.aboutTitle": "Ką apima šis katalogas",
     "dir.about": "Šis puslapis yra naršymo sluoksnis: atranka kiekvienai šaliai, kuri dviem paspaudimais nuveda į tikrą prognozę. Tai ne visas katalogas — paieška pasiekia kiekvieną gyvenvietę, kurią turime, ir dauguma jų per mažos, kad būtų čia išvardytos.",
     "dir.pick1L": "Kaip atrenkami miestai",

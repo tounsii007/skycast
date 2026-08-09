@@ -19384,7 +19384,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "mount-wilhelm": "Aukščiausias Papua Naujosios Gvinėjos kalnas.",
     "mount-woodroffe": "Aukščiausias Pietų Australijos taškas, kylantis iš atokių Musgrave kalnagūbrių Anangu žemėje.",
     "mount-zeil": "Aukščiausias Šiaurės teritorijos taškas, vainikuojantis sausus vakarų MacDonnell kalnagūbrius.",
-    "mousa-ali": "Aukščiausias Džibučio taškas, Etiopijos ir Eritrėjos trišalyje pasienyje.",
+    "mousa-ali": "Aukščiausias Džibučio taškas, Etiopijos ir Eritrėjos trišaliame pasienyje.",
     "mulhacen": "Aukščiausia žemyninės Ispanijos viršukalnė, virš Granados.",
     "musala": "Aukščiausia Balkanų pusiasalio viršukalnė.",
     "nanda-devi": "Aukščiausias kalnas, esantis vien tik Indijos ribose.",

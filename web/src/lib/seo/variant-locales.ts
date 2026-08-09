@@ -455,7 +455,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "faqQ.weekend": "Koks oras bus šį savaitgalį mieste {c}?",
   "faqQ.14-days": "Kokia yra 14 dienų orų prognozė mieste {c}?",
   "faqQ.hourly": "Kokia yra valandinė orų prognozė mieste {c}?",
-  "detail.14-days": "Per artimiausias dvi savaites dienos maksimumai svyruoja nuo {lo} iki {hi}°C. Šilčiausia diena – {hiDay}, apie {hiTemp}°C, vėsiausia – {loDay}. {wet} iš artėjančių dienų yra reali lietaus tikimybė.",
+  "detail.14-days": "Per artimiausias dvi savaites dienos maksimumai svyruoja nuo {lo} iki {hi}°C. Šilčiausia diena – {hiDay}, apie {hiTemp}°C, vėsiausia – {loDay}. {wet} iš artėjančių dienų turi realią lietaus tikimybę.",
  },
  "ru": {
   "metaTitle.tomorrow": "Погода в {c} завтра — почасовой прогноз",

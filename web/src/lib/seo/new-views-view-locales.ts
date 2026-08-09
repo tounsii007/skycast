@@ -4170,7 +4170,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Banglenčių prognozė nuskaito jūros modelį pakrantei ir atskiria banglentininkui svarbias jūros dalis: švarią ilgo periodo mušą, sukuriančią joti tinkamas bangas, vietinę vėjo bangos smulkbangę virš jos ir vandens temperatūrą, lemiančią jūsų hidrokostiumą. Kiekvienas rodiklis tiesiogiai iš Open-Meteo jūros modelio, visame pasaulyje palei pakrantes. Trys dalykai, kuriuos verta pasitikrinti:",
+        "lead": "Banglenčių prognozė nuskaito jūros modelį pakrantei ir atskiria banglentininkui svarbias jūros dalis: švarią ilgo periodo mūšą, sukuriančią joti tinkamas bangas, vietinę smulkią vėjo bangą virš jos ir vandens temperatūrą, lemiančią jūsų hidrokostiumą. Kiekvienas rodiklis tiesiogiai iš Open-Meteo jūros modelio, visame pasaulyje palei pakrantes. Trys dalykai, kuriuos verta pasitikrinti:",
         "groups": [
           {
             "label": "Bangos ir kokybė",
@@ -4182,7 +4182,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Kryptis ir temperatūra",
-            "text": "Bangų kryptis kompaso rodmenimis ir jūros paviršiaus temperatūra bei 5 dienų bangų prognozė, kad artėjanti muša būtų matoma iš anksto."
+            "text": "Bangų kryptis kompaso rodmenimis ir jūros paviršiaus temperatūra bei 5 dienų bangų prognozė, kad artėjanti mūša būtų matoma iš anksto."
           }
         ]
       },
@@ -4197,7 +4197,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Iš kur gaunami banglenčių duomenys?",
-          "a": "Bangų aukštis, periodas, muša, vėjo banga, kryptis ir jūros paviršiaus temperatūra gaunami iš Open-Meteo jūros modelio, atnaujinamo per dieną. Jis apima pakrantes ir atvirą vandenyną, todėl sausumos taškuose duomenų nerodoma."
+          "a": "Bangų aukštis, periodas, mūša, vėjo banga, kryptis ir jūros paviršiaus temperatūra gaunami iš Open-Meteo jūros modelio, atnaujinamo per dieną. Jis apima pakrantes ir atvirą vandenyną, todėl sausumos taškuose duomenų nerodoma."
         }
       ]
     }

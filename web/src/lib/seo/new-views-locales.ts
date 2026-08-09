@@ -5414,7 +5414,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.source": "Bangų aukštis, mūša, vėjo banga, kryptis ir jūros paviršiaus temperatūra apskaičiuoti iš Open-Meteo jūros modelio; aprėptis yra pakrantės ir atviro vandenyno.",
     "surf.faqQ1": "Kokios šiandien banglenčių sąlygos {city}?",
     "surf.faqA1": "Bangos prie {city} yra apie {wave}, periodas {period}, kas vertinama kaip {quality} banglenčių sąlygos. Ilgesni periodai reiškia švaresnes, galingesnes bangas; mūšos ir vėjo bangos pasiskirstymas viršuje rodo, kaip organizuota šiandienos jūra.",
-    "surf.faqQ2": "Kuo skiriasi muša ir vėjo banga?",
+    "surf.faqQ2": "Kuo skiriasi mūša ir vėjo banga?",
     "surf.faqA2": "Mūša yra ilgo periodo energija, atkeliavusi iš tolimų audrų ir atplaukianti kaip švarios, tvarkingos bangos — gerosios banglenčių sąlygos. Vėjo banga yra trumpo periodo smulki banga, kurią virš jos kelia vietinis vėjas. Kuo didesnė mūšos dalis, tuo švaresnės banglenčių sąlygos.",
     "surf.faqQ3": "Iš kur gaunama {city} banglenčių prognozė?",
     "surf.faqA3": "Bangų aukštis, periodas, mūša, vėjo banga, kryptis ir jūros temperatūra gaunami iš Open-Meteo jūros modelio, atnaujinamo per dieną. Jis apima pakrantes ir atvirą vandenyną, todėl sausumos taškuose duomenų nerodoma."

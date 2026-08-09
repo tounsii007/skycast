@@ -740,7 +740,7 @@ registerPhrases({
     "r.act.great.t": "Puiku lauke", "r.act.great.d": "Idealu bėgimui, žygiui ar dviračiui.",
     "r.act.decent.t": "Neblogas langas", "r.act.decent.d": "Gera pasivaikščioti — stebėk dangų.",
     "r.act.indoor.t": "Geriau viduje", "r.act.indoor.d": "Sąlygos palankios vidaus planams.",
-    "r.act2.museum.t": "Aplankyk muziejų", "r.act2.museum.d": "Sausas ir ramus būdas pernakvoti audrą.",
+    "r.act2.museum.t": "Aplankyk muziejų", "r.act2.museum.d": "Sausas ir ramus būdas perlaukti audrą.",
     "r.act2.cafe.t": "Įsitaisyk kavinėje", "r.act2.cafe.d": "Šiltas gėrimas, gera knyga ir lauk, kol praeis.",
     "r.act2.movie.t": "Pažiūrėk filmą", "r.act2.movie.d": "Puikus oras pasilikti namie ir žiūrėti.",
     "r.act2.gallery.t": "Apžiūrėk galeriją", "r.act2.gallery.d": "Lik sausas tarp meno kūrinių ir parodų.",

@@ -7150,7 +7150,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "gandaki": "Gandakis",
     "karnali": "Karnali",
     "tonle-sap": "Tonlesapas",
-    "cagayan": "Kaganas",
+    "cagayan": "Kagajanas",
     "mindanao-river": "Mindanao",
     "agusan": "Agusanas",
     "rajang": "Radžangas",
