@@ -606,7 +606,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.band.4": "Εξαιρετικά",
     "summit.driver.wind": "ισχυρός άνεμος",
     "summit.driver.thunder": "καταιγίδες",
-    "summit.driver.whiteout": "λευκότητα",
+    "summit.driver.whiteout": "λευκή ομίχλη",
     "summit.driver.cold": "ακραίο ψύχος",
     "summit.driver.heat": "ζέστη",
     "summit.driver.snow": "έντονη χιονόπτωση",

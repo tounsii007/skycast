@@ -1209,11 +1209,11 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   el: {
     "climate.city.metaTitle": `Κλίμα της πόλης {city} — μηνιαίοι μέσοι όροι, ρεκόρ και τάσεις`,
-    "climate.city.metaDesc": `Το κλίμα της πόλης {city}, {country}: μηνιαίοι μέσοι όροι θερμοκρασίας και βροχόπτωσης, ιστορικά ρεκόρ και η τάση θέρμανσης, από 10 χρόνια επανάλυσης ERA5.`,
+    "climate.city.metaDesc": `Το κλίμα της πόλης {city}, {country}: μηνιαίοι μέσοι όροι θερμοκρασίας και βροχόπτωσης, ιστορικά ρεκόρ και η τάση θέρμανσης, από 10 χρόνια επανανάλυσης ERA5.`,
     "climate.city.home": `Αρχική`,
     "climate.city.crumb": `Κλίμα`,
     "climate.city.h1": `Κλίμα της πόλης {city}, {country}`,
-    "climate.city.summary": `Το κλίμα της πόλης {city}, {country}: ο θερμότερος μήνας είναι ο {warmMonth} (μέσος όρος {warmT} °C) και ο ψυχρότερος ο {coolMonth} (μέσος όρος {coolT} °C). {anomaly}Οι μηνιαίοι μέσοι όροι και τα ιστορικά ρεκόρ παρακάτω υπολογίζονται από την επανάλυση ERA5 της περιόδου {baseline}.`,
+    "climate.city.summary": `Το κλίμα της πόλης {city}, {country}: ο θερμότερος μήνας είναι ο {warmMonth} (μέσος όρος {warmT} °C) και ο ψυχρότερος ο {coolMonth} (μέσος όρος {coolT} °C). {anomaly}Οι μηνιαίοι μέσοι όροι και τα ιστορικά ρεκόρ παρακάτω υπολογίζονται από την επανανάλυση ERA5 της περιόδου {baseline}.`,
     "climate.city.anomaly": `Το {year} κινείται {val} °C {dir} από τον μέσο όρο της περιόδου {baseline}. `,
     "climate.city.above": `πάνω`,
     "climate.city.below": `κάτω`,
