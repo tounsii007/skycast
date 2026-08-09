@@ -1010,7 +1010,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "bt.faqQ4": "Er kjörglugginn sá sami á hverju ári?",
     "bt.faqA4": "Ráðleggingin færist aðeins hægt, því hún byggir á tíu ára meðaltali en ekki einni vertíð. Einstök ár eru samt ólík — vætusamur júní eða snemmbær hitabylgja er eðlilegt — svo þegar nær dregur ferð ræður rauntímaspáin.",
     "bt.faqQ5": "Hvers vegna fær heitur áfangastaður stundum slæma einkunn að sumri?",
-    "bt.faqA5": "Af því að einkunnin nær hámarki í kringum 20-25 °C, ekki í mestu hitunum. Staður með 38 °C hámarki telst erfiðari en sami staður við 25 °C — þess vegna mæla margir hitabeltis- og eyðimerkuráfangastaðir með vetrarmánuðum sínum.",
+    "bt.faqA5": "Af því að einkunnin nær hámarki í kringum 20–25 °C, ekki í mestu hitunum. Staður með 38 °C hámarki telst erfiðari en sami staður við 25 °C — þess vegna mæla margir hitabeltis- og eyðimerkuráfangastaðir með vetrarmánuðum sínum.",
     "dir.aboutTitle": "Hvað þessi skrá nær yfir",
     "dir.about": "Þessi síða er flettilagið: úrval fyrir hvert land sem kemur þér að raunverulegri spá í tveimur smellum. Þetta er ekki heildarskráin — leitin nær til hvers byggðarlags sem við höfum, og flest eru allt of lítil til að vera talin hér.",
     "dir.pick1L": "Hvernig borgir eru valdar",

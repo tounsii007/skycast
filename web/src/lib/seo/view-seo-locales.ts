@@ -2449,7 +2449,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Veðurmeðflugmaðurinn gerir þér kleift að spyrja um spána á venjulegu máli — «þarf ég regnhlíf í eftirmiðdaginn?», «hvaða dagur í vikunni er bestur til að mála girðinguna?» — og svarar út frá líkangögnum í rauntíma í stað þess að láta þig lesa graf. Samhliða svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn. Þrjú þemu:",
+      lead: "Veðurmeðflugmaðurinn gerir þér kleift að spyrja um spána á venjulegu máli — „þarf ég regnhlíf í eftirmiðdaginn?“, „hvaða dagur í vikunni er bestur til að mála girðinguna?“ — og svarar út frá líkangögnum í rauntíma í stað þess að láta þig lesa graf. Samhliða svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn. Þrjú þemu:",
       groups: [
         { label: "Spyrðu hvers sem er", text: "Spurningar á venjulegu máli um hita, rigningu, vind eða besta tímann fyrir athöfn, með beinu svari." },
         { label: "Rökstudd svör", text: "Svörin byggja á sömu veðurlíkangögnum í rauntíma og restin af forritinu, ekki á ágiskunum." },

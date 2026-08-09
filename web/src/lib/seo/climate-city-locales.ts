@@ -258,7 +258,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.above": `yfir`,
     "climate.city.below": `undir`,
     "climate.city.precipHeading": `Úrkoma miðað við meðallag`,
-    "climate.city.precipAnomaly": `Það sem af er {year}: {mm} mm úrkoma — {val} % {dir} meðaltal {baseline} fyrir sama tímabil.`,
+    "climate.city.precipAnomaly": `Það sem af er {year}: {mm} mm úrkoma — {val} % {dir} meðaltali {baseline} fyrir sama tímabil.`,
     "climate.city.precipNormal": `Meðaltal sama tímabils ({baseline}): {mm} mm`,
     "climate.city.wetter": `blautara en`,
     "climate.city.drier": `þurrara en`,

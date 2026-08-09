@@ -18286,7 +18286,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "pico-do-fogo": "Virkt eyjaeldfjall, hæsti punktur Grænhöfðaeyja.",
     "pico-duarte": "Hæsti tindur Karíbahafsins, í Cordillera Central í Dóminíska lýðveldinu.",
     "pico-turquino": "Hæsta fjall Kúbu, rís yfir Sierra Maestra nálægt ströndinni.",
-    "pikes-peak": "Innblásturinn að „America the Beautiful”, fyrir ofan Colorado Springs.",
+    "pikes-peak": "Innblásturinn að „America the Beautiful“, fyrir ofan Colorado Springs.",
     "pilatus": "Drekafjall Luzern, aðgengilegt með brattustu tannhjólabraut heims.",
     "piz-bernina": "Austasti fjögur þúsund metra tindur Alpafjalla.",
     "popocatepetl": "Virkt eldfjall milli Mexíkóborgar og Puebla.",

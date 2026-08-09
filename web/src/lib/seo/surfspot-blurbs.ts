@@ -1042,7 +1042,7 @@ export const SURFSPOT_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "Azuero beachbreak": "Azuero beachbreak",
     "Bocas del Toro reef": "Bocas del Toro reef",
     "Northern Peru left points": "Vinstri points í Norður-Perú",
-    "Peruvian barreling left": "Perúsk tunnel-vinstri",
+    "Peruvian barreling left": "Perúsk túnnu-vinstri",
     "Arica heavy reef": "Þungt Arica-reef",
     "Rio contest beachbreak": "Rio keppnis-beachbreak",
     "Gold Coast point": "Gold Coast point",

@@ -6445,7 +6445,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.beachLink": "Strandveður",
     "surf.source": "Ölduhæð, undiralda, vindalda, stefna og sjávaryfirborðshiti eru reiknuð úr sjávarlíkani Open-Meteo; þekjan nær yfir strandsvæði og opið haf.",
     "surf.faqQ1": "Hvernig er brimið í {city} í dag?",
-    "surf.faqA1": "Öldur nálægt {city} eru um það bil {wave} með {period} lotu, sem metst sem {quality} brim. Lengri lotur þýða hreinni, kraftmeiri öldur; undiralda-á-móti-vindöldu skiptingin fyrir ofan sýnir hversu skipulagður sjórinn er í dag.",
+    "surf.faqA1": "Öldur nálægt {city} eru um það bil {wave} með {period} lotu, sem telst {quality} brim. Lengri lotur þýða hreinni, kraftmeiri öldur; undiralda-á-móti-vindöldu skiptingin fyrir ofan sýnir hversu skipulagður sjórinn er í dag.",
     "surf.faqQ2": "Hver er munurinn á undiröldu og vindöldu?",
     "surf.faqA2": "Undiralda er langlota orka sem hefur ferðast frá fjarlægum stormum og berst sem hreinar, reglulegar öldur — góða brimið. Vindalda er stuttlota gára sem staðbundinn vindur vekur ofan á henni. Því hærri sem hlutur undiröldunnar er, þeim mun hreinna er brimið.",
     "surf.faqQ3": "Hvaðan koma brimspárgögnin fyrir {city}?",

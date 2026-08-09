@@ -1071,7 +1071,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "rain.read3": "Bilin milli úrkomusvæðanna eru þurru gluggarnir þínir — hentugt til að tímasetja göngutúr, hjólaferð eða leiðina í vinnuna.",
     "rain.faqShowsA": "Hún sýnir rauntíma-úrkomuákefð um allan heim, svo þú sérð nákvæmlega hvar rigning, skúrir og kröftugra úrhelli fellur núna og í hvaða átt það hreyfist.",
     "wind.read1": "Straumlínur rekja vindáttina og litur þeirra fer stigvaxandi frá lygnu grænu yfir hresst gult og upp í stormrautt.",
-    "wind.read2": "Þéttar, hraðar línur merkja hviðótt og bert veður — hugsaðu opnar strendur, fjallshryggi og skörð milli hæða.",
+    "wind.read2": "Þéttar, hraðar línur merkja hviðótt og bert veður — hugsaðu þér opnar strendur, fjallshryggi og skörð milli hæða.",
     "wind.read3": "Fylgdu línu móti straumi til að sjá hvaðan loftið þitt kemur: milt hafloft er allt önnur tilfinning en kalt meginlandsloft.",
     "wind.faqShowsA": "Hún sýnir rauntíma-vindhraða og -átt sem streymandi straumlínur um allan hnöttinn, svo þú lest í fljótu bragði hvar er lygnt, gustótt eða stormsamt.",
     "clouds.read1": "Dekkri litbrigði merkja meiri skýjahulu; ljósu bilin eru þar sem sólin um daga, eða stjörnurnar um nætur, brýst í gegn.",
@@ -1092,7 +1092,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "dataNote": "{name}-lagið er byggt á fremstu hnattrænu veðurlíkönum (Open-Meteo og MET Norway), uppfært á klukkustundar fresti og fáanlegt fyrir hvaða stað sem er á jörðinni — ekki bara stórborgir. Þar sem það byggir á líkönum en ekki einni jarðstöð er þekjan raunverulega heimsvíð og samræmd milli landa.",
     "faqAccuracyQ": "Hversu nákvæmt er {name}-kortið?",
     "faqAccuracyA": "Það endurspeglar nýjustu keyrslu hnattrænna veðurlíkana, sem eru áreiðanleg fyrir heildarmyndina og skammtímaþróunina. Fyrir nákvæm smáatriði á staðnum, mínútu fyrir mínútu, opnaðu rauntímakortið rétt áður en þú leggur af stað og berðu saman við næstu stöðvar.",
-    "faqUpdateQ": "Hversu oft uppfærast kortið?",
+    "faqUpdateQ": "Hversu oft uppfærist kortið?",
     "faqUpdateA": "Undirliggjandi gögn uppfærast á klukkustundar fresti og rauntímakortið hreyfimyndar nýjustu rammana samfellt.",
   },
   "it": {

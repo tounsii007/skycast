@@ -2117,7 +2117,7 @@ export const STRINGS: Record<string, Dict> = {
     "search.placeholder": "Leita að borg eða bæ…",
     "search.h1": "Leita að veðri",
     "search.intro": "Finndu rauntímaveðrið og 16 daga spá fyrir hvaða borg sem er í heiminum.",
-    "search.noMatch": "Engin borg passaði við „{query}”. Prófaðu eina af þessum eða leitaðu aftur:",
+    "search.noMatch": "Engin borg passaði við „{query}“. Prófaðu eina af þessum eða leitaðu aftur:",
     "place.place": "Staður",
     "place.capital": "Höfuðborg",
     "place.city": "Borg",

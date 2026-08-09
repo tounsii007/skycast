@@ -1083,7 +1083,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.rating.excellent": "Frábær framleiðsla",
     "windenergy.rating.shutdown": "Stöðvun í stormi",
     "windenergy.profileHeading": "Vindsnið eftir hæð",
-    "windenergy.profileNote": "Vindhraði á hverju stigi frá yfirborði upp að efsta hluta spaðanna. Vindurinn eykst með hæð þegar núningur við jörðu minnkar — lóðrétta vindsniðan sem gerir háar vindmyllur arðbærar.",
+    "windenergy.profileNote": "Vindhraði á hverju stigi frá yfirborði upp að efsta hluta spaðanna. Vindurinn eykst með hæð þegar núningur við jörðu minnkar — lóðrétta vindsniðið sem gerir háar vindmyllur arðbærar.",
     "windenergy.hubShort": "naf",
     "windenergy.powerCurveHeading": "Aflferill vindmyllu",
     "windenergy.powerCurveNote": "Hvar núverandi vindur í nafhæð (brotalína) situr á aflferli almennrar vindmyllu: ekkert undir ræsihraða, brött þriðja veldis hækkun upp í nafnafl, fullt afl á sléttunni og síðan stöðvun yfir stöðvunarhraða.",

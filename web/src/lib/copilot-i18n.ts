@@ -1036,7 +1036,7 @@ registerPhrases({
     "r.cloth.mild.t": "Þægilegt og milt", "r.cloth.mild.d": "Stuttermabolaveður, kannski eitt lag fyrir kvöldið.",
     "r.cloth.breathable.t": "Létt og andar", "r.cloth.breathable.d": "Stuttbuxur og andandi efni — haltu þér svölum.",
     "r.cloth.minimal.t": "Lágmark og laust", "r.cloth.minimal.d": "Laus, létt föt og nóg af vatni.",
-    "r.cloth.rain.t": "Taktu regnföt", "r.cloth.rain.d": "Vatnsheld lag eða regnhlíf heldur þér þurrum.",
+    "r.cloth.rain.t": "Taktu regnföt", "r.cloth.rain.d": "Vatnshelt lag eða regnhlíf heldur þér þurrum.",
     "r.act.great.t": "Frábært úti", "r.act.great.d": "Tilvalið fyrir hlaup, göngu eða hjól.",
     "r.act.decent.t": "Þokkalegur gluggi", "r.act.decent.d": "Gott fyrir göngutúr — fylgstu með himninum.",
     "r.act.indoor.t": "Betra inni", "r.act.indoor.d": "Aðstæður henta innandyra áætlunum.",

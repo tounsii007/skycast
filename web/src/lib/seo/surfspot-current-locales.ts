@@ -60,9 +60,9 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.direction": "Streymir í átt að",
     "surfspot.current.band.slack": "Kyrr",
     "surfspot.current.band.weak": "Veikur",
-    "surfspot.current.band.moderate": "Meðal",
+    "surfspot.current.band.moderate": "Miðlungs",
     "surfspot.current.band.strong": "Sterkur",
-    "surfspot.current.note": "Yfirborðsstraumurinn við brotið. Sterkur straumur þýðir rek og frástrauma (rip currents) – taktu tillit til hans þegar þú róðrar út og hvar þú staðsetur þig í línunni.",
+    "surfspot.current.note": "Yfirborðsstraumurinn við brotið. Sterkur straumur þýðir rek og frástrauma (rip currents) – taktu tillit til hans þegar þú rærð út og hvar þú staðsetur þig í línunni.",
   },
   fr: {
     "surfspot.current.heading": "Courant océanique",

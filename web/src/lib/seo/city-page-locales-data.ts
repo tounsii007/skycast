@@ -187,7 +187,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     monthsSummerN: "júní til ágúst", monthsWinterN: "desember til febrúar",
     openings: ["{name} hefur {climate}", "{Climate} mótar veðrið í {name}, {country}", "{Climate} ræður árstíðunum í {name}", "Í {name}, {country}, er {climate}"],
     seasons: "sumur ({summerMonths}) eru {summer}, en vetur ({winterMonths}) eru {winter}",
-    closing: "Veðurspáin hér að neðan sýnir hvernig núverandi aðstæður í {name} í dag bera saman við þennan árstíðabundna grunn, klukkustund fyrir klukkustund og næstu 16 daga.",
+    closing: "Veðurspáin hér að neðan sýnir hvernig núverandi aðstæður í {name} í dag standa í samanburði við þennan árstíðabundna grunn, klukkustund fyrir klukkustund og næstu 16 daga.",
   },
   fi: {
     climate: { tropical: "trooppinen ilmasto", subtropical: "lämmin subtrooppinen ilmasto", temperate: "lauhkea ilmasto", cold: "kylmä mannerilmasto", polar: "polaari-ilmasto" },

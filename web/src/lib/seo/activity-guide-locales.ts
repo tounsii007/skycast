@@ -479,7 +479,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
   is: {
     heading: "Hvað einkennir gott veður fyrir {act}?",
     lead: "Kjörbilið fyrir {act} er {lo}–{hi}°C. Þátturinn sem vegur þyngst hér: {factor}.",
-    "nuance.hiking": "Yfir margar klukkustundir á göngustígnum vinnur jöfn vellíðan eina fullkomna stund – þess vegna skipta mildur hitabil og þurr jörð mestu máli.",
+    "nuance.hiking": "Yfir margar klukkustundir á göngustígnum vinnur jöfn vellíðan eina fullkomna stund – þess vegna skipta milt hitabil og þurr jörð mestu máli.",
     "nuance.running": "Hlaupandi líkami myndar mikinn hita og losar hann illa í heitu, röku lofti, svo svalari endi bilsins hefur betur en heitur, logndagur.",
     "nuance.cycling": "Mótvindur kostar hjólreiðamann miklu meiri áreynslu en nokkrar gráður – þess vegna vegur vindurinn þyngra en hitinn hér.",
     "nuance.camping": "Nóttin telur jafn mikið og dagurinn: þurr jörð til að tjalda á og kyrrt, regnlaust loft ráða úrslitum um hvort tjaldstæðið heppnast.",
