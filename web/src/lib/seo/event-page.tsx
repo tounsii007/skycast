@@ -15,7 +15,7 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound, permanentRedirect } from "next/navigation";
-import { EVENTS } from "@/lib/seo/events";
+import { EVENTS, type SkyEvent } from "@/lib/seo/events";
 import { currentEdition as currentEventEdition, editionPhase, editionMonths, editionDates, daysUntil, type Edition } from "@/lib/seo/event-schedule";
 import { getEventDays, type EventDay } from "@/lib/event-weather-server";
 import { resolveEventTheme, THEME_ACCENT } from "@/lib/seo/event-theme";
@@ -83,6 +83,31 @@ const ogLangFor = (lang: PageLang): PageLang => (RTL_LANGS.has(lang) ? "en" : la
  *  (e.g. "FIFA World Cup 2026"). */
 const titleName = (name: string, year: number) => (/\b\d{4}\b/.test(name) ? name : `${name} ${year}`);
 
+/** The event's OG card URL (satori-rendered /og/event). This is the real, page-specific
+ *  image both the OpenGraph tags and the Event JSON-LD reference, so the structured-data
+ *  `image` always matches the card a crawler already sees. RTL languages fall back to an
+ *  English card (satori can't shape Arabic/Persian joining), mirroring the metadata path.
+ *  `name`, `city`, `country`, `dates` are the values already localized for `lang`. */
+function eventOgImageUrl(
+  e: SkyEvent,
+  ed: Edition,
+  lang: PageLang,
+  name: string,
+  city: string,
+  country: string,
+  dates: string,
+): string {
+  const ogTheme = resolveEventTheme(e.name, e.eventType, e.theme);
+  const ogLang = ogLangFor(lang);
+  const ogCat = e.eventType === "SportsEvent" ? tr(ogLang, "evh.filterSports") : ogTheme === "music" ? tr(ogLang, "evh.filterMusic") : tr(ogLang, "evh.filterFestivals");
+  const ogName = ogLang === lang ? name : titleName(e.name, ed.year);
+  const ogCity = ogLang === lang ? city : e.primary.city;
+  const ogCountry = ogLang === lang ? country : e.country;
+  const ogDates = ogLang === lang ? dates : editionLabel(ed, "en");
+  const ogQuery = new URLSearchParams({ n: ogName, d: ogDates, v: `${ogCity}, ${ogCountry}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${ogCity}` });
+  return `${SITE_URL}/og/event?${ogQuery.toString()}`;
+}
+
 /* --------------------------------- metadata --------------------------------- */
 
 export async function eventMetadata(slug: string, lang: PageLang): Promise<Metadata> {
@@ -128,15 +153,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   const title = interp(m.titleTpl, { name, city, country, dates });
   const description = interp(m.descTpl, { name, city, country, dates });
 
-  const ogTheme = resolveEventTheme(e.name, e.eventType, e.theme);
-  const ogLang = ogLangFor(lang);
-  const ogCat = e.eventType === "SportsEvent" ? tr(ogLang, "evh.filterSports") : ogTheme === "music" ? tr(ogLang, "evh.filterMusic") : tr(ogLang, "evh.filterFestivals");
-  const ogName = ogLang === lang ? name : titleName(e.name, ed.year);
-  const ogCity = ogLang === lang ? city : e.primary.city;
-  const ogCountry = ogLang === lang ? country : e.country;
-  const ogDates = ogLang === lang ? dates : editionLabel(ed, "en");
-  const ogQuery = new URLSearchParams({ n: ogName, d: ogDates, v: `${ogCity}, ${ogCountry}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${ogCity}` });
-  const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
+  const images = [{ url: eventOgImageUrl(e, ed, lang, name, city, country, dates), width: 1200, height: 630, alt: title }];
 
   // Thin-content gate: climate normals are the stable, year-round weather substance of every
   // event page. Validate them in every phase instead of assuming an in-window live forecast is
@@ -304,6 +321,9 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
       countryCode: e.countryCode,
       lat: e.primary.lat,
       lon: e.primary.lon,
+      // The event's own OG card — the real, page-specific image the crawler already sees in the
+      // OpenGraph tags. Satisfies the Event `image` recommendation without fabricating an asset.
+      image: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates),
     }),
     geoPlaceLd({ type: "Place", name: copy.name, path, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
     webPageLd({ path, name: interp(m.crumbTpl, { name }), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
