@@ -7,7 +7,7 @@ import { tempColor, aqiBand, uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 
-export type NewsMetric = "heat" | "cold" | "wind" | "uv" | "aqi" | "pollen" | "dust" | "rain" | "snow";
+export type NewsMetric = "heat" | "cold" | "wind" | "uv" | "aqi" | "pollen" | "dust" | "rain" | "snow" | "warmNight" | "feels" | "mugginess";
 
 const round = (n: number) => Math.round(n);
 
@@ -42,6 +42,10 @@ export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
   dust: { dir: "desc", fmt: (v) => `${round(v)} µg/m³`, color: dustColor, alarm: (v) => v >= 100 },
   rain: { dir: "desc", fmt: (v) => `${Math.round(v * 10) / 10} mm`, color: rainColor, alarm: (v) => v >= 20 },
   snow: { dir: "desc", fmt: (v) => `${round(v)} cm`, color: snowColor, alarm: () => false },
+  // Heat sub-dimensions — all °C on the temperature ramp; each is its own searched topic.
+  warmNight: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // tropical night ≥ 20 °C
+  feels: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 33 },
+  mugginess: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // dew point ≥ 20 °C = oppressive
 };
 
 /** Representative value in the middle of each band → drives the legend chips for banded metrics.

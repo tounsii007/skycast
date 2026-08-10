@@ -28,22 +28,25 @@ type HEntry = {
   rank: string; city: string; cond: string; hilo: string; wind: string; temp: string;
   hottest: string; windiest: string;
   coldest?: string; mostPolluted?: string; dustiest?: string; highestPollen?: string; wettest?: string; snowiest?: string; highestUv?: string;
-  vhPollen?: string; vhRain?: string; vhSnow?: string;
+  warmestNights?: string; highestFeels?: string; muggiest?: string;
+  vhPollen?: string; vhRain?: string; vhSnow?: string; vhNight?: string; vhFeels?: string; vhDew?: string;
 };
 
 // metric → which HEntry field supplies the ranking section title.
 const SECTION: Record<NewsMetric, keyof HEntry> = {
   heat: "hottest", cold: "coldest", wind: "windiest", aqi: "mostPolluted", dust: "dustiest", pollen: "highestPollen", rain: "wettest", snow: "snowiest", uv: "highestUv",
+  warmNight: "warmestNights", feels: "highestFeels", mugginess: "muggiest",
 };
 // metric → value-column header. UV/AQI/PM10 are universal tokens (no translation); the rest map to a
 // localized field.
 const VHEAD: Record<NewsMetric, keyof HEntry | string> = {
   heat: "temp", cold: "temp", wind: "wind", uv: "UV", aqi: "AQI", dust: "PM10", pollen: "vhPollen", rain: "vhRain", snow: "vhSnow",
+  warmNight: "vhNight", feels: "vhFeels", mugginess: "vhDew",
 };
 
 const H: Record<string, HEntry> = {
-  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now", coldest: "Coldest cities right now", mostPolluted: "Most polluted cities right now", dustiest: "Dustiest cities right now", highestPollen: "Highest pollen right now", wettest: "Wettest cities right now", snowiest: "Deepest fresh snow right now", highestUv: "Strongest UV right now", vhPollen: "Pollen", vhRain: "Rain", vhSnow: "Fresh" },
-  de: { rank: "#", city: "Stadt", cond: "Wetter", hilo: "Höchst / Tief", wind: "Wind", temp: "Jetzt", hottest: "Heißeste Städte gerade jetzt", windiest: "Windigste Städte gerade jetzt", coldest: "Kälteste Städte gerade jetzt", mostPolluted: "Am stärksten belastete Städte", dustiest: "Staubigste Städte gerade jetzt", highestPollen: "Höchste Pollenbelastung jetzt", wettest: "Nasseste Städte gerade jetzt", snowiest: "Tiefster Neuschnee gerade jetzt", highestUv: "Stärkste UV-Strahlung jetzt", vhPollen: "Pollen", vhRain: "Regen", vhSnow: "Neu" },
+  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now", coldest: "Coldest cities right now", mostPolluted: "Most polluted cities right now", dustiest: "Dustiest cities right now", highestPollen: "Highest pollen right now", wettest: "Wettest cities right now", snowiest: "Deepest fresh snow right now", highestUv: "Strongest UV right now", warmestNights: "Warmest nights right now", highestFeels: "Highest feels-like right now", muggiest: "Muggiest cities right now", vhPollen: "Pollen", vhRain: "Rain", vhSnow: "Fresh", vhNight: "Night", vhFeels: "Feels", vhDew: "Dew" },
+  de: { rank: "#", city: "Stadt", cond: "Wetter", hilo: "Höchst / Tief", wind: "Wind", temp: "Jetzt", hottest: "Heißeste Städte gerade jetzt", windiest: "Windigste Städte gerade jetzt", coldest: "Kälteste Städte gerade jetzt", mostPolluted: "Am stärksten belastete Städte", dustiest: "Staubigste Städte gerade jetzt", highestPollen: "Höchste Pollenbelastung jetzt", wettest: "Nasseste Städte gerade jetzt", snowiest: "Tiefster Neuschnee gerade jetzt", highestUv: "Stärkste UV-Strahlung jetzt", warmestNights: "Wärmste Nächte gerade jetzt", highestFeels: "Höchste gefühlte Temperatur", muggiest: "Schwülste Städte gerade jetzt", vhPollen: "Pollen", vhRain: "Regen", vhSnow: "Neu", vhNight: "Nacht", vhFeels: "Gefühlt", vhDew: "Taupunkt" },
   es: { rank: "#", city: "Ciudad", cond: "Tiempo", hilo: "Máx / Mín", wind: "Viento", temp: "Ahora", hottest: "Ciudades más calurosas ahora", windiest: "Ciudades más ventosas ahora" },
   fr: { rank: "#", city: "Ville", cond: "Temps", hilo: "Max / Min", wind: "Vent", temp: "Actuel", hottest: "Villes les plus chaudes maintenant", windiest: "Villes les plus venteuses maintenant" },
   it: { rank: "#", city: "Città", cond: "Meteo", hilo: "Max / Min", wind: "Vento", temp: "Ora", hottest: "Città più calde in questo momento", windiest: "Città più ventose in questo momento" },
@@ -140,7 +143,7 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
                 <td className="py-2.5 pl-2 pr-5">
                   <div className="flex items-center justify-end gap-2">
                     <span className="relative hidden h-2 w-14 shrink-0 overflow-hidden rounded-full bg-veil-strong sm:block lg:w-20">
-                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(r.value)}%`, background: cfg.color(r.value) }} />
+                      <span className="news-bar absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(r.value)}%`, background: cfg.color(r.value), animationDelay: `${Math.min(i * 25, 600)}ms` }} />
                     </span>
                     <span
                       className={`tnum w-16 text-right font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
@@ -343,3 +346,40 @@ const NEWS_SECTION_5: Record<string, Partial<HEntry>> = {
   tr: { snowiest: `Şu an en derin taze kar`, vhSnow: `Taze`, highestUv: `Şu an en güçlü UV` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_5)) if (H[l]) Object.assign(H[l], m);
+
+// GENERATED (topics: night, feels, mug) — NewsRanking section titles + value headers (32 non-en/de langs).
+const NEWS_SECTION_6: Record<string, Partial<HEntry>> = {
+  nl: { warmestNights: `Warmste nachten op dit moment`, vhNight: `Nacht`, highestFeels: `Hoogste gevoelstemperatuur nu`, vhFeels: `Gevoeld`, muggiest: `Benauwdste steden op dit moment`, vhDew: `Dauwpunt` },
+  sv: { warmestNights: `Varmaste nätterna just nu`, vhNight: `Natt`, highestFeels: `Högsta upplevda temperaturen nu`, vhFeels: `Upplevd`, muggiest: `Kvavaste städerna just nu`, vhDew: `Daggpunkt` },
+  da: { warmestNights: `Varmeste nætter lige nu`, vhNight: `Nat`, highestFeels: `Højeste følte temperatur nu`, vhFeels: `Følt`, muggiest: `Mest lumre byer lige nu`, vhDew: `Dugpunkt` },
+  nb: { warmestNights: `Varmeste nettene akkurat nå`, vhNight: `Natt`, highestFeels: `Høyeste følte temperatur nå`, vhFeels: `Følt`, muggiest: `Lummeste byene akkurat nå`, vhDew: `Duggpunkt` },
+  is: { warmestNights: `Heitustu næturnar núna`, vhNight: `Nótt`, highestFeels: `Hæsti upplifaði hitinn núna`, vhFeels: `Upplifað`, muggiest: `Mollulegustu borgirnar núna`, vhDew: `Daggarmark` },
+  fr: { warmestNights: `Nuits les plus chaudes en ce moment`, vhNight: `Nuit`, highestFeels: `Température ressentie la plus élevée`, vhFeels: `Ressenti`, muggiest: `Villes les plus moites en ce moment`, vhDew: `Rosée` },
+  es: { warmestNights: `Noches más cálidas ahora mismo`, vhNight: `Noche`, highestFeels: `Mayor sensación térmica ahora`, vhFeels: `Sensación`, muggiest: `Ciudades más bochornosas ahora`, vhDew: `Rocío` },
+  it: { warmestNights: `Notti più calde in questo momento`, vhNight: `Notte`, highestFeels: `Temperatura percepita più alta`, vhFeels: `Percepito`, muggiest: `Città più afose in questo momento`, vhDew: `Rugiada` },
+  pt: { warmestNights: `Noites mais quentes neste momento`, vhNight: `Noite`, highestFeels: `Temperatura sentida mais alta`, vhFeels: `Sentida`, muggiest: `Cidades mais abafadas neste momento`, vhDew: `Orvalho` },
+  ro: { warmestNights: `Cele mai calde nopți chiar acum`, vhNight: `Noapte`, highestFeels: `Cea mai ridicată temperatură resimțită`, vhFeels: `Resimțit`, muggiest: `Cele mai apăsătoare orașe chiar acum`, vhDew: `Rouă` },
+  ca: { warmestNights: `Nits més càlides ara mateix`, vhNight: `Nit`, highestFeels: `Sensació tèrmica més alta`, vhFeels: `Sensació`, muggiest: `Ciutats més xafogoses ara mateix`, vhDew: `Rosada` },
+  pl: { warmestNights: `Najcieplejsze noce teraz`, vhNight: `Noc`, highestFeels: `Najwyższa temperatura odczuwalna`, vhFeels: `Odczuwalna`, muggiest: `Najbardziej parne miasta teraz`, vhDew: `Punkt rosy` },
+  ru: { warmestNights: `Самые тёплые ночи сейчас`, vhNight: `Ночь`, highestFeels: `Самая высокая ощущаемая температура`, vhFeels: `Ощущается`, muggiest: `Самые душные города сейчас`, vhDew: `Точка росы` },
+  uk: { warmestNights: `Найтепліші ночі зараз`, vhNight: `Ніч`, highestFeels: `Найвища відчутна температура`, vhFeels: `Відчутно`, muggiest: `Найзадушливіші міста зараз`, vhDew: `Точка роси` },
+  cs: { warmestNights: `Nejteplejší noci právě teď`, vhNight: `Noc`, highestFeels: `Nejvyšší pocitová teplota`, vhFeels: `Pocitová`, muggiest: `Nejdusnější města právě teď`, vhDew: `Rosný bod` },
+  sk: { warmestNights: `Najteplejšie noci práve teraz`, vhNight: `Noc`, highestFeels: `Najvyššia pocitová teplota`, vhFeels: `Pocitová`, muggiest: `Najdusnejšie mestá práve teraz`, vhDew: `Rosný bod` },
+  hr: { warmestNights: `Najtoplije noći sada`, vhNight: `Noć`, highestFeels: `Najviši osjet topline`, vhFeels: `Osjet`, muggiest: `Najsparniji gradovi sada`, vhDew: `Rosište` },
+  sl: { warmestNights: `Najtoplejše noči zdaj`, vhNight: `Noč`, highestFeels: `Najvišja občutena temperatura`, vhFeels: `Občuteno`, muggiest: `Najbolj soparna mesta zdaj`, vhDew: `Rosišče` },
+  bg: { warmestNights: `Най-топлите нощи сега`, vhNight: `Нощ`, highestFeels: `Най-висока усещана температура`, vhFeels: `Усещане`, muggiest: `Най-задушните градове сега`, vhDew: `Роса` },
+  lt: { warmestNights: `Šilčiausios naktys dabar`, vhNight: `Naktis`, highestFeels: `Aukščiausia juntama temperatūra`, vhFeels: `Juntama`, muggiest: `Tvankiausi miestai dabar`, vhDew: `Rasos taškas` },
+  lv: { warmestNights: `Siltākās naktis tagad`, vhNight: `Nakts`, highestFeels: `Augstākā sajūtu temperatūra`, vhFeels: `Sajūta`, muggiest: `Vissutīgākās pilsētas tagad`, vhDew: `Rasas punkts` },
+  et: { warmestNights: `Soojimad ööd praegu`, vhNight: `Öö`, highestFeels: `Kõrgeim tajutav temperatuur`, vhFeels: `Tajutav`, muggiest: `Lämbeimad linnad praegu`, vhDew: `Kastepunkt` },
+  fi: { warmestNights: `Lämpimimmät yöt juuri nyt`, vhNight: `Yö`, highestFeels: `Korkein tuntuva lämpötila`, vhFeels: `Tuntuu`, muggiest: `Tukalimmat kaupungit juuri nyt`, vhDew: `Kastepiste` },
+  hu: { warmestNights: `Legmelegebb éjszakák most`, vhNight: `Éjszaka`, highestFeels: `Legmagasabb hőérzet most`, vhFeels: `Hőérzet`, muggiest: `Legfülledtebb városok most`, vhDew: `Harmatpont` },
+  el: { warmestNights: `Πιο ζεστές νύχτες τώρα`, vhNight: `Νύχτα`, highestFeels: `Υψηλότερη αισθητή θερμοκρασία τώρα`, vhFeels: `Αίσθηση`, muggiest: `Πιο αποπνικτικές πόλεις τώρα`, vhDew: `Δρόσος` },
+  ja: { warmestNights: `今、最も暑い夜`, vhNight: `夜間`, highestFeels: `今、最も高い体感温度`, vhFeels: `体感`, muggiest: `今、最も蒸し暑い都市`, vhDew: `露点` },
+  zh: { warmestNights: `此刻最热的夜晚`, vhNight: `夜间`, highestFeels: `此刻体感最高`, vhFeels: `体感`, muggiest: `此刻最闷热的城市`, vhDew: `露点` },
+  ko: { warmestNights: `지금 가장 더운 밤`, vhNight: `밤`, highestFeels: `지금 가장 높은 체감기온`, vhFeels: `체감`, muggiest: `지금 가장 후텁지근한 도시`, vhDew: `이슬점` },
+  vi: { warmestNights: `Những đêm nóng nhất lúc này`, vhNight: `Đêm`, highestFeels: `Nhiệt độ cảm nhận cao nhất lúc này`, vhFeels: `Cảm nhận`, muggiest: `Những thành phố oi bức nhất lúc này`, vhDew: `Điểm sương` },
+  ar: { warmestNights: `أدفأ الليالي الآن`, vhNight: `الليل`, highestFeels: `أعلى حرارة محسوسة الآن`, vhFeels: `المحسوسة`, muggiest: `أكثر المدن خنوقةً الآن`, vhDew: `الندى` },
+  fa: { warmestNights: `گرم‌ترین شب‌ها هم‌اکنون`, vhNight: `شب`, highestFeels: `بیشترین دمای محسوس هم‌اکنون`, vhFeels: `محسوس`, muggiest: `شرجی‌ترین شهرها هم‌اکنون`, vhDew: `شبنم` },
+  tr: { warmestNights: `Şu anda en sıcak geceler`, vhNight: `Gece`, highestFeels: `Şu anda en yüksek hissedilen sıcaklık`, vhFeels: `Hissedilen`, muggiest: `Şu anda en bunaltıcı şehirler`, vhDew: `Çiy noktası` },
+};
+for (const [l, m] of Object.entries(NEWS_SECTION_6)) if (H[l]) Object.assign(H[l], m);

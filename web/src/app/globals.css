@@ -503,6 +503,29 @@ body {
 .faq-item[open] > p { animation: faq-reveal 0.26s ease both; }
 .animate-glow-drift { animation: pro-glow-drift 9s ease-in-out infinite; }
 
+/* ---------- Weather-news live-ranking diagram animations ----------
+   Entrance + ambient motion for the /weather-news distribution diagram and the
+   ranking table's magnitude bars. All are collapsed by the global
+   prefers-reduced-motion block below, so no per-rule guard is needed. */
+@keyframes news-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes news-sheen { from { background-position: 220% 0; } to { background-position: -120% 0; } }
+@keyframes news-leader-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--news-leader, #ffffff) 55%, transparent); }
+  70% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--news-leader, #ffffff) 0%, transparent); }
+}
+/* Table bar grows out from its left edge on load (transform, not width → cheap). */
+.news-bar { transform-origin: left center; animation: news-bar-grow 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
+/* Each city dot on the distribution track fades up; the caller staggers the delay. */
+.news-dot { animation: rise 0.5s ease both; }
+/* The leader marker breathes a soft ring in its own colour (via --news-leader). */
+.news-leader { animation: news-leader-pulse 2.2s ease-in-out infinite; }
+/* A specular sheen sweeps across the gradient track. */
+.news-sheen {
+  background: linear-gradient(90deg, transparent 42%, color-mix(in srgb, #ffffff 40%, transparent) 50%, transparent 58%);
+  background-size: 220% 100%;
+  animation: news-sheen 2.8s ease-in-out 0.6s infinite;
+}
+
 /* Gentle, low-amplitude icon animations for the travel category pills — kept
    subtle so a bar of them never feels busy, and disabled under reduced-motion
    by the global block below. */

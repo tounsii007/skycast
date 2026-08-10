@@ -32,7 +32,7 @@ vi.mock("@/app/weather-news/[slug]/NewsRanking", () => ({
 
 const { WeatherNewsView } = await import("./WeatherNewsView");
 
-const brief = (temp: number, wind: number) => ({ temperature: temp, tempMax: temp + 3, tempMin: temp - 4, windSpeed: wind, precipProbMax: 10, uvIndexMax: 1 + (wind % 9), weatherCode: 0 });
+const brief = (temp: number, wind: number) => ({ temperature: temp, apparentTemperature: temp + 2, tempMax: temp + 3, tempMin: temp - 4, humidity: 60, windSpeed: wind, precipProbMax: 10, uvIndexMax: 1 + (wind % 9), weatherCode: 0 });
 
 describe("WeatherNewsView", () => {
   beforeEach(() => {
@@ -151,5 +151,16 @@ describe("WeatherNewsView", () => {
     expect(en).toContain("What the UV index tells you");
     const de = renderToStaticMarkup(await WeatherNewsView({ slug: "uv-index-europe", lang: "de" }));
     expect(de).toContain("Was der UV-Index aussagt");
+  });
+
+  it("renders the heat sub-topics (tropical nights / feels-like / mugginess) with explainers", async () => {
+    const night = renderToStaticMarkup(await WeatherNewsView({ slug: "tropical-nights-europe", lang: "en" }));
+    expect(night).toContain('data-topic="tropical-nights-europe"');
+    expect(night).toContain("data-ranking");
+    expect(night).toContain("What is a tropical night?");
+    const feels = renderToStaticMarkup(await WeatherNewsView({ slug: "feels-like-europe", lang: "en" }));
+    expect(feels).toContain("differs from the thermometer"); // explainer (apostrophe is HTML-escaped)
+    const mug = renderToStaticMarkup(await WeatherNewsView({ slug: "mugginess-europe", lang: "de" }));
+    expect(mug).toContain("Taupunkt: das wahre Maß für Schwüle"); // native de explainer
   });
 });

@@ -26,6 +26,7 @@ import { NEWS_EXTRA_2_LOCALES } from "./news-extra-2";
 import { NEWS_EXTRA_3_LOCALES } from "./news-extra-3";
 import { NEWS_EXTRA_4_LOCALES } from "./news-extra-4";
 import { NEWS_EXTRA_5_LOCALES } from "./news-extra-5";
+import { NEWS_EXTRA_6_LOCALES } from "./news-extra-6";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -750,6 +751,27 @@ const EN: Record<string, string> = {
   "news.uv.lead": "The strongest UV in Europe right now is in {city}, at UV {value}. Here is the live UV ranking across {count} European cities, updated hourly.",
   "news.uv.explainTitle": "What the UV index tells you",
   "news.uv.explainBody": "The UV index rates the strength of the sun's ultraviolet radiation from 0 upward, and it is not the same as heat — a cool, clear day can still carry a high, skin-burning UV load. From index 3 sunburn becomes likely within minutes for fair skin, and 8 or above is very high, so cover up, seek shade around midday and reapply sunscreen. Snow, water and altitude all reflect and intensify UV, which is why mountains and beaches burn you fastest.",
+  // Tropical nights (Europe) — warmest overnight lows.
+  "news.night.metaTitle": "Tropical Nights in Europe — Live Ranking",
+  "news.night.metaDesc": "Tracking Europe's warmest nights: where the overnight low stays highest right now, live and updated hourly.",
+  "news.night.label": "Tropical Nights in Europe",
+  "news.night.lead": "Europe's warmest night right now is in {city}, where the low only reaches {value} °C. Here is the live tropical-night ranking across {count} European cities, updated hourly.",
+  "news.night.explainTitle": "What is a tropical night?",
+  "news.night.explainBody": "A tropical night is one where the temperature never drops below 20 °C, so the body gets no cool-down after a hot day. These sleepless, sweaty nights are the part of a heatwave that most strains the heart and circulation, especially for the elderly and unwell. Keep blinds closed by day, air rooms through in the small hours and drink enough before bed.",
+  // Feels-like heat (Europe) — apparent temperature.
+  "news.feels.metaTitle": "Feels-Like Heat in Europe — Live Ranking",
+  "news.feels.metaDesc": "Tracking Europe's apparent temperature: where it feels hottest right now, live and updated hourly.",
+  "news.feels.label": "Feels-Like Heat in Europe",
+  "news.feels.lead": "Europe feels hottest right now in {city}, at an apparent {value} °C. Here is the live feels-like ranking across {count} European cities, updated hourly.",
+  "news.feels.explainTitle": "Why 'feels-like' differs from the thermometer",
+  "news.feels.explainBody": "The feels-like (apparent) temperature blends the air temperature with humidity, wind and sunshine to estimate what your body actually senses. High humidity stops sweat evaporating, so 30 °C in muggy air can feel like 38 °C, while a dry breeze makes the same reading feel milder. Judge heat risk by the feels-like value, not the raw thermometer, and take breaks when it climbs.",
+  // Mugginess (Europe) — dew point.
+  "news.mug.metaTitle": "Mugginess in Europe — Live Humidity Ranking",
+  "news.mug.metaDesc": "Tracking how muggy it feels across Europe: where the air is most oppressive right now, live and updated hourly.",
+  "news.mug.label": "Mugginess in Europe",
+  "news.mug.lead": "The muggiest major city in Europe right now is {city}, with a dew point of {value} °C. Here is the live mugginess ranking across {count} European cities, updated hourly.",
+  "news.mug.explainTitle": "Dew point: the real measure of mugginess",
+  "news.mug.explainBody": "The dew point is the temperature at which air becomes saturated, and it tracks how muggy the air feels far better than relative humidity. Below about 13 °C the air feels pleasant; from 18 °C it turns sticky, and above 21 °C it is oppressive and hard to sleep in. Because the dew point barely moves as the day warms, it is the honest gauge of how oppressive a hot spell really is.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",
@@ -3941,6 +3963,9 @@ for (const [lang, m] of Object.entries(NEWS_EXTRA_4_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 for (const [lang, m] of Object.entries(NEWS_EXTRA_5_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+for (const [lang, m] of Object.entries(NEWS_EXTRA_6_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

@@ -11,6 +11,7 @@ import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
+import { dewPoint } from "@/lib/units";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
@@ -51,10 +52,13 @@ export type NewsTopic =
   | "pollen-germany"
   | "heavy-rain-europe"
   | "snow-alps"
-  | "uv-index-europe";
+  | "uv-index-europe"
+  | "tropical-nights-europe"
+  | "feels-like-europe"
+  | "mugginess-europe";
 
 // LIVE topics (routed, prerendered, sitemapped). Order = display order in the "More news" cluster.
-export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe"];
+export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe"];
 
 type Geo = "europe" | "germany" | "alps";
 interface NewsDef {
@@ -75,6 +79,9 @@ const NEWS_DEFS: Record<Exclude<NewsTopic, "weather">, NewsDef> = {
   "heavy-rain-europe": { key: "news.rain", metric: "rain", geo: "europe" },
   "snow-alps": { key: "news.snow", metric: "snow", geo: "alps" },
   "uv-index-europe": { key: "news.uv", metric: "uv", geo: "europe" },
+  "tropical-nights-europe": { key: "news.night", metric: "warmNight", geo: "europe" },
+  "feels-like-europe": { key: "news.feels", metric: "feels", geo: "europe" },
+  "mugginess-europe": { key: "news.mug", metric: "mugginess", geo: "europe" },
 };
 const TOPIC_KEY: Record<NewsTopic, string> = {
   weather: "news.weather",
@@ -113,13 +120,22 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
     case "heat":
     case "cold":
     case "wind":
-    case "uv": {
+    case "uv":
+    case "warmNight":
+    case "feels":
+    case "mugginess": {
       const briefs = await getBriefsDirect(pts);
       rows = pool
         .map((_, i) => {
           const b = briefs[i];
           if (!b) return null;
-          const value = def.metric === "wind" ? b.windSpeed : def.metric === "uv" ? b.uvIndexMax : b.temperature;
+          const value =
+            def.metric === "wind" ? b.windSpeed
+            : def.metric === "uv" ? b.uvIndexMax
+            : def.metric === "warmNight" ? b.tempMin
+            : def.metric === "feels" ? b.apparentTemperature
+            : def.metric === "mugginess" ? dewPoint(b.temperature, b.humidity)
+            : b.temperature;
           return at(i, value, wx(b));
         })
         .filter((x): x is NewsRow => x !== null);
