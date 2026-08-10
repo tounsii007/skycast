@@ -191,9 +191,11 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(sub.status).toBe(200);
     expect(sub.headers.get("x-middleware-rewrite")).toBeNull();
 
-    // faq/outdoor-weather are intentionally NOT sub-page-native yet → their sub-paths still rewrite.
+    // faq/<city> graduated to sub-page-native (verified live at /de/faq/berlin — a real German twin):
+    // the per-city sub-path now renders its localized twin instead of rewriting to the English URL.
     const faqSub = proxy(req("/de/faq/berlin", al("de")));
-    expect(faqSub.headers.get("x-middleware-rewrite")).toBe("https://weathervio.com/faq/berlin");
+    expect(faqSub.status).toBe(200);
+    expect(faqSub.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
   it("weather-records is full native now (hub + [country] twin), graduated from sub-page-only", () => {
