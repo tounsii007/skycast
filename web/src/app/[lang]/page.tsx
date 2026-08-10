@@ -8,6 +8,7 @@ import { HomeExplore, homeExploreItems } from "@/components/seo/HomeExplore";
 import { jsonLdScript, itemListLd, webPageLd, softwareAppLd } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { HomeBody } from "@/components/home/HomeBody";
+import { homeAnchorSeed } from "@/lib/home-anchor";
 
 // Localized twin of the homepage.
 //
@@ -86,11 +87,12 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
     }),
     itemListLd(ps(l, "home.h1"), await homeExploreItems()),
   ]);
+  const seed = await homeAnchorSeed();
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeLd }} />
-      <HomeBody lang={l} />
+      <HomeBody lang={l} seedPlace={seed?.place} seedForecast={seed?.forecast} />
       <HomeExplore lang={l} />
     </>
   );

@@ -26,11 +26,12 @@ function readPreview(): PreviewParams {
   return { wx: p.get("wx"), night: p.get("night"), temp: p.get("temp") };
 }
 
-export function ForecastProvider({ children }: { children: ReactNode }) {
+export function ForecastProvider({ children, initialForecast }: { children: ReactNode; initialForecast?: Forecast }) {
   const { place, resolved } = useLocation();
   // Thread the place's IANA zone so a MET Norway fallback reports DST-correct
   // local times (its compact product has no zone; longitude alone misses DST).
-  const state = useForecast(place.latitude, place.longitude, place.timezone);
+  // `initialForecast` (homepage anchor seed) makes useForecast start resolved for that coordinate.
+  const state = useForecast(place.latitude, place.longitude, place.timezone, initialForecast);
   // Demo/QA preview override — a no-op unless a `?wx=` param is present, so real
   // forecasts are untouched. Read once; the initial (loading) render is param-
   // independent, so there is no hydration mismatch.
@@ -54,9 +55,19 @@ export function ForecastProvider({ children }: { children: ReactNode }) {
   // in a LOADING state — never expose the San-Francisco DEFAULT_PLACE's forecast. Without
   // this, SF's weather (a cached, fast fetch) briefly renders the hero as "San Francisco,
   // California" before the detected city lands. Consumers already skeleton on `loading`.
+  // With a server seed for the current (anchor) coordinate, expose it immediately instead of the
+  // loading gate — the hero SSRs real content. Once the visitor's real place resolves, `resolved`
+  // is true and the normal path takes over (a fresh fetch for their coordinate).
+  const seeded =
+    !resolved &&
+    initialForecast != null &&
+    Math.abs(place.latitude - initialForecast.latitude) < 1e-4 &&
+    Math.abs(place.longitude - initialForecast.longitude) < 1e-4;
   const gated = resolved
     ? { forecast, loading: state.loading, error: state.error, stale }
-    : { forecast: null, loading: true, error: null, stale: null };
+    : seeded
+      ? { forecast, loading: state.loading, error: null, stale: null }
+      : { forecast: null, loading: true, error: null, stale: null };
 
   return (
     <Ctx.Provider value={{ ...gated, retry: state.retry }}>

@@ -5,6 +5,12 @@ import { HomeExplore, homeExploreItems } from "@/components/seo/HomeExplore";
 import { jsonLdScript, itemListLd, webPageLd, softwareAppLd } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { HomeBody } from "@/components/home/HomeBody";
+import { homeAnchorSeed } from "@/lib/home-anchor";
+
+// The forecast seed (getForecastDirect) is ISR-cached per its own revalidate; the page stays
+// statically generated with that hourly-fresh anchor data — matching the /<lang> twin.
+export const revalidate = 1800;
+
 const HOME_TITLE = "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide";
 const HOME_DESC =
   "Fast, accurate weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.";
@@ -50,10 +56,11 @@ export default async function DashboardPage() {
     }),
     itemListLd("Weathervio — popular cities and weather tools", await homeExploreItems()),
   ]);
+  const seed = await homeAnchorSeed();
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeLd }} />
-    <HomeBody lang="en" />
+    <HomeBody lang="en" seedPlace={seed?.place} seedForecast={seed?.forecast} />
     <HomeExplore />
     </>
   );

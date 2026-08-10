@@ -25,6 +25,9 @@ import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
 import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
+import { SeedLocationProvider } from "@/lib/location-context";
+import { ForecastProvider } from "@/lib/forecast-context";
+import type { GeoPlace, Forecast } from "@/lib/types";
 
 /**
  * The homepage dashboard, shared by `/` (English x-default) and `/<lang>` (localized twin).
@@ -33,9 +36,8 @@ import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/a
  * itself after hydration, but the sr-only H1 and intro are SSR text — and those were English on
  * every localized home URL, which is precisely the text a search result shows.
  */
-export function HomeBody({ lang }: { lang: PageLang }) {
-  return (
-    <>
+export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; seedPlace?: GeoPlace; seedForecast?: Forecast }) {
+  const board = (
     <DashboardGate>
     <div className="grid content-start gap-3 pb-6 sm:gap-4">
       <header className="sr-only">
@@ -142,9 +144,17 @@ export function HomeBody({ lang }: { lang: PageLang }) {
     <AdMobileBanner />
     </div>
     </DashboardGate>
-    {/* Always-SSR crawlable content — outside the client geolocation gate so the
-        homepage carries real popular-city + hub links (and their ItemList graph)
-        regardless of dashboard state. */}
-    </>
+  );
+
+  // Seed the homepage-scoped location + forecast providers with the server-fetched anchor so the
+  // board SSRs real content (the hero LCP element paints server-side); the client then refines to
+  // the visitor's place. A missing seed (anchor fetch failed) falls back to today's fully
+  // client-gated behaviour — no regression.
+  return seedPlace && seedForecast ? (
+    <SeedLocationProvider seedPlace={seedPlace}>
+      <ForecastProvider initialForecast={seedForecast}>{board}</ForecastProvider>
+    </SeedLocationProvider>
+  ) : (
+    board
   );
 }

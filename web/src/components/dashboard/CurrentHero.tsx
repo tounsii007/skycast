@@ -236,7 +236,10 @@ export function CurrentHero() {
                 looked randomly placed per value. Proportional lets the unit sit right against
                 the real digits for ANY number (11, 22, 100, -5). ms-1 gives it a hair of air. */}
             <span className={hotCls("text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]", c.temperature)} style={hotStyle(c.temperature)}>
-              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} />
+              {/* immediate: this is the LCP element — on the server-seeded first paint it must show
+                  the real temperature, not tween up from 0°. It still counts up when the value
+                  CHANGES (anchor → the visitor's city). */}
+              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} immediate />
             </span>
             <span className="ms-1 mt-3 text-xl font-medium text-ink-soft">{u}</span>
           </motion.div>

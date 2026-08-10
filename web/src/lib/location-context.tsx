@@ -387,3 +387,18 @@ export function CityLocationProvider({
   const value = useMemo<LocationState>(() => ({ ...parent, place }), [parent, place]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
+
+/**
+ * Shows a SERVER-SEEDED anchor `place` until the visitor's REAL place resolves (saved / IP / GPS),
+ * then transparently hands over to it. Lets the homepage SSR its hero + board for a default city so
+ * the LCP element paints server-side, while the client still refines to the user's location. Server
+ * and the first client render both see `resolved === false` → `place = seedPlace`, so the markup is
+ * identical (no hydration mismatch); the moment the parent LocationProvider flips `resolved`, `place`
+ * switches to the visitor's real place and the nested ForecastProvider re-fetches for it.
+ */
+export function SeedLocationProvider({ seedPlace, children }: { seedPlace: GeoPlace; children: ReactNode }) {
+  const parent = useLocation();
+  const place = parent.resolved ? parent.place : seedPlace;
+  const value = useMemo<LocationState>(() => ({ ...parent, place }), [parent, place]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

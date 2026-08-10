@@ -13,20 +13,27 @@ export function CountUp({
   value,
   format,
   duration = 0.9,
+  immediate = false,
 }: {
   value: number;
   format: (n: number) => string;
   duration?: number;
+  /** Render the real value on the FIRST paint (server-seeded hero) instead of tweening up from 0,
+   *  so the SSR LCP number is meaningful rather than "0°". The count-up still plays on later value
+   *  CHANGES (e.g. anchor → the visitor's city), just not on the initial mount. */
+  immediate?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(0);
-  const fromRef = useRef(0);
+  const [display, setDisplay] = useState(immediate ? value : 0);
+  const fromRef = useRef(immediate ? value : 0);
 
   useEffect(() => {
     // Reduced motion: render the final value directly (handled below) — no
     // animation, and crucially no synchronous setState in the effect body.
     if (reduce) return;
     const from = fromRef.current;
+    // Already at the target (seeded first paint, or an unchanged re-render) → nothing to tween.
+    if (from === value) return;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {

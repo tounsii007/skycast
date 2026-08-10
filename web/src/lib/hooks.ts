@@ -162,19 +162,21 @@ function readCachedAir(coordKey: string): StaleAir | null {
   return null;
 }
 
-export function useForecast(lat: number, lon: number, tz?: string): ForecastResult {
-  const [state, setState] = useState<AsyncState<Forecast>>({
-    data: null,
-    loading: true,
-    error: null,
-  });
+export function useForecast(lat: number, lon: number, tz?: string, initial?: Forecast): ForecastResult {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `forecast:${key}`;
+  // A server-provided seed for THIS coordinate (the homepage anchor) → start resolved, so the hero
+  // paints server-side instead of skeletoning until the client fetch returns. The initializer runs
+  // identically on server + first client render, so there is no hydration mismatch.
+  const seedMatches = initial != null && `${initial.latitude.toFixed(3)},${initial.longitude.toFixed(3)}` === key;
+  const [state, setState] = useState<AsyncState<Forecast>>(
+    seedMatches ? { data: initial!, loading: false, error: null } : { data: null, loading: true, error: null },
+  );
   // Last-known-good forecast for the active coordinate, exposed when the live
   // fetch errors (stale-while-error). Hydrated from localStorage in the effect.
   const [stale, setStale] = useState<StaleForecast | null>(null);
   // Bumped by retry() to re-run the effect for the same coordinates.
   const [nonce, setNonce] = useState(0);
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-  const memKey = `forecast:${key}`;
   const lastKey = useRef("");
 
   const deferred = useLocationGate(lat, lon);
@@ -184,6 +186,9 @@ export function useForecast(lat: number, lon: number, tz?: string): ForecastResu
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
+    // Prime the shared TTL cache from the SSR seed so the anchor is not re-fetched on the client
+    // (the initial state already holds it; this just lets the cache short-circuit the network).
+    if (seedMatches && !memGet<Forecast>(memKey)) memSet(memKey, initial!);
     // Reuse a still-fresh in-memory result for this coordinate (revisit/remount)
     // instead of re-hitting /api/forecast. retry() evicts first (below), so a
     // user-driven retry always refetches.
