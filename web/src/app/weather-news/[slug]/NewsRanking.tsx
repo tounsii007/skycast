@@ -306,3 +306,40 @@ const NEWS_SECTION_4: Record<string, Partial<HEntry>> = {
   tr: { wettest: `Şu an en yağışlı şehirler`, vhRain: `Yağmur` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_4)) if (H[l]) Object.assign(H[l], m);
+
+// GENERATED (topics: snow, uv) — NewsRanking section titles + value headers (32 non-en/de langs).
+const NEWS_SECTION_5: Record<string, Partial<HEntry>> = {
+  nl: { snowiest: `Diepste verse sneeuw nu`, vhSnow: `Vers`, highestUv: `Sterkste UV nu` },
+  sv: { snowiest: `Djupaste nysnön nu`, vhSnow: `Nysnö`, highestUv: `Starkaste UV-strålningen nu` },
+  da: { snowiest: `Dybeste nysne nu`, vhSnow: `Nysne`, highestUv: `Stærkeste UV nu` },
+  nb: { snowiest: `Dypeste nysnø nå`, vhSnow: `Nysnø`, highestUv: `Sterkeste UV nå` },
+  is: { snowiest: `Dýpsti nýsnjór núna`, vhSnow: `Nýsnjór`, highestUv: `Sterkasta UV núna` },
+  fr: { snowiest: `Neige fraîche la plus abondante maintenant`, vhSnow: `Neuve`, highestUv: `Rayonnement UV le plus fort maintenant` },
+  es: { snowiest: `Mayor nieve fresca ahora`, vhSnow: `Nueva`, highestUv: `Radiación UV más fuerte ahora` },
+  it: { snowiest: `Neve fresca più abbondante adesso`, vhSnow: `Fresca`, highestUv: `Radiazione UV più forte adesso` },
+  pt: { snowiest: `Mais neve fresca agora`, vhSnow: `Nova`, highestUv: `Radiação UV mais forte agora` },
+  ro: { snowiest: `Cea mai multă zăpadă proaspătă acum`, vhSnow: `Nouă`, highestUv: `Cea mai puternică radiație UV acum` },
+  ca: { snowiest: `Més neu fresca ara`, vhSnow: `Nova`, highestUv: `Radiació UV més forta ara` },
+  pl: { snowiest: `Najgłębszy świeży śnieg teraz`, vhSnow: `Świeży`, highestUv: `Najsilniejsze UV teraz` },
+  ru: { snowiest: `Самый глубокий свежий снег сейчас`, vhSnow: `Свежий`, highestUv: `Самое сильное УФ сейчас` },
+  uk: { snowiest: `Найглибший свіжий сніг зараз`, vhSnow: `Свіжий`, highestUv: `Найсильніше УФ зараз` },
+  cs: { snowiest: `Nejvíc čerstvého sněhu právě teď`, vhSnow: `Nový`, highestUv: `Nejsilnější UV právě teď` },
+  sk: { snowiest: `Najviac čerstvého snehu práve teraz`, vhSnow: `Nový`, highestUv: `Najsilnejšie UV práve teraz` },
+  hr: { snowiest: `Najviše svježeg snijega sada`, vhSnow: `Novi`, highestUv: `Najjače UV zračenje sada` },
+  sl: { snowiest: `Največ svežega snega zdaj`, vhSnow: `Svež`, highestUv: `Najmočnejši UV zdaj` },
+  bg: { snowiest: `Най-дълбок свеж сняг сега`, vhSnow: `Свеж`, highestUv: `Най-силно UV сега` },
+  lt: { snowiest: `Giliausias šviežias sniegas dabar`, vhSnow: `Šviežias`, highestUv: `Stipriausias UV dabar` },
+  lv: { snowiest: `Dziļākais svaigais sniegs tagad`, vhSnow: `Svaigs`, highestUv: `Spēcīgākais UV tagad` },
+  et: { snowiest: `Sügavaim värske lumi praegu`, vhSnow: `Värske`, highestUv: `Tugevaim UV praegu` },
+  fi: { snowiest: `Syvin tuore lumi nyt`, vhSnow: `Uusi`, highestUv: `Voimakkain UV nyt` },
+  hu: { snowiest: `Legmélyebb friss hó most`, vhSnow: `Friss`, highestUv: `Legerősebb UV most` },
+  el: { snowiest: `Πιο βαθύ φρέσκο χιόνι τώρα`, vhSnow: `Φρέσκο`, highestUv: `Πιο ισχυρή UV τώρα` },
+  ja: { snowiest: `いま新雪が最も深い場所`, vhSnow: `新雪`, highestUv: `いまUVが最も強い都市` },
+  zh: { snowiest: `眼下新雪最深的雪场`, vhSnow: `新雪`, highestUv: `眼下紫外线最强的城市` },
+  ko: { snowiest: `지금 새 눈이 가장 깊은 곳`, vhSnow: `새 눈`, highestUv: `지금 자외선이 가장 강한 도시` },
+  vi: { snowiest: `Nơi tuyết mới dày nhất lúc này`, vhSnow: `Tuyết mới`, highestUv: `Nơi UV mạnh nhất lúc này` },
+  ar: { snowiest: `أعمق ثلوج طازجة الآن`, vhSnow: `جديد`, highestUv: `أقوى إشعاع فوق بنفسجي الآن` },
+  fa: { snowiest: `عمیق‌ترین برف تازه هم‌اکنون`, vhSnow: `تازه`, highestUv: `قوی‌ترین فرابنفش هم‌اکنون` },
+  tr: { snowiest: `Şu an en derin taze kar`, vhSnow: `Taze`, highestUv: `Şu an en güçlü UV` },
+};
+for (const [l, m] of Object.entries(NEWS_SECTION_5)) if (H[l]) Object.assign(H[l], m);

@@ -13,8 +13,9 @@ const getBriefsDirect = vi.hoisted(() => vi.fn());
 const getAirBriefs = vi.hoisted(() => vi.fn());
 const getAirQualityDirect = vi.hoisted(() => vi.fn());
 const getNowcastDirect = vi.hoisted(() => vi.fn());
+const getSnowDirect = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf }));
-vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect }));
+vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect }));
 vi.mock("@/lib/nowcast-server", () => ({ getNowcastDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
@@ -31,7 +32,7 @@ vi.mock("@/app/weather-news/[slug]/NewsRanking", () => ({
 
 const { WeatherNewsView } = await import("./WeatherNewsView");
 
-const brief = (temp: number, wind: number) => ({ temperature: temp, tempMax: temp + 3, tempMin: temp - 4, windSpeed: wind, precipProbMax: 10, weatherCode: 0 });
+const brief = (temp: number, wind: number) => ({ temperature: temp, tempMax: temp + 3, tempMin: temp - 4, windSpeed: wind, precipProbMax: 10, uvIndexMax: 1 + (wind % 9), weatherCode: 0 });
 
 describe("WeatherNewsView", () => {
   beforeEach(() => {
@@ -43,6 +44,9 @@ describe("WeatherNewsView", () => {
     );
     getNowcastDirect.mockImplementation((lat: number) =>
       Promise.resolve({ current: { tempC: 12, weatherCode: 61 }, maxPrecipMm: 2 + lat, peakRateMmH: 3 }),
+    );
+    getSnowDirect.mockImplementation((lat: number) =>
+      Promise.resolve({ snowDepthCm: 30, freshSnow7dCm: 5 + lat, days: [], tempMax: -2, tempMin: -8, weatherCode: 71, windSpeed: 15, windGustMax: 40, freezingLevelM: 1200, isDay: true, elevationM: 1500 }),
     );
   });
 
@@ -131,5 +135,21 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="heavy-rain-europe"');
     expect(html).toContain("data-ranking");
     expect(html).toContain("How heavy rain is measured"); // explainer
+  });
+
+  it("renders the snow-alps topic (snow fan-out) with explainer (en)", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "snow-alps", lang: "en" }));
+    expect(html).toContain('data-topic="snow-alps"');
+    expect(html).toContain("data-ranking");
+    expect(html).toContain("Fresh snow and why it matters"); // explainer
+  });
+
+  it("renders the UV topic (brief uvIndexMax) with band legend + explainer (en + de)", async () => {
+    const en = renderToStaticMarkup(await WeatherNewsView({ slug: "uv-index-europe", lang: "en" }));
+    expect(en).toContain('data-topic="uv-index-europe"');
+    expect(en).toContain("data-ranking");
+    expect(en).toContain("What the UV index tells you");
+    const de = renderToStaticMarkup(await WeatherNewsView({ slug: "uv-index-europe", lang: "de" }));
+    expect(de).toContain("Was der UV-Index aussagt");
   });
 });

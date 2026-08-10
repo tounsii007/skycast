@@ -25,6 +25,7 @@ import { NEWS_EXTRA_LOCALES } from "./news-extra-locales";
 import { NEWS_EXTRA_2_LOCALES } from "./news-extra-2";
 import { NEWS_EXTRA_3_LOCALES } from "./news-extra-3";
 import { NEWS_EXTRA_4_LOCALES } from "./news-extra-4";
+import { NEWS_EXTRA_5_LOCALES } from "./news-extra-5";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -3937,6 +3938,9 @@ for (const [lang, m] of Object.entries(NEWS_EXTRA_3_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 for (const [lang, m] of Object.entries(NEWS_EXTRA_4_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+for (const [lang, m] of Object.entries(NEWS_EXTRA_5_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 
