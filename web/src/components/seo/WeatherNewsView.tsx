@@ -3,11 +3,22 @@ import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cityPath } from "@/lib/seo/place-format";
-import { topCitiesOf } from "@/lib/db/seo";
+import { topCitiesOf, citiesInRegion } from "@/lib/db/seo";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
+import {
+  BUNDESLAND_SLUGS,
+  BUNDESLAND_TOPICS,
+  bundeslandCopy,
+  getBundeslandTopic,
+  hasBundeslandNewsLocale,
+  isBundeslandNewsSlug,
+  nationalCounterpart,
+  siblingBundesland,
+  type BundeslandTopic,
+} from "@/lib/seo/bundesland-news";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
@@ -40,17 +51,36 @@ export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "storm-ge
 // Topic → ps() key prefix (shared by metadata, chrome and the "More news" labels).
 const TOPIC_KEY: Record<NewsTopic, string> = { weather: "news.weather", "heatwave-europe": "news.heat", "storm-germany": "news.storm" };
 
+// Every routable /weather-news slug — the national topics PLUS the per-Bundesland storm/heat
+// rankings. Used by generateStaticParams in both the root and the /<lang> twin.
+export const ALL_NEWS_SLUGS: string[] = [...NEWS_TOPICS, ...BUNDESLAND_SLUGS];
+
 export function isNewsTopic(s: string): s is NewsTopic {
   return s === "weather" || s === "heatwave-europe" || s === "storm-germany";
+}
+
+/** Any recognised /weather-news slug (national topic or Bundesland topic). */
+export function isAnyNewsSlug(s: string): boolean {
+  return isNewsTopic(s) || isBundeslandNewsSlug(s);
 }
 
 /** Can the topic's live ranking be built (≥5 cities with data)? Drives the thin-content gate so a
  *  data topic whose upstream is down (only the "Explore" fallback renders) is not indexed. Reuses
  *  the SAME getBriefsDirect the render awaits (Next fetch memoization → shared, no extra round trip). */
-async function newsDataAvailable(slug: NewsTopic): Promise<boolean> {
+/** A Bundesland's cities: the English-named admin1 region, falling back to the German-named slug when
+ *  the store keyed the state natively (so the ranking self-corrects without a code change). */
+async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType<typeof citiesInRegion>>> {
+  const primary = await citiesInRegion("DE", bl.regionSlug, 30);
+  if (primary.length || !bl.regionSlugAlt) return primary;
+  return citiesInRegion("DE", bl.regionSlugAlt, 30);
+}
+
+async function newsDataAvailable(slug: string): Promise<boolean> {
   try {
-    const points =
-      slug === "heatwave-europe"
+    const bl = getBundeslandTopic(slug);
+    const points = bl
+      ? (await bundeslandCities(bl)).map((c) => ({ lat: c.lat, lon: c.lon }))
+      : slug === "heatwave-europe"
         ? EUROPE_CITIES.map((c) => ({ lat: c.lat, lon: c.lon }))
         : slug === "storm-germany"
           ? (await topCitiesOf("DE", 30)).map((c) => ({ lat: c.lat, lon: c.lon }))
@@ -66,27 +96,36 @@ async function newsDataAvailable(slug: NewsTopic): Promise<boolean> {
  *  pages emit a gated hreflang cluster; an untranslated language canonicalises onto the English URL.
  *  The generic "weather" topic (no live ranking) and a data-down topic are noindex,follow. */
 export async function weatherNewsMetadata(slug: string, lang: PageLang): Promise<Metadata> {
-  if (!isNewsTopic(slug)) return { title: "Weather news — not found" };
+  if (!isAnyNewsSlug(slug)) return { title: "Weather news — not found" };
+  const bl = getBundeslandTopic(slug);
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
-  const title = p(`${TOPIC_KEY[slug]}.metaTitle`);
-  const description = p(`${TOPIC_KEY[slug]}.metaDesc`);
+  // Bundesland topics carry self-contained copy (only en + de authored); national topics route
+  // through ps(). The per-topic hreflang/translation gate differs accordingly: a Bundesland page
+  // advertises exactly en + de + x-default, a national page the full news-locale cluster.
+  const hasLocale = bl ? hasBundeslandNewsLocale : hasNewsLocale;
+  const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
+  const description = bl ? bundeslandCopy(bl, lang).metaDesc : p(`${TOPIC_KEY[slug as NewsTopic]}.metaDesc`);
+  const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
   const enPath = `/weather-news/${slug}`;
-  const translated = lang !== "en" && hasNewsLocale(lang);
+  const translated = lang !== "en" && hasLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(title, "", (translated ? lang : "en"), title, undefined, p("news.weather.label"));
+  const images = ogCityImage(title, "", (translated ? lang : "en"), title, undefined, ogLabel);
+  // "weather" is the only never-rankable topic (generic hub, no live ranking). Bundesland + the two
+  // national data topics are indexable once their live ranking clears the ≥5-city gate.
   const rankable = slug !== "weather" && (SKIP_DETAIL_PRERENDER || (await newsDataAvailable(slug)));
   return {
     robots: rankable ? undefined : { index: false, follow: true },
     title,
     description,
-    alternates: rankable ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasNewsLocale) } : { canonical },
+    alternates: rankable ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasLocale) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
 export async function WeatherNewsView({ slug, lang }: { slug: string; lang: PageLang }) {
-  if (!isNewsTopic(slug)) notFound();
+  if (!isAnyNewsSlug(slug)) notFound();
+  const bl = getBundeslandTopic(slug);
   const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
   const rtl = isRtlLang(lang);
@@ -94,12 +133,30 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   // The English root keeps its client-localized hero (app language); the /<lang> twin forces the
   // hero + ranking into `lang` at SSR so crawlers see localized content.
   const heroLang = lang === "en" ? undefined : lang;
-  const title = p(`${TOPIC_KEY[slug]}.metaTitle`);
+  // A `storm` ranking sorts by wind; a `heat` ranking by temperature. Both the national storm-germany
+  // and every Bundesland storm topic are wind-metric.
+  const isWind = slug === "storm-germany" || bl?.kind === "storm";
+  // Title + lead + OG label come from the Bundesland config for a state topic, else from ps().
+  const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
+  const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
 
   type Row = { name: string; temp: number; tempMax: number; tempMin: number; wind: number; code: number; href?: string };
   let ranked: Row[] = [];
-  let lead = p(`${TOPIC_KEY[slug]}.metaDesc`);
-  if (slug === "heatwave-europe") {
+  let lead = bl ? bundeslandCopy(bl, lang).lead({}) : p(`${TOPIC_KEY[slug as NewsTopic]}.metaDesc`);
+  if (bl) {
+    // Per-Bundesland ranking: the state's most-populous cities, sorted by the topic's metric.
+    const cities = await bundeslandCities(bl);
+    try {
+      const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+      ranked = cities.map((c, i) => {
+        const b = briefs[i];
+        return b ? { name: c.name, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, code: b.weatherCode, href: cityPath(c) } : null;
+      }).filter((x): x is NonNullable<typeof x> => x !== null).sort((a, b) => (isWind ? b.wind - a.wind : b.temp - a.temp));
+    } catch {
+      ranked = [];
+    }
+    if (ranked[0]) lead = bundeslandCopy(bl, lang).lead({ city: ranked[0].name, value: isWind ? ranked[0].wind : ranked[0].temp, count: ranked.length });
+  } else if (slug === "heatwave-europe") {
     try {
       const briefs = await getBriefsDirect(EUROPE_CITIES.map((c) => ({ lat: c.lat, lon: c.lon })));
       ranked = EUROPE_CITIES.map((c, i) => {
@@ -126,7 +183,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   const nowIso = new Date().toISOString();
   const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
-  const topicImage = ogCityImage(title, "", (heroLang ?? "en"), title, undefined, p("news.weather.label"))[0].url;
+  const topicImage = ogCityImage(title, "", (heroLang ?? "en"), title, undefined, ogLabel)[0].url;
   const ld = jsonLdScript([
     trailLd([{ name: p("news.crumbHome"), url: prefix || "/" }, { name: p("news.crumb"), url: `${prefix}/weather-news/${slug}` }]),
     {
@@ -143,7 +200,11 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
     },
   ]);
-  const isWind = slug === "storm-germany";
+
+  // Onward links (the "More weather news" cluster). A Bundesland page links up to its national
+  // counterpart, across to the same-kind sibling states, and over to its own other-metric twin; a
+  // national data topic links down to the matching-kind Bundesland pages plus the other nationals.
+  const moreLinks = buildMoreLinks(slug, bl, lang);
 
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -182,11 +243,42 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
         <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {NEWS_TOPICS.filter((tp) => tp !== slug).map((tp) => (
-            <Link key={tp} href={`${prefix}/weather-news/${tp}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p(`${TOPIC_KEY[tp]}.label`)}</Link>
+          {moreLinks.map((l) => (
+            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{l.label}</Link>
           ))}
         </div>
       </section>
     </div>
   );
+}
+
+/** The "More weather news" onward links for `slug`, as {slug,label} in the render language.
+ *  National-topic labels come from ps(); Bundesland labels from the Bundesland config. */
+function buildMoreLinks(
+  slug: string,
+  bl: BundeslandTopic | undefined,
+  lang: PageLang,
+): Array<{ slug: string; label: string }> {
+  const p = (k: string) => ps(lang, k);
+  const nationalLabel = (tp: NewsTopic) => p(`${TOPIC_KEY[tp]}.label`);
+  const links: Array<{ slug: string; label: string }> = [];
+  if (bl) {
+    // Bundesland page → national counterpart, same-kind siblings, own other-metric twin.
+    const nat = nationalCounterpart(bl.kind) as NewsTopic;
+    links.push({ slug: nat, label: nationalLabel(nat) });
+    for (const s of siblingBundesland(bl)) links.push({ slug: s.slug, label: bundeslandCopy(s, lang).label });
+    const twin = getBundeslandTopic(`${bl.kind === "storm" ? "heatwave" : "storm"}-${bl.slug.replace(/^(storm|heatwave)-/, "")}`);
+    if (twin) links.push({ slug: twin.slug, label: bundeslandCopy(twin, lang).label });
+    return links;
+  }
+  // National topic → the other national topics, plus the matching-kind Bundesland pages (storm-germany
+  // → the state storm rankings; heatwave-europe → the state heat rankings). "weather" gets nationals only.
+  for (const tp of NEWS_TOPICS) if (tp !== slug) links.push({ slug: tp, label: nationalLabel(tp) });
+  const kind = slug === "storm-germany" ? "storm" : slug === "heatwave-europe" ? "heat" : null;
+  if (kind) {
+    for (const t of BUNDESLAND_TOPICS.filter((t) => t.kind === kind)) {
+      links.push({ slug: t.slug, label: bundeslandCopy(t, lang).label });
+    }
+  }
+  return links;
 }

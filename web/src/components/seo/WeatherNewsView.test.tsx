@@ -9,8 +9,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 // native copy in de, and RTL in ar.
 
 const topCitiesOf = vi.hoisted(() => vi.fn());
+const citiesInRegion = vi.hoisted(() => vi.fn());
 const getBriefsDirect = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/db/seo", () => ({ topCitiesOf }));
+vi.mock("@/lib/db/seo", () => ({ topCitiesOf, citiesInRegion }));
 vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
@@ -25,13 +26,14 @@ vi.mock("@/app/weather-news/[slug]/NewsRanking", () => ({
   NewsRanking: ({ rows, lang }: { rows: unknown[]; lang?: string }) => <div data-ranking data-rows={rows.length} data-lang={lang ?? "auto"} />,
 }));
 
-const { WeatherNewsView } = await import("./WeatherNewsView");
+const { WeatherNewsView, weatherNewsMetadata } = await import("./WeatherNewsView");
 
 const brief = (temp: number, wind: number) => ({ temperature: temp, tempMax: temp + 3, tempMin: temp - 4, windSpeed: wind, precipProbMax: 10, weatherCode: 0 });
 
 describe("WeatherNewsView", () => {
   beforeEach(() => {
     topCitiesOf.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
+    citiesInRegion.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
     getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
   });
 
@@ -65,5 +67,55 @@ describe("WeatherNewsView", () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-europe", lang: "ar" }));
     expect(html).toContain('dir="rtl"');
     expect(html).toContain('data-lang="ar"');
+  });
+
+  it("renders a per-Bundesland storm ranking scoped to the state's region", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-hessen", lang: "en" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "hesse", 30); // scoped to Hesse, not all of DE
+    expect(html).toContain('data-topic="storm-hessen"'); // hero mounted for the Bundesland topic
+    expect(html).toContain("data-ranking"); // live ranking present (data-backed)
+    // Onward links: rolls up to the national topic, across to a sibling state, over to its heat twin.
+    expect(html).toContain("Storms in Germany");
+    expect(html).toContain("Storms in Bavaria");
+    expect(html).toContain("Heatwave in Hesse");
+  });
+
+  it("forces a Bundesland page into `de` on the /de twin", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-bayern", lang: "de" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "bavaria", 30);
+    expect(html).toContain('data-topic="heatwave-bayern"');
+    expect(html).toContain('data-lang="de"');
+  });
+
+  it("falls back to the German region slug when the English one has no cities", async () => {
+    citiesInRegion.mockResolvedValueOnce([]); // primary "saxony" empty → try the German-named slug
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-sachsen", lang: "en" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "saxony", 30);
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "sachsen", 30); // fallback kicked in
+    expect(html).toContain("data-ranking"); // ranking still rendered from the fallback region
+  });
+});
+
+describe("weatherNewsMetadata — Bundesland topics", () => {
+  beforeEach(() => {
+    citiesInRegion.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
+    getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
+  });
+
+  it("uses the state's own copy and advertises only en + de + x-default", async () => {
+    const meta = await weatherNewsMetadata("storm-nrw", "en");
+    expect(meta.title).toBe("Storms in North Rhine-Westphalia — the windiest cities live");
+    expect(meta.robots).toBeUndefined(); // data-backed → indexable
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["de", "en", "x-default"]);
+    expect(langs.de).toContain("/de/weather-news/storm-nrw");
+  });
+
+  it("noindexes a Bundesland topic whose region has fewer than 5 cities with data", async () => {
+    citiesInRegion.mockResolvedValue([{ name: "Berlin", lat: 52.5, lon: 13.4 }]); // city-state → thin
+    getBriefsDirect.mockResolvedValue([brief(24, 12)]);
+    const meta = await weatherNewsMetadata("storm-berlin", "en");
+    expect(meta.robots).toEqual({ index: false, follow: true });
+    expect(meta.alternates?.languages).toBeUndefined(); // no hreflang cluster on a noindex page
   });
 });

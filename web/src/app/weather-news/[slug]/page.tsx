@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
-import { NEWS_TOPICS, WeatherNewsView, weatherNewsMetadata } from "@/components/seo/WeatherNewsView";
+import { ALL_NEWS_SLUGS, WeatherNewsView, weatherNewsMetadata } from "@/components/seo/WeatherNewsView";
 
 export const revalidate = 3600;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return NEWS_TOPICS.map((slug) => ({ slug }));
+  return ALL_NEWS_SLUGS.map((slug) => ({ slug }));
 }
 
 interface Props {
