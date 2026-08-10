@@ -689,6 +689,20 @@ const EN: Record<string, string> = {
   "news.storm.metaDesc": "Tracking stormy weather across Germany: the windiest and wettest cities right now, live and updated hourly.",
   "news.storm.label": "Storms in Germany",
   "news.storm.lead": "The windiest German city right now is {city} at {value} km/h. Here is the live wind & rain ranking across {count} German cities, updated hourly.",
+  "news.cold.metaTitle": "Cold Snap in Europe — Live Temperatures",
+  "news.cold.metaDesc": "Tracking the current cold across Europe: the coldest cities right now, live and updated hourly.",
+  "news.cold.label": "Cold Snap in Europe",
+  "news.cold.lead": "Europe's coldest major city right now is {city} at {value} °C. Here is the live cold ranking across {count} European cities, updated hourly.",
+  // Distribution diagram (generic, metric-agnostic — one pair reused by every ranking topic).
+  "news.dist.title": "Live distribution",
+  "news.dist.caption": "Where each of the {count} tracked cities sits on the scale right now — the leader is highlighted.",
+  // Per-topic explainer prose (the educational paragraph under the ranking).
+  "news.heat.explainTitle": "What counts as a heatwave?",
+  "news.heat.explainBody": "A heatwave is a prolonged spell of unusually hot weather — typically several days above the local seasonal norm. The danger comes less from one hot afternoon than from warm nights that never let the body cool down, so the elderly, the very young and outdoor workers are most exposed. Stay hydrated, avoid the midday sun and check on vulnerable neighbours during a hot spell.",
+  "news.cold.explainTitle": "What is a cold snap?",
+  "news.cold.explainBody": "A cold snap is a sudden, short-lived plunge into unusually cold weather, often driven by Arctic air spilling south when the polar vortex weakens. Wind chill makes it feel colder still, raising the risk of frostbite and hypothermia and straining heating and power grids. Dress in layers, keep pipes from freezing and limit time outdoors when the wind chill turns severe.",
+  "news.storm.explainTitle": "How these storms are ranked",
+  "news.storm.explainBody": "This ranking sorts German cities by their current sustained wind speed — the clearest live signal of a passing storm or gale. Gusts can briefly run far higher than the sustained value shown, so treat a high ranking as a cue to secure loose objects, avoid exposed routes and check official warnings. Wind rarely arrives alone: heavy rain and falling temperatures often follow the same front.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",

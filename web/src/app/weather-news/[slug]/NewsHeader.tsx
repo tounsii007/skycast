@@ -2,7 +2,17 @@
 
 import { useLocale } from "@/lib/i18n";
 
-export type NewsTopic = "weather" | "heatwave-europe" | "storm-germany";
+export type NewsTopic =
+  | "weather"
+  | "heatwave-europe"
+  | "cold-snap-europe"
+  | "storm-germany"
+  | "air-quality-europe"
+  | "sahara-dust-europe"
+  | "pollen-germany"
+  | "heavy-rain-europe"
+  | "snow-alps"
+  | "uv-index-europe";
 export interface NewsLead {
   city?: string;
   value?: number;
@@ -13,9 +23,11 @@ const round = (n: number) => Math.round(n);
 
 type Entry = { title: string; lead: (d: NewsLead) => string };
 
-// Localized H1 + lead. SSR renders the en fallback (good for crawlers); the client
-// localizes to the app language via useLocale (locale is an object → .code).
-const NEWS_I18N: Record<NewsTopic, Record<string, Entry>> = {
+// Localized H1 + lead. SSR renders the en fallback (good for crawlers); the client localizes to the
+// app language via useLocale (locale is an object → .code). Keyed by string (not the full NewsTopic
+// union) so a topic can ship one iteration at a time without the map having to be total — a LIVE
+// topic always has its entry; the component falls back through en → weather if one is ever missing.
+const NEWS_I18N: Record<string, Record<string, Entry>> = {
   weather: {
     en: { title: "Weather News & Live Conditions", lead: () => "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio." },
     de: { title: "Wetter-News & Live-Bedingungen", lead: () => "Das aktuellste Live-Wetter weltweit — aktuelle Extreme, Ranglisten und interaktive Karten von Weathervio." },
@@ -80,6 +92,10 @@ const NEWS_I18N: Record<NewsTopic, Record<string, Entry>> = {
     lt: { title: "Karščio banga Europoje — tiesioginės temperatūros", lead: (d: NewsLead) => d.city ? `Šiuo metu karščiausias didelis Europos miestas yra ${d.city} (${round(d.value!)}°C). Štai tiesioginis karščio reitingas ${d.count} Europos miestuose, atnaujinamas kas valandą.` : "Stebime dabartinį karštį visoje Europoje — karščiausi miestai šiuo metu, tiesiogiai ir atnaujinami kas valandą." },
     fa: { title: "موج گرما در اروپا — دمای زنده", lead: (d: NewsLead) => d.city ? `گرم‌ترین کلان‌شهر اروپا در این لحظه ${d.city} با ${round(d.value!)}°C است. در ادامه رتبه‌بندی زنده گرما در ${d.count} شهر اروپایی را می‌بینید که هر ساعت به‌روزرسانی می‌شود.` : "پیگیری گرمای کنونی در سراسر اروپا — گرم‌ترین شهرها در این لحظه، زنده و به‌روزرسانی‌شده در هر ساعت." },
   },
+  "cold-snap-europe": {
+    en: { title: "Cold Snap in Europe — Live Temperatures", lead: (d: NewsLead) => d.city ? `Europe's coldest major city right now is ${d.city} at ${round(d.value!)}°C. Here is the live cold ranking across ${d.count} European cities, updated hourly.` : "Tracking the current cold across Europe — the coldest cities right now, live and updated hourly." },
+    de: { title: "Kältewelle in Europa — Live-Temperaturen", lead: (d: NewsLead) => d.city ? `Die kälteste Großstadt Europas ist gerade ${d.city} mit ${round(d.value!)}°C. Hier die Live-Kälte-Rangliste über ${d.count} europäische Städte, stündlich aktualisiert.` : "Die aktuelle Kälte in Europa im Blick — die kältesten Städte gerade jetzt, live und stündlich aktualisiert." },
+  },
   "storm-germany": {
     en: { title: "Storms in Germany — Live Wind & Rain", lead: (d: NewsLead) => d.city ? `The windiest German city right now is ${d.city} at ${round(d.value!)} km/h. Here is the live wind & rain ranking across ${d.count} German cities, updated hourly.` : "Tracking stormy weather across Germany — the windiest cities right now, live and updated hourly." },
     de: { title: "Stürme in Deutschland — Live Wind & Regen", lead: (d: NewsLead) => d.city ? `Die windigste deutsche Stadt ist gerade ${d.city} mit ${round(d.value!)} km/h. Hier die Live-Wind-Rangliste über ${d.count} deutsche Städte, stündlich aktualisiert.` : "Stürmisches Wetter in Deutschland im Blick — die windigsten Städte gerade jetzt, live und stündlich aktualisiert." },
@@ -139,7 +155,8 @@ export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic; lead: News
   // (the English root) we localize to the app language on the client via useLocale.
   const { locale } = useLocale();
   const code = lang ?? locale.code;
-  const entry = NEWS_I18N[topic][code] ?? NEWS_I18N[topic].en;
+  const t = NEWS_I18N[topic] ?? NEWS_I18N.weather;
+  const entry = t[code] ?? t.en ?? NEWS_I18N.weather.en;
   return (
     <header>
       <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>

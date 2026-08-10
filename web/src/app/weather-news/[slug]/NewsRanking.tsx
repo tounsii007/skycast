@@ -4,27 +4,46 @@ import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
-import { tempColor } from "@/lib/units";
-
-const windColor = (w: number) => (w >= 50 ? ACCENTS.bad : w >= 35 ? ACCENTS.warn : w >= 20 ? ACCENTS.mod : ACCENTS.teal);
+import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
 
 export interface NewsRow {
   name: string;
-  temp: number;
-  tempMax: number;
-  tempMin: number;
-  wind: number;
-  code: number;
+  value: number; // the ranked + displayed metric value (°C / km/h / AQI / grains / µg/m³ / mm / cm / UV)
+  temp?: number;
+  tempMax?: number;
+  tempMin?: number;
+  wind?: number;
+  code?: number;
   href?: string;
 }
 
 const round = (n: number) => Math.round(n);
 
-// Localized column headers + section title (the live values themselves localize via
-// conditionLabel; numbers are locale-independent).
-const H: Record<string, { rank: string; city: string; cond: string; hilo: string; wind: string; temp: string; hottest: string; windiest: string }> = {
-  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now" },
-  de: { rank: "#", city: "Stadt", cond: "Wetter", hilo: "Höchst / Tief", wind: "Wind", temp: "Jetzt", hottest: "Heißeste Städte gerade jetzt", windiest: "Windigste Städte gerade jetzt" },
+// Localized column headers + per-metric section title & value-column header. Column headers (the
+// live condition/hi-lo/wind values themselves) localize via conditionLabel; numbers are
+// locale-independent. The per-metric `section*`/`vh*` fields are OPTIONAL: a language that has not
+// been translated for a newer metric falls back to English (H.en), so a topic never renders a blank
+// heading. `temp`/`wind` double as the value header for heat|cold / wind.
+type HEntry = {
+  rank: string; city: string; cond: string; hilo: string; wind: string; temp: string;
+  hottest: string; windiest: string;
+  coldest?: string; mostPolluted?: string; dustiest?: string; highestPollen?: string; wettest?: string; snowiest?: string; highestUv?: string;
+  vhPollen?: string; vhRain?: string; vhSnow?: string;
+};
+
+// metric → which HEntry field supplies the ranking section title.
+const SECTION: Record<NewsMetric, keyof HEntry> = {
+  heat: "hottest", cold: "coldest", wind: "windiest", aqi: "mostPolluted", dust: "dustiest", pollen: "highestPollen", rain: "wettest", snow: "snowiest", uv: "highestUv",
+};
+// metric → value-column header. UV/AQI/PM10 are universal tokens (no translation); the rest map to a
+// localized field.
+const VHEAD: Record<NewsMetric, keyof HEntry | string> = {
+  heat: "temp", cold: "temp", wind: "wind", uv: "UV", aqi: "AQI", dust: "PM10", pollen: "vhPollen", rain: "vhRain", snow: "vhSnow",
+};
+
+const H: Record<string, HEntry> = {
+  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now", coldest: "Coldest cities right now", mostPolluted: "Most polluted cities right now", dustiest: "Dustiest cities right now", highestPollen: "Highest pollen right now", wettest: "Wettest cities right now", snowiest: "Deepest fresh snow right now", highestUv: "Strongest UV right now", vhPollen: "Pollen", vhRain: "Rain", vhSnow: "Fresh" },
+  de: { rank: "#", city: "Stadt", cond: "Wetter", hilo: "Höchst / Tief", wind: "Wind", temp: "Jetzt", hottest: "Heißeste Städte gerade jetzt", windiest: "Windigste Städte gerade jetzt", coldest: "Kälteste Städte gerade jetzt", mostPolluted: "Am stärksten belastete Städte", dustiest: "Staubigste Städte gerade jetzt", highestPollen: "Höchste Pollenbelastung jetzt", wettest: "Nasseste Städte gerade jetzt", snowiest: "Tiefster Neuschnee gerade jetzt", highestUv: "Stärkste UV-Strahlung jetzt", vhPollen: "Pollen", vhRain: "Regen", vhSnow: "Neu" },
   es: { rank: "#", city: "Ciudad", cond: "Tiempo", hilo: "Máx / Mín", wind: "Viento", temp: "Ahora", hottest: "Ciudades más calurosas ahora", windiest: "Ciudades más ventosas ahora" },
   fr: { rank: "#", city: "Ville", cond: "Temps", hilo: "Max / Min", wind: "Vent", temp: "Actuel", hottest: "Villes les plus chaudes maintenant", windiest: "Villes les plus venteuses maintenant" },
   it: { rank: "#", city: "Città", cond: "Meteo", hilo: "Max / Min", wind: "Vento", temp: "Ora", hottest: "Città più calde in questo momento", windiest: "Città più ventose in questo momento" },
@@ -63,39 +82,50 @@ Object.assign(H, {
   vi: { rank: "#", city: "Thành phố", cond: "Thời tiết", hilo: "Cao / Thấp", wind: "Gió", temp: "Hiện tại", hottest: "Thành phố nóng nhất lúc này", windiest: "Thành phố gió mạnh nhất lúc này" },
 });
 
-export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "heat" | "wind"; lang?: string }) {
+export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: NewsMetric; lang?: string }) {
   // `lang` (passed by the /<lang> SEO twin) forces SSR into that language for crawlers; without it
   // (the English root) we localize to the app language on the client via useLocale.
   const { locale } = useLocale();
   const lc = lang ?? locale.code;
   const h = H[lc] ?? H.en;
-  const isWind = metric === "wind";
-  // Extreme thresholds trigger the red, blinking alarm.
-  const alarm = (r: NewsRow) => (isWind ? r.wind >= 50 : r.temp >= 33);
+  const cfg = METRIC_CFG[metric];
+  const section = (h[SECTION[metric]] as string | undefined) ?? (H.en[SECTION[metric]] as string) ?? h.hottest;
+  const vhKey = VHEAD[metric];
+  // A VHEAD entry is either a universal token (UV/AQI/PM10 — used verbatim) or an HEntry field name.
+  // Test against the canonical H.en so an untranslated language still resolves the field via English.
+  const isFieldHead = vhKey in H.en;
+  const valueHead = isFieldHead ? ((h[vhKey as keyof HEntry] as string | undefined) ?? (H.en[vhKey as keyof HEntry] as string)) : String(vhKey);
+
+  // Which secondary columns to render, driven by what the metric's data actually carries.
+  const showCond = rows.some((r) => r.code != null);
+  const showHilo = rows.some((r) => r.tempMax != null);
+  const showWind = metric !== "wind" && rows.some((r) => r.wind != null); // for a wind ranking the lead column already IS wind
+
   // Bar domain for the lead-value column (so the ranking reads as a chart, not just numbers).
-  const vals = rows.map((r) => (isWind ? r.wind : r.temp));
+  const vals = rows.map((r) => r.value);
   const vMax = Math.max(...vals), vMin = Math.min(...vals);
-  const span = Math.max(1, vMax - vMin);
-  const barPct = (v: number) => 15 + ((v - vMin) / span) * 85;
+  const span = Math.max(1e-6, vMax - vMin);
+  // Cold ranks ascending → the leader is the LOW end, so fill the bar from the low side there.
+  const barPct = (v: number) => 15 + (cfg.dir === "asc" ? (vMax - v) / span : (v - vMin) / span) * 85;
 
   return (
-    <section className="overflow-hidden rounded-3xl glass" aria-label={isWind ? h.windiest : h.hottest}>
-      <h2 className="px-5 pb-1 pt-5 text-sm font-semibold text-ink">{isWind ? h.windiest : h.hottest}</h2>
+    <section className="overflow-hidden rounded-3xl glass" aria-label={section}>
+      <h2 className="px-5 pb-1 pt-5 text-sm font-semibold text-ink">{section}</h2>
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-[10px] uppercase tracking-wide text-ink-dim">
             <th className="py-2 pl-5 pr-2 font-semibold">{h.rank}</th>
             <th className="px-2 py-2 font-semibold">{h.city}</th>
-            <th className="hidden px-2 py-2 font-semibold sm:table-cell">{h.cond}</th>
-            <th className="hidden px-2 py-2 text-right font-semibold md:table-cell">{h.hilo}</th>
-            <th className="hidden px-2 py-2 text-right font-semibold sm:table-cell">{h.wind}</th>
-            <th className="py-2 pl-2 pr-5 text-right font-semibold">{isWind ? h.wind : h.temp}</th>
+            {showCond && <th className="hidden px-2 py-2 font-semibold sm:table-cell">{h.cond}</th>}
+            {showHilo && <th className="hidden px-2 py-2 text-right font-semibold md:table-cell">{h.hilo}</th>}
+            {showWind && <th className="hidden px-2 py-2 text-right font-semibold sm:table-cell">{h.wind}</th>}
+            <th className="py-2 pl-2 pr-5 text-right font-semibold">{valueHead}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => {
-            const lead = isWind ? `${round(r.wind)} km/h` : `${round(r.temp)}°C`;
-            const isAlarm = alarm(r);
+            const lead = cfg.fmt(r.value);
+            const isAlarm = cfg.alarm(r.value);
             // Podium colours for the top three, consistent with the best-weather rankings.
             const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
             return (
@@ -104,17 +134,17 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: "
                 <td className="px-2 py-2.5 font-medium text-ink">
                   {r.href ? <Link href={r.href} className="transition hover:underline">{r.name}</Link> : r.name}
                 </td>
-                <td className="hidden px-2 py-2.5 text-ink-dim sm:table-cell">{conditionLabel(weatherInfo(r.code).kind, lc)}</td>
-                <td className="hidden px-2 py-2.5 text-right tnum text-ink-soft md:table-cell">{round(r.tempMax)}° / {round(r.tempMin)}°</td>
-                <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{round(r.wind)} km/h</td>
+                {showCond && <td className="hidden px-2 py-2.5 text-ink-dim sm:table-cell">{r.code != null ? conditionLabel(weatherInfo(r.code).kind, lc) : "—"}</td>}
+                {showHilo && <td className="hidden px-2 py-2.5 text-right tnum text-ink-soft md:table-cell">{r.tempMax != null ? `${round(r.tempMax)}° / ${round(r.tempMin ?? r.tempMax)}°` : "—"}</td>}
+                {showWind && <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{r.wind != null ? `${round(r.wind)} km/h` : "—"}</td>}
                 <td className="py-2.5 pl-2 pr-5">
                   <div className="flex items-center justify-end gap-2">
                     <span className="relative hidden h-2 w-14 shrink-0 overflow-hidden rounded-full bg-veil-strong sm:block lg:w-20">
-                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(isWind ? r.wind : r.temp)}%`, background: isWind ? windColor(r.wind) : tempColor(r.temp) }} />
+                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(r.value)}%`, background: cfg.color(r.value) }} />
                     </span>
                     <span
                       className={`tnum w-16 text-right font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
-                      style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? (isWind ? ACCENTS.warn : ACCENTS.bad) : undefined }}
+                      style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? cfg.color(r.value) : undefined }}
                     >
                       {lead}
                     </span>
