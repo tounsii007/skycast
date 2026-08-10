@@ -22,6 +22,7 @@ import { OUTDOOR_LOCALES } from "./outdoor-locales";
 import { DIST_LOCALES } from "./dist-locales";
 import { NEWS_TOPICS_LOCALES } from "./news-topics-locales";
 import { NEWS_EXTRA_LOCALES } from "./news-extra-locales";
+import { NEWS_EXTRA_2_LOCALES } from "./news-extra-2";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -704,6 +705,48 @@ const EN: Record<string, string> = {
   "news.cold.explainBody": "A cold snap is a sudden, short-lived plunge into unusually cold weather, often driven by Arctic air spilling south when the polar vortex weakens. Wind chill makes it feel colder still, raising the risk of frostbite and hypothermia and straining heating and power grids. Dress in layers, keep pipes from freezing and limit time outdoors when the wind chill turns severe.",
   "news.storm.explainTitle": "How these storms are ranked",
   "news.storm.explainBody": "This ranking sorts German cities by their current sustained wind speed — the clearest live signal of a passing storm or gale. Gusts can briefly run far higher than the sustained value shown, so treat a high ranking as a cue to secure loose objects, avoid exposed routes and check official warnings. Wind rarely arrives alone: heavy rain and falling temperatures often follow the same front.",
+  // Air quality (Europe) — live US AQI ranking.
+  "news.aqi.metaTitle": "Air Quality in Europe — Live AQI Ranking",
+  "news.aqi.metaDesc": "Tracking air pollution across Europe: the cities with the worst air quality right now, live and updated hourly.",
+  "news.aqi.label": "Air Quality in Europe",
+  "news.aqi.lead": "Europe's most polluted major city right now is {city} with a US AQI of {value}. Here is the live air-quality ranking across {count} European cities, updated hourly.",
+  "news.aqi.explainTitle": "What the AQI number means",
+  "news.aqi.explainBody": "The Air Quality Index (AQI) turns several pollutants — fine particles, ozone, nitrogen dioxide and more — into one 0-to-500+ scale, where higher is worse. Values above 100 begin to affect sensitive groups, and above 150 the air is unhealthy for everyone, with fine particulate (PM2.5) usually the driver in cities. When the index climbs, limit strenuous outdoor exercise, keep windows closed and consider a well-fitted mask.",
+  // Saharan dust (Europe) — live desert-dust ranking.
+  "news.dust.metaTitle": "Saharan Dust over Europe — Live Tracker",
+  "news.dust.metaDesc": "Tracking Saharan dust across Europe: where desert dust is thickest right now, live and updated hourly.",
+  "news.dust.label": "Saharan Dust over Europe",
+  "news.dust.lead": "The dustiest major city in Europe right now is {city}, at {value} µg/m³ of desert dust. Here is the live Saharan-dust ranking across {count} European cities, updated hourly.",
+  "news.dust.explainTitle": "Where Saharan dust comes from",
+  "news.dust.explainBody": "Saharan dust is fine sand lifted high over North Africa and carried north by the wind, sometimes turning the sky milky and leaving a film on cars as \"blood rain\". Beyond the mess, thick dust raises particulate levels and can irritate the eyes, airways and lungs, especially for people with asthma or allergies. On heavy-dust days, sensitive groups should limit time outdoors and rinse dust off skin and surfaces afterwards.",
+  // Pollen (Germany) — live allergy-load ranking.
+  "news.pollen.metaTitle": "Pollen in Germany — Live Allergy Ranking",
+  "news.pollen.metaDesc": "Tracking the pollen count across Germany: where the allergy load is highest right now, live and updated hourly.",
+  "news.pollen.label": "Pollen in Germany",
+  "news.pollen.lead": "The highest pollen load in Germany right now is in {city}, at {value} grains/m³. Here is the live pollen ranking across {count} German cities, updated hourly.",
+  "news.pollen.explainTitle": "Reading the pollen count",
+  "news.pollen.explainBody": "The pollen count is the number of pollen grains in a cubic metre of air, combining the season's main triggers — grasses, birch, alder, mugwort and more. Even a moderate count can set off sneezing, itchy eyes and a runny nose in people with hay fever, and levels usually peak on warm, dry, breezy mornings. Rain briefly washes the air clean, so check the ranking before planning time outdoors and keep windows shut when it is high.",
+  // Heavy rain (Europe) — live nowcast precipitation ranking.
+  "news.rain.metaTitle": "Heavy Rain in Europe — Live Tracker",
+  "news.rain.metaDesc": "Tracking heavy rain across Europe: where it is pouring the hardest right now, live and updated hourly.",
+  "news.rain.label": "Heavy Rain in Europe",
+  "news.rain.lead": "The heaviest rain in Europe right now is in {city}, at {value} mm in the nowcast window. Here is the live rain ranking across {count} European cities, updated hourly.",
+  "news.rain.explainTitle": "How heavy rain is measured",
+  "news.rain.explainBody": "Rainfall is measured in millimetres — the depth the water would reach on flat ground — and a short burst of 10 mm or more can quickly overwhelm drains and turn roads into streams. This ranking reads the short-term nowcast, so it captures the downpour happening now rather than a daily total. When rain is intense, allow extra travel time, avoid fords and underpasses and keep clear of fast-rising streams.",
+  // Fresh snow (Alps) — live snowfall ranking.
+  "news.snow.metaTitle": "Fresh Snow in the Alps — Live Ranking",
+  "news.snow.metaDesc": "Tracking fresh snow across the Alps: which resorts are getting the most snow right now, live and updated hourly.",
+  "news.snow.label": "Fresh Snow in the Alps",
+  "news.snow.lead": "The most fresh snow in the Alps right now is at {city}, with {value} cm expected over the coming week. Here is the live snow ranking across {count} Alpine resorts, updated hourly.",
+  "news.snow.explainTitle": "Fresh snow and why it matters",
+  "news.snow.explainBody": "Fresh snow is the snowfall expected over the days ahead — the number skiers and boarders watch most closely for powder days. Heavy new snow also resets the mountain, though, temporarily raising the avalanche risk on and off the marked pistes until it settles and bonds. Check the local avalanche bulletin, stick to open runs after a big dump and carry the right gear if you head off-piste.",
+  // UV index (Europe) — live UV ranking.
+  "news.uv.metaTitle": "UV Index in Europe — Live Ranking",
+  "news.uv.metaDesc": "Tracking the UV index across Europe: where the sun is strongest right now, live and updated hourly.",
+  "news.uv.label": "UV Index in Europe",
+  "news.uv.lead": "The strongest UV in Europe right now is in {city}, at UV {value}. Here is the live UV ranking across {count} European cities, updated hourly.",
+  "news.uv.explainTitle": "What the UV index tells you",
+  "news.uv.explainBody": "The UV index rates the strength of the sun's ultraviolet radiation from 0 upward, and it is not the same as heat — a cool, clear day can still carry a high, skin-burning UV load. From index 3 sunburn becomes likely within minutes for fair skin, and 8 or above is very high, so cover up, seek shade around midday and reapply sunscreen. Snow, water and altitude all reflect and intensify UV, which is why mountains and beaches burn you fastest.",
   // Wind-vs-swell enrichment panel on a surf-break page.
   "surfspot.wind.heading": "Wind & swell",
   "surfspot.wind.speed": "Wind speed",
@@ -3883,6 +3926,9 @@ for (const [lang, m] of Object.entries(NEWS_TOPICS_LOCALES)) {
 // Per-iteration native weather-news copy for the 32 non-en/de languages (news-extra-locales.ts,
 // generated). Merged AFTER the base news dict so new topics augment each language's news.* keys.
 for (const [lang, m] of Object.entries(NEWS_EXTRA_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+for (const [lang, m] of Object.entries(NEWS_EXTRA_2_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

@@ -195,3 +195,40 @@ const NEWS_COLDEST: Record<string, string> = {
   tr: `Şu anda en soğuk şehirler`,
 };
 for (const [l, v] of Object.entries(NEWS_COLDEST)) if (H[l]) H[l].coldest = v;
+
+// GENERATED (topics: aqi, dust) — NewsRanking section titles + value headers (32 non-en/de langs).
+const NEWS_SECTION_2: Record<string, Partial<HEntry>> = {
+  nl: { mostPolluted: `Zwaarst vervuilde steden nu`, dustiest: `Stoffigste steden nu` },
+  sv: { mostPolluted: `Mest förorenade städerna nu`, dustiest: `Dammigaste städerna nu` },
+  da: { mostPolluted: `Mest forurenede byer nu`, dustiest: `Mest støvede byer nu` },
+  nb: { mostPolluted: `Mest forurensede byer nå`, dustiest: `Mest støvete byer nå` },
+  is: { mostPolluted: `Mest mengaðar borgir núna`, dustiest: `Rykugustu borgir núna` },
+  fr: { mostPolluted: `Villes les plus polluées maintenant`, dustiest: `Villes les plus poussiéreuses maintenant` },
+  es: { mostPolluted: `Ciudades más contaminadas ahora`, dustiest: `Ciudades más polvorientas ahora` },
+  it: { mostPolluted: `Città più inquinate adesso`, dustiest: `Città più polverose adesso` },
+  pt: { mostPolluted: `Cidades mais poluídas agora`, dustiest: `Cidades mais poeirentas agora` },
+  ro: { mostPolluted: `Cele mai poluate orașe acum`, dustiest: `Cele mai prăfuite orașe acum` },
+  ca: { mostPolluted: `Ciutats més contaminades ara`, dustiest: `Ciutats més polsegoses ara` },
+  pl: { mostPolluted: `Najbardziej zanieczyszczone miasta teraz`, dustiest: `Najbardziej zapylone miasta teraz` },
+  ru: { mostPolluted: `Самые загрязнённые города сейчас`, dustiest: `Самые запылённые города сейчас` },
+  uk: { mostPolluted: `Найзабрудненіші міста зараз`, dustiest: `Найзапиленіші міста зараз` },
+  cs: { mostPolluted: `Nejznečištěnější města právě teď`, dustiest: `Nejzaprášenější města právě teď` },
+  sk: { mostPolluted: `Najznečistenejšie mestá práve teraz`, dustiest: `Najzaprášenejšie mestá práve teraz` },
+  hr: { mostPolluted: `Najonečišćeniji gradovi sada`, dustiest: `Najprašniji gradovi sada` },
+  sl: { mostPolluted: `Najbolj onesnažena mesta zdaj`, dustiest: `Najbolj prašna mesta zdaj` },
+  bg: { mostPolluted: `Най-замърсените градове сега`, dustiest: `Най-запрашените градове сега` },
+  lt: { mostPolluted: `Labiausiai užteršti miestai dabar`, dustiest: `Dulkėčiausi miestai dabar` },
+  lv: { mostPolluted: `Piesārņotākās pilsētas tagad`, dustiest: `Putekļainākās pilsētas tagad` },
+  et: { mostPolluted: `Kõige saastunumad linnad praegu`, dustiest: `Kõige tolmusemad linnad praegu` },
+  fi: { mostPolluted: `Saastuneimmat kaupungit nyt`, dustiest: `Pölyisimmät kaupungit nyt` },
+  hu: { mostPolluted: `Legszennyezettebb városok most`, dustiest: `Legporosabb városok most` },
+  el: { mostPolluted: `Πιο επιβαρυμένες πόλεις τώρα`, dustiest: `Πιο σκονισμένες πόλεις τώρα` },
+  ja: { mostPolluted: `いま最も汚染がひどい都市`, dustiest: `いま最も砂ぼこりが多い都市` },
+  zh: { mostPolluted: `眼下污染最严重的城市`, dustiest: `眼下沙尘最重的城市` },
+  ko: { mostPolluted: `지금 오염이 가장 심한 도시`, dustiest: `지금 먼지가 가장 짙은 도시` },
+  vi: { mostPolluted: `Thành phố ô nhiễm nhất lúc này`, dustiest: `Thành phố nhiều bụi nhất lúc này` },
+  ar: { mostPolluted: `أكثر المدن تلوّثًا الآن`, dustiest: `أكثر المدن غبارًا الآن` },
+  fa: { mostPolluted: `آلوده‌ترین شهرها هم‌اکنون`, dustiest: `پرغبارترین شهرها هم‌اکنون` },
+  tr: { mostPolluted: `Şu an en kirli şehirler`, dustiest: `Şu an en tozlu şehirler` },
+};
+for (const [l, m] of Object.entries(NEWS_SECTION_2)) if (H[l]) Object.assign(H[l], m);

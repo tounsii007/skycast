@@ -54,7 +54,7 @@ export type NewsTopic =
   | "uv-index-europe";
 
 // LIVE topics (routed, prerendered, sitemapped). Order = display order in the "More news" cluster.
-export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany"];
+export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe"];
 
 type Geo = "europe" | "germany" | "alps";
 interface NewsDef {
@@ -149,9 +149,10 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
       rows = pool
         .map((_, i) => {
           const a = aq[i];
-          if (!a || a.pm10 == null || a.pm10 <= 0) return null;
+          // CAMS `dust` (desert-dust concentration) is truer to "Saharan dust" than total PM10.
+          if (!a || a.dust == null || a.dust <= 0) return null;
           const b = briefs[i];
-          return at(i, a.pm10, b ? wx(b) : {});
+          return at(i, a.dust, b ? wx(b) : {});
         })
         .filter((x): x is NewsRow => x !== null);
       break;

@@ -10,8 +10,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const topCitiesOf = vi.hoisted(() => vi.fn());
 const getBriefsDirect = vi.hoisted(() => vi.fn());
+const getAirBriefs = vi.hoisted(() => vi.fn());
+const getAirQualityDirect = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf }));
-vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect }));
+vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
 vi.mock("@/lib/seo/og-url", () => ({ ogCityImage: () => [{ url: "https://og.test/x.png" }] }));
@@ -33,6 +35,10 @@ describe("WeatherNewsView", () => {
   beforeEach(() => {
     topCitiesOf.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
     getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
+    getAirBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ usAqi: 40 + i * 5, pollen: 5 + i * 3 })));
+    getAirQualityDirect.mockImplementation((lat: number) =>
+      Promise.resolve({ time: "", aqi: 50, pm25: 10, pm10: 20 + lat, ozone: 0, no2: 0, so2: 0, co: 0, dust: 15 + lat, pollen: {} }),
+    );
   });
 
   it("renders chrome, hero, ranking and more-news for a data-backed topic (heatwave, en)", async () => {
@@ -85,5 +91,24 @@ describe("WeatherNewsView", () => {
   it("links the cold-snap sibling from the heatwave more-news cluster", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-europe", lang: "en" }));
     expect(html).toContain("Cold Snap in Europe"); // news.cold.label wired into the cluster
+  });
+
+  it("renders the air-quality topic (AQI batch) with explainer + band legend (en)", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "air-quality-europe", lang: "en" }));
+    expect(html).toContain('data-topic="air-quality-europe"');
+    expect(html).toContain("data-ranking");
+    expect(html).toContain("What the AQI number means"); // explainer
+  });
+
+  it("renders NATIVE air-quality explainer on the /de twin", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "air-quality-europe", lang: "de" }));
+    expect(html).toContain("Was der AQI-Wert bedeutet");
+  });
+
+  it("renders the Saharan-dust topic (per-point fan-out) with explainer (en)", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "sahara-dust-europe", lang: "en" }));
+    expect(html).toContain('data-topic="sahara-dust-europe"');
+    expect(html).toContain("data-ranking");
+    expect(html).toContain("Where Saharan dust comes from"); // explainer
   });
 });
