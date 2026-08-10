@@ -66,4 +66,24 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('dir="rtl"');
     expect(html).toContain('data-lang="ar"');
   });
+
+  it("renders the cold-snap topic with distribution diagram + explainer (en)", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "cold-snap-europe", lang: "en" }));
+    expect(html).toContain('data-topic="cold-snap-europe"');
+    expect(html).toContain("data-ranking"); // data-backed → ranking present
+    expect(html).toContain("Live distribution"); // NewsDistribution diagram heading
+    expect(html).toContain("What is a cold snap?"); // explainer title (server-rendered prose)
+  });
+
+  it("renders NATIVE cold-snap explainer on the /de twin", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "cold-snap-europe", lang: "de" }));
+    expect(html).toContain('data-lang="de"');
+    expect(html).toContain("Was ist eine Kältewelle?"); // explainer title in German
+    expect(html).toContain("Live-Verteilung"); // diagram heading in German
+  });
+
+  it("links the cold-snap sibling from the heatwave more-news cluster", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-europe", lang: "en" }));
+    expect(html).toContain("Cold Snap in Europe"); // news.cold.label wired into the cluster
+  });
 });

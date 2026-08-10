@@ -21,6 +21,7 @@ import { WEATHER_RECORDS_LOCALES } from "./weather-records-locales";
 import { OUTDOOR_LOCALES } from "./outdoor-locales";
 import { DIST_LOCALES } from "./dist-locales";
 import { NEWS_TOPICS_LOCALES } from "./news-topics-locales";
+import { NEWS_EXTRA_LOCALES } from "./news-extra-locales";
 import { FLOOD_HYDRO_LOCALES } from "./locales/flood-hydro-locales";
 import { FLOOD_RIVER_LOCALES } from "./locales/flood-river-locales";
 import { FLOOD_FAN_LOCALES } from "./locales/flood-fan-locales";
@@ -3876,6 +3877,12 @@ for (const [lang, m] of Object.entries(DIST_LOCALES)) {
 
 // Native weather-news chrome/metadata copy (news.*) per language (news-topics-locales.ts).
 for (const [lang, m] of Object.entries(NEWS_TOPICS_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Per-iteration native weather-news copy for the 32 non-en/de languages (news-extra-locales.ts,
+// generated). Merged AFTER the base news dict so new topics augment each language's news.* keys.
+for (const [lang, m] of Object.entries(NEWS_EXTRA_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 

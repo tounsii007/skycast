@@ -158,3 +158,40 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
     </section>
   );
 }
+
+// cold-snap-europe section title per language (merged into H).
+const NEWS_COLDEST: Record<string, string> = {
+  nl: `Koudste steden op dit moment`,
+  sv: `Kallaste städerna just nu`,
+  da: `Koldeste byer lige nu`,
+  nb: `Kaldeste byer akkurat nå`,
+  is: `Köldustu borgirnar núna`,
+  fr: `Villes les plus froides en ce moment`,
+  es: `Ciudades más frías ahora mismo`,
+  it: `Città più fredde in questo momento`,
+  pt: `Cidades mais frias neste momento`,
+  ro: `Cele mai reci orașe chiar acum`,
+  ca: `Ciutats més fredes ara mateix`,
+  pl: `Najzimniejsze miasta teraz`,
+  ru: `Самые холодные города прямо сейчас`,
+  uk: `Найхолодніші міста просто зараз`,
+  cs: `Nejchladnější města právě teď`,
+  sk: `Najchladnejšie mestá práve teraz`,
+  hr: `Najhladniji gradovi upravo sada`,
+  sl: `Najhladnejša mesta prav zdaj`,
+  bg: `Най-студени градове точно сега`,
+  lt: `Šalčiausi miestai dabar`,
+  lv: `Aukstākās pilsētas tieši tagad`,
+  et: `Külmimad linnad just praegu`,
+  fi: `Kylmimmät kaupungit juuri nyt`,
+  hu: `A leghidegebb városok most`,
+  el: `Οι πιο κρύες πόλεις αυτή τη στιγμή`,
+  ja: `いま最も寒い都市`,
+  zh: `此刻最冷的城市`,
+  ko: `지금 가장 추운 도시`,
+  vi: `Thành phố lạnh nhất lúc này`,
+  ar: `أبرد المدن الآن`,
+  fa: `سردترین شهرها همین حالا`,
+  tr: `Şu anda en soğuk şehirler`,
+};
+for (const [l, v] of Object.entries(NEWS_COLDEST)) if (H[l]) H[l].coldest = v;
