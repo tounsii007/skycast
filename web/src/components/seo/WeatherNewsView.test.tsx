@@ -116,6 +116,15 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="storm-quebec"');
     expect(html).toContain('data-lang="fr"');
   });
+
+  it("ranks the whole country (topCitiesOf) for the Tunisia topic, RTL in Arabic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-tunisia", lang: "ar" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("TN", 30); // whole-country, not an admin1 region
+    expect(html).toContain('data-topic="heatwave-tunisia"');
+    expect(html).toContain('data-lang="ar"');
+    expect(html).toContain('dir="rtl"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -162,5 +171,13 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
     expect(Object.keys(langs).sort()).toEqual(["en", "fr", "x-default"]);
     expect(langs.fr).toContain("/fr/weather-news/heatwave-ontario");
+  });
+
+  it("advertises the Tunisia topic in en + ar + fr + de", async () => {
+    const meta = await weatherNewsMetadata("heatwave-tunisia", "en");
+    expect(meta.title).toBe("Heatwave in Tunisia — the hottest cities live");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["ar", "de", "en", "fr", "x-default"]);
+    expect(langs.ar).toContain("/ar/weather-news/heatwave-tunisia");
   });
 });

@@ -72,6 +72,8 @@ export function isAnyNewsSlug(s: string): boolean {
  *  the store keyed the state natively (so the ranking self-corrects without a code change). */
 async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType<typeof citiesInRegion>>> {
   const cc = bundeslandCountry(bl);
+  // Whole-country topic (e.g. Tunisia) → the country's most-populous cities, not one admin1 region.
+  if (bl.wholeCountry) return topCitiesOf(cc, 30);
   const primary = await citiesInRegion(cc, bl.regionSlug, 30);
   if (primary.length || !bl.regionSlugAlt) return primary;
   return citiesInRegion(cc, bl.regionSlugAlt, 30);
@@ -242,14 +244,18 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           (each prefixed with the active /<lang>). Gives the news hub a geographic onward tier. */}
       <WorldViewStrip lang={lang} view="weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
-      <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
-        <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {moreLinks.map((l) => (
-            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{l.label}</Link>
-          ))}
-        </div>
-      </section>
+      {/* A lone topic with no national/sibling counterparts (e.g. the standalone Tunisia ranking)
+          has no onward-news links — skip the section entirely rather than render an empty heading. */}
+      {moreLinks.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
+          <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {moreLinks.map((l) => (
+              <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{l.label}</Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

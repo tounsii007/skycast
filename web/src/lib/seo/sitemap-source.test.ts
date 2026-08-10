@@ -240,6 +240,9 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     for (const s of ["storm-california", "heatwave-texas", "storm-florida", "heatwave-new-york", "storm-ontario", "heatwave-quebec", "storm-british-columbia", "heatwave-alberta"]) {
       expect(paths).toContain(`/weather-news/${s}`);
     }
+    // The Tunisia whole-country heat topic is advertised (heat only, no storm counterpart).
+    expect(paths).toContain("/weather-news/heatwave-tunisia");
+    expect(paths).not.toContain("/weather-news/storm-tunisia");
     // City-states stay out of the sitemap (expected below the index gate); pages still exist + self-heal.
     for (const s of ["storm-berlin", "heatwave-berlin", "storm-bremen", "heatwave-bremen", "storm-hamburg", "heatwave-hamburg"]) {
       expect(paths).not.toContain(`/weather-news/${s}`);
@@ -264,6 +267,11 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     expect(Object.keys(us ?? {}).sort()).toEqual(["en", "x-default"]);
     const ca = await sitemapHreflang("/weather-news/storm-ontario", URL);
     expect(Object.keys(ca ?? {}).sort()).toEqual(["en", "fr", "x-default"]);
+  });
+
+  it("gates the Tunisia topic to en + ar + fr + de + x-default", async () => {
+    const tn = await sitemapHreflang("/weather-news/heatwave-tunisia", URL);
+    expect(Object.keys(tn ?? {}).sort()).toEqual(["ar", "de", "en", "fr", "x-default"]);
   });
 
   // The country outlooks were indexable, self-canonical and listed nowhere — the client-side

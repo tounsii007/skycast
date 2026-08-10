@@ -8,15 +8,15 @@
 //
 // COVERAGE: all 16 German federal states (country "DE") + the largest/best-known Dutch provinces
 // (country "NL") + the largest US states (country "US") + the largest Canadian provinces (country
-// "CA").
+// "CA") + Tunisia as a whole-country heat ranking (country "TN", wholeCountry).
 //
 // SELF-CONTAINED COPY: unlike the national topics (which route through ps()/NEWS_TOPICS_LOCALES and
 // the client NEWS_I18N table), every region topic carries its own copy right here — one source of
 // truth for both the server metadata/JSON-LD and the client hero. Copy is authored in each region's
 // native language(s) + English: German states en+de, Dutch provinces en+nl+de, US states en,
-// Canadian provinces en+fr (officially bilingual). Each region is worded DIFFERENTLY on purpose
-// (own lead sentence, own region flavour), not a name-swap template. A language a topic does NOT
-// author falls back to the English copy and canonicalises onto the English URL.
+// Canadian provinces en+fr (officially bilingual), Tunisia en+ar+fr+de. Each region is worded
+// DIFFERENTLY on purpose (own lead sentence, own region flavour), not a name-swap template. A
+// language a topic does NOT author falls back to the English copy and canonicalises onto the EN URL.
 //
 // This module is intentionally free of `server-only` and of any server import, so the client hero
 // (NewsHeader) can read the same copy the server component uses.
@@ -24,9 +24,9 @@
 export type BundeslandKind = "heat" | "storm";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
- *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr. `en` is always present
- *  (canonical + inline fallback). */
-export type BundeslandLang = "en" | "de" | "nl" | "fr";
+ *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr, Tunisia en+ar+fr+de.
+ *  `en` is always present (canonical + inline fallback). */
+export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar";
 
 export interface BundeslandLead {
   city?: string;
@@ -50,7 +50,10 @@ export interface BundeslandTopic {
   slug: string;
   kind: BundeslandKind;
   /** ISO-2 country the region belongs to (drives citiesInRegion + city links). Defaults to "DE". */
-  country?: "DE" | "NL" | "US" | "CA";
+  country?: "DE" | "NL" | "US" | "CA" | "TN";
+  /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
+   *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
+  wholeCountry?: boolean;
   /** admin1 region_slug for citiesInRegion(country, …). The place store keys admin1 regions by their
    *  ENGLISH GeoNames name (e.g. "Saxony", "North Holland"), so this is slugify(English). */
   regionSlug: string;
@@ -1961,6 +1964,48 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Tunisia — whole-country heat ranking (country "TN", en+ar+fr+de) ════════════
+  {
+    slug: "heatwave-tunisia", kind: "heat", country: "TN", wholeCountry: true, regionSlug: "tunisia", regionEn: "Tunisia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Tunisia — Live Temperatures",
+        label: "Tunisia",
+        metaTitle: "Heatwave in Tunisia — the hottest cities live",
+        metaDesc: "Live heat ranking for Tunisia: the hottest cities from the Mediterranean coast to the Saharan south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Tunisia right now is ${d.city} at ${round(d.value!)} °C. From the Mediterranean coast to the edge of the Sahara, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Tunisia hottest right now — the coast or the Saharan south? Once readings arrive, this live ranking sorts Tunis, Sfax, Sousse and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في تونس — درجات الحرارة المباشرة",
+        label: "تونس",
+        metaTitle: "موجة حر في تونس — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في تونس: أحرّ المدن من الساحل المتوسطي حتى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في تونس الآن هي ${d.city} عند ${round(d.value!)}°C. من الساحل المتوسطي إلى أطراف الصحراء، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في تونس الآن — على الساحل أم في الجنوب الصحراوي؟ يرتّب هذا التصنيف المباشر تونس وصفاقس وسوسة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+      fr: {
+        title: "Canicule en Tunisie — températures en direct",
+        label: "Tunisie",
+        metaTitle: "Canicule en Tunisie — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour la Tunisie : les villes les plus chaudes, du littoral méditerranéen jusqu'au sud saharien, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Tunisie, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral méditerranéen jusqu'aux portes du Sahara, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Tunisie — sur le littoral ou dans le sud saharien? Ce classement en direct trie Tunis, Sfax, Sousse et d'autres villes selon la température dès que les relevés arrivent.",
+      },
+      de: {
+        title: "Hitze in Tunesien — Live-Temperaturen",
+        label: "Tunesien",
+        metaTitle: "Hitze in Tunesien — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Tunesien: die heißesten Städte von der Mittelmeerküste bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Tunesien gerade in ${d.city} mit ${round(d.value!)} °C. Von der Mittelmeerküste bis an den Rand der Sahara führt dieses Live-Ranking die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
+          : "Wo wird es in Tunesien am heißesten — an der Küste oder im saharischen Süden? Dieses Live-Ranking sortiert Tunis, Sfax, Sousse & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
 ];
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
@@ -1979,7 +2024,7 @@ export function isBundeslandNewsSlug(slug: string): boolean {
 }
 
 /** ISO-2 country of a topic (defaults to Germany). */
-export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" | "US" | "CA" {
+export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" | "US" | "CA" | "TN" {
   return topic.country ?? "DE";
 }
 
