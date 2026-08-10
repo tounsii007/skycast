@@ -12,8 +12,10 @@ const topCitiesOf = vi.hoisted(() => vi.fn());
 const getBriefsDirect = vi.hoisted(() => vi.fn());
 const getAirBriefs = vi.hoisted(() => vi.fn());
 const getAirQualityDirect = vi.hoisted(() => vi.fn());
+const getNowcastDirect = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf }));
 vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect }));
+vi.mock("@/lib/nowcast-server", () => ({ getNowcastDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
 vi.mock("@/lib/seo/og-url", () => ({ ogCityImage: () => [{ url: "https://og.test/x.png" }] }));
@@ -38,6 +40,9 @@ describe("WeatherNewsView", () => {
     getAirBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ usAqi: 40 + i * 5, pollen: 5 + i * 3 })));
     getAirQualityDirect.mockImplementation((lat: number) =>
       Promise.resolve({ time: "", aqi: 50, pm25: 10, pm10: 20 + lat, ozone: 0, no2: 0, so2: 0, co: 0, dust: 15 + lat, pollen: {} }),
+    );
+    getNowcastDirect.mockImplementation((lat: number) =>
+      Promise.resolve({ current: { tempC: 12, weatherCode: 61 }, maxPrecipMm: 2 + lat, peakRateMmH: 3 }),
     );
   });
 
@@ -119,5 +124,12 @@ describe("WeatherNewsView", () => {
     expect(en).toContain("Reading the pollen count");
     const de = renderToStaticMarkup(await WeatherNewsView({ slug: "pollen-germany", lang: "de" }));
     expect(de).toContain("Den Pollenwert richtig lesen");
+  });
+
+  it("renders the heavy-rain topic (nowcast fan-out) with explainer (en)", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heavy-rain-europe", lang: "en" }));
+    expect(html).toContain('data-topic="heavy-rain-europe"');
+    expect(html).toContain("data-ranking");
+    expect(html).toContain("How heavy rain is measured"); // explainer
   });
 });

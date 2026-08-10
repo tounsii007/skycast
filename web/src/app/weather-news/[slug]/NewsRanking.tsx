@@ -269,3 +269,40 @@ const NEWS_SECTION_3: Record<string, Partial<HEntry>> = {
   tr: { highestPollen: `Şu an en yüksek polen`, vhPollen: `Polen` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_3)) if (H[l]) Object.assign(H[l], m);
+
+// GENERATED (topics: rain) — NewsRanking section titles + value headers (32 non-en/de langs).
+const NEWS_SECTION_4: Record<string, Partial<HEntry>> = {
+  nl: { wettest: `Natste steden nu`, vhRain: `Regen` },
+  sv: { wettest: `Blötaste städerna nu`, vhRain: `Regn` },
+  da: { wettest: `Vådeste byer nu`, vhRain: `Regn` },
+  nb: { wettest: `Våteste byer nå`, vhRain: `Regn` },
+  is: { wettest: `Blautustu borgir núna`, vhRain: `Rigning` },
+  fr: { wettest: `Villes les plus arrosées maintenant`, vhRain: `Pluie` },
+  es: { wettest: `Ciudades más lluviosas ahora`, vhRain: `Lluvia` },
+  it: { wettest: `Città più piovose adesso`, vhRain: `Pioggia` },
+  pt: { wettest: `Cidades mais chuvosas agora`, vhRain: `Chuva` },
+  ro: { wettest: `Cele mai ploioase orașe acum`, vhRain: `Ploaie` },
+  ca: { wettest: `Ciutats més plujoses ara`, vhRain: `Pluja` },
+  pl: { wettest: `Najbardziej deszczowe miasta teraz`, vhRain: `Deszcz` },
+  ru: { wettest: `Самые дождливые города сейчас`, vhRain: `Дождь` },
+  uk: { wettest: `Найдощовіші міста зараз`, vhRain: `Дощ` },
+  cs: { wettest: `Nejdeštivější města právě teď`, vhRain: `Déšť` },
+  sk: { wettest: `Najdaždivejšie mestá práve teraz`, vhRain: `Dážď` },
+  hr: { wettest: `Najkišovitiji gradovi sada`, vhRain: `Kiša` },
+  sl: { wettest: `Najbolj mokra mesta zdaj`, vhRain: `Dež` },
+  bg: { wettest: `Най-мокрите градове сега`, vhRain: `Дъжд` },
+  lt: { wettest: `Šlapiausi miestai dabar`, vhRain: `Lietus` },
+  lv: { wettest: `Slapjākās pilsētas tagad`, vhRain: `Lietus` },
+  et: { wettest: `Kõige märjemad linnad praegu`, vhRain: `Vihm` },
+  fi: { wettest: `Sateisimmat kaupungit nyt`, vhRain: `Sade` },
+  hu: { wettest: `Legesősebb városok most`, vhRain: `Eső` },
+  el: { wettest: `Πιο βροχερές πόλεις τώρα`, vhRain: `Βροχή` },
+  ja: { wettest: `いま最も雨が激しい都市`, vhRain: `雨` },
+  zh: { wettest: `眼下雨势最猛的城市`, vhRain: `降雨` },
+  ko: { wettest: `지금 비가 가장 많이 오는 도시`, vhRain: `비` },
+  vi: { wettest: `Thành phố mưa nhiều nhất lúc này`, vhRain: `Mưa` },
+  ar: { wettest: `أكثر المدن مطرًا الآن`, vhRain: `مطر` },
+  fa: { wettest: `پرباران‌ترین شهرها هم‌اکنون`, vhRain: `باران` },
+  tr: { wettest: `Şu an en yağışlı şehirler`, vhRain: `Yağmur` },
+};
+for (const [l, m] of Object.entries(NEWS_SECTION_4)) if (H[l]) Object.assign(H[l], m);
