@@ -21,7 +21,7 @@ export function TenDay() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   if (loading || !forecast) {
-    return <Skeleton className="h-[420px] rounded-3xl glass" />;
+    return <TenDaySkeleton />;
   }
 
   const days = forecast.daily;
@@ -169,6 +169,42 @@ export function TenDay() {
             </div>
           );
         })}
+      </div>
+    </GlassCard>
+  );
+}
+
+// Loading placeholder that mirrors the LOADED card's geometry EXACTLY — same GlassCard, same header,
+// and 15 collapsed rows with the same grid + `py-2.5` height. The old flat `h-[420px]` skeleton was
+// ~320px shorter than the real ~15×~48px card, so the data swap grew the card and shoved every
+// sibling down — the single biggest homepage CLS source (Lighthouse attributed ~0.234 of 0.24 to
+// this "15-day forecast" grid). Matching the height collapses that shift to ~0.
+function TenDaySkeleton() {
+  return (
+    <GlassCard edge="ring">
+      <div className="flex items-center justify-between">
+        <Skeleton className="h-4 w-28 rounded" />
+        <Skeleton className="h-3 w-20 rounded" />
+      </div>
+      <div className="mt-2 flex flex-col">
+        {Array.from({ length: 15 }).map((_, i) => (
+          <div key={i} className="border-t border-white/[0.04] first:border-t-0">
+            <div className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 py-2.5 sm:gap-3">
+              <div>
+                <Skeleton className="h-5 w-9 rounded" />
+                <Skeleton className="h-4 w-7 rounded" />
+              </div>
+              <Skeleton className="size-6 rounded-full" />
+              <Skeleton className="h-4 w-6 rounded" />
+              <div className="flex items-center gap-1.5 sm:gap-2.5">
+                <Skeleton className="h-3 w-7 rounded" />
+                <Skeleton className="h-2 flex-1 rounded-full" />
+                <Skeleton className="h-3 w-7 rounded" />
+              </div>
+              <Skeleton className="size-4 rounded" />
+            </div>
+          </div>
+        ))}
       </div>
     </GlassCard>
   );

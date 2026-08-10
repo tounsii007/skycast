@@ -66,7 +66,10 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => choose("all")}
-              className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
+              // Fixed deeper violet (not the theme `--color-accent`, which is a light #8b7bff in dark
+              // mode): white on #8b7bff is only 3.3:1 (fails AA), while white on #6a4fe0 is ~5.4:1 in
+              // BOTH themes. Dark text isn't a universal fix either (it fails on the light-theme accent).
+              className="rounded-xl bg-[#6a4fe0] px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
             >
               {tt("cookie.accept")}
             </button>

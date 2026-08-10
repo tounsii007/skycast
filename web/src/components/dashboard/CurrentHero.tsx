@@ -185,14 +185,18 @@ export function CurrentHero() {
           className="flex items-start justify-between gap-4"
         >
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {/* The visible city name is the hero's section heading (h2), NOT the page h1 — the
+                semantic page h1 is the keyword-rich sr-only intro in HomeBody. Keeping this an h2
+                gives a sequential h1 (page) → h2 (city) → h3 (card labels) hierarchy and a single
+                h1, fixing the a11y "non-sequential headings" flag without changing the visual. */}
+            <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
               {heroCity}
               {placeContext(place) && (
                 // Parent city / locality for a district or surrounding (e.g. "Enkheim,
                 // Frankfurt am Main") — lighter weight, wraps to its own line when long.
                 <span className="font-normal text-ink-soft">, {placeContext(place)}</span>
               )}
-            </h1>
+            </h2>
             <p className="mt-0.5 text-sm text-ink-soft">
               {/* Region is dropped when it just repeats the city (Berlin/Hamburg/Bremen). */}
               {[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}

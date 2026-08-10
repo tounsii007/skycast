@@ -123,6 +123,13 @@ const nextConfig: NextConfig = {
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
   experimental: {
+    // Tree-shake the two barrel packages imported by name across the client tree — lucide-react
+    // (~120 files) and framer-motion (~40, incl. every above-the-fold dashboard card). Without this
+    // a `import { X } from "lucide-react"` can pull the whole barrel into a shared chunk; per-icon/
+    // per-export resolution trims the initial client JS. Safe: it only changes how these are
+    // resolved, not what renders. (lucide-react is in Next's default list; framer-motion is pinned
+    // explicitly so the guarantee doesn't depend on the default set.)
+    optimizePackageImports: ["lucide-react", "framer-motion"],
     // No artificial CPU cap: use ALL cores. `next dev` runs on Turbopack (see the
     // dev script) and renders on-demand in the main process — it does NOT spawn the
     // static-generation worker pool this setting gates, so a high core count does

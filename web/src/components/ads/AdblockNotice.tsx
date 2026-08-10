@@ -99,7 +99,9 @@ export function AdblockNotice() {
               <button
                 type="button"
                 onClick={dismiss}
-                className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
+                // Deeper violet so white text clears WCAG AA (white on the light dark-theme accent
+                // #8b7bff is only 3.3:1); #6a4fe0 gives ~5.4:1 in both themes. Mirrors CookieConsent.
+                className="rounded-xl bg-[#6a4fe0] px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
               >
                 {t.dismiss}
               </button>
