@@ -12,8 +12,9 @@ import {
   BUNDESLAND_SLUGS,
   BUNDESLAND_TOPICS,
   bundeslandCopy,
+  bundeslandCountry,
+  bundeslandHasLocale,
   getBundeslandTopic,
-  hasBundeslandNewsLocale,
   isBundeslandNewsSlug,
   nationalCounterpart,
   siblingBundesland,
@@ -70,9 +71,10 @@ export function isAnyNewsSlug(s: string): boolean {
 /** A Bundesland's cities: the English-named admin1 region, falling back to the German-named slug when
  *  the store keyed the state natively (so the ranking self-corrects without a code change). */
 async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType<typeof citiesInRegion>>> {
-  const primary = await citiesInRegion("DE", bl.regionSlug, 30);
+  const cc = bundeslandCountry(bl);
+  const primary = await citiesInRegion(cc, bl.regionSlug, 30);
   if (primary.length || !bl.regionSlugAlt) return primary;
-  return citiesInRegion("DE", bl.regionSlugAlt, 30);
+  return citiesInRegion(cc, bl.regionSlugAlt, 30);
 }
 
 async function newsDataAvailable(slug: string): Promise<boolean> {
@@ -99,10 +101,10 @@ export async function weatherNewsMetadata(slug: string, lang: PageLang): Promise
   if (!isAnyNewsSlug(slug)) return { title: "Weather news — not found" };
   const bl = getBundeslandTopic(slug);
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
-  // Bundesland topics carry self-contained copy (only en + de authored); national topics route
-  // through ps(). The per-topic hreflang/translation gate differs accordingly: a Bundesland page
-  // advertises exactly en + de + x-default, a national page the full news-locale cluster.
-  const hasLocale = bl ? hasBundeslandNewsLocale : hasNewsLocale;
+  // Bundesland topics carry self-contained copy (en + de, Dutch provinces also nl); national topics
+  // route through ps(). The per-topic hreflang/translation gate differs accordingly: a region page
+  // advertises exactly its authored locales + en + x-default, a national page the full news cluster.
+  const hasLocale = bl ? (l: string) => bundeslandHasLocale(bl, l) : hasNewsLocale;
   const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
   const description = bl ? bundeslandCopy(bl, lang).metaDesc : p(`${TOPIC_KEY[slug as NewsTopic]}.metaDesc`);
   const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
@@ -263,9 +265,9 @@ function buildMoreLinks(
   const nationalLabel = (tp: NewsTopic) => p(`${TOPIC_KEY[tp]}.label`);
   const links: Array<{ slug: string; label: string }> = [];
   if (bl) {
-    // Bundesland page → national counterpart, same-kind siblings, own other-metric twin.
-    const nat = nationalCounterpart(bl.kind) as NewsTopic;
-    links.push({ slug: nat, label: nationalLabel(nat) });
+    // Region page → national counterpart (if any), same-country same-kind siblings, own metric twin.
+    const nat = nationalCounterpart(bl);
+    if (nat) links.push({ slug: nat, label: nationalLabel(nat as NewsTopic) });
     for (const s of siblingBundesland(bl)) links.push({ slug: s.slug, label: bundeslandCopy(s, lang).label });
     const twin = getBundeslandTopic(`${bl.kind === "storm" ? "heatwave" : "storm"}-${bl.slug.replace(/^(storm|heatwave)-/, "")}`);
     if (twin) links.push({ slug: twin.slug, label: bundeslandCopy(twin, lang).label });
@@ -276,7 +278,9 @@ function buildMoreLinks(
   for (const tp of NEWS_TOPICS) if (tp !== slug) links.push({ slug: tp, label: nationalLabel(tp) });
   const kind = slug === "storm-germany" ? "storm" : slug === "heatwave-europe" ? "heat" : null;
   if (kind) {
-    for (const t of BUNDESLAND_TOPICS.filter((t) => t.kind === kind)) {
+    // Only the German regions roll up under the German/Europe national topics (Dutch provinces form
+    // their own cluster, reached via the sitemap + their intra-province sibling links).
+    for (const t of BUNDESLAND_TOPICS.filter((t) => t.kind === kind && bundeslandCountry(t) === "DE")) {
       links.push({ slug: t.slug, label: bundeslandCopy(t, lang).label });
     }
   }

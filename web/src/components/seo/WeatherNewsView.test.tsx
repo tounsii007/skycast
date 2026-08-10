@@ -94,6 +94,14 @@ describe("WeatherNewsView", () => {
     expect(citiesInRegion).toHaveBeenCalledWith("DE", "sachsen", 30); // fallback kicked in
     expect(html).toContain("data-ranking"); // ranking still rendered from the fallback region
   });
+
+  it("renders a Dutch province ranking scoped to the NL region, localized in nl", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-noord-holland", lang: "nl" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("NL", "north-holland", 30); // country NL, English admin1 slug
+    expect(html).toContain('data-topic="storm-noord-holland"');
+    expect(html).toContain('data-lang="nl"'); // native Dutch twin
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -117,5 +125,14 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const meta = await weatherNewsMetadata("storm-berlin", "en");
     expect(meta.robots).toEqual({ index: false, follow: true });
     expect(meta.alternates?.languages).toBeUndefined(); // no hreflang cluster on a noindex page
+  });
+
+  it("advertises a Dutch province in en + nl + de", async () => {
+    const meta = await weatherNewsMetadata("heatwave-limburg", "en");
+    expect(meta.robots).toBeUndefined(); // data-backed → indexable
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["de", "en", "nl", "x-default"]);
+    expect(langs.nl).toContain("/nl/weather-news/heatwave-limburg");
+    expect(langs.de).toContain("/de/weather-news/heatwave-limburg");
   });
 });

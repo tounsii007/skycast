@@ -1,25 +1,29 @@
-// Per-Bundesland live weather-news topics (storm + heat rankings scoped to a German federal state).
+// Per-region live weather-news topics (storm + heat rankings scoped to a subnational region).
 //
 // These extend the national /weather-news model (storm-germany, heatwave-europe) down to individual
-// states: each topic renders a live ranking of that state's cities — by wind for `storm`, by
-// temperature for `heat` — resolved via citiesInRegion("DE", regionSlug, …). The page-level index
-// gate (≥5 cities with data) still applies, so a thin state (e.g. the Berlin city-state) degrades to
+// regions: each topic renders a live ranking of that region's cities — by wind for `storm`, by
+// temperature for `heat` — resolved via citiesInRegion(country, regionSlug, …). The page-level index
+// gate (≥5 cities with data) still applies, so a thin region (e.g. the Berlin city-state) degrades to
 // noindex,follow automatically.
 //
+// COVERAGE: all 16 German federal states (country "DE") + the largest/best-known Dutch provinces
+// (country "NL": Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant, Gelderland, Limburg).
+//
 // SELF-CONTAINED COPY: unlike the national topics (which route through ps()/NEWS_TOPICS_LOCALES and
-// the client NEWS_I18N table), every Bundesland topic carries its own EN + DE copy right here — one
-// source of truth for both the server metadata/JSON-LD and the client hero. Each state is worded
-// DIFFERENTLY on purpose (own lead sentence, own region flavour), not a name-swap template. A
-// language other than de/en falls back to the English copy and canonicalises onto the English URL,
-// mirroring the national model's fallback.
+// the client NEWS_I18N table), every region topic carries its own copy right here — one source of
+// truth for both the server metadata/JSON-LD and the client hero. German states ship en+de; the
+// Dutch provinces ship en+nl+de. Each region is worded DIFFERENTLY on purpose (own lead sentence,
+// own region flavour), not a name-swap template. A language a topic does NOT author falls back to
+// the English copy and canonicalises onto the English URL, mirroring the national model's fallback.
 //
 // This module is intentionally free of `server-only` and of any server import, so the client hero
 // (NewsHeader) can read the same copy the server component uses.
 
 export type BundeslandKind = "heat" | "storm";
 
-/** The two audiences we author natively; everything else falls back to `en`. */
-export type BundeslandLang = "en" | "de";
+/** Locales a topic may author natively; every other language falls back to `en`. German states ship
+ *  en+de, the Dutch provinces en+nl+de. `en` is always present (canonical + inline fallback). */
+export type BundeslandLang = "en" | "de" | "nl";
 
 export interface BundeslandLead {
   city?: string;
@@ -39,23 +43,26 @@ export interface BundeslandCopy {
 }
 
 export interface BundeslandTopic {
-  /** URL slug, e.g. "storm-hessen". */
+  /** URL slug, e.g. "storm-hessen" or "storm-noord-holland". */
   slug: string;
   kind: BundeslandKind;
-  /** admin1 region_slug for citiesInRegion("DE", …). The place store keys German states by their
-   *  ENGLISH GeoNames admin1 name (e.g. "Saxony", "Lower Saxony"), so this is slugify(English). */
+  /** ISO-2 country the region belongs to (drives citiesInRegion + city links). Defaults to "DE". */
+  country?: "DE" | "NL";
+  /** admin1 region_slug for citiesInRegion(country, …). The place store keys admin1 regions by their
+   *  ENGLISH GeoNames name (e.g. "Saxony", "North Holland"), so this is slugify(English). */
   regionSlug: string;
-  /** Fallback region_slug tried when `regionSlug` yields no cities — the slugified GERMAN name
-   *  (e.g. "sachsen", "niedersachsen"). Guards against a store that keyed a state by its native
+  /** Fallback region_slug tried when `regionSlug` yields no cities — the slugified NATIVE name
+   *  (e.g. "sachsen", "noord-holland"). Guards against a store that keyed a region by its native
    *  name instead of the English one, so the ranking self-corrects without a code change. */
   regionSlugAlt?: string;
-  /** English state name (breadcrumb/label building, debugging). */
+  /** English region name (breadcrumb/label building, debugging). */
   regionEn: string;
-  /** Whether to advertise the URL in the XML sitemap. False for a state expected to stay below the
-   *  ≥5-city index gate (Berlin city-state) — the page still exists and self-heals to indexable if
-   *  it ever clears the gate, we just don't advertise a known-thin URL. */
+  /** Whether to advertise the URL in the XML sitemap. False for a region expected to stay below the
+   *  ≥5-city index gate (city-states) — the page still exists and self-heals to indexable if it
+   *  ever clears the gate, we just don't advertise a known-thin URL. */
   inSitemap: boolean;
-  copy: Record<BundeslandLang, BundeslandCopy>;
+  /** Per-locale copy. `en` is mandatory (canonical + fallback); de/nl are optional per topic. */
+  copy: { en: BundeslandCopy } & Partial<Record<BundeslandLang, BundeslandCopy>>;
 }
 
 const round = (n: number) => Math.round(n);
@@ -967,13 +974,470 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Netherlands — largest & best-known provinces (country "NL", copy en+nl+de) ══
+  // ── Noord-Holland ────────────────────────────────────────────────────────────
+  {
+    slug: "storm-noord-holland",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "north-holland",
+    regionSlugAlt: "noord-holland",
+    regionEn: "North Holland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Noord-Holland — wind & regen live",
+        label: "Noord-Holland",
+        metaTitle: "Storm in Noord-Holland — de winderigste steden live",
+        metaDesc: "Live windranglijst voor Noord-Holland: de winderigste steden van de Noordzeekust tot het IJsselmeer, gesorteerd op windstoten en elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In Noord-Holland waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Van de Noordzeekust tot het IJsselmeer toont deze live ranglijst de ${d.count} winderigste steden van de provincie, elk uur opnieuw gesorteerd.`
+          : "Hoe stormachtig is het tussen de Noordzeekust, Amsterdam en de Kop van Noord-Holland? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
+      },
+      en: {
+        title: "Storms in North Holland — Live Wind & Rain",
+        label: "North Holland",
+        metaTitle: "Storms in North Holland — the windiest cities live",
+        metaDesc: "Live wind ranking for North Holland: the windiest cities from the North Sea coast to the IJsselmeer, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the windiest place in North Holland is ${d.city} at ${round(d.value!)} km/h. From the North Sea coast to the IJsselmeer, this live ranking tracks the province's ${d.count} windiest cities, re-sorted every hour.`
+          : "How stormy is it between the North Sea coast, Amsterdam and the northern tip of North Holland? This live ranking orders the cities by wind speed once readings come in.",
+      },
+      de: {
+        title: "Sturm in Noord-Holland — Wind & Regen live",
+        label: "Noord-Holland",
+        metaTitle: "Sturm in Noord-Holland — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für Noord-Holland: die windigsten Städte von der Nordseeküste bis zum IJsselmeer, nach Böen sortiert und stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In Noord-Holland weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Von der Nordseeküste bis zum IJsselmeer zeigt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich neu sortiert.`
+          : "Wie stürmisch ist es zwischen Nordseeküste, Amsterdam und der Kop van Noord-Holland? Dieses Live-Ranking ordnet die Städte nach Wind, sobald wieder Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-noord-holland",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "north-holland",
+    regionSlugAlt: "noord-holland",
+    regionEn: "North Holland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Noord-Holland — live temperaturen",
+        label: "Noord-Holland",
+        metaTitle: "Hitte in Noord-Holland — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor Noord-Holland: de heetste steden van Amsterdam tot achter de duinen, gesorteerd op temperatuur en elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in Noord-Holland nu in ${d.city} met ${round(d.value!)} °C. Van het Amsterdamse stadshart tot achter de duinen zet deze live ranglijst de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Noord-Holland het hoogst op — in de stad of in het binnenland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in North Holland — Live Temperatures",
+        label: "North Holland",
+        metaTitle: "Heatwave in North Holland — the hottest cities live",
+        metaDesc: "Live heat ranking for North Holland: the hottest cities from Amsterdam to behind the dunes, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in North Holland right now is ${d.city} at ${round(d.value!)} °C. From the heart of Amsterdam to behind the dunes, this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does North Holland get hottest — the city or inland? Once readings arrive, this live ranking orders the cities by temperature.",
+      },
+      de: {
+        title: "Hitze in Noord-Holland — Live-Temperaturen",
+        label: "Noord-Holland",
+        metaTitle: "Hitze in Noord-Holland — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Noord-Holland: die heißesten Städte von Amsterdam bis hinter die Dünen, nach Temperatur sortiert und stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Noord-Holland gerade in ${d.city} mit ${round(d.value!)} °C. Vom Herzen Amsterdams bis hinter die Dünen führt dieses Live-Ranking die ${d.count} wärmsten Städte der Provinz, stündlich aktualisiert.`
+          : "Wo wird es in Noord-Holland am heißesten — in der Stadt oder im Binnenland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ── Zuid-Holland ─────────────────────────────────────────────────────────────
+  {
+    slug: "storm-zuid-holland",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "south-holland",
+    regionSlugAlt: "zuid-holland",
+    regionEn: "South Holland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Zuid-Holland — wind & regen live",
+        label: "Zuid-Holland",
+        metaTitle: "Storm in Zuid-Holland — de winderigste steden live",
+        metaDesc: "Live windranglijst voor Zuid-Holland: de winderigste steden van de Randstad, van Rotterdam en Den Haag tot de Noordzeekust, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} — ${round(d.value!)} km/u. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
+          : "Hoe hard giert de wind over de Randstad en de Zuid-Hollandse kust? Deze live ranglijst rangschikt Rotterdam, Den Haag, Leiden en meer op windsnelheid zodra er metingen zijn.",
+      },
+      en: {
+        title: "Storms in South Holland — Live Wind & Rain",
+        label: "South Holland",
+        metaTitle: "Storms in South Holland — the windiest cities live",
+        metaDesc: "Live wind ranking for South Holland: the windiest cities of the Randstad, from Rotterdam and The Hague to the North Sea coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The wind is stiffest in South Holland right now in ${d.city} at ${round(d.value!)} km/h. From the coast at The Hague to the port of Rotterdam, this live ranking leads with the ${d.count} windiest cities of the country's most populous province, sorted hourly.`
+          : "How hard is the wind howling across the Randstad and the South Holland coast? This live ranking orders Rotterdam, The Hague, Leiden and more by wind speed once readings arrive.",
+      },
+      de: {
+        title: "Sturm in Zuid-Holland — Wind & Regen live",
+        label: "Zuid-Holland",
+        metaTitle: "Sturm in Zuid-Holland — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für Zuid-Holland: die windigsten Städte der Randstad, von Rotterdam und Den Haag bis zur Nordseeküste, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In Zuid-Holland weht der Wind gerade in ${d.city} am schärfsten — ${round(d.value!)} km/h. Von der Küste bei Den Haag bis zum Hafen von Rotterdam führt dieses Live-Ranking die ${d.count} windigsten Städte der bevölkerungsreichsten Provinz, stündlich sortiert.`
+          : "Wie kräftig fegt der Wind über die Randstad und die südholländische Küste? Dieses Live-Ranking ordnet Rotterdam, Den Haag, Leiden & Co. nach Wind, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-zuid-holland",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "south-holland",
+    regionSlugAlt: "zuid-holland",
+    regionEn: "South Holland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Zuid-Holland — live temperaturen",
+        label: "Zuid-Holland",
+        metaTitle: "Hitte in Zuid-Holland — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor Zuid-Holland: de heetste steden van de Randstad, van Rotterdam en Den Haag tot Leiden en Dordrecht, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in Zuid-Holland nu in ${d.city} met ${round(d.value!)} °C. In de stedelijke Randstad houdt het asfalt de warmte vast — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Zuid-Holland het hoogst op — in de stadskernen of langs de kust? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in South Holland — Live Temperatures",
+        label: "South Holland",
+        metaTitle: "Heatwave in South Holland — the hottest cities live",
+        metaDesc: "Live heat ranking for South Holland: the hottest cities of the Randstad, from Rotterdam and The Hague to Leiden and Dordrecht, updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in South Holland right now is ${d.city} at ${round(d.value!)} °C. Across the built-up Randstad the asphalt holds the heat — this live ranking shows the ${d.count} warmest cities, updated hourly.`
+          : "Where does South Holland get hottest — the urban cores or along the coast? Once readings arrive, this live ranking orders the cities by temperature.",
+      },
+      de: {
+        title: "Hitze in Zuid-Holland — Live-Temperaturen",
+        label: "Zuid-Holland",
+        metaTitle: "Hitze in Zuid-Holland — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Zuid-Holland: die heißesten Städte der Randstad, von Rotterdam und Den Haag bis Leiden und Dordrecht, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Zuid-Holland gerade in ${d.city} mit ${round(d.value!)} °C. In der dicht bebauten Randstad speichert der Asphalt die Wärme — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Zuid-Holland am heißesten — in den Stadtkernen oder an der Küste? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ── Utrecht ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-utrecht",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "utrecht",
+    regionEn: "Utrecht",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Utrecht — wind & regen live",
+        label: "Utrecht",
+        metaTitle: "Storm in provincie Utrecht — de winderigste steden live",
+        metaDesc: "Live windranglijst voor de provincie Utrecht: de winderigste steden in het hart van Nederland, van de stad Utrecht tot de Heuvelrug, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
+          : "Hoe stormachtig is het in de provincie Utrecht? Deze live ranglijst rangschikt Utrecht, Amersfoort en meer op windsnelheid zodra er weer metingen zijn.",
+      },
+      en: {
+        title: "Storms in Utrecht — Live Wind & Rain",
+        label: "Utrecht",
+        metaTitle: "Storms in Utrecht province — the windiest cities live",
+        metaDesc: "Live wind ranking for Utrecht province: the windiest cities in the heart of the Netherlands, from the city of Utrecht to the Heuvelrug ridge, updated hourly.",
+        lead: (d) => d.city
+          ? `In Utrecht province the windiest place right now is ${d.city} at ${round(d.value!)} km/h. In the heart of the Netherlands, from the cathedral city to the Utrecht Hill Ridge, this live ranking leads with the ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it across Utrecht province? This live ranking orders Utrecht, Amersfoort and more by wind speed as soon as readings come in.",
+      },
+      de: {
+        title: "Sturm in Utrecht — Wind & Regen live",
+        label: "Utrecht",
+        metaTitle: "Sturm in der Provinz Utrecht — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für die Provinz Utrecht: die windigsten Städte im Herzen der Niederlande, von der Stadt Utrecht bis zum Höhenzug Heuvelrug, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In der Provinz Utrecht weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Im Herzen der Niederlande, von der Domstadt bis zur Utrechtse Heuvelrug, führt dieses Live-Ranking die ${d.count} windigsten Städte, stündlich sortiert.`
+          : "Wie stürmisch ist es in der Provinz Utrecht? Dieses Live-Ranking ordnet Utrecht, Amersfoort & Co. nach Wind, sobald wieder Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-utrecht",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "utrecht",
+    regionEn: "Utrecht",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Utrecht — live temperaturen",
+        label: "Utrecht",
+        metaTitle: "Hitte in provincie Utrecht — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor de provincie Utrecht: de heetste steden in het hart van Nederland, van de stad Utrecht tot Amersfoort, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in de provincie Utrecht nu in ${d.city} met ${round(d.value!)} °C. Ver van zee, in het hart van het land, kan de warmte flink oplopen — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in de provincie Utrecht het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Utrecht, Amersfoort en meer op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in Utrecht — Live Temperatures",
+        label: "Utrecht",
+        metaTitle: "Heatwave in Utrecht province — the hottest cities live",
+        metaDesc: "Live heat ranking for Utrecht province: the hottest cities in the heart of the Netherlands, from the city of Utrecht to Amersfoort, updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Utrecht province right now is ${d.city} at ${round(d.value!)} °C. Far from the sea, in the heart of the country, the heat can climb hard — this live ranking shows the ${d.count} warmest cities, updated hourly.`
+          : "Where does Utrecht province get hottest? Once readings arrive, this live ranking orders Utrecht, Amersfoort and more by temperature.",
+      },
+      de: {
+        title: "Hitze in Utrecht — Live-Temperaturen",
+        label: "Utrecht",
+        metaTitle: "Hitze in der Provinz Utrecht — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für die Provinz Utrecht: die heißesten Städte im Herzen der Niederlande, von der Stadt Utrecht bis Amersfoort, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in der Provinz Utrecht gerade in ${d.city} mit ${round(d.value!)} °C. Fern der See, im Herzen des Landes, kann die Wärme kräftig ansteigen — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in der Provinz Utrecht am heißesten? Dieses Live-Ranking sortiert Utrecht, Amersfoort & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ── Noord-Brabant ────────────────────────────────────────────────────────────
+  {
+    slug: "storm-noord-brabant",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "north-brabant",
+    regionSlugAlt: "noord-brabant",
+    regionEn: "North Brabant",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Noord-Brabant — wind & regen live",
+        label: "Noord-Brabant",
+        metaTitle: "Storm in Noord-Brabant — de winderigste steden live",
+        metaDesc: "Live windranglijst voor Noord-Brabant: de winderigste steden van Eindhoven en Tilburg tot Breda en Den Bosch, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In Noord-Brabant waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          : "Hoe stormachtig is het in Brabant? Deze live ranglijst rangschikt Eindhoven, Tilburg, Breda en meer op windsnelheid zodra er metingen zijn.",
+      },
+      en: {
+        title: "Storms in North Brabant — Live Wind & Rain",
+        label: "North Brabant",
+        metaTitle: "Storms in North Brabant — the windiest cities live",
+        metaDesc: "Live wind ranking for North Brabant: the windiest cities from Eindhoven and Tilburg to Breda and Den Bosch, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in North Brabant right now is ${d.city} at ${round(d.value!)} km/h. Across the Brabant sandy soils and the Kempen, this live ranking leads with the province's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it across Brabant? This live ranking orders Eindhoven, Tilburg, Breda and more by wind speed once readings come in.",
+      },
+      de: {
+        title: "Sturm in Noord-Brabant — Wind & Regen live",
+        label: "Noord-Brabant",
+        metaTitle: "Sturm in Noord-Brabant — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für Noord-Brabant: die windigsten Städte von Eindhoven und Tilburg bis Breda und Den Bosch, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In Noord-Brabant weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Über die brabantischen Sandböden und die Kempen führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
+          : "Wie stürmisch ist es in Brabant? Dieses Live-Ranking ordnet Eindhoven, Tilburg, Breda & Co. nach Wind, sobald wieder Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-noord-brabant",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "north-brabant",
+    regionSlugAlt: "noord-brabant",
+    regionEn: "North Brabant",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Noord-Brabant — live temperaturen",
+        label: "Noord-Brabant",
+        metaTitle: "Hitte in Noord-Brabant — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor Noord-Brabant: de heetste steden op de zandgronden, van Eindhoven en Tilburg tot Den Bosch, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in Noord-Brabant nu in ${d.city} met ${round(d.value!)} °C. De droge zandgronden warmen snel op — deze live ranglijst zet de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Brabant het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Eindhoven, Tilburg, Breda en meer op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in North Brabant — Live Temperatures",
+        label: "North Brabant",
+        metaTitle: "Heatwave in North Brabant — the hottest cities live",
+        metaDesc: "Live heat ranking for North Brabant: the hottest cities on the sandy soils, from Eindhoven and Tilburg to Den Bosch, updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in North Brabant right now is ${d.city} at ${round(d.value!)} °C. The dry sandy soils warm up fast — this live ranking lists the ${d.count} warmest cities, updated hourly.`
+          : "Where does Brabant get hottest? Once readings arrive, this live ranking orders Eindhoven, Tilburg, Breda and more by temperature.",
+      },
+      de: {
+        title: "Hitze in Noord-Brabant — Live-Temperaturen",
+        label: "Noord-Brabant",
+        metaTitle: "Hitze in Noord-Brabant — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Noord-Brabant: die heißesten Städte auf den Sandböden, von Eindhoven und Tilburg bis Den Bosch, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Noord-Brabant gerade in ${d.city} mit ${round(d.value!)} °C. Die trockenen Sandböden heizen sich rasch auf — dieses Live-Ranking führt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Brabant am heißesten? Dieses Live-Ranking sortiert Eindhoven, Tilburg, Breda & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ── Gelderland ───────────────────────────────────────────────────────────────
+  {
+    slug: "storm-gelderland",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "gelderland",
+    regionEn: "Gelderland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Gelderland — wind & regen live",
+        label: "Gelderland",
+        metaTitle: "Storm in Gelderland — de winderigste steden live",
+        metaDesc: "Live windranglijst voor Gelderland: de winderigste steden van de Veluwe tot de Achterhoek, langs Rijn en Waal, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In Gelderland waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
+          : "Hoe stormachtig is het tussen de Veluwe, de Betuwe en de Achterhoek? Deze live ranglijst rangschikt Nijmegen, Arnhem, Apeldoorn en meer op windsnelheid zodra er metingen zijn.",
+      },
+      en: {
+        title: "Storms in Gelderland — Live Wind & Rain",
+        label: "Gelderland",
+        metaTitle: "Storms in Gelderland — the windiest cities live",
+        metaDesc: "Live wind ranking for Gelderland: the windiest cities from the Veluwe to the Achterhoek, along the Rhine and Waal, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Gelderland right now is ${d.city} at ${round(d.value!)} km/h. From the woods of the Veluwe to the Rhine and Waal rivers, this live ranking leads with the ${d.count} windiest cities of the largest province, sorted hourly.`
+          : "How stormy is it between the Veluwe, the Betuwe and the Achterhoek? This live ranking orders Nijmegen, Arnhem, Apeldoorn and more by wind speed once readings come in.",
+      },
+      de: {
+        title: "Sturm in Gelderland — Wind & Regen live",
+        label: "Gelderland",
+        metaTitle: "Sturm in Gelderland — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für Gelderland: die windigsten Städte von der Veluwe bis zum Achterhoek, entlang von Rhein und Waal, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In Gelderland weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Von den Wäldern der Veluwe bis zu Rhein und Waal führt dieses Live-Ranking die ${d.count} windigsten Städte der größten Provinz, stündlich sortiert.`
+          : "Wie stürmisch ist es zwischen Veluwe, Betuwe und Achterhoek? Dieses Live-Ranking ordnet Nijmegen, Arnhem, Apeldoorn & Co. nach Wind, sobald wieder Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-gelderland",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "gelderland",
+    regionEn: "Gelderland",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Gelderland — live temperaturen",
+        label: "Gelderland",
+        metaTitle: "Hitte in Gelderland — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor Gelderland: de heetste steden van de Veluwe tot het rivierengebied, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in Gelderland nu in ${d.city} met ${round(d.value!)} °C. In de luwte van de Veluwe en het rivierengebied stapelt de warmte zich op — deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Gelderland het hoogst op — op de Veluwe of in het rivierengebied? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in Gelderland — Live Temperatures",
+        label: "Gelderland",
+        metaTitle: "Heatwave in Gelderland — the hottest cities live",
+        metaDesc: "Live heat ranking for Gelderland: the hottest cities from the Veluwe to the river region, updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Gelderland right now is ${d.city} at ${round(d.value!)} °C. Sheltered by the Veluwe and along the river region, the heat builds up — this live ranking shows the ${d.count} warmest cities, updated hourly.`
+          : "Where does Gelderland get hottest — on the Veluwe or in the river region? Once readings arrive, this live ranking orders the cities by temperature.",
+      },
+      de: {
+        title: "Hitze in Gelderland — Live-Temperaturen",
+        label: "Gelderland",
+        metaTitle: "Hitze in Gelderland — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Gelderland: die heißesten Städte von der Veluwe bis ins Flussgebiet, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Gelderland gerade in ${d.city} mit ${round(d.value!)} °C. Im Windschatten der Veluwe und im Flussgebiet staut sich die Wärme — dieses Live-Ranking zeigt die ${d.count} wärmsten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Gelderland am heißesten — auf der Veluwe oder im Flussgebiet? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ── Limburg ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-limburg",
+    kind: "storm",
+    country: "NL",
+    regionSlug: "limburg",
+    regionEn: "Limburg",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Storm in Limburg — wind & regen live",
+        label: "Limburg",
+        metaTitle: "Storm in Limburg — de winderigste steden live",
+        metaDesc: "Live windranglijst voor Nederlands Limburg: de winderigste steden langs de Maas en in het Heuvelland, van Maastricht tot Venlo, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `In Limburg waait het nu het hardst in ${d.city} — ${round(d.value!)} km/u. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          : "Hoe stormachtig is het in Limburg, van Maastricht tot Venlo? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
+      },
+      en: {
+        title: "Storms in Limburg — Live Wind & Rain",
+        label: "Limburg",
+        metaTitle: "Storms in Limburg — the windiest cities live",
+        metaDesc: "Live wind ranking for Dutch Limburg: the windiest cities along the Meuse and across the hill country, from Maastricht to Venlo, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Limburg right now is ${d.city} at ${round(d.value!)} km/h. Along the Meuse and across the hill country, this live ranking leads with the province's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it in Limburg, from Maastricht to Venlo? This live ranking orders the cities by wind speed once readings come in.",
+      },
+      de: {
+        title: "Sturm in Limburg — Wind & Regen live",
+        label: "Limburg",
+        metaTitle: "Sturm in Limburg — die windigsten Städte live",
+        metaDesc: "Live-Wind-Ranking für die niederländische Provinz Limburg: die windigsten Städte entlang der Maas und im Hügelland, von Maastricht bis Venlo, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `In Limburg weht es gerade in ${d.city} am kräftigsten — ${round(d.value!)} km/h. Entlang der Maas und über das Hügelland führt dieses Live-Ranking die ${d.count} windigsten Städte der Provinz, stündlich sortiert.`
+          : "Wie stürmisch ist es in Limburg, von Maastricht bis Venlo? Dieses Live-Ranking ordnet die Städte nach Wind, sobald wieder Messwerte vorliegen.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-limburg",
+    kind: "heat",
+    country: "NL",
+    regionSlug: "limburg",
+    regionEn: "Limburg",
+    inSitemap: true,
+    copy: {
+      nl: {
+        title: "Hitte in Limburg — live temperaturen",
+        label: "Limburg",
+        metaTitle: "Hitte in Limburg — de heetste steden live",
+        metaDesc: "Live hitteranglijst voor Nederlands Limburg: de heetste steden in het zuiden, van Maastricht tot Venlo, vaak het warmst van het land, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `Het heetst is het in Limburg nu in ${d.city} met ${round(d.value!)} °C. Het diepe zuiden is vaak de warmste hoek van Nederland — deze live ranglijst zet de ${d.count} heetste steden op een rij, elk uur bijgewerkt.`
+          : "Waar loopt de hitte in Limburg het hoogst op — in het Maasdal of in het Heuvelland? Zodra er metingen zijn, sorteert deze live ranglijst de steden op temperatuur.",
+      },
+      en: {
+        title: "Heatwave in Limburg — Live Temperatures",
+        label: "Limburg",
+        metaTitle: "Heatwave in Limburg — the hottest cities live",
+        metaDesc: "Live heat ranking for Dutch Limburg: the hottest cities in the south, from Maastricht to Venlo, often the warmest in the country, updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Limburg right now is ${d.city} at ${round(d.value!)} °C. The deep south is often the warmest corner of the Netherlands — this live ranking lists the ${d.count} hottest cities, updated hourly.`
+          : "Where does Limburg get hottest — the Meuse valley or the hill country? Once readings arrive, this live ranking orders the cities by temperature.",
+      },
+      de: {
+        title: "Hitze in Limburg — Live-Temperaturen",
+        label: "Limburg",
+        metaTitle: "Hitze in Limburg — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für die niederländische Provinz Limburg: die heißesten Städte im Süden, von Maastricht bis Venlo, oft die wärmsten des Landes, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Limburg gerade in ${d.city} mit ${round(d.value!)} °C. Der tiefe Süden ist oft die wärmste Ecke der Niederlande — dieses Live-Ranking führt die ${d.count} heißesten Städte, stündlich aktualisiert.`
+          : "Wo wird es in Limburg am heißesten — im Maastal oder im Hügelland? Dieses Live-Ranking sortiert die Städte nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
 ];
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
 const BY_SLUG = new Map(BUNDESLAND_TOPICS.map((t) => [t.slug, t]));
 
 export const BUNDESLAND_SLUGS: string[] = BUNDESLAND_TOPICS.map((t) => t.slug);
-/** Slugs safe to advertise in the sitemap (states expected to clear the ≥5-city index gate). */
+/** Slugs safe to advertise in the sitemap (regions expected to clear the ≥5-city index gate). */
 export const BUNDESLAND_SITEMAP_SLUGS: string[] = BUNDESLAND_TOPICS.filter((t) => t.inSitemap).map((t) => t.slug);
 
 export function getBundeslandTopic(slug: string): BundeslandTopic | undefined {
@@ -984,23 +1448,45 @@ export function isBundeslandNewsSlug(slug: string): boolean {
   return BY_SLUG.has(slug);
 }
 
-/** Copy for a topic in `lang`, falling back to English for every non-German audience. */
+/** ISO-2 country of a topic (defaults to Germany). */
+export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" {
+  return topic.country ?? "DE";
+}
+
+/** Copy for a topic in `lang`, falling back to English for any language the topic doesn't author. */
 export function bundeslandCopy(topic: BundeslandTopic, lang: string): BundeslandCopy {
-  return topic.copy[lang === "de" ? "de" : "en"];
+  return (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
 }
 
-/** Native-copy set for the Bundesland topics: only German (English is inline). Drives the hreflang
- *  cluster + prerendered twins, so a Bundesland page advertises exactly en + de + x-default. */
-export function hasBundeslandNewsLocale(lang: string): boolean {
-  return lang === "de";
+/** The non-English locales a topic authors natively (order = declaration order). These get a real
+ *  indexable /<lang> twin + hreflang alternate; every other language canonicalises onto the EN URL. */
+export function bundeslandNativeLocales(topic: BundeslandTopic): string[] {
+  return Object.keys(topic.copy).filter((l) => l !== "en");
 }
 
-/** The national topic a Bundesland page rolls up into (for onward links). */
-export function nationalCounterpart(kind: BundeslandKind): string {
-  return kind === "heat" ? "heatwave-europe" : "storm-germany";
+/** Does a topic author native copy for `lang` (i.e. should the /<lang> twin be advertised)? */
+export function bundeslandHasLocale(topic: BundeslandTopic, lang: string): boolean {
+  return lang !== "en" && Object.prototype.hasOwnProperty.call(topic.copy, lang);
 }
 
-/** Sibling Bundesland topics of the same kind (same-kind states, current excluded). */
+/** Slug-keyed hreflang predicate for a Bundesland topic — for the sitemap + metadata clusters. An
+ *  unknown slug yields a predicate that advertises no /<lang> twins (en + x-default only). */
+export function bundeslandLocalePredicate(slug: string): (lang: string) => boolean {
+  const topic = BY_SLUG.get(slug);
+  return (lang: string) => (topic ? bundeslandHasLocale(topic, lang) : false);
+}
+
+/** The national topic a region page rolls up into (for onward links), or null when none applies.
+ *  Heat rolls up into the Europe-wide heatwave topic; storm into storm-germany for German regions
+ *  only (there is no national storm ranking for other countries yet). */
+export function nationalCounterpart(topic: BundeslandTopic): string | null {
+  if (topic.kind === "heat") return "heatwave-europe";
+  return bundeslandCountry(topic) === "DE" ? "storm-germany" : null;
+}
+
+/** Sibling region topics of the same kind AND same country (current excluded) — so a German state
+ *  links to German states and a Dutch province to Dutch provinces, never across the border. */
 export function siblingBundesland(topic: BundeslandTopic): BundeslandTopic[] {
-  return BUNDESLAND_TOPICS.filter((t) => t.kind === topic.kind && t.slug !== topic.slug);
+  const cc = bundeslandCountry(topic);
+  return BUNDESLAND_TOPICS.filter((t) => t.kind === topic.kind && bundeslandCountry(t) === cc && t.slug !== topic.slug);
 }
