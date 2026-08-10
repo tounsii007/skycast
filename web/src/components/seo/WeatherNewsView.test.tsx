@@ -111,4 +111,13 @@ describe("WeatherNewsView", () => {
     expect(html).toContain("data-ranking");
     expect(html).toContain("Where Saharan dust comes from"); // explainer
   });
+
+  it("renders the pollen topic (pollen batch) with explainer (en + de)", async () => {
+    const en = renderToStaticMarkup(await WeatherNewsView({ slug: "pollen-germany", lang: "en" }));
+    expect(en).toContain('data-topic="pollen-germany"');
+    expect(en).toContain("data-ranking");
+    expect(en).toContain("Reading the pollen count");
+    const de = renderToStaticMarkup(await WeatherNewsView({ slug: "pollen-germany", lang: "de" }));
+    expect(de).toContain("Den Pollenwert richtig lesen");
+  });
 });

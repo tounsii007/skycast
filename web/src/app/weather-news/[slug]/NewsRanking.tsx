@@ -232,3 +232,40 @@ const NEWS_SECTION_2: Record<string, Partial<HEntry>> = {
   tr: { mostPolluted: `Şu an en kirli şehirler`, dustiest: `Şu an en tozlu şehirler` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_2)) if (H[l]) Object.assign(H[l], m);
+
+// GENERATED (topics: pollen) — NewsRanking section titles + value headers (32 non-en/de langs).
+const NEWS_SECTION_3: Record<string, Partial<HEntry>> = {
+  nl: { highestPollen: `Hoogste pollen nu`, vhPollen: `Pollen` },
+  sv: { highestPollen: `Högsta pollenhalten nu`, vhPollen: `Pollen` },
+  da: { highestPollen: `Højeste pollental nu`, vhPollen: `Pollen` },
+  nb: { highestPollen: `Høyeste pollenmengde nå`, vhPollen: `Pollen` },
+  is: { highestPollen: `Mesta frjómagn núna`, vhPollen: `Frjó` },
+  fr: { highestPollen: `Pollen le plus élevé maintenant`, vhPollen: `Pollen` },
+  es: { highestPollen: `Mayor nivel de polen ahora`, vhPollen: `Polen` },
+  it: { highestPollen: `Pollini più alti adesso`, vhPollen: `Pollini` },
+  pt: { highestPollen: `Pólen mais alto agora`, vhPollen: `Pólen` },
+  ro: { highestPollen: `Cel mai mult polen acum`, vhPollen: `Polen` },
+  ca: { highestPollen: `Pol·len més alt ara`, vhPollen: `Pol·len` },
+  pl: { highestPollen: `Najwyższe stężenie pyłków teraz`, vhPollen: `Pyłki` },
+  ru: { highestPollen: `Самая высокая пыльца сейчас`, vhPollen: `Пыльца` },
+  uk: { highestPollen: `Найвищий пилок зараз`, vhPollen: `Пилок` },
+  cs: { highestPollen: `Nejvyšší pyl právě teď`, vhPollen: `Pyl` },
+  sk: { highestPollen: `Najvyšší peľ práve teraz`, vhPollen: `Peľ` },
+  hr: { highestPollen: `Najviše peluda sada`, vhPollen: `Pelud` },
+  sl: { highestPollen: `Največ cvetnega prahu zdaj`, vhPollen: `Pelod` },
+  bg: { highestPollen: `Най-висок полен сега`, vhPollen: `Полен` },
+  lt: { highestPollen: `Didžiausias žiedadulkių kiekis dabar`, vhPollen: `Žiedadulkės` },
+  lv: { highestPollen: `Vislielākais putekšņu daudzums tagad`, vhPollen: `Putekšņi` },
+  et: { highestPollen: `Kõrgeim õietolm praegu`, vhPollen: `Õietolm` },
+  fi: { highestPollen: `Korkein siitepöly nyt`, vhPollen: `Siitepöly` },
+  hu: { highestPollen: `Legmagasabb pollen most`, vhPollen: `Pollen` },
+  el: { highestPollen: `Υψηλότερη γύρη τώρα`, vhPollen: `Γύρη` },
+  ja: { highestPollen: `いま花粉が最も多い都市`, vhPollen: `花粉` },
+  zh: { highestPollen: `眼下花粉最高的城市`, vhPollen: `花粉` },
+  ko: { highestPollen: `지금 꽃가루가 가장 많은 도시`, vhPollen: `꽃가루` },
+  vi: { highestPollen: `Nơi phấn hoa cao nhất lúc này`, vhPollen: `Phấn hoa` },
+  ar: { highestPollen: `أعلى حبوب لقاح الآن`, vhPollen: `حبوب لقاح` },
+  fa: { highestPollen: `بیشترین گرده هم‌اکنون`, vhPollen: `گرده` },
+  tr: { highestPollen: `Şu an en yüksek polen`, vhPollen: `Polen` },
+};
+for (const [l, m] of Object.entries(NEWS_SECTION_3)) if (H[l]) Object.assign(H[l], m);

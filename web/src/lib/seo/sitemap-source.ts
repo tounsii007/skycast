@@ -134,7 +134,7 @@ export interface SitemapCategory {
 const ACTIVITIES = ["hiking", "running", "cycling", "camping", "grilling"];
 const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
 // Keep in sync with NEWS_TOPICS in components/seo/WeatherNewsView.tsx (the live, routed topics).
-const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe"];
+const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany"];
 
 // Built once (the source arrays are large) and memoized for the whole build/revalidation.
 let cachedCategories: Promise<SitemapCategory[]> | null = null;

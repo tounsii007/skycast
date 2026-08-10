@@ -54,7 +54,7 @@ export type NewsTopic =
   | "uv-index-europe";
 
 // LIVE topics (routed, prerendered, sitemapped). Order = display order in the "More news" cluster.
-export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe"];
+export const NEWS_TOPICS: NewsTopic[] = ["weather", "heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany"];
 
 type Geo = "europe" | "germany" | "alps";
 interface NewsDef {
