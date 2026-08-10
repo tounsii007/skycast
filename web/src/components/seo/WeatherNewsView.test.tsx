@@ -102,6 +102,20 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-lang="nl"'); // native Dutch twin
     expect(html).toContain("data-ranking");
   });
+
+  it("scopes a US state ranking to the US country code", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-texas", lang: "en" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("US", "texas", 30);
+    expect(html).toContain('data-topic="heatwave-texas"');
+    expect(html).toContain("data-ranking");
+  });
+
+  it("renders a Canadian province in French on the /fr twin", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-quebec", lang: "fr" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("CA", "quebec", 30);
+    expect(html).toContain('data-topic="storm-quebec"');
+    expect(html).toContain('data-lang="fr"');
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -134,5 +148,19 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys(langs).sort()).toEqual(["de", "en", "nl", "x-default"]);
     expect(langs.nl).toContain("/nl/weather-news/heatwave-limburg");
     expect(langs.de).toContain("/de/weather-news/heatwave-limburg");
+  });
+
+  it("keeps a US state English-only (en + x-default, no /<lang> twins)", async () => {
+    const meta = await weatherNewsMetadata("storm-california", "en");
+    expect(meta.title).toBe("Storms in California — the windiest cities live");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["en", "x-default"]); // no de/fr/… twins
+  });
+
+  it("advertises a Canadian province in en + fr (officially bilingual)", async () => {
+    const meta = await weatherNewsMetadata("heatwave-ontario", "en");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["en", "fr", "x-default"]);
+    expect(langs.fr).toContain("/fr/weather-news/heatwave-ontario");
   });
 });

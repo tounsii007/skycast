@@ -7,14 +7,16 @@
 // noindex,follow automatically.
 //
 // COVERAGE: all 16 German federal states (country "DE") + the largest/best-known Dutch provinces
-// (country "NL": Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant, Gelderland, Limburg).
+// (country "NL") + the largest US states (country "US") + the largest Canadian provinces (country
+// "CA").
 //
 // SELF-CONTAINED COPY: unlike the national topics (which route through ps()/NEWS_TOPICS_LOCALES and
 // the client NEWS_I18N table), every region topic carries its own copy right here — one source of
-// truth for both the server metadata/JSON-LD and the client hero. German states ship en+de; the
-// Dutch provinces ship en+nl+de. Each region is worded DIFFERENTLY on purpose (own lead sentence,
-// own region flavour), not a name-swap template. A language a topic does NOT author falls back to
-// the English copy and canonicalises onto the English URL, mirroring the national model's fallback.
+// truth for both the server metadata/JSON-LD and the client hero. Copy is authored in each region's
+// native language(s) + English: German states en+de, Dutch provinces en+nl+de, US states en,
+// Canadian provinces en+fr (officially bilingual). Each region is worded DIFFERENTLY on purpose
+// (own lead sentence, own region flavour), not a name-swap template. A language a topic does NOT
+// author falls back to the English copy and canonicalises onto the English URL.
 //
 // This module is intentionally free of `server-only` and of any server import, so the client hero
 // (NewsHeader) can read the same copy the server component uses.
@@ -22,8 +24,9 @@
 export type BundeslandKind = "heat" | "storm";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
- *  en+de, the Dutch provinces en+nl+de. `en` is always present (canonical + inline fallback). */
-export type BundeslandLang = "en" | "de" | "nl";
+ *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr. `en` is always present
+ *  (canonical + inline fallback). */
+export type BundeslandLang = "en" | "de" | "nl" | "fr";
 
 export interface BundeslandLead {
   city?: string;
@@ -47,7 +50,7 @@ export interface BundeslandTopic {
   slug: string;
   kind: BundeslandKind;
   /** ISO-2 country the region belongs to (drives citiesInRegion + city links). Defaults to "DE". */
-  country?: "DE" | "NL";
+  country?: "DE" | "NL" | "US" | "CA";
   /** admin1 region_slug for citiesInRegion(country, …). The place store keys admin1 regions by their
    *  ENGLISH GeoNames name (e.g. "Saxony", "North Holland"), so this is slugify(English). */
   regionSlug: string;
@@ -1431,6 +1434,533 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ United States — largest states (country "US", English) ═════════════════════
+  // ── California ───────────────────────────────────────────────────────────────
+  {
+    slug: "storm-california", kind: "storm", country: "US", regionSlug: "california", regionEn: "California", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in California — Live Wind & Rain",
+        label: "California",
+        metaTitle: "Storms in California — the windiest cities live",
+        metaDesc: "Live wind ranking for California: the windiest cities from the Pacific coast through the Central Valley to the Sierra Nevada, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the windiest city in California is ${d.city} at ${round(d.value!)} km/h. From the Pacific coast through the Central Valley to the Sierra Nevada, this live ranking tracks the state's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it from the Bay Area to the Southern California deserts? This live ranking orders Los Angeles, San Diego, San Francisco and more by wind once readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-california", kind: "heat", country: "US", regionSlug: "california", regionEn: "California", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in California — Live Temperatures",
+        label: "California",
+        metaTitle: "Heatwave in California — the hottest cities live",
+        metaDesc: "Live heat ranking for California: the hottest cities from the Central Valley to the inland deserts, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in California right now is ${d.city} at ${round(d.value!)} °C. From the Central Valley to the inland deserts, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          : "Where does California bake hottest — the Central Valley or the desert southeast? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Texas ────────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-texas", kind: "storm", country: "US", regionSlug: "texas", regionEn: "Texas", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Texas — Live Wind & Rain",
+        label: "Texas",
+        metaTitle: "Storms in Texas — the windiest cities live",
+        metaDesc: "Live wind ranking for Texas: the windiest cities from the Gulf Coast across the Hill Country to the Panhandle plains, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Texas's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Gulf Coast across the Hill Country to the Panhandle plains, this live ranking leads with the state's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it from the Gulf Coast to the High Plains? This live ranking orders Houston, San Antonio, Dallas and more by wind speed once readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-texas", kind: "heat", country: "US", regionSlug: "texas", regionEn: "Texas", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Texas — Live Temperatures",
+        label: "Texas",
+        metaTitle: "Heatwave in Texas — the hottest cities live",
+        metaDesc: "Live heat ranking for Texas: the hottest cities from South Texas to the Panhandle, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Texas right now is ${d.city} at ${round(d.value!)} °C. From South Texas to the Panhandle, this live ranking shows the state's ${d.count} hottest cities, refreshed hourly.`
+          : "Where is Texas hottest — the Rio Grande or the Hill Country? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Florida ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-florida", kind: "storm", country: "US", regionSlug: "florida", regionEn: "Florida", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Florida — Live Wind & Rain",
+        label: "Florida",
+        metaTitle: "Storms in Florida — the windiest cities live",
+        metaDesc: "Live wind ranking for Florida: the windiest cities along the Atlantic and Gulf coasts of the Sunshine State, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Florida's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Atlantic beaches to the Gulf Coast, this live ranking tracks the Sunshine State's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it along Florida's coasts, from Miami to Tampa? This live ranking orders the cities by wind as soon as readings arrive.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-florida", kind: "heat", country: "US", regionSlug: "florida", regionEn: "Florida", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Florida — Live Temperatures",
+        label: "Florida",
+        metaTitle: "Heatwave in Florida — the hottest cities live",
+        metaDesc: "Live heat ranking for Florida: the hottest cities across the humid peninsula from the Panhandle to the Keys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Florida right now is ${d.city} at ${round(d.value!)} °C. Across the humid peninsula from the Panhandle to the Keys, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          : "Where is the Sunshine State hottest right now? Once readings arrive, this live ranking sorts Miami, Tampa, Orlando and more by temperature.",
+      },
+    },
+  },
+  // ── New York ─────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-new-york", kind: "storm", country: "US", regionSlug: "new-york", regionEn: "New York", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in New York State — Live Wind & Rain",
+        label: "New York",
+        metaTitle: "Storms in New York State — the windiest cities live",
+        metaDesc: "Live wind ranking for New York State: the windiest cities from New York City up the Hudson Valley to the Adirondacks and the Great Lakes, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in New York State right now is ${d.city} at ${round(d.value!)} km/h. From New York City up the Hudson Valley to the Adirondacks and the Great Lakes, this live ranking leads with the ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it from the five boroughs to Buffalo? This live ranking orders the state's cities by wind once readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-new-york", kind: "heat", country: "US", regionSlug: "new-york", regionEn: "New York", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in New York State — Live Temperatures",
+        label: "New York",
+        metaTitle: "Heatwave in New York State — the hottest cities live",
+        metaDesc: "Live heat ranking for New York State: the hottest cities from the city's concrete canyons to the upstate valleys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in New York State right now is ${d.city} at ${round(d.value!)} °C. From the city's concrete canyons to the upstate valleys, this live ranking shows the ${d.count} warmest cities, updated hourly.`
+          : "Where does New York State get hottest — the city or upstate? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Pennsylvania ─────────────────────────────────────────────────────────────
+  {
+    slug: "storm-pennsylvania", kind: "storm", country: "US", regionSlug: "pennsylvania", regionEn: "Pennsylvania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Pennsylvania — Live Wind & Rain",
+        label: "Pennsylvania",
+        metaTitle: "Storms in Pennsylvania — the windiest cities live",
+        metaDesc: "Live wind ranking for Pennsylvania: the windiest cities from Philadelphia across the Appalachians to Pittsburgh, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Pennsylvania's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From Philadelphia across the Appalachians to Pittsburgh, this live ranking tracks the state's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it between Philadelphia, the Poconos and Pittsburgh? This live ranking orders the cities by wind as soon as readings arrive.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-pennsylvania", kind: "heat", country: "US", regionSlug: "pennsylvania", regionEn: "Pennsylvania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Pennsylvania — Live Temperatures",
+        label: "Pennsylvania",
+        metaTitle: "Heatwave in Pennsylvania — the hottest cities live",
+        metaDesc: "Live heat ranking for Pennsylvania: the hottest cities from the southeast lowlands to the Allegheny plateau, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Pennsylvania right now is ${d.city} at ${round(d.value!)} °C. From the southeast lowlands to the Allegheny plateau, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          : "Where is Pennsylvania hottest — Philadelphia or the western valleys? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Illinois ─────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-illinois", kind: "storm", country: "US", regionSlug: "illinois", regionEn: "Illinois", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Illinois — Live Wind & Rain",
+        label: "Illinois",
+        metaTitle: "Storms in Illinois — the windiest cities live",
+        metaDesc: "Live wind ranking for Illinois: the windiest cities from the Chicago lakefront across the prairie to the Mississippi, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Illinois's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Chicago lakefront across the prairie to the Mississippi, this live ranking leads with the state's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it across the Prairie State, from Chicago southward? This live ranking orders the cities by wind once readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-illinois", kind: "heat", country: "US", regionSlug: "illinois", regionEn: "Illinois", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Illinois — Live Temperatures",
+        label: "Illinois",
+        metaTitle: "Heatwave in Illinois — the hottest cities live",
+        metaDesc: "Live heat ranking for Illinois: the hottest cities from the Chicago area down the prairie to the south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Illinois right now is ${d.city} at ${round(d.value!)} °C. From the Chicago area down the prairie to the south, this live ranking shows the state's ${d.count} warmest cities, updated hourly.`
+          : "Where does Illinois get hottest — the lakefront or downstate? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Ohio ─────────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-ohio", kind: "storm", country: "US", regionSlug: "ohio", regionEn: "Ohio", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Ohio — Live Wind & Rain",
+        label: "Ohio",
+        metaTitle: "Storms in Ohio — the windiest cities live",
+        metaDesc: "Live wind ranking for Ohio: the windiest cities from the Lake Erie shore down to the Ohio River, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Ohio's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Lake Erie shore down to the Ohio River, this live ranking tracks the state's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it between Cleveland, Columbus and Cincinnati? This live ranking orders the cities by wind as soon as readings arrive.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-ohio", kind: "heat", country: "US", regionSlug: "ohio", regionEn: "Ohio", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ohio — Live Temperatures",
+        label: "Ohio",
+        metaTitle: "Heatwave in Ohio — the hottest cities live",
+        metaDesc: "Live heat ranking for Ohio: the hottest cities from the lakeshore to the river valleys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Ohio right now is ${d.city} at ${round(d.value!)} °C. From the lakeshore to the river valleys, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          : "Where is Ohio hottest right now? Once readings arrive, this live ranking sorts Columbus, Cleveland, Cincinnati and more by temperature.",
+      },
+    },
+  },
+  // ── Georgia ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-georgia", kind: "storm", country: "US", regionSlug: "georgia", regionEn: "Georgia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Georgia — Live Wind & Rain",
+        label: "Georgia",
+        metaTitle: "Storms in Georgia (US) — the windiest cities live",
+        metaDesc: "Live wind ranking for the US state of Georgia: the windiest cities from the Atlantic coast to the Appalachian foothills, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Georgia's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Atlantic coast to the Appalachian foothills, this live ranking leads with the state's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it from Atlanta to the Georgia coast? This live ranking orders the cities by wind once readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-georgia", kind: "heat", country: "US", regionSlug: "georgia", regionEn: "Georgia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Georgia — Live Temperatures",
+        label: "Georgia",
+        metaTitle: "Heatwave in Georgia (US) — the hottest cities live",
+        metaDesc: "Live heat ranking for the US state of Georgia: the hottest cities across the humid Piedmont and the coastal plain, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Georgia right now is ${d.city} at ${round(d.value!)} °C. Across the humid Piedmont and the coastal plain, this live ranking shows the state's ${d.count} warmest cities, updated hourly.`
+          : "Where does Georgia bake hottest — the Piedmont or the coastal plain? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── North Carolina ───────────────────────────────────────────────────────────
+  {
+    slug: "storm-north-carolina", kind: "storm", country: "US", regionSlug: "north-carolina", regionEn: "North Carolina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in North Carolina — Live Wind & Rain",
+        label: "North Carolina",
+        metaTitle: "Storms in North Carolina — the windiest cities live",
+        metaDesc: "Live wind ranking for North Carolina: the windiest cities from the Outer Banks across the Piedmont to the Blue Ridge, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `North Carolina's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Outer Banks across the Piedmont to the Blue Ridge, this live ranking tracks the state's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it from the coast to the mountains? This live ranking orders Charlotte, Raleigh, Greensboro and more by wind as soon as readings arrive.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-north-carolina", kind: "heat", country: "US", regionSlug: "north-carolina", regionEn: "North Carolina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in North Carolina — Live Temperatures",
+        label: "North Carolina",
+        metaTitle: "Heatwave in North Carolina — the hottest cities live",
+        metaDesc: "Live heat ranking for North Carolina: the hottest cities from the coastal plain up to the Appalachian foothills, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in North Carolina right now is ${d.city} at ${round(d.value!)} °C. From the coastal plain up to the Appalachian foothills, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          : "Where is North Carolina hottest — the coastal plain or the Piedmont? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+    },
+  },
+  // ── Michigan ─────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-michigan", kind: "storm", country: "US", regionSlug: "michigan", regionEn: "Michigan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Michigan — Live Wind & Rain",
+        label: "Michigan",
+        metaTitle: "Storms in Michigan — the windiest cities live",
+        metaDesc: "Live wind ranking for Michigan: the windiest cities ringed by the Great Lakes across both peninsulas, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Michigan's windiest city right now is ${d.city} at ${round(d.value!)} km/h. Ringed by the Great Lakes across both peninsulas, this live ranking leads with the state's ${d.count} windiest cities, sorted hourly.`
+          : "How stormy is it from Detroit to the Upper Peninsula? This live ranking orders the cities by wind once the lake-effect readings come in.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-michigan", kind: "heat", country: "US", regionSlug: "michigan", regionEn: "Michigan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Michigan — Live Temperatures",
+        label: "Michigan",
+        metaTitle: "Heatwave in Michigan — the hottest cities live",
+        metaDesc: "Live heat ranking for Michigan: the hottest cities from the southern metros to the Great Lakes shores, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Michigan right now is ${d.city} at ${round(d.value!)} °C. From the southern cities to the Great Lakes shores, this live ranking shows the state's ${d.count} warmest cities, updated hourly.`
+          : "Where does Michigan get hottest right now? Once readings arrive, this live ranking sorts Detroit, Grand Rapids and more by temperature.",
+      },
+    },
+  },
+  // ══ Canada — largest provinces (country "CA", English + French) ═════════════════
+  // ── Ontario ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-ontario", kind: "storm", country: "CA", regionSlug: "ontario", regionEn: "Ontario", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Ontario — Live Wind & Rain",
+        label: "Ontario",
+        metaTitle: "Storms in Ontario — the windiest cities live",
+        metaDesc: "Live wind ranking for Ontario: the windiest cities from the Great Lakes shores to the northern reaches, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest city in Ontario right now is ${d.city} at ${round(d.value!)} km/h. From the Great Lakes shores to the northern reaches, this live ranking tracks the province's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it from Toronto to Ottawa and beyond? This live ranking orders Ontario's cities by wind once readings come in.",
+      },
+      fr: {
+        title: "Tempêtes en Ontario — vent et pluie en direct",
+        label: "Ontario",
+        metaTitle: "Tempêtes en Ontario — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour l'Ontario : les villes les plus venteuses, des rives des Grands Lacs jusqu'au Grand Nord, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Ontario, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Des rives des Grands Lacs jusqu'au Grand Nord, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, remis à jour chaque heure.`
+          : "Quelle est la force du vent de Toronto à Ottawa? Ce classement en direct trie les villes de l'Ontario selon le vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-ontario", kind: "heat", country: "CA", regionSlug: "ontario", regionEn: "Ontario", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ontario — Live Temperatures",
+        label: "Ontario",
+        metaTitle: "Heatwave in Ontario — the hottest cities live",
+        metaDesc: "Live heat ranking for Ontario: the hottest cities from the Great Lakes lowlands to the interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Ontario right now is ${d.city} at ${round(d.value!)} °C. From the humid Great Lakes lowlands to the interior, this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does Ontario get hottest — the Great Lakes corridor or the interior? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+      fr: {
+        title: "Canicule en Ontario — températures en direct",
+        label: "Ontario",
+        metaTitle: "Canicule en Ontario — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour l'Ontario : les villes les plus chaudes, des basses terres des Grands Lacs jusqu'à l'intérieur, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Ontario, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Des basses terres humides des Grands Lacs jusqu'à l'intérieur, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Ontario — le corridor des Grands Lacs ou l'intérieur? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ── Québec ───────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-quebec", kind: "storm", country: "CA", regionSlug: "quebec", regionEn: "Quebec", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Quebec — Live Wind & Rain",
+        label: "Quebec",
+        metaTitle: "Storms in Quebec — the windiest cities live",
+        metaDesc: "Live wind ranking for Quebec: the windiest cities from the St. Lawrence to the vast north, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest city in Quebec right now is ${d.city} at ${round(d.value!)} km/h. From the St. Lawrence valley to the vast north, this live ranking tracks the province's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it from Montreal to Quebec City? This live ranking orders the province's cities by wind once readings come in.",
+      },
+      fr: {
+        title: "Tempêtes au Québec — vent et pluie en direct",
+        label: "Québec",
+        metaTitle: "Tempêtes au Québec — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour le Québec : les villes les plus venteuses, du Saint-Laurent jusqu'aux vastes étendues du Nord, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Québec, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Du Saint-Laurent jusqu'aux vastes étendues du Nord, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
+          : "Quelle est la force du vent de Montréal à Québec? Ce classement en direct trie les villes de la province selon le vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-quebec", kind: "heat", country: "CA", regionSlug: "quebec", regionEn: "Quebec", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Quebec — Live Temperatures",
+        label: "Quebec",
+        metaTitle: "Heatwave in Quebec — the hottest cities live",
+        metaDesc: "Live heat ranking for Quebec: the hottest cities along the St. Lawrence and across the south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Quebec right now is ${d.city} at ${round(d.value!)} °C. Along the St. Lawrence and across the populated south, this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does Quebec get hottest — Montreal or the St. Lawrence valley? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+      fr: {
+        title: "Canicule au Québec — températures en direct",
+        label: "Québec",
+        metaTitle: "Canicule au Québec — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour le Québec : les villes les plus chaudes, le long du Saint-Laurent et dans le sud habité, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Québec, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Le long du Saint-Laurent et dans le sud habité, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud au Québec — Montréal ou la vallée du Saint-Laurent? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ── British Columbia ─────────────────────────────────────────────────────────
+  {
+    slug: "storm-british-columbia", kind: "storm", country: "CA", regionSlug: "british-columbia", regionEn: "British Columbia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in British Columbia — Live Wind & Rain",
+        label: "British Columbia",
+        metaTitle: "Storms in British Columbia — the windiest cities live",
+        metaDesc: "Live wind ranking for British Columbia: the windiest cities from the Pacific coast across the Coast Mountains to the interior, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest city in British Columbia right now is ${d.city} at ${round(d.value!)} km/h. From the Pacific coast across the Coast Mountains to the interior, this live ranking tracks the province's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it from Vancouver to the Okanagan interior? This live ranking orders the province's cities by wind once readings come in.",
+      },
+      fr: {
+        title: "Tempêtes en Colombie-Britannique — vent et pluie en direct",
+        label: "Colombie-Britannique",
+        metaTitle: "Tempêtes en Colombie-Britannique — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour la Colombie-Britannique : les villes les plus venteuses, de la côte du Pacifique à l'intérieur en passant par la chaîne Côtière, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Colombie-Britannique, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. De la côte du Pacifique à l'intérieur, en passant par la chaîne Côtière, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
+          : "Quelle est la force du vent de Vancouver jusqu'à l'intérieur de l'Okanagan? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-british-columbia", kind: "heat", country: "CA", regionSlug: "british-columbia", regionEn: "British Columbia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in British Columbia — Live Temperatures",
+        label: "British Columbia",
+        metaTitle: "Heatwave in British Columbia — the hottest cities live",
+        metaDesc: "Live heat ranking for British Columbia: the hottest cities from the coast to the Okanagan and the southern interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in British Columbia right now is ${d.city} at ${round(d.value!)} °C. Away from the cool coast, the Okanagan and southern interior heat up fast — this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does British Columbia get hottest — the coast or the Okanagan interior? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+      fr: {
+        title: "Canicule en Colombie-Britannique — températures en direct",
+        label: "Colombie-Britannique",
+        metaTitle: "Canicule en Colombie-Britannique — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour la Colombie-Britannique : les villes les plus chaudes, de la côte à l'Okanagan et à l'intérieur sud, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Colombie-Britannique, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Loin de la côte fraîche, l'Okanagan et l'intérieur sud se réchauffent vite — ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Colombie-Britannique — la côte ou l'intérieur de l'Okanagan? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ── Alberta ──────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-alberta", kind: "storm", country: "CA", regionSlug: "alberta", regionEn: "Alberta", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Alberta — Live Wind & Rain",
+        label: "Alberta",
+        metaTitle: "Storms in Alberta — the windiest cities live",
+        metaDesc: "Live wind ranking for Alberta: the windiest cities from the Rocky Mountain foothills across the prairies, where chinook winds can roar, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Alberta's windiest city right now is ${d.city} at ${round(d.value!)} km/h. From the Rocky Mountain foothills — where chinook winds can roar — across the open prairies, this live ranking leads with the province's ${d.count} windiest cities, sorted hourly.`
+          : "How windy is it from Calgary's foothills to the prairies? This live ranking orders the province's cities by wind once readings come in.",
+      },
+      fr: {
+        title: "Tempêtes en Alberta — vent et pluie en direct",
+        label: "Alberta",
+        metaTitle: "Tempêtes en Alberta — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour l'Alberta : les villes les plus venteuses, des contreforts des Rocheuses aux Prairies balayées par les vents chinook, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Alberta, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Des contreforts des Rocheuses — où soufflent les vents chinook — jusqu'aux vastes Prairies, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
+          : "Quelle est la force du vent des contreforts de Calgary jusqu'aux Prairies? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-alberta", kind: "heat", country: "CA", regionSlug: "alberta", regionEn: "Alberta", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Alberta — Live Temperatures",
+        label: "Alberta",
+        metaTitle: "Heatwave in Alberta — the hottest cities live",
+        metaDesc: "Live heat ranking for Alberta: the hottest cities across the sunny prairies and the southern grasslands, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Alberta right now is ${d.city} at ${round(d.value!)} °C. Across the sunny prairies and the southern grasslands, this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does Alberta get hottest — the southern grasslands or the prairie cities? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+      fr: {
+        title: "Canicule en Alberta — températures en direct",
+        label: "Alberta",
+        metaTitle: "Canicule en Alberta — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour l'Alberta : les villes les plus chaudes des Prairies ensoleillées et des prairies du sud, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Alberta, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Dans les Prairies ensoleillées et les prairies du sud, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Alberta — les prairies du sud ou les villes des Prairies? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ── Manitoba ─────────────────────────────────────────────────────────────────
+  {
+    slug: "storm-manitoba", kind: "storm", country: "CA", regionSlug: "manitoba", regionEn: "Manitoba", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Manitoba — Live Wind & Rain",
+        label: "Manitoba",
+        metaTitle: "Storms in Manitoba — the windiest cities live",
+        metaDesc: "Live wind ranking for Manitoba: the windiest cities across the wide-open prairies under big skies, sorted by gusts and updated hourly.",
+        lead: (d) => d.city
+          ? `Manitoba's windiest city right now is ${d.city} at ${round(d.value!)} km/h. Across the wide-open prairies under big skies, this live ranking tracks the province's ${d.count} windiest cities, re-sorted every hour.`
+          : "How windy is it across the Manitoba prairies, from Winnipeg outward? This live ranking orders the cities by wind once readings come in.",
+      },
+      fr: {
+        title: "Tempêtes au Manitoba — vent et pluie en direct",
+        label: "Manitoba",
+        metaTitle: "Tempêtes au Manitoba — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour le Manitoba : les villes les plus venteuses des vastes Prairies sous un grand ciel, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Manitoba, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Sur les vastes Prairies, sous un ciel immense, ce classement en direct présente les ${d.count} villes les plus venteuses de la province, mis à jour chaque heure.`
+          : "Quelle est la force du vent sur les Prairies du Manitoba, depuis Winnipeg? Ce classement en direct trie les villes selon le vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-manitoba", kind: "heat", country: "CA", regionSlug: "manitoba", regionEn: "Manitoba", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Manitoba — Live Temperatures",
+        label: "Manitoba",
+        metaTitle: "Heatwave in Manitoba — the hottest cities live",
+        metaDesc: "Live heat ranking for Manitoba: the hottest cities across the southern prairies, where summer heat can spike, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Manitoba right now is ${d.city} at ${round(d.value!)} °C. Across the southern prairies, where summer heat can spike hard, this live ranking lists the province's ${d.count} warmest cities, updated hourly.`
+          : "Where does Manitoba get hottest across the southern prairies? Once readings arrive, this live ranking sorts the cities by temperature.",
+      },
+      fr: {
+        title: "Canicule au Manitoba — températures en direct",
+        label: "Manitoba",
+        metaTitle: "Canicule au Manitoba — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour le Manitoba : les villes les plus chaudes des Prairies du sud, où la chaleur estivale peut grimper, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Manitoba, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Sur les Prairies du sud, où la chaleur estivale peut grimper fort, ce classement en direct présente les ${d.count} villes les plus chaudes de la province, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud au Manitoba, sur les Prairies du sud? Ce classement en direct trie les villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
 ];
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
@@ -1449,7 +1979,7 @@ export function isBundeslandNewsSlug(slug: string): boolean {
 }
 
 /** ISO-2 country of a topic (defaults to Germany). */
-export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" {
+export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" | "US" | "CA" {
   return topic.country ?? "DE";
 }
 
@@ -1477,11 +2007,12 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
 }
 
 /** The national topic a region page rolls up into (for onward links), or null when none applies.
- *  Heat rolls up into the Europe-wide heatwave topic; storm into storm-germany for German regions
- *  only (there is no national storm ranking for other countries yet). */
+ *  European regions' heat pages roll up into the Europe-wide heatwave topic; German regions' storm
+ *  pages into storm-germany. Non-European regions (US/CA) have no matching national topic yet. */
 export function nationalCounterpart(topic: BundeslandTopic): string | null {
-  if (topic.kind === "heat") return "heatwave-europe";
-  return bundeslandCountry(topic) === "DE" ? "storm-germany" : null;
+  const cc = bundeslandCountry(topic);
+  if (topic.kind === "heat") return cc === "DE" || cc === "NL" ? "heatwave-europe" : null;
+  return cc === "DE" ? "storm-germany" : null;
 }
 
 /** Sibling region topics of the same kind AND same country (current excluded) — so a German state
