@@ -34,6 +34,7 @@ import { hasAirportLocale } from "@/lib/seo/airport-locales";
 import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasCompareLocale } from "@/components/seo/CompareDetailView";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
+import { BUNDESLAND_SITEMAP_SLUGS, bundeslandLocalePredicate, isBundeslandNewsSlug } from "@/lib/seo/bundesland-news";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { hasSkiLocale } from "@/lib/seo/ski-i18n";
@@ -133,8 +134,10 @@ export interface SitemapCategory {
 
 const ACTIVITIES = ["hiking", "running", "cycling", "camping", "grilling"];
 const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
-// Keep in sync with NEWS_TOPICS in components/seo/WeatherNewsView.tsx (the live, routed topics).
-const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe"];
+// The live national news topics (keep in sync with NEWS_TOPICS in components/seo/WeatherNewsView.tsx)
+// PLUS the per-Bundesland storm/heat rankings expected to clear the ≥5-city index gate (Berlin's
+// city-state topics are intentionally omitted — see bundesland-news.ts).
+const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe", ...BUNDESLAND_SITEMAP_SLUGS];
 
 // Built once (the source arrays are large) and memoized for the whole build/revalidation.
 let cachedCategories: Promise<SitemapCategory[]> | null = null;
@@ -580,7 +583,15 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   // Live weather-news topic pages (/weather-news/<topic>): gate on the translated-locale set so a
   // language is advertised only once its native news.* chrome/metadata lands (matches
   // weatherNewsMetadata).
-  if (/^\/weather-news\/[^/]+$/.test(path)) return localizedHreflang(path, siteUrl, hasNewsLocale);
+  if (/^\/weather-news\/[^/]+$/.test(path)) {
+    // Region topics advertise only the locales they author (German states: en+de; Dutch provinces:
+    // en+nl+de); nationals the full news-locale cluster. Gate per-topic so the sitemap matches each
+    // page's generateMetadata exactly.
+    const topic = path.slice("/weather-news/".length);
+    return isBundeslandNewsSlug(topic)
+      ? localizedHreflang(path, siteUrl, bundeslandLocalePredicate(topic))
+      : localizedHreflang(path, siteUrl, hasNewsLocale);
+  }
   // Per-city outdoor activity scores (/outdoor-weather/<country>/<city>): gate on its OWN
   // translated-locale set so a language is advertised only once its native outdoor.* copy lands
   // (matches outdoorWeatherMetadata).

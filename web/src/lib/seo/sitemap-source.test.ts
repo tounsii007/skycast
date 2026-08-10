@@ -225,6 +225,55 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     expect(await nonCityPaths()).not.toContain("/weather-news/weather");
   });
 
+  it("lists the indexable per-Bundesland news topics but omits the thin city-states", async () => {
+    const paths = await nonCityPaths();
+    // Territorial states (many cities → clear the ≥5 gate) are advertised, storm + heat.
+    for (const s of ["storm-hessen", "heatwave-hessen", "storm-bayern", "heatwave-bayern", "storm-nrw", "heatwave-nrw",
+      "storm-baden-wuerttemberg", "heatwave-niedersachsen", "storm-sachsen", "heatwave-thueringen", "storm-schleswig-holstein"]) {
+      expect(paths).toContain(`/weather-news/${s}`);
+    }
+    // The Dutch provinces are advertised too (storm + heat).
+    for (const s of ["storm-noord-holland", "heatwave-zuid-holland", "storm-utrecht", "heatwave-noord-brabant", "storm-gelderland", "heatwave-limburg"]) {
+      expect(paths).toContain(`/weather-news/${s}`);
+    }
+    // Largest US states + Canadian provinces are advertised too.
+    for (const s of ["storm-california", "heatwave-texas", "storm-florida", "heatwave-new-york", "storm-ontario", "heatwave-quebec", "storm-british-columbia", "heatwave-alberta"]) {
+      expect(paths).toContain(`/weather-news/${s}`);
+    }
+    // The Tunisia whole-country heat topic is advertised (heat only, no storm counterpart).
+    expect(paths).toContain("/weather-news/heatwave-tunisia");
+    expect(paths).not.toContain("/weather-news/storm-tunisia");
+    // City-states stay out of the sitemap (expected below the index gate); pages still exist + self-heal.
+    for (const s of ["storm-berlin", "heatwave-berlin", "storm-bremen", "heatwave-bremen", "storm-hamburg", "heatwave-hamburg"]) {
+      expect(paths).not.toContain(`/weather-news/${s}`);
+    }
+  });
+
+  it("gates a Bundesland news topic to en + de + x-default (not the full news cluster)", async () => {
+    const alt = await sitemapHreflang("/weather-news/storm-hessen", URL);
+    expect(Object.keys(alt ?? {}).sort()).toEqual(["de", "en", "x-default"]);
+    // A national topic keeps the full multi-language cluster (many more than 3 alternates).
+    const national = await sitemapHreflang("/weather-news/storm-germany", URL);
+    expect(Object.keys(national ?? {}).length).toBeGreaterThan(3);
+  });
+
+  it("gates a Dutch-province news topic to en + nl + de + x-default", async () => {
+    const alt = await sitemapHreflang("/weather-news/storm-noord-holland", URL);
+    expect(Object.keys(alt ?? {}).sort()).toEqual(["de", "en", "nl", "x-default"]);
+  });
+
+  it("gates a US state to en + x-default and a Canadian province to en + fr + x-default", async () => {
+    const us = await sitemapHreflang("/weather-news/storm-california", URL);
+    expect(Object.keys(us ?? {}).sort()).toEqual(["en", "x-default"]);
+    const ca = await sitemapHreflang("/weather-news/storm-ontario", URL);
+    expect(Object.keys(ca ?? {}).sort()).toEqual(["en", "fr", "x-default"]);
+  });
+
+  it("gates the Tunisia topic to en + ar + fr + de + x-default", async () => {
+    const tn = await sitemapHreflang("/weather-news/heatwave-tunisia", URL);
+    expect(Object.keys(tn ?? {}).sort()).toEqual(["ar", "de", "en", "fr", "x-default"]);
+  });
+
   // The country outlooks were indexable, self-canonical and listed nowhere — the client-side
   // country picker was their only "link". A missing sitemap entry is invisible in every test
   // that only checks maths, so pin the URLs themselves.

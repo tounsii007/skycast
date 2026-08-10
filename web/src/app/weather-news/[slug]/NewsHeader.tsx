@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
+import { bundeslandCopy, getBundeslandTopic } from "@/lib/seo/bundesland-news";
 
 export type NewsTopic =
   | "weather"
@@ -198,13 +199,18 @@ Object.assign(NEWS_I18N["storm-germany"], {
   vi: { title: "Bão ở Đức — Gió & mưa trực tiếp", lead: (d: NewsLead) => d.city ? `Thành phố gió mạnh nhất nước Đức hiện nay là ${d.city} với ${round(d.value!)} km/h. Dưới đây là bảng xếp hạng gió & mưa trực tiếp trên ${d.count} thành phố Đức, cập nhật hằng giờ.` : "Theo dõi thời tiết giông bão khắp nước Đức — những thành phố gió mạnh nhất và mưa nhiều nhất ngay lúc này, trực tiếp và cập nhật hằng giờ." },
 });
 
-export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic; lead: NewsLead; lang?: string }) {
+export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic | string; lead: NewsLead; lang?: string }) {
   // `lang` (passed by the /<lang> SEO twin) forces SSR into that language for crawlers; without it
   // (the English root) we localize to the app language on the client via useLocale.
   const { locale } = useLocale();
   const code = lang ?? locale.code;
+  // Per-Bundesland topics carry their own EN/DE (Dutch provinces also nl) copy; the national topics
+  // use the NEWS_I18N table (with a safe en → weather fallback for any not-yet-filled language).
+  const bl = getBundeslandTopic(topic);
   const t = NEWS_I18N[topic] ?? NEWS_I18N.weather;
-  const entry = t[code] ?? t.en ?? NEWS_I18N.weather.en;
+  const entry: Entry = bl
+    ? { title: bundeslandCopy(bl, code).title, lead: (d: NewsLead) => bundeslandCopy(bl, code).lead(d) }
+    : t[code] ?? t.en ?? NEWS_I18N.weather.en;
   return (
     <header>
       <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
