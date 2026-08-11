@@ -1260,7 +1260,7 @@ export function WeatherMap() {
             >
               <span>{t("map.isotherms")}</span>
               <span className={`relative h-4 w-7 shrink-0 rounded-full transition-colors ${showIsotherms ? "bg-brand/70" : "bg-veil-strong"}`}>
-                <span className={`absolute top-0.5 size-3 rounded-full bg-white shadow transition-all ${showIsotherms ? "start-3.5" : "start-0.5"}`} />
+                <span className={`absolute top-0.5 start-0.5 size-3 rounded-full bg-white shadow transition-transform ${showIsotherms ? "translate-x-3 rtl:-translate-x-3" : "translate-x-0"}`} />
               </span>
             </button>
           )}

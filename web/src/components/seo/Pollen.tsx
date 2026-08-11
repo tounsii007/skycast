@@ -291,7 +291,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
               <span
                 key={r.key}
                 title={`${r.label}: ${r.riskLabel}`}
-                className="transition-all"
+                className="transition-colors"
                 style={{ flexGrow: r.rank > 0 ? r.rank : 0.1, background: r.rank > 0 ? r.color : "transparent" }}
               />
             ))}

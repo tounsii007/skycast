@@ -20,7 +20,7 @@ export function InfoTip({ label, place = "top", children, className = "" }: { la
       </button>
       <span
         role="tooltip"
-        className={`pointer-events-none absolute left-1/2 z-30 w-56 -translate-x-1/2 ${pos} translate-y-1 rounded-xl border border-white/10 bg-[#0c1424]/95 px-3 py-2 text-left text-[11px] font-normal leading-relaxed text-ink-soft opacity-0 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-150 group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100`}
+        className={`pointer-events-none absolute left-1/2 z-30 w-56 -translate-x-1/2 ${pos} translate-y-1 rounded-xl border border-white/10 bg-[#0c1424]/95 px-3 py-2 text-left text-[11px] font-normal leading-relaxed text-ink-soft opacity-0 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md transition duration-150 group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100`}
       >
         {label}
         <span aria-hidden="true" className={`absolute left-1/2 size-0 -translate-x-1/2 border-x-4 border-x-transparent border-t-4 border-b-4 ${arrow}`} />

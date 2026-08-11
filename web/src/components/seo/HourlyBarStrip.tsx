@@ -49,7 +49,7 @@ export function HourlyBarStrip({ heading, bars }: { heading: string; bars: HourB
               className="flex h-full flex-1 cursor-default items-end outline-none"
             >
               <span
-                className="w-full rounded-t-sm transition-all duration-150"
+                className="w-full rounded-t-sm transition-opacity duration-150"
                 style={{ height: `${b.pct}%`, background: b.color, opacity: hover == null || hover === i ? 1 : 0.5 }}
               />
             </button>
