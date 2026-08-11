@@ -204,12 +204,21 @@ export function CurrentHero() {
             <p className="mt-0.5 text-xs text-ink-dim" suppressHydrationWarning>
               {dateStr} · {timeStr} {t("lbl.local")}
             </p>
-            {sunNext && (
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-dim" suppressHydrationWarning>
-                <sunNext.Icon className={`size-3.5 shrink-0 ${sunNext.cls}`} aria-hidden="true" />
-                <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
-              </p>
-            )}
+            {/* Reserve the sun-countdown line's height whether or not it is present:
+                it is mount-gated (needs the client wall clock, so `sunNext` is null on
+                the SSR + first client render), and without a reserved slot it pops in
+                after hydration and pushes the hero — including the LCP temperature just
+                below — down. That is a small but GUARANTEED above-the-fold layout shift
+                on every visit. The fixed min-height keeps SSR, first paint and the
+                post-mount state dimensionally identical. */}
+            <div className="mt-1 min-h-[1.25rem]">
+              {sunNext && (
+                <p className="flex items-center gap-1.5 text-xs text-ink-dim" suppressHydrationWarning>
+                  <sunNext.Icon className={`size-3.5 shrink-0 ${sunNext.cls}`} aria-hidden="true" />
+                  <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
+                </p>
+              )}
+            </div>
           </div>
           <AnimatedWeatherIcon
             code={c.weatherCode}
