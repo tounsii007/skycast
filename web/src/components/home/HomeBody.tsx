@@ -16,14 +16,12 @@ import {
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
-import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 // Below-the-fold, link-less visual cards are lazy client chunks (see home-lazy) → out of the
 // initial homepage bundle. Same skeleton height, so no layout shift.
-import { StatsChartLazy, CopilotRecommendationsLazy } from "@/components/home/home-lazy";
+import { StatsChartLazy, CopilotRecommendationsLazy, TravelCardLazy, WorldMetrosLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
-import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
 import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 import { SeedLocationProvider } from "@/lib/location-context";
@@ -117,7 +115,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             367 px wide. It sits mid-column rather than at the end so it is inside the reading
             path, and it carries the highest eCPM of any format we place. */}
         <AdSidebar />
-        <TravelCard />
+        <TravelCardLazy />
         {/* The sidebar carries a SINGLE unit — the 300×600 skyscraper above (highest eCPM
             of any format we place). A second 300×250 below the travel card was removed: it
             sat far down the column with only the travel card between it and the skyscraper,
@@ -137,7 +135,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
       {/* …plus a rotating set of famous world metropolises (different dozen each page
           load) so the overview always offers somewhere new to explore, not just nearby —
           excluding any already shown above. */}
-      <WorldMetros />
+      <WorldMetrosLazy />
     </ShownCitiesProvider>
     {/* Final ad before the footer: a wide banner on tablet/desktop, an inline
         mobile banner on phones (never sticky — the bottom nav stays clear). */}

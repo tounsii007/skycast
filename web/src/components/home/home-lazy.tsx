@@ -19,3 +19,20 @@ export const CopilotRecommendationsLazy = dynamic(
   () => import("@/components/copilot/CopilotRecommendations").then((m) => m.CopilotRecommendations),
   { ssr: false, loading: () => <Skeleton className="h-[520px] rounded-3xl glass" /> },
 );
+
+// TravelCard + WorldMetros are the homepage's only RUNTIME importers of the big travel-data arrays
+// (CITIES/BEACHES/ISLANDS — BEACHES alone is ~3k rows; both filter the full list to show a handful).
+// CitySurroundings/NearbyCities/Sidebar import only the TYPE (erased). Splitting these two into lazy
+// chunks moves those arrays out of the INITIAL homepage bundle — the largest single "unused JS" item.
+// Both are below the LCP hero and carry only dynamic (reshuffled, non-canonical) links, so ssr:false
+// costs no stable SEO content. Skeleton heights approximate the loaded cards (both below the fold, so
+// any residual shift is within the ~0.006 non-forecast CLS budget).
+export const TravelCardLazy = dynamic(
+  () => import("@/components/dashboard/TravelCard").then((m) => m.TravelCard),
+  { ssr: false, loading: () => <Skeleton className="h-[480px] rounded-3xl glass" /> },
+);
+
+export const WorldMetrosLazy = dynamic(
+  () => import("@/components/dashboard/WorldMetros").then((m) => m.WorldMetros),
+  { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
+);
