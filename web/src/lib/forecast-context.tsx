@@ -63,10 +63,22 @@ export function ForecastProvider({ children, initialForecast }: { children: Reac
     initialForecast != null &&
     Math.abs(place.latitude - initialForecast.latitude) < 1e-4 &&
     Math.abs(place.longitude - initialForecast.longitude) < 1e-4;
+  // CLS FIX (single clean swap): report `loading` ONLY when there is genuinely
+  // nothing to show yet (data === null). Once we hold a forecast, a background
+  // refetch — most importantly the automatic geolocation swap (anchor → the
+  // visitor's city), but also unit/language re-renders and revalidation — keeps
+  // the CURRENT forecast on screen at its full height instead of collapsing every
+  // card to its (shorter) loading skeleton and then growing back. That
+  // collapse-and-regrow was the dominant homepage layout shift; keeping the prior
+  // data visible turns the geolocation transition into a single content swap with
+  // locked geometry. The place NAME still updates immediately, so during the brief
+  // fetch window the header reads the new city while the numbers finish loading —
+  // a far smaller cost than a full-board skeleton flash.
+  const busy = state.loading && forecast == null;
   const gated = resolved
-    ? { forecast, loading: state.loading, error: state.error, stale }
+    ? { forecast, loading: busy, error: state.error, stale }
     : seeded
-      ? { forecast, loading: state.loading, error: null, stale: null }
+      ? { forecast, loading: busy, error: null, stale: null }
       : { forecast: null, loading: true, error: null, stale: null };
 
   return (
