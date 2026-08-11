@@ -25,6 +25,20 @@ Weathervio aggregates multiple numerical weather models (Open-Meteo high-resolut
 - ${SITE_URL}/best-time-to-visit/{city} and /best-weather-for-{activity} — travel & activity weather
 - ${SITE_URL}/copilot — AI weather assistant
 
+## Main resources
+- [Weather map](${SITE_URL}/weather-map)
+- [Hourly forecast](${SITE_URL}/hourly-weather)
+- [Air quality](${SITE_URL}/air-quality)
+- [Pollen](${SITE_URL}/pollen)
+- [Severe-weather warnings](${SITE_URL}/severe-weather)
+- [Climate normals](${SITE_URL}/climate)
+- [Weather history](${SITE_URL}/weather-history)
+- [Weather comparison](${SITE_URL}/weather-compare)
+- [Best time to visit](${SITE_URL}/best-time-to-visit)
+- [AI weather copilot](${SITE_URL}/weather-copilot)
+- [Browse cities](${SITE_URL}/weather-cities)
+- [Browse countries](${SITE_URL}/weather-countries)
+
 ## Facts
 - Coverage: millions of places worldwide.
 - Languages: 33 SEO languages (x-default English).
