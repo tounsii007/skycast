@@ -39,6 +39,11 @@ Weathervio aggregates multiple numerical weather models (Open-Meteo high-resolut
 - [Browse cities](${SITE_URL}/weather-cities)
 - [Browse countries](${SITE_URL}/weather-countries)
 
+## Policies
+- [Privacy](${SITE_URL}/privacy)
+- [Imprint](${SITE_URL}/imprint)
+- [Contact](${SITE_URL}/contact)
+
 ## Facts
 - Coverage: millions of places worldwide.
 - Languages: 33 SEO languages (x-default English).
