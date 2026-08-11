@@ -16,10 +16,11 @@ import {
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
-import { StatsChart } from "@/components/dashboard/StatsChart";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
-import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
+// Below-the-fold, link-less visual cards are lazy client chunks (see home-lazy) → out of the
+// initial homepage bundle. Same skeleton height, so no layout shift.
+import { StatsChartLazy, CopilotRecommendationsLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
@@ -94,7 +95,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             <NextHoursPrecipCard />
           </div>
         </div>
-        <StatsChart />
+        <StatsChartLazy />
         {/* A SECOND mobile-only ad mid-dashboard — this is a long overview, so
             phones show 2 ads (this + the one before the footer). Hidden ≥sm, where
             the banner + rectangle already provide the tablet/desktop coverage. */}
@@ -108,7 +109,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
       <div className="grid content-start gap-3 sm:gap-4">
         <AlertsCard />
         <WeatherAlertsOptIn />
-        <CopilotRecommendations showSun={false} />
+        <CopilotRecommendationsLazy showSun={false} />
         <SunriseSunsetCard />
         {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
             objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards
