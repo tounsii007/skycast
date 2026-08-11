@@ -26,6 +26,9 @@ import { ShownCitiesProvider } from "@/lib/shown-cities";
 import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 import { SeedLocationProvider } from "@/lib/location-context";
 import { ForecastProvider } from "@/lib/forecast-context";
+// Built server-side so the heavy travel-data arrays stay out of the client bundle;
+// only the minimal pool rows cross to the client TravelCard as props.
+import { HOME_TRAVEL_POOLS } from "@/lib/home-travel-pools";
 import type { GeoPlace, Forecast } from "@/lib/types";
 
 /**
@@ -115,7 +118,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             367 px wide. It sits mid-column rather than at the end so it is inside the reading
             path, and it carries the highest eCPM of any format we place. */}
         <AdSidebar />
-        <TravelCardLazy />
+        <TravelCardLazy worldwide={HOME_TRAVEL_POOLS.worldwide} europe={HOME_TRAVEL_POOLS.europe} />
         {/* The sidebar carries a SINGLE unit — the 300×600 skyscraper above (highest eCPM
             of any format we place). A second 300×250 below the travel card was removed: it
             sat far down the column with only the travel card between it and the skyscraper,

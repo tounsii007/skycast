@@ -8,17 +8,14 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { hotCls, hotStyle } from "@/lib/hot";
-import {
-  AFRICA,
-  ASIA,
-  BEACHES,
-  CITIES,
-  ISLANDS,
-  MIDDLE_EAST,
-  type Destination,
-} from "@/lib/travel-data";
+// TYPE-ONLY import (erased at build): the curated `travel-data` ARRAYS are no longer
+// imported here — they are built into the Worldwide/Europe pools server-side
+// (lib/home-travel-pools.ts) and handed in as props, so the ~536 KB dataset (BEACHES
+// alone ~3k rows) never enters this client chunk. The `nearby` pool still comes from
+// the runtime /api fetch below.
+import type { Destination } from "@/lib/travel-data";
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
-import { interleaveByContinent, pickAcrossContinents } from "@/lib/continents";
+import { pickAcrossContinents } from "@/lib/continents";
 import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
 import { fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
@@ -35,39 +32,9 @@ import { useLocationGate } from "@/lib/location-gate";
 const SHOW = 18; // size of the ranked/diversified pool (round-robin across continents/countries)
 const SHOW_ROWS = 7; // rows actually rendered in the sidebar card (always show up to 7)
 
-// Europe by ISO alpha-2 — used to build the "Europe" pool from the global lists.
-const EUROPEAN_CC = new Set([
-  "PT", "ES", "IT", "GR", "FR", "GB", "IE", "NL", "BE", "DE", "AT", "CH", "CZ", "HU", "PL",
-  "DK", "SE", "NO", "FI", "IS", "RO", "BG", "HR", "RS", "SI", "SK", "LT", "LV", "EE", "UA",
-  "LU", "MT", "CY", "AL", "MK", "BA", "ME",
-]);
-
-/** Drop duplicate destinations by name, keeping first occurrence. */
-function dedupeByName(list: Destination[]): Destination[] {
-  const seen = new Set<string>();
-  return list.filter((d) => (seen.has(d.name) ? false : (seen.add(d.name), true)));
-}
-
-
-// Worldwide pool — TRULY global, EVERY continent INCLUDING Europe, drawn generously
-// from all the lists so the continent round-robin (see `ranked`) has a deep field to
-// spread across. One batched briefs call covers it. Deduped by name.
-const WORLDWIDE: Destination[] = interleaveByContinent(
-  dedupeByName([
-    ...CITIES,
-    ...MIDDLE_EAST.slice(0, 24),
-    ...AFRICA,
-    ...ASIA,
-    ...ISLANDS.slice(0, 24),
-  ]),
-  (d) => d.countryCode,
-).slice(0, 180);
-
-// Europe pool — the European subset across the city + beach lists.
-const EUROPE: Destination[] = dedupeByName([
-  ...CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)),
-  ...BEACHES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 30),
-]).slice(0, 90);
+// The Worldwide + Europe pools are now built SERVER-SIDE (lib/home-travel-pools.ts)
+// and passed in as props (see TravelCardProps), so this client component no longer
+// imports the heavy travel-data arrays. The `nearby` pool is still fetched at runtime.
 
 const NEARBY_RADIUS_KM = 250;
 
@@ -99,7 +66,15 @@ function geoFrom(dest: Destination, timezone: string): GeoPlace {
   };
 }
 
-export function TravelCard() {
+/** Server-computed destination pools (lib/home-travel-pools.ts). Minimal plain-data
+ *  rows — structurally `Destination` (no `blurb`) — so they satisfy the existing
+ *  Destination-typed consumers (`useDestinationBriefs`, `geoFrom`) unchanged. */
+export interface TravelCardProps {
+  worldwide: Destination[];
+  europe: Destination[];
+}
+
+export function TravelCard({ worldwide, europe }: TravelCardProps) {
   const { units, place, setPlace, toggleFavorite, isFavorite } = useLocation();
   const { t, tag, code } = useLocale();
   const [tab, setTab] = useState<Tab>("worldwide");
@@ -125,10 +100,10 @@ export function TravelCard() {
   const nearbyPending = tab === "nearby" && nearby?.key !== nearbyKey;
 
   const pool = useMemo<Destination[]>(() => {
-    if (tab === "europe") return EUROPE;
+    if (tab === "europe") return europe;
     if (tab === "nearby") return nearby?.key === nearbyKey ? nearby.pool : [];
-    return WORLDWIDE;
-  }, [tab, nearby, nearbyKey]);
+    return worldwide;
+  }, [tab, nearby, nearbyKey, worldwide, europe]);
 
   const { data, loading } = useDestinationBriefs(pool);
 
