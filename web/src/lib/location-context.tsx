@@ -113,13 +113,12 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const relocalizedKey = useRef<string>("");
   const enrichedKey = useRef<string>("");
 
-  // Hydrate from localStorage on mount, then auto-detect the CURRENT location.
-  // IP geolocation (keyless, no prompt) lands first as an instant placeholder so a
-  // city shows immediately; then PRECISE device geolocation is requested and, when
-  // granted, supersedes it — IP resolves to the ISP hub (e.g. Frankfurt) while the
-  // browser fix is the user's actual city (e.g. Marburg). Denied/unavailable → the
-  // IP placeholder stands. Requesting precise location on load is intentional here
-  // (the user wants their exact location); the browser remembers the grant/deny.
+  // Hydrate from localStorage on mount, then auto-detect the CURRENT location WITHOUT a permission
+  // prompt: a saved place wins; otherwise keyless IP geolocation names an approximate city instantly.
+  // PRECISE device geolocation is now OPT-IN only (the header "My location" button, LocateButton) —
+  // requesting it automatically on load tripped Lighthouse's "requests geolocation permission on page
+  // load" Best-Practices audit and prompted the visitor unasked. SSR + first client render both see
+  // resolved=false, so there is no hydration mismatch.
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
@@ -164,55 +163,23 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    // 1) Coarse IP geolocation — instant placeholder (overridden by the precise fix).
-    let preciseApplied = false;
+    // Coarse IP geolocation (keyless, NO browser permission prompt) — the automatic source, so an
+    // approximate city shows immediately without asking for a permission on load. Precise device
+    // geolocation is intentionally NOT requested here anymore (see the effect header): the visitor
+    // opts in via the header "My location" button, which requests a GPS fix on click and setPlace()s
+    // the exact city.
     detectIpLocation(ctrl.signal).then(async (ip) => {
-      if (!ip || preciseApplied || cancelled) return;
-      apply(ip); // instant placeholder — resolveIpLocation now prefers a provider that names the city
-      // If NO provider could name the place (bare placeholder), try a reverse-geocode as a
-      // last resort (graceful no-op if revgeo fails), unless a precise device fix has landed.
+      if (!ip || cancelled) return;
+      apply(ip); // resolveIpLocation prefers a provider that names the city
+      // If NO provider could name the place (bare placeholder), try a reverse-geocode as a last
+      // resort (graceful no-op if revgeo fails).
       if (ip.name === IP_FALLBACK_NAME) {
         const named = await reverseLocalizePlace(ip, code, ctrl.signal);
-        if (!preciseApplied && !cancelled && named.name !== ip.name) apply(named);
+        if (!cancelled && named.name !== ip.name) apply(named);
       }
     });
 
-    // 2) Precise device geolocation — the accurate source. Reverse-geocoded to a
-    //    localized place and applied over the IP placeholder. The browser caches the
-    //    permission, so a granted user is never re-prompted on later loads.
-    if (typeof navigator !== "undefined" && navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          if (cancelled) return;
-          const { latitude, longitude } = pos.coords;
-          const seed: GeoPlace = {
-            id: Math.round(latitude * 1000 + longitude),
-            name: IP_FALLBACK_NAME,
-            latitude,
-            longitude,
-            country: "",
-            countryCode: "",
-            timezone: "auto",
-          };
-          const precise = await reverseLocalizePlace(seed, code, ctrl.signal);
-          if (cancelled) return;
-          // Only supersede the IP fix when reverse-geocoding actually NAMED the precise
-          // location. If revgeo is unavailable the precise fix still carries the bare
-          // "Current location" seed — keep the (named) IP-resolved place rather than
-          // downgrading the label to the placeholder.
-          if (precise.name !== IP_FALLBACK_NAME) {
-            preciseApplied = true;
-            apply(precise);
-          }
-        },
-        () => {
-          /* denied / unavailable → the IP placeholder stands */
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
-      );
-    }
-
-    // Nothing may resolve at all: no saved place, IP lookup down, geolocation denied. Release the
+    // Nothing may resolve at all: no saved place, IP lookup down. Release the
     // coordinate hooks on a deadline so the app still renders the San-Francisco default instead of
     // spinning forever. Generous enough that the normal IP/device path always wins the race.
     const deadline = setTimeout(settleLocation, LOCATION_SETTLE_DEADLINE_MS);
