@@ -60,7 +60,10 @@ export interface BundeslandTopic {
   country?:
     | "DE" | "NL" | "US" | "CA"
     | "TN" | "QA" | "KW" | "SA" | "BH" | "MA" | "EG" | "AE" | "OM" | "IQ" | "DZ"
-    | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI";
+    | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
+    | "ZA" | "NA" | "BW" | "ZW"
+    | "BR" | "AR" | "PE" | "MX"
+    | "AU" | "JP";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -2517,6 +2520,357 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Canada — whole-country heat ranking (country "CA", en+fr) ════════════════════
+  {
+    slug: "heatwave-canada", kind: "heat", country: "CA", wholeCountry: true, regionSlug: "canada", regionEn: "Canada", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Canada — Live Temperatures",
+        label: "Canada",
+        metaTitle: "Heatwave in Canada — the hottest cities live",
+        metaDesc: "Live heat ranking for Canada: the hottest cities from the southern Prairies to Ontario and the BC interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Canada right now is ${d.city} at ${round(d.value!)} °C. From the southern Prairies through Ontario to the Okanagan valley of British Columbia, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Canada hottest right now — the Prairies or the BC interior? Once readings arrive, this live ranking sorts Toronto, Montreal, Winnipeg, Kelowna and more by temperature.",
+      },
+      fr: {
+        title: "Canicule au Canada — températures en direct",
+        label: "Canada",
+        metaTitle: "Canicule au Canada — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour le Canada : les villes les plus chaudes, des Prairies du sud à l'Ontario et à l'intérieur de la Colombie-Britannique, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Canada, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Des Prairies du sud à l'Ontario et à la vallée de l'Okanagan, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud au Canada — dans les Prairies ou l'intérieur de la Colombie-Britannique ? Ce classement en direct trie Toronto, Montréal, Winnipeg, Kelowna et d'autres selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Australia — whole-country heat ranking (country "AU", en) ════════════════════
+  {
+    slug: "heatwave-australia", kind: "heat", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Australia — Live Temperatures",
+        label: "Australia",
+        metaTitle: "Heatwave in Australia — the hottest cities live",
+        metaDesc: "Live heat ranking for Australia: the hottest cities and towns from the Outback interior to the coastal capitals, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Australia right now is ${d.city} at ${round(d.value!)} °C. From the arid Outback interior to the coastal capitals, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Australia hottest right now — the Outback or the coast? Once readings arrive, this live ranking sorts Sydney, Melbourne, Perth, Adelaide and more by temperature.",
+      },
+    },
+  },
+  // ══ South Africa — whole-country heat ranking (country "ZA", en) ═════════════════
+  {
+    slug: "heatwave-south-africa", kind: "heat", country: "ZA", wholeCountry: true, regionSlug: "south-africa", regionEn: "South Africa", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in South Africa — Live Temperatures",
+        label: "South Africa",
+        metaTitle: "Heatwave in South Africa — the hottest cities live",
+        metaDesc: "Live heat ranking for South Africa: the hottest cities from the Northern Cape and Limpopo lowveld to the Highveld, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in South Africa right now is ${d.city} at ${round(d.value!)} °C. From the Northern Cape and the Limpopo lowveld to the Highveld plateau, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is South Africa hottest right now — the Northern Cape or the Limpopo lowveld? Once readings arrive, this live ranking sorts Johannesburg, Pretoria, Durban, Polokwane and more by temperature.",
+      },
+    },
+  },
+  // ══ Namibia — whole-country heat ranking (country "NA", en) ══════════════════════
+  {
+    slug: "heatwave-namibia", kind: "heat", country: "NA", wholeCountry: true, regionSlug: "namibia", regionEn: "Namibia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Namibia — Live Temperatures",
+        label: "Namibia",
+        metaTitle: "Heatwave in Namibia — the hottest towns live",
+        metaDesc: "Live heat ranking for Namibia: the hottest towns from the Namib Desert coast to the Kalahari interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Namibia right now is ${d.city} at ${round(d.value!)} °C. Between the Namib Desert on the Atlantic and the Kalahari interior, this live ranking lists the country's ${d.count} hottest towns, updated hourly.`
+          : "Where is Namibia hottest right now — the desert coast or the Kalahari interior? Once readings arrive, this live ranking sorts Windhoek, Walvis Bay, Oshakati and more by temperature.",
+      },
+    },
+  },
+  // ══ Botswana — whole-country heat ranking (country "BW", en) ═════════════════════
+  {
+    slug: "heatwave-botswana", kind: "heat", country: "BW", wholeCountry: true, regionSlug: "botswana", regionEn: "Botswana", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Botswana — Live Temperatures",
+        label: "Botswana",
+        metaTitle: "Heatwave in Botswana — the hottest towns live",
+        metaDesc: "Live heat ranking for Botswana: the hottest towns across the Kalahari and the Okavango fringe, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Botswana right now is ${d.city} at ${round(d.value!)} °C. Across the Kalahari sands and along the Okavango fringe, this live ranking lists the country's ${d.count} hottest towns, updated hourly.`
+          : "Where is Botswana hottest right now — the Kalahari or the north? Once readings arrive, this live ranking sorts Gaborone, Francistown, Maun and more by temperature.",
+      },
+    },
+  },
+  // ══ Zimbabwe — whole-country heat ranking (country "ZW", en) ═════════════════════
+  {
+    slug: "heatwave-zimbabwe", kind: "heat", country: "ZW", wholeCountry: true, regionSlug: "zimbabwe", regionEn: "Zimbabwe", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Zimbabwe — Live Temperatures",
+        label: "Zimbabwe",
+        metaTitle: "Heatwave in Zimbabwe — the hottest cities live",
+        metaDesc: "Live heat ranking for Zimbabwe: the hottest cities from the Zambezi valley lowveld to the Highveld, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Zimbabwe right now is ${d.city} at ${round(d.value!)} °C. From the Zambezi valley and the southern lowveld up to the Highveld, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Zimbabwe hottest right now — the Zambezi lowveld or the Highveld? Once readings arrive, this live ranking sorts Harare, Bulawayo, Mutare and more by temperature.",
+      },
+    },
+  },
+  // ══ Brazil — whole-country heat ranking (country "BR", en+pt) ════════════════════
+  {
+    slug: "heatwave-brazil", kind: "heat", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Brazil — Live Temperatures",
+        label: "Brazil",
+        metaTitle: "Heatwave in Brazil — the hottest cities live",
+        metaDesc: "Live heat ranking for Brazil: the hottest cities from the northeastern sertão to the Central-West, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Brazil right now is ${d.city} at ${round(d.value!)} °C. From the semi-arid northeastern sertão to the Central-West plateau, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Brazil hottest right now — the northeastern sertão or the Central-West? Once readings arrive, this live ranking sorts São Paulo, Rio de Janeiro, Cuiabá, Teresina and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor no Brasil — temperaturas ao vivo",
+        label: "Brasil",
+        metaTitle: "Onda de calor no Brasil — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para o Brasil: as cidades mais quentes, do sertão nordestino ao Centro-Oeste, ordenadas por temperatura e atualizadas a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente do Brasil neste momento é ${d.city}, com ${round(d.value!)} °C. Do sertão semiárido do Nordeste ao planalto do Centro-Oeste, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do país, atualizado a cada hora.`
+          : "Onde está mais quente no Brasil agora — no sertão nordestino ou no Centro-Oeste? Assim que chegam os dados, este ranking ao vivo ordena São Paulo, Rio de Janeiro, Cuiabá, Teresina e outras por temperatura.",
+      },
+    },
+  },
+  // ══ Argentina — whole-country heat ranking (country "AR", en+es) ════════════════
+  {
+    slug: "heatwave-argentina", kind: "heat", country: "AR", wholeCountry: true, regionSlug: "argentina", regionEn: "Argentina", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Argentina — Live Temperatures",
+        label: "Argentina",
+        metaTitle: "Heatwave in Argentina — the hottest cities live",
+        metaDesc: "Live heat ranking for Argentina: the hottest cities from the northern Chaco to the Pampas, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Argentina right now is ${d.city} at ${round(d.value!)} °C. From the northern Chaco plains to the Pampas and Cuyo, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Argentina hottest right now — the northern Chaco or the Pampas? Once readings arrive, this live ranking sorts Buenos Aires, Córdoba, Rosario, Santiago del Estero and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en Argentina — temperaturas en directo",
+        label: "Argentina",
+        metaTitle: "Ola de calor en Argentina — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para Argentina: las ciudades más calurosas, del Chaco norteño a la Pampa, ordenadas por temperatura y actualizadas cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de Argentina en este momento es ${d.city}, con ${round(d.value!)} °C. Desde las llanuras del Chaco al norte hasta la Pampa y Cuyo, esta clasificación en directo muestra las ${d.count} ciudades más calurosas del país, actualizada cada hora.`
+          : "¿Dónde hace más calor en Argentina ahora mismo, en el Chaco norteño o en la Pampa? En cuanto llegan los datos, esta clasificación en directo ordena Buenos Aires, Córdoba, Rosario, Santiago del Estero y más por temperatura.",
+      },
+    },
+  },
+  // ══ Peru — whole-country heat ranking (country "PE", en+es) ══════════════════════
+  {
+    slug: "heatwave-peru", kind: "heat", country: "PE", wholeCountry: true, regionSlug: "peru", regionEn: "Peru", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Peru — Live Temperatures",
+        label: "Peru",
+        metaTitle: "Heatwave in Peru — the hottest cities live",
+        metaDesc: "Live heat ranking for Peru: the hottest cities from the northern desert coast to the Amazon selva, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Peru right now is ${d.city} at ${round(d.value!)} °C. From the northern desert coast to the Amazon selva, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Peru hottest right now — the northern coast or the Amazon? Once readings arrive, this live ranking sorts Lima, Piura, Trujillo, Iquitos and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en Perú — temperaturas en directo",
+        label: "Perú",
+        metaTitle: "Ola de calor en Perú — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para Perú: las ciudades más calurosas, de la costa desértica del norte a la selva amazónica, ordenadas por temperatura y actualizadas cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa del Perú en este momento es ${d.city}, con ${round(d.value!)} °C. De la costa desértica del norte a la selva amazónica, esta clasificación en directo muestra las ${d.count} ciudades más calurosas del país, actualizada cada hora.`
+          : "¿Dónde hace más calor en el Perú ahora mismo, en la costa norte o en la Amazonía? En cuanto llegan los datos, esta clasificación en directo ordena Lima, Piura, Trujillo, Iquitos y más por temperatura.",
+      },
+    },
+  },
+  // ══ Mexico — whole-country heat ranking (country "MX", en+es) ════════════════════
+  {
+    slug: "heatwave-mexico", kind: "heat", country: "MX", wholeCountry: true, regionSlug: "mexico", regionEn: "Mexico", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Mexico — Live Temperatures",
+        label: "Mexico",
+        metaTitle: "Heatwave in Mexico — the hottest cities live",
+        metaDesc: "Live heat ranking for Mexico: the hottest cities from the northern Sonoran desert to the Balsas depression, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Mexico right now is ${d.city} at ${round(d.value!)} °C. From the northern Sonoran desert to the Balsas depression, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Mexico hottest right now — the northern deserts or the Pacific lowlands? Once readings arrive, this live ranking sorts Mexico City, Guadalajara, Monterrey, Mexicali and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en México — temperaturas en directo",
+        label: "México",
+        metaTitle: "Ola de calor en México — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para México: las ciudades más calurosas, del desierto de Sonora a la depresión del Balsas, ordenadas por temperatura y actualizadas cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de México en este momento es ${d.city}, con ${round(d.value!)} °C. Del desierto de Sonora en el norte a la depresión del Balsas, esta clasificación en directo muestra las ${d.count} ciudades más calurosas del país, actualizada cada hora.`
+          : "¿Dónde hace más calor en México ahora mismo, en los desiertos del norte o en las tierras bajas del Pacífico? En cuanto llegan los datos, esta clasificación en directo ordena Ciudad de México, Guadalajara, Monterrey, Mexicali y más por temperatura.",
+      },
+    },
+  },
+  // ══ United Kingdom — whole-country heat ranking (country "GB", en) ═══════════════
+  {
+    slug: "heatwave-uk", kind: "heat", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the UK — Live Temperatures",
+        label: "United Kingdom",
+        metaTitle: "Heatwave in the UK — the hottest cities live",
+        metaDesc: "Live heat ranking for the United Kingdom: the hottest cities from the South East of England northwards, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in the UK right now is ${d.city} at ${round(d.value!)} °C. From the South East of England — where British heat peaks — northwards across the country, this live ranking lists the ${d.count} hottest cities, updated hourly.`
+          : "Where is the UK hottest right now — the South East or the Midlands? Once readings arrive, this live ranking sorts London, Birmingham, Manchester, Cardiff and more by temperature.",
+      },
+    },
+  },
+  // ══ Ireland — whole-country heat ranking (country "IE", en) ══════════════════════
+  {
+    slug: "heatwave-ireland", kind: "heat", country: "IE", wholeCountry: true, regionSlug: "ireland", regionEn: "Ireland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ireland — Live Temperatures",
+        label: "Ireland",
+        metaTitle: "Heatwave in Ireland — the warmest cities live",
+        metaDesc: "Live heat ranking for Ireland: the warmest cities and towns from the sheltered midlands to the south-east, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest place in Ireland right now is ${d.city} at ${round(d.value!)} °C. From the sheltered midlands to the sunnier south-east, this live ranking lists the country's ${d.count} warmest cities, updated hourly.`
+          : "Where is Ireland warmest right now — the midlands or the south-east? Once readings arrive, this live ranking sorts Dublin, Cork, Limerick, Kilkenny and more by temperature.",
+      },
+    },
+  },
+  // ══ Scotland — REGIONAL heat ranking within the UK (country "GB", region scotland) ═
+  {
+    slug: "heatwave-scotland", kind: "heat", country: "GB", regionSlug: "scotland", regionEn: "Scotland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Scotland — Live Temperatures",
+        label: "Scotland",
+        metaTitle: "Heatwave in Scotland — the warmest cities live",
+        metaDesc: "Live heat ranking for Scotland: the warmest cities and towns from the Central Belt to the Borders, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest place in Scotland right now is ${d.city} at ${round(d.value!)} °C. From the Central Belt to the sheltered Borders and the Moray coast, this live ranking lists Scotland's ${d.count} warmest cities, updated hourly.`
+          : "Where is Scotland warmest right now — the Central Belt or the Borders? Once readings arrive, this live ranking sorts Glasgow, Edinburgh, Aberdeen, Dundee and more by temperature.",
+      },
+    },
+  },
+  // ══ Denmark — whole-country heat ranking (country "DK", en+da) ═══════════════════
+  {
+    slug: "heatwave-denmark", kind: "heat", country: "DK", wholeCountry: true, regionSlug: "denmark", regionEn: "Denmark", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Denmark — Live Temperatures",
+        label: "Denmark",
+        metaTitle: "Heatwave in Denmark — the warmest cities live",
+        metaDesc: "Live heat ranking for Denmark: the warmest cities from the Jutland peninsula to Zealand, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest place in Denmark right now is ${d.city} at ${round(d.value!)} °C. From the Jutland peninsula across Funen to Zealand, this live ranking lists the country's ${d.count} warmest cities, updated hourly.`
+          : "Where is Denmark warmest right now — Jutland or Zealand? Once readings arrive, this live ranking sorts Copenhagen, Aarhus, Odense, Aalborg and more by temperature.",
+      },
+      da: {
+        title: "Hedebølge i Danmark — live-temperaturer",
+        label: "Danmark",
+        metaTitle: "Hedebølge i Danmark — de varmeste byer live",
+        metaDesc: "Live-varmerangliste for Danmark: de varmeste byer fra Jylland over Fyn til Sjælland, sorteret efter temperatur og opdateret hver time.",
+        lead: (d) => d.city
+          ? `Det varmeste sted i Danmark lige nu er ${d.city} med ${round(d.value!)} °C. Fra den jyske halvø over Fyn til Sjælland viser denne live-rangliste landets ${d.count} varmeste byer, opdateret hver time.`
+          : "Hvor er det varmest i Danmark lige nu — i Jylland eller på Sjælland? Når målingerne er inde, sorterer denne live-rangliste København, Aarhus, Odense, Aalborg og flere efter temperatur.",
+      },
+    },
+  },
+  // ══ Japan — whole-country heat ranking (country "JP", en+ja) ═════════════════════
+  {
+    slug: "heatwave-japan", kind: "heat", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Japan — Live Temperatures",
+        label: "Japan",
+        metaTitle: "Heatwave in Japan — the hottest cities live",
+        metaDesc: "Live heat ranking for Japan: the hottest cities from the inland basins of Honshu to the Kanto plain, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Japan right now is ${d.city} at ${round(d.value!)} °C. From the sweltering inland basins of Honshu to the Kanto plain, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Japan hottest right now — the inland basins or the Kanto plain? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Kumagaya and more by temperature.",
+      },
+      ja: {
+        title: "日本の熱波——リアルタイム気温",
+        label: "日本",
+        metaTitle: "日本の熱波——最も暑い都市をライブで",
+        metaDesc: "日本のリアルタイム暑さランキング。本州の内陸盆地から関東平野まで、最も暑い都市を気温順に、毎時更新でお届けします。",
+        lead: (d) => d.city
+          ? `現在日本で最も暑いのは${d.city}の${round(d.value!)} °Cです。うだるような本州の内陸盆地から関東平野まで、この${d.count}都市のリアルタイム暑さランキングを毎時更新でお届けします。`
+          : "いま日本で最も暑いのは内陸の盆地か、それとも関東平野か——気温データが届き次第、東京・大阪・名古屋・熊谷などを暑さ順に並べるライブランキングです。",
+      },
+    },
+  },
+  // ══ Russia — whole-country heat ranking (country "RU", en+ru) ════════════════════
+  {
+    slug: "heatwave-russia", kind: "heat", country: "RU", wholeCountry: true, regionSlug: "russia", regionEn: "Russia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Russia — Live Temperatures",
+        label: "Russia",
+        metaTitle: "Heatwave in Russia — the hottest cities live",
+        metaDesc: "Live heat ranking for Russia: the hottest cities from the southern steppe of the Volga and Don to the interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Russia right now is ${d.city} at ${round(d.value!)} °C. From the southern steppe along the Volga and Don to the continental interior, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Russia hottest right now — the southern steppe or the interior? Once readings arrive, this live ranking sorts Moscow, Volgograd, Rostov-on-Don, Astrakhan and more by temperature.",
+      },
+      ru: {
+        title: "Аномальная жара в России — температура в реальном времени",
+        label: "Россия",
+        metaTitle: "Аномальная жара в России — самые жаркие города в реальном времени",
+        metaDesc: "Живой рейтинг жары по России: самые жаркие города от южных степей Поволжья и Дона до континентальной глубинки, обновляется каждый час.",
+        lead: (d) => d.city
+          ? `Самый жаркий город России прямо сейчас — ${d.city}, там ${round(d.value!)} °C. От южных степей вдоль Волги и Дона до континентальной глубинки этот живой рейтинг показывает ${d.count} самых жарких городов страны и обновляется каждый час.`
+          : "Где в России сейчас жарче всего — в южных степях или во внутренних районах? Как только поступят данные, этот живой рейтинг отсортирует Москву, Волгоград, Ростов-на-Дону, Астрахань и другие города по температуре.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country heat ranking (country "TR", en+tr) ═══════════════════
+  {
+    slug: "heatwave-turkey", kind: "heat", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Türkiye — Live Temperatures",
+        label: "Türkiye",
+        metaTitle: "Heatwave in Türkiye — the hottest cities live",
+        metaDesc: "Live heat ranking for Türkiye: the hottest cities from the south-eastern Anatolia basin to the Aegean, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Türkiye right now is ${d.city} at ${round(d.value!)} °C. From the south-eastern Anatolia basin to the Aegean and Mediterranean coasts, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Türkiye hottest right now — the south-east or the Aegean? Once readings arrive, this live ranking sorts Istanbul, Ankara, Izmir, Şanlıurfa and more by temperature.",
+      },
+      tr: {
+        title: "Türkiye'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+        metaDesc: "Türkiye için canlı sıcaklık sıralaması: Güneydoğu Anadolu'dan Ege kıyılarına en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda en sıcak yer ${round(d.value!)} °C ile ${d.city}. Güneydoğu Anadolu ovalarından Ege ve Akdeniz kıyılarına uzanan bu canlı sıralama, ülkenin en sıcak ${d.count} şehrini saatlik güncellemeyle listeler.`
+          : "Türkiye'de şu an en sıcak neresi — Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, İzmir, Şanlıurfa ve daha fazlasını sıcaklığa göre sıralar.",
+      },
+    },
+  },
+  // ══ Malta — whole-country heat ranking (country "MT", en) ════════════════════════
+  {
+    slug: "heatwave-malta", kind: "heat", country: "MT", wholeCountry: true, regionSlug: "malta", regionEn: "Malta", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Malta — Live Temperatures",
+        label: "Malta",
+        metaTitle: "Heatwave in Malta — the hottest towns live",
+        metaDesc: "Live heat ranking for Malta: the hottest towns across the islands when the sirocco blows in, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Malta right now is ${d.city} at ${round(d.value!)} °C. Across the sun-baked islands — especially when the sirocco blows up from Africa — this live ranking lists the country's ${d.count} hottest towns, updated hourly.`
+          : "How hot is Malta right now, with the sirocco off the sea? Once readings arrive, this live ranking sorts Valletta, Birkirkara, Mosta, Sliema and more by temperature.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -2592,7 +2946,19 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
 }
 
 /** Countries whose heat rankings roll up into the Europe-wide heatwave topic (for onward links). */
-const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI"]);
+const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI", "GB", "IE", "DK", "MT"]);
+
+/** Continent bucket per whole-country ISO-2 — groups the whole-country heat cluster so a topic links
+ *  to its own continent's rankings first (the "national heat rankings" onward tier stays legible as
+ *  the country set grows). Transcontinental RU/TR are bucketed with Europe for clustering. */
+const WC_CONTINENT: Record<string, string> = {
+  TN: "africa", MA: "africa", DZ: "africa", EG: "africa", ZA: "africa", NA: "africa", BW: "africa", ZW: "africa",
+  QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
+  IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
+  LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
+  CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas",
+  AU: "apac", JP: "apac",
+};
 
 /** The national topic a region page rolls up into (for onward links), or null when none applies.
  *  European regions'/countries' heat pages roll up into the Europe-wide heatwave topic; German
@@ -2611,7 +2977,13 @@ export function nationalCounterpart(topic: BundeslandTopic): string | null {
  *  rankings" tier: Tunisia ↔ the Gulf states ↔ Italy/Spain/Portugal/…). */
 export function siblingBundesland(topic: BundeslandTopic): BundeslandTopic[] {
   if (topic.wholeCountry) {
-    return BUNDESLAND_TOPICS.filter((t) => t.wholeCountry && t.kind === topic.kind && t.slug !== topic.slug);
+    // Same-continent whole-country rankings first, then the rest — capped so the onward cluster stays
+    // legible as the country set grows past a couple of dozen.
+    const cont = WC_CONTINENT[bundeslandCountry(topic)];
+    const all = BUNDESLAND_TOPICS.filter((t) => t.wholeCountry && t.kind === topic.kind && t.slug !== topic.slug);
+    const same = all.filter((t) => WC_CONTINENT[bundeslandCountry(t)] === cont);
+    const other = all.filter((t) => WC_CONTINENT[bundeslandCountry(t)] !== cont);
+    return [...same, ...other].slice(0, 12);
   }
   const cc = bundeslandCountry(topic);
   return BUNDESLAND_TOPICS.filter((t) => !t.wholeCountry && t.kind === topic.kind && bundeslandCountry(t) === cc && t.slug !== topic.slug);

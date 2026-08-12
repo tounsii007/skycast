@@ -264,6 +264,21 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-lang="el"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks the whole country (topCitiesOf) for the Japan topic, localized in ja", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-japan", lang: "ja" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("JP", 30);
+    expect(html).toContain('data-topic="heatwave-japan"');
+    expect(html).toContain('data-lang="ja"');
+    expect(html).toContain("data-ranking");
+  });
+
+  it("scopes the Scotland topic to the GB region (citiesInRegion), NOT the whole country", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-scotland", lang: "en" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("GB", "scotland", 30); // regional, not topCitiesOf("GB")
+    expect(html).toContain('data-topic="heatwave-scotland"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -390,5 +405,23 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
     for (const l of ["de", "fr", "it", "es", "en", "x-default"]) expect(Object.keys(langs)).toContain(l);
     expect(langs.it).toContain("/it/weather-news/heatwave-switzerland");
+  });
+
+  // Newly added whole-country topics — not yet in the full-locale pipeline, so their hreflang set is
+  // exactly en + inline native + x-default (exact assertion holds until they are localized).
+  it("advertises Canada in en + fr, Brazil in en + pt, Japan in en + ja (inline natives only)", async () => {
+    const ca = await weatherNewsMetadata("heatwave-canada", "en");
+    expect(Object.keys((ca.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "fr", "x-default"]);
+    const br = await weatherNewsMetadata("heatwave-brazil", "en");
+    expect(Object.keys((br.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "pt", "x-default"]);
+    const jp = await weatherNewsMetadata("heatwave-japan", "en");
+    expect(Object.keys((jp.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "ja", "x-default"]);
+  });
+
+  it("keeps the UK and Scotland English-only (en + x-default)", async () => {
+    for (const slug of ["heatwave-uk", "heatwave-scotland"]) {
+      const meta = await weatherNewsMetadata(slug, "en");
+      expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    }
   });
 });
