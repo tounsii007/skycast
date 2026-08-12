@@ -44,7 +44,13 @@ export const BUNDESLAND_METRIC: Record<BundeslandKind, NewsMetric> = {
  *  rankings en+ar (Morocco & Algeria also +fr); and the European countries their own tongue(s): Italy
  *  en+it, Spain en+es, Portugal en+pt, France en+fr, Greece en+el, Croatia en+hr, Luxembourg en+fr+de,
  *  Switzerland en+de+fr+it, Liechtenstein en+de. `en` is always present (canonical + inline fallback). */
-export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar" | "it" | "es" | "pt" | "el" | "hr";
+// All content locales (en-US reuses en). The whole-country l10n batches added translations
+// for far more languages than the original 10, so a topic's `copy` may key any of these; the
+// type is a Partial<Record<…>> (see `copy` below), so listing a language never requires content.
+export type BundeslandLang =
+  | "en" | "de" | "nl" | "fr" | "ar" | "it" | "es" | "pt" | "el" | "hr"
+  | "da" | "fa" | "fi" | "is" | "ja" | "nb" | "ru" | "sv" | "tr" | "zh"
+  | "pl" | "uk" | "ro" | "cs" | "sk" | "hu" | "sl" | "lt" | "lv" | "et" | "ca" | "ko" | "vi" | "bg";
 
 export interface BundeslandLead {
   city?: string;
