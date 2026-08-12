@@ -72,7 +72,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -3381,6 +3381,174 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Japan — whole-country FRESH-SNOW ranking (country "JP", kind snow, en+ja) ════
+  {
+    slug: "snow-japan", kind: "snow", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Japan — Live Ranking",
+        label: "Japan",
+        metaTitle: "Fresh snow in Japan — the snowiest cities live",
+        metaDesc: "Live snow ranking for Japan: where the most fresh snow is falling right now, from Hokkaido to the Sea of Japan coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Japan right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From Hokkaido's powder to the Sea of Japan snow belt, this live ranking lists the country's ${d.count} snowiest cities, updated hourly.`
+          : "Where is Japan getting the most snow right now — Hokkaido or the Sea of Japan coast? Once readings arrive, this live ranking sorts Sapporo, Aomori, Niigata, Nagano and more by fresh snow.",
+      },
+      ja: {
+        title: "日本の新雪——ライブランキング",
+        label: "日本",
+        metaTitle: "日本の新雪——最も雪の多い都市をライブで",
+        metaDesc: "日本のリアルタイム降雪ランキング。北海道から日本海側まで、今どこで新雪が最も多いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在日本で新雪が最も多いのは${d.city}で、今後1週間で ${round(d.value!)} cm の見込みです。北海道のパウダースノーから日本海側の豪雪地帯まで、この実時間ランキングは全国 ${d.count} の最も雪の多い都市を毎時更新でお届けします。`
+          : "いま日本で雪が最も多いのは北海道か、それとも日本海側か——データが届き次第、札幌・青森・新潟・長野などを新雪量順に並べます。",
+      },
+    },
+  },
+  // ══ Norway — whole-country FRESH-SNOW ranking (country "NO", kind snow, en+nb) ═══
+  {
+    slug: "snow-norway", kind: "snow", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Norway — Live Ranking",
+        label: "Norway",
+        metaTitle: "Fresh snow in Norway — the snowiest towns live",
+        metaDesc: "Live snow ranking for Norway: where the most fresh snow is falling right now, from the western mountains to the far north, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Norway right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the western mountains to the far north, this live ranking lists the country's ${d.count} snowiest towns, updated hourly.`
+          : "Where is Norway getting the most snow right now — the mountains or the north? Once readings arrive, this live ranking sorts Tromsø, Lillehammer, Bodø, Røros and more by fresh snow.",
+      },
+      nb: {
+        title: "Nysnø i Norge — sanntidsrangering",
+        label: "Norge",
+        metaTitle: "Nysnø i Norge — de mest snørike stedene i sanntid",
+        metaDesc: "Sanntids snørangering for Norge: hvor det faller mest nysnø akkurat nå, fra fjellet til Nord-Norge, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Mest nysnø i Norge akkurat nå er i ${d.city}, med ${round(d.value!)} cm ventet den kommende uken. Fra vestlandsfjellene til Nord-Norge viser denne sanntidsrangeringen landets ${d.count} mest snørike steder, oppdatert hver time.`
+          : "Hvor kommer det mest snø i Norge akkurat nå — i fjellet eller i nord? Når målingene er inne, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros og flere etter nysnø.",
+      },
+    },
+  },
+  // ══ Sweden — whole-country FRESH-SNOW ranking (country "SE", kind snow, en+sv) ═══
+  {
+    slug: "snow-sweden", kind: "snow", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Sweden — Live Ranking",
+        label: "Sweden",
+        metaTitle: "Fresh snow in Sweden — the snowiest towns live",
+        metaDesc: "Live snow ranking for Sweden: where the most fresh snow is falling right now, from the Norrland fells to the south, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Sweden right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the Norrland fells southward, this live ranking lists the country's ${d.count} snowiest towns, updated hourly.`
+          : "Where is Sweden getting the most snow right now — the Norrland fells or the south? Once readings arrive, this live ranking sorts Kiruna, Östersund, Åre, Umeå and more by fresh snow.",
+      },
+      sv: {
+        title: "Nysnö i Sverige — liverankning",
+        label: "Sverige",
+        metaTitle: "Nysnö i Sverige — de mest snörika orterna live",
+        metaDesc: "Live-snörankning för Sverige: var det faller mest nysnö just nu, från Norrlandsfjällen till söder, uppdaterad varje timme.",
+        lead: (d) => d.city
+          ? `Mest nysnö i Sverige just nu är i ${d.city}, med ${round(d.value!)} cm väntat den kommande veckan. Från Norrlandsfjällen och söderut listar den här liverankningen landets ${d.count} mest snörika orter, uppdaterad varje timme.`
+          : "Var faller det mest snö i Sverige just nu — i Norrlandsfjällen eller i söder? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Åre, Umeå och fler efter nysnö.",
+      },
+    },
+  },
+  // ══ Finland — whole-country FRESH-SNOW ranking (country "FI", kind snow, en+fi) ══
+  {
+    slug: "snow-finland", kind: "snow", country: "FI", wholeCountry: true, regionSlug: "finland", regionEn: "Finland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Finland — Live Ranking",
+        label: "Finland",
+        metaTitle: "Fresh snow in Finland — the snowiest towns live",
+        metaDesc: "Live snow ranking for Finland: where the most fresh snow is falling right now, from Lapland southward, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Finland right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the fells of Lapland southward, this live ranking lists the country's ${d.count} snowiest towns, updated hourly.`
+          : "Where is Finland getting the most snow right now — Lapland or the south? Once readings arrive, this live ranking sorts Levi, Kuusamo, Rovaniemi, Kajaani and more by fresh snow.",
+      },
+      fi: {
+        title: "Uutta lunta Suomessa — reaaliaikainen listaus",
+        label: "Suomi",
+        metaTitle: "Uutta lunta Suomessa — lumisimmat paikkakunnat reaaliajassa",
+        metaDesc: "Reaaliaikainen lumilistaus Suomelle: missä sataa eniten uutta lunta juuri nyt, Lapista etelään, päivittyy tunneittain.",
+        lead: (d) => d.city
+          ? `Eniten uutta lunta Suomessa juuri nyt on paikkakunnalla ${d.city}, jonne on tulossa ${round(d.value!)} cm seuraavan viikon aikana. Lapin tuntureilta etelään tämä reaaliaikainen listaus luettelee maan ${d.count} lumisinta paikkakuntaa, päivittyy tunneittain.`
+          : "Missä Suomessa sataa eniten lunta juuri nyt — Lapissa vai etelässä? Kun mittaukset saapuvat, tämä listaus järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut uuden lumen mukaan.",
+      },
+    },
+  },
+  // ══ Canada — whole-country FRESH-SNOW ranking (country "CA", kind snow, en+fr) ══
+  {
+    slug: "snow-canada", kind: "snow", country: "CA", wholeCountry: true, regionSlug: "canada", regionEn: "Canada", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Canada — Live Ranking",
+        label: "Canada",
+        metaTitle: "Fresh snow in Canada — the snowiest cities live",
+        metaDesc: "Live snow ranking for Canada: where the most fresh snow is falling right now, from the Rockies to the Quebec snowbelt, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Canada right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the British Columbia Rockies to the Quebec snowbelt, this live ranking lists the country's ${d.count} snowiest cities, updated hourly.`
+          : "Where is Canada getting the most snow right now — the Rockies or the Quebec snowbelt? Once readings arrive, this live ranking sorts Quebec City, St. John's, Sudbury, Whistler and more by fresh snow.",
+      },
+      fr: {
+        title: "Neige fraîche au Canada — classement en direct",
+        label: "Canada",
+        metaTitle: "Neige fraîche au Canada — les villes les plus enneigées en direct",
+        metaDesc: "Classement de la neige en direct pour le Canada : là où il tombe le plus de neige fraîche en ce moment, des Rocheuses à la ceinture de neige du Québec, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `C'est à ${d.city} qu'il tombe actuellement le plus de neige fraîche au Canada, avec ${round(d.value!)} cm attendus au cours de la semaine à venir. Des Rocheuses de Colombie-Britannique à la ceinture de neige du Québec, ce classement en direct présente les ${d.count} villes les plus enneigées du pays, mis à jour chaque heure.`
+          : "Où tombe-t-il le plus de neige au Canada en ce moment — dans les Rocheuses ou la ceinture de neige du Québec ? Ce classement en direct trie Québec, St. John's, Sudbury, Whistler et d'autres selon la neige fraîche dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Switzerland — whole-country FRESH-SNOW ranking (country "CH", kind snow, en+de) ═
+  {
+    slug: "snow-switzerland", kind: "snow", country: "CH", wholeCountry: true, regionSlug: "switzerland", regionEn: "Switzerland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Switzerland — Live Ranking",
+        label: "Switzerland",
+        metaTitle: "Fresh snow in Switzerland — the snowiest places live",
+        metaDesc: "Live snow ranking for Switzerland: where the most fresh snow is falling right now across the Alps, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Switzerland right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. Across the Swiss Alps from Valais to Graubünden, this live ranking lists the country's ${d.count} snowiest places, updated hourly.`
+          : "Where is Switzerland getting the most snow right now — Valais or Graubünden? Once readings arrive, this live ranking sorts Davos, Zermatt, St. Moritz, Andermatt and more by fresh snow.",
+      },
+      de: {
+        title: "Neuschnee in der Schweiz — Live-Rangliste",
+        label: "Schweiz",
+        metaTitle: "Neuschnee in der Schweiz — die schneereichsten Orte live",
+        metaDesc: "Live-Schnee-Ranking für die Schweiz: wo gerade am meisten Neuschnee in den Alpen fällt, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Den meisten Neuschnee gibt es in der Schweiz gerade in ${d.city} mit ${round(d.value!)} cm in der kommenden Woche. Über die Schweizer Alpen vom Wallis bis Graubünden führt dieses Live-Ranking die ${d.count} schneereichsten Orte des Landes, stündlich aktualisiert.`
+          : "Wo fällt in der Schweiz gerade am meisten Schnee — im Wallis oder in Graubünden? Dieses Live-Ranking sortiert Davos, Zermatt, St. Moritz, Andermatt & Co. nach Neuschnee, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ══ Austria — whole-country FRESH-SNOW ranking (country "AT", kind snow, en+de) ══
+  {
+    slug: "snow-austria", kind: "snow", country: "AT", wholeCountry: true, regionSlug: "austria", regionEn: "Austria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Austria — Live Ranking",
+        label: "Austria",
+        metaTitle: "Fresh snow in Austria — the snowiest places live",
+        metaDesc: "Live snow ranking for Austria: where the most fresh snow is falling right now across Tyrol and the Alps, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Austria right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the Arlberg and Tyrol to the Tauern, this live ranking lists the country's ${d.count} snowiest places, updated hourly.`
+          : "Where is Austria getting the most snow right now — the Arlberg or the Tauern? Once readings arrive, this live ranking sorts Innsbruck, St. Anton, Sölden, Lienz and more by fresh snow.",
+      },
+      de: {
+        title: "Neuschnee in Österreich — Live-Rangliste",
+        label: "Österreich",
+        metaTitle: "Neuschnee in Österreich — die schneereichsten Orte live",
+        metaDesc: "Live-Schnee-Ranking für Österreich: wo gerade am meisten Neuschnee in Tirol und den Alpen fällt, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Den meisten Neuschnee gibt es in Österreich gerade in ${d.city} mit ${round(d.value!)} cm in der kommenden Woche. Vom Arlberg über Tirol bis zu den Tauern führt dieses Live-Ranking die ${d.count} schneereichsten Orte des Landes, stündlich aktualisiert.`
+          : "Wo fällt in Österreich gerade am meisten Schnee — am Arlberg oder in den Tauern? Dieses Live-Ranking sortiert Innsbruck, St. Anton, Sölden, Lienz & Co. nach Neuschnee, sobald Messwerte vorliegen.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -3469,7 +3637,7 @@ const WC_CONTINENT: Record<string, string> = {
   QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
-  SE: "europe", NO: "europe", FI: "europe", IS: "europe",
+  SE: "europe", NO: "europe", FI: "europe", IS: "europe", AT: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
   IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia",
   AU: "oceania",

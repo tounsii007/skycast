@@ -319,6 +319,15 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="heavy-rain-india"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country fresh snow via getSnowDirect for the Japan snow topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "snow-japan", lang: "ja" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("JP", 30);
+    expect(getSnowDirect).toHaveBeenCalled(); // snow metric uses the snow helper
+    expect(html).toContain('data-topic="snow-japan"');
+    expect(html).toContain('data-lang="ja"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -507,5 +516,14 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys((br.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "pt", "x-default"]);
     const uk = await weatherNewsMetadata("heavy-rain-uk", "en");
     expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+  });
+
+  it("advertises the fresh-snow topics (Switzerland en+de, Canada en+fr, Japan en+ja)", async () => {
+    const ch = await weatherNewsMetadata("snow-switzerland", "en");
+    expect(Object.keys((ch.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["de", "en", "x-default"]);
+    const ca = await weatherNewsMetadata("snow-canada", "en");
+    expect(Object.keys((ca.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "fr", "x-default"]);
+    const jp = await weatherNewsMetadata("snow-japan", "en");
+    expect(Object.keys((jp.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "ja", "x-default"]);
   });
 });
