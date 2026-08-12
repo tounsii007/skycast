@@ -834,11 +834,10 @@ export function PressureCard() {
         </span>
       </div>
       <div className="relative mt-3 h-2 rounded-full bg-gradient-to-r from-cold/70 via-brand/70 to-warn/70">
-        <motion.div
+        {/* Static position (was an animated `left` — non-composited; #6.1). */}
+        <div
           className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-ink"
-          initial={{ left: "50%" }}
-          animate={{ left: `${pct}%` }}
-          transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+          style={{ left: `${pct}%` }}
         />
       </div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-ink-dim">
@@ -910,11 +909,11 @@ export function VisibilityCard() {
         )}
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-veil">
-        <motion.div
+        {/* Static width (was an animated `width` — non-composited; #6.1). Bar shows at
+            its final width immediately; only the grow-in is dropped. */}
+        <div
           className="h-full rounded-full bg-gradient-to-r from-brand/50 to-brand"
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+          style={{ width: `${pct}%` }}
         />
       </div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-ink-dim">

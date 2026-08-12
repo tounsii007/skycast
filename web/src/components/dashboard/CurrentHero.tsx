@@ -292,12 +292,12 @@ export function CurrentHero() {
                 </div>
                 {today.tempMax > today.tempMin && (
                   <div className="relative mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-veil" aria-hidden="true">
-                    <motion.span
+                    {/* Static position (was an animated `left` — a NON-composited layout
+                        animation flagged by Lighthouse; #6.1). The dot lands at exactly the
+                        same spot, only the slide-in is dropped. */}
+                    <span
                       className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                      style={{ background: BRAND, boxShadow: `0 0 6px ${BRAND}` }}
-                      initial={reduce ? false : { left: "0%" }}
-                      animate={{ left: `${hiLoFrac * 100}%` }}
-                      transition={{ duration: 0.7, delay: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+                      style={{ background: BRAND, boxShadow: `0 0 6px ${BRAND}`, left: `${hiLoFrac * 100}%` }}
                     />
                   </div>
                 )}
