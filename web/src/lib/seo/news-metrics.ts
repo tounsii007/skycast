@@ -9,7 +9,7 @@ import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 
 export type NewsMetric =
   | "heat" | "cold" | "wind" | "uv" | "aqi" | "pollen" | "dust" | "rain" | "snow" | "warmNight" | "feels" | "mugginess"
-  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost";
+  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost" | "fog";
 
 const round = (n: number) => Math.round(n);
 
@@ -28,6 +28,8 @@ const sunColor = (h: number) => (h >= 12 ? ACCENTS.warn : h >= 9 ? ACCENTS.mod :
 const fireColor = (v: number) => (v >= 30 ? "var(--color-extreme)" : v >= 20 ? ACCENTS.bad : v >= 10 ? ACCENTS.warn : v >= 5 ? ACCENTS.mod : ACCENTS.good);
 // Dry spell (days since ≥1 mm rain, capped at the 10-day window): teal → deep red.
 const droughtColor = (d: number) => (d >= 10 ? ACCENTS.bad : d >= 7 ? ACCENTS.warn : d >= 3 ? ACCENTS.mod : ACCENTS.teal);
+// Visibility (metres): dense fog reads extreme, clear air reads good. Ranked ascending (foggiest first).
+const fogColor = (m: number) => (m < 200 ? "var(--color-extreme)" : m < 1000 ? ACCENTS.bad : m < 4000 ? ACCENTS.warn : m < 10000 ? ACCENTS.mod : ACCENTS.good);
 
 export interface MetricCfg {
   /** Ranking direction: coldest-first for a cold snap, biggest-first for everything else. */
@@ -63,6 +65,7 @@ export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
   drought: { dir: "desc", fmt: (v) => `${round(v)} d`, color: droughtColor, alarm: (v) => v >= 10 }, // days since ≥1 mm rain
   windChill: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -15 }, // coldest wind-chill
   frost: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -10 }, // hardest overnight frost (tempMin)
+  fog: { dir: "asc", fmt: (v) => `${Math.round(v / 100) / 10} km`, color: fogColor, alarm: (v) => v < 200 }, // lowest visibility (m) = foggiest
 };
 
 /** Representative value in the middle of each band → drives the legend chips for banded metrics.

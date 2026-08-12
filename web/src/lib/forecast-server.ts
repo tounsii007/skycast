@@ -604,6 +604,53 @@ export async function getAirBriefs(
   return out;
 }
 
+/** Batched CURRENT VISIBILITY (metres) for many coordinates. Visibility is an hourly Open-Meteo
+ *  variable (no `current` field), so we request the hourly series plus a throwaway `current` var for
+ *  its timestamp and pick the visibility at the current hour. Index-aligned with the input; null
+ *  where unavailable. Never throws (dead upstream → all nulls). Powers the /weather-news fog ranking. */
+export async function getFogBriefs(
+  points: Array<{ lat: number; lon: number }>,
+  revalidate = 1800,
+): Promise<(number | null)[]> {
+  if (!points.length) return [];
+  const CHUNK = 100;
+  const out: (number | null)[] = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const lats = slice.map((p) => p.lat).join(",");
+    const lons = slice.map((p) => p.lon).join(",");
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${lats}&longitude=${lons}&current=temperature_2m&hourly=visibility&timezone=auto&forecast_days=1`,
+    );
+    let arr: Array<{ current?: { time?: string }; hourly?: { time?: string[]; visibility?: (number | null)[] } }> | null = null;
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (res.ok) {
+        const data = (await res.json()) as { current?: { time?: string }; hourly?: { time?: string[]; visibility?: (number | null)[] } } | Array<{ current?: { time?: string }; hourly?: { time?: string[]; visibility?: (number | null)[] } }>;
+        arr = Array.isArray(data) ? data : [data];
+      }
+    } catch {
+      /* dead upstream → nulls below */
+    }
+    for (let j = 0; j < slice.length; j++) {
+      const el = arr?.[j];
+      const times = el?.hourly?.time ?? [];
+      const vis = el?.hourly?.visibility ?? [];
+      const now = el?.current?.time;
+      // Match the current hour (Open-Meteo current.time may carry minutes; the hourly grid is on the hour).
+      let idx = now ? times.indexOf(now) : -1;
+      if (idx < 0 && now) {
+        const nowHour = now.slice(0, 13);
+        idx = times.findIndex((t) => typeof t === "string" && t.slice(0, 13) === nowHour);
+      }
+      if (idx < 0) idx = 0;
+      const v = vis[idx];
+      out.push(typeof v === "number" && Number.isFinite(v) ? v : null);
+    }
+  }
+  return out;
+}
+
 /** Batched current-brief fetch for MANY coordinates — Open-Meteo returns an
  *  index-aligned array per multi-coordinate call, so N cities cost ~1 request
  *  (chunked at 200 to stay under its cap + URL limits). Index-aligned with the

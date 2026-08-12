@@ -295,6 +295,20 @@ async function metricRows(pool: Array<{ name: string; lat: number; lon: number; 
         .filter((x): x is NewsRow => x !== null);
       break;
     }
+    case "fog": {
+      // Current visibility in metres (foggiest = lowest, ranked ascending via METRIC_CFG.fog.dir).
+      const { getFogBriefs } = await import("@/lib/forecast-server");
+      const [vis, briefs] = await Promise.all([getFogBriefs(pts), getBriefsDirect(pts).catch(() => [])]);
+      rows = pool
+        .map((_, i) => {
+          const v = vis[i];
+          if (v == null) return null;
+          const b = briefs[i];
+          return at(i, v, b ? wx(b) : {});
+        })
+        .filter((x): x is NewsRow => x !== null);
+      break;
+    }
   }
 
   const dir = METRIC_CFG[metric].dir;

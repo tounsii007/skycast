@@ -17,8 +17,9 @@ const getNowcastDirect = vi.hoisted(() => vi.fn());
 const getSnowDirect = vi.hoisted(() => vi.fn());
 const getMarineDirect = vi.hoisted(() => vi.fn());
 const getSolarDirect = vi.hoisted(() => vi.fn());
+const getFogBriefs = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf, citiesInRegion }));
-vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect, getMarineDirect, getSolarDirect }));
+vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect, getMarineDirect, getSolarDirect, getFogBriefs }));
 vi.mock("@/lib/nowcast-server", () => ({ getNowcastDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
@@ -54,6 +55,7 @@ describe("WeatherNewsView", () => {
     );
     getMarineDirect.mockImplementation((lat: number) => Promise.resolve({ waterTemp: 20 + (lat % 8), waveHeight: 0.5, wavePeriod: 6 }));
     getSolarDirect.mockImplementation((lat: number) => Promise.resolve({ days: [{ sunshineSeconds: (6 + (lat % 6)) * 3600 }] }));
+    getFogBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => 300 + i * 400));
   });
 
   it("renders chrome, hero, ranking and more-news for a data-backed topic (heatwave, en)", async () => {
@@ -355,6 +357,14 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="sunshine-hours-australia"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country fog by visibility (getFogBriefs) for the Italy fog topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "fog-italy", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("IT", 30);
+    expect(getFogBriefs).toHaveBeenCalled(); // ranked by current visibility (foggiest first)
+    expect(html).toContain('data-topic="fog-italy"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -573,5 +583,15 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys((gr.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["el", "en", "x-default"]);
     const eg = await weatherNewsMetadata("sunshine-hours-egypt", "en");
     expect(Object.keys((eg.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["ar", "en", "x-default"]);
+  });
+
+  it("advertises the fog topics (Germany en+de, Italy en+it, UK en)", async () => {
+    const de = await weatherNewsMetadata("fog-germany", "en");
+    expect(Object.keys((de.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["de", "en", "x-default"]);
+    const it = await weatherNewsMetadata("fog-italy", "en");
+    expect(Object.keys((it.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "it", "x-default"]);
+    const uk = await weatherNewsMetadata("fog-uk", "en");
+    expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    expect(uk.title).toBe("Fog in the UK — where visibility is lowest live");
   });
 });
