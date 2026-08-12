@@ -4971,6 +4971,145 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Brazil — HEAT rankings per state (country "BR", REGIONAL, en+pt) ═════════════
+  {
+    slug: "heatwave-sao-paulo", kind: "heat", country: "BR", regionSlug: "sao-paulo", regionEn: "São Paulo", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in São Paulo State — Live Temperatures",
+        label: "São Paulo",
+        metaTitle: "Heatwave in São Paulo — the hottest cities live",
+        metaDesc: "Live heat ranking for São Paulo state: the hottest cities from the interior to the coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in São Paulo state right now is ${d.city} at ${round(d.value!)} °C. From the baking interior around Ribeirão Preto to the coast, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is São Paulo state hottest right now — the interior or the capital? Once readings arrive, this live ranking sorts Ribeirão Preto, Barretos, Campinas, São Paulo and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor em São Paulo — temperaturas ao vivo",
+        label: "São Paulo",
+        metaTitle: "Onda de calor em São Paulo — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para o estado de São Paulo: as cidades mais quentes, do interior ao litoral, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente do estado de São Paulo neste momento é ${d.city}, com ${round(d.value!)} °C. Do interior escaldante de Ribeirão Preto ao litoral, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente em São Paulo agora — no interior ou na capital? Assim que chegam os dados, este ranking ao vivo ordena Ribeirão Preto, Barretos, Campinas, São Paulo e outras por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-rio-de-janeiro", kind: "heat", country: "BR", regionSlug: "rio-de-janeiro", regionEn: "Rio de Janeiro", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Rio de Janeiro State — Live Temperatures",
+        label: "Rio de Janeiro",
+        metaTitle: "Heatwave in Rio de Janeiro — the hottest cities live",
+        metaDesc: "Live heat ranking for Rio de Janeiro state: the hottest cities from the coast to the interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Rio de Janeiro state right now is ${d.city} at ${round(d.value!)} °C. From the coastal metropolis to the Baixada and the interior, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Rio de Janeiro state hottest right now — the coast or the interior? Once readings arrive, this live ranking sorts Campos dos Goytacazes, Nova Iguaçu, Rio de Janeiro, Petrópolis and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor no Rio de Janeiro — temperaturas ao vivo",
+        label: "Rio de Janeiro",
+        metaTitle: "Onda de calor no Rio de Janeiro — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para o estado do Rio de Janeiro: as cidades mais quentes, do litoral ao interior, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente do estado do Rio de Janeiro neste momento é ${d.city}, com ${round(d.value!)} °C. Da metrópole litorânea à Baixada e ao interior, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente no Rio de Janeiro agora — no litoral ou no interior? Assim que chegam os dados, este ranking ao vivo ordena Campos dos Goytacazes, Nova Iguaçu, Rio de Janeiro, Petrópolis e outras por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-bahia", kind: "heat", country: "BR", regionSlug: "bahia", regionEn: "Bahia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Bahia — Live Temperatures",
+        label: "Bahia",
+        metaTitle: "Heatwave in Bahia — the hottest cities live",
+        metaDesc: "Live heat ranking for Bahia: the hottest cities across the semi-arid sertão and the Chapada, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Bahia right now is ${d.city} at ${round(d.value!)} °C. Across the semi-arid sertão and the Chapada, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Bahia hottest right now — the sertão or the coast? Once readings arrive, this live ranking sorts Barreiras, Juazeiro, Feira de Santana, Salvador and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor na Bahia — temperaturas ao vivo",
+        label: "Bahia",
+        metaTitle: "Onda de calor na Bahia — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para a Bahia: as cidades mais quentes, do sertão semiárido à Chapada, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente da Bahia neste momento é ${d.city}, com ${round(d.value!)} °C. Pelo sertão semiárido e pela Chapada, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente na Bahia agora — no sertão ou no litoral? Assim que chegam os dados, este ranking ao vivo ordena Barreiras, Juazeiro, Feira de Santana, Salvador e outras por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-minas-gerais", kind: "heat", country: "BR", regionSlug: "minas-gerais", regionEn: "Minas Gerais", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Minas Gerais — Live Temperatures",
+        label: "Minas Gerais",
+        metaTitle: "Heatwave in Minas Gerais — the hottest cities live",
+        metaDesc: "Live heat ranking for Minas Gerais: the hottest cities from the northern sertão to the Triângulo, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Minas Gerais right now is ${d.city} at ${round(d.value!)} °C. From the northern sertão to the Triângulo, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Minas Gerais hottest right now — the north or the Triângulo? Once readings arrive, this live ranking sorts Janaúba, Montes Claros, Uberaba, Belo Horizonte and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor em Minas Gerais — temperaturas ao vivo",
+        label: "Minas Gerais",
+        metaTitle: "Onda de calor em Minas Gerais — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para Minas Gerais: as cidades mais quentes, do sertão do norte ao Triângulo, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente de Minas Gerais neste momento é ${d.city}, com ${round(d.value!)} °C. Do sertão do norte ao Triângulo, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente em Minas Gerais agora — no norte ou no Triângulo? Assim que chegam os dados, este ranking ao vivo ordena Janaúba, Montes Claros, Uberaba, Belo Horizonte e outras por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-ceara", kind: "heat", country: "BR", regionSlug: "ceara", regionEn: "Ceará", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Ceará — Live Temperatures",
+        label: "Ceará",
+        metaTitle: "Heatwave in Ceará — the hottest cities live",
+        metaDesc: "Live heat ranking for Ceará: the hottest cities across the semi-arid sertão inland from the coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Ceará right now is ${d.city} at ${round(d.value!)} °C. Across the semi-arid sertão inland from the coast, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Ceará hottest right now — the sertão or the coast? Once readings arrive, this live ranking sorts Jaguaruana, Iguatu, Quixadá, Fortaleza and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor no Ceará — temperaturas ao vivo",
+        label: "Ceará",
+        metaTitle: "Onda de calor no Ceará — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para o Ceará: as cidades mais quentes do sertão semiárido, longe do litoral, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente do Ceará neste momento é ${d.city}, com ${round(d.value!)} °C. Pelo sertão semiárido, longe do litoral, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente no Ceará agora — no sertão ou no litoral? Assim que chegam os dados, este ranking ao vivo ordena Jaguaruana, Iguatu, Quixadá, Fortaleza e outras por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-mato-grosso", kind: "heat", country: "BR", regionSlug: "mato-grosso", regionEn: "Mato Grosso", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Mato Grosso — Live Temperatures",
+        label: "Mato Grosso",
+        metaTitle: "Heatwave in Mato Grosso — the hottest cities live",
+        metaDesc: "Live heat ranking for Mato Grosso: the hottest cities across the Cerrado and the Pantanal lowlands, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Mato Grosso right now is ${d.city} at ${round(d.value!)} °C. Across the Cerrado and the Pantanal lowlands, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Mato Grosso hottest right now — the Cerrado or the Pantanal? Once readings arrive, this live ranking sorts Cáceres, Rondonópolis, Cuiabá, Várzea Grande and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor em Mato Grosso — temperaturas ao vivo",
+        label: "Mato Grosso",
+        metaTitle: "Onda de calor em Mato Grosso — as cidades mais quentes ao vivo",
+        metaDesc: "Ranking do calor ao vivo para Mato Grosso: as cidades mais quentes, do Cerrado às planícies do Pantanal, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais quente de Mato Grosso neste momento é ${d.city}, com ${round(d.value!)} °C. Pelo Cerrado e pelas planícies do Pantanal, este ranking ao vivo apresenta as ${d.count} cidades mais quentes do estado, atualizado a cada hora.`
+          : "Onde está mais quente em Mato Grosso agora — no Cerrado ou no Pantanal? Assim que chegam os dados, este ranking ao vivo ordena Cáceres, Rondonópolis, Cuiabá, Várzea Grande e outras por temperatura.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
