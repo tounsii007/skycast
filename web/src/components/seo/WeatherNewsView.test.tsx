@@ -295,6 +295,14 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="air-quality-india"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country COLD (kind cold → coldest-first) for the Russia cold-snap topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "cold-snap-russia", lang: "ru" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("RU", 30);
+    expect(html).toContain('data-topic="cold-snap-russia"');
+    expect(html).toContain('data-lang="ru"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -455,5 +463,15 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
   it("uses the AQI topic's own copy (title mentions AQI, not temperature)", async () => {
     const meta = await weatherNewsMetadata("air-quality-china", "en");
     expect(meta.title).toBe("Air quality in China — the most polluted cities live");
+  });
+
+  it("advertises the cold-snap topics with their inline natives (Sweden en+sv, Canada en+fr, USA en)", async () => {
+    const se = await weatherNewsMetadata("cold-snap-sweden", "en");
+    expect(Object.keys((se.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "sv", "x-default"]);
+    const ca = await weatherNewsMetadata("cold-snap-canada", "en");
+    expect(Object.keys((ca.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "fr", "x-default"]);
+    const us = await weatherNewsMetadata("cold-snap-usa", "en");
+    expect(Object.keys((us.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    expect(us.title).toBe("Cold snap in the USA — the coldest cities live");
   });
 });

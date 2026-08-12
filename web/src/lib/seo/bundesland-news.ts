@@ -24,9 +24,18 @@
 // This module is intentionally free of `server-only` and of any server import, so the client hero
 // (NewsHeader) can read the same copy the server component uses.
 
+import type { NewsMetric } from "./news-metrics";
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 
-export type BundeslandKind = "heat" | "storm" | "aqi";
+export type BundeslandKind =
+  | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels";
+
+/** Maps a topic's kind to the NewsMetric that drives its ranking direction, value format, colour band
+ *  and alarm threshold (news-metrics.ts). "storm" ranks wind; every other kind is its own metric. */
+export const BUNDESLAND_METRIC: Record<BundeslandKind, NewsMetric> = {
+  heat: "heat", cold: "cold", storm: "wind", aqi: "aqi", rain: "rain", snow: "snow",
+  uv: "uv", pollen: "pollen", mugginess: "mugginess", warmNight: "warmNight", feels: "feels",
+};
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
  *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr; the MENA whole-country
@@ -63,7 +72,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -2979,6 +2988,165 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Canada — whole-country COLD-SNAP ranking (country "CA", kind cold, en+fr) ════
+  {
+    slug: "cold-snap-canada", kind: "cold", country: "CA", wholeCountry: true, regionSlug: "canada", regionEn: "Canada", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Canada — Live Temperatures",
+        label: "Canada",
+        metaTitle: "Cold snap in Canada — the coldest cities live",
+        metaDesc: "Live cold ranking for Canada: the coldest cities from the Prairies to the northern territories, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Canada right now is ${d.city} at ${round(d.value!)} °C. From the wind-swept Prairies to the northern territories, this live ranking lists the country's ${d.count} coldest cities, updated hourly.`
+          : "Where is Canada coldest right now — the Prairies or the far north? Once readings arrive, this live ranking sorts Winnipeg, Edmonton, Regina, Yellowknife and more by temperature.",
+      },
+      fr: {
+        title: "Vague de froid au Canada — températures en direct",
+        label: "Canada",
+        metaTitle: "Vague de froid au Canada — les villes les plus froides en direct",
+        metaDesc: "Classement du froid en direct pour le Canada : les villes les plus froides, des Prairies aux territoires du Nord, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Canada, la ville la plus froide est actuellement ${d.city} avec ${round(d.value!)} °C. Des Prairies balayées par le vent aux territoires du Nord, ce classement en direct présente les ${d.count} villes les plus froides du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus froid au Canada — dans les Prairies ou le Grand Nord ? Ce classement en direct trie Winnipeg, Edmonton, Regina, Yellowknife et d'autres selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Russia — whole-country COLD-SNAP ranking (country "RU", kind cold, en+ru) ════
+  {
+    slug: "cold-snap-russia", kind: "cold", country: "RU", wholeCountry: true, regionSlug: "russia", regionEn: "Russia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Russia — Live Temperatures",
+        label: "Russia",
+        metaTitle: "Cold snap in Russia — the coldest cities live",
+        metaDesc: "Live cold ranking for Russia: the coldest cities from Siberia to the Urals, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Russia right now is ${d.city} at ${round(d.value!)} °C. From the Siberian interior to the Urals and the European plain, this live ranking lists the country's ${d.count} coldest cities, updated hourly.`
+          : "Where is Russia coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Norilsk, Novosibirsk, Omsk and more by temperature.",
+      },
+      ru: {
+        title: "Похолодание в России — температура в реальном времени",
+        label: "Россия",
+        metaTitle: "Похолодание в России — самые холодные города в реальном времени",
+        metaDesc: "Живой рейтинг холода по России: самые холодные города от Сибири до Урала, обновляется каждый час.",
+        lead: (d) => d.city
+          ? `Самый холодный город России прямо сейчас — ${d.city}, там ${round(d.value!)} °C. От сибирской глубинки до Урала и Русской равнины этот живой рейтинг показывает ${d.count} самых холодных городов страны и обновляется каждый час.`
+          : "Где в России сейчас холоднее всего — в Сибири или на Урале? Как только поступят данные, этот живой рейтинг отсортирует Якутск, Норильск, Новосибирск, Омск и другие города по температуре.",
+      },
+    },
+  },
+  // ══ Sweden — whole-country COLD-SNAP ranking (country "SE", kind cold, en+sv) ════
+  {
+    slug: "cold-snap-sweden", kind: "cold", country: "SE", wholeCountry: true, regionSlug: "sweden", regionEn: "Sweden", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Sweden — Live Temperatures",
+        label: "Sweden",
+        metaTitle: "Cold snap in Sweden — the coldest towns live",
+        metaDesc: "Live cold ranking for Sweden: the coldest towns from the Norrland interior to the south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Sweden right now is ${d.city} at ${round(d.value!)} °C. From the interior of Norrland down to the south, this live ranking lists the country's ${d.count} coldest towns, updated hourly.`
+          : "Where is Sweden coldest right now — the Norrland interior or the north? Once readings arrive, this live ranking sorts Kiruna, Östersund, Umeå, Stockholm and more by temperature.",
+      },
+      sv: {
+        title: "Köldknäpp i Sverige — livetemperaturer",
+        label: "Sverige",
+        metaTitle: "Köldknäpp i Sverige — de kallaste orterna live",
+        metaDesc: "Live-köldrangordning för Sverige: de kallaste orterna från Norrlands inland till söder, sorterade efter temperatur och uppdaterade varje timme.",
+        lead: (d) => d.city
+          ? `Den kallaste platsen i Sverige just nu är ${d.city} med ${round(d.value!)} °C. Från Norrlands inland ner till söder listar den här liverankningen landets ${d.count} kallaste orter, uppdaterad varje timme.`
+          : "Var är det kallast i Sverige just nu — i Norrlands inland eller i norr? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Umeå, Stockholm och fler efter temperatur.",
+      },
+    },
+  },
+  // ══ Norway — whole-country COLD-SNAP ranking (country "NO", kind cold, en+nb) ════
+  {
+    slug: "cold-snap-norway", kind: "cold", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Norway — Live Temperatures",
+        label: "Norway",
+        metaTitle: "Cold snap in Norway — the coldest towns live",
+        metaDesc: "Live cold ranking for Norway: the coldest towns from the Finnmark plateau and inland valleys to the coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Norway right now is ${d.city} at ${round(d.value!)} °C. From the Finnmark plateau and the inland valleys to the milder coast, this live ranking lists the country's ${d.count} coldest towns, updated hourly.`
+          : "Where is Norway coldest right now — the Finnmark plateau or the interior valleys? Once readings arrive, this live ranking sorts Karasjok, Røros, Lillehammer, Oslo and more by temperature.",
+      },
+      nb: {
+        title: "Kuldebølge i Norge — sanntidstemperaturer",
+        label: "Norge",
+        metaTitle: "Kuldebølge i Norge — de kaldeste stedene i sanntid",
+        metaDesc: "Sanntids kulderangering for Norge: de kaldeste stedene fra Finnmarksvidda og innlandsdalene til kysten, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Det kaldeste stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} °C. Fra Finnmarksvidda og innlandsdalene til den mildere kysten viser denne sanntidsrangeringen landets ${d.count} kaldeste steder, oppdatert hver time.`
+          : "Hvor er det kaldest i Norge akkurat nå — på Finnmarksvidda eller i innlandsdalene? Når målingene er inne, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo og flere etter temperatur.",
+      },
+    },
+  },
+  // ══ Finland — whole-country COLD-SNAP ranking (country "FI", kind cold, en+fi) ══
+  {
+    slug: "cold-snap-finland", kind: "cold", country: "FI", wholeCountry: true, regionSlug: "finland", regionEn: "Finland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Finland — Live Temperatures",
+        label: "Finland",
+        metaTitle: "Cold snap in Finland — the coldest towns live",
+        metaDesc: "Live cold ranking for Finland: the coldest towns from Lapland to the south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Finland right now is ${d.city} at ${round(d.value!)} °C. From the fells of Lapland down to the southern coast, this live ranking lists the country's ${d.count} coldest towns, updated hourly.`
+          : "Where is Finland coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Helsinki and more by temperature.",
+      },
+      fi: {
+        title: "Pakkasaalto Suomessa — lämpötilat reaaliajassa",
+        label: "Suomi",
+        metaTitle: "Pakkasaalto Suomessa — kylmimmät paikkakunnat reaaliajassa",
+        metaDesc: "Reaaliaikainen pakkaslistaus Suomelle: kylmimmät paikkakunnat Lapista etelään, päivittyy tunneittain.",
+        lead: (d) => d.city
+          ? `Suomen kylmin paikka juuri nyt on ${d.city}, jossa on ${round(d.value!)} °C. Lapin tuntureilta etelärannikolle tämä reaaliaikainen listaus luettelee maan ${d.count} kylmintä paikkakuntaa, päivittyy tunneittain.`
+          : "Missä Suomessa on kylmintä juuri nyt — Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan.",
+      },
+    },
+  },
+  // ══ United States — whole-country COLD-SNAP ranking (country "US", kind cold, en) ═
+  {
+    slug: "cold-snap-usa", kind: "cold", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in the USA — Live Temperatures",
+        label: "United States",
+        metaTitle: "Cold snap in the USA — the coldest cities live",
+        metaDesc: "Live cold ranking for the United States: the coldest cities from the Upper Midwest and Northern Plains to the Rockies, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in the USA right now is ${d.city} at ${round(d.value!)} °C. From the Upper Midwest and Northern Plains to the high Rockies, this live ranking lists the country's ${d.count} coldest cities, updated hourly.`
+          : "Where is the USA coldest right now — the Upper Midwest or the Rockies? Once readings arrive, this live ranking sorts Minneapolis, Fargo, Bismarck, International Falls and more by temperature.",
+      },
+    },
+  },
+  // ══ Kazakhstan — whole-country COLD-SNAP ranking (country "KZ", kind cold, en+ru) ═
+  {
+    slug: "cold-snap-kazakhstan", kind: "cold", country: "KZ", wholeCountry: true, regionSlug: "kazakhstan", regionEn: "Kazakhstan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Cold Snap in Kazakhstan — Live Temperatures",
+        label: "Kazakhstan",
+        metaTitle: "Cold snap in Kazakhstan — the coldest cities live",
+        metaDesc: "Live cold ranking for Kazakhstan: the coldest cities across the northern steppe, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The coldest place in Kazakhstan right now is ${d.city} at ${round(d.value!)} °C. Across the wind-swept northern steppe, this live ranking lists the country's ${d.count} coldest cities, updated hourly.`
+          : "Where is Kazakhstan coldest right now — the northern steppe or the east? Once readings arrive, this live ranking sorts Astana, Kostanay, Pavlodar, Petropavl and more by temperature.",
+      },
+      ru: {
+        title: "Похолодание в Казахстане — температура в реальном времени",
+        label: "Казахстан",
+        metaTitle: "Похолодание в Казахстане — самые холодные города в реальном времени",
+        metaDesc: "Живой рейтинг холода по Казахстану: самые холодные города северных степей, обновляется каждый час.",
+        lead: (d) => d.city
+          ? `Самый холодный город Казахстана прямо сейчас — ${d.city}, там ${round(d.value!)} °C. По продуваемым ветрами северным степям этот живой рейтинг показывает ${d.count} самых холодных городов страны и обновляется каждый час.`
+          : "Где в Казахстане сейчас холоднее всего — в северных степях или на востоке? Как только поступят данные, этот живой рейтинг отсортирует Астану, Костанай, Павлодар, Петропавловск и другие города по температуре.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -3054,7 +3222,10 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
 }
 
 /** Countries whose heat rankings roll up into the Europe-wide heatwave topic (for onward links). */
-const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI", "GB", "IE", "DK", "MT"]);
+// European countries whose per-country rankings roll up into the Europe-wide national topic OF THE
+// SAME METRIC (heatwave-europe, cold-snap-europe, …). Not every metric has a Europe-wide national
+// topic — see KIND_EU_NATIONAL. Non-European countries interlink via siblingBundesland instead.
+const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI", "GB", "IE", "DK", "MT", "SE", "NO", "FI", "IS"]);
 
 /** Continent bucket per whole-country ISO-2 — groups the whole-country heat cluster so a topic links
  *  to its own continent's rankings first (the "national heat rankings" onward tier stays legible as
@@ -3064,19 +3235,28 @@ const WC_CONTINENT: Record<string, string> = {
   QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
+  SE: "europe", NO: "europe", FI: "europe", IS: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
-  IN: "asia", CN: "asia", JP: "asia",
+  IN: "asia", CN: "asia", JP: "asia", KZ: "asia",
   AU: "oceania",
 };
 
-/** The national topic a region page rolls up into (for onward links), or null when none applies.
- *  European regions'/countries' heat pages roll up into the Europe-wide heatwave topic; German
- *  regions' storm pages into storm-germany. Non-European countries (US/CA and the MENA whole-country
- *  heat rankings) have no matching national topic — they interlink via siblingBundesland instead. */
+/** The Europe-wide national topic per metric (for onward rollup links). Metrics without a Europe-wide
+ *  national counterpart are absent: storm is DE-only (storm-germany), and snow/pollen are geo-specific
+ *  (snow-alps / pollen-germany) rather than continent-wide. */
+const KIND_EU_NATIONAL: Partial<Record<BundeslandKind, string>> = {
+  heat: "heatwave-europe", cold: "cold-snap-europe", rain: "heavy-rain-europe", uv: "uv-index-europe",
+  aqi: "air-quality-europe", warmNight: "tropical-nights-europe", feels: "feels-like-europe", mugginess: "mugginess-europe",
+};
+
+/** The national topic a region/country page rolls up into (for onward links), or null when none
+ *  applies. European countries roll into the Europe-wide topic OF THEIR METRIC; German storm regions
+ *  into storm-germany; everything else interlinks via siblingBundesland instead. */
 export function nationalCounterpart(topic: BundeslandTopic): string | null {
   const cc = bundeslandCountry(topic);
-  if (topic.kind === "heat") return EUROPE_HEAT_ROLLUP.has(cc) ? "heatwave-europe" : null;
-  return cc === "DE" ? "storm-germany" : null;
+  if (topic.kind === "storm") return cc === "DE" ? "storm-germany" : null;
+  const nat = KIND_EU_NATIONAL[topic.kind];
+  return nat && EUROPE_HEAT_ROLLUP.has(cc) ? nat : null;
 }
 
 /** Sibling topics of the same kind for the onward-links cluster (current excluded). A subnational

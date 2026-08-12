@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import {
+  BUNDESLAND_METRIC,
   BUNDESLAND_SLUGS,
   BUNDESLAND_TOPICS,
   bundeslandCopy,
@@ -136,55 +137,31 @@ async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType
   return citiesInRegion(cc, bl.regionSlugAlt, 30);
 }
 
-/** Per-region/whole-country live ranking: the most-populous cities, sorted by the topic's metric
- *  (storm → wind, aqi → US AQI, heat → temperature). Rows carry the value plus secondary columns.
- *  All three metrics rank biggest-first (windiest / most-polluted / hottest). */
+/** Per-region/whole-country live ranking: the region's most-populous cities ranked by the topic's
+ *  metric (BUNDESLAND_METRIC[kind]) via the shared metricRows() — storm→wind, aqi→US AQI, cold→coldest
+ *  first, rain/snow/uv/pollen/… all handled centrally. Rows carry the value plus secondary columns. */
 async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
   const cities = await bundeslandCities(bl);
-  if (!cities.length) return [];
-  const pts = cities.map((c) => ({ lat: c.lat, lon: c.lon }));
+  const pool = cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c) }));
   try {
-    if (bl.kind === "aqi") {
-      // Rank by live US AQI; carry the same-point forecast as secondary weather columns (best-effort).
-      const { getAirBriefs } = await import("@/lib/forecast-server");
-      const [air, briefs] = await Promise.all([getAirBriefs(pts), getBriefsDirect(pts).catch(() => [])]);
-      return cities
-        .map((c, i): NewsRow | null => {
-          const value = air[i]?.usAqi;
-          if (value == null) return null;
-          const b = briefs[i];
-          return { name: c.name, value, temp: b?.temperature, tempMax: b?.tempMax, tempMin: b?.tempMin, wind: b?.windSpeed, code: b?.weatherCode, href: cityPath(c) };
-        })
-        .filter((x): x is NewsRow => x !== null)
-        .sort((a, b) => b.value - a.value);
-    }
-    const isWind = bl.kind === "storm";
-    const briefs = await getBriefsDirect(pts);
-    return cities
-      .map((c, i): NewsRow | null => {
-        const b = briefs[i];
-        return b ? { name: c.name, value: isWind ? b.windSpeed : b.temperature, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, code: b.weatherCode, href: cityPath(c) } : null;
-      })
-      .filter((x): x is NewsRow => x !== null)
-      .sort((a, b) => b.value - a.value);
+    return await metricRows(pool, BUNDESLAND_METRIC[bl.kind]);
   } catch {
     return [];
   }
 }
 
-/** Build the live ranking for a national data-backed topic: fetch the metric across the geo's city
- *  pool, attach display fields, drop empties and sort by the metric's direction. Non-brief metrics
- *  load their (single-point) helper lazily so the module graph — and the SSR unit test — stays lean. */
-async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]> {
-  const def = NEWS_DEFS[slug];
-  const pool = await poolFor(def.geo);
+/** Rank a coordinate pool by a metric: fetch the metric across the pool, attach display fields, drop
+ *  empties and sort by the metric's direction. Shared by the national topics (curated geo pools) and
+ *  the per-country/region topics (the region's cities). Non-brief metrics load their (single-point)
+ *  helper lazily so the module graph — and the SSR unit test — stays lean. */
+async function metricRows(pool: Array<{ name: string; lat: number; lon: number; href?: string }>, metric: NewsMetric): Promise<NewsRow[]> {
   if (!pool.length) return [];
   const pts = pool.map((c) => ({ lat: c.lat, lon: c.lon }));
   const at = (i: number, value: number, extra: Partial<NewsRow> = {}): NewsRow => ({ name: pool[i].name, value, href: pool[i].href, ...extra });
   const wx = (b: { temperature: number; tempMax: number; tempMin: number; windSpeed: number; weatherCode: number }) => ({ temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, code: b.weatherCode });
   let rows: NewsRow[] = [];
 
-  switch (def.metric) {
+  switch (metric) {
     case "heat":
     case "cold":
     case "wind":
@@ -198,11 +175,11 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
           const b = briefs[i];
           if (!b) return null;
           const value =
-            def.metric === "wind" ? b.windSpeed
-            : def.metric === "uv" ? b.uvIndexMax
-            : def.metric === "warmNight" ? b.tempMin
-            : def.metric === "feels" ? b.apparentTemperature
-            : def.metric === "mugginess" ? dewPoint(b.temperature, b.humidity)
+            metric === "wind" ? b.windSpeed
+            : metric === "uv" ? b.uvIndexMax
+            : metric === "warmNight" ? b.tempMin
+            : metric === "feels" ? b.apparentTemperature
+            : metric === "mugginess" ? dewPoint(b.temperature, b.humidity)
             : b.temperature;
           return at(i, value, wx(b));
         })
@@ -216,7 +193,7 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
       rows = pool
         .map((_, i) => {
           const a = air[i];
-          const value = def.metric === "aqi" ? a?.usAqi : a?.pollen;
+          const value = metric === "aqi" ? a?.usAqi : a?.pollen;
           if (value == null) return null;
           const b = briefs[i];
           return at(i, value, b ? wx(b) : {});
@@ -271,9 +248,15 @@ async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]
     }
   }
 
-  const dir = METRIC_CFG[def.metric].dir;
+  const dir = METRIC_CFG[metric].dir;
   rows.sort((a, b) => (dir === "asc" ? a.value - b.value : b.value - a.value));
   return rows;
+}
+
+/** Build the live ranking for a national data-backed topic over its curated geo pool. */
+async function buildRows(slug: Exclude<NewsTopic, "weather">): Promise<NewsRow[]> {
+  const def = NEWS_DEFS[slug];
+  return metricRows(await poolFor(def.geo), def.metric);
 }
 
 /** Can the topic's live ranking be built (≥5 cities with data)? Drives the thin-content gate so a
@@ -331,7 +314,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   // National data topic → its descriptor (fetch source + metric); Bundesland → wind|heat; else hub.
   const def = !bl && slug !== "weather" ? NEWS_DEFS[slug as Exclude<NewsTopic, "weather">] : null;
-  const metric: NewsMetric | undefined = bl ? (bl.kind === "storm" ? "wind" : bl.kind === "aqi" ? "aqi" : "heat") : def?.metric;
+  const metric: NewsMetric | undefined = bl ? BUNDESLAND_METRIC[bl.kind] : def?.metric;
   const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
   const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
 
