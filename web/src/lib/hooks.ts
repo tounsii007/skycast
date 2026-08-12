@@ -162,6 +162,36 @@ function readCachedAir(coordKey: string): StaleAir | null {
   return null;
 }
 
+/**
+ * Warm the shared forecast cache for a coordinate WITHOUT rendering a hook, so a
+ * caller (LocationProvider's atomic geo-resolve) can have the forecast ready BEFORE
+ * it reveals a place. useForecast for that place then resolves from the in-memory
+ * cache on its first tick instead of a fresh network round-trip, so the hero's
+ * temperature appears together with the new city name (no anchor-temperature flash
+ * under the newly-revealed city). Uses the SAME memKey + persistence as useForecast's
+ * success path, so a subsequent hook read is a pure cache hit. Best-effort: returns
+ * the forecast, or null if the fetch fails / is aborted.
+ */
+export async function primeForecast(
+  lat: number,
+  lon: number,
+  tz?: string,
+  signal?: AbortSignal,
+): Promise<Forecast | null> {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `forecast:${key}`;
+  const cached = memGet<Forecast>(memKey);
+  if (cached) return cached;
+  try {
+    const data = await getForecast(lat, lon, signal, tz);
+    memSet(memKey, data);
+    persistForecast({ coordKey: key, forecast: data, ts: Date.now() });
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 export function useForecast(lat: number, lon: number, tz?: string, initial?: Forecast): ForecastResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `forecast:${key}`;

@@ -89,6 +89,19 @@ export function auditLdBlock(block: unknown): LdIssue[] {
     if (o[req] == null) add("MISSING_REQUIRED", "error", `${type} is missing required property "${req}".`, `$.${req}`);
   }
 
+  // BreadcrumbList: Google requires `item` on every ListItem except the last. A missing
+  // `item` on a non-last crumb triggers GSC's "Field 'item' is missing (in 'itemListElement')".
+  if (type === "BreadcrumbList" && Array.isArray(o.itemListElement)) {
+    const els = o.itemListElement as Array<Record<string, unknown>>;
+    els.forEach((el, i) => {
+      const isLast = i === els.length - 1;
+      const item = el?.item;
+      const hasItem = typeof item === "string" ? item.trim() !== "" : item != null;
+      if (!isLast && !hasItem)
+        add("BREADCRUMB_MISSING_ITEM", "error", `BreadcrumbList crumb ${i + 1} (non-last) is missing "item".`, `$.itemListElement[${i}].item`);
+    });
+  }
+
   // No undefined / empty / relative URLs anywhere.
   deepCheck(o, add);
 

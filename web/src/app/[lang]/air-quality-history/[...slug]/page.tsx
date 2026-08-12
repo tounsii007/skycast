@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { aht, airHistoryLanguages, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQualityHistory } from "@/components/seo/AirQualityHistory";
 
 export const revalidate = 604800;
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Air quality history — location not found" };
   const country = countryName(city.countryCode);
-  const title = aht(lang, "metaTitle", { city: city.name });
-  const description = aht(lang, "metaDesc", { city: city.name, country });
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  const title = aht(lang, "metaTitle", { city: cityLoc });
+  const description = aht(lang, "metaDesc", { city: cityLoc, country: countryLoc });
   const path = `/air-quality-history/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;
   // Untranslated languages render the English copy → canonicalise to the English URL so 31

@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SurfWeather } from "@/components/seo/SurfWeather";
 
 export const revalidate = 1800;
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Surf Weather — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps(lang, "surf.metaTitle", { city: city.name });
-  const description = ps(lang, "surf.metaDesc", { city: city.name, country });
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  const title = ps(lang, "surf.metaTitle", { city: cityLoc });
+  const description = ps(lang, "surf.metaDesc", { city: cityLoc, country: countryLoc });
   const path = cityPath(city).replace("/weather/", "/surf-weather/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getSurfCached(city.lat, city.lon);

@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps, floodLanguages, isFloodTranslated } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 export const revalidate = 21600;
@@ -25,8 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "Flood risk — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: city.name });
-  const description = ps(lang, "flood.metaDesc", { city: city.name, country });
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLoc });
+  const description = ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc });
   const path = `/flood-risk/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;
   // Untranslated languages render the English hydrology copy → canonicalise to the English URL so

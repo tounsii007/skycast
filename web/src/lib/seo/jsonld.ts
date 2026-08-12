@@ -413,10 +413,24 @@ export function eventLd(opts: {
  *    generic `Event` would only lose specificity.
  *  • The Place is the HOST CITY (name = city), never the event's own name. A Festival is not a
  *    Place; the location Place and the Dataset's spatialCoverage are the SAME node by @id.
- *  • offers / performer / organizer are intentionally omitted: the weather pages carry no
- *    truthful ticket / line-up / organizer data, and structured data must mirror real content.
- *    Their non-critical Search-Console warnings are expected and harmless.
+ *  • `performer` is always omitted: line-ups change yearly and we track none — fabricating one
+ *    risks a manual action, so that non-critical Search-Console warning is left as-is (harmless).
+ *  • `organizer` and `offers` are emitted ONLY from a curated, verifiable fact: `organizer` where
+ *    events.ts names a stable organizing body, `offers` (a truthful price:0 Offer) where the event
+ *    has curated free admission. Events without those facts omit the field — the warning stays,
+ *    which is harmless — rather than inventing an organizer or a price.
  */
+
+// ISO-4217 currency by ISO-3166 country, covering the countries of the curated free events (and a
+// few neighbours). At price 0 the code is a formality, but it must be a real currency, not invented.
+const COUNTRY_CURRENCY: Record<string, string> = {
+  DE: "EUR", FR: "EUR", NL: "EUR", PT: "EUR", LU: "EUR", IT: "EUR", ES: "EUR", AT: "EUR", IE: "EUR",
+  SE: "SEK", PL: "PLN", CH: "CHF", GB: "GBP", NO: "NOK", DK: "DKK",
+  BR: "BRL", CL: "CLP", PE: "PEN", CO: "COP", EC: "USD", US: "USD", CA: "CAD", MX: "MXN",
+  VN: "VND", TR: "TRY", JO: "JOD", MA: "MAD",
+};
+const currencyOf = (cc: string): string => COUNTRY_CURRENCY[cc?.toUpperCase()] ?? "EUR";
+
 export function eventGraphLd(opts: {
   path: string;
   eventType: "Festival" | "SportsEvent" | "Event";
@@ -446,7 +460,7 @@ export function eventGraphLd(opts: {
   webPageDescription?: string;
   inLanguage?: string;
   dateModified: string;
-  /** Breadcrumb crumbs; each url is relative ("/x") or "" for the site root (→ no `item`). */
+  /** Breadcrumb crumbs; each url is relative ("/x") or "" for the site root (→ item=SITE_URL). */
   breadcrumb: Array<{ name: string; url: string }>;
   /** The per-day weather series, when present. Omitted → no Dataset node / mainEntity link. */
   dataset?: { name: string; description: string; temporalCoverage: string; variables: string[] };
@@ -495,7 +509,22 @@ export function eventGraphLd(opts: {
     location: { "@id": id("place") },
     ...(imageNode ? { image: { "@id": id("primaryimage") } } : {}),
     ...(opts.organizer ? { organizer: { "@type": "Organization", name: opts.organizer } } : {}),
-    ...(opts.isAccessibleForFree ? { isAccessibleForFree: true } : {}),
+    // Free-admission events carry BOTH the flag and a truthful price:0 Offer — the latter clears
+    // Google's non-critical "Field 'offers' is missing" warning without fabricating a price. Set
+    // only where `free` is a curated fact (events.ts); ticketed events emit neither and the
+    // warning stays (harmless). priceCurrency is a formality at price 0 but must be a real code.
+    ...(opts.isAccessibleForFree
+      ? {
+          isAccessibleForFree: true,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: currencyOf(opts.countryCode),
+            availability: "https://schema.org/InStock",
+            url: base,
+          },
+        }
+      : {}),
   };
 
   const datasetNode = opts.dataset
@@ -537,11 +566,15 @@ export function eventGraphLd(opts: {
   const breadcrumbNode = {
     "@type": "BreadcrumbList",
     "@id": id("breadcrumb"),
-    itemListElement: opts.breadcrumb.map((c, i) => ({
+    itemListElement: opts.breadcrumb.map((c, i, arr) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      ...(c.url ? { item: abs(c.url) } : {}),
+      // Google requires `item` on every crumb EXCEPT the last. A "" url means the site
+      // root → resolve it to SITE_URL (abs("") === SITE_URL) rather than dropping `item`,
+      // so a non-last "Home" crumb stays valid instead of triggering GSC's
+      // "Field 'item' is missing (in 'itemListElement')".
+      ...(c.url || i < arr.length - 1 ? { item: abs(c.url) } : {}),
     })),
   };
 
