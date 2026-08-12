@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Helleaalto Tunisiassa — lämpötilat reaaliajassa",
+    "label": "Tunisia",
+    "metaTitle": "Helleaalto Tunisiassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Tunisian reaaliaikainen helleluokitus: kuumimmat kaupungit Välimeren rannikolta Saharan eteläosiin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Tunisian kuumin kaupunki juuri nyt on {city}, ja lämpötila on {value} °C. Välimeren rannikolta Saharan reunalle tämä reaaliaikainen listaus kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Tunisiassa on nyt kuuminta — rannikolla vai Saharan etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Tunisin, Sfaxin, Soussen ja muut kaupungit lämpötilan mukaan."
+  },
+  "heatwave-qatar": {
+    "title": "Helleaalto Qatarissa — lämpötilat reaaliajassa",
+    "label": "Qatar",
+    "metaTitle": "Helleaalto Qatarissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Qatarin reaaliaikainen helleluokitus: Persianlahden niemimaan kuumimmat kaupungit Dohasta aavikon sisämaahan, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Juuri nyt Qatarissa helteen kärjessä on {city} lukemalla {value} °C. Persianlahden rannikon Dohasta sisämaan aavikolle tämä reaaliaikainen listaus näyttää maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Qatarissa on nyt kuuminta — kostealla Persianlahden rannikolla vai aavikon sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dohan, Al Rayyanin, Al Wakrahin ja muut lämpötilan mukaan."
+  },
+  "heatwave-kuwait": {
+    "title": "Helleaalto Kuwaitissa — lämpötilat reaaliajassa",
+    "label": "Kuwait",
+    "metaTitle": "Helleaalto Kuwaitissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Kuwaitin reaaliaikainen helleluokitus: Persianlahden pohjukan kuumimmat kaupungit, jotka lukeutuvat maapallon kuumimpiin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Kuuminta Kuwaitissa on tällä hetkellä {city}, jossa mittari näyttää {value} °C. Persianlahden pohjukassa, missä kesän lukemat yltävät maailman korkeimpiin, tämä reaaliaikainen listaus järjestää maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka armoton Kuwaitin helle on juuri nyt? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Kuwaitin kaupungin, Al Ahmadin, Hawallin ja muut lämpötilan mukaan."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Helleaalto Saudi-Arabiassa — lämpötilat reaaliajassa",
+    "label": "Saudi-Arabia",
+    "metaTitle": "Helleaalto Saudi-Arabiassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Saudi-Arabian reaaliaikainen helleluokitus: kuumimmat kaupungit Punaisenmeren rannikolta Arabian aavikon halki Riadiin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Koko Saudi-Arabian kärkeen kohoaa nyt {city}, ja lämpötila on {value} °C. Punaisenmeren rannikolta Arabian aavikon yli Riadiin tämä reaaliaikainen listaus luettelee kuningaskunnan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Saudi-Arabiassa on nyt kuuminta — Punaisenmeren rannikolla vai aavikon sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Riadin, Jiddan, Mekan ja muut lämpötilan mukaan."
+  },
+  "heatwave-bahrain": {
+    "title": "Helleaalto Bahrainissa — lämpötilat reaaliajassa",
+    "label": "Bahrain",
+    "metaTitle": "Helleaalto Bahrainissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Bahrainin reaaliaikainen helleluokitus: Persianlahden saaren kuumimmat taajamat Manamasta etelään, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Bahrainin lämpöennätystä pitää juuri nyt {city}, jossa lämpötila on {value} °C. Matalalla Persianlahden saarella, jossa kosteus puree helteeseen entisestään, tämä reaaliaikainen listaus kokoaa maan {count} kuuminta taajamaa ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka rajua Bahrainin helle on juuri nyt? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Manaman, Riffan, Muharraqin ja muut lämpötilan mukaan."
+  },
+  "heatwave-morocco": {
+    "title": "Helleaalto Marokossa — lämpötilat reaaliajassa",
+    "label": "Marokko",
+    "metaTitle": "Helleaalto Marokossa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Marokon reaaliaikainen helleluokitus: kuumimmat kaupungit Atlantin rannikolta Atlasvuorten yli Saharan eteläosiin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Marokossa kuuminta on tällä hetkellä {city}, missä lämpötila on {value} °C. Atlantin rannikolta Atlasvuorten yli Saharan eteläosiin tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Marokossa on nyt kuuminta — Atlantin rannikolla vai Saharan etuvuorten tasangoilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Marrakechin, Casablancan, Fezin ja muut lämpötilan mukaan."
+  },
+  "heatwave-egypt": {
+    "title": "Helleaalto Egyptissä — lämpötilat reaaliajassa",
+    "label": "Egypti",
+    "metaTitle": "Helleaalto Egyptissä — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Egyptin reaaliaikainen helleluokitus: kuumimmat kaupungit Niilin varrella ja aavikolla, Kairosta Assuaniin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Egyptin listan kärjessä on nyt {city} lukemalla {value} °C. Niilin vartta ja ympäröivää aavikkoa pitkin, Kairosta aina Assuaniin, tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Egyptissä on nyt kuuminta — Niilin suistossa vai eteläisellä aavikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Kairon, Gizan, Luxorin, Assuanin ja muut lämpötilan mukaan."
+  },
+  "heatwave-italy": {
+    "title": "Helleaalto Italiassa — lämpötilat reaaliajassa",
+    "label": "Italia",
+    "metaTitle": "Helleaalto Italiassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Italian reaaliaikainen helleluokitus: kuumimmat kaupungit Pon tasangolta Sisiliaan ja Sardiniaan, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Italian kuumin paikka juuri nyt on {city}, ja lämpötila on {value} °C. Painostavalta Pon tasangolta etelään Sisiliaan ja Sardiniaan tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Italiassa on nyt kuuminta — Pon tasangolla vai eteläisillä saarilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Rooman, Milanon, Napolin, Palermon ja muut lämpötilan mukaan."
+  },
+  "heatwave-spain": {
+    "title": "Helleaalto Espanjassa — lämpötilat reaaliajassa",
+    "label": "Espanja",
+    "metaTitle": "Helleaalto Espanjassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Espanjan reaaliaikainen helleluokitus: kuumimmat kaupungit Andalusian Guadalquivirin laaksosta keskiylängön mesetalle, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Tällä hetkellä Espanjan kuumin kohta on {city}, jossa lämpötila on {value} °C. Andalusian Guadalquivirin laaksosta — Euroopan kuumimpia kolkkia — keskiylängön mesetalle tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Espanjassa on nyt kuuminta — Andalusian Guadalquivirin laaksossa vai keskiylängöllä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Sevillan, Córdoban, Madridin ja muut lämpötilan mukaan."
+  },
+  "heatwave-portugal": {
+    "title": "Helleaalto Portugalissa — lämpötilat reaaliajassa",
+    "label": "Portugali",
+    "metaTitle": "Helleaalto Portugalissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Portugalin reaaliaikainen helleluokitus: kuumimmat kaupungit Alentejon tasangoilta Algarveen ja sisämaahan, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Portugalin helleluettelon kärjessä on nyt {city}, jossa lämpötila on {value} °C. Paahtavilta Alentejon tasangoilta Algarveen ja sisämaahan tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Portugalissa on nyt kuuminta — Alentejon sisämaassa vai Algarvessa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Lissabonin, Évoran, Bejan, Faron ja muut lämpötilan mukaan."
+  },
+  "heatwave-luxembourg": {
+    "title": "Helleaalto Luxemburgissa — lämpötilat reaaliajassa",
+    "label": "Luxemburg",
+    "metaTitle": "Helleaalto Luxemburgissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Luxemburgin reaaliaikainen helleluokitus: kuumimmat taajamat Moselin laaksosta pääkaupunkiin ja Éislekin ylängölle, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Luxemburgissa lämpimintä on tällä hetkellä {city}, ja lämpötila on {value} °C. Suojaisasta Moselin laaksosta pääkaupunkiin ja Éislekin ylängölle tämä reaaliaikainen listaus kokoaa suurherttuakunnan {count} kuuminta taajamaa ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Luxemburgissa on nyt kuuminta — Moselin laaksossa vai pääkaupungissa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Luxemburgin kaupungin, Esch-sur-Alzetten, Differdangen ja muut lämpötilan mukaan."
+  },
+  "heatwave-uae": {
+    "title": "Helleaalto Arabiemiirikunnissa — lämpötilat reaaliajassa",
+    "label": "Arabiemiirikunnat",
+    "metaTitle": "Helleaalto Arabiemiirikunnissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Arabiemiirikuntien reaaliaikainen helleluokitus: kuumimmat kaupungit Persianlahden rannikolta aavikon sisämaahan, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Arabiemiirikuntien helteen kärjessä on tällä hetkellä {city} lukemalla {value} °C. Kostealta Persianlahden rannikolta aavikon sisämaahan tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Arabiemiirikunnissa on nyt kuuminta — kostealla rannikolla vai aavikon sisämaassa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Dubain, Abu Dhabin, Sharjahin, Al Ainin ja muut lämpötilan mukaan."
+  },
+  "heatwave-oman": {
+    "title": "Helleaalto Omanissa — lämpötilat reaaliajassa",
+    "label": "Oman",
+    "metaTitle": "Helleaalto Omanissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Omanin reaaliaikainen helleluokitus: kuumimmat kaupungit Batinahin rannikolta sisämaan aavikolle ja Hajar-vuorille, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Omanissa kuuminta on juuri nyt {city}, jossa lämpötila on {value} °C. Batinahin rannikolta sisämaan aavikolle ja Hajar-vuorille tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Omanissa on nyt kuuminta — rannikolla vai sisämaan aavikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Masqatin, Seebin, Salalahin, Soharin ja muut lämpötilan mukaan."
+  },
+  "heatwave-iraq": {
+    "title": "Helleaalto Irakissa — lämpötilat reaaliajassa",
+    "label": "Irak",
+    "metaTitle": "Helleaalto Irakissa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Irakin reaaliaikainen helleluokitus: Mesopotamian tasangon kuumimmat kaupungit Bagdadista Basraan — maailman kuumimpia — järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Kaikkein kuumin paikka Irakissa on nyt {city}, ja lämpötila on {value} °C. Mesopotamian tasangolla Eufratin ja Tigrisin välissä, missä Basra lukeutuu maapallon kuumimpiin kaupunkeihin, tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Irakissa on nyt kuuminta — Bagdadissa vai Basran eteläisillä tasangoilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Bagdadin, Basran, Mosulin ja muut lämpötilan mukaan."
+  },
+  "heatwave-algeria": {
+    "title": "Helleaalto Algeriassa — lämpötilat reaaliajassa",
+    "label": "Algeria",
+    "metaTitle": "Helleaalto Algeriassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Algerian reaaliaikainen helleluokitus: kuumimmat kaupungit Välimeren rannikolta ylätasankojen yli Saharan eteläosiin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Algerian kuumin kohta on tällä hetkellä {city} lukemalla {value} °C. Välimeren rannikolta ylätasankojen halki Saharan eteläosiin tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Algeriassa on nyt kuuminta — rannikolla vai Saharan etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Algerin, Oranin, Constantinen, Ouarglan ja muut lämpötilan mukaan."
+  },
+  "heatwave-france": {
+    "title": "Helleaalto Ranskassa — lämpötilat reaaliajassa",
+    "label": "Ranska",
+    "metaTitle": "Helleaalto Ranskassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Ranskan reaaliaikainen helleluokitus: kuumimmat kaupungit Rhônen laaksosta Välimeren etelään ja lounaaseen, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Juuri nyt Ranskassa hellettä johtaa {city}, ja lämpötila on {value} °C. Rhônen laaksosta Välimeren etelään ja lounaan tasangoille tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Ranskassa on nyt kuuminta — Rhônen laaksossa vai Välimeren etelässä? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Pariisin, Marseillen, Lyonin, Toulousen ja muut lämpötilan mukaan."
+  },
+  "heatwave-greece": {
+    "title": "Helleaalto Kreikassa — lämpötilat reaaliajassa",
+    "label": "Kreikka",
+    "metaTitle": "Helleaalto Kreikassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Kreikan reaaliaikainen helleluokitus: kuumimmat kaupungit Thessalian tasangolta Egeanmeren saarille ja Kreetalle, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Kreikassa kuumin lukema on tällä hetkellä {city}, jossa on {value} °C. Sisämaan Thessalian tasangolta Egeanmeren saarille ja Kreetalle tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kreikassa on nyt kuuminta — sisämaan tasangoilla vai Egeanmeren saarilla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Ateenan, Thessalonikin, Larissan ja muut lämpötilan mukaan."
+  },
+  "heatwave-croatia": {
+    "title": "Helleaalto Kroatiassa — lämpötilat reaaliajassa",
+    "label": "Kroatia",
+    "metaTitle": "Helleaalto Kroatiassa — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Kroatian reaaliaikainen helleluokitus: kuumimmat kaupungit Slavonian Pannonian tasangolta Dalmatian rannikolle, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Kroatian kärkipaikkaa pitää juuri nyt {city}, jossa lämpötila on {value} °C. Slavonian Pannonian tasangolta Dalmatian rannikolle tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Kroatiassa on nyt kuuminta — sisämaan Slavoniassa vai Dalmatian rannikolla? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Zagrebin, Splitin, Osijekin ja muut lämpötilan mukaan."
+  },
+  "heatwave-switzerland": {
+    "title": "Helleaalto Sveitsissä — lämpötilat reaaliajassa",
+    "label": "Sveitsi",
+    "metaTitle": "Helleaalto Sveitsissä — kuumimmat kaupungit reaaliajassa",
+    "metaDesc": "Sveitsin reaaliaikainen helleluokitus: kuumimmat kaupungit Alppien eteläpuolen Ticinosta Rhônen ja Reinin laaksoihin, järjestettynä lämpötilan mukaan ja tunneittain päivittyen.",
+    "leadCity": "Sveitsin kuumin paikka tällä hetkellä on {city} lukemalla {value} °C. Alppien eteläpuolen auringon paahtamasta Ticinosta Rhônen ja Reinin laaksoihin tämä reaaliaikainen listaus luettelee maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadEmpty": "Missä Sveitsissä on nyt kuuminta — Alppien eteläpuolen Ticinossa vai Rhônen laaksossa? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Geneven, Zürichin, Baselin, Luganon ja muut lämpötilan mukaan."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Helleaalto Liechtensteinissa — lämpötilat reaaliajassa",
+    "label": "Liechtenstein",
+    "metaTitle": "Helleaalto Liechtensteinissa — lämpötilat reaaliajassa",
+    "metaDesc": "Reaaliaikainen hellekatsaus Liechtensteiniin: kuinka lämpimäksi Alppien Reininlaakso yltää, Vaduzista Schaaniin, tunneittain päivittyen.",
+    "leadCity": "Liechtensteinin lämpimin paikka juuri nyt on {city}, ja lämpötila on {value} °C. Suojaisassa Alppien Reininlaaksossa tämä reaaliaikainen listaus seuraa ruhtinaskunnan {count} lämpimintä taajamaa ja päivittyy tunneittain.",
+    "leadEmpty": "Kuinka lämpimäksi Alppien Reininlaakso Liechtensteinissa yltää? Kun lukemat saapuvat, tämä reaaliaikainen listaus järjestää Vaduzin, Schaanin, Triesenin ja muut lämpötilan mukaan."
+  }
+}

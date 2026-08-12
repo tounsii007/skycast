@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Kuumalaine Tuneesias — temperatuurid otse",
+    "label": "Tuneesia",
+    "metaTitle": "Kuumalaine Tuneesias — kuumimad linnad otse",
+    "metaDesc": "Tuneesia reaalajas kuumuse edetabel: kõige palavamad linnad Vahemere rannikust Sahara-äärse lõunani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Praegu juhib Tuneesia edetabelit {city}, kus mõõdik näitab {value} °C. Vahemere rannikust kuni Sahara servani koondab see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
+    "leadEmpty": "Kus on Tuneesias praegu kõige palavam — rannikul või Sahara-äärses lõunas? Kohe kui näidud saabuvad, reastab see reaalajas edetabel Tuneesia, Sfaxi, Sousse'i ja teised linnad temperatuuri järgi."
+  },
+  "heatwave-qatar": {
+    "title": "Kuumalaine Kataris — temperatuurid otse",
+    "label": "Katar",
+    "metaTitle": "Kuumalaine Kataris — kuumimad linnad otse",
+    "metaDesc": "Katari reaalajas kuumuse edetabel: kõige palavamad linnad Pärsia lahe poolsaarel Dohast kõrbe sisemaani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Kõige palavam paik Kataris on hetkel {city} — {value} °C. Doha juurest Pärsia lahe rannikul kuni sisemaa kõrbeni loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
+    "leadEmpty": "Kus on Kataris praegu kõige kuumem — niiskel Pärsia lahe rannikul või kõrbes sisemaal? Kui esimesed näidud laekuvad, järjestab see reaalajas edetabel Doha, Ar-Rayyani, Al-Wakra ja teised temperatuuri järgi."
+  },
+  "heatwave-kuwait": {
+    "title": "Kuumalaine Kuveidis — temperatuurid otse",
+    "label": "Kuveit",
+    "metaTitle": "Kuumalaine Kuveidis — kuumimad linnad otse",
+    "metaDesc": "Kuveidi reaalajas kuumuse edetabel: Pärsia lahe põhjatipu palavaimad linnad, mis kuuluvad Maa kuumimate paikade sekka, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Kuveidi kuumim koht on praegu {city} temperatuuriga {value} °C. Pärsia lahe põhjatipus, kus suved kuuluvad Maa kõige kuumemate sekka, toob see reaalajas edetabel esile riigi {count} kuumimat linna, uuendatuna iga tunni järel.",
+    "leadEmpty": "Kui äge on Kuveidi kuumus praegu? Näitude saabudes reastab see reaalajas edetabel Kuveidi linna, Al-Ahmadi, Hawalli ja teised temperatuuri järgi."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Kuumalaine Saudi Araabias — temperatuurid otse",
+    "label": "Saudi Araabia",
+    "metaTitle": "Kuumalaine Saudi Araabias — kuumimad linnad otse",
+    "metaDesc": "Saudi Araabia reaalajas kuumuse edetabel: kõige palavamad linnad Punase mere rannikult üle Araabia kõrbe Riyadhini, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Saudi Araabias on praegu kõige palavam {city}, kus termomeeter näitab {value} °C. Punase mere rannikust läbi Araabia kõrbe Riyadhini reastab see reaalajas edetabel kuningriigi {count} kuumimat linna, mida värskendatakse tunnis korra.",
+    "leadEmpty": "Kus on Saudi Araabias praegu kõige palavam — Punase mere rannikul või kõrbe sisemaal? Kohe kui näidud saabuvad, järjestab see reaalajas edetabel Riyadhi, Jidda, Meka ja teised temperatuuri järgi."
+  },
+  "heatwave-bahrain": {
+    "title": "Kuumalaine Bahreinis — temperatuurid otse",
+    "label": "Bahrein",
+    "metaTitle": "Kuumalaine Bahreinis — kuumimad asulad otse",
+    "metaDesc": "Bahreini reaalajas kuumuse edetabel: kõige palavamad asulad Pärsia lahe saarel Manamast lõunasse, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Bahreini palavaim asula on hetkel {city}, {value} °C. Madalal Pärsia lahe saarel, kus niiskus muudab kuumuse veelgi rõhuvamaks, koondab see reaalajas edetabel riigi {count} kuumimat asulat, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kui tugev on Bahreini kuumus praegu? Näitude laekudes reastab see reaalajas edetabel Manama, Riffa, Muharraqi ja teised temperatuuri järgi."
+  },
+  "heatwave-morocco": {
+    "title": "Kuumalaine Marokos — temperatuurid otse",
+    "label": "Maroko",
+    "metaTitle": "Kuumalaine Marokos — kuumimad linnad otse",
+    "metaDesc": "Maroko reaalajas kuumuse edetabel: kõige palavamad linnad Atlandi rannikult üle Atlase mäestiku Sahara-äärse lõunani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Maroko kuumim linn on praegu {city} temperatuuriga {value} °C. Atlandi rannikust üle Atlase mäestiku Sahara-äärse lõunani loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni järel.",
+    "leadEmpty": "Kus on Marokos praegu kõige kuumem — Atlandi rannikul või Sahara-eelsetel tasandikel? Kui näidud saabuvad, järjestab see reaalajas edetabel Marrakechi, Casablanca, Fèsi ja teised temperatuuri järgi."
+  },
+  "heatwave-egypt": {
+    "title": "Kuumalaine Egiptuses — temperatuurid otse",
+    "label": "Egiptus",
+    "metaTitle": "Kuumalaine Egiptuses — kuumimad linnad otse",
+    "metaDesc": "Egiptuse reaalajas kuumuse edetabel: kõige palavamad linnad Niiluse ääres ja kõrbes, Kairost Assuanini, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Egiptuses mõõdab praegu kõrgeimat temperatuuri {city} — {value} °C. Niiluse ääres ja seda ümbritsevas kõrbes, Kairost lõunas Assuanini, reastab see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
+    "leadEmpty": "Kus on Egiptuses praegu kõige palavam — Niiluse deltas või lõunapoolses kõrbes? Näitude saabudes reastab see reaalajas edetabel Kairo, Giza, Luxori, Assuani ja teised temperatuuri järgi."
+  },
+  "heatwave-italy": {
+    "title": "Kuumalaine Itaalias — temperatuurid otse",
+    "label": "Itaalia",
+    "metaTitle": "Kuumalaine Itaalias — kuumimad linnad otse",
+    "metaDesc": "Itaalia reaalajas kuumuse edetabel: kõige palavamad linnad Po tasandikust Sitsiilia ja Sardiiniani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Itaalia kuumim linn on hetkel {city}, {value} °C. Lämmatavalt palavast Po tasandikust kuni Sitsiilia ja Sardiiniani koondab see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Itaalias praegu kõige kuumem — Po tasandikul või lõunapoolsetel saartel? Kui näidud laekuvad, järjestab see reaalajas edetabel Rooma, Milano, Napoli, Palermo ja teised temperatuuri järgi."
+  },
+  "heatwave-spain": {
+    "title": "Kuumalaine Hispaanias — temperatuurid otse",
+    "label": "Hispaania",
+    "metaTitle": "Kuumalaine Hispaanias — kuumimad linnad otse",
+    "metaDesc": "Hispaania reaalajas kuumuse edetabel: kõige palavamad linnad Andaluusia Guadalquiviri orust keskmaa platooni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Praegu on Hispaania kõige palavam paik {city} temperatuuriga {value} °C. Andaluusia Guadalquiviri orust — ühest Euroopa kuumimast nurgast — kuni keskmaa platooni reastab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse iga tunni tagant.",
+    "leadEmpty": "Kus on Hispaanias praegu kõige palavam — Andaluusia Guadalquiviri orus või keskmaa platool? Näitude saabudes reastab see reaalajas edetabel Sevilla, Córdoba, Madridi ja teised temperatuuri järgi."
+  },
+  "heatwave-portugal": {
+    "title": "Kuumalaine Portugalis — temperatuurid otse",
+    "label": "Portugal",
+    "metaTitle": "Kuumalaine Portugalis — kuumimad linnad otse",
+    "metaDesc": "Portugali reaalajas kuumuse edetabel: kõige palavamad linnad Alentejo tasandikelt Algarveni ja sisemaani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Portugalis on soojarekord praegu {city} käes — {value} °C. Kõrvetavalt kuumadelt Alentejo tasandikelt Algarveni ja sisemaani loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
+    "leadEmpty": "Kus on Portugalis praegu kõige kuumem — Alentejo sisemaal või Algarves? Kui näidud saabuvad, järjestab see reaalajas edetabel Lissaboni, Évora, Beja, Faro ja teised temperatuuri järgi."
+  },
+  "heatwave-luxembourg": {
+    "title": "Kuumalaine Luksemburgis — temperatuurid otse",
+    "label": "Luksemburg",
+    "metaTitle": "Kuumalaine Luksemburgis — kuumimad asulad otse",
+    "metaDesc": "Luksemburgi reaalajas kuumuse edetabel: kõige soojemad asulad Moseli orust pealinna ja Éislekini, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Luksemburgis on hetkel kõige soojem {city}, kus mõõdetakse {value} °C. Varjulisest Moseli orust pealinna ja Éisleki kõrgustikuni jälgib see reaalajas edetabel Suurhertsogiriigi {count} kuumimat asulat, uuendatuna iga tunni järel.",
+    "leadEmpty": "Kus on Luksemburgis praegu kõige soojem — Moseli orus või pealinnas? Näitude laekudes reastab see reaalajas edetabel Luxembourgi, Esch-sur-Alzette'i, Differdange'i ja teised temperatuuri järgi."
+  },
+  "heatwave-uae": {
+    "title": "Kuumalaine Araabia Ühendemiraatides — temperatuurid otse",
+    "label": "Araabia Ühendemiraadid",
+    "metaTitle": "Kuumalaine Araabia Ühendemiraatides — kuumimad linnad otse",
+    "metaDesc": "Araabia Ühendemiraatide reaalajas kuumuse edetabel: kõige palavamad linnad Pärsia lahe rannikult kõrbe sisemaani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Araabia Ühendemiraatide kuumim paik on praegu {city} temperatuuriga {value} °C. Niiskest Pärsia lahe rannikust sisemaa kõrbeni koondab see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni tagant.",
+    "leadEmpty": "Kus on Araabia Ühendemiraatides praegu kõige palavam — niiskel rannikul või kõrbe sisemaal? Kui näidud saabuvad, järjestab see reaalajas edetabel Dubai, Abu Dhabi, Sharjah, Al Aini ja teised temperatuuri järgi."
+  },
+  "heatwave-oman": {
+    "title": "Kuumalaine Omaanis — temperatuurid otse",
+    "label": "Omaan",
+    "metaTitle": "Kuumalaine Omaanis — kuumimad linnad otse",
+    "metaDesc": "Omaani reaalajas kuumuse edetabel: kõige palavamad linnad Batinah' rannikult sisemaa kõrbe ja Hajari mäestikuni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Omaanis näitab praegu kõrgeimat lugemit {city} — {value} °C. Batinah' rannikust sisemaa kõrbe ja Hajari mäestikuni reastab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse tunnis korra.",
+    "leadEmpty": "Kus on Omaanis praegu kõige kuumem — rannikul või sisemaa kõrbes? Näitude saabudes reastab see reaalajas edetabel Muscati, Seebi, Salalah, Sohari ja teised temperatuuri järgi."
+  },
+  "heatwave-iraq": {
+    "title": "Kuumalaine Iraagis — temperatuurid otse",
+    "label": "Iraak",
+    "metaTitle": "Kuumalaine Iraagis — kuumimad linnad otse",
+    "metaDesc": "Iraagi reaalajas kuumuse edetabel: Mesopotaamia tasandiku palavaimad linnad Bagdadist Basrani, mis kuuluvad Maa kuumimate sekka, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Iraagi kõige palavam linn on hetkel {city}, {value} °C. Mesopotaamia tasandikul Tigrise ja Eufrati vahel, kus Basra kuulub Maa kuumimate linnade hulka, loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Iraagis praegu kõige palavam — Bagdadis või Basra ümbruse lõunatasandikel? Kui näidud laekuvad, järjestab see reaalajas edetabel Bagdadi, Basra, Mosuli ja teised temperatuuri järgi."
+  },
+  "heatwave-algeria": {
+    "title": "Kuumalaine Alžeerias — temperatuurid otse",
+    "label": "Alžeeria",
+    "metaTitle": "Kuumalaine Alžeerias — kuumimad linnad otse",
+    "metaDesc": "Alžeeria reaalajas kuumuse edetabel: kõige palavamad linnad Vahemere rannikult üle kõrgete platoode Sahara lõunani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Alžeerias hoiab kuumusrekordit praegu {city}, kus on {value} °C. Vahemere rannikust üle kõrgete platoode Sahara lõunani koondab see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse iga tunni järel.",
+    "leadEmpty": "Kus on Alžeerias praegu kõige kuumem — rannikul või Sahara lõunas? Näitude saabudes reastab see reaalajas edetabel Alžiiri, Orani, Constantine'i, Ouargla ja teised temperatuuri järgi."
+  },
+  "heatwave-france": {
+    "title": "Kuumalaine Prantsusmaal — temperatuurid otse",
+    "label": "Prantsusmaa",
+    "metaTitle": "Kuumalaine Prantsusmaal — kuumimad linnad otse",
+    "metaDesc": "Prantsusmaa reaalajas kuumuse edetabel: kõige palavamad linnad Rhône'i orust Vahemere-äärse lõuna ja edelani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Prantsusmaal registreerib praegu kõrgeima näidu {city} — {value} °C. Rhône'i orust Vahemere-äärse lõuna ja edelapoolsete tasandikeni reastab see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
+    "leadEmpty": "Kus on Prantsusmaal praegu kõige palavam — Rhône'i orus või Vahemere-äärses lõunas? Kui näidud saabuvad, järjestab see reaalajas edetabel Pariisi, Marseille', Lyoni, Toulouse'i ja teised temperatuuri järgi."
+  },
+  "heatwave-greece": {
+    "title": "Kuumalaine Kreekas — temperatuurid otse",
+    "label": "Kreeka",
+    "metaTitle": "Kuumalaine Kreekas — kuumimad linnad otse",
+    "metaDesc": "Kreeka reaalajas kuumuse edetabel: kõige palavamad linnad Tessaalia tasandikust Egeuse saarte ja Kreetani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Kreekas juhib kuumade linnade edetabelit praegu {city} — {value} °C. Sisemaa Tessaalia tasandikust Egeuse saarte ja Kreetani loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Kreekas praegu kõige kuumem — sisemaa tasandikel või Egeuse saartel? Näitude laekudes reastab see reaalajas edetabel Ateena, Thessaloníki, Larísa ja teised temperatuuri järgi."
+  },
+  "heatwave-croatia": {
+    "title": "Kuumalaine Horvaatias — temperatuurid otse",
+    "label": "Horvaatia",
+    "metaTitle": "Kuumalaine Horvaatias — kuumimad linnad otse",
+    "metaDesc": "Horvaatia reaalajas kuumuse edetabel: kõige palavamad linnad Slavoonia Pannoonia tasandikust Dalmaatsia rannikuni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Horvaatias küünib temperatuur kõrgeimale {city} kohal, {value} °C. Slavoonia Pannoonia tasandikust Dalmaatsia rannikuni koondab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse iga tunni järel.",
+    "leadEmpty": "Kus on Horvaatias praegu kõige palavam — sisemaa Slavoonias või Dalmaatsia rannikul? Kui näidud saabuvad, järjestab see reaalajas edetabel Zagrebi, Spliti, Osijeki ja teised temperatuuri järgi."
+  },
+  "heatwave-switzerland": {
+    "title": "Kuumalaine Šveitsis — temperatuurid otse",
+    "label": "Šveits",
+    "metaTitle": "Kuumalaine Šveitsis — kuumimad linnad otse",
+    "metaDesc": "Šveitsi reaalajas kuumuse edetabel: kõige palavamad linnad Ticinost Alpidest lõunas kuni Rhône'i ja Reini orgudeni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
+    "leadCity": "Šveitsi kõige soojem paik on praegu {city} temperatuuriga {value} °C. Päikeses küpsevast Ticinost Alpidest lõuna pool kuni Rhône'i ja Reini orgudeni loetleb see reaalajas edetabel riigi {count} kuumimat linna, uuendatuna iga tunni tagant.",
+    "leadEmpty": "Kus on Šveitsis praegu kõige kuumem — Ticinos Alpidest lõuna pool või Rhône'i orus? Näitude saabudes reastab see reaalajas edetabel Genfi, Zürichi, Baseli, Lugano ja teised temperatuuri järgi."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Kuumalaine Liechtensteinis — temperatuurid otse",
+    "label": "Liechtenstein",
+    "metaTitle": "Kuumalaine Liechtensteinis — temperatuurid otse",
+    "metaDesc": "Liechtensteini reaalajas kuumuse ülevaade: kui soojaks läheb Alpi-Reini org Vaduzist Schaanini, uuendatud iga tund.",
+    "leadCity": "Liechtensteini kõige soojem koht on hetkel {city}, kus on {value} °C. Varjulises Alpi-Reini orus jälgib see reaalajas edetabel vürstiriigi {count} soojimat asulat, mida uuendatakse iga tunni järel.",
+    "leadEmpty": "Kui soojaks läheb Alpi-Reini org Liechtensteinis? Näitude saabudes reastab see reaalajas edetabel Vaduzi, Schaani, Trieseni ja teised temperatuuri järgi."
+  }
+}

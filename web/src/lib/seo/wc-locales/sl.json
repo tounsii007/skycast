@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Vročinski val v Tuniziji — temperature v živo",
+    "label": "Tunizija",
+    "metaTitle": "Vročinski val v Tuniziji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Tunizijo v živo: najbolj vroča mesta od sredozemske obale do saharskega juga, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Trenutno najbolj vroče mesto v Tuniziji je {city} s {value} °C. Od sredozemske obale do roba Sahare ta lestvica v živo prikazuje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Tuniziji najbolj vroče — na obali ali na saharskem jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Tunis, Sfax, Sousse in druga mesta po temperaturi."
+  },
+  "heatwave-qatar": {
+    "title": "Vročinski val v Katarju — temperature v živo",
+    "label": "Katar",
+    "metaTitle": "Vročinski val v Katarju — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Katar v živo: najbolj vroča mesta na zalivskem polotoku, od Dohe do puščavske notranjosti, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najbolj vroč kraj v Katarju je ta hip {city} s {value} °C. Od Dohe ob obali Perzijskega zaliva do puščavske notranjosti ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Katarju najhuje — na vlažni zalivski obali ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Doho, Al Rajan, Al Vakro in druga mesta po temperaturi."
+  },
+  "heatwave-kuwait": {
+    "title": "Vročinski val v Kuvajtu — temperature v živo",
+    "label": "Kuvajt",
+    "metaTitle": "Vročinski val v Kuvajtu — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Kuvajt v živo: najbolj vroča mesta na vrhu Perzijskega zaliva, med najbolj vročimi kraji na svetu, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Ta trenutek vodi v Kuvajtu {city} s {value} °C. Na vrhu Perzijskega zaliva — kjer se poletne meritve uvrščajo med najvišje na svetu — ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kako neusmiljena je zdaj vročina v Kuvajtu? Ko prispejo meritve, ta lestvica v živo razvrsti Kuvajt, Al Ahmadi, Havali in druga mesta po temperaturi."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Vročinski val v Saudovi Arabiji — temperature v živo",
+    "label": "Saudova Arabija",
+    "metaTitle": "Vročinski val v Saudovi Arabiji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Saudovo Arabijo v živo: najbolj vroča mesta od obale Rdečega morja čez arabsko puščavo do Riada, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Na vrhu lestvice je v Saudovi Arabiji zdaj {city} s {value} °C. Od obale Rdečega morja čez arabsko puščavo do Riada ta lestvica v živo našteje {count} najbolj vročih mest v kraljevini in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Saudovi Arabiji najbolj vroče — ob obali Rdečega morja ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Riad, Džedo, Meko in druga mesta po temperaturi."
+  },
+  "heatwave-bahrain": {
+    "title": "Vročinski val v Bahrajnu — temperature v živo",
+    "label": "Bahrajn",
+    "metaTitle": "Vročinski val v Bahrajnu — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Bahrajn v živo: najbolj vroči kraji po zalivskem otoku, od Maname do juga, razvrščeni po temperaturi in posodobljeni vsako uro.",
+    "leadCity": "V Bahrajnu je ta hip najbolj vroče v kraju {city} s {value} °C. Na nizkem zalivskem otoku — kjer vlaga vročino še zaostri — ta lestvica v živo našteje {count} najbolj vročih krajev v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kako silovita je zdaj vročina v Bahrajnu? Ko prispejo meritve, ta lestvica v živo razvrsti Manamo, Rifo, Muharak in druge kraje po temperaturi."
+  },
+  "heatwave-morocco": {
+    "title": "Vročinski val v Maroku — temperature v živo",
+    "label": "Maroko",
+    "metaTitle": "Vročinski val v Maroku — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Maroko v živo: najbolj vroča mesta od atlantske obale čez Atlas do saharskega juga, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "V Maroku trenutno prednjači {city} s {value} °C. Od atlantske obale čez pogorje Atlasa do saharskega juga ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Maroku najbolj vroče — na atlantski obali ali na predsaharskih ravninah? Ko prispejo meritve, ta lestvica v živo razvrsti Marakeš, Casablanco, Fes in druga mesta po temperaturi."
+  },
+  "heatwave-egypt": {
+    "title": "Vročinski val v Egiptu — temperature v živo",
+    "label": "Egipt",
+    "metaTitle": "Vročinski val v Egiptu — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Egipt v živo: najbolj vroča mesta ob Nilu in po puščavi, od Kaira do Asuana, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Ta hip beleži najvišjo temperaturo v Egiptu {city} s {value} °C. Ob Nilu in po okoliški puščavi, od Kaira vse do Asuana, ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Egiptu najbolj vroče — v delti Nila ali v južni puščavi? Ko prispejo meritve, ta lestvica v živo razvrsti Kairo, Gizo, Luksor, Asuan in druga mesta po temperaturi."
+  },
+  "heatwave-italy": {
+    "title": "Vročinski val v Italiji — temperature v živo",
+    "label": "Italija",
+    "metaTitle": "Vročinski val v Italiji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Italijo v živo: najbolj vroča mesta od Padske nižine do Sicilije in Sardinije, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Vrh lestvice v Italiji ta hip zaseda {city} s {value} °C. Od soparne Padske nižine do Sicilije in Sardinije ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Italiji najbolj vroče — v Padski nižini ali na južnih otokih? Ko prispejo meritve, ta lestvica v živo razvrsti Rim, Milano, Neapelj, Palermo in druga mesta po temperaturi."
+  },
+  "heatwave-spain": {
+    "title": "Vročinski val v Španiji — temperature v živo",
+    "label": "Španija",
+    "metaTitle": "Vročinski val v Španiji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Španijo v živo: najbolj vroča mesta od doline Gvadalkivirja v Andaluziji do osrednje mesete, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najbolj razgreto mesto v Španiji je zdaj {city} s {value} °C. Od doline Gvadalkivirja v Andaluziji — enega najbolj vročih kotičkov Evrope — do osrednje mesete ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Španiji najbolj vroče — v andaluzijski dolini Gvadalkivirja ali na osrednji planoti? Ko prispejo meritve, ta lestvica v živo razvrsti Sevillo, Córdobo, Madrid in druga mesta po temperaturi."
+  },
+  "heatwave-portugal": {
+    "title": "Vročinski val na Portugalskem — temperature v živo",
+    "label": "Portugalska",
+    "metaTitle": "Vročinski val na Portugalskem — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Portugalsko v živo: najbolj vroča mesta od ravnin Alenteja do Algarveja in notranjosti, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Ta trenutek doseže najvišjo temperaturo na Portugalskem {city} s {value} °C. Od pekočih ravnin Alenteja do Algarveja in notranjosti ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj na Portugalskem najbolj vroče — v notranjosti Alenteja ali na Algarveju? Ko prispejo meritve, ta lestvica v živo razvrsti Lizbono, Évoro, Beja, Faro in druga mesta po temperaturi."
+  },
+  "heatwave-luxembourg": {
+    "title": "Vročinski val v Luksemburgu — temperature v živo",
+    "label": "Luksemburg",
+    "metaTitle": "Vročinski val v Luksemburgu — najbolj vroči kraji v živo",
+    "metaDesc": "Lestvica vročine za Luksemburg v živo: najbolj vroči kraji od doline Mozele do prestolnice in Éisleka, razvrščeni po temperaturi in posodobljeni vsako uro.",
+    "leadCity": "V Luksemburgu je ta hip na čelu {city} s {value} °C. Od zavetne doline Mozele do prestolnice in višavja Éislek ta lestvica v živo našteje {count} najbolj vročih krajev v velikem vojvodstvu in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Luksemburgu najbolj vroče — v dolini Mozele ali v prestolnici? Ko prispejo meritve, ta lestvica v živo razvrsti mesto Luksemburg, Esch-sur-Alzette, Differdange in druge kraje po temperaturi."
+  },
+  "heatwave-uae": {
+    "title": "Vročinski val v Združenih arabskih emiratih — temperature v živo",
+    "label": "Združeni arabski emirati",
+    "metaTitle": "Vročinski val v Združenih arabskih emiratih — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Združene arabske emirate v živo: najbolj vroča mesta od obale Perzijskega zaliva do puščavske notranjosti, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najvišjo vrednost v Združenih arabskih emiratih zdaj kaže {city} s {value} °C. Od vlažne obale Perzijskega zaliva do puščavske notranjosti ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Združenih arabskih emiratih najbolj vroče — na vlažni obali ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Dubaj, Abu Dabi, Sardžo, Al Ain in druga mesta po temperaturi."
+  },
+  "heatwave-oman": {
+    "title": "Vročinski val v Omanu — temperature v živo",
+    "label": "Oman",
+    "metaTitle": "Vročinski val v Omanu — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Oman v živo: najbolj vroča mesta od obale Batina do puščavske notranjosti in gorovja Hadžar, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Med omanskimi mesti trenutno kraljuje {city} s {value} °C. Od obale Batina do puščavske notranjosti in gorovja Hadžar ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Omanu najbolj vroče — ob obali ali v puščavski notranjosti? Ko prispejo meritve, ta lestvica v živo razvrsti Muškat, Sib, Salalo, Sohar in druga mesta po temperaturi."
+  },
+  "heatwave-iraq": {
+    "title": "Vročinski val v Iraku — temperature v živo",
+    "label": "Irak",
+    "metaTitle": "Vročinski val v Iraku — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Irak v živo: najbolj vroča mesta po Mezopotamski nižini, od Bagdada do Basre — med najbolj vročimi na svetu — razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najbolj vroče je zdaj v Iraku v mestu {city} s {value} °C. Po Mezopotamski nižini med Tigrisom in Evfratom — kjer se Basra uvršča med najbolj vroča mesta na svetu — ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Iraku najbolj vroče — v Bagdadu ali na južnih ravninah okoli Basre? Ko prispejo meritve, ta lestvica v živo razvrsti Bagdad, Basro, Mosul in druga mesta po temperaturi."
+  },
+  "heatwave-algeria": {
+    "title": "Vročinski val v Alžiriji — temperature v živo",
+    "label": "Alžirija",
+    "metaTitle": "Vročinski val v Alžiriji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Alžirijo v živo: najbolj vroča mesta od sredozemske obale čez visoke planote do saharskega juga, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "V Alžiriji se na vrh ta hip uvršča {city} s {value} °C. Od sredozemske obale čez visoke planote do saharskega juga ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Alžiriji najbolj vroče — ob obali ali na saharskem jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Alžir, Oran, Constantine, Ouargla in druga mesta po temperaturi."
+  },
+  "heatwave-france": {
+    "title": "Vročinski val v Franciji — temperature v živo",
+    "label": "Francija",
+    "metaTitle": "Vročinski val v Franciji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Francijo v živo: najbolj vroča mesta od doline Rone do sredozemskega juga in jugozahoda, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "V Franciji zaznamuje najvišjo temperaturo {city} s {value} °C. Od doline Rone do sredozemskega juga in jugozahodnih ravnin ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Franciji najbolj vroče — v dolini Rone ali na sredozemskem jugu? Ko prispejo meritve, ta lestvica v živo razvrsti Pariz, Marseille, Lyon, Toulouse in druga mesta po temperaturi."
+  },
+  "heatwave-greece": {
+    "title": "Vročinski val v Grčiji — temperature v živo",
+    "label": "Grčija",
+    "metaTitle": "Vročinski val v Grčiji — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Grčijo v živo: najbolj vroča mesta od tesalske ravnine do egejskih otokov in Krete, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "V Grčiji se živo srebro ta hip najviše povzpne v mestu {city} z {value} °C. Od celinske tesalske ravnine do egejskih otokov in Krete ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Grčiji najbolj vroče — na celinskih ravninah ali na egejskih otokih? Ko prispejo meritve, ta lestvica v živo razvrsti Atene, Solun, Lariso in druga mesta po temperaturi."
+  },
+  "heatwave-croatia": {
+    "title": "Vročinski val na Hrvaškem — temperature v živo",
+    "label": "Hrvaška",
+    "metaTitle": "Vročinski val na Hrvaškem — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Hrvaško v živo: najbolj vroča mesta od panonske ravnine v Slavoniji do dalmatinske obale, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Najvišjo temperaturo na Hrvaškem ta hip meri {city} s {value} °C. Od panonske ravnine v Slavoniji do dalmatinske obale ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj na Hrvaškem najbolj vroče — v celinski Slavoniji ali na dalmatinski obali? Ko prispejo meritve, ta lestvica v živo razvrsti Zagreb, Split, Osijek in druga mesta po temperaturi."
+  },
+  "heatwave-switzerland": {
+    "title": "Vročinski val v Švici — temperature v živo",
+    "label": "Švica",
+    "metaTitle": "Vročinski val v Švici — najbolj vroča mesta v živo",
+    "metaDesc": "Lestvica vročine za Švico v živo: najbolj vroča mesta od Ticina južno od Alp do dolin Rone in Rena, razvrščena po temperaturi in posodobljena vsako uro.",
+    "leadCity": "Toplotni vrh v Švici zdaj drži {city} s {value} °C. Od sončnega Ticina južno od Alp do dolin Rone in Rena ta lestvica v živo našteje {count} najbolj vročih mest v državi in se posodablja vsako uro.",
+    "leadEmpty": "Kje je zdaj v Švici najbolj vroče — v Ticinu južno od Alp ali v dolini Rone? Ko prispejo meritve, ta lestvica v živo razvrsti Ženevo, Zürich, Basel, Lugano in druga mesta po temperaturi."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Vročinski val v Lihtenštajnu — temperature v živo",
+    "label": "Lihtenštajn",
+    "metaTitle": "Vročinski val v Lihtenštajnu — temperature v živo",
+    "metaDesc": "Pregled vročine za Lihtenštajn v živo: kako toplo postane v alpski dolini Rena, od Vaduza do Schaana, posodobljeno vsako uro.",
+    "leadCity": "Najtoplejši kraj v Lihtenštajnu je ta hip {city} s {value} °C. V zavetni alpski dolini Rena ta lestvica v živo spremlja {count} najtoplejših krajev v kneževini in se posodablja vsako uro.",
+    "leadEmpty": "Kako toplo postane v alpski dolini Rena v Lihtenštajnu? Ko prispejo meritve, ta lestvica v živo razvrsti Vaduz, Schaan, Triesen in druge kraje po temperaturi."
+  }
+}

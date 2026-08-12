@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Onada de calor a Tunísia — Temperatures en directe",
+    "label": "Tunísia",
+    "metaTitle": "Onada de calor a Tunísia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Tunísia: les ciutats més caloroses, del litoral mediterrani al sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa de Tunísia és {city}, amb {value} °C. Del litoral mediterrani fins a les portes del Sàhara, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Tunísia ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Tunis, Sfax, Sussa i més per temperatura."
+  },
+  "heatwave-qatar": {
+    "title": "Onada de calor a Qatar — Temperatures en directe",
+    "label": "Qatar",
+    "metaTitle": "Onada de calor a Qatar — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Qatar: les ciutats més caloroses de la península del Golf, de Doha a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Qatar en aquest moment és {city}, amb {value} °C. De Doha, a la costa del Golf, fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Qatar ara mateix, a la humida costa del Golf o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Doha, Al-Rayyan, Al-Wakrah i més per temperatura."
+  },
+  "heatwave-kuwait": {
+    "title": "Onada de calor a Kuwait — Temperatures en directe",
+    "label": "Kuwait",
+    "metaTitle": "Onada de calor a Kuwait — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Kuwait: les ciutats més caloroses al fons del Golf, entre els llocs més càlids del planeta, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El lloc més calorós de Kuwait en aquest instant és {city}, amb {value} °C. Al fons del Golf —on les lectures d'estiu figuren entre les més altes del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és intensa la calor a Kuwait ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Kuwait, Al-Àhmadi, Hawalli i més per temperatura."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Onada de calor a l'Aràbia Saudita — Temperatures en directe",
+    "label": "Aràbia Saudita",
+    "metaTitle": "Onada de calor a l'Aràbia Saudita — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Aràbia Saudita: les ciutats més caloroses, de la costa de la mar Roja al desert d'Aràbia fins a Riad, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de l'Aràbia Saudita en aquest moment és {city}, amb {value} °C. De la costa de la mar Roja, travessant el desert d'Aràbia fins a Riad, aquest rànquing en directe recull les {count} ciutats més caloroses del regne, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Aràbia Saudita ara mateix, a la costa de la mar Roja o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Riad, Gedda, la Meca i més per temperatura."
+  },
+  "heatwave-bahrain": {
+    "title": "Onada de calor a Bahrain — Temperatures en directe",
+    "label": "Bahrain",
+    "metaTitle": "Onada de calor a Bahrain — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Bahrain: les poblacions més caloroses de l'illa del Golf, de Manama al sud, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Bahrain és {city}, amb {value} °C. Arreu d'aquesta illa baixa del Golf —on la humitat fa que la calor mossegui més fort—, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és sufocant la calor a Bahrain ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà Manama, Ar-Rifà, Al-Muharraq i més per temperatura."
+  },
+  "heatwave-morocco": {
+    "title": "Onada de calor al Marroc — Temperatures en directe",
+    "label": "Marroc",
+    "metaTitle": "Onada de calor al Marroc — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Marroc: les ciutats més caloroses, de la costa atlàntica a través de l'Atles fins al sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós del Marroc en aquest moment és {city}, amb {value} °C. De la costa atlàntica, travessant les serralades de l'Atles fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Marroc ara mateix, a la costa atlàntica o a les planes presaharianes? Quan arribin les lectures, aquest rànquing en directe ordenarà Marràqueix, Casablanca, Fes i més per temperatura."
+  },
+  "heatwave-egypt": {
+    "title": "Onada de calor a Egipte — Temperatures en directe",
+    "label": "Egipte",
+    "metaTitle": "Onada de calor a Egipte — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Egipte: les ciutats més caloroses al llarg del Nil i pel desert, del Caire a Assuan, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El lloc més calorós d'Egipte en aquest moment és {city}, amb {value} °C. Al llarg del Nil i pel desert que l'envolta, del Caire fins a Assuan, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Egipte ara mateix, al delta del Nil o al desert del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà el Caire, Gizeh, Luxor, Assuan i més per temperatura."
+  },
+  "heatwave-italy": {
+    "title": "Onada de calor a Itàlia — Temperatures en directe",
+    "label": "Itàlia",
+    "metaTitle": "Onada de calor a Itàlia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Itàlia: les ciutats més caloroses, de la plana del Po fins a Sicília i Sardenya, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós d'Itàlia és {city}, amb {value} °C. De la xafogosa plana del Po fins a Sicília i Sardenya, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Itàlia ara mateix, a la plana del Po o a les illes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Milà, Nàpols, Palerm i més per temperatura."
+  },
+  "heatwave-spain": {
+    "title": "Onada de calor a Espanya — Temperatures en directe",
+    "label": "Espanya",
+    "metaTitle": "Onada de calor a Espanya — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Espanya: les ciutats més caloroses, de la conca del Guadalquivir andalusa a la meseta central, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Espanya en aquest moment és {city}, amb {value} °C. De la conca del Guadalquivir, a Andalusia —un dels racons més càlids d'Europa—, fins a la meseta central, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Espanya ara mateix, a la vall del Guadalquivir andalusa o a la meseta central? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Còrdova, Madrid i més per temperatura."
+  },
+  "heatwave-portugal": {
+    "title": "Onada de calor a Portugal — Temperatures en directe",
+    "label": "Portugal",
+    "metaTitle": "Onada de calor a Portugal — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Portugal: les ciutats més caloroses, de les planes de l'Alentejo a l'Algarve i l'interior, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Portugal és {city}, amb {value} °C. De les ardents planes de l'Alentejo fins a l'Algarve i l'interior, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Portugal ara mateix, a l'interior de l'Alentejo o a l'Algarve? Quan arribin les lectures, aquest rànquing en directe ordenarà Lisboa, Évora, Beja, Faro i més per temperatura."
+  },
+  "heatwave-luxembourg": {
+    "title": "Onada de calor a Luxemburg — Temperatures en directe",
+    "label": "Luxemburg",
+    "metaTitle": "Onada de calor a Luxemburg — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Luxemburg: les poblacions més caloroses, de la vall del Mosel·la a la capital i l'Éislek, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Luxemburg en aquest moment és {city}, amb {value} °C. De l'arrecerada vall del Mosel·la fins a la capital i les terres altes de l'Éislek, aquest rànquing en directe recull les {count} poblacions més caloroses del Gran Ducat, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Luxemburg ara mateix, a la vall del Mosel·la o a la capital? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Luxemburg, Esch-sur-Alzette, Differdange i més per temperatura."
+  },
+  "heatwave-uae": {
+    "title": "Onada de calor als Emirats Àrabs Units — Temperatures en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Onada de calor als Emirats Àrabs Units — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe dels Emirats Àrabs Units: les ciutats més caloroses, de la costa del Golf a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós dels Emirats Àrabs Units és {city}, amb {value} °C. De la humida costa del Golf fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor als Emirats Àrabs Units ara mateix, a la costa humida o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Xarja, Al-Ain i més per temperatura."
+  },
+  "heatwave-oman": {
+    "title": "Onada de calor a Oman — Temperatures en directe",
+    "label": "Oman",
+    "metaTitle": "Onada de calor a Oman — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Oman: les ciutats més caloroses, de la costa de la Batinah a l'interior desèrtic i les muntanyes del Hajar, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Oman en aquest moment és {city}, amb {value} °C. De la costa de la Batinah fins a l'interior desèrtic i les muntanyes del Hajar, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Oman ara mateix, a la costa o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Masqat, Seeb, Salalah, Sohar i més per temperatura."
+  },
+  "heatwave-iraq": {
+    "title": "Onada de calor a l'Iraq — Temperatures en directe",
+    "label": "Iraq",
+    "metaTitle": "Onada de calor a l'Iraq — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Iraq: les ciutats més caloroses de la plana mesopotàmica, de Bagdad a Bàssora —entre les més càlides del planeta—, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de l'Iraq és {city}, amb {value} °C. Per la plana mesopotàmica, entre el Tigris i l'Eufrates —on Bàssora figura entre les ciutats més càlides del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Iraq ara mateix, a Bagdad o a les planes del sud al voltant de Bàssora? Quan arribin les lectures, aquest rànquing en directe ordenarà Bagdad, Bàssora, Mossul i més per temperatura."
+  },
+  "heatwave-algeria": {
+    "title": "Onada de calor a Algèria — Temperatures en directe",
+    "label": "Algèria",
+    "metaTitle": "Onada de calor a Algèria — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Algèria: les ciutats més caloroses, de la costa mediterrània als alts altiplans i el sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Algèria en aquest moment és {city}, amb {value} °C. De la costa mediterrània, travessant els alts altiplans fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Algèria ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Alger, Oran, Constantina, Ouargla i més per temperatura."
+  },
+  "heatwave-france": {
+    "title": "Onada de calor a França — Temperatures en directe",
+    "label": "França",
+    "metaTitle": "Onada de calor a França — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de França: les ciutats més caloroses, de la vall del Roine al sud mediterrani i el sud-oest, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de França és {city}, amb {value} °C. De la vall del Roine fins al sud mediterrani i les planes del sud-oest, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a França ara mateix, a la vall del Roine o al sud mediterrani? Quan arribin les lectures, aquest rànquing en directe ordenarà París, Marsella, Lió, Tolosa de Llenguadoc i més per temperatura."
+  },
+  "heatwave-greece": {
+    "title": "Onada de calor a Grècia — Temperatures en directe",
+    "label": "Grècia",
+    "metaTitle": "Onada de calor a Grècia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Grècia: les ciutats més caloroses, de la plana de Tessàlia a les illes de l'Egeu i Creta, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Grècia en aquest moment és {city}, amb {value} °C. De la plana interior de Tessàlia fins a les illes de l'Egeu i Creta, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Grècia ara mateix, a les planes interiors o a les illes de l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa i més per temperatura."
+  },
+  "heatwave-croatia": {
+    "title": "Onada de calor a Croàcia — Temperatures en directe",
+    "label": "Croàcia",
+    "metaTitle": "Onada de calor a Croàcia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Croàcia: les ciutats més caloroses, de la plana panònica d'Eslavònia a la costa dàlmata, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Croàcia és {city}, amb {value} °C. De la plana panònica d'Eslavònia fins a la costa dàlmata, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Croàcia ara mateix, a l'interior d'Eslavònia o a la costa dàlmata? Quan arribin les lectures, aquest rànquing en directe ordenarà Zagreb, Split, Osijek i més per temperatura."
+  },
+  "heatwave-switzerland": {
+    "title": "Onada de calor a Suïssa — Temperatures en directe",
+    "label": "Suïssa",
+    "metaTitle": "Onada de calor a Suïssa — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Suïssa: les ciutats més caloroses, del Ticino al sud dels Alps a les valls del Roine i del Rin, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Suïssa en aquest moment és {city}, amb {value} °C. Del Ticino assolellat, al sud dels Alps, fins a les valls del Roine i del Rin, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Suïssa ara mateix, al Ticino al sud dels Alps o a la vall del Roine? Quan arribin les lectures, aquest rànquing en directe ordenarà Ginebra, Zuric, Basilea, Lugano i més per temperatura."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Onada de calor a Liechtenstein — Temperatures en directe",
+    "label": "Liechtenstein",
+    "metaTitle": "Onada de calor a Liechtenstein — Temperatures en directe",
+    "metaDesc": "Panorama de calor en directe de Liechtenstein: fins a quina temperatura s'arriba a la vall alpina del Rin, de Vaduz a Schaan, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el lloc més càlid de Liechtenstein és {city}, amb {value} °C. A l'arrecerada vall alpina del Rin, aquest rànquing en directe segueix les {count} poblacions més càlides del principat, actualitzat cada hora.",
+    "leadEmpty": "Fins a quina temperatura s'escalfa la vall alpina del Rin, a Liechtenstein? Quan arribin les lectures, aquest rànquing en directe ordenarà Vaduz, Schaan, Triesen i més per temperatura."
+  }
+}

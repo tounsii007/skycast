@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hedebølge i Tunesien — live-temperaturer",
+    "label": "Tunesien",
+    "metaTitle": "Hedebølge i Tunesien — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Tunesien: de hedeste byer fra middelhavskysten til det saharanske syd, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Lige nu fører {city} varmen i Tunesien med {value} °C. Fra middelhavskysten til Saharas rand samler denne live-rangliste landets {count} hedeste byer og opdaterer hver time.",
+    "leadEmpty": "Hvor er der varmest i Tunesien lige nu — ved kysten eller i det saharanske syd? Så snart målingerne tikker ind, sorterer denne live-rangliste Tunis, Sfax, Sousse og flere efter temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Hedebølge i Qatar — live-temperaturer",
+    "label": "Qatar",
+    "metaTitle": "Hedebølge i Qatar — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Qatar: de hedeste byer på Golfhalvøen, fra Doha til det golde indland, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Qatar netop nu er {city}, hvor termometeret viser {value} °C. Fra Doha ved Golfkysten til ørkenens indland oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Qatar varmest lige nu — den lumre golfkyst eller ørkenens indland? Når målingerne ankommer, sorterer denne live-rangliste Doha, Al Rayyan, Al Wakrah og flere efter temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hedebølge i Kuwait — live-temperaturer",
+    "label": "Kuwait",
+    "metaTitle": "Hedebølge i Kuwait — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Kuwait: de hedeste byer ved Golfens bund, blandt de varmeste steder på Jorden, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Højest på skalaen i Kuwait står lige nu {city} med {value} °C. Ved Golfens inderste kyst — hvor sommeren rangerer blandt Jordens hedeste — oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor bidsk er Kuwaits hede lige nu? Så snart målingerne kommer ind, sorterer denne live-rangliste Kuwait City, Al Ahmadi, Hawalli og flere efter temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hedebølge i Saudi-Arabien — live-temperaturer",
+    "label": "Saudi-Arabien",
+    "metaTitle": "Hedebølge i Saudi-Arabien — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Saudi-Arabien: de hedeste byer fra Røde Havs kyst over den arabiske ørken til Riyadh, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "I Saudi-Arabien måler {city} lige nu den højeste temperatur på {value} °C. Fra kysten ved Røde Havet over den arabiske ørken til Riyadh samler denne live-rangliste kongerigets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Saudi-Arabien lige nu — ved Røde Havet eller i ørkenens indre? Når målingerne ankommer, sorterer denne live-rangliste Riyadh, Jidda, Mekka og flere efter temperatur."
+  },
+  "heatwave-bahrain": {
+    "title": "Hedebølge i Bahrain — live-temperaturer",
+    "label": "Bahrain",
+    "metaTitle": "Hedebølge i Bahrain — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Bahrain: de hedeste byer på øen i Golfen, fra Manama og sydpå, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "På øen Bahrain topper {city} netop nu med {value} °C. Hen over den lave golfø — hvor fugtigheden får heden til at bide hårdere — oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor intens er Bahrains hede lige nu? Så snart målingerne foreligger, sorterer denne live-rangliste Manama, Riffa, Muharraq og flere efter temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Hedebølge i Marokko — live-temperaturer",
+    "label": "Marokko",
+    "metaTitle": "Hedebølge i Marokko — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Marokko: de hedeste byer fra atlanterhavskysten over Atlasbjergene til det saharanske syd, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Øverst i Marokkos varme ligger lige nu {city} med {value} °C. Fra atlanterhavskysten over Atlasbjergene til det saharanske syd samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Marokko varmest lige nu — atlanterhavskysten eller de præ-saharanske sletter? Når målingerne ankommer, sorterer denne live-rangliste Marrakesh, Casablanca, Fès og flere efter temperatur."
+  },
+  "heatwave-egypt": {
+    "title": "Hedebølge i Egypten — live-temperaturer",
+    "label": "Egypten",
+    "metaTitle": "Hedebølge i Egypten — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Egypten: de hedeste byer langs Nilen og ud over ørkenen, fra Kairo til Aswan, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Lige nu når {city} den højeste temperatur i Egypten med {value} °C. Langs Nilen og ud over den omgivende ørken, fra Kairo og ned til Aswan, oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Egypten lige nu — Nildeltaet eller ørkenen mod syd? Så snart målingerne kommer ind, sorterer denne live-rangliste Kairo, Giza, Luxor, Aswan og flere efter temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Hedebølge i Italien — live-temperaturer",
+    "label": "Italien",
+    "metaTitle": "Hedebølge i Italien — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Italien: de hedeste byer fra Posletten ned til Sicilien og Sardinien, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Italien er netop nu {city} med {value} °C. Fra den lumre Poslette ned til Sicilien og Sardinien samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Italien varmest lige nu — Posletten eller øerne mod syd? Når målingerne ankommer, sorterer denne live-rangliste Rom, Milano, Napoli, Palermo og flere efter temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Hedebølge i Spanien — live-temperaturer",
+    "label": "Spanien",
+    "metaTitle": "Hedebølge i Spanien — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Spanien: de hedeste byer fra Andalusiens Guadalquivir-dal til den centrale meseta, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "I Spanien står {city} lige nu øverst med {value} °C. Fra Andalusiens Guadalquivir-dal — et af Europas hedeste hjørner — til den centrale meseta oplister denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Spanien lige nu — Andalusiens Guadalquivir-dal eller den centrale højslette? Når målingerne ankommer, sorterer denne live-rangliste Sevilla, Córdoba, Madrid og flere efter temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Hedebølge i Portugal — live-temperaturer",
+    "label": "Portugal",
+    "metaTitle": "Hedebølge i Portugal — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Portugal: de hedeste byer fra Alentejos sletter til Algarve og indlandet, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Portugals varmeste punkt netop nu er {city} med {value} °C. Fra Alentejos bagende sletter til Algarve og indlandet samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Portugal varmest lige nu — Alentejos indland eller Algarve? Når målingerne foreligger, sorterer denne live-rangliste Lissabon, Évora, Beja, Faro og flere efter temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hedebølge i Luxembourg — live-temperaturer",
+    "label": "Luxembourg",
+    "metaTitle": "Hedebølge i Luxembourg — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Luxembourg: de hedeste byer fra Moseldalen til hovedstaden og Éislek, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "I Luxembourg er {city} lige nu varmest med {value} °C. Fra den læfyldte Moseldal til hovedstaden og Éisleks højland oplister denne live-rangliste storhertugdømmets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Luxembourg lige nu — Moseldalen eller hovedstaden? Når målingerne ankommer, sorterer denne live-rangliste Luxembourg by, Esch-sur-Alzette, Differdange og flere efter temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Hedebølge i De Forenede Arabiske Emirater — live-temperaturer",
+    "label": "De Forenede Arabiske Emirater",
+    "metaTitle": "Hedebølge i Emiraterne — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for De Forenede Arabiske Emirater: de hedeste byer fra Golfkysten til ørkenens indland, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Emiraterne netop nu er {city} med {value} °C. Fra den lumre golfkyst til ørkenens indland samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Emiraterne varmest lige nu — den fugtige kyst eller ørkenens indland? Når målingerne ankommer, sorterer denne live-rangliste Dubai, Abu Dhabi, Sharjah, Al Ain og flere efter temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Hedebølge i Oman — live-temperaturer",
+    "label": "Oman",
+    "metaTitle": "Hedebølge i Oman — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Oman: de hedeste byer fra Batinah-kysten til det indre ørkenland og Hajar-bjergene, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Lige nu måler {city} Omans højeste temperatur på {value} °C. Fra Batinah-kysten til det indre ørkenland og Hajar-bjergene oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Oman lige nu — kysten eller den indre ørken? Når målingerne foreligger, sorterer denne live-rangliste Muscat, Seeb, Salalah, Sohar og flere efter temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Hedebølge i Irak — live-temperaturer",
+    "label": "Irak",
+    "metaTitle": "Hedebølge i Irak — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Irak: de hedeste byer på den mesopotamiske slette, fra Bagdad til Basra — blandt de varmeste på Jorden — sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Højest i Irak ligger netop nu {city} med {value} °C. På den mesopotamiske slette mellem Tigris og Eufrat — hvor Basra rangerer blandt Jordens hedeste byer — samler denne live-rangliste landets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Irak lige nu — Bagdad eller de sydlige sletter omkring Basra? Så snart målingerne kommer ind, sorterer denne live-rangliste Bagdad, Basra, Mosul og flere efter temperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Hedebølge i Algeriet — live-temperaturer",
+    "label": "Algeriet",
+    "metaTitle": "Hedebølge i Algeriet — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Algeriet: de hedeste byer fra middelhavskysten over højsletterne til det saharanske syd, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "I Algeriet fører {city} varmen lige nu med {value} °C. Fra middelhavskysten over højsletterne til det saharanske syd oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Algeriet lige nu — kysten eller det saharanske syd? Når målingerne ankommer, sorterer denne live-rangliste Algier, Oran, Constantine, Ouargla og flere efter temperatur."
+  },
+  "heatwave-france": {
+    "title": "Hedebølge i Frankrig — live-temperaturer",
+    "label": "Frankrig",
+    "metaTitle": "Hedebølge i Frankrig — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Frankrig: de hedeste byer fra Rhône-dalen til Middelhavets syd og sydvest, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Frankrig er netop nu {city} med {value} °C. Fra Rhône-dalen til Middelhavets syd og de sydvestlige sletter samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er Frankrig varmest lige nu — Rhône-dalen eller Middelhavets syd? Når målingerne ankommer, sorterer denne live-rangliste Paris, Marseille, Lyon, Toulouse og flere efter temperatur."
+  },
+  "heatwave-greece": {
+    "title": "Hedebølge i Grækenland — live-temperaturer",
+    "label": "Grækenland",
+    "metaTitle": "Hedebølge i Grækenland — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Grækenland: de hedeste byer fra Thessaliens slette til De Ægæiske Øer og Kreta, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Øverst i Grækenlands varme står lige nu {city} med {value} °C. Fra Thessaliens indlandsslette til De Ægæiske Øer og Kreta oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Grækenland lige nu — indlandssletterne eller De Ægæiske Øer? Når målingerne ankommer, sorterer denne live-rangliste Athen, Thessaloniki, Larissa og flere efter temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Hedebølge i Kroatien — live-temperaturer",
+    "label": "Kroatien",
+    "metaTitle": "Hedebølge i Kroatien — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Kroatien: de hedeste byer fra Slavoniens pannoniske slette til den dalmatiske kyst, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "I Kroatien måler {city} lige nu den højeste temperatur på {value} °C. Fra Slavoniens pannoniske slette til den dalmatiske kyst samler denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Kroatien lige nu — Slavoniens indland eller den dalmatiske kyst? Når målingerne ankommer, sorterer denne live-rangliste Zagreb, Split, Osijek og flere efter temperatur."
+  },
+  "heatwave-switzerland": {
+    "title": "Hedebølge i Schweiz — live-temperaturer",
+    "label": "Schweiz",
+    "metaTitle": "Hedebølge i Schweiz — de varmeste byer live",
+    "metaDesc": "Live-varmeranglisten for Schweiz: de hedeste byer fra Ticino syd for Alperne til Rhône- og Rhindalen, sorteret efter temperatur og opdateret hver time.",
+    "leadCity": "Varmest i Schweiz netop nu er {city} med {value} °C. Fra solbagte Ticino syd for Alperne til Rhône- og Rhindalen oplister denne live-rangliste landets {count} hedeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor er der varmest i Schweiz lige nu — Ticino syd for Alperne eller Rhône-dalen? Når målingerne ankommer, sorterer denne live-rangliste Genève, Zürich, Basel, Lugano og flere efter temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hedebølge i Liechtenstein — live-temperaturer",
+    "label": "Liechtenstein",
+    "metaTitle": "Hedebølge i Liechtenstein — live-temperaturer",
+    "metaDesc": "Live-varmeoversigt for Liechtenstein: hvor varmt der bliver i den alpine Rhindal, fra Vaduz til Schaan, opdateret hver time.",
+    "leadCity": "Varmest i Liechtenstein er netop nu {city} med {value} °C. I den læfyldte alpine Rhindal følger denne live-rangliste fyrstendømmets {count} varmeste byer, opdateret hver time.",
+    "leadEmpty": "Hvor varmt bliver der i Liechtensteins alpine Rhindal? Når målingerne foreligger, sorterer denne live-rangliste Vaduz, Schaan, Triesen og flere efter temperatur."
+  }
+}

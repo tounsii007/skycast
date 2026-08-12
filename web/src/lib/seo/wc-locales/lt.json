@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Karščio banga Tunise — tiesioginės temperatūros",
+    "label": "Tunisas",
+    "metaTitle": "Karščio banga Tunise — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Tunisui: karščiausi miestai nuo Viduržemio jūros pakrantės iki Sacharos pietų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Šiuo metu karščiausias Tuniso miestas yra {city} — {value} °C. Nuo Viduržemio jūros pakrantės iki Sacharos pakraščio šis tiesioginis reitingas rikiuoja {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur šiuo metu Tunise karščiausia — pajūryje ar Sacharos pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Tunisą, Sfaksą, Susą ir kitus miestus."
+  },
+  "heatwave-qatar": {
+    "title": "Karščio banga Katare — tiesioginės temperatūros",
+    "label": "Kataras",
+    "metaTitle": "Karščio banga Katare — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Katarui: karščiausi Persijos įlankos pusiasalio miestai nuo Dohos iki dykumos gilumos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Katare karščio piką šiuo metu laiko {city}, kur fiksuojama {value} °C. Nuo Dohos Persijos įlankos pakrantėje iki dykumos gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Katare karščiausia — drėgnoje Persijos įlankos pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Dohą, Ar Rajaną, Al Vakrą ir kitus."
+  },
+  "heatwave-kuwait": {
+    "title": "Karščio banga Kuveite — tiesioginės temperatūros",
+    "label": "Kuveitas",
+    "metaTitle": "Karščio banga Kuveite — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Kuveitui: karščiausi miestai Persijos įlankos šiaurėje, tarp karščiausių vietų pasaulyje, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Karščiausia Kuveito vieta dabar — {city} su {value} °C. Persijos įlankos gilumoje, kur vasaros rodmenys patenka tarp aukščiausių pasaulyje, šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Koks šiuo metu Kuveito karštis? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Kuveito miestą, Al Ahmadį, Havalį ir kitus."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Karščio banga Saudo Arabijoje — tiesioginės temperatūros",
+    "label": "Saudo Arabija",
+    "metaTitle": "Karščio banga Saudo Arabijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Saudo Arabijai: karščiausi miestai nuo Raudonosios jūros pakrantės per Arabijos dykumą iki Rijado, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Saudo Arabijos karščio sąraše priekyje — {city}, siekianti {value} °C. Nuo Raudonosios jūros pakrantės per Arabijos dykumą iki Rijado šis tiesioginis reitingas išvardija {count} karščiausius karalystės miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Saudo Arabijoje karščiausia — Raudonosios jūros pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Rijadą, Džidą, Meką ir kitus."
+  },
+  "heatwave-bahrain": {
+    "title": "Karščio banga Bahreine — tiesioginės temperatūros",
+    "label": "Bahreinas",
+    "metaTitle": "Karščio banga Bahreine — karščiausi miesteliai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Bahreinui: karščiausi miesteliai Persijos įlankos saloje nuo Manamos iki pietų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Karščiausia šiuo metu Bahreine — {city}, kur termometras rodo {value} °C. Žemoje Persijos įlankos saloje, kur drėgmė karštį daro dar aštresnį, šis tiesioginis reitingas išvardija {count} karščiausius šalies miestelius ir atnaujinamas kas valandą.",
+    "leadEmpty": "Koks įnirtingas dabar Bahreino karštis? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Manamą, Rifą, Muharaką ir kitus."
+  },
+  "heatwave-morocco": {
+    "title": "Karščio banga Maroke — tiesioginės temperatūros",
+    "label": "Marokas",
+    "metaTitle": "Karščio banga Maroke — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Marokui: karščiausi miestai nuo Atlanto pakrantės per Atlaso kalnus iki Sacharos pietų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Šiuo metu Maroke karščiausia — {city}, {value} °C. Nuo Atlanto pakrantės per Atlaso kalnagūbrius iki Sacharos pietų šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Maroke karščiausia — Atlanto pakrantėje ar priešsacharinėse lygumose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Marakešą, Kasablanką, Fesą ir kitus."
+  },
+  "heatwave-egypt": {
+    "title": "Karščio banga Egipte — tiesioginės temperatūros",
+    "label": "Egiptas",
+    "metaTitle": "Karščio banga Egipte — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Egiptui: karščiausi miestai palei Nilą ir dykumoje, nuo Kairo iki Asuano, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Egipte karščio smaigalyje dabar — {city}, kur temperatūra pakilo iki {value} °C. Palei Nilą ir aplinkinę dykumą, nuo Kairo iki Asuano, šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Egipte karščiausia — Nilo deltoje ar pietų dykumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Kairą, Gizą, Luksorą, Asuaną ir kitus."
+  },
+  "heatwave-italy": {
+    "title": "Karščio banga Italijoje — tiesioginės temperatūros",
+    "label": "Italija",
+    "metaTitle": "Karščio banga Italijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Italijai: karščiausi miestai nuo Po lygumos iki Sicilijos ir Sardinijos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Italijoje šiuo metu pirmauja {city} su {value} °C. Nuo tvankios Po lygumos iki Sicilijos ir Sardinijos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Italijoje karščiausia — Po lygumoje ar pietų salose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Romą, Milaną, Neapolį, Palermą ir kitus."
+  },
+  "heatwave-spain": {
+    "title": "Karščio banga Ispanijoje — tiesioginės temperatūros",
+    "label": "Ispanija",
+    "metaTitle": "Karščio banga Ispanijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Ispanijai: karščiausi miestai nuo Andalūzijos Gvadalkiviro baseino iki centrinės mesetos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Karščio viršūnėje Ispanijoje dabar — {city}, kur užfiksuota {value} °C. Nuo Andalūzijos Gvadalkiviro baseino, vieno karščiausių Europos kampelių, iki centrinės mesetos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Ispanijoje karščiausia — Andalūzijos Gvadalkiviro slėnyje ar centrinėje aukštumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Seviliją, Kordobą, Madridą ir kitus."
+  },
+  "heatwave-portugal": {
+    "title": "Karščio banga Portugalijoje — tiesioginės temperatūros",
+    "label": "Portugalija",
+    "metaTitle": "Karščio banga Portugalijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Portugalijai: karščiausi miestai nuo Alentežo lygumų iki Algarvės ir šalies gilumos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Portugalijos karščio lentelės viršuje — {city}, {value} °C. Nuo įkaitusių Alentežo lygumų iki Algarvės ir šalies gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Portugalijoje karščiausia — Alentežo gilumoje ar Algarvėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Lisaboną, Evorą, Bežą, Farą ir kitus."
+  },
+  "heatwave-luxembourg": {
+    "title": "Karščio banga Liuksemburge — tiesioginės temperatūros",
+    "label": "Liuksemburgas",
+    "metaTitle": "Karščio banga Liuksemburge — karščiausi miesteliai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Liuksemburgui: karščiausi miesteliai nuo Mozelio slėnio iki sostinės ir Éislek aukštumų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Liuksemburge šiuo metu daugiausia šilumos — {city}, kur oras sušilęs iki {value} °C. Nuo priedangoje glūdinčio Mozelio slėnio iki sostinės ir Éislek aukštumų šis tiesioginis reitingas išvardija {count} karščiausius Didžiosios Hercogystės miestelius ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Liuksemburge karščiausia — Mozelio slėnyje ar sostinėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Liuksemburgo miestą, Eš prie Alzeto, Diferdanžą ir kitus."
+  },
+  "heatwave-uae": {
+    "title": "Karščio banga Jungtiniuose Arabų Emyratuose — tiesioginės temperatūros",
+    "label": "Jungtiniai Arabų Emyratai",
+    "metaTitle": "Karščio banga Jungtiniuose Arabų Emyratuose — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Jungtiniams Arabų Emyratams: karščiausi miestai nuo Persijos įlankos pakrantės iki dykumos gilumos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Jungtiniuose Arabų Emyratuose daugiausia kaitros šiuo metu tenka {city} — {value} °C. Nuo drėgnos Persijos įlankos pakrantės iki dykumos gilumos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Emyratuose karščiausia — drėgnoje pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Dubajų, Abu Dabį, Šardžą, Al Ainą ir kitus."
+  },
+  "heatwave-oman": {
+    "title": "Karščio banga Omane — tiesioginės temperatūros",
+    "label": "Omanas",
+    "metaTitle": "Karščio banga Omane — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Omanui: karščiausi miestai nuo Batinos pakrantės iki dykumos gilumos ir Hadžaro kalnų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Omane aukščiausią temperatūrą — {value} °C — šiuo metu rodo {city}. Nuo Batinos pakrantės iki dykumos gilumos ir Hadžaro kalnų šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Omane karščiausia — pakrantėje ar dykumos gilumoje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Maskatą, Sibą, Salalą, Soharą ir kitus."
+  },
+  "heatwave-iraq": {
+    "title": "Karščio banga Irake — tiesioginės temperatūros",
+    "label": "Irakas",
+    "metaTitle": "Karščio banga Irake — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Irakui: karščiausi Mesopotamijos lygumos miestai nuo Bagdado iki Basros, tarp karščiausių pasaulyje, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Šiuo metu Irake pirmoje vietoje — {city}, kur karštis pasiekė {value} °C. Mesopotamijos lygumoje tarp Tigro ir Eufrato, kur Basra rikiuojasi tarp karščiausių pasaulio miestų, šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Irake karščiausia — Bagdade ar pietų lygumose apie Basrą? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Bagdadą, Basrą, Mosulą ir kitus."
+  },
+  "heatwave-algeria": {
+    "title": "Karščio banga Alžyre — tiesioginės temperatūros",
+    "label": "Alžyras",
+    "metaTitle": "Karščio banga Alžyre — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Alžyrui: karščiausi miestai nuo Viduržemio jūros pakrantės per aukštumų plynaukštes iki Sacharos pietų, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Alžyro reitinge šiuo metu veda {city} — {value} °C. Nuo Viduržemio jūros pakrantės per aukštumų plynaukštes iki Sacharos pietų šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Alžyre karščiausia — pakrantėje ar Sacharos pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Alžyrą, Oraną, Konstantiną, Uarglą ir kitus."
+  },
+  "heatwave-france": {
+    "title": "Karščio banga Prancūzijoje — tiesioginės temperatūros",
+    "label": "Prancūzija",
+    "metaTitle": "Karščio banga Prancūzijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Prancūzijai: karščiausi miestai nuo Ronos slėnio iki Viduržemio jūros pietų ir pietvakarių, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Prancūzijos miestų reitingą šiuo metu lenkia {city} — {value} °C. Nuo Ronos slėnio iki Viduržemio jūros pietų ir pietvakarių lygumų šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Prancūzijoje karščiausia — Ronos slėnyje ar Viduržemio jūros pietuose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Paryžių, Marselį, Lioną, Tulūzą ir kitus."
+  },
+  "heatwave-greece": {
+    "title": "Karščio banga Graikijoje — tiesioginės temperatūros",
+    "label": "Graikija",
+    "metaTitle": "Karščio banga Graikijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Graikijai: karščiausi miestai nuo Tesalijos lygumos iki Egėjo salų ir Kretos, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Aukščiausią temperatūrą Graikijoje šiuo metu fiksuoja {city} — {value} °C. Nuo vidinės Tesalijos lygumos iki Egėjo salų ir Kretos šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Graikijoje karščiausia — vidaus lygumose ar Egėjo salose? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Atėnus, Salonikus, Larisą ir kitus."
+  },
+  "heatwave-croatia": {
+    "title": "Karščio banga Kroatijoje — tiesioginės temperatūros",
+    "label": "Kroatija",
+    "metaTitle": "Karščio banga Kroatijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Kroatijai: karščiausi miestai nuo Slavonijos Panonijos lygumos iki Dalmatijos pakrantės, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Kroatijos karščiausias taškas dabar — {city}, {value} °C. Nuo Slavonijos Panonijos lygumos iki Dalmatijos pakrantės šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Kroatijoje karščiausia — Slavonijos gilumoje ar Dalmatijos pakrantėje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Zagrebą, Splitą, Osijeką ir kitus."
+  },
+  "heatwave-switzerland": {
+    "title": "Karščio banga Šveicarijoje — tiesioginės temperatūros",
+    "label": "Šveicarija",
+    "metaTitle": "Karščio banga Šveicarijoje — karščiausi miestai tiesiogiai",
+    "metaDesc": "Tiesioginis karščio reitingas Šveicarijai: karščiausi miestai nuo Tičino į pietus nuo Alpių iki Ronos ir Reino slėnių, surikiuoti pagal temperatūrą ir atnaujinami kas valandą.",
+    "leadCity": "Šveicarijoje karštis šiuo metu stipriausiai spaudžia {city} — {value} °C. Nuo saulės išdegintos Tičino į pietus nuo Alpių iki Ronos ir Reino slėnių šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kur dabar Šveicarijoje karščiausia — Tičine į pietus nuo Alpių ar Ronos slėnyje? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Ženevą, Ciurichą, Bazelį, Luganą ir kitus."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Karščio banga Lichtenšteine — tiesioginės temperatūros",
+    "label": "Lichtenšteinas",
+    "metaTitle": "Karščio banga Lichtenšteine — tiesioginės temperatūros",
+    "metaDesc": "Tiesioginė karščio apžvalga Lichtenšteinui: kaip įkaista Alpių Reino slėnis nuo Vaduco iki Šano, atnaujinama kas valandą.",
+    "leadCity": "Šilčiausia vieta Lichtenšteine dabar — {city}, {value} °C. Priedangoje glūdinčiame Alpių Reino slėnyje šis tiesioginis reitingas seka {count} šilčiausius kunigaikštystės miestelius ir atnaujinamas kas valandą.",
+    "leadEmpty": "Kaip įšyla Alpių Reino slėnis Lichtenšteine? Kai pasirodys matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Vaducą, Šaną, Trizeną ir kitus."
+  }
+}

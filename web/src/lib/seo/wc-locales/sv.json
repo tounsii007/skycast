@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Värmebölja i Tunisien — livetemperaturer",
+    "label": "Tunisien",
+    "metaTitle": "Värmebölja i Tunisien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Tunisien: de hetaste städerna från medelhavskusten till Saharas södra kant, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Tunisien just nu är {city} med {value} °C. Från medelhavskusten till Saharas kant listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Tunisien just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Tunis, Sfax, Sousse med flera efter temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Värmebölja i Qatar — livetemperaturer",
+    "label": "Qatar",
+    "metaTitle": "Värmebölja i Qatar — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Qatar: de hetaste städerna på Gulfhalvön, från Doha till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Qatars hetaste plats just nu är {city} med {value} °C. Från Doha vid Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var slår hettan hårdast i Qatar just nu — vid den fuktiga Gulfkusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Doha, Al Rayyan, Al Wakrah med flera efter temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Värmebölja i Kuwait — livetemperaturer",
+    "label": "Kuwait",
+    "metaTitle": "Värmebölja i Kuwait — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kuwait: de hetaste städerna vid Gulfens innersta vik, bland de hetaste platserna på jorden, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kuwaits hetaste plats för stunden är {city}, som noterar {value} °C. Vid Gulfens innersta vik — där sommarvärdena hör till de högsta på jorden — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur brännhet är Kuwaits värme just nu? Så snart mätvärden kommer in sorterar denna liveranking Kuwait City, Al Ahmadi, Hawalli med flera efter temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Värmebölja i Saudiarabien — livetemperaturer",
+    "label": "Saudiarabien",
+    "metaTitle": "Värmebölja i Saudiarabien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Saudiarabien: de hetaste städerna från Röda havets kust genom den arabiska öknen till Riyadh, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Saudiarabien leder {city} värmen just nu med {value} °C. Från Röda havets kust tvärs över den arabiska öknen till Riyadh listar denna liveranking kungadömets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Saudiarabien just nu — vid Röda havet eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Riyadh, Jidda, Mecka med flera efter temperatur."
+  },
+  "heatwave-bahrain": {
+    "title": "Värmebölja i Bahrain — livetemperaturer",
+    "label": "Bahrain",
+    "metaTitle": "Värmebölja i Bahrain — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Bahrain: de hetaste orterna över Gulfön, från Manama söderut, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Just nu är {city} hetast i Bahrain med {value} °C. På den låga Gulfön — där fukten får värmen att bita hårdare — listar denna liveranking landets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur intensiv är Bahrains värme just nu? Så snart mätvärden kommer in sorterar denna liveranking Manama, Riffa, Muharraq med flera efter temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Värmebölja i Marocko — livetemperaturer",
+    "label": "Marocko",
+    "metaTitle": "Värmebölja i Marocko — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Marocko: de hetaste städerna från atlantkusten över Atlasbergen till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Marockos hetaste punkt just nu är {city}, där termometern visar {value} °C. Från atlantkusten över Atlasbergen till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Marocko just nu — vid atlantkusten eller på slätterna nedanför Sahara? Så snart mätvärden kommer in sorterar denna liveranking Marrakech, Casablanca, Fès med flera efter temperatur."
+  },
+  "heatwave-egypt": {
+    "title": "Värmebölja i Egypten — livetemperaturer",
+    "label": "Egypten",
+    "metaTitle": "Värmebölja i Egypten — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Egypten: de hetaste städerna längs Nilen och över öknen, från Kairo till Assuan, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hettan i Egypten toppar just nu i {city} med {value} °C. Längs Nilen och över den omgivande öknen, från Kairo ner till Assuan, listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Egypten just nu — i Nildeltat eller i den södra öknen? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Giza, Luxor, Assuan med flera efter temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Värmebölja i Italien — livetemperaturer",
+    "label": "Italien",
+    "metaTitle": "Värmebölja i Italien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Italien: de hetaste städerna från Poslätten ner till Sicilien och Sardinien, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Italiens hetaste plats för tillfället är {city} med {value} °C. Från den kvava Poslätten ner till Sicilien och Sardinien listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Italien just nu — på Poslätten eller på de södra öarna? Så snart mätvärden kommer in sorterar denna liveranking Rom, Milano, Neapel, Palermo med flera efter temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Värmebölja i Spanien — livetemperaturer",
+    "label": "Spanien",
+    "metaTitle": "Värmebölja i Spanien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Spanien: de hetaste städerna från Andalusiens Guadalquivirdal till den centrala meseta-högplatån, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Spanien just nu är {city}, som når {value} °C. Från Andalusiens Guadalquivirdal — en av Europas hetaste vråar — till den centrala högplatån listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Spanien just nu — i Andalusiens Guadalquivirdal eller på den centrala högplatån? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Córdoba, Madrid med flera efter temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Värmebölja i Portugal — livetemperaturer",
+    "label": "Portugal",
+    "metaTitle": "Värmebölja i Portugal — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Portugal: de hetaste städerna från Alentejos slätter till Algarve och inlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Portugal är {city} hetast just nu med {value} °C. Från Alentejos glödheta slätter till Algarve och inlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Portugal just nu — i Alentejos inland eller vid Algarve? Så snart mätvärden kommer in sorterar denna liveranking Lissabon, Évora, Beja, Faro med flera efter temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Värmebölja i Luxemburg — livetemperaturer",
+    "label": "Luxemburg",
+    "metaTitle": "Värmebölja i Luxemburg — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Luxemburg: de hetaste orterna från Moseldalen till huvudstaden och Éislek, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Varmast i Luxemburg för stunden är {city} med {value} °C. Från den skyddade Moseldalen till huvudstaden och Éisleks höglänta trakter listar denna liveranking storhertigdömets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Luxemburg just nu — i Moseldalen eller i huvudstaden? Så snart mätvärden kommer in sorterar denna liveranking Luxemburg stad, Esch-sur-Alzette, Differdange med flera efter temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Värmebölja i Förenade Arabemiraten — livetemperaturer",
+    "label": "Förenade Arabemiraten",
+    "metaTitle": "Värmebölja i Förenade Arabemiraten — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Förenade Arabemiraten: de hetaste städerna från Gulfkusten till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Förenade Arabemiraten just nu är {city} med {value} °C. Från den fuktiga Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Förenade Arabemiraten just nu — vid den fuktiga kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Dubai, Abu Dhabi, Sharjah, Al Ain med flera efter temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Värmebölja i Oman — livetemperaturer",
+    "label": "Oman",
+    "metaTitle": "Värmebölja i Oman — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Oman: de hetaste städerna från Batinahkusten till ökeninlandet och Hajarbergen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Omans hetaste plats just nu är {city}, som noterar {value} °C. Från Batinahkusten till ökeninlandet och Hajarbergen listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Oman just nu — vid kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Muskat, Seeb, Salalah, Sohar med flera efter temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Värmebölja i Irak — livetemperaturer",
+    "label": "Irak",
+    "metaTitle": "Värmebölja i Irak — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Irak: de hetaste städerna över den mesopotamiska slätten, från Bagdad till Basra — bland de hetaste på jorden — sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Irak leder {city} värmeligan just nu med {value} °C. Över den mesopotamiska slätten mellan Tigris och Eufrat — där Basra hör till jordens hetaste städer — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Irak just nu — i Bagdad eller på de södra slätterna kring Basra? Så snart mätvärden kommer in sorterar denna liveranking Bagdad, Basra, Mosul med flera efter temperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Värmebölja i Algeriet — livetemperaturer",
+    "label": "Algeriet",
+    "metaTitle": "Värmebölja i Algeriet — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Algeriet: de hetaste städerna från medelhavskusten över högplatåerna till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Algeriets hetaste plats för tillfället är {city} med {value} °C. Från medelhavskusten över högplatåerna till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Algeriet just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Alger, Oran, Constantine, Ouargla med flera efter temperatur."
+  },
+  "heatwave-france": {
+    "title": "Värmebölja i Frankrike — livetemperaturer",
+    "label": "Frankrike",
+    "metaTitle": "Värmebölja i Frankrike — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Frankrike: de hetaste städerna från Rhônedalen till Medelhavskusten och sydväst, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hettan i Frankrike toppar just nu i {city} med {value} °C. Från Rhônedalen till Medelhavets söder och de sydvästra slätterna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Frankrike just nu — i Rhônedalen eller vid Medelhavet? Så snart mätvärden kommer in sorterar denna liveranking Paris, Marseille, Lyon, Toulouse med flera efter temperatur."
+  },
+  "heatwave-greece": {
+    "title": "Värmebölja i Grekland — livetemperaturer",
+    "label": "Grekland",
+    "metaTitle": "Värmebölja i Grekland — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Grekland: de hetaste städerna från Thessaliens slätt till öarna i Egeiska havet och Kreta, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Varmast i Grekland just nu är {city} med {value} °C. Från Thessaliens inland till öarna i Egeiska havet och Kreta listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Grekland just nu — på inlandsslätterna eller på öarna i Egeiska havet? Så snart mätvärden kommer in sorterar denna liveranking Aten, Thessaloniki, Larissa med flera efter temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Värmebölja i Kroatien — livetemperaturer",
+    "label": "Kroatien",
+    "metaTitle": "Värmebölja i Kroatien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kroatien: de hetaste städerna från Slavoniens pannoniska slätt till den dalmatiska kusten, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Kroatien är {city} hetast för stunden med {value} °C. Från Slavoniens pannoniska slätt till den dalmatiska kusten listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Kroatien just nu — i Slavoniens inland eller vid den dalmatiska kusten? Så snart mätvärden kommer in sorterar denna liveranking Zagreb, Split, Osijek med flera efter temperatur."
+  },
+  "heatwave-switzerland": {
+    "title": "Värmebölja i Schweiz — livetemperaturer",
+    "label": "Schweiz",
+    "metaTitle": "Värmebölja i Schweiz — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Schweiz: de hetaste städerna från Ticino söder om Alperna till Rhône- och Rhendalen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Schweiz hetaste plats just nu är {city}, som når {value} °C. Från soldränkta Ticino söder om Alperna till Rhône- och Rhendalen listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Schweiz just nu — i Ticino söder om Alperna eller i Rhônedalen? Så snart mätvärden kommer in sorterar denna liveranking Genève, Zürich, Basel, Lugano med flera efter temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Värmebölja i Liechtenstein — livetemperaturer",
+    "label": "Liechtenstein",
+    "metaTitle": "Värmebölja i Liechtenstein — livetemperaturer",
+    "metaDesc": "Live-värmeöversikt för Liechtenstein: hur varmt det blir i den alpina Rhendalen, från Vaduz till Schaan, uppdaterad varje timme.",
+    "leadCity": "Varmast i Liechtenstein just nu är {city} med {value} °C. I den skyddade alpina Rhendalen följer denna liveranking furstendömets {count} varmaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur varmt blir det i Liechtensteins alpina Rhendal? Så snart mätvärden kommer in sorterar denna liveranking Vaduz, Schaan, Triesen med flera efter temperatur."
+  }
+}

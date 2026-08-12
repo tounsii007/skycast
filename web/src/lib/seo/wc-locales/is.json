@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hitabylgja í Túnis — hitastig í rauntíma",
+    "label": "Túnis",
+    "metaTitle": "Hitabylgja í Túnis — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Túnis: heitustu borgirnar frá Miðjarðarhafsströndinni suður í Saharaeyðimörkina, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasta borgin í Túnis um þessar mundir er {city} með {value} °C. Frá Miðjarðarhafsströndinni suður að jaðri Sahara telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Túnis núna — við ströndina eða sunnan í Sahara? Þegar mælingar berast raðar þessi beina röðun Túnis, Sfax, Sousse og fleirum eftir hitastigi."
+  },
+  "heatwave-qatar": {
+    "title": "Hitabylgja í Katar — hitastig í rauntíma",
+    "label": "Katar",
+    "metaTitle": "Hitabylgja í Katar — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Katar: heitustu borgirnar á Persaflóaskaganum, frá Doha inn í eyðimerkurhálendið, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "{city} trónir nú efst yfir Katar með {value} °C. Frá Doha við Persaflóa inn í eyðimörkina telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Katar núna — við rakan Persaflóann eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Doha, Al Rayyan, Al Wakrah og fleirum eftir hitastigi."
+  },
+  "heatwave-kuwait": {
+    "title": "Hitabylgja í Kúveit — hitastig í rauntíma",
+    "label": "Kúveit",
+    "metaTitle": "Hitabylgja í Kúveit — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Kúveit: heitustu borgirnar innst við Persaflóann, meðal heitustu staða jarðar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Sem stendur mælist {city} heitasti staðurinn í Kúveit, {value} °C. Innst við Persaflóann — þar sem sumarhiti er með því mesta á jörðinni — telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hversu grimmur er hitinn í Kúveit núna? Þegar mælingar berast raðar þessi beina röðun Kúveitborg, Al Ahmadi, Hawalli og fleirum eftir hitastigi."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hitabylgja í Sádi-Arabíu — hitastig í rauntíma",
+    "label": "Sádi-Arabía",
+    "metaTitle": "Hitabylgja í Sádi-Arabíu — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Sádi-Arabíu: heitustu borgirnar frá strönd Rauðahafsins yfir Arabíueyðimörkina til Ríjad, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "{city} leiðir hitann í Sádi-Arabíu sem stendur með {value} °C. Frá strönd Rauðahafsins yfir Arabíueyðimörkina til Ríjad telur þessi beina röðun {count} heitustu borgir konungsríkisins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Sádi-Arabíu núna — við Rauðahafsströndina eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Ríjad, Jidda, Mekka og fleirum eftir hitastigi."
+  },
+  "heatwave-bahrain": {
+    "title": "Hitabylgja í Barein — hitastig í rauntíma",
+    "label": "Barein",
+    "metaTitle": "Hitabylgja í Barein — heitustu bæirnir í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Barein: heitustu bæirnir á Persaflóaeyjunni, frá Manama suður eftir, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Efst á lista í Barein núna stendur {city} með {value} °C. Á lágri Persaflóaeyjunni — þar sem rakinn magnar hitann — telur þessi beina röðun {count} heitustu bæi landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hversu ákafur er hitinn í Barein núna? Þegar mælingar berast raðar þessi beina röðun Manama, Riffa, Muharraq og fleirum eftir hitastigi."
+  },
+  "heatwave-morocco": {
+    "title": "Hitabylgja í Marokkó — hitastig í rauntíma",
+    "label": "Marokkó",
+    "metaTitle": "Hitabylgja í Marokkó — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Marokkó: heitustu borgirnar frá Atlantshafsströndinni yfir Atlasfjöllin suður í Sahara, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Hæsta hitastigið í Marokkó mælist núna í {city}, {value} °C. Frá Atlantshafsströndinni yfir Atlasfjöllin suður í Sahara telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Marokkó núna — við Atlantshafsströndina eða á sléttunum við Sahara? Þegar mælingar berast raðar þessi beina röðun Marrakess, Casablanca, Fès og fleirum eftir hitastigi."
+  },
+  "heatwave-egypt": {
+    "title": "Hitabylgja í Egyptalandi — hitastig í rauntíma",
+    "label": "Egyptaland",
+    "metaTitle": "Hitabylgja í Egyptalandi — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Egyptaland: heitustu borgirnar meðfram Níl og um eyðimörkina, frá Kaíró til Aswan, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Meðfram Níl nær {city} hæsta hitanum í Egyptalandi, {value} °C. Frá Kaíró suður til Aswan, um ána og eyðimörkina umhverfis, telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Egyptalandi núna — í Nílaróseyjunni eða suður í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Kaíró, Gísa, Lúxor, Aswan og fleirum eftir hitastigi."
+  },
+  "heatwave-italy": {
+    "title": "Hitabylgja á Ítalíu — hitastig í rauntíma",
+    "label": "Ítalía",
+    "metaTitle": "Hitabylgja á Ítalíu — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Ítalíu: heitustu borgirnar frá Pó-sléttunni suður til Sikileyjar og Sardiníu, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Heitast á Ítalíu núna er í {city}, þar sem hitinn stendur í {value} °C. Frá mollulegri Pó-sléttunni suður til Sikileyjar og Sardiníu telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast á Ítalíu núna — á Pó-sléttunni eða á suðureyjunum? Þegar mælingar berast raðar þessi beina röðun Róm, Mílanó, Napólí, Palermo og fleirum eftir hitastigi."
+  },
+  "heatwave-spain": {
+    "title": "Hitabylgja á Spáni — hitastig í rauntíma",
+    "label": "Spánn",
+    "metaTitle": "Hitabylgja á Spáni — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Spán: heitustu borgirnar frá Guadalquivir-dalnum í Andalúsíu að miðhásléttunni, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Á toppnum á Spáni situr núna {city} með {value} °C. Frá Guadalquivir-dalnum í Andalúsíu — einum heitasta kima Evrópu — norður á miðhásléttuna telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast á Spáni núna — í Guadalquivir-dal Andalúsíu eða á miðhásléttunni? Þegar mælingar berast raðar þessi beina röðun Sevilla, Córdoba, Madríd og fleirum eftir hitastigi."
+  },
+  "heatwave-portugal": {
+    "title": "Hitabylgja í Portúgal — hitastig í rauntíma",
+    "label": "Portúgal",
+    "metaTitle": "Hitabylgja í Portúgal — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Portúgal: heitustu borgirnar frá Alentejo-sléttunum til Algarve og inn í landið, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "{city} ber höfuð og herðar yfir aðra staði í Portúgal með {value} °C. Frá brennheitum Alentejo-sléttunum til Algarve og inn í landið telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Portúgal núna — inni í Alentejo eða á Algarve? Þegar mælingar berast raðar þessi beina röðun Lissabon, Évora, Beja, Faro og fleirum eftir hitastigi."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hitabylgja í Lúxemborg — hitastig í rauntíma",
+    "label": "Lúxemborg",
+    "metaTitle": "Hitabylgja í Lúxemborg — heitustu bæirnir í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Lúxemborg: heitustu bæirnir frá Móseldalnum til höfuðborgarinnar og Éislek, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Um þessar mundir mælist mest í {city} í Lúxemborg, {value} °C. Frá skjólsælum Móseldalnum til höfuðborgarinnar og Éislek-hálendisins telur þessi beina röðun {count} heitustu bæi stórhertogadæmisins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Lúxemborg núna — í Móseldalnum eða í höfuðborginni? Þegar mælingar berast raðar þessi beina röðun Lúxemborgarborg, Esch-sur-Alzette, Differdange og fleirum eftir hitastigi."
+  },
+  "heatwave-uae": {
+    "title": "Hitabylgja í Sameinuðu arabísku furstadæmunum — hitastig í rauntíma",
+    "label": "Sameinuðu arabísku furstadæmin",
+    "metaTitle": "Hitabylgja í Sameinuðu arabísku furstadæmunum — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Sameinuðu arabísku furstadæmin: heitustu borgirnar frá Persaflóaströndinni inn í eyðimörkina, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Heitasti bletturinn í furstadæmunum núna er {city} með {value} °C. Frá rakri Persaflóaströndinni inn í eyðimörkina telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í furstadæmunum núna — við rakan sjóinn eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Dúbaí, Abú Dabí, Sharjah, Al Ain og fleirum eftir hitastigi."
+  },
+  "heatwave-oman": {
+    "title": "Hitabylgja í Óman — hitastig í rauntíma",
+    "label": "Óman",
+    "metaTitle": "Hitabylgja í Óman — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Óman: heitustu borgirnar frá Batinah-ströndinni til eyðimerkurinnar og Hajar-fjalla, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Núna stendur hitinn hæst í {city} í Óman, {value} °C. Frá Batinah-ströndinni inn í eyðimörkina og upp í Hajar-fjöllin telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Óman núna — við ströndina eða inni í eyðimörkinni? Þegar mælingar berast raðar þessi beina röðun Múskat, Seeb, Salalah, Sohar og fleirum eftir hitastigi."
+  },
+  "heatwave-iraq": {
+    "title": "Hitabylgja í Írak — hitastig í rauntíma",
+    "label": "Írak",
+    "metaTitle": "Hitabylgja í Írak — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Írak: heitustu borgirnar um Mesópótamíu-sléttuna, frá Bagdad til Basra — meðal þeirra heitustu á jörðinni — raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Milli Tígris og Efrat mælist {city} heitust í Írak, {value} °C. Á Mesópótamíu-sléttunni — þar sem Basra er meðal heitustu borga jarðar — telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Írak núna — í Bagdad eða á suðursléttunum kringum Basra? Þegar mælingar berast raðar þessi beina röðun Bagdad, Basra, Mósúl og fleirum eftir hitastigi."
+  },
+  "heatwave-algeria": {
+    "title": "Hitabylgja í Alsír — hitastig í rauntíma",
+    "label": "Alsír",
+    "metaTitle": "Hitabylgja í Alsír — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Alsír: heitustu borgirnar frá Miðjarðarhafsströndinni yfir háslétturnar suður í Sahara, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Toppsætið í Alsír skipar núna {city} með {value} °C. Frá Miðjarðarhafsströndinni yfir háslétturnar suður í Sahara telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Alsír núna — við ströndina eða sunnan í Sahara? Þegar mælingar berast raðar þessi beina röðun Algeirsborg, Oran, Constantine, Ouargla og fleirum eftir hitastigi."
+  },
+  "heatwave-france": {
+    "title": "Hitabylgja í Frakklandi — hitastig í rauntíma",
+    "label": "Frakkland",
+    "metaTitle": "Hitabylgja í Frakklandi — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Frakkland: heitustu borgirnar frá Rhône-dalnum til Miðjarðarhafsstrandarinnar og suðvestursins, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Í efsta sæti í Frakklandi eins og er stendur {city} með {value} °C. Frá Rhône-dalnum til Miðjarðarhafsstrandarinnar og suðvestursléttnanna telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Frakklandi núna — í Rhône-dalnum eða við Miðjarðarhafið í suðri? Þegar mælingar berast raðar þessi beina röðun París, Marseille, Lyon, Toulouse og fleirum eftir hitastigi."
+  },
+  "heatwave-greece": {
+    "title": "Hitabylgja í Grikklandi — hitastig í rauntíma",
+    "label": "Grikkland",
+    "metaTitle": "Hitabylgja í Grikklandi — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Grikkland: heitustu borgirnar frá Þessalíu-sléttunni til Eyjahafseyja og Krítar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Í Grikklandi er {city} heitust sem stendur, {value} °C. Frá Þessalíu-sléttunni inn til landsins til Eyjahafseyja og Krítar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Grikklandi núna — á sléttunum inn til landsins eða á Eyjahafseyjum? Þegar mælingar berast raðar þessi beina röðun Aþenu, Þessaloníku, Larissu og fleirum eftir hitastigi."
+  },
+  "heatwave-croatia": {
+    "title": "Hitabylgja í Króatíu — hitastig í rauntíma",
+    "label": "Króatía",
+    "metaTitle": "Hitabylgja í Króatíu — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Króatíu: heitustu borgirnar frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Þessa stundina á {city} heitasta gildið í Króatíu, {value} °C. Frá Pannóníu-sléttunni í Slavóníu til Dalmatíuströndarinnar telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Króatíu núna — inni í Slavóníu eða á Dalmatíuströndinni? Þegar mælingar berast raðar þessi beina röðun Zagreb, Split, Osijek og fleirum eftir hitastigi."
+  },
+  "heatwave-switzerland": {
+    "title": "Hitabylgja í Sviss — hitastig í rauntíma",
+    "label": "Sviss",
+    "metaTitle": "Hitabylgja í Sviss — heitustu borgirnar í beinni",
+    "metaDesc": "Bein hitaröðun fyrir Sviss: heitustu borgirnar frá Ticino sunnan Alpanna til Rhône- og Rínardala, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
+    "leadCity": "Sunnan Alpanna hefur {city} vinninginn í Sviss með {value} °C. Frá sólbökuðu Ticino niður í Rhône- og Rínardalina telur þessi beina röðun {count} heitustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hvar er heitast í Sviss núna — í Ticino sunnan Alpanna eða í Rhône-dalnum? Þegar mælingar berast raðar þessi beina röðun Genf, Zürich, Basel, Lugano og fleirum eftir hitastigi."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hitabylgja í Liechtenstein — hitastig í rauntíma",
+    "label": "Liechtenstein",
+    "metaTitle": "Hitabylgja í Liechtenstein — hitastig í rauntíma",
+    "metaDesc": "Beint hitayfirlit fyrir Liechtenstein: hversu hlýtt verður í Rínardal Alpanna, frá Vaduz til Schaan, uppfært á klukkustundar fresti.",
+    "leadCity": "Hlýjast í Liechtenstein núna er í {city}, {value} °C. Í skjólgóðum Rínardal Alpanna fylgist þessi beina röðun með {count} hlýjustu bæjum furstadæmisins, uppfærð á klukkustundar fresti.",
+    "leadEmpty": "Hversu hlýtt verður í Rínardal Alpanna í Liechtenstein? Þegar mælingar berast raðar þessi beina röðun Vaduz, Schaan, Triesen og fleirum eftir hitastigi."
+  }
+}

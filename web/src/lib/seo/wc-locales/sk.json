@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Horúčavy v Tunisku — teploty naživo",
+    "label": "Tunisko",
+    "metaTitle": "Horúčavy v Tunisku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Tunisku: najteplejšie mestá od stredomorského pobrežia až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne najteplejším mestom Tuniska je {city} s {value} °C. Od stredomorského pobrežia až po okraj Sahary zoraďuje tento živý rebríček {count} najteplejších miest krajiny a obnovuje sa každú hodinu.",
+    "leadEmpty": "Kde je teraz v Tunisku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Tunis, Sfax, Súsu a ďalšie podľa teploty."
+  },
+  "heatwave-qatar": {
+    "title": "Horúčavy v Katare — teploty naživo",
+    "label": "Katar",
+    "metaTitle": "Horúčavy v Katare — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Katare: najteplejšie mestá na polostrove pri Perzskom zálive, od Dauhy po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Práve teraz vedie v Katare {city} s {value} °C. Od Dauhy na pobreží Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Katare teraz najteplejšie — na vlhkom pobreží zálivu, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dauhu, Ar-Rajján, Al-Wakru a ďalšie podľa teploty."
+  },
+  "heatwave-kuwait": {
+    "title": "Horúčavy v Kuvajte — teploty naživo",
+    "label": "Kuvajt",
+    "metaTitle": "Horúčavy v Kuvajte — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Kuvajte: najteplejšie mestá na severnom cípe Perzského zálivu, kde vládne jedna z najextrémnejších horúčav na svete, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Kuvajtu je práve {city} s {value} °C. Na severnom cípe Perzského zálivu, kde letné teploty patria k najvyšším na Zemi, mapuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aká neúprosná je práve teraz kuvajtská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí mesto Kuvajt, Al-Ahmadí, Havalli a ďalšie podľa teploty."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Horúčavy v Saudskej Arábii — teploty naživo",
+    "label": "Saudská Arábia",
+    "metaTitle": "Horúčavy v Saudskej Arábii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Saudskej Arábii: najteplejšie mestá od pobrežia Červeného mora cez arabskú púšť až po Rijád, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Saudskej Arábii mesto {city} s {value} °C. Od pobrežia Červeného mora cez arabskú púšť až po Rijád zoraďuje tento živý rebríček {count} najteplejších miest kráľovstva s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Saudskej Arábii najteplejšie — pri Červenom mori, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Rijád, Džiddu, Mekku a ďalšie podľa teploty."
+  },
+  "heatwave-bahrain": {
+    "title": "Horúčavy v Bahrajne — teploty naživo",
+    "label": "Bahrajn",
+    "metaTitle": "Horúčavy v Bahrajne — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Bahrajne: najteplejšie obce naprieč ostrovom v Perzskom zálive, od Manámy až po juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Bahrajne dnes dosahuje najvyššiu teplotu {city} s {value} °C. Naprieč nízkym ostrovom v Perzskom zálive, kde vlhkosť robí horúčavu ešte neznesiteľnejšou, sleduje tento živý rebríček {count} najteplejších obcí krajiny a obnovuje sa každú hodinu.",
+    "leadEmpty": "Aká intenzívna je teraz bahrajnská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí Manámu, Rifá, Muharrak a ďalšie podľa teploty."
+  },
+  "heatwave-morocco": {
+    "title": "Horúčavy v Maroku — teploty naživo",
+    "label": "Maroko",
+    "metaTitle": "Horúčavy v Maroku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Maroku: najteplejšie mestá od atlantického pobrežia cez pohorie Atlas až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne je v Maroku najteplejšie mesto {city} s {value} °C. Od atlantického pobrežia cez pásma Atlasu až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Maroku najhorúcejšie — na atlantickom pobreží, alebo na predsaharských rovinách? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Marrákeš, Casablancu, Fès a ďalšie podľa teploty."
+  },
+  "heatwave-egypt": {
+    "title": "Horúčavy v Egypte — teploty naživo",
+    "label": "Egypt",
+    "metaTitle": "Horúčavy v Egypte — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Egypte: najteplejšie mestá pozdĺž Nílu a naprieč púšťou, od Káhiry po Asuán, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Teplotný vrchol drží v Egypte práve {city} s {value} °C. Pozdĺž Nílu a naprieč okolitou púšťou, od Káhiry až po Asuán, zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Egypte najteplejšie — v delte Nílu, alebo v južnej púšti? Len čo dorazia merania, tento živý rebríček zoradí Káhiru, Gízu, Luxor, Asuán a ďalšie podľa teploty."
+  },
+  "heatwave-italy": {
+    "title": "Horúčavy v Taliansku — teploty naživo",
+    "label": "Taliansko",
+    "metaTitle": "Horúčavy v Taliansku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Taliansku: najteplejšie mestá od Pádskej nížiny až po Sicíliu a Sardíniu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejšie je práve v Taliansku mesto {city} s {value} °C. Od dusnej Pádskej nížiny až po Sicíliu a Sardíniu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Taliansku najhorúcejšie — v Pádskej nížine, alebo na južných ostrovoch? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Rím, Miláno, Neapol, Palermo a ďalšie podľa teploty."
+  },
+  "heatwave-spain": {
+    "title": "Horúčavy v Španielsku — teploty naživo",
+    "label": "Španielsko",
+    "metaTitle": "Horúčavy v Španielsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Španielsku: najteplejšie mestá od povodia Guadalquiviru v Andalúzii až po centrálnu mesetu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Španielsku dnes vládne horúčave {city} s {value} °C. Od povodia Guadalquiviru v Andalúzii, jedného z najhorúcejších kútov Európy, až po centrálnu mesetu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Španielsku najteplejšie — v andalúzskom údolí Guadalquiviru, alebo na centrálnej náhornej plošine? Len čo dorazia merania, tento živý rebríček zoradí Sevillu, Córdobu, Madrid a ďalšie podľa teploty."
+  },
+  "heatwave-portugal": {
+    "title": "Horúčavy v Portugalsku — teploty naživo",
+    "label": "Portugalsko",
+    "metaTitle": "Horúčavy v Portugalsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Portugalsku: najteplejšie mestá od rovín Alenteja cez Algarve až po vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najvyššiu teplotu zaznamenáva v Portugalsku {city} s {value} °C. Od rozpálených rovín Alenteja cez Algarve až po vnútrozemie vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Portugalsku najhorúcejšie — vo vnútrozemí Alenteja, alebo v Algarve? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Lisabon, Évoru, Beju, Faro a ďalšie podľa teploty."
+  },
+  "heatwave-luxembourg": {
+    "title": "Horúčavy v Luxembursku — teploty naživo",
+    "label": "Luxembursko",
+    "metaTitle": "Horúčavy v Luxembursku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Luxembursku: najteplejšie obce od údolia Mosely cez hlavné mesto až po Éislek, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Luxembursku je aktuálne najteplejšie {city} s {value} °C. Od závetria údolia Mosely cez hlavné mesto až po vysočinu Éislek sleduje tento živý rebríček {count} najteplejších obcí veľkovojvodstva s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Luxembursku najteplejšie — v údolí Mosely, alebo v hlavnom meste? Len čo dorazia merania, tento živý rebríček zoradí mesto Luxemburg, Esch-sur-Alzette, Differdange a ďalšie podľa teploty."
+  },
+  "heatwave-uae": {
+    "title": "Horúčavy v Spojených arabských emirátoch — teploty naživo",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Horúčavy v Spojených arabských emirátoch — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Spojených arabských emirátoch: najteplejšie mestá od pobrežia Perzského zálivu až po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Spojených arabských emirátoch je práve najhorúcejšie {city} s {value} °C. Od vlhkého pobrežia Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Spojených arabských emirátoch najteplejšie — na vlhkom pobreží, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dubaj, Abú Zabí, Šardžu, Al-Ajn a ďalšie podľa teploty."
+  },
+  "heatwave-oman": {
+    "title": "Horúčavy v Ománe — teploty naživo",
+    "label": "Omán",
+    "metaTitle": "Horúčavy v Ománe — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Ománe: najteplejšie mestá od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejšie je teraz v Ománe {city} s {value} °C. Od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Ománe najhorúcejšie — na pobreží, alebo vo vnútrozemskej púšti? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Maskat, Síb, Salálu, Suhár a ďalšie podľa teploty."
+  },
+  "heatwave-iraq": {
+    "title": "Horúčavy v Iraku — teploty naživo",
+    "label": "Irak",
+    "metaTitle": "Horúčavy v Iraku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Iraku: najteplejšie mestá naprieč Mezopotámskou nížinou, od Bagdadu po Basru, kde teploty patria k najvyšším na svete, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Iraku dnes vedie {city} s {value} °C. Naprieč Mezopotámskou nížinou medzi Tigrisom a Eufratom, kde Basra patrí k najhorúcejším mestám Zeme, vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Iraku najteplejšie — v Bagdade, alebo na južných rovinách okolo Basry? Len čo dorazia merania, tento živý rebríček zoradí Bagdad, Basru, Mósul a ďalšie podľa teploty."
+  },
+  "heatwave-algeria": {
+    "title": "Horúčavy v Alžírsku — teploty naživo",
+    "label": "Alžírsko",
+    "metaTitle": "Horúčavy v Alžírsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Alžírsku: najteplejšie mestá od stredomorského pobrežia cez vysoké plošiny až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne je v Alžírsku najteplejšie {city} s {value} °C. Od stredomorského pobrežia cez vysoké plošiny až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Alžírsku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Alžír, Oran, Konštantínu, Ouarglu a ďalšie podľa teploty."
+  },
+  "heatwave-france": {
+    "title": "Horúčavy vo Francúzsku — teploty naživo",
+    "label": "Francúzsko",
+    "metaTitle": "Horúčavy vo Francúzsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav vo Francúzsku: najteplejšie mestá od údolia Rhôny cez stredomorský juh až po juhozápad, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najvyššiu teplotu má vo Francúzsku práve {city} s {value} °C. Od údolia Rhôny cez stredomorský juh až po juhozápadné roviny zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz vo Francúzsku najteplejšie — v údolí Rhôny, alebo na stredomorskom juhu? Len čo dorazia merania, tento živý rebríček zoradí Paríž, Marseille, Lyon, Toulouse a ďalšie podľa teploty."
+  },
+  "heatwave-greece": {
+    "title": "Horúčavy v Grécku — teploty naživo",
+    "label": "Grécko",
+    "metaTitle": "Horúčavy v Grécku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Grécku: najteplejšie mestá od Tesálskej nížiny cez ostrovy v Egejskom mori až po Krétu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Grécku je aktuálne najhorúcejšie {city} s {value} °C. Od vnútrozemskej Tesálskej nížiny cez egejské ostrovy až po Krétu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Grécku najteplejšie — na vnútrozemských nížinách, alebo na egejských ostrovoch? Len čo dorazia merania, tento živý rebríček zoradí Atény, Solún, Larisu a ďalšie podľa teploty."
+  },
+  "heatwave-croatia": {
+    "title": "Horúčavy v Chorvátsku — teploty naživo",
+    "label": "Chorvátsko",
+    "metaTitle": "Horúčavy v Chorvátsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Chorvátsku: najteplejšie mestá od Panónskej nížiny v Slavónsku až po dalmátske pobrežie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Teplotný rekord dňa drží v Chorvátsku {city} s {value} °C. Od Panónskej nížiny v Slavónsku až po dalmátske pobrežie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Chorvátsku najhorúcejšie — vo vnútrozemskom Slavónsku, alebo na dalmátskom pobreží? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Záhreb, Split, Osijek a ďalšie podľa teploty."
+  },
+  "heatwave-switzerland": {
+    "title": "Horúčavy vo Švajčiarsku — teploty naživo",
+    "label": "Švajčiarsko",
+    "metaTitle": "Horúčavy vo Švajčiarsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav vo Švajčiarsku: najteplejšie mestá od Ticina na juh od Álp až po údolia Rhôny a Rýna, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejšie je momentálne vo Švajčiarsku {city} s {value} °C. Od slnkom rozpáleného Ticina na juh od Álp až po údolia Rhôny a Rýna prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz vo Švajčiarsku najteplejšie — v Ticine na juh od Álp, alebo v údolí Rhôny? Len čo dorazia merania, tento živý rebríček zoradí Ženevu, Zürich, Bazilej, Lugano a ďalšie podľa teploty."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Horúčavy v Lichtenštajnsku — teploty naživo",
+    "label": "Lichtenštajnsko",
+    "metaTitle": "Horúčavy v Lichtenštajnsku — teploty naživo",
+    "metaDesc": "Živý prehľad horúčav v Lichtenštajnsku: aké teplo býva v alpskom údolí Rýna, od Vaduzu po Schaan, s hodinovou aktualizáciou.",
+    "leadCity": "Najteplejšie je práve v Lichtenštajnsku {city} s {value} °C. V závetrí alpského údolia Rýna sleduje tento živý rebríček {count} najteplejších obcí kniežatstva a obnovuje sa každú hodinu.",
+    "leadEmpty": "Aké teplo dokáže byť v alpskom údolí Rýna v Lichtenštajnsku? Len čo dorazia merania, tento živý rebríček zoradí Vaduz, Schaan, Triesen a ďalšie podľa teploty."
+  }
+}

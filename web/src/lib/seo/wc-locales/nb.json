@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hetebølge i Tunisia — sanntidstemperaturer",
+    "label": "Tunisia",
+    "metaTitle": "Hetebølge i Tunisia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Tunisia: de varmeste byene fra middelhavskysten til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå leder {city} i Tunisia med {value} °C. Fra middelhavskysten til Saharas rand samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Tunisia nå — langs kysten eller i den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tunis, Sfax, Sousse og flere etter temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Hetebølge i Qatar — sanntidstemperaturer",
+    "label": "Qatar",
+    "metaTitle": "Hetebølge i Qatar — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Qatar: de varmeste byene på Gulf-halvøya, fra Doha til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Qatar er for øyeblikket {city} med {value} °C. Fra Doha ved Gulf-kysten til det tørre innlandet lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Qatar nå — den fuktige Gulf-kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Doha, Al Rayyan, Al Wakrah og flere etter temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hetebølge i Kuwait — sanntidstemperaturer",
+    "label": "Kuwait",
+    "metaTitle": "Hetebølge i Kuwait — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Kuwait: de varmeste byene innerst i Gulfen, blant de heteste stedene på jorden, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Målingene viser {city} øverst i Kuwait med {value} °C. Innerst i Gulfen — der sommertallene er blant de høyeste på jorden — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor nådeløs er varmen i Kuwait akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kuwait by, Al Ahmadi, Hawalli og flere etter temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hetebølge i Saudi-Arabia — sanntidstemperaturer",
+    "label": "Saudi-Arabia",
+    "metaTitle": "Hetebølge i Saudi-Arabia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Saudi-Arabia: de varmeste byene fra Rødehavskysten over den arabiske ørkenen til Riyadh, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå topper {city} listen i Saudi-Arabia med {value} °C. Fra kysten ved Rødehavet over den arabiske ørkenen til Riyadh samler denne sanntidsrangeringen kongerikets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Saudi-Arabia nå — kysten ved Rødehavet eller det tørre innlandet? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Riyadh, Jidda, Mekka og flere etter temperatur."
+  },
+  "heatwave-bahrain": {
+    "title": "Hetebølge i Bahrain — sanntidstemperaturer",
+    "label": "Bahrain",
+    "metaTitle": "Hetebølge i Bahrain — de varmeste stedene i sanntid",
+    "metaDesc": "Live varmerangering for Bahrain: de varmeste stedene på øya i Gulfen, fra Manama til sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "For øyeblikket er {city} varmest i Bahrain med {value} °C. På den lave øya i Gulfen — der fukten gir varmen ekstra bitt — følger denne sanntidsrangeringen landets {count} varmeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor intens er varmen i Bahrain akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manama, Riffa, Muharraq og flere etter temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Hetebølge i Marokko — sanntidstemperaturer",
+    "label": "Marokko",
+    "metaTitle": "Hetebølge i Marokko — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Marokko: de varmeste byene fra atlanterhavskysten over Atlas til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Øverst i Marokko troner nå {city} med {value} °C. Fra atlanterhavskysten over Atlasfjellene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Marokko nå — atlanterhavskysten eller de før-saharanske slettene? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Marrakech, Casablanca, Fès og flere etter temperatur."
+  },
+  "heatwave-egypt": {
+    "title": "Hetebølge i Egypt — sanntidstemperaturer",
+    "label": "Egypt",
+    "metaTitle": "Hetebølge i Egypt — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Egypt: de varmeste byene langs Nilen og over ørkenen, fra Kairo til Aswan, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå måler {city} den høyeste temperaturen i Egypt med {value} °C. Langs Nilen og over ørkenen omkring, fra Kairo ned til Aswan, samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Egypt nå — Nildeltaet eller ørkenen i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kairo, Giza, Luxor, Aswan og flere etter temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Hetebølge i Italia — sanntidstemperaturer",
+    "label": "Italia",
+    "metaTitle": "Hetebølge i Italia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Italia: de varmeste byene fra Posletta ned til Sicilia og Sardinia, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Italia er for tiden {city} med {value} °C. Fra den lumre Posletta ned til Sicilia og Sardinia lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Italia nå — Posletta eller øyene i sør? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Roma, Milano, Napoli, Palermo og flere etter temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Hetebølge i Spania — sanntidstemperaturer",
+    "label": "Spania",
+    "metaTitle": "Hetebølge i Spania — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Spania: de varmeste byene fra Guadalquivir-dalen i Andalusia til den sentrale mesetaen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå er {city} det varmeste stedet i Spania med {value} °C. Fra Guadalquivir-dalen i Andalusia — blant Europas heteste kroker — til den sentrale mesetaen samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Spania nå — Guadalquivir-dalen i Andalusia eller den sentrale høysletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Córdoba, Madrid og flere etter temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Hetebølge i Portugal — sanntidstemperaturer",
+    "label": "Portugal",
+    "metaTitle": "Hetebølge i Portugal — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Portugal: de varmeste byene fra Alentejo-slettene til Algarve og innlandet, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Toppen av lista i Portugal holdes nå av {city} med {value} °C. Fra de solstekte Alentejo-slettene til Algarve og innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Portugal nå — innlandet i Alentejo eller Algarve? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Lisboa, Évora, Beja, Faro og flere etter temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hetebølge i Luxembourg — sanntidstemperaturer",
+    "label": "Luxembourg",
+    "metaTitle": "Hetebølge i Luxembourg — de varmeste stedene i sanntid",
+    "metaDesc": "Live varmerangering for Luxembourg: de varmeste stedene fra Moseldalen til hovedstaden og Éislek, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå er {city} varmest i Luxembourg med {value} °C. Fra den lune Moseldalen til hovedstaden og høylandet Éislek følger denne sanntidsrangeringen storhertugdømmets {count} varmeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Luxembourg nå — Moseldalen eller hovedstaden? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Luxembourg by, Esch-sur-Alzette, Differdange og flere etter temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Hetebølge i De forente arabiske emirater — sanntidstemperaturer",
+    "label": "De forente arabiske emirater",
+    "metaTitle": "Hetebølge i Emiratene — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for De forente arabiske emirater: de varmeste byene fra Gulf-kysten til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "For øyeblikket topper {city} listen i Emiratene med {value} °C. Fra den fuktige Gulf-kysten til det tørre innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Emiratene nå — den fuktige kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Hetebølge i Oman — sanntidstemperaturer",
+    "label": "Oman",
+    "metaTitle": "Hetebølge i Oman — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Oman: de varmeste byene fra Batinah-kysten til innlandsørkenen og Hajar-fjellene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå måler {city} den høyeste temperaturen i Oman med {value} °C. Fra Batinah-kysten til innlandsørkenen og Hajar-fjellene samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Oman nå — kysten eller innlandsørkenen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Muscat, Seeb, Salalah, Sohar og flere etter temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Hetebølge i Irak — sanntidstemperaturer",
+    "label": "Irak",
+    "metaTitle": "Hetebølge i Irak — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Irak: de varmeste byene over Den mesopotamiske slette, fra Bagdad til Basra — blant de heteste på jorden — sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Irak er akkurat nå {city} med {value} °C. Over Den mesopotamiske slette mellom Tigris og Eufrat — der Basra hører til jordens heteste byer — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Irak nå — Bagdad eller de sørlige slettene rundt Basra? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Bagdad, Basra, Mosul og flere etter temperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Hetebølge i Algerie — sanntidstemperaturer",
+    "label": "Algerie",
+    "metaTitle": "Hetebølge i Algerie — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Algerie: de varmeste byene fra middelhavskysten over høyplatåene til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Øverst i Algerie ligger nå {city} med {value} °C. Fra middelhavskysten over høyplatåene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Algerie nå — kysten eller den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Alger, Oran, Constantine, Ouargla og flere etter temperatur."
+  },
+  "heatwave-france": {
+    "title": "Hetebølge i Frankrike — sanntidstemperaturer",
+    "label": "Frankrike",
+    "metaTitle": "Hetebølge i Frankrike — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Frankrike: de varmeste byene fra Rhône-dalen til middelhavskysten og sørvest, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå fører {city} an i Frankrike med {value} °C. Fra Rhône-dalen til middelhavskysten i sør og de sørvestlige slettene samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Frankrike nå — Rhône-dalen eller middelhavskysten i sør? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Paris, Marseille, Lyon, Toulouse og flere etter temperatur."
+  },
+  "heatwave-greece": {
+    "title": "Hetebølge i Hellas — sanntidstemperaturer",
+    "label": "Hellas",
+    "metaTitle": "Hetebølge i Hellas — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Hellas: de varmeste byene fra Thessalia-sletta til de egeiske øyene og Kreta, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "For tiden er {city} det varmeste stedet i Hellas med {value} °C. Fra Thessalia-sletta i innlandet til de egeiske øyene og Kreta samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Hellas nå — slettene i innlandet eller de egeiske øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Thessaloniki, Larisa og flere etter temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Hetebølge i Kroatia — sanntidstemperaturer",
+    "label": "Kroatia",
+    "metaTitle": "Hetebølge i Kroatia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Kroatia: de varmeste byene fra den pannoniske sletta i Slavonia til Dalmatia-kysten, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå topper {city} listen i Kroatia med {value} °C. Fra den pannoniske sletta i Slavonia til kysten av Dalmatia samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Kroatia nå — innlandet i Slavonia eller Dalmatia-kysten? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Zagreb, Split, Osijek og flere etter temperatur."
+  },
+  "heatwave-switzerland": {
+    "title": "Hetebølge i Sveits — sanntidstemperaturer",
+    "label": "Sveits",
+    "metaTitle": "Hetebølge i Sveits — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Sveits: de varmeste byene fra Ticino sør for Alpene til Rhône- og Rhindalen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Sveits er akkurat nå {city} med {value} °C. Fra solstekte Ticino sør for Alpene til dalene langs Rhône og Rhinen samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Sveits nå — Ticino sør for Alpene eller Rhône-dalen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Genève, Zürich, Basel, Lugano og flere etter temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hetebølge i Liechtenstein — sanntidstemperaturer",
+    "label": "Liechtenstein",
+    "metaTitle": "Hetebølge i Liechtenstein — sanntidstemperaturer",
+    "metaDesc": "Live varmeoversikt for Liechtenstein: hvor varmt det blir i den alpine Rhindalen, fra Vaduz til Schaan, oppdatert hver time.",
+    "leadCity": "Akkurat nå er {city} det varmeste stedet i Liechtenstein med {value} °C. I den lune alpine Rhindalen følger denne sanntidsrangeringen fyrstedømmets {count} varmeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor varmt blir det i den alpine Rhindalen i Liechtenstein? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Vaduz, Schaan, Triesen og flere etter temperatur."
+  }
+}
