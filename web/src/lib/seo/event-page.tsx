@@ -305,8 +305,9 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
   // One CONNECTED entity graph (WebPage → about Event, mainEntity Dataset; Dataset → about
   // Event, spatialCoverage Place; Event → location the SAME Place, image the OG card). This
   // says precisely what the URL is — a weather page ABOUT a dated event — instead of six loose
-  // nodes. @type stays Festival/SportsEvent; offers/performer/organizer stay out (no truthful
-  // per-event data). Built locally here; the site-wide jsonLdScript renderer is untouched.
+  // nodes. @type stays Festival/SportsEvent; performer/organizer stay out (no truthful per-event
+  // data), and `offers` is emitted only for curated free events (e.free → price:0). Built locally
+  // here; the site-wide jsonLdScript renderer is untouched.
   const nowIso = new Date().toISOString();
   const ld = eventGraphLd({
     path,
@@ -320,6 +321,8 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     countryCode: e.countryCode,
     lat: e.primary.lat,
     lon: e.primary.lon,
+    // Only curated free events carry isAccessibleForFree → a truthful price:0 Offer in the graph.
+    isAccessibleForFree: e.free,
     image: { url: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates), width: 1200, height: 630 },
     webPageName: interp(m.crumbTpl, { name }),
     inLanguage: BCP47[lang],

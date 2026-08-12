@@ -413,10 +413,23 @@ export function eventLd(opts: {
  *    generic `Event` would only lose specificity.
  *  • The Place is the HOST CITY (name = city), never the event's own name. A Festival is not a
  *    Place; the location Place and the Dataset's spatialCoverage are the SAME node by @id.
- *  • offers / performer / organizer are intentionally omitted: the weather pages carry no
- *    truthful ticket / line-up / organizer data, and structured data must mirror real content.
- *    Their non-critical Search-Console warnings are expected and harmless.
+ *  • performer / organizer are intentionally omitted: the weather pages carry no truthful
+ *    line-up / organizer data, and structured data must mirror real content. Those non-critical
+ *    Search-Console warnings are expected and harmless. `offers` is emitted ONLY for events with
+ *    a curated free-admission fact (a truthful price:0 Offer); ticketed events omit it (warning
+ *    stays, harmless) rather than fabricating a price.
  */
+
+// ISO-4217 currency by ISO-3166 country, covering the countries of the curated free events (and a
+// few neighbours). At price 0 the code is a formality, but it must be a real currency, not invented.
+const COUNTRY_CURRENCY: Record<string, string> = {
+  DE: "EUR", FR: "EUR", NL: "EUR", PT: "EUR", LU: "EUR", IT: "EUR", ES: "EUR", AT: "EUR", IE: "EUR",
+  SE: "SEK", PL: "PLN", CH: "CHF", GB: "GBP", NO: "NOK", DK: "DKK",
+  BR: "BRL", CL: "CLP", PE: "PEN", CO: "COP", EC: "USD", US: "USD", CA: "CAD", MX: "MXN",
+  VN: "VND", TR: "TRY", JO: "JOD", MA: "MAD",
+};
+const currencyOf = (cc: string): string => COUNTRY_CURRENCY[cc?.toUpperCase()] ?? "EUR";
+
 export function eventGraphLd(opts: {
   path: string;
   eventType: "Festival" | "SportsEvent" | "Event";
@@ -495,7 +508,22 @@ export function eventGraphLd(opts: {
     location: { "@id": id("place") },
     ...(imageNode ? { image: { "@id": id("primaryimage") } } : {}),
     ...(opts.organizer ? { organizer: { "@type": "Organization", name: opts.organizer } } : {}),
-    ...(opts.isAccessibleForFree ? { isAccessibleForFree: true } : {}),
+    // Free-admission events carry BOTH the flag and a truthful price:0 Offer — the latter clears
+    // Google's non-critical "Field 'offers' is missing" warning without fabricating a price. Set
+    // only where `free` is a curated fact (events.ts); ticketed events emit neither and the
+    // warning stays (harmless). priceCurrency is a formality at price 0 but must be a real code.
+    ...(opts.isAccessibleForFree
+      ? {
+          isAccessibleForFree: true,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: currencyOf(opts.countryCode),
+            availability: "https://schema.org/InStock",
+            url: base,
+          },
+        }
+      : {}),
   };
 
   const datasetNode = opts.dataset

@@ -30,6 +30,11 @@ export interface SkyEvent {
   schedule: EventSchedule;
   /** schema.org event @type — a festival vs a sporting event, for the Event JSON-LD. */
   eventType: "Festival" | "SportsEvent";
+  /** Set true ONLY where free public admission to the WHOLE event is a curated, verifiable fact
+   *  (e.g. a free open-air city festival, Fête de la Musique). Drives isAccessibleForFree + a
+   *  truthful price:0 Offer in the Event JSON-LD. Never set for ticketed or partially-free events
+   *  — structured data must mirror real admission, and a wrong `offers` risks a manual action. */
+  free?: boolean;
   /** Optional explicit hero/OG theme override — used when the name carries no theme keyword
    *  (e.g. a music festival called "3 Tage Marburg"). Falls back to name-based inference. */
   theme?: EventTheme;
@@ -1552,6 +1557,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "kings-day-amsterdam": {
     slug: "kings-day-amsterdam",
+    free: true,
     name: "King's Day (Koningsdag)",
     country: "Netherlands",
     countryCode: "NL",
@@ -1581,6 +1587,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fete-de-la-musique": {
     slug: "fete-de-la-musique",
+    free: true,
     name: "Fête de la Musique",
     country: "France",
     countryCode: "FR",
@@ -1651,6 +1658,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   //    the exception: reliably the Pentecost weekend, so an exact Easter-tied rule). ───────────
   "drei-tage-marburg": {
     slug: "drei-tage-marburg",
+    free: true,
     name: "3 Tage Marburg",
     country: "Germany",
     countryCode: "DE",
@@ -1664,6 +1672,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More music festivals in Hesse (Hessen) — like Drei Tage Marburg. theme:"music". ───────
   "schlossgrabenfest-darmstadt": {
     slug: "schlossgrabenfest-darmstadt",
+    free: true,
     name: "Schlossgrabenfest Darmstadt",
     country: "Germany",
     countryCode: "DE",
@@ -1761,6 +1770,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "sommerwerft-frankfurt": {
     slug: "sommerwerft-frankfurt",
+    free: true,
     name: "Sommerwerft Frankfurt",
     country: "Germany",
     countryCode: "DE",
@@ -1810,6 +1820,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "bochum-total": {
     slug: "bochum-total",
+    free: true,
     name: "Bochum Total",
     country: "Germany",
     countryCode: "DE",
@@ -2360,6 +2371,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fete-de-la-musique-berlin": {
     slug: "fete-de-la-musique-berlin",
+    free: true,
     name: "Fête de la Musique Berlin",
     country: "Germany",
     countryCode: "DE",
@@ -3372,6 +3384,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "malmofestivalen": {
     slug: "malmofestivalen",
+    free: true,
     name: "Malmöfestivalen",
     country: "Sweden",
     countryCode: "SE",
@@ -3408,6 +3421,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "putte-i-parken": {
     slug: "putte-i-parken",
+    free: true,
     name: "Putte i Parken",
     country: "Sweden",
     countryCode: "SE",
@@ -4260,6 +4274,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Portuguese music festivals — the Algarve and the Atlantic islands. ───────────────
   "festival-f-faro": {
     slug: "festival-f-faro",
+    free: true,
     name: "Festival F",
     country: "Portugal",
     countryCode: "PT",
@@ -4589,6 +4604,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "poland-rock-festival": {
     slug: "poland-rock-festival",
+    free: true,
     name: "Pol'and'Rock Festival",
     country: "Poland",
     countryCode: "PL",
@@ -4977,6 +4993,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "estival-jazz-lugano": {
     slug: "estival-jazz-lugano",
+    free: true,
     name: "Estival Jazz Lugano",
     country: "Switzerland",
     countryCode: "CH",
@@ -5014,6 +5031,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "food-for-your-senses": {
     slug: "food-for-your-senses",
+    free: true,
     name: "Food for your Senses",
     country: "Luxembourg",
     countryCode: "LU",
@@ -5026,6 +5044,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "e-lake-festival": {
     slug: "e-lake-festival",
+    free: true,
     name: "E-Lake Festival",
     country: "Luxembourg",
     countryCode: "LU",
@@ -5772,6 +5791,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "rio-das-ostras-jazz": {
     slug: "rio-das-ostras-jazz",
+    free: true,
     name: "Rio das Ostras Jazz & Blues",
     country: "Brazil",
     countryCode: "BR",
@@ -5796,6 +5816,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "virada-cultural-sp": {
     slug: "virada-cultural-sp",
+    free: true,
     name: "Virada Cultural",
     country: "Brazil",
     countryCode: "BR",
@@ -6003,6 +6024,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "rockodromo": {
     slug: "rockodromo",
+    free: true,
     name: "Rockódromo",
     country: "Chile",
     countryCode: "CL",
@@ -6039,6 +6061,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "woodstaco": {
     slug: "woodstaco",
+    free: true,
     name: "Woodstaco",
     country: "Chile",
     countryCode: "CL",
@@ -6100,6 +6123,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "providencia-jazz": {
     slug: "providencia-jazz",
+    free: true,
     name: "Providencia Jazz Festival",
     country: "Chile",
     countryCode: "CL",
@@ -6149,6 +6173,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fiesta-de-la-musica-lima": {
     slug: "fiesta-de-la-musica-lima",
+    free: true,
     name: "Fiesta de la Música (Lima)",
     country: "Peru",
     countryCode: "PE",
@@ -6373,6 +6398,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "rock-al-parque": {
     slug: "rock-al-parque",
+    free: true,
     name: "Rock al Parque",
     country: "Colombia",
     countryCode: "CO",
@@ -6530,6 +6556,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fiesta-de-la-musica-quito": {
     slug: "fiesta-de-la-musica-quito",
+    free: true,
     name: "Fiesta de la Música (Quito)",
     country: "Ecuador",
     countryCode: "EC",
@@ -7155,6 +7182,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "hozo-festival": {
     slug: "hozo-festival",
+    free: true,
     name: "HOZO — Ho Chi Minh City Music Festival",
     country: "Vietnam",
     countryCode: "VN",
@@ -7766,6 +7794,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "nilufer-music-festival": {
     slug: "nilufer-music-festival",
+    free: true,
     name: "Nilüfer Music Festival",
     country: "Turkey",
     countryCode: "TR",
@@ -7839,6 +7868,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fete-de-la-musique-amman": {
     slug: "fete-de-la-musique-amman",
+    free: true,
     name: "Fête de la Musique Amman",
     country: "Jordan",
     countryCode: "JO",
@@ -7851,6 +7881,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "amman-summer-festival": {
     slug: "amman-summer-festival",
+    free: true,
     name: "Amman Summer Festival",
     country: "Jordan",
     countryCode: "JO",
@@ -7976,6 +8007,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   //    Sacred Music are above; these round out the Moroccan scene. ──────────────────────────
   "timitar-festival": {
     slug: "timitar-festival",
+    free: true,
     name: "Timitar Festival",
     country: "Morocco",
     countryCode: "MA",
