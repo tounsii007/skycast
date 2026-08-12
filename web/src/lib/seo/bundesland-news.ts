@@ -3911,6 +3911,123 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Australia — whole-country FIRE-WEATHER ranking (country "AU", kind fire, en) ══
+  {
+    slug: "fire-weather-australia", kind: "fire", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Australia — Live Ranking",
+        label: "Australia",
+        metaTitle: "Fire weather in Australia — highest bushfire danger live",
+        metaDesc: "Live fire-danger ranking for Australia: where bushfire weather is most dangerous right now, from the interior to the south-east, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Australia right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. As heat, wind and dryness combine, this live ranking lists the ${d.count} places with the most dangerous fire weather, updated hourly.`
+          : "Where is Australia's fire danger highest right now — the south-east or the interior? Once readings arrive, this live ranking sorts Sydney, Adelaide, Canberra, Perth and more by fire-weather score.",
+      },
+    },
+  },
+  // ══ Greece — whole-country FIRE-WEATHER ranking (country "GR", kind fire, en+el) ══
+  {
+    slug: "fire-weather-greece", kind: "fire", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Greece — Live Ranking",
+        label: "Greece",
+        metaTitle: "Fire weather in Greece — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for Greece: where wildfire weather is most dangerous right now, as heat and the meltemi dry the landscape, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Greece right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. As summer heat and the meltemi wind dry the landscape, this live ranking lists the ${d.count} places with the most dangerous fire weather, updated hourly.`
+          : "Where is Greece's fire danger highest right now — Attica or the islands? Once readings arrive, this live ranking sorts Athens, Patras, Heraklion, Volos and more by fire-weather score.",
+      },
+      el: {
+        title: "Κίνδυνος πυρκαγιάς στην Ελλάδα — ζωντανή κατάταξη",
+        label: "Ελλάδα",
+        metaTitle: "Κίνδυνος πυρκαγιάς στην Ελλάδα — πού είναι πιο επικίνδυνα ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη κινδύνου πυρκαγιάς για την Ελλάδα: πού ο καιρός ευνοεί πυρκαγιές αυτή τη στιγμή, καθώς η ζέστη και το μελτέμι ξηραίνουν το τοπίο, με ωριαία ενημέρωση.",
+        lead: (d) => d.city
+          ? `Ο μεγαλύτερος κίνδυνος πυρκαγιάς στην Ελλάδα αυτή τη στιγμή είναι στη ${d.city}, με δείκτη επικινδυνότητας ${round(d.value!)}. Καθώς η ζέστη, ο άνεμος και η ξηρασία συνδυάζονται, αυτή η ζωντανή κατάταξη παρουσιάζει τα ${d.count} σημεία με τον πιο επικίνδυνο καιρό για πυρκαγιές, με ωριαία ενημέρωση.`
+          : "Πού είναι μεγαλύτερος ο κίνδυνος πυρκαγιάς στην Ελλάδα τώρα — στην Αττική ή στα νησιά; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Πάτρα, Ηράκλειο, Βόλο και άλλα κατά τον δείκτη κινδύνου πυρκαγιάς.",
+      },
+    },
+  },
+  // ══ Portugal — whole-country FIRE-WEATHER ranking (country "PT", kind fire, en+pt) ═
+  {
+    slug: "fire-weather-portugal", kind: "fire", country: "PT", wholeCountry: true, regionSlug: "portugal", regionEn: "Portugal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Portugal — Live Ranking",
+        label: "Portugal",
+        metaTitle: "Fire weather in Portugal — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for Portugal: where wildfire weather is most dangerous right now, across the interior and the north, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Portugal right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. As heat, wind and dryness combine across the interior and the north, this live ranking lists the ${d.count} most dangerous places, updated hourly.`
+          : "Where is Portugal's fire danger highest right now — the interior or the north? Once readings arrive, this live ranking sorts Lisbon, Porto, Coimbra, Vila Real and more by fire-weather score.",
+      },
+      pt: {
+        title: "Risco de incêndio em Portugal — classificação ao vivo",
+        label: "Portugal",
+        metaTitle: "Risco de incêndio em Portugal — onde o perigo é maior ao vivo",
+        metaDesc: "Classificação do risco de incêndio ao vivo para Portugal: onde o tempo favorece incêndios agora, do interior ao norte, atualizada a cada hora.",
+        lead: (d) => d.city
+          ? `O maior risco de incêndio em Portugal neste momento é em ${d.city}, com um índice de ${round(d.value!)}. Quando o calor, o vento e a secura se juntam no interior e no norte, esta classificação ao vivo apresenta os ${d.count} locais mais perigosos, atualizada a cada hora.`
+          : "Onde é maior o risco de incêndio em Portugal agora — no interior ou no norte? Assim que chegam os dados, esta classificação ao vivo ordena Lisboa, Porto, Coimbra, Vila Real e outros por índice de risco de incêndio.",
+      },
+    },
+  },
+  // ══ Spain — whole-country DRY-SPELL ranking (country "ES", kind drought, en+es) ══
+  {
+    slug: "dry-spell-spain", kind: "drought", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Dry spell in Spain — the longest without rain live",
+        metaDesc: "Live dry-spell ranking for Spain: where it has gone longest without rain, from the south-east to the interior, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Spain right now is at ${d.city}, ${round(d.value!)} days since the last rain. From the arid south-east to the interior, this live ranking lists the ${d.count} cities that have gone longest without rain, updated hourly.`
+          : "Where has Spain gone longest without rain — the south-east or the interior? Once readings arrive, this live ranking sorts Almería, Murcia, Alicante, Madrid and more by days since rain.",
+      },
+      es: {
+        title: "Sequía en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Sequía en España — las rachas más largas sin lluvia en directo",
+        metaDesc: "Clasificación de la sequía en directo para España: dónde lleva más tiempo sin llover, del sureste al interior, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La racha seca más larga en España está ahora mismo en ${d.city}, con ${round(d.value!)} días desde la última lluvia. Del árido sureste al interior, esta clasificación en directo muestra las ${d.count} ciudades que llevan más tiempo sin llover, actualizada cada hora.`
+          : "¿Dónde lleva España más tiempo sin llover — en el sureste o en el interior? En cuanto llegan los datos, esta clasificación en directo ordena Almería, Murcia, Alicante, Madrid y más por días sin lluvia.",
+      },
+    },
+  },
+  // ══ Australia — whole-country DRY-SPELL ranking (country "AU", kind drought, en) ══
+  {
+    slug: "dry-spell-australia", kind: "drought", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in Australia — Live Ranking",
+        label: "Australia",
+        metaTitle: "Dry spell in Australia — the longest without rain live",
+        metaDesc: "Live dry-spell ranking for Australia: where it has gone longest without rain, across the interior and the south, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in Australia right now is at ${d.city}, ${round(d.value!)} days since the last rain. Across the parched interior and the south, this live ranking lists the ${d.count} places that have gone longest without rain, updated hourly.`
+          : "Where has Australia gone longest without rain — the interior or the south? Once readings arrive, this live ranking sorts Alice Springs, Adelaide, Perth, Mildura and more by days since rain.",
+      },
+    },
+  },
+  // ══ United States — whole-country DRY-SPELL ranking (country "US", kind drought, en) ═
+  {
+    slug: "dry-spell-usa", kind: "drought", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Dry Spell in the USA — Live Ranking",
+        label: "United States",
+        metaTitle: "Dry spell in the USA — the longest without rain live",
+        metaDesc: "Live dry-spell ranking for the United States: where it has gone longest without rain, from the Southwest outward, updated hourly.",
+        lead: (d) => d.city
+          ? `The longest dry spell in the USA right now is at ${d.city}, ${round(d.value!)} days since the last rain. From the arid Southwest to the southern Plains, this live ranking lists the ${d.count} cities that have gone longest without rain, updated hourly.`
+          : "Where has the USA gone longest without rain — the Southwest or California? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Los Angeles, El Paso and more by days since rain.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
