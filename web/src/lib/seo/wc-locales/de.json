@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Hitze in Tunesien — Live-Temperaturen",
-    "label": "Tunesien",
-    "metaTitle": "Hitze in Tunesien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Tunesien: die heißesten Städte von der Mittelmeerküste bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Am heißesten ist es in Tunesien gerade in {city} mit {value} °C. Von der Mittelmeerküste bis an den Rand der Sahara führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Tunesien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tunis, Sfax, Sousse und weitere nach Temperatur."
+  "air-quality-china": {
+    "title": "Luftqualität in China — Live-AQI-Ranking",
+    "label": "China",
+    "metaTitle": "Luftqualität in China — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für China: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von der Nordchinesischen Tiefebene ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in China herrscht in {city}, mit einem US-AQI von {value}. Von der Nordchinesischen Tiefebene bis zum industriellen Kernland listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in China gerade am schlechtesten — in der Nordchinesischen Tiefebene oder im industriellen Osten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Peking, Shanghai, Chengdu, Shijiazhuang und weitere nach US-AQI."
   },
-  "heatwave-qatar": {
-    "title": "Hitze in Katar — Live-Temperaturen",
-    "label": "Katar",
-    "metaTitle": "Hitze in Katar — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Katar: die heißesten Städte der Golfhalbinsel, von Doha bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "{city} ist mit {value} °C derzeit der heißeste Ort in Katar. Von Doha an der Golfküste bis ins Wüsteninnere listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Katar gerade am heißesten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Doha, Al-Rayyan, Al-Wakra und weitere nach Temperatur."
+  "air-quality-egypt": {
+    "title": "Luftqualität in Ägypten — Live-AQI-Ranking",
+    "label": "Ägypten",
+    "metaTitle": "Luftqualität in Ägypten — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitäts-Ranking für Ägypten: die Städte mit der gerade schlechtesten Luft nach US-AQI, vom Smog Groß-Kairos bis zum Nildelta, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Ägypten gibt es in {city}, bei einem US-AQI von {value}. Vom Smog Groß-Kairos bis zum Nildelta führt dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Ägypten gerade am schlechtesten — in Groß-Kairo oder im Delta? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kairo, Gizeh, Alexandria, Schubra al-Chaima und weitere nach US-AQI."
   },
-  "heatwave-kuwait": {
-    "title": "Hitze in Kuwait — Live-Temperaturen",
-    "label": "Kuwait",
-    "metaTitle": "Hitze in Kuwait — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Kuwait: die heißesten Städte am Kopf des Golfs, unter den heißesten Orten der Erde, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Die höchste Temperatur in Kuwait misst gerade {city} mit {value} °C. Am Kopf des Persischen Golfs — wo die Sommerwerte zu den höchsten weltweit zählen — versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wie erbarmungslos ist die Hitze in Kuwait gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kuwait-Stadt, Al-Ahmadi, Hawalli und weitere nach Temperatur."
+  "air-quality-india": {
+    "title": "Luftqualität in Indien — Live-AQI-Ranking",
+    "label": "Indien",
+    "metaTitle": "Luftqualität in Indien — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für Indien: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von der Ganges-Ebene ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Indien herrscht in {city}, mit einem US-AQI von {value}. Über die indogangetische Tiefebene und die großen Metropolen hinweg listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Indien gerade am schlechtesten — in Delhi und den nördlichen Ebenen oder anderswo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Delhi, Mumbai, Kolkata, Kanpur und weitere nach US-AQI."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Hitze in Saudi-Arabien — Live-Temperaturen",
-    "label": "Saudi-Arabien",
-    "metaTitle": "Hitze in Saudi-Arabien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Saudi-Arabien: die heißesten Städte von der Küste am Roten Meer über die arabische Wüste bis Riad, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Der heißeste Ort in Saudi-Arabien ist gerade {city} mit {value} °C. Von der Küste am Roten Meer über die arabische Wüste bis nach Riad führt dieses Live-Ranking die {count} heißesten Städte des Königreichs auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Saudi-Arabien gerade am heißesten — an der Küste des Roten Meeres oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Riad, Dschidda, Mekka und weitere nach Temperatur."
+  "air-quality-indonesia": {
+    "title": "Luftqualität in Indonesien — Live-AQI-Ranking",
+    "label": "Indonesien",
+    "metaTitle": "Luftqualität in Indonesien — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für Indonesien: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von Jakarta bis zum Dunst der Brandsaison, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Indonesien herrscht in {city}, mit einem US-AQI von {value}. Vom Verkehrssmog Jakartas bis zum Torfbranddunst über Sumatra und Kalimantan listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Indonesien gerade am schlechtesten — in Jakarta oder im Dunst der Brandsaison? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakarta, Bandung, Palembang, Pekanbaru und weitere nach US-AQI."
+  },
+  "air-quality-iran": {
+    "title": "Luftqualität im Iran — Live-AQI-Ranking",
+    "label": "Iran",
+    "metaTitle": "Luftqualität im Iran — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für den Iran: die Städte mit der derzeit schlechtesten Luft nach US-AQI, vom Becken Teherans ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft im Iran herrscht in {city}, mit einem US-AQI von {value}. Vom Becken Teherans bis zu den Industriestädten listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft im Iran gerade am schlechtesten — im Becken Teherans oder anderswo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Teheran, Ahvaz, Isfahan, Karadsch und weitere nach US-AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Luftqualität in Mexiko — Live-AQI-Ranking",
+    "label": "Mexiko",
+    "metaTitle": "Luftqualität in Mexiko — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitäts-Ranking für Mexiko: die Städte mit der gerade schlechtesten Luft nach US-AQI, vom Tal von Mexiko bis zum industriellen Bajío, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Mexiko gibt es in {city}, bei einem US-AQI von {value}. Vom hochgelegenen Tal von Mexiko bis zum industriellen Bajío führt dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Mexiko gerade am schlechtesten — im Tal von Mexiko oder im Bajío? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mexiko-Stadt, Toluca, Guadalajara, Monterrey und weitere nach US-AQI."
+  },
+  "air-quality-pakistan": {
+    "title": "Luftqualität in Pakistan — Live-AQI-Ranking",
+    "label": "Pakistan",
+    "metaTitle": "Luftqualität in Pakistan — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für Pakistan: die Städte mit der derzeit schlechtesten Luft nach US-AQI, vom Smoggürtel des Punjab ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Pakistan herrscht in {city}, mit einem US-AQI von {value}. Über den Smoggürtel des Punjab und die großen Städte hinweg listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Pakistan gerade am schlechtesten — in Lahore und im Punjab oder anderswo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lahore, Karatschi, Faisalabad, Peschawar und weitere nach US-AQI."
+  },
+  "air-quality-thailand": {
+    "title": "Luftqualität in Thailand — Live-AQI-Ranking",
+    "label": "Thailand",
+    "metaTitle": "Luftqualität in Thailand — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für Thailand: die Städte mit der derzeit schlechtesten Luft nach US-AQI, von Bangkok bis zur Brandrodungssaison im Norden, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in Thailand herrscht in {city}, mit einem US-AQI von {value}. Vom Verkehrsdunst Bangkoks bis zur Brandrodungssaison im Norden listet dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in Thailand gerade am schlechtesten — in Bangkok oder im rauchverhangenen Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bangkok, Chiang Mai, Nonthaburi, Chiang Rai und weitere nach US-AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Luftqualität in der Türkei — Live-AQI-Ranking",
+    "label": "Türkei",
+    "metaTitle": "Luftqualität in der Türkei — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitäts-Ranking für die Türkei: die Städte mit der gerade schlechtesten Luft nach US-AQI, von Istanbul bis zum kohlebeheizten Landesinneren, stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in der Türkei gibt es in {city}, bei einem US-AQI von {value}. Vom Verkehrsdunst Istanbuls bis zum kohlebeheizten Landesinneren führt dieses Live-Ranking die {count} am stärksten belasteten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in der Türkei gerade am schlechtesten — in Istanbul oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Istanbul, Ankara, Bursa, Konya und weitere nach US-AQI."
+  },
+  "air-quality-usa": {
+    "title": "Luftqualität in den USA — Live-AQI-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Luftqualität in den USA — die am stärksten belasteten Städte live",
+    "metaDesc": "Live-Luftqualitätsranking für die Vereinigten Staaten: die Städte mit der derzeit schlechtesten Luft nach US-AQI — Sommersmog wie Waldbrandrauch — stündlich aktualisiert.",
+    "leadCity": "Die derzeit schlechteste Luft in den USA herrscht in {city}, mit einem US-AQI von {value}. Ob Sommersmog oder herandriftender Waldbrandrauch — dieses Live-Ranking listet die {count} am stärksten belasteten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Luft in den USA gerade am schlechtesten — kalifornischer Smog oder Waldbrandrauch im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Los Angeles, Fresno, Phoenix, New York und weitere nach US-AQI."
+  },
+  "cold-snap-canada": {
+    "title": "Kälteeinbruch in Kanada — Live-Temperaturen",
+    "label": "Kanada",
+    "metaTitle": "Kälteeinbruch in Kanada — die kältesten Städte live",
+    "metaDesc": "Live-Kälteranking für Kanada: die kältesten Städte von den Prärien bis zu den nördlichen Territorien, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Kanada ist derzeit {city} mit {value} °C. Von den windgepeitschten Prärien bis zu den nördlichen Territorien listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Kanada gerade am kältesten — in den Prärien oder im hohen Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Edmonton, Regina, Yellowknife und weitere nach Temperatur."
+  },
+  "cold-snap-finland": {
+    "title": "Kälteeinbruch in Finnland — Live-Temperaturen",
+    "label": "Finnland",
+    "metaTitle": "Kälteeinbruch in Finnland — die kältesten Orte live",
+    "metaDesc": "Live-Kälteranking für Finnland: die kältesten Orte von Lappland bis in den Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Finnland ist derzeit {city} mit {value} °C. Von den Fjells Lapplands bis zur Südküste listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Finnland gerade am kältesten — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Helsinki und weitere nach Temperatur."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Kälteeinbruch in Kasachstan — Live-Temperaturen",
+    "label": "Kasachstan",
+    "metaTitle": "Kälteeinbruch in Kasachstan — die kältesten Städte live",
+    "metaDesc": "Live-Kälteranking für Kasachstan: die kältesten Städte in der nördlichen Steppe, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Kasachstan ist derzeit {city} mit {value} °C. In der windgepeitschten nördlichen Steppe listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Kasachstan gerade am kältesten — in der nördlichen Steppe oder im Osten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Astana, Kostanai, Pawlodar, Petropawl und weitere nach Temperatur."
+  },
+  "cold-snap-norway": {
+    "title": "Kälteeinbruch in Norwegen — Live-Temperaturen",
+    "label": "Norwegen",
+    "metaTitle": "Kälteeinbruch in Norwegen — die kältesten Orte live",
+    "metaDesc": "Live-Kälteranking für Norwegen: die kältesten Orte von der Finnmark-Hochebene und den Binnentälern bis zur Küste, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Norwegen ist derzeit {city} mit {value} °C. Von der Finnmark-Hochebene und den Binnentälern bis zur milderen Küste listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Norwegen gerade am kältesten — auf der Finnmark-Hochebene oder in den Binnentälern? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Karasjok, Røros, Lillehammer, Oslo und weitere nach Temperatur."
+  },
+  "cold-snap-russia": {
+    "title": "Kälteeinbruch in Russland — Live-Temperaturen",
+    "label": "Russland",
+    "metaTitle": "Kälteeinbruch in Russland — die kältesten Städte live",
+    "metaDesc": "Live-Kälteranking für Russland: die kältesten Städte von Sibirien bis zum Ural, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Russland ist derzeit {city} mit {value} °C. Vom sibirischen Landesinneren über den Ural bis zur europäischen Tiefebene listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Russland gerade am kältesten — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Norilsk, Nowosibirsk, Omsk und weitere nach Temperatur."
+  },
+  "cold-snap-sweden": {
+    "title": "Kälteeinbruch in Schweden — Live-Temperaturen",
+    "label": "Schweden",
+    "metaTitle": "Kälteeinbruch in Schweden — die kältesten Orte live",
+    "metaDesc": "Live-Kälteranking für Schweden: die kältesten Orte vom Landesinneren Norrlands bis in den Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in Schweden ist derzeit {city} mit {value} °C. Vom Landesinneren Norrlands bis in den Süden listet dieses Live-Ranking die {count} kältesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Schweden gerade am kältesten — im Landesinneren Norrlands oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kiruna, Östersund, Umeå, Stockholm und weitere nach Temperatur."
+  },
+  "cold-snap-usa": {
+    "title": "Kälteeinbruch in den USA — Live-Temperaturen",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Kälteeinbruch in den USA — die kältesten Städte live",
+    "metaDesc": "Live-Kälteranking für die Vereinigten Staaten: die kältesten Städte vom oberen Mittleren Westen und den Northern Plains bis zu den Rocky Mountains, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der kälteste Ort in den USA ist derzeit {city} mit {value} °C. Vom oberen Mittleren Westen und den Northern Plains bis in die hohen Rocky Mountains listet dieses Live-Ranking die {count} kältesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in den USA gerade am kältesten — im oberen Mittleren Westen oder in den Rocky Mountains? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Minneapolis, Fargo, Bismarck, International Falls und weitere nach Temperatur."
+  },
+  "dry-spell-australia": {
+    "title": "Trockenperiode in Australien — Live-Ranking",
+    "label": "Australien",
+    "metaTitle": "Trockenperiode in Australien — am längsten ohne Regen live",
+    "metaDesc": "Live-Trockenperioden-Ranking für Australien: wo es am längsten nicht geregnet hat, im Landesinneren und im Süden, stündlich aktualisiert.",
+    "leadCity": "Die längste Trockenperiode in Australien gibt es derzeit in {city}, seit {value} Tage kein Regen mehr. Über das ausgedörrte Landesinnere und den Süden hinweg führt dieses Live-Ranking die {count} Orte auf, an denen es am längsten nicht geregnet hat, stündlich aktualisiert.",
+    "leadEmpty": "Wo hat es in Australien am längsten nicht geregnet — im Landesinneren oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Alice Springs, Adelaide, Perth, Mildura und weitere nach Tagen seit dem letzten Regen."
+  },
+  "dry-spell-spain": {
+    "title": "Trockenperiode in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Trockenperiode in Spanien — am längsten ohne Regen live",
+    "metaDesc": "Live-Trockenperioden-Ranking für Spanien: wo es am längsten nicht geregnet hat, vom Südosten bis ins Landesinnere, stündlich aktualisiert.",
+    "leadCity": "Die längste Trockenperiode in Spanien gibt es derzeit in {city}, seit {value} Tage kein Regen mehr. Vom trockenen Südosten bis ins Landesinnere führt dieses Live-Ranking die {count} Städte auf, in denen es am längsten nicht geregnet hat, stündlich aktualisiert.",
+    "leadEmpty": "Wo hat es in Spanien am längsten nicht geregnet — im Südosten oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Almería, Murcia, Alicante, Madrid und weitere nach Tagen seit dem letzten Regen."
+  },
+  "dry-spell-usa": {
+    "title": "Trockenperiode in den USA — Live-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Trockenperiode in den USA — am längsten ohne Regen live",
+    "metaDesc": "Live-Trockenperioden-Ranking für die Vereinigten Staaten: wo es am längsten nicht geregnet hat, vom Südwesten ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die längste Trockenperiode in den USA gibt es derzeit in {city}, seit {value} Tage kein Regen mehr. Vom trockenen Südwesten bis zu den südlichen Plains führt dieses Live-Ranking die {count} Städte auf, in denen es am längsten nicht geregnet hat, stündlich aktualisiert.",
+    "leadEmpty": "Wo hat es in den USA am längsten nicht geregnet — im Südwesten oder in Kalifornien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Phoenix, Las Vegas, Los Angeles, El Paso und weitere nach Tagen seit dem letzten Regen."
+  },
+  "feels-like-egypt": {
+    "title": "Gefühlte Hitze in Ägypten — Live-Ranking",
+    "label": "Ägypten",
+    "metaTitle": "Gefühlte Hitze in Ägypten — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für Ägypten: wo die gefühlte Temperatur gerade am höchsten ist, entlang der feuchten Küste und in den Nilstädten, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlt sich Ägypten derzeit in {city} an, bei gefühlten {value} °C. Wo Hitze und Feuchte an der Küste und am Nil zusammenkommen, führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt sich Ägypten gerade am heißesten an — an der feuchten Küste oder in den Städten im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kairo, Alexandria, Luxor, Assuan und weitere nach gefühlter Temperatur."
+  },
+  "feels-like-greece": {
+    "title": "Gefühlte Hitze in Griechenland — Live-Ranking",
+    "label": "Griechenland",
+    "metaTitle": "Gefühlte Hitze in Griechenland — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für Griechenland: wo die gefühlte Temperatur gerade am höchsten ist, von den Ebenen im Landesinneren bis zu den Inseln, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlt sich Griechenland derzeit in {city} an, bei gefühlten {value} °C. Wo Hitze und Feuchte zusammenkommen, führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt sich Griechenland gerade am heißesten an — in den Ebenen im Landesinneren oder auf den Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa, Heraklion und weitere nach gefühlter Temperatur."
+  },
+  "feels-like-italy": {
+    "title": "Gefühlte Hitze in Italien — Live-Ranking",
+    "label": "Italien",
+    "metaTitle": "Gefühlte Hitze in Italien — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für Italien: wo die gefühlte Temperatur gerade am höchsten ist, von der Poebene bis in den Süden, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlt sich Italien derzeit in {city} an, bei gefühlten {value} °C. Wo sich Hitze und Feuchte auftürmen — von der Poebene bis in den Süden — führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt sich Italien gerade am heißesten an — in der Poebene oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Rom, Neapel, Bologna, Palermo und weitere nach gefühlter Temperatur."
+  },
+  "feels-like-spain": {
+    "title": "Gefühlte Hitze in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Gefühlte Hitze in Spanien — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für Spanien: wo die gefühlte Temperatur gerade am höchsten ist, von Andalusien bis zur Levante, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlt sich Spanien derzeit in {city} an, bei gefühlten {value} °C. Wo Hitze und Feuchte zusammenkommen — von Andalusien bis zur Levanteküste — führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt sich Spanien gerade am heißesten an — in Andalusien oder an der Levante? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Córdoba, Murcia, Valencia und weitere nach gefühlter Temperatur."
+  },
+  "feels-like-turkey": {
+    "title": "Gefühlte Hitze in der Türkei — Live-Ranking",
+    "label": "Türkei",
+    "metaTitle": "Gefühlte Hitze in der Türkei — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für die Türkei: wo die gefühlte Temperatur gerade am höchsten ist, vom Südosten bis zur Ägäis- und Mittelmeerküste, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlt sich die Türkei derzeit in {city} an, bei gefühlten {value} °C. Wo Hitze und Küstenfeuchte zusammenkommen, führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt sich die Türkei gerade am heißesten an — im Südosten oder an der Ägäis? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Istanbul, Adana, Izmir, Şanlıurfa und weitere nach gefühlter Temperatur."
+  },
+  "feels-like-uae": {
+    "title": "Gefühlte Hitze in den VAE — Live-Ranking",
+    "label": "Vereinigte Arabische Emirate",
+    "metaTitle": "Gefühlte Hitze in den VAE — wo es sich live am heißesten anfühlt",
+    "metaDesc": "Live-Ranking der gefühlten Temperatur für die Vereinigten Arabischen Emirate: wo die gefühlte Temperatur gerade am höchsten ist, wenn die Golffeuchte die Hitze verstärkt, stündlich aktualisiert.",
+    "leadCity": "Am heißesten fühlen sich die VAE derzeit in {city} an, bei gefühlten {value} °C. Wenn die feuchte Golfluft die Wüstenhitze verstärkt, führt dieses Live-Ranking die {count} Orte auf, an denen es sich am heißesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlen sich die VAE gerade am heißesten an — an der Küste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Schardscha, Al Ain und weitere nach gefühlter Temperatur."
+  },
+  "fire-weather-australia": {
+    "title": "Waldbrandwetter in Australien — Live-Ranking",
+    "label": "Australien",
+    "metaTitle": "Waldbrandwetter in Australien — höchste Buschbrandgefahr live",
+    "metaDesc": "Live-Waldbrandgefahr-Ranking für Australien: wo das Buschbrandwetter gerade am gefährlichsten ist, vom Landesinneren bis in den Südosten, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Australien herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit zusammenkommen, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Waldbrandwetter auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Australien gerade am höchsten — im Südosten oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sydney, Adelaide, Canberra, Perth und weitere nach Waldbrandwetter-Wert."
+  },
+  "fire-weather-greece": {
+    "title": "Waldbrandwetter in Griechenland — Live-Ranking",
+    "label": "Griechenland",
+    "metaTitle": "Waldbrandwetter in Griechenland — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Waldbrandgefahr-Ranking für Griechenland: wo das Waldbrandwetter gerade am gefährlichsten ist, während Hitze und der Meltemi die Landschaft austrocknen, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Griechenland herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Während Sommerhitze und der Meltemi-Wind die Landschaft austrocknen, führt dieses Live-Ranking die {count} Orte mit dem gefährlichsten Waldbrandwetter auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Griechenland gerade am höchsten — in Attika oder auf den Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Patras, Heraklion, Volos und weitere nach Waldbrandwetter-Wert."
+  },
+  "fire-weather-portugal": {
+    "title": "Waldbrandwetter in Portugal — Live-Ranking",
+    "label": "Portugal",
+    "metaTitle": "Waldbrandwetter in Portugal — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Waldbrandgefahr-Ranking für Portugal: wo das Waldbrandwetter gerade am gefährlichsten ist, im Landesinneren und im Norden, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Portugal herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit im Landesinneren und im Norden zusammenkommen, führt dieses Live-Ranking die {count} gefährlichsten Orte auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Portugal gerade am höchsten — im Landesinneren oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lissabon, Porto, Coimbra, Vila Real und weitere nach Waldbrandwetter-Wert."
+  },
+  "fire-weather-spain": {
+    "title": "Waldbrandwetter in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Waldbrandwetter in Spanien — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Waldbrandgefahr-Ranking für Spanien: wo das Waldbrandwetter gerade am gefährlichsten ist, im Landesinneren und im Nordwesten, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in Spanien herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit im Landesinneren und im Nordwesten zusammenkommen, führt dieses Live-Ranking die {count} gefährlichsten Orte auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in Spanien gerade am höchsten — im Landesinneren oder im Nordwesten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Ourense, Cáceres, Córdoba, Zamora und weitere nach Waldbrandwetter-Wert."
+  },
+  "fire-weather-usa": {
+    "title": "Waldbrandwetter in den USA — Live-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Waldbrandwetter in den USA — höchste Waldbrandgefahr live",
+    "metaDesc": "Live-Waldbrandgefahr-Ranking für die Vereinigten Staaten: wo das Waldbrandwetter gerade am gefährlichsten ist, von Kalifornien bis zum Landesinneren des Westens, stündlich aktualisiert.",
+    "leadCity": "Die höchste Waldbrandgefahr in den USA herrscht derzeit in {city}, mit einem Waldbrandwetter-Wert von {value}. Wenn Hitze, Wind und Trockenheit in Kalifornien und im Landesinneren des Westens zusammenkommen, führt dieses Live-Ranking die {count} gefährlichsten Orte auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Waldbrandgefahr in den USA gerade am höchsten — in Kalifornien oder im Landesinneren des Westens? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Los Angeles, Sacramento, Phoenix, Denver und weitere nach Waldbrandwetter-Wert."
+  },
+  "frost-germany": {
+    "title": "Frost in Deutschland — Live-Ranking",
+    "label": "Deutschland",
+    "metaTitle": "Frost in Deutschland — die kältesten Nächte live",
+    "metaDesc": "Live-Frostranking für Deutschland: wo das nächtliche Minimum gerade am tiefsten ist, vom Alpenvorland bis ins ostdeutsche Tiefland, stündlich aktualisiert.",
+    "leadCity": "Den stärksten Frost in Deutschland gibt es heute Nacht in {city}, wo das Minimum {value} °C erreicht. Vom Alpenvorland bis zu den Frostmulden der Mittelgebirge führt dieses Live-Ranking die {count} kältesten Orte der Nacht auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist der Frost in Deutschland heute Nacht am stärksten — im Alpenvorland oder im ostdeutschen Tiefland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking München, Oberstdorf, Dresden, Cottbus und weitere nach nächtlichem Minimum."
+  },
+  "frost-ireland": {
+    "title": "Frost in Irland — Live-Ranking",
+    "label": "Irland",
+    "metaTitle": "Frost in Irland — die kältesten Nächte live",
+    "metaDesc": "Live-Frostranking für Irland: wo das nächtliche Minimum gerade am tiefsten ist, von den Midlands bis zu den geschützten Tälern, stündlich aktualisiert.",
+    "leadCity": "Den stärksten Frost in Irland gibt es heute Nacht in {city}, wo das Minimum {value} °C erreicht. Von den frostanfälligen Midlands bis zu geschützten Senken im Binnenland führt dieses Live-Ranking die {count} kältesten Orte der Nacht auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist der Frost in Irland heute Nacht am stärksten — in den Midlands oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athlone, Mullingar, Birr, Kilkenny und weitere nach nächtlichem Minimum."
+  },
+  "frost-uk": {
+    "title": "Frost im Vereinigten Königreich — Live-Ranking",
+    "label": "Vereinigtes Königreich",
+    "metaTitle": "Frost im Vereinigten Königreich — die kältesten Nächte live",
+    "metaDesc": "Live-Frostranking für das Vereinigte Königreich: wo das nächtliche Minimum gerade am tiefsten ist, von den schottischen Tälern südwärts, stündlich aktualisiert.",
+    "leadCity": "Den stärksten Frost im Vereinigten Königreich gibt es heute Nacht in {city}, wo das Minimum {value} °C erreicht. Von den frostanfälligen schottischen Glens bis zu geschützten Senken im Binnenland führt dieses Live-Ranking die {count} kältesten Orte der Nacht auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist der Frost im Vereinigten Königreich heute Nacht am stärksten — in den schottischen Tälern oder im Binnenland Englands? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Aviemore, Braemar, Shawbury, Benson und weitere nach nächtlichem Minimum."
+  },
+  "heatwave-algeria": {
+    "title": "Hitze in Algerien — Live-Temperaturen",
+    "label": "Algerien",
+    "metaTitle": "Hitze in Algerien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Algerien: die heißesten Städte von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Algerien ist gerade {city} mit {value} °C. Von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Algerien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Algier, Oran, Constantine, Ouargla und weitere nach Temperatur."
+  },
+  "heatwave-argentina": {
+    "title": "Hitzewelle in Argentinien — Live-Temperaturen",
+    "label": "Argentinien",
+    "metaTitle": "Hitzewelle in Argentinien — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Argentinien: die heißesten Städte vom nördlichen Chaco bis zur Pampa, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Argentinien ist derzeit {city} mit {value} °C. Von den Ebenen des nördlichen Chaco bis zur Pampa und der Region Cuyo listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Argentinien gerade am heißesten — im nördlichen Chaco oder in der Pampa? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Buenos Aires, Córdoba, Rosario, Santiago del Estero und weitere nach Temperatur."
+  },
+  "heatwave-australia": {
+    "title": "Hitzewelle in Australien — Live-Temperaturen",
+    "label": "Australien",
+    "metaTitle": "Hitzewelle in Australien — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Australien: die heißesten Städte und Orte vom Outback im Landesinneren bis zu den Küstenmetropolen, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Australien ist derzeit {city} mit {value} °C. Vom trockenen Outback im Landesinneren bis zu den Hauptstädten an der Küste listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Australien gerade am heißesten — im Outback oder an der Küste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sydney, Melbourne, Perth, Adelaide und weitere nach Temperatur."
   },
   "heatwave-bahrain": {
     "title": "Hitze in Bahrain — Live-Temperaturen",
@@ -39,13 +303,53 @@
     "leadCity": "In {city} ist es mit {value} °C gerade am heißesten in Bahrain. Über die flache Golfinsel hinweg — wo die Luftfeuchtigkeit die Hitze noch beißender macht — versammelt dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wie drückend ist die Hitze in Bahrain gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manama, Riffa, Muharraq und weitere nach Temperatur."
   },
-  "heatwave-morocco": {
-    "title": "Hitze in Marokko — Live-Temperaturen",
-    "label": "Marokko",
-    "metaTitle": "Hitze in Marokko — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Marokko: die heißesten Städte von der Atlantikküste über den Atlas bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Am heißesten glüht in Marokko gerade {city} mit {value} °C. Von der Atlantikküste über die Ketten des Atlas bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Marokko gerade am heißesten — an der Atlantikküste oder in den vorgelagerten Sahara-Ebenen? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Marrakesch, Casablanca, Fès und weitere nach Temperatur."
+  "heatwave-botswana": {
+    "title": "Hitzewelle in Botswana — Live-Temperaturen",
+    "label": "Botswana",
+    "metaTitle": "Hitzewelle in Botswana — die heißesten Orte live",
+    "metaDesc": "Live-Hitzeranking für Botswana: die heißesten Orte in der Kalahari und am Rand des Okavango-Deltas, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Botswana ist derzeit {city} mit {value} °C. In den Sandflächen der Kalahari und am Rand des Okavango-Deltas listet dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Botswana gerade am heißesten — in der Kalahari oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Gaborone, Francistown, Maun und weitere nach Temperatur."
+  },
+  "heatwave-brazil": {
+    "title": "Hitzewelle in Brasilien — Live-Temperaturen",
+    "label": "Brasilien",
+    "metaTitle": "Hitzewelle in Brasilien — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Brasilien: die heißesten Städte vom Sertão im Nordosten bis zum Zentralwesten, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Brasilien ist derzeit {city} mit {value} °C. Vom halbtrockenen Sertão im Nordosten bis zum Hochland des Zentralwestens listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Brasilien gerade am heißesten — im Sertão des Nordostens oder im Zentralwesten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking São Paulo, Rio de Janeiro, Cuiabá, Teresina und weitere nach Temperatur."
+  },
+  "heatwave-canada": {
+    "title": "Hitzewelle in Kanada — Live-Temperaturen",
+    "label": "Kanada",
+    "metaTitle": "Hitzewelle in Kanada — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Kanada: die heißesten Städte von den südlichen Prärien über Ontario bis ins Landesinnere von British Columbia, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Kanada ist derzeit {city} mit {value} °C. Von den südlichen Prärien über Ontario bis ins Okanagan-Tal in British Columbia listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Kanada gerade am heißesten — in den Prärien oder im Landesinneren von British Columbia? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Toronto, Montreal, Winnipeg, Kelowna und weitere nach Temperatur."
+  },
+  "heatwave-china": {
+    "title": "Hitzewelle in China — Live-Temperaturen",
+    "label": "China",
+    "metaTitle": "Hitzewelle in China — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für China: die heißesten Städte von den „Ofenstädten“ des Jangtse-Beckens bis zur Turpan-Senke, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in China ist derzeit {city} mit {value} °C. Von den „Ofenstädten“ des Jangtse-Beckens bis zur Turpan-Senke in Xinjiang listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in China gerade am heißesten — im Jangtse-Becken oder in der Wüste Xinjiangs? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Chongqing, Wuhan, Xi'an, Turpan und weitere nach Temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Hitze in Kroatien — Live-Temperaturen",
+    "label": "Kroatien",
+    "metaTitle": "Hitze in Kroatien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Kroatien: die heißesten Städte von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Kroatien gerade in {city} mit {value} °C. Von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Kroatien gerade am heißesten — im slawonischen Binnenland oder an der dalmatinischen Küste? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Zagreb, Split, Osijek und weitere nach Temperatur."
+  },
+  "heatwave-denmark": {
+    "title": "Hitzewelle in Dänemark — Live-Temperaturen",
+    "label": "Dänemark",
+    "metaTitle": "Hitzewelle in Dänemark — die wärmsten Städte live",
+    "metaDesc": "Live-Wärmeranking für Dänemark: die wärmsten Städte von der Halbinsel Jütland bis nach Seeland, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der wärmste Ort in Dänemark ist derzeit {city} mit {value} °C. Von der Halbinsel Jütland über Fünen bis nach Seeland listet dieses Live-Ranking die {count} wärmsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Dänemark gerade am wärmsten — in Jütland oder auf Seeland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kopenhagen, Aarhus, Odense, Aalborg und weitere nach Temperatur."
   },
   "heatwave-egypt": {
     "title": "Hitze in Ägypten — Live-Temperaturen",
@@ -54,70 +358,6 @@
     "metaDesc": "Live-Hitze-Ranking für Ägypten: die heißesten Städte entlang des Nils und in der Wüste, von Kairo bis Assuan, nach Temperatur sortiert und stündlich aktualisiert.",
     "leadCity": "Ägyptens Hitzepol liegt gerade in {city} mit {value} °C. Entlang des Nils und in der umgebenden Wüste, von Kairo bis hinunter nach Assuan, führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Ägypten gerade am heißesten — im Nildelta oder in der südlichen Wüste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kairo, Gizeh, Luxor, Assuan und weitere nach Temperatur."
-  },
-  "heatwave-italy": {
-    "title": "Hitze in Italien — Live-Temperaturen",
-    "label": "Italien",
-    "metaTitle": "Hitze in Italien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Italien: die heißesten Städte von der Po-Ebene bis nach Sizilien und Sardinien, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Der heißeste Ort in Italien ist gerade {city} mit {value} °C. Von der schwülen Po-Ebene bis hinunter nach Sizilien und Sardinien listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Italien gerade am heißesten — in der Po-Ebene oder auf den südlichen Inseln? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Rom, Mailand, Neapel, Palermo und weitere nach Temperatur."
-  },
-  "heatwave-spain": {
-    "title": "Hitze in Spanien — Live-Temperaturen",
-    "label": "Spanien",
-    "metaTitle": "Hitze in Spanien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Spanien: die heißesten Städte vom andalusischen Guadalquivir-Tal bis zur zentralen Meseta, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "In Spanien führt gerade {city} mit {value} °C das Feld an. Vom andalusischen Guadalquivir-Tal — einem der heißesten Winkel Europas — bis zur zentralen Meseta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Spanien gerade am heißesten — im andalusischen Guadalquivir-Tal oder auf der zentralen Hochebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Córdoba, Madrid und weitere nach Temperatur."
-  },
-  "heatwave-portugal": {
-    "title": "Hitze in Portugal — Live-Temperaturen",
-    "label": "Portugal",
-    "metaTitle": "Hitze in Portugal — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Portugal: die heißesten Städte von den Ebenen des Alentejo über die Algarve bis ins Landesinnere, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Am heißesten ist es in Portugal gerade in {city} mit {value} °C. Von den ausgedörrten Ebenen des Alentejo über die Algarve bis ins Landesinnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Portugal gerade am heißesten — im Alentejo-Hinterland oder an der Algarve? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Lissabon, Évora, Beja, Faro und weitere nach Temperatur."
-  },
-  "heatwave-luxembourg": {
-    "title": "Hitze in Luxemburg — Live-Temperaturen",
-    "label": "Luxemburg",
-    "metaTitle": "Hitze in Luxemburg — die heißesten Orte live",
-    "metaDesc": "Live-Hitze-Ranking für Luxemburg: die heißesten Orte vom Moseltal über die Hauptstadt bis ins Éislek, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "{city} verzeichnet mit {value} °C gerade die höchste Temperatur in Luxemburg. Vom geschützten Moseltal über die Hauptstadt bis ins Éislek listet dieses Live-Ranking die {count} heißesten Orte des Großherzogtums, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Luxemburg gerade am heißesten — im Moseltal oder in der Hauptstadt? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Luxemburg-Stadt, Esch-sur-Alzette, Differdingen und weitere nach Temperatur."
-  },
-  "heatwave-uae": {
-    "title": "Hitze in den VAE — Live-Temperaturen",
-    "label": "Vereinigte Arabische Emirate",
-    "metaTitle": "Hitze in den VAE — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für die Vereinigten Arabischen Emirate: die heißesten Städte von der Golfküste bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Der heißeste Ort in den VAE ist gerade {city} mit {value} °C. Von der schwülen Golfküste bis ins Wüsteninnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in den VAE gerade am heißesten — an der schwülen Küste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Sharjah, Al Ain und weitere nach Temperatur."
-  },
-  "heatwave-oman": {
-    "title": "Hitze in Oman — Live-Temperaturen",
-    "label": "Oman",
-    "metaTitle": "Hitze in Oman — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Oman: die heißesten Städte von der Batina-Küste über die Wüste im Inneren bis ins Hadschar-Gebirge, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "In Oman erreicht gerade {city} mit {value} °C den Spitzenwert. Von der Batina-Küste über die Wüste im Landesinneren bis ins Hadschar-Gebirge versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Oman gerade am heißesten — an der Küste oder in der Wüste im Inneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Maskat, Seeb, Salala, Sohar und weitere nach Temperatur."
-  },
-  "heatwave-iraq": {
-    "title": "Hitze im Irak — Live-Temperaturen",
-    "label": "Irak",
-    "metaTitle": "Hitze im Irak — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für den Irak: die heißesten Städte der Mesopotamischen Tiefebene, von Bagdad bis Basra — unter den heißesten der Erde — nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Am heißesten ist es im Irak gerade in {city} mit {value} °C. In der Mesopotamischen Tiefebene zwischen Euphrat und Tigris — wo Basra zu den heißesten Städten der Erde zählt — führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es im Irak gerade am heißesten — in Bagdad oder in den südlichen Ebenen um Basra? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Bagdad, Basra, Mossul und weitere nach Temperatur."
-  },
-  "heatwave-algeria": {
-    "title": "Hitze in Algerien — Live-Temperaturen",
-    "label": "Algerien",
-    "metaTitle": "Hitze in Algerien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Algerien: die heißesten Städte von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Der heißeste Ort in Algerien ist gerade {city} mit {value} °C. Von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Algerien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Algier, Oran, Constantine, Ouargla und weitere nach Temperatur."
   },
   "heatwave-france": {
     "title": "Hitze in Frankreich — Live-Temperaturen",
@@ -135,13 +375,197 @@
     "leadCity": "Griechenlands Hitzepol liegt gerade in {city} mit {value} °C. Von der Thessalischen Ebene im Landesinneren bis zu den Ägäis-Inseln und Kreta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in Griechenland gerade am heißesten — in den Ebenen des Binnenlands oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa und weitere nach Temperatur."
   },
-  "heatwave-croatia": {
-    "title": "Hitze in Kroatien — Live-Temperaturen",
-    "label": "Kroatien",
-    "metaTitle": "Hitze in Kroatien — die heißesten Städte live",
-    "metaDesc": "Live-Hitze-Ranking für Kroatien: die heißesten Städte von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste, nach Temperatur sortiert und stündlich aktualisiert.",
-    "leadCity": "Am heißesten ist es in Kroatien gerade in {city} mit {value} °C. Von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
-    "leadEmpty": "Wo ist es in Kroatien gerade am heißesten — im slawonischen Binnenland oder an der dalmatinischen Küste? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Zagreb, Split, Osijek und weitere nach Temperatur."
+  "heatwave-india": {
+    "title": "Hitzewelle in Indien — Live-Temperaturen",
+    "label": "Indien",
+    "metaTitle": "Hitzewelle in Indien — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Indien: die heißesten Städte vom trockenen Nordwesten Rajasthans über die Ganges-Ebene, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Indien ist derzeit {city} mit {value} °C. Vom trockenen Nordwesten Rajasthans über die indogangetische Tiefebene listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Indien gerade am heißesten — in der Wüste Rajasthans oder auf den zentralen Ebenen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Delhi, Jaipur, Nagpur, Hyderabad und weitere nach Temperatur."
+  },
+  "heatwave-indonesia": {
+    "title": "Hitzewelle in Indonesien — Live-Temperaturen",
+    "label": "Indonesien",
+    "metaTitle": "Hitzewelle in Indonesien — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Indonesien: die heißesten Städte auf Java, Sumatra und im Archipel, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Indonesien derzeit in {city} bei {value} °C. Über Java, Sumatra und den weiteren Archipel hinweg führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Indonesien gerade am heißesten — auf Java oder Sumatra? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakarta, Surabaya, Semarang, Medan und weitere nach Temperatur."
+  },
+  "heatwave-iran": {
+    "title": "Hitzewelle im Iran — Live-Temperaturen",
+    "label": "Iran",
+    "metaTitle": "Hitzewelle im Iran — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für den Iran: die heißesten Städte von der Ebene von Chuzestan bis zu den südlichen Wüsten, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es im Iran derzeit in {city} bei {value} °C. Von der Ebene von Chuzestan — einem der heißesten Orte der Erde — bis zu den südlichen Wüsten führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es im Iran gerade am heißesten — in Chuzestan oder in den südlichen Wüsten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Ahvaz, Bandar Abbas, Zahedan, Teheran und weitere nach Temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Hitze im Irak — Live-Temperaturen",
+    "label": "Irak",
+    "metaTitle": "Hitze im Irak — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für den Irak: die heißesten Städte der Mesopotamischen Tiefebene, von Bagdad bis Basra — unter den heißesten der Erde — nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es im Irak gerade in {city} mit {value} °C. In der Mesopotamischen Tiefebene zwischen Euphrat und Tigris — wo Basra zu den heißesten Städten der Erde zählt — führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es im Irak gerade am heißesten — in Bagdad oder in den südlichen Ebenen um Basra? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Bagdad, Basra, Mossul und weitere nach Temperatur."
+  },
+  "heatwave-ireland": {
+    "title": "Hitzewelle in Irland — Live-Temperaturen",
+    "label": "Irland",
+    "metaTitle": "Hitzewelle in Irland — die wärmsten Städte live",
+    "metaDesc": "Live-Wärmeranking für Irland: die wärmsten Städte und Orte von den geschützten Midlands bis zum Südosten, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der wärmste Ort in Irland ist derzeit {city} mit {value} °C. Von den geschützten Midlands bis zum sonnigeren Südosten listet dieses Live-Ranking die {count} wärmsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Irland gerade am wärmsten — in den Midlands oder im Südosten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Dublin, Cork, Limerick, Kilkenny und weitere nach Temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Hitze in Italien — Live-Temperaturen",
+    "label": "Italien",
+    "metaTitle": "Hitze in Italien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Italien: die heißesten Städte von der Po-Ebene bis nach Sizilien und Sardinien, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Italien ist gerade {city} mit {value} °C. Von der schwülen Po-Ebene bis hinunter nach Sizilien und Sardinien listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Italien gerade am heißesten — in der Po-Ebene oder auf den südlichen Inseln? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Rom, Mailand, Neapel, Palermo und weitere nach Temperatur."
+  },
+  "heatwave-japan": {
+    "title": "Hitzewelle in Japan — Live-Temperaturen",
+    "label": "Japan",
+    "metaTitle": "Hitzewelle in Japan — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Japan: die heißesten Städte von den Binnenbecken Honshus bis zur Kanto-Ebene, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Japan ist derzeit {city} mit {value} °C. Von den drückend heißen Binnenbecken Honshus bis zur Kanto-Ebene listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Japan gerade am heißesten — in den Binnenbecken oder auf der Kanto-Ebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Kumagaya und weitere nach Temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hitze in Kuwait — Live-Temperaturen",
+    "label": "Kuwait",
+    "metaTitle": "Hitze in Kuwait — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Kuwait: die heißesten Städte am Kopf des Golfs, unter den heißesten Orten der Erde, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Die höchste Temperatur in Kuwait misst gerade {city} mit {value} °C. Am Kopf des Persischen Golfs — wo die Sommerwerte zu den höchsten weltweit zählen — versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie erbarmungslos ist die Hitze in Kuwait gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kuwait-Stadt, Al-Ahmadi, Hawalli und weitere nach Temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hitze in Liechtenstein — Live-Temperaturen",
+    "label": "Liechtenstein",
+    "metaTitle": "Hitze in Liechtenstein — Live-Temperaturen",
+    "metaDesc": "Live-Hitze-Überblick für Liechtenstein: wie warm es im alpinen Rheintal wird, von Vaduz bis Schaan, stündlich aktualisiert.",
+    "leadCity": "Am wärmsten ist es in Liechtenstein gerade in {city} mit {value} °C. Im geschützten alpinen Rheintal verfolgt dieses Live-Ranking die {count} wärmsten Orte des Fürstentums, stündlich aktualisiert.",
+    "leadEmpty": "Wie warm wird das alpine Rheintal in Liechtenstein? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Vaduz, Schaan, Triesen und weitere nach Temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hitze in Luxemburg — Live-Temperaturen",
+    "label": "Luxemburg",
+    "metaTitle": "Hitze in Luxemburg — die heißesten Orte live",
+    "metaDesc": "Live-Hitze-Ranking für Luxemburg: die heißesten Orte vom Moseltal über die Hauptstadt bis ins Éislek, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "{city} verzeichnet mit {value} °C gerade die höchste Temperatur in Luxemburg. Vom geschützten Moseltal über die Hauptstadt bis ins Éislek listet dieses Live-Ranking die {count} heißesten Orte des Großherzogtums, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Luxemburg gerade am heißesten — im Moseltal oder in der Hauptstadt? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Luxemburg-Stadt, Esch-sur-Alzette, Differdingen und weitere nach Temperatur."
+  },
+  "heatwave-malta": {
+    "title": "Hitzewelle in Malta — Live-Temperaturen",
+    "label": "Malta",
+    "metaTitle": "Hitzewelle in Malta — die heißesten Orte live",
+    "metaDesc": "Live-Hitzeranking für Malta: die heißesten Orte auf den Inseln, wenn der Schirokko aufzieht, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Malta ist derzeit {city} mit {value} °C. Auf den sonnenverbrannten Inseln — besonders wenn der Schirokko aus Afrika heraufweht — listet dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie heiß ist es gerade in Malta, wenn der Schirokko vom Meer heraufzieht? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Valletta, Birkirkara, Mosta, Sliema und weitere nach Temperatur."
+  },
+  "heatwave-mexico": {
+    "title": "Hitzewelle in Mexiko — Live-Temperaturen",
+    "label": "Mexiko",
+    "metaTitle": "Hitzewelle in Mexiko — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Mexiko: die heißesten Städte von der Sonora-Wüste im Norden bis zur Balsas-Senke, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Mexiko ist derzeit {city} mit {value} °C. Von der Sonora-Wüste im Norden bis zur Balsas-Senke listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Mexiko gerade am heißesten — in den nördlichen Wüsten oder im pazifischen Tiefland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mexiko-Stadt, Guadalajara, Monterrey, Mexicali und weitere nach Temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Hitze in Marokko — Live-Temperaturen",
+    "label": "Marokko",
+    "metaTitle": "Hitze in Marokko — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Marokko: die heißesten Städte von der Atlantikküste über den Atlas bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten glüht in Marokko gerade {city} mit {value} °C. Von der Atlantikküste über die Ketten des Atlas bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Marokko gerade am heißesten — an der Atlantikküste oder in den vorgelagerten Sahara-Ebenen? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Marrakesch, Casablanca, Fès und weitere nach Temperatur."
+  },
+  "heatwave-namibia": {
+    "title": "Hitzewelle in Namibia — Live-Temperaturen",
+    "label": "Namibia",
+    "metaTitle": "Hitzewelle in Namibia — die heißesten Orte live",
+    "metaDesc": "Live-Hitzeranking für Namibia: die heißesten Orte von der Küste der Namib-Wüste bis ins Landesinnere der Kalahari, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Namibia ist derzeit {city} mit {value} °C. Zwischen der Namib-Wüste am Atlantik und dem Landesinneren der Kalahari listet dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Namibia gerade am heißesten — an der Wüstenküste oder im Landesinneren der Kalahari? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Windhoek, Walvis Bay, Oshakati und weitere nach Temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Hitze in Oman — Live-Temperaturen",
+    "label": "Oman",
+    "metaTitle": "Hitze in Oman — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Oman: die heißesten Städte von der Batina-Küste über die Wüste im Inneren bis ins Hadschar-Gebirge, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In Oman erreicht gerade {city} mit {value} °C den Spitzenwert. Von der Batina-Küste über die Wüste im Landesinneren bis ins Hadschar-Gebirge versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Oman gerade am heißesten — an der Küste oder in der Wüste im Inneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Maskat, Seeb, Salala, Sohar und weitere nach Temperatur."
+  },
+  "heatwave-pakistan": {
+    "title": "Hitzewelle in Pakistan — Live-Temperaturen",
+    "label": "Pakistan",
+    "metaTitle": "Hitzewelle in Pakistan — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Pakistan: die heißesten Städte von den Ebenen des Sindh bis nach Süd-Punjab, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Pakistan derzeit in {city} bei {value} °C. Von den Ebenen des Sindh — Heimat einiger der höchsten Messwerte der Erde — bis nach Süd-Punjab führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Pakistan gerade am heißesten — im Sindh oder in Süd-Punjab? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jacobabad, Sibi, Multan, Karatschi und weitere nach Temperatur."
+  },
+  "heatwave-peru": {
+    "title": "Hitzewelle in Peru — Live-Temperaturen",
+    "label": "Peru",
+    "metaTitle": "Hitzewelle in Peru — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Peru: die heißesten Städte von der Wüstenküste im Norden bis zum Amazonas-Regenwald, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Peru ist derzeit {city} mit {value} °C. Von der nördlichen Wüstenküste bis zur Selva des Amazonas listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Peru gerade am heißesten — an der Nordküste oder im Amazonasgebiet? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lima, Piura, Trujillo, Iquitos und weitere nach Temperatur."
+  },
+  "heatwave-philippines": {
+    "title": "Hitzewelle auf den Philippinen — Live-Temperaturen",
+    "label": "Philippinen",
+    "metaTitle": "Hitzewelle auf den Philippinen — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für die Philippinen: die heißesten Städte auf Luzon, den Visayas und Mindanao, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es auf den Philippinen derzeit in {city} bei {value} °C. Über die zentralen Ebenen von Luzon, die Visayas und Mindanao hinweg führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es auf den Philippinen gerade am heißesten — in den Ebenen von Luzon oder auf Mindanao? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manila, Tuguegarao, Cebu, Davao und weitere nach Temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Hitze in Portugal — Live-Temperaturen",
+    "label": "Portugal",
+    "metaTitle": "Hitze in Portugal — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Portugal: die heißesten Städte von den Ebenen des Alentejo über die Algarve bis ins Landesinnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Portugal gerade in {city} mit {value} °C. Von den ausgedörrten Ebenen des Alentejo über die Algarve bis ins Landesinnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Portugal gerade am heißesten — im Alentejo-Hinterland oder an der Algarve? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Lissabon, Évora, Beja, Faro und weitere nach Temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Hitze in Katar — Live-Temperaturen",
+    "label": "Katar",
+    "metaTitle": "Hitze in Katar — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Katar: die heißesten Städte der Golfhalbinsel, von Doha bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "{city} ist mit {value} °C derzeit der heißeste Ort in Katar. Von Doha an der Golfküste bis ins Wüsteninnere listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Katar gerade am heißesten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Doha, Al-Rayyan, Al-Wakra und weitere nach Temperatur."
+  },
+  "heatwave-russia": {
+    "title": "Hitzewelle in Russland — Live-Temperaturen",
+    "label": "Russland",
+    "metaTitle": "Hitzewelle in Russland — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Russland: die heißesten Städte von der südlichen Steppe an Wolga und Don bis ins Landesinnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Russland ist derzeit {city} mit {value} °C. Von der südlichen Steppe entlang von Wolga und Don bis ins kontinentale Landesinnere listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Russland gerade am heißesten — in der südlichen Steppe oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Moskau, Wolgograd, Rostow am Don, Astrachan und weitere nach Temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hitze in Saudi-Arabien — Live-Temperaturen",
+    "label": "Saudi-Arabien",
+    "metaTitle": "Hitze in Saudi-Arabien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Saudi-Arabien: die heißesten Städte von der Küste am Roten Meer über die arabische Wüste bis Riad, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Saudi-Arabien ist gerade {city} mit {value} °C. Von der Küste am Roten Meer über die arabische Wüste bis nach Riad führt dieses Live-Ranking die {count} heißesten Städte des Königreichs auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Saudi-Arabien gerade am heißesten — an der Küste des Roten Meeres oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Riad, Dschidda, Mekka und weitere nach Temperatur."
+  },
+  "heatwave-south-africa": {
+    "title": "Hitzewelle in Südafrika — Live-Temperaturen",
+    "label": "Südafrika",
+    "metaTitle": "Hitzewelle in Südafrika — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Südafrika: die heißesten Städte vom Nordkap und dem Lowveld in Limpopo bis zum Highveld, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Südafrika ist derzeit {city} mit {value} °C. Vom Nordkap und dem Lowveld in Limpopo bis zum Hochland des Highveld listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Südafrika gerade am heißesten — am Nordkap oder im Lowveld von Limpopo? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Johannesburg, Pretoria, Durban, Polokwane und weitere nach Temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Hitze in Spanien — Live-Temperaturen",
+    "label": "Spanien",
+    "metaTitle": "Hitze in Spanien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Spanien: die heißesten Städte vom andalusischen Guadalquivir-Tal bis zur zentralen Meseta, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In Spanien führt gerade {city} mit {value} °C das Feld an. Vom andalusischen Guadalquivir-Tal — einem der heißesten Winkel Europas — bis zur zentralen Meseta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Spanien gerade am heißesten — im andalusischen Guadalquivir-Tal oder auf der zentralen Hochebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Córdoba, Madrid und weitere nach Temperatur."
   },
   "heatwave-switzerland": {
     "title": "Hitze in der Schweiz — Live-Temperaturen",
@@ -151,12 +575,476 @@
     "leadCity": "Der heißeste Ort in der Schweiz ist gerade {city} mit {value} °C. Vom sonnenverwöhnten Tessin südlich der Alpen bis ins Rhonetal und Rheintal listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
     "leadEmpty": "Wo ist es in der Schweiz gerade am heißesten — im Tessin südlich der Alpen oder im Rhonetal? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Genf, Zürich, Basel, Lugano und weitere nach Temperatur."
   },
-  "heatwave-liechtenstein": {
-    "title": "Hitze in Liechtenstein — Live-Temperaturen",
-    "label": "Liechtenstein",
-    "metaTitle": "Hitze in Liechtenstein — Live-Temperaturen",
-    "metaDesc": "Live-Hitze-Überblick für Liechtenstein: wie warm es im alpinen Rheintal wird, von Vaduz bis Schaan, stündlich aktualisiert.",
-    "leadCity": "Am wärmsten ist es in Liechtenstein gerade in {city} mit {value} °C. Im geschützten alpinen Rheintal verfolgt dieses Live-Ranking die {count} wärmsten Orte des Fürstentums, stündlich aktualisiert.",
-    "leadEmpty": "Wie warm wird das alpine Rheintal in Liechtenstein? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Vaduz, Schaan, Triesen und weitere nach Temperatur."
+  "heatwave-thailand": {
+    "title": "Hitzewelle in Thailand — Live-Temperaturen",
+    "label": "Thailand",
+    "metaTitle": "Hitzewelle in Thailand — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Thailand: die heißesten Städte von der zentralen Ebene bis in den Norden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Thailand derzeit in {city} bei {value} °C. Von der zentralen Ebene bis zu den nördlichen Tälern führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Thailand gerade am heißesten — in der zentralen Ebene oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bangkok, Nakhon Ratchasima, Udon Thani, Lampang und weitere nach Temperatur."
+  },
+  "heatwave-tunisia": {
+    "title": "Hitze in Tunesien — Live-Temperaturen",
+    "label": "Tunesien",
+    "metaTitle": "Hitze in Tunesien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Tunesien: die heißesten Städte von der Mittelmeerküste bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Tunesien gerade in {city} mit {value} °C. Von der Mittelmeerküste bis an den Rand der Sahara führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Tunesien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tunis, Sfax, Sousse und weitere nach Temperatur."
+  },
+  "heatwave-turkey": {
+    "title": "Hitzewelle in der Türkei — Live-Temperaturen",
+    "label": "Türkei",
+    "metaTitle": "Hitzewelle in der Türkei — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für die Türkei: die heißesten Städte vom Becken Südostanatoliens bis zur Ägäis, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in der Türkei ist derzeit {city} mit {value} °C. Vom Becken Südostanatoliens bis zur Ägäis- und Mittelmeerküste listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in der Türkei gerade am heißesten — im Südosten oder an der Ägäis? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Istanbul, Ankara, Izmir, Şanlıurfa und weitere nach Temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Hitze in den VAE — Live-Temperaturen",
+    "label": "Vereinigte Arabische Emirate",
+    "metaTitle": "Hitze in den VAE — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für die Vereinigten Arabischen Emirate: die heißesten Städte von der Golfküste bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in den VAE ist gerade {city} mit {value} °C. Von der schwülen Golfküste bis ins Wüsteninnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in den VAE gerade am heißesten — an der schwülen Küste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Sharjah, Al Ain und weitere nach Temperatur."
+  },
+  "heatwave-uk": {
+    "title": "Hitzewelle im Vereinigten Königreich — Live-Temperaturen",
+    "label": "Vereinigtes Königreich",
+    "metaTitle": "Hitzewelle im Vereinigten Königreich — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für das Vereinigte Königreich: die heißesten Städte vom Südosten Englands nordwärts, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort im Vereinigten Königreich ist derzeit {city} mit {value} °C. Vom Südosten Englands, wo die britische Hitze ihren Höhepunkt erreicht, nordwärts durchs Land listet dieses Live-Ranking die {count} heißesten Städte, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es im Vereinigten Königreich gerade am heißesten — im Südosten oder in den Midlands? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking London, Birmingham, Manchester, Cardiff und weitere nach Temperatur."
+  },
+  "heatwave-usa": {
+    "title": "Hitzewelle in den USA — Live-Temperaturen",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Hitzewelle in den USA — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für die Vereinigten Staaten: die heißesten Städte vom Wüsten-Südwesten bis zu den südlichen Plains, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in den USA ist derzeit {city} mit {value} °C. Vom Wüsten-Südwesten und dem Death Valley bis zu den südlichen Plains listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in den USA gerade am heißesten — im Wüsten-Südwesten oder in den südlichen Plains? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Phoenix, Las Vegas, Dallas, Sacramento und weitere nach Temperatur."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Hitzewelle in Simbabwe — Live-Temperaturen",
+    "label": "Simbabwe",
+    "metaTitle": "Hitzewelle in Simbabwe — die heißesten Städte live",
+    "metaDesc": "Live-Hitzeranking für Simbabwe: die heißesten Städte vom Lowveld des Sambesi-Tals bis zum Highveld, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Simbabwe ist derzeit {city} mit {value} °C. Vom Sambesi-Tal und dem südlichen Lowveld hinauf zum Highveld listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Simbabwe gerade am heißesten — im Lowveld des Sambesi oder auf dem Highveld? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Harare, Bulawayo, Mutare und weitere nach Temperatur."
+  },
+  "heavy-rain-brazil": {
+    "title": "Starkregen in Brasilien — Live-Tracker",
+    "label": "Brasilien",
+    "metaTitle": "Starkregen in Brasilien — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für Brasilien: wo tropische Wolkenbrüche gerade am stärksten sind, vom Amazonas bis zur Südküste, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen in Brasilien fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Vom Amazonasbecken bis zur regennassen Südküste listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es in Brasilien gerade am stärksten — am Amazonas oder an der Südküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Belém, Manaus, Rio de Janeiro, Blumenau und weitere nach Niederschlag."
+  },
+  "heavy-rain-india": {
+    "title": "Starkregen in Indien — Live-Tracker",
+    "label": "Indien",
+    "metaTitle": "Starkregen in Indien — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für Indien: wo der Monsun gerade am stärksten niederprasselt, von den Westghats bis in den Nordosten, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen in Indien fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Von den Westghats bis zum monsungetränkten Nordosten listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es in Indien gerade am stärksten — in den Westghats oder im Nordosten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mumbai, Kochi, Guwahati, Kolkata und weitere nach Niederschlag."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Starkregen in Indonesien — Live-Tracker",
+    "label": "Indonesien",
+    "metaTitle": "Starkregen in Indonesien — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für Indonesien: wo tropische Wolkenbrüche gerade am stärksten sind, über Java, Sumatra und darüber hinaus, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen in Indonesien fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Über Java, Sumatra und den tropischen Gürtel des Archipels hinweg listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es in Indonesien gerade am stärksten — auf Java oder Sumatra? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakarta, Bandung, Medan, Surabaya und weitere nach Niederschlag."
+  },
+  "heavy-rain-japan": {
+    "title": "Starkregen in Japan — Live-Tracker",
+    "label": "Japan",
+    "metaTitle": "Starkregen in Japan — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für Japan: wo die Baiu-Front und Taifunregen gerade am stärksten sind, von Kyushu nordwärts, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen in Japan fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Wenn die Baiu-Regenfront und vorüberziehende Taifune den Archipel durchnässen, listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es in Japan gerade am stärksten — auf Kyushu oder an der Pazifikküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Fukuoka, Kagoshima und weitere nach Niederschlag."
+  },
+  "heavy-rain-philippines": {
+    "title": "Starkregen auf den Philippinen — Live-Tracker",
+    "label": "Philippinen",
+    "metaTitle": "Starkregen auf den Philippinen — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für die Philippinen: wo Monsun- und Taifunregen gerade am stärksten sind, über die Inseln hinweg, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen auf den Philippinen fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Wenn der Habagat-Monsun und vorüberziehende Taifune die Inseln durchnässen, listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es auf den Philippinen gerade am stärksten — auf Luzon oder den Visayas? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manila, Baguio, Cebu, Davao und weitere nach Niederschlag."
+  },
+  "heavy-rain-uk": {
+    "title": "Starkregen im Vereinigten Königreich — Live-Tracker",
+    "label": "Vereinigtes Königreich",
+    "metaTitle": "Starkregen im Vereinigten Königreich — wo es gerade am stärksten schüttet",
+    "metaDesc": "Live-Regenranking für das Vereinigte Königreich: wo atlantische Fronten gerade den meisten Regen abladen, von den westlichen Hügeln ostwärts, stündlich aktualisiert.",
+    "leadCity": "Der stärkste Regen im Vereinigten Königreich fällt derzeit in {city}, mit {value} mm im Nowcast-Zeitfenster. Wenn atlantische Fronten sich an den westlichen Hügeln stauen, listet dieses Live-Ranking die {count} regenreichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo regnet es im Vereinigten Königreich gerade am stärksten — in den westlichen Hügeln oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Cardiff, Manchester, Glasgow, Belfast und weitere nach Niederschlag."
+  },
+  "mugginess-india": {
+    "title": "Schwüle in Indien — Live-Feuchte-Ranking",
+    "label": "Indien",
+    "metaTitle": "Schwüle in Indien — wo die Luft live am drückendsten ist",
+    "metaDesc": "Live-Schwüleranking für Indien: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, entlang der Küsten und der Gangesebene, stündlich aktualisiert.",
+    "leadCity": "Am schwülsten ist es in Indien derzeit in {city}, mit einem Taupunkt von {value} °C. Durch die Monsunfeuchte entlang der Küsten und der Gangesebene hindurch führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Indien gerade am schwülsten — an den Küsten oder in der Gangesebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Mumbai, Kolkata, Chennai, Kochi und weitere nach Taupunkt."
+  },
+  "mugginess-japan": {
+    "title": "Schwüle in Japan — Live-Feuchte-Ranking",
+    "label": "Japan",
+    "metaTitle": "Schwüle in Japan — wo die Luft live am drückendsten ist",
+    "metaDesc": "Live-Schwüleranking für Japan: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, stündlich aktualisiert.",
+    "leadCity": "Am schwülsten ist es in Japan derzeit in {city}, mit einem Taupunkt von {value} °C. Durch den klebrigen japanischen Sommer hindurch führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Japan gerade am schwülsten — in der Kanto-Ebene oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach Taupunkt."
+  },
+  "mugginess-thailand": {
+    "title": "Schwüle in Thailand — Live-Feuchte-Ranking",
+    "label": "Thailand",
+    "metaTitle": "Schwüle in Thailand — wo die Luft live am drückendsten ist",
+    "metaDesc": "Live-Schwüleranking für Thailand: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, von Bangkok bis in den Süden, stündlich aktualisiert.",
+    "leadCity": "Am schwülsten ist es in Thailand derzeit in {city}, mit einem Taupunkt von {value} °C. In der klebrigen Tropenluft von Bangkok bis in den Süden führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Thailand gerade am schwülsten — in Bangkok oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bangkok, Nonthaburi, Hat Yai, Pattaya und weitere nach Taupunkt."
+  },
+  "mugginess-usa": {
+    "title": "Schwüle in den USA — Live-Feuchte-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Schwüle in den USA — wo die Luft live am drückendsten ist",
+    "metaDesc": "Live-Schwüleranking für die Vereinigten Staaten: wo sich die Luft gerade am drückendsten anfühlt, nach Taupunkt, von der Golfküste ausgehend, stündlich aktualisiert.",
+    "leadCity": "Am schwülsten ist es in den USA derzeit in {city}, mit einem Taupunkt von {value} °C. Von der Golfküste bis in den feuchten Mittleren Westen führt dieses Live-Ranking die {count} Städte auf, in denen die Luft am drückendsten ist, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in den USA gerade am schwülsten — an der Golfküste oder im Mittleren Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Houston, New Orleans, Miami, Chicago und weitere nach Taupunkt."
+  },
+  "pollen-france": {
+    "title": "Pollen in Frankreich — Live-Allergieranking",
+    "label": "Frankreich",
+    "metaTitle": "Pollen in Frankreich — wo die Belastung am höchsten ist, live",
+    "metaDesc": "Live-Pollenranking für Frankreich: wo die Allergiebelastung gerade am höchsten ist, vom Rhônetal ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die höchste Pollenbelastung in Frankreich herrscht derzeit in {city}, bei {value} Pollen/m³. Vom Rhônetal bis in den Südwesten listet dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Pollenbelastung in Frankreich gerade am höchsten — im Rhônetal oder im Südwesten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Lyon, Bordeaux, Toulouse, Paris und weitere nach Pollenzahl."
+  },
+  "pollen-japan": {
+    "title": "Pollen in Japan — Live-Allergie-Ranking",
+    "label": "Japan",
+    "metaTitle": "Pollen in Japan — wo die Belastung live am höchsten ist",
+    "metaDesc": "Live-Pollenranking für Japan: wo die Heuschnupfen-Belastung gerade am höchsten ist, wenn Zedern- und Zypressenpollen ihren Höhepunkt erreichen, stündlich aktualisiert.",
+    "leadCity": "Die höchste Pollenbelastung in Japan herrscht derzeit in {city}, bei {value} Pollen/m³. Während Sugi- (Zeder) und Hinoki-Pollen (Zypresse) das Land überziehen, führt dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Pollenbelastung in Japan gerade am schlimmsten — in Kanto oder im Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tokio, Osaka, Nagoya, Fukuoka und weitere nach Pollenkonzentration."
+  },
+  "pollen-uk": {
+    "title": "Pollen im Vereinigten Königreich — Live-Allergie-Ranking",
+    "label": "Vereinigtes Königreich",
+    "metaTitle": "Pollen im Vereinigten Königreich — wo die Belastung live am höchsten ist",
+    "metaDesc": "Live-Pollenranking für das Vereinigte Königreich: wo die Heuschnupfen-Belastung gerade am höchsten ist, stündlich aktualisiert.",
+    "leadCity": "Die höchste Pollenbelastung im Vereinigten Königreich herrscht derzeit in {city}, bei {value} Pollen/m³. Während der Gräserpollenflug landesweit seinen Höhepunkt erreicht, führt dieses Live-Ranking die {count} Städte mit der stärksten Heuschnupfen-Belastung auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Pollenbelastung im Vereinigten Königreich gerade am schlimmsten — im Süden oder in den Midlands? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking London, Birmingham, Bristol, Nottingham und weitere nach Pollenkonzentration."
+  },
+  "pollen-usa": {
+    "title": "Pollen in den USA — Live-Allergie-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Pollen in den USA — wo die Belastung live am höchsten ist",
+    "metaDesc": "Live-Pollenranking für die Vereinigten Staaten: wo die Allergiebelastung gerade am höchsten ist, vom Süden bis zum Mittleren Westen, stündlich aktualisiert.",
+    "leadCity": "Die höchste Pollenbelastung in den USA herrscht derzeit in {city}, bei {value} Pollen/m³. Während Baum-, Gräser- und Ambrosiapollen vom Süden bis zum Mittleren Westen ihren Höhepunkt erreichen, führt dieses Live-Ranking die {count} Städte mit der stärksten Pollenbelastung auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die Pollenbelastung in den USA gerade am schlimmsten — im Süden oder im Mittleren Westen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Atlanta, Dallas, Houston, Kansas City und weitere nach Pollenkonzentration."
+  },
+  "sea-temperature-croatia": {
+    "title": "Wassertemperatur in Kroatien — Live-Ranking",
+    "label": "Kroatien",
+    "metaTitle": "Wassertemperatur in Kroatien — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Kroatien: wo das Badewasser der Adria gerade am wärmsten ist, von Istrien bis Dalmatien, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Badewasser in Kroatien gibt es derzeit in {city}, bei {value}°C. Entlang der Adria von Istrien bis Dalmatien führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist das Meer in Kroatien gerade am wärmsten — in Istrien oder in Dalmatien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Split, Dubrovnik, Zadar, Rijeka und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-greece": {
+    "title": "Wassertemperatur in Griechenland — Live-Ranking",
+    "label": "Griechenland",
+    "metaTitle": "Wassertemperatur in Griechenland — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Griechenland: wo das Badewasser gerade am wärmsten ist, über die Ägäis und das Ionische Meer, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Badewasser in Griechenland gibt es derzeit in {city}, bei {value}°C. Über die Ägäis und die Ionischen Inseln hinweg führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist das Meer in Griechenland gerade am wärmsten — in der Ägäis oder im Ionischen Meer? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Heraklion, Rhodos und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-italy": {
+    "title": "Wassertemperatur in Italien — Live-Ranking",
+    "label": "Italien",
+    "metaTitle": "Wassertemperatur in Italien — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Italien: wo das Badewasser gerade am wärmsten ist, von der Adria bis Sizilien und Sardinien, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Badewasser in Italien gibt es derzeit in {city}, bei {value}°C. Von der Adria bis zu den Küsten Siziliens und Sardiniens führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist das Meer in Italien gerade am wärmsten — an der Adria oder rund um die Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Neapel, Palermo, Bari, Cagliari und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-spain": {
+    "title": "Wassertemperatur in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Wassertemperatur in Spanien — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für Spanien: wo das Badewasser gerade am wärmsten ist, vom Mittelmeer bis zu den Kanaren, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Badewasser in Spanien gibt es derzeit in {city}, bei {value}°C. Von der Mittelmeerküste bis zu den Kanarischen Inseln führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist das Meer in Spanien gerade am wärmsten — am Mittelmeer oder auf den Kanaren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Málaga, Valencia, Palma, Las Palmas und weitere nach Wassertemperatur."
+  },
+  "sea-temperature-turkey": {
+    "title": "Wassertemperatur in der Türkei — Live-Ranking",
+    "label": "Türkei",
+    "metaTitle": "Wassertemperatur in der Türkei — das wärmste Badewasser live",
+    "metaDesc": "Live-Wassertemperatur-Ranking für die Türkei: wo das Badewasser gerade am wärmsten ist, von der Ägäis bis zur Mittelmeerküste, stündlich aktualisiert.",
+    "leadCity": "Das wärmste Badewasser in der Türkei gibt es derzeit in {city}, bei {value}°C. Entlang der Ägäis und der türkisfarbenen Mittelmeerküste führt dieses Live-Ranking die {count} Küstenorte mit dem wärmsten Meer auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist das Meer in der Türkei gerade am wärmsten — an der Ägäis oder an der Mittelmeerküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Antalya, Izmir, Bodrum, Mersin und weitere nach Wassertemperatur."
+  },
+  "snow-austria": {
+    "title": "Neuschnee in Österreich — Live-Ranking",
+    "label": "Österreich",
+    "metaTitle": "Neuschnee in Österreich — die schneereichsten Orte live",
+    "metaDesc": "Live-Schneeranking für Österreich: wo gerade der meiste Neuschnee in Tirol und den Alpen fällt, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Österreich gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Vom Arlberg und Tirol bis zu den Tauern listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Österreich gerade der meiste Schnee — am Arlberg oder in den Tauern? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Innsbruck, St. Anton, Sölden, Lienz und weitere nach Neuschnee."
+  },
+  "snow-canada": {
+    "title": "Neuschnee in Kanada — Live-Ranking",
+    "label": "Kanada",
+    "metaTitle": "Neuschnee in Kanada — die schneereichsten Städte live",
+    "metaDesc": "Live-Schneeranking für Kanada: wo gerade der meiste Neuschnee fällt, von den Rocky Mountains bis zum Schneegürtel Québecs, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Kanada gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den Rocky Mountains British Columbias bis zum Schneegürtel Québecs listet dieses Live-Ranking die {count} schneereichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Kanada gerade der meiste Schnee — in den Rocky Mountains oder im Schneegürtel Québecs? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Québec, St. John's, Sudbury, Whistler und weitere nach Neuschnee."
+  },
+  "snow-finland": {
+    "title": "Neuschnee in Finnland — Live-Ranking",
+    "label": "Finnland",
+    "metaTitle": "Neuschnee in Finnland — die schneereichsten Orte live",
+    "metaDesc": "Live-Schneeranking für Finnland: wo gerade der meiste Neuschnee fällt, von Lappland südwärts, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Finnland gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den Fjells Lapplands südwärts listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Finnland gerade der meiste Schnee — in Lappland oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Levi, Kuusamo, Rovaniemi, Kajaani und weitere nach Neuschnee."
+  },
+  "snow-japan": {
+    "title": "Neuschnee in Japan — Live-Ranking",
+    "label": "Japan",
+    "metaTitle": "Neuschnee in Japan — die schneereichsten Städte live",
+    "metaDesc": "Live-Schneeranking für Japan: wo gerade der meiste Neuschnee fällt, von Hokkaido bis zur Küste am Japanischen Meer, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Japan gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Vom Pulverschnee Hokkaidos bis zum Schneegürtel am Japanischen Meer listet dieses Live-Ranking die {count} schneereichsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Japan gerade der meiste Schnee — auf Hokkaido oder an der Küste des Japanischen Meeres? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sapporo, Aomori, Niigata, Nagano und weitere nach Neuschnee."
+  },
+  "snow-norway": {
+    "title": "Neuschnee in Norwegen — Live-Ranking",
+    "label": "Norwegen",
+    "metaTitle": "Neuschnee in Norwegen — die schneereichsten Orte live",
+    "metaDesc": "Live-Schneeranking für Norwegen: wo gerade der meiste Neuschnee fällt, von den westlichen Bergen bis in den hohen Norden, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Norwegen gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den westlichen Bergen bis in den hohen Norden listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Norwegen gerade der meiste Schnee — in den Bergen oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tromsø, Lillehammer, Bodø, Røros und weitere nach Neuschnee."
+  },
+  "snow-russia": {
+    "title": "Neuschnee in Russland — Live-Ranking",
+    "label": "Russland",
+    "metaTitle": "Neuschnee in Russland — die schneereichsten Städte live",
+    "metaDesc": "Live-Schneeranking für Russland: wo gerade der meiste Neuschnee fällt, von der osteuropäischen Ebene bis nach Sibirien, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Russland gibt es derzeit in {city}, mit {value} cm im Lauf der kommenden Woche erwartet. Von der osteuropäischen Ebene bis zum Ural und nach Sibirien führt dieses Live-Ranking die {count} schneereichsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Russland gerade der meiste Schnee — in der osteuropäischen Ebene oder in Sibirien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Moskau, Jekaterinburg, Nowosibirsk, Murmansk und weitere nach Neuschnee."
+  },
+  "snow-sweden": {
+    "title": "Neuschnee in Schweden — Live-Ranking",
+    "label": "Schweden",
+    "metaTitle": "Neuschnee in Schweden — die schneereichsten Orte live",
+    "metaDesc": "Live-Schneeranking für Schweden: wo gerade der meiste Neuschnee fällt, von den Fjells Norrlands bis in den Süden, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in Schweden gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. Von den Fjells Norrlands südwärts listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in Schweden gerade der meiste Schnee — in den Fjells Norrlands oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kiruna, Östersund, Åre, Umeå und weitere nach Neuschnee."
+  },
+  "snow-switzerland": {
+    "title": "Neuschnee in der Schweiz — Live-Ranking",
+    "label": "Schweiz",
+    "metaTitle": "Neuschnee in der Schweiz — die schneereichsten Orte live",
+    "metaDesc": "Live-Schneeranking für die Schweiz: wo gerade der meiste Neuschnee in den Alpen fällt, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in der Schweiz gibt es derzeit in {city}, mit {value} cm in der kommenden Woche. In den Schweizer Alpen vom Wallis bis Graubünden listet dieses Live-Ranking die {count} schneereichsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in der Schweiz gerade der meiste Schnee — im Wallis oder in Graubünden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Davos, Zermatt, St. Moritz, Andermatt und weitere nach Neuschnee."
+  },
+  "snow-usa": {
+    "title": "Neuschnee in den USA — Live-Ranking",
+    "label": "Vereinigte Staaten",
+    "metaTitle": "Neuschnee in den USA — die schneereichsten Städte live",
+    "metaDesc": "Live-Schneeranking für die Vereinigten Staaten: wo gerade der meiste Neuschnee fällt, von den Rocky Mountains bis zum Schneegürtel der Großen Seen, stündlich aktualisiert.",
+    "leadCity": "Den meisten Neuschnee in den USA gibt es derzeit in {city}, mit {value} cm im Lauf der kommenden Woche erwartet. Von den Colorado Rockies bis zum Schneegürtel der Großen Seen führt dieses Live-Ranking die {count} schneereichsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo fällt in den USA gerade der meiste Schnee — in den Rocky Mountains oder im Schneegürtel der Großen Seen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Denver, Buffalo, Syracuse, Salt Lake City und weitere nach Neuschnee."
+  },
+  "storm-australia": {
+    "title": "Stürme in Australien — Live-Wind & Regen",
+    "label": "Australien",
+    "metaTitle": "Stürme in Australien — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Australien: die windigsten Städte, während Ostküstentiefs und tropische Wirbelstürme durchziehen, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Australien derzeit in {city} bei {value} km/h. Während Ostküstentiefs und tropische Wirbelstürme durchziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Australien gerade — im tropischen Norden oder an der Südküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Cairns, Darwin, Melbourne, Hobart und weitere nach Windgeschwindigkeit."
+  },
+  "storm-france": {
+    "title": "Stürme in Frankreich — Live-Wind und -Regen",
+    "label": "Frankreich",
+    "metaTitle": "Stürme in Frankreich — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Frankreich: die windigsten Städte von der Atlantikküste bis zum Mistral-Korridor der Rhône, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort in Frankreich ist derzeit {city} mit {value} km/h. Von der Atlantikküste bis zum Mistral-Korridor des Rhônetals listet dieses Live-Ranking die {count} windigsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Frankreich gerade — an der Atlantikküste oder beim Mistral im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Brest, Marseille, Nantes, Lille und weitere nach Windgeschwindigkeit."
+  },
+  "storm-greece": {
+    "title": "Stürme in Griechenland — Live-Wind & Regen",
+    "label": "Griechenland",
+    "metaTitle": "Stürme in Griechenland — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Griechenland: die windigsten Städte, während der Meltemi über die Ägäis braust, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Griechenland derzeit in {city} bei {value} km/h. Während der Meltemi über die Ägäis und die Kykladen braust, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Griechenland gerade — auf den Ägäisinseln oder auf dem Festland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Mykonos, Heraklion, Rhodos und weitere nach Windgeschwindigkeit."
+  },
+  "storm-iceland": {
+    "title": "Stürme in Island — Live-Wind und -Regen",
+    "label": "Island",
+    "metaTitle": "Stürme in Island — die windigsten Orte live",
+    "metaDesc": "Live-Windranking für Island: die windigsten Orte, wenn tiefe Nordatlantiktiefs Küsten und Hochland peitschen, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort in Island ist derzeit {city} mit {value} km/h. Wenn tiefe Nordatlantiktiefs Küsten und Hochland peitschen, listet dieses Live-Ranking die {count} windigsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Island gerade — an der exponierten Südküste oder im Hochland? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Reykjavík, Akureyri, Vík, Höfn und weitere nach Windgeschwindigkeit."
+  },
+  "storm-ireland": {
+    "title": "Stürme in Irland — Live-Wind und -Regen",
+    "label": "Irland",
+    "metaTitle": "Stürme in Irland — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Irland: die windigsten Städte und Orte, wenn atlantische Fronten von der Westküste hereinrollen, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort in Irland ist derzeit {city} mit {value} km/h. Wenn atlantische Fronten von der Westküste hereinrollen, listet dieses Live-Ranking die {count} windigsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Irland gerade — an der Atlantikküste im Westen oder im Osten? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Galway, Cork, Limerick, Dublin und weitere nach Windgeschwindigkeit."
+  },
+  "storm-italy": {
+    "title": "Stürme in Italien — Live-Wind & Regen",
+    "label": "Italien",
+    "metaTitle": "Stürme in Italien — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Italien: die windigsten Städte von der ligurischen Küste bis in den Süden, wenn Tramontana und Libeccio wehen, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Italien derzeit in {city} bei {value} km/h. Wenn Tramontana und Libeccio von der ligurischen Küste bis in den Süden fegen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Italien gerade — an der Nordwestküste oder im Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Genua, Triest, Cagliari, Bari und weitere nach Windgeschwindigkeit."
+  },
+  "storm-japan": {
+    "title": "Stürme & Taifune in Japan — Live-Wind & Regen",
+    "label": "Japan",
+    "metaTitle": "Stürme in Japan — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Japan: die windigsten Städte, während Taifune und saisonale Fronten den Archipel hinaufziehen, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Japan derzeit in {city} bei {value} km/h. Während Taifune und saisonale Fronten den Archipel hinaufziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Japan gerade — auf Okinawa und Kyushu oder an der Pazifikküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Naha, Kagoshima, Tokio, Osaka und weitere nach Windgeschwindigkeit."
+  },
+  "storm-netherlands": {
+    "title": "Stürme in den Niederlanden — Live-Wind und -Regen",
+    "label": "Niederlande",
+    "metaTitle": "Stürme in den Niederlanden — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für die Niederlande: die windigsten Städte, wenn Nordseestürme über das flache, exponierte Land fegen, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort in den Niederlanden ist derzeit {city} mit {value} km/h. Wenn Nordseestürme über das flache, exponierte Land fegen, listet dieses Live-Ranking die {count} windigsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in den Niederlanden gerade — an der Küste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Rotterdam, Den Haag, Amsterdam, Groningen und weitere nach Windgeschwindigkeit."
+  },
+  "storm-norway": {
+    "title": "Stürme in Norwegen — Live-Wind und -Regen",
+    "label": "Norwegen",
+    "metaTitle": "Stürme in Norwegen — die windigsten Orte live",
+    "metaDesc": "Live-Windranking für Norwegen: die windigsten Orte, wenn atlantische Stürme auf die Westküste und die Berge treffen, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort in Norwegen ist derzeit {city} mit {value} km/h. Wenn atlantische Stürme auf die Westküste und die Berge treffen, listet dieses Live-Ranking die {count} windigsten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Norwegen gerade — an der Westküste oder in den Bergen? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Bergen, Ålesund, Bodø, Stavanger und weitere nach Windgeschwindigkeit."
+  },
+  "storm-portugal": {
+    "title": "Stürme in Portugal — Live-Wind & Regen",
+    "label": "Portugal",
+    "metaTitle": "Stürme in Portugal — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Portugal: die windigsten Städte, während Atlantiktiefs die Küste überziehen, vom Norden bis zur Algarve, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Portugal derzeit in {city} bei {value} km/h. Während Atlantiktiefs entlang der Küste vom Norden bis zur Algarve hereinziehen, führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Portugal gerade — im atlantischen Norden oder an der Algarve? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Porto, Lissabon, Sagres, Faro und weitere nach Windgeschwindigkeit."
+  },
+  "storm-spain": {
+    "title": "Stürme in Spanien — Live-Wind & Regen",
+    "label": "Spanien",
+    "metaTitle": "Stürme in Spanien — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für Spanien: die windigsten Städte vom atlantischen Nordwesten bis zur Straße von Gibraltar und zum Mittelmeer, stündlich aktualisiert.",
+    "leadCity": "Am windigsten ist es in Spanien derzeit in {city} bei {value} km/h. Vom atlantischen Nordwesten bis zur Düse der Straße von Gibraltar führt dieses Live-Ranking die {count} windigsten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es in Spanien gerade — in Galicien oder an der Straße von Gibraltar? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking A Coruña, Bilbao, Tarifa, Barcelona und weitere nach Windgeschwindigkeit."
+  },
+  "storm-uk": {
+    "title": "Stürme im Vereinigten Königreich — Live-Wind und -Regen",
+    "label": "Vereinigtes Königreich",
+    "metaTitle": "Stürme im Vereinigten Königreich — die windigsten Städte live",
+    "metaDesc": "Live-Windranking für das Vereinigte Königreich: die windigsten Städte, wenn atlantische Tiefs durchziehen, von der exponierten Westküste landeinwärts, stündlich aktualisiert.",
+    "leadCity": "Der windigste Ort im Vereinigten Königreich ist derzeit {city} mit {value} km/h. Wenn atlantische Tiefdruckgebiete von Westen hereinziehen, listet dieses Live-Ranking die {count} windigsten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie stürmisch ist es im Vereinigten Königreich gerade — an der exponierten Westküste oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Glasgow, Belfast, Plymouth, Aberdeen und weitere nach Windgeschwindigkeit."
+  },
+  "sunshine-hours-australia": {
+    "title": "Sonnenschein in Australien — Live-Ranking",
+    "label": "Australien",
+    "metaTitle": "Sonnenschein in Australien — die sonnigsten Städte live",
+    "metaDesc": "Live-Sonnenschein-Ranking für Australien: wo die Sonne heute am längsten geschienen hat, vom Landesinneren bis zu den Küsten, stündlich aktualisiert.",
+    "leadCity": "Am sonnigsten ist es in Australien heute in {city}, mit {value} Std. Sonnenschein. Vom sonnendurchfluteten Landesinneren bis zu den Küsten führt dieses Live-Ranking die {count} sonnigsten Städte des heutigen Tages auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Australien heute am sonnigsten — im Landesinneren oder an der Küste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Perth, Adelaide, Alice Springs, Brisbane und weitere nach Sonnenstunden."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Sonnenschein in Ägypten — Live-Ranking",
+    "label": "Ägypten",
+    "metaTitle": "Sonnenschein in Ägypten — die sonnigsten Städte live",
+    "metaDesc": "Live-Sonnenschein-Ranking für Ägypten: wo die Sonne heute am längsten geschienen hat, entlang des Nils und in der Wüste, stündlich aktualisiert.",
+    "leadCity": "Am sonnigsten ist es in Ägypten heute in {city}, mit {value} Std. Sonnenschein. Entlang des Nils und in der umliegenden Wüste führt dieses Live-Ranking die {count} sonnigsten Städte des heutigen Tages auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Ägypten heute am sonnigsten — in der Wüste oder an der Küste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Assuan, Luxor, Kairo, Asyut und weitere nach Sonnenstunden."
+  },
+  "sunshine-hours-spain": {
+    "title": "Sonnenschein in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Sonnenschein in Spanien — die sonnigsten Städte live",
+    "metaDesc": "Live-Sonnenschein-Ranking für Spanien: wo die Sonne heute am längsten geschienen hat, von Andalusien bis zur Meseta, stündlich aktualisiert.",
+    "leadCity": "Am sonnigsten ist es in Spanien heute in {city}, mit {value} Std. Sonnenschein. Von Andalusien bis zur zentralen Meseta führt dieses Live-Ranking die {count} sonnigsten Städte des heutigen Tages auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Spanien heute am sonnigsten — in Andalusien oder an der Südostküste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Alicante, Murcia, Almería und weitere nach Sonnenstunden."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropennächte in Italien — Live-Ranking",
+    "label": "Italien",
+    "metaTitle": "Tropennächte in Italien — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Italien: wo das nächtliche Minimum gerade am höchsten bleibt, an den Küsten und in der Poebene, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in Italien gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Entlang der Küsten und in der schwülen Poebene führt dieses Live-Ranking die {count} Orte mit den heißesten Nächten auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in Italien gerade am wärmsten — an den Küsten oder in der Poebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Rom, Neapel, Palermo, Mailand und weitere nach nächtlichem Minimum."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropennächte in Spanien — Live-Ranking",
+    "label": "Spanien",
+    "metaTitle": "Tropennächte in Spanien — wo die Nächte live am heißesten bleiben",
+    "metaDesc": "Live-Tropennacht-Ranking für Spanien: wo das nächtliche Minimum gerade am höchsten bleibt, von der Mittelmeerküste ausgehend, stündlich aktualisiert.",
+    "leadCity": "Die wärmste Nacht in Spanien gibt es derzeit in {city}, wo das Minimum nur auf {value} °C fällt. Entlang der Mittelmeerküste und in den südlichen Städten führt dieses Live-Ranking die {count} Orte mit den heißesten Nächten auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo sind die Nächte in Spanien gerade am wärmsten — an der Mittelmeerküste oder in Andalusien? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Barcelona, Valencia, Málaga, Palma und weitere nach nächtlichem Minimum."
+  },
+  "uv-index-australia": {
+    "title": "UV-Index in Australien — Live-Ranking",
+    "label": "Australien",
+    "metaTitle": "UV-Index in Australien — wo die Sonne am stärksten ist, live",
+    "metaDesc": "Live-UV-Ranking für Australien: wo die Sonne gerade am stärksten ist, vom tropischen Norden bis ins Landesinnere, stündlich aktualisiert.",
+    "leadCity": "Die stärkste UV-Strahlung in Australien herrscht derzeit in {city}, bei UV {value}. Unter der intensiven australischen Sonne, vom tropischen Norden bis ins Landesinnere, listet dieses Live-Ranking die {count} Städte mit dem höchsten UV-Wert, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die UV-Strahlung in Australien gerade am stärksten — im tropischen Norden oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Darwin, Brisbane, Perth, Alice Springs und weitere nach UV-Index."
+  },
+  "uv-index-chile": {
+    "title": "UV-Index in Chile — Live-Ranking",
+    "label": "Chile",
+    "metaTitle": "UV-Index in Chile — wo die Sonne live am stärksten ist",
+    "metaDesc": "Live-UV-Ranking für Chile: wo die Sonne gerade am stärksten ist — mit zu den höchsten UV-Werten der Erde, von der Atacama südwärts — stündlich aktualisiert.",
+    "leadCity": "Die stärkste UV-Strahlung in Chile herrscht derzeit in {city}, bei UV {value}. Unter der intensiven Anden- und Atacama-Sonne — mit zu den höchsten UV-Werten der Erde — führt dieses Live-Ranking die {count} Orte mit der höchsten UV-Strahlung auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die UV-Strahlung in Chile gerade am stärksten — in der Atacama oder im Zentraltal? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Antofagasta, Santiago, La Serena, Arica und weitere nach UV-Index."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV-Index in Neuseeland — Live-Ranking",
+    "label": "Neuseeland",
+    "metaTitle": "UV-Index in Neuseeland — wo die Sonne am stärksten ist, live",
+    "metaDesc": "Live-UV-Ranking für Neuseeland: wo die Sonne gerade am stärksten ist — mit einer der höchsten UV-Belastungen weltweit — stündlich aktualisiert.",
+    "leadCity": "Die stärkste UV-Strahlung in Neuseeland herrscht derzeit in {city}, bei UV {value}. Unter einer der klarsten und intensivsten Sonnen der Erde listet dieses Live-Ranking die {count} Orte mit dem höchsten UV-Wert, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die UV-Strahlung in Neuseeland gerade am stärksten — im Norden oder im alpinen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Auckland, Christchurch, Napier, Nelson und weitere nach UV-Index."
+  },
+  "uv-index-south-africa": {
+    "title": "UV-Index in Südafrika — Live-Ranking",
+    "label": "Südafrika",
+    "metaTitle": "UV-Index in Südafrika — wo die Sonne live am stärksten ist",
+    "metaDesc": "Live-UV-Ranking für Südafrika: wo die Sonne gerade am stärksten ist, vom Highveld bis zur Nordkap-Provinz, stündlich aktualisiert.",
+    "leadCity": "Die stärkste UV-Strahlung in Südafrika herrscht derzeit in {city}, bei UV {value}. Unter der Höhensonne des Highveld und der Nordkap-Provinz führt dieses Live-Ranking die {count} Orte mit der höchsten UV-Strahlung auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist die UV-Strahlung in Südafrika gerade am stärksten — im Highveld oder in der Nordkap-Provinz? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Johannesburg, Pretoria, Bloemfontein, Upington und weitere nach UV-Index."
+  },
+  "wind-chill-canada": {
+    "title": "Wind-Chill in Kanada — Live-Ranking",
+    "label": "Kanada",
+    "metaTitle": "Wind-Chill in Kanada — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Wind-Chill-Ranking für Kanada: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von den Prärien bis in den Norden, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Kanada derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind über die Prärien und den Norden hinweg führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Kanada gerade am kältesten an — in den Prärien oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Regina, Edmonton, Yellowknife und weitere nach Wind-Chill."
+  },
+  "wind-chill-finland": {
+    "title": "Wind-Chill in Finnland — Live-Ranking",
+    "label": "Finnland",
+    "metaTitle": "Wind-Chill in Finnland — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Wind-Chill-Ranking für Finnland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Lappland südwärts, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Finnland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind von Lappland südwärts führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Wind-Chill."
+  },
+  "wind-chill-russia": {
+    "title": "Wind-Chill in Russland — Live-Ranking",
+    "label": "Russland",
+    "metaTitle": "Wind-Chill in Russland — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Wind-Chill-Ranking für Russland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Sibirien bis zum Ural, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Russland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Vom sibirischen Landesinneren bis zum Ural führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Russland gerade am kältesten an — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Nowosibirsk, Omsk, Tscheljabinsk und weitere nach Wind-Chill."
   }
 }

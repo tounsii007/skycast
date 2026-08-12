@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Ondata di caldo in Tunisia — Temperature in diretta",
-    "label": "Tunisia",
-    "metaTitle": "Ondata di caldo in Tunisia — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per la Tunisia: le città più roventi dalla costa mediterranea al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "In questo momento la città più calda della Tunisia è {city}, con {value} °C. Dalla costa mediterranea alle soglie del Sahara, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Tunisia, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Tunisi, Sfax, Sousse e altre città per temperatura."
+  "air-quality-china": {
+    "title": "Qualità dell'aria in Cina — classifica AQI in tempo reale",
+    "label": "Cina",
+    "metaTitle": "Qualità dell'aria in Cina — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per la Cina: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla pianura della Cina settentrionale in poi, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore della Cina è a {city}, con un AQI statunitense di {value}. Dalla pianura della Cina settentrionale al cuore industriale del Paese, questa classifica in tempo reale elenca le {count} città più inquinate, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria della Cina in questo momento — nella pianura settentrionale o nell'est industriale? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Pechino, Shanghai, Chengdu, Shijiazhuang e altre città secondo l'AQI statunitense."
   },
-  "heatwave-qatar": {
-    "title": "Ondata di caldo in Qatar — Temperature in diretta",
-    "label": "Qatar",
-    "metaTitle": "Ondata di caldo in Qatar — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per il Qatar: le città più roventi della penisola sul Golfo, da Doha all'entroterra desertico, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "Al vertice del caldo in Qatar in questo istante c'è {city}, che segna {value} °C. Da Doha, affacciata sul Golfo, fino all'interno desertico, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove si registra il caldo maggiore in Qatar in questo momento, sull'umida costa del Golfo o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Doha, Al Rayyan, Al Wakrah e altre località per temperatura."
+  "air-quality-egypt": {
+    "title": "Qualità dell'aria in Egitto — Classifica AQI in diretta",
+    "label": "Egitto",
+    "metaTitle": "Qualità dell'aria in Egitto — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per l'Egitto: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dallo smog della Grande Cairo al Delta del Nilo, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore in Egitto è a {city}, con un AQI statunitense di {value}. Dallo smog della Grande Cairo al Delta del Nilo, questa classifica in diretta elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove l'aria è peggiore in Egitto in questo momento, nella Grande Cairo o nel Delta? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Giza, Alessandria d'Egitto, Shubra El Kheima e altre città per AQI statunitense."
   },
-  "heatwave-kuwait": {
-    "title": "Ondata di caldo in Kuwait — Temperature in diretta",
-    "label": "Kuwait",
-    "metaTitle": "Ondata di caldo in Kuwait — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per il Kuwait: le città più roventi in fondo al Golfo, tra i luoghi più caldi della Terra, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "La località più rovente del Kuwait in questo momento è {city}, con {value} °C. In fondo al Golfo, dove d'estate si toccano tra i valori più alti del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Quanto è feroce il caldo in Kuwait proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Kuwait City, Al Ahmadi, Hawalli e altre città per temperatura."
+  "air-quality-india": {
+    "title": "Qualità dell'aria in India — classifica AQI in tempo reale",
+    "label": "India",
+    "metaTitle": "Qualità dell'aria in India — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per l'India: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla pianura indo-gangetica in poi, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore dell'India è a {city}, con un AQI statunitense di {value}. Nella pianura indo-gangetica e nelle grandi metropoli, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria dell'India in questo momento — a Delhi e nelle pianure settentrionali o altrove? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Delhi, Mumbai, Calcutta, Kanpur e altre città secondo l'AQI statunitense."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Ondata di caldo in Arabia Saudita — Temperature in diretta",
-    "label": "Arabia Saudita",
-    "metaTitle": "Ondata di caldo in Arabia Saudita — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per l'Arabia Saudita: le città più roventi dalla costa del Mar Rosso, attraverso il deserto arabico, fino a Riad, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "La località più rovente dell'Arabia Saudita in questo momento è {city}, con {value} °C. Dalla costa del Mar Rosso, attraverso il deserto arabico fino a Riad, questa classifica in diretta elenca le {count} città più calde del regno, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Arabia Saudita, sulla costa del Mar Rosso o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Riad, Gedda, La Mecca e altre città per temperatura."
+  "air-quality-indonesia": {
+    "title": "Qualità dell'aria in Indonesia — classifica AQI in tempo reale",
+    "label": "Indonesia",
+    "metaTitle": "Qualità dell'aria in Indonesia — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per l'Indonesia: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, da Giacarta alla foschia della stagione degli incendi, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore dell'Indonesia è a {city}, con un AQI statunitense di {value}. Dallo smog del traffico di Giacarta alla foschia degli incendi di torba su Sumatra e Kalimantan, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria dell'Indonesia in questo momento — a Giacarta o nella foschia della stagione degli incendi? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Giacarta, Bandung, Palembang, Pekanbaru e altre città secondo l'AQI statunitense."
+  },
+  "air-quality-iran": {
+    "title": "Qualità dell'aria in Iran — classifica AQI in tempo reale",
+    "label": "Iran",
+    "metaTitle": "Qualità dell'aria in Iran — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per l'Iran: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dal bacino di Teheran in poi, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore dell'Iran è a {city}, con un AQI statunitense di {value}. Dal bacino di Teheran alle città industriali, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria dell'Iran in questo momento — nel bacino di Teheran o altrove? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Teheran, Ahvaz, Isfahan, Karaj e altre città secondo l'AQI statunitense."
+  },
+  "air-quality-mexico": {
+    "title": "Qualità dell'aria in Messico — Classifica AQI in diretta",
+    "label": "Messico",
+    "metaTitle": "Qualità dell'aria in Messico — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per il Messico: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla Valle del Messico al Bajío industriale, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore in Messico è a {city}, con un AQI statunitense di {value}. Dall'altopiano della Valle del Messico al Bajío industriale, questa classifica in diretta elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove l'aria è peggiore in Messico in questo momento, nella Valle del Messico o nel Bajío? Appena arrivano i dati, questa classifica in diretta ordina Città del Messico, Toluca, Guadalajara, Monterrey e altre città per AQI statunitense."
+  },
+  "air-quality-pakistan": {
+    "title": "Qualità dell'aria in Pakistan — classifica AQI in tempo reale",
+    "label": "Pakistan",
+    "metaTitle": "Qualità dell'aria in Pakistan — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per il Pakistan: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, dalla fascia dello smog del Punjab in poi, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore del Pakistan è a {city}, con un AQI statunitense di {value}. Nella fascia dello smog del Punjab e nelle grandi città, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria del Pakistan in questo momento — a Lahore e nel Punjab o altrove? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Lahore, Karachi, Faisalabad, Peshawar e altre città secondo l'AQI statunitense."
+  },
+  "air-quality-thailand": {
+    "title": "Qualità dell'aria in Thailandia — classifica AQI in tempo reale",
+    "label": "Thailandia",
+    "metaTitle": "Qualità dell'aria in Thailandia — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per la Thailandia: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, da Bangkok alla stagione degli incendi agricoli del nord, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore della Thailandia è a {city}, con un AQI statunitense di {value}. Dalla foschia del traffico di Bangkok alla stagione degli incendi agricoli del nord, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria della Thailandia in questo momento — a Bangkok o nel nord fumoso? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Bangkok, Chiang Mai, Nonthaburi, Chiang Rai e altre città secondo l'AQI statunitense."
+  },
+  "air-quality-turkey": {
+    "title": "Qualità dell'aria in Turchia — Classifica AQI in diretta",
+    "label": "Turchia",
+    "metaTitle": "Qualità dell'aria in Turchia — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per la Turchia: le città con l'aria peggiore in questo momento secondo l'AQI statunitense, da Istanbul all'entroterra riscaldato a carbone, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore in Turchia è a {city}, con un AQI statunitense di {value}. Dalla foschia da traffico di Istanbul all'entroterra riscaldato a carbone, questa classifica in diretta elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove l'aria è peggiore in Turchia in questo momento, a Istanbul o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Istanbul, Ankara, Bursa, Konya e altre città per AQI statunitense."
+  },
+  "air-quality-usa": {
+    "title": "Qualità dell'aria negli Stati Uniti — classifica AQI in tempo reale",
+    "label": "Stati Uniti",
+    "metaTitle": "Qualità dell'aria negli Stati Uniti — le città più inquinate in diretta",
+    "metaDesc": "Classifica della qualità dell'aria in tempo reale per gli Stati Uniti: le città con l'aria peggiore in questo momento secondo l'AQI statunitense — smog estivo e fumo degli incendi — aggiornata ogni ora.",
+    "leadCity": "In questo momento l'aria peggiore degli Stati Uniti è a {city}, con un AQI statunitense di {value}. Che si tratti dello smog estivo o del fumo degli incendi trasportato dal vento, questa classifica in tempo reale elenca le {count} città più inquinate del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è peggiore l'aria negli Stati Uniti in questo momento — lo smog della California o il fumo degli incendi nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Los Angeles, Fresno, Phoenix, New York e altre città secondo l'AQI statunitense."
+  },
+  "cold-snap-canada": {
+    "title": "Ondata di freddo in Canada — temperature in tempo reale",
+    "label": "Canada",
+    "metaTitle": "Ondata di freddo in Canada — le città più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per il Canada: le città più fredde, dalle praterie ai territori settentrionali, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo del Canada è {city} con {value} °C. Dalle praterie battute dal vento ai territori settentrionali, questa classifica in tempo reale elenca le {count} città più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo il Canada in questo momento — nelle praterie o nell'estremo nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Winnipeg, Edmonton, Regina, Yellowknife e altre città per temperatura."
+  },
+  "cold-snap-finland": {
+    "title": "Ondata di freddo in Finlandia — temperature in tempo reale",
+    "label": "Finlandia",
+    "metaTitle": "Ondata di freddo in Finlandia — le cittadine più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per la Finlandia: le cittadine più fredde, dalla Lapponia al sud, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo della Finlandia è {city} con {value} °C. Dalle alture della Lapponia fino alla costa meridionale, questa classifica in tempo reale elenca le {count} cittadine più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo la Finlandia in questo momento — in Lapponia o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sodankylä, Kuusamo, Rovaniemi, Helsinki e altre località per temperatura."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Ondata di freddo in Kazakistan — temperature in tempo reale",
+    "label": "Kazakistan",
+    "metaTitle": "Ondata di freddo in Kazakistan — le città più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per il Kazakistan: le città più fredde della steppa settentrionale, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo del Kazakistan è {city} con {value} °C. Nella steppa settentrionale battuta dal vento, questa classifica in tempo reale elenca le {count} città più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo il Kazakistan in questo momento — nella steppa settentrionale o all'est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Astana, Kostanaj, Pavlodar, Petropavl e altre città per temperatura."
+  },
+  "cold-snap-norway": {
+    "title": "Ondata di freddo in Norvegia — temperature in tempo reale",
+    "label": "Norvegia",
+    "metaTitle": "Ondata di freddo in Norvegia — le cittadine più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per la Norvegia: le cittadine più fredde, dall'altopiano del Finnmark e dalle valli interne alla costa, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo della Norvegia è {city} con {value} °C. Dall'altopiano del Finnmark e dalle valli interne alla costa più mite, questa classifica in tempo reale elenca le {count} cittadine più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo la Norvegia in questo momento — sull'altopiano del Finnmark o nelle valli interne? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Karasjok, Røros, Lillehammer, Oslo e altre località per temperatura."
+  },
+  "cold-snap-russia": {
+    "title": "Ondata di freddo in Russia — temperature in tempo reale",
+    "label": "Russia",
+    "metaTitle": "Ondata di freddo in Russia — le città più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per la Russia: le città più fredde, dalla Siberia agli Urali, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo della Russia è {city} con {value} °C. Dall'entroterra siberiano agli Urali e alla pianura europea, questa classifica in tempo reale elenca le {count} città più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo la Russia in questo momento — in Siberia o negli Urali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Jakutsk, Noril'sk, Novosibirsk, Omsk e altre città per temperatura."
+  },
+  "cold-snap-sweden": {
+    "title": "Ondata di freddo in Svezia — temperature in tempo reale",
+    "label": "Svezia",
+    "metaTitle": "Ondata di freddo in Svezia — le cittadine più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per la Svezia: le cittadine più fredde, dall'entroterra del Norrland al sud, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo della Svezia è {city} con {value} °C. Dall'entroterra del Norrland fino al sud, questa classifica in tempo reale elenca le {count} cittadine più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo la Svezia in questo momento — nell'entroterra del Norrland o al nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Kiruna, Östersund, Umeå, Stoccolma e altre città per temperatura."
+  },
+  "cold-snap-usa": {
+    "title": "Ondata di freddo negli Stati Uniti — temperature in tempo reale",
+    "label": "Stati Uniti",
+    "metaTitle": "Ondata di freddo negli Stati Uniti — le città più fredde in diretta",
+    "metaDesc": "Classifica del freddo in tempo reale per gli Stati Uniti: le città più fredde, dall'Alto Midwest e dalle Pianure Settentrionali alle Montagne Rocciose, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più freddo degli Stati Uniti è {city} con {value} °C. Dall'Alto Midwest e dalle Pianure Settentrionali alle alte Montagne Rocciose, questa classifica in tempo reale elenca le {count} città più fredde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più freddo negli Stati Uniti in questo momento — nell'Alto Midwest o sulle Montagne Rocciose? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Minneapolis, Fargo, Bismarck, International Falls e altre città per temperatura."
+  },
+  "dry-spell-australia": {
+    "title": "Siccità in Australia — Classifica in diretta",
+    "label": "Australia",
+    "metaTitle": "Siccità in Australia — la più lunga senza pioggia in diretta",
+    "metaDesc": "Classifica della siccità in tempo reale per l'Australia: dove non piove da più tempo, nell'entroterra e nel sud, aggiornata ogni ora.",
+    "leadCity": "In questo momento la siccità più lunga in Australia è a {city}, {value} giorni dall'ultima pioggia. Nell'arido entroterra e nel sud, questa classifica in diretta elenca le {count} località in cui non piove da più tempo, aggiornata ogni ora.",
+    "leadEmpty": "Dove non piove da più tempo in Australia, nell'entroterra o nel sud? Appena arrivano i dati, questa classifica in diretta ordina Alice Springs, Adelaide, Perth, Mildura e altre località per giorni senza pioggia."
+  },
+  "dry-spell-spain": {
+    "title": "Siccità in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Siccità in Spagna — la più lunga senza pioggia in diretta",
+    "metaDesc": "Classifica della siccità in tempo reale per la Spagna: dove non piove da più tempo, dal sud-est all'entroterra, aggiornata ogni ora.",
+    "leadCity": "In questo momento la siccità più lunga in Spagna è a {city}, {value} giorni dall'ultima pioggia. Dall'arido sud-est all'entroterra, questa classifica in diretta elenca le {count} città in cui non piove da più tempo, aggiornata ogni ora.",
+    "leadEmpty": "Dove non piove da più tempo in Spagna, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Almeria, Murcia, Alicante, Madrid e altre città per giorni senza pioggia."
+  },
+  "dry-spell-usa": {
+    "title": "Siccità negli Stati Uniti — Classifica in diretta",
+    "label": "Stati Uniti",
+    "metaTitle": "Siccità negli Stati Uniti — la più lunga senza pioggia in diretta",
+    "metaDesc": "Classifica della siccità in tempo reale per gli Stati Uniti: dove non piove da più tempo, a partire dal Sud-Ovest, aggiornata ogni ora.",
+    "leadCity": "In questo momento la siccità più lunga negli Stati Uniti è a {city}, {value} giorni dall'ultima pioggia. Dall'arido Sud-Ovest alle Grandi Pianure meridionali, questa classifica in diretta elenca le {count} città in cui non piove da più tempo, aggiornata ogni ora.",
+    "leadEmpty": "Dove non piove da più tempo negli Stati Uniti, nel Sud-Ovest o in California? Appena arrivano i dati, questa classifica in diretta ordina Phoenix, Las Vegas, Los Angeles, El Paso e altre città per giorni senza pioggia."
+  },
+  "feels-like-egypt": {
+    "title": "Caldo percepito in Egitto — Classifica in diretta",
+    "label": "Egitto",
+    "metaTitle": "Caldo percepito in Egitto — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per l'Egitto: dove la temperatura percepita è più alta in questo momento, lungo la costa umida e nelle città del Nilo, aggiornata ogni ora.",
+    "leadCity": "In Egitto il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Dove caldo e umidità si sommano lungo la costa e il Nilo, questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Egitto in questo momento, sulla costa umida o nelle città dell'interno? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Alessandria d'Egitto, Luxor, Assuan e altre località per temperatura percepita."
+  },
+  "feels-like-greece": {
+    "title": "Caldo percepito in Grecia — Classifica in diretta",
+    "label": "Grecia",
+    "metaTitle": "Caldo percepito in Grecia — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per la Grecia: dove la temperatura percepita è più alta in questo momento, dalle pianure interne alle isole, aggiornata ogni ora.",
+    "leadCity": "In Grecia il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Dove caldo e umidità si sommano, questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Grecia in questo momento, nelle pianure interne o sulle isole? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa, Iraklion e altre località per temperatura percepita."
+  },
+  "feels-like-italy": {
+    "title": "Caldo percepito in Italia — Classifica in diretta",
+    "label": "Italia",
+    "metaTitle": "Caldo percepito in Italia — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per l'Italia: dove la temperatura percepita è più alta in questo momento, dalla pianura padana al Sud, aggiornata ogni ora.",
+    "leadCity": "In Italia il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Dove caldo e umidità si accumulano — dalla pianura padana al Sud — questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Italia in questo momento, nella pianura padana o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Bologna, Palermo e altre località per temperatura percepita."
+  },
+  "feels-like-spain": {
+    "title": "Caldo percepito in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Caldo percepito in Spagna — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per la Spagna: dove la temperatura percepita è più alta in questo momento, dall'Andalusia al Levante, aggiornata ogni ora.",
+    "leadCity": "In Spagna il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Dove caldo e umidità si sommano — dall'Andalusia alla costa del Levante — questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Spagna in questo momento, in Andalusia o nel Levante? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Murcia, Valencia e altre località per temperatura percepita."
+  },
+  "feels-like-turkey": {
+    "title": "Caldo percepito in Turchia — Classifica in diretta",
+    "label": "Turchia",
+    "metaTitle": "Caldo percepito in Turchia — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per la Turchia: dove la temperatura percepita è più alta in questo momento, dal sud-est alle coste dell'Egeo e del Mediterraneo, aggiornata ogni ora.",
+    "leadCity": "In Turchia il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Dove caldo e umidità costiera si sommano, questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Turchia in questo momento, nel sud-est o sull'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Istanbul, Adana, Smirne, Şanlıurfa e altre località per temperatura percepita."
+  },
+  "feels-like-uae": {
+    "title": "Caldo percepito negli Emirati Arabi Uniti — Classifica in diretta",
+    "label": "Emirati Arabi Uniti",
+    "metaTitle": "Caldo percepito negli Emirati Arabi Uniti — dove fa più caldo in diretta",
+    "metaDesc": "Classifica del caldo percepito in tempo reale per gli Emirati Arabi Uniti: dove la temperatura percepita è più alta in questo momento, mentre l'umidità del Golfo amplifica la calura, aggiornata ogni ora.",
+    "leadCity": "Negli Emirati Arabi Uniti il caldo si fa sentire di più in questo momento a {city}, con una temperatura percepita di {value} °C. Mentre l'aria umida del Golfo amplifica la calura del deserto, questa classifica in diretta elenca le {count} località dove si avverte più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo negli Emirati Arabi Uniti in questo momento, sulla costa o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre località per temperatura percepita."
+  },
+  "fire-weather-australia": {
+    "title": "Rischio incendi in Australia — Classifica in diretta",
+    "label": "Australia",
+    "metaTitle": "Rischio incendi in Australia — il pericolo di bushfire più alto in diretta",
+    "metaDesc": "Classifica del rischio incendi in tempo reale per l'Australia: dove le condizioni per i bushfire sono più pericolose in questo momento, dall'entroterra al sud-est, aggiornata ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Australia è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità, questa classifica in diretta elenca le {count} località con le condizioni più pericolose per gli incendi, aggiornata ogni ora.",
+    "leadEmpty": "Dove il rischio incendi è più alto in Australia in questo momento, nel sud-est o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sydney, Adelaide, Canberra, Perth e altre località per indice di rischio incendi."
+  },
+  "fire-weather-greece": {
+    "title": "Rischio incendi in Grecia — Classifica in diretta",
+    "label": "Grecia",
+    "metaTitle": "Rischio incendi in Grecia — il pericolo di incendi boschivi più alto in diretta",
+    "metaDesc": "Classifica del rischio incendi in tempo reale per la Grecia: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, mentre il caldo e il meltemi inaridiscono il paesaggio, aggiornata ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Grecia è a {city}, con un indice di rischio incendi di {value}. Mentre il caldo estivo e il vento meltemi inaridiscono il paesaggio, questa classifica in diretta elenca le {count} località con le condizioni più pericolose per gli incendi, aggiornata ogni ora.",
+    "leadEmpty": "Dove il rischio incendi è più alto in Grecia in questo momento, in Attica o sulle isole? Appena arrivano i dati, questa classifica in diretta ordina Atene, Patrasso, Iraklion, Volos e altre località per indice di rischio incendi."
+  },
+  "fire-weather-portugal": {
+    "title": "Rischio incendi in Portogallo — Classifica in diretta",
+    "label": "Portogallo",
+    "metaTitle": "Rischio incendi in Portogallo — il pericolo di incendi boschivi più alto in diretta",
+    "metaDesc": "Classifica del rischio incendi in tempo reale per il Portogallo: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, nell'entroterra e nel nord, aggiornata ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Portogallo è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità nell'entroterra e nel nord, questa classifica in diretta elenca le {count} località più pericolose, aggiornata ogni ora.",
+    "leadEmpty": "Dove il rischio incendi è più alto in Portogallo in questo momento, nell'entroterra o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Porto, Coimbra, Vila Real e altre località per indice di rischio incendi."
+  },
+  "fire-weather-spain": {
+    "title": "Rischio incendi in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Rischio incendi in Spagna — il pericolo di incendi boschivi più alto in diretta",
+    "metaDesc": "Classifica del rischio incendi in tempo reale per la Spagna: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, nell'entroterra e nel nord-ovest, aggiornata ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto in Spagna è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità nell'entroterra e nel nord-ovest, questa classifica in diretta elenca le {count} località più pericolose, aggiornata ogni ora.",
+    "leadEmpty": "Dove il rischio incendi è più alto in Spagna in questo momento, nell'entroterra o nel nord-ovest? Appena arrivano i dati, questa classifica in diretta ordina Ourense, Cáceres, Cordova, Zamora e altre località per indice di rischio incendi."
+  },
+  "fire-weather-usa": {
+    "title": "Rischio incendi negli Stati Uniti — Classifica in diretta",
+    "label": "Stati Uniti",
+    "metaTitle": "Rischio incendi negli Stati Uniti — il pericolo di incendi boschivi più alto in diretta",
+    "metaDesc": "Classifica del rischio incendi in tempo reale per gli Stati Uniti: dove le condizioni per gli incendi boschivi sono più pericolose in questo momento, dalla California all'Ovest interno, aggiornata ogni ora.",
+    "leadCity": "In questo momento il rischio incendi più alto negli Stati Uniti è a {city}, con un indice di rischio incendi di {value}. Con il combinarsi di caldo, vento e siccità tra la California e l'Ovest interno, questa classifica in diretta elenca le {count} località più pericolose, aggiornata ogni ora.",
+    "leadEmpty": "Dove il rischio incendi è più alto negli Stati Uniti in questo momento, in California o nell'Ovest interno? Appena arrivano i dati, questa classifica in diretta ordina Los Angeles, Sacramento, Phoenix, Denver e altre località per indice di rischio incendi."
+  },
+  "frost-germany": {
+    "title": "Gelo in Germania — Classifica in diretta",
+    "label": "Germania",
+    "metaTitle": "Gelo in Germania — le notti più fredde in diretta",
+    "metaDesc": "Classifica del gelo in tempo reale per la Germania: dove la minima notturna è più bassa in questo momento, dall'avampaese alpino alle pianure orientali, aggiornata ogni ora.",
+    "leadCity": "La gelata più intensa in Germania questa notte è a {city}, dove la minima scende a {value} °C. Dall'avampaese alpino alle conche gelide delle medie montagne, questa classifica in diretta elenca le {count} località più fredde della notte, aggiornata ogni ora.",
+    "leadEmpty": "Dove la gelata è più intensa in Germania questa notte, nell'avampaese alpino o nelle pianure orientali? Appena arrivano i dati, questa classifica in diretta ordina Monaco di Baviera, Oberstdorf, Dresda, Cottbus e altre località per minima notturna."
+  },
+  "frost-ireland": {
+    "title": "Gelo in Irlanda — Classifica in diretta",
+    "label": "Irlanda",
+    "metaTitle": "Gelo in Irlanda — le notti più fredde in diretta",
+    "metaDesc": "Classifica del gelo in tempo reale per l'Irlanda: dove la minima notturna è più bassa in questo momento, dalle Midlands alle valli riparate, aggiornata ogni ora.",
+    "leadCity": "La gelata più intensa in Irlanda questa notte è a {city}, dove la minima scende a {value} °C. Dalle Midlands soggette alle gelate alle conche interne riparate, questa classifica in diretta elenca le {count} località più fredde della notte, aggiornata ogni ora.",
+    "leadEmpty": "Dove la gelata è più intensa in Irlanda questa notte, nelle Midlands o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Athlone, Mullingar, Birr, Kilkenny e altre località per minima notturna."
+  },
+  "frost-uk": {
+    "title": "Gelo nel Regno Unito — Classifica in diretta",
+    "label": "Regno Unito",
+    "metaTitle": "Gelo nel Regno Unito — le notti più fredde in diretta",
+    "metaDesc": "Classifica del gelo in tempo reale per il Regno Unito: dove la minima notturna è più bassa in questo momento, dalle valli scozzesi verso sud, aggiornata ogni ora.",
+    "leadCity": "La gelata più intensa nel Regno Unito questa notte è a {city}, dove la minima scende a {value} °C. Dalle valli scozzesi soggette alle gelate alle conche interne riparate, questa classifica in diretta elenca le {count} località più fredde della notte, aggiornata ogni ora.",
+    "leadEmpty": "Dove la gelata è più intensa nel Regno Unito questa notte, nelle valli scozzesi o nell'Inghilterra interna? Appena arrivano i dati, questa classifica in diretta ordina Aviemore, Braemar, Shawbury, Benson e altre località per minima notturna."
+  },
+  "heatwave-algeria": {
+    "title": "Ondata di caldo in Algeria — Temperature in diretta",
+    "label": "Algeria",
+    "metaTitle": "Ondata di caldo in Algeria — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Algeria: le città più roventi dalla costa mediterranea, attraverso gli altipiani, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In testa al caldo in Algeria si attesta ora {city}, con {value} °C. Dalla costa mediterranea, attraverso gli alti altipiani, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Algeria, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Algeri, Orano, Costantina, Ouargla e altre città per temperatura."
+  },
+  "heatwave-argentina": {
+    "title": "Ondata di calore in Argentina — temperature in tempo reale",
+    "label": "Argentina",
+    "metaTitle": "Ondata di calore in Argentina — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Argentina: le città più calde, dal Chaco settentrionale alla Pampa, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo dell'Argentina è {city} con {value} °C. Dalle pianure del Chaco settentrionale alla Pampa e alla regione di Cuyo, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo l'Argentina in questo momento — nel Chaco settentrionale o nella Pampa? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Buenos Aires, Córdoba, Rosario, Santiago del Estero e altre città per temperatura."
+  },
+  "heatwave-australia": {
+    "title": "Ondata di calore in Australia — temperature in tempo reale",
+    "label": "Australia",
+    "metaTitle": "Ondata di calore in Australia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Australia: le città e le cittadine più calde, dall'entroterra dell'Outback alle capitali costiere, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo dell'Australia è {city} con {value} °C. Dall'arido entroterra dell'Outback alle capitali costiere, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo l'Australia in questo momento — nell'Outback o sulla costa? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sydney, Melbourne, Perth, Adelaide e altre città per temperatura."
   },
   "heatwave-bahrain": {
     "title": "Ondata di caldo in Bahrein — Temperature in diretta",
@@ -39,13 +303,53 @@
     "leadCity": "In questo istante il punto più caldo del Bahrein è {city}, con {value} °C. Sulla bassa isola del Golfo, dove l'umidità rende il caldo ancora più mordace, questa classifica in diretta elenca le {count} località più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Quanto è intenso il caldo in Bahrein proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Manama, Riffa, Muharraq e altre località per temperatura."
   },
-  "heatwave-morocco": {
-    "title": "Ondata di caldo in Marocco — Temperature in diretta",
-    "label": "Marocco",
-    "metaTitle": "Ondata di caldo in Marocco — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per il Marocco: le città più roventi dalla costa atlantica, oltre l'Atlante, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "Guida la classifica del caldo in Marocco {city}, che in questo momento segna {value} °C. Dalla costa atlantica, oltre le catene dell'Atlante, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Marocco, sulla costa atlantica o nelle pianure pre-sahariane? Appena arrivano i dati, questa classifica in diretta ordina Marrakech, Casablanca, Fès e altre città per temperatura."
+  "heatwave-botswana": {
+    "title": "Ondata di calore in Botswana — temperature in tempo reale",
+    "label": "Botswana",
+    "metaTitle": "Ondata di calore in Botswana — le cittadine più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Botswana: le cittadine più calde, nel Kalahari e lungo i margini dell'Okavango, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Botswana è {city} con {value} °C. Tra le sabbie del Kalahari e lungo i margini dell'Okavango, questa classifica in tempo reale elenca le {count} cittadine più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Botswana in questo momento — nel Kalahari o al nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Gaborone, Francistown, Maun e altre località per temperatura."
+  },
+  "heatwave-brazil": {
+    "title": "Ondata di calore in Brasile — temperature in tempo reale",
+    "label": "Brasile",
+    "metaTitle": "Ondata di calore in Brasile — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Brasile: le città più calde, dal sertão nordorientale al Centro-Ovest, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Brasile è {city} con {value} °C. Dal semiarido sertão nordorientale all'altopiano del Centro-Ovest, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Brasile in questo momento — nel sertão nordorientale o nel Centro-Ovest? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà San Paolo, Rio de Janeiro, Cuiabá, Teresina e altre città per temperatura."
+  },
+  "heatwave-canada": {
+    "title": "Ondata di calore in Canada — temperature in tempo reale",
+    "label": "Canada",
+    "metaTitle": "Ondata di calore in Canada — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Canada: le città più calde, dalle praterie meridionali all'Ontario fino all'entroterra della Columbia Britannica, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Canada è {city} con {value} °C. Dalle praterie meridionali all'Ontario fino alla valle dell'Okanagan, nella Columbia Britannica, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Canada in questo momento — nelle praterie o nell'entroterra della Columbia Britannica? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Toronto, Montréal, Winnipeg, Kelowna e altre città per temperatura."
+  },
+  "heatwave-china": {
+    "title": "Ondata di calore in Cina — temperature in tempo reale",
+    "label": "Cina",
+    "metaTitle": "Ondata di calore in Cina — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Cina: le città più calde, dalle «città fornace» del bacino dello Yangtze alla depressione di Turfan, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo della Cina è {city} con {value} °C. Dalle «città fornace» del bacino dello Yangtze alla depressione di Turfan, nel Xinjiang, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo la Cina in questo momento — nel bacino dello Yangtze o nel deserto del Xinjiang? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Chongqing, Wuhan, Xi'an, Turfan e altre città per temperatura."
+  },
+  "heatwave-croatia": {
+    "title": "Ondata di caldo in Croazia — Temperature in diretta",
+    "label": "Croazia",
+    "metaTitle": "Ondata di caldo in Croazia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Croazia: le città più roventi dalla pianura pannonica della Slavonia alla costa dalmata, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Registra il valore più alto in Croazia, in questo momento, {city}, con {value} °C. Dalla pianura pannonica della Slavonia alla costa dalmata, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Croazia, nell'entroterra della Slavonia o sulla costa dalmata? Appena arrivano i dati, questa classifica in diretta ordina Zagabria, Spalato, Osijek e altre città per temperatura."
+  },
+  "heatwave-denmark": {
+    "title": "Ondata di calore in Danimarca — temperature in tempo reale",
+    "label": "Danimarca",
+    "metaTitle": "Ondata di calore in Danimarca — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Danimarca: le città più calde, dalla penisola dello Jutland alla Selandia, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo della Danimarca è {city} con {value} °C. Dalla penisola dello Jutland, passando per la Fionia, fino alla Selandia, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo la Danimarca in questo momento — nello Jutland o in Selandia? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Copenaghen, Aarhus, Odense, Aalborg e altre città per temperatura."
   },
   "heatwave-egypt": {
     "title": "Ondata di caldo in Egitto — Temperature in diretta",
@@ -54,70 +358,6 @@
     "metaDesc": "Classifica del caldo in tempo reale per l'Egitto: le città più roventi lungo il Nilo e nel deserto, dal Cairo ad Assuan, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "In cima al caldo in Egitto svetta ora {city}, con {value} °C. Lungo il Nilo e nel deserto circostante, dal Cairo fino ad Assuan, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Egitto, nel Delta del Nilo o nel deserto meridionale? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Giza, Luxor, Assuan e altre città per temperatura."
-  },
-  "heatwave-italy": {
-    "title": "Ondata di caldo in Italia — Temperature in diretta",
-    "label": "Italia",
-    "metaTitle": "Ondata di caldo in Italia — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per l'Italia: le città più roventi dalla Pianura Padana fino a Sicilia e Sardegna, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "In questo momento la città più calda d'Italia è {city}, con {value} °C. Dall'afosa Pianura Padana giù fino a Sicilia e Sardegna, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Italia, nella Pianura Padana o nelle isole del Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Milano, Napoli, Palermo e altre città per temperatura."
-  },
-  "heatwave-spain": {
-    "title": "Ondata di caldo in Spagna — Temperature in diretta",
-    "label": "Spagna",
-    "metaTitle": "Ondata di caldo in Spagna — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per la Spagna: le città più roventi dalla valle del Guadalquivir in Andalusia all'altopiano centrale, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "La città più calda della Spagna in questo momento è {city}, con {value} °C. Dalla valle del Guadalquivir in Andalusia — tra gli angoli più roventi d'Europa — fino all'altopiano centrale, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Spagna, nella valle del Guadalquivir in Andalusia o sull'altopiano centrale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Madrid e altre città per temperatura."
-  },
-  "heatwave-portugal": {
-    "title": "Ondata di caldo in Portogallo — Temperature in diretta",
-    "label": "Portogallo",
-    "metaTitle": "Ondata di caldo in Portogallo — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per il Portogallo: le città più roventi dalle piane dell'Alentejo all'Algarve e all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "Al comando del caldo in Portogallo c'è ora {city}, con {value} °C. Dalle roventi piane dell'Alentejo fino all'Algarve e all'entroterra, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Portogallo, nell'entroterra dell'Alentejo o in Algarve? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Évora, Beja, Faro e altre città per temperatura."
-  },
-  "heatwave-luxembourg": {
-    "title": "Ondata di caldo in Lussemburgo — Temperature in diretta",
-    "label": "Lussemburgo",
-    "metaTitle": "Ondata di caldo in Lussemburgo — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per il Lussemburgo: le località più calde dalla valle della Mosella alla capitale e all'Éislek, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "In questo momento il punto più caldo del Lussemburgo è {city}, con {value} °C. Dalla riparata valle della Mosella alla capitale e agli altipiani dell'Éislek, questa classifica in diretta elenca le {count} località più calde del Granducato, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Lussemburgo, nella valle della Mosella o nella capitale? Appena arrivano i dati, questa classifica in diretta ordina Lussemburgo, Esch-sur-Alzette, Differdange e altre località per temperatura."
-  },
-  "heatwave-uae": {
-    "title": "Ondata di caldo negli Emirati Arabi Uniti — Temperature in diretta",
-    "label": "Emirati Arabi Uniti",
-    "metaTitle": "Ondata di caldo negli Emirati Arabi Uniti — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per gli Emirati Arabi Uniti: le città più roventi dalla costa del Golfo al deserto interno, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "La località più rovente degli Emirati Arabi Uniti in questo momento è {city}, con {value} °C. Dall'umida costa del Golfo al deserto interno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso negli Emirati Arabi Uniti, sull'umida costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre città per temperatura."
-  },
-  "heatwave-oman": {
-    "title": "Ondata di caldo in Oman — Temperature in diretta",
-    "label": "Oman",
-    "metaTitle": "Ondata di caldo in Oman — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per l'Oman: le città più roventi dalla costa della Batina al deserto interno e alle montagne dell'Hajar, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "Tocca a {city} il primato del caldo in Oman in questo momento, con {value} °C. Dalla costa della Batina al deserto interno e alle montagne dell'Hajar, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Oman, sulla costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Mascate, Seeb, Salalah, Sohar e altre città per temperatura."
-  },
-  "heatwave-iraq": {
-    "title": "Ondata di caldo in Iraq — Temperature in diretta",
-    "label": "Iraq",
-    "metaTitle": "Ondata di caldo in Iraq — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per l'Iraq: le città più roventi della pianura mesopotamica, da Baghdad a Bassora — tra le più calde della Terra — ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "La località più rovente dell'Iraq in questo momento è {city}, con {value} °C. Nella pianura mesopotamica tra Tigri ed Eufrate, dove Bassora figura tra le città più calde del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Iraq, a Baghdad o nelle pianure meridionali attorno a Bassora? Appena arrivano i dati, questa classifica in diretta ordina Baghdad, Bassora, Mosul e altre città per temperatura."
-  },
-  "heatwave-algeria": {
-    "title": "Ondata di caldo in Algeria — Temperature in diretta",
-    "label": "Algeria",
-    "metaTitle": "Ondata di caldo in Algeria — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per l'Algeria: le città più roventi dalla costa mediterranea, attraverso gli altipiani, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "In testa al caldo in Algeria si attesta ora {city}, con {value} °C. Dalla costa mediterranea, attraverso gli alti altipiani, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Algeria, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Algeri, Orano, Costantina, Ouargla e altre città per temperatura."
   },
   "heatwave-france": {
     "title": "Ondata di caldo in Francia — Temperature in diretta",
@@ -135,13 +375,197 @@
     "leadCity": "La città più calda della Grecia in questo momento è {city}, con {value} °C. Dalla piana interna della Tessaglia alle isole dell'Egeo e a Creta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Grecia, nelle pianure interne o nelle isole dell'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa e altre città per temperatura."
   },
-  "heatwave-croatia": {
-    "title": "Ondata di caldo in Croazia — Temperature in diretta",
-    "label": "Croazia",
-    "metaTitle": "Ondata di caldo in Croazia — le città più calde in diretta",
-    "metaDesc": "Classifica del caldo in tempo reale per la Croazia: le città più roventi dalla pianura pannonica della Slavonia alla costa dalmata, ordinate per temperatura e aggiornate ogni ora.",
-    "leadCity": "Registra il valore più alto in Croazia, in questo momento, {city}, con {value} °C. Dalla pianura pannonica della Slavonia alla costa dalmata, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dove fa più caldo adesso in Croazia, nell'entroterra della Slavonia o sulla costa dalmata? Appena arrivano i dati, questa classifica in diretta ordina Zagabria, Spalato, Osijek e altre città per temperatura."
+  "heatwave-india": {
+    "title": "Ondata di calore in India — temperature in tempo reale",
+    "label": "India",
+    "metaTitle": "Ondata di calore in India — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'India: le città più calde, dall'arido nord-ovest del Rajasthan alla pianura indo-gangetica, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo dell'India è {city} con {value} °C. Dall'arido nord-ovest del Rajasthan alla pianura indo-gangetica, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo l'India in questo momento — nel deserto del Rajasthan o nelle pianure centrali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Delhi, Jaipur, Nagpur, Hyderabad e altre città per temperatura."
+  },
+  "heatwave-indonesia": {
+    "title": "Ondata di caldo in Indonesia — Temperature in diretta",
+    "label": "Indonesia",
+    "metaTitle": "Ondata di caldo in Indonesia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Indonesia: le città più roventi tra Giava, Sumatra e l'arcipelago, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda dell'Indonesia è {city}, con {value} °C. Attraverso Giava, Sumatra e l'intero arcipelago, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Indonesia in questo momento, a Giava o a Sumatra? Appena arrivano i dati, questa classifica in diretta ordina Giacarta, Surabaya, Semarang, Medan e altre città per temperatura."
+  },
+  "heatwave-iran": {
+    "title": "Ondata di caldo in Iran — Temperature in diretta",
+    "label": "Iran",
+    "metaTitle": "Ondata di caldo in Iran — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Iran: le città più roventi dalla piana del Khuzestan ai deserti meridionali, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda dell'Iran è {city}, con {value} °C. Dalla piana del Khuzestan — tra i luoghi più caldi della Terra — ai deserti meridionali, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Iran in questo momento, nel Khuzestan o nei deserti meridionali? Appena arrivano i dati, questa classifica in diretta ordina Ahvaz, Bandar Abbas, Zahedan, Teheran e altre città per temperatura."
+  },
+  "heatwave-iraq": {
+    "title": "Ondata di caldo in Iraq — Temperature in diretta",
+    "label": "Iraq",
+    "metaTitle": "Ondata di caldo in Iraq — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Iraq: le città più roventi della pianura mesopotamica, da Baghdad a Bassora — tra le più calde della Terra — ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente dell'Iraq in questo momento è {city}, con {value} °C. Nella pianura mesopotamica tra Tigri ed Eufrate, dove Bassora figura tra le città più calde del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Iraq, a Baghdad o nelle pianure meridionali attorno a Bassora? Appena arrivano i dati, questa classifica in diretta ordina Baghdad, Bassora, Mosul e altre città per temperatura."
+  },
+  "heatwave-ireland": {
+    "title": "Ondata di calore in Irlanda — temperature in tempo reale",
+    "label": "Irlanda",
+    "metaTitle": "Ondata di calore in Irlanda — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Irlanda: le città e le cittadine più calde, dalle riparate Midlands al sud-est, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo dell'Irlanda è {city} con {value} °C. Dalle riparate Midlands al più soleggiato sud-est, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo l'Irlanda in questo momento — nelle Midlands o nel sud-est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Dublino, Cork, Limerick, Kilkenny e altre città per temperatura."
+  },
+  "heatwave-italy": {
+    "title": "Ondata di caldo in Italia — Temperature in diretta",
+    "label": "Italia",
+    "metaTitle": "Ondata di caldo in Italia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Italia: le città più roventi dalla Pianura Padana fino a Sicilia e Sardegna, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda d'Italia è {city}, con {value} °C. Dall'afosa Pianura Padana giù fino a Sicilia e Sardegna, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Italia, nella Pianura Padana o nelle isole del Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Milano, Napoli, Palermo e altre città per temperatura."
+  },
+  "heatwave-japan": {
+    "title": "Ondata di calore in Giappone — temperature in tempo reale",
+    "label": "Giappone",
+    "metaTitle": "Ondata di calore in Giappone — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Giappone: le città più calde, dalle conche interne di Honshū alla pianura del Kantō, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Giappone è {city} con {value} °C. Dalle afose conche interne di Honshū alla pianura del Kantō, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Giappone in questo momento — nelle conche interne o nella pianura del Kantō? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tokyo, Osaka, Nagoya, Kumagaya e altre città per temperatura."
+  },
+  "heatwave-kuwait": {
+    "title": "Ondata di caldo in Kuwait — Temperature in diretta",
+    "label": "Kuwait",
+    "metaTitle": "Ondata di caldo in Kuwait — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Kuwait: le città più roventi in fondo al Golfo, tra i luoghi più caldi della Terra, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente del Kuwait in questo momento è {city}, con {value} °C. In fondo al Golfo, dove d'estate si toccano tra i valori più alti del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è feroce il caldo in Kuwait proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Kuwait City, Al Ahmadi, Hawalli e altre città per temperatura."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "label": "Liechtenstein",
+    "metaTitle": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "metaDesc": "Panoramica del caldo in tempo reale per il Liechtenstein: quanto sale la temperatura nella valle alpina del Reno, da Vaduz a Schaan, aggiornata ogni ora.",
+    "leadCity": "Il luogo più caldo del Liechtenstein in questo momento è {city}, con {value} °C. Nella riparata valle alpina del Reno, questa classifica in diretta segue le {count} località più calde del principato, aggiornata ogni ora.",
+    "leadEmpty": "Quanto sale la temperatura nella valle alpina del Reno in Liechtenstein? Appena arrivano i dati, questa classifica in diretta ordina Vaduz, Schaan, Triesen e altre località per temperatura."
+  },
+  "heatwave-luxembourg": {
+    "title": "Ondata di caldo in Lussemburgo — Temperature in diretta",
+    "label": "Lussemburgo",
+    "metaTitle": "Ondata di caldo in Lussemburgo — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Lussemburgo: le località più calde dalla valle della Mosella alla capitale e all'Éislek, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il punto più caldo del Lussemburgo è {city}, con {value} °C. Dalla riparata valle della Mosella alla capitale e agli altipiani dell'Éislek, questa classifica in diretta elenca le {count} località più calde del Granducato, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Lussemburgo, nella valle della Mosella o nella capitale? Appena arrivano i dati, questa classifica in diretta ordina Lussemburgo, Esch-sur-Alzette, Differdange e altre località per temperatura."
+  },
+  "heatwave-malta": {
+    "title": "Ondata di calore a Malta — temperature in tempo reale",
+    "label": "Malta",
+    "metaTitle": "Ondata di calore a Malta — le località più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per Malta: le località più calde delle isole quando soffia lo scirocco, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo di Malta è {city} con {value} °C. Sulle isole assolate — soprattutto quando lo scirocco soffia dall'Africa — questa classifica in tempo reale elenca le {count} località più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto fa caldo a Malta in questo momento, con lo scirocco che soffia dal mare? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà La Valletta, Birkirkara, Mosta, Sliema e altre località per temperatura."
+  },
+  "heatwave-mexico": {
+    "title": "Ondata di calore in Messico — temperature in tempo reale",
+    "label": "Messico",
+    "metaTitle": "Ondata di calore in Messico — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Messico: le città più calde, dal deserto di Sonora, a nord, alla depressione del Balsas, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Messico è {city} con {value} °C. Dal deserto di Sonora, a nord, alla depressione del Balsas, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Messico in questo momento — nei deserti settentrionali o nelle pianure del Pacifico? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Città del Messico, Guadalajara, Monterrey, Mexicali e altre città per temperatura."
+  },
+  "heatwave-morocco": {
+    "title": "Ondata di caldo in Marocco — Temperature in diretta",
+    "label": "Marocco",
+    "metaTitle": "Ondata di caldo in Marocco — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Marocco: le città più roventi dalla costa atlantica, oltre l'Atlante, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Guida la classifica del caldo in Marocco {city}, che in questo momento segna {value} °C. Dalla costa atlantica, oltre le catene dell'Atlante, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Marocco, sulla costa atlantica o nelle pianure pre-sahariane? Appena arrivano i dati, questa classifica in diretta ordina Marrakech, Casablanca, Fès e altre città per temperatura."
+  },
+  "heatwave-namibia": {
+    "title": "Ondata di calore in Namibia — temperature in tempo reale",
+    "label": "Namibia",
+    "metaTitle": "Ondata di calore in Namibia — le cittadine più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Namibia: le cittadine più calde, dalla costa del deserto del Namib all'entroterra del Kalahari, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo della Namibia è {city} con {value} °C. Tra il deserto del Namib, sull'Atlantico, e l'entroterra del Kalahari, questa classifica in tempo reale elenca le {count} cittadine più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo la Namibia in questo momento — sulla costa desertica o nell'entroterra del Kalahari? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Windhoek, Walvis Bay, Oshakati e altre località per temperatura."
+  },
+  "heatwave-oman": {
+    "title": "Ondata di caldo in Oman — Temperature in diretta",
+    "label": "Oman",
+    "metaTitle": "Ondata di caldo in Oman — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Oman: le città più roventi dalla costa della Batina al deserto interno e alle montagne dell'Hajar, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Tocca a {city} il primato del caldo in Oman in questo momento, con {value} °C. Dalla costa della Batina al deserto interno e alle montagne dell'Hajar, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Oman, sulla costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Mascate, Seeb, Salalah, Sohar e altre città per temperatura."
+  },
+  "heatwave-pakistan": {
+    "title": "Ondata di caldo in Pakistan — Temperature in diretta",
+    "label": "Pakistan",
+    "metaTitle": "Ondata di caldo in Pakistan — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Pakistan: le città più roventi dalle pianure del Sindh al Punjab meridionale, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda del Pakistan è {city}, con {value} °C. Dalle pianure del Sindh — dove si registrano alcuni dei valori più alti della Terra — al Punjab meridionale, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Pakistan in questo momento, nel Sindh o nel Punjab meridionale? Appena arrivano i dati, questa classifica in diretta ordina Jacobabad, Sibi, Multan, Karachi e altre città per temperatura."
+  },
+  "heatwave-peru": {
+    "title": "Ondata di calore in Perù — temperature in tempo reale",
+    "label": "Perù",
+    "metaTitle": "Ondata di calore in Perù — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Perù: le città più calde, dalla costa desertica settentrionale alla selva amazzonica, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Perù è {city} con {value} °C. Dalla costa desertica settentrionale alla selva amazzonica, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Perù in questo momento — sulla costa settentrionale o in Amazzonia? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Lima, Piura, Trujillo, Iquitos e altre città per temperatura."
+  },
+  "heatwave-philippines": {
+    "title": "Ondata di caldo nelle Filippine — Temperature in diretta",
+    "label": "Filippine",
+    "metaTitle": "Ondata di caldo nelle Filippine — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per le Filippine: le città più roventi tra Luzon, le Visayas e Mindanao, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda delle Filippine è {city}, con {value} °C. Attraverso le pianure centrali di Luzon, le Visayas e Mindanao, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo nelle Filippine in questo momento, nelle pianure di Luzon o a Mindanao? Appena arrivano i dati, questa classifica in diretta ordina Manila, Tuguegarao, Cebu, Davao e altre città per temperatura."
+  },
+  "heatwave-portugal": {
+    "title": "Ondata di caldo in Portogallo — Temperature in diretta",
+    "label": "Portogallo",
+    "metaTitle": "Ondata di caldo in Portogallo — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Portogallo: le città più roventi dalle piane dell'Alentejo all'Algarve e all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Al comando del caldo in Portogallo c'è ora {city}, con {value} °C. Dalle roventi piane dell'Alentejo fino all'Algarve e all'entroterra, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Portogallo, nell'entroterra dell'Alentejo o in Algarve? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Évora, Beja, Faro e altre città per temperatura."
+  },
+  "heatwave-qatar": {
+    "title": "Ondata di caldo in Qatar — Temperature in diretta",
+    "label": "Qatar",
+    "metaTitle": "Ondata di caldo in Qatar — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Qatar: le città più roventi della penisola sul Golfo, da Doha all'entroterra desertico, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Al vertice del caldo in Qatar in questo istante c'è {city}, che segna {value} °C. Da Doha, affacciata sul Golfo, fino all'interno desertico, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove si registra il caldo maggiore in Qatar in questo momento, sull'umida costa del Golfo o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Doha, Al Rayyan, Al Wakrah e altre località per temperatura."
+  },
+  "heatwave-russia": {
+    "title": "Ondata di calore in Russia — temperature in tempo reale",
+    "label": "Russia",
+    "metaTitle": "Ondata di calore in Russia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Russia: le città più calde, dalla steppa meridionale del Volga e del Don all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo della Russia è {city} con {value} °C. Dalla steppa meridionale lungo il Volga e il Don fino all'entroterra continentale, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo la Russia in questo momento — nella steppa meridionale o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Mosca, Volgograd, Rostov sul Don, Astrachan' e altre città per temperatura."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Ondata di caldo in Arabia Saudita — Temperature in diretta",
+    "label": "Arabia Saudita",
+    "metaTitle": "Ondata di caldo in Arabia Saudita — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Arabia Saudita: le città più roventi dalla costa del Mar Rosso, attraverso il deserto arabico, fino a Riad, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente dell'Arabia Saudita in questo momento è {city}, con {value} °C. Dalla costa del Mar Rosso, attraverso il deserto arabico fino a Riad, questa classifica in diretta elenca le {count} città più calde del regno, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Arabia Saudita, sulla costa del Mar Rosso o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Riad, Gedda, La Mecca e altre città per temperatura."
+  },
+  "heatwave-south-africa": {
+    "title": "Ondata di calore in Sudafrica — temperature in tempo reale",
+    "label": "Sudafrica",
+    "metaTitle": "Ondata di calore in Sudafrica — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Sudafrica: le città più calde, dal Capo Settentrionale e dal lowveld del Limpopo all'altopiano del Highveld, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Sudafrica è {city} con {value} °C. Dal Capo Settentrionale e dal lowveld del Limpopo all'altopiano del Highveld, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Sudafrica in questo momento — nel Capo Settentrionale o nel lowveld del Limpopo? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Johannesburg, Pretoria, Durban, Polokwane e altre città per temperatura."
+  },
+  "heatwave-spain": {
+    "title": "Ondata di caldo in Spagna — Temperature in diretta",
+    "label": "Spagna",
+    "metaTitle": "Ondata di caldo in Spagna — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Spagna: le città più roventi dalla valle del Guadalquivir in Andalusia all'altopiano centrale, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La città più calda della Spagna in questo momento è {city}, con {value} °C. Dalla valle del Guadalquivir in Andalusia — tra gli angoli più roventi d'Europa — fino all'altopiano centrale, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Spagna, nella valle del Guadalquivir in Andalusia o sull'altopiano centrale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Madrid e altre città per temperatura."
   },
   "heatwave-switzerland": {
     "title": "Ondata di caldo in Svizzera — Temperature in diretta",
@@ -151,12 +575,476 @@
     "leadCity": "In questo momento la città più calda della Svizzera è {city}, con {value} °C. Dal soleggiato Ticino a sud delle Alpi alle valli del Rodano e del Reno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
     "leadEmpty": "Dove fa più caldo adesso in Svizzera, nel Ticino a sud delle Alpi o nella valle del Rodano? Appena arrivano i dati, questa classifica in diretta ordina Ginevra, Zurigo, Basilea, Lugano e altre città per temperatura."
   },
-  "heatwave-liechtenstein": {
-    "title": "Ondata di caldo in Liechtenstein — Temperature in diretta",
-    "label": "Liechtenstein",
-    "metaTitle": "Ondata di caldo in Liechtenstein — Temperature in diretta",
-    "metaDesc": "Panoramica del caldo in tempo reale per il Liechtenstein: quanto sale la temperatura nella valle alpina del Reno, da Vaduz a Schaan, aggiornata ogni ora.",
-    "leadCity": "Il luogo più caldo del Liechtenstein in questo momento è {city}, con {value} °C. Nella riparata valle alpina del Reno, questa classifica in diretta segue le {count} località più calde del principato, aggiornata ogni ora.",
-    "leadEmpty": "Quanto sale la temperatura nella valle alpina del Reno in Liechtenstein? Appena arrivano i dati, questa classifica in diretta ordina Vaduz, Schaan, Triesen e altre località per temperatura."
+  "heatwave-thailand": {
+    "title": "Ondata di caldo in Thailandia — Temperature in diretta",
+    "label": "Thailandia",
+    "metaTitle": "Ondata di caldo in Thailandia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Thailandia: le città più roventi dalle pianure centrali al nord, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda della Thailandia è {city}, con {value} °C. Dalle pianure centrali alle valli del nord, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo in Thailandia in questo momento, nelle pianure centrali o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Bangkok, Nakhon Ratchasima, Udon Thani, Lampang e altre città per temperatura."
+  },
+  "heatwave-tunisia": {
+    "title": "Ondata di caldo in Tunisia — Temperature in diretta",
+    "label": "Tunisia",
+    "metaTitle": "Ondata di caldo in Tunisia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Tunisia: le città più roventi dalla costa mediterranea al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda della Tunisia è {city}, con {value} °C. Dalla costa mediterranea alle soglie del Sahara, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Tunisia, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Tunisi, Sfax, Sousse e altre città per temperatura."
+  },
+  "heatwave-turkey": {
+    "title": "Ondata di calore in Turchia — temperature in tempo reale",
+    "label": "Turchia",
+    "metaTitle": "Ondata di calore in Turchia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Turchia: le città più calde, dal bacino dell'Anatolia sud-orientale all'Egeo, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo della Turchia è {city} con {value} °C. Dal bacino dell'Anatolia sud-orientale alle coste dell'Egeo e del Mediterraneo, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo la Turchia in questo momento — nel sud-est o sull'Egeo? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Istanbul, Ankara, Smirne, Şanlıurfa e altre città per temperatura."
+  },
+  "heatwave-uae": {
+    "title": "Ondata di caldo negli Emirati Arabi Uniti — Temperature in diretta",
+    "label": "Emirati Arabi Uniti",
+    "metaTitle": "Ondata di caldo negli Emirati Arabi Uniti — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per gli Emirati Arabi Uniti: le città più roventi dalla costa del Golfo al deserto interno, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente degli Emirati Arabi Uniti in questo momento è {city}, con {value} °C. Dall'umida costa del Golfo al deserto interno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso negli Emirati Arabi Uniti, sull'umida costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre città per temperatura."
+  },
+  "heatwave-uk": {
+    "title": "Ondata di calore nel Regno Unito — temperature in tempo reale",
+    "label": "Regno Unito",
+    "metaTitle": "Ondata di calore nel Regno Unito — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Regno Unito: le città più calde, dal Sud-Est dell'Inghilterra verso nord, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo del Regno Unito è {city} con {value} °C. Dal Sud-Est dell'Inghilterra — dove il caldo britannico raggiunge il suo apice — fino al nord del Paese, questa classifica in tempo reale elenca le {count} città più calde, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo il Regno Unito in questo momento — nel Sud-Est o nelle Midlands? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Londra, Birmingham, Manchester, Cardiff e altre città per temperatura."
+  },
+  "heatwave-usa": {
+    "title": "Ondata di calore negli Stati Uniti — temperature in tempo reale",
+    "label": "Stati Uniti",
+    "metaTitle": "Ondata di calore negli Stati Uniti — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per gli Stati Uniti: le città più calde, dal Sud-Ovest desertico alle Grandi Pianure meridionali, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo degli Stati Uniti è {city} con {value} °C. Dal Sud-Ovest desertico e dalla Valle della Morte alle Grandi Pianure meridionali, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo negli Stati Uniti in questo momento — nel Sud-Ovest desertico o nelle Grandi Pianure meridionali? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Phoenix, Las Vegas, Dallas, Sacramento e altre città per temperatura."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Ondata di calore in Zimbabwe — temperature in tempo reale",
+    "label": "Zimbabwe",
+    "metaTitle": "Ondata di calore in Zimbabwe — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per lo Zimbabwe: le città più calde, dal lowveld della valle dello Zambesi all'altopiano del Highveld, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il luogo più caldo dello Zimbabwe è {city} con {value} °C. Dalla valle dello Zambesi e dal lowveld meridionale fino all'altopiano del Highveld, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più caldo lo Zimbabwe in questo momento — nel lowveld dello Zambesi o sul Highveld? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Harare, Bulawayo, Mutare e altre città per temperatura."
+  },
+  "heavy-rain-brazil": {
+    "title": "Piogge intense in Brasile — monitoraggio in tempo reale",
+    "label": "Brasile",
+    "metaTitle": "Piogge intense in Brasile — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per il Brasile: dove gli acquazzoni tropicali sono più intensi in questo momento, dall'Amazzonia alla costa meridionale, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa del Brasile è a {city}, con {value} mm nell'intervallo del nowcast. Dal bacino amazzonico alla costa meridionale battuta dalla pioggia, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più in Brasile in questo momento — in Amazzonia o sulla costa meridionale? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Belém, Manaus, Rio de Janeiro, Blumenau e altre città per quantità di pioggia."
+  },
+  "heavy-rain-india": {
+    "title": "Piogge intense in India — monitoraggio in tempo reale",
+    "label": "India",
+    "metaTitle": "Piogge intense in India — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per l'India: dove il monsone scarica più pioggia in questo momento, dai Ghati occidentali al nord-est, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa dell'India è a {city}, con {value} mm nell'intervallo del nowcast. Dai Ghati occidentali al nord-est inzuppato dal monsone, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più in India in questo momento — sui Ghati occidentali o nel nord-est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Mumbai, Kochi, Guwahati, Calcutta e altre città per quantità di pioggia."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Piogge intense in Indonesia — monitoraggio in tempo reale",
+    "label": "Indonesia",
+    "metaTitle": "Piogge intense in Indonesia — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per l'Indonesia: dove gli acquazzoni tropicali sono più intensi in questo momento tra Giava, Sumatra e oltre, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa dell'Indonesia è a {city}, con {value} mm nell'intervallo del nowcast. Tra Giava, Sumatra e la fascia tropicale dell'arcipelago, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più in Indonesia in questo momento — a Giava o a Sumatra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Giacarta, Bandung, Medan, Surabaya e altre città per quantità di pioggia."
+  },
+  "heavy-rain-japan": {
+    "title": "Piogge intense in Giappone — monitoraggio in tempo reale",
+    "label": "Giappone",
+    "metaTitle": "Piogge intense in Giappone — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per il Giappone: dove il fronte baiu e le piogge dei tifoni sono più intensi in questo momento, dal Kyūshū verso nord, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa del Giappone è a {city}, con {value} mm nell'intervallo del nowcast. Mentre il fronte piovoso baiu e i tifoni di passaggio inzuppano l'arcipelago, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più in Giappone in questo momento — nel Kyūshū o sulla costa pacifica? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tokyo, Osaka, Fukuoka, Kagoshima e altre città per quantità di pioggia."
+  },
+  "heavy-rain-philippines": {
+    "title": "Piogge intense nelle Filippine — monitoraggio in tempo reale",
+    "label": "Filippine",
+    "metaTitle": "Piogge intense nelle Filippine — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per le Filippine: dove le piogge monsoniche e dei tifoni sono più intense in questo momento sulle isole, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa delle Filippine è a {city}, con {value} mm nell'intervallo del nowcast. Mentre il monsone habagat e i tifoni di passaggio inzuppano le isole, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più nelle Filippine in questo momento — a Luzon o nelle Visayas? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Manila, Baguio, Cebu, Davao e altre città per quantità di pioggia."
+  },
+  "heavy-rain-uk": {
+    "title": "Piogge intense nel Regno Unito — monitoraggio in tempo reale",
+    "label": "Regno Unito",
+    "metaTitle": "Piogge intense nel Regno Unito — dove piove di più in diretta",
+    "metaDesc": "Classifica delle piogge in tempo reale per il Regno Unito: dove i fronti atlantici scaricano più pioggia in questo momento, dalle colline occidentali verso est, aggiornata ogni ora.",
+    "leadCity": "In questo momento la pioggia più intensa del Regno Unito è a {city}, con {value} mm nell'intervallo del nowcast. Mentre i fronti atlantici si accumulano sulle colline occidentali, questa classifica in tempo reale elenca le {count} città più piovose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove piove di più nel Regno Unito in questo momento — sulle colline occidentali o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Cardiff, Manchester, Glasgow, Belfast e altre città per quantità di pioggia."
+  },
+  "mugginess-india": {
+    "title": "Afa in India — Classifica umidità in diretta",
+    "label": "India",
+    "metaTitle": "Afa in India — dove l'aria è più opprimente in diretta",
+    "metaDesc": "Classifica dell'afa in tempo reale per l'India: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, lungo le coste e la pianura del Gange, aggiornata ogni ora.",
+    "leadCity": "La località più afosa dell'India in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'umidità monsonica lungo le coste e la pianura del Gange, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più afa in India in questo momento, sulle coste o nella pianura del Gange? Appena arrivano i dati, questa classifica in diretta ordina Mumbai, Calcutta, Chennai, Kochi e altre città per punto di rugiada."
+  },
+  "mugginess-japan": {
+    "title": "Afa in Giappone — Classifica umidità in diretta",
+    "label": "Giappone",
+    "metaTitle": "Afa in Giappone — dove l'aria è più opprimente in diretta",
+    "metaDesc": "Classifica dell'afa in tempo reale per il Giappone: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, aggiornata ogni ora.",
+    "leadCity": "La località più afosa del Giappone in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'appiccicosa estate giapponese, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più afa in Giappone adesso, nella piana del Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per punto di rugiada."
+  },
+  "mugginess-thailand": {
+    "title": "Afa in Thailandia — Classifica umidità in diretta",
+    "label": "Thailandia",
+    "metaTitle": "Afa in Thailandia — dove l'aria è più opprimente in diretta",
+    "metaDesc": "Classifica dell'afa in tempo reale per la Thailandia: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, da Bangkok al sud, aggiornata ogni ora.",
+    "leadCity": "La località più afosa della Thailandia in questo momento è {city}, con un punto di rugiada di {value} °C. Nell'aria tropicale appiccicosa da Bangkok al sud, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più afa in Thailandia in questo momento, a Bangkok o nel sud? Appena arrivano i dati, questa classifica in diretta ordina Bangkok, Nonthaburi, Hat Yai, Pattaya e altre città per punto di rugiada."
+  },
+  "mugginess-usa": {
+    "title": "Afa negli Stati Uniti — Classifica umidità in diretta",
+    "label": "Stati Uniti",
+    "metaTitle": "Afa negli Stati Uniti — dove l'aria è più opprimente in diretta",
+    "metaDesc": "Classifica dell'afa in tempo reale per gli Stati Uniti: dove l'aria è più opprimente in questo momento, in base al punto di rugiada, a partire dalla costa del Golfo, aggiornata ogni ora.",
+    "leadCity": "La località più afosa degli Stati Uniti in questo momento è {city}, con un punto di rugiada di {value} °C. Dalla costa del Golfo all'umido Midwest, questa classifica in diretta elenca le {count} città in cui l'aria è più opprimente, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più afa negli Stati Uniti adesso, sulla costa del Golfo o nel Midwest? Appena arrivano i dati, questa classifica in diretta ordina Houston, New Orleans, Miami, Chicago e altre città per punto di rugiada."
+  },
+  "pollen-france": {
+    "title": "Pollini in Francia — classifica allergie in tempo reale",
+    "label": "Francia",
+    "metaTitle": "Pollini in Francia — dove la concentrazione è più alta in diretta",
+    "metaDesc": "Classifica dei pollini in tempo reale per la Francia: dove il carico allergenico è più alto in questo momento, dalla valle del Rodano in poi, aggiornata ogni ora.",
+    "leadCity": "In questo momento il carico pollinico più alto della Francia è a {city}, con {value} grains/m³. Dalla valle del Rodano al sud-ovest, questa classifica in tempo reale elenca le {count} città con i pollini peggiori, aggiornata ogni ora.",
+    "leadEmpty": "Dove sono peggiori i pollini in Francia in questo momento — nella valle del Rodano o nel sud-ovest? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Lione, Bordeaux, Tolosa, Parigi e altre città per concentrazione di pollini."
+  },
+  "pollen-japan": {
+    "title": "Polline in Giappone — Classifica allergie in diretta",
+    "label": "Giappone",
+    "metaTitle": "Polline in Giappone — dove la concentrazione è più alta in diretta",
+    "metaDesc": "Classifica del polline in tempo reale per il Giappone: dove il carico da febbre da fieno è più alto in questo momento, mentre il polline di cedro e cipresso raggiunge il picco, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggiore concentrazione di polline in Giappone si registra a {city}, con {value} granuli/m³. Mentre il polline di sugi (cedro) e hinoki (cipresso) invade il Paese, questa classifica in diretta elenca le {count} città con il polline peggiore, aggiornata ogni ora.",
+    "leadEmpty": "Dove il polline è peggiore in Giappone in questo momento, nel Kanto o a ovest? Appena arrivano i dati, questa classifica in diretta ordina Tokyo, Osaka, Nagoya, Fukuoka e altre città per concentrazione di polline."
+  },
+  "pollen-uk": {
+    "title": "Polline nel Regno Unito — Classifica allergie in diretta",
+    "label": "Regno Unito",
+    "metaTitle": "Polline nel Regno Unito — dove la concentrazione è più alta in diretta",
+    "metaDesc": "Classifica del polline in tempo reale per il Regno Unito: dove il carico da febbre da fieno è più alto in questo momento, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggiore concentrazione di polline nel Regno Unito si registra a {city}, con {value} granuli/m³. Mentre il polline delle graminacee raggiunge il picco in tutto il Paese, questa classifica in diretta elenca le {count} città con il peggior carico da febbre da fieno, aggiornata ogni ora.",
+    "leadEmpty": "Dove il polline è peggiore nel Regno Unito in questo momento, nel sud o nelle Midlands? Appena arrivano i dati, questa classifica in diretta ordina Londra, Birmingham, Bristol, Nottingham e altre città per concentrazione di polline."
+  },
+  "pollen-usa": {
+    "title": "Polline negli Stati Uniti — Classifica allergie in diretta",
+    "label": "Stati Uniti",
+    "metaTitle": "Polline negli Stati Uniti — dove la concentrazione è più alta in diretta",
+    "metaDesc": "Classifica del polline in tempo reale per gli Stati Uniti: dove il carico allergenico è più alto in questo momento, dal Sud al Midwest, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggiore concentrazione di polline negli Stati Uniti si registra a {city}, con {value} granuli/m³. Mentre il polline di alberi, graminacee e ambrosia raggiunge il picco dal Sud al Midwest, questa classifica in diretta elenca le {count} città con il polline peggiore, aggiornata ogni ora.",
+    "leadEmpty": "Dove il polline è peggiore negli Stati Uniti in questo momento, nel Sud o nel Midwest? Appena arrivano i dati, questa classifica in diretta ordina Atlanta, Dallas, Houston, Kansas City e altre città per concentrazione di polline."
+  },
+  "sea-temperature-croatia": {
+    "title": "Temperatura del mare in Croazia — Classifica in diretta",
+    "label": "Croazia",
+    "metaTitle": "Temperatura del mare in Croazia — l'acqua di balneazione più calda in diretta",
+    "metaDesc": "Classifica della temperatura del mare in tempo reale per la Croazia: dove l'acqua dell'Adriatico è più calda in questo momento, dall'Istria alla Dalmazia, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'acqua di balneazione più calda in Croazia è a {city}, con {value}°C. Lungo l'Adriatico dall'Istria alla Dalmazia, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove il mare è più caldo in Croazia adesso, in Istria o in Dalmazia? Appena arrivano i dati, questa classifica in diretta ordina Spalato, Dubrovnik, Zara, Fiume e altre località per temperatura del mare."
+  },
+  "sea-temperature-greece": {
+    "title": "Temperatura del mare in Grecia — Classifica in diretta",
+    "label": "Grecia",
+    "metaTitle": "Temperatura del mare in Grecia — l'acqua di balneazione più calda in diretta",
+    "metaDesc": "Classifica della temperatura del mare in tempo reale per la Grecia: dove l'acqua per il bagno è più calda in questo momento, tra l'Egeo e lo Ionio, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'acqua di balneazione più calda in Grecia è a {city}, con {value}°C. Tra le isole dell'Egeo e dello Ionio, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove il mare è più caldo in Grecia adesso, nell'Egeo o nello Ionio? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Iraklion, Rodi e altre località per temperatura del mare."
+  },
+  "sea-temperature-italy": {
+    "title": "Temperatura del mare in Italia — Classifica in diretta",
+    "label": "Italia",
+    "metaTitle": "Temperatura del mare in Italia — l'acqua di balneazione più calda in diretta",
+    "metaDesc": "Classifica della temperatura del mare in tempo reale per l'Italia: dove l'acqua per il bagno è più calda in questo momento, dall'Adriatico alla Sicilia e alla Sardegna, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'acqua di balneazione più calda in Italia è a {city}, con {value}°C. Dall'Adriatico alle coste di Sicilia e Sardegna, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove il mare è più caldo in Italia adesso, nell'Adriatico o intorno alle isole? Appena arrivano i dati, questa classifica in diretta ordina Napoli, Palermo, Bari, Cagliari e altre località per temperatura del mare."
+  },
+  "sea-temperature-spain": {
+    "title": "Temperatura del mare in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Temperatura del mare in Spagna — l'acqua di balneazione più calda in diretta",
+    "metaDesc": "Classifica della temperatura del mare in tempo reale per la Spagna: dove l'acqua per il bagno è più calda in questo momento, dal Mediterraneo alle Canarie, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'acqua di balneazione più calda in Spagna è a {city}, con {value}°C. Dalla costa mediterranea alle isole Canarie, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove il mare è più caldo in Spagna adesso, nel Mediterraneo o alle Canarie? Appena arrivano i dati, questa classifica in diretta ordina Malaga, Valencia, Palma, Las Palmas e altre località per temperatura del mare."
+  },
+  "sea-temperature-turkey": {
+    "title": "Temperatura del mare in Turchia — Classifica in diretta",
+    "label": "Turchia",
+    "metaTitle": "Temperatura del mare in Turchia — l'acqua di balneazione più calda in diretta",
+    "metaDesc": "Classifica della temperatura del mare in tempo reale per la Turchia: dove l'acqua per il bagno è più calda in questo momento, dall'Egeo alla costa mediterranea, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'acqua di balneazione più calda in Turchia è a {city}, con {value}°C. Lungo l'Egeo e la costa turchese del Mediterraneo, questa classifica in diretta elenca le {count} località costiere con il mare più caldo, aggiornata ogni ora.",
+    "leadEmpty": "Dove il mare è più caldo in Turchia adesso, sull'Egeo o sulla costa mediterranea? Appena arrivano i dati, questa classifica in diretta ordina Antalya, Smirne, Bodrum, Mersin e altre località per temperatura del mare."
+  },
+  "snow-austria": {
+    "title": "Neve fresca in Austria — classifica in tempo reale",
+    "label": "Austria",
+    "metaTitle": "Neve fresca in Austria — le località più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per l'Austria: dove cade più neve fresca in questo momento sul Tirolo e sulle Alpi, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Austria è a {city}, con {value} cm attesi nella prossima settimana. Dall'Arlberg e dal Tirolo ai Tauri, questa classifica in tempo reale elenca le {count} località più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Austria in questo momento — sull'Arlberg o sui Tauri? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Innsbruck, St. Anton, Sölden, Lienz e altre località per neve fresca."
+  },
+  "snow-canada": {
+    "title": "Neve fresca in Canada — classifica in tempo reale",
+    "label": "Canada",
+    "metaTitle": "Neve fresca in Canada — le città più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per il Canada: dove cade più neve fresca in questo momento, dalle Montagne Rocciose alla fascia nevosa del Québec, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Canada è a {city}, con {value} cm attesi nella prossima settimana. Dalle Montagne Rocciose della Columbia Britannica alla fascia nevosa del Québec, questa classifica in tempo reale elenca le {count} città più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Canada in questo momento — sulle Montagne Rocciose o nella fascia nevosa del Québec? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Québec, St. John's, Sudbury, Whistler e altre città per neve fresca."
+  },
+  "snow-finland": {
+    "title": "Neve fresca in Finlandia — classifica in tempo reale",
+    "label": "Finlandia",
+    "metaTitle": "Neve fresca in Finlandia — le cittadine più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per la Finlandia: dove cade più neve fresca in questo momento, dalla Lapponia verso sud, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Finlandia è a {city}, con {value} cm attesi nella prossima settimana. Dalle alture della Lapponia verso sud, questa classifica in tempo reale elenca le {count} cittadine più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Finlandia in questo momento — in Lapponia o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Levi, Kuusamo, Rovaniemi, Kajaani e altre località per neve fresca."
+  },
+  "snow-japan": {
+    "title": "Neve fresca in Giappone — classifica in tempo reale",
+    "label": "Giappone",
+    "metaTitle": "Neve fresca in Giappone — le città più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per il Giappone: dove cade più neve fresca in questo momento, dall'Hokkaidō alla costa del Mar del Giappone, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Giappone è a {city}, con {value} cm attesi nella prossima settimana. Dalla neve polverosa dell'Hokkaidō alla fascia nevosa del Mar del Giappone, questa classifica in tempo reale elenca le {count} città più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Giappone in questo momento — nell'Hokkaidō o sulla costa del Mar del Giappone? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Sapporo, Aomori, Niigata, Nagano e altre città per neve fresca."
+  },
+  "snow-norway": {
+    "title": "Neve fresca in Norvegia — classifica in tempo reale",
+    "label": "Norvegia",
+    "metaTitle": "Neve fresca in Norvegia — le cittadine più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per la Norvegia: dove cade più neve fresca in questo momento, dalle montagne occidentali all'estremo nord, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Norvegia è a {city}, con {value} cm attesi nella prossima settimana. Dalle montagne occidentali all'estremo nord, questa classifica in tempo reale elenca le {count} cittadine più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Norvegia in questo momento — sulle montagne o al nord? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Tromsø, Lillehammer, Bodø, Røros e altre località per neve fresca."
+  },
+  "snow-russia": {
+    "title": "Neve fresca in Russia — Classifica in diretta",
+    "label": "Russia",
+    "metaTitle": "Neve fresca in Russia — le città più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per la Russia: dove cade più neve fresca in questo momento, dalla pianura europea alla Siberia, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggiore quantità di neve fresca in Russia è a {city}, con {value} cm attesi nella prossima settimana. Dalla pianura europea agli Urali e alla Siberia, questa classifica in diretta elenca le {count} città più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Russia in questo momento, nella pianura europea o in Siberia? Appena arrivano i dati, questa classifica in diretta ordina Mosca, Ekaterinburg, Novosibirsk, Murmansk e altre città per neve fresca."
+  },
+  "snow-sweden": {
+    "title": "Neve fresca in Svezia — classifica in tempo reale",
+    "label": "Svezia",
+    "metaTitle": "Neve fresca in Svezia — le cittadine più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per la Svezia: dove cade più neve fresca in questo momento, dalle alture del Norrland al sud, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Svezia è a {city}, con {value} cm attesi nella prossima settimana. Dalle alture del Norrland verso sud, questa classifica in tempo reale elenca le {count} cittadine più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Svezia in questo momento — sulle alture del Norrland o al sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Kiruna, Östersund, Åre, Umeå e altre località per neve fresca."
+  },
+  "snow-switzerland": {
+    "title": "Neve fresca in Svizzera — classifica in tempo reale",
+    "label": "Svizzera",
+    "metaTitle": "Neve fresca in Svizzera — le località più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per la Svizzera: dove cade più neve fresca in questo momento sulle Alpi, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggior quantità di neve fresca in Svizzera è a {city}, con {value} cm attesi nella prossima settimana. Sulle Alpi svizzere, dal Vallese ai Grigioni, questa classifica in tempo reale elenca le {count} località più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più in Svizzera in questo momento — nel Vallese o nei Grigioni? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Davos, Zermatt, St. Moritz, Andermatt e altre località per neve fresca."
+  },
+  "snow-usa": {
+    "title": "Neve fresca negli Stati Uniti — Classifica in diretta",
+    "label": "Stati Uniti",
+    "metaTitle": "Neve fresca negli Stati Uniti — le città più nevose in diretta",
+    "metaDesc": "Classifica della neve in tempo reale per gli Stati Uniti: dove cade più neve fresca in questo momento, dalle Montagne Rocciose alla fascia nevosa dei Grandi Laghi, aggiornata ogni ora.",
+    "leadCity": "In questo momento la maggiore quantità di neve fresca negli Stati Uniti è a {city}, con {value} cm attesi nella prossima settimana. Dalle Montagne Rocciose del Colorado alla fascia nevosa dei Grandi Laghi, questa classifica in diretta elenca le {count} città più nevose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove nevica di più negli Stati Uniti in questo momento, sulle Montagne Rocciose o nella fascia nevosa dei Grandi Laghi? Appena arrivano i dati, questa classifica in diretta ordina Denver, Buffalo, Syracuse, Salt Lake City e altre città per neve fresca."
+  },
+  "storm-australia": {
+    "title": "Tempeste in Australia — Vento e pioggia in diretta",
+    "label": "Australia",
+    "metaTitle": "Tempeste in Australia — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per l'Australia: le città più ventose mentre le depressioni della costa orientale e i cicloni tropicali attraversano il Paese, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa dell'Australia è {city}, con {value} km/h. Mentre le depressioni della costa orientale e i cicloni tropicali attraversano il Paese, questa classifica in diretta elenca le {count} città più ventose, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa l'Australia in questo momento, nel nord tropicale o sulla costa meridionale? Appena arrivano i dati, questa classifica in diretta ordina Cairns, Darwin, Melbourne, Hobart e altre città per velocità del vento."
+  },
+  "storm-france": {
+    "title": "Tempeste in Francia — vento e pioggia in tempo reale",
+    "label": "Francia",
+    "metaTitle": "Tempeste in Francia — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per la Francia: le città più ventose, dalla costa atlantica al corridoio del Mistral della valle del Rodano, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso della Francia è {city} con {value} km/h. Dalla costa atlantica al corridoio del Mistral della valle del Rodano, questa classifica in tempo reale elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa la Francia in questo momento — la costa atlantica o il Mistral del sud? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Brest, Marsiglia, Nantes, Lilla e altre città per velocità del vento."
+  },
+  "storm-greece": {
+    "title": "Tempeste in Grecia — Vento e pioggia in diretta",
+    "label": "Grecia",
+    "metaTitle": "Tempeste in Grecia — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per la Grecia: le città più ventose mentre il meltemi soffia impetuoso sull'Egeo, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa della Grecia è {city}, con {value} km/h. Mentre il meltemi soffia impetuoso sull'Egeo e sulle Cicladi, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa la Grecia in questo momento, sulle isole dell'Egeo o sulla terraferma? Appena arrivano i dati, questa classifica in diretta ordina Atene, Mykonos, Iraklion, Rodi e altre città per velocità del vento."
+  },
+  "storm-iceland": {
+    "title": "Tempeste in Islanda — vento e pioggia in tempo reale",
+    "label": "Islanda",
+    "metaTitle": "Tempeste in Islanda — le cittadine più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per l'Islanda: le cittadine più ventose mentre le profonde depressioni del Nord Atlantico flagellano coste e altopiani, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso dell'Islanda è {city} con {value} km/h. Mentre le profonde depressioni del Nord Atlantico flagellano coste e altopiani, questa classifica in tempo reale elenca le {count} cittadine più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa l'Islanda in questo momento — la costa meridionale esposta o gli altopiani? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Reykjavík, Akureyri, Vík, Höfn e altre località per velocità del vento."
+  },
+  "storm-ireland": {
+    "title": "Tempeste in Irlanda — vento e pioggia in tempo reale",
+    "label": "Irlanda",
+    "metaTitle": "Tempeste in Irlanda — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per l'Irlanda: le città e le cittadine più ventose al passaggio dei fronti atlantici lungo la costa occidentale, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso dell'Irlanda è {city} con {value} km/h. Mentre i fronti atlantici avanzano dalla costa occidentale, questa classifica in tempo reale elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa l'Irlanda in questo momento — l'ovest atlantico o l'est? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Galway, Cork, Limerick, Dublino e altre città per velocità del vento."
+  },
+  "storm-italy": {
+    "title": "Tempeste in Italia — Vento e pioggia in diretta",
+    "label": "Italia",
+    "metaTitle": "Tempeste in Italia — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per l'Italia: le città più ventose dalla costa ligure al Sud, mentre soffiano la tramontana e il libeccio, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa dell'Italia è {city}, con {value} km/h. Mentre la tramontana e il libeccio spazzano dalla costa ligure fino al Sud, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa l'Italia in questo momento, sulla costa nord-occidentale o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Genova, Trieste, Cagliari, Bari e altre città per velocità del vento."
+  },
+  "storm-japan": {
+    "title": "Tempeste e tifoni in Giappone — Vento e pioggia in diretta",
+    "label": "Giappone",
+    "metaTitle": "Tempeste in Giappone — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per il Giappone: le città più ventose mentre tifoni e fronti stagionali risalgono l'arcipelago, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa del Giappone è {city}, con {value} km/h. Mentre tifoni e fronti stagionali risalgono l'arcipelago, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestoso il Giappone in questo momento, tra Okinawa e Kyushu o sulla costa del Pacifico? Appena arrivano i dati, questa classifica in diretta ordina Naha, Kagoshima, Tokyo, Osaka e altre città per velocità del vento."
+  },
+  "storm-netherlands": {
+    "title": "Tempeste nei Paesi Bassi — vento e pioggia in tempo reale",
+    "label": "Paesi Bassi",
+    "metaTitle": "Tempeste nei Paesi Bassi — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per i Paesi Bassi: le città più ventose mentre le burrasche del Mare del Nord attraversano la pianura piatta ed esposta, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso dei Paesi Bassi è {city} con {value} km/h. Mentre le burrasche del Mare del Nord attraversano la pianura piatta ed esposta, questa classifica in tempo reale elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto sono tempestosi i Paesi Bassi in questo momento — la costa o l'interno? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Rotterdam, L'Aia, Amsterdam, Groninga e altre città per velocità del vento."
+  },
+  "storm-norway": {
+    "title": "Tempeste in Norvegia — vento e pioggia in tempo reale",
+    "label": "Norvegia",
+    "metaTitle": "Tempeste in Norvegia — le cittadine più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per la Norvegia: le cittadine più ventose mentre le tempeste atlantiche si abbattono sulla costa occidentale e sulle montagne, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso della Norvegia è {city} con {value} km/h. Mentre le tempeste atlantiche si abbattono sulla costa occidentale e sulle montagne, questa classifica in tempo reale elenca le {count} cittadine più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa la Norvegia in questo momento — la costa occidentale o le montagne? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Bergen, Ålesund, Bodø, Stavanger e altre località per velocità del vento."
+  },
+  "storm-portugal": {
+    "title": "Tempeste in Portogallo — Vento e pioggia in diretta",
+    "label": "Portogallo",
+    "metaTitle": "Tempeste in Portogallo — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per il Portogallo: le città più ventose mentre le perturbazioni atlantiche spazzano la costa, dal nord all'Algarve, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa del Portogallo è {city}, con {value} km/h. Mentre le perturbazioni atlantiche investono la costa dal nord all'Algarve, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestoso il Portogallo in questo momento, sul nord atlantico o nell'Algarve? Appena arrivano i dati, questa classifica in diretta ordina Porto, Lisbona, Sagres, Faro e altre città per velocità del vento."
+  },
+  "storm-spain": {
+    "title": "Tempeste in Spagna — Vento e pioggia in diretta",
+    "label": "Spagna",
+    "metaTitle": "Tempeste in Spagna — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per la Spagna: le città più ventose dal nord-ovest atlantico allo Stretto di Gibilterra e al Mediterraneo, aggiornata ogni ora.",
+    "leadCity": "In questo momento la località più ventosa della Spagna è {city}, con {value} km/h. Dal nord-ovest atlantico all'imbuto di vento dello Stretto di Gibilterra, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestosa la Spagna in questo momento, in Galizia o sullo Stretto di Gibilterra? Appena arrivano i dati, questa classifica in diretta ordina La Coruña, Bilbao, Tarifa, Barcellona e altre città per velocità del vento."
+  },
+  "storm-uk": {
+    "title": "Tempeste nel Regno Unito — vento e pioggia in tempo reale",
+    "label": "Regno Unito",
+    "metaTitle": "Tempeste nel Regno Unito — le città più ventose in diretta",
+    "metaDesc": "Classifica del vento in tempo reale per il Regno Unito: le città più ventose al passaggio delle depressioni atlantiche, dalla costa occidentale esposta verso l'interno, aggiornata ogni ora.",
+    "leadCity": "In questo momento il luogo più ventoso del Regno Unito è {city} con {value} km/h. Mentre le depressioni atlantiche irrompono da ovest, questa classifica in tempo reale elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è tempestoso il Regno Unito in questo momento — la costa occidentale esposta o l'interno? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Glasgow, Belfast, Plymouth, Aberdeen e altre città per velocità del vento."
+  },
+  "sunshine-hours-australia": {
+    "title": "Ore di sole in Australia — Classifica in diretta",
+    "label": "Australia",
+    "metaTitle": "Ore di sole in Australia — le città più soleggiate in diretta",
+    "metaDesc": "Classifica del sole in tempo reale per l'Australia: dove il sole ha brillato più a lungo oggi, dall'entroterra alle coste, aggiornata ogni ora.",
+    "leadCity": "La località più soleggiata dell'Australia oggi è {city}, con {value} h di sole. Dall'assolato entroterra fino alle coste, questa classifica in diretta elenca le {count} città più soleggiate della giornata, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più sole in Australia oggi, nell'entroterra o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Perth, Adelaide, Alice Springs, Brisbane e altre città per ore di sole."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Ore di sole in Egitto — Classifica in diretta",
+    "label": "Egitto",
+    "metaTitle": "Ore di sole in Egitto — le città più soleggiate in diretta",
+    "metaDesc": "Classifica del sole in tempo reale per l'Egitto: dove il sole ha brillato più a lungo oggi, lungo il Nilo e nel deserto, aggiornata ogni ora.",
+    "leadCity": "La località più soleggiata dell'Egitto oggi è {city}, con {value} h di sole. Lungo il Nilo e nel deserto circostante, questa classifica in diretta elenca le {count} città più soleggiate della giornata, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più sole in Egitto oggi, nel deserto o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Assuan, Luxor, Il Cairo, Asyut e altre città per ore di sole."
+  },
+  "sunshine-hours-spain": {
+    "title": "Ore di sole in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Ore di sole in Spagna — le città più soleggiate in diretta",
+    "metaDesc": "Classifica del sole in tempo reale per la Spagna: dove il sole ha brillato più a lungo oggi, dall'Andalusia all'altopiano centrale, aggiornata ogni ora.",
+    "leadCity": "La località più soleggiata della Spagna oggi è {city}, con {value} h di sole. Dall'Andalusia all'altopiano centrale, questa classifica in diretta elenca le {count} città più soleggiate della giornata, aggiornata ogni ora.",
+    "leadEmpty": "Dove c'è più sole in Spagna oggi, in Andalusia o sulla costa sud-orientale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Alicante, Murcia, Almeria e altre città per ore di sole."
+  },
+  "tropical-nights-italy": {
+    "title": "Notti tropicali in Italia — Classifica in diretta",
+    "label": "Italia",
+    "metaTitle": "Notti tropicali in Italia — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in tempo reale per l'Italia: dove la minima notturna resta più alta in questo momento, tra le coste e la pianura padana, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Italia in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Lungo le coste e nell'afosa pianura padana, questa classifica in diretta elenca le {count} località con le notti più calde, aggiornata ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Italia in questo momento, sulle coste o nella pianura padana? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Palermo, Milano e altre località per minima notturna."
+  },
+  "tropical-nights-spain": {
+    "title": "Notti tropicali in Spagna — Classifica in diretta",
+    "label": "Spagna",
+    "metaTitle": "Notti tropicali in Spagna — dove le notti restano più calde in diretta",
+    "metaDesc": "Classifica delle notti tropicali in tempo reale per la Spagna: dove la minima notturna resta più alta in questo momento, a partire dalla costa mediterranea, aggiornata ogni ora.",
+    "leadCity": "La notte più calda in Spagna in questo momento è a {city}, dove la minima non scende sotto i {value} °C. Lungo la costa mediterranea e nelle città del Sud, questa classifica in diretta elenca le {count} località con le notti più calde, aggiornata ogni ora.",
+    "leadEmpty": "Dove le notti sono più calde in Spagna in questo momento, sulla costa mediterranea o in Andalusia? Appena arrivano i dati, questa classifica in diretta ordina Barcellona, Valencia, Malaga, Palma e altre località per minima notturna."
+  },
+  "uv-index-australia": {
+    "title": "Indice UV in Australia — classifica in tempo reale",
+    "label": "Australia",
+    "metaTitle": "Indice UV in Australia — dove il sole è più forte in diretta",
+    "metaDesc": "Classifica UV in tempo reale per l'Australia: dove il sole è più forte in questo momento, dal nord tropicale all'entroterra, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'UV più forte dell'Australia è a {city}, con UV {value}. Sotto il sole cocente dell'Australia, dal nord tropicale all'entroterra, questa classifica in tempo reale elenca le {count} città con l'UV più elevato, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più forte l'UV dell'Australia in questo momento — nel nord tropicale o nell'entroterra? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Darwin, Brisbane, Perth, Alice Springs e altre città per indice UV."
+  },
+  "uv-index-chile": {
+    "title": "Indice UV in Cile — Classifica in diretta",
+    "label": "Cile",
+    "metaTitle": "Indice UV in Cile — dove il sole è più intenso in diretta",
+    "metaDesc": "Classifica dell'indice UV in tempo reale per il Cile: dove il sole è più intenso in questo momento — tra i valori UV più alti al mondo, dall'Atacama verso sud — aggiornata ogni ora.",
+    "leadCity": "In questo momento l'UV più intenso in Cile è a {city}, con indice UV {value}. Sotto l'intenso sole delle Ande e dell'Atacama — tra i valori UV più alti della Terra — questa classifica in diretta elenca le {count} località con l'indice UV più elevato, aggiornata ogni ora.",
+    "leadEmpty": "Dove l'UV è più intenso in Cile in questo momento, nell'Atacama o nella valle centrale? Appena arrivano i dati, questa classifica in diretta ordina Antofagasta, Santiago, La Serena, Arica e altre località per indice UV."
+  },
+  "uv-index-new-zealand": {
+    "title": "Indice UV in Nuova Zelanda — classifica in tempo reale",
+    "label": "Nuova Zelanda",
+    "metaTitle": "Indice UV in Nuova Zelanda — dove il sole è più forte in diretta",
+    "metaDesc": "Classifica UV in tempo reale per la Nuova Zelanda: dove il sole è più forte in questo momento — tra i valori UV più alti al mondo — aggiornata ogni ora.",
+    "leadCity": "In questo momento l'UV più forte della Nuova Zelanda è a {city}, con UV {value}. Sotto uno dei soli più limpidi e intensi della Terra, questa classifica in tempo reale elenca le {count} località con l'UV più elevato, aggiornata ogni ora.",
+    "leadEmpty": "Dov'è più forte l'UV della Nuova Zelanda in questo momento — al nord o nel sud alpino? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà Auckland, Christchurch, Napier, Nelson e altre località per indice UV."
+  },
+  "uv-index-south-africa": {
+    "title": "Indice UV in Sudafrica — Classifica in diretta",
+    "label": "Sudafrica",
+    "metaTitle": "Indice UV in Sudafrica — dove il sole è più intenso in diretta",
+    "metaDesc": "Classifica dell'indice UV in tempo reale per il Sudafrica: dove il sole è più intenso in questo momento, dall'Highveld al Capo Settentrionale, aggiornata ogni ora.",
+    "leadCity": "In questo momento l'UV più intenso in Sudafrica è a {city}, con indice UV {value}. Sotto il sole d'alta quota dell'Highveld e del Capo Settentrionale, questa classifica in diretta elenca le {count} località con l'indice UV più elevato, aggiornata ogni ora.",
+    "leadEmpty": "Dove l'UV è più intenso in Sudafrica in questo momento, nell'Highveld o nel Capo Settentrionale? Appena arrivano i dati, questa classifica in diretta ordina Johannesburg, Pretoria, Bloemfontein, Upington e altre località per indice UV."
+  },
+  "wind-chill-canada": {
+    "title": "Temperatura percepita in Canada — Classifica in diretta",
+    "label": "Canada",
+    "metaTitle": "Temperatura percepita in Canada — dove fa più freddo in diretta",
+    "metaDesc": "Classifica del freddo percepito in tempo reale per il Canada: dove fa più freddo in questo momento tenendo conto del vento, dalle praterie al nord, aggiornata ogni ora.",
+    "leadCity": "In questo momento in Canada il freddo più pungente si sente a {city}, con una temperatura percepita di {value} °C. Tenendo conto del vento tra le praterie e il nord, questa classifica in diretta elenca le {count} località dove fa più freddo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più freddo in Canada in questo momento, nelle praterie o nel nord? Appena arrivano i dati, questa classifica in diretta ordina Winnipeg, Regina, Edmonton, Yellowknife e altre località per temperatura percepita."
+  },
+  "wind-chill-finland": {
+    "title": "Temperatura percepita in Finlandia — Classifica in diretta",
+    "label": "Finlandia",
+    "metaTitle": "Temperatura percepita in Finlandia — dove fa più freddo in diretta",
+    "metaDesc": "Classifica del freddo percepito in tempo reale per la Finlandia: dove fa più freddo in questo momento tenendo conto del vento, dalla Lapponia verso sud, aggiornata ogni ora.",
+    "leadCity": "In questo momento in Finlandia il freddo più pungente si sente a {city}, con una temperatura percepita di {value} °C. Tenendo conto del vento dalla Lapponia verso sud, questa classifica in diretta elenca le {count} località dove fa più freddo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più freddo in Finlandia in questo momento, in Lapponia o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Sodankylä, Kuusamo, Rovaniemi, Kajaani e altre località per temperatura percepita."
+  },
+  "wind-chill-russia": {
+    "title": "Temperatura percepita in Russia — Classifica in diretta",
+    "label": "Russia",
+    "metaTitle": "Temperatura percepita in Russia — dove fa più freddo in diretta",
+    "metaDesc": "Classifica del freddo percepito in tempo reale per la Russia: dove fa più freddo in questo momento tenendo conto del vento, dalla Siberia agli Urali, aggiornata ogni ora.",
+    "leadCity": "In questo momento in Russia il freddo più pungente si sente a {city}, con una temperatura percepita di {value} °C. Dall'entroterra siberiano agli Urali, questa classifica in diretta elenca le {count} località dove fa più freddo, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più freddo in Russia in questo momento, in Siberia o sugli Urali? Appena arrivano i dati, questa classifica in diretta ordina Jakutsk, Novosibirsk, Omsk, Čeljabinsk e altre località per temperatura percepita."
   }
 }

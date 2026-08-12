@@ -20,7 +20,8 @@ const FIELDS = ["title", "label", "metaTitle", "metaDesc", "leadCity", "leadEmpt
 const source = JSON.parse(readFileSync(join(localesDir, "_source-en.json"), "utf8"));
 const slugs = Object.keys(source);
 
-const langFiles = readdirSync(localesDir).filter((f) => f.endsWith(".json") && f !== "_source-en.json");
+// Underscore-prefixed files (_source-en.json, _delta-*.json) are references/scratch, not languages.
+const langFiles = readdirSync(localesDir).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
 
 // Build slug → lang → template, validating shape + token parity against the source.
 const bySlug = {};
@@ -30,9 +31,12 @@ let warnings = 0;
 for (const file of langFiles.sort()) {
   const lang = file.replace(/\.json$/, "");
   const data = JSON.parse(readFileSync(join(localesDir, file), "utf8"));
+  let missing = 0;
   for (const slug of slugs) {
     const e = data[slug];
-    if (!e) { console.warn(`WARN ${lang}: missing topic ${slug}`); warnings++; continue; }
+    // A language that hasn't been rolled out to every topic yet is EXPECTED during the staged
+    // localization campaign — summarise the gap per language instead of warning per topic.
+    if (!e) { missing++; continue; }
     for (const f of FIELDS) {
       if (typeof e[f] !== "string" || !e[f].trim()) { console.warn(`WARN ${lang}/${slug}: empty field ${f}`); warnings++; }
     }
@@ -45,6 +49,7 @@ for (const file of langFiles.sort()) {
     if (/\{(city|value|count)\}/.test(e.leadEmpty || "")) { console.warn(`WARN ${lang}/${slug}: leadEmpty must not contain tokens`); warnings++; }
     bySlug[slug][lang] = { title: e.title, label: e.label, metaTitle: e.metaTitle, metaDesc: e.metaDesc, leadCity: e.leadCity, leadEmpty: e.leadEmpty };
   }
+  if (missing) console.log(`  ${lang}: ${slugs.length - missing}/${slugs.length} topics (${missing} pending)`);
 }
 
 const jsonStr = (s) => JSON.stringify(s);

@@ -1,0 +1,442 @@
+{
+  "pollen-uk": {
+    "title": "Pollen in the UK — Live Allergy Ranking",
+    "label": "United Kingdom",
+    "metaTitle": "Pollen in the UK — where the count is highest live",
+    "metaDesc": "Live pollen ranking for the United Kingdom: where the hay-fever load is highest right now, updated hourly.",
+    "leadCity": "The highest pollen load in the UK right now is in {city}, at {value} grains/m³. As grass pollen peaks across the country, this live ranking lists the {count} cities with the worst hay-fever load, updated hourly.",
+    "leadEmpty": "Where is the UK's pollen worst right now — the south or the Midlands? Once readings arrive, this live ranking sorts London, Birmingham, Bristol, Nottingham and more by pollen count."
+  },
+  "mugginess-japan": {
+    "title": "Mugginess in Japan — Live Humidity Ranking",
+    "label": "Japan",
+    "metaTitle": "Mugginess in Japan — where the air is most oppressive live",
+    "metaDesc": "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
+    "leadCity": "The muggiest place in Japan right now is {city}, with a dew point of {value} °C. Through the sticky Japanese summer, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
+    "leadEmpty": "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point."
+  },
+  "mugginess-usa": {
+    "title": "Mugginess in the USA — Live Humidity Ranking",
+    "label": "United States",
+    "metaTitle": "Mugginess in the USA — where the air is most oppressive live",
+    "metaDesc": "Live mugginess ranking for the United States: where the air feels most oppressive right now, by dew point, from the Gulf Coast outward, updated hourly.",
+    "leadCity": "The muggiest place in the USA right now is {city}, with a dew point of {value} °C. From the Gulf Coast to the humid Midwest, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
+    "leadEmpty": "Where is the USA muggiest right now — the Gulf Coast or the Midwest? Once readings arrive, this live ranking sorts Houston, New Orleans, Miami, Chicago and more by dew point."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropical Nights in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Tropical nights in Spain — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Spain: where the overnight low stays highest right now, from the Mediterranean coast outward, updated hourly.",
+    "leadCity": "The warmest night in Spain right now is in {city}, where the low only reaches {value} °C. Along the Mediterranean coast and the southern cities, this live ranking lists the {count} places with the hottest nights, updated hourly.",
+    "leadEmpty": "Where are Spain's nights warmest right now — the Mediterranean coast or Andalusia? Once readings arrive, this live ranking sorts Barcelona, Valencia, Málaga, Palma and more by overnight low."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropical Nights in Italy — Live Ranking",
+    "label": "Italy",
+    "metaTitle": "Tropical nights in Italy — where nights stay hottest live",
+    "metaDesc": "Live tropical-night ranking for Italy: where the overnight low stays highest right now, from the coasts and the Po valley, updated hourly.",
+    "leadCity": "The warmest night in Italy right now is in {city}, where the low only reaches {value} °C. Along the coasts and across the muggy Po valley, this live ranking lists the {count} places with the hottest nights, updated hourly.",
+    "leadEmpty": "Where are Italy's nights warmest right now — the coasts or the Po valley? Once readings arrive, this live ranking sorts Rome, Naples, Palermo, Milan and more by overnight low."
+  },
+  "sea-temperature-spain": {
+    "title": "Sea Temperature in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Sea temperature in Spain — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Spain: where the bathing water is warmest right now, from the Mediterranean to the Canaries, updated hourly.",
+    "leadCity": "The warmest bathing water in Spain right now is at {city}, at {value}°C. From the Mediterranean coast to the Canary Islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadEmpty": "Where is Spain's sea warmest right now — the Mediterranean or the Canaries? Once readings arrive, this live ranking sorts Málaga, Valencia, Palma, Las Palmas and more by sea temperature."
+  },
+  "sea-temperature-greece": {
+    "title": "Sea Temperature in Greece — Live Ranking",
+    "label": "Greece",
+    "metaTitle": "Sea temperature in Greece — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Greece: where the bathing water is warmest right now, across the Aegean and Ionian, updated hourly.",
+    "leadCity": "The warmest bathing water in Greece right now is at {city}, at {value}°C. Across the Aegean and the Ionian islands, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadEmpty": "Where is Greece's sea warmest right now — the Aegean or the Ionian? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Rhodes and more by sea temperature."
+  },
+  "sea-temperature-italy": {
+    "title": "Sea Temperature in Italy — Live Ranking",
+    "label": "Italy",
+    "metaTitle": "Sea temperature in Italy — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Italy: where the bathing water is warmest right now, from the Adriatic to Sicily and Sardinia, updated hourly.",
+    "leadCity": "The warmest bathing water in Italy right now is at {city}, at {value}°C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadEmpty": "Where is Italy's sea warmest right now — the Adriatic or around the islands? Once readings arrive, this live ranking sorts Naples, Palermo, Bari, Cagliari and more by sea temperature."
+  },
+  "sunshine-hours-spain": {
+    "title": "Sunshine in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Sunshine in Spain — the sunniest cities live",
+    "metaDesc": "Live sunshine ranking for Spain: where the sun has shone longest today, from Andalusia to the central plateau, updated hourly.",
+    "leadCity": "The sunniest place in Spain today is {city}, with {value} h of sunshine. From Andalusia to the central plateau, this live ranking lists the {count} sunniest cities today, updated hourly.",
+    "leadEmpty": "Where is Spain sunniest today — Andalusia or the south-east coast? Once readings arrive, this live ranking sorts Seville, Alicante, Murcia, Almería and more by sunshine hours."
+  },
+  "sunshine-hours-australia": {
+    "title": "Sunshine in Australia — Live Ranking",
+    "label": "Australia",
+    "metaTitle": "Sunshine in Australia — the sunniest cities live",
+    "metaDesc": "Live sunshine ranking for Australia: where the sun has shone longest today, from the interior to the coasts, updated hourly.",
+    "leadCity": "The sunniest place in Australia today is {city}, with {value} h of sunshine. From the sun-drenched interior to the coasts, this live ranking lists the {count} sunniest cities today, updated hourly.",
+    "leadEmpty": "Where is Australia sunniest today — the interior or the coast? Once readings arrive, this live ranking sorts Perth, Adelaide, Alice Springs, Brisbane and more by sunshine hours."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Sunshine in Egypt — Live Ranking",
+    "label": "Egypt",
+    "metaTitle": "Sunshine in Egypt — the sunniest cities live",
+    "metaDesc": "Live sunshine ranking for Egypt: where the sun has shone longest today, along the Nile and across the desert, updated hourly.",
+    "leadCity": "The sunniest place in Egypt today is {city}, with {value} h of sunshine. Along the Nile and across the surrounding desert, this live ranking lists the {count} sunniest cities today, updated hourly.",
+    "leadEmpty": "Where is Egypt sunniest today — the desert or the coast? Once readings arrive, this live ranking sorts Aswan, Luxor, Cairo, Asyut and more by sunshine hours."
+  },
+  "fire-weather-australia": {
+    "title": "Fire Weather in Australia — Live Ranking",
+    "label": "Australia",
+    "metaTitle": "Fire weather in Australia — highest bushfire danger live",
+    "metaDesc": "Live fire-danger ranking for Australia: where bushfire weather is most dangerous right now, from the interior to the south-east, updated hourly.",
+    "leadCity": "The highest fire danger in Australia right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
+    "leadEmpty": "Where is Australia's fire danger highest right now — the south-east or the interior? Once readings arrive, this live ranking sorts Sydney, Adelaide, Canberra, Perth and more by fire-weather score."
+  },
+  "fire-weather-greece": {
+    "title": "Fire Weather in Greece — Live Ranking",
+    "label": "Greece",
+    "metaTitle": "Fire weather in Greece — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for Greece: where wildfire weather is most dangerous right now, as heat and the meltemi dry the landscape, updated hourly.",
+    "leadCity": "The highest fire danger in Greece right now is at {city}, with a fire-weather score of {value}. As summer heat and the meltemi wind dry the landscape, this live ranking lists the {count} places with the most dangerous fire weather, updated hourly.",
+    "leadEmpty": "Where is Greece's fire danger highest right now — Attica or the islands? Once readings arrive, this live ranking sorts Athens, Patras, Heraklion, Volos and more by fire-weather score."
+  },
+  "fire-weather-portugal": {
+    "title": "Fire Weather in Portugal — Live Ranking",
+    "label": "Portugal",
+    "metaTitle": "Fire weather in Portugal — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for Portugal: where wildfire weather is most dangerous right now, across the interior and the north, updated hourly.",
+    "leadCity": "The highest fire danger in Portugal right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine across the interior and the north, this live ranking lists the {count} most dangerous places, updated hourly.",
+    "leadEmpty": "Where is Portugal's fire danger highest right now — the interior or the north? Once readings arrive, this live ranking sorts Lisbon, Porto, Coimbra, Vila Real and more by fire-weather score."
+  },
+  "dry-spell-spain": {
+    "title": "Dry Spell in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Dry spell in Spain — the longest without rain live",
+    "metaDesc": "Live dry-spell ranking for Spain: where it has gone longest without rain, from the south-east to the interior, updated hourly.",
+    "leadCity": "The longest dry spell in Spain right now is at {city}, {value} days since the last rain. From the arid south-east to the interior, this live ranking lists the {count} cities that have gone longest without rain, updated hourly.",
+    "leadEmpty": "Where has Spain gone longest without rain — the south-east or the interior? Once readings arrive, this live ranking sorts Almería, Murcia, Alicante, Madrid and more by days since rain."
+  },
+  "dry-spell-australia": {
+    "title": "Dry Spell in Australia — Live Ranking",
+    "label": "Australia",
+    "metaTitle": "Dry spell in Australia — the longest without rain live",
+    "metaDesc": "Live dry-spell ranking for Australia: where it has gone longest without rain, across the interior and the south, updated hourly.",
+    "leadCity": "The longest dry spell in Australia right now is at {city}, {value} days since the last rain. Across the parched interior and the south, this live ranking lists the {count} places that have gone longest without rain, updated hourly.",
+    "leadEmpty": "Where has Australia gone longest without rain — the interior or the south? Once readings arrive, this live ranking sorts Alice Springs, Adelaide, Perth, Mildura and more by days since rain."
+  },
+  "dry-spell-usa": {
+    "title": "Dry Spell in the USA — Live Ranking",
+    "label": "United States",
+    "metaTitle": "Dry spell in the USA — the longest without rain live",
+    "metaDesc": "Live dry-spell ranking for the United States: where it has gone longest without rain, from the Southwest outward, updated hourly.",
+    "leadCity": "The longest dry spell in the USA right now is at {city}, {value} days since the last rain. From the arid Southwest to the southern Plains, this live ranking lists the {count} cities that have gone longest without rain, updated hourly.",
+    "leadEmpty": "Where has the USA gone longest without rain — the Southwest or California? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Los Angeles, El Paso and more by days since rain."
+  },
+  "wind-chill-canada": {
+    "title": "Wind Chill in Canada — Live Ranking",
+    "label": "Canada",
+    "metaTitle": "Wind chill in Canada — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Canada: where it feels coldest right now once the wind is factored in, from the Prairies to the north, updated hourly.",
+    "leadCity": "It feels coldest in Canada right now at {city}, a wind chill of {value} °C. With the wind factored in across the Prairies and the north, this live ranking lists the {count} places that feel coldest, updated hourly.",
+    "leadEmpty": "Where does Canada feel coldest right now — the Prairies or the north? Once readings arrive, this live ranking sorts Winnipeg, Regina, Edmonton, Yellowknife and more by wind chill."
+  },
+  "wind-chill-russia": {
+    "title": "Wind Chill in Russia — Live Ranking",
+    "label": "Russia",
+    "metaTitle": "Wind chill in Russia — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Russia: where it feels coldest right now with the wind factored in, from Siberia to the Urals, updated hourly.",
+    "leadCity": "It feels coldest in Russia right now at {city}, a wind chill of {value} °C. From the Siberian interior to the Urals, this live ranking lists the {count} places that feel coldest, updated hourly.",
+    "leadEmpty": "Where does Russia feel coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Novosibirsk, Omsk, Chelyabinsk and more by wind chill."
+  },
+  "wind-chill-finland": {
+    "title": "Wind Chill in Finland — Live Ranking",
+    "label": "Finland",
+    "metaTitle": "Wind chill in Finland — where it feels coldest live",
+    "metaDesc": "Live wind-chill ranking for Finland: where it feels coldest right now with the wind factored in, from Lapland southward, updated hourly.",
+    "leadCity": "It feels coldest in Finland right now at {city}, a wind chill of {value} °C. With the wind factored in from Lapland southward, this live ranking lists the {count} places that feel coldest, updated hourly.",
+    "leadEmpty": "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill."
+  },
+  "frost-uk": {
+    "title": "Frost in the UK — Live Ranking",
+    "label": "United Kingdom",
+    "metaTitle": "Frost in the UK — the coldest nights live",
+    "metaDesc": "Live frost ranking for the United Kingdom: where the overnight low is coldest right now, from the Scottish glens southward, updated hourly.",
+    "leadCity": "The hardest frost in the UK tonight is at {city}, where the low reaches {value} °C. From the frost-prone Scottish glens to sheltered inland hollows, this live ranking lists the {count} coldest overnight spots, updated hourly.",
+    "leadEmpty": "Where is the UK's frost hardest tonight — the Scottish glens or inland England? Once readings arrive, this live ranking sorts Aviemore, Braemar, Shawbury, Benson and more by overnight low."
+  },
+  "frost-germany": {
+    "title": "Frost in Germany — Live Ranking",
+    "label": "Germany",
+    "metaTitle": "Frost in Germany — the coldest nights live",
+    "metaDesc": "Live frost ranking for Germany: where the overnight low is coldest right now, from the Alpine foreland to the eastern lowlands, updated hourly.",
+    "leadCity": "The hardest frost in Germany tonight is at {city}, where the low reaches {value} °C. From the Alpine foreland to the frost hollows of the low mountains, this live ranking lists the {count} coldest overnight spots, updated hourly.",
+    "leadEmpty": "Where is Germany's frost hardest tonight — the Alpine foreland or the eastern lowlands? Once readings arrive, this live ranking sorts Munich, Oberstdorf, Dresden, Cottbus and more by overnight low."
+  },
+  "frost-ireland": {
+    "title": "Frost in Ireland — Live Ranking",
+    "label": "Ireland",
+    "metaTitle": "Frost in Ireland — the coldest nights live",
+    "metaDesc": "Live frost ranking for Ireland: where the overnight low is coldest right now, from the midlands to the sheltered valleys, updated hourly.",
+    "leadCity": "The hardest frost in Ireland tonight is at {city}, where the low reaches {value} °C. From the frost-prone midlands to sheltered inland hollows, this live ranking lists the {count} coldest overnight spots, updated hourly.",
+    "leadEmpty": "Where is Ireland's frost hardest tonight — the midlands or the west? Once readings arrive, this live ranking sorts Athlone, Mullingar, Birr, Kilkenny and more by overnight low."
+  },
+  "feels-like-spain": {
+    "title": "Feels-Like Heat in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Feels-like heat in Spain — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for Spain: where the apparent temperature is highest right now, from Andalusia to the Levante, updated hourly.",
+    "leadCity": "Spain feels hottest right now in {city}, at an apparent {value} °C. Where heat and humidity combine — from Andalusia to the Levante coast — this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does Spain feel hottest right now — Andalusia or the Levante? Once readings arrive, this live ranking sorts Seville, Córdoba, Murcia, Valencia and more by apparent temperature."
+  },
+  "feels-like-italy": {
+    "title": "Feels-Like Heat in Italy — Live Ranking",
+    "label": "Italy",
+    "metaTitle": "Feels-like heat in Italy — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for Italy: where the apparent temperature is highest right now, from the Po valley to the south, updated hourly.",
+    "leadCity": "Italy feels hottest right now in {city}, at an apparent {value} °C. Where heat and humidity stack up — from the Po valley to the south — this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does Italy feel hottest right now — the Po valley or the south? Once readings arrive, this live ranking sorts Rome, Naples, Bologna, Palermo and more by apparent temperature."
+  },
+  "feels-like-greece": {
+    "title": "Feels-Like Heat in Greece — Live Ranking",
+    "label": "Greece",
+    "metaTitle": "Feels-like heat in Greece — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for Greece: where the apparent temperature is highest right now, from the inland plains to the islands, updated hourly.",
+    "leadCity": "Greece feels hottest right now in {city}, at an apparent {value} °C. Where heat and humidity combine, this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does Greece feel hottest right now — the inland plains or the islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa, Heraklion and more by apparent temperature."
+  },
+  "feels-like-turkey": {
+    "title": "Feels-Like Heat in Türkiye — Live Ranking",
+    "label": "Türkiye",
+    "metaTitle": "Feels-like heat in Türkiye — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for Türkiye: where the apparent temperature is highest right now, from the south-east to the Aegean and Mediterranean coasts, updated hourly.",
+    "leadCity": "Türkiye feels hottest right now in {city}, at an apparent {value} °C. Where heat and coastal humidity combine, this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does Türkiye feel hottest right now — the south-east or the Aegean? Once readings arrive, this live ranking sorts Istanbul, Adana, Izmir, Şanlıurfa and more by apparent temperature."
+  },
+  "feels-like-egypt": {
+    "title": "Feels-Like Heat in Egypt — Live Ranking",
+    "label": "Egypt",
+    "metaTitle": "Feels-like heat in Egypt — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for Egypt: where the apparent temperature is highest right now, along the humid coast and the Nile cities, updated hourly.",
+    "leadCity": "Egypt feels hottest right now in {city}, at an apparent {value} °C. Where heat and humidity combine along the coast and the Nile, this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does Egypt feel hottest right now — the humid coast or the inland cities? Once readings arrive, this live ranking sorts Cairo, Alexandria, Luxor, Aswan and more by apparent temperature."
+  },
+  "feels-like-uae": {
+    "title": "Feels-Like Heat in the UAE — Live Ranking",
+    "label": "United Arab Emirates",
+    "metaTitle": "Feels-like heat in the UAE — where it feels hottest live",
+    "metaDesc": "Live feels-like ranking for the United Arab Emirates: where the apparent temperature is highest right now, as Gulf humidity compounds the heat, updated hourly.",
+    "leadCity": "The UAE feels hottest right now in {city}, at an apparent {value} °C. As the humid Gulf air compounds the desert heat, this live ranking lists the {count} places that feel hottest, updated hourly.",
+    "leadEmpty": "Where does the UAE feel hottest right now — the coast or the interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by apparent temperature."
+  },
+  "fire-weather-usa": {
+    "title": "Fire Weather in the USA — Live Ranking",
+    "label": "United States",
+    "metaTitle": "Fire weather in the USA — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for the United States: where wildfire weather is most dangerous right now, from California to the interior West, updated hourly.",
+    "leadCity": "The highest fire danger in the USA right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine across California and the interior West, this live ranking lists the {count} most dangerous places, updated hourly.",
+    "leadEmpty": "Where is US fire danger highest right now — California or the interior West? Once readings arrive, this live ranking sorts Los Angeles, Sacramento, Phoenix, Denver and more by fire-weather score."
+  },
+  "fire-weather-spain": {
+    "title": "Fire Weather in Spain — Live Ranking",
+    "label": "Spain",
+    "metaTitle": "Fire weather in Spain — highest wildfire danger live",
+    "metaDesc": "Live fire-danger ranking for Spain: where wildfire weather is most dangerous right now, across the interior and the north-west, updated hourly.",
+    "leadCity": "The highest fire danger in Spain right now is at {city}, with a fire-weather score of {value}. As heat, wind and dryness combine across the interior and the north-west, this live ranking lists the {count} most dangerous places, updated hourly.",
+    "leadEmpty": "Where is Spain's fire danger highest right now — the interior or the north-west? Once readings arrive, this live ranking sorts Ourense, Cáceres, Córdoba, Zamora and more by fire-weather score."
+  },
+  "uv-index-chile": {
+    "title": "UV Index in Chile — Live Ranking",
+    "label": "Chile",
+    "metaTitle": "UV index in Chile — where the sun is strongest live",
+    "metaDesc": "Live UV ranking for Chile: where the sun is strongest right now — among the highest UV on Earth, from the Atacama south — updated hourly.",
+    "leadCity": "The strongest UV in Chile right now is in {city}, at UV {value}. Under the intense Andean and Atacama sun — among the highest UV on Earth — this live ranking lists the {count} places with the highest UV, updated hourly.",
+    "leadEmpty": "Where is Chile's UV strongest right now — the Atacama or the central valley? Once readings arrive, this live ranking sorts Antofagasta, Santiago, La Serena, Arica and more by UV index."
+  },
+  "uv-index-south-africa": {
+    "title": "UV Index in South Africa — Live Ranking",
+    "label": "South Africa",
+    "metaTitle": "UV index in South Africa — where the sun is strongest live",
+    "metaDesc": "Live UV ranking for South Africa: where the sun is strongest right now, from the Highveld to the Northern Cape, updated hourly.",
+    "leadCity": "The strongest UV in South Africa right now is in {city}, at UV {value}. Under the high-altitude Highveld and Northern Cape sun, this live ranking lists the {count} places with the highest UV, updated hourly.",
+    "leadEmpty": "Where is South Africa's UV strongest right now — the Highveld or the Northern Cape? Once readings arrive, this live ranking sorts Johannesburg, Pretoria, Bloemfontein, Upington and more by UV index."
+  },
+  "sea-temperature-croatia": {
+    "title": "Sea Temperature in Croatia — Live Ranking",
+    "label": "Croatia",
+    "metaTitle": "Sea temperature in Croatia — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Croatia: where the Adriatic bathing water is warmest right now, from Istria to Dalmatia, updated hourly.",
+    "leadCity": "The warmest bathing water in Croatia right now is at {city}, at {value}°C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadEmpty": "Where is Croatia's sea warmest right now — Istria or Dalmatia? Once readings arrive, this live ranking sorts Split, Dubrovnik, Zadar, Rijeka and more by sea temperature."
+  },
+  "sea-temperature-turkey": {
+    "title": "Sea Temperature in Türkiye — Live Ranking",
+    "label": "Türkiye",
+    "metaTitle": "Sea temperature in Türkiye — the warmest bathing water live",
+    "metaDesc": "Live sea-temperature ranking for Türkiye: where the bathing water is warmest right now, from the Aegean to the Mediterranean coast, updated hourly.",
+    "leadCity": "The warmest bathing water in Türkiye right now is at {city}, at {value}°C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the {count} coastal spots with the warmest sea, updated hourly.",
+    "leadEmpty": "Where is Türkiye's sea warmest right now — the Aegean or the Mediterranean coast? Once readings arrive, this live ranking sorts Antalya, Izmir, Bodrum, Mersin and more by sea temperature."
+  },
+  "pollen-usa": {
+    "title": "Pollen in the USA — Live Allergy Ranking",
+    "label": "United States",
+    "metaTitle": "Pollen in the USA — where the count is highest live",
+    "metaDesc": "Live pollen ranking for the United States: where the allergy load is highest right now, from the South to the Midwest, updated hourly.",
+    "leadCity": "The highest pollen load in the USA right now is in {city}, at {value} grains/m³. As tree, grass and ragweed pollen peak from the South to the Midwest, this live ranking lists the {count} cities with the worst pollen, updated hourly.",
+    "leadEmpty": "Where is US pollen worst right now — the South or the Midwest? Once readings arrive, this live ranking sorts Atlanta, Dallas, Houston, Kansas City and more by pollen count."
+  },
+  "pollen-japan": {
+    "title": "Pollen in Japan — Live Allergy Ranking",
+    "label": "Japan",
+    "metaTitle": "Pollen in Japan — where the count is highest live",
+    "metaDesc": "Live pollen ranking for Japan: where the hay-fever load is highest right now, as cedar and cypress pollen peak, updated hourly.",
+    "leadCity": "The highest pollen load in Japan right now is in {city}, at {value} grains/m³. As sugi (cedar) and hinoki (cypress) pollen sweep the country, this live ranking lists the {count} cities with the worst pollen, updated hourly.",
+    "leadEmpty": "Where is Japan's pollen worst right now — Kanto or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by pollen count."
+  },
+  "mugginess-india": {
+    "title": "Mugginess in India — Live Humidity Ranking",
+    "label": "India",
+    "metaTitle": "Mugginess in India — where the air is most oppressive live",
+    "metaDesc": "Live mugginess ranking for India: where the air feels most oppressive right now, by dew point, along the coasts and the Gangetic plain, updated hourly.",
+    "leadCity": "The muggiest place in India right now is {city}, with a dew point of {value} °C. Through the monsoon humidity along the coasts and the Gangetic plain, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
+    "leadEmpty": "Where is India muggiest right now — the coasts or the Gangetic plain? Once readings arrive, this live ranking sorts Mumbai, Kolkata, Chennai, Kochi and more by dew point."
+  },
+  "mugginess-thailand": {
+    "title": "Mugginess in Thailand — Live Humidity Ranking",
+    "label": "Thailand",
+    "metaTitle": "Mugginess in Thailand — where the air is most oppressive live",
+    "metaDesc": "Live mugginess ranking for Thailand: where the air feels most oppressive right now, by dew point, from Bangkok to the south, updated hourly.",
+    "leadCity": "The muggiest place in Thailand right now is {city}, with a dew point of {value} °C. In the sticky tropical air from Bangkok to the south, this live ranking lists the {count} cities where the air is most oppressive, updated hourly.",
+    "leadEmpty": "Where is Thailand muggiest right now — Bangkok or the south? Once readings arrive, this live ranking sorts Bangkok, Nonthaburi, Hat Yai, Pattaya and more by dew point."
+  },
+  "heatwave-pakistan": {
+    "title": "Heatwave in Pakistan — Live Temperatures",
+    "label": "Pakistan",
+    "metaTitle": "Heatwave in Pakistan — the hottest cities live",
+    "metaDesc": "Live heat ranking for Pakistan: the hottest cities from the Sindh plains to southern Punjab, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Pakistan right now is {city} at {value} °C. From the Sindh plains — home to some of Earth's highest readings — to southern Punjab, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Pakistan hottest right now — Sindh or southern Punjab? Once readings arrive, this live ranking sorts Jacobabad, Sibi, Multan, Karachi and more by temperature."
+  },
+  "heatwave-thailand": {
+    "title": "Heatwave in Thailand — Live Temperatures",
+    "label": "Thailand",
+    "metaTitle": "Heatwave in Thailand — the hottest cities live",
+    "metaDesc": "Live heat ranking for Thailand: the hottest cities from the central plains to the north, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Thailand right now is {city} at {value} °C. From the central plains to the northern valleys, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Thailand hottest right now — the central plains or the north? Once readings arrive, this live ranking sorts Bangkok, Nakhon Ratchasima, Udon Thani, Lampang and more by temperature."
+  },
+  "heatwave-indonesia": {
+    "title": "Heatwave in Indonesia — Live Temperatures",
+    "label": "Indonesia",
+    "metaTitle": "Heatwave in Indonesia — the hottest cities live",
+    "metaDesc": "Live heat ranking for Indonesia: the hottest cities across Java, Sumatra and the archipelago, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Indonesia right now is {city} at {value} °C. Across Java, Sumatra and the wider archipelago, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Indonesia hottest right now — Java or Sumatra? Once readings arrive, this live ranking sorts Jakarta, Surabaya, Semarang, Medan and more by temperature."
+  },
+  "heatwave-iran": {
+    "title": "Heatwave in Iran — Live Temperatures",
+    "label": "Iran",
+    "metaTitle": "Heatwave in Iran — the hottest cities live",
+    "metaDesc": "Live heat ranking for Iran: the hottest cities from the Khuzestan plain to the southern deserts, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Iran right now is {city} at {value} °C. From the Khuzestan plain — among the hottest places on Earth — to the southern deserts, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Iran hottest right now — Khuzestan or the southern deserts? Once readings arrive, this live ranking sorts Ahvaz, Bandar Abbas, Zahedan, Tehran and more by temperature."
+  },
+  "heatwave-philippines": {
+    "title": "Heatwave in the Philippines — Live Temperatures",
+    "label": "Philippines",
+    "metaTitle": "Heatwave in the Philippines — the hottest cities live",
+    "metaDesc": "Live heat ranking for the Philippines: the hottest cities across Luzon, the Visayas and Mindanao, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in the Philippines right now is {city} at {value} °C. Across the central Luzon plains, the Visayas and Mindanao, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is the Philippines hottest right now — the Luzon plains or Mindanao? Once readings arrive, this live ranking sorts Manila, Tuguegarao, Cebu, Davao and more by temperature."
+  },
+  "storm-portugal": {
+    "title": "Storms in Portugal — Live Wind & Rain",
+    "label": "Portugal",
+    "metaTitle": "Storms in Portugal — the windiest cities live",
+    "metaDesc": "Live wind ranking for Portugal: the windiest cities as Atlantic systems sweep the coast, from the north to the Algarve, updated hourly.",
+    "leadCity": "The windiest place in Portugal right now is {city} at {value} km/h. As Atlantic systems sweep in along the coast from the north to the Algarve, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Portugal right now — the Atlantic north or the Algarve? Once readings arrive, this live ranking sorts Porto, Lisbon, Sagres, Faro and more by wind speed."
+  },
+  "storm-spain": {
+    "title": "Storms in Spain — Live Wind & Rain",
+    "label": "Spain",
+    "metaTitle": "Storms in Spain — the windiest cities live",
+    "metaDesc": "Live wind ranking for Spain: the windiest cities from the Atlantic north-west to the Strait of Gibraltar and the Mediterranean, updated hourly.",
+    "leadCity": "The windiest place in Spain right now is {city} at {value} km/h. From the Atlantic north-west to the wind-funnel of the Strait of Gibraltar, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Spain right now — Galicia or the Strait of Gibraltar? Once readings arrive, this live ranking sorts A Coruña, Bilbao, Tarifa, Barcelona and more by wind speed."
+  },
+  "storm-italy": {
+    "title": "Storms in Italy — Live Wind & Rain",
+    "label": "Italy",
+    "metaTitle": "Storms in Italy — the windiest cities live",
+    "metaDesc": "Live wind ranking for Italy: the windiest cities from the Ligurian coast to the south, as the tramontana and libeccio blow, updated hourly.",
+    "leadCity": "The windiest place in Italy right now is {city} at {value} km/h. As the tramontana and libeccio winds sweep from the Ligurian coast to the south, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Italy right now — the north-west coast or the south? Once readings arrive, this live ranking sorts Genoa, Trieste, Cagliari, Bari and more by wind speed."
+  },
+  "storm-greece": {
+    "title": "Storms in Greece — Live Wind & Rain",
+    "label": "Greece",
+    "metaTitle": "Storms in Greece — the windiest cities live",
+    "metaDesc": "Live wind ranking for Greece: the windiest cities as the meltemi roars across the Aegean, updated hourly.",
+    "leadCity": "The windiest place in Greece right now is {city} at {value} km/h. As the meltemi roars across the Aegean and the Cyclades, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Greece right now — the Aegean islands or the mainland? Once readings arrive, this live ranking sorts Athens, Mykonos, Heraklion, Rhodes and more by wind speed."
+  },
+  "storm-japan": {
+    "title": "Storms & Typhoons in Japan — Live Wind & Rain",
+    "label": "Japan",
+    "metaTitle": "Storms in Japan — the windiest cities live",
+    "metaDesc": "Live wind ranking for Japan: the windiest cities as typhoons and seasonal fronts track up the archipelago, updated hourly.",
+    "leadCity": "The windiest place in Japan right now is {city} at {value} km/h. As typhoons and seasonal fronts track up the archipelago, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Japan right now — Okinawa and Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Naha, Kagoshima, Tokyo, Osaka and more by wind speed."
+  },
+  "storm-australia": {
+    "title": "Storms in Australia — Live Wind & Rain",
+    "label": "Australia",
+    "metaTitle": "Storms in Australia — the windiest cities live",
+    "metaDesc": "Live wind ranking for Australia: the windiest cities as east-coast lows and tropical cyclones move through, updated hourly.",
+    "leadCity": "The windiest place in Australia right now is {city} at {value} km/h. As east-coast lows and tropical cyclones move through, this live ranking lists the country's {count} windiest cities, updated hourly.",
+    "leadEmpty": "How stormy is Australia right now — the tropical north or the southern coast? Once readings arrive, this live ranking sorts Cairns, Darwin, Melbourne, Hobart and more by wind speed."
+  },
+  "air-quality-egypt": {
+    "title": "Air Quality in Egypt — Live AQI Ranking",
+    "label": "Egypt",
+    "metaTitle": "Air quality in Egypt — the most polluted cities live",
+    "metaDesc": "Live air-quality ranking for Egypt: the cities with the worst air right now by US AQI, from Greater Cairo's smog to the Nile Delta, updated hourly.",
+    "leadCity": "Right now the worst air in Egypt is in {city}, at a US AQI of {value}. From Greater Cairo's smog to the Nile Delta, this live ranking lists the country's {count} most polluted cities, updated hourly.",
+    "leadEmpty": "Where is Egypt's air worst right now — Greater Cairo or the Delta? Once readings arrive, this live ranking sorts Cairo, Giza, Alexandria, Shubra El Kheima and more by US AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Air Quality in Türkiye — Live AQI Ranking",
+    "label": "Türkiye",
+    "metaTitle": "Air quality in Türkiye — the most polluted cities live",
+    "metaDesc": "Live air-quality ranking for Türkiye: the cities with the worst air right now by US AQI, from Istanbul to the coal-heated interior, updated hourly.",
+    "leadCity": "Right now the worst air in Türkiye is in {city}, at a US AQI of {value}. From Istanbul's traffic haze to the coal-heated interior, this live ranking lists the country's {count} most polluted cities, updated hourly.",
+    "leadEmpty": "Where is Türkiye's air worst right now — Istanbul or the interior? Once readings arrive, this live ranking sorts Istanbul, Ankara, Bursa, Konya and more by US AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Air Quality in Mexico — Live AQI Ranking",
+    "label": "Mexico",
+    "metaTitle": "Air quality in Mexico — the most polluted cities live",
+    "metaDesc": "Live air-quality ranking for Mexico: the cities with the worst air right now by US AQI, from the Valley of Mexico to the industrial Bajío, updated hourly.",
+    "leadCity": "Right now the worst air in Mexico is in {city}, at a US AQI of {value}. From the high-altitude Valley of Mexico to the industrial Bajío, this live ranking lists the country's {count} most polluted cities, updated hourly.",
+    "leadEmpty": "Where is Mexico's air worst right now — the Valley of Mexico or the Bajío? Once readings arrive, this live ranking sorts Mexico City, Toluca, Guadalajara, Monterrey and more by US AQI."
+  },
+  "snow-usa": {
+    "title": "Fresh Snow in the USA — Live Ranking",
+    "label": "United States",
+    "metaTitle": "Fresh snow in the USA — the snowiest cities live",
+    "metaDesc": "Live snow ranking for the United States: where the most fresh snow is falling right now, from the Rockies to the Great Lakes snowbelt, updated hourly.",
+    "leadCity": "The most fresh snow in the USA right now is at {city}, with {value} cm expected over the coming week. From the Colorado Rockies to the Great Lakes snowbelt, this live ranking lists the country's {count} snowiest cities, updated hourly.",
+    "leadEmpty": "Where is the USA getting the most snow right now — the Rockies or the Great Lakes snowbelt? Once readings arrive, this live ranking sorts Denver, Buffalo, Syracuse, Salt Lake City and more by fresh snow."
+  },
+  "snow-russia": {
+    "title": "Fresh Snow in Russia — Live Ranking",
+    "label": "Russia",
+    "metaTitle": "Fresh snow in Russia — the snowiest cities live",
+    "metaDesc": "Live snow ranking for Russia: where the most fresh snow is falling right now, from the European plain to Siberia, updated hourly.",
+    "leadCity": "The most fresh snow in Russia right now is at {city}, with {value} cm expected over the coming week. From the European plain to the Urals and Siberia, this live ranking lists the country's {count} snowiest cities, updated hourly.",
+    "leadEmpty": "Where is Russia getting the most snow right now — the European plain or Siberia? Once readings arrive, this live ranking sorts Moscow, Yekaterinburg, Novosibirsk, Murmansk and more by fresh snow."
+  }
+}
