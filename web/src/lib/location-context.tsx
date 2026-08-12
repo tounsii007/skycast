@@ -100,6 +100,50 @@ function localeDefaultUnits(): UnitSystem {
   return "metric";
 }
 
+/**
+ * Resolve a coarse IP fix into the FINAL displayable place OFF-SCREEN, so the hero can
+ * swap from the SSR anchor straight to the visitor's real city in ONE commit — with no
+ * intermediate coarse/country-only state and no separate rename/relocalize repaints
+ * (each of which also re-fetched the forecast, so a single load used to paint the hero
+ * 3–4 times). It runs exactly the two refinements the reactive effects used to do,
+ * but sequenced BEFORE the first visible update:
+ *   (1) reverse-geocode for the active-language region/country — and the city NAME only
+ *       when the IP fix is an unnamed placeholder — snapping to the municipality coord;
+ *   (2) enrich the full official name + region from the place store.
+ * Best-effort at each step: a failure just keeps the best place resolved so far. The
+ * name/region logic mirrors the former relocalize + enrich effects exactly.
+ */
+async function resolveFinalPlace(ip: GeoPlace, code: string, signal: AbortSignal): Promise<GeoPlace> {
+  let out = ip;
+  try {
+    const np = await reverseLocalizePlace(ip, code, signal);
+    if (np) {
+      // Adopt the reverse-geocoded CITY name only for an unnamed placeholder fix;
+      // otherwise keep the provider's city name (the display layer localizes it).
+      const placeholder = ip.name === IP_FALLBACK_NAME;
+      out = { ...np, name: placeholder ? np.name : ip.name };
+    }
+  } catch {
+    /* keep the IP fix */
+  }
+  try {
+    const r = await fetch(`/api/place?lat=${out.latitude}&lon=${out.longitude}`, { signal });
+    const d = r.ok ? ((await r.json()) as { place?: { name?: string; admin1?: string | null } }) : null;
+    const p = d?.place;
+    if (p?.name) {
+      const cur = (out.name || "").trim();
+      const db = p.name.trim();
+      // Only replace the NAME when the store clearly describes the SAME place; the
+      // region is coarse, so it is always safe to fill (mirrors the old enrich effect).
+      const sameCity = !cur || cur === IP_FALLBACK_NAME || db === cur || db.startsWith(cur) || cur.startsWith(db) || db.includes(cur);
+      out = { ...out, name: sameCity ? db : cur, admin1: p.admin1 || out.admin1 };
+    }
+  } catch {
+    /* keep the place as-is (offline / store unavailable) */
+  }
+  return out;
+}
+
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [place, setPlaceState] = useState<GeoPlace>(DEFAULT_PLACE);
   // Stays false (→ header shows a placeholder, never the SF default) until a real
@@ -170,13 +214,19 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     // the exact city.
     detectIpLocation(ctrl.signal).then(async (ip) => {
       if (!ip || cancelled) return;
-      apply(ip); // resolveIpLocation prefers a provider that names the city
-      // If NO provider could name the place (bare placeholder), try a reverse-geocode as a last
-      // resort (graceful no-op if revgeo fails).
-      if (ip.name === IP_FALLBACK_NAME) {
-        const named = await reverseLocalizePlace(ip, code, ctrl.signal);
-        if (!cancelled && named.name !== ip.name) apply(named);
-      }
+      // ATOMIC GEO SWAP (P0-A): resolve the coarse IP fix to the FINAL place
+      // (localized region/country + full official name/region) OFF-SCREEN, then
+      // reveal it in a SINGLE commit — the hero goes anchor → the visitor's city
+      // once, with no coarse/country-only intermediate and no separate rename
+      // repaints. Mark this place as already fully processed for the reactive
+      // relocalize/enrich effects (via their *Key refs) so they don't re-commit it
+      // and trigger extra forecast fetches. Language switches AFTER load still
+      // re-localize normally (the refs are keyed by locale + coord).
+      const finalPlace = await resolveFinalPlace(ip, code, ctrl.signal);
+      if (cancelled) return;
+      relocalizedKey.current = `${finalPlace.id}:${code}`;
+      enrichedKey.current = `${finalPlace.latitude.toFixed(3)},${finalPlace.longitude.toFixed(3)}`;
+      apply(finalPlace);
     });
 
     // Nothing may resolve at all: no saved place, IP lookup down. Release the
