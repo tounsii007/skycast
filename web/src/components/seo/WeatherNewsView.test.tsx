@@ -365,6 +365,14 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="fog-italy"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country feels-like heat for the Spain feels topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "feels-like-spain", lang: "es" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("ES", 30);
+    expect(html).toContain('data-topic="feels-like-spain"');
+    expect(html).toContain('data-lang="es"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -593,5 +601,14 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const uk = await weatherNewsMetadata("fog-uk", "en");
     expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
     expect(uk.title).toBe("Fog in the UK — where visibility is lowest live");
+  });
+
+  it("advertises the feels-like topics (Spain en+es, Turkey en+tr, Egypt en+ar)", async () => {
+    const es = await weatherNewsMetadata("feels-like-spain", "en");
+    expect(Object.keys((es.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "es", "x-default"]);
+    const tr = await weatherNewsMetadata("feels-like-turkey", "en");
+    expect(Object.keys((tr.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "tr", "x-default"]);
+    const eg = await weatherNewsMetadata("feels-like-egypt", "en");
+    expect(Object.keys((eg.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["ar", "en", "x-default"]);
   });
 });

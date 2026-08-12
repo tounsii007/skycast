@@ -4217,6 +4217,150 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Spain — whole-country FEELS-LIKE ranking (country "ES", kind feels, en+es) ═══
+  {
+    slug: "feels-like-spain", kind: "feels", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Feels-like heat in Spain — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for Spain: where the apparent temperature is highest right now, from Andalusia to the Levante, updated hourly.",
+        lead: (d) => d.city
+          ? `Spain feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. Where heat and humidity combine — from Andalusia to the Levante coast — this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does Spain feel hottest right now — Andalusia or the Levante? Once readings arrive, this live ranking sorts Seville, Córdoba, Murcia, Valencia and more by apparent temperature.",
+      },
+      es: {
+        title: "Sensación térmica en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Sensación térmica en España — dónde más calor se siente en directo",
+        metaDesc: "Clasificación de la sensación térmica en directo para España: dónde la temperatura aparente es más alta ahora, de Andalucía al Levante, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `En España se siente más calor ahora mismo en ${d.city}, con una sensación de ${round(d.value!)} °C. Donde el calor y la humedad se combinan —de Andalucía a la costa de Levante—, esta clasificación en directo muestra los ${d.count} lugares donde más calor se siente, actualizada cada hora.`
+          : "¿Dónde se siente más calor en España ahora mismo, en Andalucía o en el Levante? En cuanto llegan los datos, esta clasificación en directo ordena Sevilla, Córdoba, Murcia, Valencia y más por sensación térmica.",
+      },
+    },
+  },
+  // ══ Italy — whole-country FEELS-LIKE ranking (country "IT", kind feels, en+it) ═══
+  {
+    slug: "feels-like-italy", kind: "feels", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Italy — Live Ranking",
+        label: "Italy",
+        metaTitle: "Feels-like heat in Italy — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for Italy: where the apparent temperature is highest right now, from the Po valley to the south, updated hourly.",
+        lead: (d) => d.city
+          ? `Italy feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. Where heat and humidity stack up — from the Po valley to the south — this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does Italy feel hottest right now — the Po valley or the south? Once readings arrive, this live ranking sorts Rome, Naples, Bologna, Palermo and more by apparent temperature.",
+      },
+      it: {
+        title: "Temperatura percepita in Italia — classifica in diretta",
+        label: "Italia",
+        metaTitle: "Temperatura percepita in Italia — dove si sente più caldo in diretta",
+        metaDesc: "Classifica della temperatura percepita in diretta per l'Italia: dove il caldo percepito è più alto adesso, dalla Pianura Padana al Sud, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Italia si sente più caldo in questo momento a ${d.city}, con una percepita di ${round(d.value!)} °C. Dove caldo e umidità si sommano — dalla Pianura Padana al Sud — questa classifica in diretta elenca i ${d.count} luoghi dove si sente più caldo, aggiornata ogni ora.`
+          : "Dove si sente più caldo in Italia adesso — nella Pianura Padana o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Bologna, Palermo e altri per temperatura percepita.",
+      },
+    },
+  },
+  // ══ Greece — whole-country FEELS-LIKE ranking (country "GR", kind feels, en+el) ══
+  {
+    slug: "feels-like-greece", kind: "feels", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Greece — Live Ranking",
+        label: "Greece",
+        metaTitle: "Feels-like heat in Greece — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for Greece: where the apparent temperature is highest right now, from the inland plains to the islands, updated hourly.",
+        lead: (d) => d.city
+          ? `Greece feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. Where heat and humidity combine, this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does Greece feel hottest right now — the inland plains or the islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa, Heraklion and more by apparent temperature.",
+      },
+      el: {
+        title: "Αίσθηση θερμοκρασίας στην Ελλάδα — ζωντανή κατάταξη",
+        label: "Ελλάδα",
+        metaTitle: "Αίσθηση θερμοκρασίας στην Ελλάδα — πού «καίει» πιο πολύ ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη αίσθησης θερμοκρασίας για την Ελλάδα: πού η αισθητή θερμοκρασία είναι υψηλότερη τώρα, από την ενδοχώρα ως τα νησιά, με ωριαία ενημέρωση.",
+        lead: (d) => d.city
+          ? `Στην Ελλάδα «καίει» πιο πολύ αυτή τη στιγμή στη ${d.city}, με αισθητή θερμοκρασία ${round(d.value!)} °C. Εκεί που ζέστη και υγρασία συνδυάζονται, αυτή η ζωντανή κατάταξη παρουσιάζει τα ${d.count} σημεία όπου η ζέστη είναι πιο έντονη, με ωριαία ενημέρωση.`
+          : "Πού «καίει» πιο πολύ στην Ελλάδα τώρα — στην ενδοχώρα ή στα νησιά; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Θεσσαλονίκη, Λάρισα, Ηράκλειο και άλλα κατά την αισθητή θερμοκρασία.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country FEELS-LIKE ranking (country "TR", kind feels, en+tr) ═
+  {
+    slug: "feels-like-turkey", kind: "feels", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Türkiye — Live Ranking",
+        label: "Türkiye",
+        metaTitle: "Feels-like heat in Türkiye — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for Türkiye: where the apparent temperature is highest right now, from the south-east to the Aegean and Mediterranean coasts, updated hourly.",
+        lead: (d) => d.city
+          ? `Türkiye feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. Where heat and coastal humidity combine, this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does Türkiye feel hottest right now — the south-east or the Aegean? Once readings arrive, this live ranking sorts Istanbul, Adana, Izmir, Şanlıurfa and more by apparent temperature.",
+      },
+      tr: {
+        title: "Türkiye'de Hissedilen Sıcaklık — Canlı Sıralama",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de hissedilen sıcaklık — en bunaltıcı yerler canlı",
+        metaDesc: "Türkiye için canlı hissedilen sıcaklık sıralaması: nem ve sıcağın birleştiği yerde hissedilen sıcaklığın en yüksek olduğu şehirler, saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda en sıcak hissedilen yer ${d.city}, hissedilen sıcaklık ${round(d.value!)} °C. Sıcak ve nemin birleştiği yerde bu canlı sıralama, en bunaltıcı ${d.count} yeri saatlik güncellemeyle listeler.`
+          : "Türkiye'de şu an en bunaltıcı neresi — Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Adana, İzmir, Şanlıurfa ve daha fazlasını hissedilen sıcaklığa göre sıralar.",
+      },
+    },
+  },
+  // ══ Egypt — whole-country FEELS-LIKE ranking (country "EG", kind feels, en+ar) ═══
+  {
+    slug: "feels-like-egypt", kind: "feels", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in Egypt — Live Ranking",
+        label: "Egypt",
+        metaTitle: "Feels-like heat in Egypt — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for Egypt: where the apparent temperature is highest right now, along the humid coast and the Nile cities, updated hourly.",
+        lead: (d) => d.city
+          ? `Egypt feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. Where heat and humidity combine along the coast and the Nile, this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does Egypt feel hottest right now — the humid coast or the inland cities? Once readings arrive, this live ranking sorts Cairo, Alexandria, Luxor, Aswan and more by apparent temperature.",
+      },
+      ar: {
+        title: "الحرارة المحسوسة في مصر — تصنيف مباشر",
+        label: "مصر",
+        metaTitle: "الحرارة المحسوسة في مصر — أين تشتدّ وطأة الحر مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة المحسوسة في مصر: أين تبلغ الحرارة المحسوسة ذروتها الآن، على ضفاف النيل وفي المدن الرطبة، ويُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشدّ وطأة للحر في مصر الآن في ${d.city}، بحرارة محسوسة ${round(d.value!)} °C. حيث تجتمع الحرارة والرطوبة، يعرض هذا التصنيف المباشر أكثر ${d.count} مكان تشتدّ فيه وطأة الحر، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ وطأة الحر في مصر الآن — على الساحل الرطب أم في المدن الداخلية؟ فور توفّر القياسات، يرتّب هذا التصنيف المباشر القاهرة والإسكندرية والأقصر وأسوان وغيرها حسب الحرارة المحسوسة.",
+      },
+    },
+  },
+  // ══ United Arab Emirates — whole-country FEELS-LIKE ranking (country "AE", kind feels, en+ar) ═
+  {
+    slug: "feels-like-uae", kind: "feels", country: "AE", wholeCountry: true, regionSlug: "united-arab-emirates", regionEn: "United Arab Emirates", inSitemap: true,
+    copy: {
+      en: {
+        title: "Feels-Like Heat in the UAE — Live Ranking",
+        label: "United Arab Emirates",
+        metaTitle: "Feels-like heat in the UAE — where it feels hottest live",
+        metaDesc: "Live feels-like ranking for the United Arab Emirates: where the apparent temperature is highest right now, as Gulf humidity compounds the heat, updated hourly.",
+        lead: (d) => d.city
+          ? `The UAE feels hottest right now in ${d.city}, at an apparent ${round(d.value!)} °C. As the humid Gulf air compounds the desert heat, this live ranking lists the ${d.count} places that feel hottest, updated hourly.`
+          : "Where does the UAE feel hottest right now — the coast or the interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by apparent temperature.",
+      },
+      ar: {
+        title: "الحرارة المحسوسة في الإمارات — تصنيف مباشر",
+        label: "الإمارات",
+        metaTitle: "الحرارة المحسوسة في الإمارات — أين تشتدّ وطأة الحر مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة المحسوسة في الإمارات: أين تبلغ الحرارة المحسوسة ذروتها الآن، مع رطوبة الخليج التي تضاعف وطأة الحر، ويُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أشدّ وطأة للحر في الإمارات الآن في ${d.city}، بحرارة محسوسة ${round(d.value!)} °C. مع رطوبة الخليج التي تضاعف حرّ الصحراء، يعرض هذا التصنيف المباشر أكثر ${d.count} مكان تشتدّ فيه وطأة الحر، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ وطأة الحر في الإمارات الآن — على الساحل أم في الداخل؟ فور توفّر القياسات، يرتّب هذا التصنيف المباشر دبي وأبوظبي والشارقة والعين وغيرها حسب الحرارة المحسوسة.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
