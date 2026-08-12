@@ -5320,6 +5320,145 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Italy — HEAT rankings per region (country "IT", REGIONAL, en+it) ═════════════
+  {
+    slug: "heatwave-sicily", kind: "heat", country: "IT", regionSlug: "sicily", regionSlugAlt: "sicilia", regionEn: "Sicily", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Sicily — Live Temperatures",
+        label: "Sicily",
+        metaTitle: "Heatwave in Sicily — the hottest cities live",
+        metaDesc: "Live heat ranking for Sicily: the hottest cities as African air pushes north, from the interior to the coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Sicily right now is ${d.city} at ${round(d.value!)} °C. As hot African air pushes across the island — Sicily holds Europe's temperature record — this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Sicily hottest right now — the interior or the coast? Once readings arrive, this live ranking sorts Catania, Syracuse, Palermo, Caltanissetta and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Sicilia — temperature in diretta",
+        label: "Sicilia",
+        metaTitle: "Ondata di caldo in Sicilia — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Sicilia: le città più calde quando l'aria africana risale, dall'interno alla costa, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Sicilia la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Quando l'aria africana risale sull'isola — la Sicilia detiene il record europeo — questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo in Sicilia adesso — nell'interno o sulla costa? Appena arrivano i dati, questa classifica in diretta ordina Catania, Siracusa, Palermo, Caltanissetta e altre per temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-lazio", kind: "heat", country: "IT", regionSlug: "lazio", regionEn: "Lazio", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Lazio — Live Temperatures",
+        label: "Lazio",
+        metaTitle: "Heatwave in Lazio — the hottest cities live",
+        metaDesc: "Live heat ranking for Lazio: the hottest cities from the Rome basin to the inland valleys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Lazio right now is ${d.city} at ${round(d.value!)} °C. From the Rome basin to the inland valleys, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Lazio hottest right now — the Rome basin or the inland valleys? Once readings arrive, this live ranking sorts Rome, Latina, Frosinone, Viterbo and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo nel Lazio — temperature in diretta",
+        label: "Lazio",
+        metaTitle: "Ondata di caldo nel Lazio — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per il Lazio: le città più calde, dal bacino di Roma alle valli interne, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `Nel Lazio la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Dal bacino di Roma alle valli interne, questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo nel Lazio adesso — nel bacino di Roma o nelle valli interne? Appena arrivano i dati, questa classifica in diretta ordina Roma, Latina, Frosinone, Viterbo e altre per temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-campania", kind: "heat", country: "IT", regionSlug: "campania", regionEn: "Campania", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Campania — Live Temperatures",
+        label: "Campania",
+        metaTitle: "Heatwave in Campania — the hottest cities live",
+        metaDesc: "Live heat ranking for Campania: the hottest cities from the Naples plain to the inland Apennine valleys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Campania right now is ${d.city} at ${round(d.value!)} °C. From the Naples plain to the inland Apennine valleys, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Campania hottest right now — the Naples plain or the interior? Once readings arrive, this live ranking sorts Naples, Caserta, Benevento, Salerno and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Campania — temperature in diretta",
+        label: "Campania",
+        metaTitle: "Ondata di caldo in Campania — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Campania: le città più calde, dalla piana di Napoli alle valli appenniniche, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Campania la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Dalla piana di Napoli alle valli appenniniche interne, questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo in Campania adesso — nella piana di Napoli o nell'entroterra? Appena arrivano i dati, questa classifica in diretta ordina Napoli, Caserta, Benevento, Salerno e altre per temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-apulia", kind: "heat", country: "IT", regionSlug: "apulia", regionSlugAlt: "puglia", regionEn: "Apulia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Apulia — Live Temperatures",
+        label: "Apulia",
+        metaTitle: "Heatwave in Apulia (Puglia) — the hottest cities live",
+        metaDesc: "Live heat ranking for Apulia: the hottest cities from the Tavoliere plain to the Salento, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Apulia right now is ${d.city} at ${round(d.value!)} °C. From the Tavoliere plain to the Salento heel, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Apulia hottest right now — the Tavoliere or the Salento? Once readings arrive, this live ranking sorts Foggia, Bari, Taranto, Lecce and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Puglia — temperature in diretta",
+        label: "Puglia",
+        metaTitle: "Ondata di caldo in Puglia — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Puglia: le città più calde, dal Tavoliere al Salento, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Puglia la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Dal Tavoliere al tacco del Salento, questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo in Puglia adesso — nel Tavoliere o nel Salento? Appena arrivano i dati, questa classifica in diretta ordina Foggia, Bari, Taranto, Lecce e altre per temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-lombardy", kind: "heat", country: "IT", regionSlug: "lombardy", regionSlugAlt: "lombardia", regionEn: "Lombardy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Lombardy — Live Temperatures",
+        label: "Lombardy",
+        metaTitle: "Heatwave in Lombardy — the hottest cities live",
+        metaDesc: "Live heat ranking for Lombardy: the hottest cities across the sultry Po valley, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Lombardy right now is ${d.city} at ${round(d.value!)} °C. Across the sultry lower Po valley, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Lombardy hottest right now — the southern Po plain or Milan? Once readings arrive, this live ranking sorts Mantua, Cremona, Pavia, Milan and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Lombardia — temperature in diretta",
+        label: "Lombardia",
+        metaTitle: "Ondata di caldo in Lombardia — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Lombardia: le città più calde nell'afosa Pianura Padana, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Lombardia la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Nella bassa Pianura Padana afosa, questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo in Lombardia adesso — nella bassa padana o a Milano? Appena arrivano i dati, questa classifica in diretta ordina Mantova, Cremona, Pavia, Milano e altre per temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-sardinia", kind: "heat", country: "IT", regionSlug: "sardinia", regionSlugAlt: "sardegna", regionEn: "Sardinia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Sardinia — Live Temperatures",
+        label: "Sardinia",
+        metaTitle: "Heatwave in Sardinia — the hottest cities live",
+        metaDesc: "Live heat ranking for Sardinia: the hottest cities from the Campidano plain to the interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Sardinia right now is ${d.city} at ${round(d.value!)} °C. From the Campidano plain to the interior, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Sardinia hottest right now — the Campidano plain or the interior? Once readings arrive, this live ranking sorts Cagliari, Oristano, Sassari, Nuoro and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Sardegna — temperature in diretta",
+        label: "Sardegna",
+        metaTitle: "Ondata di caldo in Sardegna — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Sardegna: le città più calde, dalla piana del Campidano all'interno, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `In Sardegna la città più calda in questo momento è ${d.city}, con ${round(d.value!)} °C. Dalla piana del Campidano all'interno, questa classifica in diretta elenca le ${d.count} città più calde della regione, aggiornata ogni ora.`
+          : "Dove fa più caldo in Sardegna adesso — nel Campidano o nell'interno? Appena arrivano i dati, questa classifica in diretta ordina Cagliari, Oristano, Sassari, Nuoro e altre per temperatura.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
