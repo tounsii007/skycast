@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Toplinski val u Tunisu — temperature uživo",
-    "label": "Tunis",
-    "metaTitle": "Toplinski val u Tunisu — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Tunis: najtopliji gradovi od sredozemne obale do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najtopliji grad u Tunisu trenutačno je {city} s {value} °C. Od sredozemne obale do ruba Sahare, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakih sat vremena.",
-    "leadEmpty": "Gdje je u Tunisu trenutačno najtoplije — na obali ili na saharskom jugu? Čim stignu očitanja, ova ljestvica uživo poreda Tunis, Sfax, Sousse i druge gradove prema temperaturi."
+  "air-quality-china": {
+    "title": "Kvaliteta zraka u Kini — ljestvica AQI-ja uživo",
+    "label": "Kina",
+    "metaTitle": "Kvaliteta zraka u Kini — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Kinu: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od Sjevernokineske nizine dalje, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u Kini trenutačno ima {city}, uz američki AQI {value}. Od Sjevernokineske nizine do industrijskog središta zemlje, ova ljestvica uživo donosi {count} najzagađenijih gradova, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u Kini trenutačno najgori — u Sjevernokineskoj nizini ili na industrijskom istoku? Čim stignu očitanja, ova ljestvica uživo slaže Peking, Šangaj, Chengdu, Shijiazhuang i druge prema američkom AQI-ju."
   },
-  "heatwave-qatar": {
-    "title": "Toplinski val u Kataru — temperature uživo",
-    "label": "Katar",
-    "metaTitle": "Toplinski val u Kataru — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Katar: najtopliji gradovi na zaljevskom poluotoku, od Dohe do pustinjske unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "U Kataru trenutačno prednjači {city} s {value} °C. Od Dohe na obali Zaljeva do pustinjske unutrašnjosti, ovaj popis uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Kataru najtoplije — na vlažnoj obali Zaljeva ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Dohu, Al Rayyan, Al Wakrah i druge prema temperaturi."
+  "air-quality-egypt": {
+    "title": "Kvaliteta zraka u Egiptu — ljestvica AQI-ja uživo",
+    "label": "Egipat",
+    "metaTitle": "Kvaliteta zraka u Egiptu — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Egipat: gradovi s najgorim zrakom prema američkom AQI-ju, od kairskog smoga do delte Nila, osvježeno svakog sata.",
+    "leadCity": "Trenutačno je najgori zrak u Egiptu u {city}, uz američki AQI {value}. Od smoga velikog Kaira do delte Nila, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je zrak u Egiptu trenutačno najgori — u velikom Kairu ili u delti? Čim stignu očitanja, ova ljestvica uživo poreda Kairo, Gizu, Aleksandriju, Shubra El Kheimu i druge prema američkom AQI-ju."
   },
-  "heatwave-kuwait": {
-    "title": "Toplinski val u Kuvajtu — temperature uživo",
-    "label": "Kuvajt",
-    "metaTitle": "Toplinski val u Kuvajtu — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Kuvajt: najtopliji gradovi na vrhu Perzijskog zaljeva, među najtoplijim mjestima na svijetu, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najviše živa termometra u Kuvajtu trenutačno pokazuje {city} s {value} °C. Na vrhu Perzijskog zaljeva, gdje ljetne vrijednosti spadaju među najviše na svijetu, ova ljestvica uživo obuhvaća {count} najtoplijih gradova, osvježena svakog sata.",
-    "leadEmpty": "Koliko je žestoka vrućina u Kuvajtu upravo sada? Čim stignu očitanja, ova ljestvica uživo poreda Grad Kuvajt, Al Ahmadi, Hawalli i druge prema temperaturi."
+  "air-quality-india": {
+    "title": "Kvaliteta zraka u Indiji — ljestvica AQI-ja uživo",
+    "label": "Indija",
+    "metaTitle": "Kvaliteta zraka u Indiji — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Indiju: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od Indo-gangeške nizine dalje, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u Indiji trenutačno ima {city}, uz američki AQI {value}. Preko Indo-gangeške nizine i velikih metropola, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u Indiji trenutačno najgori — u Delhiju i sjevernim nizinama ili drugdje? Čim stignu očitanja, ova ljestvica uživo slaže Delhi, Mumbai, Kolkatu, Kanpur i druge prema američkom AQI-ju."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Toplinski val u Saudijskoj Arabiji — temperature uživo",
-    "label": "Saudijska Arabija",
-    "metaTitle": "Toplinski val u Saudijskoj Arabiji — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Saudijsku Arabiju: najtopliji gradovi od obale Crvenog mora preko arapske pustinje do Rijada, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Trenutačno je najtoplije u {city} s {value} °C na cijelom području Saudijske Arabije. Od obale Crvenog mora preko arapske pustinje do Rijada, ovaj popis uživo okuplja {count} najtoplijih gradova kraljevine i osvježava se svakih sat vremena.",
-    "leadEmpty": "Gdje je u Saudijskoj Arabiji najtoplije — na obali Crvenog mora ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Rijad, Džidu, Meku i druge gradove prema temperaturi."
+  "air-quality-indonesia": {
+    "title": "Kvaliteta zraka u Indoneziji — ljestvica AQI-ja uživo",
+    "label": "Indonezija",
+    "metaTitle": "Kvaliteta zraka u Indoneziji — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Indoneziju: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od Jakarte do izmaglice sezone požara, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u Indoneziji trenutačno ima {city}, uz američki AQI {value}. Od prometnog smoga Jakarte do izmaglice tresetnih požara nad Sumatrom i Kalimantanom, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u Indoneziji trenutačno najgori — u Jakarti ili u izmaglici sezone požara? Čim stignu očitanja, ova ljestvica uživo slaže Jakartu, Bandung, Palembang, Pekanbaru i druge prema američkom AQI-ju."
+  },
+  "air-quality-iran": {
+    "title": "Kvaliteta zraka u Iranu — ljestvica AQI-ja uživo",
+    "label": "Iran",
+    "metaTitle": "Kvaliteta zraka u Iranu — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Iran: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od teheranske kotline dalje, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u Iranu trenutačno ima {city}, uz američki AQI {value}. Od teheranske kotline do industrijskih gradova, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u Iranu trenutačno najgori — u teheranskoj kotlini ili drugdje? Čim stignu očitanja, ova ljestvica uživo slaže Teheran, Ahvaz, Isfahan, Karaj i druge prema američkom AQI-ju."
+  },
+  "air-quality-mexico": {
+    "title": "Kvaliteta zraka u Meksiku — ljestvica AQI-ja uživo",
+    "label": "Meksiko",
+    "metaTitle": "Kvaliteta zraka u Meksiku — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Meksiko: gradovi s najgorim zrakom prema američkom AQI-ju, od Meksičke doline do industrijskog Bajíja, osvježeno svakog sata.",
+    "leadCity": "Trenutačno je najgori zrak u Meksiku u {city}, uz američki AQI {value}. Od visinske Meksičke doline do industrijskog Bajíja, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je zrak u Meksiku trenutačno najgori — u Meksičkoj dolini ili u Bajíju? Čim stignu očitanja, ova ljestvica uživo poreda Ciudad de México, Toluku, Guadalajaru, Monterrey i druge prema američkom AQI-ju."
+  },
+  "air-quality-pakistan": {
+    "title": "Kvaliteta zraka u Pakistanu — ljestvica AQI-ja uživo",
+    "label": "Pakistan",
+    "metaTitle": "Kvaliteta zraka u Pakistanu — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Pakistan: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od pandžapskog smoga dalje, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u Pakistanu trenutačno ima {city}, uz američki AQI {value}. Preko pandžapskog pojasa smoga i velikih gradova, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u Pakistanu trenutačno najgori — u Lahoreu i Pandžabu ili drugdje? Čim stignu očitanja, ova ljestvica uživo slaže Lahore, Karachi, Faisalabad, Peshawar i druge prema američkom AQI-ju."
+  },
+  "air-quality-thailand": {
+    "title": "Kvaliteta zraka na Tajlandu — ljestvica AQI-ja uživo",
+    "label": "Tajland",
+    "metaTitle": "Kvaliteta zraka na Tajlandu — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Tajland: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju, od Bangkoka do sjeverne sezone paljenja, osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak na Tajlandu trenutačno ima {city}, uz američki AQI {value}. Od prometne izmaglice Bangkoka do sjeverne sezone paljenja strništa, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak na Tajlandu trenutačno najgori — u Bangkoku ili na zadimljenom sjeveru? Čim stignu očitanja, ova ljestvica uživo slaže Bangkok, Chiang Mai, Nonthaburi, Chiang Rai i druge prema američkom AQI-ju."
+  },
+  "air-quality-turkey": {
+    "title": "Kvaliteta zraka u Turskoj — ljestvica AQI-ja uživo",
+    "label": "Turska",
+    "metaTitle": "Kvaliteta zraka u Turskoj — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Tursku: gradovi s najgorim zrakom prema američkom AQI-ju, od Istanbula do unutrašnjosti grijane ugljenom, osvježeno svakog sata.",
+    "leadCity": "Trenutačno je najgori zrak u Turskoj u {city}, uz američki AQI {value}. Od prometne izmaglice Istanbula do unutrašnjosti grijane ugljenom, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je zrak u Turskoj trenutačno najgori — u Istanbulu ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Istanbul, Ankaru, Bursu, Konyu i druge prema američkom AQI-ju."
+  },
+  "air-quality-usa": {
+    "title": "Kvaliteta zraka u SAD-u — ljestvica AQI-ja uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Kvaliteta zraka u SAD-u — najzagađeniji gradovi uživo",
+    "metaDesc": "Ljestvica kvalitete zraka uživo za Sjedinjene Američke Države: gradovi s najgorim zrakom upravo sada prema američkom AQI-ju — ljetni smog i dim šumskih požara podjednako — osvježeno svakog sata.",
+    "leadCity": "Najzagađeniji zrak u SAD-u trenutačno ima {city}, uz američki AQI {value}. Bilo da je riječ o ljetnom smogu ili dimu šumskih požara, ova ljestvica uživo donosi {count} najzagađenijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je zrak u SAD-u trenutačno najgori — kalifornijski smog ili dim šumskih požara u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Los Angeles, Fresno, Phoenix, New York i druge prema američkom AQI-ju."
+  },
+  "cold-snap-canada": {
+    "title": "Val hladnoće u Kanadi — temperature uživo",
+    "label": "Kanada",
+    "metaTitle": "Val hladnoće u Kanadi — najhladniji gradovi uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Kanadu: najhladniji gradovi od prerija do sjevernih teritorija, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najhladnije mjesto u Kanadi trenutačno je {city} s {value} °C. Od vjetrovitih prerija do sjevernih teritorija, ova ljestvica uživo donosi {count} najhladnijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Kanadi trenutačno najhladnije — na prerijama ili na dalekom sjeveru? Čim stignu očitanja, ova ljestvica uživo slaže Winnipeg, Edmonton, Reginu, Yellowknife i druge gradove prema temperaturi."
+  },
+  "cold-snap-finland": {
+    "title": "Val hladnoće u Finskoj — temperature uživo",
+    "label": "Finska",
+    "metaTitle": "Val hladnoće u Finskoj — najhladnija mjesta uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Finsku: najhladnija mjesta od Laponije do juga, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najhladnije mjesto u Finskoj trenutačno je {city} s {value} °C. Od laponskih gora prema južnoj obali, ova ljestvica uživo donosi {count} najhladnijih mjesta u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Finskoj trenutačno najhladnije — u Laponiji ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Sodankylä, Kuusamo, Rovaniemi, Helsinki i druga mjesta prema temperaturi."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Val hladnoće u Kazahstanu — temperature uživo",
+    "label": "Kazahstan",
+    "metaTitle": "Val hladnoće u Kazahstanu — najhladniji gradovi uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Kazahstan: najhladniji gradovi diljem sjeverne stepe, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najhladnije mjesto u Kazahstanu trenutačno je {city} s {value} °C. Diljem vjetrovite sjeverne stepe, ova ljestvica uživo donosi {count} najhladnijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Kazahstanu trenutačno najhladnije — u sjevernoj stepi ili na istoku? Čim stignu očitanja, ova ljestvica uživo slaže Astanu, Kostanay, Pavlodar, Petropavl i druge gradove prema temperaturi."
+  },
+  "cold-snap-norway": {
+    "title": "Val hladnoće u Norveškoj — temperature uživo",
+    "label": "Norveška",
+    "metaTitle": "Val hladnoće u Norveškoj — najhladnija mjesta uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Norvešku: najhladnija mjesta od visoravni Finnmark i unutrašnjih dolina do obale, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najhladnije mjesto u Norveškoj trenutačno je {city} s {value} °C. Od visoravni Finnmark i unutrašnjih dolina do blaže obale, ova ljestvica uživo prati {count} najhladnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Norveškoj trenutačno najhladnije — na visoravni Finnmark ili u unutrašnjim dolinama? Čim stignu očitanja, ova ljestvica uživo slaže Karasjok, Røros, Lillehammer, Oslo i druga mjesta prema temperaturi."
+  },
+  "cold-snap-russia": {
+    "title": "Val hladnoće u Rusiji — temperature uživo",
+    "label": "Rusija",
+    "metaTitle": "Val hladnoće u Rusiji — najhladniji gradovi uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Rusiju: najhladniji gradovi od Sibira do Urala, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najhladnije mjesto u Rusiji trenutačno je {city} s {value} °C. Od sibirske unutrašnjosti do Urala i europske nizine, ova ljestvica uživo prati {count} najhladnijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Rusiji trenutačno najhladnije — u Sibiru ili na Uralu? Čim stignu očitanja, ova ljestvica uživo slaže Jakutsk, Norilsk, Novosibirsk, Omsk i druge gradove prema temperaturi."
+  },
+  "cold-snap-sweden": {
+    "title": "Val hladnoće u Švedskoj — temperature uživo",
+    "label": "Švedska",
+    "metaTitle": "Val hladnoće u Švedskoj — najhladnija mjesta uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Švedsku: najhladnija mjesta od unutrašnjosti Norrlanda do juga, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najhladnije mjesto u Švedskoj trenutačno je {city} s {value} °C. Od unutrašnjosti Norrlanda prema jugu, ova ljestvica uživo donosi {count} najhladnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Švedskoj trenutačno najhladnije — u unutrašnjosti Norrlanda ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo slaže Kirunu, Östersund, Umeå, Stockholm i druga mjesta prema temperaturi."
+  },
+  "cold-snap-usa": {
+    "title": "Val hladnoće u SAD-u — temperature uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Val hladnoće u SAD-u — najhladniji gradovi uživo",
+    "metaDesc": "Ljestvica hladnoće uživo za Sjedinjene Američke Države: najhladniji gradovi od gornjeg Srednjeg zapada i sjevernih Velikih ravnica do Stjenjaka, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najhladnije mjesto u SAD-u trenutačno je {city} s {value} °C. Od gornjeg Srednjeg zapada i sjevernih Velikih ravnica do visokog Stjenjaka, ova ljestvica uživo prati {count} najhladnijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u SAD-u trenutačno najhladnije — na gornjem Srednjem zapadu ili u Stjenjaku? Čim stignu očitanja, ova ljestvica uživo slaže Minneapolis, Fargo, Bismarck, International Falls i druge gradove prema temperaturi."
+  },
+  "dry-spell-australia": {
+    "title": "Sušno razdoblje u Australiji — ljestvica uživo",
+    "label": "Australija",
+    "metaTitle": "Sušno razdoblje u Australiji — najdulje bez kiše uživo",
+    "metaDesc": "Ljestvica sušnog razdoblja uživo za Australiju: gdje je najdulje prošlo bez kiše, po unutrašnjosti i jugu, osvježeno svakog sata.",
+    "leadCity": "Najdulje sušno razdoblje u Australiji trenutačno je kod {city}, {value} dana od zadnje kiše. Po isušenoj unutrašnjosti i jugu, ova ljestvica uživo donosi {count} mjesta koja su najdulje ostala bez kiše i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Australija najdulje bez kiše — u unutrašnjosti ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alice Springs, Adelaide, Perth, Milduru i druge prema broju dana bez kiše."
+  },
+  "dry-spell-spain": {
+    "title": "Sušno razdoblje u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Sušno razdoblje u Španjolskoj — najdulje bez kiše uživo",
+    "metaDesc": "Ljestvica sušnog razdoblja uživo za Španjolsku: gdje je najdulje prošlo bez kiše, od jugoistoka do unutrašnjosti, osvježeno svakog sata.",
+    "leadCity": "Najdulje sušno razdoblje u Španjolskoj trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugoistoka do unutrašnjosti, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Španjolska najdulje bez kiše — na jugoistoku ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Almeríju, Murciju, Alicante, Madrid i druge prema broju dana bez kiše."
+  },
+  "dry-spell-usa": {
+    "title": "Sušno razdoblje u SAD-u — ljestvica uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Sušno razdoblje u SAD-u — najdulje bez kiše uživo",
+    "metaDesc": "Ljestvica sušnog razdoblja uživo za Sjedinjene Američke Države: gdje je najdulje prošlo bez kiše, od jugozapada prema unutrašnjosti, osvježeno svakog sata.",
+    "leadCity": "Najdulje sušno razdoblje u SAD-u trenutačno je kod {city}, {value} dana od zadnje kiše. Od sušnog jugozapada do južnih ravnica, ova ljestvica uživo donosi {count} gradova koji su najdulje ostali bez kiše i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je SAD najdulje bez kiše — na jugozapadu ili u Kaliforniji? Čim stignu očitanja, ova ljestvica uživo poreda Phoenix, Las Vegas, Los Angeles, El Paso i druge prema broju dana bez kiše."
+  },
+  "feels-like-egypt": {
+    "title": "Osjet topline u Egiptu — ljestvica uživo",
+    "label": "Egipat",
+    "metaTitle": "Osjet topline u Egiptu — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Egipat: gdje je prividna temperatura trenutačno najviša, uz vlažnu obalu i u gradovima na Nilu, osvježeno svakog sata.",
+    "leadCity": "Egipat je na osjet najtopliji trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i vlaga udružuju uz obalu i Nil, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Egipat na osjet najtopliji — na vlažnoj obali ili u gradovima u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Kairo, Aleksandriju, Luksor, Asuan i druge prema prividnoj temperaturi."
+  },
+  "feels-like-greece": {
+    "title": "Osjet topline u Grčkoj — ljestvica uživo",
+    "label": "Grčka",
+    "metaTitle": "Osjet topline u Grčkoj — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Grčku: gdje je prividna temperatura trenutačno najviša, od unutrašnjih ravnica do otoka, osvježeno svakog sata.",
+    "leadCity": "Grčka je na osjet najtoplija trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i vlaga udružuju, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Grčka na osjet najtoplija — na unutrašnjim ravnicama ili na otocima? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Solun, Larisu, Heraklion i druge prema prividnoj temperaturi."
+  },
+  "feels-like-italy": {
+    "title": "Osjet topline u Italiji — ljestvica uživo",
+    "label": "Italija",
+    "metaTitle": "Osjet topline u Italiji — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Italiju: gdje je prividna temperatura trenutačno najviša, od Padske nizine do juga, osvježeno svakog sata.",
+    "leadCity": "Italija je na osjet najtoplija trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i vlaga gomilaju — od Padske nizine do juga — ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Italija na osjet najtoplija — u Padskoj nizini ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Rim, Napulj, Bolognu, Palermo i druge prema prividnoj temperaturi."
+  },
+  "feels-like-spain": {
+    "title": "Osjet topline u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Osjet topline u Španjolskoj — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Španjolsku: gdje je prividna temperatura trenutačno najviša, od Andaluzije do Levantea, osvježeno svakog sata.",
+    "leadCity": "Španjolska je na osjet najtoplija trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i vlaga udružuju — od Andaluzije do obale Levantea — ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Španjolska na osjet najtoplija — u Andaluziji ili na Levanteu? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Córdobu, Murciju, Valenciju i druge prema prividnoj temperaturi."
+  },
+  "feels-like-turkey": {
+    "title": "Osjet topline u Turskoj — ljestvica uživo",
+    "label": "Turska",
+    "metaTitle": "Osjet topline u Turskoj — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Tursku: gdje je prividna temperatura trenutačno najviša, od jugoistoka do egejske i sredozemne obale, osvježeno svakog sata.",
+    "leadCity": "Turska je na osjet najtoplija trenutačno u {city}, uz prividnih {value} °C. Ondje gdje se vrućina i obalna vlaga udružuju, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je Turska na osjet najtoplija — na jugoistoku ili na Egeju? Čim stignu očitanja, ova ljestvica uživo poreda Istanbul, Adanu, Izmir, Şanlıurfu i druge prema prividnoj temperaturi."
+  },
+  "feels-like-uae": {
+    "title": "Osjet topline u UAE-u — ljestvica uživo",
+    "label": "Ujedinjeni Arapski Emirati",
+    "metaTitle": "Osjet topline u UAE-u — gdje je najtoplije na osjet uživo",
+    "metaDesc": "Ljestvica osjeta topline uživo za Ujedinjene Arapske Emirate: gdje je prividna temperatura trenutačno najviša, dok vlaga sa Zaljeva pojačava vrućinu, osvježeno svakog sata.",
+    "leadCity": "UAE je na osjet najtopliji trenutačno u {city}, uz prividnih {value} °C. Dok vlažan zrak sa Zaljeva pojačava pustinjsku vrućinu, ova ljestvica uživo donosi {count} mjesta koja su najtoplija na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je UAE na osjet najtopliji — na obali ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Dubai, Abu Dhabi, Sharjah, Al Ain i druge prema prividnoj temperaturi."
+  },
+  "fire-weather-australia": {
+    "title": "Opasnost od požara u Australiji — ljestvica uživo",
+    "label": "Australija",
+    "metaTitle": "Opasnost od požara u Australiji — najviša opasnost od šumskih požara uživo",
+    "metaDesc": "Ljestvica opasnosti od požara uživo za Australiju: gdje je vrijeme za šumske požare trenutačno najopasnije, od unutrašnjosti do jugoistoka, osvježeno svakog sata.",
+    "leadCity": "Najveća opasnost od požara u Australiji trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok se vrućina, vjetar i suša udružuju, ova ljestvica uživo donosi {count} mjesta s najopasnijim vremenom za požare i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u Australiji trenutačno najveća — na jugoistoku ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Sydney, Adelaide, Canberru, Perth i druge prema indeksu opasnosti od požara."
+  },
+  "fire-weather-greece": {
+    "title": "Opasnost od požara u Grčkoj — ljestvica uživo",
+    "label": "Grčka",
+    "metaTitle": "Opasnost od požara u Grčkoj — najviša opasnost od požara uživo",
+    "metaDesc": "Ljestvica opasnosti od požara uživo za Grčku: gdje je vrijeme za požare trenutačno najopasnije, dok vrućina i meltemi isušuju krajolik, osvježeno svakog sata.",
+    "leadCity": "Najveća opasnost od požara u Grčkoj trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok ljetna vrućina i vjetar meltemi isušuju krajolik, ova ljestvica uživo donosi {count} mjesta s najopasnijim vremenom za požare i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u Grčkoj trenutačno najveća — u Atici ili na otocima? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Patras, Heraklion, Volos i druge prema indeksu opasnosti od požara."
+  },
+  "fire-weather-portugal": {
+    "title": "Opasnost od požara u Portugalu — ljestvica uživo",
+    "label": "Portugal",
+    "metaTitle": "Opasnost od požara u Portugalu — najviša opasnost od požara uživo",
+    "metaDesc": "Ljestvica opasnosti od požara uživo za Portugal: gdje je vrijeme za požare trenutačno najopasnije, po unutrašnjosti i sjeveru, osvježeno svakog sata.",
+    "leadCity": "Najveća opasnost od požara u Portugalu trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok se vrućina, vjetar i suša udružuju po unutrašnjosti i sjeveru, ova ljestvica uživo donosi {count} najopasnijih mjesta i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u Portugalu trenutačno najveća — u unutrašnjosti ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo poreda Lisabon, Porto, Coimbru, Vila Real i druge prema indeksu opasnosti od požara."
+  },
+  "fire-weather-spain": {
+    "title": "Opasnost od požara u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Opasnost od požara u Španjolskoj — najviša opasnost od požara uživo",
+    "metaDesc": "Ljestvica opasnosti od požara uživo za Španjolsku: gdje je vrijeme za požare trenutačno najopasnije, po unutrašnjosti i sjeverozapadu, osvježeno svakog sata.",
+    "leadCity": "Najveća opasnost od požara u Španjolskoj trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok se vrućina, vjetar i suša udružuju po unutrašnjosti i sjeverozapadu, ova ljestvica uživo donosi {count} najopasnijih mjesta i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u Španjolskoj trenutačno najveća — u unutrašnjosti ili na sjeverozapadu? Čim stignu očitanja, ova ljestvica uživo poreda Ourense, Cáceres, Córdobu, Zamoru i druge prema indeksu opasnosti od požara."
+  },
+  "fire-weather-usa": {
+    "title": "Opasnost od požara u SAD-u — ljestvica uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Opasnost od požara u SAD-u — najviša opasnost od požara uživo",
+    "metaDesc": "Ljestvica opasnosti od požara uživo za Sjedinjene Američke Države: gdje je vrijeme za požare trenutačno najopasnije, od Kalifornije do unutrašnjeg zapada, osvježeno svakog sata.",
+    "leadCity": "Najveća opasnost od požara u SAD-u trenutačno je kod {city}, s indeksom opasnosti od požara {value}. Dok se vrućina, vjetar i suša udružuju po Kaliforniji i unutrašnjem zapadu, ova ljestvica uživo donosi {count} najopasnijih mjesta i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je opasnost od požara u SAD-u trenutačno najveća — u Kaliforniji ili na unutrašnjem zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Los Angeles, Sacramento, Phoenix, Denver i druge prema indeksu opasnosti od požara."
+  },
+  "frost-germany": {
+    "title": "Mraz u Njemačkoj — ljestvica uživo",
+    "label": "Njemačka",
+    "metaTitle": "Mraz u Njemačkoj — najhladnije noći uživo",
+    "metaDesc": "Ljestvica mraza uživo za Njemačku: gdje je najniža noćna temperatura trenutačno najhladnija, od alpskog predgorja do istočnih nizina, osvježeno svakog sata.",
+    "leadCity": "Najjači mraz u Njemačkoj noćas je kod {city}, gdje najniža temperatura pada na {value} °C. Od alpskog predgorja do mraznih udolina u sredogorju, ova ljestvica uživo donosi {count} najhladnijih noćnih točaka i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je mraz u Njemačkoj noćas najjači — u alpskom predgorju ili u istočnim nizinama? Čim stignu očitanja, ova ljestvica uživo poreda München, Oberstdorf, Dresden, Cottbus i druge prema najnižoj noćnoj temperaturi."
+  },
+  "frost-ireland": {
+    "title": "Mraz u Irskoj — ljestvica uživo",
+    "label": "Irska",
+    "metaTitle": "Mraz u Irskoj — najhladnije noći uživo",
+    "metaDesc": "Ljestvica mraza uživo za Irsku: gdje je najniža noćna temperatura trenutačno najhladnija, od središnjih ravnica do zaklonjenih dolina, osvježeno svakog sata.",
+    "leadCity": "Najjači mraz u Irskoj noćas je kod {city}, gdje najniža temperatura pada na {value} °C. Od središnjih ravnica sklonih mrazu do zaklonjenih udolina u unutrašnjosti, ova ljestvica uživo donosi {count} najhladnijih noćnih točaka i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je mraz u Irskoj noćas najjači — u središnjoj Irskoj ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Athlone, Mullingar, Birr, Kilkenny i druge prema najnižoj noćnoj temperaturi."
+  },
+  "frost-uk": {
+    "title": "Mraz u Ujedinjenom Kraljevstvu — ljestvica uživo",
+    "label": "Ujedinjeno Kraljevstvo",
+    "metaTitle": "Mraz u Ujedinjenom Kraljevstvu — najhladnije noći uživo",
+    "metaDesc": "Ljestvica mraza uživo za Ujedinjeno Kraljevstvo: gdje je najniža noćna temperatura trenutačno najhladnija, od škotskih dolina prema jugu, osvježeno svakog sata.",
+    "leadCity": "Najjači mraz u Ujedinjenom Kraljevstvu noćas je kod {city}, gdje najniža temperatura pada na {value} °C. Od škotskih dolina sklonih mrazu do zaklonjenih udolina u unutrašnjosti, ova ljestvica uživo donosi {count} najhladnijih noćnih točaka i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je mraz u Ujedinjenom Kraljevstvu noćas najjači — u škotskim dolinama ili u unutrašnjosti Engleske? Čim stignu očitanja, ova ljestvica uživo poreda Aviemore, Braemar, Shawbury, Benson i druge prema najnižoj noćnoj temperaturi."
+  },
+  "heatwave-algeria": {
+    "title": "Toplinski val u Alžiru — temperature uživo",
+    "label": "Alžir",
+    "metaTitle": "Toplinski val u Alžiru — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Alžir: najtopliji gradovi od sredozemne obale preko visoravni do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Trenutačno je najtopliji u Alžiru {city} s {value} °C. Od sredozemne obale preko visoravni do saharskog juga, ova ljestvica uživo okuplja {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Alžiru najtoplije — na obali ili na saharskom jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alžir, Oran, Constantine, Ouargla i druge gradove prema temperaturi."
+  },
+  "heatwave-argentina": {
+    "title": "Toplinski val u Argentini — temperature uživo",
+    "label": "Argentina",
+    "metaTitle": "Toplinski val u Argentini — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Argentinu: najtopliji gradovi od sjevernog Chaca do Pampe, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Argentini trenutačno je {city} s {value} °C. Od sjevernih ravnica Chaca do Pampe i Cuya, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Argentini trenutačno najtoplije — u sjevernom Chacu ili na Pampi? Čim stignu očitanja, ova ljestvica uživo slaže Buenos Aires, Córdobu, Rosario, Santiago del Estero i druge gradove prema temperaturi."
+  },
+  "heatwave-australia": {
+    "title": "Toplinski val u Australiji — temperature uživo",
+    "label": "Australija",
+    "metaTitle": "Toplinski val u Australiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Australiju: najtopliji gradovi i mjesta od pustinjske unutrašnjosti do obalnih metropola, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Australiji trenutačno je {city} s {value} °C. Od suhe unutrašnjosti Outbacka do obalnih glavnih gradova, ova ljestvica uživo okuplja {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Australiji trenutačno najtoplije — u Outbacku ili na obali? Čim stignu očitanja, ova ljestvica uživo slaže Sydney, Melbourne, Perth, Adelaide i druge gradove prema temperaturi."
   },
   "heatwave-bahrain": {
     "title": "Toplinski val u Bahreinu — temperature uživo",
@@ -39,13 +303,53 @@
     "leadCity": "{city} bilježi najvišu temperaturu u Bahreinu upravo sada — {value} °C. Na niskom zaljevskom otoku, gdje vlaga pojačava vrućinu, ova ljestvica uživo prati {count} najtoplijih mjesta, uz osvježavanje svakog sata.",
     "leadEmpty": "Koliko je intenzivna vrućina u Bahreinu upravo sada? Čim stignu očitanja, ova ljestvica uživo poreda Manamu, Riffu, Muharraq i druga mjesta prema temperaturi."
   },
-  "heatwave-morocco": {
-    "title": "Toplinski val u Maroku — temperature uživo",
-    "label": "Maroko",
-    "metaTitle": "Toplinski val u Maroku — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Maroko: najtopliji gradovi od atlantske obale preko Atlasa do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Na vrhu ljestvice u Maroku trenutačno je {city} s {value} °C. Od atlantske obale preko planinskog Atlasa do saharskog juga, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
-    "leadEmpty": "Gdje je u Maroku najtoplije — na atlantskoj obali ili na predsaharskim ravnicama? Čim stignu očitanja, ova ljestvica uživo slaže Marakeš, Casablancu, Fès i druge gradove prema temperaturi."
+  "heatwave-botswana": {
+    "title": "Toplinski val u Bocvani — temperature uživo",
+    "label": "Bocvana",
+    "metaTitle": "Toplinski val u Bocvani — najtoplija mjesta uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Bocvanu: najtoplija mjesta diljem Kalaharija i uz rub Okavanga, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najtoplije mjesto u Bocvani trenutačno je {city} s {value} °C. Preko pijesaka Kalaharija i uz rub Okavanga, ova ljestvica uživo donosi {count} najtoplijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Bocvani trenutačno najtoplije — u Kalahariju ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo poreda Gaborone, Francistown, Maun i druga mjesta prema temperaturi."
+  },
+  "heatwave-brazil": {
+    "title": "Toplinski val u Brazilu — temperature uživo",
+    "label": "Brazil",
+    "metaTitle": "Toplinski val u Brazilu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Brazil: najtopliji gradovi od sjeveroistočnog sertãa do Središnjeg zapada, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Brazilu trenutačno je {city} s {value} °C. Od polusuhog sjeveroistočnog sertãa do visoravni Središnjeg zapada, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Brazilu trenutačno najtoplije — u sjeveroistočnom sertãu ili na Središnjem zapadu? Čim stignu očitanja, ova ljestvica uživo poreda São Paulo, Rio de Janeiro, Cuiabá, Teresinu i druge gradove prema temperaturi."
+  },
+  "heatwave-canada": {
+    "title": "Toplinski val u Kanadi — temperature uživo",
+    "label": "Kanada",
+    "metaTitle": "Toplinski val u Kanadi — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Kanadu: najtopliji gradovi od južnih prerija preko Ontarija do unutrašnjosti Britanske Kolumbije, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Kanadi trenutačno je {city} s {value} °C. Od južnih prerija preko Ontarija do doline Okanagan u Britanskoj Kolumbiji, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Kanadi trenutačno najtoplije — na prerijama ili u unutrašnjosti Britanske Kolumbije? Čim stignu očitanja, ova ljestvica uživo poreda Toronto, Montréal, Winnipeg, Kelownu i druge gradove prema temperaturi."
+  },
+  "heatwave-china": {
+    "title": "Toplinski val u Kini — temperature uživo",
+    "label": "Kina",
+    "metaTitle": "Toplinski val u Kini — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Kinu: najtopliji gradovi od 'gradova-peći' u bazenu Yangtzea do Turpanske depresije, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Kini trenutačno je {city} s {value} °C. Od 'gradova-peći' u bazenu Yangtzea do Turpanske depresije u Xinjiangu, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Kini trenutačno najtoplije — u bazenu Yangtzea ili u pustinji Xinjianga? Čim stignu očitanja, ova ljestvica uživo slaže Chongqing, Wuhan, Xi'an, Turpan i druge gradove prema temperaturi."
+  },
+  "heatwave-croatia": {
+    "title": "Toplinski val u Hrvatskoj — temperature uživo",
+    "label": "Hrvatska",
+    "metaTitle": "Toplinski val u Hrvatskoj — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Hrvatsku: najtopliji gradovi od panonske ravnice Slavonije do dalmatinske obale, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Hrvatskoj trenutačno je {city} s {value} °C. Od panonske ravnice Slavonije do dalmatinske obale, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
+    "leadEmpty": "Gdje je u Hrvatskoj najtoplije — u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu očitanja, ova ljestvica uživo slaže Zagreb, Split, Osijek i druge gradove prema temperaturi."
+  },
+  "heatwave-denmark": {
+    "title": "Toplinski val u Danskoj — temperature uživo",
+    "label": "Danska",
+    "metaTitle": "Toplinski val u Danskoj — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Dansku: najtopliji gradovi od poluotoka Jutland do Sjelanda, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Danskoj trenutačno je {city} s {value} °C. Od poluotoka Jutland preko Fyna do Sjelanda, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Danskoj trenutačno najtoplije — na Jutlandu ili na Sjelandu? Čim stignu očitanja, ova ljestvica uživo poreda Kopenhagen, Aarhus, Odense, Aalborg i druge gradove prema temperaturi."
   },
   "heatwave-egypt": {
     "title": "Toplinski val u Egiptu — temperature uživo",
@@ -54,70 +358,6 @@
     "metaDesc": "Ljestvica vrućine uživo za Egipat: najtopliji gradovi uz Nil i po pustinji, od Kaira do Asuana, poredani po temperaturi i osvježeni svakog sata.",
     "leadCity": "Najtoplija točka Egipta u ovom je trenutku {city} s {value} °C. Uz Nil i okolnu pustinju, od Kaira sve do Asuana, ova ljestvica uživo obuhvaća {count} najtoplijih gradova zemlje i osvježava se svakog sata.",
     "leadEmpty": "Gdje je u Egiptu najtoplije — u delti Nila ili u južnoj pustinji? Čim stignu očitanja, ova ljestvica uživo poreda Kairo, Gizu, Luksor, Asuan i druge prema temperaturi."
-  },
-  "heatwave-italy": {
-    "title": "Toplinski val u Italiji — temperature uživo",
-    "label": "Italija",
-    "metaTitle": "Toplinski val u Italiji — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Italiju: najtopliji gradovi od Padske nizine do Sicilije i Sardinije, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "U Italiji trenutačno najtopliji je {city} s {value} °C. Od sparne Padske nizine pa sve do Sicilije i Sardinije, ovaj popis uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Italiji najtoplije — u Padskoj nizini ili na južnim otocima? Čim stignu očitanja, ova ljestvica uživo slaže Rim, Milano, Napulj, Palermo i druge gradove prema temperaturi."
-  },
-  "heatwave-spain": {
-    "title": "Toplinski val u Španjolskoj — temperature uživo",
-    "label": "Španjolska",
-    "metaTitle": "Toplinski val u Španjolskoj — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Španjolsku: najtopliji gradovi od doline Guadalquivira u Andaluziji do središnje mesete, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Termometar je najviši u {city} s {value} °C diljem Španjolske. Od doline Guadalquivira u Andaluziji, jednog od najtoplijih kutaka Europe, do središnje mesete, ova ljestvica uživo okuplja {count} najtoplijih gradova, osvježena svakog sata.",
-    "leadEmpty": "Gdje je u Španjolskoj najtoplije — u dolini Guadalquivira u Andaluziji ili na središnjoj visoravni? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Córdobu, Madrid i druge prema temperaturi."
-  },
-  "heatwave-portugal": {
-    "title": "Toplinski val u Portugalu — temperature uživo",
-    "label": "Portugal",
-    "metaTitle": "Toplinski val u Portugalu — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Portugal: najtopliji gradovi od ravnica Alenteja do Algarvea i unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Trenutačno vodeći po vrućini u Portugalu jest {city} s {value} °C. Od užarenih ravnica Alenteja do Algarvea i unutrašnjosti, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakih sat vremena.",
-    "leadEmpty": "Gdje je u Portugalu najtoplije — u unutrašnjosti Alenteja ili u Algarveu? Čim stignu očitanja, ova ljestvica uživo slaže Lisabon, Évoru, Beju, Faro i druge gradove prema temperaturi."
-  },
-  "heatwave-luxembourg": {
-    "title": "Toplinski val u Luksemburgu — temperature uživo",
-    "label": "Luksemburg",
-    "metaTitle": "Toplinski val u Luksemburgu — najtopliji gradići uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Luksemburg: najtopliji gradići od doline Mosele do glavnoga grada i Éisleka, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najtoplije mjesto u Luksemburgu upravo je {city} s {value} °C. Od zaklonjene doline Mosele do glavnoga grada i visoravni Éislek, ova ljestvica uživo prati {count} najtoplijih gradića Velikog Vojvodstva, osvježena svakog sata.",
-    "leadEmpty": "Gdje je u Luksemburgu najtoplije — u dolini Mosele ili u glavnom gradu? Čim stignu očitanja, ova ljestvica uživo poreda Grad Luksemburg, Esch-sur-Alzette, Differdange i druga mjesta prema temperaturi."
-  },
-  "heatwave-uae": {
-    "title": "Toplinski val u Ujedinjenim Arapskim Emiratima — temperature uživo",
-    "label": "Ujedinjeni Arapski Emirati",
-    "metaTitle": "Toplinski val u Ujedinjenim Arapskim Emiratima — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Ujedinjene Arapske Emirate: najtopliji gradovi od obale Zaljeva do pustinjske unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "{city} predvodi po vrućini u Ujedinjenim Arapskim Emiratima s {value} °C. Od vlažne obale Zaljeva do pustinjske unutrašnjosti, ovaj popis uživo obuhvaća {count} najtoplijih gradova zemlje, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Ujedinjenim Arapskim Emiratima najtoplije — na vlažnoj obali ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Dubai, Abu Dhabi, Sharjah, Al Ain i druge gradove prema temperaturi."
-  },
-  "heatwave-oman": {
-    "title": "Toplinski val u Omanu — temperature uživo",
-    "label": "Oman",
-    "metaTitle": "Toplinski val u Omanu — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Oman: najtopliji gradovi od obale Batinah do pustinjske unutrašnjosti i planina Hajar, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "U Omanu trenutačno doseže najviše {city} s {value} °C. Od obale Batinah do pustinjske unutrašnjosti i planina Hajar, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
-    "leadEmpty": "Gdje je u Omanu najtoplije — na obali ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Muskat, Seeb, Salalah, Sohar i druge gradove prema temperaturi."
-  },
-  "heatwave-iraq": {
-    "title": "Toplinski val u Iraku — temperature uživo",
-    "label": "Irak",
-    "metaTitle": "Toplinski val u Iraku — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Irak: najtopliji gradovi na Mezopotamskoj nizini, od Bagdada do Basre — među najtoplijima na svijetu — poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najviša temperatura u Iraku trenutačno je izmjerena u {city} — {value} °C. Na Mezopotamskoj nizini između Tigrisa i Eufrata, gdje Basra spada među najtoplije gradove svijeta, ovaj popis uživo prati {count} najtoplijih gradova, osvježen svakog sata.",
-    "leadEmpty": "Gdje je u Iraku najtoplije — u Bagdadu ili na južnim ravnicama oko Basre? Čim stignu očitanja, ova ljestvica uživo slaže Bagdad, Basru, Mosul i druge gradove prema temperaturi."
-  },
-  "heatwave-algeria": {
-    "title": "Toplinski val u Alžiru — temperature uživo",
-    "label": "Alžir",
-    "metaTitle": "Toplinski val u Alžiru — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Alžir: najtopliji gradovi od sredozemne obale preko visoravni do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Trenutačno je najtopliji u Alžiru {city} s {value} °C. Od sredozemne obale preko visoravni do saharskog juga, ova ljestvica uživo okuplja {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
-    "leadEmpty": "Gdje je u Alžiru najtoplije — na obali ili na saharskom jugu? Čim stignu očitanja, ova ljestvica uživo poreda Alžir, Oran, Constantine, Ouargla i druge gradove prema temperaturi."
   },
   "heatwave-france": {
     "title": "Toplinski val u Francuskoj — temperature uživo",
@@ -135,13 +375,197 @@
     "leadCity": "{city} bilježi najvišu temperaturu u Grčkoj upravo sada, {value} °C. Od tesalske ravnice u unutrašnjosti do egejskih otoka i Krete, ova ljestvica uživo prati {count} najtoplijih gradova, osvježena svakog sata.",
     "leadEmpty": "Gdje je u Grčkoj najtoplije — u unutrašnjim ravnicama ili na egejskim otocima? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Solun, Larisu i druge gradove prema temperaturi."
   },
-  "heatwave-croatia": {
-    "title": "Toplinski val u Hrvatskoj — temperature uživo",
-    "label": "Hrvatska",
-    "metaTitle": "Toplinski val u Hrvatskoj — najtopliji gradovi uživo",
-    "metaDesc": "Ljestvica vrućine uživo za Hrvatsku: najtopliji gradovi od panonske ravnice Slavonije do dalmatinske obale, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Najtoplije mjesto u Hrvatskoj trenutačno je {city} s {value} °C. Od panonske ravnice Slavonije do dalmatinske obale, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
-    "leadEmpty": "Gdje je u Hrvatskoj najtoplije — u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu očitanja, ova ljestvica uživo slaže Zagreb, Split, Osijek i druge gradove prema temperaturi."
+  "heatwave-india": {
+    "title": "Toplinski val u Indiji — temperature uživo",
+    "label": "Indija",
+    "metaTitle": "Toplinski val u Indiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Indiju: najtopliji gradovi od suhog sjeverozapada Rajasthana preko Indo-gangeške nizine, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Indiji trenutačno je {city} s {value} °C. Od suhog sjeverozapada Rajasthana preko Indo-gangeške nizine, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Indiji trenutačno najtoplije — u pustinji Rajasthana ili u središnjim nizinama? Čim stignu očitanja, ova ljestvica uživo slaže Delhi, Jaipur, Nagpur, Hyderabad i druge gradove prema temperaturi."
+  },
+  "heatwave-indonesia": {
+    "title": "Toplinski val u Indoneziji — temperature uživo",
+    "label": "Indonezija",
+    "metaTitle": "Toplinski val u Indoneziji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Indoneziju: najtopliji gradovi na Javi, Sumatri i po arhipelagu, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Indoneziji trenutačno je {city} s {value} °C. Na Javi, Sumatri i po širem arhipelagu, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Indoneziji najtoplije — na Javi ili na Sumatri? Čim stignu očitanja, ova ljestvica uživo poreda Jakartu, Surabayu, Semarang, Medan i druge prema temperaturi."
+  },
+  "heatwave-iran": {
+    "title": "Toplinski val u Iranu — temperature uživo",
+    "label": "Iran",
+    "metaTitle": "Toplinski val u Iranu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Iran: najtopliji gradovi od Huzestanske nizine do južnih pustinja, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Iranu trenutačno je {city} s {value} °C. Od Huzestanske nizine — među najtoplijim mjestima na Zemlji — do južnih pustinja, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Iranu najtoplije — u Huzestanu ili u južnim pustinjama? Čim stignu očitanja, ova ljestvica uživo poreda Ahvaz, Bandar Abbas, Zahedan, Teheran i druge prema temperaturi."
+  },
+  "heatwave-iraq": {
+    "title": "Toplinski val u Iraku — temperature uživo",
+    "label": "Irak",
+    "metaTitle": "Toplinski val u Iraku — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Irak: najtopliji gradovi na Mezopotamskoj nizini, od Bagdada do Basre — među najtoplijima na svijetu — poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najviša temperatura u Iraku trenutačno je izmjerena u {city} — {value} °C. Na Mezopotamskoj nizini između Tigrisa i Eufrata, gdje Basra spada među najtoplije gradove svijeta, ovaj popis uživo prati {count} najtoplijih gradova, osvježen svakog sata.",
+    "leadEmpty": "Gdje je u Iraku najtoplije — u Bagdadu ili na južnim ravnicama oko Basre? Čim stignu očitanja, ova ljestvica uživo slaže Bagdad, Basru, Mosul i druge gradove prema temperaturi."
+  },
+  "heatwave-ireland": {
+    "title": "Toplinski val u Irskoj — temperature uživo",
+    "label": "Irska",
+    "metaTitle": "Toplinski val u Irskoj — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Irsku: najtopliji gradovi i mjesta od zaklonjene unutrašnjosti do jugoistoka, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Irskoj trenutačno je {city} s {value} °C. Od zaklonjene unutrašnjosti do sunčanijeg jugoistoka, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Irskoj trenutačno najtoplije — u unutrašnjosti ili na jugoistoku? Čim stignu očitanja, ova ljestvica uživo slaže Dublin, Cork, Limerick, Kilkenny i druge gradove prema temperaturi."
+  },
+  "heatwave-italy": {
+    "title": "Toplinski val u Italiji — temperature uživo",
+    "label": "Italija",
+    "metaTitle": "Toplinski val u Italiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Italiju: najtopliji gradovi od Padske nizine do Sicilije i Sardinije, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "U Italiji trenutačno najtopliji je {city} s {value} °C. Od sparne Padske nizine pa sve do Sicilije i Sardinije, ovaj popis uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Italiji najtoplije — u Padskoj nizini ili na južnim otocima? Čim stignu očitanja, ova ljestvica uživo slaže Rim, Milano, Napulj, Palermo i druge gradove prema temperaturi."
+  },
+  "heatwave-japan": {
+    "title": "Toplinski val u Japanu — temperature uživo",
+    "label": "Japan",
+    "metaTitle": "Toplinski val u Japanu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Japan: najtopliji gradovi od kotlina unutrašnjosti Honshua do nizine Kanto, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Japanu trenutačno je {city} s {value} °C. Od sparnih kotlina u unutrašnjosti Honshua do nizine Kanto, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Japanu trenutačno najtoplije — u kotlinama unutrašnjosti ili u nizini Kanto? Čim stignu očitanja, ova ljestvica uživo slaže Tokio, Osaku, Nagoyu, Kumagayu i druge gradove prema temperaturi."
+  },
+  "heatwave-kuwait": {
+    "title": "Toplinski val u Kuvajtu — temperature uživo",
+    "label": "Kuvajt",
+    "metaTitle": "Toplinski val u Kuvajtu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Kuvajt: najtopliji gradovi na vrhu Perzijskog zaljeva, među najtoplijim mjestima na svijetu, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najviše živa termometra u Kuvajtu trenutačno pokazuje {city} s {value} °C. Na vrhu Perzijskog zaljeva, gdje ljetne vrijednosti spadaju među najviše na svijetu, ova ljestvica uživo obuhvaća {count} najtoplijih gradova, osvježena svakog sata.",
+    "leadEmpty": "Koliko je žestoka vrućina u Kuvajtu upravo sada? Čim stignu očitanja, ova ljestvica uživo poreda Grad Kuvajt, Al Ahmadi, Hawalli i druge prema temperaturi."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Toplinski val u Lihtenštajnu — temperature uživo",
+    "label": "Lihtenštajn",
+    "metaTitle": "Toplinski val u Lihtenštajnu — temperature uživo",
+    "metaDesc": "Pregled vrućine uživo za Lihtenštajn: koliko toplo bude u alpskoj dolini Rajne, od Vaduza do Schaana, osvježeno svakog sata.",
+    "leadCity": "Najtoplije je trenutačno u {city} s {value} °C na području Lihtenštajna. U zaklonjenoj alpskoj dolini Rajne, ova ljestvica uživo prati {count} najtoplijih gradića kneževine, osvježena svakog sata.",
+    "leadEmpty": "Koliko toplo bude u alpskoj dolini Rajne u Lihtenštajnu? Čim stignu očitanja, ova ljestvica uživo slaže Vaduz, Schaan, Triesen i druga mjesta prema temperaturi."
+  },
+  "heatwave-luxembourg": {
+    "title": "Toplinski val u Luksemburgu — temperature uživo",
+    "label": "Luksemburg",
+    "metaTitle": "Toplinski val u Luksemburgu — najtopliji gradići uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Luksemburg: najtopliji gradići od doline Mosele do glavnoga grada i Éisleka, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Luksemburgu upravo je {city} s {value} °C. Od zaklonjene doline Mosele do glavnoga grada i visoravni Éislek, ova ljestvica uživo prati {count} najtoplijih gradića Velikog Vojvodstva, osvježena svakog sata.",
+    "leadEmpty": "Gdje je u Luksemburgu najtoplije — u dolini Mosele ili u glavnom gradu? Čim stignu očitanja, ova ljestvica uživo poreda Grad Luksemburg, Esch-sur-Alzette, Differdange i druga mjesta prema temperaturi."
+  },
+  "heatwave-malta": {
+    "title": "Toplinski val na Malti — temperature uživo",
+    "label": "Malta",
+    "metaTitle": "Toplinski val na Malti — najtoplija mjesta uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Maltu: najtoplija mjesta diljem otoka kad zapuše jugo, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najtoplije mjesto na Malti trenutačno je {city} s {value} °C. Diljem suncem spečenih otoka — osobito kad jugo zapuše iz Afrike — ova ljestvica uživo prati {count} najtoplijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je vruće na Malti upravo sada, dok jugo puše s mora? Čim stignu očitanja, ova ljestvica uživo slaže Vallettu, Birkirkaru, Mostu, Sliemu i druga mjesta prema temperaturi."
+  },
+  "heatwave-mexico": {
+    "title": "Toplinski val u Meksiku — temperature uživo",
+    "label": "Meksiko",
+    "metaTitle": "Toplinski val u Meksiku — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Meksiko: najtopliji gradovi od sjeverne Sonorske pustinje do depresije Balsas, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Meksiku trenutačno je {city} s {value} °C. Od sjeverne Sonorske pustinje do depresije Balsas, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Meksiku trenutačno najtoplije — u sjevernim pustinjama ili u pacifičkim nizinama? Čim stignu očitanja, ova ljestvica uživo slaže Ciudad de México, Guadalajaru, Monterrey, Mexicali i druge gradove prema temperaturi."
+  },
+  "heatwave-morocco": {
+    "title": "Toplinski val u Maroku — temperature uživo",
+    "label": "Maroko",
+    "metaTitle": "Toplinski val u Maroku — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Maroko: najtopliji gradovi od atlantske obale preko Atlasa do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Na vrhu ljestvice u Maroku trenutačno je {city} s {value} °C. Od atlantske obale preko planinskog Atlasa do saharskog juga, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji, osvježen svakog sata.",
+    "leadEmpty": "Gdje je u Maroku najtoplije — na atlantskoj obali ili na predsaharskim ravnicama? Čim stignu očitanja, ova ljestvica uživo slaže Marakeš, Casablancu, Fès i druge gradove prema temperaturi."
+  },
+  "heatwave-namibia": {
+    "title": "Toplinski val u Namibiji — temperature uživo",
+    "label": "Namibija",
+    "metaTitle": "Toplinski val u Namibiji — najtoplija mjesta uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Namibiju: najtoplija mjesta od obale pustinje Namib do unutrašnjosti Kalaharija, poredana po temperaturi i osvježena svakog sata.",
+    "leadCity": "Najtoplije mjesto u Namibiji trenutačno je {city} s {value} °C. Između pustinje Namib na Atlantiku i unutrašnjosti Kalaharija, ova ljestvica uživo obuhvaća {count} najtoplijih mjesta u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Namibiji trenutačno najtoplije — na pustinjskoj obali ili u unutrašnjosti Kalaharija? Čim stignu očitanja, ova ljestvica uživo slaže Windhoek, Walvis Bay, Oshakati i druga mjesta prema temperaturi."
+  },
+  "heatwave-oman": {
+    "title": "Toplinski val u Omanu — temperature uživo",
+    "label": "Oman",
+    "metaTitle": "Toplinski val u Omanu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Oman: najtopliji gradovi od obale Batinah do pustinjske unutrašnjosti i planina Hajar, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "U Omanu trenutačno doseže najviše {city} s {value} °C. Od obale Batinah do pustinjske unutrašnjosti i planina Hajar, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Omanu najtoplije — na obali ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Muskat, Seeb, Salalah, Sohar i druge gradove prema temperaturi."
+  },
+  "heatwave-pakistan": {
+    "title": "Toplinski val u Pakistanu — temperature uživo",
+    "label": "Pakistan",
+    "metaTitle": "Toplinski val u Pakistanu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Pakistan: najtopliji gradovi od ravnica Sindha do južnog Punjaba, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Pakistanu trenutačno je {city} s {value} °C. Od ravnica Sindha — gdje se bilježe neke od najviših temperatura na Zemlji — do južnog Punjaba, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Pakistanu najtoplije — u Sindhu ili u južnom Punjabu? Čim stignu očitanja, ova ljestvica uživo poreda Jacobabad, Sibi, Multan, Karachi i druge prema temperaturi."
+  },
+  "heatwave-peru": {
+    "title": "Toplinski val u Peruu — temperature uživo",
+    "label": "Peru",
+    "metaTitle": "Toplinski val u Peruu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Peru: najtopliji gradovi od sjeverne pustinjske obale do amazonske selve, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Peruu trenutačno je {city} s {value} °C. Od sjeverne pustinjske obale do amazonske selve, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Peruu trenutačno najtoplije — na sjevernoj obali ili u Amazoniji? Čim stignu očitanja, ova ljestvica uživo poreda Limu, Piuru, Trujillo, Iquitos i druge gradove prema temperaturi."
+  },
+  "heatwave-philippines": {
+    "title": "Toplinski val na Filipinima — temperature uživo",
+    "label": "Filipini",
+    "metaTitle": "Toplinski val na Filipinima — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Filipine: najtopliji gradovi na Luzonu, Visayasu i Mindanau, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto na Filipinima trenutačno je {city} s {value} °C. Na ravnicama središnjeg Luzona, Visayasu i Mindanau, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je na Filipinima najtoplije — na ravnicama Luzona ili na Mindanau? Čim stignu očitanja, ova ljestvica uživo poreda Manilu, Tuguegarao, Cebu, Davao i druge prema temperaturi."
+  },
+  "heatwave-portugal": {
+    "title": "Toplinski val u Portugalu — temperature uživo",
+    "label": "Portugal",
+    "metaTitle": "Toplinski val u Portugalu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Portugal: najtopliji gradovi od ravnica Alenteja do Algarvea i unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Trenutačno vodeći po vrućini u Portugalu jest {city} s {value} °C. Od užarenih ravnica Alenteja do Algarvea i unutrašnjosti, ovaj popis uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakih sat vremena.",
+    "leadEmpty": "Gdje je u Portugalu najtoplije — u unutrašnjosti Alenteja ili u Algarveu? Čim stignu očitanja, ova ljestvica uživo slaže Lisabon, Évoru, Beju, Faro i druge gradove prema temperaturi."
+  },
+  "heatwave-qatar": {
+    "title": "Toplinski val u Kataru — temperature uživo",
+    "label": "Katar",
+    "metaTitle": "Toplinski val u Kataru — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Katar: najtopliji gradovi na zaljevskom poluotoku, od Dohe do pustinjske unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "U Kataru trenutačno prednjači {city} s {value} °C. Od Dohe na obali Zaljeva do pustinjske unutrašnjosti, ovaj popis uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Kataru najtoplije — na vlažnoj obali Zaljeva ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Dohu, Al Rayyan, Al Wakrah i druge prema temperaturi."
+  },
+  "heatwave-russia": {
+    "title": "Toplinski val u Rusiji — temperature uživo",
+    "label": "Rusija",
+    "metaTitle": "Toplinski val u Rusiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Rusiju: najtopliji gradovi od južne stepe uz Volgu i Don do unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Rusiji trenutačno je {city} s {value} °C. Od južne stepe uz Volgu i Don do kontinentalne unutrašnjosti, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Rusiji trenutačno najtoplije — u južnoj stepi ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Moskvu, Volgograd, Rostov na Donu, Astrahan i druge gradove prema temperaturi."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Toplinski val u Saudijskoj Arabiji — temperature uživo",
+    "label": "Saudijska Arabija",
+    "metaTitle": "Toplinski val u Saudijskoj Arabiji — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Saudijsku Arabiju: najtopliji gradovi od obale Crvenog mora preko arapske pustinje do Rijada, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Trenutačno je najtoplije u {city} s {value} °C na cijelom području Saudijske Arabije. Od obale Crvenog mora preko arapske pustinje do Rijada, ovaj popis uživo okuplja {count} najtoplijih gradova kraljevine i osvježava se svakih sat vremena.",
+    "leadEmpty": "Gdje je u Saudijskoj Arabiji najtoplije — na obali Crvenog mora ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Rijad, Džidu, Meku i druge gradove prema temperaturi."
+  },
+  "heatwave-south-africa": {
+    "title": "Toplinski val u Južnoj Africi — temperature uživo",
+    "label": "Južna Afrika",
+    "metaTitle": "Toplinski val u Južnoj Africi — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Južnu Afriku: najtopliji gradovi od Sjevernog Kapa i nizina Limpopa do visoravni Highvelda, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Južnoj Africi trenutačno je {city} s {value} °C. Od Sjevernog Kapa i nizina Limpopa do visoravni Highvelda, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Južnoj Africi trenutačno najtoplije — na Sjevernom Kapu ili u nizinama Limpopa? Čim stignu očitanja, ova ljestvica uživo poreda Johannesburg, Pretoriju, Durban, Polokwane i druge gradove prema temperaturi."
+  },
+  "heatwave-spain": {
+    "title": "Toplinski val u Španjolskoj — temperature uživo",
+    "label": "Španjolska",
+    "metaTitle": "Toplinski val u Španjolskoj — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Španjolsku: najtopliji gradovi od doline Guadalquivira u Andaluziji do središnje mesete, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Termometar je najviši u {city} s {value} °C diljem Španjolske. Od doline Guadalquivira u Andaluziji, jednog od najtoplijih kutaka Europe, do središnje mesete, ova ljestvica uživo okuplja {count} najtoplijih gradova, osvježena svakog sata.",
+    "leadEmpty": "Gdje je u Španjolskoj najtoplije — u dolini Guadalquivira u Andaluziji ili na središnjoj visoravni? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Córdobu, Madrid i druge prema temperaturi."
   },
   "heatwave-switzerland": {
     "title": "Toplinski val u Švicarskoj — temperature uživo",
@@ -151,12 +575,476 @@
     "leadCity": "U Švicarskoj trenutačno prednjači {city} s {value} °C. Od suncem okupanog Ticina južno od Alpa do dolina Rhône i Rajne, ova ljestvica uživo okuplja {count} najtoplijih gradova, uz osvježavanje svakog sata.",
     "leadEmpty": "Gdje je u Švicarskoj najtoplije — u Ticinu južno od Alpa ili u dolini Rhône? Čim stignu očitanja, ova ljestvica uživo poreda Ženevu, Zürich, Basel, Lugano i druge gradove prema temperaturi."
   },
-  "heatwave-liechtenstein": {
-    "title": "Toplinski val u Lihtenštajnu — temperature uživo",
-    "label": "Lihtenštajn",
-    "metaTitle": "Toplinski val u Lihtenštajnu — temperature uživo",
-    "metaDesc": "Pregled vrućine uživo za Lihtenštajn: koliko toplo bude u alpskoj dolini Rajne, od Vaduza do Schaana, osvježeno svakog sata.",
-    "leadCity": "Najtoplije je trenutačno u {city} s {value} °C na području Lihtenštajna. U zaklonjenoj alpskoj dolini Rajne, ova ljestvica uživo prati {count} najtoplijih gradića kneževine, osvježena svakog sata.",
-    "leadEmpty": "Koliko toplo bude u alpskoj dolini Rajne u Lihtenštajnu? Čim stignu očitanja, ova ljestvica uživo slaže Vaduz, Schaan, Triesen i druga mjesta prema temperaturi."
+  "heatwave-thailand": {
+    "title": "Toplinski val u Tajlandu — temperature uživo",
+    "label": "Tajland",
+    "metaTitle": "Toplinski val u Tajlandu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Tajland: najtopliji gradovi od središnjih ravnica do sjevera, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Tajlandu trenutačno je {city} s {value} °C. Od središnjih ravnica do sjevernih dolina, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Tajlandu najtoplije — na središnjim ravnicama ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo poreda Bangkok, Nakhon Ratchasimu, Udon Thani, Lampang i druge prema temperaturi."
+  },
+  "heatwave-tunisia": {
+    "title": "Toplinski val u Tunisu — temperature uživo",
+    "label": "Tunis",
+    "metaTitle": "Toplinski val u Tunisu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Tunis: najtopliji gradovi od sredozemne obale do saharskog juga, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtopliji grad u Tunisu trenutačno je {city} s {value} °C. Od sredozemne obale do ruba Sahare, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakih sat vremena.",
+    "leadEmpty": "Gdje je u Tunisu trenutačno najtoplije — na obali ili na saharskom jugu? Čim stignu očitanja, ova ljestvica uživo poreda Tunis, Sfax, Sousse i druge gradove prema temperaturi."
+  },
+  "heatwave-turkey": {
+    "title": "Toplinski val u Turskoj — temperature uživo",
+    "label": "Turska",
+    "metaTitle": "Toplinski val u Turskoj — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Tursku: najtopliji gradovi od jugoistočne anadolske kotline do Egeja, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Turskoj trenutačno je {city} s {value} °C. Od jugoistočne anadolske kotline do egejske i sredozemne obale, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Turskoj trenutačno najtoplije — na jugoistoku ili uz Egej? Čim stignu očitanja, ova ljestvica uživo slaže Istanbul, Ankaru, Izmir, Şanlıurfu i druge gradove prema temperaturi."
+  },
+  "heatwave-uae": {
+    "title": "Toplinski val u Ujedinjenim Arapskim Emiratima — temperature uživo",
+    "label": "Ujedinjeni Arapski Emirati",
+    "metaTitle": "Toplinski val u Ujedinjenim Arapskim Emiratima — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Ujedinjene Arapske Emirate: najtopliji gradovi od obale Zaljeva do pustinjske unutrašnjosti, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "{city} predvodi po vrućini u Ujedinjenim Arapskim Emiratima s {value} °C. Od vlažne obale Zaljeva do pustinjske unutrašnjosti, ovaj popis uživo obuhvaća {count} najtoplijih gradova zemlje, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Ujedinjenim Arapskim Emiratima najtoplije — na vlažnoj obali ili u pustinjskoj unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Dubai, Abu Dhabi, Sharjah, Al Ain i druge gradove prema temperaturi."
+  },
+  "heatwave-uk": {
+    "title": "Toplinski val u Ujedinjenom Kraljevstvu — temperature uživo",
+    "label": "Ujedinjeno Kraljevstvo",
+    "metaTitle": "Toplinski val u Ujedinjenom Kraljevstvu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Ujedinjeno Kraljevstvo: najtopliji gradovi od jugoistoka Engleske prema sjeveru, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Ujedinjenom Kraljevstvu trenutačno je {city} s {value} °C. Od jugoistoka Engleske, gdje britanska vrućina doseže vrhunac, prema sjeveru zemlje, ova ljestvica uživo donosi {count} najtoplijih gradova, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Ujedinjenom Kraljevstvu trenutačno najtoplije — na jugoistoku ili u Midlandsu? Čim stignu očitanja, ova ljestvica uživo poreda London, Birmingham, Manchester, Cardiff i druge gradove prema temperaturi."
+  },
+  "heatwave-usa": {
+    "title": "Toplinski val u SAD-u — temperature uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Toplinski val u SAD-u — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Sjedinjene Američke Države: najtopliji gradovi od pustinjskog jugozapada do južnih Velikih ravnica, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u SAD-u trenutačno je {city} s {value} °C. Od pustinjskog jugozapada i Doline smrti do južnih Velikih ravnica, ova ljestvica uživo donosi {count} najtoplijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u SAD-u trenutačno najtoplije — na pustinjskom jugozapadu ili u južnim Velikim ravnicama? Čim stignu očitanja, ova ljestvica uživo slaže Phoenix, Las Vegas, Dallas, Sacramento i druge gradove prema temperaturi."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Toplinski val u Zimbabveu — temperature uživo",
+    "label": "Zimbabve",
+    "metaTitle": "Toplinski val u Zimbabveu — najtopliji gradovi uživo",
+    "metaDesc": "Ljestvica vrućine uživo za Zimbabve: najtopliji gradovi od nizina doline Zambezija do visoravni Highvelda, poredani po temperaturi i osvježeni svakog sata.",
+    "leadCity": "Najtoplije mjesto u Zimbabveu trenutačno je {city} s {value} °C. Od doline Zambezija i južnih nizina do visoravni Highvelda, ova ljestvica uživo prati {count} najtoplijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Zimbabveu trenutačno najtoplije — u nizinama Zambezija ili na visoravni Highvelda? Čim stignu očitanja, ova ljestvica uživo slaže Harare, Bulawayo, Mutare i druge gradove prema temperaturi."
+  },
+  "heavy-rain-brazil": {
+    "title": "Obilna kiša u Brazilu — praćenje uživo",
+    "label": "Brazil",
+    "metaTitle": "Obilna kiša u Brazilu — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Brazil: gdje su tropski pljuskovi trenutačno najjači, od Amazonije do južne obale, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše u Brazilu trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Od bazena Amazone do kišom natopljene južne obale, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Brazilu trenutačno najjače kiši — u Amazoniji ili na južnoj obali? Čim stignu očitanja, ova ljestvica uživo slaže Belém, Manaus, Rio de Janeiro, Blumenau i druge gradove prema količini oborina."
+  },
+  "heavy-rain-india": {
+    "title": "Obilna kiša u Indiji — praćenje uživo",
+    "label": "Indija",
+    "metaTitle": "Obilna kiša u Indiji — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Indiju: gdje monsun trenutačno najjače pljušti, od Zapadnih Ghata do sjeveroistoka, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše u Indiji trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Od Zapadnih Ghata do monsunom natopljenog sjeveroistoka, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Indiji trenutačno najjače kiši — u Zapadnim Ghatima ili na sjeveroistoku? Čim stignu očitanja, ova ljestvica uživo slaže Mumbai, Kochi, Guwahati, Kolkatu i druge gradove prema količini oborina."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Obilna kiša u Indoneziji — praćenje uživo",
+    "label": "Indonezija",
+    "metaTitle": "Obilna kiša u Indoneziji — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Indoneziju: gdje su tropski pljuskovi trenutačno najjači diljem Jave, Sumatre i šire, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše u Indoneziji trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Diljem Jave, Sumatre i tropskog pojasa arhipelaga, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Indoneziji trenutačno najjače kiši — na Javi ili Sumatri? Čim stignu očitanja, ova ljestvica uživo slaže Jakartu, Bandung, Medan, Surabayu i druge gradove prema količini oborina."
+  },
+  "heavy-rain-japan": {
+    "title": "Obilna kiša u Japanu — praćenje uživo",
+    "label": "Japan",
+    "metaTitle": "Obilna kiša u Japanu — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Japan: gdje su fronta baiu i tajfunske kiše trenutačno najjače, od Kyushua prema sjeveru, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše u Japanu trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Dok kišna fronta baiu i tajfuni natapaju arhipelag, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Japanu trenutačno najjače kiši — na Kyushuu ili uz pacifičku obalu? Čim stignu očitanja, ova ljestvica uživo slaže Tokio, Osaku, Fukuoku, Kagoshimu i druge gradove prema količini oborina."
+  },
+  "heavy-rain-philippines": {
+    "title": "Obilna kiša na Filipinima — praćenje uživo",
+    "label": "Filipini",
+    "metaTitle": "Obilna kiša na Filipinima — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Filipine: gdje su monsunske i tajfunske kiše trenutačno najjače diljem otoka, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše na Filipinima trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Dok monsun habagat i tajfuni natapaju otoke, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje na Filipinima trenutačno najjače kiši — na Luzonu ili u Visayasu? Čim stignu očitanja, ova ljestvica uživo slaže Manilu, Baguio, Cebu, Davao i druge gradove prema količini oborina."
+  },
+  "heavy-rain-uk": {
+    "title": "Obilna kiša u Ujedinjenom Kraljevstvu — praćenje uživo",
+    "label": "Ujedinjeno Kraljevstvo",
+    "metaTitle": "Obilna kiša u Ujedinjenom Kraljevstvu — gdje najjače pljušti uživo",
+    "metaDesc": "Ljestvica kiše uživo za Ujedinjeno Kraljevstvo: gdje atlantske fronte trenutačno izlijevaju najviše kiše, od zapadnih brda prema istoku, osvježeno svakog sata.",
+    "leadCity": "Po količini kiše u Ujedinjenom Kraljevstvu trenutačno prednjači {city}, uz {value} mm u razdoblju nowcasta. Dok se atlantske fronte gomilaju nad zapadnim brdima, ova ljestvica uživo donosi {count} najkišovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Ujedinjenom Kraljevstvu trenutačno najjače kiši — na zapadnim brdima ili na jugu? Čim stignu očitanja, ova ljestvica uživo slaže Cardiff, Manchester, Glasgow, Belfast i druge gradove prema količini oborina."
+  },
+  "mugginess-india": {
+    "title": "Sparina u Indiji — ljestvica vlažnosti uživo",
+    "label": "Indija",
+    "metaTitle": "Sparina u Indiji — gdje je zrak najzagušljiviji uživo",
+    "metaDesc": "Ljestvica sparine uživo za Indiju: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, uz obale i po Gangeškoj nizini, osvježeno svakog sata.",
+    "leadCity": "Najsparnije mjesto u Indiji trenutačno je {city}, s rosištem od {value} °C. Kroz monsunsku vlagu uz obale i po Gangeškoj nizini, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Indiji najsparnije — uz obale ili na Gangeškoj nizini? Čim stignu očitanja, ova ljestvica uživo poreda Mumbai, Kolkatu, Chennai, Kochi i druge gradove prema rosištu."
+  },
+  "mugginess-japan": {
+    "title": "Sparina u Japanu — ljestvica vlažnosti uživo",
+    "label": "Japan",
+    "metaTitle": "Sparina u Japanu — gdje je zrak najzagušljiviji uživo",
+    "metaDesc": "Ljestvica sparine uživo za Japan: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, osvježeno svakog sata.",
+    "leadCity": "Najsparnije mjesto u Japanu trenutačno je {city}, s rosištem od {value} °C. Kroz ljepljivo japansko ljeto, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Japanu najsparnije — na nizini Kanto ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge gradove prema rosištu."
+  },
+  "mugginess-thailand": {
+    "title": "Sparina u Tajlandu — ljestvica vlažnosti uživo",
+    "label": "Tajland",
+    "metaTitle": "Sparina u Tajlandu — gdje je zrak najzagušljiviji uživo",
+    "metaDesc": "Ljestvica sparine uživo za Tajland: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, od Bangkoka prema jugu, osvježeno svakog sata.",
+    "leadCity": "Najsparnije mjesto u Tajlandu trenutačno je {city}, s rosištem od {value} °C. U ljepljivom tropskom zraku od Bangkoka prema jugu, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Tajlandu najsparnije — u Bangkoku ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Bangkok, Nonthaburi, Hat Yai, Pattayu i druge gradove prema rosištu."
+  },
+  "mugginess-usa": {
+    "title": "Sparina u SAD-u — ljestvica vlažnosti uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Sparina u SAD-u — gdje je zrak najzagušljiviji uživo",
+    "metaDesc": "Ljestvica sparine uživo za Sjedinjene Američke Države: gdje se zrak trenutačno čini najzagušljivijim, prema rosištu, od obale Meksičkog zaljeva prema unutrašnjosti, osvježeno svakog sata.",
+    "leadCity": "Najsparnije mjesto u SAD-u trenutačno je {city}, s rosištem od {value} °C. Od obale Meksičkog zaljeva do vlažnog Srednjeg zapada, ova ljestvica uživo donosi {count} gradova u kojima je zrak najzagušljiviji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u SAD-u najsparnije — na obali Meksičkog zaljeva ili na Srednjem zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Houston, New Orleans, Miami, Chicago i druge gradove prema rosištu."
+  },
+  "pollen-france": {
+    "title": "Pelud u Francuskoj — ljestvica alergija uživo",
+    "label": "Francuska",
+    "metaTitle": "Pelud u Francuskoj — gdje je koncentracija najviša uživo",
+    "metaDesc": "Ljestvica peludi uživo za Francusku: gdje je alergijsko opterećenje trenutačno najveće, od doline Rhône dalje, osvježeno svakog sata.",
+    "leadCity": "Najveće opterećenje peludi u Francuskoj trenutačno ima {city}, uz {value} zrnaca/m³. Od doline Rhône do jugozapada, ova ljestvica uživo donosi {count} gradova s najviše peludi, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Francuskoj pelud trenutačno najgori — u dolini Rhône ili na jugozapadu? Čim stignu očitanja, ova ljestvica uživo slaže Lyon, Bordeaux, Toulouse, Pariz i druge gradove prema koncentraciji peludi."
+  },
+  "pollen-japan": {
+    "title": "Pelud u Japanu — ljestvica alergija uživo",
+    "label": "Japan",
+    "metaTitle": "Pelud u Japanu — gdje je koncentracija najviša uživo",
+    "metaDesc": "Peludna ljestvica uživo za Japan: gdje je opterećenje peludnom groznicom trenutačno najveće, dok pelud cedra i čempresa doseže vrhunac, osvježeno svakog sata.",
+    "leadCity": "Najviše peludno opterećenje u Japanu trenutačno je u {city}, uz {value} zrnaca/m³. Dok pelud sugija (cedra) i hinokija (čempresa) preplavljuje zemlju, ova ljestvica uživo donosi {count} gradova s najgorim peludom i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je pelud u Japanu trenutačno najgori — u Kantu ili na zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Tokio, Osaku, Nagoyu, Fukuoku i druge prema koncentraciji peluda."
+  },
+  "pollen-uk": {
+    "title": "Pelud u Ujedinjenom Kraljevstvu — ljestvica alergija uživo",
+    "label": "Ujedinjeno Kraljevstvo",
+    "metaTitle": "Pelud u Ujedinjenom Kraljevstvu — gdje je koncentracija najviša uživo",
+    "metaDesc": "Peludna ljestvica uživo za Ujedinjeno Kraljevstvo: gdje je opterećenje peludnom groznicom trenutačno najveće, osvježeno svakog sata.",
+    "leadCity": "Najviše peludno opterećenje u Ujedinjenom Kraljevstvu trenutačno je u {city}, uz {value} zrnaca/m³. Kako pelud trave doseže vrhunac diljem zemlje, ova ljestvica uživo donosi {count} gradova s najtežim opterećenjem peludnom groznicom i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je pelud u Ujedinjenom Kraljevstvu trenutačno najgori — na jugu ili u Midlandsu? Čim stignu očitanja, ova ljestvica uživo poreda London, Birmingham, Bristol, Nottingham i druge gradove prema koncentraciji peluda."
+  },
+  "pollen-usa": {
+    "title": "Pelud u SAD-u — ljestvica alergija uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Pelud u SAD-u — gdje je koncentracija najviša uživo",
+    "metaDesc": "Peludna ljestvica uživo za Sjedinjene Američke Države: gdje je alergijsko opterećenje trenutačno najveće, od juga do Srednjeg zapada, osvježeno svakog sata.",
+    "leadCity": "Najviše peludno opterećenje u SAD-u trenutačno je u {city}, uz {value} zrnaca/m³. Kako pelud drveća, trave i ambrozije doseže vrhunac od juga do Srednjeg zapada, ova ljestvica uživo donosi {count} gradova s najgorim peludom i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je pelud u SAD-u trenutačno najgori — na jugu ili na Srednjem zapadu? Čim stignu očitanja, ova ljestvica uživo poreda Atlantu, Dallas, Houston, Kansas City i druge prema koncentraciji peluda."
+  },
+  "sea-temperature-croatia": {
+    "title": "Temperatura mora u Hrvatskoj — ljestvica uživo",
+    "label": "Hrvatska",
+    "metaTitle": "Temperatura mora u Hrvatskoj — najtoplije more za kupanje uživo",
+    "metaDesc": "Ljestvica temperature mora uživo za Hrvatsku: gdje je jadransko more za kupanje trenutačno najtoplije, od Istre do Dalmacije, osvježeno svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Hrvatskoj trenutačno je kod {city}, na {value}°C. Uz Jadran od Istre do Dalmacije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je more u Hrvatskoj trenutačno najtoplije — u Istri ili u Dalmaciji? Čim stignu očitanja, ova ljestvica uživo poreda Split, Dubrovnik, Zadar, Rijeku i druge prema temperaturi mora."
+  },
+  "sea-temperature-greece": {
+    "title": "Temperatura mora u Grčkoj — ljestvica uživo",
+    "label": "Grčka",
+    "metaTitle": "Temperatura mora u Grčkoj — najtoplije more za kupanje uživo",
+    "metaDesc": "Ljestvica temperature mora uživo za Grčku: gdje je more za kupanje trenutačno najtoplije, po Egejskom i Jonskom moru, osvježeno svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Grčkoj trenutačno je kod {city}, na {value}°C. Po Egejskom moru i Jonskim otocima, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je more u Grčkoj trenutačno najtoplije — na Egejskom ili na Jonskom moru? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Solun, Heraklion, Rodos i druge prema temperaturi mora."
+  },
+  "sea-temperature-italy": {
+    "title": "Temperatura mora u Italiji — ljestvica uživo",
+    "label": "Italija",
+    "metaTitle": "Temperatura mora u Italiji — najtoplije more za kupanje uživo",
+    "metaDesc": "Ljestvica temperature mora uživo za Italiju: gdje je more za kupanje trenutačno najtoplije, od Jadrana do Sicilije i Sardinije, osvježeno svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Italiji trenutačno je kod {city}, na {value}°C. Od Jadrana do obala Sicilije i Sardinije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je more u Italiji trenutačno najtoplije — na Jadranu ili oko otoka? Čim stignu očitanja, ova ljestvica uživo poreda Napulj, Palermo, Bari, Cagliari i druge prema temperaturi mora."
+  },
+  "sea-temperature-spain": {
+    "title": "Temperatura mora u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Temperatura mora u Španjolskoj — najtoplije more za kupanje uživo",
+    "metaDesc": "Ljestvica temperature mora uživo za Španjolsku: gdje je more za kupanje trenutačno najtoplije, od Sredozemlja do Kanara, osvježeno svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Španjolskoj trenutačno je kod {city}, na {value}°C. Od sredozemne obale do Kanarskih otoka, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je more u Španjolskoj trenutačno najtoplije — na Sredozemlju ili na Kanarima? Čim stignu očitanja, ova ljestvica uživo poreda Málagu, Valenciju, Palmu, Las Palmas i druge prema temperaturi mora."
+  },
+  "sea-temperature-turkey": {
+    "title": "Temperatura mora u Turskoj — ljestvica uživo",
+    "label": "Turska",
+    "metaTitle": "Temperatura mora u Turskoj — najtoplije more za kupanje uživo",
+    "metaDesc": "Ljestvica temperature mora uživo za Tursku: gdje je more za kupanje trenutačno najtoplije, od Egeja do sredozemne obale, osvježeno svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Turskoj trenutačno je kod {city}, na {value}°C. Uz Egej i tirkiznu sredozemnu obalu, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je more u Turskoj trenutačno najtoplije — na Egeju ili na sredozemnoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Antalyu, Izmir, Bodrum, Mersin i druge prema temperaturi mora."
+  },
+  "snow-austria": {
+    "title": "Svježi snijeg u Austriji — ljestvica uživo",
+    "label": "Austrija",
+    "metaTitle": "Svježi snijeg u Austriji — najsnježnija mjesta uživo",
+    "metaDesc": "Ljestvica snijega uživo za Austriju: gdje trenutačno pada najviše svježeg snijega diljem Tirola i Alpa, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Austriji trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od Arlberga i Tirola do Tauerna, ova ljestvica uživo donosi {count} najsnježnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Austriji trenutačno pada najviše snijega — na Arlbergu ili u Tauernu? Čim stignu očitanja, ova ljestvica uživo slaže Innsbruck, St. Anton, Sölden, Lienz i druga mjesta prema svježem snijegu."
+  },
+  "snow-canada": {
+    "title": "Svježi snijeg u Kanadi — ljestvica uživo",
+    "label": "Kanada",
+    "metaTitle": "Svježi snijeg u Kanadi — najsnježniji gradovi uživo",
+    "metaDesc": "Ljestvica snijega uživo za Kanadu: gdje trenutačno pada najviše svježeg snijega, od Stjenjaka do québeškog snježnog pojasa, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Kanadi trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od Stjenjaka Britanske Kolumbije do québeškog snježnog pojasa, ova ljestvica uživo donosi {count} najsnježnijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Kanadi trenutačno pada najviše snijega — u Stjenjaku ili u québeškom snježnom pojasu? Čim stignu očitanja, ova ljestvica uživo slaže Quebec, St. John's, Sudbury, Whistler i druge gradove prema svježem snijegu."
+  },
+  "snow-finland": {
+    "title": "Svježi snijeg u Finskoj — ljestvica uživo",
+    "label": "Finska",
+    "metaTitle": "Svježi snijeg u Finskoj — najsnježnija mjesta uživo",
+    "metaDesc": "Ljestvica snijega uživo za Finsku: gdje trenutačno pada najviše svježeg snijega, od Laponije prema jugu, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Finskoj trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od laponskih gora prema jugu, ova ljestvica uživo donosi {count} najsnježnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Finskoj trenutačno pada najviše snijega — u Laponiji ili na jugu? Čim stignu očitanja, ova ljestvica uživo slaže Levi, Kuusamo, Rovaniemi, Kajaani i druga mjesta prema svježem snijegu."
+  },
+  "snow-japan": {
+    "title": "Svježi snijeg u Japanu — ljestvica uživo",
+    "label": "Japan",
+    "metaTitle": "Svježi snijeg u Japanu — najsnježniji gradovi uživo",
+    "metaDesc": "Ljestvica snijega uživo za Japan: gdje trenutačno pada najviše svježeg snijega, od Hokkaida do obale Japanskog mora, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Japanu trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od hokkaidskog praha do snježnog pojasa uz Japansko more, ova ljestvica uživo donosi {count} najsnježnijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Japanu trenutačno pada najviše snijega — na Hokkaidu ili uz obalu Japanskog mora? Čim stignu očitanja, ova ljestvica uživo slaže Sapporo, Aomori, Niigatu, Nagano i druge gradove prema svježem snijegu."
+  },
+  "snow-norway": {
+    "title": "Svježi snijeg u Norveškoj — ljestvica uživo",
+    "label": "Norveška",
+    "metaTitle": "Svježi snijeg u Norveškoj — najsnježnija mjesta uživo",
+    "metaDesc": "Ljestvica snijega uživo za Norvešku: gdje trenutačno pada najviše svježeg snijega, od zapadnih planina do dalekog sjevera, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Norveškoj trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od zapadnih planina do dalekog sjevera, ova ljestvica uživo donosi {count} najsnježnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Norveškoj trenutačno pada najviše snijega — u planinama ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo slaže Tromsø, Lillehammer, Bodø, Røros i druga mjesta prema svježem snijegu."
+  },
+  "snow-russia": {
+    "title": "Svježi snijeg u Rusiji — ljestvica uživo",
+    "label": "Rusija",
+    "metaTitle": "Svježi snijeg u Rusiji — najsnježniji gradovi uživo",
+    "metaDesc": "Ljestvica snijega uživo za Rusiju: gdje trenutačno pada najviše svježeg snijega, od europske nizine do Sibira, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Rusiji trenutačno je kod {city}, uz {value} cm očekivanih tijekom idućeg tjedna. Od europske nizine do Urala i Sibira, ova ljestvica uživo donosi {count} najsnježnijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje u Rusiji trenutačno pada najviše snijega — na europskoj nizini ili u Sibiru? Čim stignu očitanja, ova ljestvica uživo poreda Moskvu, Jekaterinburg, Novosibirsk, Murmansk i druge prema svježem snijegu."
+  },
+  "snow-sweden": {
+    "title": "Svježi snijeg u Švedskoj — ljestvica uživo",
+    "label": "Švedska",
+    "metaTitle": "Svježi snijeg u Švedskoj — najsnježnija mjesta uživo",
+    "metaDesc": "Ljestvica snijega uživo za Švedsku: gdje trenutačno pada najviše svježeg snijega, od gora Norrlanda do juga, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Švedskoj trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Od gora Norrlanda prema jugu, ova ljestvica uživo donosi {count} najsnježnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Švedskoj trenutačno pada najviše snijega — u gorama Norrlanda ili na jugu? Čim stignu očitanja, ova ljestvica uživo slaže Kirunu, Östersund, Åre, Umeå i druga mjesta prema svježem snijegu."
+  },
+  "snow-switzerland": {
+    "title": "Svježi snijeg u Švicarskoj — ljestvica uživo",
+    "label": "Švicarska",
+    "metaTitle": "Svježi snijeg u Švicarskoj — najsnježnija mjesta uživo",
+    "metaDesc": "Ljestvica snijega uživo za Švicarsku: gdje trenutačno pada najviše svježeg snijega diljem Alpa, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u Švicarskoj trenutačno ima {city}, uz {value} cm očekivanih u nadolazećem tjednu. Diljem švicarskih Alpa, od Valaisa do Graubündena, ova ljestvica uživo donosi {count} najsnježnijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje u Švicarskoj trenutačno pada najviše snijega — u Valaisu ili Graubündenu? Čim stignu očitanja, ova ljestvica uživo slaže Davos, Zermatt, St. Moritz, Andermatt i druga mjesta prema svježem snijegu."
+  },
+  "snow-usa": {
+    "title": "Svježi snijeg u SAD-u — ljestvica uživo",
+    "label": "Sjedinjene Američke Države",
+    "metaTitle": "Svježi snijeg u SAD-u — najsnježniji gradovi uživo",
+    "metaDesc": "Ljestvica snijega uživo za Sjedinjene Američke Države: gdje trenutačno pada najviše svježeg snijega, od Stjenjaka do snježnog pojasa Velikih jezera, osvježeno svakog sata.",
+    "leadCity": "Najviše svježeg snijega u SAD-u trenutačno je kod {city}, uz {value} cm očekivanih tijekom idućeg tjedna. Od Stjenjaka u Coloradu do snježnog pojasa Velikih jezera, ova ljestvica uživo donosi {count} najsnježnijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Gdje u SAD-u trenutačno pada najviše snijega — u Stjenjaku ili u snježnom pojasu Velikih jezera? Čim stignu očitanja, ova ljestvica uživo poreda Denver, Buffalo, Syracuse, Salt Lake City i druge prema svježem snijegu."
+  },
+  "storm-australia": {
+    "title": "Oluje u Australiji — vjetar i kiša uživo",
+    "label": "Australija",
+    "metaTitle": "Oluje u Australiji — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Australiju: najvjetrovitiji gradovi dok prolaze istočnoobalne ciklone i tropski cikloni, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Australiji trenutačno je {city} s {value} km/h. Dok prolaze istočnoobalne ciklone i tropski cikloni, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Australiji upravo sada — na tropskom sjeveru ili na južnoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Cairns, Darwin, Melbourne, Hobart i druge prema brzini vjetra."
+  },
+  "storm-france": {
+    "title": "Oluje u Francuskoj — vjetar i kiša uživo",
+    "label": "Francuska",
+    "metaTitle": "Oluje u Francuskoj — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Francusku: najvjetrovitiji gradovi od atlantske obale do mistralnog koridora doline Rhône, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Francuskoj trenutačno je {city} s {value} km/h. Od atlantske obale do mistralnog koridora doline Rhône, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno u Francuskoj upravo sada — na atlantskoj obali ili u mistralnom pojasu juga? Čim stignu očitanja, ova ljestvica uživo slaže Brest, Marseille, Nantes, Lille i druge gradove prema brzini vjetra."
+  },
+  "storm-greece": {
+    "title": "Oluje u Grčkoj — vjetar i kiša uživo",
+    "label": "Grčka",
+    "metaTitle": "Oluje u Grčkoj — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Grčku: najvjetrovitiji gradovi dok meltemi huči nad Egejskim morem, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Grčkoj trenutačno je {city} s {value} km/h. Dok meltemi huči nad Egejskim morem i Kikladima, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Grčkoj upravo sada — na egejskim otocima ili na kopnu? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Mikonos, Heraklion, Rodos i druge prema brzini vjetra."
+  },
+  "storm-iceland": {
+    "title": "Oluje na Islandu — vjetar i kiša uživo",
+    "label": "Island",
+    "metaTitle": "Oluje na Islandu — najvjetrovitija mjesta uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Island: najvjetrovitija mjesta dok duboke sjevernoatlantske ciklone udaraju na obale i visoravni, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto na Islandu trenutačno je {city} s {value} km/h. Dok duboke sjevernoatlantske ciklone udaraju na obale i visoravni, ova ljestvica uživo donosi {count} najvjetrovitijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno na Islandu upravo sada — na izloženoj južnoj obali ili u visoravnima? Čim stignu očitanja, ova ljestvica uživo slaže Reykjavík, Akureyri, Vík, Höfn i druga mjesta prema brzini vjetra."
+  },
+  "storm-ireland": {
+    "title": "Oluje u Irskoj — vjetar i kiša uživo",
+    "label": "Irska",
+    "metaTitle": "Oluje u Irskoj — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Irsku: najvjetrovitiji gradovi i mjesta dok atlantske fronte nadiru sa zapadne obale, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Irskoj trenutačno je {city} s {value} km/h. Dok atlantske fronte nadiru sa zapadne obale, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno u Irskoj upravo sada — na atlantskom zapadu ili na istoku? Čim stignu očitanja, ova ljestvica uživo slaže Galway, Cork, Limerick, Dublin i druge gradove prema brzini vjetra."
+  },
+  "storm-italy": {
+    "title": "Oluje u Italiji — vjetar i kiša uživo",
+    "label": "Italija",
+    "metaTitle": "Oluje u Italiji — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Italiju: najvjetrovitiji gradovi od ligurske obale do juga, dok pušu tramontana i libeccio, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Italiji trenutačno je {city} s {value} km/h. Dok tramontana i libeccio pušu od ligurske obale do juga, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Italiji upravo sada — na sjeverozapadnoj obali ili na jugu? Čim stignu očitanja, ova ljestvica uživo poreda Genovu, Trst, Cagliari, Bari i druge prema brzini vjetra."
+  },
+  "storm-japan": {
+    "title": "Oluje i tajfuni u Japanu — vjetar i kiša uživo",
+    "label": "Japan",
+    "metaTitle": "Oluje u Japanu — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Japan: najvjetrovitiji gradovi dok tajfuni i sezonske fronte putuju arhipelagom, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Japanu trenutačno je {city} s {value} km/h. Dok tajfuni i sezonske fronte putuju arhipelagom prema sjeveru, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Japanu upravo sada — na Okinawi i Kyushuu ili na pacifičkoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Nahu, Kagoshimu, Tokio, Osaku i druge prema brzini vjetra."
+  },
+  "storm-netherlands": {
+    "title": "Oluje u Nizozemskoj — vjetar i kiša uživo",
+    "label": "Nizozemska",
+    "metaTitle": "Oluje u Nizozemskoj — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Nizozemsku: najvjetrovitiji gradovi dok olujni vjetrovi sa Sjevernog mora prelaze ravnu, izloženu nizinu, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Nizozemskoj trenutačno je {city} s {value} km/h. Dok olujni vjetrovi sa Sjevernog mora prelaze ravnu, izloženu nizinu, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno u Nizozemskoj upravo sada — na obali ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Rotterdam, Den Haag, Amsterdam, Groningen i druge gradove prema brzini vjetra."
+  },
+  "storm-norway": {
+    "title": "Oluje u Norveškoj — vjetar i kiša uživo",
+    "label": "Norveška",
+    "metaTitle": "Oluje u Norveškoj — najvjetrovitija mjesta uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Norvešku: najvjetrovitija mjesta dok atlantske oluje udaraju na zapadnu obalu i planine, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Norveškoj trenutačno je {city} s {value} km/h. Dok atlantske oluje udaraju na zapadnu obalu i planine, ova ljestvica uživo donosi {count} najvjetrovitijih mjesta u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno u Norveškoj upravo sada — na zapadnoj obali ili u planinama? Čim stignu očitanja, ova ljestvica uživo slaže Bergen, Ålesund, Bodø, Stavanger i druga mjesta prema brzini vjetra."
+  },
+  "storm-portugal": {
+    "title": "Oluje u Portugalu — vjetar i kiša uživo",
+    "label": "Portugal",
+    "metaTitle": "Oluje u Portugalu — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Portugal: najvjetrovitiji gradovi dok atlantski sustavi zapljuskuju obalu, od sjevera do Algarvea, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Portugalu trenutačno je {city} s {value} km/h. Dok atlantski sustavi stižu uz obalu od sjevera do Algarvea, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Portugalu upravo sada — na atlantskom sjeveru ili u Algarveu? Čim stignu očitanja, ova ljestvica uživo poreda Porto, Lisabon, Sagres, Faro i druge prema brzini vjetra."
+  },
+  "storm-spain": {
+    "title": "Oluje u Španjolskoj — vjetar i kiša uživo",
+    "label": "Španjolska",
+    "metaTitle": "Oluje u Španjolskoj — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Španjolsku: najvjetrovitiji gradovi od atlantskog sjeverozapada do Gibraltarskog tjesnaca i Sredozemlja, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Španjolskoj trenutačno je {city} s {value} km/h. Od atlantskog sjeverozapada do vjetrovitog Gibraltarskog tjesnaca, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji i osvježava se svakog sata.",
+    "leadEmpty": "Koliko je olujno u Španjolskoj upravo sada — u Galiciji ili na Gibraltarskom tjesnacu? Čim stignu očitanja, ova ljestvica uživo poreda A Coruñu, Bilbao, Tarifu, Barcelonu i druge prema brzini vjetra."
+  },
+  "storm-uk": {
+    "title": "Oluje u Ujedinjenom Kraljevstvu — vjetar i kiša uživo",
+    "label": "Ujedinjeno Kraljevstvo",
+    "metaTitle": "Oluje u Ujedinjenom Kraljevstvu — najvjetrovitiji gradovi uživo",
+    "metaDesc": "Ljestvica vjetra uživo za Ujedinjeno Kraljevstvo: najvjetrovitiji gradovi dok atlantske depresije prolaze zemljom, od izložene zapadne obale u unutrašnjost, osvježeno svakog sata.",
+    "leadCity": "Najvjetrovitije mjesto u Ujedinjenom Kraljevstvu trenutačno je {city} s {value} km/h. Dok atlantske depresije nadiru sa zapada, ova ljestvica uživo donosi {count} najvjetrovitijih gradova u zemlji, uz osvježavanje svakog sata.",
+    "leadEmpty": "Koliko je olujno u Ujedinjenom Kraljevstvu upravo sada — na izloženoj zapadnoj obali ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Glasgow, Belfast, Plymouth, Aberdeen i druge gradove prema brzini vjetra."
+  },
+  "sunshine-hours-australia": {
+    "title": "Sunčani sati u Australiji — ljestvica uživo",
+    "label": "Australija",
+    "metaTitle": "Sunce u Australiji — najsunčaniji gradovi uživo",
+    "metaDesc": "Ljestvica sunca uživo za Australiju: gdje je sunce danas sjalo najdulje, od unutrašnjosti do obala, osvježeno svakog sata.",
+    "leadCity": "Najsunčanije mjesto u Australiji danas je {city}, s {value} h sunca. Od suncem okupane unutrašnjosti do obala, ova ljestvica uživo donosi {count} najsunčanijih gradova danas i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Australiji danas najsunčanije — u unutrašnjosti ili na obali? Čim stignu očitanja, ova ljestvica uživo poreda Perth, Adelaide, Alice Springs, Brisbane i druge prema sunčanim satima."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Sunčani sati u Egiptu — ljestvica uživo",
+    "label": "Egipat",
+    "metaTitle": "Sunce u Egiptu — najsunčaniji gradovi uživo",
+    "metaDesc": "Ljestvica sunca uživo za Egipat: gdje je sunce danas sjalo najdulje, uz Nil i po pustinji, osvježeno svakog sata.",
+    "leadCity": "Najsunčanije mjesto u Egiptu danas je {city}, s {value} h sunca. Uz Nil i po okolnoj pustinji, ova ljestvica uživo donosi {count} najsunčanijih gradova danas i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Egiptu danas najsunčanije — u pustinji ili na obali? Čim stignu očitanja, ova ljestvica uživo poreda Asuan, Luksor, Kairo, Asijut i druge prema sunčanim satima."
+  },
+  "sunshine-hours-spain": {
+    "title": "Sunčani sati u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Sunce u Španjolskoj — najsunčaniji gradovi uživo",
+    "metaDesc": "Ljestvica sunca uživo za Španjolsku: gdje je sunce danas sjalo najdulje, od Andaluzije do središnje visoravni, osvježeno svakog sata.",
+    "leadCity": "Najsunčanije mjesto u Španjolskoj danas je {city}, s {value} h sunca. Od Andaluzije do središnje mesete, ova ljestvica uživo donosi {count} najsunčanijih gradova danas i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Španjolskoj danas najsunčanije — u Andaluziji ili na jugoistočnoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Alicante, Murciju, Almeríju i druge prema sunčanim satima."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropske noći u Italiji — ljestvica uživo",
+    "label": "Italija",
+    "metaTitle": "Tropske noći u Italiji — gdje su noći najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći uživo za Italiju: gdje najniža noćna temperatura trenutačno ostaje najviša, na obalama i u Padskoj nizini, osvježeno svakog sata.",
+    "leadCity": "Najtoplija noć u Italiji trenutačno je u {city}, gdje najniža temperatura pada tek na {value} °C. Uz obale i po sparnoj Padskoj nizini, ova ljestvica uživo donosi {count} mjesta s najtoplijim noćima i osvježava se svakog sata.",
+    "leadEmpty": "Gdje su noći u Italiji trenutačno najtoplije — na obalama ili u Padskoj nizini? Čim stignu očitanja, ova ljestvica uživo poreda Rim, Napulj, Palermo, Milano i druge prema najnižoj noćnoj temperaturi."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropske noći u Španjolskoj — ljestvica uživo",
+    "label": "Španjolska",
+    "metaTitle": "Tropske noći u Španjolskoj — gdje su noći najtoplije uživo",
+    "metaDesc": "Ljestvica tropskih noći uživo za Španjolsku: gdje najniža noćna temperatura trenutačno ostaje najviša, od sredozemne obale prema unutrašnjosti, osvježeno svakog sata.",
+    "leadCity": "Najtoplija noć u Španjolskoj trenutačno je u {city}, gdje najniža temperatura pada tek na {value} °C. Uz sredozemnu obalu i u južnim gradovima, ova ljestvica uživo donosi {count} mjesta s najtoplijim noćima i osvježava se svakog sata.",
+    "leadEmpty": "Gdje su noći u Španjolskoj trenutačno najtoplije — na sredozemnoj obali ili u Andaluziji? Čim stignu očitanja, ova ljestvica uživo poreda Barcelonu, Valenciju, Málagu, Palmu i druge prema najnižoj noćnoj temperaturi."
+  },
+  "uv-index-australia": {
+    "title": "UV indeks u Australiji — ljestvica uživo",
+    "label": "Australija",
+    "metaTitle": "UV indeks u Australiji — gdje je sunce najjače uživo",
+    "metaDesc": "Ljestvica UV-a uživo za Australiju: gdje je sunce trenutačno najjače, od tropskog sjevera do unutrašnjosti, osvježeno svakog sata.",
+    "leadCity": "Najjači UV u Australiji trenutačno ima {city}, uz UV {value}. Pod žestokim australskim suncem, od tropskog sjevera do unutrašnjosti, ova ljestvica uživo donosi {count} gradova s najjačim UV-om, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je u Australiji UV trenutačno najjači — na tropskom sjeveru ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo slaže Darwin, Brisbane, Perth, Alice Springs i druge prema UV indeksu."
+  },
+  "uv-index-chile": {
+    "title": "UV indeks u Čileu — ljestvica uživo",
+    "label": "Čile",
+    "metaTitle": "UV indeks u Čileu — gdje je sunce najjače uživo",
+    "metaDesc": "Ljestvica UV-a uživo za Čile: gdje je sunce trenutačno najjače — među najvišim UV vrijednostima na Zemlji, od Atacame prema jugu — osvježeno svakog sata.",
+    "leadCity": "Najjači UV u Čileu trenutačno je u {city}, uz UV {value}. Pod snažnim andskim i atacamskim suncem — među najvišim UV vrijednostima na Zemlji — ova ljestvica uživo donosi {count} mjesta s najvišim UV-om i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je UV u Čileu trenutačno najjači — u Atacami ili u središnjoj dolini? Čim stignu očitanja, ova ljestvica uživo poreda Antofagastu, Santiago, La Serenu, Aricu i druge prema UV indeksu."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV indeks na Novom Zelandu — ljestvica uživo",
+    "label": "Novi Zeland",
+    "metaTitle": "UV indeks na Novom Zelandu — gdje je sunce najjače uživo",
+    "metaDesc": "Ljestvica UV-a uživo za Novi Zeland: gdje je sunce trenutačno najjače — među najvišima na svijetu — osvježeno svakog sata.",
+    "leadCity": "Najjači UV na Novom Zelandu trenutačno ima {city}, uz UV {value}. Pod nekim od najčišćeg i najintenzivnijeg sunca na Zemlji, ova ljestvica uživo donosi {count} mjesta s najjačim UV-om, uz osvježavanje svakog sata.",
+    "leadEmpty": "Gdje je na Novom Zelandu UV trenutačno najjači — na sjeveru ili na alpskom jugu? Čim stignu očitanja, ova ljestvica uživo slaže Auckland, Christchurch, Napier, Nelson i druge prema UV indeksu."
+  },
+  "uv-index-south-africa": {
+    "title": "UV indeks u Južnoj Africi — ljestvica uživo",
+    "label": "Južna Afrika",
+    "metaTitle": "UV indeks u Južnoj Africi — gdje je sunce najjače uživo",
+    "metaDesc": "Ljestvica UV-a uživo za Južnu Afriku: gdje je sunce trenutačno najjače, od Highvelda do Sjevernog Rta, osvježeno svakog sata.",
+    "leadCity": "Najjači UV u Južnoj Africi trenutačno je u {city}, uz UV {value}. Pod visinskim suncem Highvelda i Sjevernog Rta, ova ljestvica uživo donosi {count} mjesta s najvišim UV-om i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je UV u Južnoj Africi trenutačno najjači — na Highveldu ili na Sjevernom Rtu? Čim stignu očitanja, ova ljestvica uživo poreda Johannesburg, Pretoriju, Bloemfontein, Upington i druge prema UV indeksu."
+  },
+  "wind-chill-canada": {
+    "title": "Vjetrovni hlad u Kanadi — ljestvica uživo",
+    "label": "Kanada",
+    "metaTitle": "Vjetrovni hlad u Kanadi — gdje je najhladnije na osjet uživo",
+    "metaDesc": "Ljestvica vjetrovnog hlada uživo za Kanadu: gdje je na osjet trenutačno najhladnije kad se uračuna vjetar, od prerija do sjevera, osvježeno svakog sata.",
+    "leadCity": "Na osjet je u Kanadi trenutačno najhladnije kod {city}, uz vjetrovni hlad od {value} °C. Kad se uračuna vjetar diljem prerija i sjevera, ova ljestvica uživo donosi {count} mjesta na kojima je najhladnije na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Kanadi na osjet najhladnije — u prerijama ili na sjeveru? Čim stignu očitanja, ova ljestvica uživo poreda Winnipeg, Reginu, Edmonton, Yellowknife i druge prema vjetrovnom hladu."
+  },
+  "wind-chill-finland": {
+    "title": "Vjetrovni hlad u Finskoj — ljestvica uživo",
+    "label": "Finska",
+    "metaTitle": "Vjetrovni hlad u Finskoj — gdje je najhladnije na osjet uživo",
+    "metaDesc": "Ljestvica vjetrovnog hlada uživo za Finsku: gdje je na osjet trenutačno najhladnije kad se uračuna vjetar, od Laponije prema jugu, osvježeno svakog sata.",
+    "leadCity": "Na osjet je u Finskoj trenutačno najhladnije kod {city}, uz vjetrovni hlad od {value} °C. Kad se uračuna vjetar, od Laponije prema jugu, ova ljestvica uživo donosi {count} mjesta na kojima je najhladnije na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Finskoj na osjet najhladnije — u Laponiji ili u unutrašnjosti? Čim stignu očitanja, ova ljestvica uživo poreda Sodankylä, Kuusamo, Rovaniemi, Kajaani i druge prema vjetrovnom hladu."
+  },
+  "wind-chill-russia": {
+    "title": "Vjetrovni hlad u Rusiji — ljestvica uživo",
+    "label": "Rusija",
+    "metaTitle": "Vjetrovni hlad u Rusiji — gdje je najhladnije na osjet uživo",
+    "metaDesc": "Ljestvica vjetrovnog hlada uživo za Rusiju: gdje je na osjet trenutačno najhladnije kad se uračuna vjetar, od Sibira do Urala, osvježeno svakog sata.",
+    "leadCity": "Na osjet je u Rusiji trenutačno najhladnije kod {city}, uz vjetrovni hlad od {value} °C. Od sibirske unutrašnjosti do Urala, ova ljestvica uživo donosi {count} mjesta na kojima je najhladnije na osjet i osvježava se svakog sata.",
+    "leadEmpty": "Gdje je u Rusiji na osjet najhladnije — u Sibiru ili na Uralu? Čim stignu očitanja, ova ljestvica uživo poreda Jakutsk, Novosibirsk, Omsk, Čeljabinsk i druge prema vjetrovnom hladu."
   }
 }

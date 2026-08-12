@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Hetebølge i Tunisia — sanntidstemperaturer",
-    "label": "Tunisia",
-    "metaTitle": "Hetebølge i Tunisia — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Tunisia: de varmeste byene fra middelhavskysten til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Akkurat nå leder {city} i Tunisia med {value} °C. Fra middelhavskysten til Saharas rand samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Tunisia nå — langs kysten eller i den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tunis, Sfax, Sousse og flere etter temperatur."
+  "air-quality-china": {
+    "title": "Luftkvalitet i Kina — sanntids AQI-rangering",
+    "label": "Kina",
+    "metaTitle": "Luftkvalitet i Kina — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Kina: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra den nordkinesiske sletten og utover, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i Kina i {city}, med en amerikansk AQI på {value}. Fra den nordkinesiske sletten til det industrielle kjerneområdet viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i Kina akkurat nå — på den nordkinesiske sletten eller i det industrielle øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Beijing, Shanghai, Chengdu, Shijiazhuang med flere etter amerikansk AQI."
   },
-  "heatwave-qatar": {
-    "title": "Hetebølge i Qatar — sanntidstemperaturer",
-    "label": "Qatar",
-    "metaTitle": "Hetebølge i Qatar — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Qatar: de varmeste byene på Gulf-halvøya, fra Doha til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Varmest i Qatar er for øyeblikket {city} med {value} °C. Fra Doha ved Gulf-kysten til det tørre innlandet lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Qatar nå — den fuktige Gulf-kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Doha, Al Rayyan, Al Wakrah og flere etter temperatur."
+  "air-quality-egypt": {
+    "title": "Luftkvalitet i Egypt — sanntids AQI-rangering",
+    "label": "Egypt",
+    "metaTitle": "Luftkvalitet i Egypt — de mest forurensede byene i sanntid",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Egypt: byene med dårligst luft akkurat nå målt ved amerikansk AQI, fra smogen over Storkairo til Nildeltaet, oppdatert hver time.",
+    "leadCity": "Akkurat nå er luften dårligst i Egypt i {city}, med en amerikansk AQI på {value}. Fra smogen over Storkairo til Nildeltaet lister denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er luften dårligst i Egypt nå — Storkairo eller deltaet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kairo, Giza, Alexandria, Shubra El Kheima og flere etter amerikansk AQI."
   },
-  "heatwave-kuwait": {
-    "title": "Hetebølge i Kuwait — sanntidstemperaturer",
-    "label": "Kuwait",
-    "metaTitle": "Hetebølge i Kuwait — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Kuwait: de varmeste byene innerst i Gulfen, blant de heteste stedene på jorden, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Målingene viser {city} øverst i Kuwait med {value} °C. Innerst i Gulfen — der sommertallene er blant de høyeste på jorden — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor nådeløs er varmen i Kuwait akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kuwait by, Al Ahmadi, Hawalli og flere etter temperatur."
+  "air-quality-india": {
+    "title": "Luftkvalitet i India — sanntids AQI-rangering",
+    "label": "India",
+    "metaTitle": "Luftkvalitet i India — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for India: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra den indogangetiske sletten og utover, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i India i {city}, med en amerikansk AQI på {value}. Over den indogangetiske sletten og i de store metropolene viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i India akkurat nå — i Delhi og på de nordlige slettene eller andre steder? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Delhi, Mumbai, Kolkata, Kanpur med flere etter amerikansk AQI."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Hetebølge i Saudi-Arabia — sanntidstemperaturer",
-    "label": "Saudi-Arabia",
-    "metaTitle": "Hetebølge i Saudi-Arabia — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Saudi-Arabia: de varmeste byene fra Rødehavskysten over den arabiske ørkenen til Riyadh, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Nå topper {city} listen i Saudi-Arabia med {value} °C. Fra kysten ved Rødehavet over den arabiske ørkenen til Riyadh samler denne sanntidsrangeringen kongerikets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Saudi-Arabia nå — kysten ved Rødehavet eller det tørre innlandet? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Riyadh, Jidda, Mekka og flere etter temperatur."
+  "air-quality-indonesia": {
+    "title": "Luftkvalitet i Indonesia — sanntids AQI-rangering",
+    "label": "Indonesia",
+    "metaTitle": "Luftkvalitet i Indonesia — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Indonesia: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra Jakarta til dis fra brannsesongen, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i Indonesia i {city}, med en amerikansk AQI på {value}. Fra trafikksmogen i Jakarta til torvbranndisen over Sumatra og Kalimantan viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i Indonesia akkurat nå — i Jakarta eller i disen fra brannsesongen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jakarta, Bandung, Palembang, Pekanbaru med flere etter amerikansk AQI."
+  },
+  "air-quality-iran": {
+    "title": "Luftkvalitet i Iran — sanntids AQI-rangering",
+    "label": "Iran",
+    "metaTitle": "Luftkvalitet i Iran — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Iran: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra Teheran-bassenget og utover, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i Iran i {city}, med en amerikansk AQI på {value}. Fra Teheran-bassenget til industribyene viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i Iran akkurat nå — i Teheran-bassenget eller andre steder? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Teheran, Ahvaz, Isfahan, Karaj med flere etter amerikansk AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Luftkvalitet i Mexico — sanntids AQI-rangering",
+    "label": "Mexico",
+    "metaTitle": "Luftkvalitet i Mexico — de mest forurensede byene i sanntid",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Mexico: byene med dårligst luft akkurat nå målt ved amerikansk AQI, fra Mexicodalen til det industrielle Bajío, oppdatert hver time.",
+    "leadCity": "Akkurat nå er luften dårligst i Mexico i {city}, med en amerikansk AQI på {value}. Fra den høytliggende Mexicodalen til det industrielle Bajío lister denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er luften dårligst i Mexico nå — Mexicodalen eller Bajío? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mexico by, Toluca, Guadalajara, Monterrey og flere etter amerikansk AQI."
+  },
+  "air-quality-pakistan": {
+    "title": "Luftkvalitet i Pakistan — sanntids AQI-rangering",
+    "label": "Pakistan",
+    "metaTitle": "Luftkvalitet i Pakistan — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Pakistan: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra smogbeltet i Punjab og utover, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i Pakistan i {city}, med en amerikansk AQI på {value}. Over smogbeltet i Punjab og i de store byene viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i Pakistan akkurat nå — i Lahore og Punjab eller andre steder? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lahore, Karachi, Faisalabad, Peshawar med flere etter amerikansk AQI."
+  },
+  "air-quality-thailand": {
+    "title": "Luftkvalitet i Thailand — sanntids AQI-rangering",
+    "label": "Thailand",
+    "metaTitle": "Luftkvalitet i Thailand — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Thailand: byene med dårligst luft akkurat nå målt i amerikansk AQI, fra Bangkok til brenningssesongen i nord, oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i Thailand i {city}, med en amerikansk AQI på {value}. Fra trafikkdisen i Bangkok til avlingsbrenningen i nord viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i Thailand akkurat nå — i Bangkok eller i det røykfylte nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bangkok, Chiang Mai, Nonthaburi, Chiang Rai med flere etter amerikansk AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Luftkvalitet i Tyrkia — sanntids AQI-rangering",
+    "label": "Tyrkia",
+    "metaTitle": "Luftkvalitet i Tyrkia — de mest forurensede byene i sanntid",
+    "metaDesc": "Sanntids luftkvalitetsrangering for Tyrkia: byene med dårligst luft akkurat nå målt ved amerikansk AQI, fra Istanbul til det kullfyrte innlandet, oppdatert hver time.",
+    "leadCity": "Akkurat nå er luften dårligst i Tyrkia i {city}, med en amerikansk AQI på {value}. Fra trafikkosen i Istanbul til det kullfyrte innlandet lister denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er luften dårligst i Tyrkia nå — Istanbul eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Istanbul, Ankara, Bursa, Konya og flere etter amerikansk AQI."
+  },
+  "air-quality-usa": {
+    "title": "Luftkvalitet i USA — sanntids AQI-rangering",
+    "label": "USA",
+    "metaTitle": "Luftkvalitet i USA — de mest forurensede byene live",
+    "metaDesc": "Sanntids luftkvalitetsrangering for USA: byene med dårligst luft akkurat nå målt i amerikansk AQI — både sommersmog og skogbrannrøyk — oppdatert hver time.",
+    "leadCity": "Akkurat nå er lufta dårligst i USA i {city}, med en amerikansk AQI på {value}. Enten det er sommersmog eller drivende skogbrannrøyk, viser denne sanntidsrangeringen landets {count} mest forurensede byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er lufta dårligst i USA akkurat nå — californisk smog eller skogbrannrøyk i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Los Angeles, Fresno, Phoenix, New York med flere etter amerikansk AQI."
+  },
+  "cold-snap-canada": {
+    "title": "Kuldebølge i Canada — sanntidstemperaturer",
+    "label": "Canada",
+    "metaTitle": "Kuldebølge i Canada — de kaldeste byene live",
+    "metaDesc": "Sanntids kulderangering for Canada: de kaldeste byene fra præriene til de nordlige territoriene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Canada akkurat nå er {city} med {value} °C. Fra de vindpiskede præriene til de nordlige territoriene viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Canada akkurat nå — på præriene eller lengst i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Winnipeg, Edmonton, Regina, Yellowknife med flere etter temperatur."
+  },
+  "cold-snap-finland": {
+    "title": "Kuldebølge i Finland — sanntidstemperaturer",
+    "label": "Finland",
+    "metaTitle": "Kuldebølge i Finland — de kaldeste tettstedene live",
+    "metaDesc": "Sanntids kulderangering for Finland: de kaldeste tettstedene fra Lappland til sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Finland akkurat nå er {city} med {value} °C. Fra fjellene i Lappland og ned til sørkysten viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Finland akkurat nå — i Lappland eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sodankylä, Kuusamo, Rovaniemi, Helsinki med flere etter temperatur."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Kuldebølge i Kasakhstan — sanntidstemperaturer",
+    "label": "Kasakhstan",
+    "metaTitle": "Kuldebølge i Kasakhstan — de kaldeste byene live",
+    "metaDesc": "Sanntids kulderangering for Kasakhstan: de kaldeste byene over den nordlige steppen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Kasakhstan akkurat nå er {city} med {value} °C. Over den vindpiskede nordlige steppen viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Kasakhstan akkurat nå — på den nordlige steppen eller i øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Astana, Kostanay, Pavlodar, Petropavl med flere etter temperatur."
+  },
+  "cold-snap-norway": {
+    "title": "Kuldebølge i Norge — sanntidstemperaturer",
+    "label": "Norge",
+    "metaTitle": "Kuldebølge i Norge — de kaldeste tettstedene live",
+    "metaDesc": "Sanntids kulderangering for Norge: de kaldeste tettstedene fra Finnmarksvidda og innlandsdalene til kysten, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Norge akkurat nå er {city} med {value} °C. Fra Finnmarksvidda og innlandsdalene til den mildere kysten viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Norge akkurat nå — på Finnmarksvidda eller i innlandsdalene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo med flere etter temperatur."
+  },
+  "cold-snap-russia": {
+    "title": "Kuldebølge i Russland — sanntidstemperaturer",
+    "label": "Russland",
+    "metaTitle": "Kuldebølge i Russland — de kaldeste byene live",
+    "metaDesc": "Sanntids kulderangering for Russland: de kaldeste byene fra Sibir til Uralfjellene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Russland akkurat nå er {city} med {value} °C. Fra det sibirske innlandet til Ural og den europeiske sletten viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Russland akkurat nå — i Sibir eller ved Ural? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jakutsk, Norilsk, Novosibirsk, Omsk med flere etter temperatur."
+  },
+  "cold-snap-sweden": {
+    "title": "Kuldebølge i Sverige — sanntidstemperaturer",
+    "label": "Sverige",
+    "metaTitle": "Kuldebølge i Sverige — de kaldeste tettstedene live",
+    "metaDesc": "Sanntids kulderangering for Sverige: de kaldeste tettstedene fra Norrlands innland til sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i Sverige akkurat nå er {city} med {value} °C. Fra Norrlands innland og ned mot sør viser denne sanntidsrangeringen landets {count} kaldeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i Sverige akkurat nå — i Norrlands innland eller i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kiruna, Östersund, Umeå, Stockholm med flere etter temperatur."
+  },
+  "cold-snap-usa": {
+    "title": "Kuldebølge i USA — sanntidstemperaturer",
+    "label": "USA",
+    "metaTitle": "Kuldebølge i USA — de kaldeste byene live",
+    "metaDesc": "Sanntids kulderangering for USA: de kaldeste byene fra Upper Midwest og de nordlige slettene til Rocky Mountains, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det kaldeste stedet i USA akkurat nå er {city} med {value} °C. Fra Upper Midwest og de nordlige slettene til de høye Rocky Mountains viser denne sanntidsrangeringen landets {count} kaldeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det kaldest i USA akkurat nå — i Upper Midwest eller i Rocky Mountains? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Minneapolis, Fargo, Bismarck, International Falls med flere etter temperatur."
+  },
+  "dry-spell-australia": {
+    "title": "Tørkeperiode i Australia — sanntidsrangering",
+    "label": "Australia",
+    "metaTitle": "Tørkeperiode i Australia — lengst uten regn i sanntid",
+    "metaDesc": "Sanntids rangering av tørkeperioder i Australia: hvor det har gått lengst uten regn, over innlandet og i sør, oppdatert hver time.",
+    "leadCity": "Den lengste tørkeperioden i Australia akkurat nå er ved {city}, {value} døgn siden siste regn. Over det uttørkede innlandet og i sør lister denne sanntidsrangeringen de {count} stedene som har gått lengst uten regn, oppdatert hver time.",
+    "leadEmpty": "Hvor har det gått lengst uten regn i Australia — innlandet eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Alice Springs, Adelaide, Perth, Mildura og flere etter døgn siden regn."
+  },
+  "dry-spell-spain": {
+    "title": "Tørkeperiode i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Tørkeperiode i Spania — lengst uten regn i sanntid",
+    "metaDesc": "Sanntids rangering av tørkeperioder i Spania: hvor det har gått lengst uten regn, fra sørøst til innlandet, oppdatert hver time.",
+    "leadCity": "Den lengste tørkeperioden i Spania akkurat nå er ved {city}, {value} døgn siden siste regn. Fra det tørre sørøst til innlandet lister denne sanntidsrangeringen de {count} byene som har gått lengst uten regn, oppdatert hver time.",
+    "leadEmpty": "Hvor har det gått lengst uten regn i Spania — sørøst eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Almería, Murcia, Alicante, Madrid og flere etter døgn siden regn."
+  },
+  "dry-spell-usa": {
+    "title": "Tørkeperiode i USA — sanntidsrangering",
+    "label": "USA",
+    "metaTitle": "Tørkeperiode i USA — lengst uten regn i sanntid",
+    "metaDesc": "Sanntids rangering av tørkeperioder i USA: hvor det har gått lengst uten regn, fra sørvest og utover, oppdatert hver time.",
+    "leadCity": "Den lengste tørkeperioden i USA akkurat nå er ved {city}, {value} døgn siden siste regn. Fra det tørre sørvest til de sørlige slettene lister denne sanntidsrangeringen de {count} byene som har gått lengst uten regn, oppdatert hver time.",
+    "leadEmpty": "Hvor har det gått lengst uten regn i USA — sørvest eller California? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Phoenix, Las Vegas, Los Angeles, El Paso og flere etter døgn siden regn."
+  },
+  "feels-like-egypt": {
+    "title": "Følt temperatur i Egypt — sanntidsrangering",
+    "label": "Egypt",
+    "metaTitle": "Følt temperatur i Egypt — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i Egypt: hvor den følte temperaturen er høyest akkurat nå, langs den fuktige kysten og i byene ved Nilen, oppdatert hver time.",
+    "leadCity": "Egypt føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Der hete og fukt virker sammen langs kysten og ved Nilen, lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Egypt nå — den fuktige kysten eller byene i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kairo, Alexandria, Luxor, Aswan og flere etter følt temperatur."
+  },
+  "feels-like-greece": {
+    "title": "Følt temperatur i Hellas — sanntidsrangering",
+    "label": "Hellas",
+    "metaTitle": "Følt temperatur i Hellas — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i Hellas: hvor den følte temperaturen er høyest akkurat nå, fra innlandsslettene til øyene, oppdatert hver time.",
+    "leadCity": "Hellas føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Der hete og fukt virker sammen, lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Hellas nå — innlandsslettene eller øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Thessaloniki, Larissa, Heraklion og flere etter følt temperatur."
+  },
+  "feels-like-italy": {
+    "title": "Følt temperatur i Italia — sanntidsrangering",
+    "label": "Italia",
+    "metaTitle": "Følt temperatur i Italia — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i Italia: hvor den følte temperaturen er høyest akkurat nå, fra Posletta til sør, oppdatert hver time.",
+    "leadCity": "Italia føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Der hete og fukt hoper seg opp — fra Posletta til sør — lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Italia nå — Posletta eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Roma, Napoli, Bologna, Palermo og flere etter følt temperatur."
+  },
+  "feels-like-spain": {
+    "title": "Følt temperatur i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Følt temperatur i Spania — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i Spania: hvor den følte temperaturen er høyest akkurat nå, fra Andalusia til Levante, oppdatert hver time.",
+    "leadCity": "Spania føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Der hete og fukt virker sammen — fra Andalusia til Levante-kysten — lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Spania nå — Andalusia eller Levante? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Córdoba, Murcia, Valencia og flere etter følt temperatur."
+  },
+  "feels-like-turkey": {
+    "title": "Følt temperatur i Tyrkia — sanntidsrangering",
+    "label": "Tyrkia",
+    "metaTitle": "Følt temperatur i Tyrkia — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i Tyrkia: hvor den følte temperaturen er høyest akkurat nå, fra sørøst til kystene ved Egeerhavet og Middelhavet, oppdatert hver time.",
+    "leadCity": "Tyrkia føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Der hete og kystfukt virker sammen, lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Tyrkia nå — sørøst eller Egeerhavskysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Istanbul, Adana, Izmir, Şanlıurfa og flere etter følt temperatur."
+  },
+  "feels-like-uae": {
+    "title": "Følt temperatur i Emiratene — sanntidsrangering",
+    "label": "De forente arabiske emirater",
+    "metaTitle": "Følt temperatur i Emiratene — hvor det føles varmest i sanntid",
+    "metaDesc": "Sanntids rangering av følt temperatur i De forente arabiske emirater: hvor den følte temperaturen er høyest akkurat nå, når fukten fra Gulfen forsterker heten, oppdatert hver time.",
+    "leadCity": "Emiratene føles varmest akkurat nå i {city}, med en følt temperatur på {value} °C. Når den fuktige gulfluften forsterker ørkenheten, lister denne sanntidsrangeringen de {count} stedene som føles varmest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det varmest i Emiratene nå — kysten eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter følt temperatur."
+  },
+  "fire-weather-australia": {
+    "title": "Brannfare i Australia — sanntidsrangering",
+    "label": "Australia",
+    "metaTitle": "Brannfare i Australia — høyest fare for buskbranner i sanntid",
+    "metaDesc": "Sanntids rangering av brannfare i Australia: hvor brannværet er farligst akkurat nå, fra innlandet til sørøst, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Australia akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Australia nå — sørøst eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sydney, Adelaide, Canberra, Perth og flere etter brannværscore."
+  },
+  "fire-weather-greece": {
+    "title": "Brannfare i Hellas — sanntidsrangering",
+    "label": "Hellas",
+    "metaTitle": "Brannfare i Hellas — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntids rangering av brannfare i Hellas: hvor brannværet er farligst akkurat nå, mens hete og meltemien tørker ut landskapet, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Hellas akkurat nå er ved {city}, med en brannværscore på {value}. Mens sommervarmen og meltemi-vinden tørker ut landskapet, lister denne sanntidsrangeringen de {count} stedene med farligst brannvær, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Hellas nå — Attika eller øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Patras, Heraklion, Volos og flere etter brannværscore."
+  },
+  "fire-weather-portugal": {
+    "title": "Brannfare i Portugal — sanntidsrangering",
+    "label": "Portugal",
+    "metaTitle": "Brannfare i Portugal — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntids rangering av brannfare i Portugal: hvor brannværet er farligst akkurat nå, over innlandet og i nord, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Portugal akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen over innlandet og i nord, lister denne sanntidsrangeringen de {count} farligste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Portugal nå — innlandet eller nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lisboa, Porto, Coimbra, Vila Real og flere etter brannværscore."
+  },
+  "fire-weather-spain": {
+    "title": "Brannfare i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Brannfare i Spania — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntids rangering av brannfare i Spania: hvor brannværet er farligst akkurat nå, over innlandet og i nordvest, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i Spania akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen over innlandet og i nordvest, lister denne sanntidsrangeringen de {count} farligste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i Spania nå — innlandet eller nordvest? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Ourense, Cáceres, Córdoba, Zamora og flere etter brannværscore."
+  },
+  "fire-weather-usa": {
+    "title": "Brannfare i USA — sanntidsrangering",
+    "label": "USA",
+    "metaTitle": "Brannfare i USA — høyest fare for skogbrann i sanntid",
+    "metaDesc": "Sanntids rangering av brannfare i USA: hvor brannværet er farligst akkurat nå, fra California til det indre av Vesten, oppdatert hver time.",
+    "leadCity": "Den høyeste brannfaren i USA akkurat nå er ved {city}, med en brannværscore på {value}. Når hete, vind og tørke virker sammen over California og det indre av Vesten, lister denne sanntidsrangeringen de {count} farligste stedene, oppdatert hver time.",
+    "leadEmpty": "Hvor er brannfaren størst i USA nå — California eller det indre av Vesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Los Angeles, Sacramento, Phoenix, Denver og flere etter brannværscore."
+  },
+  "frost-germany": {
+    "title": "Frost i Tyskland — sanntidsrangering",
+    "label": "Tyskland",
+    "metaTitle": "Frost i Tyskland — de kaldeste nettene i sanntid",
+    "metaDesc": "Sanntids frostrangering for Tyskland: hvor nattetemperaturen er lavest akkurat nå, fra Alpeforlandet til lavlandet i øst, oppdatert hver time.",
+    "leadCity": "Den hardeste frosten i Tyskland i natt er ved {city}, der laveste temperatur når {value} °C. Fra Alpeforlandet til frostsøkkene i lavfjellene lister denne sanntidsrangeringen de {count} kaldeste stedene om natten, oppdatert hver time.",
+    "leadEmpty": "Hvor er frosten hardest i Tyskland i natt — Alpeforlandet eller lavlandet i øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen München, Oberstdorf, Dresden, Cottbus og flere etter laveste nattetemperatur."
+  },
+  "frost-ireland": {
+    "title": "Frost i Irland — sanntidsrangering",
+    "label": "Irland",
+    "metaTitle": "Frost i Irland — de kaldeste nettene i sanntid",
+    "metaDesc": "Sanntids frostrangering for Irland: hvor nattetemperaturen er lavest akkurat nå, fra innlandet til de lune dalene, oppdatert hver time.",
+    "leadCity": "Den hardeste frosten i Irland i natt er ved {city}, der laveste temperatur når {value} °C. Fra det frostutsatte innlandet til lune innlandssøkk lister denne sanntidsrangeringen de {count} kaldeste stedene om natten, oppdatert hver time.",
+    "leadEmpty": "Hvor er frosten hardest i Irland i natt — innlandet eller vest? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athlone, Mullingar, Birr, Kilkenny og flere etter laveste nattetemperatur."
+  },
+  "frost-uk": {
+    "title": "Frost i Storbritannia — sanntidsrangering",
+    "label": "Storbritannia",
+    "metaTitle": "Frost i Storbritannia — de kaldeste nettene i sanntid",
+    "metaDesc": "Sanntids frostrangering for Storbritannia: hvor nattetemperaturen er lavest akkurat nå, fra de skotske dalene og sørover, oppdatert hver time.",
+    "leadCity": "Den hardeste frosten i Storbritannia i natt er ved {city}, der laveste temperatur når {value} °C. Fra de frostutsatte skotske dalene til lune innlandssøkk lister denne sanntidsrangeringen de {count} kaldeste stedene om natten, oppdatert hver time.",
+    "leadEmpty": "Hvor er frosten hardest i Storbritannia i natt — de skotske dalene eller innlandet i England? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Aviemore, Braemar, Shawbury, Benson og flere etter laveste nattetemperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Hetebølge i Algerie — sanntidstemperaturer",
+    "label": "Algerie",
+    "metaTitle": "Hetebølge i Algerie — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Algerie: de varmeste byene fra middelhavskysten over høyplatåene til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Øverst i Algerie ligger nå {city} med {value} °C. Fra middelhavskysten over høyplatåene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Algerie nå — kysten eller den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Alger, Oran, Constantine, Ouargla og flere etter temperatur."
+  },
+  "heatwave-argentina": {
+    "title": "Hetebølge i Argentina — sanntidstemperaturer",
+    "label": "Argentina",
+    "metaTitle": "Hetebølge i Argentina — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Argentina: de heteste byene fra det nordlige Chaco til Pampasen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Argentina akkurat nå er {city} med {value} °C. Fra Chaco-slettene i nord til Pampasen og Cuyo viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Argentina akkurat nå — i Chaco i nord eller på Pampasen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Buenos Aires, Córdoba, Rosario, Santiago del Estero med flere etter temperatur."
+  },
+  "heatwave-australia": {
+    "title": "Hetebølge i Australia — sanntidstemperaturer",
+    "label": "Australia",
+    "metaTitle": "Hetebølge i Australia — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Australia: de heteste byene og tettstedene fra Outbackens innland til kystmetropolene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Australia akkurat nå er {city} med {value} °C. Fra det tørre innlandet i Outbacken til kystmetropolene viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Australia akkurat nå — i Outbacken eller ved kysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sydney, Melbourne, Perth, Adelaide med flere etter temperatur."
   },
   "heatwave-bahrain": {
     "title": "Hetebølge i Bahrain — sanntidstemperaturer",
@@ -39,13 +303,53 @@
     "leadCity": "For øyeblikket er {city} varmest i Bahrain med {value} °C. På den lave øya i Gulfen — der fukten gir varmen ekstra bitt — følger denne sanntidsrangeringen landets {count} varmeste steder, oppdatert hver time.",
     "leadEmpty": "Hvor intens er varmen i Bahrain akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manama, Riffa, Muharraq og flere etter temperatur."
   },
-  "heatwave-morocco": {
-    "title": "Hetebølge i Marokko — sanntidstemperaturer",
-    "label": "Marokko",
-    "metaTitle": "Hetebølge i Marokko — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Marokko: de varmeste byene fra atlanterhavskysten over Atlas til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Øverst i Marokko troner nå {city} med {value} °C. Fra atlanterhavskysten over Atlasfjellene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Marokko nå — atlanterhavskysten eller de før-saharanske slettene? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Marrakech, Casablanca, Fès og flere etter temperatur."
+  "heatwave-botswana": {
+    "title": "Hetebølge i Botswana — sanntidstemperaturer",
+    "label": "Botswana",
+    "metaTitle": "Hetebølge i Botswana — de heteste tettstedene live",
+    "metaDesc": "Sanntids varmerangering for Botswana: de heteste tettstedene over Kalahari og langs Okavango-randen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Botswana akkurat nå er {city} med {value} °C. Over Kalaharis sand og langs Okavango-randen viser denne sanntidsrangeringen landets {count} heteste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Botswana akkurat nå — i Kalahari eller i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Gaborone, Francistown, Maun med flere etter temperatur."
+  },
+  "heatwave-brazil": {
+    "title": "Hetebølge i Brasil — sanntidstemperaturer",
+    "label": "Brasil",
+    "metaTitle": "Hetebølge i Brasil — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Brasil: de heteste byene fra den nordøstlige sertãoen til Sentralvesten, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Brasil akkurat nå er {city} med {value} °C. Fra den halvtørre nordøstlige sertãoen til Sentralvestens platå viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Brasil akkurat nå — i den nordøstlige sertãoen eller i Sentralvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen São Paulo, Rio de Janeiro, Cuiabá, Teresina med flere etter temperatur."
+  },
+  "heatwave-canada": {
+    "title": "Hetebølge i Canada — sanntidstemperaturer",
+    "label": "Canada",
+    "metaTitle": "Hetebølge i Canada — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Canada: de heteste byene fra de sørlige præriene via Ontario til innlandet i British Columbia, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Canada akkurat nå er {city} med {value} °C. Fra de sørlige præriene via Ontario til Okanagan-dalen i British Columbia viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Canada akkurat nå — på præriene eller i innlandet i British Columbia? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Toronto, Montreal, Winnipeg, Kelowna med flere etter temperatur."
+  },
+  "heatwave-china": {
+    "title": "Hetebølge i Kina — sanntidstemperaturer",
+    "label": "Kina",
+    "metaTitle": "Hetebølge i Kina — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Kina: de heteste byene fra Yangtze-bassengets «ovnsbyer» til Turpan-senkningen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Kina akkurat nå er {city} med {value} °C. Fra Yangtze-bassengets «ovnsbyer» til Turpan-senkningen i Xinjiang viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Kina akkurat nå — i Yangtze-bassenget eller i Xinjiang-ørkenen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Chongqing, Wuhan, Xi'an, Turpan med flere etter temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Hetebølge i Kroatia — sanntidstemperaturer",
+    "label": "Kroatia",
+    "metaTitle": "Hetebølge i Kroatia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Kroatia: de varmeste byene fra den pannoniske sletta i Slavonia til Dalmatia-kysten, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå topper {city} listen i Kroatia med {value} °C. Fra den pannoniske sletta i Slavonia til kysten av Dalmatia samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Kroatia nå — innlandet i Slavonia eller Dalmatia-kysten? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Zagreb, Split, Osijek og flere etter temperatur."
+  },
+  "heatwave-denmark": {
+    "title": "Hetebølge i Danmark — sanntidstemperaturer",
+    "label": "Danmark",
+    "metaTitle": "Hetebølge i Danmark — de varmeste byene live",
+    "metaDesc": "Sanntids varmerangering for Danmark: de varmeste byene fra Jylland til Sjælland, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Danmark akkurat nå er {city} med {value} °C. Fra Jyllandshalvøya over Fyn til Sjælland viser denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Danmark akkurat nå — på Jylland eller Sjælland? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen København, Aarhus, Odense, Aalborg med flere etter temperatur."
   },
   "heatwave-egypt": {
     "title": "Hetebølge i Egypt — sanntidstemperaturer",
@@ -54,70 +358,6 @@
     "metaDesc": "Live varmerangering for Egypt: de varmeste byene langs Nilen og over ørkenen, fra Kairo til Aswan, sortert etter temperatur og oppdatert hver time.",
     "leadCity": "Akkurat nå måler {city} den høyeste temperaturen i Egypt med {value} °C. Langs Nilen og over ørkenen omkring, fra Kairo ned til Aswan, samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Egypt nå — Nildeltaet eller ørkenen i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kairo, Giza, Luxor, Aswan og flere etter temperatur."
-  },
-  "heatwave-italy": {
-    "title": "Hetebølge i Italia — sanntidstemperaturer",
-    "label": "Italia",
-    "metaTitle": "Hetebølge i Italia — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Italia: de varmeste byene fra Posletta ned til Sicilia og Sardinia, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Varmest i Italia er for tiden {city} med {value} °C. Fra den lumre Posletta ned til Sicilia og Sardinia lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Italia nå — Posletta eller øyene i sør? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Roma, Milano, Napoli, Palermo og flere etter temperatur."
-  },
-  "heatwave-spain": {
-    "title": "Hetebølge i Spania — sanntidstemperaturer",
-    "label": "Spania",
-    "metaTitle": "Hetebølge i Spania — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Spania: de varmeste byene fra Guadalquivir-dalen i Andalusia til den sentrale mesetaen, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Nå er {city} det varmeste stedet i Spania med {value} °C. Fra Guadalquivir-dalen i Andalusia — blant Europas heteste kroker — til den sentrale mesetaen samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Spania nå — Guadalquivir-dalen i Andalusia eller den sentrale høysletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Córdoba, Madrid og flere etter temperatur."
-  },
-  "heatwave-portugal": {
-    "title": "Hetebølge i Portugal — sanntidstemperaturer",
-    "label": "Portugal",
-    "metaTitle": "Hetebølge i Portugal — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Portugal: de varmeste byene fra Alentejo-slettene til Algarve og innlandet, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Toppen av lista i Portugal holdes nå av {city} med {value} °C. Fra de solstekte Alentejo-slettene til Algarve og innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Portugal nå — innlandet i Alentejo eller Algarve? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Lisboa, Évora, Beja, Faro og flere etter temperatur."
-  },
-  "heatwave-luxembourg": {
-    "title": "Hetebølge i Luxembourg — sanntidstemperaturer",
-    "label": "Luxembourg",
-    "metaTitle": "Hetebølge i Luxembourg — de varmeste stedene i sanntid",
-    "metaDesc": "Live varmerangering for Luxembourg: de varmeste stedene fra Moseldalen til hovedstaden og Éislek, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Akkurat nå er {city} varmest i Luxembourg med {value} °C. Fra den lune Moseldalen til hovedstaden og høylandet Éislek følger denne sanntidsrangeringen storhertugdømmets {count} varmeste steder, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Luxembourg nå — Moseldalen eller hovedstaden? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Luxembourg by, Esch-sur-Alzette, Differdange og flere etter temperatur."
-  },
-  "heatwave-uae": {
-    "title": "Hetebølge i De forente arabiske emirater — sanntidstemperaturer",
-    "label": "De forente arabiske emirater",
-    "metaTitle": "Hetebølge i Emiratene — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for De forente arabiske emirater: de varmeste byene fra Gulf-kysten til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "For øyeblikket topper {city} listen i Emiratene med {value} °C. Fra den fuktige Gulf-kysten til det tørre innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Emiratene nå — den fuktige kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter temperatur."
-  },
-  "heatwave-oman": {
-    "title": "Hetebølge i Oman — sanntidstemperaturer",
-    "label": "Oman",
-    "metaTitle": "Hetebølge i Oman — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Oman: de varmeste byene fra Batinah-kysten til innlandsørkenen og Hajar-fjellene, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Nå måler {city} den høyeste temperaturen i Oman med {value} °C. Fra Batinah-kysten til innlandsørkenen og Hajar-fjellene samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Oman nå — kysten eller innlandsørkenen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Muscat, Seeb, Salalah, Sohar og flere etter temperatur."
-  },
-  "heatwave-iraq": {
-    "title": "Hetebølge i Irak — sanntidstemperaturer",
-    "label": "Irak",
-    "metaTitle": "Hetebølge i Irak — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Irak: de varmeste byene over Den mesopotamiske slette, fra Bagdad til Basra — blant de heteste på jorden — sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Varmest i Irak er akkurat nå {city} med {value} °C. Over Den mesopotamiske slette mellom Tigris og Eufrat — der Basra hører til jordens heteste byer — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Irak nå — Bagdad eller de sørlige slettene rundt Basra? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Bagdad, Basra, Mosul og flere etter temperatur."
-  },
-  "heatwave-algeria": {
-    "title": "Hetebølge i Algerie — sanntidstemperaturer",
-    "label": "Algerie",
-    "metaTitle": "Hetebølge i Algerie — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Algerie: de varmeste byene fra middelhavskysten over høyplatåene til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Øverst i Algerie ligger nå {city} med {value} °C. Fra middelhavskysten over høyplatåene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Algerie nå — kysten eller den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Alger, Oran, Constantine, Ouargla og flere etter temperatur."
   },
   "heatwave-france": {
     "title": "Hetebølge i Frankrike — sanntidstemperaturer",
@@ -135,13 +375,197 @@
     "leadCity": "For tiden er {city} det varmeste stedet i Hellas med {value} °C. Fra Thessalia-sletta i innlandet til de egeiske øyene og Kreta samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Hellas nå — slettene i innlandet eller de egeiske øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Thessaloniki, Larisa og flere etter temperatur."
   },
-  "heatwave-croatia": {
-    "title": "Hetebølge i Kroatia — sanntidstemperaturer",
-    "label": "Kroatia",
-    "metaTitle": "Hetebølge i Kroatia — de varmeste byene i sanntid",
-    "metaDesc": "Live varmerangering for Kroatia: de varmeste byene fra den pannoniske sletta i Slavonia til Dalmatia-kysten, sortert etter temperatur og oppdatert hver time.",
-    "leadCity": "Nå topper {city} listen i Kroatia med {value} °C. Fra den pannoniske sletta i Slavonia til kysten av Dalmatia samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
-    "leadEmpty": "Hvor er det varmest i Kroatia nå — innlandet i Slavonia eller Dalmatia-kysten? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Zagreb, Split, Osijek og flere etter temperatur."
+  "heatwave-india": {
+    "title": "Hetebølge i India — sanntidstemperaturer",
+    "label": "India",
+    "metaTitle": "Hetebølge i India — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for India: de heteste byene fra det tørre nordvestlige Rajasthan over de indogangetiske slettene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i India akkurat nå er {city} med {value} °C. Fra det tørre nordvestlige Rajasthan over de indogangetiske slettene viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i India akkurat nå — i Rajasthanørkenen eller på slettene i sentrum? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Delhi, Jaipur, Nagpur, Hyderabad med flere etter temperatur."
+  },
+  "heatwave-indonesia": {
+    "title": "Hetebølge i Indonesia — sanntidstemperaturer",
+    "label": "Indonesia",
+    "metaTitle": "Hetebølge i Indonesia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Indonesia: de varmeste byene over Java, Sumatra og øygruppen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Indonesia akkurat nå er {city} med {value} °C. Over Java, Sumatra og den øvrige øygruppen lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Indonesia nå — Java eller Sumatra? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jakarta, Surabaya, Semarang, Medan og flere etter temperatur."
+  },
+  "heatwave-iran": {
+    "title": "Hetebølge i Iran — sanntidstemperaturer",
+    "label": "Iran",
+    "metaTitle": "Hetebølge i Iran — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Iran: de varmeste byene fra Khuzestan-sletta til ørkenene i sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Iran akkurat nå er {city} med {value} °C. Fra Khuzestan-sletta — blant de heteste stedene på jorden — til ørkenene i sør lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Iran nå — Khuzestan eller ørkenene i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Ahvaz, Bandar Abbas, Zahedan, Teheran og flere etter temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Hetebølge i Irak — sanntidstemperaturer",
+    "label": "Irak",
+    "metaTitle": "Hetebølge i Irak — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Irak: de varmeste byene over Den mesopotamiske slette, fra Bagdad til Basra — blant de heteste på jorden — sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Irak er akkurat nå {city} med {value} °C. Over Den mesopotamiske slette mellom Tigris og Eufrat — der Basra hører til jordens heteste byer — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Irak nå — Bagdad eller de sørlige slettene rundt Basra? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Bagdad, Basra, Mosul og flere etter temperatur."
+  },
+  "heatwave-ireland": {
+    "title": "Hetebølge i Irland — sanntidstemperaturer",
+    "label": "Irland",
+    "metaTitle": "Hetebølge i Irland — de varmeste byene live",
+    "metaDesc": "Sanntids varmerangering for Irland: de varmeste byene og tettstedene fra det lune innlandet til sørøst, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Irland akkurat nå er {city} med {value} °C. Fra det lune innlandet til det solrikere sørøst viser denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Irland akkurat nå — i innlandet eller i sørøst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Dublin, Cork, Limerick, Kilkenny med flere etter temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Hetebølge i Italia — sanntidstemperaturer",
+    "label": "Italia",
+    "metaTitle": "Hetebølge i Italia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Italia: de varmeste byene fra Posletta ned til Sicilia og Sardinia, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Italia er for tiden {city} med {value} °C. Fra den lumre Posletta ned til Sicilia og Sardinia lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Italia nå — Posletta eller øyene i sør? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Roma, Milano, Napoli, Palermo og flere etter temperatur."
+  },
+  "heatwave-japan": {
+    "title": "Hetebølge i Japan — sanntidstemperaturer",
+    "label": "Japan",
+    "metaTitle": "Hetebølge i Japan — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Japan: de heteste byene fra innlandsbassengene på Honshu til Kanto-sletten, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Japan akkurat nå er {city} med {value} °C. Fra de trykkende innlandsbassengene på Honshu til Kanto-sletten viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Japan akkurat nå — i innlandsbassengene eller på Kanto-sletten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Kumagaya med flere etter temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hetebølge i Kuwait — sanntidstemperaturer",
+    "label": "Kuwait",
+    "metaTitle": "Hetebølge i Kuwait — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Kuwait: de varmeste byene innerst i Gulfen, blant de heteste stedene på jorden, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Målingene viser {city} øverst i Kuwait med {value} °C. Innerst i Gulfen — der sommertallene er blant de høyeste på jorden — samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor nådeløs er varmen i Kuwait akkurat nå? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kuwait by, Al Ahmadi, Hawalli og flere etter temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hetebølge i Liechtenstein — sanntidstemperaturer",
+    "label": "Liechtenstein",
+    "metaTitle": "Hetebølge i Liechtenstein — sanntidstemperaturer",
+    "metaDesc": "Live varmeoversikt for Liechtenstein: hvor varmt det blir i den alpine Rhindalen, fra Vaduz til Schaan, oppdatert hver time.",
+    "leadCity": "Akkurat nå er {city} det varmeste stedet i Liechtenstein med {value} °C. I den lune alpine Rhindalen følger denne sanntidsrangeringen fyrstedømmets {count} varmeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor varmt blir det i den alpine Rhindalen i Liechtenstein? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Vaduz, Schaan, Triesen og flere etter temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hetebølge i Luxembourg — sanntidstemperaturer",
+    "label": "Luxembourg",
+    "metaTitle": "Hetebølge i Luxembourg — de varmeste stedene i sanntid",
+    "metaDesc": "Live varmerangering for Luxembourg: de varmeste stedene fra Moseldalen til hovedstaden og Éislek, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå er {city} varmest i Luxembourg med {value} °C. Fra den lune Moseldalen til hovedstaden og høylandet Éislek følger denne sanntidsrangeringen storhertugdømmets {count} varmeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Luxembourg nå — Moseldalen eller hovedstaden? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Luxembourg by, Esch-sur-Alzette, Differdange og flere etter temperatur."
+  },
+  "heatwave-malta": {
+    "title": "Hetebølge på Malta — sanntidstemperaturer",
+    "label": "Malta",
+    "metaTitle": "Hetebølge på Malta — de heteste tettstedene live",
+    "metaDesc": "Sanntids varmerangering for Malta: de heteste tettstedene over øyene når siroccoen blåser inn, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet på Malta akkurat nå er {city} med {value} °C. Over de soltørkede øyene — særlig når siroccoen blåser opp fra Afrika — viser denne sanntidsrangeringen landets {count} heteste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor varmt er det på Malta akkurat nå, med siroccoen inn fra havet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Valletta, Birkirkara, Mosta, Sliema med flere etter temperatur."
+  },
+  "heatwave-mexico": {
+    "title": "Hetebølge i Mexico — sanntidstemperaturer",
+    "label": "Mexico",
+    "metaTitle": "Hetebølge i Mexico — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Mexico: de heteste byene fra Sonoraørkenen i nord til Balsas-senkningen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Mexico akkurat nå er {city} med {value} °C. Fra Sonoraørkenen i nord til Balsas-senkningen viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Mexico akkurat nå — i ørkenene i nord eller i lavlandet mot Stillehavet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mexico by, Guadalajara, Monterrey, Mexicali med flere etter temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Hetebølge i Marokko — sanntidstemperaturer",
+    "label": "Marokko",
+    "metaTitle": "Hetebølge i Marokko — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Marokko: de varmeste byene fra atlanterhavskysten over Atlas til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Øverst i Marokko troner nå {city} med {value} °C. Fra atlanterhavskysten over Atlasfjellene til den saharanske sør samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Marokko nå — atlanterhavskysten eller de før-saharanske slettene? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Marrakech, Casablanca, Fès og flere etter temperatur."
+  },
+  "heatwave-namibia": {
+    "title": "Hetebølge i Namibia — sanntidstemperaturer",
+    "label": "Namibia",
+    "metaTitle": "Hetebølge i Namibia — de heteste tettstedene live",
+    "metaDesc": "Sanntids varmerangering for Namibia: de heteste tettstedene fra Namibørkenens kyst til Kalahari-innlandet, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Namibia akkurat nå er {city} med {value} °C. Mellom Namibørkenen ved Atlanterhavet og Kalahari-innlandet viser denne sanntidsrangeringen landets {count} heteste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Namibia akkurat nå — ved ørkenkysten eller i Kalahari-innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Windhoek, Walvis Bay, Oshakati med flere etter temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Hetebølge i Oman — sanntidstemperaturer",
+    "label": "Oman",
+    "metaTitle": "Hetebølge i Oman — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Oman: de varmeste byene fra Batinah-kysten til innlandsørkenen og Hajar-fjellene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå måler {city} den høyeste temperaturen i Oman med {value} °C. Fra Batinah-kysten til innlandsørkenen og Hajar-fjellene samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Oman nå — kysten eller innlandsørkenen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Muscat, Seeb, Salalah, Sohar og flere etter temperatur."
+  },
+  "heatwave-pakistan": {
+    "title": "Hetebølge i Pakistan — sanntidstemperaturer",
+    "label": "Pakistan",
+    "metaTitle": "Hetebølge i Pakistan — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Pakistan: de varmeste byene fra Sindh-slettene til sørlige Punjab, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Pakistan akkurat nå er {city} med {value} °C. Fra Sindh-slettene — med noen av jordens høyeste temperaturer — til sørlige Punjab lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Pakistan nå — Sindh eller sørlige Punjab? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jacobabad, Sibi, Multan, Karachi og flere etter temperatur."
+  },
+  "heatwave-peru": {
+    "title": "Hetebølge i Peru — sanntidstemperaturer",
+    "label": "Peru",
+    "metaTitle": "Hetebølge i Peru — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Peru: de heteste byene fra den nordlige ørkenkysten til Amazonas' selva, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Peru akkurat nå er {city} med {value} °C. Fra den nordlige ørkenkysten til Amazonas' selva viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Peru akkurat nå — ved den nordlige kysten eller i Amazonas? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lima, Piura, Trujillo, Iquitos med flere etter temperatur."
+  },
+  "heatwave-philippines": {
+    "title": "Hetebølge i Filippinene — sanntidstemperaturer",
+    "label": "Filippinene",
+    "metaTitle": "Hetebølge i Filippinene — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Filippinene: de varmeste byene over Luzon, Visayas og Mindanao, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Filippinene akkurat nå er {city} med {value} °C. Over de sentrale Luzon-slettene, Visayas og Mindanao lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Filippinene nå — Luzon-slettene eller Mindanao? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manila, Tuguegarao, Cebu, Davao og flere etter temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Hetebølge i Portugal — sanntidstemperaturer",
+    "label": "Portugal",
+    "metaTitle": "Hetebølge i Portugal — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Portugal: de varmeste byene fra Alentejo-slettene til Algarve og innlandet, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Toppen av lista i Portugal holdes nå av {city} med {value} °C. Fra de solstekte Alentejo-slettene til Algarve og innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Portugal nå — innlandet i Alentejo eller Algarve? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Lisboa, Évora, Beja, Faro og flere etter temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Hetebølge i Qatar — sanntidstemperaturer",
+    "label": "Qatar",
+    "metaTitle": "Hetebølge i Qatar — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Qatar: de varmeste byene på Gulf-halvøya, fra Doha til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Varmest i Qatar er for øyeblikket {city} med {value} °C. Fra Doha ved Gulf-kysten til det tørre innlandet lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Qatar nå — den fuktige Gulf-kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Doha, Al Rayyan, Al Wakrah og flere etter temperatur."
+  },
+  "heatwave-russia": {
+    "title": "Hetebølge i Russland — sanntidstemperaturer",
+    "label": "Russland",
+    "metaTitle": "Hetebølge i Russland — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Russland: de heteste byene fra den sørlige steppen ved Volga og Don til innlandet, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Russland akkurat nå er {city} med {value} °C. Fra den sørlige steppen langs Volga og Don til det kontinentale innlandet viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Russland akkurat nå — på den sørlige steppen eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Moskva, Volgograd, Rostov ved Don, Astrakhan med flere etter temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hetebølge i Saudi-Arabia — sanntidstemperaturer",
+    "label": "Saudi-Arabia",
+    "metaTitle": "Hetebølge i Saudi-Arabia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Saudi-Arabia: de varmeste byene fra Rødehavskysten over den arabiske ørkenen til Riyadh, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå topper {city} listen i Saudi-Arabia med {value} °C. Fra kysten ved Rødehavet over den arabiske ørkenen til Riyadh samler denne sanntidsrangeringen kongerikets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Saudi-Arabia nå — kysten ved Rødehavet eller det tørre innlandet? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Riyadh, Jidda, Mekka og flere etter temperatur."
+  },
+  "heatwave-south-africa": {
+    "title": "Hetebølge i Sør-Afrika — sanntidstemperaturer",
+    "label": "Sør-Afrika",
+    "metaTitle": "Hetebølge i Sør-Afrika — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Sør-Afrika: de heteste byene fra Northern Cape og Limpopos lavland til Highveld-platået, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Sør-Afrika akkurat nå er {city} med {value} °C. Fra Northern Cape og Limpopos lavland til Highveld-platået viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Sør-Afrika akkurat nå — i Northern Cape eller i Limpopos lavland? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Johannesburg, Pretoria, Durban, Polokwane med flere etter temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Hetebølge i Spania — sanntidstemperaturer",
+    "label": "Spania",
+    "metaTitle": "Hetebølge i Spania — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Spania: de varmeste byene fra Guadalquivir-dalen i Andalusia til den sentrale mesetaen, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Nå er {city} det varmeste stedet i Spania med {value} °C. Fra Guadalquivir-dalen i Andalusia — blant Europas heteste kroker — til den sentrale mesetaen samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Spania nå — Guadalquivir-dalen i Andalusia eller den sentrale høysletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Córdoba, Madrid og flere etter temperatur."
   },
   "heatwave-switzerland": {
     "title": "Hetebølge i Sveits — sanntidstemperaturer",
@@ -151,12 +575,476 @@
     "leadCity": "Varmest i Sveits er akkurat nå {city} med {value} °C. Fra solstekte Ticino sør for Alpene til dalene langs Rhône og Rhinen samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
     "leadEmpty": "Hvor er det varmest i Sveits nå — Ticino sør for Alpene eller Rhône-dalen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Genève, Zürich, Basel, Lugano og flere etter temperatur."
   },
-  "heatwave-liechtenstein": {
-    "title": "Hetebølge i Liechtenstein — sanntidstemperaturer",
-    "label": "Liechtenstein",
-    "metaTitle": "Hetebølge i Liechtenstein — sanntidstemperaturer",
-    "metaDesc": "Live varmeoversikt for Liechtenstein: hvor varmt det blir i den alpine Rhindalen, fra Vaduz til Schaan, oppdatert hver time.",
-    "leadCity": "Akkurat nå er {city} det varmeste stedet i Liechtenstein med {value} °C. I den lune alpine Rhindalen følger denne sanntidsrangeringen fyrstedømmets {count} varmeste steder, oppdatert hver time.",
-    "leadEmpty": "Hvor varmt blir det i den alpine Rhindalen i Liechtenstein? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Vaduz, Schaan, Triesen og flere etter temperatur."
+  "heatwave-thailand": {
+    "title": "Hetebølge i Thailand — sanntidstemperaturer",
+    "label": "Thailand",
+    "metaTitle": "Hetebølge i Thailand — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Thailand: de varmeste byene fra sentralslettene til nord, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det varmeste stedet i Thailand akkurat nå er {city} med {value} °C. Fra sentralslettene til de nordlige dalene lister denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Thailand nå — sentralslettene eller nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bangkok, Nakhon Ratchasima, Udon Thani, Lampang og flere etter temperatur."
+  },
+  "heatwave-tunisia": {
+    "title": "Hetebølge i Tunisia — sanntidstemperaturer",
+    "label": "Tunisia",
+    "metaTitle": "Hetebølge i Tunisia — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for Tunisia: de varmeste byene fra middelhavskysten til den saharanske sør, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Akkurat nå leder {city} i Tunisia med {value} °C. Fra middelhavskysten til Saharas rand samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Tunisia nå — langs kysten eller i den saharanske sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tunis, Sfax, Sousse og flere etter temperatur."
+  },
+  "heatwave-turkey": {
+    "title": "Hetebølge i Tyrkia — sanntidstemperaturer",
+    "label": "Tyrkia",
+    "metaTitle": "Hetebølge i Tyrkia — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Tyrkia: de heteste byene fra det sørøstlige Anatolia-bassenget til Egeerhavet, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Tyrkia akkurat nå er {city} med {value} °C. Fra det sørøstlige Anatolia-bassenget til Egeerhavs- og Middelhavskysten viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Tyrkia akkurat nå — i sørøst eller ved Egeerhavet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Istanbul, Ankara, Izmir, Şanlıurfa med flere etter temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Hetebølge i De forente arabiske emirater — sanntidstemperaturer",
+    "label": "De forente arabiske emirater",
+    "metaTitle": "Hetebølge i Emiratene — de varmeste byene i sanntid",
+    "metaDesc": "Live varmerangering for De forente arabiske emirater: de varmeste byene fra Gulf-kysten til ørkenens indre, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "For øyeblikket topper {city} listen i Emiratene med {value} °C. Fra den fuktige Gulf-kysten til det tørre innlandet samler denne sanntidsrangeringen landets {count} varmeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Emiratene nå — den fuktige kysten eller ørkenens indre? Så snart målingene foreligger, sorterer denne sanntidsrangeringen Dubai, Abu Dhabi, Sharjah, Al Ain og flere etter temperatur."
+  },
+  "heatwave-uk": {
+    "title": "Hetebølge i Storbritannia — sanntidstemperaturer",
+    "label": "Storbritannia",
+    "metaTitle": "Hetebølge i Storbritannia — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Storbritannia: de heteste byene fra Sørøst-England og nordover, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Storbritannia akkurat nå er {city} med {value} °C. Fra Sørøst-England — der den britiske varmen topper seg — og nordover i landet viser denne sanntidsrangeringen de {count} heteste byene, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Storbritannia akkurat nå — i sørøst eller i Midlands? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen London, Birmingham, Manchester, Cardiff med flere etter temperatur."
+  },
+  "heatwave-usa": {
+    "title": "Hetebølge i USA — sanntidstemperaturer",
+    "label": "USA",
+    "metaTitle": "Hetebølge i USA — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for USA: de heteste byene fra ørkenene i sørvest til de sørlige slettene, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i USA akkurat nå er {city} med {value} °C. Fra ørkenene i sørvest og Death Valley til de sørlige slettene viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i USA akkurat nå — i ørkenene i sørvest eller på de sørlige slettene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Phoenix, Las Vegas, Dallas, Sacramento med flere etter temperatur."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Hetebølge i Zimbabwe — sanntidstemperaturer",
+    "label": "Zimbabwe",
+    "metaTitle": "Hetebølge i Zimbabwe — de heteste byene live",
+    "metaDesc": "Sanntids varmerangering for Zimbabwe: de heteste byene fra Zambezi-dalens lavland til Highveld, sortert etter temperatur og oppdatert hver time.",
+    "leadCity": "Det heteste stedet i Zimbabwe akkurat nå er {city} med {value} °C. Fra Zambezi-dalen og det sørlige lavlandet opp til Highveld viser denne sanntidsrangeringen landets {count} heteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er det varmest i Zimbabwe akkurat nå — i Zambezis lavland eller på Highveld? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Harare, Bulawayo, Mutare med flere etter temperatur."
+  },
+  "heavy-rain-brazil": {
+    "title": "Kraftig regn i Brasil — sanntidssporing",
+    "label": "Brasil",
+    "metaTitle": "Kraftig regn i Brasil — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for Brasil: hvor de tropiske regnskyllene er kraftigst akkurat nå, fra Amazonas til sørkysten, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet i Brasil akkurat nå faller i {city}, med {value} mm i varselvinduet. Fra Amazonasbassenget til den regnvåte sørkysten viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst i Brasil akkurat nå — i Amazonas eller på sørkysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Belém, Manaus, Rio de Janeiro, Blumenau med flere etter nedbør."
+  },
+  "heavy-rain-india": {
+    "title": "Kraftig regn i India — sanntidssporing",
+    "label": "India",
+    "metaTitle": "Kraftig regn i India — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for India: hvor monsunen høljer ned akkurat nå, fra Vest-Ghatene til nordøst, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet i India akkurat nå faller i {city}, med {value} mm i varselvinduet. Fra Vest-Ghatene til det monsunvåte nordøst viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst i India akkurat nå — i Vest-Ghatene eller i nordøst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mumbai, Kochi, Guwahati, Kolkata med flere etter nedbør."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Kraftig regn i Indonesia — sanntidssporing",
+    "label": "Indonesia",
+    "metaTitle": "Kraftig regn i Indonesia — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for Indonesia: hvor de tropiske regnskyllene er kraftigst akkurat nå over Java, Sumatra og videre, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet i Indonesia akkurat nå faller i {city}, med {value} mm i varselvinduet. Over Java, Sumatra og øyrikets tropiske belte viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst i Indonesia akkurat nå — på Java eller Sumatra? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jakarta, Bandung, Medan, Surabaya med flere etter nedbør."
+  },
+  "heavy-rain-japan": {
+    "title": "Kraftig regn i Japan — sanntidssporing",
+    "label": "Japan",
+    "metaTitle": "Kraftig regn i Japan — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for Japan: hvor baiu-fronten og tyfonregnet er kraftigst akkurat nå, fra Kyushu og nordover, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet i Japan akkurat nå faller i {city}, med {value} mm i varselvinduet. Når baiu-regnfronten og passerende tyfoner gjennombløter øygruppen, viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst i Japan akkurat nå — på Kyushu eller ved Stillehavskysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Fukuoka, Kagoshima med flere etter nedbør."
+  },
+  "heavy-rain-philippines": {
+    "title": "Kraftig regn på Filippinene — sanntidssporing",
+    "label": "Filippinene",
+    "metaTitle": "Kraftig regn på Filippinene — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for Filippinene: hvor monsun- og tyfonregnet er kraftigst akkurat nå over øyene, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet på Filippinene akkurat nå faller i {city}, med {value} mm i varselvinduet. Når habagat-monsunen og passerende tyfoner gjennombløter øyene, viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst på Filippinene akkurat nå — på Luzon eller i Visayas? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Manila, Baguio, Cebu, Davao med flere etter nedbør."
+  },
+  "heavy-rain-uk": {
+    "title": "Kraftig regn i Storbritannia — sanntidssporing",
+    "label": "Storbritannia",
+    "metaTitle": "Kraftig regn i Storbritannia — hvor det høljer ned live",
+    "metaDesc": "Sanntids regnrangering for Storbritannia: hvor atlantiske fronter slipper mest regn akkurat nå, fra åsene i vest og østover, oppdatert hver time.",
+    "leadCity": "Det kraftigste regnet i Storbritannia akkurat nå faller i {city}, med {value} mm i varselvinduet. Når atlantiske fronter tårner seg opp mot åsene i vest, viser denne sanntidsrangeringen landets {count} våteste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor er regnet kraftigst i Storbritannia akkurat nå — i åsene i vest eller i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Cardiff, Manchester, Glasgow, Belfast med flere etter nedbør."
+  },
+  "mugginess-india": {
+    "title": "Lummer luft i India — sanntids fuktighetsrangering",
+    "label": "India",
+    "metaTitle": "Lummer luft i India — hvor luften er mest trykkende i sanntid",
+    "metaDesc": "Sanntids rangering av lummer luft i India: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, langs kystene og på Ganges-sletta, oppdatert hver time.",
+    "leadCity": "Det lummerste stedet i India akkurat nå er {city}, med et duggpunkt på {value} °C. Gjennom monsunfukten langs kystene og på Ganges-sletta lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
+    "leadEmpty": "Hvor er det lummerst i India nå — kystene eller Ganges-sletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Mumbai, Kolkata, Chennai, Kochi og flere etter duggpunkt."
+  },
+  "mugginess-japan": {
+    "title": "Lummer luft i Japan — sanntids fuktighetsrangering",
+    "label": "Japan",
+    "metaTitle": "Lummer luft i Japan — hvor luften er mest trykkende i sanntid",
+    "metaDesc": "Sanntids rangering av lummer luft i Japan: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, oppdatert hver time.",
+    "leadCity": "Det lummerste stedet i Japan akkurat nå er {city}, med et duggpunkt på {value} °C. Gjennom den klamme japanske sommeren lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
+    "leadEmpty": "Hvor er det lummerst i Japan nå — Kanto-sletta eller vest i landet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere etter duggpunkt."
+  },
+  "mugginess-thailand": {
+    "title": "Lummer luft i Thailand — sanntids fuktighetsrangering",
+    "label": "Thailand",
+    "metaTitle": "Lummer luft i Thailand — hvor luften er mest trykkende i sanntid",
+    "metaDesc": "Sanntids rangering av lummer luft i Thailand: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, fra Bangkok til sør, oppdatert hver time.",
+    "leadCity": "Det lummerste stedet i Thailand akkurat nå er {city}, med et duggpunkt på {value} °C. I den klamme tropeluften fra Bangkok til sør lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
+    "leadEmpty": "Hvor er det lummerst i Thailand nå — Bangkok eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bangkok, Nonthaburi, Hat Yai, Pattaya og flere etter duggpunkt."
+  },
+  "mugginess-usa": {
+    "title": "Lummer luft i USA — sanntids fuktighetsrangering",
+    "label": "USA",
+    "metaTitle": "Lummer luft i USA — hvor luften er mest trykkende i sanntid",
+    "metaDesc": "Sanntids rangering av lummer luft i USA: hvor luften føles mest trykkende akkurat nå, målt ved duggpunkt, fra Gulf-kysten og utover, oppdatert hver time.",
+    "leadCity": "Det lummerste stedet i USA akkurat nå er {city}, med et duggpunkt på {value} °C. Fra kysten ved Mexicogolfen til det fuktige Midtvesten lister denne sanntidsrangeringen de {count} byene der luften er mest trykkende, oppdatert hver time.",
+    "leadEmpty": "Hvor er det lummerst i USA nå — Gulf-kysten eller Midtvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Houston, New Orleans, Miami, Chicago og flere etter duggpunkt."
+  },
+  "pollen-france": {
+    "title": "Pollen i Frankrike — sanntids allergirangering",
+    "label": "Frankrike",
+    "metaTitle": "Pollen i Frankrike — hvor nivået er høyest live",
+    "metaDesc": "Sanntids pollenrangering for Frankrike: hvor allergibelastningen er høyest akkurat nå, fra Rhône-dalen og utover, oppdatert hver time.",
+    "leadCity": "Høyest pollenbelastning i Frankrike akkurat nå er i {city}, med {value} korn/m³. Fra Rhône-dalen til sørvest viser denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
+    "leadEmpty": "Hvor er pollenet verst i Frankrike akkurat nå — i Rhône-dalen eller i sørvest? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Lyon, Bordeaux, Toulouse, Paris med flere etter pollennivå."
+  },
+  "pollen-japan": {
+    "title": "Pollen i Japan — sanntids allergirangering",
+    "label": "Japan",
+    "metaTitle": "Pollen i Japan — hvor pollentallet er høyest i sanntid",
+    "metaDesc": "Sanntids pollenrangering for Japan: hvor belastningen for høysnue er størst akkurat nå, mens seder- og sypresspollen når toppen, oppdatert hver time.",
+    "leadCity": "Den høyeste pollenbelastningen i Japan akkurat nå er i {city}, på {value} korn/m³. Mens sugi- (seder) og hinoki-pollen (sypress) feier over landet, lister denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
+    "leadEmpty": "Hvor er pollenplagen verst i Japan nå — Kanto eller vest i landet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tokyo, Osaka, Nagoya, Fukuoka og flere etter pollental."
+  },
+  "pollen-uk": {
+    "title": "Pollen i Storbritannia — sanntids allergirangering",
+    "label": "Storbritannia",
+    "metaTitle": "Pollen i Storbritannia — hvor pollentallet er høyest i sanntid",
+    "metaDesc": "Sanntids pollenrangering for Storbritannia: hvor pollenbelastningen for høysnue er størst akkurat nå, oppdatert hver time.",
+    "leadCity": "Den høyeste pollenbelastningen i Storbritannia akkurat nå er i {city}, på {value} korn/m³. Mens gresspollen når toppen over hele landet, lister denne sanntidsrangeringen de {count} byene med verst høysnueplage, oppdatert hver time.",
+    "leadEmpty": "Hvor er pollenplagen verst i Storbritannia nå — i sør eller i Midlands? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen London, Birmingham, Bristol, Nottingham og flere etter pollental."
+  },
+  "pollen-usa": {
+    "title": "Pollen i USA — sanntids allergirangering",
+    "label": "USA",
+    "metaTitle": "Pollen i USA — hvor pollentallet er høyest i sanntid",
+    "metaDesc": "Sanntids pollenrangering for USA: hvor allergibelastningen er størst akkurat nå, fra Sør til Midtvesten, oppdatert hver time.",
+    "leadCity": "Den høyeste pollenbelastningen i USA akkurat nå er i {city}, på {value} korn/m³. Mens tre-, gress- og ambrosiapollen når toppen fra Sør til Midtvesten, lister denne sanntidsrangeringen de {count} byene med verst pollen, oppdatert hver time.",
+    "leadEmpty": "Hvor er pollenplagen verst i USA nå — Sør eller Midtvesten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Atlanta, Dallas, Houston, Kansas City og flere etter pollental."
+  },
+  "sea-temperature-croatia": {
+    "title": "Sjøtemperatur i Kroatia — sanntidsrangering",
+    "label": "Kroatia",
+    "metaTitle": "Sjøtemperatur i Kroatia — det varmeste badevannet i sanntid",
+    "metaDesc": "Sanntids sjøtemperaturrangering for Kroatia: hvor badevannet i Adriaterhavet er varmest akkurat nå, fra Istria til Dalmatia, oppdatert hver time.",
+    "leadCity": "Det varmeste badevannet i Kroatia akkurat nå er ved {city}, på {value}°C. Langs Adriaterhavet fra Istria til Dalmatia lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
+    "leadEmpty": "Hvor er sjøen varmest i Kroatia nå — Istria eller Dalmatia? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Split, Dubrovnik, Zadar, Rijeka og flere etter sjøtemperatur."
+  },
+  "sea-temperature-greece": {
+    "title": "Sjøtemperatur i Hellas — sanntidsrangering",
+    "label": "Hellas",
+    "metaTitle": "Sjøtemperatur i Hellas — det varmeste badevannet i sanntid",
+    "metaDesc": "Sanntids sjøtemperaturrangering for Hellas: hvor badevannet er varmest akkurat nå, over Egeerhavet og Det joniske hav, oppdatert hver time.",
+    "leadCity": "Det varmeste badevannet i Hellas akkurat nå er ved {city}, på {value}°C. Over Egeerhavet og de joniske øyene lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
+    "leadEmpty": "Hvor er sjøen varmest i Hellas nå — Egeerhavet eller Det joniske hav? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Thessaloniki, Heraklion, Rhodos og flere etter sjøtemperatur."
+  },
+  "sea-temperature-italy": {
+    "title": "Sjøtemperatur i Italia — sanntidsrangering",
+    "label": "Italia",
+    "metaTitle": "Sjøtemperatur i Italia — det varmeste badevannet i sanntid",
+    "metaDesc": "Sanntids sjøtemperaturrangering for Italia: hvor badevannet er varmest akkurat nå, fra Adriaterhavet til Sicilia og Sardinia, oppdatert hver time.",
+    "leadCity": "Det varmeste badevannet i Italia akkurat nå er ved {city}, på {value}°C. Fra Adriaterhavet til kystene av Sicilia og Sardinia lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
+    "leadEmpty": "Hvor er sjøen varmest i Italia nå — Adriaterhavet eller rundt øyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Napoli, Palermo, Bari, Cagliari og flere etter sjøtemperatur."
+  },
+  "sea-temperature-spain": {
+    "title": "Sjøtemperatur i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Sjøtemperatur i Spania — det varmeste badevannet i sanntid",
+    "metaDesc": "Sanntids sjøtemperaturrangering for Spania: hvor badevannet er varmest akkurat nå, fra Middelhavet til Kanariøyene, oppdatert hver time.",
+    "leadCity": "Det varmeste badevannet i Spania akkurat nå er ved {city}, på {value}°C. Fra middelhavskysten til Kanariøyene lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
+    "leadEmpty": "Hvor er sjøen varmest i Spania nå — Middelhavet eller Kanariøyene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Málaga, Valencia, Palma, Las Palmas og flere etter sjøtemperatur."
+  },
+  "sea-temperature-turkey": {
+    "title": "Sjøtemperatur i Tyrkia — sanntidsrangering",
+    "label": "Tyrkia",
+    "metaTitle": "Sjøtemperatur i Tyrkia — det varmeste badevannet i sanntid",
+    "metaDesc": "Sanntids sjøtemperaturrangering for Tyrkia: hvor badevannet er varmest akkurat nå, fra Egeerhavet til middelhavskysten, oppdatert hver time.",
+    "leadCity": "Det varmeste badevannet i Tyrkia akkurat nå er ved {city}, på {value}°C. Langs Egeerhavet og den turkise middelhavskysten lister denne sanntidsrangeringen de {count} kyststedene med varmest sjø, oppdatert hver time.",
+    "leadEmpty": "Hvor er sjøen varmest i Tyrkia nå — Egeerhavet eller middelhavskysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Antalya, Izmir, Bodrum, Mersin og flere etter sjøtemperatur."
+  },
+  "snow-austria": {
+    "title": "Nysnø i Østerrike — sanntidsrangering",
+    "label": "Østerrike",
+    "metaTitle": "Nysnø i Østerrike — de snørikeste stedene live",
+    "metaDesc": "Sanntids snørangering for Østerrike: hvor det faller mest nysnø akkurat nå over Tirol og Alpene, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Østerrike akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra Arlberg og Tirol til Tauern viser denne sanntidsrangeringen landets {count} snørikeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor får Østerrike mest snø akkurat nå — i Arlberg eller Tauern? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Innsbruck, St. Anton, Sölden, Lienz med flere etter nysnø."
+  },
+  "snow-canada": {
+    "title": "Nysnø i Canada — sanntidsrangering",
+    "label": "Canada",
+    "metaTitle": "Nysnø i Canada — de snørikeste byene live",
+    "metaDesc": "Sanntids snørangering for Canada: hvor det faller mest nysnø akkurat nå, fra Rocky Mountains til snøbeltet i Québec, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Canada akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra Rocky Mountains i British Columbia til snøbeltet i Québec viser denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor får Canada mest snø akkurat nå — i Rocky Mountains eller i snøbeltet i Québec? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Québec by, St. John's, Sudbury, Whistler med flere etter nysnø."
+  },
+  "snow-finland": {
+    "title": "Nysnø i Finland — sanntidsrangering",
+    "label": "Finland",
+    "metaTitle": "Nysnø i Finland — de snørikeste tettstedene live",
+    "metaDesc": "Sanntids snørangering for Finland: hvor det faller mest nysnø akkurat nå, fra Lappland og sørover, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Finland akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra fjellene i Lappland og sørover viser denne sanntidsrangeringen landets {count} snørikeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor får Finland mest snø akkurat nå — i Lappland eller i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Levi, Kuusamo, Rovaniemi, Kajaani med flere etter nysnø."
+  },
+  "snow-japan": {
+    "title": "Nysnø i Japan — sanntidsrangering",
+    "label": "Japan",
+    "metaTitle": "Nysnø i Japan — de snørikeste byene live",
+    "metaDesc": "Sanntids snørangering for Japan: hvor det faller mest nysnø akkurat nå, fra Hokkaido til kysten mot Japanhavet, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Japan akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra Hokkaidos pudder til snøbeltet mot Japanhavet viser denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor får Japan mest snø akkurat nå — Hokkaido eller kysten mot Japanhavet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sapporo, Aomori, Niigata, Nagano med flere etter nysnø."
+  },
+  "snow-norway": {
+    "title": "Nysnø i Norge — sanntidsrangering",
+    "label": "Norge",
+    "metaTitle": "Nysnø i Norge — de snørikeste tettstedene live",
+    "metaDesc": "Sanntids snørangering for Norge: hvor det faller mest nysnø akkurat nå, fra fjellene i vest til det høye nord, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Norge akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra fjellene i vest til det høye nord viser denne sanntidsrangeringen landets {count} snørikeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor får Norge mest snø akkurat nå — i fjellene eller i nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros med flere etter nysnø."
+  },
+  "snow-russia": {
+    "title": "Nysnø i Russland — sanntidsrangering",
+    "label": "Russland",
+    "metaTitle": "Nysnø i Russland — de snørikeste byene i sanntid",
+    "metaDesc": "Sanntids snørangering for Russland: hvor det faller mest nysnø akkurat nå, fra den europeiske sletta til Sibir, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Russland akkurat nå er ved {city}, med {value} cm ventet den kommende uken. Fra den europeiske sletta til Ural og Sibir lister denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor kommer det mest snø i Russland nå — den europeiske sletta eller Sibir? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Moskva, Jekaterinburg, Novosibirsk, Murmansk og flere etter nysnø."
+  },
+  "snow-sweden": {
+    "title": "Nysnø i Sverige — sanntidsrangering",
+    "label": "Sverige",
+    "metaTitle": "Nysnø i Sverige — de snørikeste tettstedene live",
+    "metaDesc": "Sanntids snørangering for Sverige: hvor det faller mest nysnø akkurat nå, fra Norrlands fjell til sør, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Sverige akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Fra Norrlands fjell og sørover viser denne sanntidsrangeringen landets {count} snørikeste tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor får Sverige mest snø akkurat nå — i Norrlands fjell eller i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Kiruna, Östersund, Åre, Umeå med flere etter nysnø."
+  },
+  "snow-switzerland": {
+    "title": "Nysnø i Sveits — sanntidsrangering",
+    "label": "Sveits",
+    "metaTitle": "Nysnø i Sveits — de snørikeste stedene live",
+    "metaDesc": "Sanntids snørangering for Sveits: hvor det faller mest nysnø akkurat nå over Alpene, oppdatert hver time.",
+    "leadCity": "Mest nysnø i Sveits akkurat nå faller i {city}, med {value} cm ventet den kommende uka. Over de sveitsiske Alpene fra Valais til Graubünden viser denne sanntidsrangeringen landets {count} snørikeste steder, oppdatert hver time.",
+    "leadEmpty": "Hvor får Sveits mest snø akkurat nå — i Valais eller Graubünden? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Davos, Zermatt, St. Moritz, Andermatt med flere etter nysnø."
+  },
+  "snow-usa": {
+    "title": "Nysnø i USA — sanntidsrangering",
+    "label": "USA",
+    "metaTitle": "Nysnø i USA — de snørikeste byene i sanntid",
+    "metaDesc": "Sanntids snørangering for USA: hvor det faller mest nysnø akkurat nå, fra Rocky Mountains til snøbeltet ved De store sjøer, oppdatert hver time.",
+    "leadCity": "Mest nysnø i USA akkurat nå er ved {city}, med {value} cm ventet den kommende uken. Fra Rocky Mountains i Colorado til snøbeltet ved De store sjøer lister denne sanntidsrangeringen landets {count} snørikeste byer, oppdatert hver time.",
+    "leadEmpty": "Hvor kommer det mest snø i USA nå — Rocky Mountains eller snøbeltet ved De store sjøer? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Denver, Buffalo, Syracuse, Salt Lake City og flere etter nysnø."
+  },
+  "storm-australia": {
+    "title": "Storm i Australia — sanntids vind og regn",
+    "label": "Australia",
+    "metaTitle": "Storm i Australia — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Australia: de mest vindfulle byene mens østkystlavtrykk og tropiske sykloner trekker gjennom, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Australia akkurat nå er {city} med {value} km/t. Mens østkystlavtrykk og tropiske sykloner trekker gjennom, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Australia nå — den tropiske nord eller sørkysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Cairns, Darwin, Melbourne, Hobart og flere etter vindstyrke."
+  },
+  "storm-france": {
+    "title": "Stormer i Frankrike — vind og regn live",
+    "label": "Frankrike",
+    "metaTitle": "Stormer i Frankrike — de mest vindutsatte byene live",
+    "metaDesc": "Sanntids vindrangering for Frankrike: de mest vindutsatte byene fra Atlanterhavskysten til mistralkorridoren i Rhône, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet i Frankrike akkurat nå er {city} med {value} km/t. Fra Atlanterhavskysten til mistralkorridoren i Rhône-dalen viser denne sanntidsrangeringen landets {count} mest vindutsatte byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Frankrike akkurat nå — ved Atlanterhavskysten eller i mistralen i sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Brest, Marseille, Nantes, Lille med flere etter vindstyrke."
+  },
+  "storm-greece": {
+    "title": "Storm i Hellas — sanntids vind og regn",
+    "label": "Hellas",
+    "metaTitle": "Storm i Hellas — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Hellas: de mest vindfulle byene mens meltemien raser over Egeerhavet, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Hellas akkurat nå er {city} med {value} km/t. Mens meltemien raser over Egeerhavet og Kykladene, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Hellas nå — øyene i Egeerhavet eller fastlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Athen, Mykonos, Heraklion, Rhodos og flere etter vindstyrke."
+  },
+  "storm-iceland": {
+    "title": "Stormer på Island — vind og regn live",
+    "label": "Island",
+    "metaTitle": "Stormer på Island — de mest vindutsatte tettstedene live",
+    "metaDesc": "Sanntids vindrangering for Island: de mest vindutsatte tettstedene når dype nordatlantiske lavtrykk hamrer mot kyster og høyland, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet på Island akkurat nå er {city} med {value} km/t. Når dype nordatlantiske lavtrykk hamrer mot kyster og høyland, viser denne sanntidsrangeringen landets {count} mest vindutsatte tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det på Island akkurat nå — på den værharde sørkysten eller i høylandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Reykjavík, Akureyri, Vík, Höfn med flere etter vindstyrke."
+  },
+  "storm-ireland": {
+    "title": "Stormer i Irland — vind og regn live",
+    "label": "Irland",
+    "metaTitle": "Stormer i Irland — de mest vindutsatte byene live",
+    "metaDesc": "Sanntids vindrangering for Irland: de mest vindutsatte byene og tettstedene når atlantiske fronter ruller inn fra vestkysten, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet i Irland akkurat nå er {city} med {value} km/t. Når atlantiske fronter ruller inn fra vestkysten, viser denne sanntidsrangeringen landets {count} mest vindutsatte byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Irland akkurat nå — i det atlantiske vest eller i øst? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Galway, Cork, Limerick, Dublin med flere etter vindstyrke."
+  },
+  "storm-italy": {
+    "title": "Storm i Italia — sanntids vind og regn",
+    "label": "Italia",
+    "metaTitle": "Storm i Italia — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Italia: de mest vindfulle byene fra Liguriakysten til sør, mens tramontana og libeccio blåser, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Italia akkurat nå er {city} med {value} km/t. Mens tramontana og libeccio feier fra Liguriakysten til sør, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Italia nå — nordvestkysten eller sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Genova, Trieste, Cagliari, Bari og flere etter vindstyrke."
+  },
+  "storm-japan": {
+    "title": "Stormer og tyfoner i Japan — sanntids vind og regn",
+    "label": "Japan",
+    "metaTitle": "Storm i Japan — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Japan: de mest vindfulle byene mens tyfoner og sesongfronter trekker opp langs øyriket, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Japan akkurat nå er {city} med {value} km/t. Mens tyfoner og sesongfronter trekker opp langs øyriket, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Japan nå — Okinawa og Kyushu eller Stillehavskysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Naha, Kagoshima, Tokyo, Osaka og flere etter vindstyrke."
+  },
+  "storm-netherlands": {
+    "title": "Stormer i Nederland — vind og regn live",
+    "label": "Nederland",
+    "metaTitle": "Stormer i Nederland — de mest vindutsatte byene live",
+    "metaDesc": "Sanntids vindrangering for Nederland: de mest vindutsatte byene når nordsjøkuling presser inn over det flate, værharde lavlandet, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet i Nederland akkurat nå er {city} med {value} km/t. Når nordsjøkuling presser inn over det flate, værharde lavlandet, viser denne sanntidsrangeringen landets {count} mest vindutsatte byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Nederland akkurat nå — ved kysten eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Rotterdam, Haag, Amsterdam, Groningen med flere etter vindstyrke."
+  },
+  "storm-norway": {
+    "title": "Stormer i Norge — vind og regn live",
+    "label": "Norge",
+    "metaTitle": "Stormer i Norge — de mest vindutsatte tettstedene live",
+    "metaDesc": "Sanntids vindrangering for Norge: de mest vindutsatte tettstedene når atlantiske stormer slår inn mot vestkysten og fjellene, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet i Norge akkurat nå er {city} med {value} km/t. Når atlantiske stormer slår inn mot vestkysten og fjellene, viser denne sanntidsrangeringen landets {count} mest vindutsatte tettsteder, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Norge akkurat nå — på vestkysten eller i fjellene? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger med flere etter vindstyrke."
+  },
+  "storm-portugal": {
+    "title": "Storm i Portugal — sanntids vind og regn",
+    "label": "Portugal",
+    "metaTitle": "Storm i Portugal — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Portugal: de mest vindfulle byene mens atlantiske lavtrykk feier inn over kysten, fra nord til Algarve, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Portugal akkurat nå er {city} med {value} km/t. Mens atlantiske lavtrykk feier inn langs kysten fra nord til Algarve, lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Portugal nå — den atlantiske nordkysten eller Algarve? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Porto, Lisboa, Sagres, Faro og flere etter vindstyrke."
+  },
+  "storm-spain": {
+    "title": "Storm i Spania — sanntids vind og regn",
+    "label": "Spania",
+    "metaTitle": "Storm i Spania — de mest vindfulle byene i sanntid",
+    "metaDesc": "Sanntids vindrangering for Spania: de mest vindfulle byene fra det atlantiske nordvest til Gibraltarstredet og Middelhavet, oppdatert hver time.",
+    "leadCity": "Det mest vindfulle stedet i Spania akkurat nå er {city} med {value} km/t. Fra det atlantiske nordvest til vindtrakten ved Gibraltarstredet lister denne sanntidsrangeringen landets {count} mest vindfulle byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Spania nå — Galicia eller Gibraltarstredet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen A Coruña, Bilbao, Tarifa, Barcelona og flere etter vindstyrke."
+  },
+  "storm-uk": {
+    "title": "Stormer i Storbritannia — vind og regn live",
+    "label": "Storbritannia",
+    "metaTitle": "Stormer i Storbritannia — de mest vindutsatte byene live",
+    "metaDesc": "Sanntids vindrangering for Storbritannia: de mest vindutsatte byene når atlantiske lavtrykk feier inn, fra den værharde vestkysten og innover, oppdatert hver time.",
+    "leadCity": "Det mest vindutsatte stedet i Storbritannia akkurat nå er {city} med {value} km/t. Når atlantiske lavtrykk feier inn fra vest, viser denne sanntidsrangeringen landets {count} mest vindutsatte byer, oppdatert hver time.",
+    "leadEmpty": "Hvor stormfullt er det i Storbritannia akkurat nå — på den værharde vestkysten eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Glasgow, Belfast, Plymouth, Aberdeen med flere etter vindstyrke."
+  },
+  "sunshine-hours-australia": {
+    "title": "Sol i Australia — sanntidsrangering",
+    "label": "Australia",
+    "metaTitle": "Sol i Australia — de solrikeste byene i sanntid",
+    "metaDesc": "Sanntids solrangering for Australia: hvor solen har skint lengst i dag, fra innlandet til kystene, oppdatert hver time.",
+    "leadCity": "Det solrikeste stedet i Australia i dag er {city}, med {value} t sol. Fra det soltørre innlandet til kystene lister denne sanntidsrangeringen de {count} solrikeste byene i dag, oppdatert hver time.",
+    "leadEmpty": "Hvor er det mest sol i Australia i dag — innlandet eller kysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Perth, Adelaide, Alice Springs, Brisbane og flere etter soltimer."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Sol i Egypt — sanntidsrangering",
+    "label": "Egypt",
+    "metaTitle": "Sol i Egypt — de solrikeste byene i sanntid",
+    "metaDesc": "Sanntids solrangering for Egypt: hvor solen har skint lengst i dag, langs Nilen og over ørkenen, oppdatert hver time.",
+    "leadCity": "Det solrikeste stedet i Egypt i dag er {city}, med {value} t sol. Langs Nilen og over ørkenen omkring lister denne sanntidsrangeringen de {count} solrikeste byene i dag, oppdatert hver time.",
+    "leadEmpty": "Hvor er det mest sol i Egypt i dag — ørkenen eller kysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Aswan, Luxor, Kairo, Asyut og flere etter soltimer."
+  },
+  "sunshine-hours-spain": {
+    "title": "Sol i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Sol i Spania — de solrikeste byene i sanntid",
+    "metaDesc": "Sanntids solrangering for Spania: hvor solen har skint lengst i dag, fra Andalusia til den sentrale mesetaen, oppdatert hver time.",
+    "leadCity": "Det solrikeste stedet i Spania i dag er {city}, med {value} t sol. Fra Andalusia til den sentrale mesetaen lister denne sanntidsrangeringen de {count} solrikeste byene i dag, oppdatert hver time.",
+    "leadEmpty": "Hvor er det mest sol i Spania i dag — Andalusia eller sørøstkysten? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sevilla, Alicante, Murcia, Almería og flere etter soltimer."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropenetter i Italia — sanntidsrangering",
+    "label": "Italia",
+    "metaTitle": "Tropenetter i Italia — hvor nettene holder seg varmest i sanntid",
+    "metaDesc": "Sanntids rangering av tropenetter i Italia: hvor nattetemperaturen holder seg høyest akkurat nå, langs kystene og på Posletta, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Italia akkurat nå er i {city}, der laveste temperatur bare synker til {value} °C. Langs kystene og over den lumre Posletta lister denne sanntidsrangeringen de {count} stedene med de heteste nettene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Italia nå — kystene eller Posletta? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Roma, Napoli, Palermo, Milano og flere etter laveste nattetemperatur."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropenetter i Spania — sanntidsrangering",
+    "label": "Spania",
+    "metaTitle": "Tropenetter i Spania — hvor nettene holder seg varmest i sanntid",
+    "metaDesc": "Sanntids rangering av tropenetter i Spania: hvor nattetemperaturen holder seg høyest akkurat nå, fra middelhavskysten og utover, oppdatert hver time.",
+    "leadCity": "Den varmeste natten i Spania akkurat nå er i {city}, der laveste temperatur bare synker til {value} °C. Langs middelhavskysten og i byene i sør lister denne sanntidsrangeringen de {count} stedene med de heteste nettene, oppdatert hver time.",
+    "leadEmpty": "Hvor er nettene varmest i Spania nå — middelhavskysten eller Andalusia? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Barcelona, Valencia, Málaga, Palma og flere etter laveste nattetemperatur."
+  },
+  "uv-index-australia": {
+    "title": "UV-indeks i Australia — sanntidsrangering",
+    "label": "Australia",
+    "metaTitle": "UV-indeks i Australia — hvor sola er sterkest live",
+    "metaDesc": "Sanntids UV-rangering for Australia: hvor sola er sterkest akkurat nå, fra det tropiske nord til innlandet, oppdatert hver time.",
+    "leadCity": "Sterkest UV i Australia akkurat nå er i {city}, på UV {value}. Under den nådeløse australske sola, fra det tropiske nord til innlandet, viser denne sanntidsrangeringen de {count} byene med høyest UV, oppdatert hver time.",
+    "leadEmpty": "Hvor er UV-strålingen sterkest i Australia akkurat nå — i det tropiske nord eller i innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Darwin, Brisbane, Perth, Alice Springs med flere etter UV-indeks."
+  },
+  "uv-index-chile": {
+    "title": "UV-indeks i Chile — sanntidsrangering",
+    "label": "Chile",
+    "metaTitle": "UV-indeks i Chile — hvor solen er sterkest i sanntid",
+    "metaDesc": "Sanntids UV-rangering for Chile: hvor solen er sterkest akkurat nå — blant de høyeste UV-verdiene på jorden, fra Atacama og sørover — oppdatert hver time.",
+    "leadCity": "Den sterkeste UV-strålingen i Chile akkurat nå er i {city}, på UV {value}. Under den intense sola i Andes og Atacama — blant de høyeste UV-verdiene på jorden — lister denne sanntidsrangeringen de {count} stedene med høyest UV, oppdatert hver time.",
+    "leadEmpty": "Hvor er UV-strålingen sterkest i Chile nå — Atacama eller sentraldalen? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Antofagasta, Santiago, La Serena, Arica og flere etter UV-indeks."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV-indeks i New Zealand — sanntidsrangering",
+    "label": "New Zealand",
+    "metaTitle": "UV-indeks i New Zealand — hvor sola er sterkest live",
+    "metaDesc": "Sanntids UV-rangering for New Zealand: hvor sola er sterkest akkurat nå — blant verdens høyeste UV — oppdatert hver time.",
+    "leadCity": "Sterkest UV i New Zealand akkurat nå er i {city}, på UV {value}. Under noe av den klareste og mest intense sola på jorda viser denne sanntidsrangeringen de {count} stedene med høyest UV, oppdatert hver time.",
+    "leadEmpty": "Hvor er UV-strålingen sterkest i New Zealand akkurat nå — i nord eller i det alpine sør? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Auckland, Christchurch, Napier, Nelson med flere etter UV-indeks."
+  },
+  "uv-index-south-africa": {
+    "title": "UV-indeks i Sør-Afrika — sanntidsrangering",
+    "label": "Sør-Afrika",
+    "metaTitle": "UV-indeks i Sør-Afrika — hvor solen er sterkest i sanntid",
+    "metaDesc": "Sanntids UV-rangering for Sør-Afrika: hvor solen er sterkest akkurat nå, fra Highveld til Northern Cape, oppdatert hver time.",
+    "leadCity": "Den sterkeste UV-strålingen i Sør-Afrika akkurat nå er i {city}, på UV {value}. Under den høytliggende sola på Highveld og i Northern Cape lister denne sanntidsrangeringen de {count} stedene med høyest UV, oppdatert hver time.",
+    "leadEmpty": "Hvor er UV-strålingen sterkest i Sør-Afrika nå — Highveld eller Northern Cape? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Johannesburg, Pretoria, Bloemfontein, Upington og flere etter UV-indeks."
+  },
+  "wind-chill-canada": {
+    "title": "Vindavkjøling i Canada — sanntidsrangering",
+    "label": "Canada",
+    "metaTitle": "Vindavkjøling i Canada — hvor det føles kaldest i sanntid",
+    "metaDesc": "Sanntids rangering av vindavkjøling i Canada: hvor det føles kaldest akkurat nå når vinden regnes med, fra prærien til nord, oppdatert hver time.",
+    "leadCity": "Det føles kaldest i Canada akkurat nå ved {city}, en vindavkjøling på {value} °C. Med vinden regnet med over prærien og i nord lister denne sanntidsrangeringen de {count} stedene som føles kaldest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det kaldest i Canada nå — prærien eller nord? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Winnipeg, Regina, Edmonton, Yellowknife og flere etter vindavkjøling."
+  },
+  "wind-chill-finland": {
+    "title": "Vindavkjøling i Finland — sanntidsrangering",
+    "label": "Finland",
+    "metaTitle": "Vindavkjøling i Finland — hvor det føles kaldest i sanntid",
+    "metaDesc": "Sanntids rangering av vindavkjøling i Finland: hvor det føles kaldest akkurat nå når vinden regnes med, fra Lappland og sørover, oppdatert hver time.",
+    "leadCity": "Det føles kaldest i Finland akkurat nå ved {city}, en vindavkjøling på {value} °C. Med vinden regnet med fra Lappland og sørover lister denne sanntidsrangeringen de {count} stedene som føles kaldest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det kaldest i Finland nå — Lappland eller innlandet? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Sodankylä, Kuusamo, Rovaniemi, Kajaani og flere etter vindavkjøling."
+  },
+  "wind-chill-russia": {
+    "title": "Vindavkjøling i Russland — sanntidsrangering",
+    "label": "Russland",
+    "metaTitle": "Vindavkjøling i Russland — hvor det føles kaldest i sanntid",
+    "metaDesc": "Sanntids rangering av vindavkjøling i Russland: hvor det føles kaldest akkurat nå når vinden regnes med, fra Sibir til Ural, oppdatert hver time.",
+    "leadCity": "Det føles kaldest i Russland akkurat nå ved {city}, en vindavkjøling på {value} °C. Fra det indre av Sibir til Ural lister denne sanntidsrangeringen de {count} stedene som føles kaldest, oppdatert hver time.",
+    "leadEmpty": "Hvor føles det kaldest i Russland nå — Sibir eller Ural? Så snart målingene kommer inn, sorterer denne sanntidsrangeringen Jakutsk, Novosibirsk, Omsk, Tsjeljabinsk og flere etter vindavkjøling."
   }
 }
