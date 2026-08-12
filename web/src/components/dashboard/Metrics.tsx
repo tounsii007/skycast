@@ -475,7 +475,7 @@ function windColor(kmh: number): string {
  * glow marks the rim the wind comes from. Everything is speed-coloured and fully
  * gated on prefers-reduced-motion (static needle + dial, no drift/pulse).
  */
-function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { direction: number; speedKmh: number; color: string; hasGust: boolean; reduce: boolean }) {
+function WindCompass({ direction, speedKmh, color }: { direction: number; speedKmh: number; color: string }) {
   // Needle bearing as a spring-animated motion value bound to the SVG rotate()
   // attribute (rotate(angle 60 60) is reliable about the dial centre in every
   // browser, unlike CSS transform-origin on an SVG group).
@@ -488,21 +488,10 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
   // breathes a few degrees either side of the bearing (wider + a touch quicker in
   // stronger wind), keeping the dial alive even at a constant reading. The sprung
   // bearing + the sway are summed onto one rotate(). Gated on reduced-motion.
+  // #6.1: continuous needle micro-sway removed — a pure-ambience infinite loop layered on
+  // top of the (informative) direction spring. `sway` stays 0, so the needle still springs
+  // to and holds the real bearing; only the idle breathing is gone.
   const sway = useMotionValue(0);
-  useEffect(() => {
-    if (reduce) {
-      sway.set(0);
-      return;
-    }
-    const amp = Math.min(4.5, 1.4 + speedKmh / 16);
-    const controls = animate(sway, [-amp, amp], {
-      duration: Math.max(1.7, 4.2 - speedKmh / 22),
-      repeat: Infinity,
-      repeatType: "mirror",
-      ease: "easeInOut",
-    });
-    return () => controls.stop();
-  }, [speedKmh, reduce, sway]);
   const needleTransform = useTransform([dirMV, sway], ([d, w]) => `rotate(${(d as number) + (w as number)} 60 60)`);
 
   // Streaks flow TOWARD direction+180 (wind blows away from where it comes from);
@@ -510,7 +499,8 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
   // each streak along +x. Faster wind → shorter drift duration. Calm → no streaks.
   const flowAngle = direction + 90;
   const driftDur = Math.max(1.5, 6 - speedKmh / 12);
-  const streaks = reduce || speedKmh < 1.5 ? [] : [0, 1, 2, 3, 4];
+  // #6.1: ambient flowing streaks removed — 5 infinite line animations of pure decoration.
+  const streaks: number[] = [];
 
   return (
     <svg viewBox="0 0 120 120" className="absolute inset-0" aria-hidden="true">
@@ -534,20 +524,8 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
         </linearGradient>
       </defs>
 
-      {/* Gust pulse ring — only when gusts exceed the mean wind */}
-      {hasGust && !reduce && (
-        <motion.circle
-          cx="60"
-          cy="60"
-          r="50"
-          fill="none"
-          stroke={color}
-          strokeWidth="1.5"
-          style={{ transformOrigin: "60px 60px" }}
-          animate={{ scale: [0.9, 1.08], opacity: [0.55, 0] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
-        />
-      )}
+      {/* #6.1: gust pulse ring removed — an infinite scale/opacity pulse (pure ambience).
+          Gusts are still reported in the WindCard footer text. */}
 
       {/* Dial ring + 12 tick marks (cardinals slightly longer). Instrument lines use the
           theme-aware border/ink tokens so the dial stays legible on the light glass (the old
@@ -571,18 +549,8 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
         );
       })}
 
-      {/* Ambient radar scan — a soft wedge that orbits the dial continuously, so
-          the instrument always reads "live" even at a steady/low wind. */}
-      {!reduce && (
-        <motion.g
-          clipPath="url(#windDial)"
-          style={{ transformOrigin: "60px 60px" }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-        >
-          <path d="M60 60 L60 8 A52 52 0 0 1 96 23 Z" fill="url(#windSweep)" />
-        </motion.g>
-      )}
+      {/* #6.1: ambient radar-scan wedge removed — a continuously rotating decorative
+          element (infinite rAF). The dial + needle direction remain. */}
 
       {/* Flowing wind streaks (clipped to the dial) */}
       <g clipPath="url(#windDial)">
@@ -720,7 +688,7 @@ export function WindCard() {
         </div>
       </div>
       <div className="relative mt-3 grid size-[120px] place-items-center">
-        <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
+        <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} />
         <div className="relative text-center">
           <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${tint(color, 33)}` }}>
             <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />
