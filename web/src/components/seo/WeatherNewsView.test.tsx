@@ -373,6 +373,17 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-lang="es"');
     expect(html).toContain("data-ranking");
   });
+
+  it("scopes sub-national heat topics to their region via citiesInRegion (not the whole country)", async () => {
+    const es = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-andalusia", lang: "es" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("ES", "andalusia", 30); // English primary slug (native alt = fallback)
+    expect(es).toContain('data-topic="heatwave-andalusia"');
+    expect(es).toContain("data-ranking");
+    const jp = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-tokyo", lang: "ja" }));
+    expect(citiesInRegion).toHaveBeenCalledWith("JP", "tokyo", 30);
+    expect(jp).toContain('data-topic="heatwave-tokyo"');
+    expect(jp).toContain('data-lang="ja"');
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -632,5 +643,16 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
       const meta = await weatherNewsMetadata(slug, "en");
       expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
     }
+  });
+
+  it("advertises the sub-national heat topics (Sicily en+it, Tokyo en+ja, São Paulo en+pt, Rajasthan en)", async () => {
+    const si = await weatherNewsMetadata("heatwave-sicily", "en");
+    expect(Object.keys((si.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "it", "x-default"]);
+    const tk = await weatherNewsMetadata("heatwave-tokyo", "en");
+    expect(Object.keys((tk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "ja", "x-default"]);
+    const sp = await weatherNewsMetadata("heatwave-sao-paulo", "en");
+    expect(Object.keys((sp.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "pt", "x-default"]);
+    const rj = await weatherNewsMetadata("heatwave-rajasthan", "en");
+    expect(Object.keys((rj.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
   });
 });

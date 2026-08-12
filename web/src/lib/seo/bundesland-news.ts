@@ -5459,6 +5459,145 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Japan — HEAT rankings per prefecture (country "JP", REGIONAL, en+ja) ═════════
+  {
+    slug: "heatwave-tokyo", kind: "heat", country: "JP", regionSlug: "tokyo", regionEn: "Tokyo", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Tokyo — Live Temperatures",
+        label: "Tokyo",
+        metaTitle: "Heatwave in Tokyo — the hottest spots live",
+        metaDesc: "Live heat ranking for Tokyo: the hottest spots across the metropolis and the inland Tama area, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Tokyo right now is ${d.city} at ${round(d.value!)} °C. Across the metropolis and the inland Tama area, this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Tokyo hottest right now — the central wards or the Tama area? Once readings arrive, this live ranking sorts Nerima, Ōme, central Tokyo and more by temperature.",
+      },
+      ja: {
+        title: "東京の熱波——リアルタイム気温",
+        label: "東京",
+        metaTitle: "東京の熱波——最も暑い地点をライブで",
+        metaDesc: "東京のリアルタイム暑さランキング。都心から多摩地域まで、今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在東京で最も暑いのは${d.city}で、${round(d.value!)} °C です。都心から内陸の多摩地域まで、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま東京で最も暑いのは都心か、それとも多摩地域か——データが届き次第、練馬・青梅・都心などを気温順に並べます。",
+      },
+    },
+  },
+  {
+    slug: "heatwave-osaka", kind: "heat", country: "JP", regionSlug: "osaka", regionEn: "Osaka", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Osaka — Live Temperatures",
+        label: "Osaka",
+        metaTitle: "Heatwave in Osaka — the hottest spots live",
+        metaDesc: "Live heat ranking for Osaka: the hottest spots across the Osaka plain, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Osaka right now is ${d.city} at ${round(d.value!)} °C. Across the built-up Osaka plain, this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Osaka hottest right now — the city or the inland east? Once readings arrive, this live ranking sorts Osaka, Sakai, Hirakata, Toyonaka and more by temperature.",
+      },
+      ja: {
+        title: "大阪の熱波——リアルタイム気温",
+        label: "大阪",
+        metaTitle: "大阪の熱波——最も暑い地点をライブで",
+        metaDesc: "大阪のリアルタイム暑さランキング。大阪平野で今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在大阪で最も暑いのは${d.city}で、${round(d.value!)} °C です。市街地が広がる大阪平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま大阪で最も暑いのは市内か、それとも内陸の東部か——データが届き次第、大阪・堺・枚方・豊中などを気温順に並べます。",
+      },
+    },
+  },
+  {
+    slug: "heatwave-aichi", kind: "heat", country: "JP", regionSlug: "aichi", regionEn: "Aichi", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Aichi — Live Temperatures",
+        label: "Aichi",
+        metaTitle: "Heatwave in Aichi — the hottest spots live",
+        metaDesc: "Live heat ranking for Aichi: the hottest spots across the Nōbi plain around Nagoya, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Aichi right now is ${d.city} at ${round(d.value!)} °C. Across the Nōbi plain around Nagoya, this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Aichi hottest right now — the Nōbi plain or the east? Once readings arrive, this live ranking sorts Nagoya, Toyota, Okazaki, Ichinomiya and more by temperature.",
+      },
+      ja: {
+        title: "愛知の熱波——リアルタイム気温",
+        label: "愛知",
+        metaTitle: "愛知の熱波——最も暑い地点をライブで",
+        metaDesc: "愛知のリアルタイム暑さランキング。名古屋を含む濃尾平野で今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在愛知で最も暑いのは${d.city}で、${round(d.value!)} °C です。名古屋を含む濃尾平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま愛知で最も暑いのは濃尾平野か、それとも東部か——データが届き次第、名古屋・豊田・岡崎・一宮などを気温順に並べます。",
+      },
+    },
+  },
+  {
+    slug: "heatwave-saitama", kind: "heat", country: "JP", regionSlug: "saitama", regionEn: "Saitama", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Saitama — Live Temperatures",
+        label: "Saitama",
+        metaTitle: "Heatwave in Saitama — the hottest spots live",
+        metaDesc: "Live heat ranking for Saitama: the hottest spots around Kumagaya — where Japan's record was set — sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Saitama right now is ${d.city} at ${round(d.value!)} °C. Around Kumagaya — where Japan's all-time record was set — this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Saitama hottest right now — Kumagaya or the south? Once readings arrive, this live ranking sorts Kumagaya, Saitama, Kawagoe, Koshigaya and more by temperature.",
+      },
+      ja: {
+        title: "埼玉の熱波——リアルタイム気温",
+        label: "埼玉",
+        metaTitle: "埼玉の熱波——最も暑い地点をライブで",
+        metaDesc: "埼玉のリアルタイム暑さランキング。日本最高気温を記録した熊谷周辺で今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在埼玉で最も暑いのは${d.city}で、${round(d.value!)} °C です。日本の観測史上最高気温を記録した熊谷周辺で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま埼玉で最も暑いのは熊谷か、それとも南部か——データが届き次第、熊谷・さいたま・川越・越谷などを気温順に並べます。",
+      },
+    },
+  },
+  {
+    slug: "heatwave-gifu", kind: "heat", country: "JP", regionSlug: "gifu", regionEn: "Gifu", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Gifu — Live Temperatures",
+        label: "Gifu",
+        metaTitle: "Heatwave in Gifu — the hottest spots live",
+        metaDesc: "Live heat ranking for Gifu: the hottest spots around the Tajimi and Mino basins — among Japan's hottest — sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Gifu right now is ${d.city} at ${round(d.value!)} °C. Around the Tajimi and Mino basins — among Japan's hottest — this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Gifu hottest right now — the Tajimi basin or the plain? Once readings arrive, this live ranking sorts Tajimi, Gifu, Mino, Ōgaki and more by temperature.",
+      },
+      ja: {
+        title: "岐阜の熱波——リアルタイム気温",
+        label: "岐阜",
+        metaTitle: "岐阜の熱波——最も暑い地点をライブで",
+        metaDesc: "岐阜のリアルタイム暑さランキング。多治見や美濃など日本有数の高温地で今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在岐阜で最も暑いのは${d.city}で、${round(d.value!)} °C です。日本有数の高温地である多治見・美濃周辺で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま岐阜で最も暑いのは多治見盆地か、それとも平野部か——データが届き次第、多治見・岐阜・美濃・大垣などを気温順に並べます。",
+      },
+    },
+  },
+  {
+    slug: "heatwave-fukuoka", kind: "heat", country: "JP", regionSlug: "fukuoka", regionEn: "Fukuoka", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Fukuoka — Live Temperatures",
+        label: "Fukuoka",
+        metaTitle: "Heatwave in Fukuoka — the hottest spots live",
+        metaDesc: "Live heat ranking for Fukuoka: the hottest spots across the Chikushi plain of northern Kyushu, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Fukuoka right now is ${d.city} at ${round(d.value!)} °C. Across the Chikushi plain of northern Kyushu, this live ranking lists the ${d.count} hottest spots, updated hourly.`
+          : "Where is Fukuoka hottest right now — the Chikushi plain or the coast? Once readings arrive, this live ranking sorts Kurume, Fukuoka, Ōmuta, Iizuka and more by temperature.",
+      },
+      ja: {
+        title: "福岡の熱波——リアルタイム気温",
+        label: "福岡",
+        metaTitle: "福岡の熱波——最も暑い地点をライブで",
+        metaDesc: "福岡のリアルタイム暑さランキング。北部九州の筑紫平野で今どこが最も暑いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在福岡で最も暑いのは${d.city}で、${round(d.value!)} °C です。北部九州の筑紫平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
+          : "いま福岡で最も暑いのは筑紫平野か、それとも沿岸部か——データが届き次第、久留米・福岡・大牟田・飯塚などを気温順に並べます。",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
