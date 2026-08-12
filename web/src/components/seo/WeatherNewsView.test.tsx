@@ -311,6 +311,14 @@ describe("WeatherNewsView", () => {
     expect(html).toContain("data-ranking");
     expect(html).toContain("/weather-news/heatwave-france"); // storm↔heat twin cross-link in More news
   });
+
+  it("ranks whole-country rain via nowcast for the India heavy-rain topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heavy-rain-india", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("IN", 30);
+    expect(getNowcastDirect).toHaveBeenCalled(); // rain metric uses the nowcast helper
+    expect(html).toContain('data-topic="heavy-rain-india"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -490,5 +498,14 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
     const nl = await weatherNewsMetadata("storm-netherlands", "en");
     expect(Object.keys((nl.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "nl", "x-default"]);
+  });
+
+  it("advertises the heavy-rain topics (Japan en+ja, Brazil en+pt, UK en)", async () => {
+    const jp = await weatherNewsMetadata("heavy-rain-japan", "en");
+    expect(Object.keys((jp.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "ja", "x-default"]);
+    const br = await weatherNewsMetadata("heavy-rain-brazil", "en");
+    expect(Object.keys((br.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "pt", "x-default"]);
+    const uk = await weatherNewsMetadata("heavy-rain-uk", "en");
+    expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
   });
 });

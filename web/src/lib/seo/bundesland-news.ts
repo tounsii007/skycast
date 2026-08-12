@@ -72,7 +72,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -3273,6 +3273,114 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — whole-country HEAVY-RAIN ranking (country "IN", kind rain, en) ═══════
+  {
+    slug: "heavy-rain-india", kind: "rain", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in India — Live Tracker",
+        label: "India",
+        metaTitle: "Heavy rain in India — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for India: where the monsoon is pouring hardest right now, from the Western Ghats to the northeast, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in India right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. From the Western Ghats to the monsoon-soaked northeast, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is India's rain heaviest right now — the Western Ghats or the northeast? Once readings arrive, this live ranking sorts Mumbai, Kochi, Guwahati, Kolkata and more by rainfall.",
+      },
+    },
+  },
+  // ══ Indonesia — whole-country HEAVY-RAIN ranking (country "ID", kind rain, en) ═══
+  {
+    slug: "heavy-rain-indonesia", kind: "rain", country: "ID", wholeCountry: true, regionSlug: "indonesia", regionEn: "Indonesia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Indonesia — Live Tracker",
+        label: "Indonesia",
+        metaTitle: "Heavy rain in Indonesia — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for Indonesia: where tropical downpours are heaviest right now across Java, Sumatra and beyond, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Indonesia right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. Across Java, Sumatra and the archipelago's tropical belt, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is Indonesia's rain heaviest right now — Java or Sumatra? Once readings arrive, this live ranking sorts Jakarta, Bandung, Medan, Surabaya and more by rainfall.",
+      },
+    },
+  },
+  // ══ Philippines — whole-country HEAVY-RAIN ranking (country "PH", kind rain, en) ═
+  {
+    slug: "heavy-rain-philippines", kind: "rain", country: "PH", wholeCountry: true, regionSlug: "philippines", regionEn: "Philippines", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in the Philippines — Live Tracker",
+        label: "Philippines",
+        metaTitle: "Heavy rain in the Philippines — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for the Philippines: where monsoon and typhoon rains are heaviest right now across the islands, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in the Philippines right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. As the habagat monsoon and passing typhoons soak the islands, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is the Philippines' rain heaviest right now — Luzon or the Visayas? Once readings arrive, this live ranking sorts Manila, Baguio, Cebu, Davao and more by rainfall.",
+      },
+    },
+  },
+  // ══ Japan — whole-country HEAVY-RAIN ranking (country "JP", kind rain, en+ja) ════
+  {
+    slug: "heavy-rain-japan", kind: "rain", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Japan — Live Tracker",
+        label: "Japan",
+        metaTitle: "Heavy rain in Japan — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for Japan: where the baiu front and typhoon rains are heaviest right now, from Kyushu northwards, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Japan right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. As the baiu rain front and passing typhoons soak the archipelago, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is Japan's rain heaviest right now — Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Tokyo, Osaka, Fukuoka, Kagoshima and more by rainfall.",
+      },
+      ja: {
+        title: "日本の大雨——リアルタイム監視",
+        label: "日本",
+        metaTitle: "日本の大雨——今どこで最も激しく降っているか",
+        metaDesc: "日本のリアルタイム降雨ランキング。梅雨前線や台風で今どこが最も激しく降っているか、九州から北へ、毎時更新。",
+        lead: (d) => d.city
+          ? `現在日本で最も雨が激しいのは${d.city}で、直近の予測で ${round(d.value!)} mm です。梅雨前線や通過する台風が列島を濡らすなか、この実時間ランキングは全国 ${d.count} の最も雨の多い都市を毎時更新でお届けします。`
+          : "いま日本で雨が最も激しいのは九州か、それとも太平洋岸か——観測データが届き次第、東京・大阪・福岡・鹿児島などを降水量順に並べます。",
+      },
+    },
+  },
+  // ══ United Kingdom — whole-country HEAVY-RAIN ranking (country "GB", kind rain, en) ═
+  {
+    slug: "heavy-rain-uk", kind: "rain", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in the UK — Live Tracker",
+        label: "United Kingdom",
+        metaTitle: "Heavy rain in the UK — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for the United Kingdom: where Atlantic fronts are dumping the most rain right now, from the western hills eastward, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in the UK right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. As Atlantic fronts pile into the western hills, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is the UK's rain heaviest right now — the western hills or the south? Once readings arrive, this live ranking sorts Cardiff, Manchester, Glasgow, Belfast and more by rainfall.",
+      },
+    },
+  },
+  // ══ Brazil — whole-country HEAVY-RAIN ranking (country "BR", kind rain, en+pt) ═══
+  {
+    slug: "heavy-rain-brazil", kind: "rain", country: "BR", wholeCountry: true, regionSlug: "brazil", regionEn: "Brazil", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heavy Rain in Brazil — Live Tracker",
+        label: "Brazil",
+        metaTitle: "Heavy rain in Brazil — where it's pouring hardest live",
+        metaDesc: "Live rain ranking for Brazil: where tropical downpours are heaviest right now, from the Amazon to the southern coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The heaviest rain in Brazil right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. From the Amazon basin to the rain-soaked southern coast, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is Brazil's rain heaviest right now — the Amazon or the southern coast? Once readings arrive, this live ranking sorts Belém, Manaus, Rio de Janeiro, Blumenau and more by rainfall.",
+      },
+      pt: {
+        title: "Chuva forte no Brasil — monitor ao vivo",
+        label: "Brasil",
+        metaTitle: "Chuva forte no Brasil — onde chove mais forte ao vivo",
+        metaDesc: "Ranking da chuva ao vivo para o Brasil: onde os temporais estão mais fortes agora, da Amazônia ao litoral sul, atualizado a cada hora.",
+        lead: (d) => d.city
+          ? `A chuva mais forte do Brasil neste momento é em ${d.city}, com ${round(d.value!)} mm na janela de nowcast. Da bacia amazônica ao litoral sul encharcado, este ranking ao vivo apresenta as ${d.count} cidades mais chuvosas do país, atualizado a cada hora.`
+          : "Onde chove mais forte no Brasil agora — na Amazônia ou no litoral sul? Assim que chegam os dados, este ranking ao vivo ordena Belém, Manaus, Rio de Janeiro, Blumenau e outras por precipitação.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -3363,7 +3471,7 @@ const WC_CONTINENT: Record<string, string> = {
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
   SE: "europe", NO: "europe", FI: "europe", IS: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
-  IN: "asia", CN: "asia", JP: "asia", KZ: "asia",
+  IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia",
   AU: "oceania",
 };
 
