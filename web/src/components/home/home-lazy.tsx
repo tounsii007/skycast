@@ -36,3 +36,25 @@ export const WorldMetrosLazy = dynamic(
   () => import("@/components/dashboard/WorldMetros").then((m) => m.WorldMetros),
   { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
 );
+
+// #6.3 (reduce initial hydration): the DEEPEST below-the-fold cards on BOTH desktop and mobile —
+// the sunrise/sunset arc (its own animated SVG scene, the single heaviest card to hydrate) and the
+// two next-hours charts. Deferring them with ssr:false takes them out of the initial hydration
+// burst (lower TBT / main-thread on the critical path); they mount just after hydration. They carry
+// NO crawlable links (pure data viz), so SSR-skipping costs no SEO. The loading skeleton matches
+// each card's OWN skeleton height EXACTLY, and all three sit well below the fold, so the mount adds
+// no CLS-counting shift (same contract as the lazy cards above). The metric GAUGES are deliberately
+// NOT deferred — on desktop they sit near the fold, where a deferred mount could shift visible
+// content and regress the (good) desktop CLS.
+export const SunriseSunsetCardLazy = dynamic(
+  () => import("@/components/dashboard/Metrics").then((m) => m.SunriseSunsetCard),
+  { ssr: false, loading: () => <Skeleton className="h-[230px] rounded-3xl glass" /> },
+);
+export const NextHoursTempCardLazy = dynamic(
+  () => import("@/components/dashboard/NextHours").then((m) => m.NextHoursTempCard),
+  { ssr: false, loading: () => <Skeleton className="h-[188px] rounded-3xl glass" /> },
+);
+export const NextHoursPrecipCardLazy = dynamic(
+  () => import("@/components/dashboard/NextHours").then((m) => m.NextHoursPrecipCard),
+  { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
+);

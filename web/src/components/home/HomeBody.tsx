@@ -8,18 +8,18 @@ import {
   AirQualityCard,
   HumidityCard,
   PressureCard,
-  SunriseSunsetCard,
   UvCard,
   VisibilityCard,
   WindCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
-import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 // Below-the-fold, link-less visual cards are lazy client chunks (see home-lazy) → out of the
-// initial homepage bundle. Same skeleton height, so no layout shift.
-import { StatsChartLazy, CopilotRecommendationsLazy, TravelCardLazy, WorldMetrosLazy } from "@/components/home/home-lazy";
+// initial homepage bundle + the initial hydration burst. Same skeleton height, so no layout shift.
+// SunriseSunset + NextHours (#6.3) join StatsChart/Copilot/Travel/WorldMetros here — the deepest
+// below-fold cards, taken out of the critical-path hydration to lower mobile TBT/main-thread.
+import { StatsChartLazy, CopilotRecommendationsLazy, TravelCardLazy, WorldMetrosLazy, SunriseSunsetCardLazy, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
@@ -92,8 +92,8 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             {/* A 48h temperature ribbon + a 24h rain-probability timeline fill the
                 space beside the tall 15-day list with glanceable, non-redundant
                 data (the dashboard had no compact hourly heatmap or precip bars). */}
-            <NextHoursTempCard />
-            <NextHoursPrecipCard />
+            <NextHoursTempCardLazy />
+            <NextHoursPrecipCardLazy />
           </div>
         </div>
         <StatsChartLazy />
@@ -111,7 +111,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         <AlertsCard />
         <WeatherAlertsOptIn />
         <CopilotRecommendationsLazy showSun={false} />
-        <SunriseSunsetCard />
+        <SunriseSunsetCardLazy />
         {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
             objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards
             the column now measures ~2680 px on a 1440-wide desktop — as tall as the main column,
