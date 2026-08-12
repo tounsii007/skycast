@@ -4886,6 +4886,91 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — HEAT rankings per state (country "IN", REGIONAL, en) ═════════════════
+  {
+    slug: "heatwave-rajasthan", kind: "heat", country: "IN", regionSlug: "rajasthan", regionEn: "Rajasthan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Rajasthan — Live Temperatures",
+        label: "Rajasthan",
+        metaTitle: "Heatwave in Rajasthan — the hottest cities live",
+        metaDesc: "Live heat ranking for Rajasthan: the hottest cities across the Thar Desert and beyond, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Rajasthan right now is ${d.city} at ${round(d.value!)} °C. Across the Thar Desert — among India's hottest ground — this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Rajasthan hottest right now — the Thar Desert or the east? Once readings arrive, this live ranking sorts Jaisalmer, Bikaner, Jodhpur, Jaipur and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-uttar-pradesh", kind: "heat", country: "IN", regionSlug: "uttar-pradesh", regionEn: "Uttar Pradesh", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Uttar Pradesh — Live Temperatures",
+        label: "Uttar Pradesh",
+        metaTitle: "Heatwave in Uttar Pradesh — the hottest cities live",
+        metaDesc: "Live heat ranking for Uttar Pradesh: the hottest cities across the Gangetic plain, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Uttar Pradesh right now is ${d.city} at ${round(d.value!)} °C. Across the vast Gangetic plain, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Uttar Pradesh hottest right now — the western plain or the east? Once readings arrive, this live ranking sorts Agra, Jhansi, Kanpur, Prayagraj and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-maharashtra", kind: "heat", country: "IN", regionSlug: "maharashtra", regionEn: "Maharashtra", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Maharashtra — Live Temperatures",
+        label: "Maharashtra",
+        metaTitle: "Heatwave in Maharashtra — the hottest cities live",
+        metaDesc: "Live heat ranking for Maharashtra: the hottest cities from the Vidarbha interior to the Deccan, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Maharashtra right now is ${d.city} at ${round(d.value!)} °C. From the baking Vidarbha interior to the Deccan plateau, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Maharashtra hottest right now — Vidarbha or the Deccan? Once readings arrive, this live ranking sorts Chandrapur, Nagpur, Akola, Pune and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-tamil-nadu", kind: "heat", country: "IN", regionSlug: "tamil-nadu", regionEn: "Tamil Nadu", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Tamil Nadu — Live Temperatures",
+        label: "Tamil Nadu",
+        metaTitle: "Heatwave in Tamil Nadu — the hottest cities live",
+        metaDesc: "Live heat ranking for Tamil Nadu: the hottest cities from the interior to the Coromandel coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Tamil Nadu right now is ${d.city} at ${round(d.value!)} °C. From the dry interior to the humid Coromandel coast, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Tamil Nadu hottest right now — the interior or the coast? Once readings arrive, this live ranking sorts Vellore, Madurai, Tiruchirappalli, Chennai and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-gujarat", kind: "heat", country: "IN", regionSlug: "gujarat", regionEn: "Gujarat", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Gujarat — Live Temperatures",
+        label: "Gujarat",
+        metaTitle: "Heatwave in Gujarat — the hottest cities live",
+        metaDesc: "Live heat ranking for Gujarat: the hottest cities from the Kutch to the plains, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Gujarat right now is ${d.city} at ${round(d.value!)} °C. From the arid Kutch to the central plains, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Gujarat hottest right now — the Kutch or the plains? Once readings arrive, this live ranking sorts Bhuj, Rajkot, Ahmedabad, Surat and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-telangana", kind: "heat", country: "IN", regionSlug: "telangana", regionEn: "Telangana", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Telangana — Live Temperatures",
+        label: "Telangana",
+        metaTitle: "Heatwave in Telangana — the hottest cities live",
+        metaDesc: "Live heat ranking for Telangana: the hottest cities across the Deccan plateau, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Telangana right now is ${d.city} at ${round(d.value!)} °C. Across the Deccan plateau, this live ranking lists the state's ${d.count} hottest cities, updated hourly.`
+          : "Where is Telangana hottest right now — the north or around Hyderabad? Once readings arrive, this live ranking sorts Ramagundam, Nizamabad, Warangal, Hyderabad and more by temperature.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
