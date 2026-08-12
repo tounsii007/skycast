@@ -446,7 +446,7 @@ export function eventGraphLd(opts: {
   webPageDescription?: string;
   inLanguage?: string;
   dateModified: string;
-  /** Breadcrumb crumbs; each url is relative ("/x") or "" for the site root (→ no `item`). */
+  /** Breadcrumb crumbs; each url is relative ("/x") or "" for the site root (→ item=SITE_URL). */
   breadcrumb: Array<{ name: string; url: string }>;
   /** The per-day weather series, when present. Omitted → no Dataset node / mainEntity link. */
   dataset?: { name: string; description: string; temporalCoverage: string; variables: string[] };
@@ -537,11 +537,15 @@ export function eventGraphLd(opts: {
   const breadcrumbNode = {
     "@type": "BreadcrumbList",
     "@id": id("breadcrumb"),
-    itemListElement: opts.breadcrumb.map((c, i) => ({
+    itemListElement: opts.breadcrumb.map((c, i, arr) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      ...(c.url ? { item: abs(c.url) } : {}),
+      // Google requires `item` on every crumb EXCEPT the last. A "" url means the site
+      // root → resolve it to SITE_URL (abs("") === SITE_URL) rather than dropping `item`,
+      // so a non-last "Home" crumb stays valid instead of triggering GSC's
+      // "Field 'item' is missing (in 'itemListElement')".
+      ...(c.url || i < arr.length - 1 ? { item: abs(c.url) } : {}),
     })),
   };
 

@@ -39,6 +39,28 @@ describe("auditLdBlock — catches malformed / over-claimed blocks", () => {
   it("flags fabricated E-E-A-T (ratings/reviews we don't collect)", () => {
     expect(codes(auditLdBlock({ "@type": "WebApplication", name: "x", aggregateRating: { ratingValue: 5 } }))).toContain("FABRICATED_EEAT");
   });
+  it("flags a non-last breadcrumb crumb missing `item` (GSC 'Field item is missing')", () => {
+    // The exact fuji-rock-festival shape: a first "Home" crumb with no item.
+    const bc = {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home" },
+        { "@type": "ListItem", position: 2, name: "Japan", item: "https://weathervio.com/country/japan" },
+        { "@type": "ListItem", position: 3, name: "Fuji Rock Festival 2027 weather", item: "https://weathervio.com/event-weather/fuji-rock-festival" },
+      ],
+    };
+    expect(codes(auditLdBlock(bc))).toContain("BREADCRUMB_MISSING_ITEM");
+  });
+  it("does NOT flag the LAST breadcrumb crumb having no `item` (valid per Google)", () => {
+    const bc = {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://weathervio.com/" },
+        { "@type": "ListItem", position: 2, name: "Current page" },
+      ],
+    };
+    expect(codes(auditLdBlock(bc))).not.toContain("BREADCRUMB_MISSING_ITEM");
+  });
 });
 
 describe("auditLdBlocks + supportLevelOf", () => {
