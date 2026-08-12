@@ -74,7 +74,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ" | "CL";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -4361,6 +4361,201 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ United States — whole-country FIRE-WEATHER ranking (country "US", kind fire, en) ═
+  {
+    slug: "fire-weather-usa", kind: "fire", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in the USA — Live Ranking",
+        label: "United States",
+        metaTitle: "Fire weather in the USA — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for the United States: where wildfire weather is most dangerous right now, from California to the interior West, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in the USA right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. As heat, wind and dryness combine across California and the interior West, this live ranking lists the ${d.count} most dangerous places, updated hourly.`
+          : "Where is US fire danger highest right now — California or the interior West? Once readings arrive, this live ranking sorts Los Angeles, Sacramento, Phoenix, Denver and more by fire-weather score.",
+      },
+    },
+  },
+  // ══ Spain — whole-country FIRE-WEATHER ranking (country "ES", kind fire, en+es) ══
+  {
+    slug: "fire-weather-spain", kind: "fire", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fire Weather in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Fire weather in Spain — highest wildfire danger live",
+        metaDesc: "Live fire-danger ranking for Spain: where wildfire weather is most dangerous right now, across the interior and the north-west, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest fire danger in Spain right now is at ${d.city}, with a fire-weather score of ${round(d.value!)}. As heat, wind and dryness combine across the interior and the north-west, this live ranking lists the ${d.count} most dangerous places, updated hourly.`
+          : "Where is Spain's fire danger highest right now — the interior or the north-west? Once readings arrive, this live ranking sorts Ourense, Cáceres, Córdoba, Zamora and more by fire-weather score.",
+      },
+      es: {
+        title: "Riesgo de incendio en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Riesgo de incendio en España — dónde el peligro es mayor en directo",
+        metaDesc: "Clasificación del riesgo de incendio en directo para España: dónde el tiempo favorece los incendios ahora, del interior al noroeste, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El mayor riesgo de incendio en España está ahora mismo en ${d.city}, con un índice de ${round(d.value!)}. Cuando el calor, el viento y la sequedad se juntan en el interior y el noroeste, esta clasificación en directo muestra los ${d.count} lugares más peligrosos, actualizada cada hora.`
+          : "¿Dónde es mayor el riesgo de incendio en España ahora — en el interior o en el noroeste? En cuanto llegan los datos, esta clasificación en directo ordena Ourense, Cáceres, Córdoba, Zamora y más por índice de riesgo de incendio.",
+      },
+    },
+  },
+  // ══ Chile — whole-country UV ranking (country "CL", kind uv, en+es) ══════════════
+  {
+    slug: "uv-index-chile", kind: "uv", country: "CL", wholeCountry: true, regionSlug: "chile", regionEn: "Chile", inSitemap: true,
+    copy: {
+      en: {
+        title: "UV Index in Chile — Live Ranking",
+        label: "Chile",
+        metaTitle: "UV index in Chile — where the sun is strongest live",
+        metaDesc: "Live UV ranking for Chile: where the sun is strongest right now — among the highest UV on Earth, from the Atacama south — updated hourly.",
+        lead: (d) => d.city
+          ? `The strongest UV in Chile right now is in ${d.city}, at UV ${round(d.value!)}. Under the intense Andean and Atacama sun — among the highest UV on Earth — this live ranking lists the ${d.count} places with the highest UV, updated hourly.`
+          : "Where is Chile's UV strongest right now — the Atacama or the central valley? Once readings arrive, this live ranking sorts Antofagasta, Santiago, La Serena, Arica and more by UV index.",
+      },
+      es: {
+        title: "Índice UV en Chile — clasificación en directo",
+        label: "Chile",
+        metaTitle: "Índice UV en Chile — dónde el sol es más intenso en directo",
+        metaDesc: "Clasificación del índice UV en directo para Chile: dónde el sol es más intenso ahora —entre los más altos del mundo, del Atacama al sur—, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El UV más intenso de Chile está ahora mismo en ${d.city}, con UV ${round(d.value!)}. Bajo el intenso sol andino y del Atacama —entre los más altos del planeta—, esta clasificación en directo muestra los ${d.count} lugares con mayor índice UV, actualizada cada hora.`
+          : "¿Dónde es más intenso el UV en Chile ahora — en el Atacama o en el valle central? En cuanto llegan los datos, esta clasificación en directo ordena Antofagasta, Santiago, La Serena, Arica y más por índice UV.",
+      },
+    },
+  },
+  // ══ South Africa — whole-country UV ranking (country "ZA", kind uv, en) ══════════
+  {
+    slug: "uv-index-south-africa", kind: "uv", country: "ZA", wholeCountry: true, regionSlug: "south-africa", regionEn: "South Africa", inSitemap: true,
+    copy: {
+      en: {
+        title: "UV Index in South Africa — Live Ranking",
+        label: "South Africa",
+        metaTitle: "UV index in South Africa — where the sun is strongest live",
+        metaDesc: "Live UV ranking for South Africa: where the sun is strongest right now, from the Highveld to the Northern Cape, updated hourly.",
+        lead: (d) => d.city
+          ? `The strongest UV in South Africa right now is in ${d.city}, at UV ${round(d.value!)}. Under the high-altitude Highveld and Northern Cape sun, this live ranking lists the ${d.count} places with the highest UV, updated hourly.`
+          : "Where is South Africa's UV strongest right now — the Highveld or the Northern Cape? Once readings arrive, this live ranking sorts Johannesburg, Pretoria, Bloemfontein, Upington and more by UV index.",
+      },
+    },
+  },
+  // ══ Croatia — whole-country SEA-TEMPERATURE ranking (country "HR", kind sea, en+hr) ═
+  {
+    slug: "sea-temperature-croatia", kind: "sea", country: "HR", wholeCountry: true, regionSlug: "croatia", regionEn: "Croatia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Croatia — Live Ranking",
+        label: "Croatia",
+        metaTitle: "Sea temperature in Croatia — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Croatia: where the Adriatic bathing water is warmest right now, from Istria to Dalmatia, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Croatia right now is at ${d.city}, at ${round(d.value!)}°C. Along the Adriatic from Istria to Dalmatia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          : "Where is Croatia's sea warmest right now — Istria or Dalmatia? Once readings arrive, this live ranking sorts Split, Dubrovnik, Zadar, Rijeka and more by sea temperature.",
+      },
+      hr: {
+        title: "Temperatura mora u Hrvatskoj — poredak uživo",
+        label: "Hrvatska",
+        metaTitle: "Temperatura mora u Hrvatskoj — najtoplije more za kupanje uživo",
+        metaDesc: "Poredak temperature mora uživo za Hrvatsku: gdje je more za kupanje najtoplije sada, od Istre do Dalmacije, osvježava se svaki sat.",
+        lead: (d) => d.city
+          ? `Najtoplije more za kupanje u Hrvatskoj trenutačno je u ${d.city}, ${round(d.value!)}°C. Uz Jadran od Istre do Dalmacije, ovaj poredak uživo prikazuje ${d.count} obalnih mjesta s najtoplijim morem, osvježava se svaki sat.`
+          : "Gdje je more u Hrvatskoj sada najtoplije — u Istri ili Dalmaciji? Čim stignu podaci, ovaj poredak uživo slaže Split, Dubrovnik, Zadar, Rijeku i druge po temperaturi mora.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country SEA-TEMPERATURE ranking (country "TR", kind sea, en+tr) ═
+  {
+    slug: "sea-temperature-turkey", kind: "sea", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Türkiye — Live Ranking",
+        label: "Türkiye",
+        metaTitle: "Sea temperature in Türkiye — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Türkiye: where the bathing water is warmest right now, from the Aegean to the Mediterranean coast, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Türkiye right now is at ${d.city}, at ${round(d.value!)}°C. Along the Aegean and the Turquoise Mediterranean coast, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          : "Where is Türkiye's sea warmest right now — the Aegean or the Mediterranean coast? Once readings arrive, this live ranking sorts Antalya, Izmir, Bodrum, Mersin and more by sea temperature.",
+      },
+      tr: {
+        title: "Deniz suyu sıcaklığı — Türkiye canlı sıralaması",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de deniz suyu sıcaklığı — en sıcak deniz suyu canlı",
+        metaDesc: "Türkiye için canlı deniz suyu sıcaklığı sıralaması: yüzmek için en sıcak deniz suyunun nerede olduğu, Ege'den Akdeniz'e, saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda yüzmek için en sıcak deniz suyu ${d.city} açıklarında, ${round(d.value!)}°C. Ege ve Turkuaz Akdeniz kıyısı boyunca bu canlı sıralama, en sıcak denize sahip ${d.count} kıyı noktasını saatlik güncellemeyle listeler.`
+          : "Türkiye'de deniz suyu şu an nerede en sıcak — Ege'de mi, Akdeniz'de mi? Ölçümler geldikçe bu canlı sıralama Antalya, İzmir, Bodrum, Mersin ve daha fazlasını deniz suyu sıcaklığına göre sıralar.",
+      },
+    },
+  },
+  // ══ United States — whole-country POLLEN ranking (country "US", kind pollen, en) ══
+  {
+    slug: "pollen-usa", kind: "pollen", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Pollen in the USA — Live Allergy Ranking",
+        label: "United States",
+        metaTitle: "Pollen in the USA — where the count is highest live",
+        metaDesc: "Live pollen ranking for the United States: where the allergy load is highest right now, from the South to the Midwest, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest pollen load in the USA right now is in ${d.city}, at ${round(d.value!)} grains/m³. As tree, grass and ragweed pollen peak from the South to the Midwest, this live ranking lists the ${d.count} cities with the worst pollen, updated hourly.`
+          : "Where is US pollen worst right now — the South or the Midwest? Once readings arrive, this live ranking sorts Atlanta, Dallas, Houston, Kansas City and more by pollen count.",
+      },
+    },
+  },
+  // ══ Japan — whole-country POLLEN ranking (country "JP", kind pollen, en+ja) ══════
+  {
+    slug: "pollen-japan", kind: "pollen", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Pollen in Japan — Live Allergy Ranking",
+        label: "Japan",
+        metaTitle: "Pollen in Japan — where the count is highest live",
+        metaDesc: "Live pollen ranking for Japan: where the hay-fever load is highest right now, as cedar and cypress pollen peak, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest pollen load in Japan right now is in ${d.city}, at ${round(d.value!)} grains/m³. As sugi (cedar) and hinoki (cypress) pollen sweep the country, this live ranking lists the ${d.count} cities with the worst pollen, updated hourly.`
+          : "Where is Japan's pollen worst right now — Kanto or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by pollen count.",
+      },
+      ja: {
+        title: "日本の花粉——リアルタイム・アレルギーランキング",
+        label: "日本",
+        metaTitle: "日本の花粉——飛散が最も多い都市をライブで",
+        metaDesc: "日本のリアルタイム花粉ランキング。スギ・ヒノキ花粉が飛ぶなか、今どこで飛散が最も多いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在日本で花粉の飛散が最も多いのは${d.city}で、${round(d.value!)} 個/m³ です。スギやヒノキの花粉が全国に広がるなか、この実時間ランキングは花粉が最もひどい${d.count}都市を毎時更新でお届けします。`
+          : "いま日本で花粉が最もひどいのは関東か、それとも西日本か——データが届き次第、東京・大阪・名古屋・福岡などを花粉飛散量順に並べます。",
+      },
+    },
+  },
+  // ══ India — whole-country MUGGINESS ranking (country "IN", kind mugginess, en) ═══
+  {
+    slug: "mugginess-india", kind: "mugginess", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in India — Live Humidity Ranking",
+        label: "India",
+        metaTitle: "Mugginess in India — where the air is most oppressive live",
+        metaDesc: "Live mugginess ranking for India: where the air feels most oppressive right now, by dew point, along the coasts and the Gangetic plain, updated hourly.",
+        lead: (d) => d.city
+          ? `The muggiest place in India right now is ${d.city}, with a dew point of ${round(d.value!)} °C. Through the monsoon humidity along the coasts and the Gangetic plain, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
+          : "Where is India muggiest right now — the coasts or the Gangetic plain? Once readings arrive, this live ranking sorts Mumbai, Kolkata, Chennai, Kochi and more by dew point.",
+      },
+    },
+  },
+  // ══ Thailand — whole-country MUGGINESS ranking (country "TH", kind mugginess, en) ═
+  {
+    slug: "mugginess-thailand", kind: "mugginess", country: "TH", wholeCountry: true, regionSlug: "thailand", regionEn: "Thailand", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in Thailand — Live Humidity Ranking",
+        label: "Thailand",
+        metaTitle: "Mugginess in Thailand — where the air is most oppressive live",
+        metaDesc: "Live mugginess ranking for Thailand: where the air feels most oppressive right now, by dew point, from Bangkok to the south, updated hourly.",
+        lead: (d) => d.city
+          ? `The muggiest place in Thailand right now is ${d.city}, with a dew point of ${round(d.value!)} °C. In the sticky tropical air from Bangkok to the south, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
+          : "Where is Thailand muggiest right now — Bangkok or the south? Once readings arrive, this live ranking sorts Bangkok, Nonthaburi, Hat Yai, Pattaya and more by dew point.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -4450,7 +4645,7 @@ const WC_CONTINENT: Record<string, string> = {
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
   SE: "europe", NO: "europe", FI: "europe", IS: "europe", AT: "europe",
-  CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
+  CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas", CL: "americas",
   IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia", PK: "asia", TH: "asia", IR: "asia",
   AU: "oceania", NZ: "oceania",
 };
