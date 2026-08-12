@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hitze in Tunesien — Live-Temperaturen",
+    "label": "Tunesien",
+    "metaTitle": "Hitze in Tunesien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Tunesien: die heißesten Städte von der Mittelmeerküste bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Tunesien gerade in {city} mit {value} °C. Von der Mittelmeerküste bis an den Rand der Sahara führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Tunesien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Tunis, Sfax, Sousse und weitere nach Temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Hitze in Katar — Live-Temperaturen",
+    "label": "Katar",
+    "metaTitle": "Hitze in Katar — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Katar: die heißesten Städte der Golfhalbinsel, von Doha bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "{city} ist mit {value} °C derzeit der heißeste Ort in Katar. Von Doha an der Golfküste bis ins Wüsteninnere listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Katar gerade am heißesten — an der schwülen Golfküste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Doha, Al-Rayyan, Al-Wakra und weitere nach Temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hitze in Kuwait — Live-Temperaturen",
+    "label": "Kuwait",
+    "metaTitle": "Hitze in Kuwait — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Kuwait: die heißesten Städte am Kopf des Golfs, unter den heißesten Orten der Erde, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Die höchste Temperatur in Kuwait misst gerade {city} mit {value} °C. Am Kopf des Persischen Golfs — wo die Sommerwerte zu den höchsten weltweit zählen — versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie erbarmungslos ist die Hitze in Kuwait gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kuwait-Stadt, Al-Ahmadi, Hawalli und weitere nach Temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hitze in Saudi-Arabien — Live-Temperaturen",
+    "label": "Saudi-Arabien",
+    "metaTitle": "Hitze in Saudi-Arabien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Saudi-Arabien: die heißesten Städte von der Küste am Roten Meer über die arabische Wüste bis Riad, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Saudi-Arabien ist gerade {city} mit {value} °C. Von der Küste am Roten Meer über die arabische Wüste bis nach Riad führt dieses Live-Ranking die {count} heißesten Städte des Königreichs auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Saudi-Arabien gerade am heißesten — an der Küste des Roten Meeres oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Riad, Dschidda, Mekka und weitere nach Temperatur."
+  },
+  "heatwave-bahrain": {
+    "title": "Hitze in Bahrain — Live-Temperaturen",
+    "label": "Bahrain",
+    "metaTitle": "Hitze in Bahrain — die heißesten Orte live",
+    "metaDesc": "Live-Hitze-Ranking für Bahrain: die heißesten Orte der Golfinsel, von Manama bis in den Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In {city} ist es mit {value} °C gerade am heißesten in Bahrain. Über die flache Golfinsel hinweg — wo die Luftfeuchtigkeit die Hitze noch beißender macht — versammelt dieses Live-Ranking die {count} heißesten Orte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wie drückend ist die Hitze in Bahrain gerade? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Manama, Riffa, Muharraq und weitere nach Temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Hitze in Marokko — Live-Temperaturen",
+    "label": "Marokko",
+    "metaTitle": "Hitze in Marokko — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Marokko: die heißesten Städte von der Atlantikküste über den Atlas bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten glüht in Marokko gerade {city} mit {value} °C. Von der Atlantikküste über die Ketten des Atlas bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Marokko gerade am heißesten — an der Atlantikküste oder in den vorgelagerten Sahara-Ebenen? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Marrakesch, Casablanca, Fès und weitere nach Temperatur."
+  },
+  "heatwave-egypt": {
+    "title": "Hitze in Ägypten — Live-Temperaturen",
+    "label": "Ägypten",
+    "metaTitle": "Hitze in Ägypten — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Ägypten: die heißesten Städte entlang des Nils und in der Wüste, von Kairo bis Assuan, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Ägyptens Hitzepol liegt gerade in {city} mit {value} °C. Entlang des Nils und in der umgebenden Wüste, von Kairo bis hinunter nach Assuan, führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Ägypten gerade am heißesten — im Nildelta oder in der südlichen Wüste? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Kairo, Gizeh, Luxor, Assuan und weitere nach Temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Hitze in Italien — Live-Temperaturen",
+    "label": "Italien",
+    "metaTitle": "Hitze in Italien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Italien: die heißesten Städte von der Po-Ebene bis nach Sizilien und Sardinien, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Italien ist gerade {city} mit {value} °C. Von der schwülen Po-Ebene bis hinunter nach Sizilien und Sardinien listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Italien gerade am heißesten — in der Po-Ebene oder auf den südlichen Inseln? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Rom, Mailand, Neapel, Palermo und weitere nach Temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Hitze in Spanien — Live-Temperaturen",
+    "label": "Spanien",
+    "metaTitle": "Hitze in Spanien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Spanien: die heißesten Städte vom andalusischen Guadalquivir-Tal bis zur zentralen Meseta, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In Spanien führt gerade {city} mit {value} °C das Feld an. Vom andalusischen Guadalquivir-Tal — einem der heißesten Winkel Europas — bis zur zentralen Meseta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Spanien gerade am heißesten — im andalusischen Guadalquivir-Tal oder auf der zentralen Hochebene? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sevilla, Córdoba, Madrid und weitere nach Temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Hitze in Portugal — Live-Temperaturen",
+    "label": "Portugal",
+    "metaTitle": "Hitze in Portugal — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Portugal: die heißesten Städte von den Ebenen des Alentejo über die Algarve bis ins Landesinnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Portugal gerade in {city} mit {value} °C. Von den ausgedörrten Ebenen des Alentejo über die Algarve bis ins Landesinnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Portugal gerade am heißesten — im Alentejo-Hinterland oder an der Algarve? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Lissabon, Évora, Beja, Faro und weitere nach Temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hitze in Luxemburg — Live-Temperaturen",
+    "label": "Luxemburg",
+    "metaTitle": "Hitze in Luxemburg — die heißesten Orte live",
+    "metaDesc": "Live-Hitze-Ranking für Luxemburg: die heißesten Orte vom Moseltal über die Hauptstadt bis ins Éislek, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "{city} verzeichnet mit {value} °C gerade die höchste Temperatur in Luxemburg. Vom geschützten Moseltal über die Hauptstadt bis ins Éislek listet dieses Live-Ranking die {count} heißesten Orte des Großherzogtums, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Luxemburg gerade am heißesten — im Moseltal oder in der Hauptstadt? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Luxemburg-Stadt, Esch-sur-Alzette, Differdingen und weitere nach Temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Hitze in den VAE — Live-Temperaturen",
+    "label": "Vereinigte Arabische Emirate",
+    "metaTitle": "Hitze in den VAE — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für die Vereinigten Arabischen Emirate: die heißesten Städte von der Golfküste bis ins Wüsteninnere, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in den VAE ist gerade {city} mit {value} °C. Von der schwülen Golfküste bis ins Wüsteninnere führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in den VAE gerade am heißesten — an der schwülen Küste oder im Wüsteninneren? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Dubai, Abu Dhabi, Sharjah, Al Ain und weitere nach Temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Hitze in Oman — Live-Temperaturen",
+    "label": "Oman",
+    "metaTitle": "Hitze in Oman — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Oman: die heißesten Städte von der Batina-Küste über die Wüste im Inneren bis ins Hadschar-Gebirge, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In Oman erreicht gerade {city} mit {value} °C den Spitzenwert. Von der Batina-Küste über die Wüste im Landesinneren bis ins Hadschar-Gebirge versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Oman gerade am heißesten — an der Küste oder in der Wüste im Inneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Maskat, Seeb, Salala, Sohar und weitere nach Temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Hitze im Irak — Live-Temperaturen",
+    "label": "Irak",
+    "metaTitle": "Hitze im Irak — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für den Irak: die heißesten Städte der Mesopotamischen Tiefebene, von Bagdad bis Basra — unter den heißesten der Erde — nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es im Irak gerade in {city} mit {value} °C. In der Mesopotamischen Tiefebene zwischen Euphrat und Tigris — wo Basra zu den heißesten Städten der Erde zählt — führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es im Irak gerade am heißesten — in Bagdad oder in den südlichen Ebenen um Basra? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Bagdad, Basra, Mossul und weitere nach Temperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Hitze in Algerien — Live-Temperaturen",
+    "label": "Algerien",
+    "metaTitle": "Hitze in Algerien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Algerien: die heißesten Städte von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in Algerien ist gerade {city} mit {value} °C. Von der Mittelmeerküste über die Hochplateaus bis in den saharischen Süden listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Algerien gerade am heißesten — an der Küste oder im saharischen Süden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Algier, Oran, Constantine, Ouargla und weitere nach Temperatur."
+  },
+  "heatwave-france": {
+    "title": "Hitze in Frankreich — Live-Temperaturen",
+    "label": "Frankreich",
+    "metaTitle": "Hitze in Frankreich — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Frankreich: die heißesten Städte vom Rhonetal über den Mittelmeer-Süden bis in den Südwesten, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "In {city} klettert das Thermometer mit {value} °C gerade am höchsten in Frankreich. Vom Rhonetal über den Mittelmeer-Süden bis in die Ebenen des Südwestens führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Frankreich gerade am heißesten — im Rhonetal oder im Mittelmeer-Süden? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Paris, Marseille, Lyon, Toulouse und weitere nach Temperatur."
+  },
+  "heatwave-greece": {
+    "title": "Hitze in Griechenland — Live-Temperaturen",
+    "label": "Griechenland",
+    "metaTitle": "Hitze in Griechenland — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Griechenland: die heißesten Städte von der Thessalischen Ebene bis zu den Ägäis-Inseln und Kreta, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Griechenlands Hitzepol liegt gerade in {city} mit {value} °C. Von der Thessalischen Ebene im Landesinneren bis zu den Ägäis-Inseln und Kreta versammelt dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Griechenland gerade am heißesten — in den Ebenen des Binnenlands oder auf den Ägäis-Inseln? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Athen, Thessaloniki, Larisa und weitere nach Temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Hitze in Kroatien — Live-Temperaturen",
+    "label": "Kroatien",
+    "metaTitle": "Hitze in Kroatien — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für Kroatien: die heißesten Städte von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Am heißesten ist es in Kroatien gerade in {city} mit {value} °C. Von der Pannonischen Ebene Slawoniens bis zur dalmatinischen Küste führt dieses Live-Ranking die {count} heißesten Städte des Landes auf, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in Kroatien gerade am heißesten — im slawonischen Binnenland oder an der dalmatinischen Küste? Sobald Messwerte eintreffen, sortiert dieses Live-Ranking Zagreb, Split, Osijek und weitere nach Temperatur."
+  },
+  "heatwave-switzerland": {
+    "title": "Hitze in der Schweiz — Live-Temperaturen",
+    "label": "Schweiz",
+    "metaTitle": "Hitze in der Schweiz — die heißesten Städte live",
+    "metaDesc": "Live-Hitze-Ranking für die Schweiz: die heißesten Städte vom Tessin südlich der Alpen bis ins Rhone- und Rheintal, nach Temperatur sortiert und stündlich aktualisiert.",
+    "leadCity": "Der heißeste Ort in der Schweiz ist gerade {city} mit {value} °C. Vom sonnenverwöhnten Tessin südlich der Alpen bis ins Rhonetal und Rheintal listet dieses Live-Ranking die {count} heißesten Städte des Landes, stündlich aktualisiert.",
+    "leadEmpty": "Wo ist es in der Schweiz gerade am heißesten — im Tessin südlich der Alpen oder im Rhonetal? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Genf, Zürich, Basel, Lugano und weitere nach Temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hitze in Liechtenstein — Live-Temperaturen",
+    "label": "Liechtenstein",
+    "metaTitle": "Hitze in Liechtenstein — Live-Temperaturen",
+    "metaDesc": "Live-Hitze-Überblick für Liechtenstein: wie warm es im alpinen Rheintal wird, von Vaduz bis Schaan, stündlich aktualisiert.",
+    "leadCity": "Am wärmsten ist es in Liechtenstein gerade in {city} mit {value} °C. Im geschützten alpinen Rheintal verfolgt dieses Live-Ranking die {count} wärmsten Orte des Fürstentums, stündlich aktualisiert.",
+    "leadEmpty": "Wie warm wird das alpine Rheintal in Liechtenstein? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Vaduz, Schaan, Triesen und weitere nach Temperatur."
+  }
+}

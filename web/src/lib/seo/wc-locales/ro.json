@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Val de căldură în Tunisia — temperaturi în timp real",
+    "label": "Tunisia",
+    "metaTitle": "Val de căldură în Tunisia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Tunisia: cele mai fierbinți orașe, de la litoralul mediteraneean până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte oraș din Tunisia în acest moment este {city}, cu {value} °C. De la litoralul mediteraneean până la marginea Saharei, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Tunisia — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură orașe precum Tunis, Sfax și Sousse."
+  },
+  "heatwave-qatar": {
+    "title": "Val de căldură în Qatar — temperaturi în timp real",
+    "label": "Qatar",
+    "metaTitle": "Val de căldură în Qatar — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Qatar: cele mai fierbinți orașe de pe peninsula Golfului, de la Doha până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cât de sufocantă e canicula în Qatar chiar acum? Momentan, {city} este locul cel mai fierbinte, cu {value} °C. De la Doha, pe coasta Golfului, până în interiorul deșertic, acest clasament live cuprinde cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Qatar — pe coasta umedă a Golfului sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Doha, Al Rayyan, Al Wakrah și altele."
+  },
+  "heatwave-kuwait": {
+    "title": "Val de căldură în Kuwait — temperaturi în timp real",
+    "label": "Kuwait",
+    "metaTitle": "Val de căldură în Kuwait — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Kuwait: cele mai fierbinți orașe de la capătul Golfului, printre cele mai toride locuri de pe glob, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "La capătul Golfului, unde verile se numără printre cele mai toride de pe glob, {city} înregistrează acum {value} °C — vârful absolut al țării. Acest clasament live cuprinde cele mai calde {count} orașe din Kuwait, actualizate din oră în oră.",
+    "leadEmpty": "Cât de aprigă e căldura din Kuwait chiar acum? De îndată ce sosesc datele, acest clasament live ordonează după temperatură Kuwait City, Al Ahmadi, Hawalli și altele."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Val de căldură în Arabia Saudită — temperaturi în timp real",
+    "label": "Arabia Saudită",
+    "metaTitle": "Val de căldură în Arabia Saudită — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Arabia Saudită: cele mai fierbinți orașe, de la coasta Mării Roșii, peste deșertul arabic, până la Riad, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Arabia Saudită înregistrează acum vârful de căldură la {city}, unde termometrele arată {value} °C. De la coasta Mării Roșii, peste deșertul arabic, până la Riad, acest clasament live enumeră cele mai calde {count} orașe ale regatului, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Arabia Saudită — pe coasta Mării Roșii sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Riad, Jeddah, Mecca și altele."
+  },
+  "heatwave-bahrain": {
+    "title": "Val de căldură în Bahrain — temperaturi în timp real",
+    "label": "Bahrain",
+    "metaTitle": "Val de căldură în Bahrain — cele mai calde localități în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Bahrain: cele mai fierbinți localități de pe insula din Golf, de la Manama până în sud, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "{city} atinge {value} °C și devine chiar acum punctul cel mai fierbinte din Bahrain. Pe insula joasă din Golf, unde umiditatea face căldura și mai apăsătoare, acest clasament live urmărește cele mai calde {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de intensă e căldura din Bahrain în acest moment? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Manama, Riffa, Muharraq și altele."
+  },
+  "heatwave-morocco": {
+    "title": "Val de căldură în Maroc — temperaturi în timp real",
+    "label": "Maroc",
+    "metaTitle": "Val de căldură în Maroc — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Maroc: cele mai fierbinți orașe, de la coasta atlantică, peste Atlas, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "De la coasta atlantică, peste lanțurile Atlasului, până în sudul saharian, cel mai cald punct al Marocului este acum {city}, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Maroc — pe coasta atlantică sau în câmpiile presahariene? Odată sosite datele, acest clasament live ordonează după temperatură Marrakech, Casablanca, Fès și altele."
+  },
+  "heatwave-egypt": {
+    "title": "Val de căldură în Egipt — temperaturi în timp real",
+    "label": "Egipt",
+    "metaTitle": "Val de căldură în Egipt — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Egipt: cele mai fierbinți orașe de-a lungul Nilului și peste deșert, de la Cairo până la Assuan, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "De-a lungul Nilului și peste deșertul din jur, de la Cairo până la Assuan, {city} se dovedește acum cel mai fierbinte loc din Egipt, cu {value} °C. Acest clasament live cuprinde cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Egipt — în Delta Nilului sau în deșertul sudic? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Cairo, Giza, Luxor, Assuan și altele."
+  },
+  "heatwave-italy": {
+    "title": "Val de căldură în Italia — temperaturi în timp real",
+    "label": "Italia",
+    "metaTitle": "Val de căldură în Italia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Italia: cele mai fierbinți orașe, din Câmpia Padului până în Sicilia și Sardinia, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Din Câmpia Padului, înăbușitoare, până în Sicilia și Sardinia, {city} conduce acum clasamentul căldurii din Italia, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Italia — în Câmpia Padului sau pe insulele din sud? Odată sosite datele, acest clasament live ordonează după temperatură Roma, Milano, Napoli, Palermo și altele."
+  },
+  "heatwave-spain": {
+    "title": "Val de căldură în Spania — temperaturi în timp real",
+    "label": "Spania",
+    "metaTitle": "Val de căldură în Spania — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Spania: cele mai fierbinți orașe, din bazinul Guadalquivir al Andaluziei până pe meseta centrală, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Care e cel mai fierbinte oraș din Spania chiar acum? Este {city}, cu {value} °C. Din bazinul Guadalquivir al Andaluziei — printre cele mai toride colțuri ale Europei — până pe meseta centrală, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Spania — în valea Guadalquivirului din Andaluzia sau pe platoul central? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Sevilla, Córdoba, Madrid și altele."
+  },
+  "heatwave-portugal": {
+    "title": "Val de căldură în Portugalia — temperaturi în timp real",
+    "label": "Portugalia",
+    "metaTitle": "Val de căldură în Portugalia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Portugalia: cele mai fierbinți orașe, din câmpiile regiunii Alentejo până în Algarve și în interior, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Portugalia se încinge cel mai tare la {city}, unde termometrul arată {value} °C. Din câmpiile arse ale regiunii Alentejo până în Algarve și în interior, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Portugalia — în interiorul regiunii Alentejo sau în Algarve? Odată sosite datele, acest clasament live ordonează după temperatură Lisabona, Évora, Beja, Faro și altele."
+  },
+  "heatwave-luxembourg": {
+    "title": "Val de căldură în Luxemburg — temperaturi în timp real",
+    "label": "Luxemburg",
+    "metaTitle": "Val de căldură în Luxemburg — cele mai calde localități în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Luxemburg: cele mai calde localități, de la valea Moselei până la capitală și platourile Éislek, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cu {value} °C, {city} deține chiar acum recordul de căldură din Luxemburg. De la valea adăpostită a Moselei până la capitală și platourile din Éislek, acest clasament live urmărește cele mai calde {count} localități ale Marelui Ducat, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Luxemburg — în valea Moselei sau în capitală? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Luxembourg, Esch-sur-Alzette, Differdange și altele."
+  },
+  "heatwave-uae": {
+    "title": "Val de căldură în Emiratele Arabe Unite — temperaturi în timp real",
+    "label": "Emiratele Arabe Unite",
+    "metaTitle": "Val de căldură în Emiratele Arabe Unite — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Emiratele Arabe Unite: cele mai fierbinți orașe, de la coasta Golfului până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "În Emiratele Arabe Unite, vârful de căldură se măsoară acum la {city}: {value} °C. De la coasta umedă a Golfului până în interiorul deșertic, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Emiratele Arabe Unite — pe coasta umedă sau în interiorul deșertic? Odată sosite datele, acest clasament live ordonează după temperatură Dubai, Abu Dhabi, Sharjah, Al Ain și altele."
+  },
+  "heatwave-oman": {
+    "title": "Val de căldură în Oman — temperaturi în timp real",
+    "label": "Oman",
+    "metaTitle": "Val de căldură în Oman — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Oman: cele mai fierbinți orașe, de la coasta Batinah până la deșertul interior și munții Hajar, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Termometrele urcă cel mai sus la {city} în acest moment, unde se ating {value} °C — maximul din Oman. De la coasta Batinah până la deșertul interior și munții Hajar, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Oman — pe coastă sau în deșertul interior? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Muscat, Seeb, Salalah, Sohar și altele."
+  },
+  "heatwave-iraq": {
+    "title": "Val de căldură în Irak — temperaturi în timp real",
+    "label": "Irak",
+    "metaTitle": "Val de căldură în Irak — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Irak: cele mai fierbinți orașe de pe Câmpia Mesopotamiei, de la Bagdad la Basra — printre cele mai toride de pe glob — ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Pe Câmpia Mesopotamiei, între Tigru și Eufrat — unde Basra se numără printre cele mai fierbinți orașe ale planetei — {city} urcă acum până la {value} °C, cel mai ridicat nivel din Irak. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Irak — la Bagdad sau în câmpiile sudice din jurul Basrei? Odată sosite datele, acest clasament live ordonează după temperatură Bagdad, Basra, Mosul și altele."
+  },
+  "heatwave-algeria": {
+    "title": "Val de căldură în Algeria — temperaturi în timp real",
+    "label": "Algeria",
+    "metaTitle": "Val de căldură în Algeria — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Algeria: cele mai fierbinți orașe, de la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "În fruntea clasamentului de căldură din Algeria se află acum {city}, care înregistrează {value} °C. De la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Algeria — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Alger, Oran, Constantine, Ouargla și altele."
+  },
+  "heatwave-france": {
+    "title": "Val de căldură în Franța — temperaturi în timp real",
+    "label": "Franța",
+    "metaTitle": "Val de căldură în Franța — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Franța: cele mai fierbinți orașe, de la valea Ronului până în sudul mediteraneean și în sud-vest, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Recordul de căldură al Franței îi revine acum orașului {city}, cu {value} °C. De la valea Ronului până în sudul mediteraneean și câmpiile din sud-vest, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Franța — în valea Ronului sau în sudul mediteraneean? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Paris, Marsilia, Lyon, Toulouse și altele."
+  },
+  "heatwave-greece": {
+    "title": "Val de căldură în Grecia — temperaturi în timp real",
+    "label": "Grecia",
+    "metaTitle": "Val de căldură în Grecia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Grecia: cele mai fierbinți orașe, din câmpia Tesaliei până la insulele Mării Egee și Creta, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "{city} se află chiar acum în fruntea clasamentului de căldură din Grecia, cu {value} °C. De la câmpia continentală a Tesaliei până la insulele Mării Egee și Creta, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Grecia — în câmpiile din interior sau pe insulele Mării Egee? Odată sosite datele, acest clasament live ordonează după temperatură Atena, Salonic, Larisa și altele."
+  },
+  "heatwave-croatia": {
+    "title": "Val de căldură în Croația — temperaturi în timp real",
+    "label": "Croația",
+    "metaTitle": "Val de căldură în Croația — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Croația: cele mai fierbinți orașe, din câmpia panonică a Slavoniei până pe coasta dalmată, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Din câmpia panonică a Slavoniei până pe coasta dalmată, {city} domină acum topul temperaturilor din Croația, cu {value} °C. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Croația — în interiorul Slavoniei sau pe coasta dalmată? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Zagreb, Split, Osijek și altele."
+  },
+  "heatwave-switzerland": {
+    "title": "Val de căldură în Elveția — temperaturi în timp real",
+    "label": "Elveția",
+    "metaTitle": "Val de căldură în Elveția — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Elveția: cele mai fierbinți orașe, din Ticino, la sud de Alpi, până în văile Ronului și Rinului, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "La sud de Alpi, în Ticino scăldat de soare, dar și în văile Ronului și Rinului, {city} este acum cel mai cald oraș al Elveției, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Elveția — în Ticino, la sud de Alpi, sau în valea Ronului? Odată sosite datele, acest clasament live ordonează după temperatură Geneva, Zürich, Basel, Lugano și altele."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Val de căldură în Liechtenstein — temperaturi în timp real",
+    "label": "Liechtenstein",
+    "metaTitle": "Val de căldură în Liechtenstein — temperaturi în timp real",
+    "metaDesc": "Privire în timp real asupra căldurii din Liechtenstein: cât de cald devine în valea Rinului alpin, de la Vaduz la Schaan, actualizată din oră în oră.",
+    "leadCity": "Cel mai cald loc din Liechtenstein în acest moment este {city}, cu {value} °C. În valea adăpostită a Rinului alpin, acest clasament live urmărește cele mai calde {count} localități ale principatului, actualizate din oră în oră.",
+    "leadEmpty": "Cât de cald devine în valea Rinului alpin din Liechtenstein? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Vaduz, Schaan, Triesen și altele."
+  }
+}

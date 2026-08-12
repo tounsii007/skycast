@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Canicule en Tunisie — températures en direct",
+    "label": "Tunisie",
+    "metaTitle": "Canicule en Tunisie — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour la Tunisie : les villes les plus chaudes, du littoral méditerranéen au Sud saharien, triées par température et actualisées chaque heure.",
+    "leadCity": "En ce moment, la ville la plus chaude de Tunisie est {city}, avec {value} °C. Du littoral méditerranéen aux portes du Sahara, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Tunisie en ce moment — sur la côte ou dans le Sud saharien ? Dès l'arrivée des relevés, ce classement en direct trie Tunis, Sfax, Sousse et d'autres par température."
+  },
+  "heatwave-qatar": {
+    "title": "Canicule au Qatar — températures en direct",
+    "label": "Qatar",
+    "metaTitle": "Canicule au Qatar — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour le Qatar : les villes les plus chaudes de la péninsule du Golfe, de Doha à l'intérieur désertique, triées par température et actualisées chaque heure.",
+    "leadCity": "L'endroit le plus chaud du Qatar est actuellement {city}, où le thermomètre affiche {value} °C. De Doha, sur la côte du Golfe, jusqu'à l'intérieur désertique, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud au Qatar en ce moment — sur la côte humide du Golfe ou dans l'intérieur désertique ? Dès l'arrivée des relevés, ce classement en direct trie Doha, Al Rayyan, Al Wakrah et d'autres par température."
+  },
+  "heatwave-kuwait": {
+    "title": "Canicule au Koweït — températures en direct",
+    "label": "Koweït",
+    "metaTitle": "Canicule au Koweït — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour le Koweït : les villes les plus chaudes au fond du Golfe, parmi les lieux les plus torrides de la planète, triées par température et actualisées chaque heure.",
+    "leadCity": "C'est à {city} qu'il fait le plus chaud au Koweït en ce moment, avec {value} °C. Au fond du Golfe, où les relevés estivaux comptent parmi les plus élevés du globe, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Jusqu'où grimpe la fournaise koweïtienne en ce moment ? Dès l'arrivée des relevés, ce classement en direct trie Koweït, Al Ahmadi, Hawalli et d'autres par température."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Canicule en Arabie saoudite — températures en direct",
+    "label": "Arabie saoudite",
+    "metaTitle": "Canicule en Arabie saoudite — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Arabie saoudite : les villes les plus chaudes, de la côte de la mer Rouge au désert d'Arabie jusqu'à Riyad, triées par température et actualisées chaque heure.",
+    "leadCity": "La ville la plus chaude d'Arabie saoudite est pour l'instant {city}, qui atteint {value} °C. De la côte de la mer Rouge, à travers le désert d'Arabie jusqu'à Riyad, ce classement en direct recense les {count} villes les plus chaudes du royaume, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Arabie saoudite en ce moment — sur la côte de la mer Rouge ou dans l'intérieur désertique ? Dès l'arrivée des relevés, ce classement en direct trie Riyad, Djeddah, La Mecque et d'autres par température."
+  },
+  "heatwave-bahrain": {
+    "title": "Canicule à Bahreïn — températures en direct",
+    "label": "Bahreïn",
+    "metaTitle": "Canicule à Bahreïn — les localités les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour Bahreïn : les localités les plus chaudes de l'île du Golfe, de Manama au sud, triées par température et actualisées chaque heure.",
+    "leadCity": "Actuellement, {city} occupe la tête du classement à Bahreïn avec {value} °C. Sur cette île basse du Golfe, où l'humidité rend la chaleur plus mordante encore, ce classement en direct recense les {count} localités les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Quelle est l'intensité de la chaleur à Bahreïn en ce moment ? Dès l'arrivée des relevés, ce classement en direct trie Manama, Riffa, Muharraq et d'autres par température."
+  },
+  "heatwave-morocco": {
+    "title": "Canicule au Maroc — températures en direct",
+    "label": "Maroc",
+    "metaTitle": "Canicule au Maroc — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour le Maroc : les villes les plus chaudes, de la côte atlantique à travers l'Atlas jusqu'au Sud saharien, triées par température et actualisées chaque heure.",
+    "leadCity": "Quelle est la ville la plus chaude du Maroc en ce moment ? C'est {city}, avec {value} °C. De la côte atlantique aux chaînes de l'Atlas jusqu'au Sud saharien, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud au Maroc en ce moment — sur la côte atlantique ou dans les plaines présahariennes ? Dès l'arrivée des relevés, ce classement en direct trie Marrakech, Casablanca, Fès et d'autres par température."
+  },
+  "heatwave-egypt": {
+    "title": "Canicule en Égypte — températures en direct",
+    "label": "Égypte",
+    "metaTitle": "Canicule en Égypte — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Égypte : les villes les plus chaudes le long du Nil et à travers le désert, du Caire à Assouan, triées par température et actualisées chaque heure.",
+    "leadCity": "Le point le plus chaud d'Égypte est en ce moment {city}, où l'on relève {value} °C. Le long du Nil et à travers le désert environnant, du Caire jusqu'à Assouan, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Égypte en ce moment — dans le delta du Nil ou dans le désert du Sud ? Dès l'arrivée des relevés, ce classement en direct trie Le Caire, Gizeh, Louxor, Assouan et d'autres par température."
+  },
+  "heatwave-italy": {
+    "title": "Canicule en Italie — températures en direct",
+    "label": "Italie",
+    "metaTitle": "Canicule en Italie — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Italie : les villes les plus chaudes, de la plaine du Pô jusqu'à la Sicile et la Sardaigne, triées par température et actualisées chaque heure.",
+    "leadCity": "{city} est actuellement la ville la plus chaude d'Italie, avec {value} °C. De la plaine du Pô, lourde et étouffante, jusqu'à la Sicile et la Sardaigne, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Italie en ce moment — dans la plaine du Pô ou sur les îles du Sud ? Dès l'arrivée des relevés, ce classement en direct trie Rome, Milan, Naples, Palerme et d'autres par température."
+  },
+  "heatwave-spain": {
+    "title": "Canicule en Espagne — températures en direct",
+    "label": "Espagne",
+    "metaTitle": "Canicule en Espagne — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Espagne : les villes les plus chaudes, de la vallée du Guadalquivir en Andalousie à la meseta centrale, triées par température et actualisées chaque heure.",
+    "leadCity": "En Espagne, c'est {city} qui enregistre la température la plus élevée du moment : {value} °C. De la vallée du Guadalquivir en Andalousie, l'un des recoins les plus torrides d'Europe, à la meseta centrale, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Espagne en ce moment — dans la vallée andalouse du Guadalquivir ou sur le plateau central ? Dès l'arrivée des relevés, ce classement en direct trie Séville, Cordoue, Madrid et d'autres par température."
+  },
+  "heatwave-portugal": {
+    "title": "Canicule au Portugal — températures en direct",
+    "label": "Portugal",
+    "metaTitle": "Canicule au Portugal — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour le Portugal : les villes les plus chaudes, des plaines de l'Alentejo à l'Algarve et à l'intérieur des terres, triées par température et actualisées chaque heure.",
+    "leadCity": "Le mercure culmine au Portugal à {city}, où l'on relève {value} °C. Des plaines brûlantes de l'Alentejo à l'Algarve et à l'intérieur des terres, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud au Portugal en ce moment — dans l'arrière-pays de l'Alentejo ou en Algarve ? Dès l'arrivée des relevés, ce classement en direct trie Lisbonne, Évora, Beja, Faro et d'autres par température."
+  },
+  "heatwave-luxembourg": {
+    "title": "Canicule au Luxembourg — températures en direct",
+    "label": "Luxembourg",
+    "metaTitle": "Canicule au Luxembourg — les localités les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour le Luxembourg : les localités les plus chaudes, de la vallée de la Moselle à la capitale et à l'Éislek, triées par température et actualisées chaque heure.",
+    "leadCity": "Au Luxembourg, la localité la plus chaude est pour l'heure {city}, avec {value} °C. De la vallée abritée de la Moselle à la capitale et aux hauteurs de l'Éislek, ce classement en direct recense les {count} localités les plus chaudes du Grand-Duché, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud au Luxembourg en ce moment — dans la vallée de la Moselle ou dans la capitale ? Dès l'arrivée des relevés, ce classement en direct trie Luxembourg, Esch-sur-Alzette, Differdange et d'autres par température."
+  },
+  "heatwave-uae": {
+    "title": "Canicule aux Émirats arabes unis — températures en direct",
+    "label": "Émirats arabes unis",
+    "metaTitle": "Canicule aux Émirats arabes unis — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour les Émirats arabes unis : les villes les plus chaudes, de la côte du Golfe à l'intérieur désertique, triées par température et actualisées chaque heure.",
+    "leadCity": "Aux Émirats arabes unis, {city} arrive en tête en ce moment avec {value} °C. De la côte humide du Golfe à l'intérieur désertique, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud aux Émirats arabes unis en ce moment — sur la côte humide ou dans l'intérieur désertique ? Dès l'arrivée des relevés, ce classement en direct trie Dubaï, Abou Dabi, Charjah, Al Aïn et d'autres par température."
+  },
+  "heatwave-oman": {
+    "title": "Canicule à Oman — températures en direct",
+    "label": "Oman",
+    "metaTitle": "Canicule à Oman — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour Oman : les villes les plus chaudes, de la côte de la Batinah au désert intérieur et aux montagnes du Hajar, triées par température et actualisées chaque heure.",
+    "leadCity": "À Oman, la ville la plus chaude du moment est {city}, qui atteint {value} °C. De la côte de la Batinah au désert intérieur et aux montagnes du Hajar, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud à Oman en ce moment — sur la côte ou dans le désert intérieur ? Dès l'arrivée des relevés, ce classement en direct trie Mascate, Seeb, Salalah, Sohar et d'autres par température."
+  },
+  "heatwave-iraq": {
+    "title": "Canicule en Irak — températures en direct",
+    "label": "Irak",
+    "metaTitle": "Canicule en Irak — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Irak : les villes les plus chaudes de la plaine mésopotamienne, de Bagdad à Bassorah — parmi les plus torrides du globe — triées par température et actualisées chaque heure.",
+    "leadCity": "L'endroit le plus chaud d'Irak est actuellement {city}, avec {value} °C. Dans la plaine mésopotamienne, entre le Tigre et l'Euphrate, où Bassorah compte parmi les villes les plus chaudes du globe, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Irak en ce moment — à Bagdad ou dans les plaines du Sud autour de Bassorah ? Dès l'arrivée des relevés, ce classement en direct trie Bagdad, Bassorah, Mossoul et d'autres par température."
+  },
+  "heatwave-algeria": {
+    "title": "Canicule en Algérie — températures en direct",
+    "label": "Algérie",
+    "metaTitle": "Canicule en Algérie — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour l'Algérie : les villes les plus chaudes, du littoral méditerranéen aux hauts plateaux jusqu'au Sud saharien, triées par température et actualisées chaque heure.",
+    "leadCity": "En Algérie, {city} est la ville la plus chaude en ce moment, avec {value} °C. Du littoral méditerranéen aux hauts plateaux jusqu'au Sud saharien, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Algérie en ce moment — sur le littoral ou dans le Sud saharien ? Dès l'arrivée des relevés, ce classement en direct trie Alger, Oran, Constantine, Ouargla et d'autres par température."
+  },
+  "heatwave-france": {
+    "title": "Canicule en France — températures en direct",
+    "label": "France",
+    "metaTitle": "Canicule en France — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour la France : les villes les plus chaudes, de la vallée du Rhône au Midi méditerranéen et au Sud-Ouest, triées par température et actualisées chaque heure.",
+    "leadCity": "En France, c'est {city} qui coiffe le classement en ce moment, avec {value} °C. De la vallée du Rhône au Midi méditerranéen et aux plaines du Sud-Ouest, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en France en ce moment — dans la vallée du Rhône ou dans le Midi méditerranéen ? Dès l'arrivée des relevés, ce classement en direct trie Paris, Marseille, Lyon, Toulouse et d'autres par température."
+  },
+  "heatwave-greece": {
+    "title": "Canicule en Grèce — températures en direct",
+    "label": "Grèce",
+    "metaTitle": "Canicule en Grèce — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour la Grèce : les villes les plus chaudes, de la plaine de Thessalie aux îles de la mer Égée et à la Crète, triées par température et actualisées chaque heure.",
+    "leadCity": "La palme de la chaleur revient en Grèce à {city}, où le thermomètre monte à {value} °C. De la plaine intérieure de Thessalie aux îles de la mer Égée et à la Crète, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Grèce en ce moment — dans les plaines intérieures ou sur les îles de la mer Égée ? Dès l'arrivée des relevés, ce classement en direct trie Athènes, Thessalonique, Larissa et d'autres par température."
+  },
+  "heatwave-croatia": {
+    "title": "Canicule en Croatie — températures en direct",
+    "label": "Croatie",
+    "metaTitle": "Canicule en Croatie — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour la Croatie : les villes les plus chaudes, de la plaine pannonienne de Slavonie à la côte dalmate, triées par température et actualisées chaque heure.",
+    "leadCity": "En Croatie, la ville la plus chaude du moment est {city}, avec {value} °C. De la plaine pannonienne de Slavonie à la côte dalmate, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Croatie en ce moment — dans l'intérieur de la Slavonie ou sur la côte dalmate ? Dès l'arrivée des relevés, ce classement en direct trie Zagreb, Split, Osijek et d'autres par température."
+  },
+  "heatwave-switzerland": {
+    "title": "Canicule en Suisse — températures en direct",
+    "label": "Suisse",
+    "metaTitle": "Canicule en Suisse — les villes les plus chaudes en direct",
+    "metaDesc": "Classement thermique en direct pour la Suisse : les villes les plus chaudes, du Tessin au sud des Alpes aux vallées du Rhône et du Rhin, triées par température et actualisées chaque heure.",
+    "leadCity": "En Suisse, c'est à {city} qu'il fait le plus chaud en ce moment, avec {value} °C. Du Tessin ensoleillé, au sud des Alpes, aux vallées du Rhône et du Rhin, ce classement en direct recense les {count} villes les plus chaudes du pays, actualisé chaque heure.",
+    "leadEmpty": "Où fait-il le plus chaud en Suisse en ce moment — au Tessin, au sud des Alpes, ou dans la vallée du Rhône ? Dès l'arrivée des relevés, ce classement en direct trie Genève, Zurich, Bâle, Lugano et d'autres par température."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Canicule au Liechtenstein — températures en direct",
+    "label": "Liechtenstein",
+    "metaTitle": "Canicule au Liechtenstein — températures en direct",
+    "metaDesc": "Aperçu thermique en direct pour le Liechtenstein : jusqu'où grimpe le mercure dans la vallée alpine du Rhin, de Vaduz à Schaan, actualisé chaque heure.",
+    "leadCity": "Au Liechtenstein, la localité la plus chaude est pour l'instant {city}, avec {value} °C. Dans la vallée alpine abritée du Rhin, ce classement en direct suit les {count} localités les plus chaudes de la principauté, actualisé chaque heure.",
+    "leadEmpty": "Jusqu'où grimpe le mercure dans la vallée alpine du Rhin, au Liechtenstein ? Dès l'arrivée des relevés, ce classement en direct trie Vaduz, Schaan, Triesen et d'autres par température."
+  }
+}

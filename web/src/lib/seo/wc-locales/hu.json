@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hőhullám Tunéziában — élő hőmérsékletek",
+    "label": "Tunézia",
+    "metaTitle": "Hőhullám Tunéziában — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Tunéziáról: a legforróbb városok a mediterrán parttól a szaharai délig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Jelenleg Tunézia legmelegebb városa {city}, ahol {value} °C van. A mediterrán parttól a Szahara pereméig ez az élő ranglista az ország {count} legforróbb városát sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Tunéziában — a tengerparton vagy a szaharai délen? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Tuniszt, Szfaxot, Szúszt és a többi várost."
+  },
+  "heatwave-qatar": {
+    "title": "Hőhullám Katarban — élő hőmérsékletek",
+    "label": "Katar",
+    "metaTitle": "Hőhullám Katarban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Katarról: a legforróbb városok az öböl menti félszigeten, Dohától a sivatagi belső vidékig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Katarban most {city} vezeti a hőségranglistát {value} °C-kal. Az öbölparti Dohától a sivatagi belső vidékig óránként frissülő ranglistánk az ország {count} legmelegebb városát rangsorolja.",
+    "leadEmpty": "Hol a legmelegebb most Katarban — a párás öbölparton vagy a sivatagi belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Dohát, Ar-Rajjánt, Al-Vakrát és a többit."
+  },
+  "heatwave-kuwait": {
+    "title": "Hőhullám Kuvaitban — élő hőmérsékletek",
+    "label": "Kuvait",
+    "metaTitle": "Hőhullám Kuvaitban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Kuvaitról: a legforróbb városok az Öböl csúcsánál, a Föld legmelegebb helyei között, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Az Öböl csúcsánál — ahol a nyári értékek a Föld legmagasabbjai közé tartoznak — most {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát mutatja, óránként frissítve.",
+    "leadEmpty": "Mennyire tombol most a hőség Kuvaitban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Kuvaitvárost, Al-Ahmadit, Havallit és a többit."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hőhullám Szaúd-Arábiában — élő hőmérsékletek",
+    "label": "Szaúd-Arábia",
+    "metaTitle": "Hőhullám Szaúd-Arábiában — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Szaúd-Arábiáról: a legforróbb városok a Vörös-tenger partjától az Arab-sivatagon át Rijádig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A Vörös-tenger partjától az Arab-sivatagon át Rijádig most {city} méri a legmagasabb hőt, {value} °C-ot. Óránként frissülő élő ranglistánk a királyság {count} legforróbb városát sorolja fel.",
+    "leadEmpty": "Hol a legforróbb most Szaúd-Arábiában — a Vörös-tenger partján vagy a sivatagi belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Rijádot, Dzsiddát, Mekkát és a többit."
+  },
+  "heatwave-bahrain": {
+    "title": "Hőhullám Bahreinben — élő hőmérsékletek",
+    "label": "Bahrein",
+    "metaTitle": "Hőhullám Bahreinben — a legmelegebb települések élőben",
+    "metaDesc": "Élő hőségranglista Bahreinről: a legforróbb települések az öbölbeli szigeten, Manámától délig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Az alacsony öbölbeli szigeten jelenleg {city} bizonyul a legmelegebbnek {value} °C-kal, amit a magas páratartalom még elviselhetetlenebbé tesz. Ez az élő ranglista az ország {count} legmelegebb települését rangsorolja, óránként frissítve.",
+    "leadEmpty": "Mennyire heves most a hőség Bahreinben? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Manámát, Ar-Riffát, Al-Muharrakot és a többit."
+  },
+  "heatwave-morocco": {
+    "title": "Hőhullám Marokkóban — élő hőmérsékletek",
+    "label": "Marokkó",
+    "metaTitle": "Hőhullám Marokkóban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Marokkóról: a legforróbb városok az atlanti parttól az Atlaszon át a szaharai délig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Az atlanti partvidéktől az Atlaszon át a szaharai délig most {city} áll az élen {value} °C-kal. Óránként frissülő ranglistánk az ország {count} legforróbb városát mutatja.",
+    "leadEmpty": "Hol a legforróbb most Marokkóban — az atlanti parton vagy az előszaharai síkságokon? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Marrákest, Casablancát, Fészt és a többit."
+  },
+  "heatwave-egypt": {
+    "title": "Hőhullám Egyiptomban — élő hőmérsékletek",
+    "label": "Egyiptom",
+    "metaTitle": "Hőhullám Egyiptomban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Egyiptomról: a legforróbb városok a Nílus mentén és a sivatagban, Kairótól Asszuánig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A Nílus mentén és a környező sivatagban, Kairótól le Asszuánig, pillanatnyilag {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Egyiptomban — a Nílus-deltában vagy a déli sivatagban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Kairót, Gízát, Luxort, Asszuánt és a többit."
+  },
+  "heatwave-italy": {
+    "title": "Hőhullám Olaszországban — élő hőmérsékletek",
+    "label": "Olaszország",
+    "metaTitle": "Hőhullám Olaszországban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Olaszországról: a legforróbb városok a Pó-síkságtól le Szicíliáig és Szardíniáig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Olaszországban a párás Pó-síkságtól Szicíliáig és Szardíniáig jelenleg {city} a legmelegebb, {value} °C-kal. Óránként frissülő élő ranglistánk az ország {count} legforróbb városát rangsorolja.",
+    "leadEmpty": "Hol a legmelegebb most Olaszországban — a Pó-síkságon vagy a déli szigeteken? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Rómát, Milánót, Nápolyt, Palermót és a többit."
+  },
+  "heatwave-spain": {
+    "title": "Hőhullám Spanyolországban — élő hőmérsékletek",
+    "label": "Spanyolország",
+    "metaTitle": "Hőhullám Spanyolországban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Spanyolországról: a legforróbb városok Andalúzia Guadalquivir-medencéjétől a központi mesetáig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Andalúzia Guadalquivir-medencéjétől — Európa egyik legforróbb zugától — a központi mesetáig most {city} vezet {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Spanyolországban — Andalúzia Guadalquivir-völgyében vagy a központi fennsíkon? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Sevillát, Córdobát, Madridot és a többit."
+  },
+  "heatwave-portugal": {
+    "title": "Hőhullám Portugáliában — élő hőmérsékletek",
+    "label": "Portugália",
+    "metaTitle": "Hőhullám Portugáliában — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Portugáliáról: a legforróbb városok az alentejói síkságtól az Algarvéig és a belső vidékig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Portugáliában pillanatnyilag {city} a legforróbb, {value} °C-kal. A tűző alentejói síkságtól az Algarvéig és a belső vidékig óránként frissülő ranglistánk az ország {count} legmelegebb városát mutatja.",
+    "leadEmpty": "Hol a legforróbb most Portugáliában — az alentejói belső vidéken vagy az Algarvéban? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Lisszabont, Évorát, Beját, Farót és a többit."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hőhullám Luxemburgban — élő hőmérsékletek",
+    "label": "Luxemburg",
+    "metaTitle": "Hőhullám Luxemburgban — a legmelegebb települések élőben",
+    "metaDesc": "Élő hőségranglista Luxemburgról: a legforróbb települések a Mosel-völgytől a fővárosig és az Éislekig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A védett Mosel-völgytől a fővárosig és az Éislek dombvidékéig most {city} a legmelegebb, {value} °C-kal. Ez az élő ranglista a Nagyhercegség {count} legmelegebb települését sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebb most Luxemburgban — a Mosel-völgyben vagy a fővárosban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Luxembourgvárost, Esch-sur-Alzette-t, Differdange-t és a többit."
+  },
+  "heatwave-uae": {
+    "title": "Hőhullám az Egyesült Arab Emírségekben — élő hőmérsékletek",
+    "label": "Egyesült Arab Emírségek",
+    "metaTitle": "Hőhullám az Egyesült Arab Emírségekben — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista az Egyesült Arab Emírségekről: a legforróbb városok az öbölparttól a sivatagi belső vidékig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A párás öbölparttól a sivatagi belső vidékig az Egyesült Arab Emírségekben most {city} éri el a legmagasabb értéket, {value} °C-ot. Óránként frissülő élő ranglistánk az ország {count} legforróbb városát rangsorolja.",
+    "leadEmpty": "Hol a legforróbb most az Egyesült Arab Emírségekben — a párás parton vagy a sivatagi belső vidéken? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Dubajt, Abu-Dzabit, Sárdzsát, Al-Aint és a többit."
+  },
+  "heatwave-oman": {
+    "title": "Hőhullám Ománban — élő hőmérsékletek",
+    "label": "Omán",
+    "metaTitle": "Hőhullám Ománban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Ománról: a legforróbb városok a Batinah-parttól a belső sivatagig és a Hadzsar-hegységig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A Batinah-parttól a belső sivatagon át a Hadzsar-hegységig most {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát mutatja, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Ománban — a tengerparton vagy a belső sivatagban? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Maszkatot, Szíbet, Szalálát, Szuhárt és a többit."
+  },
+  "heatwave-iraq": {
+    "title": "Hőhullám Irakban — élő hőmérsékletek",
+    "label": "Irak",
+    "metaTitle": "Hőhullám Irakban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Irakról: a legforróbb városok a Mezopotámiai-alföldön, Bagdadtól Bászráig — a Föld legforróbbjai között —, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A Tigris és az Eufrátesz közötti Mezopotámiai-alföldön — ahol Bászra a világ legforróbb városai közé tartozik — jelenleg {city} a legmelegebb, {value} °C-kal. Óránként frissülő ranglistánk az ország {count} legforróbb városát sorolja fel.",
+    "leadEmpty": "Hol a legforróbb most Irakban — Bagdadban vagy a déli, Bászra körüli síkságokon? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Bagdadot, Bászrát, Moszult és a többit."
+  },
+  "heatwave-algeria": {
+    "title": "Hőhullám Algériában — élő hőmérsékletek",
+    "label": "Algéria",
+    "metaTitle": "Hőhullám Algériában — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Algériáról: a legforróbb városok a mediterrán parttól a magas fennsíkokon át a szaharai délig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A mediterrán partvidéktől a magas fennsíkokon át a szaharai délig most {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát rangsorolja, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Algériában — a tengerparton vagy a szaharai délen? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Algírt, Oránt, Constantine-t, Uarglát és a többit."
+  },
+  "heatwave-france": {
+    "title": "Hőhullám Franciaországban — élő hőmérsékletek",
+    "label": "Franciaország",
+    "metaTitle": "Hőhullám Franciaországban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Franciaországról: a legforróbb városok a Rhône-völgytől a mediterrán délig és a délnyugatig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Franciaországban a Rhône-völgytől a mediterrán délig és a délnyugati síkságokig jelenleg {city} vezeti a hőségranglistát {value} °C-kal. Óránként frissülő élő ranglistánk az ország {count} legforróbb városát mutatja.",
+    "leadEmpty": "Hol a legforróbb most Franciaországban — a Rhône-völgyben vagy a mediterrán délen? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Párizst, Marseille-t, Lyont, Toulouse-t és a többit."
+  },
+  "heatwave-greece": {
+    "title": "Hőhullám Görögországban — élő hőmérsékletek",
+    "label": "Görögország",
+    "metaTitle": "Hőhullám Görögországban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Görögországról: a legforróbb városok a Thesszáliai-síkságtól az Égei-tenger szigeteiig és Krétáig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "A belső Thesszáliai-síkságtól az Égei-tenger szigeteiig és Krétáig most {city} a legmelegebb, {value} °C-kal. Ez az élő ranglista az ország {count} legforróbb városát sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legmelegebb most Görögországban — a belső síkságokon vagy az Égei-tenger szigetein? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Athént, Szalonikit, Larisszát és a többit."
+  },
+  "heatwave-croatia": {
+    "title": "Hőhullám Horvátországban — élő hőmérsékletek",
+    "label": "Horvátország",
+    "metaTitle": "Hőhullám Horvátországban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Horvátországról: a legforróbb városok a szlavóniai pannon síktól a dalmát partvidékig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Horvátországban most {city} a legforróbb, {value} °C-kal. A szlavóniai pannon síktól a dalmát partvidékig óránként frissülő ranglistánk az ország {count} legmelegebb városát rangsorolja.",
+    "leadEmpty": "Hol a legforróbb most Horvátországban — a belső Szlavóniában vagy a dalmát partvidéken? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Zágrábot, Splitet, Eszéket és a többit."
+  },
+  "heatwave-switzerland": {
+    "title": "Hőhullám Svájcban — élő hőmérsékletek",
+    "label": "Svájc",
+    "metaTitle": "Hőhullám Svájcban — a legmelegebb városok élőben",
+    "metaDesc": "Élő hőségranglista Svájcról: a legforróbb városok az Alpoktól délre fekvő Ticinótól a Rhône- és a Rajna-völgyig, hőmérséklet szerint rendezve, óránként frissítve.",
+    "leadCity": "Az Alpoktól délre fekvő, napszítta Ticinótól a Rhône- és a Rajna-völgyig jelenleg {city} a legforróbb, {value} °C-kal. Ez az élő ranglista az ország {count} legmelegebb városát sorolja fel, óránként frissítve.",
+    "leadEmpty": "Hol a legforróbb most Svájcban — az Alpoktól délre fekvő Ticinóban vagy a Rhône-völgyben? Amint megérkeznek az adatok, ez az élő ranglista hőmérséklet szerint rangsorolja Genfet, Zürichet, Bázelt, Luganót és a többit."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hőhullám Liechtensteinben — élő hőmérsékletek",
+    "label": "Liechtenstein",
+    "metaTitle": "Hőhullám Liechtensteinben — élő hőmérsékletek",
+    "metaDesc": "Élő hőségáttekintés Liechtensteinről: milyen meleg lesz az alpesi Rajna-völgyben, Vaduztól Schaanig, óránként frissítve.",
+    "leadCity": "A védett alpesi Rajna-völgyben pillanatnyilag {city} a legmelegebb, {value} °C-kal. Óránként frissülő élő ranglistánk a hercegség {count} legmelegebb települését mutatja.",
+    "leadEmpty": "Milyen meleg lesz az alpesi Rajna-völgyben Liechtensteinben? Amint megérkeznek a mérések, ez az élő ranglista hőmérséklet szerint sorolja Vaduzt, Schaant, Triesent és a többit."
+  }
+}
