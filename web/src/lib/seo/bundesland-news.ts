@@ -5110,6 +5110,77 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Australia — HEAT rankings per state/territory (country "AU", REGIONAL, en) ═══
+  {
+    slug: "heatwave-new-south-wales", kind: "heat", country: "AU", regionSlug: "new-south-wales", regionEn: "New South Wales", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in New South Wales — Live Temperatures",
+        label: "New South Wales",
+        metaTitle: "Heatwave in New South Wales — the hottest towns live",
+        metaDesc: "Live heat ranking for New South Wales: the hottest towns from the western plains to the coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in New South Wales right now is ${d.city} at ${round(d.value!)} °C. From the far-western plains to the coast, this live ranking lists the state's ${d.count} hottest towns, updated hourly.`
+          : "Where is New South Wales hottest right now — the western plains or the coast? Once readings arrive, this live ranking sorts Bourke, Wilcannia, Dubbo, Sydney and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-victoria-au", kind: "heat", country: "AU", regionSlug: "victoria", regionEn: "Victoria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Victoria — Live Temperatures",
+        label: "Victoria",
+        metaTitle: "Heatwave in Victoria — the hottest towns live",
+        metaDesc: "Live heat ranking for Victoria: the hottest towns from the Mallee to Melbourne, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Victoria right now is ${d.city} at ${round(d.value!)} °C. From the arid Mallee in the north-west to Melbourne, this live ranking lists the state's ${d.count} hottest towns, updated hourly.`
+          : "Where is Victoria hottest right now — the Mallee or the south? Once readings arrive, this live ranking sorts Mildura, Swan Hill, Bendigo, Melbourne and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-queensland", kind: "heat", country: "AU", regionSlug: "queensland", regionEn: "Queensland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Queensland — Live Temperatures",
+        label: "Queensland",
+        metaTitle: "Heatwave in Queensland — the hottest towns live",
+        metaDesc: "Live heat ranking for Queensland: the hottest towns from the outback to the tropical coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Queensland right now is ${d.city} at ${round(d.value!)} °C. From the western outback to the tropical coast, this live ranking lists the state's ${d.count} hottest towns, updated hourly.`
+          : "Where is Queensland hottest right now — the outback or the tropical coast? Once readings arrive, this live ranking sorts Birdsville, Longreach, Rockhampton, Brisbane and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-western-australia", kind: "heat", country: "AU", regionSlug: "western-australia", regionEn: "Western Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Western Australia — Live Temperatures",
+        label: "Western Australia",
+        metaTitle: "Heatwave in Western Australia — the hottest towns live",
+        metaDesc: "Live heat ranking for Western Australia: the hottest towns from the Pilbara to Perth, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Western Australia right now is ${d.city} at ${round(d.value!)} °C. From the Pilbara — home to Marble Bar, one of Earth's hottest towns — down to Perth, this live ranking lists the state's ${d.count} hottest towns, updated hourly.`
+          : "Where is Western Australia hottest right now — the Pilbara or the south-west? Once readings arrive, this live ranking sorts Marble Bar, Port Hedland, Kalgoorlie, Perth and more by temperature.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-south-australia", kind: "heat", country: "AU", regionSlug: "south-australia", regionEn: "South Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in South Australia — Live Temperatures",
+        label: "South Australia",
+        metaTitle: "Heatwave in South Australia — the hottest towns live",
+        metaDesc: "Live heat ranking for South Australia: the hottest towns from the outback to Adelaide, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in South Australia right now is ${d.city} at ${round(d.value!)} °C. From the arid outback to Adelaide, this live ranking lists the state's ${d.count} hottest towns, updated hourly.`
+          : "Where is South Australia hottest right now — the outback or the south? Once readings arrive, this live ranking sorts Oodnadatta, Coober Pedy, Port Augusta, Adelaide and more by temperature.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
