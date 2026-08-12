@@ -119,10 +119,22 @@ async function resolveFinalPlace(ip: GeoPlace, code: string, signal: AbortSignal
   try {
     const np = await reverseLocalizePlace(ip, code, signal);
     if (np) {
-      // Adopt the reverse-geocoded CITY name only for an unnamed placeholder fix;
-      // otherwise keep the provider's city name (the display layer localizes it).
-      const placeholder = ip.name === IP_FALLBACK_NAME;
-      out = { ...np, name: placeholder ? np.name : ip.name };
+      // The IP provider names the fix `city || region || country` (geo-ip.ts): with no
+      // city it falls back to just the REGION or the COUNTRY (e.g. "United States" from a
+      // datacenter IP with no city). Treat those coarse names — like the bare placeholder
+      // — as "unnamed" and adopt the reverse-geocoded CITY, so the hero never commits a
+      // country/region label (the earlier "London → United States" filmstrip frame). A
+      // real city name from a good provider is kept (the display layer localizes it).
+      // City-states (Singapore/Monaco/Vatican) where name === country are safe: the
+      // reverse-geocode returns the same place (or its locality), so adopting is a no-op
+      // or a refinement, never a wrong city.
+      const trimmed = ip.name.trim();
+      const coarse =
+        ip.name === IP_FALLBACK_NAME ||
+        (!!ip.country && trimmed === ip.country.trim()) ||
+        (!!ip.admin1 && trimmed === ip.admin1.trim());
+      const npNamed = !!np.name && np.name !== IP_FALLBACK_NAME;
+      out = { ...np, name: coarse && npNamed ? np.name : ip.name };
     }
   } catch {
     /* keep the IP fix */
