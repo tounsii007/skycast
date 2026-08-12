@@ -279,6 +279,22 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="heatwave-scotland"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks the whole country (topCitiesOf) for the China heat topic, localized in zh", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-china", lang: "zh" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("CN", 30);
+    expect(html).toContain('data-topic="heatwave-china"');
+    expect(html).toContain('data-lang="zh"');
+    expect(html).toContain("data-ranking");
+  });
+
+  it("ranks whole-country AIR QUALITY by US AQI (getAirBriefs) for the India AQI topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "air-quality-india", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("IN", 30); // whole-country pool
+    expect(getAirBriefs).toHaveBeenCalled(); // ranked by air quality, not temperature
+    expect(html).toContain('data-topic="air-quality-india"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -423,5 +439,21 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
       const meta = await weatherNewsMetadata(slug, "en");
       expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
     }
+  });
+
+  it("advertises the China heat + AQI topics in en + zh; India/USA English-only", async () => {
+    for (const slug of ["heatwave-china", "air-quality-china"]) {
+      const meta = await weatherNewsMetadata(slug, "en");
+      expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default", "zh"]);
+    }
+    for (const slug of ["heatwave-india", "air-quality-india", "heatwave-usa", "air-quality-usa"]) {
+      const meta = await weatherNewsMetadata(slug, "en");
+      expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    }
+  });
+
+  it("uses the AQI topic's own copy (title mentions AQI, not temperature)", async () => {
+    const meta = await weatherNewsMetadata("air-quality-china", "en");
+    expect(meta.title).toBe("Air quality in China — the most polluted cities live");
   });
 });

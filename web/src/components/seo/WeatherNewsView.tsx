@@ -136,14 +136,30 @@ async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType
   return citiesInRegion(cc, bl.regionSlugAlt, 30);
 }
 
-/** Per-Bundesland live ranking: the state's most-populous cities, sorted by the topic's metric
- *  (storm → wind, heat → temperature). Rows carry the value plus the secondary weather columns. */
+/** Per-region/whole-country live ranking: the most-populous cities, sorted by the topic's metric
+ *  (storm → wind, aqi → US AQI, heat → temperature). Rows carry the value plus secondary columns.
+ *  All three metrics rank biggest-first (windiest / most-polluted / hottest). */
 async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
   const cities = await bundeslandCities(bl);
   if (!cities.length) return [];
-  const isWind = bl.kind === "storm";
+  const pts = cities.map((c) => ({ lat: c.lat, lon: c.lon }));
   try {
-    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    if (bl.kind === "aqi") {
+      // Rank by live US AQI; carry the same-point forecast as secondary weather columns (best-effort).
+      const { getAirBriefs } = await import("@/lib/forecast-server");
+      const [air, briefs] = await Promise.all([getAirBriefs(pts), getBriefsDirect(pts).catch(() => [])]);
+      return cities
+        .map((c, i): NewsRow | null => {
+          const value = air[i]?.usAqi;
+          if (value == null) return null;
+          const b = briefs[i];
+          return { name: c.name, value, temp: b?.temperature, tempMax: b?.tempMax, tempMin: b?.tempMin, wind: b?.windSpeed, code: b?.weatherCode, href: cityPath(c) };
+        })
+        .filter((x): x is NewsRow => x !== null)
+        .sort((a, b) => b.value - a.value);
+    }
+    const isWind = bl.kind === "storm";
+    const briefs = await getBriefsDirect(pts);
     return cities
       .map((c, i): NewsRow | null => {
         const b = briefs[i];
@@ -315,7 +331,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   // National data topic → its descriptor (fetch source + metric); Bundesland → wind|heat; else hub.
   const def = !bl && slug !== "weather" ? NEWS_DEFS[slug as Exclude<NewsTopic, "weather">] : null;
-  const metric: NewsMetric | undefined = bl ? (bl.kind === "storm" ? "wind" : "heat") : def?.metric;
+  const metric: NewsMetric | undefined = bl ? (bl.kind === "storm" ? "wind" : bl.kind === "aqi" ? "aqi" : "heat") : def?.metric;
   const title = bl ? bundeslandCopy(bl, lang).metaTitle : p(`${TOPIC_KEY[slug as NewsTopic]}.metaTitle`);
   const ogLabel = bl ? bundeslandCopy(bl, lang).label : p("news.weather.label");
 

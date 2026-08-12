@@ -26,7 +26,7 @@
 
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 
-export type BundeslandKind = "heat" | "storm";
+export type BundeslandKind = "heat" | "storm" | "aqi";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
  *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr; the MENA whole-country
@@ -63,7 +63,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP";
+    | "AU" | "JP" | "IN" | "CN";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -2871,6 +2871,114 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ India — whole-country heat ranking (country "IN", en) ════════════════════════
+  {
+    slug: "heatwave-india", kind: "heat", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in India — Live Temperatures",
+        label: "India",
+        metaTitle: "Heatwave in India — the hottest cities live",
+        metaDesc: "Live heat ranking for India: the hottest cities from the arid northwest of Rajasthan across the Indo-Gangetic plains, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in India right now is ${d.city} at ${round(d.value!)} °C. From the arid northwest of Rajasthan across the Indo-Gangetic plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is India hottest right now — the Rajasthan desert or the central plains? Once readings arrive, this live ranking sorts Delhi, Jaipur, Nagpur, Hyderabad and more by temperature.",
+      },
+    },
+  },
+  // ══ China — whole-country heat ranking (country "CN", en+zh) ═════════════════════
+  {
+    slug: "heatwave-china", kind: "heat", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in China — Live Temperatures",
+        label: "China",
+        metaTitle: "Heatwave in China — the hottest cities live",
+        metaDesc: "Live heat ranking for China: the hottest cities from the Yangtze basin 'furnace cities' to the Turpan depression, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in China right now is ${d.city} at ${round(d.value!)} °C. From the Yangtze basin 'furnace cities' to the Turpan depression in Xinjiang, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is China hottest right now — the Yangtze basin or the Xinjiang desert? Once readings arrive, this live ranking sorts Chongqing, Wuhan, Xi'an, Turpan and more by temperature.",
+      },
+      zh: {
+        title: "中国热浪——实时气温",
+        label: "中国",
+        metaTitle: "中国热浪——最热城市实时排行",
+        metaDesc: "中国实时高温排行：从长江流域的“火炉”城市到新疆吐鲁番盆地，按气温排序，每小时更新。",
+        lead: (d) => d.city
+          ? `目前中国最热的地方是${d.city}，气温达 ${round(d.value!)} °C。从长江流域的“火炉”城市到新疆吐鲁番盆地，这份实时榜单列出全国最热的 ${d.count} 座城市，每小时更新。`
+          : "此刻中国哪里最热——长江流域还是新疆沙漠？数据到位后，这份实时榜单按气温排列重庆、武汉、西安、吐鲁番等城市。",
+      },
+    },
+  },
+  // ══ United States — whole-country heat ranking (country "US", en) ════════════════
+  {
+    slug: "heatwave-usa", kind: "heat", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the USA — Live Temperatures",
+        label: "United States",
+        metaTitle: "Heatwave in the USA — the hottest cities live",
+        metaDesc: "Live heat ranking for the United States: the hottest cities from the Desert Southwest to the southern Plains, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in the USA right now is ${d.city} at ${round(d.value!)} °C. From the Desert Southwest and Death Valley to the southern Plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is the USA hottest right now — the Desert Southwest or the southern Plains? Once readings arrive, this live ranking sorts Phoenix, Las Vegas, Dallas, Sacramento and more by temperature.",
+      },
+    },
+  },
+  // ══ India — whole-country AIR-QUALITY ranking (country "IN", kind aqi, en) ═══════
+  {
+    slug: "air-quality-india", kind: "aqi", country: "IN", wholeCountry: true, regionSlug: "india", regionEn: "India", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in India — Live AQI Ranking",
+        label: "India",
+        metaTitle: "Air quality in India — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for India: the cities with the worst air right now by US AQI, from the Indo-Gangetic Plain outward, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in India is in ${d.city}, at a US AQI of ${round(d.value!)}. Across the Indo-Gangetic Plain and the major metros, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is India's air worst right now — Delhi and the northern plains or elsewhere? Once readings arrive, this live ranking sorts Delhi, Mumbai, Kolkata, Kanpur and more by US AQI.",
+      },
+    },
+  },
+  // ══ China — whole-country AIR-QUALITY ranking (country "CN", kind aqi, en+zh) ════
+  {
+    slug: "air-quality-china", kind: "aqi", country: "CN", wholeCountry: true, regionSlug: "china", regionEn: "China", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in China — Live AQI Ranking",
+        label: "China",
+        metaTitle: "Air quality in China — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for China: the cities with the worst air right now by US AQI, from the North China Plain outward, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in China is in ${d.city}, at a US AQI of ${round(d.value!)}. From the North China Plain to the industrial heartland, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is China's air worst right now — the North China Plain or the industrial east? Once readings arrive, this live ranking sorts Beijing, Shanghai, Chengdu, Shijiazhuang and more by US AQI.",
+      },
+      zh: {
+        title: "中国空气质量——实时AQI排行",
+        label: "中国",
+        metaTitle: "中国空气质量——污染最严重的城市实时排行",
+        metaDesc: "中国实时空气质量排行：按美国AQI衡量当前空气最差的城市，从华北平原向外，每小时更新。",
+        lead: (d) => d.city
+          ? `目前中国空气最差的城市是${d.city}，美国AQI为 ${round(d.value!)}。从华北平原到工业腹地，这份实时榜单列出全国污染最严重的 ${d.count} 座城市，每小时更新。`
+          : "此刻中国哪里空气最差——华北平原还是东部工业区？数据到位后，这份实时榜单按美国AQI排列北京、上海、成都、石家庄等城市。",
+      },
+    },
+  },
+  // ══ United States — whole-country AIR-QUALITY ranking (country "US", kind aqi, en) ═
+  {
+    slug: "air-quality-usa", kind: "aqi", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in the USA — Live AQI Ranking",
+        label: "United States",
+        metaTitle: "Air quality in the USA — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for the United States: the cities with the worst air right now by US AQI — summer smog and wildfire smoke alike — updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in the USA is in ${d.city}, at a US AQI of ${round(d.value!)}. Whether summer smog or drifting wildfire smoke, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is US air worst right now — California smog or wildfire smoke in the interior? Once readings arrive, this live ranking sorts Los Angeles, Fresno, Phoenix, New York and more by US AQI.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -2956,8 +3064,9 @@ const WC_CONTINENT: Record<string, string> = {
   QA: "gulf", KW: "gulf", SA: "gulf", BH: "gulf", AE: "gulf", OM: "gulf", IQ: "gulf",
   IT: "europe", ES: "europe", PT: "europe", LU: "europe", FR: "europe", GR: "europe", HR: "europe", CH: "europe",
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
-  CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas",
-  AU: "apac", JP: "apac",
+  CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
+  IN: "asia", CN: "asia", JP: "asia",
+  AU: "oceania",
 };
 
 /** The national topic a region page rolls up into (for onward links), or null when none applies.
