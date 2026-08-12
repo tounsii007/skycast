@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Val de căldură în Tunisia — temperaturi în timp real",
-    "label": "Tunisia",
-    "metaTitle": "Val de căldură în Tunisia — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Tunisia: cele mai fierbinți orașe, de la litoralul mediteraneean până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Cel mai fierbinte oraș din Tunisia în acest moment este {city}, cu {value} °C. De la litoralul mediteraneean până la marginea Saharei, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Tunisia — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură orașe precum Tunis, Sfax și Sousse."
+  "air-quality-china": {
+    "title": "Calitatea aerului în China — clasament AQI live",
+    "label": "China",
+    "metaTitle": "Calitatea aerului în China — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru China: orașele cu cel mai poluat aer în acest moment după AQI SUA, dinspre câmpia Chinei de Nord spre exterior, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din China este în {city}, la un AQI SUA de {value}. De la câmpia Chinei de Nord până la centrul industrial, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în China acum — în câmpia Chinei de Nord sau în estul industrial? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Beijing, Shanghai, Chengdu, Shijiazhuang și altele."
   },
-  "heatwave-qatar": {
-    "title": "Val de căldură în Qatar — temperaturi în timp real",
-    "label": "Qatar",
-    "metaTitle": "Val de căldură în Qatar — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Qatar: cele mai fierbinți orașe de pe peninsula Golfului, de la Doha până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Cât de sufocantă e canicula în Qatar chiar acum? Momentan, {city} este locul cel mai fierbinte, cu {value} °C. De la Doha, pe coasta Golfului, până în interiorul deșertic, acest clasament live cuprinde cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Qatar — pe coasta umedă a Golfului sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Doha, Al Rayyan, Al Wakrah și altele."
+  "air-quality-egypt": {
+    "title": "Calitatea aerului în Egipt — clasament AQI în timp real",
+    "label": "Egipt",
+    "metaTitle": "Calitatea aerului în Egipt — cele mai poluate orașe acum",
+    "metaDesc": "Clasament în timp real al calității aerului pentru Egipt: orașele cu cel mai poluat aer chiar acum după AQI SUA, de la smogul Marelui Cairo până la Delta Nilului, actualizat din oră în oră.",
+    "leadCity": "Chiar acum cel mai poluat aer din Egipt este în {city}, la un AQI SUA de {value}. De la smogul Marelui Cairo până la Delta Nilului, acest clasament în timp real listează cele {count} cele mai poluate orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Egipt acum — Marele Cairo sau Delta? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Cairo, Giza, Alexandria, Shubra El Kheima și altele după AQI SUA."
   },
-  "heatwave-kuwait": {
-    "title": "Val de căldură în Kuwait — temperaturi în timp real",
-    "label": "Kuwait",
-    "metaTitle": "Val de căldură în Kuwait — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Kuwait: cele mai fierbinți orașe de la capătul Golfului, printre cele mai toride locuri de pe glob, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "La capătul Golfului, unde verile se numără printre cele mai toride de pe glob, {city} înregistrează acum {value} °C — vârful absolut al țării. Acest clasament live cuprinde cele mai calde {count} orașe din Kuwait, actualizate din oră în oră.",
-    "leadEmpty": "Cât de aprigă e căldura din Kuwait chiar acum? De îndată ce sosesc datele, acest clasament live ordonează după temperatură Kuwait City, Al Ahmadi, Hawalli și altele."
+  "air-quality-india": {
+    "title": "Calitatea aerului în India — clasament AQI live",
+    "label": "India",
+    "metaTitle": "Calitatea aerului în India — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru India: orașele cu cel mai poluat aer în acest moment după AQI SUA, dinspre câmpia indo-gangetică spre exterior, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din India este în {city}, la un AQI SUA de {value}. Pe câmpia indo-gangetică și în marile metropole, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în India acum — la Delhi și în câmpiile nordice sau în altă parte? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Delhi, Mumbai, Kolkata, Kanpur și altele."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Val de căldură în Arabia Saudită — temperaturi în timp real",
-    "label": "Arabia Saudită",
-    "metaTitle": "Val de căldură în Arabia Saudită — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Arabia Saudită: cele mai fierbinți orașe, de la coasta Mării Roșii, peste deșertul arabic, până la Riad, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Arabia Saudită înregistrează acum vârful de căldură la {city}, unde termometrele arată {value} °C. De la coasta Mării Roșii, peste deșertul arabic, până la Riad, acest clasament live enumeră cele mai calde {count} orașe ale regatului, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Arabia Saudită — pe coasta Mării Roșii sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Riad, Jeddah, Mecca și altele."
+  "air-quality-indonesia": {
+    "title": "Calitatea aerului în Indonezia — clasament AQI live",
+    "label": "Indonezia",
+    "metaTitle": "Calitatea aerului în Indonezia — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru Indonezia: orașele cu cel mai poluat aer în acest moment după AQI SUA, de la Jakarta până la ceața sezonului de incendii, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din Indonezia este în {city}, la un AQI SUA de {value}. De la smogul de trafic din Jakarta până la ceața incendiilor de turbă din Sumatra și Kalimantan, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Indonezia acum — la Jakarta sau în ceața sezonului de incendii? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Jakarta, Bandung, Palembang, Pekanbaru și altele."
+  },
+  "air-quality-iran": {
+    "title": "Calitatea aerului în Iran — clasament AQI live",
+    "label": "Iran",
+    "metaTitle": "Calitatea aerului în Iran — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru Iran: orașele cu cel mai poluat aer în acest moment după AQI SUA, dinspre bazinul Teheranului spre exterior, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din Iran este în {city}, la un AQI SUA de {value}. De la bazinul Teheranului până la orașele industriale, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Iran acum — în bazinul Teheranului sau în altă parte? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Teheran, Ahvaz, Isfahan, Karaj și altele."
+  },
+  "air-quality-mexico": {
+    "title": "Calitatea aerului în Mexic — clasament AQI în timp real",
+    "label": "Mexic",
+    "metaTitle": "Calitatea aerului în Mexic — cele mai poluate orașe acum",
+    "metaDesc": "Clasament în timp real al calității aerului pentru Mexic: orașele cu cel mai poluat aer chiar acum după AQI SUA, din Valea Mexicului până în regiunea industrială Bajío, actualizat din oră în oră.",
+    "leadCity": "Chiar acum cel mai poluat aer din Mexic este în {city}, la un AQI SUA de {value}. Din Valea Mexicului, aflată la mare altitudine, până în regiunea industrială Bajío, acest clasament în timp real listează cele {count} cele mai poluate orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Mexic acum — Valea Mexicului sau Bajío? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Ciudad de México, Toluca, Guadalajara, Monterrey și altele după AQI SUA."
+  },
+  "air-quality-pakistan": {
+    "title": "Calitatea aerului în Pakistan — clasament AQI live",
+    "label": "Pakistan",
+    "metaTitle": "Calitatea aerului în Pakistan — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru Pakistan: orașele cu cel mai poluat aer în acest moment după AQI SUA, dinspre brâul de smog din Punjab spre exterior, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din Pakistan este în {city}, la un AQI SUA de {value}. În brâul de smog din Punjab și în marile orașe, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Pakistan acum — la Lahore și în Punjab sau în altă parte? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Lahore, Karachi, Faisalabad, Peshawar și altele."
+  },
+  "air-quality-thailand": {
+    "title": "Calitatea aerului în Thailanda — clasament AQI live",
+    "label": "Thailanda",
+    "metaTitle": "Calitatea aerului în Thailanda — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru Thailanda: orașele cu cel mai poluat aer în acest moment după AQI SUA, de la Bangkok până la sezonul de ardere din nord, actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din Thailanda este în {city}, la un AQI SUA de {value}. De la ceața de trafic din Bangkok până la sezonul arderilor agricole din nord, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Thailanda acum — la Bangkok sau în nordul învăluit în fum? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Bangkok, Chiang Mai, Nonthaburi, Chiang Rai și altele."
+  },
+  "air-quality-turkey": {
+    "title": "Calitatea aerului în Turcia — clasament AQI în timp real",
+    "label": "Turcia",
+    "metaTitle": "Calitatea aerului în Turcia — cele mai poluate orașe acum",
+    "metaDesc": "Clasament în timp real al calității aerului pentru Turcia: orașele cu cel mai poluat aer chiar acum după AQI SUA, de la Istanbul până la interiorul încălzit cu cărbune, actualizat din oră în oră.",
+    "leadCity": "Chiar acum cel mai poluat aer din Turcia este în {city}, la un AQI SUA de {value}. De la ceața de trafic a Istanbulului până la interiorul încălzit cu cărbune, acest clasament în timp real listează cele {count} cele mai poluate orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în Turcia acum — Istanbul sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Istanbul, Ankara, Bursa, Konya și altele după AQI SUA."
+  },
+  "air-quality-usa": {
+    "title": "Calitatea aerului în SUA — clasament AQI live",
+    "label": "Statele Unite",
+    "metaTitle": "Calitatea aerului în SUA — cele mai poluate orașe live",
+    "metaDesc": "Clasament live al calității aerului pentru Statele Unite: orașele cu cel mai poluat aer în acest moment după AQI SUA — deopotrivă smog de vară și fum de incendii — actualizat din oră în oră.",
+    "leadCity": "În acest moment, cel mai poluat aer din SUA este în {city}, la un AQI SUA de {value}. Fie smog de vară, fie fum de incendii de vegetație purtat de vânt, acest clasament live enumeră cele mai poluate {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este aerul cel mai poluat în SUA acum — smogul din California sau fumul incendiilor din interior? De îndată ce sosesc datele, acest clasament live ordonează după AQI SUA orașe precum Los Angeles, Fresno, Phoenix, New York și altele."
+  },
+  "cold-snap-canada": {
+    "title": "Val de frig în Canada — temperaturi live",
+    "label": "Canada",
+    "metaTitle": "Val de frig în Canada — cele mai reci orașe live",
+    "metaDesc": "Clasament live al frigului pentru Canada: cele mai reci orașe, de la prerii până la teritoriile nordice, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Canada în acest moment este {city}, cu {value} °C. De la preriile biciuite de vânt până la teritoriile nordice, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Canada acum — în prerii sau în nordul îndepărtat? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Winnipeg, Edmonton, Regina, Yellowknife și altele."
+  },
+  "cold-snap-finland": {
+    "title": "Val de frig în Finlanda — temperaturi live",
+    "label": "Finlanda",
+    "metaTitle": "Val de frig în Finlanda — cele mai reci localități live",
+    "metaDesc": "Clasament live al frigului pentru Finlanda: cele mai reci localități, din Laponia până în sud, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Finlanda în acest moment este {city}, cu {value} °C. De la colinele Laponiei până la coasta sudică, acest clasament live enumeră cele mai reci {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Finlanda acum — în Laponia sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Sodankylä, Kuusamo, Rovaniemi, Helsinki și altele."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Val de frig în Kazahstan — temperaturi live",
+    "label": "Kazahstan",
+    "metaTitle": "Val de frig în Kazahstan — cele mai reci orașe live",
+    "metaDesc": "Clasament live al frigului pentru Kazahstan: cele mai reci orașe din stepa nordică, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Kazahstan în acest moment este {city}, cu {value} °C. De-a lungul stepei nordice biciuite de vânt, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Kazahstan acum — în stepa nordică sau în est? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Astana, Kostanai, Pavlodar, Petropavl și altele."
+  },
+  "cold-snap-norway": {
+    "title": "Val de frig în Norvegia — temperaturi live",
+    "label": "Norvegia",
+    "metaTitle": "Val de frig în Norvegia — cele mai reci localități live",
+    "metaDesc": "Clasament live al frigului pentru Norvegia: cele mai reci localități, de la podișul Finnmark și văile interioare până la coastă, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Norvegia în acest moment este {city}, cu {value} °C. De la podișul Finnmark și văile interioare până la coasta mai blândă, acest clasament live enumeră cele mai reci {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Norvegia acum — pe podișul Finnmark sau în văile interioare? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Karasjok, Røros, Lillehammer, Oslo și altele."
+  },
+  "cold-snap-russia": {
+    "title": "Val de frig în Rusia — temperaturi live",
+    "label": "Rusia",
+    "metaTitle": "Val de frig în Rusia — cele mai reci orașe live",
+    "metaDesc": "Clasament live al frigului pentru Rusia: cele mai reci orașe, din Siberia până la Munții Ural, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Rusia în acest moment este {city}, cu {value} °C. De la interiorul siberian până la Munții Ural și câmpia europeană, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Rusia acum — în Siberia sau la Ural? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Iakutsk, Norilsk, Novosibirsk, Omsk și altele."
+  },
+  "cold-snap-sweden": {
+    "title": "Val de frig în Suedia — temperaturi live",
+    "label": "Suedia",
+    "metaTitle": "Val de frig în Suedia — cele mai reci localități live",
+    "metaDesc": "Clasament live al frigului pentru Suedia: cele mai reci localități, din interiorul Norrlandului până în sud, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din Suedia în acest moment este {city}, cu {value} °C. Din interiorul Norrlandului până în sud, acest clasament live enumeră cele mai reci {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în Suedia acum — în interiorul Norrlandului sau în nord? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Kiruna, Östersund, Umeå, Stockholm și altele."
+  },
+  "cold-snap-usa": {
+    "title": "Val de frig în SUA — temperaturi live",
+    "label": "Statele Unite",
+    "metaTitle": "Val de frig în SUA — cele mai reci orașe live",
+    "metaDesc": "Clasament live al frigului pentru Statele Unite: cele mai reci orașe, din Midwestul superior și câmpiile nordice până la Munții Stâncoși, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai rece loc din SUA în acest moment este {city}, cu {value} °C. Din Midwestul superior și câmpiile nordice până în înaltul Munților Stâncoși, acest clasament live enumeră cele mai reci {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai frig în SUA acum — în Midwestul superior sau în Munții Stâncoși? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Minneapolis, Fargo, Bismarck, International Falls și altele."
+  },
+  "dry-spell-australia": {
+    "title": "Perioadă secetoasă în Australia — clasament în timp real",
+    "label": "Australia",
+    "metaTitle": "Perioadă secetoasă în Australia — cea mai lungă fără ploaie acum",
+    "metaDesc": "Clasament în timp real al perioadelor secetoase pentru Australia: unde a trecut cel mai mult timp fără ploaie, în interior și în sud, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Australia chiar acum este la {city}, {value} zile de la ultima ploaie. În interiorul uscat și în sud, acest clasament în timp real listează cele {count} locuri care au petrecut cel mai mult timp fără ploaie, actualizat din oră în oră.",
+    "leadEmpty": "Unde a trecut cel mai mult timp fără ploaie în Australia — interiorul sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Alice Springs, Adelaide, Perth, Mildura și altele după zilele de la ultima ploaie."
+  },
+  "dry-spell-spain": {
+    "title": "Perioadă secetoasă în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Perioadă secetoasă în Spania — cea mai lungă fără ploaie acum",
+    "metaDesc": "Clasament în timp real al perioadelor secetoase pentru Spania: unde a trecut cel mai mult timp fără ploaie, din sud-est până în interior, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Spania chiar acum este la {city}, {value} zile de la ultima ploaie. Din sud-estul arid până în interior, acest clasament în timp real listează cele {count} orașe care au petrecut cel mai mult timp fără ploaie, actualizat din oră în oră.",
+    "leadEmpty": "Unde a trecut cel mai mult timp fără ploaie în Spania — sud-estul sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Almería, Murcia, Alicante, Madrid și altele după zilele de la ultima ploaie."
+  },
+  "dry-spell-usa": {
+    "title": "Perioadă secetoasă în Statele Unite — clasament în timp real",
+    "label": "Statele Unite",
+    "metaTitle": "Perioadă secetoasă în Statele Unite — cea mai lungă fără ploaie acum",
+    "metaDesc": "Clasament în timp real al perioadelor secetoase pentru Statele Unite: unde a trecut cel mai mult timp fără ploaie, dinspre sud-vest spre exterior, actualizat din oră în oră.",
+    "leadCity": "Cea mai lungă perioadă secetoasă din Statele Unite chiar acum este la {city}, {value} zile de la ultima ploaie. Din sud-vestul arid până în Marile Câmpii sudice, acest clasament în timp real listează cele {count} orașe care au petrecut cel mai mult timp fără ploaie, actualizat din oră în oră.",
+    "leadEmpty": "Unde a trecut cel mai mult timp fără ploaie în Statele Unite — sud-vestul sau California? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Phoenix, Las Vegas, Los Angeles, El Paso și altele după zilele de la ultima ploaie."
+  },
+  "feels-like-egypt": {
+    "title": "Căldură resimțită în Egipt — clasament în timp real",
+    "label": "Egipt",
+    "metaTitle": "Căldură resimțită în Egipt — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Egipt: unde temperatura aparentă este cea mai ridicată chiar acum, de-a lungul coastei umede și în orașele de pe Nil, actualizat din oră în oră.",
+    "leadCity": "Egiptul se simte cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Acolo unde căldura și umiditatea se combină de-a lungul coastei și al Nilului, acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Egipt acum — coasta umedă sau orașele din interior? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Cairo, Alexandria, Luxor, Assuan și altele după temperatura aparentă."
+  },
+  "feels-like-greece": {
+    "title": "Căldură resimțită în Grecia — clasament în timp real",
+    "label": "Grecia",
+    "metaTitle": "Căldură resimțită în Grecia — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Grecia: unde temperatura aparentă este cea mai ridicată chiar acum, din câmpiile interioare până în insule, actualizat din oră în oră.",
+    "leadCity": "Grecia se simte cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Acolo unde căldura și umiditatea se combină, acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Grecia acum — câmpiile interioare sau insulele? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Atena, Salonic, Larisa, Heraklion și altele după temperatura aparentă."
+  },
+  "feels-like-italy": {
+    "title": "Căldură resimțită în Italia — clasament în timp real",
+    "label": "Italia",
+    "metaTitle": "Căldură resimțită în Italia — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Italia: unde temperatura aparentă este cea mai ridicată chiar acum, din valea Padului până în sud, actualizat din oră în oră.",
+    "leadCity": "Italia se simte cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Acolo unde căldura și umiditatea se cumulează — din valea Padului până în sud — acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Italia acum — valea Padului sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Roma, Napoli, Bologna, Palermo și altele după temperatura aparentă."
+  },
+  "feels-like-spain": {
+    "title": "Căldură resimțită în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Căldură resimțită în Spania — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Spania: unde temperatura aparentă este cea mai ridicată chiar acum, din Andaluzia până în Levante, actualizat din oră în oră.",
+    "leadCity": "Spania se simte cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Acolo unde căldura și umiditatea se combină — din Andaluzia până pe coasta Levante — acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Spania acum — Andaluzia sau Levante? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sevilla, Córdoba, Murcia, Valencia și altele după temperatura aparentă."
+  },
+  "feels-like-turkey": {
+    "title": "Căldură resimțită în Turcia — clasament în timp real",
+    "label": "Turcia",
+    "metaTitle": "Căldură resimțită în Turcia — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Turcia: unde temperatura aparentă este cea mai ridicată chiar acum, din sud-est până pe coastele Egee și mediteraneană, actualizat din oră în oră.",
+    "leadCity": "Turcia se simte cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Acolo unde căldura și umiditatea de coastă se combină, acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Turcia acum — sud-estul sau Marea Egee? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Istanbul, Adana, Izmir, Șanlıurfa și altele după temperatura aparentă."
+  },
+  "feels-like-uae": {
+    "title": "Căldură resimțită în Emiratele Arabe Unite — clasament în timp real",
+    "label": "Emiratele Arabe Unite",
+    "metaTitle": "Căldură resimțită în Emiratele Arabe Unite — unde se simte cel mai cald acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite pentru Emiratele Arabe Unite: unde temperatura aparentă este cea mai ridicată chiar acum, pe măsură ce umiditatea din Golf amplifică căldura, actualizat din oră în oră.",
+    "leadCity": "Emiratele Arabe Unite se simt cel mai cald chiar acum în {city}, la o temperatură aparentă de {value} °C. Pe măsură ce aerul umed din Golf amplifică căldura deșertului, acest clasament în timp real listează cele {count} locuri unde se simte cel mai cald, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai cald în Emiratele Arabe Unite acum — coasta sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Dubai, Abu Dhabi, Sharjah, Al Ain și altele după temperatura aparentă."
+  },
+  "fire-weather-australia": {
+    "title": "Pericol de incendiu în Australia — clasament în timp real",
+    "label": "Australia",
+    "metaTitle": "Pericol de incendiu în Australia — cel mai mare risc de incendii de vegetație acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Australia: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, din interior până în sud-est, actualizat din oră în oră.",
+    "leadCity": "Cel mai mare pericol de incendiu din Australia chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină, acest clasament în timp real listează cele {count} locuri cu cele mai periculoase condiții de incendiu, actualizat din oră în oră.",
+    "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Australia acum — sud-estul sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sydney, Adelaide, Canberra, Perth și altele după scorul de pericol de incendiu."
+  },
+  "fire-weather-greece": {
+    "title": "Pericol de incendiu în Grecia — clasament în timp real",
+    "label": "Grecia",
+    "metaTitle": "Pericol de incendiu în Grecia — cel mai mare risc de incendii de vegetație acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Grecia: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, pe măsură ce căldura și meltemi usucă peisajul, actualizat din oră în oră.",
+    "leadCity": "Cel mai mare pericol de incendiu din Grecia chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura verii și vântul meltemi usucă peisajul, acest clasament în timp real listează cele {count} locuri cu cele mai periculoase condiții de incendiu, actualizat din oră în oră.",
+    "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Grecia acum — Attica sau insulele? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Atena, Patras, Heraklion, Volos și altele după scorul de pericol de incendiu."
+  },
+  "fire-weather-portugal": {
+    "title": "Pericol de incendiu în Portugalia — clasament în timp real",
+    "label": "Portugalia",
+    "metaTitle": "Pericol de incendiu în Portugalia — cel mai mare risc de incendii de vegetație acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Portugalia: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, în interior și în nord, actualizat din oră în oră.",
+    "leadCity": "Cel mai mare pericol de incendiu din Portugalia chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină în interior și în nord, acest clasament în timp real listează cele {count} cele mai periculoase locuri, actualizat din oră în oră.",
+    "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Portugalia acum — interiorul sau nordul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Lisabona, Porto, Coimbra, Vila Real și altele după scorul de pericol de incendiu."
+  },
+  "fire-weather-spain": {
+    "title": "Pericol de incendiu în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Pericol de incendiu în Spania — cel mai mare risc de incendii de vegetație acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Spania: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, în interior și în nord-vest, actualizat din oră în oră.",
+    "leadCity": "Cel mai mare pericol de incendiu din Spania chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină în interior și în nord-vest, acest clasament în timp real listează cele {count} cele mai periculoase locuri, actualizat din oră în oră.",
+    "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Spania acum — interiorul sau nord-vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Ourense, Cáceres, Córdoba, Zamora și altele după scorul de pericol de incendiu."
+  },
+  "fire-weather-usa": {
+    "title": "Pericol de incendiu în Statele Unite — clasament în timp real",
+    "label": "Statele Unite",
+    "metaTitle": "Pericol de incendiu în Statele Unite — cel mai mare risc de incendii de vegetație acum",
+    "metaDesc": "Clasament în timp real al pericolului de incendiu pentru Statele Unite: unde condițiile de incendii de vegetație sunt cele mai periculoase chiar acum, din California până în interiorul montan al Vestului, actualizat din oră în oră.",
+    "leadCity": "Cel mai mare pericol de incendiu din Statele Unite chiar acum este la {city}, cu un scor de pericol de incendiu de {value}. Pe măsură ce căldura, vântul și uscăciunea se combină în California și în interiorul Vestului, acest clasament în timp real listează cele {count} cele mai periculoase locuri, actualizat din oră în oră.",
+    "leadEmpty": "Unde este pericolul de incendiu cel mai mare în Statele Unite acum — California sau interiorul Vestului? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Los Angeles, Sacramento, Phoenix, Denver și altele după scorul de pericol de incendiu."
+  },
+  "frost-germany": {
+    "title": "Îngheț în Germania — clasament în timp real",
+    "label": "Germania",
+    "metaTitle": "Îngheț în Germania — cele mai reci nopți acum",
+    "metaDesc": "Clasament în timp real al înghețului pentru Germania: unde minima nocturnă este cea mai scăzută chiar acum, din piemontul alpin până în câmpiile joase din est, actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic îngheț din Germania la noapte este la {city}, unde minima ajunge la {value} °C. Din piemontul alpin până la adânciturile de îngheț ale munților scunzi, acest clasament în timp real listează cele {count} cele mai reci locuri nocturne, actualizat din oră în oră.",
+    "leadEmpty": "Unde este înghețul cel mai puternic în Germania la noapte — piemontul alpin sau câmpiile joase din est? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează München, Oberstdorf, Dresda, Cottbus și altele după minima nocturnă."
+  },
+  "frost-ireland": {
+    "title": "Îngheț în Irlanda — clasament în timp real",
+    "label": "Irlanda",
+    "metaTitle": "Îngheț în Irlanda — cele mai reci nopți acum",
+    "metaDesc": "Clasament în timp real al înghețului pentru Irlanda: unde minima nocturnă este cea mai scăzută chiar acum, din regiunile centrale până în văile adăpostite, actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic îngheț din Irlanda la noapte este la {city}, unde minima ajunge la {value} °C. Din regiunile centrale predispuse la îngheț până la adânciturile adăpostite din interior, acest clasament în timp real listează cele {count} cele mai reci locuri nocturne, actualizat din oră în oră.",
+    "leadEmpty": "Unde este înghețul cel mai puternic în Irlanda la noapte — regiunile centrale sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Athlone, Mullingar, Birr, Kilkenny și altele după minima nocturnă."
+  },
+  "frost-uk": {
+    "title": "Îngheț în Regatul Unit — clasament în timp real",
+    "label": "Regatul Unit",
+    "metaTitle": "Îngheț în Regatul Unit — cele mai reci nopți acum",
+    "metaDesc": "Clasament în timp real al înghețului pentru Regatul Unit: unde minima nocturnă este cea mai scăzută chiar acum, dinspre văile scoțiene spre sud, actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic îngheț din Regatul Unit la noapte este la {city}, unde minima ajunge la {value} °C. De la văile scoțiene predispuse la îngheț până la adânciturile adăpostite din interior, acest clasament în timp real listează cele {count} cele mai reci locuri nocturne, actualizat din oră în oră.",
+    "leadEmpty": "Unde este înghețul cel mai puternic în Regatul Unit la noapte — văile scoțiene sau interiorul Angliei? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Aviemore, Braemar, Shawbury, Benson și altele după minima nocturnă."
+  },
+  "heatwave-algeria": {
+    "title": "Val de căldură în Algeria — temperaturi în timp real",
+    "label": "Algeria",
+    "metaTitle": "Val de căldură în Algeria — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Algeria: cele mai fierbinți orașe, de la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "În fruntea clasamentului de căldură din Algeria se află acum {city}, care înregistrează {value} °C. De la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Algeria — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Alger, Oran, Constantine, Ouargla și altele."
+  },
+  "heatwave-argentina": {
+    "title": "Val de căldură în Argentina — temperaturi live",
+    "label": "Argentina",
+    "metaTitle": "Val de căldură în Argentina — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Argentina: cele mai fierbinți orașe, de la Chaco-ul nordic până la Pampas, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Argentina în acest moment este {city}, cu {value} °C. De la câmpiile Chaco din nord până la Pampas și Cuyo, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Argentina acum — în Chaco-ul nordic sau în Pampas? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Buenos Aires, Córdoba, Rosario, Santiago del Estero și altele."
+  },
+  "heatwave-australia": {
+    "title": "Val de căldură în Australia — temperaturi live",
+    "label": "Australia",
+    "metaTitle": "Val de căldură în Australia — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Australia: cele mai fierbinți orașe și localități, de la interiorul deșertic al Outback-ului până la capitalele de coastă, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Australia în acest moment este {city}, cu {value} °C. De la interiorul arid al Outback-ului până la capitalele de pe coastă, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Australia acum — în Outback sau pe coastă? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Sydney, Melbourne, Perth, Adelaide și altele."
   },
   "heatwave-bahrain": {
     "title": "Val de căldură în Bahrain — temperaturi în timp real",
@@ -39,13 +303,53 @@
     "leadCity": "{city} atinge {value} °C și devine chiar acum punctul cel mai fierbinte din Bahrain. Pe insula joasă din Golf, unde umiditatea face căldura și mai apăsătoare, acest clasament live urmărește cele mai calde {count} localități ale țării, actualizate din oră în oră.",
     "leadEmpty": "Cât de intensă e căldura din Bahrain în acest moment? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Manama, Riffa, Muharraq și altele."
   },
-  "heatwave-morocco": {
-    "title": "Val de căldură în Maroc — temperaturi în timp real",
-    "label": "Maroc",
-    "metaTitle": "Val de căldură în Maroc — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Maroc: cele mai fierbinți orașe, de la coasta atlantică, peste Atlas, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "De la coasta atlantică, peste lanțurile Atlasului, până în sudul saharian, cel mai cald punct al Marocului este acum {city}, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Maroc — pe coasta atlantică sau în câmpiile presahariene? Odată sosite datele, acest clasament live ordonează după temperatură Marrakech, Casablanca, Fès și altele."
+  "heatwave-botswana": {
+    "title": "Val de căldură în Botswana — temperaturi live",
+    "label": "Botswana",
+    "metaTitle": "Val de căldură în Botswana — cele mai fierbinți localități live",
+    "metaDesc": "Clasament live al căldurii pentru Botswana: cele mai fierbinți localități din Kalahari și de la marginea deltei Okavango, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Botswana în acest moment este {city}, cu {value} °C. Peste nisipurile Kalahari și de-a lungul marginii deltei Okavango, acest clasament live enumeră cele mai fierbinți {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Botswana acum — în Kalahari sau în nord? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Gaborone, Francistown, Maun și altele."
+  },
+  "heatwave-brazil": {
+    "title": "Val de căldură în Brazilia — temperaturi live",
+    "label": "Brazilia",
+    "metaTitle": "Val de căldură în Brazilia — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Brazilia: cele mai fierbinți orașe, de la sertão-ul din nord-est până în Centru-Vest, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Brazilia în acest moment este {city}, cu {value} °C. De la sertão-ul semiarid din nord-est până la podișul din Centru-Vest, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Brazilia acum — în sertão-ul din nord-est sau în Centru-Vest? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum São Paulo, Rio de Janeiro, Cuiabá, Teresina și altele."
+  },
+  "heatwave-canada": {
+    "title": "Val de căldură în Canada — temperaturi live",
+    "label": "Canada",
+    "metaTitle": "Val de căldură în Canada — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Canada: cele mai fierbinți orașe, de la preriile sudice până în Ontario și interiorul provinciei British Columbia, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Canada în acest moment este {city}, cu {value} °C. De la preriile sudice, trecând prin Ontario, până în valea Okanagan din British Columbia, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Canada acum — în prerii sau în interiorul provinciei British Columbia? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Toronto, Montreal, Winnipeg, Kelowna și altele."
+  },
+  "heatwave-china": {
+    "title": "Val de căldură în China — temperaturi live",
+    "label": "China",
+    "metaTitle": "Val de căldură în China — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru China: cele mai fierbinți orașe, de la «orașele-cuptor» din bazinul Yangtze până la depresiunea Turpan, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din China în acest moment este {city}, cu {value} °C. De la «orașele-cuptor» din bazinul Yangtze până la depresiunea Turpan din Xinjiang, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în China acum — în bazinul Yangtze sau în deșertul din Xinjiang? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Chongqing, Wuhan, Xi'an, Turpan și altele."
+  },
+  "heatwave-croatia": {
+    "title": "Val de căldură în Croația — temperaturi în timp real",
+    "label": "Croația",
+    "metaTitle": "Val de căldură în Croația — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Croația: cele mai fierbinți orașe, din câmpia panonică a Slavoniei până pe coasta dalmată, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Din câmpia panonică a Slavoniei până pe coasta dalmată, {city} domină acum topul temperaturilor din Croația, cu {value} °C. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Croația — în interiorul Slavoniei sau pe coasta dalmată? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Zagreb, Split, Osijek și altele."
+  },
+  "heatwave-denmark": {
+    "title": "Val de căldură în Danemarca — temperaturi live",
+    "label": "Danemarca",
+    "metaTitle": "Val de căldură în Danemarca — cele mai calde orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Danemarca: cele mai calde orașe, de la peninsula Iutlanda până în Zeelanda, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai cald loc din Danemarca în acest moment este {city}, cu {value} °C. De la peninsula Iutlanda, trecând peste Fionia, până în Zeelanda, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Danemarca acum — în Iutlanda sau în Zeelanda? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Copenhaga, Aarhus, Odense, Aalborg și altele."
   },
   "heatwave-egypt": {
     "title": "Val de căldură în Egipt — temperaturi în timp real",
@@ -54,70 +358,6 @@
     "metaDesc": "Clasament în timp real al căldurii din Egipt: cele mai fierbinți orașe de-a lungul Nilului și peste deșert, de la Cairo până la Assuan, ordonate după temperatură și actualizate din oră în oră.",
     "leadCity": "De-a lungul Nilului și peste deșertul din jur, de la Cairo până la Assuan, {city} se dovedește acum cel mai fierbinte loc din Egipt, cu {value} °C. Acest clasament live cuprinde cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Egipt — în Delta Nilului sau în deșertul sudic? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Cairo, Giza, Luxor, Assuan și altele."
-  },
-  "heatwave-italy": {
-    "title": "Val de căldură în Italia — temperaturi în timp real",
-    "label": "Italia",
-    "metaTitle": "Val de căldură în Italia — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Italia: cele mai fierbinți orașe, din Câmpia Padului până în Sicilia și Sardinia, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Din Câmpia Padului, înăbușitoare, până în Sicilia și Sardinia, {city} conduce acum clasamentul căldurii din Italia, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Italia — în Câmpia Padului sau pe insulele din sud? Odată sosite datele, acest clasament live ordonează după temperatură Roma, Milano, Napoli, Palermo și altele."
-  },
-  "heatwave-spain": {
-    "title": "Val de căldură în Spania — temperaturi în timp real",
-    "label": "Spania",
-    "metaTitle": "Val de căldură în Spania — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Spania: cele mai fierbinți orașe, din bazinul Guadalquivir al Andaluziei până pe meseta centrală, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Care e cel mai fierbinte oraș din Spania chiar acum? Este {city}, cu {value} °C. Din bazinul Guadalquivir al Andaluziei — printre cele mai toride colțuri ale Europei — până pe meseta centrală, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Spania — în valea Guadalquivirului din Andaluzia sau pe platoul central? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Sevilla, Córdoba, Madrid și altele."
-  },
-  "heatwave-portugal": {
-    "title": "Val de căldură în Portugalia — temperaturi în timp real",
-    "label": "Portugalia",
-    "metaTitle": "Val de căldură în Portugalia — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Portugalia: cele mai fierbinți orașe, din câmpiile regiunii Alentejo până în Algarve și în interior, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Portugalia se încinge cel mai tare la {city}, unde termometrul arată {value} °C. Din câmpiile arse ale regiunii Alentejo până în Algarve și în interior, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Portugalia — în interiorul regiunii Alentejo sau în Algarve? Odată sosite datele, acest clasament live ordonează după temperatură Lisabona, Évora, Beja, Faro și altele."
-  },
-  "heatwave-luxembourg": {
-    "title": "Val de căldură în Luxemburg — temperaturi în timp real",
-    "label": "Luxemburg",
-    "metaTitle": "Val de căldură în Luxemburg — cele mai calde localități în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Luxemburg: cele mai calde localități, de la valea Moselei până la capitală și platourile Éislek, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Cu {value} °C, {city} deține chiar acum recordul de căldură din Luxemburg. De la valea adăpostită a Moselei până la capitală și platourile din Éislek, acest clasament live urmărește cele mai calde {count} localități ale Marelui Ducat, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Luxemburg — în valea Moselei sau în capitală? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Luxembourg, Esch-sur-Alzette, Differdange și altele."
-  },
-  "heatwave-uae": {
-    "title": "Val de căldură în Emiratele Arabe Unite — temperaturi în timp real",
-    "label": "Emiratele Arabe Unite",
-    "metaTitle": "Val de căldură în Emiratele Arabe Unite — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Emiratele Arabe Unite: cele mai fierbinți orașe, de la coasta Golfului până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "În Emiratele Arabe Unite, vârful de căldură se măsoară acum la {city}: {value} °C. De la coasta umedă a Golfului până în interiorul deșertic, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Emiratele Arabe Unite — pe coasta umedă sau în interiorul deșertic? Odată sosite datele, acest clasament live ordonează după temperatură Dubai, Abu Dhabi, Sharjah, Al Ain și altele."
-  },
-  "heatwave-oman": {
-    "title": "Val de căldură în Oman — temperaturi în timp real",
-    "label": "Oman",
-    "metaTitle": "Val de căldură în Oman — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Oman: cele mai fierbinți orașe, de la coasta Batinah până la deșertul interior și munții Hajar, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Termometrele urcă cel mai sus la {city} în acest moment, unde se ating {value} °C — maximul din Oman. De la coasta Batinah până la deșertul interior și munții Hajar, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Oman — pe coastă sau în deșertul interior? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Muscat, Seeb, Salalah, Sohar și altele."
-  },
-  "heatwave-iraq": {
-    "title": "Val de căldură în Irak — temperaturi în timp real",
-    "label": "Irak",
-    "metaTitle": "Val de căldură în Irak — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Irak: cele mai fierbinți orașe de pe Câmpia Mesopotamiei, de la Bagdad la Basra — printre cele mai toride de pe glob — ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Pe Câmpia Mesopotamiei, între Tigru și Eufrat — unde Basra se numără printre cele mai fierbinți orașe ale planetei — {city} urcă acum până la {value} °C, cel mai ridicat nivel din Irak. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Irak — la Bagdad sau în câmpiile sudice din jurul Basrei? Odată sosite datele, acest clasament live ordonează după temperatură Bagdad, Basra, Mosul și altele."
-  },
-  "heatwave-algeria": {
-    "title": "Val de căldură în Algeria — temperaturi în timp real",
-    "label": "Algeria",
-    "metaTitle": "Val de căldură în Algeria — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Algeria: cele mai fierbinți orașe, de la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "În fruntea clasamentului de căldură din Algeria se află acum {city}, care înregistrează {value} °C. De la litoralul mediteraneean, peste podișurile înalte, până în sudul saharian, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Algeria — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Alger, Oran, Constantine, Ouargla și altele."
   },
   "heatwave-france": {
     "title": "Val de căldură în Franța — temperaturi în timp real",
@@ -135,13 +375,197 @@
     "leadCity": "{city} se află chiar acum în fruntea clasamentului de căldură din Grecia, cu {value} °C. De la câmpia continentală a Tesaliei până la insulele Mării Egee și Creta, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Grecia — în câmpiile din interior sau pe insulele Mării Egee? Odată sosite datele, acest clasament live ordonează după temperatură Atena, Salonic, Larisa și altele."
   },
-  "heatwave-croatia": {
-    "title": "Val de căldură în Croația — temperaturi în timp real",
-    "label": "Croația",
-    "metaTitle": "Val de căldură în Croația — cele mai calde orașe în timp real",
-    "metaDesc": "Clasament în timp real al căldurii din Croația: cele mai fierbinți orașe, din câmpia panonică a Slavoniei până pe coasta dalmată, ordonate după temperatură și actualizate din oră în oră.",
-    "leadCity": "Din câmpia panonică a Slavoniei până pe coasta dalmată, {city} domină acum topul temperaturilor din Croația, cu {value} °C. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
-    "leadEmpty": "Unde e mai cald acum în Croația — în interiorul Slavoniei sau pe coasta dalmată? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Zagreb, Split, Osijek și altele."
+  "heatwave-india": {
+    "title": "Val de căldură în India — temperaturi live",
+    "label": "India",
+    "metaTitle": "Val de căldură în India — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru India: cele mai fierbinți orașe, din nord-vestul arid al Rajasthanului până la câmpia indo-gangetică, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din India în acest moment este {city}, cu {value} °C. Din nord-vestul arid al Rajasthanului până la câmpia indo-gangetică, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în India acum — în deșertul Rajasthan sau în câmpiile centrale? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Delhi, Jaipur, Nagpur, Hyderabad și altele."
+  },
+  "heatwave-indonesia": {
+    "title": "Val de căldură în Indonezia — temperaturi în timp real",
+    "label": "Indonezia",
+    "metaTitle": "Val de căldură în Indonezia — cele mai fierbinți orașe acum",
+    "metaDesc": "Clasament în timp real al căldurii pentru Indonezia: cele mai fierbinți orașe din Java, Sumatra și arhipelag, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Indonezia chiar acum este {city}, la {value} °C. În Java, Sumatra și arhipelagul mai larg, acest clasament în timp real listează cele {count} cele mai fierbinți orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai fierbinte în Indonezia acum — Java sau Sumatra? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Jakarta, Surabaya, Semarang, Medan și altele după temperatură."
+  },
+  "heatwave-iran": {
+    "title": "Val de căldură în Iran — temperaturi în timp real",
+    "label": "Iran",
+    "metaTitle": "Val de căldură în Iran — cele mai fierbinți orașe acum",
+    "metaDesc": "Clasament în timp real al căldurii pentru Iran: cele mai fierbinți orașe de la câmpia Khuzestan până la deșerturile din sud, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Iran chiar acum este {city}, la {value} °C. De la câmpia Khuzestan — printre cele mai fierbinți locuri de pe Pământ — până la deșerturile din sud, acest clasament în timp real listează cele {count} cele mai fierbinți orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai fierbinte în Iran acum — Khuzestan sau deșerturile din sud? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Ahvaz, Bandar Abbas, Zahedan, Teheran și altele după temperatură."
+  },
+  "heatwave-iraq": {
+    "title": "Val de căldură în Irak — temperaturi în timp real",
+    "label": "Irak",
+    "metaTitle": "Val de căldură în Irak — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Irak: cele mai fierbinți orașe de pe Câmpia Mesopotamiei, de la Bagdad la Basra — printre cele mai toride de pe glob — ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Pe Câmpia Mesopotamiei, între Tigru și Eufrat — unde Basra se numără printre cele mai fierbinți orașe ale planetei — {city} urcă acum până la {value} °C, cel mai ridicat nivel din Irak. Acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Irak — la Bagdad sau în câmpiile sudice din jurul Basrei? Odată sosite datele, acest clasament live ordonează după temperatură Bagdad, Basra, Mosul și altele."
+  },
+  "heatwave-ireland": {
+    "title": "Val de căldură în Irlanda — temperaturi live",
+    "label": "Irlanda",
+    "metaTitle": "Val de căldură în Irlanda — cele mai calde orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Irlanda: cele mai calde orașe și localități, din zonele centrale adăpostite până în sud-est, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai cald loc din Irlanda în acest moment este {city}, cu {value} °C. Din zonele centrale adăpostite până în sud-estul mai însorit, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Irlanda acum — în zonele centrale sau în sud-est? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Dublin, Cork, Limerick, Kilkenny și altele."
+  },
+  "heatwave-italy": {
+    "title": "Val de căldură în Italia — temperaturi în timp real",
+    "label": "Italia",
+    "metaTitle": "Val de căldură în Italia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Italia: cele mai fierbinți orașe, din Câmpia Padului până în Sicilia și Sardinia, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Din Câmpia Padului, înăbușitoare, până în Sicilia și Sardinia, {city} conduce acum clasamentul căldurii din Italia, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Italia — în Câmpia Padului sau pe insulele din sud? Odată sosite datele, acest clasament live ordonează după temperatură Roma, Milano, Napoli, Palermo și altele."
+  },
+  "heatwave-japan": {
+    "title": "Val de căldură în Japonia — temperaturi live",
+    "label": "Japonia",
+    "metaTitle": "Val de căldură în Japonia — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Japonia: cele mai fierbinți orașe, de la bazinele interioare din Honshu până la câmpia Kanto, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Japonia în acest moment este {city}, cu {value} °C. De la bazinele interioare toride din Honshu până la câmpia Kanto, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Japonia acum — în bazinele interioare sau pe câmpia Kanto? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Tokyo, Osaka, Nagoya, Kumagaya și altele."
+  },
+  "heatwave-kuwait": {
+    "title": "Val de căldură în Kuwait — temperaturi în timp real",
+    "label": "Kuwait",
+    "metaTitle": "Val de căldură în Kuwait — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Kuwait: cele mai fierbinți orașe de la capătul Golfului, printre cele mai toride locuri de pe glob, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "La capătul Golfului, unde verile se numără printre cele mai toride de pe glob, {city} înregistrează acum {value} °C — vârful absolut al țării. Acest clasament live cuprinde cele mai calde {count} orașe din Kuwait, actualizate din oră în oră.",
+    "leadEmpty": "Cât de aprigă e căldura din Kuwait chiar acum? De îndată ce sosesc datele, acest clasament live ordonează după temperatură Kuwait City, Al Ahmadi, Hawalli și altele."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Val de căldură în Liechtenstein — temperaturi în timp real",
+    "label": "Liechtenstein",
+    "metaTitle": "Val de căldură în Liechtenstein — temperaturi în timp real",
+    "metaDesc": "Privire în timp real asupra căldurii din Liechtenstein: cât de cald devine în valea Rinului alpin, de la Vaduz la Schaan, actualizată din oră în oră.",
+    "leadCity": "Cel mai cald loc din Liechtenstein în acest moment este {city}, cu {value} °C. În valea adăpostită a Rinului alpin, acest clasament live urmărește cele mai calde {count} localități ale principatului, actualizate din oră în oră.",
+    "leadEmpty": "Cât de cald devine în valea Rinului alpin din Liechtenstein? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Vaduz, Schaan, Triesen și altele."
+  },
+  "heatwave-luxembourg": {
+    "title": "Val de căldură în Luxemburg — temperaturi în timp real",
+    "label": "Luxemburg",
+    "metaTitle": "Val de căldură în Luxemburg — cele mai calde localități în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Luxemburg: cele mai calde localități, de la valea Moselei până la capitală și platourile Éislek, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cu {value} °C, {city} deține chiar acum recordul de căldură din Luxemburg. De la valea adăpostită a Moselei până la capitală și platourile din Éislek, acest clasament live urmărește cele mai calde {count} localități ale Marelui Ducat, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Luxemburg — în valea Moselei sau în capitală? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Luxembourg, Esch-sur-Alzette, Differdange și altele."
+  },
+  "heatwave-malta": {
+    "title": "Val de căldură în Malta — temperaturi live",
+    "label": "Malta",
+    "metaTitle": "Val de căldură în Malta — cele mai fierbinți localități live",
+    "metaDesc": "Clasament live al căldurii pentru Malta: cele mai fierbinți localități din arhipelag atunci când suflă siroco, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Malta în acest moment este {city}, cu {value} °C. În arhipelagul dogorât de soare — mai ales când siroco suflă dinspre Africa — acest clasament live enumeră cele mai fierbinți {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de cald este în Malta acum, cu siroco dinspre mare? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Valletta, Birkirkara, Mosta, Sliema și altele."
+  },
+  "heatwave-mexico": {
+    "title": "Val de căldură în Mexic — temperaturi live",
+    "label": "Mexic",
+    "metaTitle": "Val de căldură în Mexic — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Mexic: cele mai fierbinți orașe, de la deșertul Sonora din nord până la depresiunea Balsas, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Mexic în acest moment este {city}, cu {value} °C. De la deșertul Sonora din nord până la depresiunea Balsas, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Mexic acum — în deșerturile nordice sau în zonele joase de la Pacific? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Ciudad de México, Guadalajara, Monterrey, Mexicali și altele."
+  },
+  "heatwave-morocco": {
+    "title": "Val de căldură în Maroc — temperaturi în timp real",
+    "label": "Maroc",
+    "metaTitle": "Val de căldură în Maroc — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Maroc: cele mai fierbinți orașe, de la coasta atlantică, peste Atlas, până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "De la coasta atlantică, peste lanțurile Atlasului, până în sudul saharian, cel mai cald punct al Marocului este acum {city}, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Maroc — pe coasta atlantică sau în câmpiile presahariene? Odată sosite datele, acest clasament live ordonează după temperatură Marrakech, Casablanca, Fès și altele."
+  },
+  "heatwave-namibia": {
+    "title": "Val de căldură în Namibia — temperaturi live",
+    "label": "Namibia",
+    "metaTitle": "Val de căldură în Namibia — cele mai fierbinți localități live",
+    "metaDesc": "Clasament live al căldurii pentru Namibia: cele mai fierbinți localități, de la coasta deșertului Namib până la interiorul Kalahari, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Namibia în acest moment este {city}, cu {value} °C. Între deșertul Namib de la Atlantic și interiorul Kalahari, acest clasament live enumeră cele mai fierbinți {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Namibia acum — pe coasta deșertică sau în interiorul Kalahari? De îndată ce sosesc datele, acest clasament live ordonează după temperatură localități precum Windhoek, Walvis Bay, Oshakati și altele."
+  },
+  "heatwave-oman": {
+    "title": "Val de căldură în Oman — temperaturi în timp real",
+    "label": "Oman",
+    "metaTitle": "Val de căldură în Oman — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Oman: cele mai fierbinți orașe, de la coasta Batinah până la deșertul interior și munții Hajar, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Termometrele urcă cel mai sus la {city} în acest moment, unde se ating {value} °C — maximul din Oman. De la coasta Batinah până la deșertul interior și munții Hajar, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Oman — pe coastă sau în deșertul interior? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Muscat, Seeb, Salalah, Sohar și altele."
+  },
+  "heatwave-pakistan": {
+    "title": "Val de căldură în Pakistan — temperaturi în timp real",
+    "label": "Pakistan",
+    "metaTitle": "Val de căldură în Pakistan — cele mai fierbinți orașe acum",
+    "metaDesc": "Clasament în timp real al căldurii pentru Pakistan: cele mai fierbinți orașe de la câmpiile din Sindh până în sudul Punjabului, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Pakistan chiar acum este {city}, la {value} °C. De la câmpiile din Sindh — care găzduiesc unele dintre cele mai mari valori de pe Pământ — până în sudul Punjabului, acest clasament în timp real listează cele {count} cele mai fierbinți orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai fierbinte în Pakistan acum — Sindh sau sudul Punjabului? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Jacobabad, Sibi, Multan, Karachi și altele după temperatură."
+  },
+  "heatwave-peru": {
+    "title": "Val de căldură în Peru — temperaturi live",
+    "label": "Peru",
+    "metaTitle": "Val de căldură în Peru — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Peru: cele mai fierbinți orașe, de la coasta deșertică din nord până la selva amazoniană, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Peru în acest moment este {city}, cu {value} °C. De la coasta deșertică din nord până la selva amazoniană, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Peru acum — pe coasta nordică sau în Amazonia? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Lima, Piura, Trujillo, Iquitos și altele."
+  },
+  "heatwave-philippines": {
+    "title": "Val de căldură în Filipine — temperaturi în timp real",
+    "label": "Filipine",
+    "metaTitle": "Val de căldură în Filipine — cele mai fierbinți orașe acum",
+    "metaDesc": "Clasament în timp real al căldurii pentru Filipine: cele mai fierbinți orașe din Luzon, Visayas și Mindanao, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Filipine chiar acum este {city}, la {value} °C. În câmpiile centrale din Luzon, în Visayas și în Mindanao, acest clasament în timp real listează cele {count} cele mai fierbinți orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai fierbinte în Filipine acum — câmpiile din Luzon sau Mindanao? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Manila, Tuguegarao, Cebu, Davao și altele după temperatură."
+  },
+  "heatwave-portugal": {
+    "title": "Val de căldură în Portugalia — temperaturi în timp real",
+    "label": "Portugalia",
+    "metaTitle": "Val de căldură în Portugalia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Portugalia: cele mai fierbinți orașe, din câmpiile regiunii Alentejo până în Algarve și în interior, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Portugalia se încinge cel mai tare la {city}, unde termometrul arată {value} °C. Din câmpiile arse ale regiunii Alentejo până în Algarve și în interior, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Portugalia — în interiorul regiunii Alentejo sau în Algarve? Odată sosite datele, acest clasament live ordonează după temperatură Lisabona, Évora, Beja, Faro și altele."
+  },
+  "heatwave-qatar": {
+    "title": "Val de căldură în Qatar — temperaturi în timp real",
+    "label": "Qatar",
+    "metaTitle": "Val de căldură în Qatar — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Qatar: cele mai fierbinți orașe de pe peninsula Golfului, de la Doha până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cât de sufocantă e canicula în Qatar chiar acum? Momentan, {city} este locul cel mai fierbinte, cu {value} °C. De la Doha, pe coasta Golfului, până în interiorul deșertic, acest clasament live cuprinde cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Qatar — pe coasta umedă a Golfului sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Doha, Al Rayyan, Al Wakrah și altele."
+  },
+  "heatwave-russia": {
+    "title": "Val de căldură în Rusia — temperaturi live",
+    "label": "Rusia",
+    "metaTitle": "Val de căldură în Rusia — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Rusia: cele mai fierbinți orașe, de la stepa sudică a Volgăi și a Donului până în interior, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Rusia în acest moment este {city}, cu {value} °C. De la stepa sudică de-a lungul Volgăi și Donului până la interiorul continental, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Rusia acum — în stepa sudică sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Moscova, Volgograd, Rostov-pe-Don, Astrahan și altele."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Val de căldură în Arabia Saudită — temperaturi în timp real",
+    "label": "Arabia Saudită",
+    "metaTitle": "Val de căldură în Arabia Saudită — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Arabia Saudită: cele mai fierbinți orașe, de la coasta Mării Roșii, peste deșertul arabic, până la Riad, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Arabia Saudită înregistrează acum vârful de căldură la {city}, unde termometrele arată {value} °C. De la coasta Mării Roșii, peste deșertul arabic, până la Riad, acest clasament live enumeră cele mai calde {count} orașe ale regatului, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Arabia Saudită — pe coasta Mării Roșii sau în interiorul deșertic? Odată sosite măsurătorile, acest clasament live ordonează după temperatură Riad, Jeddah, Mecca și altele."
+  },
+  "heatwave-south-africa": {
+    "title": "Val de căldură în Africa de Sud — temperaturi live",
+    "label": "Africa de Sud",
+    "metaTitle": "Val de căldură în Africa de Sud — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Africa de Sud: cele mai fierbinți orașe, de la Capul de Nord și lowveld-ul din Limpopo până la podișul Highveld, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Africa de Sud în acest moment este {city}, cu {value} °C. De la Capul de Nord și lowveld-ul din Limpopo până la podișul Highveld, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Africa de Sud acum — în Capul de Nord sau în lowveld-ul din Limpopo? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Johannesburg, Pretoria, Durban, Polokwane și altele."
+  },
+  "heatwave-spain": {
+    "title": "Val de căldură în Spania — temperaturi în timp real",
+    "label": "Spania",
+    "metaTitle": "Val de căldură în Spania — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Spania: cele mai fierbinți orașe, din bazinul Guadalquivir al Andaluziei până pe meseta centrală, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Care e cel mai fierbinte oraș din Spania chiar acum? Este {city}, cu {value} °C. Din bazinul Guadalquivir al Andaluziei — printre cele mai toride colțuri ale Europei — până pe meseta centrală, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Spania — în valea Guadalquivirului din Andaluzia sau pe platoul central? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Sevilla, Córdoba, Madrid și altele."
   },
   "heatwave-switzerland": {
     "title": "Val de căldură în Elveția — temperaturi în timp real",
@@ -151,12 +575,476 @@
     "leadCity": "La sud de Alpi, în Ticino scăldat de soare, dar și în văile Ronului și Rinului, {city} este acum cel mai cald oraș al Elveției, cu {value} °C. Acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
     "leadEmpty": "Unde e mai cald acum în Elveția — în Ticino, la sud de Alpi, sau în valea Ronului? Odată sosite datele, acest clasament live ordonează după temperatură Geneva, Zürich, Basel, Lugano și altele."
   },
-  "heatwave-liechtenstein": {
-    "title": "Val de căldură în Liechtenstein — temperaturi în timp real",
-    "label": "Liechtenstein",
-    "metaTitle": "Val de căldură în Liechtenstein — temperaturi în timp real",
-    "metaDesc": "Privire în timp real asupra căldurii din Liechtenstein: cât de cald devine în valea Rinului alpin, de la Vaduz la Schaan, actualizată din oră în oră.",
-    "leadCity": "Cel mai cald loc din Liechtenstein în acest moment este {city}, cu {value} °C. În valea adăpostită a Rinului alpin, acest clasament live urmărește cele mai calde {count} localități ale principatului, actualizate din oră în oră.",
-    "leadEmpty": "Cât de cald devine în valea Rinului alpin din Liechtenstein? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură Vaduz, Schaan, Triesen și altele."
+  "heatwave-thailand": {
+    "title": "Val de căldură în Thailanda — temperaturi în timp real",
+    "label": "Thailanda",
+    "metaTitle": "Val de căldură în Thailanda — cele mai fierbinți orașe acum",
+    "metaDesc": "Clasament în timp real al căldurii pentru Thailanda: cele mai fierbinți orașe de la câmpiile centrale până în nord, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Thailanda chiar acum este {city}, la {value} °C. De la câmpiile centrale până la văile din nord, acest clasament în timp real listează cele {count} cele mai fierbinți orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai fierbinte în Thailanda acum — câmpiile centrale sau nordul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Bangkok, Nakhon Ratchasima, Udon Thani, Lampang și altele după temperatură."
+  },
+  "heatwave-tunisia": {
+    "title": "Val de căldură în Tunisia — temperaturi în timp real",
+    "label": "Tunisia",
+    "metaTitle": "Val de căldură în Tunisia — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Tunisia: cele mai fierbinți orașe, de la litoralul mediteraneean până în sudul saharian, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte oraș din Tunisia în acest moment este {city}, cu {value} °C. De la litoralul mediteraneean până la marginea Saharei, acest clasament live enumeră cele mai calde {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Tunisia — pe litoral sau în sudul saharian? De îndată ce sosesc măsurătorile, acest clasament live ordonează după temperatură orașe precum Tunis, Sfax și Sousse."
+  },
+  "heatwave-turkey": {
+    "title": "Val de căldură în Turcia — temperaturi live",
+    "label": "Turcia",
+    "metaTitle": "Val de căldură în Turcia — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Turcia: cele mai fierbinți orașe, de la bazinul Anatoliei de sud-est până la Marea Egee, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Turcia în acest moment este {city}, cu {value} °C. De la bazinul Anatoliei de sud-est până la coastele Mării Egee și Mediteranei, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Turcia acum — în sud-est sau la Marea Egee? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Istanbul, Ankara, Izmir, Șanlıurfa și altele."
+  },
+  "heatwave-uae": {
+    "title": "Val de căldură în Emiratele Arabe Unite — temperaturi în timp real",
+    "label": "Emiratele Arabe Unite",
+    "metaTitle": "Val de căldură în Emiratele Arabe Unite — cele mai calde orașe în timp real",
+    "metaDesc": "Clasament în timp real al căldurii din Emiratele Arabe Unite: cele mai fierbinți orașe, de la coasta Golfului până în interiorul deșertic, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "În Emiratele Arabe Unite, vârful de căldură se măsoară acum la {city}: {value} °C. De la coasta umedă a Golfului până în interiorul deșertic, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde e mai cald acum în Emiratele Arabe Unite — pe coasta umedă sau în interiorul deșertic? Odată sosite datele, acest clasament live ordonează după temperatură Dubai, Abu Dhabi, Sharjah, Al Ain și altele."
+  },
+  "heatwave-uk": {
+    "title": "Val de căldură în Regatul Unit — temperaturi live",
+    "label": "Regatul Unit",
+    "metaTitle": "Val de căldură în Regatul Unit — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Regatul Unit: cele mai fierbinți orașe, din sud-estul Angliei spre nord, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Regatul Unit în acest moment este {city}, cu {value} °C. Din sud-estul Angliei — unde căldura britanică atinge maximul — spre nordul țării, acest clasament live enumeră cele mai fierbinți {count} orașe, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Regatul Unit acum — în sud-est sau în Midlands? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Londra, Birmingham, Manchester, Cardiff și altele."
+  },
+  "heatwave-usa": {
+    "title": "Val de căldură în SUA — temperaturi live",
+    "label": "Statele Unite",
+    "metaTitle": "Val de căldură în SUA — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Statele Unite: cele mai fierbinți orașe, de la sud-vestul deșertic până la câmpiile sudice, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din SUA în acest moment este {city}, cu {value} °C. De la sud-vestul deșertic și Death Valley până la câmpiile sudice, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în SUA acum — în sud-vestul deșertic sau în câmpiile sudice? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Phoenix, Las Vegas, Dallas, Sacramento și altele."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Val de căldură în Zimbabwe — temperaturi live",
+    "label": "Zimbabwe",
+    "metaTitle": "Val de căldură în Zimbabwe — cele mai fierbinți orașe live",
+    "metaDesc": "Clasament live al căldurii pentru Zimbabwe: cele mai fierbinți orașe, de la lowveld-ul din valea Zambezi până la podișul Highveld, ordonate după temperatură și actualizate din oră în oră.",
+    "leadCity": "Cel mai fierbinte loc din Zimbabwe în acest moment este {city}, cu {value} °C. De la valea Zambezi și lowveld-ul sudic până la Highveld, acest clasament live enumeră cele mai fierbinți {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde este cel mai cald în Zimbabwe acum — în lowveld-ul Zambezi sau pe Highveld? De îndată ce sosesc datele, acest clasament live ordonează după temperatură orașe precum Harare, Bulawayo, Mutare și altele."
+  },
+  "heavy-rain-brazil": {
+    "title": "Ploi abundente în Brazilia — monitor live",
+    "label": "Brazilia",
+    "metaTitle": "Ploi abundente în Brazilia — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru Brazilia: unde aversele tropicale sunt cele mai puternice în acest moment, din Amazonia până pe coasta sudică, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din Brazilia în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Din bazinul amazonian până pe coasta sudică îmbibată de ploi, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în Brazilia acum — în Amazonia sau pe coasta sudică? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Belém, Manaus, Rio de Janeiro, Blumenau și altele."
+  },
+  "heavy-rain-india": {
+    "title": "Ploi abundente în India — monitor live",
+    "label": "India",
+    "metaTitle": "Ploi abundente în India — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru India: unde musonul toarnă cel mai tare în acest moment, de la Munții Ghații de Vest până în nord-est, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din India în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. De la Munții Ghații de Vest până în nord-estul îmbibat de muson, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în India acum — în Ghații de Vest sau în nord-est? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Mumbai, Kochi, Guwahati, Kolkata și altele."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Ploi abundente în Indonezia — monitor live",
+    "label": "Indonezia",
+    "metaTitle": "Ploi abundente în Indonezia — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru Indonezia: unde aversele tropicale sunt cele mai puternice în acest moment, în Java, Sumatra și dincolo de ele, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din Indonezia în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. În Java, Sumatra și în brâul tropical al arhipelagului, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în Indonezia acum — în Java sau în Sumatra? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Jakarta, Bandung, Medan, Surabaya și altele."
+  },
+  "heavy-rain-japan": {
+    "title": "Ploi abundente în Japonia — monitor live",
+    "label": "Japonia",
+    "metaTitle": "Ploi abundente în Japonia — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru Japonia: unde frontul baiu și ploile aduse de taifunuri sunt cele mai puternice în acest moment, dinspre Kyushu spre nord, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din Japonia în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce frontul de ploaie baiu și taifunurile în trecere îmbibă arhipelagul, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în Japonia acum — în Kyushu sau pe coasta Pacificului? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Tokyo, Osaka, Fukuoka, Kagoshima și altele."
+  },
+  "heavy-rain-philippines": {
+    "title": "Ploi abundente în Filipine — monitor live",
+    "label": "Filipine",
+    "metaTitle": "Ploi abundente în Filipine — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru Filipine: unde ploile musonice și cele aduse de taifunuri sunt cele mai puternice în acest moment în arhipelag, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din Filipine în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce musonul habagat și taifunurile în trecere îmbibă insulele, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în Filipine acum — în Luzon sau în Visayas? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Manila, Baguio, Cebu, Davao și altele."
+  },
+  "heavy-rain-uk": {
+    "title": "Ploi abundente în Regatul Unit — monitor live",
+    "label": "Regatul Unit",
+    "metaTitle": "Ploi abundente în Regatul Unit — unde plouă cel mai tare live",
+    "metaDesc": "Clasament live al ploilor pentru Regatul Unit: unde fronturile atlantice varsă cea mai multă ploaie în acest moment, dinspre colinele vestice spre est, actualizat din oră în oră.",
+    "leadCity": "Cea mai abundentă ploaie din Regatul Unit în acest moment este în {city}, cu {value} mm în fereastra de prognoză imediată. Pe măsură ce fronturile atlantice se îngrămădesc peste colinele vestice, acest clasament live enumeră cele mai ploioase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde plouă cel mai tare în Regatul Unit acum — în colinele vestice sau în sud? De îndată ce sosesc datele, acest clasament live ordonează după cantitatea de precipitații orașe precum Cardiff, Manchester, Glasgow, Belfast și altele."
+  },
+  "mugginess-india": {
+    "title": "Zăpușeală în India — clasament umiditate în timp real",
+    "label": "India",
+    "metaTitle": "Zăpușeală în India — unde aerul este cel mai apăsător acum",
+    "metaDesc": "Clasament în timp real al zăpușelii pentru India: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, de-a lungul coastelor și al câmpiei Gangelui, actualizat din oră în oră.",
+    "leadCity": "Cel mai zăpușitor loc din India chiar acum este {city}, cu un punct de rouă de {value} °C. Prin umiditatea musonică de-a lungul coastelor și al câmpiei Gangelui, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cea mai mare zăpușeală în India acum — coastele sau câmpia Gangelui? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Mumbai, Kolkata, Chennai, Kochi și altele după punctul de rouă."
+  },
+  "mugginess-japan": {
+    "title": "Zăpușeală în Japonia — clasament umiditate în timp real",
+    "label": "Japonia",
+    "metaTitle": "Zăpușeală în Japonia — unde aerul este cel mai apăsător acum",
+    "metaDesc": "Clasament în timp real al zăpușelii pentru Japonia: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, actualizat din oră în oră.",
+    "leadCity": "Cel mai zăpușitor loc din Japonia chiar acum este {city}, cu un punct de rouă de {value} °C. Pe parcursul verii japoneze lipicioase, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cea mai mare zăpușeală în Japonia acum — câmpia Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după punctul de rouă."
+  },
+  "mugginess-thailand": {
+    "title": "Zăpușeală în Thailanda — clasament umiditate în timp real",
+    "label": "Thailanda",
+    "metaTitle": "Zăpușeală în Thailanda — unde aerul este cel mai apăsător acum",
+    "metaDesc": "Clasament în timp real al zăpușelii pentru Thailanda: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, de la Bangkok până în sud, actualizat din oră în oră.",
+    "leadCity": "Cel mai zăpușitor loc din Thailanda chiar acum este {city}, cu un punct de rouă de {value} °C. În aerul tropical lipicios de la Bangkok până în sud, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cea mai mare zăpușeală în Thailanda acum — Bangkok sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Bangkok, Nonthaburi, Hat Yai, Pattaya și altele după punctul de rouă."
+  },
+  "mugginess-usa": {
+    "title": "Zăpușeală în Statele Unite — clasament umiditate în timp real",
+    "label": "Statele Unite",
+    "metaTitle": "Zăpușeală în Statele Unite — unde aerul este cel mai apăsător acum",
+    "metaDesc": "Clasament în timp real al zăpușelii pentru Statele Unite: unde aerul se simte cel mai apăsător chiar acum, după punctul de rouă, dinspre coasta Golfului spre interior, actualizat din oră în oră.",
+    "leadCity": "Cel mai zăpușitor loc din Statele Unite chiar acum este {city}, cu un punct de rouă de {value} °C. De la coasta Golfului până la Midwestul umed, acest clasament în timp real listează cele {count} orașe unde aerul este cel mai apăsător, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cea mai mare zăpușeală în Statele Unite acum — coasta Golfului sau Midwestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Houston, New Orleans, Miami, Chicago și altele după punctul de rouă."
+  },
+  "pollen-france": {
+    "title": "Polen în Franța — clasament live al alergiilor",
+    "label": "Franța",
+    "metaTitle": "Polen în Franța — unde concentrația este cea mai mare live",
+    "metaDesc": "Clasament live al polenului pentru Franța: unde încărcătura alergenică este cea mai mare în acest moment, dinspre valea Ronului spre exterior, actualizat din oră în oră.",
+    "leadCity": "Cea mai mare încărcătură de polen din Franța în acest moment este în {city}, cu {value} grăunțe/m³. De la valea Ronului până în sud-vest, acest clasament live enumeră cele {count} orașe cu cel mai mult polen, actualizate din oră în oră.",
+    "leadEmpty": "Unde este polenul cel mai ridicat în Franța acum — în valea Ronului sau în sud-vest? De îndată ce sosesc datele, acest clasament live ordonează după concentrația de polen orașe precum Lyon, Bordeaux, Toulouse, Paris și altele."
+  },
+  "pollen-japan": {
+    "title": "Polen în Japonia — clasament alergii în timp real",
+    "label": "Japonia",
+    "metaTitle": "Polen în Japonia — unde este cea mai mare concentrație acum",
+    "metaDesc": "Clasament în timp real al polenului pentru Japonia: unde este cea mai mare încărcătură de febră de fân chiar acum, pe măsură ce polenul de cedru și chiparos atinge vârful, actualizat din oră în oră.",
+    "leadCity": "Cea mai mare concentrație de polen din Japonia chiar acum este în {city}, la {value} grăunțe/m³. Pe măsură ce polenul de sugi (cedru) și hinoki (chiparos) mătură țara, acest clasament în timp real listează cele {count} orașe cu cel mai mult polen, actualizat din oră în oră.",
+    "leadEmpty": "Unde este polenul cel mai puternic acum în Japonia — Kanto sau vestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Tokyo, Osaka, Nagoya, Fukuoka și altele după concentrația de polen."
+  },
+  "pollen-uk": {
+    "title": "Polen în Regatul Unit — clasament alergii în timp real",
+    "label": "Regatul Unit",
+    "metaTitle": "Polen în Regatul Unit — unde este cea mai mare concentrație acum",
+    "metaDesc": "Clasament în timp real al polenului pentru Regatul Unit: unde este cea mai mare încărcătură de febră de fân chiar acum, actualizat din oră în oră.",
+    "leadCity": "Cea mai mare concentrație de polen din Regatul Unit chiar acum este în {city}, la {value} grăunțe/m³. Pe măsură ce polenul de graminee atinge vârful în toată țara, acest clasament în timp real listează cele {count} orașe cu cea mai apăsătoare febră de fân, actualizat din oră în oră.",
+    "leadEmpty": "Unde este polenul cel mai puternic acum în Regatul Unit — în sud sau în Midlands? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Londra, Birmingham, Bristol, Nottingham și altele după concentrația de polen."
+  },
+  "pollen-usa": {
+    "title": "Polen în Statele Unite — clasament alergii în timp real",
+    "label": "Statele Unite",
+    "metaTitle": "Polen în Statele Unite — unde este cea mai mare concentrație acum",
+    "metaDesc": "Clasament în timp real al polenului pentru Statele Unite: unde este cea mai mare încărcătură alergenă chiar acum, din sud până în Midwest, actualizat din oră în oră.",
+    "leadCity": "Cea mai mare concentrație de polen din Statele Unite chiar acum este în {city}, la {value} grăunțe/m³. Pe măsură ce polenul de copaci, graminee și ambrozie atinge vârful din sud până în Midwest, acest clasament în timp real listează cele {count} orașe cu cel mai mult polen, actualizat din oră în oră.",
+    "leadEmpty": "Unde este polenul cel mai puternic acum în Statele Unite — sudul sau Midwestul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Atlanta, Dallas, Houston, Kansas City și altele după concentrația de polen."
+  },
+  "sea-temperature-croatia": {
+    "title": "Temperatura mării în Croația — clasament în timp real",
+    "label": "Croația",
+    "metaTitle": "Temperatura mării în Croația — cea mai caldă apă de scăldat acum",
+    "metaDesc": "Clasament în timp real al temperaturii mării pentru Croația: unde apa de scăldat din Marea Adriatică este cea mai caldă chiar acum, din Istria până în Dalmația, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă de scăldat din Croația chiar acum este la {city}, la {value}°C. De-a lungul Mării Adriatice, din Istria până în Dalmația, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
+    "leadEmpty": "Unde este marea cea mai caldă în Croația acum — Istria sau Dalmația? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Split, Dubrovnik, Zadar, Rijeka și altele după temperatura mării."
+  },
+  "sea-temperature-greece": {
+    "title": "Temperatura mării în Grecia — clasament în timp real",
+    "label": "Grecia",
+    "metaTitle": "Temperatura mării în Grecia — cea mai caldă apă de scăldat acum",
+    "metaDesc": "Clasament în timp real al temperaturii mării pentru Grecia: unde apa de scăldat este cea mai caldă chiar acum, în Marea Egee și Marea Ionică, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă de scăldat din Grecia chiar acum este la {city}, la {value}°C. În Marea Egee și în insulele Ionice, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
+    "leadEmpty": "Unde este marea cea mai caldă în Grecia acum — Marea Egee sau Marea Ionică? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Atena, Salonic, Heraklion, Rodos și altele după temperatura mării."
+  },
+  "sea-temperature-italy": {
+    "title": "Temperatura mării în Italia — clasament în timp real",
+    "label": "Italia",
+    "metaTitle": "Temperatura mării în Italia — cea mai caldă apă de scăldat acum",
+    "metaDesc": "Clasament în timp real al temperaturii mării pentru Italia: unde apa de scăldat este cea mai caldă chiar acum, de la Marea Adriatică până în Sicilia și Sardinia, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă de scăldat din Italia chiar acum este la {city}, la {value}°C. De la Marea Adriatică până la coastele Siciliei și Sardiniei, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
+    "leadEmpty": "Unde este marea cea mai caldă în Italia acum — Marea Adriatică sau în jurul insulelor? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Napoli, Palermo, Bari, Cagliari și altele după temperatura mării."
+  },
+  "sea-temperature-spain": {
+    "title": "Temperatura mării în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Temperatura mării în Spania — cea mai caldă apă de scăldat acum",
+    "metaDesc": "Clasament în timp real al temperaturii mării pentru Spania: unde apa de scăldat este cea mai caldă chiar acum, de la Marea Mediterană până la Insulele Canare, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă de scăldat din Spania chiar acum este la {city}, la {value}°C. De la coasta mediteraneană până la Insulele Canare, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
+    "leadEmpty": "Unde este marea cea mai caldă în Spania acum — Marea Mediterană sau Insulele Canare? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Málaga, Valencia, Palma, Las Palmas și altele după temperatura mării."
+  },
+  "sea-temperature-turkey": {
+    "title": "Temperatura mării în Turcia — clasament în timp real",
+    "label": "Turcia",
+    "metaTitle": "Temperatura mării în Turcia — cea mai caldă apă de scăldat acum",
+    "metaDesc": "Clasament în timp real al temperaturii mării pentru Turcia: unde apa de scăldat este cea mai caldă chiar acum, din Marea Egee până pe coasta mediteraneană, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă apă de scăldat din Turcia chiar acum este la {city}, la {value}°C. De-a lungul Mării Egee și al coastei mediteraneene turcoaz, acest clasament în timp real listează cele {count} locuri de coastă cu cea mai caldă mare, actualizat din oră în oră.",
+    "leadEmpty": "Unde este marea cea mai caldă în Turcia acum — Marea Egee sau coasta mediteraneană? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Antalya, Izmir, Bodrum, Mersin și altele după temperatura mării."
+  },
+  "snow-austria": {
+    "title": "Zăpadă proaspătă în Austria — clasament live",
+    "label": "Austria",
+    "metaTitle": "Zăpadă proaspătă în Austria — cele mai înzăpezite locuri live",
+    "metaDesc": "Clasament live al zăpezii pentru Austria: unde ninge cel mai mult în acest moment, în Tirol și în Alpi, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Austria în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la Arlberg și Tirol până la masivul Tauern, acest clasament live enumeră cele mai înzăpezite {count} locuri ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Austria acum — în Arlberg sau în Tauern? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă locuri precum Innsbruck, St. Anton, Sölden, Lienz și altele."
+  },
+  "snow-canada": {
+    "title": "Zăpadă proaspătă în Canada — clasament live",
+    "label": "Canada",
+    "metaTitle": "Zăpadă proaspătă în Canada — cele mai înzăpezite orașe live",
+    "metaDesc": "Clasament live al zăpezii pentru Canada: unde ninge cel mai mult în acest moment, de la Munții Stâncoși până la brâul de zăpadă din Québec, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Canada în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la Munții Stâncoși din British Columbia până la brâul de zăpadă din Québec, acest clasament live enumeră cele mai înzăpezite {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Canada acum — în Munții Stâncoși sau în brâul de zăpadă din Québec? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă orașe precum Québec, St. John's, Sudbury, Whistler și altele."
+  },
+  "snow-finland": {
+    "title": "Zăpadă proaspătă în Finlanda — clasament live",
+    "label": "Finlanda",
+    "metaTitle": "Zăpadă proaspătă în Finlanda — cele mai înzăpezite localități live",
+    "metaDesc": "Clasament live al zăpezii pentru Finlanda: unde ninge cel mai mult în acest moment, din Laponia spre sud, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Finlanda în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la colinele Laponiei spre sud, acest clasament live enumeră cele mai înzăpezite {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Finlanda acum — în Laponia sau în sud? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă localități precum Levi, Kuusamo, Rovaniemi, Kajaani și altele."
+  },
+  "snow-japan": {
+    "title": "Zăpadă proaspătă în Japonia — clasament live",
+    "label": "Japonia",
+    "metaTitle": "Zăpadă proaspătă în Japonia — cele mai înzăpezite orașe live",
+    "metaDesc": "Clasament live al zăpezii pentru Japonia: unde ninge cel mai mult în acest moment, din Hokkaido până pe coasta Mării Japoniei, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Japonia în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la zăpada pufoasă din Hokkaido până la brâul de ninsori de la Marea Japoniei, acest clasament live enumeră cele mai înzăpezite {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Japonia acum — în Hokkaido sau pe coasta Mării Japoniei? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă orașe precum Sapporo, Aomori, Niigata, Nagano și altele."
+  },
+  "snow-norway": {
+    "title": "Zăpadă proaspătă în Norvegia — clasament live",
+    "label": "Norvegia",
+    "metaTitle": "Zăpadă proaspătă în Norvegia — cele mai înzăpezite localități live",
+    "metaDesc": "Clasament live al zăpezii pentru Norvegia: unde ninge cel mai mult în acest moment, de la munții vestici până în nordul îndepărtat, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Norvegia în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la munții vestici până în nordul îndepărtat, acest clasament live enumeră cele mai înzăpezite {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Norvegia acum — în munți sau în nord? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă localități precum Tromsø, Lillehammer, Bodø, Røros și altele."
+  },
+  "snow-russia": {
+    "title": "Zăpadă proaspătă în Rusia — clasament în timp real",
+    "label": "Rusia",
+    "metaTitle": "Zăpadă proaspătă în Rusia — cele mai înzăpezite orașe acum",
+    "metaDesc": "Clasament în timp real al zăpezii pentru Rusia: unde cade cea mai multă zăpadă proaspătă chiar acum, din câmpia europeană până în Siberia, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Rusia chiar acum este la {city}, cu {value} cm așteptați în săptămâna care vine. Din câmpia europeană până în Munții Ural și Siberia, acest clasament în timp real listează cele {count} cele mai înzăpezite orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Rusia acum — câmpia europeană sau Siberia? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Moscova, Ekaterinburg, Novosibirsk, Murmansk și altele după zăpada proaspătă."
+  },
+  "snow-sweden": {
+    "title": "Zăpadă proaspătă în Suedia — clasament live",
+    "label": "Suedia",
+    "metaTitle": "Zăpadă proaspătă în Suedia — cele mai înzăpezite localități live",
+    "metaDesc": "Clasament live al zăpezii pentru Suedia: unde ninge cel mai mult în acest moment, de la colinele Norrlandului până în sud, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Suedia în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. De la colinele Norrlandului spre sud, acest clasament live enumeră cele mai înzăpezite {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Suedia acum — în colinele Norrlandului sau în sud? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă localități precum Kiruna, Östersund, Åre, Umeå și altele."
+  },
+  "snow-switzerland": {
+    "title": "Zăpadă proaspătă în Elveția — clasament live",
+    "label": "Elveția",
+    "metaTitle": "Zăpadă proaspătă în Elveția — cele mai înzăpezite locuri live",
+    "metaDesc": "Clasament live al zăpezii pentru Elveția: unde ninge cel mai mult în acest moment în Alpi, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Elveția în acest moment este la {city}, cu {value} cm așteptați în săptămâna care urmează. În Alpii elvețieni, din Valais până în Grisons, acest clasament live enumeră cele mai înzăpezite {count} locuri ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Elveția acum — în Valais sau în Grisons? De îndată ce sosesc datele, acest clasament live ordonează după zăpada proaspătă locuri precum Davos, Zermatt, St. Moritz, Andermatt și altele."
+  },
+  "snow-usa": {
+    "title": "Zăpadă proaspătă în Statele Unite — clasament în timp real",
+    "label": "Statele Unite",
+    "metaTitle": "Zăpadă proaspătă în Statele Unite — cele mai înzăpezite orașe acum",
+    "metaDesc": "Clasament în timp real al zăpezii pentru Statele Unite: unde cade cea mai multă zăpadă proaspătă chiar acum, din Munții Stâncoși până în centura de zăpadă a Marilor Lacuri, actualizat din oră în oră.",
+    "leadCity": "Cea mai multă zăpadă proaspătă din Statele Unite chiar acum este la {city}, cu {value} cm așteptați în săptămâna care vine. Din Munții Stâncoși ai Colorado până în centura de zăpadă a Marilor Lacuri, acest clasament în timp real listează cele {count} cele mai înzăpezite orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Unde ninge cel mai mult în Statele Unite acum — Munții Stâncoși sau centura de zăpadă a Marilor Lacuri? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Denver, Buffalo, Syracuse, Salt Lake City și altele după zăpada proaspătă."
+  },
+  "storm-australia": {
+    "title": "Furtuni în Australia — vânt și ploaie în timp real",
+    "label": "Australia",
+    "metaTitle": "Furtuni în Australia — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Australia: cele mai vântoase orașe pe măsură ce depresiunile de pe coasta de est și cicloanele tropicale traversează țara, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Australia chiar acum este {city}, la {value} km/h. Pe măsură ce depresiunile de pe coasta de est și cicloanele tropicale traversează țara, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Australia chiar acum — nordul tropical sau coasta de sud? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Cairns, Darwin, Melbourne, Hobart și altele după viteza vântului."
+  },
+  "storm-france": {
+    "title": "Furtuni în Franța — vânt și ploaie live",
+    "label": "Franța",
+    "metaTitle": "Furtuni în Franța — cele mai vântoase orașe live",
+    "metaDesc": "Clasament live al vântului pentru Franța: cele mai vântoase orașe, de la coasta atlantică până la culoarul Mistralului din valea Ronului, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Franța în acest moment este {city}, cu {value} km/h. De la coasta atlantică până la culoarul Mistralului din valea Ronului, acest clasament live enumeră cele mai vântoase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Franța acum — pe coasta atlantică sau cu Mistralul din sud? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului orașe precum Brest, Marseille, Nantes, Lille și altele."
+  },
+  "storm-greece": {
+    "title": "Furtuni în Grecia — vânt și ploaie în timp real",
+    "label": "Grecia",
+    "metaTitle": "Furtuni în Grecia — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Grecia: cele mai vântoase orașe pe măsură ce meltemi vuiește peste Marea Egee, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Grecia chiar acum este {city}, la {value} km/h. Pe măsură ce meltemi vuiește peste Marea Egee și Cicladele, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Grecia chiar acum — insulele din Marea Egee sau continentul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Atena, Mykonos, Heraklion, Rodos și altele după viteza vântului."
+  },
+  "storm-iceland": {
+    "title": "Furtuni în Islanda — vânt și ploaie live",
+    "label": "Islanda",
+    "metaTitle": "Furtuni în Islanda — cele mai vântoase localități live",
+    "metaDesc": "Clasament live al vântului pentru Islanda: cele mai vântoase localități pe măsură ce depresiunile adânci din Atlanticul de Nord lovesc coastele și podișurile, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Islanda în acest moment este {city}, cu {value} km/h. Pe măsură ce depresiunile adânci din Atlanticul de Nord lovesc coastele și podișurile, acest clasament live enumeră cele mai vântoase {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Islanda acum — pe coasta sudică expusă sau pe podișuri? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului localități precum Reykjavík, Akureyri, Vík, Höfn și altele."
+  },
+  "storm-ireland": {
+    "title": "Furtuni în Irlanda — vânt și ploaie live",
+    "label": "Irlanda",
+    "metaTitle": "Furtuni în Irlanda — cele mai vântoase orașe live",
+    "metaDesc": "Clasament live al vântului pentru Irlanda: cele mai vântoase orașe și localități pe măsură ce fronturile atlantice sosesc dinspre coasta vestică, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Irlanda în acest moment este {city}, cu {value} km/h. Pe măsură ce fronturile atlantice sosesc dinspre coasta vestică, acest clasament live enumeră cele mai vântoase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Irlanda acum — în vestul atlantic sau în est? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului orașe precum Galway, Cork, Limerick, Dublin și altele."
+  },
+  "storm-italy": {
+    "title": "Furtuni în Italia — vânt și ploaie în timp real",
+    "label": "Italia",
+    "metaTitle": "Furtuni în Italia — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Italia: cele mai vântoase orașe de pe coasta ligurică până în sud, pe măsură ce suflă tramontana și libeccio, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Italia chiar acum este {city}, la {value} km/h. Pe măsură ce vânturile tramontana și libeccio mătură de pe coasta ligurică până în sud, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Italia chiar acum — coasta de nord-vest sau sudul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Genova, Trieste, Cagliari, Bari și altele după viteza vântului."
+  },
+  "storm-japan": {
+    "title": "Furtuni și taifunuri în Japonia — vânt și ploaie în timp real",
+    "label": "Japonia",
+    "metaTitle": "Furtuni în Japonia — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Japonia: cele mai vântoase orașe pe măsură ce taifunurile și fronturile sezoniere urcă de-a lungul arhipelagului, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Japonia chiar acum este {city}, la {value} km/h. Pe măsură ce taifunurile și fronturile sezoniere urcă de-a lungul arhipelagului, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Japonia chiar acum — Okinawa și Kyushu sau coasta Pacificului? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Naha, Kagoshima, Tokyo, Osaka și altele după viteza vântului."
+  },
+  "storm-netherlands": {
+    "title": "Furtuni în Țările de Jos — vânt și ploaie live",
+    "label": "Țările de Jos",
+    "metaTitle": "Furtuni în Țările de Jos — cele mai vântoase orașe live",
+    "metaDesc": "Clasament live al vântului pentru Țările de Jos: cele mai vântoase orașe pe măsură ce vijeliile din Marea Nordului mătură ținutul jos, plat și expus, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Țările de Jos în acest moment este {city}, cu {value} km/h. Pe măsură ce vijeliile din Marea Nordului mătură ținutul jos, plat și expus, acest clasament live enumeră cele mai vântoase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Țările de Jos acum — pe coastă sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului orașe precum Rotterdam, Haga, Amsterdam, Groningen și altele."
+  },
+  "storm-norway": {
+    "title": "Furtuni în Norvegia — vânt și ploaie live",
+    "label": "Norvegia",
+    "metaTitle": "Furtuni în Norvegia — cele mai vântoase localități live",
+    "metaDesc": "Clasament live al vântului pentru Norvegia: cele mai vântoase localități pe măsură ce furtunile atlantice se izbesc de coasta vestică și de munți, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Norvegia în acest moment este {city}, cu {value} km/h. Pe măsură ce furtunile atlantice se izbesc de coasta vestică și de munți, acest clasament live enumeră cele mai vântoase {count} localități ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Norvegia acum — pe coasta vestică sau în munți? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului localități precum Bergen, Ålesund, Bodø, Stavanger și altele."
+  },
+  "storm-portugal": {
+    "title": "Furtuni în Portugalia — vânt și ploaie în timp real",
+    "label": "Portugalia",
+    "metaTitle": "Furtuni în Portugalia — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Portugalia: cele mai vântoase orașe pe măsură ce sistemele atlantice mătură coasta, din nord până în Algarve, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Portugalia chiar acum este {city}, la {value} km/h. Pe măsură ce sistemele atlantice pătrund de-a lungul coastei, din nord până în Algarve, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Portugalia chiar acum — nordul atlantic sau Algarve? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Porto, Lisabona, Sagres, Faro și altele după viteza vântului."
+  },
+  "storm-spain": {
+    "title": "Furtuni în Spania — vânt și ploaie în timp real",
+    "label": "Spania",
+    "metaTitle": "Furtuni în Spania — cele mai vântoase orașe acum",
+    "metaDesc": "Clasament în timp real al vântului pentru Spania: cele mai vântoase orașe, din nord-vestul atlantic până la Strâmtoarea Gibraltar și Marea Mediterană, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Spania chiar acum este {city}, la {value} km/h. Din nord-vestul atlantic până în pâlnia de vânt a Strâmtorii Gibraltar, acest clasament în timp real listează cele {count} cele mai vântoase orașe ale țării, actualizat din oră în oră.",
+    "leadEmpty": "Cât de furtunoasă este Spania chiar acum — Galiția sau Strâmtoarea Gibraltar? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează A Coruña, Bilbao, Tarifa, Barcelona și altele după viteza vântului."
+  },
+  "storm-uk": {
+    "title": "Furtuni în Regatul Unit — vânt și ploaie live",
+    "label": "Regatul Unit",
+    "metaTitle": "Furtuni în Regatul Unit — cele mai vântoase orașe live",
+    "metaDesc": "Clasament live al vântului pentru Regatul Unit: cele mai vântoase orașe pe măsură ce depresiunile atlantice traversează țara, de la coasta vestică expusă spre interior, actualizat din oră în oră.",
+    "leadCity": "Cel mai vântos loc din Regatul Unit în acest moment este {city}, cu {value} km/h. Pe măsură ce depresiunile atlantice se năpustesc dinspre vest, acest clasament live enumeră cele mai vântoase {count} orașe ale țării, actualizate din oră în oră.",
+    "leadEmpty": "Cât de furtunos este în Regatul Unit acum — pe coasta vestică expusă sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după viteza vântului orașe precum Glasgow, Belfast, Plymouth, Aberdeen și altele."
+  },
+  "sunshine-hours-australia": {
+    "title": "Însorire în Australia — clasament în timp real",
+    "label": "Australia",
+    "metaTitle": "Însorire în Australia — cele mai însorite orașe acum",
+    "metaDesc": "Clasament în timp real al însoririi pentru Australia: unde a strălucit soarele cel mai mult azi, din interior până pe coaste, actualizat din oră în oră.",
+    "leadCity": "Cel mai însorit loc din Australia azi este {city}, cu {value} h de soare. Din interiorul scăldat în soare până pe coaste, acest clasament în timp real listează cele {count} cele mai însorite orașe de azi, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai însorit în Australia azi — interiorul sau coasta? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Perth, Adelaide, Alice Springs, Brisbane și altele după orele de soare."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Însorire în Egipt — clasament în timp real",
+    "label": "Egipt",
+    "metaTitle": "Însorire în Egipt — cele mai însorite orașe acum",
+    "metaDesc": "Clasament în timp real al însoririi pentru Egipt: unde a strălucit soarele cel mai mult azi, de-a lungul Nilului și prin deșert, actualizat din oră în oră.",
+    "leadCity": "Cel mai însorit loc din Egipt azi este {city}, cu {value} h de soare. De-a lungul Nilului și prin deșertul înconjurător, acest clasament în timp real listează cele {count} cele mai însorite orașe de azi, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai însorit în Egipt azi — deșertul sau coasta? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Assuan, Luxor, Cairo, Asyut și altele după orele de soare."
+  },
+  "sunshine-hours-spain": {
+    "title": "Însorire în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Însorire în Spania — cele mai însorite orașe acum",
+    "metaDesc": "Clasament în timp real al însoririi pentru Spania: unde a strălucit soarele cel mai mult azi, din Andaluzia până pe podișul central, actualizat din oră în oră.",
+    "leadCity": "Cel mai însorit loc din Spania azi este {city}, cu {value} h de soare. Din Andaluzia până pe podișul central, acest clasament în timp real listează cele {count} cele mai însorite orașe de azi, actualizat din oră în oră.",
+    "leadEmpty": "Unde este cel mai însorit în Spania azi — Andaluzia sau coasta de sud-est? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sevilla, Alicante, Murcia, Almería și altele după orele de soare."
+  },
+  "tropical-nights-italy": {
+    "title": "Nopți tropicale în Italia — clasament în timp real",
+    "label": "Italia",
+    "metaTitle": "Nopți tropicale în Italia — unde nopțile rămân cele mai calde",
+    "metaDesc": "Clasament în timp real al nopților tropicale pentru Italia: unde minima nocturnă rămâne cea mai ridicată chiar acum, de pe coaste și din valea Padului, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Italia chiar acum este în {city}, unde minima coboară doar la {value} °C. De-a lungul coastelor și în valea zăpușitoare a Padului, acest clasament în timp real listează cele {count} locuri cu cele mai calde nopți, actualizat din oră în oră.",
+    "leadEmpty": "Unde sunt cele mai calde nopți în Italia acum — coastele sau valea Padului? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Roma, Napoli, Palermo, Milano și altele după minima nocturnă."
+  },
+  "tropical-nights-spain": {
+    "title": "Nopți tropicale în Spania — clasament în timp real",
+    "label": "Spania",
+    "metaTitle": "Nopți tropicale în Spania — unde nopțile rămân cele mai calde",
+    "metaDesc": "Clasament în timp real al nopților tropicale pentru Spania: unde minima nocturnă rămâne cea mai ridicată chiar acum, dinspre coasta mediteraneană spre interior, actualizat din oră în oră.",
+    "leadCity": "Cea mai caldă noapte din Spania chiar acum este în {city}, unde minima coboară doar la {value} °C. De-a lungul coastei mediteraneene și în orașele din sud, acest clasament în timp real listează cele {count} locuri cu cele mai calde nopți, actualizat din oră în oră.",
+    "leadEmpty": "Unde sunt cele mai calde nopți în Spania acum — coasta mediteraneană sau Andaluzia? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Barcelona, Valencia, Málaga, Palma și altele după minima nocturnă."
+  },
+  "uv-index-australia": {
+    "title": "Indicele UV în Australia — clasament live",
+    "label": "Australia",
+    "metaTitle": "Indicele UV în Australia — unde soarele este cel mai puternic live",
+    "metaDesc": "Clasament live al UV pentru Australia: unde soarele este cel mai puternic în acest moment, din nordul tropical până în interior, actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic UV din Australia în acest moment este în {city}, la UV {value}. Sub soarele necruțător al Australiei, din nordul tropical până în interior, acest clasament live enumeră cele {count} orașe cu cel mai ridicat UV, actualizate din oră în oră.",
+    "leadEmpty": "Unde este UV-ul cel mai puternic în Australia acum — în nordul tropical sau în interior? De îndată ce sosesc datele, acest clasament live ordonează după indicele UV orașe precum Darwin, Brisbane, Perth, Alice Springs și altele."
+  },
+  "uv-index-chile": {
+    "title": "Indice UV în Chile — clasament în timp real",
+    "label": "Chile",
+    "metaTitle": "Indice UV în Chile — unde soarele este cel mai puternic acum",
+    "metaDesc": "Clasament în timp real al indicelui UV pentru Chile: unde soarele este cel mai puternic chiar acum — printre cele mai mari valori UV de pe Pământ, dinspre Atacama spre sud — actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic UV din Chile chiar acum este în {city}, la UV {value}. Sub soarele intens al Anzilor și al deșertului Atacama — printre cele mai mari valori UV de pe Pământ — acest clasament în timp real listează cele {count} locuri cu cel mai ridicat UV, actualizat din oră în oră.",
+    "leadEmpty": "Unde este UV-ul cel mai puternic în Chile acum — Atacama sau valea centrală? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Antofagasta, Santiago, La Serena, Arica și altele după indicele UV."
+  },
+  "uv-index-new-zealand": {
+    "title": "Indicele UV în Noua Zeelandă — clasament live",
+    "label": "Noua Zeelandă",
+    "metaTitle": "Indicele UV în Noua Zeelandă — unde soarele este cel mai puternic live",
+    "metaDesc": "Clasament live al UV pentru Noua Zeelandă: unde soarele este cel mai puternic în acest moment — printre cele mai ridicate valori UV din lume — actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic UV din Noua Zeelandă în acest moment este în {city}, la UV {value}. Sub un soare printre cele mai limpezi și mai intense de pe Pământ, acest clasament live enumeră cele {count} locuri cu cel mai ridicat UV, actualizate din oră în oră.",
+    "leadEmpty": "Unde este UV-ul cel mai puternic în Noua Zeelandă acum — în nord sau în sudul alpin? De îndată ce sosesc datele, acest clasament live ordonează după indicele UV localități precum Auckland, Christchurch, Napier, Nelson și altele."
+  },
+  "uv-index-south-africa": {
+    "title": "Indice UV în Africa de Sud — clasament în timp real",
+    "label": "Africa de Sud",
+    "metaTitle": "Indice UV în Africa de Sud — unde soarele este cel mai puternic acum",
+    "metaDesc": "Clasament în timp real al indicelui UV pentru Africa de Sud: unde soarele este cel mai puternic chiar acum, din Highveld până în Capul de Nord, actualizat din oră în oră.",
+    "leadCity": "Cel mai puternic UV din Africa de Sud chiar acum este în {city}, la UV {value}. Sub soarele de mare altitudine al Highveldului și al Capului de Nord, acest clasament în timp real listează cele {count} locuri cu cel mai ridicat UV, actualizat din oră în oră.",
+    "leadEmpty": "Unde este UV-ul cel mai puternic în Africa de Sud acum — Highveldul sau Capul de Nord? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Johannesburg, Pretoria, Bloemfontein, Upington și altele după indicele UV."
+  },
+  "wind-chill-canada": {
+    "title": "Temperatura resimțită cu vânt în Canada — clasament în timp real",
+    "label": "Canada",
+    "metaTitle": "Temperatura resimțită cu vânt în Canada — unde se simte cel mai frig acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Canada: unde se simte cel mai frig chiar acum ținând cont de vânt, din Preerii până în nord, actualizat din oră în oră.",
+    "leadCity": "Cel mai frig se simte în Canada chiar acum la {city}, o temperatură resimțită de {value} °C. Ținând cont de vânt în Preerii și în nord, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai frig în Canada acum — Preeriile sau nordul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Winnipeg, Regina, Edmonton, Yellowknife și altele după temperatura resimțită cu vânt."
+  },
+  "wind-chill-finland": {
+    "title": "Temperatura resimțită cu vânt în Finlanda — clasament în timp real",
+    "label": "Finlanda",
+    "metaTitle": "Temperatura resimțită cu vânt în Finlanda — unde se simte cel mai frig acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Finlanda: unde se simte cel mai frig chiar acum ținând cont de vânt, dinspre Laponia spre sud, actualizat din oră în oră.",
+    "leadCity": "Cel mai frig se simte în Finlanda chiar acum la {city}, o temperatură resimțită de {value} °C. Ținând cont de vânt din Laponia spre sud, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai frig în Finlanda acum — Laponia sau interiorul? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Sodankylä, Kuusamo, Rovaniemi, Kajaani și altele după temperatura resimțită cu vânt."
+  },
+  "wind-chill-russia": {
+    "title": "Temperatura resimțită cu vânt în Rusia — clasament în timp real",
+    "label": "Rusia",
+    "metaTitle": "Temperatura resimțită cu vânt în Rusia — unde se simte cel mai frig acum",
+    "metaDesc": "Clasament în timp real al temperaturii resimțite cu vânt pentru Rusia: unde se simte cel mai frig chiar acum ținând cont de vânt, din Siberia până în Munții Ural, actualizat din oră în oră.",
+    "leadCity": "Cel mai frig se simte în Rusia chiar acum la {city}, o temperatură resimțită de {value} °C. Din interiorul siberian până în Munții Ural, acest clasament în timp real listează cele {count} locuri unde se simte cel mai frig, actualizat din oră în oră.",
+    "leadEmpty": "Unde se simte cel mai frig în Rusia acum — Siberia sau Munții Ural? Odată ce sosesc măsurătorile, acest clasament în timp real ordonează Iakutsk, Novosibirsk, Omsk, Celeabinsk și altele după temperatura resimțită cu vânt."
   }
 }

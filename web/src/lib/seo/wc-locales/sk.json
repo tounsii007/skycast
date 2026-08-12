@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Horúčavy v Tunisku — teploty naživo",
-    "label": "Tunisko",
-    "metaTitle": "Horúčavy v Tunisku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Tunisku: najteplejšie mestá od stredomorského pobrežia až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Momentálne najteplejším mestom Tuniska je {city} s {value} °C. Od stredomorského pobrežia až po okraj Sahary zoraďuje tento živý rebríček {count} najteplejších miest krajiny a obnovuje sa každú hodinu.",
-    "leadEmpty": "Kde je teraz v Tunisku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Tunis, Sfax, Súsu a ďalšie podľa teploty."
+  "air-quality-china": {
+    "title": "Kvalita ovzdušia v Číne — rebríček AQI naživo",
+    "label": "Čína",
+    "metaTitle": "Kvalita ovzdušia v Číne — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Číne: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Severočínskej nížiny ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Číne mesto {city} s americkým AQI {value}. Od Severočínskej nížiny až po priemyselné srdce krajiny zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Číne najhorší vzduch — na Severočínskej nížine, alebo na priemyselnom východe? Len čo dorazia merania, tento živý rebríček zoradí Peking, Šanghaj, Čcheng-tu, Š'-ťia-čuang a ďalšie podľa amerického AQI."
   },
-  "heatwave-qatar": {
-    "title": "Horúčavy v Katare — teploty naživo",
-    "label": "Katar",
-    "metaTitle": "Horúčavy v Katare — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Katare: najteplejšie mestá na polostrove pri Perzskom zálive, od Dauhy po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Práve teraz vedie v Katare {city} s {value} °C. Od Dauhy na pobreží Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je v Katare teraz najteplejšie — na vlhkom pobreží zálivu, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dauhu, Ar-Rajján, Al-Wakru a ďalšie podľa teploty."
+  "air-quality-egypt": {
+    "title": "Kvalita ovzdušia v Egypte — živý rebríček AQI",
+    "label": "Egypt",
+    "metaTitle": "Kvalita ovzdušia v Egypte — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia pre Egypt: mestá s najhorším ovzduším podľa amerického AQI, od smogu Veľkej Káhiry po deltu Nílu, aktualizované každú hodinu.",
+    "leadCity": "Najhoršie ovzdušie má v Egypte práve teraz {city} s americkým AQI {value}. Od smogu Veľkej Káhiry po deltu Nílu uvádza tento živý rebríček {count} najznečistenejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Egypte ovzdušie práve najhoršie — vo Veľkej Káhire, alebo v delte? Len čo pribudnú merania, tento živý rebríček zoradí Káhiru, Gízu, Alexandriu, Šubru al-Chajma a ďalšie podľa amerického AQI."
   },
-  "heatwave-kuwait": {
-    "title": "Horúčavy v Kuvajte — teploty naživo",
-    "label": "Kuvajt",
-    "metaTitle": "Horúčavy v Kuvajte — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Kuvajte: najteplejšie mestá na severnom cípe Perzského zálivu, kde vládne jedna z najextrémnejších horúčav na svete, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najteplejším miestom Kuvajtu je práve {city} s {value} °C. Na severnom cípe Perzského zálivu, kde letné teploty patria k najvyšším na Zemi, mapuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Aká neúprosná je práve teraz kuvajtská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí mesto Kuvajt, Al-Ahmadí, Havalli a ďalšie podľa teploty."
+  "air-quality-india": {
+    "title": "Kvalita ovzdušia v Indii — rebríček AQI naživo",
+    "label": "India",
+    "metaTitle": "Kvalita ovzdušia v Indii — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Indii: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Indogangskej nížiny ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Indii mesto {city} s americkým AQI {value}. Naprieč Indogangskou nížinou a veľkými metropolami zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Indii najhorší vzduch — v Dillí a severných nížinách, alebo inde? Len čo dorazia merania, tento živý rebríček zoradí Dillí, Bombaj, Kalkatu, Kánpur a ďalšie podľa amerického AQI."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Horúčavy v Saudskej Arábii — teploty naživo",
-    "label": "Saudská Arábia",
-    "metaTitle": "Horúčavy v Saudskej Arábii — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Saudskej Arábii: najteplejšie mestá od pobrežia Červeného mora cez arabskú púšť až po Rijád, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najhorúcejšie je momentálne v Saudskej Arábii mesto {city} s {value} °C. Od pobrežia Červeného mora cez arabskú púšť až po Rijád zoraďuje tento živý rebríček {count} najteplejších miest kráľovstva s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Saudskej Arábii najteplejšie — pri Červenom mori, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Rijád, Džiddu, Mekku a ďalšie podľa teploty."
+  "air-quality-indonesia": {
+    "title": "Kvalita ovzdušia v Indonézii — rebríček AQI naživo",
+    "label": "Indonézia",
+    "metaTitle": "Kvalita ovzdušia v Indonézii — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Indonézii: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Jakarty až po opar v sezóne požiarov, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Indonézii mesto {city} s americkým AQI {value}. Od dopravného smogu Jakarty až po opar z rašelinových požiarov nad Sumatrou a Kalimantanom zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Indonézii najhorší vzduch — v Jakarte, alebo v opare zo sezóny požiarov? Len čo dorazia merania, tento živý rebríček zoradí Jakartu, Bandung, Palembang, Pekanbaru a ďalšie podľa amerického AQI."
+  },
+  "air-quality-iran": {
+    "title": "Kvalita ovzdušia v Iráne — rebríček AQI naživo",
+    "label": "Irán",
+    "metaTitle": "Kvalita ovzdušia v Iráne — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Iráne: mestá s momentálne najhorším vzduchom podľa amerického AQI, od teheránskej panvy ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Iráne mesto {city} s americkým AQI {value}. Od teheránskej panvy až po priemyselné mestá zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Iráne najhorší vzduch — v teheránskej panve, alebo inde? Len čo dorazia merania, tento živý rebríček zoradí Teherán, Ahváz, Isfahán, Karadž a ďalšie podľa amerického AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Kvalita ovzdušia v Mexiku — živý rebríček AQI",
+    "label": "Mexiko",
+    "metaTitle": "Kvalita ovzdušia v Mexiku — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia pre Mexiko: mestá s najhorším ovzduším podľa amerického AQI, od Mexického údolia po priemyselný región Bajío, aktualizované každú hodinu.",
+    "leadCity": "Najhoršie ovzdušie má v Mexiku práve teraz {city} s americkým AQI {value}. Od vysoko položeného Mexického údolia po priemyselný región Bajío uvádza tento živý rebríček {count} najznečistenejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Mexiku ovzdušie práve najhoršie — v Mexickom údolí, alebo v regióne Bajío? Len čo pribudnú merania, tento živý rebríček zoradí Mexico City, Toluku, Guadalajaru, Monterrey a ďalšie podľa amerického AQI."
+  },
+  "air-quality-pakistan": {
+    "title": "Kvalita ovzdušia v Pakistane — rebríček AQI naživo",
+    "label": "Pakistan",
+    "metaTitle": "Kvalita ovzdušia v Pakistane — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Pakistane: mestá s momentálne najhorším vzduchom podľa amerického AQI, od smogového pásu Pandžábu ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Pakistane mesto {city} s americkým AQI {value}. Naprieč smogovým pásom Pandžábu a veľkými mestami zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Pakistane najhorší vzduch — v Láhaure a Pandžábe, alebo inde? Len čo dorazia merania, tento živý rebríček zoradí Láhaur, Karáči, Fajsalábád, Péšávar a ďalšie podľa amerického AQI."
+  },
+  "air-quality-thailand": {
+    "title": "Kvalita ovzdušia v Thajsku — rebríček AQI naživo",
+    "label": "Thajsko",
+    "metaTitle": "Kvalita ovzdušia v Thajsku — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v Thajsku: mestá s momentálne najhorším vzduchom podľa amerického AQI, od Bangkoku až po sezónu vypaľovania na severe, aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v Thajsku mesto {city} s americkým AQI {value}. Od dopravného oparu Bangkoku až po sezónu vypaľovania polí na severe zoraďuje tento živý rebríček {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Thajsku najhorší vzduch — v Bangkoku, alebo na zadymenom severe? Len čo dorazia merania, tento živý rebríček zoradí Bangkok, Chiang Mai, Nonthaburi, Chiang Rai a ďalšie podľa amerického AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Kvalita ovzdušia v Turecku — živý rebríček AQI",
+    "label": "Turecko",
+    "metaTitle": "Kvalita ovzdušia v Turecku — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia pre Turecko: mestá s najhorším ovzduším podľa amerického AQI, od Istanbulu po uhlím vykurované vnútrozemie, aktualizované každú hodinu.",
+    "leadCity": "Najhoršie ovzdušie má v Turecku práve teraz {city} s americkým AQI {value}. Od dopravného oparu Istanbulu po uhlím vykurované vnútrozemie uvádza tento živý rebríček {count} najznečistenejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Turecku ovzdušie práve najhoršie — v Istanbule, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Istanbul, Ankaru, Bursu, Konyu a ďalšie podľa amerického AQI."
+  },
+  "air-quality-usa": {
+    "title": "Kvalita ovzdušia v USA — rebríček AQI naživo",
+    "label": "Spojené štáty",
+    "metaTitle": "Kvalita ovzdušia v USA — najznečistenejšie mestá naživo",
+    "metaDesc": "Živý rebríček kvality ovzdušia v USA: mestá s momentálne najhorším vzduchom podľa amerického AQI — či už letný smog, alebo dym z lesných požiarov — aktualizované každú hodinu.",
+    "leadCity": "Najhorší vzduch má práve teraz v USA mesto {city} s americkým AQI {value}. Či už ide o letný smog, alebo unášaný dym z lesných požiarov, tento živý rebríček zoraďuje {count} najznečistenejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v USA najhorší vzduch — kalifornský smog, alebo dym z požiarov vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Los Angeles, Fresno, Phoenix, New York a ďalšie podľa amerického AQI."
+  },
+  "cold-snap-canada": {
+    "title": "Vlna mrazu v Kanade — teploty naživo",
+    "label": "Kanada",
+    "metaTitle": "Vlna mrazu v Kanade — najchladnejšie mestá naživo",
+    "metaDesc": "Živý rebríček chladu v Kanade: najchladnejšie mestá od prérií až po severné teritóriá, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Kanady je práve {city} s {value} °C. Od vetrom bičovaných prérií až po severné teritóriá zoraďuje tento živý rebríček {count} najchladnejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Kanade najchladnejšie — v prériách, alebo na ďalekom severe? Len čo dorazia merania, tento živý rebríček zoradí Winnipeg, Edmonton, Reginu, Yellowknife a ďalšie podľa teploty."
+  },
+  "cold-snap-finland": {
+    "title": "Vlna mrazu vo Fínsku — teploty naživo",
+    "label": "Fínsko",
+    "metaTitle": "Vlna mrazu vo Fínsku — najchladnejšie obce naživo",
+    "metaDesc": "Živý rebríček chladu vo Fínsku: najchladnejšie obce od Laponska až po juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Fínska je práve {city} s {value} °C. Od laponských holí až dolu na južné pobrežie zoraďuje tento živý rebríček {count} najchladnejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz vo Fínsku najchladnejšie — v Laponsku, alebo vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Sodankylä, Kuusamo, Rovaniemi, Helsinki a ďalšie podľa teploty."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Vlna mrazu v Kazachstane — teploty naživo",
+    "label": "Kazachstan",
+    "metaTitle": "Vlna mrazu v Kazachstane — najchladnejšie mestá naživo",
+    "metaDesc": "Živý rebríček chladu v Kazachstane: najchladnejšie mestá naprieč severnou stepou, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Kazachstanu je práve {city} s {value} °C. Naprieč vetrom bičovanou severnou stepou zoraďuje tento živý rebríček {count} najchladnejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Kazachstane najchladnejšie — na severnej stepi, alebo na východe? Len čo dorazia merania, tento živý rebríček zoradí Astanu, Kostanaj, Pavlodar, Petropavl a ďalšie podľa teploty."
+  },
+  "cold-snap-norway": {
+    "title": "Vlna mrazu v Nórsku — teploty naživo",
+    "label": "Nórsko",
+    "metaTitle": "Vlna mrazu v Nórsku — najchladnejšie obce naživo",
+    "metaDesc": "Živý rebríček chladu v Nórsku: najchladnejšie obce od náhornej plošiny Finnmark a vnútrozemských dolín až po pobrežie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Nórska je práve {city} s {value} °C. Od náhornej plošiny Finnmark a vnútrozemských dolín až po miernejšie pobrežie zoraďuje tento živý rebríček {count} najchladnejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Nórsku najchladnejšie — na plošine Finnmark, alebo vo vnútrozemských dolinách? Len čo dorazia merania, tento živý rebríček zoradí Karasjok, Røros, Lillehammer, Oslo a ďalšie podľa teploty."
+  },
+  "cold-snap-russia": {
+    "title": "Vlna mrazu v Rusku — teploty naživo",
+    "label": "Rusko",
+    "metaTitle": "Vlna mrazu v Rusku — najchladnejšie mestá naživo",
+    "metaDesc": "Živý rebríček chladu v Rusku: najchladnejšie mestá od Sibíri až po Ural, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Ruska je práve {city} s {value} °C. Od sibírskeho vnútrozemia cez Ural až po Východoeurópsku rovinu zoraďuje tento živý rebríček {count} najchladnejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Rusku najchladnejšie — na Sibíri, alebo na Urale? Len čo dorazia merania, tento živý rebríček zoradí Jakutsk, Noriľsk, Novosibirsk, Omsk a ďalšie podľa teploty."
+  },
+  "cold-snap-sweden": {
+    "title": "Vlna mrazu vo Švédsku — teploty naživo",
+    "label": "Švédsko",
+    "metaTitle": "Vlna mrazu vo Švédsku — najchladnejšie obce naživo",
+    "metaDesc": "Živý rebríček chladu vo Švédsku: najchladnejšie obce od vnútrozemia Norrlandu až po juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom Švédska je práve {city} s {value} °C. Od vnútrozemia Norrlandu až dolu na juh zoraďuje tento živý rebríček {count} najchladnejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz vo Švédsku najchladnejšie — vo vnútrozemí Norrlandu, alebo na severe? Len čo dorazia merania, tento živý rebríček zoradí Kirunu, Östersund, Umeå, Štokholm a ďalšie podľa teploty."
+  },
+  "cold-snap-usa": {
+    "title": "Vlna mrazu v USA — teploty naživo",
+    "label": "Spojené štáty",
+    "metaTitle": "Vlna mrazu v USA — najchladnejšie mestá naživo",
+    "metaDesc": "Živý rebríček chladu v USA: najchladnejšie mestá od horného Stredozápadu a severných plání až po Skalnaté vrchy, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najchladnejším miestom USA je práve {city} s {value} °C. Od horného Stredozápadu a severných plání až po vysoké Skalnaté vrchy zoraďuje tento živý rebríček {count} najchladnejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v USA najchladnejšie — na hornom Stredozápade, alebo v Skalnatých vrchoch? Len čo dorazia merania, tento živý rebríček zoradí Minneapolis, Fargo, Bismarck, International Falls a ďalšie podľa teploty."
+  },
+  "dry-spell-australia": {
+    "title": "Obdobie sucha v Austrálii — živý rebríček",
+    "label": "Austrália",
+    "metaTitle": "Obdobie sucha v Austrálii — najdlhšie bez dažďa naživo",
+    "metaDesc": "Živý rebríček obdobia sucha pre Austráliu: kde najdlhšie nepršalo, naprieč vnútrozemím a juhom, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie obdobie sucha má v Austrálii práve teraz {city} — od posledného dažďa už {value} dní. Naprieč vyprahnutým vnútrozemím a juhom uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Austrálii najdlhšie nepršalo — vo vnútrozemí, alebo na juhu? Len čo pribudnú merania, tento živý rebríček zoradí Alice Springs, Adelaide, Perth, Mildura a ďalšie podľa počtu dní bez dažďa."
+  },
+  "dry-spell-spain": {
+    "title": "Obdobie sucha v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Obdobie sucha v Španielsku — najdlhšie bez dažďa naživo",
+    "metaDesc": "Živý rebríček obdobia sucha pre Španielsko: kde najdlhšie nepršalo, od juhovýchodu po vnútrozemie, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie obdobie sucha má v Španielsku práve teraz {city} — od posledného dažďa už {value} dní. Od vyprahnutého juhovýchodu po vnútrozemie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Španielsku najdlhšie nepršalo — na juhovýchode, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Almeríu, Murciu, Alicante, Madrid a ďalšie podľa počtu dní bez dažďa."
+  },
+  "dry-spell-usa": {
+    "title": "Obdobie sucha v Spojených štátoch — živý rebríček",
+    "label": "Spojené štáty",
+    "metaTitle": "Obdobie sucha v Spojených štátoch — najdlhšie bez dažďa naživo",
+    "metaDesc": "Živý rebríček obdobia sucha pre Spojené štáty: kde najdlhšie nepršalo, od Juhozápadu ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najdlhšie obdobie sucha majú v Spojených štátoch práve teraz v meste {city} — od posledného dažďa už {value} dní. Od vyprahnutého Juhozápadu po južné prérie uvádza tento živý rebríček {count} miest, kde najdlhšie nepršalo, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Spojených štátoch najdlhšie nepršalo — na Juhozápade, alebo v Kalifornii? Len čo pribudnú merania, tento živý rebríček zoradí Phoenix, Las Vegas, Los Angeles, El Paso a ďalšie podľa počtu dní bez dažďa."
+  },
+  "feels-like-egypt": {
+    "title": "Pocitová horúčava v Egypte — živý rebríček",
+    "label": "Egypt",
+    "metaTitle": "Pocitová horúčava v Egypte — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Egypt: kde je pocitová teplota práve najvyššia, pozdĺž vlhkého pobrežia a v mestách pri Níle, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Egypte práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa pozdĺž pobrežia a Nílu spája horúčava s vlhkosťou, uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Egypte pocitovo najhorúcejšie — na vlhkom pobreží, alebo vo vnútrozemských mestách? Len čo pribudnú merania, tento živý rebríček zoradí Káhiru, Alexandriu, Luxor, Asuán a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-greece": {
+    "title": "Pocitová horúčava v Grécku — živý rebríček",
+    "label": "Grécko",
+    "metaTitle": "Pocitová horúčava v Grécku — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Grécko: kde je pocitová teplota práve najvyššia, od vnútrozemských nížin po ostrovy, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Grécku práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa spája horúčava s vlhkosťou, uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Grécku pocitovo najhorúcejšie — vo vnútrozemských nížinách, alebo na ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Atény, Solún, Larisu, Heraklion a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-italy": {
+    "title": "Pocitová horúčava v Taliansku — živý rebríček",
+    "label": "Taliansko",
+    "metaTitle": "Pocitová horúčava v Taliansku — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Taliansko: kde je pocitová teplota práve najvyššia, od Pádskej nížiny po juh, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Taliansku práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa vrství horúčava s vlhkosťou — od Pádskej nížiny po juh — uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Taliansku pocitovo najhorúcejšie — v Pádskej nížine, alebo na juhu? Len čo pribudnú merania, tento živý rebríček zoradí Rím, Neapol, Bolognu, Palermo a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-spain": {
+    "title": "Pocitová horúčava v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Pocitová horúčava v Španielsku — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Španielsko: kde je pocitová teplota práve najvyššia, od Andalúzie po Levantu, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Španielsku práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa spája horúčava s vlhkosťou — od Andalúzie po pobrežie Levanty — uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Španielsku pocitovo najhorúcejšie — v Andalúzii, alebo na Levante? Len čo pribudnú merania, tento živý rebríček zoradí Sevillu, Córdobu, Murciu, Valenciu a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-turkey": {
+    "title": "Pocitová horúčava v Turecku — živý rebríček",
+    "label": "Turecko",
+    "metaTitle": "Pocitová horúčava v Turecku — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Turecko: kde je pocitová teplota práve najvyššia, od juhovýchodu po egejské a stredomorské pobrežie, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Turecku práve teraz v meste {city} s pocitovou teplotou {value} °C. Tam, kde sa spája horúčava s vlhkosťou pobrežia, uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Turecku pocitovo najhorúcejšie — na juhovýchode, alebo pri Egejskom mori? Len čo pribudnú merania, tento živý rebríček zoradí Istanbul, Adanu, Izmir, Şanlıurfu a ďalšie podľa pocitovej teploty."
+  },
+  "feels-like-uae": {
+    "title": "Pocitová horúčava v Spojených arabských emirátoch — živý rebríček",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Pocitová horúčava v SAE — kde je pocitovo najhorúcejšie naživo",
+    "metaDesc": "Živý rebríček pocitovej teploty pre Spojené arabské emiráty: kde je pocitová teplota práve najvyššia, keď vlhkosť od Perzského zálivu znásobuje horúčavu, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najhorúcejšie je v Spojených arabských emirátoch práve teraz v meste {city} s pocitovou teplotou {value} °C. Keď vlhký vzduch od Perzského zálivu znásobuje púštnu horúčavu, uvádza tento živý rebríček {count} miest, kde je pocitovo najhorúcejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Spojených arabských emirátoch pocitovo najhorúcejšie — na pobreží, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Dubaj, Abú Zabí, Šardžu, Al-Ajn a ďalšie podľa pocitovej teploty."
+  },
+  "fire-weather-australia": {
+    "title": "Požiarne počasie v Austrálii — živý rebríček",
+    "label": "Austrália",
+    "metaTitle": "Požiarne počasie v Austrálii — najvyššie riziko buša naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika pre Austráliu: kde je počasie pre buš práve najnebezpečnejšie, od vnútrozemia po juhovýchod, aktualizované každú hodinu.",
+    "leadCity": "Najvyššie riziko požiaru je v Austrálii práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} miest s najnebezpečnejším požiarnym počasím, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Austrálii riziko požiaru práve najvyššie — na juhovýchode, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sydney, Adelaide, Canberru, Perth a ďalšie podľa skóre požiarneho počasia."
+  },
+  "fire-weather-greece": {
+    "title": "Požiarne počasie v Grécku — živý rebríček",
+    "label": "Grécko",
+    "metaTitle": "Požiarne počasie v Grécku — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika pre Grécko: kde je počasie pre požiare práve najnebezpečnejšie, keď horúčava a meltémi vysušujú krajinu, aktualizované každú hodinu.",
+    "leadCity": "Najvyššie riziko požiaru je v Grécku práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď letná horúčava a vietor meltémi vysušujú krajinu, uvádza tento živý rebríček {count} miest s najnebezpečnejším požiarnym počasím, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Grécku riziko požiaru práve najvyššie — v Attike, alebo na ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Atény, Patras, Heraklion, Volos a ďalšie podľa skóre požiarneho počasia."
+  },
+  "fire-weather-portugal": {
+    "title": "Požiarne počasie v Portugalsku — živý rebríček",
+    "label": "Portugalsko",
+    "metaTitle": "Požiarne počasie v Portugalsku — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika pre Portugalsko: kde je počasie pre požiare práve najnebezpečnejšie, vo vnútrozemí a na severe, aktualizované každú hodinu.",
+    "leadCity": "Najvyššie riziko požiaru je v Portugalsku práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa vo vnútrozemí a na severe spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} najnebezpečnejších miest, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Portugalsku riziko požiaru práve najvyššie — vo vnútrozemí, alebo na severe? Len čo pribudnú merania, tento živý rebríček zoradí Lisabon, Porto, Coimbru, Vila Real a ďalšie podľa skóre požiarneho počasia."
+  },
+  "fire-weather-spain": {
+    "title": "Požiarne počasie v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Požiarne počasie v Španielsku — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika pre Španielsko: kde je počasie pre požiare práve najnebezpečnejšie, vo vnútrozemí a na severozápade, aktualizované každú hodinu.",
+    "leadCity": "Najvyššie riziko požiaru je v Španielsku práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa vo vnútrozemí a na severozápade spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} najnebezpečnejších miest, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Španielsku riziko požiaru práve najvyššie — vo vnútrozemí, alebo na severozápade? Len čo pribudnú merania, tento živý rebríček zoradí Ourense, Cáceres, Córdobu, Zamoru a ďalšie podľa skóre požiarneho počasia."
+  },
+  "fire-weather-usa": {
+    "title": "Požiarne počasie v Spojených štátoch — živý rebríček",
+    "label": "Spojené štáty",
+    "metaTitle": "Požiarne počasie v Spojených štátoch — najvyššie riziko požiarov naživo",
+    "metaDesc": "Živý rebríček požiarneho rizika pre Spojené štáty: kde je počasie pre požiare práve najnebezpečnejšie, od Kalifornie po vnútrozemský Západ, aktualizované každú hodinu.",
+    "leadCity": "Najvyššie riziko požiaru je v Spojených štátoch práve teraz v meste {city} so skóre požiarneho počasia {value}. Keď sa v Kalifornii a vo vnútrozemskom Západe spájajú horúčava, vietor a sucho, uvádza tento živý rebríček {count} najnebezpečnejších miest, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Spojených štátoch riziko požiaru práve najvyššie — v Kalifornii, alebo vo vnútrozemskom Západe? Len čo pribudnú merania, tento živý rebríček zoradí Los Angeles, Sacramento, Phoenix, Denver a ďalšie podľa skóre požiarneho počasia."
+  },
+  "frost-germany": {
+    "title": "Mráz v Nemecku — živý rebríček",
+    "label": "Nemecko",
+    "metaTitle": "Mráz v Nemecku — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Nemecko: kde je nočné minimum práve najnižšie, od alpského predhoria po východné nížiny, aktualizované každú hodinu.",
+    "leadCity": "Najtuhší mráz je v Nemecku dnes v noci v meste {city}, kde teplota klesne na {value} °C. Od alpského predhoria po mrazové kotliny stredohoria uvádza tento živý rebríček {count} miest s najchladnejšou nocou, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Nemecku dnes v noci najtuhší mráz — v alpskom predhorí, alebo vo východných nížinách? Len čo pribudnú merania, tento živý rebríček zoradí Mníchov, Oberstdorf, Drážďany, Cottbus a ďalšie podľa nočného minima."
+  },
+  "frost-ireland": {
+    "title": "Mráz v Írsku — živý rebríček",
+    "label": "Írsko",
+    "metaTitle": "Mráz v Írsku — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Írsko: kde je nočné minimum práve najnižšie, od centrálnych nížin po závetrné údolia, aktualizované každú hodinu.",
+    "leadCity": "Najtuhší mráz je v Írsku dnes v noci v meste {city}, kde teplota klesne na {value} °C. Od mrazivých centrálnych nížin po závetrné vnútrozemské kotliny uvádza tento živý rebríček {count} miest s najchladnejšou nocou, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Írsku dnes v noci najtuhší mráz — v centrálnych nížinách, alebo na západe? Len čo pribudnú merania, tento živý rebríček zoradí Athlone, Mullingar, Birr, Kilkenny a ďalšie podľa nočného minima."
+  },
+  "frost-uk": {
+    "title": "Mráz v Spojenom kráľovstve — živý rebríček",
+    "label": "Spojené kráľovstvo",
+    "metaTitle": "Mráz v Spojenom kráľovstve — najchladnejšie noci naživo",
+    "metaDesc": "Živý rebríček mrazu pre Spojené kráľovstvo: kde je nočné minimum práve najnižšie, od škótskych dolín smerom na juh, aktualizované každú hodinu.",
+    "leadCity": "Najtuhší mráz je v Spojenom kráľovstve dnes v noci v meste {city}, kde teplota klesne na {value} °C. Od mrazivých škótskych dolín po závetrné vnútrozemské kotliny uvádza tento živý rebríček {count} miest s najchladnejšou nocou, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Spojenom kráľovstve dnes v noci najtuhší mráz — v škótskych dolinách, alebo vo vnútrozemskom Anglicku? Len čo pribudnú merania, tento živý rebríček zoradí Aviemore, Braemar, Shawbury, Benson a ďalšie podľa nočného minima."
+  },
+  "heatwave-algeria": {
+    "title": "Horúčavy v Alžírsku — teploty naživo",
+    "label": "Alžírsko",
+    "metaTitle": "Horúčavy v Alžírsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Alžírsku: najteplejšie mestá od stredomorského pobrežia cez vysoké plošiny až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne je v Alžírsku najteplejšie {city} s {value} °C. Od stredomorského pobrežia cez vysoké plošiny až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Alžírsku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Alžír, Oran, Konštantínu, Ouarglu a ďalšie podľa teploty."
+  },
+  "heatwave-argentina": {
+    "title": "Horúčavy v Argentíne — teploty naživo",
+    "label": "Argentína",
+    "metaTitle": "Horúčavy v Argentíne — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Argentíne: najteplejšie mestá od severného Chaca až po Pampy, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Argentíne v meste {city} — {value} °C. Od severných plání Chaca cez Pampy až po región Cuyo prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Argentíne najteplejšie — v severnom Chacu, alebo na Pampách? Len čo dorazia merania, tento živý rebríček zoradí Buenos Aires, Córdobu, Rosario, Santiago del Estero a ďalšie podľa teploty."
+  },
+  "heatwave-australia": {
+    "title": "Horúčavy v Austrálii — teploty naživo",
+    "label": "Austrália",
+    "metaTitle": "Horúčavy v Austrálii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Austrálii: najteplejšie mestá a obce od vnútrozemského outbacku až po pobrežné metropoly, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne najhorúcejšie je v Austrálii v meste {city} — {value} °C. Od vyprahnutého vnútrozemského outbacku až po pobrežné metropoly prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Austrálii najteplejšie — v outbacku, alebo na pobreží? Len čo dorazia merania, tento živý rebríček zoradí Sydney, Melbourne, Perth, Adelaide a ďalšie podľa teploty."
   },
   "heatwave-bahrain": {
     "title": "Horúčavy v Bahrajne — teploty naživo",
@@ -39,13 +303,53 @@
     "leadCity": "V Bahrajne dnes dosahuje najvyššiu teplotu {city} s {value} °C. Naprieč nízkym ostrovom v Perzskom zálive, kde vlhkosť robí horúčavu ešte neznesiteľnejšou, sleduje tento živý rebríček {count} najteplejších obcí krajiny a obnovuje sa každú hodinu.",
     "leadEmpty": "Aká intenzívna je teraz bahrajnská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí Manámu, Rifá, Muharrak a ďalšie podľa teploty."
   },
-  "heatwave-morocco": {
-    "title": "Horúčavy v Maroku — teploty naživo",
-    "label": "Maroko",
-    "metaTitle": "Horúčavy v Maroku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Maroku: najteplejšie mestá od atlantického pobrežia cez pohorie Atlas až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Momentálne je v Maroku najteplejšie mesto {city} s {value} °C. Od atlantického pobrežia cez pásma Atlasu až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Maroku najhorúcejšie — na atlantickom pobreží, alebo na predsaharských rovinách? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Marrákeš, Casablancu, Fès a ďalšie podľa teploty."
+  "heatwave-botswana": {
+    "title": "Horúčavy v Botswane — teploty naživo",
+    "label": "Botswana",
+    "metaTitle": "Horúčavy v Botswane — najteplejšie obce naživo",
+    "metaDesc": "Živý rebríček horúčav v Botswane: najteplejšie obce naprieč Kalahári a pozdĺž okraja delty Okavango, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Botswany je práve {city} s {value} °C. Naprieč pieskami Kalahári a pozdĺž okraja delty Okavango sleduje tento živý rebríček {count} najteplejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Botswane najteplejšie — v Kalahári, alebo na severe? Len čo dorazia merania, tento živý rebríček zoradí Gaborone, Francistown, Maun a ďalšie podľa teploty."
+  },
+  "heatwave-brazil": {
+    "title": "Horúčavy v Brazílii — teploty naživo",
+    "label": "Brazília",
+    "metaTitle": "Horúčavy v Brazílii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Brazílii: najteplejšie mestá od severovýchodného sertãa až po Stredozápad, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Brazílie je práve {city} s {value} °C. Od polosuchého severovýchodného sertãa až po náhornú plošinu Stredozápadu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Brazílii najteplejšie — v severovýchodnom sertãu, alebo na Stredozápade? Len čo dorazia merania, tento živý rebríček zoradí São Paulo, Rio de Janeiro, Cuiabá, Teresinu a ďalšie podľa teploty."
+  },
+  "heatwave-canada": {
+    "title": "Horúčavy v Kanade — teploty naživo",
+    "label": "Kanada",
+    "metaTitle": "Horúčavy v Kanade — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Kanade: najteplejšie mestá od južných prérií cez Ontário až po vnútrozemie Britskej Kolumbie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Kanady je práve {city} s {value} °C. Od južných prérií cez Ontário až po údolie Okanagan vo vnútrozemí Britskej Kolumbie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Kanade najteplejšie — v prériách, alebo vo vnútrozemí Britskej Kolumbie? Len čo dorazia merania, tento živý rebríček zoradí Toronto, Montreal, Winnipeg, Kelownu a ďalšie podľa teploty."
+  },
+  "heatwave-china": {
+    "title": "Horúčavy v Číne — teploty naživo",
+    "label": "Čína",
+    "metaTitle": "Horúčavy v Číne — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Číne: najteplejšie mestá od „mestských pecí“ v povodí Jang-c'-ťiangu až po Turpanskú preliačinu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Číny je práve {city} s {value} °C. Od „mestských pecí“ v povodí Jang-c'-ťiangu až po Turpanskú preliačinu v Sin-ťiangu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Číne najteplejšie — v povodí Jang-c'-ťiangu, alebo v púšti Sin-ťiang? Len čo dorazia merania, tento živý rebríček zoradí Čchung-čching, Wu-chan, Si-an, Turpan a ďalšie podľa teploty."
+  },
+  "heatwave-croatia": {
+    "title": "Horúčavy v Chorvátsku — teploty naživo",
+    "label": "Chorvátsko",
+    "metaTitle": "Horúčavy v Chorvátsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Chorvátsku: najteplejšie mestá od Panónskej nížiny v Slavónsku až po dalmátske pobrežie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Teplotný rekord dňa drží v Chorvátsku {city} s {value} °C. Od Panónskej nížiny v Slavónsku až po dalmátske pobrežie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Chorvátsku najhorúcejšie — vo vnútrozemskom Slavónsku, alebo na dalmátskom pobreží? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Záhreb, Split, Osijek a ďalšie podľa teploty."
+  },
+  "heatwave-denmark": {
+    "title": "Horúčavy v Dánsku — teploty naživo",
+    "label": "Dánsko",
+    "metaTitle": "Horúčavy v Dánsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Dánsku: najteplejšie mestá od Jutského polostrova až po Seeland, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Dánska je práve {city} s {value} °C. Od Jutského polostrova cez Fyn až po Seeland zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Dánsku najteplejšie — na Jutsku, alebo na Seelande? Len čo dorazia merania, tento živý rebríček zoradí Kodaň, Aarhus, Odense, Aalborg a ďalšie podľa teploty."
   },
   "heatwave-egypt": {
     "title": "Horúčavy v Egypte — teploty naživo",
@@ -54,70 +358,6 @@
     "metaDesc": "Živý rebríček horúčav v Egypte: najteplejšie mestá pozdĺž Nílu a naprieč púšťou, od Káhiry po Asuán, zoradené podľa teploty a aktualizované každú hodinu.",
     "leadCity": "Teplotný vrchol drží v Egypte práve {city} s {value} °C. Pozdĺž Nílu a naprieč okolitou púšťou, od Káhiry až po Asuán, zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Egypte najteplejšie — v delte Nílu, alebo v južnej púšti? Len čo dorazia merania, tento živý rebríček zoradí Káhiru, Gízu, Luxor, Asuán a ďalšie podľa teploty."
-  },
-  "heatwave-italy": {
-    "title": "Horúčavy v Taliansku — teploty naživo",
-    "label": "Taliansko",
-    "metaTitle": "Horúčavy v Taliansku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Taliansku: najteplejšie mestá od Pádskej nížiny až po Sicíliu a Sardíniu, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najteplejšie je práve v Taliansku mesto {city} s {value} °C. Od dusnej Pádskej nížiny až po Sicíliu a Sardíniu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Taliansku najhorúcejšie — v Pádskej nížine, alebo na južných ostrovoch? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Rím, Miláno, Neapol, Palermo a ďalšie podľa teploty."
-  },
-  "heatwave-spain": {
-    "title": "Horúčavy v Španielsku — teploty naživo",
-    "label": "Španielsko",
-    "metaTitle": "Horúčavy v Španielsku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Španielsku: najteplejšie mestá od povodia Guadalquiviru v Andalúzii až po centrálnu mesetu, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "V Španielsku dnes vládne horúčave {city} s {value} °C. Od povodia Guadalquiviru v Andalúzii, jedného z najhorúcejších kútov Európy, až po centrálnu mesetu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Španielsku najteplejšie — v andalúzskom údolí Guadalquiviru, alebo na centrálnej náhornej plošine? Len čo dorazia merania, tento živý rebríček zoradí Sevillu, Córdobu, Madrid a ďalšie podľa teploty."
-  },
-  "heatwave-portugal": {
-    "title": "Horúčavy v Portugalsku — teploty naživo",
-    "label": "Portugalsko",
-    "metaTitle": "Horúčavy v Portugalsku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Portugalsku: najteplejšie mestá od rovín Alenteja cez Algarve až po vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najvyššiu teplotu zaznamenáva v Portugalsku {city} s {value} °C. Od rozpálených rovín Alenteja cez Algarve až po vnútrozemie vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Portugalsku najhorúcejšie — vo vnútrozemí Alenteja, alebo v Algarve? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Lisabon, Évoru, Beju, Faro a ďalšie podľa teploty."
-  },
-  "heatwave-luxembourg": {
-    "title": "Horúčavy v Luxembursku — teploty naživo",
-    "label": "Luxembursko",
-    "metaTitle": "Horúčavy v Luxembursku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Luxembursku: najteplejšie obce od údolia Mosely cez hlavné mesto až po Éislek, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "V Luxembursku je aktuálne najteplejšie {city} s {value} °C. Od závetria údolia Mosely cez hlavné mesto až po vysočinu Éislek sleduje tento živý rebríček {count} najteplejších obcí veľkovojvodstva s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Luxembursku najteplejšie — v údolí Mosely, alebo v hlavnom meste? Len čo dorazia merania, tento živý rebríček zoradí mesto Luxemburg, Esch-sur-Alzette, Differdange a ďalšie podľa teploty."
-  },
-  "heatwave-uae": {
-    "title": "Horúčavy v Spojených arabských emirátoch — teploty naživo",
-    "label": "Spojené arabské emiráty",
-    "metaTitle": "Horúčavy v Spojených arabských emirátoch — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Spojených arabských emirátoch: najteplejšie mestá od pobrežia Perzského zálivu až po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "V Spojených arabských emirátoch je práve najhorúcejšie {city} s {value} °C. Od vlhkého pobrežia Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Spojených arabských emirátoch najteplejšie — na vlhkom pobreží, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dubaj, Abú Zabí, Šardžu, Al-Ajn a ďalšie podľa teploty."
-  },
-  "heatwave-oman": {
-    "title": "Horúčavy v Ománe — teploty naživo",
-    "label": "Omán",
-    "metaTitle": "Horúčavy v Ománe — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Ománe: najteplejšie mestá od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Najteplejšie je teraz v Ománe {city} s {value} °C. Od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Ománe najhorúcejšie — na pobreží, alebo vo vnútrozemskej púšti? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Maskat, Síb, Salálu, Suhár a ďalšie podľa teploty."
-  },
-  "heatwave-iraq": {
-    "title": "Horúčavy v Iraku — teploty naživo",
-    "label": "Irak",
-    "metaTitle": "Horúčavy v Iraku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Iraku: najteplejšie mestá naprieč Mezopotámskou nížinou, od Bagdadu po Basru, kde teploty patria k najvyšším na svete, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "V Iraku dnes vedie {city} s {value} °C. Naprieč Mezopotámskou nížinou medzi Tigrisom a Eufratom, kde Basra patrí k najhorúcejším mestám Zeme, vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Iraku najteplejšie — v Bagdade, alebo na južných rovinách okolo Basry? Len čo dorazia merania, tento živý rebríček zoradí Bagdad, Basru, Mósul a ďalšie podľa teploty."
-  },
-  "heatwave-algeria": {
-    "title": "Horúčavy v Alžírsku — teploty naživo",
-    "label": "Alžírsko",
-    "metaTitle": "Horúčavy v Alžírsku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Alžírsku: najteplejšie mestá od stredomorského pobrežia cez vysoké plošiny až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Momentálne je v Alžírsku najteplejšie {city} s {value} °C. Od stredomorského pobrežia cez vysoké plošiny až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Alžírsku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Alžír, Oran, Konštantínu, Ouarglu a ďalšie podľa teploty."
   },
   "heatwave-france": {
     "title": "Horúčavy vo Francúzsku — teploty naživo",
@@ -135,13 +375,197 @@
     "leadCity": "V Grécku je aktuálne najhorúcejšie {city} s {value} °C. Od vnútrozemskej Tesálskej nížiny cez egejské ostrovy až po Krétu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz v Grécku najteplejšie — na vnútrozemských nížinách, alebo na egejských ostrovoch? Len čo dorazia merania, tento živý rebríček zoradí Atény, Solún, Larisu a ďalšie podľa teploty."
   },
-  "heatwave-croatia": {
-    "title": "Horúčavy v Chorvátsku — teploty naživo",
-    "label": "Chorvátsko",
-    "metaTitle": "Horúčavy v Chorvátsku — najteplejšie mestá naživo",
-    "metaDesc": "Živý rebríček horúčav v Chorvátsku: najteplejšie mestá od Panónskej nížiny v Slavónsku až po dalmátske pobrežie, zoradené podľa teploty a aktualizované každú hodinu.",
-    "leadCity": "Teplotný rekord dňa drží v Chorvátsku {city} s {value} °C. Od Panónskej nížiny v Slavónsku až po dalmátske pobrežie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
-    "leadEmpty": "Kde je teraz v Chorvátsku najhorúcejšie — vo vnútrozemskom Slavónsku, alebo na dalmátskom pobreží? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Záhreb, Split, Osijek a ďalšie podľa teploty."
+  "heatwave-india": {
+    "title": "Horúčavy v Indii — teploty naživo",
+    "label": "India",
+    "metaTitle": "Horúčavy v Indii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Indii: najteplejšie mestá od vyprahnutého severozápadu Rádžastánu naprieč Indogangskou nížinou, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Indii v meste {city} — {value} °C. Od vyprahnutého severozápadu Rádžastánu naprieč Indogangskou nížinou prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Indii najteplejšie — v púšti Rádžastánu, alebo v centrálnych nížinách? Len čo dorazia merania, tento živý rebríček zoradí Dillí, Džajpur, Nágpur, Hajdarábad a ďalšie podľa teploty."
+  },
+  "heatwave-indonesia": {
+    "title": "Horúčavy v Indonézii — teploty naživo",
+    "label": "Indonézia",
+    "metaTitle": "Horúčavy v Indonézii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre Indonéziu: najteplejšie mestá naprieč Jávou, Sumatrou a súostrovím, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Indonézie je práve teraz {city} s {value} °C. Naprieč Jávou, Sumatrou a širším súostrovím uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Indonézii teraz najhorúcejšie — na Jáve, alebo na Sumatre? Len čo dorazia merania, tento živý rebríček zoradí Jakartu, Surabayu, Semarang, Medan a ďalšie podľa teploty."
+  },
+  "heatwave-iran": {
+    "title": "Horúčavy v Iráne — teploty naživo",
+    "label": "Irán",
+    "metaTitle": "Horúčavy v Iráne — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre Irán: najteplejšie mestá od Chuzestánskej nížiny po južné púšte, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Iránu je práve teraz {city} s {value} °C. Od Chuzestánskej nížiny — jedného z najhorúcejších miest na Zemi — po južné púšte uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Iráne teraz najhorúcejšie — v Chuzestáne, alebo v južných púšťach? Len čo dorazia merania, tento živý rebríček zoradí Ahváz, Bandar Abbás, Záhedán, Teherán a ďalšie podľa teploty."
+  },
+  "heatwave-iraq": {
+    "title": "Horúčavy v Iraku — teploty naživo",
+    "label": "Irak",
+    "metaTitle": "Horúčavy v Iraku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Iraku: najteplejšie mestá naprieč Mezopotámskou nížinou, od Bagdadu po Basru, kde teploty patria k najvyšším na svete, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Iraku dnes vedie {city} s {value} °C. Naprieč Mezopotámskou nížinou medzi Tigrisom a Eufratom, kde Basra patrí k najhorúcejším mestám Zeme, vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Iraku najteplejšie — v Bagdade, alebo na južných rovinách okolo Basry? Len čo dorazia merania, tento živý rebríček zoradí Bagdad, Basru, Mósul a ďalšie podľa teploty."
+  },
+  "heatwave-ireland": {
+    "title": "Horúčavy v Írsku — teploty naživo",
+    "label": "Írsko",
+    "metaTitle": "Horúčavy v Írsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Írsku: najteplejšie mestá a obce od chráneného vnútrozemia až po juhovýchod, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Írska je práve {city} s {value} °C. Od záveterného vnútrozemia až po slnečnejší juhovýchod zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Írsku najteplejšie — vo vnútrozemí, alebo na juhovýchode? Len čo dorazia merania, tento živý rebríček zoradí Dublin, Cork, Limerick, Kilkenny a ďalšie podľa teploty."
+  },
+  "heatwave-italy": {
+    "title": "Horúčavy v Taliansku — teploty naživo",
+    "label": "Taliansko",
+    "metaTitle": "Horúčavy v Taliansku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Taliansku: najteplejšie mestá od Pádskej nížiny až po Sicíliu a Sardíniu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejšie je práve v Taliansku mesto {city} s {value} °C. Od dusnej Pádskej nížiny až po Sicíliu a Sardíniu vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Taliansku najhorúcejšie — v Pádskej nížine, alebo na južných ostrovoch? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Rím, Miláno, Neapol, Palermo a ďalšie podľa teploty."
+  },
+  "heatwave-japan": {
+    "title": "Horúčavy v Japonsku — teploty naživo",
+    "label": "Japonsko",
+    "metaTitle": "Horúčavy v Japonsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Japonsku: najteplejšie mestá od vnútrozemských kotlín Honšú až po Kantósku nížinu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Japonsku v meste {city} — {value} °C. Od rozpálených vnútrozemských kotlín Honšú až po Kantósku nížinu prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Japonsku najteplejšie — vo vnútrozemských kotlinách, alebo na Kantóskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Nagoju, Kumagaju a ďalšie podľa teploty."
+  },
+  "heatwave-kuwait": {
+    "title": "Horúčavy v Kuvajte — teploty naživo",
+    "label": "Kuvajt",
+    "metaTitle": "Horúčavy v Kuvajte — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Kuvajte: najteplejšie mestá na severnom cípe Perzského zálivu, kde vládne jedna z najextrémnejších horúčav na svete, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Kuvajtu je práve {city} s {value} °C. Na severnom cípe Perzského zálivu, kde letné teploty patria k najvyšším na Zemi, mapuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aká neúprosná je práve teraz kuvajtská horúčava? Len čo pribudnú merania, tento živý rebríček zoradí mesto Kuvajt, Al-Ahmadí, Havalli a ďalšie podľa teploty."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Horúčavy v Lichtenštajnsku — teploty naživo",
+    "label": "Lichtenštajnsko",
+    "metaTitle": "Horúčavy v Lichtenštajnsku — teploty naživo",
+    "metaDesc": "Živý prehľad horúčav v Lichtenštajnsku: aké teplo býva v alpskom údolí Rýna, od Vaduzu po Schaan, s hodinovou aktualizáciou.",
+    "leadCity": "Najteplejšie je práve v Lichtenštajnsku {city} s {value} °C. V závetrí alpského údolia Rýna sleduje tento živý rebríček {count} najteplejších obcí kniežatstva a obnovuje sa každú hodinu.",
+    "leadEmpty": "Aké teplo dokáže byť v alpskom údolí Rýna v Lichtenštajnsku? Len čo dorazia merania, tento živý rebríček zoradí Vaduz, Schaan, Triesen a ďalšie podľa teploty."
+  },
+  "heatwave-luxembourg": {
+    "title": "Horúčavy v Luxembursku — teploty naživo",
+    "label": "Luxembursko",
+    "metaTitle": "Horúčavy v Luxembursku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Luxembursku: najteplejšie obce od údolia Mosely cez hlavné mesto až po Éislek, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Luxembursku je aktuálne najteplejšie {city} s {value} °C. Od závetria údolia Mosely cez hlavné mesto až po vysočinu Éislek sleduje tento živý rebríček {count} najteplejších obcí veľkovojvodstva s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Luxembursku najteplejšie — v údolí Mosely, alebo v hlavnom meste? Len čo dorazia merania, tento živý rebríček zoradí mesto Luxemburg, Esch-sur-Alzette, Differdange a ďalšie podľa teploty."
+  },
+  "heatwave-malta": {
+    "title": "Horúčavy na Malte — teploty naživo",
+    "label": "Malta",
+    "metaTitle": "Horúčavy na Malte — najteplejšie obce naživo",
+    "metaDesc": "Živý rebríček horúčav na Malte: najteplejšie obce naprieč ostrovmi, keď zavanie siroko, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Malty je práve {city} s {value} °C. Naprieč slnkom rozpálenými ostrovmi — najmä keď od Afriky zavanie siroko — sleduje tento živý rebríček {count} najteplejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aká horúca je teraz Malta, keď od mora fúka siroko? Len čo dorazia merania, tento živý rebríček zoradí Vallettu, Birkirkaru, Mostu, Sliemu a ďalšie podľa teploty."
+  },
+  "heatwave-mexico": {
+    "title": "Horúčavy v Mexiku — teploty naživo",
+    "label": "Mexiko",
+    "metaTitle": "Horúčavy v Mexiku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Mexiku: najteplejšie mestá od severnej Sonorskej púšte až po panvu Balsas, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Mexiku v meste {city} — {value} °C. Od severnej Sonorskej púšte až po panvu rieky Balsas prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Mexiku najteplejšie — v severných púšťach, alebo v tichomorských nížinách? Len čo dorazia merania, tento živý rebríček zoradí Mexico City, Guadalajaru, Monterrey, Mexicali a ďalšie podľa teploty."
+  },
+  "heatwave-morocco": {
+    "title": "Horúčavy v Maroku — teploty naživo",
+    "label": "Maroko",
+    "metaTitle": "Horúčavy v Maroku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Maroku: najteplejšie mestá od atlantického pobrežia cez pohorie Atlas až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne je v Maroku najteplejšie mesto {city} s {value} °C. Od atlantického pobrežia cez pásma Atlasu až po saharský juh prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Maroku najhorúcejšie — na atlantickom pobreží, alebo na predsaharských rovinách? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Marrákeš, Casablancu, Fès a ďalšie podľa teploty."
+  },
+  "heatwave-namibia": {
+    "title": "Horúčavy v Namíbii — teploty naživo",
+    "label": "Namíbia",
+    "metaTitle": "Horúčavy v Namíbii — najteplejšie obce naživo",
+    "metaDesc": "Živý rebríček horúčav v Namíbii: najteplejšie obce od pobrežia púšte Namib až po vnútrozemie Kalahári, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Namíbii v meste {city} — {value} °C. Medzi púšťou Namib pri Atlantiku a vnútrozemím Kalahári sleduje tento živý rebríček {count} najteplejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Namíbii najteplejšie — na púštnom pobreží, alebo vo vnútrozemí Kalahári? Len čo dorazia merania, tento živý rebríček zoradí Windhoek, Walvis Bay, Oshakati a ďalšie podľa teploty."
+  },
+  "heatwave-oman": {
+    "title": "Horúčavy v Ománe — teploty naživo",
+    "label": "Omán",
+    "metaTitle": "Horúčavy v Ománe — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Ománe: najteplejšie mestá od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejšie je teraz v Ománe {city} s {value} °C. Od pobrežia Al-Batína cez vnútrozemskú púšť až po pohorie Hadžar zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Ománe najhorúcejšie — na pobreží, alebo vo vnútrozemskej púšti? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Maskat, Síb, Salálu, Suhár a ďalšie podľa teploty."
+  },
+  "heatwave-pakistan": {
+    "title": "Horúčavy v Pakistane — teploty naživo",
+    "label": "Pakistan",
+    "metaTitle": "Horúčavy v Pakistane — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre Pakistan: najteplejšie mestá od Sindhskej nížiny po južný Pandžáb, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Pakistanu je práve teraz {city} s {value} °C. Od Sindhskej nížiny — kde sa merajú jedny z najvyšších teplôt na Zemi — po južný Pandžáb uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Pakistane teraz najhorúcejšie — v Sindhe, alebo v južnom Pandžábe? Len čo dorazia merania, tento živý rebríček zoradí Jacobabad, Sibi, Multan, Karáči a ďalšie podľa teploty."
+  },
+  "heatwave-peru": {
+    "title": "Horúčavy v Peru — teploty naživo",
+    "label": "Peru",
+    "metaTitle": "Horúčavy v Peru — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Peru: najteplejšie mestá od severného púštneho pobrežia až po amazonskú selvu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Peru je práve {city} s {value} °C. Od severného púštneho pobrežia až po amazonskú selvu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Peru najteplejšie — na severnom pobreží, alebo v Amazónii? Len čo dorazia merania, tento živý rebríček zoradí Limu, Piuru, Trujillo, Iquitos a ďalšie podľa teploty."
+  },
+  "heatwave-philippines": {
+    "title": "Horúčavy na Filipínach — teploty naživo",
+    "label": "Filipíny",
+    "metaTitle": "Horúčavy na Filipínach — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre Filipíny: najteplejšie mestá naprieč Luzonom, Visajmi a Mindanaom, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Filipín je práve teraz {city} s {value} °C. Naprieč nížinami stredného Luzonu, Visajmi a Mindanaom uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je na Filipínach teraz najhorúcejšie — v nížinách Luzonu, alebo na Mindanae? Len čo dorazia merania, tento živý rebríček zoradí Manilu, Tuguegarao, Cebu, Davao a ďalšie podľa teploty."
+  },
+  "heatwave-portugal": {
+    "title": "Horúčavy v Portugalsku — teploty naživo",
+    "label": "Portugalsko",
+    "metaTitle": "Horúčavy v Portugalsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Portugalsku: najteplejšie mestá od rovín Alenteja cez Algarve až po vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najvyššiu teplotu zaznamenáva v Portugalsku {city} s {value} °C. Od rozpálených rovín Alenteja cez Algarve až po vnútrozemie vypisuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Portugalsku najhorúcejšie — vo vnútrozemí Alenteja, alebo v Algarve? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Lisabon, Évoru, Beju, Faro a ďalšie podľa teploty."
+  },
+  "heatwave-qatar": {
+    "title": "Horúčavy v Katare — teploty naživo",
+    "label": "Katar",
+    "metaTitle": "Horúčavy v Katare — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Katare: najteplejšie mestá na polostrove pri Perzskom zálive, od Dauhy po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Práve teraz vedie v Katare {city} s {value} °C. Od Dauhy na pobreží Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Katare teraz najteplejšie — na vlhkom pobreží zálivu, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dauhu, Ar-Rajján, Al-Wakru a ďalšie podľa teploty."
+  },
+  "heatwave-russia": {
+    "title": "Horúčavy v Rusku — teploty naživo",
+    "label": "Rusko",
+    "metaTitle": "Horúčavy v Rusku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Rusku: najteplejšie mestá od južných stepí Volgy a Donu až po vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Ruska je práve {city} s {value} °C. Od južných stepí pri Volge a Done až po kontinentálne vnútrozemie zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Rusku najteplejšie — v južných stepiach, alebo vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Moskvu, Volgograd, Rostov na Done, Astrachán a ďalšie podľa teploty."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Horúčavy v Saudskej Arábii — teploty naživo",
+    "label": "Saudská Arábia",
+    "metaTitle": "Horúčavy v Saudskej Arábii — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Saudskej Arábii: najteplejšie mestá od pobrežia Červeného mora cez arabskú púšť až po Rijád, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Saudskej Arábii mesto {city} s {value} °C. Od pobrežia Červeného mora cez arabskú púšť až po Rijád zoraďuje tento živý rebríček {count} najteplejších miest kráľovstva s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Saudskej Arábii najteplejšie — pri Červenom mori, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Rijád, Džiddu, Mekku a ďalšie podľa teploty."
+  },
+  "heatwave-south-africa": {
+    "title": "Horúčavy v Južnej Afrike — teploty naživo",
+    "label": "Južná Afrika",
+    "metaTitle": "Horúčavy v Južnej Afrike — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Južnej Afrike: najteplejšie mestá od Severného Kapska a nížiny Limpopo až po náhornú plošinu Highveld, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Južnej Afriky je práve {city} s {value} °C. Od Severného Kapska a nížiny Limpopo až po náhornú plošinu Highveld zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Južnej Afrike najteplejšie — v Severnom Kapsku, alebo v nížine Limpopo? Len čo dorazia merania, tento živý rebríček zoradí Johannesburg, Pretóriu, Durban, Polokwane a ďalšie podľa teploty."
+  },
+  "heatwave-spain": {
+    "title": "Horúčavy v Španielsku — teploty naživo",
+    "label": "Španielsko",
+    "metaTitle": "Horúčavy v Španielsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Španielsku: najteplejšie mestá od povodia Guadalquiviru v Andalúzii až po centrálnu mesetu, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Španielsku dnes vládne horúčave {city} s {value} °C. Od povodia Guadalquiviru v Andalúzii, jedného z najhorúcejších kútov Európy, až po centrálnu mesetu zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Španielsku najteplejšie — v andalúzskom údolí Guadalquiviru, alebo na centrálnej náhornej plošine? Len čo dorazia merania, tento živý rebríček zoradí Sevillu, Córdobu, Madrid a ďalšie podľa teploty."
   },
   "heatwave-switzerland": {
     "title": "Horúčavy vo Švajčiarsku — teploty naživo",
@@ -151,12 +575,476 @@
     "leadCity": "Najteplejšie je momentálne vo Švajčiarsku {city} s {value} °C. Od slnkom rozpáleného Ticina na juh od Álp až po údolia Rhôny a Rýna prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
     "leadEmpty": "Kde je teraz vo Švajčiarsku najteplejšie — v Ticine na juh od Álp, alebo v údolí Rhôny? Len čo dorazia merania, tento živý rebríček zoradí Ženevu, Zürich, Bazilej, Lugano a ďalšie podľa teploty."
   },
-  "heatwave-liechtenstein": {
-    "title": "Horúčavy v Lichtenštajnsku — teploty naživo",
-    "label": "Lichtenštajnsko",
-    "metaTitle": "Horúčavy v Lichtenštajnsku — teploty naživo",
-    "metaDesc": "Živý prehľad horúčav v Lichtenštajnsku: aké teplo býva v alpskom údolí Rýna, od Vaduzu po Schaan, s hodinovou aktualizáciou.",
-    "leadCity": "Najteplejšie je práve v Lichtenštajnsku {city} s {value} °C. V závetrí alpského údolia Rýna sleduje tento živý rebríček {count} najteplejších obcí kniežatstva a obnovuje sa každú hodinu.",
-    "leadEmpty": "Aké teplo dokáže byť v alpskom údolí Rýna v Lichtenštajnsku? Len čo dorazia merania, tento živý rebríček zoradí Vaduz, Schaan, Triesen a ďalšie podľa teploty."
+  "heatwave-thailand": {
+    "title": "Horúčavy v Thajsku — teploty naživo",
+    "label": "Thajsko",
+    "metaTitle": "Horúčavy v Thajsku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav pre Thajsko: najteplejšie mestá od centrálnych nížin po sever, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Thajska je práve teraz {city} s {value} °C. Od centrálnych nížin po severné údolia uvádza tento živý rebríček {count} najteplejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Thajsku teraz najhorúcejšie — v centrálnych nížinách, alebo na severe? Len čo dorazia merania, tento živý rebríček zoradí Bangkok, Nakhon Ratchasima, Udon Thani, Lampang a ďalšie podľa teploty."
+  },
+  "heatwave-tunisia": {
+    "title": "Horúčavy v Tunisku — teploty naživo",
+    "label": "Tunisko",
+    "metaTitle": "Horúčavy v Tunisku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Tunisku: najteplejšie mestá od stredomorského pobrežia až po saharský juh, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Momentálne najteplejším mestom Tuniska je {city} s {value} °C. Od stredomorského pobrežia až po okraj Sahary zoraďuje tento živý rebríček {count} najteplejších miest krajiny a obnovuje sa každú hodinu.",
+    "leadEmpty": "Kde je teraz v Tunisku najhorúcejšie — na pobreží, alebo na saharskom juhu? Len čo pridú namerané hodnoty, tento živý rebríček zoradí Tunis, Sfax, Súsu a ďalšie podľa teploty."
+  },
+  "heatwave-turkey": {
+    "title": "Horúčavy v Turecku — teploty naživo",
+    "label": "Turecko",
+    "metaTitle": "Horúčavy v Turecku — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Turecku: najteplejšie mestá od panvy juhovýchodnej Anatólie až po Egejské more, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Turecku v meste {city} — {value} °C. Od panvy juhovýchodnej Anatólie až po egejské a stredomorské pobrežie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Turecku najteplejšie — na juhovýchode, alebo pri Egejskom mori? Len čo dorazia merania, tento živý rebríček zoradí Istanbul, Ankaru, Izmir, Şanlıurfu a ďalšie podľa teploty."
+  },
+  "heatwave-uae": {
+    "title": "Horúčavy v Spojených arabských emirátoch — teploty naživo",
+    "label": "Spojené arabské emiráty",
+    "metaTitle": "Horúčavy v Spojených arabských emirátoch — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Spojených arabských emirátoch: najteplejšie mestá od pobrežia Perzského zálivu až po púštne vnútrozemie, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "V Spojených arabských emirátoch je práve najhorúcejšie {city} s {value} °C. Od vlhkého pobrežia Perzského zálivu až po púštne vnútrozemie prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Spojených arabských emirátoch najteplejšie — na vlhkom pobreží, alebo v púštnom vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Dubaj, Abú Zabí, Šardžu, Al-Ajn a ďalšie podľa teploty."
+  },
+  "heatwave-uk": {
+    "title": "Horúčavy v Spojenom kráľovstve — teploty naživo",
+    "label": "Spojené kráľovstvo",
+    "metaTitle": "Horúčavy v Spojenom kráľovstve — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Spojenom kráľovstve: najteplejšie mestá od juhovýchodu Anglicka smerom na sever, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom Spojeného kráľovstva je práve {city} s {value} °C. Od juhovýchodu Anglicka, kde britské horúčavy vrcholia, smerom na sever krajiny zoraďuje tento živý rebríček {count} najteplejších miest s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Spojenom kráľovstve najteplejšie — na juhovýchode, alebo v stredných grófstvach? Len čo dorazia merania, tento živý rebríček zoradí Londýn, Birmingham, Manchester, Cardiff a ďalšie podľa teploty."
+  },
+  "heatwave-usa": {
+    "title": "Horúčavy v USA — teploty naživo",
+    "label": "Spojené štáty",
+    "metaTitle": "Horúčavy v USA — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v USA: najteplejšie mestá od púštneho juhozápadu až po južné pláne, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najteplejším miestom USA je práve {city} s {value} °C. Od púštneho juhozápadu a Údolia smrti až po južné pláne zoraďuje tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v USA najteplejšie — na púštnom juhozápade, alebo na južných plániach? Len čo dorazia merania, tento živý rebríček zoradí Phoenix, Las Vegas, Dallas, Sacramento a ďalšie podľa teploty."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Horúčavy v Zimbabwe — teploty naživo",
+    "label": "Zimbabwe",
+    "metaTitle": "Horúčavy v Zimbabwe — najteplejšie mestá naživo",
+    "metaDesc": "Živý rebríček horúčav v Zimbabwe: najteplejšie mestá od nížin údolia Zambezi až po náhornú plošinu Highveld, zoradené podľa teploty a aktualizované každú hodinu.",
+    "leadCity": "Najhorúcejšie je momentálne v Zimbabwe v meste {city} — {value} °C. Od údolia Zambezi a južných nížin až hore na Highveld prináša tento živý rebríček {count} najteplejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je teraz v Zimbabwe najteplejšie — v nížine Zambezi, alebo na Highvelde? Len čo dorazia merania, tento živý rebríček zoradí Harare, Bulawayo, Mutare a ďalšie podľa teploty."
+  },
+  "heavy-rain-brazil": {
+    "title": "Výdatný dážď v Brazílii — sledovanie naživo",
+    "label": "Brazília",
+    "metaTitle": "Výdatný dážď v Brazílii — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa v Brazílii: kde sú tropické lejaky práve teraz najsilnejšie, od Amazónie až po južné pobrežie, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz v Brazílii mesto {city} s {value} mm v okne nowcastu. Od povodia Amazonky až po dažďom nasiaknuté južné pobrežie zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Brazílii teraz prší najviac — v Amazónii, alebo na južnom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Belém, Manaus, Rio de Janeiro, Blumenau a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-india": {
+    "title": "Výdatný dážď v Indii — sledovanie naživo",
+    "label": "India",
+    "metaTitle": "Výdatný dážď v Indii — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa v Indii: kde práve teraz monzún leje najviac, od Západných Ghát až po severovýchod, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz v Indii mesto {city} s {value} mm v okne nowcastu. Od Západných Ghát až po monzúnom nasiaknutý severovýchod zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Indii teraz prší najviac — v Západných Ghátoch, alebo na severovýchode? Len čo dorazia merania, tento živý rebríček zoradí Bombaj, Kóči, Guváhátí, Kalkatu a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Výdatný dážď v Indonézii — sledovanie naživo",
+    "label": "Indonézia",
+    "metaTitle": "Výdatný dážď v Indonézii — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa v Indonézii: kde sú tropické lejaky práve teraz najsilnejšie naprieč Jávou, Sumatrou a ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz v Indonézii mesto {city} s {value} mm v okne nowcastu. Naprieč Jávou, Sumatrou a tropickým pásom súostrovia zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Indonézii teraz prší najviac — na Jáve, alebo na Sumatre? Len čo dorazia merania, tento živý rebríček zoradí Jakartu, Bandung, Medan, Surabaju a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-japan": {
+    "title": "Výdatný dážď v Japonsku — sledovanie naživo",
+    "label": "Japonsko",
+    "metaTitle": "Výdatný dážď v Japonsku — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa v Japonsku: kde sú zrážky frontu baiu a tajfúnov práve teraz najsilnejšie, od Kjúšú smerom na sever, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz v Japonsku mesto {city} s {value} mm v okne nowcastu. Keď dažďový front baiu a prechádzajúce tajfúny máčajú súostrovie, zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Japonsku teraz prší najviac — na Kjúšú, alebo na tichomorskom pobreží? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Osaku, Fukuoku, Kagošimu a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-philippines": {
+    "title": "Výdatný dážď na Filipínach — sledovanie naživo",
+    "label": "Filipíny",
+    "metaTitle": "Výdatný dážď na Filipínach — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa na Filipínach: kde sú monzúnové a tajfúnové zrážky práve teraz najsilnejšie naprieč ostrovmi, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz na Filipínach mesto {city} s {value} mm v okne nowcastu. Keď monzún habagat a prechádzajúce tajfúny máčajú ostrovy, zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde na Filipínach teraz prší najviac — na Luzone, alebo na Visayas? Len čo dorazia merania, tento živý rebríček zoradí Manilu, Baguio, Cebu, Davao a ďalšie podľa úhrnu zrážok."
+  },
+  "heavy-rain-uk": {
+    "title": "Výdatný dážď v Spojenom kráľovstve — sledovanie naživo",
+    "label": "Spojené kráľovstvo",
+    "metaTitle": "Výdatný dážď v Spojenom kráľovstve — kde prší najviac naživo",
+    "metaDesc": "Živý rebríček dažďa v Spojenom kráľovstve: kde atlantické fronty práve teraz vysypú najviac dažďa, od západných vrchov smerom na východ, aktualizované každú hodinu.",
+    "leadCity": "Najvýdatnejší dážď hlási práve teraz v Spojenom kráľovstve mesto {city} s {value} mm v okne nowcastu. Keď sa atlantické fronty nakopia na západných vrchoch, zoraďuje tento živý rebríček {count} najdaždivejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Spojenom kráľovstve teraz prší najviac — v západných vrchoch, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Cardiff, Manchester, Glasgow, Belfast a ďalšie podľa úhrnu zrážok."
+  },
+  "mugginess-india": {
+    "title": "Dusno v Indii — živý rebríček vlhkosti",
+    "label": "India",
+    "metaTitle": "Dusno v Indii — kde je vzduch najťaživejší naživo",
+    "metaDesc": "Živý rebríček dusna pre Indiu: kde je vzduch práve najťaživejší podľa rosného bodu, pozdĺž pobreží a Gangskej nížiny, aktualizované každú hodinu.",
+    "leadCity": "Najdusnejším miestom Indie je práve {city} s rosným bodom {value} °C. V monzúnovej vlhkosti pozdĺž pobreží a Gangskej nížiny uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Indii teraz najdusnejšie — na pobreží, alebo v Gangskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Mumbai, Kalkatu, Chennai, Kochi a ďalšie podľa rosného bodu."
+  },
+  "mugginess-japan": {
+    "title": "Dusno v Japonsku — živý rebríček vlhkosti",
+    "label": "Japonsko",
+    "metaTitle": "Dusno v Japonsku — kde je vzduch najťaživejší naživo",
+    "metaDesc": "Živý rebríček dusna pre Japonsko: kde je vzduch práve teraz najťaživejší podľa rosného bodu, aktualizované každú hodinu.",
+    "leadCity": "Najdusnejším miestom Japonska je práve {city} s rosným bodom {value} °C. Počas lepkavého japonského leta uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Japonsku teraz najdusnejšie — na rovine Kantó, alebo na západe? Len čo dorazia merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa rosného bodu."
+  },
+  "mugginess-thailand": {
+    "title": "Dusno v Thajsku — živý rebríček vlhkosti",
+    "label": "Thajsko",
+    "metaTitle": "Dusno v Thajsku — kde je vzduch najťaživejší naživo",
+    "metaDesc": "Živý rebríček dusna pre Thajsko: kde je vzduch práve najťaživejší podľa rosného bodu, od Bangkoku po juh, aktualizované každú hodinu.",
+    "leadCity": "Najdusnejším miestom Thajska je práve {city} s rosným bodom {value} °C. V lepkavom tropickom vzduchu od Bangkoku po juh uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Thajsku teraz najdusnejšie — v Bangkoku, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Bangkok, Nonthaburi, Hat Yai, Pattayu a ďalšie podľa rosného bodu."
+  },
+  "mugginess-usa": {
+    "title": "Dusno v Spojených štátoch — živý rebríček vlhkosti",
+    "label": "Spojené štáty",
+    "metaTitle": "Dusno v Spojených štátoch — kde je vzduch najťaživejší naživo",
+    "metaDesc": "Živý rebríček dusna pre Spojené štáty: kde je vzduch práve teraz najťaživejší podľa rosného bodu, od pobrežia Mexického zálivu ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najdusnejším miestom Spojených štátov je práve {city} s rosným bodom {value} °C. Od pobrežia Mexického zálivu až po vlhký Stredozápad uvádza tento živý rebríček {count} miest, kde je vzduch najťaživejší, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Spojených štátoch teraz najdusnejšie — pri Mexickom zálive, alebo na Stredozápade? Len čo dorazia merania, tento živý rebríček zoradí Houston, New Orleans, Miami, Chicago a ďalšie podľa rosného bodu."
+  },
+  "pollen-france": {
+    "title": "Peľ vo Francúzsku — rebríček alergií naživo",
+    "label": "Francúzsko",
+    "metaTitle": "Peľ vo Francúzsku — kde je koncentrácia najvyššia naživo",
+    "metaDesc": "Živý rebríček peľu vo Francúzsku: kde je alergická záťaž práve teraz najvyššia, od údolia Rhôny ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najvyššiu peľovú záťaž má práve teraz vo Francúzsku {city} s {value} zŕn/m³. Od údolia Rhôny až po juhozápad zoraďuje tento živý rebríček {count} miest s najhorším peľom s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je vo Francúzsku teraz najhorší peľ — v údolí Rhôny, alebo na juhozápade? Len čo dorazia merania, tento živý rebríček zoradí Lyon, Bordeaux, Toulouse, Paríž a ďalšie podľa koncentrácie peľu."
+  },
+  "pollen-japan": {
+    "title": "Peľ v Japonsku — živý rebríček alergií",
+    "label": "Japonsko",
+    "metaTitle": "Peľ v Japonsku — kde je koncentrácia najvyššia naživo",
+    "metaDesc": "Živý rebríček peľu pre Japonsko: kde je záťaž pre alergikov práve najvyššia, keď vrcholí peľ cédra a cyprusu, aktualizované každú hodinu.",
+    "leadCity": "Najvyššia peľová záťaž je v Japonsku práve teraz v meste {city} s {value} zŕn/m³. Keď krajinu zaplavuje peľ sugi (japonského cédra) a hinoki (cyprusu), tento živý rebríček uvádza {count} miest s najhorším peľom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Japonsku peľ práve najhorší — v Kantó, alebo na západe? Len čo pribudnú merania, tento živý rebríček zoradí Tokio, Ósaku, Nagoju, Fukuoku a ďalšie podľa koncentrácie peľu."
+  },
+  "pollen-uk": {
+    "title": "Peľ v Spojenom kráľovstve — živý rebríček alergií",
+    "label": "Spojené kráľovstvo",
+    "metaTitle": "Peľ v Spojenom kráľovstve — kde je koncentrácia práve najvyššia",
+    "metaDesc": "Živý rebríček peľu pre Spojené kráľovstvo: kde je záťaž pre alergikov práve teraz najvyššia, aktualizované každú hodinu.",
+    "leadCity": "Najvyššia peľová záťaž je momentálne v Spojenom kráľovstve v meste {city} s {value} zŕn/m³. Keď koncentrácia trávového peľu vrcholí po celej krajine, tento živý rebríček uvádza {count} miest s najhoršou záťažou pre alergikov a obnovuje sa každú hodinu.",
+    "leadEmpty": "Kde je peľ v Spojenom kráľovstve práve najhorší — na juhu, alebo v regióne Midlands? Len čo pribudnú namerané hodnoty, tento živý rebríček zoradí Londýn, Birmingham, Bristol, Nottingham a ďalšie podľa koncentrácie peľu."
+  },
+  "pollen-usa": {
+    "title": "Peľ v Spojených štátoch — živý rebríček alergií",
+    "label": "Spojené štáty",
+    "metaTitle": "Peľ v Spojených štátoch — kde je koncentrácia najvyššia naživo",
+    "metaDesc": "Živý rebríček peľu pre Spojené štáty: kde je záťaž pre alergikov práve najvyššia, od Juhu po Stredozápad, aktualizované každú hodinu.",
+    "leadCity": "Najvyššia peľová záťaž je v Spojených štátoch práve teraz v meste {city} s {value} zŕn/m³. Keď peľ stromov, tráv a ambrózie vrcholí od Juhu po Stredozápad, tento živý rebríček uvádza {count} miest s najhorším peľom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Spojených štátoch peľ práve najhorší — na Juhu, alebo na Stredozápade? Len čo pribudnú merania, tento živý rebríček zoradí Atlantu, Dallas, Houston, Kansas City a ďalšie podľa koncentrácie peľu."
+  },
+  "sea-temperature-croatia": {
+    "title": "Teplota mora v Chorvátsku — živý rebríček",
+    "label": "Chorvátsko",
+    "metaTitle": "Teplota mora v Chorvátsku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Chorvátsko: kde je voda na kúpanie v Jadrane práve najteplejšia, od Istrie po Dalmáciu, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Chorvátsku práve teraz {city} s {value} °C. Pozdĺž Jadranu od Istrie po Dalmáciu uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je chorvátske more práve najteplejšie — v Istrii, alebo v Dalmácii? Len čo pribudnú merania, tento živý rebríček zoradí Split, Dubrovník, Zadar, Rijeku a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-greece": {
+    "title": "Teplota mora v Grécku — živý rebríček",
+    "label": "Grécko",
+    "metaTitle": "Teplota mora v Grécku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Grécko: kde je voda na kúpanie práve najteplejšia, v Egejskom a Iónskom mori, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Grécku práve teraz {city} s {value} °C. Naprieč Egejským morom a Iónskymi ostrovmi uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je grécke more práve najteplejšie — v Egejskom, alebo v Iónskom mori? Len čo dorazia merania, tento živý rebríček zoradí Atény, Solún, Heraklion, Rodos a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-italy": {
+    "title": "Teplota mora v Taliansku — živý rebríček",
+    "label": "Taliansko",
+    "metaTitle": "Teplota mora v Taliansku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Taliansko: kde je voda na kúpanie práve najteplejšia, od Jadranu po Sicíliu a Sardíniu, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Taliansku práve teraz {city} s {value} °C. Od Jadranu po pobrežia Sicílie a Sardínie uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je talianske more práve najteplejšie — v Jadrane, alebo pri ostrovoch? Len čo dorazia merania, tento živý rebríček zoradí Neapol, Palermo, Bari, Cagliari a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-spain": {
+    "title": "Teplota mora v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Teplota mora v Španielsku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Španielsko: kde je voda na kúpanie práve najteplejšia, od Stredozemného mora po Kanárske ostrovy, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Španielsku práve teraz {city} s {value} °C. Od stredomorského pobrežia po Kanárske ostrovy uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je španielske more práve najteplejšie — v Stredozemnom mori, alebo pri Kanárskych ostrovoch? Len čo pribudnú merania, tento živý rebríček zoradí Málagu, Valenciu, Palmu, Las Palmas a ďalšie podľa teploty mora."
+  },
+  "sea-temperature-turkey": {
+    "title": "Teplota mora v Turecku — živý rebríček",
+    "label": "Turecko",
+    "metaTitle": "Teplota mora v Turecku — najteplejšia voda na kúpanie naživo",
+    "metaDesc": "Živý rebríček teploty mora pre Turecko: kde je voda na kúpanie práve najteplejšia, od Egejského po stredomorské pobrežie, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu vodu na kúpanie má v Turecku práve teraz {city} s {value} °C. Pozdĺž Egejského mora a tyrkysového stredomorského pobrežia uvádza tento živý rebríček {count} pobrežných miest s najteplejším morom, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je turecké more práve najteplejšie — pri Egejskom mori, alebo na stredomorskom pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Antalyu, Izmir, Bodrum, Mersin a ďalšie podľa teploty mora."
+  },
+  "snow-austria": {
+    "title": "Čerstvý sneh v Rakúsku — rebríček naživo",
+    "label": "Rakúsko",
+    "metaTitle": "Čerstvý sneh v Rakúsku — najzasneženejšie miesta naživo",
+    "metaDesc": "Živý rebríček snehu v Rakúsku: kde práve teraz padá najviac čerstvého snehu naprieč Tirolskom a Alpami, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz v Rakúsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od Arlbergu a Tirolska až po Vysoké Taury zoraďuje tento živý rebríček {count} najzasneženejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Rakúsku teraz padá najviac snehu — na Arlbergu, alebo vo Vysokých Taurách? Len čo dorazia merania, tento živý rebríček zoradí Innsbruck, St. Anton, Sölden, Lienz a ďalšie podľa čerstvého snehu."
+  },
+  "snow-canada": {
+    "title": "Čerstvý sneh v Kanade — rebríček naživo",
+    "label": "Kanada",
+    "metaTitle": "Čerstvý sneh v Kanade — najzasneženejšie mestá naživo",
+    "metaDesc": "Živý rebríček snehu v Kanade: kde práve teraz padá najviac čerstvého snehu, od Skalnatých vrchov až po quebecký snehový pás, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz v Kanade {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od Skalnatých vrchov Britskej Kolumbie až po quebecký snehový pás zoraďuje tento živý rebríček {count} najzasneženejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Kanade teraz padá najviac snehu — v Skalnatých vrchoch, alebo v quebeckom snehovom páse? Len čo dorazia merania, tento živý rebríček zoradí Québec, St. John's, Sudbury, Whistler a ďalšie podľa čerstvého snehu."
+  },
+  "snow-finland": {
+    "title": "Čerstvý sneh vo Fínsku — rebríček naživo",
+    "label": "Fínsko",
+    "metaTitle": "Čerstvý sneh vo Fínsku — najzasneženejšie obce naživo",
+    "metaDesc": "Živý rebríček snehu vo Fínsku: kde práve teraz padá najviac čerstvého snehu, od Laponska smerom na juh, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz vo Fínsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od laponských holí smerom na juh zoraďuje tento živý rebríček {count} najzasneženejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde vo Fínsku teraz padá najviac snehu — v Laponsku, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Levi, Kuusamo, Rovaniemi, Kajaani a ďalšie podľa čerstvého snehu."
+  },
+  "snow-japan": {
+    "title": "Čerstvý sneh v Japonsku — rebríček naživo",
+    "label": "Japonsko",
+    "metaTitle": "Čerstvý sneh v Japonsku — najzasneženejšie mestá naživo",
+    "metaDesc": "Živý rebríček snehu v Japonsku: kde práve teraz padá najviac čerstvého snehu, od Hokkaida až po pobrežie Japonského mora, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz v Japonsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od hokkaidského prašanu až po snehový pás Japonského mora zoraďuje tento živý rebríček {count} najzasneženejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Japonsku teraz padá najviac snehu — na Hokkaide, alebo pri Japonskom mori? Len čo dorazia merania, tento živý rebríček zoradí Sapporo, Aomori, Niigatu, Nagano a ďalšie podľa čerstvého snehu."
+  },
+  "snow-norway": {
+    "title": "Čerstvý sneh v Nórsku — rebríček naživo",
+    "label": "Nórsko",
+    "metaTitle": "Čerstvý sneh v Nórsku — najzasneženejšie obce naživo",
+    "metaDesc": "Živý rebríček snehu v Nórsku: kde práve teraz padá najviac čerstvého snehu, od západných hôr až po ďaleký sever, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz v Nórsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od západných hôr až po ďaleký sever zoraďuje tento živý rebríček {count} najzasneženejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Nórsku teraz padá najviac snehu — v horách, alebo na severe? Len čo dorazia merania, tento živý rebríček zoradí Tromsø, Lillehammer, Bodø, Røros a ďalšie podľa čerstvého snehu."
+  },
+  "snow-russia": {
+    "title": "Čerstvý sneh v Rusku — živý rebríček",
+    "label": "Rusko",
+    "metaTitle": "Čerstvý sneh v Rusku — najzasneženejšie mestá naživo",
+    "metaDesc": "Živý rebríček snehu pre Rusko: kde práve padá najviac čerstvého snehu, od Východoeurópskej nížiny po Sibír, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu je v Rusku práve teraz v meste {city}, kde sa v priebehu nasledujúceho týždňa očakáva {value} cm. Od Východoeurópskej nížiny po Ural a Sibír uvádza tento živý rebríček {count} najzasneženejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Rusku padá práve najviac snehu — na Východoeurópskej nížine, alebo na Sibíri? Len čo pribudnú merania, tento živý rebríček zoradí Moskvu, Jekaterinburg, Novosibirsk, Murmansk a ďalšie podľa čerstvého snehu."
+  },
+  "snow-sweden": {
+    "title": "Čerstvý sneh vo Švédsku — rebríček naživo",
+    "label": "Švédsko",
+    "metaTitle": "Čerstvý sneh vo Švédsku — najzasneženejšie obce naživo",
+    "metaDesc": "Živý rebríček snehu vo Švédsku: kde práve teraz padá najviac čerstvého snehu, od norrlandských holí až po juh, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz vo Švédsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Od norrlandských holí smerom na juh zoraďuje tento živý rebríček {count} najzasneženejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde vo Švédsku teraz padá najviac snehu — na norrlandských holiach, alebo na juhu? Len čo dorazia merania, tento živý rebríček zoradí Kirunu, Östersund, Åre, Umeå a ďalšie podľa čerstvého snehu."
+  },
+  "snow-switzerland": {
+    "title": "Čerstvý sneh vo Švajčiarsku — rebríček naživo",
+    "label": "Švajčiarsko",
+    "metaTitle": "Čerstvý sneh vo Švajčiarsku — najzasneženejšie miesta naživo",
+    "metaDesc": "Živý rebríček snehu vo Švajčiarsku: kde práve teraz padá najviac čerstvého snehu naprieč Alpami, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu má práve teraz vo Švajčiarsku {city}, kde sa v nadchádzajúcom týždni očakáva {value} cm. Naprieč švajčiarskymi Alpami od Valais po Graubünden zoraďuje tento živý rebríček {count} najzasneženejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde vo Švajčiarsku teraz padá najviac snehu — vo Valais, alebo v Graubündene? Len čo dorazia merania, tento živý rebríček zoradí Davos, Zermatt, St. Moritz, Andermatt a ďalšie podľa čerstvého snehu."
+  },
+  "snow-usa": {
+    "title": "Čerstvý sneh v Spojených štátoch — živý rebríček",
+    "label": "Spojené štáty",
+    "metaTitle": "Čerstvý sneh v Spojených štátoch — najzasneženejšie mestá naživo",
+    "metaDesc": "Živý rebríček snehu pre Spojené štáty: kde práve padá najviac čerstvého snehu, od Skalnatých hôr po snehový pás Veľkých jazier, aktualizované každú hodinu.",
+    "leadCity": "Najviac čerstvého snehu je v Spojených štátoch práve teraz v meste {city}, kde sa v priebehu nasledujúceho týždňa očakáva {value} cm. Od kolorádskych Skalnatých hôr po snehový pás Veľkých jazier uvádza tento živý rebríček {count} najzasneženejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde v Spojených štátoch padá práve najviac snehu — v Skalnatých horách, alebo v snehovom páse Veľkých jazier? Len čo pribudnú merania, tento živý rebríček zoradí Denver, Buffalo, Syracuse, Salt Lake City a ďalšie podľa čerstvého snehu."
+  },
+  "storm-australia": {
+    "title": "Búrky v Austrálii — vietor a dážď naživo",
+    "label": "Austrália",
+    "metaTitle": "Búrky v Austrálii — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Austráliu: najveternejšie mestá, keď prechádzajú tlakové níže východného pobrežia a tropické cyklóny, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Austrálie je práve teraz {city} s {value} km/h. Keď prechádzajú tlakové níže východného pobrežia a tropické cyklóny, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Austrália — tropický sever, alebo južné pobrežie? Len čo dorazia merania, tento živý rebríček zoradí Cairns, Darwin, Melbourne, Hobart a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-france": {
+    "title": "Búrky vo Francúzsku — vietor a dážď naživo",
+    "label": "Francúzsko",
+    "metaTitle": "Búrky vo Francúzsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra vo Francúzsku: najveternejšie mestá od atlantického pobrežia až po koridor mistrálu v údolí Rhôny, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Francúzska je práve {city} s {value} km/h. Od atlantického pobrežia až po koridor mistrálu v údolí Rhôny zoraďuje tento živý rebríček {count} najveternejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz Francúzsko — atlantické pobrežie, alebo mistrál na juhu? Len čo dorazia merania, tento živý rebríček zoradí Brest, Marseille, Nantes, Lille a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-greece": {
+    "title": "Búrky v Grécku — vietor a dážď naživo",
+    "label": "Grécko",
+    "metaTitle": "Búrky v Grécku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Grécko: najveternejšie mestá, keď meltémi buráca naprieč Egejským morom, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Grécka je práve teraz {city} s {value} km/h. Keď meltémi buráca naprieč Egejským morom a Kykladami, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Grécko — egejské ostrovy, alebo pevnina? Len čo dorazia merania, tento živý rebríček zoradí Atény, Mykonos, Heraklion, Rodos a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-iceland": {
+    "title": "Búrky na Islande — vietor a dážď naživo",
+    "label": "Island",
+    "metaTitle": "Búrky na Islande — najveternejšie obce naživo",
+    "metaDesc": "Živý rebríček vetra na Islande: najveternejšie obce, keď hlboké severoatlantické níže bičujú pobrežia a vysočiny, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Islandu je práve {city} s {value} km/h. Keď hlboké severoatlantické níže bičujú pobrežia a vysočiny, tento živý rebríček zoraďuje {count} najveternejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz na Islande — exponované južné pobrežie, alebo vysočiny? Len čo dorazia merania, tento živý rebríček zoradí Reykjavík, Akureyri, Vík, Höfn a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-ireland": {
+    "title": "Búrky v Írsku — vietor a dážď naživo",
+    "label": "Írsko",
+    "metaTitle": "Búrky v Írsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra v Írsku: najveternejšie mestá a obce, keď od západného pobrežia prichádzajú atlantické fronty, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Írska je práve {city} s {value} km/h. Keď od západného pobrežia prichádzajú atlantické fronty, tento živý rebríček zoraďuje {count} najveternejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz Írsko — atlantický západ, alebo východ? Len čo dorazia merania, tento živý rebríček zoradí Galway, Cork, Limerick, Dublin a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-italy": {
+    "title": "Búrky v Taliansku — vietor a dážď naživo",
+    "label": "Taliansko",
+    "metaTitle": "Búrky v Taliansku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Taliansko: najveternejšie mestá od ligúrskeho pobrežia po juh, keď fúkajú tramontana a libeccio, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Talianska je práve teraz {city} s {value} km/h. Keď vetry tramontana a libeccio zametajú od ligúrskeho pobrežia po juh, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Taliansko — severozápadné pobrežie, alebo juh? Len čo dorazia merania, tento živý rebríček zoradí Janov, Terst, Cagliari, Bari a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-japan": {
+    "title": "Búrky a tajfúny v Japonsku — vietor a dážď naživo",
+    "label": "Japonsko",
+    "metaTitle": "Búrky v Japonsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Japonsko: najveternejšie mestá, keď tajfúny a sezónne fronty postupujú po súostroví, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Japonska je práve teraz {city} s {value} km/h. Keď tajfúny a sezónne fronty postupujú po súostroví, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Japonsko — Okinawa a Kjúšu, alebo tichomorské pobrežie? Len čo dorazia merania, tento živý rebríček zoradí Nahu, Kagošimu, Tokio, Ósaku a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-netherlands": {
+    "title": "Búrky v Holandsku — vietor a dážď naživo",
+    "label": "Holandsko",
+    "metaTitle": "Búrky v Holandsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra v Holandsku: najveternejšie mestá, keď víchrice od Severného mora prechádzajú plochou, exponovanou nížinou, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Holandska je práve {city} s {value} km/h. Keď víchrice od Severného mora prechádzajú plochou, exponovanou nížinou, tento živý rebríček zoraďuje {count} najveternejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz Holandsko — pobrežie, alebo vnútrozemie? Len čo dorazia merania, tento živý rebríček zoradí Rotterdam, Haag, Amsterdam, Groningen a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-norway": {
+    "title": "Búrky v Nórsku — vietor a dážď naživo",
+    "label": "Nórsko",
+    "metaTitle": "Búrky v Nórsku — najveternejšie obce naživo",
+    "metaDesc": "Živý rebríček vetra v Nórsku: najveternejšie obce, keď atlantické búrky narážajú na západné pobrežie a hory, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Nórska je práve {city} s {value} km/h. Keď atlantické búrky narážajú na západné pobrežie a hory, tento živý rebríček zoraďuje {count} najveternejších obcí krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz Nórsko — západné pobrežie, alebo hory? Len čo dorazia merania, tento živý rebríček zoradí Bergen, Ålesund, Bodø, Stavanger a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-portugal": {
+    "title": "Búrky v Portugalsku — vietor a dážď naživo",
+    "label": "Portugalsko",
+    "metaTitle": "Búrky v Portugalsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Portugalsko: najveternejšie mestá, keď atlantické systémy zametajú pobrežie od severu po Algarve, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Portugalska je práve teraz {city} s {value} km/h. Keď atlantické systémy prichádzajú pozdĺž pobrežia od severu po Algarve, uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Portugalsko — atlantický sever, alebo Algarve? Len čo dorazia merania, tento živý rebríček zoradí Porto, Lisabon, Sagres, Faro a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-spain": {
+    "title": "Búrky v Španielsku — vietor a dážď naživo",
+    "label": "Španielsko",
+    "metaTitle": "Búrky v Španielsku — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra pre Španielsko: najveternejšie mestá od atlantického severozápadu po Gibraltársky prieliv a Stredozemie, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Španielska je práve teraz {city} s {value} km/h. Od atlantického severozápadu po veterný Gibraltársky prieliv uvádza tento živý rebríček {count} najveternejších miest krajiny, s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je práve teraz Španielsko — Galícia, alebo Gibraltársky prieliv? Len čo dorazia merania, tento živý rebríček zoradí A Coruñu, Bilbao, Tarifu, Barcelonu a ďalšie podľa rýchlosti vetra."
+  },
+  "storm-uk": {
+    "title": "Búrky v Spojenom kráľovstve — vietor a dážď naživo",
+    "label": "Spojené kráľovstvo",
+    "metaTitle": "Búrky v Spojenom kráľovstve — najveternejšie mestá naživo",
+    "metaDesc": "Živý rebríček vetra v Spojenom kráľovstve: najveternejšie mestá, keď prechádzajú atlantické tlakové níže, od exponovaného západného pobrežia do vnútrozemia, aktualizované každú hodinu.",
+    "leadCity": "Najveternejším miestom Spojeného kráľovstva je práve {city} s {value} km/h. Keď od západu prichádzajú atlantické tlakové níže, tento živý rebríček zoraďuje {count} najveternejších miest krajiny s hodinovou aktualizáciou.",
+    "leadEmpty": "Aké búrlivé je teraz Spojené kráľovstvo — exponované západné pobrežie, alebo vnútrozemie? Len čo dorazia merania, tento živý rebríček zoradí Glasgow, Belfast, Plymouth, Aberdeen a ďalšie podľa rýchlosti vetra."
+  },
+  "sunshine-hours-australia": {
+    "title": "Slnečno v Austrálii — živý rebríček",
+    "label": "Austrália",
+    "metaTitle": "Slnečno v Austrálii — najslnečnejšie mestá naživo",
+    "metaDesc": "Živý rebríček slnečného svitu pre Austráliu: kde dnes slnko svietilo najdlhšie, od vnútrozemia po pobrežia, aktualizované každú hodinu.",
+    "leadCity": "Najslnečnejším miestom Austrálie je dnes {city} s {value} h slnečného svitu. Od slnkom zaliateho vnútrozemia po pobrežia uvádza tento živý rebríček {count} najslnečnejších miest dňa, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je dnes v Austrálii najslnečnejšie — vo vnútrozemí, alebo na pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Perth, Adelaide, Alice Springs, Brisbane a ďalšie podľa hodín slnečného svitu."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Slnečno v Egypte — živý rebríček",
+    "label": "Egypt",
+    "metaTitle": "Slnečno v Egypte — najslnečnejšie mestá naživo",
+    "metaDesc": "Živý rebríček slnečného svitu pre Egypt: kde dnes slnko svietilo najdlhšie, pozdĺž Nílu a naprieč púšťou, aktualizované každú hodinu.",
+    "leadCity": "Najslnečnejším miestom Egypta je dnes {city} s {value} h slnečného svitu. Pozdĺž Nílu a naprieč okolitou púšťou uvádza tento živý rebríček {count} najslnečnejších miest dňa, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je dnes v Egypte najslnečnejšie — v púšti, alebo na pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Asuán, Luxor, Káhiru, Asijút a ďalšie podľa hodín slnečného svitu."
+  },
+  "sunshine-hours-spain": {
+    "title": "Slnečno v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Slnečno v Španielsku — najslnečnejšie mestá naživo",
+    "metaDesc": "Živý rebríček slnečného svitu pre Španielsko: kde dnes slnko svietilo najdlhšie, od Andalúzie po centrálnu náhornú plošinu, aktualizované každú hodinu.",
+    "leadCity": "Najslnečnejším miestom Španielska je dnes {city} s {value} h slnečného svitu. Od Andalúzie po centrálnu náhornú plošinu uvádza tento živý rebríček {count} najslnečnejších miest dňa, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je dnes v Španielsku najslnečnejšie — v Andalúzii, alebo na juhovýchodnom pobreží? Len čo pribudnú merania, tento živý rebríček zoradí Sevillu, Alicante, Murciu, Almeríu a ďalšie podľa hodín slnečného svitu."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropické noci v Taliansku — živý rebríček",
+    "label": "Taliansko",
+    "metaTitle": "Tropické noci v Taliansku — kde ostávajú noci najteplejšie naživo",
+    "metaDesc": "Živý rebríček tropických nocí pre Taliansko: kde nočné minimum ostáva práve najvyššie, od pobreží a Pádskej nížiny, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu noc má v Taliansku práve teraz {city}, kde teplota klesne len na {value} °C. Pozdĺž pobreží a v dusnej Pádskej nížine uvádza tento živý rebríček {count} miest s najhorúcejšími nocami, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde sú v Taliansku noci práve najteplejšie — na pobreží, alebo v Pádskej nížine? Len čo dorazia merania, tento živý rebríček zoradí Rím, Neapol, Palermo, Miláno a ďalšie podľa nočného minima."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropické noci v Španielsku — živý rebríček",
+    "label": "Španielsko",
+    "metaTitle": "Tropické noci v Španielsku — kde ostávajú noci najteplejšie naživo",
+    "metaDesc": "Živý rebríček tropických nocí pre Španielsko: kde nočné minimum ostáva práve najvyššie, od stredomorského pobrežia ďalej, aktualizované každú hodinu.",
+    "leadCity": "Najteplejšiu noc má v Španielsku práve teraz {city}, kde teplota klesne len na {value} °C. Pozdĺž stredomorského pobrežia a v mestách juhu uvádza tento živý rebríček {count} miest s najhorúcejšími nocami a obnovuje sa každú hodinu.",
+    "leadEmpty": "Kde sú v Španielsku noci práve najteplejšie — na stredomorskom pobreží, alebo v Andalúzii? Len čo pribudnú merania, tento živý rebríček zoradí Barcelonu, Valenciu, Málagu, Palmu a ďalšie podľa nočného minima."
+  },
+  "uv-index-australia": {
+    "title": "UV index v Austrálii — rebríček naživo",
+    "label": "Austrália",
+    "metaTitle": "UV index v Austrálii — kde je slnko najsilnejšie naživo",
+    "metaDesc": "Živý rebríček UV v Austrálii: kde je práve teraz slnko najsilnejšie, od tropického severu až po vnútrozemie, aktualizované každú hodinu.",
+    "leadCity": "Najsilnejšie UV žiarenie má práve teraz v Austrálii {city} s UV {value}. Pod nemilosrdným austrálskym slnkom, od tropického severu až po vnútrozemie, zoraďuje tento živý rebríček {count} miest s najvyšším UV s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Austrálii teraz najsilnejšie UV — na tropickom severe, alebo vo vnútrozemí? Len čo dorazia merania, tento živý rebríček zoradí Darwin, Brisbane, Perth, Alice Springs a ďalšie podľa UV indexu."
+  },
+  "uv-index-chile": {
+    "title": "UV index v Čile — živý rebríček",
+    "label": "Čile",
+    "metaTitle": "UV index v Čile — kde je slnko najsilnejšie naživo",
+    "metaDesc": "Živý rebríček UV pre Čile: kde je slnko práve najsilnejšie — patrí k najvyššiemu UV na Zemi, od Atacamy smerom na juh — aktualizované každú hodinu.",
+    "leadCity": "Najsilnejšie UV je v Čile práve teraz v meste {city} s hodnotou UV {value}. Pod intenzívnym andským a atacamským slnkom — patrí k najvyššiemu UV na Zemi — uvádza tento živý rebríček {count} miest s najvyšším UV, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Čile UV práve najsilnejšie — v Atacame, alebo v centrálnom údolí? Len čo pribudnú merania, tento živý rebríček zoradí Antofagastu, Santiago, La Serenu, Aricu a ďalšie podľa UV indexu."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV index na Novom Zélande — rebríček naživo",
+    "label": "Nový Zéland",
+    "metaTitle": "UV index na Novom Zélande — kde je slnko najsilnejšie naživo",
+    "metaDesc": "Živý rebríček UV na Novom Zélande: kde je práve teraz slnko najsilnejšie — patrí k najvyššiemu UV na svete — aktualizované každú hodinu.",
+    "leadCity": "Najsilnejšie UV žiarenie má práve teraz na Novom Zélande {city} s UV {value}. Pod jedným z najčistejších a najintenzívnejších sĺnk na Zemi zoraďuje tento živý rebríček {count} miest s najvyšším UV s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je na Novom Zélande teraz najsilnejšie UV — na severe, alebo na alpskom juhu? Len čo dorazia merania, tento živý rebríček zoradí Auckland, Christchurch, Napier, Nelson a ďalšie podľa UV indexu."
+  },
+  "uv-index-south-africa": {
+    "title": "UV index v Južnej Afrike — živý rebríček",
+    "label": "Južná Afrika",
+    "metaTitle": "UV index v Južnej Afrike — kde je slnko najsilnejšie naživo",
+    "metaDesc": "Živý rebríček UV pre Južnú Afriku: kde je slnko práve najsilnejšie, od Highveldu po Severné Kapsko, aktualizované každú hodinu.",
+    "leadCity": "Najsilnejšie UV je v Južnej Afrike práve teraz v meste {city} s hodnotou UV {value}. Pod vysokohorským slnkom Highveldu a Severného Kapska uvádza tento živý rebríček {count} miest s najvyšším UV, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Južnej Afrike UV práve najsilnejšie — na Highvelde, alebo v Severnom Kapsku? Len čo pribudnú merania, tento živý rebríček zoradí Johannesburg, Pretóriu, Bloemfontein, Upington a ďalšie podľa UV indexu."
+  },
+  "wind-chill-canada": {
+    "title": "Pocitový chlad v Kanade — živý rebríček",
+    "label": "Kanada",
+    "metaTitle": "Pocitový chlad v Kanade — kde je pocitovo najchladnejšie naživo",
+    "metaDesc": "Živý rebríček pocitového chladu pre Kanadu: kde je po započítaní vetra práve pocitovo najchladnejšie, od prérií po sever, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najchladnejšie je v Kanade práve teraz v meste {city} s pocitovou teplotou {value} °C. Po započítaní vetra naprieč prériami a severom uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Kanade pocitovo najchladnejšie — na prériách, alebo na severe? Len čo pribudnú merania, tento živý rebríček zoradí Winnipeg, Reginu, Edmonton, Yellowknife a ďalšie podľa pocitového chladu."
+  },
+  "wind-chill-finland": {
+    "title": "Pocitový chlad vo Fínsku — živý rebríček",
+    "label": "Fínsko",
+    "metaTitle": "Pocitový chlad vo Fínsku — kde je pocitovo najchladnejšie naživo",
+    "metaDesc": "Živý rebríček pocitového chladu pre Fínsko: kde je po započítaní vetra práve pocitovo najchladnejšie, od Laponska smerom na juh, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najchladnejšie je vo Fínsku práve teraz v meste {city} s pocitovou teplotou {value} °C. Po započítaní vetra od Laponska smerom na juh uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je vo Fínsku pocitovo najchladnejšie — v Laponsku, alebo vo vnútrozemí? Len čo pribudnú merania, tento živý rebríček zoradí Sodankylä, Kuusamo, Rovaniemi, Kajaani a ďalšie podľa pocitového chladu."
+  },
+  "wind-chill-russia": {
+    "title": "Pocitový chlad v Rusku — živý rebríček",
+    "label": "Rusko",
+    "metaTitle": "Pocitový chlad v Rusku — kde je pocitovo najchladnejšie naživo",
+    "metaDesc": "Živý rebríček pocitového chladu pre Rusko: kde je po započítaní vetra práve pocitovo najchladnejšie, od Sibíri po Ural, aktualizované každú hodinu.",
+    "leadCity": "Pocitovo najchladnejšie je v Rusku práve teraz v meste {city} s pocitovou teplotou {value} °C. Od sibírskeho vnútrozemia po Ural uvádza tento živý rebríček {count} miest, kde je pocitovo najchladnejšie, s hodinovou aktualizáciou.",
+    "leadEmpty": "Kde je v Rusku pocitovo najchladnejšie — na Sibíri, alebo na Urale? Len čo pribudnú merania, tento živý rebríček zoradí Jakutsk, Novosibirsk, Omsk, Čeľabinsk a ďalšie podľa pocitového chladu."
   }
 }

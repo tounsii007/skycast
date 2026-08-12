@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Värmebölja i Tunisien — livetemperaturer",
-    "label": "Tunisien",
-    "metaTitle": "Värmebölja i Tunisien — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Tunisien: de hetaste städerna från medelhavskusten till Saharas södra kant, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Hetast i Tunisien just nu är {city} med {value} °C. Från medelhavskusten till Saharas kant listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det varmast i Tunisien just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Tunis, Sfax, Sousse med flera efter temperatur."
+  "air-quality-china": {
+    "title": "Luftkvalitet i Kina — live-AQI-ranking",
+    "label": "Kina",
+    "metaTitle": "Luftkvalitet i Kina — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Kina: städerna med sämst luft just nu efter amerikanskt AQI, från Nordkinesiska slätten och utåt, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Kina i {city}, med ett amerikanskt AQI på {value}. Från Nordkinesiska slätten till det industriella kärnlandet listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Kina just nu — på Nordkinesiska slätten eller i det industriella öster? Så snart mätvärden kommer in sorterar denna liveranking Peking, Shanghai, Chengdu, Shijiazhuang med flera efter amerikanskt AQI."
   },
-  "heatwave-qatar": {
-    "title": "Värmebölja i Qatar — livetemperaturer",
-    "label": "Qatar",
-    "metaTitle": "Värmebölja i Qatar — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Qatar: de hetaste städerna på Gulfhalvön, från Doha till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Qatars hetaste plats just nu är {city} med {value} °C. Från Doha vid Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var slår hettan hårdast i Qatar just nu — vid den fuktiga Gulfkusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Doha, Al Rayyan, Al Wakrah med flera efter temperatur."
+  "air-quality-egypt": {
+    "title": "Luftkvalitet i Egypten — AQI-ranking live",
+    "label": "Egypten",
+    "metaTitle": "Luftkvalitet i Egypten — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Egypten: städerna med sämst luft just nu enligt amerikanskt AQI, från Stor-Kairos smog till Nildeltat, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Egypten i {city}, med ett amerikanskt AQI på {value}. Från Stor-Kairos smog till Nildeltat listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Egypten just nu — i Stor-Kairo eller i deltat? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Giza, Alexandria, Shubra El Kheima med flera efter amerikanskt AQI."
   },
-  "heatwave-kuwait": {
-    "title": "Värmebölja i Kuwait — livetemperaturer",
-    "label": "Kuwait",
-    "metaTitle": "Värmebölja i Kuwait — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Kuwait: de hetaste städerna vid Gulfens innersta vik, bland de hetaste platserna på jorden, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Kuwaits hetaste plats för stunden är {city}, som noterar {value} °C. Vid Gulfens innersta vik — där sommarvärdena hör till de högsta på jorden — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Hur brännhet är Kuwaits värme just nu? Så snart mätvärden kommer in sorterar denna liveranking Kuwait City, Al Ahmadi, Hawalli med flera efter temperatur."
+  "air-quality-india": {
+    "title": "Luftkvalitet i Indien — live-AQI-ranking",
+    "label": "Indien",
+    "metaTitle": "Luftkvalitet i Indien — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Indien: städerna med sämst luft just nu efter amerikanskt AQI, från den indo-gangetiska slätten och utåt, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Indien i {city}, med ett amerikanskt AQI på {value}. Över den indo-gangetiska slätten och i de stora storstäderna listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Indien just nu — i Delhi och de norra slätterna eller någon annanstans? Så snart mätvärden kommer in sorterar denna liveranking Delhi, Mumbai, Kolkata, Kanpur med flera efter amerikanskt AQI."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Värmebölja i Saudiarabien — livetemperaturer",
-    "label": "Saudiarabien",
-    "metaTitle": "Värmebölja i Saudiarabien — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Saudiarabien: de hetaste städerna från Röda havets kust genom den arabiska öknen till Riyadh, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "I Saudiarabien leder {city} värmen just nu med {value} °C. Från Röda havets kust tvärs över den arabiska öknen till Riyadh listar denna liveranking kungadömets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Saudiarabien just nu — vid Röda havet eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Riyadh, Jidda, Mecka med flera efter temperatur."
+  "air-quality-indonesia": {
+    "title": "Luftkvalitet i Indonesien — live-AQI-ranking",
+    "label": "Indonesien",
+    "metaTitle": "Luftkvalitet i Indonesien — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Indonesien: städerna med sämst luft just nu efter amerikanskt AQI, från Jakarta till diset under brandsäsongen, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Indonesien i {city}, med ett amerikanskt AQI på {value}. Från Jakartas trafiksmog till torvbrandsdiset över Sumatra och Kalimantan listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Indonesien just nu — i Jakarta eller i brandsäsongens dis? Så snart mätvärden kommer in sorterar denna liveranking Jakarta, Bandung, Palembang, Pekanbaru med flera efter amerikanskt AQI."
+  },
+  "air-quality-iran": {
+    "title": "Luftkvalitet i Iran — live-AQI-ranking",
+    "label": "Iran",
+    "metaTitle": "Luftkvalitet i Iran — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Iran: städerna med sämst luft just nu efter amerikanskt AQI, från Teheranbäckenet och utåt, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Iran i {city}, med ett amerikanskt AQI på {value}. Från Teheranbäckenet till industristäderna listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Iran just nu — i Teheranbäckenet eller någon annanstans? Så snart mätvärden kommer in sorterar denna liveranking Teheran, Ahvaz, Isfahan, Karaj med flera efter amerikanskt AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Luftkvalitet i Mexiko — AQI-ranking live",
+    "label": "Mexiko",
+    "metaTitle": "Luftkvalitet i Mexiko — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Mexiko: städerna med sämst luft just nu enligt amerikanskt AQI, från Mexikodalen till det industriella Bajío, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Mexiko i {city}, med ett amerikanskt AQI på {value}. Från den högt belägna Mexikodalen till det industriella Bajío listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Mexiko just nu — i Mexikodalen eller i Bajío? Så snart mätvärden kommer in sorterar denna liveranking Mexico City, Toluca, Guadalajara, Monterrey med flera efter amerikanskt AQI."
+  },
+  "air-quality-pakistan": {
+    "title": "Luftkvalitet i Pakistan — live-AQI-ranking",
+    "label": "Pakistan",
+    "metaTitle": "Luftkvalitet i Pakistan — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Pakistan: städerna med sämst luft just nu efter amerikanskt AQI, från Punjabs smogbälte och utåt, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Pakistan i {city}, med ett amerikanskt AQI på {value}. Över Punjabs smogbälte och i de stora städerna listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Pakistan just nu — i Lahore och Punjab eller någon annanstans? Så snart mätvärden kommer in sorterar denna liveranking Lahore, Karachi, Faisalabad, Peshawar med flera efter amerikanskt AQI."
+  },
+  "air-quality-thailand": {
+    "title": "Luftkvalitet i Thailand — live-AQI-ranking",
+    "label": "Thailand",
+    "metaTitle": "Luftkvalitet i Thailand — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Thailand: städerna med sämst luft just nu efter amerikanskt AQI, från Bangkok till den norra bränningssäsongen, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Thailand i {city}, med ett amerikanskt AQI på {value}. Från Bangkoks trafikdis till den norra säsongen av jordbruksbränder listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Thailand just nu — i Bangkok eller i det rökiga norr? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Chiang Mai, Nonthaburi, Chiang Rai med flera efter amerikanskt AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Luftkvalitet i Turkiet — AQI-ranking live",
+    "label": "Turkiet",
+    "metaTitle": "Luftkvalitet i Turkiet — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för Turkiet: städerna med sämst luft just nu enligt amerikanskt AQI, från Istanbul till det koleldade inlandet, uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i Turkiet i {city}, med ett amerikanskt AQI på {value}. Från Istanbuls trafikdis till det koleldade inlandet listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i Turkiet just nu — i Istanbul eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Istanbul, Ankara, Bursa, Konya med flera efter amerikanskt AQI."
+  },
+  "air-quality-usa": {
+    "title": "Luftkvalitet i USA — live-AQI-ranking",
+    "label": "USA",
+    "metaTitle": "Luftkvalitet i USA — de mest förorenade städerna live",
+    "metaDesc": "Live-luftkvalitetsranking för USA: städerna med sämst luft just nu efter amerikanskt AQI — sommarsmog såväl som skogsbrandsrök — uppdaterad varje timme.",
+    "leadCity": "Just nu är luften sämst i USA i {city}, med ett amerikanskt AQI på {value}. Vare sig det är sommarsmog eller drivande skogsbrandsrök listar denna liveranking landets {count} mest förorenade städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften sämst i USA just nu — kaliforniensk smog eller skogsbrandsrök i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Los Angeles, Fresno, Phoenix, New York med flera efter amerikanskt AQI."
+  },
+  "cold-snap-canada": {
+    "title": "Köldknäpp i Kanada — livetemperaturer",
+    "label": "Kanada",
+    "metaTitle": "Köldknäpp i Kanada — de kallaste städerna live",
+    "metaDesc": "Live-köldranking för Kanada: de kallaste städerna från prärien till de norra territorierna, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Kanada just nu är {city} med {value} °C. Från den vindpinade prärien till de norra territorierna listar denna liveranking landets {count} kallaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Kanada just nu — på prärien eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Winnipeg, Edmonton, Regina, Yellowknife med flera efter temperatur."
+  },
+  "cold-snap-finland": {
+    "title": "Köldknäpp i Finland — livetemperaturer",
+    "label": "Finland",
+    "metaTitle": "Köldknäpp i Finland — de kallaste orterna live",
+    "metaDesc": "Live-köldranking för Finland: de kallaste orterna från Lappland till söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Finland just nu är {city} med {value} °C. Från Lapplands fjäll ner till den södra kusten listar denna liveranking landets {count} kallaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Finland just nu — i Lappland eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sodankylä, Kuusamo, Rovaniemi, Helsingfors med flera efter temperatur."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Köldknäpp i Kazakstan — livetemperaturer",
+    "label": "Kazakstan",
+    "metaTitle": "Köldknäpp i Kazakstan — de kallaste städerna live",
+    "metaDesc": "Live-köldranking för Kazakstan: de kallaste städerna över den norra stäppen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Kazakstan just nu är {city} med {value} °C. Över den vindpinade norra stäppen listar denna liveranking landets {count} kallaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Kazakstan just nu — på den norra stäppen eller i öster? Så snart mätvärden kommer in sorterar denna liveranking Astana, Kostanaj, Pavlodar, Petropavl med flera efter temperatur."
+  },
+  "cold-snap-norway": {
+    "title": "Köldknäpp i Norge — livetemperaturer",
+    "label": "Norge",
+    "metaTitle": "Köldknäpp i Norge — de kallaste orterna live",
+    "metaDesc": "Live-köldranking för Norge: de kallaste orterna från Finnmarksvidda och inlandsdalarna till kusten, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Norge just nu är {city} med {value} °C. Från Finnmarksvidda och inlandsdalarna till den mildare kusten listar denna liveranking landets {count} kallaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Norge just nu — på Finnmarksvidda eller i inlandsdalarna? Så snart mätvärden kommer in sorterar denna liveranking Karasjok, Røros, Lillehammer, Oslo med flera efter temperatur."
+  },
+  "cold-snap-russia": {
+    "title": "Köldknäpp i Ryssland — livetemperaturer",
+    "label": "Ryssland",
+    "metaTitle": "Köldknäpp i Ryssland — de kallaste städerna live",
+    "metaDesc": "Live-köldranking för Ryssland: de kallaste städerna från Sibirien till Uralbergen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Ryssland just nu är {city} med {value} °C. Från det sibiriska inlandet till Uralbergen och den europeiska slätten listar denna liveranking landets {count} kallaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Ryssland just nu — i Sibirien eller i Ural? Så snart mätvärden kommer in sorterar denna liveranking Jakutsk, Norilsk, Novosibirsk, Omsk med flera efter temperatur."
+  },
+  "cold-snap-sweden": {
+    "title": "Köldknäpp i Sverige — livetemperaturer",
+    "label": "Sverige",
+    "metaTitle": "Köldknäpp i Sverige — de kallaste orterna live",
+    "metaDesc": "Live-köldranking för Sverige: de kallaste orterna från Norrlands inland till söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i Sverige just nu är {city} med {value} °C. Från Norrlands inland ner till söder listar denna liveranking landets {count} kallaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i Sverige just nu — i Norrlands inland eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Kiruna, Östersund, Umeå, Stockholm med flera efter temperatur."
+  },
+  "cold-snap-usa": {
+    "title": "Köldknäpp i USA — livetemperaturer",
+    "label": "USA",
+    "metaTitle": "Köldknäpp i USA — de kallaste städerna live",
+    "metaDesc": "Live-köldranking för USA: de kallaste städerna från övre Mellanvästern och norra prärien till Klippiga bergen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kallast i USA just nu är {city} med {value} °C. Från övre Mellanvästern och norra prärien till de höga Klippiga bergen listar denna liveranking landets {count} kallaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det kallast i USA just nu — i övre Mellanvästern eller i Klippiga bergen? Så snart mätvärden kommer in sorterar denna liveranking Minneapolis, Fargo, Bismarck, International Falls med flera efter temperatur."
+  },
+  "dry-spell-australia": {
+    "title": "Torrperiod i Australien — liveranking",
+    "label": "Australien",
+    "metaTitle": "Torrperiod i Australien — längst utan regn live",
+    "metaDesc": "Live-ranking över torrperioder i Australien: var det har gått längst utan regn, över inlandet och söder, uppdaterad varje timme.",
+    "leadCity": "Längst torrperiod i Australien just nu råder vid {city}, {value} dygn sedan senaste regn. Över det uttorkade inlandet och söder listar denna liveranking de {count} platser som gått längst utan regn, uppdaterad varje timme.",
+    "leadEmpty": "Var har det gått längst utan regn i Australien — i inlandet eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Alice Springs, Adelaide, Perth, Mildura med flera efter antal dygn sedan regn."
+  },
+  "dry-spell-spain": {
+    "title": "Torrperiod i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Torrperiod i Spanien — längst utan regn live",
+    "metaDesc": "Live-ranking över torrperioder i Spanien: var det har gått längst utan regn, från sydöst till inlandet, uppdaterad varje timme.",
+    "leadCity": "Längst torrperiod i Spanien just nu råder vid {city}, {value} dygn sedan senaste regn. Från det torra sydöstra hörnet till inlandet listar denna liveranking de {count} städer som gått längst utan regn, uppdaterad varje timme.",
+    "leadEmpty": "Var har det gått längst utan regn i Spanien — i sydöst eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Almería, Murcia, Alicante, Madrid med flera efter antal dygn sedan regn."
+  },
+  "dry-spell-usa": {
+    "title": "Torrperiod i USA — liveranking",
+    "label": "USA",
+    "metaTitle": "Torrperiod i USA — längst utan regn live",
+    "metaDesc": "Live-ranking över torrperioder i USA: var det har gått längst utan regn, från sydvästern och utåt, uppdaterad varje timme.",
+    "leadCity": "Längst torrperiod i USA just nu råder vid {city}, {value} dygn sedan senaste regn. Från den torra sydvästern till de södra slätterna listar denna liveranking de {count} städer som gått längst utan regn, uppdaterad varje timme.",
+    "leadEmpty": "Var har det gått längst utan regn i USA — i sydvästern eller i Kalifornien? Så snart mätvärden kommer in sorterar denna liveranking Phoenix, Las Vegas, Los Angeles, El Paso med flera efter antal dygn sedan regn."
+  },
+  "feels-like-egypt": {
+    "title": "Upplevd värme i Egypten — liveranking",
+    "label": "Egypten",
+    "metaTitle": "Upplevd värme i Egypten — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Egypten: var det känns hetast just nu, längs den fuktiga kusten och Nilens städer, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Egypten just nu i {city}, med en upplevd temperatur på {value} °C. Där hetta och fukt samverkar längs kusten och Nilen listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Egypten hetast just nu — vid den fuktiga kusten eller i inlandsstäderna? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Alexandria, Luxor, Assuan med flera efter upplevd temperatur."
+  },
+  "feels-like-greece": {
+    "title": "Upplevd värme i Grekland — liveranking",
+    "label": "Grekland",
+    "metaTitle": "Upplevd värme i Grekland — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Grekland: var det känns hetast just nu, från inlandsslätterna till öarna, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Grekland just nu i {city}, med en upplevd temperatur på {value} °C. Där hetta och fukt samverkar listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Grekland hetast just nu — på inlandsslätterna eller på öarna? Så snart mätvärden kommer in sorterar denna liveranking Aten, Thessaloniki, Larissa, Heraklion med flera efter upplevd temperatur."
+  },
+  "feels-like-italy": {
+    "title": "Upplevd värme i Italien — liveranking",
+    "label": "Italien",
+    "metaTitle": "Upplevd värme i Italien — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Italien: var det känns hetast just nu, från Poslätten till söder, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Italien just nu i {city}, med en upplevd temperatur på {value} °C. Där hetta och fukt hopar sig — från Poslätten till söder — listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Italien hetast just nu — på Poslätten eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Rom, Neapel, Bologna, Palermo med flera efter upplevd temperatur."
+  },
+  "feels-like-spain": {
+    "title": "Upplevd värme i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Upplevd värme i Spanien — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Spanien: var det känns hetast just nu, från Andalusien till Levantekusten, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Spanien just nu i {city}, med en upplevd temperatur på {value} °C. Där hetta och fukt samverkar — från Andalusien till Levantekusten — listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Spanien hetast just nu — i Andalusien eller vid Levante? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Córdoba, Murcia, Valencia med flera efter upplevd temperatur."
+  },
+  "feels-like-turkey": {
+    "title": "Upplevd värme i Turkiet — liveranking",
+    "label": "Turkiet",
+    "metaTitle": "Upplevd värme i Turkiet — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Turkiet: var det känns hetast just nu, från sydöst till Egeiska havets och Medelhavets kuster, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Turkiet just nu i {city}, med en upplevd temperatur på {value} °C. Där hetta och kustfukt samverkar listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Turkiet hetast just nu — i sydöst eller vid Egeiska havet? Så snart mätvärden kommer in sorterar denna liveranking Istanbul, Adana, Izmir, Şanlıurfa med flera efter upplevd temperatur."
+  },
+  "feels-like-uae": {
+    "title": "Upplevd värme i Förenade Arabemiraten — liveranking",
+    "label": "Förenade Arabemiraten",
+    "metaTitle": "Upplevd värme i Förenade Arabemiraten — var det känns hetast live",
+    "metaDesc": "Live-ranking över upplevd temperatur i Förenade Arabemiraten: var det känns hetast just nu, när Gulfens fukt förstärker hettan, uppdaterad varje timme.",
+    "leadCity": "Hetast känns Förenade Arabemiraten just nu i {city}, med en upplevd temperatur på {value} °C. När den fuktiga Gulfluften förstärker ökenhettan listar denna liveranking de {count} platser som känns hetast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns Förenade Arabemiraten hetast just nu — vid kusten eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Dubai, Abu Dhabi, Sharjah, Al Ain med flera efter upplevd temperatur."
+  },
+  "fire-weather-australia": {
+    "title": "Brandrisk i Australien — liveranking",
+    "label": "Australien",
+    "metaTitle": "Brandrisk i Australien — högst risk för buskbränder live",
+    "metaDesc": "Live-ranking över brandrisken i Australien: var väderläget för buskbränder är farligast just nu, från inlandet till sydöst, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Australien just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar listar denna liveranking de {count} platser med det farligaste brandvädret, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Australien just nu — i sydöst eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sydney, Adelaide, Canberra, Perth med flera efter brandväderindex."
+  },
+  "fire-weather-greece": {
+    "title": "Brandrisk i Grekland — liveranking",
+    "label": "Grekland",
+    "metaTitle": "Brandrisk i Grekland — högst risk för skogsbränder live",
+    "metaDesc": "Live-ranking över brandrisken i Grekland: var väderläget för skogsbränder är farligast just nu, när hetta och meltemin torkar ut landskapet, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Grekland just nu råder vid {city}, med ett brandväderindex på {value}. När sommarhettan och meltemivinden torkar ut landskapet listar denna liveranking de {count} platser med det farligaste brandvädret, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Grekland just nu — i Attika eller på öarna? Så snart mätvärden kommer in sorterar denna liveranking Aten, Patras, Heraklion, Volos med flera efter brandväderindex."
+  },
+  "fire-weather-portugal": {
+    "title": "Brandrisk i Portugal — liveranking",
+    "label": "Portugal",
+    "metaTitle": "Brandrisk i Portugal — högst risk för skogsbränder live",
+    "metaDesc": "Live-ranking över brandrisken i Portugal: var väderläget för skogsbränder är farligast just nu, över inlandet och norr, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Portugal just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar över inlandet och norr listar denna liveranking de {count} farligaste platserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Portugal just nu — i inlandet eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Lissabon, Porto, Coimbra, Vila Real med flera efter brandväderindex."
+  },
+  "fire-weather-spain": {
+    "title": "Brandrisk i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Brandrisk i Spanien — högst risk för skogsbränder live",
+    "metaDesc": "Live-ranking över brandrisken i Spanien: var väderläget för skogsbränder är farligast just nu, över inlandet och nordväst, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i Spanien just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar över inlandet och nordväst listar denna liveranking de {count} farligaste platserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i Spanien just nu — i inlandet eller i nordväst? Så snart mätvärden kommer in sorterar denna liveranking Ourense, Cáceres, Córdoba, Zamora med flera efter brandväderindex."
+  },
+  "fire-weather-usa": {
+    "title": "Brandrisk i USA — liveranking",
+    "label": "USA",
+    "metaTitle": "Brandrisk i USA — högst risk för skogsbränder live",
+    "metaDesc": "Live-ranking över brandrisken i USA: var väderläget för skogsbränder är farligast just nu, från Kalifornien till inre västern, uppdaterad varje timme.",
+    "leadCity": "Störst brandrisk i USA just nu råder vid {city}, med ett brandväderindex på {value}. När hetta, vind och torka samverkar över Kalifornien och inre västern listar denna liveranking de {count} farligaste platserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är brandrisken störst i USA just nu — i Kalifornien eller i inre västern? Så snart mätvärden kommer in sorterar denna liveranking Los Angeles, Sacramento, Phoenix, Denver med flera efter brandväderindex."
+  },
+  "frost-germany": {
+    "title": "Frost i Tyskland — liveranking",
+    "label": "Tyskland",
+    "metaTitle": "Frost i Tyskland — de kallaste nätterna live",
+    "metaDesc": "Live-frostranking för Tyskland: var nattens lägsta temperatur är kallast just nu, från alpförlandet till de östra lågländerna, uppdaterad varje timme.",
+    "leadCity": "Hårdast frost i Tyskland i natt råder vid {city}, där temperaturen sjunker till {value} °C. Från alpförlandet till lågbergens frostsänkor listar denna liveranking de {count} kallaste nattplatserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är frosten hårdast i Tyskland i natt — i alpförlandet eller i de östra lågländerna? Så snart mätvärden kommer in sorterar denna liveranking München, Oberstdorf, Dresden, Cottbus med flera efter nattens lägsta temperatur."
+  },
+  "frost-ireland": {
+    "title": "Frost på Irland — liveranking",
+    "label": "Irland",
+    "metaTitle": "Frost på Irland — de kallaste nätterna live",
+    "metaDesc": "Live-frostranking för Irland: var nattens lägsta temperatur är kallast just nu, från Midlands till skyddade dalgångar, uppdaterad varje timme.",
+    "leadCity": "Hårdast frost på Irland i natt råder vid {city}, där temperaturen sjunker till {value} °C. Från det frostbenägna Midlands till skyddade inlandssänkor listar denna liveranking de {count} kallaste nattplatserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är frosten hårdast på Irland i natt — i Midlands eller i väster? Så snart mätvärden kommer in sorterar denna liveranking Athlone, Mullingar, Birr, Kilkenny med flera efter nattens lägsta temperatur."
+  },
+  "frost-uk": {
+    "title": "Frost i Storbritannien — liveranking",
+    "label": "Storbritannien",
+    "metaTitle": "Frost i Storbritannien — de kallaste nätterna live",
+    "metaDesc": "Live-frostranking för Storbritannien: var nattens lägsta temperatur är kallast just nu, från de skotska dalgångarna och söderut, uppdaterad varje timme.",
+    "leadCity": "Hårdast frost i Storbritannien i natt råder vid {city}, där temperaturen sjunker till {value} °C. Från de frostbenägna skotska dalgångarna till skyddade inlandssänkor listar denna liveranking de {count} kallaste nattplatserna, uppdaterad varje timme.",
+    "leadEmpty": "Var är frosten hårdast i Storbritannien i natt — i de skotska dalgångarna eller i inre England? Så snart mätvärden kommer in sorterar denna liveranking Aviemore, Braemar, Shawbury, Benson med flera efter nattens lägsta temperatur."
+  },
+  "heatwave-algeria": {
+    "title": "Värmebölja i Algeriet — livetemperaturer",
+    "label": "Algeriet",
+    "metaTitle": "Värmebölja i Algeriet — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Algeriet: de hetaste städerna från medelhavskusten över högplatåerna till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Algeriets hetaste plats för tillfället är {city} med {value} °C. Från medelhavskusten över högplatåerna till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Algeriet just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Alger, Oran, Constantine, Ouargla med flera efter temperatur."
+  },
+  "heatwave-argentina": {
+    "title": "Värmebölja i Argentina — livetemperaturer",
+    "label": "Argentina",
+    "metaTitle": "Värmebölja i Argentina — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Argentina: de hetaste städerna från norra Chaco till Pampas, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Argentina just nu är {city} med {value} °C. Från Chacoslätterna i norr till Pampas och Cuyo listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Argentina just nu — i norra Chaco eller på Pampas? Så snart mätvärden kommer in sorterar denna liveranking Buenos Aires, Córdoba, Rosario, Santiago del Estero med flera efter temperatur."
+  },
+  "heatwave-australia": {
+    "title": "Värmebölja i Australien — livetemperaturer",
+    "label": "Australien",
+    "metaTitle": "Värmebölja i Australien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Australien: de hetaste städerna och orterna från Outbacks inland till kuststäderna, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Australien just nu är {city} med {value} °C. Från Outbacks torra inland till kuststäderna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Australien just nu — i Outback eller vid kusten? Så snart mätvärden kommer in sorterar denna liveranking Sydney, Melbourne, Perth, Adelaide med flera efter temperatur."
   },
   "heatwave-bahrain": {
     "title": "Värmebölja i Bahrain — livetemperaturer",
@@ -39,13 +303,53 @@
     "leadCity": "Just nu är {city} hetast i Bahrain med {value} °C. På den låga Gulfön — där fukten får värmen att bita hårdare — listar denna liveranking landets {count} hetaste orter, uppdaterad varje timme.",
     "leadEmpty": "Hur intensiv är Bahrains värme just nu? Så snart mätvärden kommer in sorterar denna liveranking Manama, Riffa, Muharraq med flera efter temperatur."
   },
-  "heatwave-morocco": {
-    "title": "Värmebölja i Marocko — livetemperaturer",
-    "label": "Marocko",
-    "metaTitle": "Värmebölja i Marocko — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Marocko: de hetaste städerna från atlantkusten över Atlasbergen till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Marockos hetaste punkt just nu är {city}, där termometern visar {value} °C. Från atlantkusten över Atlasbergen till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det varmast i Marocko just nu — vid atlantkusten eller på slätterna nedanför Sahara? Så snart mätvärden kommer in sorterar denna liveranking Marrakech, Casablanca, Fès med flera efter temperatur."
+  "heatwave-botswana": {
+    "title": "Värmebölja i Botswana — livetemperaturer",
+    "label": "Botswana",
+    "metaTitle": "Värmebölja i Botswana — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Botswana: de hetaste orterna över Kalahari och längs Okavangos utkanter, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Botswana just nu är {city} med {value} °C. Över Kalaharis sand och längs Okavangos utkanter listar denna liveranking landets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Botswana just nu — i Kalahari eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Gaborone, Francistown, Maun med flera efter temperatur."
+  },
+  "heatwave-brazil": {
+    "title": "Värmebölja i Brasilien — livetemperaturer",
+    "label": "Brasilien",
+    "metaTitle": "Värmebölja i Brasilien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Brasilien: de hetaste städerna från det nordöstra sertão till Centralvästern, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Brasilien just nu är {city} med {value} °C. Från det halvtorra sertão i nordöst till Centralvästerns platå listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Brasilien just nu — i det nordöstra sertão eller i Centralvästern? Så snart mätvärden kommer in sorterar denna liveranking São Paulo, Rio de Janeiro, Cuiabá, Teresina med flera efter temperatur."
+  },
+  "heatwave-canada": {
+    "title": "Värmebölja i Kanada — livetemperaturer",
+    "label": "Kanada",
+    "metaTitle": "Värmebölja i Kanada — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kanada: de hetaste städerna från södra prärien över Ontario till British Columbias inland, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Kanada just nu är {city} med {value} °C. Från södra prärien över Ontario till Okanagandalen i British Columbia listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Kanada just nu — på prärien eller i British Columbias inland? Så snart mätvärden kommer in sorterar denna liveranking Toronto, Montréal, Winnipeg, Kelowna med flera efter temperatur."
+  },
+  "heatwave-china": {
+    "title": "Värmebölja i Kina — livetemperaturer",
+    "label": "Kina",
+    "metaTitle": "Värmebölja i Kina — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kina: de hetaste städerna från Yangtzebäckenets ’ugnstäder’ till Turfansänkan, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Kina just nu är {city} med {value} °C. Från Yangtzebäckenets ’ugnstäder’ till Turfansänkan i Xinjiang listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Kina just nu — i Yangtzebäckenet eller i Xinjiangs öken? Så snart mätvärden kommer in sorterar denna liveranking Chongqing, Wuhan, Xi'an, Turfan med flera efter temperatur."
+  },
+  "heatwave-croatia": {
+    "title": "Värmebölja i Kroatien — livetemperaturer",
+    "label": "Kroatien",
+    "metaTitle": "Värmebölja i Kroatien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kroatien: de hetaste städerna från Slavoniens pannoniska slätt till den dalmatiska kusten, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Kroatien är {city} hetast för stunden med {value} °C. Från Slavoniens pannoniska slätt till den dalmatiska kusten listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Kroatien just nu — i Slavoniens inland eller vid den dalmatiska kusten? Så snart mätvärden kommer in sorterar denna liveranking Zagreb, Split, Osijek med flera efter temperatur."
+  },
+  "heatwave-denmark": {
+    "title": "Värmebölja i Danmark — livetemperaturer",
+    "label": "Danmark",
+    "metaTitle": "Värmebölja i Danmark — de varmaste städerna live",
+    "metaDesc": "Live-värmeranking för Danmark: de varmaste städerna från Jylland till Själland, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Varmast i Danmark just nu är {city} med {value} °C. Från Jylland över Fyn till Själland listar denna liveranking landets {count} varmaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Danmark just nu — på Jylland eller på Själland? Så snart mätvärden kommer in sorterar denna liveranking Köpenhamn, Århus, Odense, Aalborg med flera efter temperatur."
   },
   "heatwave-egypt": {
     "title": "Värmebölja i Egypten — livetemperaturer",
@@ -54,70 +358,6 @@
     "metaDesc": "Live-värmeranking för Egypten: de hetaste städerna längs Nilen och över öknen, från Kairo till Assuan, sorterade efter temperatur och uppdaterade varje timme.",
     "leadCity": "Hettan i Egypten toppar just nu i {city} med {value} °C. Längs Nilen och över den omgivande öknen, från Kairo ner till Assuan, listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
     "leadEmpty": "Var är det hetast i Egypten just nu — i Nildeltat eller i den södra öknen? Så snart mätvärden kommer in sorterar denna liveranking Kairo, Giza, Luxor, Assuan med flera efter temperatur."
-  },
-  "heatwave-italy": {
-    "title": "Värmebölja i Italien — livetemperaturer",
-    "label": "Italien",
-    "metaTitle": "Värmebölja i Italien — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Italien: de hetaste städerna från Poslätten ner till Sicilien och Sardinien, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Italiens hetaste plats för tillfället är {city} med {value} °C. Från den kvava Poslätten ner till Sicilien och Sardinien listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Italien just nu — på Poslätten eller på de södra öarna? Så snart mätvärden kommer in sorterar denna liveranking Rom, Milano, Neapel, Palermo med flera efter temperatur."
-  },
-  "heatwave-spain": {
-    "title": "Värmebölja i Spanien — livetemperaturer",
-    "label": "Spanien",
-    "metaTitle": "Värmebölja i Spanien — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Spanien: de hetaste städerna från Andalusiens Guadalquivirdal till den centrala meseta-högplatån, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Hetast i Spanien just nu är {city}, som når {value} °C. Från Andalusiens Guadalquivirdal — en av Europas hetaste vråar — till den centrala högplatån listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det varmast i Spanien just nu — i Andalusiens Guadalquivirdal eller på den centrala högplatån? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Córdoba, Madrid med flera efter temperatur."
-  },
-  "heatwave-portugal": {
-    "title": "Värmebölja i Portugal — livetemperaturer",
-    "label": "Portugal",
-    "metaTitle": "Värmebölja i Portugal — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Portugal: de hetaste städerna från Alentejos slätter till Algarve och inlandet, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "I Portugal är {city} hetast just nu med {value} °C. Från Alentejos glödheta slätter till Algarve och inlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Portugal just nu — i Alentejos inland eller vid Algarve? Så snart mätvärden kommer in sorterar denna liveranking Lissabon, Évora, Beja, Faro med flera efter temperatur."
-  },
-  "heatwave-luxembourg": {
-    "title": "Värmebölja i Luxemburg — livetemperaturer",
-    "label": "Luxemburg",
-    "metaTitle": "Värmebölja i Luxemburg — de hetaste orterna live",
-    "metaDesc": "Live-värmeranking för Luxemburg: de hetaste orterna från Moseldalen till huvudstaden och Éislek, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Varmast i Luxemburg för stunden är {city} med {value} °C. Från den skyddade Moseldalen till huvudstaden och Éisleks höglänta trakter listar denna liveranking storhertigdömets {count} hetaste orter, uppdaterad varje timme.",
-    "leadEmpty": "Var är det varmast i Luxemburg just nu — i Moseldalen eller i huvudstaden? Så snart mätvärden kommer in sorterar denna liveranking Luxemburg stad, Esch-sur-Alzette, Differdange med flera efter temperatur."
-  },
-  "heatwave-uae": {
-    "title": "Värmebölja i Förenade Arabemiraten — livetemperaturer",
-    "label": "Förenade Arabemiraten",
-    "metaTitle": "Värmebölja i Förenade Arabemiraten — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Förenade Arabemiraten: de hetaste städerna från Gulfkusten till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Hetast i Förenade Arabemiraten just nu är {city} med {value} °C. Från den fuktiga Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Förenade Arabemiraten just nu — vid den fuktiga kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Dubai, Abu Dhabi, Sharjah, Al Ain med flera efter temperatur."
-  },
-  "heatwave-oman": {
-    "title": "Värmebölja i Oman — livetemperaturer",
-    "label": "Oman",
-    "metaTitle": "Värmebölja i Oman — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Oman: de hetaste städerna från Batinahkusten till ökeninlandet och Hajarbergen, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Omans hetaste plats just nu är {city}, som noterar {value} °C. Från Batinahkusten till ökeninlandet och Hajarbergen listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Oman just nu — vid kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Muskat, Seeb, Salalah, Sohar med flera efter temperatur."
-  },
-  "heatwave-iraq": {
-    "title": "Värmebölja i Irak — livetemperaturer",
-    "label": "Irak",
-    "metaTitle": "Värmebölja i Irak — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Irak: de hetaste städerna över den mesopotamiska slätten, från Bagdad till Basra — bland de hetaste på jorden — sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "I Irak leder {city} värmeligan just nu med {value} °C. Över den mesopotamiska slätten mellan Tigris och Eufrat — där Basra hör till jordens hetaste städer — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Irak just nu — i Bagdad eller på de södra slätterna kring Basra? Så snart mätvärden kommer in sorterar denna liveranking Bagdad, Basra, Mosul med flera efter temperatur."
-  },
-  "heatwave-algeria": {
-    "title": "Värmebölja i Algeriet — livetemperaturer",
-    "label": "Algeriet",
-    "metaTitle": "Värmebölja i Algeriet — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Algeriet: de hetaste städerna från medelhavskusten över högplatåerna till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "Algeriets hetaste plats för tillfället är {city} med {value} °C. Från medelhavskusten över högplatåerna till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Algeriet just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Alger, Oran, Constantine, Ouargla med flera efter temperatur."
   },
   "heatwave-france": {
     "title": "Värmebölja i Frankrike — livetemperaturer",
@@ -135,13 +375,197 @@
     "leadCity": "Varmast i Grekland just nu är {city} med {value} °C. Från Thessaliens inland till öarna i Egeiska havet och Kreta listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
     "leadEmpty": "Var är det hetast i Grekland just nu — på inlandsslätterna eller på öarna i Egeiska havet? Så snart mätvärden kommer in sorterar denna liveranking Aten, Thessaloniki, Larissa med flera efter temperatur."
   },
-  "heatwave-croatia": {
-    "title": "Värmebölja i Kroatien — livetemperaturer",
-    "label": "Kroatien",
-    "metaTitle": "Värmebölja i Kroatien — de hetaste städerna live",
-    "metaDesc": "Live-värmeranking för Kroatien: de hetaste städerna från Slavoniens pannoniska slätt till den dalmatiska kusten, sorterade efter temperatur och uppdaterade varje timme.",
-    "leadCity": "I Kroatien är {city} hetast för stunden med {value} °C. Från Slavoniens pannoniska slätt till den dalmatiska kusten listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
-    "leadEmpty": "Var är det hetast i Kroatien just nu — i Slavoniens inland eller vid den dalmatiska kusten? Så snart mätvärden kommer in sorterar denna liveranking Zagreb, Split, Osijek med flera efter temperatur."
+  "heatwave-india": {
+    "title": "Värmebölja i Indien — livetemperaturer",
+    "label": "Indien",
+    "metaTitle": "Värmebölja i Indien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Indien: de hetaste städerna från Rajasthans torra nordväst tvärs över de indo-gangetiska slätterna, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Indien just nu är {city} med {value} °C. Från Rajasthans torra nordväst tvärs över de indo-gangetiska slätterna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Indien just nu — i Rajasthans öken eller på de centrala slätterna? Så snart mätvärden kommer in sorterar denna liveranking Delhi, Jaipur, Nagpur, Hyderabad med flera efter temperatur."
+  },
+  "heatwave-indonesia": {
+    "title": "Värmebölja i Indonesien — livetemperaturer",
+    "label": "Indonesien",
+    "metaTitle": "Värmebölja i Indonesien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Indonesien: de hetaste städerna över Java, Sumatra och övärlden, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Indonesien just nu är {city} med {value} °C. Över Java, Sumatra och den vidsträckta övärlden listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Indonesien just nu — på Java eller Sumatra? Så snart mätvärden kommer in sorterar denna liveranking Jakarta, Surabaya, Semarang, Medan med flera efter temperatur."
+  },
+  "heatwave-iran": {
+    "title": "Värmebölja i Iran — livetemperaturer",
+    "label": "Iran",
+    "metaTitle": "Värmebölja i Iran — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Iran: de hetaste städerna från Khuzestanslätten till de södra öknarna, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Iran just nu är {city} med {value} °C. Från Khuzestanslätten — bland de hetaste platserna på jorden — till de södra öknarna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Iran just nu — i Khuzestan eller i de södra öknarna? Så snart mätvärden kommer in sorterar denna liveranking Ahvaz, Bandar Abbas, Zahedan, Teheran med flera efter temperatur."
+  },
+  "heatwave-iraq": {
+    "title": "Värmebölja i Irak — livetemperaturer",
+    "label": "Irak",
+    "metaTitle": "Värmebölja i Irak — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Irak: de hetaste städerna över den mesopotamiska slätten, från Bagdad till Basra — bland de hetaste på jorden — sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Irak leder {city} värmeligan just nu med {value} °C. Över den mesopotamiska slätten mellan Tigris och Eufrat — där Basra hör till jordens hetaste städer — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Irak just nu — i Bagdad eller på de södra slätterna kring Basra? Så snart mätvärden kommer in sorterar denna liveranking Bagdad, Basra, Mosul med flera efter temperatur."
+  },
+  "heatwave-ireland": {
+    "title": "Värmebölja i Irland — livetemperaturer",
+    "label": "Irland",
+    "metaTitle": "Värmebölja i Irland — de varmaste städerna live",
+    "metaDesc": "Live-värmeranking för Irland: de varmaste städerna och orterna från det skyddade inlandet till sydost, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Varmast i Irland just nu är {city} med {value} °C. Från det skyddade inlandet till det soligare sydost listar denna liveranking landets {count} varmaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Irland just nu — i inlandet eller i sydost? Så snart mätvärden kommer in sorterar denna liveranking Dublin, Cork, Limerick, Kilkenny med flera efter temperatur."
+  },
+  "heatwave-italy": {
+    "title": "Värmebölja i Italien — livetemperaturer",
+    "label": "Italien",
+    "metaTitle": "Värmebölja i Italien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Italien: de hetaste städerna från Poslätten ner till Sicilien och Sardinien, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Italiens hetaste plats för tillfället är {city} med {value} °C. Från den kvava Poslätten ner till Sicilien och Sardinien listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Italien just nu — på Poslätten eller på de södra öarna? Så snart mätvärden kommer in sorterar denna liveranking Rom, Milano, Neapel, Palermo med flera efter temperatur."
+  },
+  "heatwave-japan": {
+    "title": "Värmebölja i Japan — livetemperaturer",
+    "label": "Japan",
+    "metaTitle": "Värmebölja i Japan — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Japan: de hetaste städerna från Honshus inlandsbäcken till Kantoslätten, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Japan just nu är {city} med {value} °C. Från de tryckande inlandsbäckenen på Honshu till Kantoslätten listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Japan just nu — i inlandsbäckenen eller på Kantoslätten? Så snart mätvärden kommer in sorterar denna liveranking Tokyo, Osaka, Nagoya, Kumagaya med flera efter temperatur."
+  },
+  "heatwave-kuwait": {
+    "title": "Värmebölja i Kuwait — livetemperaturer",
+    "label": "Kuwait",
+    "metaTitle": "Värmebölja i Kuwait — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Kuwait: de hetaste städerna vid Gulfens innersta vik, bland de hetaste platserna på jorden, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Kuwaits hetaste plats för stunden är {city}, som noterar {value} °C. Vid Gulfens innersta vik — där sommarvärdena hör till de högsta på jorden — listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur brännhet är Kuwaits värme just nu? Så snart mätvärden kommer in sorterar denna liveranking Kuwait City, Al Ahmadi, Hawalli med flera efter temperatur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Värmebölja i Liechtenstein — livetemperaturer",
+    "label": "Liechtenstein",
+    "metaTitle": "Värmebölja i Liechtenstein — livetemperaturer",
+    "metaDesc": "Live-värmeöversikt för Liechtenstein: hur varmt det blir i den alpina Rhendalen, från Vaduz till Schaan, uppdaterad varje timme.",
+    "leadCity": "Varmast i Liechtenstein just nu är {city} med {value} °C. I den skyddade alpina Rhendalen följer denna liveranking furstendömets {count} varmaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur varmt blir det i Liechtensteins alpina Rhendal? Så snart mätvärden kommer in sorterar denna liveranking Vaduz, Schaan, Triesen med flera efter temperatur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Värmebölja i Luxemburg — livetemperaturer",
+    "label": "Luxemburg",
+    "metaTitle": "Värmebölja i Luxemburg — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Luxemburg: de hetaste orterna från Moseldalen till huvudstaden och Éislek, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Varmast i Luxemburg för stunden är {city} med {value} °C. Från den skyddade Moseldalen till huvudstaden och Éisleks höglänta trakter listar denna liveranking storhertigdömets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Luxemburg just nu — i Moseldalen eller i huvudstaden? Så snart mätvärden kommer in sorterar denna liveranking Luxemburg stad, Esch-sur-Alzette, Differdange med flera efter temperatur."
+  },
+  "heatwave-malta": {
+    "title": "Värmebölja i Malta — livetemperaturer",
+    "label": "Malta",
+    "metaTitle": "Värmebölja i Malta — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Malta: de hetaste orterna över öarna när siroccon blåser in, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Malta just nu är {city} med {value} °C. Över de solstekta öarna — särskilt när siroccon blåser upp från Afrika — listar denna liveranking landets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur hett är det på Malta just nu, med siroccon in från havet? Så snart mätvärden kommer in sorterar denna liveranking Valletta, Birkirkara, Mosta, Sliema med flera efter temperatur."
+  },
+  "heatwave-mexico": {
+    "title": "Värmebölja i Mexiko — livetemperaturer",
+    "label": "Mexiko",
+    "metaTitle": "Värmebölja i Mexiko — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Mexiko: de hetaste städerna från den norra Sonoraöknen till Balsassänkan, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Mexiko just nu är {city} med {value} °C. Från den norra Sonoraöknen till Balsassänkan listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Mexiko just nu — i de norra öknarna eller på Stillahavskustens lågland? Så snart mätvärden kommer in sorterar denna liveranking Mexico City, Guadalajara, Monterrey, Mexicali med flera efter temperatur."
+  },
+  "heatwave-morocco": {
+    "title": "Värmebölja i Marocko — livetemperaturer",
+    "label": "Marocko",
+    "metaTitle": "Värmebölja i Marocko — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Marocko: de hetaste städerna från atlantkusten över Atlasbergen till Saharas söder, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Marockos hetaste punkt just nu är {city}, där termometern visar {value} °C. Från atlantkusten över Atlasbergen till Saharas söder listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Marocko just nu — vid atlantkusten eller på slätterna nedanför Sahara? Så snart mätvärden kommer in sorterar denna liveranking Marrakech, Casablanca, Fès med flera efter temperatur."
+  },
+  "heatwave-namibia": {
+    "title": "Värmebölja i Namibia — livetemperaturer",
+    "label": "Namibia",
+    "metaTitle": "Värmebölja i Namibia — de hetaste orterna live",
+    "metaDesc": "Live-värmeranking för Namibia: de hetaste orterna från Namiböknens kust till Kalaharis inland, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Namibia just nu är {city} med {value} °C. Mellan Namiböknen vid Atlanten och Kalaharis inland listar denna liveranking landets {count} hetaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Namibia just nu — vid ökenkusten eller i Kalaharis inland? Så snart mätvärden kommer in sorterar denna liveranking Windhoek, Walvis Bay, Oshakati med flera efter temperatur."
+  },
+  "heatwave-oman": {
+    "title": "Värmebölja i Oman — livetemperaturer",
+    "label": "Oman",
+    "metaTitle": "Värmebölja i Oman — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Oman: de hetaste städerna från Batinahkusten till ökeninlandet och Hajarbergen, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Omans hetaste plats just nu är {city}, som noterar {value} °C. Från Batinahkusten till ökeninlandet och Hajarbergen listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Oman just nu — vid kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Muskat, Seeb, Salalah, Sohar med flera efter temperatur."
+  },
+  "heatwave-pakistan": {
+    "title": "Värmebölja i Pakistan — livetemperaturer",
+    "label": "Pakistan",
+    "metaTitle": "Värmebölja i Pakistan — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Pakistan: de hetaste städerna från Sindhs slätter till södra Punjab, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Pakistan just nu är {city} med {value} °C. Från Sindhs slätter — hem för några av jordens högsta uppmätta värden — till södra Punjab listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Pakistan just nu — i Sindh eller i södra Punjab? Så snart mätvärden kommer in sorterar denna liveranking Jacobabad, Sibi, Multan, Karachi med flera efter temperatur."
+  },
+  "heatwave-peru": {
+    "title": "Värmebölja i Peru — livetemperaturer",
+    "label": "Peru",
+    "metaTitle": "Värmebölja i Peru — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Peru: de hetaste städerna från den norra ökenkusten till Amazonas selva, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Peru just nu är {city} med {value} °C. Från den norra ökenkusten till Amazonas selva listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Peru just nu — vid den norra kusten eller i Amazonas? Så snart mätvärden kommer in sorterar denna liveranking Lima, Piura, Trujillo, Iquitos med flera efter temperatur."
+  },
+  "heatwave-philippines": {
+    "title": "Värmebölja i Filippinerna — livetemperaturer",
+    "label": "Filippinerna",
+    "metaTitle": "Värmebölja i Filippinerna — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Filippinerna: de hetaste städerna över Luzon, Visayas och Mindanao, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Filippinerna just nu är {city} med {value} °C. Över Luzons centralslätt, Visayas och Mindanao listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Filippinerna just nu — på Luzons slätter eller i Mindanao? Så snart mätvärden kommer in sorterar denna liveranking Manila, Tuguegarao, Cebu, Davao med flera efter temperatur."
+  },
+  "heatwave-portugal": {
+    "title": "Värmebölja i Portugal — livetemperaturer",
+    "label": "Portugal",
+    "metaTitle": "Värmebölja i Portugal — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Portugal: de hetaste städerna från Alentejos slätter till Algarve och inlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Portugal är {city} hetast just nu med {value} °C. Från Alentejos glödheta slätter till Algarve och inlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Portugal just nu — i Alentejos inland eller vid Algarve? Så snart mätvärden kommer in sorterar denna liveranking Lissabon, Évora, Beja, Faro med flera efter temperatur."
+  },
+  "heatwave-qatar": {
+    "title": "Värmebölja i Qatar — livetemperaturer",
+    "label": "Qatar",
+    "metaTitle": "Värmebölja i Qatar — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Qatar: de hetaste städerna på Gulfhalvön, från Doha till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Qatars hetaste plats just nu är {city} med {value} °C. Från Doha vid Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var slår hettan hårdast i Qatar just nu — vid den fuktiga Gulfkusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Doha, Al Rayyan, Al Wakrah med flera efter temperatur."
+  },
+  "heatwave-russia": {
+    "title": "Värmebölja i Ryssland — livetemperaturer",
+    "label": "Ryssland",
+    "metaTitle": "Värmebölja i Ryssland — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Ryssland: de hetaste städerna från den södra stäppen vid Volga och Don till inlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Ryssland just nu är {city} med {value} °C. Från den södra stäppen längs Volga och Don till det kontinentala inlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Ryssland just nu — på den södra stäppen eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Moskva, Volgograd, Rostov-na-Donu, Astrachan med flera efter temperatur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Värmebölja i Saudiarabien — livetemperaturer",
+    "label": "Saudiarabien",
+    "metaTitle": "Värmebölja i Saudiarabien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Saudiarabien: de hetaste städerna från Röda havets kust genom den arabiska öknen till Riyadh, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "I Saudiarabien leder {city} värmen just nu med {value} °C. Från Röda havets kust tvärs över den arabiska öknen till Riyadh listar denna liveranking kungadömets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Saudiarabien just nu — vid Röda havet eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Riyadh, Jidda, Mecka med flera efter temperatur."
+  },
+  "heatwave-south-africa": {
+    "title": "Värmebölja i Sydafrika — livetemperaturer",
+    "label": "Sydafrika",
+    "metaTitle": "Värmebölja i Sydafrika — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Sydafrika: de hetaste städerna från Norra Kapprovinsen och Limpopos lågland till Highveld, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Sydafrika just nu är {city} med {value} °C. Från Norra Kapprovinsen och Limpopos lågland till Highveld-platån listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Sydafrika just nu — i Norra Kapprovinsen eller i Limpopos lågland? Så snart mätvärden kommer in sorterar denna liveranking Johannesburg, Pretoria, Durban, Polokwane med flera efter temperatur."
+  },
+  "heatwave-spain": {
+    "title": "Värmebölja i Spanien — livetemperaturer",
+    "label": "Spanien",
+    "metaTitle": "Värmebölja i Spanien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Spanien: de hetaste städerna från Andalusiens Guadalquivirdal till den centrala meseta-högplatån, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Spanien just nu är {city}, som når {value} °C. Från Andalusiens Guadalquivirdal — en av Europas hetaste vråar — till den centrala högplatån listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Spanien just nu — i Andalusiens Guadalquivirdal eller på den centrala högplatån? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Córdoba, Madrid med flera efter temperatur."
   },
   "heatwave-switzerland": {
     "title": "Värmebölja i Schweiz — livetemperaturer",
@@ -151,12 +575,476 @@
     "leadCity": "Schweiz hetaste plats just nu är {city}, som når {value} °C. Från soldränkta Ticino söder om Alperna till Rhône- och Rhendalen listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
     "leadEmpty": "Var är det varmast i Schweiz just nu — i Ticino söder om Alperna eller i Rhônedalen? Så snart mätvärden kommer in sorterar denna liveranking Genève, Zürich, Basel, Lugano med flera efter temperatur."
   },
-  "heatwave-liechtenstein": {
-    "title": "Värmebölja i Liechtenstein — livetemperaturer",
-    "label": "Liechtenstein",
-    "metaTitle": "Värmebölja i Liechtenstein — livetemperaturer",
-    "metaDesc": "Live-värmeöversikt för Liechtenstein: hur varmt det blir i den alpina Rhendalen, från Vaduz till Schaan, uppdaterad varje timme.",
-    "leadCity": "Varmast i Liechtenstein just nu är {city} med {value} °C. I den skyddade alpina Rhendalen följer denna liveranking furstendömets {count} varmaste orter, uppdaterad varje timme.",
-    "leadEmpty": "Hur varmt blir det i Liechtensteins alpina Rhendal? Så snart mätvärden kommer in sorterar denna liveranking Vaduz, Schaan, Triesen med flera efter temperatur."
+  "heatwave-thailand": {
+    "title": "Värmebölja i Thailand — livetemperaturer",
+    "label": "Thailand",
+    "metaTitle": "Värmebölja i Thailand — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Thailand: de hetaste städerna från centralslätten till norr, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Thailand just nu är {city} med {value} °C. Från centralslätten till de norra dalgångarna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Thailand just nu — på centralslätten eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Nakhon Ratchasima, Udon Thani, Lampang med flera efter temperatur."
+  },
+  "heatwave-tunisia": {
+    "title": "Värmebölja i Tunisien — livetemperaturer",
+    "label": "Tunisien",
+    "metaTitle": "Värmebölja i Tunisien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Tunisien: de hetaste städerna från medelhavskusten till Saharas södra kant, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Tunisien just nu är {city} med {value} °C. Från medelhavskusten till Saharas kant listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det varmast i Tunisien just nu — vid kusten eller i Saharas söder? Så snart mätvärden kommer in sorterar denna liveranking Tunis, Sfax, Sousse med flera efter temperatur."
+  },
+  "heatwave-turkey": {
+    "title": "Värmebölja i Turkiet — livetemperaturer",
+    "label": "Turkiet",
+    "metaTitle": "Värmebölja i Turkiet — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Turkiet: de hetaste städerna från sydöstra Anatoliens bäcken till Egeiska kusten, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Turkiet just nu är {city} med {value} °C. Från sydöstra Anatoliens bäcken till Egeiska havets och Medelhavets kuster listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Turkiet just nu — i sydöst eller vid Egeiska havet? Så snart mätvärden kommer in sorterar denna liveranking Istanbul, Ankara, Izmir, Şanlıurfa med flera efter temperatur."
+  },
+  "heatwave-uae": {
+    "title": "Värmebölja i Förenade Arabemiraten — livetemperaturer",
+    "label": "Förenade Arabemiraten",
+    "metaTitle": "Värmebölja i Förenade Arabemiraten — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Förenade Arabemiraten: de hetaste städerna från Gulfkusten till ökeninlandet, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Förenade Arabemiraten just nu är {city} med {value} °C. Från den fuktiga Gulfkusten till ökeninlandet listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Förenade Arabemiraten just nu — vid den fuktiga kusten eller i ökeninlandet? Så snart mätvärden kommer in sorterar denna liveranking Dubai, Abu Dhabi, Sharjah, Al Ain med flera efter temperatur."
+  },
+  "heatwave-uk": {
+    "title": "Värmebölja i Storbritannien — livetemperaturer",
+    "label": "Storbritannien",
+    "metaTitle": "Värmebölja i Storbritannien — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Storbritannien: de hetaste städerna från sydöstra England och norrut, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Storbritannien just nu är {city} med {value} °C. Från sydöstra England — där den brittiska hettan toppar — och norrut genom landet listar denna liveranking de {count} hetaste städerna, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Storbritannien just nu — i sydöst eller i Midlands? Så snart mätvärden kommer in sorterar denna liveranking London, Birmingham, Manchester, Cardiff med flera efter temperatur."
+  },
+  "heatwave-usa": {
+    "title": "Värmebölja i USA — livetemperaturer",
+    "label": "USA",
+    "metaTitle": "Värmebölja i USA — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för USA: de hetaste städerna från ökensydväst till de södra slätterna, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i USA just nu är {city} med {value} °C. Från ökensydväst och Death Valley till de södra slätterna listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i USA just nu — i ökensydväst eller på de södra slätterna? Så snart mätvärden kommer in sorterar denna liveranking Phoenix, Las Vegas, Dallas, Sacramento med flera efter temperatur."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Värmebölja i Zimbabwe — livetemperaturer",
+    "label": "Zimbabwe",
+    "metaTitle": "Värmebölja i Zimbabwe — de hetaste städerna live",
+    "metaDesc": "Live-värmeranking för Zimbabwe: de hetaste städerna från Zambezidalens lågland till Highveld, sorterade efter temperatur och uppdaterade varje timme.",
+    "leadCity": "Hetast i Zimbabwe just nu är {city} med {value} °C. Från Zambezidalen och det södra låglandet upp till Highveld listar denna liveranking landets {count} hetaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var är det hetast i Zimbabwe just nu — i Zambezis lågland eller på Highveld? Så snart mätvärden kommer in sorterar denna liveranking Harare, Bulawayo, Mutare med flera efter temperatur."
+  },
+  "heavy-rain-brazil": {
+    "title": "Kraftigt regn i Brasilien — livespårning",
+    "label": "Brasilien",
+    "metaTitle": "Kraftigt regn i Brasilien — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Brasilien: var de tropiska skyfallen är kraftigast just nu, från Amazonas till den södra kusten, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Brasilien just nu faller i {city}, med {value} mm i nowcast-fönstret. Från Amazonasbäckenet till den regndränkta södra kusten listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Brasilien just nu — i Amazonas eller vid den södra kusten? Så snart mätvärden kommer in sorterar denna liveranking Belém, Manaus, Rio de Janeiro, Blumenau med flera efter nederbörd."
+  },
+  "heavy-rain-india": {
+    "title": "Kraftigt regn i Indien — livespårning",
+    "label": "Indien",
+    "metaTitle": "Kraftigt regn i Indien — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Indien: var monsunen ösregnar hårdast just nu, från Västra Ghats till nordöst, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Indien just nu faller i {city}, med {value} mm i nowcast-fönstret. Från Västra Ghats till det monsundränkta nordöstra Indien listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Indien just nu — i Västra Ghats eller i nordöst? Så snart mätvärden kommer in sorterar denna liveranking Mumbai, Kochi, Guwahati, Kolkata med flera efter nederbörd."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Kraftigt regn i Indonesien — livespårning",
+    "label": "Indonesien",
+    "metaTitle": "Kraftigt regn i Indonesien — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Indonesien: var de tropiska skyfallen är kraftigast just nu över Java, Sumatra och vidare, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Indonesien just nu faller i {city}, med {value} mm i nowcast-fönstret. Över Java, Sumatra och skärgårdens tropiska bälte listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Indonesien just nu — på Java eller Sumatra? Så snart mätvärden kommer in sorterar denna liveranking Jakarta, Bandung, Medan, Surabaya med flera efter nederbörd."
+  },
+  "heavy-rain-japan": {
+    "title": "Kraftigt regn i Japan — livespårning",
+    "label": "Japan",
+    "metaTitle": "Kraftigt regn i Japan — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Japan: var baiu-fronten och tyfonregnen är kraftigast just nu, från Kyushu och norrut, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Japan just nu faller i {city}, med {value} mm i nowcast-fönstret. När baiu-regnfronten och passerande tyfoner dränker ögruppen listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Japan just nu — på Kyushu eller vid Stillahavskusten? Så snart mätvärden kommer in sorterar denna liveranking Tokyo, Osaka, Fukuoka, Kagoshima med flera efter nederbörd."
+  },
+  "heavy-rain-philippines": {
+    "title": "Kraftigt regn i Filippinerna — livespårning",
+    "label": "Filippinerna",
+    "metaTitle": "Kraftigt regn i Filippinerna — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Filippinerna: var monsun- och tyfonregnen är kraftigast just nu över öarna, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Filippinerna just nu faller i {city}, med {value} mm i nowcast-fönstret. När habagat-monsunen och passerande tyfoner dränker öarna listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Filippinerna just nu — på Luzon eller i Visayas? Så snart mätvärden kommer in sorterar denna liveranking Manila, Baguio, Cebu, Davao med flera efter nederbörd."
+  },
+  "heavy-rain-uk": {
+    "title": "Kraftigt regn i Storbritannien — livespårning",
+    "label": "Storbritannien",
+    "metaTitle": "Kraftigt regn i Storbritannien — var det ösregnar mest live",
+    "metaDesc": "Live-regnranking för Storbritannien: var atlantiska fronter släpper mest regn just nu, från de västra kullarna och österut, uppdaterad varje timme.",
+    "leadCity": "Kraftigast regn i Storbritannien just nu faller i {city}, med {value} mm i nowcast-fönstret. När atlantiska fronter tornar upp sig mot de västra kullarna listar denna liveranking landets {count} regnigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var regnar det mest i Storbritannien just nu — i de västra kullarna eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Cardiff, Manchester, Glasgow, Belfast med flera efter nederbörd."
+  },
+  "mugginess-india": {
+    "title": "Tryckande luft i Indien — fuktighetsranking live",
+    "label": "Indien",
+    "metaTitle": "Tryckande luft i Indien — var luften är mest kvav live",
+    "metaDesc": "Live-ranking över tryckande luft i Indien: var luften känns mest kvav just nu, mätt i daggpunkt, längs kusterna och den gangetiska slätten, uppdaterad varje timme.",
+    "leadCity": "Kvavast i Indien just nu är {city}, med en daggpunkt på {value} °C. Genom monsunfukten längs kusterna och den gangetiska slätten listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften mest kvav i Indien just nu — vid kusterna eller på den gangetiska slätten? Så snart mätvärden kommer in sorterar denna liveranking Mumbai, Kolkata, Chennai, Kochi med flera efter daggpunkt."
+  },
+  "mugginess-japan": {
+    "title": "Tryckande luft i Japan — fuktighetsranking live",
+    "label": "Japan",
+    "metaTitle": "Tryckande luft i Japan — var luften är mest kvav live",
+    "metaDesc": "Live-ranking över tryckande luft i Japan: var luften känns mest kvav just nu, mätt i daggpunkt, uppdaterad varje timme.",
+    "leadCity": "Kvavast i Japan just nu är {city}, med en daggpunkt på {value} °C. Genom den klibbiga japanska sommaren listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften mest kvav i Japan just nu — på Kantoslätten eller i väster? Så snart mätvärden kommer in sorterar denna liveranking Tokyo, Osaka, Nagoya, Fukuoka med flera efter daggpunkt."
+  },
+  "mugginess-thailand": {
+    "title": "Tryckande luft i Thailand — fuktighetsranking live",
+    "label": "Thailand",
+    "metaTitle": "Tryckande luft i Thailand — var luften är mest kvav live",
+    "metaDesc": "Live-ranking över tryckande luft i Thailand: var luften känns mest kvav just nu, mätt i daggpunkt, från Bangkok till söder, uppdaterad varje timme.",
+    "leadCity": "Kvavast i Thailand just nu är {city}, med en daggpunkt på {value} °C. I den klibbiga tropikluften från Bangkok till söder listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften mest kvav i Thailand just nu — i Bangkok eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Bangkok, Nonthaburi, Hat Yai, Pattaya med flera efter daggpunkt."
+  },
+  "mugginess-usa": {
+    "title": "Tryckande luft i USA — fuktighetsranking live",
+    "label": "USA",
+    "metaTitle": "Tryckande luft i USA — var luften är mest kvav live",
+    "metaDesc": "Live-ranking över tryckande luft i USA: var luften känns mest kvav just nu, mätt i daggpunkt, från Gulfkusten och utåt, uppdaterad varje timme.",
+    "leadCity": "Kvavast i USA just nu är {city}, med en daggpunkt på {value} °C. Från Gulfkusten till det fuktiga Mellanvästern listar denna liveranking de {count} städer där luften är mest tryckande, uppdaterad varje timme.",
+    "leadEmpty": "Var är luften mest kvav i USA just nu — vid Gulfkusten eller i Mellanvästern? Så snart mätvärden kommer in sorterar denna liveranking Houston, New Orleans, Miami, Chicago med flera efter daggpunkt."
+  },
+  "pollen-france": {
+    "title": "Pollen i Frankrike — live-allergiranking",
+    "label": "Frankrike",
+    "metaTitle": "Pollen i Frankrike — var halten är högst live",
+    "metaDesc": "Live-pollenranking för Frankrike: var allergibelastningen är högst just nu, från Rhônedalen och utåt, uppdaterad varje timme.",
+    "leadCity": "Högst pollenbelastning i Frankrike just nu är i {city}, med {value} korn/m³. Från Rhônedalen till sydväst listar denna liveranking de {count} städer som har värst pollen, uppdaterad varje timme.",
+    "leadEmpty": "Var är pollen värst i Frankrike just nu — i Rhônedalen eller i sydväst? Så snart mätvärden kommer in sorterar denna liveranking Lyon, Bordeaux, Toulouse, Paris med flera efter pollenhalt."
+  },
+  "pollen-japan": {
+    "title": "Pollen i Japan — allergiranking live",
+    "label": "Japan",
+    "metaTitle": "Pollen i Japan — var halten är högst live",
+    "metaDesc": "Live-pollenranking för Japan: var hösnuvebesvären är störst just nu, när ceder- och cypresspollen kulminerar, uppdaterad varje timme.",
+    "leadCity": "Högst pollenhalt i Japan just nu råder i {city}, med {value} korn/m³. När sugi- (ceder) och hinoki-pollen (cypress) sveper över landet listar denna liveranking de {count} städer med värst pollen, uppdaterad varje timme.",
+    "leadEmpty": "Var är pollenhalten värst i Japan just nu — i Kanto eller i väster? Så snart mätvärden kommer in sorterar denna liveranking Tokyo, Osaka, Nagoya, Fukuoka med flera efter pollenhalt."
+  },
+  "pollen-uk": {
+    "title": "Pollen i Storbritannien — allergiranking live",
+    "label": "Storbritannien",
+    "metaTitle": "Pollen i Storbritannien — var halten är högst live",
+    "metaDesc": "Live-pollenranking för Storbritannien: var hösnuvebesvären är störst just nu, uppdaterad varje timme.",
+    "leadCity": "Högst pollenhalt i Storbritannien just nu råder i {city}, med {value} korn/m³. När gräspollen kulminerar över landet listar denna liveranking de {count} städer där hösnuvan slår hårdast, uppdaterad varje timme.",
+    "leadEmpty": "Var är pollenhalten värst i Storbritannien just nu — i söder eller i Midlands? Så snart mätvärden kommer in sorterar denna liveranking London, Birmingham, Bristol, Nottingham med flera efter pollenhalt."
+  },
+  "pollen-usa": {
+    "title": "Pollen i USA — allergiranking live",
+    "label": "USA",
+    "metaTitle": "Pollen i USA — var halten är högst live",
+    "metaDesc": "Live-pollenranking för USA: var allergibesvären är störst just nu, från söder till Mellanvästern, uppdaterad varje timme.",
+    "leadCity": "Högst pollenhalt i USA just nu råder i {city}, med {value} korn/m³. När pollen från träd, gräs och ambrosia kulminerar från söder till Mellanvästern listar denna liveranking de {count} städer med värst pollen, uppdaterad varje timme.",
+    "leadEmpty": "Var är pollenhalten värst i USA just nu — i söder eller i Mellanvästern? Så snart mätvärden kommer in sorterar denna liveranking Atlanta, Dallas, Houston, Kansas City med flera efter pollenhalt."
+  },
+  "sea-temperature-croatia": {
+    "title": "Havstemperatur i Kroatien — liveranking",
+    "label": "Kroatien",
+    "metaTitle": "Havstemperatur i Kroatien — det varmaste badvattnet live",
+    "metaDesc": "Live-ranking över havstemperaturen i Kroatien: var det adriatiska badvattnet är varmast just nu, från Istrien till Dalmatien, uppdaterad varje timme.",
+    "leadCity": "Varmast badvatten i Kroatien just nu finns vid {city}, {value} °C. Längs Adriatiska havet från Istrien till Dalmatien listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
+    "leadEmpty": "Var är havet varmast i Kroatien just nu — i Istrien eller i Dalmatien? Så snart mätvärden kommer in sorterar denna liveranking Split, Dubrovnik, Zadar, Rijeka med flera efter havstemperatur."
+  },
+  "sea-temperature-greece": {
+    "title": "Havstemperatur i Grekland — liveranking",
+    "label": "Grekland",
+    "metaTitle": "Havstemperatur i Grekland — det varmaste badvattnet live",
+    "metaDesc": "Live-ranking över havstemperaturen i Grekland: var badvattnet är varmast just nu, över Egeiska och Joniska havet, uppdaterad varje timme.",
+    "leadCity": "Varmast badvatten i Grekland just nu finns vid {city}, {value} °C. Över Egeiska havet och de joniska öarna listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
+    "leadEmpty": "Var är havet varmast i Grekland just nu — i Egeiska eller Joniska havet? Så snart mätvärden kommer in sorterar denna liveranking Aten, Thessaloniki, Heraklion, Rhodos med flera efter havstemperatur."
+  },
+  "sea-temperature-italy": {
+    "title": "Havstemperatur i Italien — liveranking",
+    "label": "Italien",
+    "metaTitle": "Havstemperatur i Italien — det varmaste badvattnet live",
+    "metaDesc": "Live-ranking över havstemperaturen i Italien: var badvattnet är varmast just nu, från Adriatiska havet till Sicilien och Sardinien, uppdaterad varje timme.",
+    "leadCity": "Varmast badvatten i Italien just nu finns vid {city}, {value} °C. Från Adriatiska havet till Siciliens och Sardiniens kuster listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
+    "leadEmpty": "Var är havet varmast i Italien just nu — i Adriatiska havet eller kring öarna? Så snart mätvärden kommer in sorterar denna liveranking Neapel, Palermo, Bari, Cagliari med flera efter havstemperatur."
+  },
+  "sea-temperature-spain": {
+    "title": "Havstemperatur i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Havstemperatur i Spanien — det varmaste badvattnet live",
+    "metaDesc": "Live-ranking över havstemperaturen i Spanien: var badvattnet är varmast just nu, från Medelhavet till Kanarieöarna, uppdaterad varje timme.",
+    "leadCity": "Varmast badvatten i Spanien just nu finns vid {city}, {value} °C. Från medelhavskusten till Kanarieöarna listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
+    "leadEmpty": "Var är havet varmast i Spanien just nu — i Medelhavet eller vid Kanarieöarna? Så snart mätvärden kommer in sorterar denna liveranking Málaga, Valencia, Palma, Las Palmas med flera efter havstemperatur."
+  },
+  "sea-temperature-turkey": {
+    "title": "Havstemperatur i Turkiet — liveranking",
+    "label": "Turkiet",
+    "metaTitle": "Havstemperatur i Turkiet — det varmaste badvattnet live",
+    "metaDesc": "Live-ranking över havstemperaturen i Turkiet: var badvattnet är varmast just nu, från Egeiska havet till Medelhavskusten, uppdaterad varje timme.",
+    "leadCity": "Varmast badvatten i Turkiet just nu finns vid {city}, {value} °C. Längs Egeiska havet och den turkosa Medelhavskusten listar denna liveranking de {count} kustorter med det varmaste havet, uppdaterad varje timme.",
+    "leadEmpty": "Var är havet varmast i Turkiet just nu — vid Egeiska havet eller Medelhavskusten? Så snart mätvärden kommer in sorterar denna liveranking Antalya, Izmir, Bodrum, Mersin med flera efter havstemperatur."
+  },
+  "snow-austria": {
+    "title": "Nysnö i Österrike — liveranking",
+    "label": "Österrike",
+    "metaTitle": "Nysnö i Österrike — de snörikaste platserna live",
+    "metaDesc": "Live-snöranking för Österrike: var mest nysnö faller just nu i Tyrolen och Alperna, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Österrike just nu faller i {city}, med {value} cm väntat den kommande veckan. Från Arlberg och Tyrolen till Tauern listar denna liveranking landets {count} snörikaste platser, uppdaterad varje timme.",
+    "leadEmpty": "Var får Österrike mest snö just nu — i Arlberg eller Tauern? Så snart mätvärden kommer in sorterar denna liveranking Innsbruck, St. Anton, Sölden, Lienz med flera efter nysnö."
+  },
+  "snow-canada": {
+    "title": "Nysnö i Kanada — liveranking",
+    "label": "Kanada",
+    "metaTitle": "Nysnö i Kanada — de snörikaste städerna live",
+    "metaDesc": "Live-snöranking för Kanada: var mest nysnö faller just nu, från Klippiga bergen till Quebecs snöbälte, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Kanada just nu faller i {city}, med {value} cm väntat den kommande veckan. Från British Columbias Klippiga berg till Quebecs snöbälte listar denna liveranking landets {count} snörikaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var får Kanada mest snö just nu — i Klippiga bergen eller i Quebecs snöbälte? Så snart mätvärden kommer in sorterar denna liveranking Québec, St. John's, Sudbury, Whistler med flera efter nysnö."
+  },
+  "snow-finland": {
+    "title": "Nysnö i Finland — liveranking",
+    "label": "Finland",
+    "metaTitle": "Nysnö i Finland — de snörikaste orterna live",
+    "metaDesc": "Live-snöranking för Finland: var mest nysnö faller just nu, från Lappland och söderut, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Finland just nu faller i {city}, med {value} cm väntat den kommande veckan. Från Lapplands fjäll och söderut listar denna liveranking landets {count} snörikaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var får Finland mest snö just nu — i Lappland eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Levi, Kuusamo, Rovaniemi, Kajana med flera efter nysnö."
+  },
+  "snow-japan": {
+    "title": "Nysnö i Japan — liveranking",
+    "label": "Japan",
+    "metaTitle": "Nysnö i Japan — de snörikaste städerna live",
+    "metaDesc": "Live-snöranking för Japan: var mest nysnö faller just nu, från Hokkaido till Japanska havets kust, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Japan just nu faller i {city}, med {value} cm väntat den kommande veckan. Från Hokkaidos puder till snöbältet längs Japanska havet listar denna liveranking landets {count} snörikaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var får Japan mest snö just nu — på Hokkaido eller vid Japanska havets kust? Så snart mätvärden kommer in sorterar denna liveranking Sapporo, Aomori, Niigata, Nagano med flera efter nysnö."
+  },
+  "snow-norway": {
+    "title": "Nysnö i Norge — liveranking",
+    "label": "Norge",
+    "metaTitle": "Nysnö i Norge — de snörikaste orterna live",
+    "metaDesc": "Live-snöranking för Norge: var mest nysnö faller just nu, från de västra fjällen till längst i norr, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Norge just nu faller i {city}, med {value} cm väntat den kommande veckan. Från de västra fjällen till längst i norr listar denna liveranking landets {count} snörikaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var får Norge mest snö just nu — i fjällen eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Tromsø, Lillehammer, Bodø, Røros med flera efter nysnö."
+  },
+  "snow-russia": {
+    "title": "Nysnö i Ryssland — liveranking",
+    "label": "Ryssland",
+    "metaTitle": "Nysnö i Ryssland — de snörikaste städerna live",
+    "metaDesc": "Live-snöranking för Ryssland: var mest nysnö faller just nu, från den europeiska slätten till Sibirien, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Ryssland just nu faller vid {city}, med {value} cm väntat under den kommande veckan. Från den europeiska slätten till Uralbergen och Sibirien listar denna liveranking landets {count} snörikaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var får Ryssland mest snö just nu — på den europeiska slätten eller i Sibirien? Så snart mätvärden kommer in sorterar denna liveranking Moskva, Jekaterinburg, Novosibirsk, Murmansk med flera efter nysnö."
+  },
+  "snow-sweden": {
+    "title": "Nysnö i Sverige — liveranking",
+    "label": "Sverige",
+    "metaTitle": "Nysnö i Sverige — de snörikaste orterna live",
+    "metaDesc": "Live-snöranking för Sverige: var mest nysnö faller just nu, från Norrlands fjäll till söder, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Sverige just nu faller i {city}, med {value} cm väntat den kommande veckan. Från Norrlands fjäll och söderut listar denna liveranking landets {count} snörikaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Var får Sverige mest snö just nu — i Norrlands fjäll eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Kiruna, Östersund, Åre, Umeå med flera efter nysnö."
+  },
+  "snow-switzerland": {
+    "title": "Nysnö i Schweiz — liveranking",
+    "label": "Schweiz",
+    "metaTitle": "Nysnö i Schweiz — de snörikaste platserna live",
+    "metaDesc": "Live-snöranking för Schweiz: var mest nysnö faller just nu i Alperna, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i Schweiz just nu faller i {city}, med {value} cm väntat den kommande veckan. Över de schweiziska Alperna från Valais till Graubünden listar denna liveranking landets {count} snörikaste platser, uppdaterad varje timme.",
+    "leadEmpty": "Var får Schweiz mest snö just nu — i Valais eller Graubünden? Så snart mätvärden kommer in sorterar denna liveranking Davos, Zermatt, St. Moritz, Andermatt med flera efter nysnö."
+  },
+  "snow-usa": {
+    "title": "Nysnö i USA — liveranking",
+    "label": "USA",
+    "metaTitle": "Nysnö i USA — de snörikaste städerna live",
+    "metaDesc": "Live-snöranking för USA: var mest nysnö faller just nu, från Klippiga bergen till snöbältet vid Stora sjöarna, uppdaterad varje timme.",
+    "leadCity": "Mest nysnö i USA just nu faller vid {city}, med {value} cm väntat under den kommande veckan. Från Colorados Klippiga berg till snöbältet vid Stora sjöarna listar denna liveranking landets {count} snörikaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Var får USA mest snö just nu — i Klippiga bergen eller i snöbältet vid Stora sjöarna? Så snart mätvärden kommer in sorterar denna liveranking Denver, Buffalo, Syracuse, Salt Lake City med flera efter nysnö."
+  },
+  "storm-australia": {
+    "title": "Stormar i Australien — vind och regn live",
+    "label": "Australien",
+    "metaTitle": "Stormar i Australien — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Australien: de blåsigaste städerna när östkustlågtryck och tropiska cykloner drar fram, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Australien just nu är {city} med {value} km/h. När östkustlågtryck och tropiska cykloner drar fram listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Australien just nu — i den tropiska norr eller vid sydkusten? Så snart mätvärden kommer in sorterar denna liveranking Cairns, Darwin, Melbourne, Hobart med flera efter vindhastighet."
+  },
+  "storm-france": {
+    "title": "Stormar i Frankrike — live-vind och regn",
+    "label": "Frankrike",
+    "metaTitle": "Stormar i Frankrike — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Frankrike: de blåsigaste städerna från atlantkusten till Mistralkorridoren i Rhônedalen, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Frankrike just nu är {city} med {value} km/h. Från atlantkusten till Mistralkorridoren i Rhônedalen listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Frankrike just nu — vid atlantkusten eller i söderns Mistral? Så snart mätvärden kommer in sorterar denna liveranking Brest, Marseille, Nantes, Lille med flera efter vindhastighet."
+  },
+  "storm-greece": {
+    "title": "Stormar i Grekland — vind och regn live",
+    "label": "Grekland",
+    "metaTitle": "Stormar i Grekland — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Grekland: de blåsigaste städerna när meltemin ryter över Egeiska havet, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Grekland just nu är {city} med {value} km/h. När meltemin ryter över Egeiska havet och Kykladerna listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Grekland just nu — på de egeiska öarna eller på fastlandet? Så snart mätvärden kommer in sorterar denna liveranking Aten, Mykonos, Heraklion, Rhodos med flera efter vindhastighet."
+  },
+  "storm-iceland": {
+    "title": "Stormar på Island — live-vind och regn",
+    "label": "Island",
+    "metaTitle": "Stormar på Island — de blåsigaste orterna live",
+    "metaDesc": "Live-vindranking för Island: de blåsigaste orterna när djupa nordatlantiska lågtryck piskar kuster och högland, uppdaterad varje timme.",
+    "leadCity": "Blåsigast på Island just nu är {city} med {value} km/h. När djupa nordatlantiska lågtryck piskar kuster och högland listar denna liveranking landets {count} blåsigaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det på Island just nu — vid den utsatta sydkusten eller i höglandet? Så snart mätvärden kommer in sorterar denna liveranking Reykjavík, Akureyri, Vík, Höfn med flera efter vindhastighet."
+  },
+  "storm-ireland": {
+    "title": "Stormar i Irland — live-vind och regn",
+    "label": "Irland",
+    "metaTitle": "Stormar i Irland — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Irland: de blåsigaste städerna och orterna när atlantiska fronter rullar in över den västra kusten, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Irland just nu är {city} med {value} km/h. När atlantiska fronter rullar in över den västra kusten listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Irland just nu — i det atlantiska väster eller i öster? Så snart mätvärden kommer in sorterar denna liveranking Galway, Cork, Limerick, Dublin med flera efter vindhastighet."
+  },
+  "storm-italy": {
+    "title": "Stormar i Italien — vind och regn live",
+    "label": "Italien",
+    "metaTitle": "Stormar i Italien — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Italien: de blåsigaste städerna från Liguriens kust till söder, när tramontanan och libeccion blåser, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Italien just nu är {city} med {value} km/h. När vindarna tramontana och libeccio sveper från Liguriens kust till söder listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Italien just nu — vid nordvästkusten eller i söder? Så snart mätvärden kommer in sorterar denna liveranking Genua, Trieste, Cagliari, Bari med flera efter vindhastighet."
+  },
+  "storm-japan": {
+    "title": "Stormar och tyfoner i Japan — vind och regn live",
+    "label": "Japan",
+    "metaTitle": "Stormar i Japan — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Japan: de blåsigaste städerna när tyfoner och årstidsfronter drar norrut över övärlden, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Japan just nu är {city} med {value} km/h. När tyfoner och årstidsfronter drar norrut över övärlden listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Japan just nu — på Okinawa och Kyushu eller längs Stillahavskusten? Så snart mätvärden kommer in sorterar denna liveranking Naha, Kagoshima, Tokyo, Osaka med flera efter vindhastighet."
+  },
+  "storm-netherlands": {
+    "title": "Stormar i Nederländerna — live-vind och regn",
+    "label": "Nederländerna",
+    "metaTitle": "Stormar i Nederländerna — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Nederländerna: de blåsigaste städerna när Nordsjöstormar drar in över det flacka, utsatta låglandet, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Nederländerna just nu är {city} med {value} km/h. När Nordsjöstormar drar in över det flacka, utsatta låglandet listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Nederländerna just nu — vid kusten eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Rotterdam, Haag, Amsterdam, Groningen med flera efter vindhastighet."
+  },
+  "storm-norway": {
+    "title": "Stormar i Norge — live-vind och regn",
+    "label": "Norge",
+    "metaTitle": "Stormar i Norge — de blåsigaste orterna live",
+    "metaDesc": "Live-vindranking för Norge: de blåsigaste orterna när atlantiska stormar slår in mot västkusten och fjällen, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Norge just nu är {city} med {value} km/h. När atlantiska stormar slår in mot västkusten och fjällen listar denna liveranking landets {count} blåsigaste orter, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Norge just nu — vid västkusten eller i fjällen? Så snart mätvärden kommer in sorterar denna liveranking Bergen, Ålesund, Bodø, Stavanger med flera efter vindhastighet."
+  },
+  "storm-portugal": {
+    "title": "Stormar i Portugal — vind och regn live",
+    "label": "Portugal",
+    "metaTitle": "Stormar i Portugal — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Portugal: de blåsigaste städerna när atlantiska lågtryck sveper längs kusten, från norr till Algarve, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Portugal just nu är {city} med {value} km/h. När atlantiska lågtryck sveper in längs kusten från norr till Algarve listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Portugal just nu — i det atlantiska norr eller i Algarve? Så snart mätvärden kommer in sorterar denna liveranking Porto, Lissabon, Sagres, Faro med flera efter vindhastighet."
+  },
+  "storm-spain": {
+    "title": "Stormar i Spanien — vind och regn live",
+    "label": "Spanien",
+    "metaTitle": "Stormar i Spanien — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Spanien: de blåsigaste städerna från det atlantiska nordväst till Gibraltarsundet och Medelhavet, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Spanien just nu är {city} med {value} km/h. Från det atlantiska nordväst till Gibraltarsundets vindtratt listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Spanien just nu — i Galicien eller vid Gibraltarsundet? Så snart mätvärden kommer in sorterar denna liveranking A Coruña, Bilbao, Tarifa, Barcelona med flera efter vindhastighet."
+  },
+  "storm-uk": {
+    "title": "Stormar i Storbritannien — live-vind och regn",
+    "label": "Storbritannien",
+    "metaTitle": "Stormar i Storbritannien — de blåsigaste städerna live",
+    "metaDesc": "Live-vindranking för Storbritannien: de blåsigaste städerna när atlantiska lågtryck sveper in, från den utsatta västkusten och inåt, uppdaterad varje timme.",
+    "leadCity": "Blåsigast i Storbritannien just nu är {city} med {value} km/h. När atlantiska lågtryck sveper in västerifrån listar denna liveranking landets {count} blåsigaste städer, uppdaterad varje timme.",
+    "leadEmpty": "Hur stormigt är det i Storbritannien just nu — på den utsatta västkusten eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Glasgow, Belfast, Plymouth, Aberdeen med flera efter vindhastighet."
+  },
+  "sunshine-hours-australia": {
+    "title": "Solsken i Australien — liveranking",
+    "label": "Australien",
+    "metaTitle": "Solsken i Australien — de soligaste städerna live",
+    "metaDesc": "Live-solranking för Australien: var solen har lyst längst idag, från inlandet till kusterna, uppdaterad varje timme.",
+    "leadCity": "Soligast i Australien idag är {city}, med {value} h solsken. Från det solstekta inlandet till kusterna listar denna liveranking de {count} soligaste städerna idag, uppdaterad varje timme.",
+    "leadEmpty": "Var är det soligast i Australien idag — i inlandet eller vid kusten? Så snart mätvärden kommer in sorterar denna liveranking Perth, Adelaide, Alice Springs, Brisbane med flera efter soltimmar."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Solsken i Egypten — liveranking",
+    "label": "Egypten",
+    "metaTitle": "Solsken i Egypten — de soligaste städerna live",
+    "metaDesc": "Live-solranking för Egypten: var solen har lyst längst idag, längs Nilen och över öknen, uppdaterad varje timme.",
+    "leadCity": "Soligast i Egypten idag är {city}, med {value} h solsken. Längs Nilen och över den omgivande öknen listar denna liveranking de {count} soligaste städerna idag, uppdaterad varje timme.",
+    "leadEmpty": "Var är det soligast i Egypten idag — i öknen eller vid kusten? Så snart mätvärden kommer in sorterar denna liveranking Assuan, Luxor, Kairo, Asyut med flera efter soltimmar."
+  },
+  "sunshine-hours-spain": {
+    "title": "Solsken i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Solsken i Spanien — de soligaste städerna live",
+    "metaDesc": "Live-solranking för Spanien: var solen har lyst längst idag, från Andalusien till den centrala högplatån, uppdaterad varje timme.",
+    "leadCity": "Soligast i Spanien idag är {city}, med {value} h solsken. Från Andalusien till den centrala högplatån listar denna liveranking de {count} soligaste städerna idag, uppdaterad varje timme.",
+    "leadEmpty": "Var är det soligast i Spanien idag — i Andalusien eller vid sydöstkusten? Så snart mätvärden kommer in sorterar denna liveranking Sevilla, Alicante, Murcia, Almería med flera efter soltimmar."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropiska nätter i Italien — liveranking",
+    "label": "Italien",
+    "metaTitle": "Tropiska nätter i Italien — var nätterna är hetast live",
+    "metaDesc": "Live-ranking över tropiska nätter i Italien: var nattens lägsta temperatur håller sig högst just nu, från kusterna och Poslätten, uppdaterad varje timme.",
+    "leadCity": "Varmast natt i Italien just nu råder i {city}, där temperaturen bara sjunker till {value} °C. Längs kusterna och tvärs över den kvava Poslätten listar denna liveranking de {count} platser med de hetaste nätterna, uppdaterad varje timme.",
+    "leadEmpty": "Var är nätterna varmast i Italien just nu — vid kusterna eller på Poslätten? Så snart mätvärden kommer in sorterar denna liveranking Rom, Neapel, Palermo, Milano med flera efter nattens lägsta temperatur."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropiska nätter i Spanien — liveranking",
+    "label": "Spanien",
+    "metaTitle": "Tropiska nätter i Spanien — var nätterna är hetast live",
+    "metaDesc": "Live-ranking över tropiska nätter i Spanien: var nattens lägsta temperatur håller sig högst just nu, från medelhavskusten och utåt, uppdaterad varje timme.",
+    "leadCity": "Varmast natt i Spanien just nu råder i {city}, där temperaturen bara sjunker till {value} °C. Längs medelhavskusten och i de södra städerna listar denna liveranking de {count} platser med de hetaste nätterna, uppdaterad varje timme.",
+    "leadEmpty": "Var är nätterna varmast i Spanien just nu — vid medelhavskusten eller i Andalusien? Så snart mätvärden kommer in sorterar denna liveranking Barcelona, Valencia, Málaga, Palma med flera efter nattens lägsta temperatur."
+  },
+  "uv-index-australia": {
+    "title": "UV-index i Australien — liveranking",
+    "label": "Australien",
+    "metaTitle": "UV-index i Australien — var solen är starkast live",
+    "metaDesc": "Live-UV-ranking för Australien: var solen är starkast just nu, från det tropiska norr till inlandet, uppdaterad varje timme.",
+    "leadCity": "Starkast UV i Australien just nu är i {city}, med UV {value}. Under den brännande australiska solen, från det tropiska norr till inlandet, listar denna liveranking de {count} städer som har högst UV, uppdaterad varje timme.",
+    "leadEmpty": "Var är UV-strålningen starkast i Australien just nu — i det tropiska norr eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Darwin, Brisbane, Perth, Alice Springs med flera efter UV-index."
+  },
+  "uv-index-chile": {
+    "title": "UV-index i Chile — liveranking",
+    "label": "Chile",
+    "metaTitle": "UV-index i Chile — var solen är starkast live",
+    "metaDesc": "Live-UV-ranking för Chile: var solen är starkast just nu — bland de högsta UV-värdena på jorden, från Atacama och söderut — uppdaterad varje timme.",
+    "leadCity": "Starkast UV i Chile just nu råder i {city}, UV {value}. Under den intensiva sol som präglar Anderna och Atacama — bland de högsta UV-värdena på jorden — listar denna liveranking de {count} platser med högst UV, uppdaterad varje timme.",
+    "leadEmpty": "Var är UV-strålningen starkast i Chile just nu — i Atacama eller i centrala dalen? Så snart mätvärden kommer in sorterar denna liveranking Antofagasta, Santiago, La Serena, Arica med flera efter UV-index."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV-index i Nya Zeeland — liveranking",
+    "label": "Nya Zeeland",
+    "metaTitle": "UV-index i Nya Zeeland — var solen är starkast live",
+    "metaDesc": "Live-UV-ranking för Nya Zeeland: var solen är starkast just nu — bland den högsta UV-strålningen i världen — uppdaterad varje timme.",
+    "leadCity": "Starkast UV i Nya Zeeland just nu är i {city}, med UV {value}. Under någon av jordens klaraste och mest intensiva sol listar denna liveranking de {count} platser som har högst UV, uppdaterad varje timme.",
+    "leadEmpty": "Var är UV-strålningen starkast i Nya Zeeland just nu — i norr eller i det alpina söder? Så snart mätvärden kommer in sorterar denna liveranking Auckland, Christchurch, Napier, Nelson med flera efter UV-index."
+  },
+  "uv-index-south-africa": {
+    "title": "UV-index i Sydafrika — liveranking",
+    "label": "Sydafrika",
+    "metaTitle": "UV-index i Sydafrika — var solen är starkast live",
+    "metaDesc": "Live-UV-ranking för Sydafrika: var solen är starkast just nu, från Highveld till Norra Kapprovinsen, uppdaterad varje timme.",
+    "leadCity": "Starkast UV i Sydafrika just nu råder i {city}, UV {value}. Under den högt belägna solen över Highveld och Norra Kapprovinsen listar denna liveranking de {count} platser med högst UV, uppdaterad varje timme.",
+    "leadEmpty": "Var är UV-strålningen starkast i Sydafrika just nu — på Highveld eller i Norra Kapprovinsen? Så snart mätvärden kommer in sorterar denna liveranking Johannesburg, Pretoria, Bloemfontein, Upington med flera efter UV-index."
+  },
+  "wind-chill-canada": {
+    "title": "Vindavkylning i Kanada — liveranking",
+    "label": "Kanada",
+    "metaTitle": "Vindavkylning i Kanada — var det känns kallast live",
+    "metaDesc": "Live-ranking över vindavkylningen i Kanada: var det känns kallast just nu när vinden räknas in, från prärien till norr, uppdaterad varje timme.",
+    "leadCity": "Kallast känns det i Kanada just nu vid {city}, en vindavkylning på {value} °C. När vinden räknas in över prärien och norr listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns det kallast i Kanada just nu — på prärien eller i norr? Så snart mätvärden kommer in sorterar denna liveranking Winnipeg, Regina, Edmonton, Yellowknife med flera efter vindavkylning."
+  },
+  "wind-chill-finland": {
+    "title": "Vindavkylning i Finland — liveranking",
+    "label": "Finland",
+    "metaTitle": "Vindavkylning i Finland — var det känns kallast live",
+    "metaDesc": "Live-ranking över vindavkylningen i Finland: var det känns kallast just nu när vinden räknas in, från Lappland och söderut, uppdaterad varje timme.",
+    "leadCity": "Kallast känns det i Finland just nu vid {city}, en vindavkylning på {value} °C. När vinden räknas in från Lappland och söderut listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns det kallast i Finland just nu — i Lappland eller i inlandet? Så snart mätvärden kommer in sorterar denna liveranking Sodankylä, Kuusamo, Rovaniemi, Kajaani med flera efter vindavkylning."
+  },
+  "wind-chill-russia": {
+    "title": "Vindavkylning i Ryssland — liveranking",
+    "label": "Ryssland",
+    "metaTitle": "Vindavkylning i Ryssland — var det känns kallast live",
+    "metaDesc": "Live-ranking över vindavkylningen i Ryssland: var det känns kallast just nu när vinden räknas in, från Sibirien till Uralbergen, uppdaterad varje timme.",
+    "leadCity": "Kallast känns det i Ryssland just nu vid {city}, en vindavkylning på {value} °C. Från det sibiriska inlandet till Uralbergen listar denna liveranking de {count} platser där det känns kallast, uppdaterad varje timme.",
+    "leadEmpty": "Var känns det kallast i Ryssland just nu — i Sibirien eller vid Ural? Så snart mätvärden kommer in sorterar denna liveranking Jakutsk, Novosibirsk, Omsk, Tjeljabinsk med flera efter vindavkylning."
   }
 }
