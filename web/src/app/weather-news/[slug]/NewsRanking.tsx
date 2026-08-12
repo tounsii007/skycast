@@ -29,6 +29,10 @@ type HEntry = {
   hottest: string; windiest: string;
   coldest?: string; mostPolluted?: string; dustiest?: string; highestPollen?: string; wettest?: string; snowiest?: string; highestUv?: string;
   warmestNights?: string; highestFeels?: string; muggiest?: string;
+  // Section titles for the whole-country metrics added in news-metrics.ts (sea/sun/fire/drought/
+  // windChill/frost/fog). Optional like the rest — untranslated languages fall back to H.en (see
+  // the `section` lookup below), matching the existing en-fallback pattern.
+  warmestSeas?: string; sunniest?: string; highestFire?: string; driest?: string; coldestWindChill?: string; hardestFrost?: string; foggiest?: string;
   vhPollen?: string; vhRain?: string; vhSnow?: string; vhNight?: string; vhFeels?: string; vhDew?: string;
 };
 
@@ -36,16 +40,20 @@ type HEntry = {
 const SECTION: Record<NewsMetric, keyof HEntry> = {
   heat: "hottest", cold: "coldest", wind: "windiest", aqi: "mostPolluted", dust: "dustiest", pollen: "highestPollen", rain: "wettest", snow: "snowiest", uv: "highestUv",
   warmNight: "warmestNights", feels: "highestFeels", mugginess: "muggiest",
+  sea: "warmestSeas", sun: "sunniest", fire: "highestFire", drought: "driest", windChill: "coldestWindChill", frost: "hardestFrost", fog: "foggiest",
 };
 // metric → value-column header. UV/AQI/PM10 are universal tokens (no translation); the rest map to a
 // localized field.
 const VHEAD: Record<NewsMetric, keyof HEntry | string> = {
   heat: "temp", cold: "temp", wind: "wind", uv: "UV", aqi: "AQI", dust: "PM10", pollen: "vhPollen", rain: "vhRain", snow: "vhSnow",
   warmNight: "vhNight", feels: "vhFeels", mugginess: "vhDew",
+  // Universal tokens (used verbatim, like UV/AQI/PM10): sea=SST °C, sun=sunshine hours,
+  // fire=danger score, drought=dry days, windChill/frost=°C, fog=visibility km.
+  sea: "SST", sun: "Sun", fire: "Fire", drought: "Dry", windChill: "Chill", frost: "Frost", fog: "Fog",
 };
 
 const H: Record<string, HEntry> = {
-  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now", coldest: "Coldest cities right now", mostPolluted: "Most polluted cities right now", dustiest: "Dustiest cities right now", highestPollen: "Highest pollen right now", wettest: "Wettest cities right now", snowiest: "Deepest fresh snow right now", highestUv: "Strongest UV right now", warmestNights: "Warmest nights right now", highestFeels: "Highest feels-like right now", muggiest: "Muggiest cities right now", vhPollen: "Pollen", vhRain: "Rain", vhSnow: "Fresh", vhNight: "Night", vhFeels: "Feels", vhDew: "Dew" },
+  en: { rank: "#", city: "City", cond: "Condition", hilo: "High / Low", wind: "Wind", temp: "Now", hottest: "Hottest cities right now", windiest: "Windiest cities right now", coldest: "Coldest cities right now", mostPolluted: "Most polluted cities right now", dustiest: "Dustiest cities right now", highestPollen: "Highest pollen right now", wettest: "Wettest cities right now", snowiest: "Deepest fresh snow right now", highestUv: "Strongest UV right now", warmestNights: "Warmest nights right now", highestFeels: "Highest feels-like right now", muggiest: "Muggiest cities right now", warmestSeas: "Warmest seas right now", sunniest: "Sunniest cities right now", highestFire: "Highest fire danger right now", driest: "Longest dry spell right now", coldestWindChill: "Coldest wind chill right now", hardestFrost: "Hardest overnight frost right now", foggiest: "Foggiest cities right now", vhPollen: "Pollen", vhRain: "Rain", vhSnow: "Fresh", vhNight: "Night", vhFeels: "Feels", vhDew: "Dew" },
   de: { rank: "#", city: "Stadt", cond: "Wetter", hilo: "Höchst / Tief", wind: "Wind", temp: "Jetzt", hottest: "Heißeste Städte gerade jetzt", windiest: "Windigste Städte gerade jetzt", coldest: "Kälteste Städte gerade jetzt", mostPolluted: "Am stärksten belastete Städte", dustiest: "Staubigste Städte gerade jetzt", highestPollen: "Höchste Pollenbelastung jetzt", wettest: "Nasseste Städte gerade jetzt", snowiest: "Tiefster Neuschnee gerade jetzt", highestUv: "Stärkste UV-Strahlung jetzt", warmestNights: "Wärmste Nächte gerade jetzt", highestFeels: "Höchste gefühlte Temperatur", muggiest: "Schwülste Städte gerade jetzt", vhPollen: "Pollen", vhRain: "Regen", vhSnow: "Neu", vhNight: "Nacht", vhFeels: "Gefühlt", vhDew: "Taupunkt" },
   es: { rank: "#", city: "Ciudad", cond: "Tiempo", hilo: "Máx / Mín", wind: "Viento", temp: "Ahora", hottest: "Ciudades más calurosas ahora", windiest: "Ciudades más ventosas ahora" },
   fr: { rank: "#", city: "Ville", cond: "Temps", hilo: "Max / Min", wind: "Vent", temp: "Actuel", hottest: "Villes les plus chaudes maintenant", windiest: "Villes les plus venteuses maintenant" },
