@@ -3147,6 +3147,132 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ United Kingdom — whole-country STORM ranking (country "GB", kind storm, en) ══
+  {
+    slug: "storm-uk", kind: "storm", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in the UK — Live Wind & Rain",
+        label: "United Kingdom",
+        metaTitle: "Storms in the UK — the windiest cities live",
+        metaDesc: "Live wind ranking for the United Kingdom: the windiest cities as Atlantic depressions sweep through, from the exposed west coast inland, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in the UK right now is ${d.city} at ${round(d.value!)} km/h. As Atlantic depressions sweep in from the west, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is the UK right now — the exposed west coast or inland? Once readings arrive, this live ranking sorts Glasgow, Belfast, Plymouth, Aberdeen and more by wind speed.",
+      },
+    },
+  },
+  // ══ Ireland — whole-country STORM ranking (country "IE", kind storm, en) ═════════
+  {
+    slug: "storm-ireland", kind: "storm", country: "IE", wholeCountry: true, regionSlug: "ireland", regionEn: "Ireland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Ireland — Live Wind & Rain",
+        label: "Ireland",
+        metaTitle: "Storms in Ireland — the windiest cities live",
+        metaDesc: "Live wind ranking for Ireland: the windiest cities and towns as Atlantic fronts roll in off the western seaboard, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Ireland right now is ${d.city} at ${round(d.value!)} km/h. As Atlantic fronts roll in off the western seaboard, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Ireland right now — the Atlantic west or the east? Once readings arrive, this live ranking sorts Galway, Cork, Limerick, Dublin and more by wind speed.",
+      },
+    },
+  },
+  // ══ France — whole-country STORM ranking (country "FR", kind storm, en+fr) ═══════
+  {
+    slug: "storm-france", kind: "storm", country: "FR", wholeCountry: true, regionSlug: "france", regionEn: "France", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in France — Live Wind & Rain",
+        label: "France",
+        metaTitle: "Storms in France — the windiest cities live",
+        metaDesc: "Live wind ranking for France: the windiest cities from the Atlantic coast to the Mistral corridor of the Rhône, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in France right now is ${d.city} at ${round(d.value!)} km/h. From the Atlantic coast to the Mistral corridor of the Rhône valley, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is France right now — the Atlantic coast or the Mistral of the south? Once readings arrive, this live ranking sorts Brest, Marseille, Nantes, Lille and more by wind speed.",
+      },
+      fr: {
+        title: "Tempêtes en France — vent et pluie en direct",
+        label: "France",
+        metaTitle: "Tempêtes en France — les villes les plus venteuses en direct",
+        metaDesc: "Classement du vent en direct pour la France : les villes les plus venteuses, du littoral atlantique au couloir du Mistral dans la vallée du Rhône, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En France, la ville la plus venteuse est actuellement ${d.city} avec ${round(d.value!)} km/h. Du littoral atlantique au couloir du Mistral dans la vallée du Rhône, ce classement en direct présente les ${d.count} villes les plus venteuses du pays, mis à jour chaque heure.`
+          : "Quelle tempête en France en ce moment — sur le littoral atlantique ou avec le Mistral du sud ? Ce classement en direct trie Brest, Marseille, Nantes, Lille et d'autres selon la vitesse du vent dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Netherlands — whole-country STORM ranking (country "NL", kind storm, en+nl) ══
+  {
+    slug: "storm-netherlands", kind: "storm", country: "NL", wholeCountry: true, regionSlug: "netherlands", regionEn: "Netherlands", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in the Netherlands — Live Wind & Rain",
+        label: "Netherlands",
+        metaTitle: "Storms in the Netherlands — the windiest cities live",
+        metaDesc: "Live wind ranking for the Netherlands: the windiest cities as North Sea gales push across the flat, exposed low country, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in the Netherlands right now is ${d.city} at ${round(d.value!)} km/h. As North Sea gales push across the flat, exposed low country, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is the Netherlands right now — the coast or inland? Once readings arrive, this live ranking sorts Rotterdam, The Hague, Amsterdam, Groningen and more by wind speed.",
+      },
+      nl: {
+        title: "Stormen in Nederland — live wind & regen",
+        label: "Nederland",
+        metaTitle: "Stormen in Nederland — de winderigste steden live",
+        metaDesc: "Live-windranglijst voor Nederland: de winderigste steden als Noordzeestormen over het vlakke, open land trekken, elk uur bijgewerkt.",
+        lead: (d) => d.city
+          ? `De winderigste plek in Nederland is op dit moment ${d.city} met ${round(d.value!)} km/h. Terwijl Noordzeestormen over het vlakke, open land trekken, toont deze live-ranglijst de ${d.count} winderigste steden van het land, elk uur bijgewerkt.`
+          : "Hoe stormachtig is Nederland nu — aan de kust of in het binnenland? Zodra de metingen binnen zijn, sorteert deze live-ranglijst Rotterdam, Den Haag, Amsterdam, Groningen en meer op windsnelheid.",
+      },
+    },
+  },
+  // ══ Iceland — whole-country STORM ranking (country "IS", kind storm, en+is) ══════
+  {
+    slug: "storm-iceland", kind: "storm", country: "IS", wholeCountry: true, regionSlug: "iceland", regionEn: "Iceland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Iceland — Live Wind & Rain",
+        label: "Iceland",
+        metaTitle: "Storms in Iceland — the windiest towns live",
+        metaDesc: "Live wind ranking for Iceland: the windiest towns as deep North Atlantic lows batter the coasts and highlands, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Iceland right now is ${d.city} at ${round(d.value!)} km/h. As deep North Atlantic lows batter the coasts and highlands, this live ranking lists the country's ${d.count} windiest towns, updated hourly.`
+          : "How stormy is Iceland right now — the exposed south coast or the highlands? Once readings arrive, this live ranking sorts Reykjavík, Akureyri, Vík, Höfn and more by wind speed.",
+      },
+      is: {
+        title: "Óveður á Íslandi — vindur og regn í rauntíma",
+        label: "Ísland",
+        metaTitle: "Óveður á Íslandi — hvassviðrasömustu staðirnir í rauntíma",
+        metaDesc: "Rauntíma vindröðun fyrir Ísland: hvassviðrasömustu staðirnir þegar djúpar lægðir ganga yfir strendur og hálendi, uppfært á klukkustundar fresti.",
+        lead: (d) => d.city
+          ? `Hvassasti staðurinn á Íslandi núna er ${d.city} með ${round(d.value!)} km/h. Þegar djúpar norður-atlantshafslægðir ganga yfir strendur og hálendi sýnir þessi rauntímaröðun ${d.count} hvassviðrasömustu staði landsins, uppfært á klukkustundar fresti.`
+          : "Hversu hvasst er á Íslandi núna — á suðurströndinni eða á hálendinu? Þegar mælingar berast raðar þessi rauntímaröðun Reykjavík, Akureyri, Vík, Höfn og fleirum eftir vindhraða.",
+      },
+    },
+  },
+  // ══ Norway — whole-country STORM ranking (country "NO", kind storm, en+nb) ═══════
+  {
+    slug: "storm-norway", kind: "storm", country: "NO", wholeCountry: true, regionSlug: "norway", regionEn: "Norway", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Norway — Live Wind & Rain",
+        label: "Norway",
+        metaTitle: "Storms in Norway — the windiest towns live",
+        metaDesc: "Live wind ranking for Norway: the windiest towns as Atlantic storms slam into the western coast and mountains, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Norway right now is ${d.city} at ${round(d.value!)} km/h. As Atlantic storms slam into the western coast and mountains, this live ranking lists the country's ${d.count} windiest towns, updated hourly.`
+          : "How stormy is Norway right now — the western coast or the mountains? Once readings arrive, this live ranking sorts Bergen, Ålesund, Bodø, Stavanger and more by wind speed.",
+      },
+      nb: {
+        title: "Uvær i Norge — vind og regn i sanntid",
+        label: "Norge",
+        metaTitle: "Uvær i Norge — de mest vindfulle stedene i sanntid",
+        metaDesc: "Sanntids vindrangering for Norge: de mest vindfulle stedene når atlantiske stormer treffer vestkysten og fjellene, oppdatert hver time.",
+        lead: (d) => d.city
+          ? `Det mest vindfulle stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} km/h. Når atlantiske stormer treffer vestkysten og fjellene, viser denne sanntidsrangeringen landets ${d.count} mest vindfulle steder, oppdatert hver time.`
+          : "Hvor er det mest uvær i Norge akkurat nå — på vestkysten eller i fjellet? Når målingene er inne, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger og flere etter vindstyrke.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────

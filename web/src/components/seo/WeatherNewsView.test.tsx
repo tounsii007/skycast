@@ -303,6 +303,14 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-lang="ru"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country WIND for the France storm topic and links its heat twin", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-france", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("FR", 30);
+    expect(html).toContain('data-topic="storm-france"');
+    expect(html).toContain("data-ranking");
+    expect(html).toContain("/weather-news/heatwave-france"); // storm↔heat twin cross-link in More news
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -473,5 +481,14 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const us = await weatherNewsMetadata("cold-snap-usa", "en");
     expect(Object.keys((us.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
     expect(us.title).toBe("Cold snap in the USA — the coldest cities live");
+  });
+
+  it("advertises the storm-per-country topics (France en+fr, UK en, Netherlands en+nl)", async () => {
+    const fr = await weatherNewsMetadata("storm-france", "en");
+    expect(Object.keys((fr.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "fr", "x-default"]);
+    const uk = await weatherNewsMetadata("storm-uk", "en");
+    expect(Object.keys((uk.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    const nl = await weatherNewsMetadata("storm-netherlands", "en");
+    expect(Object.keys((nl.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "nl", "x-default"]);
   });
 });
