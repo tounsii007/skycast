@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Ola de calor en Túnez — Temperaturas en directo",
+    "label": "Túnez",
+    "metaTitle": "Ola de calor en Túnez — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Túnez: las ciudades más calurosas, del litoral mediterráneo al sur sahariano, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Ahora mismo, la ciudad más calurosa de Túnez es {city}, con {value} °C. Desde el litoral mediterráneo hasta el umbral del Sahara, esta clasificación en directo recopila las {count} ciudades más calurosas del país, con actualización horaria.",
+    "leadEmpty": "¿Dónde hace más calor en Túnez ahora mismo, en el litoral o en el sur sahariano? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a Túnez, Sfax, Susa y muchas más."
+  },
+  "heatwave-qatar": {
+    "title": "Ola de calor en Catar — Temperaturas en directo",
+    "label": "Catar",
+    "metaTitle": "Ola de calor en Catar — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Catar: las ciudades más calurosas de la península del Golfo, de Doha al interior desértico, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "En estos momentos, {city} encabeza el calor en Catar con {value} °C. De Doha, en la costa del Golfo, al interior desértico, este ranking en directo reúne las {count} ciudades más calurosas del país y se actualiza cada hora.",
+    "leadEmpty": "¿Dónde aprieta más el calor en Catar, en la húmeda costa del Golfo o en el interior desértico? Cuando lleguen los datos, este ranking en directo ordenará por temperatura a Doha, Al Rayán, Al Wakra y otras."
+  },
+  "heatwave-kuwait": {
+    "title": "Ola de calor en Kuwait — Temperaturas en directo",
+    "label": "Kuwait",
+    "metaTitle": "Ola de calor en Kuwait — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Kuwait: las ciudades más calurosas en el fondo del Golfo, entre las más cálidas del planeta, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "{city} es hoy el punto más caluroso de Kuwait, con {value} °C. En el fondo del Golfo —donde los registros veraniegos figuran entre los más altos del planeta— esta clasificación en directo enumera las {count} ciudades más calurosas del país, actualizada cada hora.",
+    "leadEmpty": "¿Con qué intensidad castiga el calor a Kuwait en este momento? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a la Ciudad de Kuwait, Al Ahmadi, Hawalli y más."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Ola de calor en Arabia Saudí — Temperaturas en directo",
+    "label": "Arabia Saudí",
+    "metaTitle": "Ola de calor en Arabia Saudí — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Arabia Saudí: las ciudades más calurosas, de la costa del mar Rojo al desierto arábigo y Riad, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "El lugar más caluroso de Arabia Saudí en este momento es {city}, con {value} °C. Desde la costa del mar Rojo, cruzando el desierto arábigo hasta Riad, este ranking en vivo recoge las {count} ciudades más calurosas del reino, con refresco horario.",
+    "leadEmpty": "¿Dónde hace más calor en Arabia Saudí, en la costa del mar Rojo o en el interior desértico? Cuando lleguen los datos, este ranking ordenará por temperatura a Riad, Yeda, La Meca y otras."
+  },
+  "heatwave-bahrain": {
+    "title": "Ola de calor en Baréin — Temperaturas en directo",
+    "label": "Baréin",
+    "metaTitle": "Ola de calor en Baréin — las localidades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Baréin: las localidades más calurosas de la isla del Golfo, de Manama al sur, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "¿Dónde aprieta más el calor en Baréin? Ahora mismo en {city}, con {value} °C. En esta isla llana del Golfo, donde la humedad agrava el bochorno, la clasificación en directo lista las {count} localidades más calurosas del país y se actualiza cada hora.",
+    "leadEmpty": "¿Qué intensidad alcanza el calor en Baréin ahora mismo? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a Manama, Rifa, Muharraq y más."
+  },
+  "heatwave-morocco": {
+    "title": "Ola de calor en Marruecos — Temperaturas en directo",
+    "label": "Marruecos",
+    "metaTitle": "Ola de calor en Marruecos — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Marruecos: las ciudades más calurosas, de la costa atlántica al Atlas y el sur sahariano, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Del Atlántico a las cumbres del Atlas y de estas al sur sahariano: el punto más caluroso de Marruecos es {city}, con {value} °C. Esta clasificación en directo recopila las {count} ciudades más calurosas del país, actualizada cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Marruecos, en la costa atlántica o en las llanuras presaharianas? Cuando lleguen los datos, este ranking ordenará por temperatura a Marrakech, Casablanca, Fez y otras."
+  },
+  "heatwave-egypt": {
+    "title": "Ola de calor en Egipto — Temperaturas en directo",
+    "label": "Egipto",
+    "metaTitle": "Ola de calor en Egipto — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Egipto: las ciudades más calurosas a orillas del Nilo y en el desierto, de El Cairo a Asuán, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "A lo largo del Nilo, {city} marca el mayor calor de Egipto en este momento: {value} °C. De El Cairo hasta Asuán, entre el río y el desierto que lo rodea, este ranking en vivo enumera las {count} ciudades más calurosas del país, con actualización horaria.",
+    "leadEmpty": "¿Dónde hace más calor en Egipto, en el delta del Nilo o en el desierto meridional? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a El Cairo, Guiza, Luxor, Asuán y más."
+  },
+  "heatwave-italy": {
+    "title": "Ola de calor en Italia — Temperaturas en directo",
+    "label": "Italia",
+    "metaTitle": "Ola de calor en Italia — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Italia: las ciudades más calurosas, de la llanura del Po a Sicilia y Cerdeña, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "La localidad más calurosa de Italia ahora mismo es {city}, con {value} °C. De la sofocante llanura del Po a Sicilia y Cerdeña, esta clasificación en directo recoge las {count} ciudades más calurosas del país, actualizada cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Italia, en la llanura del Po o en las islas del sur? Cuando lleguen los datos, este ranking ordenará por temperatura a Roma, Milán, Nápoles, Palermo y otras."
+  },
+  "heatwave-spain": {
+    "title": "Ola de calor en España — Temperaturas en directo",
+    "label": "España",
+    "metaTitle": "Ola de calor en España — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de España: las ciudades más calurosas, del valle del Guadalquivir andaluz a la meseta central, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Del valle del Guadalquivir —uno de los rincones más calurosos de Europa— a la meseta central, {city} lidera hoy el calor en España con {value} °C. Este ranking en directo reúne las {count} ciudades más calurosas del país y se actualiza cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en España, en el valle del Guadalquivir andaluz o en la meseta central? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Sevilla, Córdoba, Madrid y más."
+  },
+  "heatwave-portugal": {
+    "title": "Ola de calor en Portugal — Temperaturas en directo",
+    "label": "Portugal",
+    "metaTitle": "Ola de calor en Portugal — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Portugal: las ciudades más calurosas, de las llanuras del Alentejo al Algarve y el interior, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Con {value} °C, {city} es el lugar más caluroso de Portugal en estos momentos. De las abrasadas llanuras del Alentejo al Algarve y al interior, esta clasificación en vivo lista las {count} ciudades más calurosas del país, actualizada cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Portugal, en el interior del Alentejo o en el Algarve? Cuando lleguen los datos, este ranking ordenará por temperatura a Lisboa, Évora, Beja, Faro y otras."
+  },
+  "heatwave-luxembourg": {
+    "title": "Ola de calor en Luxemburgo — Temperaturas en directo",
+    "label": "Luxemburgo",
+    "metaTitle": "Ola de calor en Luxemburgo — las localidades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Luxemburgo: las localidades más calurosas, del valle del Mosela a la capital y el Éislek, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "En el Gran Ducado, el punto más caluroso ahora mismo es {city}, con {value} °C. Del resguardado valle del Mosela a la capital y las tierras altas del Éislek, este ranking en directo recopila las {count} localidades más calurosas, con actualización horaria.",
+    "leadEmpty": "¿Dónde hace más calor en Luxemburgo, en el valle del Mosela o en la capital? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a la Ciudad de Luxemburgo, Esch-sur-Alzette, Differdange y más."
+  },
+  "heatwave-uae": {
+    "title": "Ola de calor en los Emiratos Árabes Unidos — Temperaturas en directo",
+    "label": "Emiratos Árabes Unidos",
+    "metaTitle": "Ola de calor en los Emiratos Árabes Unidos — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de los Emiratos Árabes Unidos: las ciudades más calurosas, de la costa del Golfo al interior desértico, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Ahora mismo {city} registra el mayor calor de los Emiratos Árabes Unidos: {value} °C. De la húmeda costa del Golfo al interior desértico, esta clasificación en directo enumera las {count} ciudades más calurosas del país y se refresca cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en los Emiratos Árabes Unidos, en la húmeda costa o en el interior desértico? Cuando lleguen los datos, este ranking ordenará por temperatura a Dubái, Abu Dabi, Sharjah, Al Ain y otras."
+  },
+  "heatwave-oman": {
+    "title": "Ola de calor en Omán — Temperaturas en directo",
+    "label": "Omán",
+    "metaTitle": "Ola de calor en Omán — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Omán: las ciudades más calurosas, de la costa de Batina al desierto interior y las montañas Hajar, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "El punto más caluroso de Omán en este momento es {city}, con {value} °C. De la costa de Batina al desierto interior y las montañas Hajar, este ranking en vivo recoge las {count} ciudades más calurosas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Omán, en la costa o en el desierto interior? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Mascate, Seeb, Salalah, Sohar y más."
+  },
+  "heatwave-iraq": {
+    "title": "Ola de calor en Irak — Temperaturas en directo",
+    "label": "Irak",
+    "metaTitle": "Ola de calor en Irak — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Irak: las ciudades más calurosas de la llanura mesopotámica, de Bagdad a Basora, entre las más cálidas del planeta, ordenadas por temperatura.",
+    "leadCity": "¿Qué ciudad soporta hoy más calor en Irak? {city}, con {value} °C. En la llanura mesopotámica, entre el Tigris y el Éufrates —donde Basora figura entre las urbes más calurosas del planeta—, esta clasificación en directo lista las {count} ciudades más calurosas del país, actualizada cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Irak, en Bagdad o en las llanuras meridionales de Basora? Cuando lleguen los datos, este ranking ordenará por temperatura a Bagdad, Basora, Mosul y otras."
+  },
+  "heatwave-algeria": {
+    "title": "Ola de calor en Argelia — Temperaturas en directo",
+    "label": "Argelia",
+    "metaTitle": "Ola de calor en Argelia — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Argelia: las ciudades más calurosas, de la costa mediterránea a las altas mesetas y el sur sahariano, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "De la costa mediterránea a las altas mesetas y de estas al sur sahariano, {city} encabeza el calor en Argelia con {value} °C. Este ranking en directo reúne las {count} ciudades más calurosas del país y se actualiza cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Argelia, en la costa o en el sur sahariano? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Argel, Orán, Constantina, Uargla y más."
+  },
+  "heatwave-france": {
+    "title": "Ola de calor en Francia — Temperaturas en directo",
+    "label": "Francia",
+    "metaTitle": "Ola de calor en Francia — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Francia: las ciudades más calurosas, del valle del Ródano al sur mediterráneo y el suroeste, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "En este momento, la ciudad más calurosa de Francia es {city}, con {value} °C. Del valle del Ródano al sur mediterráneo y las llanuras del suroeste, esta clasificación en vivo recopila las {count} ciudades más calurosas del país, con actualización horaria.",
+    "leadEmpty": "¿Dónde hace más calor en Francia, en el valle del Ródano o en el sur mediterráneo? Cuando lleguen los datos, este ranking ordenará por temperatura a París, Marsella, Lyon, Toulouse y otras."
+  },
+  "heatwave-greece": {
+    "title": "Ola de calor en Grecia — Temperaturas en directo",
+    "label": "Grecia",
+    "metaTitle": "Ola de calor en Grecia — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Grecia: las ciudades más calurosas, de la llanura de Tesalia a las islas del Egeo y Creta, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "{city} alcanza el mayor calor de Grecia ahora mismo, con {value} °C. De la llanura interior de Tesalia a las islas del Egeo y Creta, este ranking en directo enumera las {count} ciudades más calurosas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Grecia, en las llanuras interiores o en las islas del Egeo? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Atenas, Salónica, Larisa y más."
+  },
+  "heatwave-croatia": {
+    "title": "Ola de calor en Croacia — Temperaturas en directo",
+    "label": "Croacia",
+    "metaTitle": "Ola de calor en Croacia — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Croacia: las ciudades más calurosas, de la llanura panónica de Eslavonia a la costa dálmata, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "Ahora mismo, {city} se sitúa a la cabeza del calor en Croacia con {value} °C. De la llanura panónica de Eslavonia a la costa dálmata, esta clasificación en directo recoge las {count} ciudades más calurosas del país, con refresco horario.",
+    "leadEmpty": "¿Dónde hace más calor en Croacia, en la Eslavonia interior o en la costa dálmata? Cuando lleguen los datos, este ranking ordenará por temperatura a Zagreb, Split, Osijek y otras."
+  },
+  "heatwave-switzerland": {
+    "title": "Ola de calor en Suiza — Temperaturas en directo",
+    "label": "Suiza",
+    "metaTitle": "Ola de calor en Suiza — las ciudades más calurosas en directo",
+    "metaDesc": "Ranking de calor en directo de Suiza: las ciudades más calurosas, del Tesino al sur de los Alpes a los valles del Ródano y el Rin, ordenadas por temperatura y actualizadas cada hora.",
+    "leadCity": "El lugar más caluroso de Suiza en estos momentos es {city}, con {value} °C. Del soleado Tesino, al sur de los Alpes, a los valles del Ródano y del Rin, este ranking en vivo lista las {count} ciudades más calurosas del país, actualizado cada hora.",
+    "leadEmpty": "¿Dónde hace más calor en Suiza, en el Tesino al sur de los Alpes o en el valle del Ródano? En cuanto lleguen las lecturas, esta clasificación ordenará por temperatura a Ginebra, Zúrich, Basilea, Lugano y más."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Ola de calor en Liechtenstein — Temperaturas en directo",
+    "label": "Liechtenstein",
+    "metaTitle": "Ola de calor en Liechtenstein — Temperaturas en directo",
+    "metaDesc": "Panorama del calor en directo de Liechtenstein: cuánto sube la temperatura en el valle alpino del Rin, de Vaduz a Schaan, con actualización horaria.",
+    "leadCity": "En el abrigado valle alpino del Rin, {city} es la localidad más cálida de Liechtenstein ahora mismo, con {value} °C. Esta clasificación en directo sigue las {count} localidades más cálidas del principado, con actualización horaria.",
+    "leadEmpty": "¿Qué temperaturas alcanza el valle alpino del Rin en Liechtenstein? En cuanto lleguen las lecturas, esta clasificación en directo ordenará por temperatura a Vaduz, Schaan, Triesen y más."
+  }
+}

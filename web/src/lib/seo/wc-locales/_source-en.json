@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Heatwave in Tunisia — Live Temperatures",
+    "label": "Tunisia",
+    "metaTitle": "Heatwave in Tunisia — the hottest cities live",
+    "metaDesc": "Live heat ranking for Tunisia: the hottest cities from the Mediterranean coast to the Saharan south, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest city in Tunisia right now is {city} at {value} °C. From the Mediterranean coast to the edge of the Sahara, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Tunisia hottest right now — the coast or the Saharan south? Once readings arrive, this live ranking sorts Tunis, Sfax, Sousse and more by temperature."
+  },
+  "heatwave-qatar": {
+    "title": "Heatwave in Qatar — Live Temperatures",
+    "label": "Qatar",
+    "metaTitle": "Heatwave in Qatar — the hottest cities live",
+    "metaDesc": "Live heat ranking for Qatar: the hottest cities on the Gulf peninsula, from Doha to the desert interior, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Qatar right now is {city} at {value} °C. From Doha on the Gulf coast to the desert interior, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Qatar hottest right now — the humid Gulf coast or the desert interior? Once readings arrive, this live ranking sorts Doha, Al Rayyan, Al Wakrah and more by temperature."
+  },
+  "heatwave-kuwait": {
+    "title": "Heatwave in Kuwait — Live Temperatures",
+    "label": "Kuwait",
+    "metaTitle": "Heatwave in Kuwait — the hottest cities live",
+    "metaDesc": "Live heat ranking for Kuwait: the hottest cities at the head of the Gulf, among the hottest places on Earth, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Kuwait right now is {city} at {value} °C. At the head of the Gulf — where summer readings rank among the highest on Earth — this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "How fierce is Kuwait's heat right now? Once readings arrive, this live ranking sorts Kuwait City, Al Ahmadi, Hawalli and more by temperature."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Heatwave in Saudi Arabia — Live Temperatures",
+    "label": "Saudi Arabia",
+    "metaTitle": "Heatwave in Saudi Arabia — the hottest cities live",
+    "metaDesc": "Live heat ranking for Saudi Arabia: the hottest cities from the Red Sea coast across the Arabian desert to Riyadh, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Saudi Arabia right now is {city} at {value} °C. From the Red Sea coast across the Arabian desert to Riyadh, this live ranking lists the kingdom's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Saudi Arabia hottest right now — the Red Sea coast or the desert interior? Once readings arrive, this live ranking sorts Riyadh, Jeddah, Mecca and more by temperature."
+  },
+  "heatwave-bahrain": {
+    "title": "Heatwave in Bahrain — Live Temperatures",
+    "label": "Bahrain",
+    "metaTitle": "Heatwave in Bahrain — the hottest towns live",
+    "metaDesc": "Live heat ranking for Bahrain: the hottest towns across the Gulf island, from Manama to the south, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Bahrain right now is {city} at {value} °C. Across the low Gulf island — where humidity makes the heat bite harder — this live ranking lists the country's {count} hottest towns, updated hourly.",
+    "leadEmpty": "How intense is Bahrain's heat right now? Once readings arrive, this live ranking sorts Manama, Riffa, Muharraq and more by temperature."
+  },
+  "heatwave-morocco": {
+    "title": "Heatwave in Morocco — Live Temperatures",
+    "label": "Morocco",
+    "metaTitle": "Heatwave in Morocco — the hottest cities live",
+    "metaDesc": "Live heat ranking for Morocco: the hottest cities from the Atlantic coast across the Atlas to the Saharan south, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Morocco right now is {city} at {value} °C. From the Atlantic coast across the Atlas ranges to the Saharan south, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Morocco hottest right now — the Atlantic coast or the pre-Saharan plains? Once readings arrive, this live ranking sorts Marrakesh, Casablanca, Fès and more by temperature."
+  },
+  "heatwave-egypt": {
+    "title": "Heatwave in Egypt — Live Temperatures",
+    "label": "Egypt",
+    "metaTitle": "Heatwave in Egypt — the hottest cities live",
+    "metaDesc": "Live heat ranking for Egypt: the hottest cities along the Nile and across the desert, from Cairo to Aswan, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Egypt right now is {city} at {value} °C. Along the Nile and across the surrounding desert, from Cairo down to Aswan, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Egypt hottest right now — the Nile Delta or the southern desert? Once readings arrive, this live ranking sorts Cairo, Giza, Luxor, Aswan and more by temperature."
+  },
+  "heatwave-italy": {
+    "title": "Heatwave in Italy — Live Temperatures",
+    "label": "Italy",
+    "metaTitle": "Heatwave in Italy — the hottest cities live",
+    "metaDesc": "Live heat ranking for Italy: the hottest cities from the Po valley down to Sicily and Sardinia, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Italy right now is {city} at {value} °C. From the sultry Po valley down to Sicily and Sardinia, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Italy hottest right now — the Po valley or the southern islands? Once readings arrive, this live ranking sorts Rome, Milan, Naples, Palermo and more by temperature."
+  },
+  "heatwave-spain": {
+    "title": "Heatwave in Spain — Live Temperatures",
+    "label": "Spain",
+    "metaTitle": "Heatwave in Spain — the hottest cities live",
+    "metaDesc": "Live heat ranking for Spain: the hottest cities from the Guadalquivir basin of Andalusia to the central meseta, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Spain right now is {city} at {value} °C. From the Guadalquivir basin of Andalusia — among Europe's hottest corners — to the central meseta, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Spain hottest right now — Andalusia's Guadalquivir valley or the central plateau? Once readings arrive, this live ranking sorts Seville, Córdoba, Madrid and more by temperature."
+  },
+  "heatwave-portugal": {
+    "title": "Heatwave in Portugal — Live Temperatures",
+    "label": "Portugal",
+    "metaTitle": "Heatwave in Portugal — the hottest cities live",
+    "metaDesc": "Live heat ranking for Portugal: the hottest cities from the Alentejo plains to the Algarve and the interior, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Portugal right now is {city} at {value} °C. From the baking Alentejo plains to the Algarve and the interior, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Portugal hottest right now — the Alentejo interior or the Algarve? Once readings arrive, this live ranking sorts Lisbon, Évora, Beja, Faro and more by temperature."
+  },
+  "heatwave-luxembourg": {
+    "title": "Heatwave in Luxembourg — Live Temperatures",
+    "label": "Luxembourg",
+    "metaTitle": "Heatwave in Luxembourg — the hottest towns live",
+    "metaDesc": "Live heat ranking for Luxembourg: the hottest towns from the Moselle valley to the capital and the Éislek, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Luxembourg right now is {city} at {value} °C. From the sheltered Moselle valley to the capital and the Éislek uplands, this live ranking lists the Grand Duchy's {count} hottest towns, updated hourly.",
+    "leadEmpty": "Where is Luxembourg hottest right now — the Moselle valley or the capital? Once readings arrive, this live ranking sorts Luxembourg City, Esch-sur-Alzette, Differdange and more by temperature."
+  },
+  "heatwave-uae": {
+    "title": "Heatwave in the UAE — Live Temperatures",
+    "label": "United Arab Emirates",
+    "metaTitle": "Heatwave in the UAE — the hottest cities live",
+    "metaDesc": "Live heat ranking for the United Arab Emirates: the hottest cities from the Gulf coast to the desert interior, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in the UAE right now is {city} at {value} °C. From the humid Gulf coast to the desert interior, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is the UAE hottest right now — the humid coast or the desert interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by temperature."
+  },
+  "heatwave-oman": {
+    "title": "Heatwave in Oman — Live Temperatures",
+    "label": "Oman",
+    "metaTitle": "Heatwave in Oman — the hottest cities live",
+    "metaDesc": "Live heat ranking for Oman: the hottest cities from the Batinah coast to the interior desert and the Hajar mountains, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Oman right now is {city} at {value} °C. From the Batinah coast to the interior desert and the Hajar mountains, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Oman hottest right now — the coast or the interior desert? Once readings arrive, this live ranking sorts Muscat, Seeb, Salalah, Sohar and more by temperature."
+  },
+  "heatwave-iraq": {
+    "title": "Heatwave in Iraq — Live Temperatures",
+    "label": "Iraq",
+    "metaTitle": "Heatwave in Iraq — the hottest cities live",
+    "metaDesc": "Live heat ranking for Iraq: the hottest cities across the Mesopotamian plain, from Baghdad to Basra — among the hottest on Earth — sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Iraq right now is {city} at {value} °C. Across the Mesopotamian plain between the Tigris and Euphrates — where Basra ranks among Earth's hottest cities — this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Iraq hottest right now — Baghdad or the southern plains around Basra? Once readings arrive, this live ranking sorts Baghdad, Basra, Mosul and more by temperature."
+  },
+  "heatwave-algeria": {
+    "title": "Heatwave in Algeria — Live Temperatures",
+    "label": "Algeria",
+    "metaTitle": "Heatwave in Algeria — the hottest cities live",
+    "metaDesc": "Live heat ranking for Algeria: the hottest cities from the Mediterranean coast across the high plateaus to the Saharan south, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Algeria right now is {city} at {value} °C. From the Mediterranean coast across the high plateaus to the Saharan south, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Algeria hottest right now — the coast or the Saharan south? Once readings arrive, this live ranking sorts Algiers, Oran, Constantine, Ouargla and more by temperature."
+  },
+  "heatwave-france": {
+    "title": "Heatwave in France — Live Temperatures",
+    "label": "France",
+    "metaTitle": "Heatwave in France — the hottest cities live",
+    "metaDesc": "Live heat ranking for France: the hottest cities from the Rhône valley to the Mediterranean south and the southwest, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in France right now is {city} at {value} °C. From the Rhône valley to the Mediterranean south and the southwestern plains, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is France hottest right now — the Rhône valley or the Mediterranean south? Once readings arrive, this live ranking sorts Paris, Marseille, Lyon, Toulouse and more by temperature."
+  },
+  "heatwave-greece": {
+    "title": "Heatwave in Greece — Live Temperatures",
+    "label": "Greece",
+    "metaTitle": "Heatwave in Greece — the hottest cities live",
+    "metaDesc": "Live heat ranking for Greece: the hottest cities from the Thessaly plain to the Aegean islands and Crete, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Greece right now is {city} at {value} °C. From the inland Thessaly plain to the Aegean islands and Crete, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Greece hottest right now — the inland plains or the Aegean islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa and more by temperature."
+  },
+  "heatwave-croatia": {
+    "title": "Heatwave in Croatia — Live Temperatures",
+    "label": "Croatia",
+    "metaTitle": "Heatwave in Croatia — the hottest cities live",
+    "metaDesc": "Live heat ranking for Croatia: the hottest cities from the Pannonian plain of Slavonia to the Dalmatian coast, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Croatia right now is {city} at {value} °C. From the Pannonian plain of Slavonia to the Dalmatian coast, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Croatia hottest right now — inland Slavonia or the Dalmatian coast? Once readings arrive, this live ranking sorts Zagreb, Split, Osijek and more by temperature."
+  },
+  "heatwave-switzerland": {
+    "title": "Heatwave in Switzerland — Live Temperatures",
+    "label": "Switzerland",
+    "metaTitle": "Heatwave in Switzerland — the hottest cities live",
+    "metaDesc": "Live heat ranking for Switzerland: the hottest cities from Ticino south of the Alps to the Rhône and Rhine valleys, sorted by temperature and updated hourly.",
+    "leadCity": "The hottest place in Switzerland right now is {city} at {value} °C. From sun-baked Ticino south of the Alps to the Rhône and Rhine valleys, this live ranking lists the country's {count} hottest cities, updated hourly.",
+    "leadEmpty": "Where is Switzerland hottest right now — Ticino south of the Alps or the Rhône valley? Once readings arrive, this live ranking sorts Geneva, Zurich, Basel, Lugano and more by temperature."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Heatwave in Liechtenstein — Live Temperatures",
+    "label": "Liechtenstein",
+    "metaTitle": "Heatwave in Liechtenstein — Live Temperatures",
+    "metaDesc": "Live heat overview for Liechtenstein: how warm it gets in the Alpine Rhine valley, from Vaduz to Schaan, updated hourly.",
+    "leadCity": "The warmest place in Liechtenstein right now is {city} at {value} °C. In the sheltered Alpine Rhine valley, this live ranking tracks the principality's {count} warmest towns, updated hourly.",
+    "leadEmpty": "How warm does the Alpine Rhine valley get in Liechtenstein? Once readings arrive, this live ranking sorts Vaduz, Schaan, Triesen and more by temperature."
+  }
+}

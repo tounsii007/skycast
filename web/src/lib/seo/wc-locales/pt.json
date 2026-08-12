@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Onda de calor na Tunísia — Temperaturas em direto",
+    "label": "Tunísia",
+    "metaTitle": "Onda de calor na Tunísia — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Tunísia: as cidades mais quentes, do litoral mediterrânico ao sul saariano, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, a cidade mais quente da Tunísia é {city}, com {value} °C. Do litoral mediterrânico até à orla do Sara, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde aperta mais o calor na Tunísia agora — no litoral ou no sul saariano? Assim que chegarem os dados, este ranking em direto ordena Tunes, Sfax, Susa e outras por temperatura."
+  },
+  "heatwave-qatar": {
+    "title": "Onda de calor no Catar — Temperaturas em direto",
+    "label": "Catar",
+    "metaTitle": "Onda de calor no Catar — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Catar: as cidades mais quentes da península do Golfo, de Doha ao interior desértico, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "O ponto mais quente do Catar neste momento é {city}, com {value} °C. De Doha, na costa do Golfo, ao interior desértico, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está o Catar mais quente agora — na costa húmida do Golfo ou no interior desértico? Assim que chegarem os dados, este ranking em direto ordena Doha, Al Rayyan, Al Wakrah e outras por temperatura."
+  },
+  "heatwave-kuwait": {
+    "title": "Onda de calor no Kuwait — Temperaturas em direto",
+    "label": "Kuwait",
+    "metaTitle": "Onda de calor no Kuwait — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Kuwait: as cidades mais quentes no topo do Golfo, entre os lugares mais quentes do planeta, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "O ponto mais quente do Kuwait neste momento é {city}, com {value} °C. No topo do Golfo — onde os valores de verão figuram entre os mais altos do planeta —, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Quão implacável está o calor no Kuwait agora? Assim que chegarem os dados, este ranking em direto ordena a Cidade do Kuwait, Al Ahmadi, Hawalli e outras por temperatura."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Onda de calor na Arábia Saudita — Temperaturas em direto",
+    "label": "Arábia Saudita",
+    "metaTitle": "Onda de calor na Arábia Saudita — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Arábia Saudita: as cidades mais quentes, da costa do mar Vermelho ao deserto da Arábia até Riade, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, o lugar mais quente da Arábia Saudita é {city}, com {value} °C. Da costa do mar Vermelho, cruzando o deserto da Arábia até Riade, este ranking em direto reúne as {count} cidades mais quentes do reino, atualizado de hora a hora.",
+    "leadEmpty": "Onde está a Arábia Saudita mais quente agora — na costa do mar Vermelho ou no interior desértico? Assim que chegarem os dados, este ranking em direto ordena Riade, Jidá, Meca e outras por temperatura."
+  },
+  "heatwave-bahrain": {
+    "title": "Onda de calor no Barém — Temperaturas em direto",
+    "label": "Barém",
+    "metaTitle": "Onda de calor no Barém — as localidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Barém: as localidades mais quentes da ilha do Golfo, de Manama ao sul, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "O ponto mais quente do Barém neste momento é {city}, com {value} °C. Por toda a ilha rasa do Golfo — onde a humidade torna o calor ainda mais penoso —, este ranking em direto lista as {count} localidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Quão intenso está o calor no Barém agora? Assim que chegarem os dados, este ranking em direto ordena Manama, Riffa, Muharraq e outras por temperatura."
+  },
+  "heatwave-morocco": {
+    "title": "Onda de calor em Marrocos — Temperaturas em direto",
+    "label": "Marrocos",
+    "metaTitle": "Onda de calor em Marrocos — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em Marrocos: as cidades mais quentes, da costa atlântica através do Atlas até ao sul saariano, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em Marrocos, o lugar mais quente neste momento é {city}, com {value} °C. Da costa atlântica, cruzando as cadeias do Atlas até ao sul saariano, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde aperta mais o calor em Marrocos agora — na costa atlântica ou nas planícies pré-saarianas? Assim que chegarem os dados, este ranking em direto ordena Marraquexe, Casablanca, Fez e outras por temperatura."
+  },
+  "heatwave-egypt": {
+    "title": "Onda de calor no Egito — Temperaturas em direto",
+    "label": "Egito",
+    "metaTitle": "Onda de calor no Egito — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Egito: as cidades mais quentes ao longo do Nilo e no deserto, do Cairo a Assuão, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "No Egito, o lugar mais quente neste momento é {city}, com {value} °C. Ao longo do Nilo e pelo deserto envolvente, do Cairo até Assuão, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está o Egito mais quente agora — no delta do Nilo ou no deserto do sul? Assim que chegarem os dados, este ranking em direto ordena o Cairo, Guiza, Luxor, Assuão e outras por temperatura."
+  },
+  "heatwave-italy": {
+    "title": "Onda de calor em Itália — Temperaturas em direto",
+    "label": "Itália",
+    "metaTitle": "Onda de calor em Itália — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em Itália: as cidades mais quentes, da planície do Pó até à Sicília e à Sardenha, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em Itália, o lugar mais quente neste momento é {city}, com {value} °C. Da abafada planície do Pó até à Sicília e à Sardenha, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está Itália mais quente agora — na planície do Pó ou nas ilhas do sul? Assim que chegarem os dados, este ranking em direto ordena Roma, Milão, Nápoles, Palermo e outras por temperatura."
+  },
+  "heatwave-spain": {
+    "title": "Onda de calor em Espanha — Temperaturas em direto",
+    "label": "Espanha",
+    "metaTitle": "Onda de calor em Espanha — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em Espanha: as cidades mais quentes, do vale do Guadalquivir na Andaluzia à meseta central, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em Espanha, o lugar mais quente neste momento é {city}, com {value} °C. Do vale do Guadalquivir, na Andaluzia — um dos cantos mais quentes da Europa —, à meseta central, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está Espanha mais quente agora — no vale do Guadalquivir andaluz ou no planalto central? Assim que chegarem os dados, este ranking em direto ordena Sevilha, Córdova, Madrid e outras por temperatura."
+  },
+  "heatwave-portugal": {
+    "title": "Onda de calor em Portugal — Temperaturas em direto",
+    "label": "Portugal",
+    "metaTitle": "Onda de calor em Portugal — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em Portugal: as cidades mais quentes, das planícies do Alentejo ao Algarve e ao interior, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em Portugal, o lugar mais quente neste momento é {city}, com {value} °C. Das escaldantes planícies do Alentejo ao Algarve e ao interior, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde aperta mais o calor em Portugal agora — no interior alentejano ou no Algarve? Assim que chegarem os dados, este ranking em direto ordena Lisboa, Évora, Beja, Faro e outras por temperatura."
+  },
+  "heatwave-luxembourg": {
+    "title": "Onda de calor no Luxemburgo — Temperaturas em direto",
+    "label": "Luxemburgo",
+    "metaTitle": "Onda de calor no Luxemburgo — as localidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Luxemburgo: as localidades mais quentes, do vale do Mosela à capital e ao Éislek, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "No Luxemburgo, o lugar mais quente neste momento é {city}, com {value} °C. Do abrigado vale do Mosela à capital e às terras altas do Éislek, este ranking em direto lista as {count} localidades mais quentes do Grão-Ducado, atualizado de hora a hora.",
+    "leadEmpty": "Onde está o Luxemburgo mais quente agora — no vale do Mosela ou na capital? Assim que chegarem os dados, este ranking em direto ordena a Cidade do Luxemburgo, Esch-sur-Alzette, Differdange e outras por temperatura."
+  },
+  "heatwave-uae": {
+    "title": "Onda de calor nos Emirados Árabes Unidos — Temperaturas em direto",
+    "label": "Emirados Árabes Unidos",
+    "metaTitle": "Onda de calor nos Emirados Árabes Unidos — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto nos Emirados Árabes Unidos: as cidades mais quentes, da costa do Golfo ao interior desértico, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Nos Emirados Árabes Unidos, o lugar mais quente neste momento é {city}, com {value} °C. Da húmida costa do Golfo ao interior desértico, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde estão os Emirados mais quentes agora — na costa húmida ou no interior desértico? Assim que chegarem os dados, este ranking em direto ordena o Dubai, Abu Dhabi, Sharjah, Al Ain e outras por temperatura."
+  },
+  "heatwave-oman": {
+    "title": "Onda de calor em Omã — Temperaturas em direto",
+    "label": "Omã",
+    "metaTitle": "Onda de calor em Omã — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em Omã: as cidades mais quentes, da costa da Batina ao deserto interior e às montanhas Hajar, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em Omã, o lugar mais quente neste momento é {city}, com {value} °C. Da costa da Batina ao deserto interior e às montanhas Hajar, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está Omã mais quente agora — na costa ou no deserto interior? Assim que chegarem os dados, este ranking em direto ordena Mascate, Seeb, Salalah, Sohar e outras por temperatura."
+  },
+  "heatwave-iraq": {
+    "title": "Onda de calor no Iraque — Temperaturas em direto",
+    "label": "Iraque",
+    "metaTitle": "Onda de calor no Iraque — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto no Iraque: as cidades mais quentes da planície mesopotâmica, de Bagdade a Baçorá — entre as mais quentes do planeta —, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "O ponto mais quente do Iraque neste momento é {city}, com {value} °C. Pela planície mesopotâmica, entre o Tigre e o Eufrates — onde Baçorá figura entre as cidades mais quentes do planeta —, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde aperta mais o calor no Iraque agora — em Bagdade ou nas planícies do sul, à volta de Baçorá? Assim que chegarem os dados, este ranking em direto ordena Bagdade, Baçorá, Mossul e outras por temperatura."
+  },
+  "heatwave-algeria": {
+    "title": "Onda de calor na Argélia — Temperaturas em direto",
+    "label": "Argélia",
+    "metaTitle": "Onda de calor na Argélia — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Argélia: as cidades mais quentes, do litoral mediterrânico aos altos planaltos e ao sul saariano, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, a cidade mais quente da Argélia é {city}, com {value} °C. Do litoral mediterrânico, atravessando os altos planaltos até ao sul saariano, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está a Argélia mais quente agora — no litoral ou no sul saariano? Assim que chegarem os dados, este ranking em direto ordena Argel, Orão, Constantina, Ouargla e outras por temperatura."
+  },
+  "heatwave-france": {
+    "title": "Onda de calor em França — Temperaturas em direto",
+    "label": "França",
+    "metaTitle": "Onda de calor em França — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto em França: as cidades mais quentes, do vale do Ródano ao sul mediterrânico e ao sudoeste, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Em França, o lugar mais quente neste momento é {city}, com {value} °C. Do vale do Ródano ao sul mediterrânico e às planícies do sudoeste, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está França mais quente agora — no vale do Ródano ou no sul mediterrânico? Assim que chegarem os dados, este ranking em direto ordena Paris, Marselha, Lião, Toulouse e outras por temperatura."
+  },
+  "heatwave-greece": {
+    "title": "Onda de calor na Grécia — Temperaturas em direto",
+    "label": "Grécia",
+    "metaTitle": "Onda de calor na Grécia — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Grécia: as cidades mais quentes, da planície da Tessália às ilhas do Egeu e a Creta, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, a cidade mais quente da Grécia é {city}, com {value} °C. Da planície interior da Tessália às ilhas do Egeu e a Creta, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está a Grécia mais quente agora — nas planícies do interior ou nas ilhas do Egeu? Assim que chegarem os dados, este ranking em direto ordena Atenas, Salonica, Larissa e outras por temperatura."
+  },
+  "heatwave-croatia": {
+    "title": "Onda de calor na Croácia — Temperaturas em direto",
+    "label": "Croácia",
+    "metaTitle": "Onda de calor na Croácia — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Croácia: as cidades mais quentes, da planície panónica da Eslavónia à costa da Dalmácia, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, a cidade mais quente da Croácia é {city}, com {value} °C. Da planície panónica da Eslavónia à costa da Dalmácia, este ranking em direto lista as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está a Croácia mais quente agora — no interior da Eslavónia ou na costa da Dalmácia? Assim que chegarem os dados, este ranking em direto ordena Zagreb, Split, Osijek e outras por temperatura."
+  },
+  "heatwave-switzerland": {
+    "title": "Onda de calor na Suíça — Temperaturas em direto",
+    "label": "Suíça",
+    "metaTitle": "Onda de calor na Suíça — as cidades mais quentes em direto",
+    "metaDesc": "Ranking do calor em direto na Suíça: as cidades mais quentes, do Tessino, a sul dos Alpes, aos vales do Ródano e do Reno, ordenadas por temperatura e atualizadas de hora a hora.",
+    "leadCity": "Neste momento, a cidade mais quente da Suíça é {city}, com {value} °C. Do soalheiro Tessino, a sul dos Alpes, aos vales do Ródano e do Reno, este ranking em direto reúne as {count} cidades mais quentes do país, atualizado de hora a hora.",
+    "leadEmpty": "Onde está a Suíça mais quente agora — no Tessino, a sul dos Alpes, ou no vale do Ródano? Assim que chegarem os dados, este ranking em direto ordena Genebra, Zurique, Basileia, Lugano e outras por temperatura."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Onda de calor no Listenstaine — Temperaturas em direto",
+    "label": "Listenstaine",
+    "metaTitle": "Onda de calor no Listenstaine — Temperaturas em direto",
+    "metaDesc": "Panorama do calor em direto no Listenstaine: até onde sobe a temperatura no vale alpino do Reno, de Vaduz a Schaan, atualizado de hora a hora.",
+    "leadCity": "No Listenstaine, o lugar mais quente neste momento é {city}, com {value} °C. No abrigado vale alpino do Reno, este ranking em direto acompanha as {count} localidades mais quentes do principado, atualizado de hora a hora.",
+    "leadEmpty": "Até onde sobe a temperatura no vale alpino do Reno, no Listenstaine? Assim que chegarem os dados, este ranking em direto ordena Vaduz, Schaan, Triesen e outras por temperatura."
+  }
+}

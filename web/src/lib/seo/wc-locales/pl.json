@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Fala upałów w Tunezji — temperatury na żywo",
+    "label": "Tunezja",
+    "metaTitle": "Fala upałów w Tunezji — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Tunezji na żywo: najgorętsze miasta od wybrzeża Morza Śródziemnego po saharyjskie południe, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Obecnie najgorętsze miasto w Tunezji to {city} z temperaturą {value} °C. Od wybrzeża śródziemnomorskiego po skraj Sahary ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie jest teraz najgoręcej w Tunezji — na wybrzeżu czy na saharyjskim południu? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Tunis, Sfax, Susę i inne miasta według temperatury."
+  },
+  "heatwave-qatar": {
+    "title": "Fala upałów w Katarze — temperatury na żywo",
+    "label": "Katar",
+    "metaTitle": "Fala upałów w Katarze — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Katarze na żywo: najgorętsze miasta półwyspu nad Zatoką Perską, od Ad-Dauhy po pustynne wnętrze, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "W tej chwili najgoręcej w Katarze jest tam, gdzie prowadzi {city} z odczytem {value} °C. Od Ad-Dauhy nad Zatoką Perską po pustynne wnętrze kraju ten ranking na żywo zestawia {count} najgorętszych miast, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Katarze jest teraz najgoręcej — na parnym wybrzeżu Zatoki Perskiej czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Ad-Dauhę, Ar-Rajjan, Al-Wakrę i inne miasta według temperatury."
+  },
+  "heatwave-kuwait": {
+    "title": "Fala upałów w Kuwejcie — temperatury na żywo",
+    "label": "Kuwejt",
+    "metaTitle": "Fala upałów w Kuwejcie — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Kuwejcie na żywo: najgorętsze miasta u szczytu Zatoki Perskiej, jedne z najgorętszych miejsc na Ziemi, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgorętszym miejscem w Kuwejcie jest w tej chwili {city} z temperaturą {value} °C. U szczytu Zatoki Perskiej — gdzie letnie odczyty należą do najwyższych na Ziemi — ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Jak dotkliwy jest teraz upał w Kuwejcie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Kuwejt, Al-Ahmadi, Hawalli i inne miasta według temperatury."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Fala upałów w Arabii Saudyjskiej — temperatury na żywo",
+    "label": "Arabia Saudyjska",
+    "metaTitle": "Fala upałów w Arabii Saudyjskiej — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Arabii Saudyjskiej na żywo: najgorętsze miasta od wybrzeża Morza Czerwonego przez pustynię arabską po Rijad, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgoręcej w Arabii Saudyjskiej jest obecnie w mieście {city}, gdzie termometry wskazują {value} °C. Od wybrzeża Morza Czerwonego przez pustynię arabską po Rijad ten ranking na żywo zestawia {count} najgorętszych miast królestwa, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Arabii Saudyjskiej jest teraz najgoręcej — nad Morzem Czerwonym czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Rijad, Dżuddę, Mekkę i inne miasta według temperatury."
+  },
+  "heatwave-bahrain": {
+    "title": "Fala upałów w Bahrajnie — temperatury na żywo",
+    "label": "Bahrajn",
+    "metaTitle": "Fala upałów w Bahrajnie — najgorętsze miejscowości na żywo",
+    "metaDesc": "Ranking upałów w Bahrajnie na żywo: najgorętsze miejscowości wyspy nad Zatoką Perską, od Manamy po południe, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najcieplejszym punktem Bahrajnu jest teraz {city} z wynikiem {value} °C. Na niskiej wyspie nad Zatoką Perską — gdzie wilgoć czyni upał jeszcze dotkliwszym — ten ranking na żywo zestawia {count} najgorętszych miejscowości kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Jak intensywny jest teraz upał w Bahrajnie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Manamę, Ar-Rifę, Al-Muharrak i inne miejscowości według temperatury."
+  },
+  "heatwave-morocco": {
+    "title": "Fala upałów w Maroku — temperatury na żywo",
+    "label": "Maroko",
+    "metaTitle": "Fala upałów w Maroku — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Maroku na żywo: najgorętsze miasta od wybrzeża Atlantyku przez Atlas po saharyjskie południe, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Aktualnie najgorętsze miasto Maroka to {city} z temperaturą {value} °C. Od wybrzeża Atlantyku przez pasma Atlasu po saharyjskie południe ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Maroku jest teraz najgoręcej — na wybrzeżu Atlantyku czy na przedsaharyjskich równinach? Gdy napłyną pomiary, ten ranking na żywo uszereguje Marrakesz, Casablankę, Fez i inne miasta według temperatury."
+  },
+  "heatwave-egypt": {
+    "title": "Fala upałów w Egipcie — temperatury na żywo",
+    "label": "Egipt",
+    "metaTitle": "Fala upałów w Egipcie — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Egipcie na żywo: najgorętsze miasta wzdłuż Nilu i na pustyni, od Kairu po Asuan, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "W tej chwili najgoręcej w Egipcie notuje {city} — {value} °C. Wzdłuż Nilu i na okalającej go pustyni, od Kairu aż po Asuan, ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Egipcie jest teraz najgoręcej — w delcie Nilu czy na południowej pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Kair, Gizę, Luksor, Asuan i inne miasta według temperatury."
+  },
+  "heatwave-italy": {
+    "title": "Fala upałów we Włoszech — temperatury na żywo",
+    "label": "Włochy",
+    "metaTitle": "Fala upałów we Włoszech — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów we Włoszech na żywo: najgorętsze miasta od Niziny Padańskiej po Sycylię i Sardynię, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgorętszym miejscem we Włoszech jest w tej chwili {city} z temperaturą {value} °C. Od dusznej Niziny Padańskiej po Sycylię i Sardynię ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie we Włoszech jest teraz najgoręcej — na Nizinie Padańskiej czy na południowych wyspach? Gdy napłyną pomiary, ten ranking na żywo uszereguje Rzym, Mediolan, Neapol, Palermo i inne miasta według temperatury."
+  },
+  "heatwave-spain": {
+    "title": "Fala upałów w Hiszpanii — temperatury na żywo",
+    "label": "Hiszpania",
+    "metaTitle": "Fala upałów w Hiszpanii — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Hiszpanii na żywo: najgorętsze miasta od doliny Gwadalkiwiru w Andaluzji po centralną mesetę, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgoręcej w Hiszpanii jest obecnie w mieście {city}, które osiąga {value} °C. Od doliny Gwadalkiwiru w Andaluzji — jednego z najgorętszych zakątków Europy — po centralną mesetę ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Hiszpanii jest teraz najgoręcej — w andaluzyjskiej dolinie Gwadalkiwiru czy na centralnym płaskowyżu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Sewillę, Kordobę, Madryt i inne miasta według temperatury."
+  },
+  "heatwave-portugal": {
+    "title": "Fala upałów w Portugalii — temperatury na żywo",
+    "label": "Portugalia",
+    "metaTitle": "Fala upałów w Portugalii — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Portugalii na żywo: najgorętsze miasta od równin Alentejo po Algarve i interior, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Aktualnie najgorętszym miastem Portugalii jest {city} z odczytem {value} °C. Od rozpalonych równin Alentejo po Algarve i głąb kraju ten ranking na żywo zestawia {count} najgorętszych miast, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Portugalii jest teraz najgoręcej — w głębi Alentejo czy na Algarve? Gdy napłyną pomiary, ten ranking na żywo uszereguje Lizbonę, Évorę, Beję, Faro i inne miasta według temperatury."
+  },
+  "heatwave-luxembourg": {
+    "title": "Fala upałów w Luksemburgu — temperatury na żywo",
+    "label": "Luksemburg",
+    "metaTitle": "Fala upałów w Luksemburgu — najgorętsze miejscowości na żywo",
+    "metaDesc": "Ranking upałów w Luksemburgu na żywo: najgorętsze miejscowości od doliny Mozeli po stolicę i Éislek, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najcieplej w Luksemburgu jest w tej chwili w miejscowości {city}, gdzie termometr wskazuje {value} °C. Od osłoniętej doliny Mozeli po stolicę i wyżynę Éislek ten ranking na żywo zestawia {count} najgorętszych miejscowości Wielkiego Księstwa, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Luksemburgu jest teraz najgoręcej — w dolinie Mozeli czy w stolicy? Gdy napłyną pomiary, ten ranking na żywo uszereguje Luksemburg, Esch-sur-Alzette, Differdange i inne miejscowości według temperatury."
+  },
+  "heatwave-uae": {
+    "title": "Fala upałów w Zjednoczonych Emiratach Arabskich — temperatury na żywo",
+    "label": "Zjednoczone Emiraty Arabskie",
+    "metaTitle": "Fala upałów w Zjednoczonych Emiratach Arabskich — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Zjednoczonych Emiratach Arabskich na żywo: najgorętsze miasta od wybrzeża Zatoki Perskiej po pustynne wnętrze, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgorętszym miejscem w Emiratach jest obecnie {city} z temperaturą {value} °C. Od wilgotnego wybrzeża Zatoki Perskiej po pustynne wnętrze ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Emiratach jest teraz najgoręcej — na wilgotnym wybrzeżu czy w głębi pustyni? Gdy napłyną pomiary, ten ranking na żywo uszereguje Dubaj, Abu Zabi, Szardżę, Al-Ajn i inne miasta według temperatury."
+  },
+  "heatwave-oman": {
+    "title": "Fala upałów w Omanie — temperatury na żywo",
+    "label": "Oman",
+    "metaTitle": "Fala upałów w Omanie — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Omanie na żywo: najgorętsze miasta od wybrzeża Al-Batina po pustynne wnętrze i góry Al-Hadżar, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "W tej chwili najgoręcej w Omanie jest w mieście {city}, które notuje {value} °C. Od wybrzeża Al-Batina po pustynne wnętrze i góry Al-Hadżar ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Omanie jest teraz najgoręcej — na wybrzeżu czy na pustyni w głębi kraju? Gdy napłyną pomiary, ten ranking na żywo uszereguje Maskat, As-Sib, Salalę, Suhar i inne miasta według temperatury."
+  },
+  "heatwave-iraq": {
+    "title": "Fala upałów w Iraku — temperatury na żywo",
+    "label": "Irak",
+    "metaTitle": "Fala upałów w Iraku — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Iraku na żywo: najgorętsze miasta Niziny Mezopotamskiej, od Bagdadu po Basrę — jedne z najgorętszych na Ziemi — uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgorętszym miejscem w Iraku jest obecnie {city} z temperaturą {value} °C. Na Nizinie Mezopotamskiej między Tygrysem a Eufratem — gdzie Basra należy do najgorętszych miast Ziemi — ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Iraku jest teraz najgoręcej — w Bagdadzie czy na południowych równinach wokół Basry? Gdy napłyną pomiary, ten ranking na żywo uszereguje Bagdad, Basrę, Mosul i inne miasta według temperatury."
+  },
+  "heatwave-algeria": {
+    "title": "Fala upałów w Algierii — temperatury na żywo",
+    "label": "Algieria",
+    "metaTitle": "Fala upałów w Algierii — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Algierii na żywo: najgorętsze miasta od wybrzeża Morza Śródziemnego przez wysokie płaskowyże po saharyjskie południe, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Aktualnie najgoręcej w Algierii jest tam, gdzie prowadzi {city} z odczytem {value} °C. Od wybrzeża śródziemnomorskiego przez wysokie płaskowyże po saharyjskie południe ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Algierii jest teraz najgoręcej — na wybrzeżu czy na saharyjskim południu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Algier, Oran, Konstantynę, Warglę i inne miasta według temperatury."
+  },
+  "heatwave-france": {
+    "title": "Fala upałów we Francji — temperatury na żywo",
+    "label": "Francja",
+    "metaTitle": "Fala upałów we Francji — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów we Francji na żywo: najgorętsze miasta od doliny Rodanu po śródziemnomorskie południe i południowy zachód, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgorętszym miastem Francji jest w tej chwili {city} z temperaturą {value} °C. Od doliny Rodanu po śródziemnomorskie południe i równiny południowego zachodu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie we Francji jest teraz najgoręcej — w dolinie Rodanu czy na śródziemnomorskim południu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Paryż, Marsylię, Lyon, Tuluzę i inne miasta według temperatury."
+  },
+  "heatwave-greece": {
+    "title": "Fala upałów w Grecji — temperatury na żywo",
+    "label": "Grecja",
+    "metaTitle": "Fala upałów w Grecji — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Grecji na żywo: najgorętsze miasta od równiny Tesalii po wyspy Morza Egejskiego i Kretę, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Obecnie najgorętsze miasto w Grecji to {city} z temperaturą {value} °C. Od śródlądowej równiny Tesalii po wyspy Morza Egejskiego i Kretę ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Grecji jest teraz najgoręcej — na śródlądowych równinach czy na wyspach Morza Egejskiego? Gdy napłyną pomiary, ten ranking na żywo uszereguje Ateny, Saloniki, Larisę i inne miasta według temperatury."
+  },
+  "heatwave-croatia": {
+    "title": "Fala upałów w Chorwacji — temperatury na żywo",
+    "label": "Chorwacja",
+    "metaTitle": "Fala upałów w Chorwacji — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Chorwacji na żywo: najgorętsze miasta od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najgoręcej w Chorwacji jest teraz w mieście {city}, które osiąga {value} °C. Od Niziny Panońskiej w Slawonii po wybrzeże Dalmacji ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Chorwacji jest teraz najgoręcej — w śródlądowej Slawonii czy na wybrzeżu Dalmacji? Gdy napłyną pomiary, ten ranking na żywo uszereguje Zagrzeb, Split, Osijek i inne miasta według temperatury."
+  },
+  "heatwave-switzerland": {
+    "title": "Fala upałów w Szwajcarii — temperatury na żywo",
+    "label": "Szwajcaria",
+    "metaTitle": "Fala upałów w Szwajcarii — najgorętsze miasta na żywo",
+    "metaDesc": "Ranking upałów w Szwajcarii na żywo: najgorętsze miasta od Ticino na południe od Alp po doliny Rodanu i Renu, uszeregowane według temperatury i aktualizowane co godzinę.",
+    "leadCity": "Najcieplejszym miejscem Szwajcarii jest w tej chwili {city} z temperaturą {value} °C. Od skąpanego w słońcu Ticino na południe od Alp po doliny Rodanu i Renu ten ranking na żywo zestawia {count} najgorętszych miast kraju, aktualizowany co godzinę.",
+    "leadEmpty": "Gdzie w Szwajcarii jest teraz najgoręcej — w Ticino na południe od Alp czy w dolinie Rodanu? Gdy napłyną pomiary, ten ranking na żywo uszereguje Genewę, Zurych, Bazyleę, Lugano i inne miasta według temperatury."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Fala upałów w Liechtensteinie — temperatury na żywo",
+    "label": "Liechtenstein",
+    "metaTitle": "Fala upałów w Liechtensteinie — temperatury na żywo",
+    "metaDesc": "Przegląd upałów w Liechtensteinie na żywo: jak ciepło robi się w alpejskiej dolinie Renu, od Vaduz po Schaan, aktualizowany co godzinę.",
+    "leadCity": "Najcieplejszym punktem Liechtensteinu jest obecnie {city} z odczytem {value} °C. W osłoniętej alpejskiej dolinie Renu ten ranking na żywo śledzi {count} najcieplejszych miejscowości księstwa, aktualizowany co godzinę.",
+    "leadEmpty": "Jak ciepło robi się w alpejskiej dolinie Renu w Liechtensteinie? Gdy tylko napłyną pomiary, ten ranking na żywo uszereguje Vaduz, Schaan, Triesen i inne miejscowości według temperatury."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Hittegolf in Tunesië — Live temperaturen",
+    "label": "Tunesië",
+    "metaTitle": "Hittegolf in Tunesië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Tunesië: de heetste steden van de Middellandse Zeekust tot het Saharagebied in het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste stad van Tunesië is op dit moment {city} met {value} °C. Van de Middellandse Zeekust tot de rand van de Sahara zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Tunesië — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Tunis, Sfax, Sousse en meer op temperatuur."
+  },
+  "heatwave-qatar": {
+    "title": "Hittegolf in Qatar — Live temperaturen",
+    "label": "Qatar",
+    "metaTitle": "Hittegolf in Qatar — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Qatar: de heetste steden op het Golfschiereiland, van Doha tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Qatar is nu {city} met {value} °C. Van Doha aan de Golfkust tot diep in het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Qatar — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Doha, Al Rayyan, Al Wakrah en meer op temperatuur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hittegolf in Koeweit — Live temperaturen",
+    "label": "Koeweit",
+    "metaTitle": "Hittegolf in Koeweit — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Koeweit: de heetste steden aan de kop van de Perzische Golf, tot de heetste plekken op aarde, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Koeweit is nu {city} met {value} °C. Aan de kop van de Perzische Golf — waar de zomermetingen tot de hoogste ter wereld behoren — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe meedogenloos is de hitte in Koeweit op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Koeweit-Stad, Al Ahmadi, Hawalli en meer op temperatuur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hittegolf in Saoedi-Arabië — Live temperaturen",
+    "label": "Saoedi-Arabië",
+    "metaTitle": "Hittegolf in Saoedi-Arabië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Saoedi-Arabië: de heetste steden van de Rode Zeekust dwars door de Arabische woestijn naar Riyad, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Saoedi-Arabië is nu {city} met {value} °C. Van de Rode Zeekust dwars door de Arabische woestijn tot aan Riyad zet dit live klassement de {count} heetste steden van het koninkrijk op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Saoedi-Arabië — aan de Rode Zeekust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Riyad, Jeddah, Mekka en meer op temperatuur."
+  },
+  "heatwave-bahrain": {
+    "title": "Hittegolf in Bahrein — Live temperaturen",
+    "label": "Bahrein",
+    "metaTitle": "Hittegolf in Bahrein — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Bahrein: de heetste plaatsen op het Golfeiland, van Manama tot het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Bahrein is nu {city} met {value} °C. Over het lage Golfeiland — waar de vochtigheid de hitte extra laat bijten — zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe intens is de hitte in Bahrein op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Manama, Riffa, Muharraq en meer op temperatuur."
+  },
+  "heatwave-morocco": {
+    "title": "Hittegolf in Marokko — Live temperaturen",
+    "label": "Marokko",
+    "metaTitle": "Hittegolf in Marokko — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Marokko: de heetste steden van de Atlantische kust over de Atlas tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Marokko is nu {city} met {value} °C. Van de Atlantische kust over de Atlasgebergten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Marokko — aan de Atlantische kust of op de pre-Sahara-vlakten? Zodra de metingen binnenkomen, rangschikt dit live klassement Marrakech, Casablanca, Fez en meer op temperatuur."
+  },
+  "heatwave-egypt": {
+    "title": "Hittegolf in Egypte — Live temperaturen",
+    "label": "Egypte",
+    "metaTitle": "Hittegolf in Egypte — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Egypte: de heetste steden langs de Nijl en door de woestijn, van Caïro tot Aswan, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Egypte is nu {city} met {value} °C. Langs de Nijl en door de omringende woestijn, van Caïro tot Aswan in het zuiden, zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Egypte — in de Nijldelta of in de zuidelijke woestijn? Zodra de metingen binnenkomen, rangschikt dit live klassement Caïro, Gizeh, Luxor, Aswan en meer op temperatuur."
+  },
+  "heatwave-italy": {
+    "title": "Hittegolf in Italië — Live temperaturen",
+    "label": "Italië",
+    "metaTitle": "Hittegolf in Italië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Italië: de heetste steden van de Povlakte tot Sicilië en Sardinië, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Italië is nu {city} met {value} °C. Van de drukkende Povlakte tot Sicilië en Sardinië zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Italië — in de Povlakte of op de zuidelijke eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Rome, Milaan, Napels, Palermo en meer op temperatuur."
+  },
+  "heatwave-spain": {
+    "title": "Hittegolf in Spanje — Live temperaturen",
+    "label": "Spanje",
+    "metaTitle": "Hittegolf in Spanje — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Spanje: de heetste steden van het dal van de Guadalquivir in Andalusië tot de centrale meseta, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Spanje is nu {city} met {value} °C. Van het dal van de Guadalquivir in Andalusië — een van de heetste uithoeken van Europa — tot de centrale meseta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Spanje — in het dal van de Guadalquivir in Andalusië of op de centrale hoogvlakte? Zodra de metingen binnenkomen, rangschikt dit live klassement Sevilla, Córdoba, Madrid en meer op temperatuur."
+  },
+  "heatwave-portugal": {
+    "title": "Hittegolf in Portugal — Live temperaturen",
+    "label": "Portugal",
+    "metaTitle": "Hittegolf in Portugal — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Portugal: de heetste steden van de Alentejo-vlakten tot de Algarve en het binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Portugal is nu {city} met {value} °C. Van de gloeiende Alentejo-vlakten tot de Algarve en het binnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Portugal — in het Alentejo-binnenland of in de Algarve? Zodra de metingen binnenkomen, rangschikt dit live klassement Lissabon, Évora, Beja, Faro en meer op temperatuur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hittegolf in Luxemburg — Live temperaturen",
+    "label": "Luxemburg",
+    "metaTitle": "Hittegolf in Luxemburg — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Luxemburg: de heetste plaatsen van het Moezeldal tot de hoofdstad en de Éislek, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Luxemburg is nu {city} met {value} °C. Van het beschutte Moezeldal tot de hoofdstad en het Éislek-heuvelland zet dit live klassement de {count} heetste plaatsen van het groothertogdom op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Luxemburg — in het Moezeldal of in de hoofdstad? Zodra de metingen binnenkomen, rangschikt dit live klassement Luxemburg-Stad, Esch-sur-Alzette, Differdange en meer op temperatuur."
+  },
+  "heatwave-uae": {
+    "title": "Hittegolf in de Verenigde Arabische Emiraten — Live temperaturen",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Hittegolf in de Verenigde Arabische Emiraten — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor de Verenigde Arabische Emiraten: de heetste steden van de Golfkust tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in de Verenigde Arabische Emiraten is nu {city} met {value} °C. Van de vochtige Golfkust tot het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in de Emiraten — aan de vochtige kust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Dubai, Abu Dhabi, Sharjah, Al Ain en meer op temperatuur."
+  },
+  "heatwave-oman": {
+    "title": "Hittegolf in Oman — Live temperaturen",
+    "label": "Oman",
+    "metaTitle": "Hittegolf in Oman — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Oman: de heetste steden van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Oman is nu {city} met {value} °C. Van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Oman — aan de kust of in de binnenlandse woestijn? Zodra de metingen binnenkomen, rangschikt dit live klassement Muscat, Seeb, Salalah, Sohar en meer op temperatuur."
+  },
+  "heatwave-iraq": {
+    "title": "Hittegolf in Irak — Live temperaturen",
+    "label": "Irak",
+    "metaTitle": "Hittegolf in Irak — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Irak: de heetste steden op de Mesopotamische vlakte, van Bagdad tot Basra — tot de heetste op aarde — gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Irak is nu {city} met {value} °C. Op de Mesopotamische vlakte tussen de Tigris en de Eufraat — waar Basra tot de heetste steden ter wereld behoort — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Irak — in Bagdad of op de zuidelijke vlakten rond Basra? Zodra de metingen binnenkomen, rangschikt dit live klassement Bagdad, Basra, Mosul en meer op temperatuur."
+  },
+  "heatwave-algeria": {
+    "title": "Hittegolf in Algerije — Live temperaturen",
+    "label": "Algerije",
+    "metaTitle": "Hittegolf in Algerije — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Algerije: de heetste steden van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Algerije is nu {city} met {value} °C. Van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Algerije — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Algiers, Oran, Constantine, Ouargla en meer op temperatuur."
+  },
+  "heatwave-france": {
+    "title": "Hittegolf in Frankrijk — Live temperaturen",
+    "label": "Frankrijk",
+    "metaTitle": "Hittegolf in Frankrijk — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Frankrijk: de heetste steden van het Rhônedal tot het mediterrane zuiden en het zuidwesten, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Frankrijk is nu {city} met {value} °C. Van het Rhônedal tot het mediterrane zuiden en de zuidwestelijke vlakten zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Frankrijk — in het Rhônedal of in het mediterrane zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Parijs, Marseille, Lyon, Toulouse en meer op temperatuur."
+  },
+  "heatwave-greece": {
+    "title": "Hittegolf in Griekenland — Live temperaturen",
+    "label": "Griekenland",
+    "metaTitle": "Hittegolf in Griekenland — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Griekenland: de heetste steden van de vlakte van Thessalië tot de Egeïsche eilanden en Kreta, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Griekenland is nu {city} met {value} °C. Van de binnenlandse vlakte van Thessalië tot de Egeïsche eilanden en Kreta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Griekenland — op de binnenlandse vlakten of op de Egeïsche eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Athene, Thessaloniki, Larissa en meer op temperatuur."
+  },
+  "heatwave-croatia": {
+    "title": "Hittegolf in Kroatië — Live temperaturen",
+    "label": "Kroatië",
+    "metaTitle": "Hittegolf in Kroatië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Kroatië: de heetste steden van de Pannonische vlakte van Slavonië tot de Dalmatische kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Kroatië is nu {city} met {value} °C. Van de Pannonische vlakte van Slavonië tot de Dalmatische kust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Kroatië — in het Slavonische binnenland of aan de Dalmatische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Zagreb, Split, Osijek en meer op temperatuur."
+  },
+  "heatwave-switzerland": {
+    "title": "Hittegolf in Zwitserland — Live temperaturen",
+    "label": "Zwitserland",
+    "metaTitle": "Hittegolf in Zwitserland — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Zwitserland: de heetste steden van Ticino ten zuiden van de Alpen tot de Rhône- en Rijndalen, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Zwitserland is nu {city} met {value} °C. Van het zonovergoten Ticino ten zuiden van de Alpen tot de Rhône- en Rijndalen zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Zwitserland — in Ticino ten zuiden van de Alpen of in het Rhônedal? Zodra de metingen binnenkomen, rangschikt dit live klassement Genève, Zürich, Bazel, Lugano en meer op temperatuur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hittegolf in Liechtenstein — Live temperaturen",
+    "label": "Liechtenstein",
+    "metaTitle": "Hittegolf in Liechtenstein — Live temperaturen",
+    "metaDesc": "Live hitteoverzicht voor Liechtenstein: hoe warm het wordt in het Alpine Rijndal, van Vaduz tot Schaan, elk uur bijgewerkt.",
+    "leadCity": "De warmste plek in Liechtenstein is nu {city} met {value} °C. In het beschutte Alpine Rijndal volgt dit live klassement de {count} warmste plaatsen van het vorstendom, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe warm wordt het in het Alpine Rijndal van Liechtenstein? Zodra de metingen binnenkomen, rangschikt dit live klassement Vaduz, Schaan, Triesen en meer op temperatuur."
+  }
+}

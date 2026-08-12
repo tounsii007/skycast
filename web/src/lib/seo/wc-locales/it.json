@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Ondata di caldo in Tunisia — Temperature in diretta",
+    "label": "Tunisia",
+    "metaTitle": "Ondata di caldo in Tunisia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Tunisia: le città più roventi dalla costa mediterranea al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda della Tunisia è {city}, con {value} °C. Dalla costa mediterranea alle soglie del Sahara, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Tunisia, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Tunisi, Sfax, Sousse e altre città per temperatura."
+  },
+  "heatwave-qatar": {
+    "title": "Ondata di caldo in Qatar — Temperature in diretta",
+    "label": "Qatar",
+    "metaTitle": "Ondata di caldo in Qatar — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Qatar: le città più roventi della penisola sul Golfo, da Doha all'entroterra desertico, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Al vertice del caldo in Qatar in questo istante c'è {city}, che segna {value} °C. Da Doha, affacciata sul Golfo, fino all'interno desertico, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove si registra il caldo maggiore in Qatar in questo momento, sull'umida costa del Golfo o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Doha, Al Rayyan, Al Wakrah e altre località per temperatura."
+  },
+  "heatwave-kuwait": {
+    "title": "Ondata di caldo in Kuwait — Temperature in diretta",
+    "label": "Kuwait",
+    "metaTitle": "Ondata di caldo in Kuwait — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Kuwait: le città più roventi in fondo al Golfo, tra i luoghi più caldi della Terra, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente del Kuwait in questo momento è {city}, con {value} °C. In fondo al Golfo, dove d'estate si toccano tra i valori più alti del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è feroce il caldo in Kuwait proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Kuwait City, Al Ahmadi, Hawalli e altre città per temperatura."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Ondata di caldo in Arabia Saudita — Temperature in diretta",
+    "label": "Arabia Saudita",
+    "metaTitle": "Ondata di caldo in Arabia Saudita — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Arabia Saudita: le città più roventi dalla costa del Mar Rosso, attraverso il deserto arabico, fino a Riad, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente dell'Arabia Saudita in questo momento è {city}, con {value} °C. Dalla costa del Mar Rosso, attraverso il deserto arabico fino a Riad, questa classifica in diretta elenca le {count} città più calde del regno, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Arabia Saudita, sulla costa del Mar Rosso o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Riad, Gedda, La Mecca e altre città per temperatura."
+  },
+  "heatwave-bahrain": {
+    "title": "Ondata di caldo in Bahrein — Temperature in diretta",
+    "label": "Bahrein",
+    "metaTitle": "Ondata di caldo in Bahrein — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Bahrein: le località più roventi dell'isola del Golfo, da Manama al sud, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo istante il punto più caldo del Bahrein è {city}, con {value} °C. Sulla bassa isola del Golfo, dove l'umidità rende il caldo ancora più mordace, questa classifica in diretta elenca le {count} località più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Quanto è intenso il caldo in Bahrein proprio ora? Appena arrivano i dati, questa classifica in diretta ordina Manama, Riffa, Muharraq e altre località per temperatura."
+  },
+  "heatwave-morocco": {
+    "title": "Ondata di caldo in Marocco — Temperature in diretta",
+    "label": "Marocco",
+    "metaTitle": "Ondata di caldo in Marocco — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Marocco: le città più roventi dalla costa atlantica, oltre l'Atlante, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Guida la classifica del caldo in Marocco {city}, che in questo momento segna {value} °C. Dalla costa atlantica, oltre le catene dell'Atlante, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Marocco, sulla costa atlantica o nelle pianure pre-sahariane? Appena arrivano i dati, questa classifica in diretta ordina Marrakech, Casablanca, Fès e altre città per temperatura."
+  },
+  "heatwave-egypt": {
+    "title": "Ondata di caldo in Egitto — Temperature in diretta",
+    "label": "Egitto",
+    "metaTitle": "Ondata di caldo in Egitto — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Egitto: le città più roventi lungo il Nilo e nel deserto, dal Cairo ad Assuan, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In cima al caldo in Egitto svetta ora {city}, con {value} °C. Lungo il Nilo e nel deserto circostante, dal Cairo fino ad Assuan, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Egitto, nel Delta del Nilo o nel deserto meridionale? Appena arrivano i dati, questa classifica in diretta ordina Il Cairo, Giza, Luxor, Assuan e altre città per temperatura."
+  },
+  "heatwave-italy": {
+    "title": "Ondata di caldo in Italia — Temperature in diretta",
+    "label": "Italia",
+    "metaTitle": "Ondata di caldo in Italia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Italia: le città più roventi dalla Pianura Padana fino a Sicilia e Sardegna, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda d'Italia è {city}, con {value} °C. Dall'afosa Pianura Padana giù fino a Sicilia e Sardegna, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Italia, nella Pianura Padana o nelle isole del Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Milano, Napoli, Palermo e altre città per temperatura."
+  },
+  "heatwave-spain": {
+    "title": "Ondata di caldo in Spagna — Temperature in diretta",
+    "label": "Spagna",
+    "metaTitle": "Ondata di caldo in Spagna — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Spagna: le città più roventi dalla valle del Guadalquivir in Andalusia all'altopiano centrale, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La città più calda della Spagna in questo momento è {city}, con {value} °C. Dalla valle del Guadalquivir in Andalusia — tra gli angoli più roventi d'Europa — fino all'altopiano centrale, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Spagna, nella valle del Guadalquivir in Andalusia o sull'altopiano centrale? Appena arrivano i dati, questa classifica in diretta ordina Siviglia, Cordova, Madrid e altre città per temperatura."
+  },
+  "heatwave-portugal": {
+    "title": "Ondata di caldo in Portogallo — Temperature in diretta",
+    "label": "Portogallo",
+    "metaTitle": "Ondata di caldo in Portogallo — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Portogallo: le città più roventi dalle piane dell'Alentejo all'Algarve e all'entroterra, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Al comando del caldo in Portogallo c'è ora {city}, con {value} °C. Dalle roventi piane dell'Alentejo fino all'Algarve e all'entroterra, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Portogallo, nell'entroterra dell'Alentejo o in Algarve? Appena arrivano i dati, questa classifica in diretta ordina Lisbona, Évora, Beja, Faro e altre città per temperatura."
+  },
+  "heatwave-luxembourg": {
+    "title": "Ondata di caldo in Lussemburgo — Temperature in diretta",
+    "label": "Lussemburgo",
+    "metaTitle": "Ondata di caldo in Lussemburgo — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per il Lussemburgo: le località più calde dalla valle della Mosella alla capitale e all'Éislek, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento il punto più caldo del Lussemburgo è {city}, con {value} °C. Dalla riparata valle della Mosella alla capitale e agli altipiani dell'Éislek, questa classifica in diretta elenca le {count} località più calde del Granducato, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Lussemburgo, nella valle della Mosella o nella capitale? Appena arrivano i dati, questa classifica in diretta ordina Lussemburgo, Esch-sur-Alzette, Differdange e altre località per temperatura."
+  },
+  "heatwave-uae": {
+    "title": "Ondata di caldo negli Emirati Arabi Uniti — Temperature in diretta",
+    "label": "Emirati Arabi Uniti",
+    "metaTitle": "Ondata di caldo negli Emirati Arabi Uniti — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per gli Emirati Arabi Uniti: le città più roventi dalla costa del Golfo al deserto interno, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente degli Emirati Arabi Uniti in questo momento è {city}, con {value} °C. Dall'umida costa del Golfo al deserto interno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso negli Emirati Arabi Uniti, sull'umida costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Dubai, Abu Dhabi, Sharjah, Al Ain e altre città per temperatura."
+  },
+  "heatwave-oman": {
+    "title": "Ondata di caldo in Oman — Temperature in diretta",
+    "label": "Oman",
+    "metaTitle": "Ondata di caldo in Oman — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Oman: le città più roventi dalla costa della Batina al deserto interno e alle montagne dell'Hajar, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Tocca a {city} il primato del caldo in Oman in questo momento, con {value} °C. Dalla costa della Batina al deserto interno e alle montagne dell'Hajar, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Oman, sulla costa o nel deserto interno? Appena arrivano i dati, questa classifica in diretta ordina Mascate, Seeb, Salalah, Sohar e altre città per temperatura."
+  },
+  "heatwave-iraq": {
+    "title": "Ondata di caldo in Iraq — Temperature in diretta",
+    "label": "Iraq",
+    "metaTitle": "Ondata di caldo in Iraq — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Iraq: le città più roventi della pianura mesopotamica, da Baghdad a Bassora — tra le più calde della Terra — ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La località più rovente dell'Iraq in questo momento è {city}, con {value} °C. Nella pianura mesopotamica tra Tigri ed Eufrate, dove Bassora figura tra le città più calde del pianeta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Iraq, a Baghdad o nelle pianure meridionali attorno a Bassora? Appena arrivano i dati, questa classifica in diretta ordina Baghdad, Bassora, Mosul e altre città per temperatura."
+  },
+  "heatwave-algeria": {
+    "title": "Ondata di caldo in Algeria — Temperature in diretta",
+    "label": "Algeria",
+    "metaTitle": "Ondata di caldo in Algeria — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per l'Algeria: le città più roventi dalla costa mediterranea, attraverso gli altipiani, fino al Sud sahariano, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In testa al caldo in Algeria si attesta ora {city}, con {value} °C. Dalla costa mediterranea, attraverso gli alti altipiani, fino al Sud sahariano, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Algeria, sulla costa o nel Sud sahariano? Appena arrivano i dati, questa classifica in diretta ordina Algeri, Orano, Costantina, Ouargla e altre città per temperatura."
+  },
+  "heatwave-france": {
+    "title": "Ondata di caldo in Francia — Temperature in diretta",
+    "label": "Francia",
+    "metaTitle": "Ondata di caldo in Francia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Francia: le città più roventi dalla valle del Rodano al Mezzogiorno mediterraneo e al Sud-Ovest, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda di Francia è {city}, con {value} °C. Dalla valle del Rodano al Mezzogiorno mediterraneo e alle pianure del Sud-Ovest, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Francia, nella valle del Rodano o nel Mezzogiorno mediterraneo? Appena arrivano i dati, questa classifica in diretta ordina Parigi, Marsiglia, Lione, Tolosa e altre città per temperatura."
+  },
+  "heatwave-greece": {
+    "title": "Ondata di caldo in Grecia — Temperature in diretta",
+    "label": "Grecia",
+    "metaTitle": "Ondata di caldo in Grecia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Grecia: le città più roventi dalla piana della Tessaglia alle isole dell'Egeo e a Creta, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "La città più calda della Grecia in questo momento è {city}, con {value} °C. Dalla piana interna della Tessaglia alle isole dell'Egeo e a Creta, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Grecia, nelle pianure interne o nelle isole dell'Egeo? Appena arrivano i dati, questa classifica in diretta ordina Atene, Salonicco, Larissa e altre città per temperatura."
+  },
+  "heatwave-croatia": {
+    "title": "Ondata di caldo in Croazia — Temperature in diretta",
+    "label": "Croazia",
+    "metaTitle": "Ondata di caldo in Croazia — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Croazia: le città più roventi dalla pianura pannonica della Slavonia alla costa dalmata, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "Registra il valore più alto in Croazia, in questo momento, {city}, con {value} °C. Dalla pianura pannonica della Slavonia alla costa dalmata, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Croazia, nell'entroterra della Slavonia o sulla costa dalmata? Appena arrivano i dati, questa classifica in diretta ordina Zagabria, Spalato, Osijek e altre città per temperatura."
+  },
+  "heatwave-switzerland": {
+    "title": "Ondata di caldo in Svizzera — Temperature in diretta",
+    "label": "Svizzera",
+    "metaTitle": "Ondata di caldo in Svizzera — le città più calde in diretta",
+    "metaDesc": "Classifica del caldo in tempo reale per la Svizzera: le città più calde dal Ticino a sud delle Alpi alle valli del Rodano e del Reno, ordinate per temperatura e aggiornate ogni ora.",
+    "leadCity": "In questo momento la città più calda della Svizzera è {city}, con {value} °C. Dal soleggiato Ticino a sud delle Alpi alle valli del Rodano e del Reno, questa classifica in diretta elenca le {count} città più calde del Paese, aggiornata ogni ora.",
+    "leadEmpty": "Dove fa più caldo adesso in Svizzera, nel Ticino a sud delle Alpi o nella valle del Rodano? Appena arrivano i dati, questa classifica in diretta ordina Ginevra, Zurigo, Basilea, Lugano e altre città per temperatura."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "label": "Liechtenstein",
+    "metaTitle": "Ondata di caldo in Liechtenstein — Temperature in diretta",
+    "metaDesc": "Panoramica del caldo in tempo reale per il Liechtenstein: quanto sale la temperatura nella valle alpina del Reno, da Vaduz a Schaan, aggiornata ogni ora.",
+    "leadCity": "Il luogo più caldo del Liechtenstein in questo momento è {city}, con {value} °C. Nella riparata valle alpina del Reno, questa classifica in diretta segue le {count} località più calde del principato, aggiornata ogni ora.",
+    "leadEmpty": "Quanto sale la temperatura nella valle alpina del Reno in Liechtenstein? Appena arrivano i dati, questa classifica in diretta ordina Vaduz, Schaan, Triesen e altre località per temperatura."
+  }
+}

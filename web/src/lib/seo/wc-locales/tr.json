@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Tunus'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Tunus",
+    "metaTitle": "Tunus'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Tunus için canlı sıcaklık sıralaması: Akdeniz kıyısından Sahra'nın güneyine kadar en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Tunus'ta şu anda en sıcak şehir {value} °C ile {city}. Akdeniz kıyısından Sahra'nın eşiğine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Tunus'ta sıcak şu an nerede vuruyor — kıyıda mı, güneydeki Sahra'da mı? Ölçümler geldiğinde bu canlı sıralama Tunus, Sıfaks, Sus ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-qatar": {
+    "title": "Katar'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Katar",
+    "metaTitle": "Katar'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Katar için canlı sıcaklık sıralaması: Doha'dan çöl içlerine, Körfez yarımadasının en sıcak şehirleri, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Katar'da şu an en sıcak nokta {value} °C ile {city}. Körfez kıyısındaki Doha'dan çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Katar'da en sıcak yer şu an nemli Körfez kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Doha, Reyyan, Vekre ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-kuwait": {
+    "title": "Kuveyt'te Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Kuveyt",
+    "metaTitle": "Kuveyt'te Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Kuveyt için canlı sıcaklık sıralaması: Körfez'in kuzey ucundaki, dünyanın en sıcak yerleri arasında sayılan şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Kuveyt'te şu an en sıcak nokta {value} °C ile {city}. Yaz ölçümlerinin dünya genelinde en yüksekler arasında yer aldığı Körfez'in kuzey ucunda, bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Kuveyt'in sıcağı şu an ne kadar amansız? Ölçümler geldiğinde bu canlı sıralama Kuveyt, Ahmedi, Havalli ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Suudi Arabistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Suudi Arabistan",
+    "metaTitle": "Suudi Arabistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Suudi Arabistan canlı sıcaklık sıralaması: Kızıldeniz kıyısından Arap çölü boyunca Riyad'a en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Suudi Arabistan'da şu an en sıcak nokta {value} °C ile {city}. Kızıldeniz kıyısından Arap çölü boyunca Riyad'a uzanan bu canlı sıralama, krallığın en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Suudi Arabistan'ın en sıcak yeri şu an Kızıldeniz kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-bahrain": {
+    "title": "Bahreyn'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Bahreyn",
+    "metaTitle": "Bahreyn'de Sıcak Hava Dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Bahreyn için canlı sıcaklık sıralaması: Manama'dan güneye, Körfez adasının en sıcak kasabaları, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Bahreyn'de şu an en sıcak nokta {value} °C ile {city}. Nemin sıcağı daha da ısırgan kıldığı bu alçak Körfez adasında, canlı sıralama ülkenin en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Bahreyn'de sıcak şu an ne kadar yakıcı? Ölçümler geldiğinde bu canlı sıralama Manama, Rifa, Muharrak ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-morocco": {
+    "title": "Fas'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Fas",
+    "metaTitle": "Fas'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Fas için canlı sıcaklık sıralaması: Atlantik kıyısından Atlaslar üzerinden Sahra'nın güneyine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Fas'ta şu an en sıcak nokta {value} °C ile {city}. Atlantik kıyısından Atlas sıradağları üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Fas'ta en sıcak yer şu an Atlantik kıyısı mı, Sahra öncesi ovalar mı? Ölçümler geldiğinde bu canlı sıralama Marakeş, Kazablanka, Fes ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-egypt": {
+    "title": "Mısır'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Mısır için canlı sıcaklık sıralaması: Kahire'den Asvan'a, Nil boyunca ve çöl içlerinde en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Mısır'da şu an en sıcak nokta {value} °C ile {city}. Nil boyunca ve çevredeki çölde, Kahire'den güneyde Asvan'a kadar uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Mısır'da en sıcak yer şu an Nil Deltası mı, güneydeki çöl mü? Ölçümler geldiğinde bu canlı sıralama Kahire, Gize, Luksor, Asvan ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-italy": {
+    "title": "İtalya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İtalya için canlı sıcaklık sıralaması: Po Ovası'ndan Sicilya ve Sardinya'ya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en sıcak nokta {value} °C ile {city}. Bunaltıcı Po Ovası'ndan güneyde Sicilya ve Sardinya'ya inen bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya'da en sıcak yer şu an Po Ovası mı, güneydeki adalar mı? Ölçümler geldiğinde bu canlı sıralama Roma, Milano, Napoli, Palermo ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-spain": {
+    "title": "İspanya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İspanya için canlı sıcaklık sıralaması: Endülüs'ün Guadalquivir vadisinden orta yaylaya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en sıcak nokta {value} °C ile {city}. Avrupa'nın en kızgın köşelerinden Endülüs'teki Guadalquivir vadisinden orta yaylaya uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya'da en sıcak yer şu an Endülüs'ün Guadalquivir vadisi mi, orta plato mu? Ölçümler geldiğinde bu canlı sıralama Sevilla, Córdoba, Madrid ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-portugal": {
+    "title": "Portekiz'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Portekiz",
+    "metaTitle": "Portekiz'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Portekiz için canlı sıcaklık sıralaması: Alentejo ovalarından Algarve'ye ve iç kesimlere en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Portekiz'de şu an en sıcak nokta {value} °C ile {city}. Kavrulan Alentejo ovalarından Algarve'ye ve iç kesimlere uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Portekiz'de en sıcak yer şu an Alentejo iç kesimi mi, Algarve mi? Ölçümler geldiğinde bu canlı sıralama Lizbon, Évora, Beja, Faro ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-luxembourg": {
+    "title": "Lüksemburg'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Lüksemburg",
+    "metaTitle": "Lüksemburg'da Sıcak Hava Dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Lüksemburg için canlı sıcaklık sıralaması: Moselle vadisinden başkente ve Éislek'e en sıcak kasabalar, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Lüksemburg'da şu an en sıcak nokta {value} °C ile {city}. Rüzgârdan korunaklı Moselle vadisinden başkente ve Éislek yaylalarına uzanan bu canlı sıralama, Büyük Düklüğün en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Lüksemburg'da en sıcak yer şu an Moselle vadisi mi, başkent mi? Ölçümler geldiğinde bu canlı sıralama Lüksemburg, Esch-sur-Alzette, Differdange ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-uae": {
+    "title": "Birleşik Arap Emirlikleri'nde Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "BAE'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Birleşik Arap Emirlikleri için canlı sıcaklık sıralaması: Körfez kıyısından çöl içlerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "BAE'de şu an en sıcak nokta {value} °C ile {city}. Nemli Körfez kıyısından çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "BAE'de en sıcak yer şu an nemli kıyı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarja, Al Ain ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-oman": {
+    "title": "Umman'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Umman",
+    "metaTitle": "Umman'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Umman için canlı sıcaklık sıralaması: Batına kıyısından iç çöllere ve Hacer dağlarına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Umman'da şu an en sıcak nokta {value} °C ile {city}. Batına kıyısından iç çöllere ve Hacer dağlarına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Umman'da en sıcak yer şu an kıyı mı, iç çöl mü? Ölçümler geldiğinde bu canlı sıralama Maskat, Seeb, Salala, Sohar ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-iraq": {
+    "title": "Irak'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Irak",
+    "metaTitle": "Irak'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Irak canlı sıcaklık sıralaması: Bağdat'tan Basra'ya Mezopotamya ovasındaki, dünyanın en sıcakları arasındaki şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Irak'ta şu an en sıcak nokta {value} °C ile {city}. Dicle ile Fırat arasındaki Mezopotamya ovasında — ki Basra dünyanın en sıcak şehirleri arasında sayılır — bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Irak'ta en sıcak yer şu an Bağdat mı, Basra çevresindeki güney ovaları mı? Ölçümler geldiğinde bu canlı sıralama Bağdat, Basra, Musul ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-algeria": {
+    "title": "Cezayir'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Cezayir",
+    "metaTitle": "Cezayir'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Cezayir canlı sıcaklık sıralaması: Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Cezayir'de şu an en sıcak nokta {value} °C ile {city}. Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Cezayir'de en sıcak yer şu an kıyı mı, Sahra güneyi mi? Ölçümler geldiğinde bu canlı sıralama Cezayir, Vahran, Konstantin, Vergla ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-france": {
+    "title": "Fransa'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Fransa",
+    "metaTitle": "Fransa'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Fransa için canlı sıcaklık sıralaması: Rhône vadisinden Akdeniz güneyine ve güneybatıya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Fransa'da şu an en sıcak nokta {value} °C ile {city}. Rhône vadisinden Akdeniz güneyine ve güneybatı ovalarına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Fransa'da en sıcak yer şu an Rhône vadisi mi, Akdeniz güneyi mi? Ölçümler geldiğinde bu canlı sıralama Paris, Marsilya, Lyon, Toulouse ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-greece": {
+    "title": "Yunanistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Yunanistan",
+    "metaTitle": "Yunanistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Yunanistan için canlı sıcaklık sıralaması: Teselya ovasından Ege adalarına ve Girit'e en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Yunanistan'da şu an en sıcak nokta {value} °C ile {city}. İç kesimdeki Teselya ovasından Ege adalarına ve Girit'e uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Yunanistan'da en sıcak yer şu an iç ovalar mı, Ege adaları mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Larisa ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-croatia": {
+    "title": "Hırvatistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Hırvatistan",
+    "metaTitle": "Hırvatistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Hırvatistan için canlı sıcaklık sıralaması: Slavonya'nın Panonya ovasından Dalmaçya kıyısına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Hırvatistan'da şu an en sıcak nokta {value} °C ile {city}. Slavonya'nın Panonya ovasından Dalmaçya kıyısına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Hırvatistan'da en sıcak yer şu an iç kesimdeki Slavonya mı, Dalmaçya kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Zagreb, Split, Osijek ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-switzerland": {
+    "title": "İsviçre'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İsviçre",
+    "metaTitle": "İsviçre'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İsviçre için canlı sıcaklık sıralaması: Alpler'in güneyindeki Ticino'dan Rhône ve Ren vadilerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İsviçre'de şu an en sıcak nokta {value} °C ile {city}. Alpler'in güneyinde güneşte kavrulan Ticino'dan Rhône ve Ren vadilerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İsviçre'de en sıcak yer şu an Alpler'in güneyindeki Ticino mu, Rhône vadisi mi? Ölçümler geldiğinde bu canlı sıralama Cenevre, Zürih, Basel, Lugano ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Lihtenştayn",
+    "metaTitle": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "metaDesc": "Lihtenştayn için canlı sıcaklık özeti: Alp Ren vadisi Vaduz'dan Schaan'a ne kadar ısınır, saat başı güncellenir.",
+    "leadCity": "Lihtenştayn'da şu an en sıcak yer {value} °C ile {city}. Korunaklı Alp Ren vadisinde bu canlı sıralama, prensliğin en sıcak {count} kasabasını saat başı güncelleyerek izler.",
+    "leadEmpty": "Lihtenştayn'da Alp Ren vadisi ne kadar ısınır? Ölçümler geldiğinde bu canlı sıralama Vaduz, Schaan, Triesen ve daha fazlasını sıcaklığa göre dizer."
+  }
+}

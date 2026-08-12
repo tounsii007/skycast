@@ -24,6 +24,8 @@
 // This module is intentionally free of `server-only` and of any server import, so the client hero
 // (NewsHeader) can read the same copy the server component uses.
 
+import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
+
 export type BundeslandKind = "heat" | "storm";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
@@ -2516,6 +2518,35 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     },
   },
 ];
+
+// ── Full-locale merge for the whole-country heat rankings ────────────────────
+// Each whole-country topic authors its primary tongue(s) inline above; the generated
+// WHOLE_COUNTRY_EXTRA (native-translator output, ./bundesland-news-extra-locales) fills EVERY
+// remaining SEO language so all 34 render a native /<lang> twin + hreflang + sitemap entry. The
+// inline copy always wins (never overwritten); token placeholders in the generated leads are
+// interpolated into the same lead() shape the inline copy uses.
+function fillWcToken(s: string, d: BundeslandLead): string {
+  return s
+    .split("{city}").join(d.city ?? "")
+    .split("{value}").join(String(round(d.value ?? 0)))
+    .split("{count}").join(String(d.count ?? 0));
+}
+for (const t of BUNDESLAND_TOPICS) {
+  const extra = WHOLE_COUNTRY_EXTRA[t.slug];
+  if (!extra) continue;
+  const copy = t.copy as Record<string, BundeslandCopy>;
+  for (const lang of Object.keys(extra)) {
+    if (copy[lang]) continue; // inline-authored native copy wins
+    const x = extra[lang];
+    copy[lang] = {
+      title: x.title,
+      label: x.label,
+      metaTitle: x.metaTitle,
+      metaDesc: x.metaDesc,
+      lead: (d) => (d.city ? fillWcToken(x.leadCity, d) : x.leadEmpty),
+    };
+  }
+}
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
 const BY_SLUG = new Map(BUNDESLAND_TOPICS.map((t) => [t.slug, t]));
