@@ -3618,6 +3618,162 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Australia — whole-country UV ranking (country "AU", kind uv, en) ═════════════
+  {
+    slug: "uv-index-australia", kind: "uv", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "UV Index in Australia — Live Ranking",
+        label: "Australia",
+        metaTitle: "UV index in Australia — where the sun is strongest live",
+        metaDesc: "Live UV ranking for Australia: where the sun is strongest right now, from the tropical north to the interior, updated hourly.",
+        lead: (d) => d.city
+          ? `The strongest UV in Australia right now is in ${d.city}, at UV ${round(d.value!)}. Under the fierce Australian sun, from the tropical north to the interior, this live ranking lists the ${d.count} cities with the highest UV, updated hourly.`
+          : "Where is Australia's UV strongest right now — the tropical north or the interior? Once readings arrive, this live ranking sorts Darwin, Brisbane, Perth, Alice Springs and more by UV index.",
+      },
+    },
+  },
+  // ══ New Zealand — whole-country UV ranking (country "NZ", kind uv, en) ═══════════
+  {
+    slug: "uv-index-new-zealand", kind: "uv", country: "NZ", wholeCountry: true, regionSlug: "new-zealand", regionEn: "New Zealand", inSitemap: true,
+    copy: {
+      en: {
+        title: "UV Index in New Zealand — Live Ranking",
+        label: "New Zealand",
+        metaTitle: "UV index in New Zealand — where the sun is strongest live",
+        metaDesc: "Live UV ranking for New Zealand: where the sun is strongest right now — among the world's highest UV — updated hourly.",
+        lead: (d) => d.city
+          ? `The strongest UV in New Zealand right now is in ${d.city}, at UV ${round(d.value!)}. Under some of the clearest, most intense sun on Earth, this live ranking lists the ${d.count} places with the highest UV, updated hourly.`
+          : "Where is New Zealand's UV strongest right now — the north or the alpine south? Once readings arrive, this live ranking sorts Auckland, Christchurch, Napier, Nelson and more by UV index.",
+      },
+    },
+  },
+  // ══ France — whole-country POLLEN ranking (country "FR", kind pollen, en+fr) ═════
+  {
+    slug: "pollen-france", kind: "pollen", country: "FR", wholeCountry: true, regionSlug: "france", regionEn: "France", inSitemap: true,
+    copy: {
+      en: {
+        title: "Pollen in France — Live Allergy Ranking",
+        label: "France",
+        metaTitle: "Pollen in France — where the count is highest live",
+        metaDesc: "Live pollen ranking for France: where the allergy load is highest right now, from the Rhône valley outward, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest pollen load in France right now is in ${d.city}, at ${round(d.value!)} grains/m³. From the Rhône valley to the south-west, this live ranking lists the ${d.count} cities with the worst pollen, updated hourly.`
+          : "Where is France's pollen worst right now — the Rhône valley or the south-west? Once readings arrive, this live ranking sorts Lyon, Bordeaux, Toulouse, Paris and more by pollen count.",
+      },
+      fr: {
+        title: "Pollens en France — classement allergies en direct",
+        label: "France",
+        metaTitle: "Pollens en France — où les taux sont les plus élevés en direct",
+        metaDesc: "Classement des pollens en direct pour la France : où la charge allergénique est la plus élevée en ce moment, de la vallée du Rhône au sud-ouest, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `La charge de pollens la plus élevée en France se trouve actuellement à ${d.city}, avec ${round(d.value!)} grains/m³. De la vallée du Rhône au sud-ouest, ce classement en direct présente les ${d.count} villes où les pollens sont les plus forts, mis à jour chaque heure.`
+          : "Où les pollens sont-ils les plus forts en France en ce moment — dans la vallée du Rhône ou le sud-ouest ? Ce classement en direct trie Lyon, Bordeaux, Toulouse, Paris et d'autres selon le taux de pollens dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ United Kingdom — whole-country POLLEN ranking (country "GB", kind pollen, en) ═
+  {
+    slug: "pollen-uk", kind: "pollen", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
+    copy: {
+      en: {
+        title: "Pollen in the UK — Live Allergy Ranking",
+        label: "United Kingdom",
+        metaTitle: "Pollen in the UK — where the count is highest live",
+        metaDesc: "Live pollen ranking for the United Kingdom: where the hay-fever load is highest right now, updated hourly.",
+        lead: (d) => d.city
+          ? `The highest pollen load in the UK right now is in ${d.city}, at ${round(d.value!)} grains/m³. As grass pollen peaks across the country, this live ranking lists the ${d.count} cities with the worst hay-fever load, updated hourly.`
+          : "Where is the UK's pollen worst right now — the south or the Midlands? Once readings arrive, this live ranking sorts London, Birmingham, Bristol, Nottingham and more by pollen count.",
+      },
+    },
+  },
+  // ══ Japan — whole-country MUGGINESS ranking (country "JP", kind mugginess, en+ja) ═
+  {
+    slug: "mugginess-japan", kind: "mugginess", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in Japan — Live Humidity Ranking",
+        label: "Japan",
+        metaTitle: "Mugginess in Japan — where the air is most oppressive live",
+        metaDesc: "Live mugginess ranking for Japan: where the air feels most oppressive right now, by dew point, updated hourly.",
+        lead: (d) => d.city
+          ? `The muggiest place in Japan right now is ${d.city}, with a dew point of ${round(d.value!)} °C. Through the sticky Japanese summer, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
+          : "Where is Japan muggiest right now — the Kanto plain or the west? Once readings arrive, this live ranking sorts Tokyo, Osaka, Nagoya, Fukuoka and more by dew point.",
+      },
+      ja: {
+        title: "日本の蒸し暑さ——リアルタイム湿度ランキング",
+        label: "日本",
+        metaTitle: "日本の蒸し暑さ——最も蒸す都市をライブで",
+        metaDesc: "日本のリアルタイム蒸し暑さランキング。露点で見て今どこが最も蒸すか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在日本で最も蒸し暑いのは${d.city}で、露点は ${round(d.value!)} °C です。じめじめした日本の夏のなか、この実時間ランキングは空気が最も蒸す全国 ${d.count} 都市を毎時更新でお届けします。`
+          : "いま日本で最も蒸し暑いのは関東平野か、それとも西日本か——データが届き次第、東京・大阪・名古屋・福岡などを露点順に並べます。",
+      },
+    },
+  },
+  // ══ United States — whole-country MUGGINESS ranking (country "US", kind mugginess, en) ═
+  {
+    slug: "mugginess-usa", kind: "mugginess", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Mugginess in the USA — Live Humidity Ranking",
+        label: "United States",
+        metaTitle: "Mugginess in the USA — where the air is most oppressive live",
+        metaDesc: "Live mugginess ranking for the United States: where the air feels most oppressive right now, by dew point, from the Gulf Coast outward, updated hourly.",
+        lead: (d) => d.city
+          ? `The muggiest place in the USA right now is ${d.city}, with a dew point of ${round(d.value!)} °C. From the Gulf Coast to the humid Midwest, this live ranking lists the ${d.count} cities where the air is most oppressive, updated hourly.`
+          : "Where is the USA muggiest right now — the Gulf Coast or the Midwest? Once readings arrive, this live ranking sorts Houston, New Orleans, Miami, Chicago and more by dew point.",
+      },
+    },
+  },
+  // ══ Spain — whole-country TROPICAL-NIGHTS ranking (country "ES", kind warmNight, en+es) ═
+  {
+    slug: "tropical-nights-spain", kind: "warmNight", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Tropical nights in Spain — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Spain: where the overnight low stays highest right now, from the Mediterranean coast outward, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Spain right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Along the Mediterranean coast and the southern cities, this live ranking lists the ${d.count} places with the hottest nights, updated hourly.`
+          : "Where are Spain's nights warmest right now — the Mediterranean coast or Andalusia? Once readings arrive, this live ranking sorts Barcelona, Valencia, Málaga, Palma and more by overnight low.",
+      },
+      es: {
+        title: "Noches tropicales en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Noches tropicales en España — dónde las noches son más cálidas en directo",
+        metaDesc: "Clasificación de noches tropicales en directo para España: dónde la mínima nocturna se mantiene más alta ahora, del litoral mediterráneo hacia el interior, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La noche más cálida de España en este momento es en ${d.city}, donde la mínima no baja de ${round(d.value!)} °C. En el litoral mediterráneo y las ciudades del sur, esta clasificación en directo muestra los ${d.count} lugares con las noches más cálidas, actualizada cada hora.`
+          : "¿Dónde son más cálidas las noches en España ahora mismo, en el litoral mediterráneo o en Andalucía? En cuanto llegan los datos, esta clasificación en directo ordena Barcelona, Valencia, Málaga, Palma y más por la mínima nocturna.",
+      },
+    },
+  },
+  // ══ Italy — whole-country TROPICAL-NIGHTS ranking (country "IT", kind warmNight, en+it) ═
+  {
+    slug: "tropical-nights-italy", kind: "warmNight", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Tropical Nights in Italy — Live Ranking",
+        label: "Italy",
+        metaTitle: "Tropical nights in Italy — where nights stay hottest live",
+        metaDesc: "Live tropical-night ranking for Italy: where the overnight low stays highest right now, from the coasts and the Po valley, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest night in Italy right now is in ${d.city}, where the low only reaches ${round(d.value!)} °C. Along the coasts and across the muggy Po valley, this live ranking lists the ${d.count} places with the hottest nights, updated hourly.`
+          : "Where are Italy's nights warmest right now — the coasts or the Po valley? Once readings arrive, this live ranking sorts Rome, Naples, Palermo, Milan and more by overnight low.",
+      },
+      it: {
+        title: "Notti tropicali in Italia — classifica in diretta",
+        label: "Italia",
+        metaTitle: "Notti tropicali in Italia — dove le notti restano più calde in diretta",
+        metaDesc: "Classifica delle notti tropicali in diretta per l'Italia: dove la minima notturna resta più alta adesso, dalle coste alla Pianura Padana, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `La notte più calda in Italia in questo momento è a ${d.city}, dove la minima non scende sotto i ${round(d.value!)} °C. Lungo le coste e nell'afosa Pianura Padana, questa classifica in diretta elenca i ${d.count} luoghi con le notti più calde, aggiornata ogni ora.`
+          : "Dove le notti sono più calde in Italia adesso — sulle coste o nella Pianura Padana? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Palermo, Milano e altri per minima notturna.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
