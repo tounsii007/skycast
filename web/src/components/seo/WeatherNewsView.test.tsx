@@ -624,4 +624,13 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const usFire = await weatherNewsMetadata("fire-weather-usa", "en");
     expect(Object.keys((usFire.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
   });
+
+  it("advertises the gap-fill heat topics (Iran en+fa; Pakistan/Thailand/Indonesia/Philippines en)", async () => {
+    const ir = await weatherNewsMetadata("heatwave-iran", "en");
+    expect(Object.keys((ir.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "fa", "x-default"]);
+    for (const slug of ["heatwave-pakistan", "heatwave-thailand", "heatwave-indonesia", "heatwave-philippines"]) {
+      const meta = await weatherNewsMetadata(slug, "en");
+      expect(Object.keys((meta.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+    }
+  });
 });

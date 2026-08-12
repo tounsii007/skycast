@@ -4556,6 +4556,90 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Pakistan — whole-country heat ranking (country "PK", en) ═════════════════════
+  {
+    slug: "heatwave-pakistan", kind: "heat", country: "PK", wholeCountry: true, regionSlug: "pakistan", regionEn: "Pakistan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Pakistan — Live Temperatures",
+        label: "Pakistan",
+        metaTitle: "Heatwave in Pakistan — the hottest cities live",
+        metaDesc: "Live heat ranking for Pakistan: the hottest cities from the Sindh plains to southern Punjab, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Pakistan right now is ${d.city} at ${round(d.value!)} °C. From the Sindh plains — home to some of Earth's highest readings — to southern Punjab, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Pakistan hottest right now — Sindh or southern Punjab? Once readings arrive, this live ranking sorts Jacobabad, Sibi, Multan, Karachi and more by temperature.",
+      },
+    },
+  },
+  // ══ Thailand — whole-country heat ranking (country "TH", en) ═════════════════════
+  {
+    slug: "heatwave-thailand", kind: "heat", country: "TH", wholeCountry: true, regionSlug: "thailand", regionEn: "Thailand", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Thailand — Live Temperatures",
+        label: "Thailand",
+        metaTitle: "Heatwave in Thailand — the hottest cities live",
+        metaDesc: "Live heat ranking for Thailand: the hottest cities from the central plains to the north, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Thailand right now is ${d.city} at ${round(d.value!)} °C. From the central plains to the northern valleys, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Thailand hottest right now — the central plains or the north? Once readings arrive, this live ranking sorts Bangkok, Nakhon Ratchasima, Udon Thani, Lampang and more by temperature.",
+      },
+    },
+  },
+  // ══ Indonesia — whole-country heat ranking (country "ID", en) ════════════════════
+  {
+    slug: "heatwave-indonesia", kind: "heat", country: "ID", wholeCountry: true, regionSlug: "indonesia", regionEn: "Indonesia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Indonesia — Live Temperatures",
+        label: "Indonesia",
+        metaTitle: "Heatwave in Indonesia — the hottest cities live",
+        metaDesc: "Live heat ranking for Indonesia: the hottest cities across Java, Sumatra and the archipelago, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Indonesia right now is ${d.city} at ${round(d.value!)} °C. Across Java, Sumatra and the wider archipelago, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Indonesia hottest right now — Java or Sumatra? Once readings arrive, this live ranking sorts Jakarta, Surabaya, Semarang, Medan and more by temperature.",
+      },
+    },
+  },
+  // ══ Iran — whole-country heat ranking (country "IR", en+fa) ══════════════════════
+  {
+    slug: "heatwave-iran", kind: "heat", country: "IR", wholeCountry: true, regionSlug: "iran", regionEn: "Iran", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Iran — Live Temperatures",
+        label: "Iran",
+        metaTitle: "Heatwave in Iran — the hottest cities live",
+        metaDesc: "Live heat ranking for Iran: the hottest cities from the Khuzestan plain to the southern deserts, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Iran right now is ${d.city} at ${round(d.value!)} °C. From the Khuzestan plain — among the hottest places on Earth — to the southern deserts, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Iran hottest right now — Khuzestan or the southern deserts? Once readings arrive, this live ranking sorts Ahvaz, Bandar Abbas, Zahedan, Tehran and more by temperature.",
+      },
+      fa: {
+        title: "موج گرما در ایران — دمای زنده",
+        label: "ایران",
+        metaTitle: "موج گرما در ایران — گرم‌ترین شهرها به‌صورت زنده",
+        metaDesc: "رتبه‌بندی زنده گرما برای ایران: گرم‌ترین شهرها از دشت خوزستان تا کویرهای جنوبی، بر اساس دما و به‌روزرسانی ساعت‌به‌ساعت.",
+        lead: (d) => d.city
+          ? `گرم‌ترین نقطه ایران در این لحظه ${d.city} با ${round(d.value!)} °C است. از دشت خوزستان — از گرم‌ترین نقاط زمین — تا کویرهای جنوبی، این جدول زنده ${d.count} شهر گرم کشور را برمی‌شمارد و هر ساعت به‌روز می‌شود.`
+          : "هم‌اکنون گرم‌ترین جای ایران کجاست — خوزستان یا کویرهای جنوبی؟ به‌محض دریافت داده‌ها، این جدول زنده اهواز، بندرعباس، زاهدان، تهران و شهرهای دیگر را بر اساس دما مرتب می‌کند.",
+      },
+    },
+  },
+  // ══ Philippines — whole-country heat ranking (country "PH", en) ══════════════════
+  {
+    slug: "heatwave-philippines", kind: "heat", country: "PH", wholeCountry: true, regionSlug: "philippines", regionEn: "Philippines", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the Philippines — Live Temperatures",
+        label: "Philippines",
+        metaTitle: "Heatwave in the Philippines — the hottest cities live",
+        metaDesc: "Live heat ranking for the Philippines: the hottest cities across Luzon, the Visayas and Mindanao, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in the Philippines right now is ${d.city} at ${round(d.value!)} °C. Across the central Luzon plains, the Visayas and Mindanao, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is the Philippines hottest right now — the Luzon plains or Mindanao? Once readings arrive, this live ranking sorts Manila, Tuguegarao, Cebu, Davao and more by temperature.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
