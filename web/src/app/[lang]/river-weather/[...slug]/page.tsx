@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps, isFloodTranslated } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 export const revalidate = 21600;
@@ -25,8 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "River weather — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: city.name });
-  const description = ps(lang, "river.metaDesc", { city: city.name, country });
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: cityLoc });
+  const description = ps(lang, "river.metaDesc", { city: cityLoc, country: countryLoc });
   // Cross-canonical to the flood-risk Fluss-Seite (same GloFAS data): translated languages point
   // to their flood-risk /<lang> twin, untranslated ones to the English flood-risk URL. river-weather
   // never enters the index on its own — all signals consolidate onto flood-risk. No hreflang here.

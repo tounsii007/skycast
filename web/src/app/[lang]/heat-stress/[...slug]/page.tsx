@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { HeatStress } from "@/components/seo/HeatStress";
 
 export const revalidate = 1800;
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Heat Stress — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps(lang, "heatstress.metaTitle", { city: city.name });
-  const description = ps(lang, "heatstress.metaDesc", { city: city.name, country });
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  const title = ps(lang, "heatstress.metaTitle", { city: cityLoc });
+  const description = ps(lang, "heatstress.metaDesc", { city: cityLoc, country: countryLoc });
   const path = cityPath(city).replace("/weather/", "/heat-stress/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getHeatStressCached(city.lat, city.lon);
