@@ -8,10 +8,10 @@
 //
 // COVERAGE: all 16 German federal states (country "DE") + the largest/best-known Dutch provinces
 // (country "NL") + the largest US states (country "US") + the largest Canadian provinces (country
-// "CA") + a growing set of whole-country heat rankings for hot countries (wholeCountry): Tunisia
-// ("TN"), the Gulf states Qatar/Kuwait/Saudi Arabia/Bahrain ("QA"/"KW"/"SA"/"BH"), Morocco ("MA"),
-// Egypt ("EG") and the hot southern-European countries Italy/Spain/Portugal/Luxembourg
-// ("IT"/"ES"/"PT"/"LU").
+// "CA") + a growing set of whole-country heat rankings for hot countries (wholeCountry): the MENA
+// belt Tunisia/Morocco/Algeria/Egypt + the Gulf Qatar/Kuwait/Saudi Arabia/Bahrain/UAE/Oman/Iraq, and
+// the hot European countries Italy/Spain/Portugal/France/Greece/Croatia/Switzerland/Luxembourg (plus
+// the Liechtenstein micro-state, not sitemapped).
 //
 // SELF-CONTAINED COPY: unlike the national topics (which route through ps()/NEWS_TOPICS_LOCALES and
 // the client NEWS_I18N table), every region topic carries its own copy right here — one source of
@@ -27,10 +27,11 @@
 export type BundeslandKind = "heat" | "storm";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
- *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr, Tunisia + Gulf states +
- *  Egypt en+ar (Morocco also +fr), and the southern-European countries their own tongue: Italy en+it,
- *  Spain en+es, Portugal en+pt, Luxembourg en+fr+de. `en` is always present (canonical + inline fallback). */
-export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar" | "it" | "es" | "pt";
+ *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr; the MENA whole-country
+ *  rankings en+ar (Morocco & Algeria also +fr); and the European countries their own tongue(s): Italy
+ *  en+it, Spain en+es, Portugal en+pt, France en+fr, Greece en+el, Croatia en+hr, Luxembourg en+fr+de,
+ *  Switzerland en+de+fr+it, Liechtenstein en+de. `en` is always present (canonical + inline fallback). */
+export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar" | "it" | "es" | "pt" | "el" | "hr";
 
 export interface BundeslandLead {
   city?: string;
@@ -54,7 +55,10 @@ export interface BundeslandTopic {
   slug: string;
   kind: BundeslandKind;
   /** ISO-2 country the region belongs to (drives citiesInRegion + city links). Defaults to "DE". */
-  country?: "DE" | "NL" | "US" | "CA" | "TN" | "QA" | "KW" | "SA" | "BH" | "MA" | "EG" | "IT" | "ES" | "PT" | "LU";
+  country?:
+    | "DE" | "NL" | "US" | "CA"
+    | "TN" | "QA" | "KW" | "SA" | "BH" | "MA" | "EG" | "AE" | "OM" | "IQ" | "DZ"
+    | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -2268,6 +2272,249 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ United Arab Emirates — whole-country heat ranking (country "AE", en+ar) ══════
+  {
+    slug: "heatwave-uae", kind: "heat", country: "AE", wholeCountry: true, regionSlug: "united-arab-emirates", regionEn: "United Arab Emirates", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the UAE — Live Temperatures",
+        label: "United Arab Emirates",
+        metaTitle: "Heatwave in the UAE — the hottest cities live",
+        metaDesc: "Live heat ranking for the United Arab Emirates: the hottest cities from the Gulf coast to the desert interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in the UAE right now is ${d.city} at ${round(d.value!)} °C. From the humid Gulf coast to the desert interior, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is the UAE hottest right now — the humid coast or the desert interior? Once readings arrive, this live ranking sorts Dubai, Abu Dhabi, Sharjah, Al Ain and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في الإمارات — درجات الحرارة المباشرة",
+        label: "الإمارات",
+        metaTitle: "موجة حر في الإمارات — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في الإمارات العربية المتحدة: أحرّ المدن من ساحل الخليج إلى الداخل الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في الإمارات الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الخليج الرطب إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في الإمارات الآن — على الساحل الرطب أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر دبي وأبوظبي والشارقة والعين وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Oman — whole-country heat ranking (country "OM", en+ar) ══════════════════════
+  {
+    slug: "heatwave-oman", kind: "heat", country: "OM", wholeCountry: true, regionSlug: "oman", regionEn: "Oman", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Oman — Live Temperatures",
+        label: "Oman",
+        metaTitle: "Heatwave in Oman — the hottest cities live",
+        metaDesc: "Live heat ranking for Oman: the hottest cities from the Batinah coast to the interior desert and the Hajar mountains, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Oman right now is ${d.city} at ${round(d.value!)} °C. From the Batinah coast to the interior desert and the Hajar mountains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Oman hottest right now — the coast or the interior desert? Once readings arrive, this live ranking sorts Muscat, Seeb, Salalah, Sohar and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في عُمان — درجات الحرارة المباشرة",
+        label: "عُمان",
+        metaTitle: "موجة حر في عُمان — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في سلطنة عُمان: أحرّ المدن من ساحل الباطنة إلى الداخل الصحراوي وجبال الحجر، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في عُمان الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الباطنة إلى الداخل الصحراوي وجبال الحجر، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في عُمان الآن — على الساحل أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر مسقط والسيب وصلالة وصحار وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Iraq — whole-country heat ranking (country "IQ", en+ar) ══════════════════════
+  {
+    slug: "heatwave-iraq", kind: "heat", country: "IQ", wholeCountry: true, regionSlug: "iraq", regionEn: "Iraq", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Iraq — Live Temperatures",
+        label: "Iraq",
+        metaTitle: "Heatwave in Iraq — the hottest cities live",
+        metaDesc: "Live heat ranking for Iraq: the hottest cities across the Mesopotamian plain, from Baghdad to Basra — among the hottest on Earth — sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Iraq right now is ${d.city} at ${round(d.value!)} °C. Across the Mesopotamian plain between the Tigris and Euphrates — where Basra ranks among Earth's hottest cities — this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Iraq hottest right now — Baghdad or the southern plains around Basra? Once readings arrive, this live ranking sorts Baghdad, Basra, Mosul and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في العراق — درجات الحرارة المباشرة",
+        label: "العراق",
+        metaTitle: "موجة حر في العراق — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في العراق: أحرّ المدن في سهل ما بين النهرين، من بغداد إلى البصرة — من بين الأحرّ على الأرض — مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في العراق الآن هي ${d.city} عند ${round(d.value!)}°C. في سهل ما بين النهرين بين دجلة والفرات، حيث تُعدّ البصرة من أحرّ مدن الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في العراق الآن — في بغداد أم في السهول الجنوبية حول البصرة؟ يرتّب هذا التصنيف المباشر بغداد والبصرة والموصل وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Algeria — whole-country heat ranking (country "DZ", en+ar+fr) ════════════════
+  {
+    slug: "heatwave-algeria", kind: "heat", country: "DZ", wholeCountry: true, regionSlug: "algeria", regionEn: "Algeria", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Algeria — Live Temperatures",
+        label: "Algeria",
+        metaTitle: "Heatwave in Algeria — the hottest cities live",
+        metaDesc: "Live heat ranking for Algeria: the hottest cities from the Mediterranean coast across the high plateaus to the Saharan south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Algeria right now is ${d.city} at ${round(d.value!)} °C. From the Mediterranean coast across the high plateaus to the Saharan south, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Algeria hottest right now — the coast or the Saharan south? Once readings arrive, this live ranking sorts Algiers, Oran, Constantine, Ouargla and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في الجزائر — درجات الحرارة المباشرة",
+        label: "الجزائر",
+        metaTitle: "موجة حر في الجزائر — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في الجزائر: أحرّ المدن من الساحل المتوسطي عبر الهضاب العليا إلى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في الجزائر الآن هي ${d.city} عند ${round(d.value!)}°C. من الساحل المتوسطي عبر الهضاب العليا إلى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في الجزائر الآن — على الساحل أم في الجنوب الصحراوي؟ يرتّب هذا التصنيف المباشر الجزائر ووهران وقسنطينة وورقلة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+      fr: {
+        title: "Canicule en Algérie — températures en direct",
+        label: "Algérie",
+        metaTitle: "Canicule en Algérie — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour l'Algérie : les villes les plus chaudes, du littoral méditerranéen jusqu'au sud saharien, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Algérie, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral méditerranéen aux hauts plateaux jusqu'au sud saharien, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Algérie — sur le littoral ou dans le sud saharien? Ce classement en direct trie Alger, Oran, Constantine, Ouargla et d'autres selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ France — whole-country heat ranking (country "FR", en+fr) ════════════════════
+  {
+    slug: "heatwave-france", kind: "heat", country: "FR", wholeCountry: true, regionSlug: "france", regionEn: "France", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in France — Live Temperatures",
+        label: "France",
+        metaTitle: "Heatwave in France — the hottest cities live",
+        metaDesc: "Live heat ranking for France: the hottest cities from the Rhône valley to the Mediterranean south and the southwest, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in France right now is ${d.city} at ${round(d.value!)} °C. From the Rhône valley to the Mediterranean south and the southwestern plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is France hottest right now — the Rhône valley or the Mediterranean south? Once readings arrive, this live ranking sorts Paris, Marseille, Lyon, Toulouse and more by temperature.",
+      },
+      fr: {
+        title: "Canicule en France — températures en direct",
+        label: "France",
+        metaTitle: "Canicule en France — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour la France : les villes les plus chaudes, de la vallée du Rhône au sud méditerranéen et au Sud-Ouest, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En France, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. De la vallée du Rhône au sud méditerranéen et aux plaines du Sud-Ouest, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en France — dans la vallée du Rhône ou dans le sud méditerranéen? Ce classement en direct trie Paris, Marseille, Lyon, Toulouse et d'autres selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Greece — whole-country heat ranking (country "GR", en+el) ════════════════════
+  {
+    slug: "heatwave-greece", kind: "heat", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Greece — Live Temperatures",
+        label: "Greece",
+        metaTitle: "Heatwave in Greece — the hottest cities live",
+        metaDesc: "Live heat ranking for Greece: the hottest cities from the Thessaly plain to the Aegean islands and Crete, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Greece right now is ${d.city} at ${round(d.value!)} °C. From the inland Thessaly plain to the Aegean islands and Crete, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Greece hottest right now — the inland plains or the Aegean islands? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Larissa and more by temperature.",
+      },
+      el: {
+        title: "Καύσωνας στην Ελλάδα — θερμοκρασίες σε πραγματικό χρόνο",
+        label: "Ελλάδα",
+        metaTitle: "Καύσωνας στην Ελλάδα — οι πιο ζεστές πόλεις ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη ζέστης για την Ελλάδα: οι πιο ζεστές πόλεις από τον θεσσαλικό κάμπο ως τα νησιά του Αιγαίου και την Κρήτη, ταξινομημένες κατά θερμοκρασία και ενημερωμένες κάθε ώρα.",
+        lead: (d) => d.city
+          ? `Η πιο ζεστή πόλη στην Ελλάδα αυτή τη στιγμή είναι η ${d.city} με ${round(d.value!)} °C. Από τον θεσσαλικό κάμπο ως τα νησιά του Αιγαίου και την Κρήτη, αυτή η ζωντανή κατάταξη παρουσιάζει τις ${d.count} πιο ζεστές πόλεις της χώρας, ενημερωμένη κάθε ώρα.`
+          : "Πού έχει τη μεγαλύτερη ζέστη στην Ελλάδα τώρα — στους κάμπους της ενδοχώρας ή στα νησιά του Αιγαίου; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Θεσσαλονίκη, Λάρισα και άλλες κατά θερμοκρασία.",
+      },
+    },
+  },
+  // ══ Croatia — whole-country heat ranking (country "HR", en+hr) ═══════════════════
+  {
+    slug: "heatwave-croatia", kind: "heat", country: "HR", wholeCountry: true, regionSlug: "croatia", regionEn: "Croatia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Croatia — Live Temperatures",
+        label: "Croatia",
+        metaTitle: "Heatwave in Croatia — the hottest cities live",
+        metaDesc: "Live heat ranking for Croatia: the hottest cities from the Pannonian plain of Slavonia to the Dalmatian coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Croatia right now is ${d.city} at ${round(d.value!)} °C. From the Pannonian plain of Slavonia to the Dalmatian coast, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Croatia hottest right now — inland Slavonia or the Dalmatian coast? Once readings arrive, this live ranking sorts Zagreb, Split, Osijek and more by temperature.",
+      },
+      hr: {
+        title: "Toplinski val u Hrvatskoj — temperature uživo",
+        label: "Hrvatska",
+        metaTitle: "Toplinski val u Hrvatskoj — najtopliji gradovi uživo",
+        metaDesc: "Poredak vrućine uživo za Hrvatsku: najtopliji gradovi od panonske Slavonije do dalmatinske obale, poredani po temperaturi i osvježavani svaki sat.",
+        lead: (d) => d.city
+          ? `Najtopliji grad u Hrvatskoj trenutačno je ${d.city} s ${round(d.value!)} °C. Od panonske Slavonije do dalmatinske obale, ovaj poredak uživo prikazuje ${d.count} najtoplijih gradova u zemlji, osvježavan svaki sat.`
+          : "Gdje je u Hrvatskoj sada najtoplije — u kontinentalnoj Slavoniji ili na dalmatinskoj obali? Čim stignu podaci, ovaj poredak uživo slaže Zagreb, Split, Osijek i druge po temperaturi.",
+      },
+    },
+  },
+  // ══ Switzerland — whole-country heat ranking (country "CH", en+de+fr+it) ═════════
+  {
+    slug: "heatwave-switzerland", kind: "heat", country: "CH", wholeCountry: true, regionSlug: "switzerland", regionEn: "Switzerland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Switzerland — Live Temperatures",
+        label: "Switzerland",
+        metaTitle: "Heatwave in Switzerland — the hottest cities live",
+        metaDesc: "Live heat ranking for Switzerland: the hottest cities from Ticino south of the Alps to the Rhône and Rhine valleys, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Switzerland right now is ${d.city} at ${round(d.value!)} °C. From sun-baked Ticino south of the Alps to the Rhône and Rhine valleys, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Switzerland hottest right now — Ticino south of the Alps or the Rhône valley? Once readings arrive, this live ranking sorts Geneva, Zurich, Basel, Lugano and more by temperature.",
+      },
+      de: {
+        title: "Hitze in der Schweiz — Live-Temperaturen",
+        label: "Schweiz",
+        metaTitle: "Hitze in der Schweiz — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für die Schweiz: die heißesten Städte vom Tessin südlich der Alpen bis ins Rhone- und Rheintal, nach Temperatur sortiert und stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in der Schweiz gerade in ${d.city} mit ${round(d.value!)} °C. Vom sonnenverwöhnten Tessin südlich der Alpen bis ins Rhone- und Rheintal führt dieses Live-Ranking die ${d.count} heißesten Städte des Landes, stündlich aktualisiert.`
+          : "Wo wird es in der Schweiz am heißesten — im Tessin südlich der Alpen oder im Rhonetal? Dieses Live-Ranking sortiert Genf, Zürich, Basel, Lugano & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+      fr: {
+        title: "Canicule en Suisse — températures en direct",
+        label: "Suisse",
+        metaTitle: "Canicule en Suisse — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour la Suisse : les villes les plus chaudes, du Tessin au sud des Alpes aux vallées du Rhône et du Rhin, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `En Suisse, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du Tessin ensoleillé au sud des Alpes aux vallées du Rhône et du Rhin, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud en Suisse — au Tessin au sud des Alpes ou dans la vallée du Rhône? Ce classement en direct trie Genève, Zurich, Bâle, Lugano et d'autres selon la température dès que les relevés arrivent.",
+      },
+      it: {
+        title: "Ondata di caldo in Svizzera — temperature in diretta",
+        label: "Svizzera",
+        metaTitle: "Ondata di caldo in Svizzera — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per la Svizzera: le città più calde dal Ticino a sud delle Alpi alle valli del Rodano e del Reno, ordinate per temperatura e aggiornate ogni ora.",
+        lead: (d) => d.city
+          ? `In Svizzera la città più calda in questo momento è ${d.city} con ${round(d.value!)} °C. Dal soleggiato Ticino a sud delle Alpi alle valli del Rodano e del Reno, questa classifica in diretta elenca le ${d.count} città più calde del Paese, aggiornata ogni ora.`
+          : "Dove fa più caldo in Svizzera adesso — in Ticino a sud delle Alpi o nella valle del Rodano? Appena arrivano i dati, questa classifica in diretta ordina Ginevra, Zurigo, Basilea, Lugano e altre per temperatura.",
+      },
+    },
+  },
+  // ══ Liechtenstein — whole-country heat ranking (country "LI", en+de; micro-state, not sitemapped) ═
+  {
+    slug: "heatwave-liechtenstein", kind: "heat", country: "LI", wholeCountry: true, regionSlug: "liechtenstein", regionEn: "Liechtenstein", inSitemap: false,
+    copy: {
+      en: {
+        title: "Heatwave in Liechtenstein — Live Temperatures",
+        label: "Liechtenstein",
+        metaTitle: "Heatwave in Liechtenstein — Live Temperatures",
+        metaDesc: "Live heat overview for Liechtenstein: how warm it gets in the Alpine Rhine valley, from Vaduz to Schaan, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest place in Liechtenstein right now is ${d.city} at ${round(d.value!)} °C. In the sheltered Alpine Rhine valley, this live ranking tracks the principality's ${d.count} warmest towns, updated hourly.`
+          : "How warm does the Alpine Rhine valley get in Liechtenstein? Once readings arrive, this live ranking sorts Vaduz, Schaan, Triesen and more by temperature.",
+      },
+      de: {
+        title: "Hitze in Liechtenstein — Live-Temperaturen",
+        label: "Liechtenstein",
+        metaTitle: "Hitze in Liechtenstein — Live-Temperaturen",
+        metaDesc: "Live-Hitze-Überblick für Liechtenstein: wie warm es im alpinen Rheintal zwischen Vaduz und Schaan wird, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am wärmsten ist es in Liechtenstein gerade in ${d.city} mit ${round(d.value!)} °C. Im geschützten alpinen Rheintal hält dieses Live-Ranking die ${d.count} wärmsten Orte des Fürstentums fest, stündlich aktualisiert.`
+          : "Wie warm wird es im alpinen Rheintal in Liechtenstein? Dieses Live-Ranking sortiert Vaduz, Schaan, Triesen & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
 ];
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
@@ -2314,7 +2561,7 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
 }
 
 /** Countries whose heat rankings roll up into the Europe-wide heatwave topic (for onward links). */
-const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU"]);
+const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU", "FR", "GR", "HR", "CH", "LI"]);
 
 /** The national topic a region page rolls up into (for onward links), or null when none applies.
  *  European regions'/countries' heat pages roll up into the Europe-wide heatwave topic; German
