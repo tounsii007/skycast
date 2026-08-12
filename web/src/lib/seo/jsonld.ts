@@ -413,11 +413,12 @@ export function eventLd(opts: {
  *    generic `Event` would only lose specificity.
  *  • The Place is the HOST CITY (name = city), never the event's own name. A Festival is not a
  *    Place; the location Place and the Dataset's spatialCoverage are the SAME node by @id.
- *  • performer / organizer are intentionally omitted: the weather pages carry no truthful
- *    line-up / organizer data, and structured data must mirror real content. Those non-critical
- *    Search-Console warnings are expected and harmless. `offers` is emitted ONLY for events with
- *    a curated free-admission fact (a truthful price:0 Offer); ticketed events omit it (warning
- *    stays, harmless) rather than fabricating a price.
+ *  • `performer` is always omitted: line-ups change yearly and we track none — fabricating one
+ *    risks a manual action, so that non-critical Search-Console warning is left as-is (harmless).
+ *  • `organizer` and `offers` are emitted ONLY from a curated, verifiable fact: `organizer` where
+ *    events.ts names a stable organizing body, `offers` (a truthful price:0 Offer) where the event
+ *    has curated free admission. Events without those facts omit the field — the warning stays,
+ *    which is harmless — rather than inventing an organizer or a price.
  */
 
 // ISO-4217 currency by ISO-3166 country, covering the countries of the curated free events (and a

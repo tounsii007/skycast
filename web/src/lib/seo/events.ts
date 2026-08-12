@@ -35,6 +35,11 @@ export interface SkyEvent {
    *  truthful price:0 Offer in the Event JSON-LD. Never set for ticketed or partially-free events
    *  — structured data must mirror real admission, and a wrong `offers` risks a manual action. */
   free?: boolean;
+  /** The event's stable ORGANIZING body (an Organization name only — a municipality, institute,
+   *  foundation, established promoter or broadcaster), when the curated context reliably names it
+   *  year over year. Emitted as the Event's schema.org `organizer`. Omit for one-off individuals,
+   *  unknown/changing promoters, or anything not verifiable — never guess a line-up or organizer. */
+  organizer?: string;
   /** Optional explicit hero/OG theme override — used when the name carries no theme keyword
    *  (e.g. a music festival called "3 Tage Marburg"). Falls back to name-based inference. */
   theme?: EventTheme;
@@ -159,6 +164,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "new-years-eve-sydney": {
     slug: "new-years-eve-sydney",
+    organizer: "City of Sydney",
     name: "Sydney New Year's Eve",
     country: "Australia",
     countryCode: "AU",
@@ -328,6 +334,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "new-york-marathon": {
     slug: "new-york-marathon",
+    organizer: "New York Road Runners",
     name: "New York City Marathon",
     country: "United States",
     countryCode: "US",
@@ -377,6 +384,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "valencia-marathon": {
     slug: "valencia-marathon",
+    organizer: "SD Correcaminos",
     name: "Valencia Marathon",
     country: "Spain",
     countryCode: "ES",
@@ -553,6 +561,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "seoul-marathon": {
     slug: "seoul-marathon",
+    organizer: "Dong-A Ilbo",
     name: "Seoul Marathon",
     country: "South Korea",
     countryCode: "KR",
@@ -883,6 +892,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── Batch C: touring / calendar-set events (approximate windows) + a future one-time ──
   "tour-de-france": {
     slug: "tour-de-france",
+    organizer: "Amaury Sport Organisation",
     name: "Tour de France",
     country: "France",
     countryCode: "FR",
@@ -2187,6 +2197,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "time-warp": {
     slug: "time-warp",
+    organizer: "Cosmopop",
     name: "Time Warp",
     country: "Germany",
     countryCode: "DE",
@@ -2236,6 +2247,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "world-club-dome": {
     slug: "world-club-dome",
+    organizer: "BigCityBeats",
     name: "World Club Dome",
     country: "Germany",
     countryCode: "DE",
@@ -2286,6 +2298,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "pop-kultur": {
     slug: "pop-kultur",
+    organizer: "Musicboard Berlin",
     name: "Pop-Kultur",
     country: "Germany",
     countryCode: "DE",
@@ -2323,6 +2336,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Berlin music festivals — jazz, classical, street & midsummer. ────────────────────
   "jazzfest-berlin": {
     slug: "jazzfest-berlin",
+    organizer: "Berliner Festspiele",
     name: "Jazzfest Berlin",
     country: "Germany",
     countryCode: "DE",
@@ -2543,6 +2557,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Hamburg music festivals — classical, summer, folk fair & metal. ─────────────────
   "musikfest-hamburg": {
     slug: "musikfest-hamburg",
+    organizer: "Elbphilharmonie",
     name: "Internationales Musikfest Hamburg",
     country: "Germany",
     countryCode: "DE",
@@ -2715,6 +2730,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── London music festivals — big park events. theme:"music", provisional weekends. ────────
   "all-points-east": {
     slug: "all-points-east",
+    organizer: "AEG Presents",
     name: "All Points East",
     country: "United Kingdom",
     countryCode: "GB",
@@ -2837,6 +2853,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More London music festivals — the Proms, curated & electronic. ────────────────────────
   "bbc-proms": {
     slug: "bbc-proms",
+    organizer: "BBC",
     name: "BBC Proms",
     country: "United Kingdom",
     countryCode: "GB",
@@ -5349,6 +5366,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "osheaga": {
     slug: "osheaga",
+    organizer: "evenko",
     name: "Osheaga Music and Arts Festival",
     country: "Canada",
     countryCode: "CA",
@@ -5460,6 +5478,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fiesta-del-fuego": {
     slug: "fiesta-del-fuego",
+    organizer: "Casa del Caribe",
     name: "Fiesta del Fuego (Festival del Caribe)",
     country: "Cuba",
     countryCode: "CU",
@@ -5472,6 +5491,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "boleros-de-oro": {
     slug: "boleros-de-oro",
+    organizer: "UNEAC",
     name: "Boleros de Oro",
     country: "Cuba",
     countryCode: "CU",
@@ -5631,6 +5651,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "musica-contemporanea-habana": {
     slug: "musica-contemporanea-habana",
+    organizer: "UNEAC",
     name: "Festival de Música Contemporánea de La Habana",
     country: "Cuba",
     countryCode: "CU",
@@ -5766,6 +5787,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "planeta-atlantida": {
     slug: "planeta-atlantida",
+    organizer: "Rede Atlântida",
     name: "Planeta Atlântida",
     country: "Brazil",
     countryCode: "BR",
@@ -6012,6 +6034,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Chilean music festivals — modern (southern-hemisphere seasons). theme:"music". ────
   "fauna-primavera": {
     slug: "fauna-primavera",
+    organizer: "Fauna Producciones",
     name: "Fauna Primavera",
     country: "Chile",
     countryCode: "CL",
@@ -6024,6 +6047,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "rockodromo": {
     slug: "rockodromo",
+    organizer: "Escuelas de Rock",
     free: true,
     name: "Rockódromo",
     country: "Chile",
@@ -6123,6 +6147,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "providencia-jazz": {
     slug: "providencia-jazz",
+    organizer: "Providencia municipality",
     free: true,
     name: "Providencia Jazz Festival",
     country: "Chile",
@@ -6398,6 +6423,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "rock-al-parque": {
     slug: "rock-al-parque",
+    organizer: "Idartes",
     free: true,
     name: "Rock al Parque",
     country: "Colombia",
@@ -6415,6 +6441,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   //    calypso, Afro-Venezuelan drums — several UNESCO-listed). theme:"music". ────────────────
   "festival-nuevas-bandas": {
     slug: "festival-nuevas-bandas",
+    organizer: "Fundación Nuevas Bandas",
     name: "Festival Nuevas Bandas",
     country: "Venezuela",
     countryCode: "VE",
@@ -6543,6 +6570,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "musica-sacra-quito": {
     slug: "musica-sacra-quito",
+    organizer: "Fundación Teatro Nacional Sucre",
     name: "Festival de Música Sacra de Quito",
     country: "Ecuador",
     countryCode: "EC",
@@ -6556,6 +6584,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "fiesta-de-la-musica-quito": {
     slug: "fiesta-de-la-musica-quito",
+    organizer: "Alianza Francesa",
     free: true,
     name: "Fiesta de la Música (Quito)",
     country: "Ecuador",
@@ -6570,6 +6599,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "ecuador-jazz": {
     slug: "ecuador-jazz",
+    organizer: "Fundación Teatro Nacional Sucre",
     name: "Ecuador Jazz",
     country: "Ecuador",
     countryCode: "EC",
@@ -6756,6 +6786,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "tokyo-jazz-festival": {
     slug: "tokyo-jazz-festival",
+    organizer: "NHK",
     name: "Tokyo Jazz Festival",
     country: "Japan",
     countryCode: "JP",
@@ -6805,6 +6836,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Japanese music festivals — idol/pop, classical & jazz. ───────────────────────────
   "tokyo-idol-festival": {
     slug: "tokyo-idol-festival",
+    organizer: "Fuji TV",
     name: "Tokyo Idol Festival",
     country: "Japan",
     countryCode: "JP",
@@ -7048,6 +7080,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── More Indian music festivals — rock, indie & electronic. theme:"music". ────────────────
   "nh7-weekender": {
     slug: "nh7-weekender",
+    organizer: "Only Much Louder",
     name: "NH7 Weekender",
     country: "India",
     countryCode: "IN",
@@ -7344,6 +7377,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   // ── Music festivals — Africa & the Middle East. theme:"music". ────────────────────────────
   "mawazine": {
     slug: "mawazine",
+    organizer: "Maroc Cultures",
     name: "Mawazine Festival",
     country: "Morocco",
     countryCode: "MA",
@@ -7745,6 +7779,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "izmir-international-festival": {
     slug: "izmir-international-festival",
+    organizer: "İKSEV",
     name: "International İzmir Festival",
     country: "Turkey",
     countryCode: "TR",
@@ -7770,6 +7805,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "ankara-music-festival": {
     slug: "ankara-music-festival",
+    organizer: "Sevda-Cenap And Music Foundation",
     name: "International Ankara Music Festival",
     country: "Turkey",
     countryCode: "TR",
@@ -7794,6 +7830,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "nilufer-music-festival": {
     slug: "nilufer-music-festival",
+    organizer: "Nilüfer district municipality",
     free: true,
     name: "Nilüfer Music Festival",
     country: "Turkey",
@@ -7881,6 +7918,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "amman-summer-festival": {
     slug: "amman-summer-festival",
+    organizer: "Greater Amman Municipality",
     free: true,
     name: "Amman Summer Festival",
     country: "Jordan",
@@ -8032,6 +8070,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "lboulevard-festival": {
     slug: "lboulevard-festival",
+    organizer: "EAC-L'Boulvart",
     name: "L'Boulevard",
     country: "Morocco",
     countryCode: "MA",
@@ -8464,6 +8503,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "coachella": {
     slug: "coachella",
+    organizer: "Goldenvoice",
     name: "Coachella",
     country: "United States",
     countryCode: "US",
@@ -8890,6 +8930,7 @@ export const EVENTS: Record<string, SkyEvent> = {
   },
   "journees-musicales-carthage": {
     slug: "journees-musicales-carthage",
+    organizer: "Tunisian Ministry of Cultural Affairs",
     name: "Journées Musicales de Carthage",
     country: "Tunisia",
     countryCode: "TN",

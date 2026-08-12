@@ -323,6 +323,8 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     lon: e.primary.lon,
     // Only curated free events carry isAccessibleForFree → a truthful price:0 Offer in the graph.
     isAccessibleForFree: e.free,
+    // A truthful organizer only where the curated data names a stable organizing body; else omitted.
+    organizer: e.organizer,
     image: { url: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates), width: 1200, height: 630 },
     webPageName: interp(m.crumbTpl, { name }),
     inLanguage: BCP47[lang],
