@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Onada de calor a Tunísia — Temperatures en directe",
-    "label": "Tunísia",
-    "metaTitle": "Onada de calor a Tunísia — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Tunísia: les ciutats més caloroses, del litoral mediterrani al sud saharià, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, la ciutat més calorosa de Tunísia és {city}, amb {value} °C. Del litoral mediterrani fins a les portes del Sàhara, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Tunísia ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Tunis, Sfax, Sussa i més per temperatura."
+  "air-quality-china": {
+    "title": "Qualitat de l'aire a la Xina — Rànquing d'AQI en directe",
+    "label": "la Xina",
+    "metaTitle": "Qualitat de l'aire a la Xina — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de la Xina: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la plana del nord de la Xina cap enfora, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat de la Xina és a {city}, amb un AQI dels EUA de {value}. De la plana del nord de la Xina fins al cor industrial del país, aquest rànquing en directe recull les {count} ciutats més contaminades, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de la Xina ara mateix, a la plana del nord o a l'est industrial? Quan arribin les lectures, aquest rànquing en directe ordenarà Pequín, Xangai, Chengdu, Shijiazhuang i més per l'AQI dels EUA."
   },
-  "heatwave-qatar": {
-    "title": "Onada de calor a Qatar — Temperatures en directe",
-    "label": "Qatar",
-    "metaTitle": "Onada de calor a Qatar — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Qatar: les ciutats més caloroses de la península del Golf, de Doha a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós de Qatar en aquest moment és {city}, amb {value} °C. De Doha, a la costa del Golf, fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Qatar ara mateix, a la humida costa del Golf o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Doha, Al-Rayyan, Al-Wakrah i més per temperatura."
+  "air-quality-egypt": {
+    "title": "Qualitat de l'aire a Egipte — Rànquing d'AQI en directe",
+    "label": "Egipte",
+    "metaTitle": "Qualitat de l'aire a Egipte — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe d'Egipte: les ciutats amb el pitjor aire ara mateix segons l'AQI dels EUA, del boirum del Gran Caire al delta del Nil, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el pitjor aire d'Egipte és a {city}, amb un AQI dels EUA de {value}. Del boirum del Gran Caire al delta del Nil, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire d'Egipte ara mateix, al Gran Caire o al delta? Quan arribin les lectures, aquest rànquing en directe ordenarà el Caire, Giza, Alexandria, Shubra El-Kheima i més per AQI dels EUA."
   },
-  "heatwave-kuwait": {
-    "title": "Onada de calor a Kuwait — Temperatures en directe",
-    "label": "Kuwait",
-    "metaTitle": "Onada de calor a Kuwait — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Kuwait: les ciutats més caloroses al fons del Golf, entre els llocs més càlids del planeta, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El lloc més calorós de Kuwait en aquest instant és {city}, amb {value} °C. Al fons del Golf —on les lectures d'estiu figuren entre les més altes del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "Fins a quin punt és intensa la calor a Kuwait ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Kuwait, Al-Àhmadi, Hawalli i més per temperatura."
+  "air-quality-india": {
+    "title": "Qualitat de l'aire a l'Índia — Rànquing d'AQI en directe",
+    "label": "Índia",
+    "metaTitle": "Qualitat de l'aire a l'Índia — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de l'Índia: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la plana indogangètica cap enfora, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat de l'Índia és a {city}, amb un AQI dels EUA de {value}. Per la plana indogangètica i les grans metròpolis, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de l'Índia ara mateix, a Delhi i les planes del nord o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Delhi, Bombai, Calcuta, Kanpur i més per l'AQI dels EUA."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Onada de calor a l'Aràbia Saudita — Temperatures en directe",
-    "label": "Aràbia Saudita",
-    "metaTitle": "Onada de calor a l'Aràbia Saudita — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de l'Aràbia Saudita: les ciutats més caloroses, de la costa de la mar Roja al desert d'Aràbia fins a Riad, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós de l'Aràbia Saudita en aquest moment és {city}, amb {value} °C. De la costa de la mar Roja, travessant el desert d'Aràbia fins a Riad, aquest rànquing en directe recull les {count} ciutats més caloroses del regne, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a l'Aràbia Saudita ara mateix, a la costa de la mar Roja o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Riad, Gedda, la Meca i més per temperatura."
+  "air-quality-indonesia": {
+    "title": "Qualitat de l'aire a Indonèsia — Rànquing d'AQI en directe",
+    "label": "Indonèsia",
+    "metaTitle": "Qualitat de l'aire a Indonèsia — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe d'Indonèsia: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de Jakarta al boirum de la temporada d'incendis, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat d'Indonèsia és a {city}, amb un AQI dels EUA de {value}. Del boirum del trànsit de Jakarta al fum dels incendis de torba sobre Sumatra i Kalimantan, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire d'Indonèsia ara mateix, a Jakarta o amb el boirum de la temporada d'incendis? Quan arribin les lectures, aquest rànquing en directe ordenarà Jakarta, Bandung, Palembang, Pekanbaru i més per l'AQI dels EUA."
+  },
+  "air-quality-iran": {
+    "title": "Qualitat de l'aire a l'Iran — Rànquing d'AQI en directe",
+    "label": "l'Iran",
+    "metaTitle": "Qualitat de l'aire a l'Iran — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de l'Iran: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de la conca de Teheran cap enfora, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat de l'Iran és a {city}, amb un AQI dels EUA de {value}. De la conca de Teheran a les ciutats industrials, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de l'Iran ara mateix, a la conca de Teheran o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Teheran, Ahwaz, Isfahan, Karaj i més per l'AQI dels EUA."
+  },
+  "air-quality-mexico": {
+    "title": "Qualitat de l'aire a Mèxic — Rànquing d'AQI en directe",
+    "label": "Mèxic",
+    "metaTitle": "Qualitat de l'aire a Mèxic — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de Mèxic: les ciutats amb el pitjor aire ara mateix segons l'AQI dels EUA, de la vall de Mèxic al Bajío industrial, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el pitjor aire de Mèxic és a {city}, amb un AQI dels EUA de {value}. De la vall de Mèxic d'altitud al Bajío industrial, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de Mèxic ara mateix, a la vall de Mèxic o al Bajío? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Mèxic, Toluca, Guadalajara, Monterrey i més per AQI dels EUA."
+  },
+  "air-quality-pakistan": {
+    "title": "Qualitat de l'aire al Pakistan — Rànquing d'AQI en directe",
+    "label": "Pakistan",
+    "metaTitle": "Qualitat de l'aire al Pakistan — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe del Pakistan: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, del cinturó de boirum del Panjab cap enfora, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat del Pakistan és a {city}, amb un AQI dels EUA de {value}. Pel cinturó de boirum del Panjab i les grans ciutats, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire del Pakistan ara mateix, a Lahore i el Panjab o en un altre lloc? Quan arribin les lectures, aquest rànquing en directe ordenarà Lahore, Karachi, Faisalabad, Peshawar i més per l'AQI dels EUA."
+  },
+  "air-quality-thailand": {
+    "title": "Qualitat de l'aire a Tailàndia — Rànquing d'AQI en directe",
+    "label": "Tailàndia",
+    "metaTitle": "Qualitat de l'aire a Tailàndia — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de Tailàndia: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA, de Bangkok a la temporada de crema del nord, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat de Tailàndia és a {city}, amb un AQI dels EUA de {value}. De la boira del trànsit de Bangkok a la temporada de crema de rostolls del nord, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de Tailàndia ara mateix, a Bangkok o al nord fumós? Quan arribin les lectures, aquest rànquing en directe ordenarà Bangkok, Chiang Mai, Nonthaburi, Chiang Rai i més per l'AQI dels EUA."
+  },
+  "air-quality-turkey": {
+    "title": "Qualitat de l'aire a Turquia — Rànquing d'AQI en directe",
+    "label": "Turquia",
+    "metaTitle": "Qualitat de l'aire a Turquia — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe de Turquia: les ciutats amb el pitjor aire ara mateix segons l'AQI dels EUA, d'Istanbul a l'interior escalfat amb carbó, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el pitjor aire de Turquia és a {city}, amb un AQI dels EUA de {value}. De la boira de trànsit d'Istanbul a l'interior escalfat amb carbó, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire de Turquia ara mateix, a Istanbul o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Istanbul, Ankara, Bursa, Konya i més per AQI dels EUA."
+  },
+  "air-quality-usa": {
+    "title": "Qualitat de l'aire als EUA — Rànquing d'AQI en directe",
+    "label": "els EUA",
+    "metaTitle": "Qualitat de l'aire als EUA — les ciutats més contaminades en directe",
+    "metaDesc": "Rànquing de qualitat de l'aire en directe dels EUA: les ciutats amb l'aire més contaminat ara mateix segons l'AQI dels EUA —tant el boirum estival com el fum dels incendis—, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'aire més contaminat dels EUA és a {city}, amb un AQI dels EUA de {value}. Sigui pel boirum estival o pel fum dels incendis forestals, aquest rànquing en directe recull les {count} ciutats més contaminades del país, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor l'aire als EUA ara mateix, el boirum de Califòrnia o el fum dels incendis de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Fresno, Phoenix, Nova York i més per l'AQI dels EUA."
+  },
+  "cold-snap-canada": {
+    "title": "Onada de fred al Canadà — Temperatures en directe",
+    "label": "Canadà",
+    "metaTitle": "Onada de fred al Canadà — les ciutats més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe del Canadà: les ciutats més fredes, de les praderies als territoris del nord, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més fred del Canadà és {city}, amb {value} °C. De les praderies batudes pel vent fins als territoris del nord, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred al Canadà ara mateix, a les praderies o a l'extrem nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Winnipeg, Edmonton, Regina, Yellowknife i més per temperatura."
+  },
+  "cold-snap-finland": {
+    "title": "Onada de fred a Finlàndia — Temperatures en directe",
+    "label": "Finlàndia",
+    "metaTitle": "Onada de fred a Finlàndia — les poblacions més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe de Finlàndia: les poblacions més fredes, de Lapònia fins al sud, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més fred de Finlàndia és {city}, amb {value} °C. De les muntanyes de Lapònia fins a la costa sud, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Hèlsinki i més per temperatura."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Onada de fred al Kazakhstan — Temperatures en directe",
+    "label": "el Kazakhstan",
+    "metaTitle": "Onada de fred al Kazakhstan — les ciutats més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe del Kazakhstan: les ciutats més fredes de l'estepa del nord, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més fred del Kazakhstan és {city}, amb {value} °C. Per l'estepa del nord batuda pel vent, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred al Kazakhstan ara mateix, a l'estepa del nord o a l'est? Quan arribin les lectures, aquest rànquing en directe ordenarà Astanà, Kostanai, Pavlodar, Petropavl i més per temperatura."
+  },
+  "cold-snap-norway": {
+    "title": "Onada de fred a Noruega — Temperatures en directe",
+    "label": "Noruega",
+    "metaTitle": "Onada de fred a Noruega — les poblacions més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe de Noruega: les poblacions més fredes, de l'altiplà de Finnmark i les valls interiors fins a la costa, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més fred de Noruega en aquest moment és {city}, amb {value} °C. De l'altiplà de Finnmark i les valls interiors fins a la costa més suau, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred a Noruega ara mateix, a l'altiplà de Finnmark o a les valls interiors? Quan arribin les lectures, aquest rànquing en directe ordenarà Karasjok, Røros, Lillehammer, Oslo i més per temperatura."
+  },
+  "cold-snap-russia": {
+    "title": "Onada de fred a Rússia — Temperatures en directe",
+    "label": "Rússia",
+    "metaTitle": "Onada de fred a Rússia — les ciutats més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe de Rússia: les ciutats més fredes, de Sibèria als Urals, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més fred de Rússia en aquest moment és {city}, amb {value} °C. De l'interior siberià fins als Urals i la plana europea, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Norilsk, Novossibirsk, Omsk i més per temperatura."
+  },
+  "cold-snap-sweden": {
+    "title": "Onada de fred a Suècia — Temperatures en directe",
+    "label": "Suècia",
+    "metaTitle": "Onada de fred a Suècia — les poblacions més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe de Suècia: les poblacions més fredes, de l'interior de Norrland fins al sud, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més fred de Suècia és {city}, amb {value} °C. De l'interior de Norrland fins al sud, aquest rànquing en directe recull les {count} poblacions més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred a Suècia ara mateix, a l'interior de Norrland o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Kiruna, Östersund, Umeå, Estocolm i més per temperatura."
+  },
+  "cold-snap-usa": {
+    "title": "Onada de fred als EUA — Temperatures en directe",
+    "label": "els EUA",
+    "metaTitle": "Onada de fred als EUA — les ciutats més fredes en directe",
+    "metaDesc": "Rànquing de fred en directe dels EUA: les ciutats més fredes, de l'Alt Mig Oest i les planes del nord a les Rocalloses, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més fred dels EUA en aquest moment és {city}, amb {value} °C. De l'Alt Mig Oest i les planes del nord fins a les altes Rocalloses, aquest rànquing en directe recull les {count} ciutats més fredes del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més fred als EUA ara mateix, a l'Alt Mig Oest o a les Rocalloses? Quan arribin les lectures, aquest rànquing en directe ordenarà Minneapolis, Fargo, Bismarck, International Falls i més per temperatura."
+  },
+  "dry-spell-australia": {
+    "title": "Ratxa seca a Austràlia — Rànquing en directe",
+    "label": "Austràlia",
+    "metaTitle": "Ratxa seca a Austràlia — on fa més temps que no plou en directe",
+    "metaDesc": "Rànquing de ratxa seca en directe d'Austràlia: on fa més temps que no plou, per l'interior i el sud, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga d'Austràlia ara mateix és a {city}, {value} dies des de l'última pluja. Per l'interior ressec i el sud, aquest rànquing en directe recull els {count} llocs que fa més temps que no veuen la pluja, actualitzat cada hora.",
+    "leadEmpty": "On fa més temps que no plou a Austràlia, a l'interior o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Alice Springs, Adelaida, Perth, Mildura i més per dies sense pluja."
+  },
+  "dry-spell-spain": {
+    "title": "Ratxa seca a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Ratxa seca a Espanya — on fa més temps que no plou en directe",
+    "metaDesc": "Rànquing de ratxa seca en directe d'Espanya: on fa més temps que no plou, del sud-est a l'interior, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga d'Espanya ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-est a l'interior, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
+    "leadEmpty": "On fa més temps que no plou a Espanya, al sud-est o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Almeria, Múrcia, Alacant, Madrid i més per dies sense pluja."
+  },
+  "dry-spell-usa": {
+    "title": "Ratxa seca als EUA — Rànquing en directe",
+    "label": "Estats Units",
+    "metaTitle": "Ratxa seca als EUA — on fa més temps que no plou en directe",
+    "metaDesc": "Rànquing de ratxa seca en directe dels Estats Units: on fa més temps que no plou, des del sud-oest cap enfora, actualitzat cada hora.",
+    "leadCity": "La ratxa seca més llarga dels EUA ara mateix és a {city}, {value} dies des de l'última pluja. De l'àrid sud-oest a les planes del sud, aquest rànquing en directe recull les {count} ciutats que fa més temps que no veuen la pluja, actualitzat cada hora.",
+    "leadEmpty": "On fa més temps que no plou als EUA, al sud-oest o a Califòrnia? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Los Angeles, El Paso i més per dies sense pluja."
+  },
+  "feels-like-egypt": {
+    "title": "Sensació de calor a Egipte — Rànquing en directe",
+    "label": "Egipte",
+    "metaTitle": "Sensació de calor a Egipte — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe d'Egipte: on la temperatura aparent és més alta ara mateix, per la costa humida i les ciutats del Nil, actualitzat cada hora.",
+    "leadCity": "Ara mateix, Egipte nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat es combinen per la costa i el Nil, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On es nota més calor a Egipte ara mateix, a la costa humida o a les ciutats de l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà el Caire, Alexandria, Luxor, Assuan i més per temperatura aparent."
+  },
+  "feels-like-greece": {
+    "title": "Sensació de calor a Grècia — Rànquing en directe",
+    "label": "Grècia",
+    "metaTitle": "Sensació de calor a Grècia — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe de Grècia: on la temperatura aparent és més alta ara mateix, de les planes interiors a les illes, actualitzat cada hora.",
+    "leadCity": "Ara mateix, Grècia nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat es combinen, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On es nota més calor a Grècia ara mateix, a les planes interiors o a les illes? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa, Iràklio i més per temperatura aparent."
+  },
+  "feels-like-italy": {
+    "title": "Sensació de calor a Itàlia — Rànquing en directe",
+    "label": "Itàlia",
+    "metaTitle": "Sensació de calor a Itàlia — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe d'Itàlia: on la temperatura aparent és més alta ara mateix, de la plana del Po al sud, actualitzat cada hora.",
+    "leadCity": "Ara mateix, Itàlia nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat s'acumulen —de la plana del Po al sud—, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On es nota més calor a Itàlia ara mateix, a la plana del Po o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Nàpols, Bolonya, Palerm i més per temperatura aparent."
+  },
+  "feels-like-spain": {
+    "title": "Sensació de calor a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Sensació de calor a Espanya — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe d'Espanya: on la temperatura aparent és més alta ara mateix, d'Andalusia al Llevant, actualitzat cada hora.",
+    "leadCity": "Ara mateix, Espanya nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat es combinen —d'Andalusia a la costa de Llevant—, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On es nota més calor a Espanya ara mateix, a Andalusia o al Llevant? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Còrdova, Múrcia, València i més per temperatura aparent."
+  },
+  "feels-like-turkey": {
+    "title": "Sensació de calor a Turquia — Rànquing en directe",
+    "label": "Turquia",
+    "metaTitle": "Sensació de calor a Turquia — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe de Turquia: on la temperatura aparent és més alta ara mateix, del sud-est a les costes de l'Egeu i el Mediterrani, actualitzat cada hora.",
+    "leadCity": "Ara mateix, Turquia nota més calor a {city}, amb una temperatura aparent de {value} °C. Allà on la calor i la humitat costanera es combinen, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On es nota més calor a Turquia ara mateix, al sud-est o a l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Istanbul, Adana, Esmirna, Şanlıurfa i més per temperatura aparent."
+  },
+  "feels-like-uae": {
+    "title": "Sensació de calor als Emirats Àrabs Units — Rànquing en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Sensació de calor als EAU — on es nota més calor en directe",
+    "metaDesc": "Rànquing de sensació de calor en directe dels Emirats Àrabs Units: on la temperatura aparent és més alta ara mateix, mentre la humitat del Golf agreuja la calor, actualitzat cada hora.",
+    "leadCity": "Ara mateix, els EAU noten més calor a {city}, amb una temperatura aparent de {value} °C. Mentre l'aire humit del Golf agreuja la calor del desert, aquest rànquing en directe recull els {count} llocs on es nota més calor, actualitzat cada hora.",
+    "leadEmpty": "On noten més calor els EAU ara mateix, a la costa o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Sharjah, Al-Ain i més per temperatura aparent."
+  },
+  "fire-weather-australia": {
+    "title": "Risc d'incendi a Austràlia — Rànquing en directe",
+    "label": "Austràlia",
+    "metaTitle": "Risc d'incendi a Austràlia — el perill d'incendi forestal més alt en directe",
+    "metaDesc": "Rànquing de perill d'incendi en directe d'Austràlia: on el temps d'incendi forestal és més perillós ara mateix, de l'interior al sud-est, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt d'Austràlia ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. A mesura que la calor, el vent i la sequedat es combinen, aquest rànquing en directe recull els {count} llocs amb el temps d'incendi més perillós, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi d'Austràlia ara mateix, al sud-est o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sydney, Adelaida, Canberra, Perth i més per puntuació de risc d'incendi."
+  },
+  "fire-weather-greece": {
+    "title": "Risc d'incendi a Grècia — Rànquing en directe",
+    "label": "Grècia",
+    "metaTitle": "Risc d'incendi a Grècia — el perill d'incendi forestal més alt en directe",
+    "metaDesc": "Rànquing de perill d'incendi en directe de Grècia: on el temps d'incendi forestal és més perillós ara mateix, mentre la calor i el meltemi ressequen el paisatge, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt de Grècia ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Mentre la calor estival i el vent meltemi ressequen el paisatge, aquest rànquing en directe recull els {count} llocs amb el temps d'incendi més perillós, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi de Grècia ara mateix, a l'Àtica o a les illes? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Patres, Iràklio, Volos i més per puntuació de risc d'incendi."
+  },
+  "fire-weather-portugal": {
+    "title": "Risc d'incendi a Portugal — Rànquing en directe",
+    "label": "Portugal",
+    "metaTitle": "Risc d'incendi a Portugal — el perill d'incendi forestal més alt en directe",
+    "metaDesc": "Rànquing de perill d'incendi en directe de Portugal: on el temps d'incendi forestal és més perillós ara mateix, per l'interior i el nord, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt de Portugal ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Mentre la calor, el vent i la sequedat es combinen per l'interior i el nord, aquest rànquing en directe recull els {count} llocs més perillosos, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi de Portugal ara mateix, a l'interior o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Lisboa, Porto, Coïmbra, Vila Real i més per puntuació de risc d'incendi."
+  },
+  "fire-weather-spain": {
+    "title": "Risc d'incendi a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Risc d'incendi a Espanya — el perill d'incendi forestal més alt en directe",
+    "metaDesc": "Rànquing de perill d'incendi en directe d'Espanya: on el temps d'incendi forestal és més perillós ara mateix, per l'interior i el nord-oest, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt d'Espanya ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Mentre la calor, el vent i la sequedat es combinen per l'interior i el nord-oest, aquest rànquing en directe recull els {count} llocs més perillosos, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi d'Espanya ara mateix, a l'interior o al nord-oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Ourense, Càceres, Còrdova, Zamora i més per puntuació de risc d'incendi."
+  },
+  "fire-weather-usa": {
+    "title": "Risc d'incendi als EUA — Rànquing en directe",
+    "label": "Estats Units",
+    "metaTitle": "Risc d'incendi als EUA — el perill d'incendi forestal més alt en directe",
+    "metaDesc": "Rànquing de perill d'incendi en directe dels Estats Units: on el temps d'incendi forestal és més perillós ara mateix, de Califòrnia a l'oest interior, actualitzat cada hora.",
+    "leadCity": "El perill d'incendi més alt dels EUA ara mateix és a {city}, amb una puntuació de risc d'incendi de {value}. Mentre la calor, el vent i la sequedat es combinen per Califòrnia i l'oest interior, aquest rànquing en directe recull els {count} llocs més perillosos, actualitzat cada hora.",
+    "leadEmpty": "On és més alt el perill d'incendi dels EUA ara mateix, a Califòrnia o a l'oest interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Los Angeles, Sacramento, Phoenix, Denver i més per puntuació de risc d'incendi."
+  },
+  "frost-germany": {
+    "title": "Gelades a Alemanya — Rànquing en directe",
+    "label": "Alemanya",
+    "metaTitle": "Gelades a Alemanya — les nits més fredes en directe",
+    "metaDesc": "Rànquing de gelades en directe d'Alemanya: on la mínima nocturna és més freda ara mateix, de l'avantpaís alpí a les planes de l'est, actualitzat cada hora.",
+    "leadCity": "La gelada més forta d'Alemanya aquesta nit és a {city}, on la mínima arriba als {value} °C. De l'avantpaís alpí als sotals gelats de les muntanyes mitjanes, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
+    "leadEmpty": "On serà més forta la gelada d'Alemanya aquesta nit, a l'avantpaís alpí o a les planes de l'est? Quan arribin les lectures, aquest rànquing en directe ordenarà Munic, Oberstdorf, Dresden, Cottbus i més per mínima nocturna."
+  },
+  "frost-ireland": {
+    "title": "Gelades a Irlanda — Rànquing en directe",
+    "label": "Irlanda",
+    "metaTitle": "Gelades a Irlanda — les nits més fredes en directe",
+    "metaDesc": "Rànquing de gelades en directe d'Irlanda: on la mínima nocturna és més freda ara mateix, de les Midlands a les valls arrecerades, actualitzat cada hora.",
+    "leadCity": "La gelada més forta d'Irlanda aquesta nit és a {city}, on la mínima arriba als {value} °C. De les Midlands, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
+    "leadEmpty": "On serà més forta la gelada d'Irlanda aquesta nit, a les Midlands o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Athlone, Mullingar, Birr, Kilkenny i més per mínima nocturna."
+  },
+  "frost-uk": {
+    "title": "Gelades al Regne Unit — Rànquing en directe",
+    "label": "Regne Unit",
+    "metaTitle": "Gelades al Regne Unit — les nits més fredes en directe",
+    "metaDesc": "Rànquing de gelades en directe del Regne Unit: on la mínima nocturna és més freda ara mateix, de les glens escoceses cap al sud, actualitzat cada hora.",
+    "leadCity": "La gelada més forta del Regne Unit aquesta nit és a {city}, on la mínima arriba als {value} °C. De les glens escoceses, propenses a la gelada, als sotals interiors arrecerats, aquest rànquing en directe recull els {count} indrets amb les nits més fredes, actualitzat cada hora.",
+    "leadEmpty": "On serà més forta la gelada del Regne Unit aquesta nit, a les glens escoceses o a l'interior d'Anglaterra? Quan arribin les lectures, aquest rànquing en directe ordenarà Aviemore, Braemar, Shawbury, Benson i més per mínima nocturna."
+  },
+  "heatwave-algeria": {
+    "title": "Onada de calor a Algèria — Temperatures en directe",
+    "label": "Algèria",
+    "metaTitle": "Onada de calor a Algèria — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Algèria: les ciutats més caloroses, de la costa mediterrània als alts altiplans i el sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Algèria en aquest moment és {city}, amb {value} °C. De la costa mediterrània, travessant els alts altiplans fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Algèria ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Alger, Oran, Constantina, Ouargla i més per temperatura."
+  },
+  "heatwave-argentina": {
+    "title": "Onada de calor a l'Argentina — Temperatures en directe",
+    "label": "Argentina",
+    "metaTitle": "Onada de calor a l'Argentina — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Argentina: les ciutats més caloroses, del Chaco del nord a la Pampa, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de l'Argentina en aquest moment és {city}, amb {value} °C. De les planes del Chaco, al nord, fins a la Pampa i Cuyo, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Argentina ara mateix, al Chaco del nord o a la Pampa? Quan arribin les lectures, aquest rànquing en directe ordenarà Buenos Aires, Córdoba, Rosario, Santiago del Estero i més per temperatura."
+  },
+  "heatwave-australia": {
+    "title": "Onada de calor a Austràlia — Temperatures en directe",
+    "label": "Austràlia",
+    "metaTitle": "Onada de calor a Austràlia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Austràlia: les ciutats i poblacions més caloroses, de l'interior de l'Outback a les capitals costaneres, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Austràlia en aquest moment és {city}, amb {value} °C. De l'àrid interior de l'Outback fins a les capitals de la costa, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Austràlia ara mateix, a l'Outback o a la costa? Quan arribin les lectures, aquest rànquing en directe ordenarà Sydney, Melbourne, Perth, Adelaida i més per temperatura."
   },
   "heatwave-bahrain": {
     "title": "Onada de calor a Bahrain — Temperatures en directe",
@@ -39,13 +303,53 @@
     "leadCity": "Ara mateix, el lloc més calorós de Bahrain és {city}, amb {value} °C. Arreu d'aquesta illa baixa del Golf —on la humitat fa que la calor mossegui més fort—, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "Fins a quin punt és sufocant la calor a Bahrain ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà Manama, Ar-Rifà, Al-Muharraq i més per temperatura."
   },
-  "heatwave-morocco": {
-    "title": "Onada de calor al Marroc — Temperatures en directe",
-    "label": "Marroc",
-    "metaTitle": "Onada de calor al Marroc — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe del Marroc: les ciutats més caloroses, de la costa atlàntica a través de l'Atles fins al sud saharià, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós del Marroc en aquest moment és {city}, amb {value} °C. De la costa atlàntica, travessant les serralades de l'Atles fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor al Marroc ara mateix, a la costa atlàntica o a les planes presaharianes? Quan arribin les lectures, aquest rànquing en directe ordenarà Marràqueix, Casablanca, Fes i més per temperatura."
+  "heatwave-botswana": {
+    "title": "Onada de calor a Botswana — Temperatures en directe",
+    "label": "Botswana",
+    "metaTitle": "Onada de calor a Botswana — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Botswana: les poblacions més caloroses del Kalahari i la franja de l'Okavango, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Botswana és {city}, amb {value} °C. Per les sorres del Kalahari i al llarg de la franja de l'Okavango, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Botswana ara mateix, al Kalahari o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Gaborone, Francistown, Maun i més per temperatura."
+  },
+  "heatwave-brazil": {
+    "title": "Onada de calor al Brasil — Temperatures en directe",
+    "label": "Brasil",
+    "metaTitle": "Onada de calor al Brasil — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Brasil: les ciutats més caloroses, del sertão del nord-est al Centre-Oest, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós del Brasil és {city}, amb {value} °C. Del sertão semiàrid del nord-est fins a l'altiplà del Centre-Oest, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Brasil ara mateix, al sertão del nord-est o al Centre-Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà São Paulo, Rio de Janeiro, Cuiabá, Teresina i més per temperatura."
+  },
+  "heatwave-canada": {
+    "title": "Onada de calor al Canadà — Temperatures en directe",
+    "label": "Canadà",
+    "metaTitle": "Onada de calor al Canadà — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Canadà: les ciutats més caloroses, de les praderies del sud a Ontàrio i l'interior de la Colúmbia Britànica, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós del Canadà és {city}, amb {value} °C. De les praderies del sud, passant per Ontàrio fins a la vall de l'Okanagan, a la Colúmbia Britànica, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Canadà ara mateix, a les praderies o a l'interior de la Colúmbia Britànica? Quan arribin les lectures, aquest rànquing en directe ordenarà Toronto, Mont-real, Winnipeg, Kelowna i més per temperatura."
+  },
+  "heatwave-china": {
+    "title": "Onada de calor a la Xina — Temperatures en directe",
+    "label": "la Xina",
+    "metaTitle": "Onada de calor a la Xina — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de la Xina: les ciutats més caloroses, de les 'ciutats forn' de la conca del Iang-Tsé a la depressió de Turpan, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de la Xina en aquest moment és {city}, amb {value} °C. De les 'ciutats forn' de la conca del Iang-Tsé fins a la depressió de Turpan, a Xinjiang, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a la Xina ara mateix, a la conca del Iang-Tsé o al desert de Xinjiang? Quan arribin les lectures, aquest rànquing en directe ordenarà Chongqing, Wuhan, Xi'an, Turpan i més per temperatura."
+  },
+  "heatwave-croatia": {
+    "title": "Onada de calor a Croàcia — Temperatures en directe",
+    "label": "Croàcia",
+    "metaTitle": "Onada de calor a Croàcia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Croàcia: les ciutats més caloroses, de la plana panònica d'Eslavònia a la costa dàlmata, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Croàcia és {city}, amb {value} °C. De la plana panònica d'Eslavònia fins a la costa dàlmata, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Croàcia ara mateix, a l'interior d'Eslavònia o a la costa dàlmata? Quan arribin les lectures, aquest rànquing en directe ordenarà Zagreb, Split, Osijek i més per temperatura."
+  },
+  "heatwave-denmark": {
+    "title": "Onada de calor a Dinamarca — Temperatures en directe",
+    "label": "Dinamarca",
+    "metaTitle": "Onada de calor a Dinamarca — les ciutats més càlides en directe",
+    "metaDesc": "Rànquing de calor en directe de Dinamarca: les ciutats més càlides, de la península de Jutlàndia a Selàndia, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més càlid de Dinamarca en aquest moment és {city}, amb {value} °C. De la península de Jutlàndia, passant per Fiònia fins a Selàndia, aquest rànquing en directe recull les {count} ciutats més càlides del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Dinamarca ara mateix, a Jutlàndia o a Selàndia? Quan arribin les lectures, aquest rànquing en directe ordenarà Copenhaguen, Aarhus, Odense, Aalborg i més per temperatura."
   },
   "heatwave-egypt": {
     "title": "Onada de calor a Egipte — Temperatures en directe",
@@ -54,70 +358,6 @@
     "metaDesc": "Rànquing de calor en directe d'Egipte: les ciutats més caloroses al llarg del Nil i pel desert, del Caire a Assuan, ordenades per temperatura i actualitzades cada hora.",
     "leadCity": "El lloc més calorós d'Egipte en aquest moment és {city}, amb {value} °C. Al llarg del Nil i pel desert que l'envolta, del Caire fins a Assuan, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Egipte ara mateix, al delta del Nil o al desert del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà el Caire, Gizeh, Luxor, Assuan i més per temperatura."
-  },
-  "heatwave-italy": {
-    "title": "Onada de calor a Itàlia — Temperatures en directe",
-    "label": "Itàlia",
-    "metaTitle": "Onada de calor a Itàlia — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe d'Itàlia: les ciutats més caloroses, de la plana del Po fins a Sicília i Sardenya, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, el lloc més calorós d'Itàlia és {city}, amb {value} °C. De la xafogosa plana del Po fins a Sicília i Sardenya, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Itàlia ara mateix, a la plana del Po o a les illes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Milà, Nàpols, Palerm i més per temperatura."
-  },
-  "heatwave-spain": {
-    "title": "Onada de calor a Espanya — Temperatures en directe",
-    "label": "Espanya",
-    "metaTitle": "Onada de calor a Espanya — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe d'Espanya: les ciutats més caloroses, de la conca del Guadalquivir andalusa a la meseta central, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós d'Espanya en aquest moment és {city}, amb {value} °C. De la conca del Guadalquivir, a Andalusia —un dels racons més càlids d'Europa—, fins a la meseta central, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Espanya ara mateix, a la vall del Guadalquivir andalusa o a la meseta central? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Còrdova, Madrid i més per temperatura."
-  },
-  "heatwave-portugal": {
-    "title": "Onada de calor a Portugal — Temperatures en directe",
-    "label": "Portugal",
-    "metaTitle": "Onada de calor a Portugal — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Portugal: les ciutats més caloroses, de les planes de l'Alentejo a l'Algarve i l'interior, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, el lloc més calorós de Portugal és {city}, amb {value} °C. De les ardents planes de l'Alentejo fins a l'Algarve i l'interior, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Portugal ara mateix, a l'interior de l'Alentejo o a l'Algarve? Quan arribin les lectures, aquest rànquing en directe ordenarà Lisboa, Évora, Beja, Faro i més per temperatura."
-  },
-  "heatwave-luxembourg": {
-    "title": "Onada de calor a Luxemburg — Temperatures en directe",
-    "label": "Luxemburg",
-    "metaTitle": "Onada de calor a Luxemburg — les poblacions més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Luxemburg: les poblacions més caloroses, de la vall del Mosel·la a la capital i l'Éislek, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós de Luxemburg en aquest moment és {city}, amb {value} °C. De l'arrecerada vall del Mosel·la fins a la capital i les terres altes de l'Éislek, aquest rànquing en directe recull les {count} poblacions més caloroses del Gran Ducat, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Luxemburg ara mateix, a la vall del Mosel·la o a la capital? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Luxemburg, Esch-sur-Alzette, Differdange i més per temperatura."
-  },
-  "heatwave-uae": {
-    "title": "Onada de calor als Emirats Àrabs Units — Temperatures en directe",
-    "label": "Emirats Àrabs Units",
-    "metaTitle": "Onada de calor als Emirats Àrabs Units — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe dels Emirats Àrabs Units: les ciutats més caloroses, de la costa del Golf a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, el lloc més calorós dels Emirats Àrabs Units és {city}, amb {value} °C. De la humida costa del Golf fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor als Emirats Àrabs Units ara mateix, a la costa humida o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Xarja, Al-Ain i més per temperatura."
-  },
-  "heatwave-oman": {
-    "title": "Onada de calor a Oman — Temperatures en directe",
-    "label": "Oman",
-    "metaTitle": "Onada de calor a Oman — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe d'Oman: les ciutats més caloroses, de la costa de la Batinah a l'interior desèrtic i les muntanyes del Hajar, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós d'Oman en aquest moment és {city}, amb {value} °C. De la costa de la Batinah fins a l'interior desèrtic i les muntanyes del Hajar, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Oman ara mateix, a la costa o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Masqat, Seeb, Salalah, Sohar i més per temperatura."
-  },
-  "heatwave-iraq": {
-    "title": "Onada de calor a l'Iraq — Temperatures en directe",
-    "label": "Iraq",
-    "metaTitle": "Onada de calor a l'Iraq — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de l'Iraq: les ciutats més caloroses de la plana mesopotàmica, de Bagdad a Bàssora —entre les més càlides del planeta—, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, el lloc més calorós de l'Iraq és {city}, amb {value} °C. Per la plana mesopotàmica, entre el Tigris i l'Eufrates —on Bàssora figura entre les ciutats més càlides del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a l'Iraq ara mateix, a Bagdad o a les planes del sud al voltant de Bàssora? Quan arribin les lectures, aquest rànquing en directe ordenarà Bagdad, Bàssora, Mossul i més per temperatura."
-  },
-  "heatwave-algeria": {
-    "title": "Onada de calor a Algèria — Temperatures en directe",
-    "label": "Algèria",
-    "metaTitle": "Onada de calor a Algèria — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe d'Algèria: les ciutats més caloroses, de la costa mediterrània als alts altiplans i el sud saharià, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "El punt més calorós d'Algèria en aquest moment és {city}, amb {value} °C. De la costa mediterrània, travessant els alts altiplans fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Algèria ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Alger, Oran, Constantina, Ouargla i més per temperatura."
   },
   "heatwave-france": {
     "title": "Onada de calor a França — Temperatures en directe",
@@ -135,13 +375,197 @@
     "leadCity": "El punt més calorós de Grècia en aquest moment és {city}, amb {value} °C. De la plana interior de Tessàlia fins a les illes de l'Egeu i Creta, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Grècia ara mateix, a les planes interiors o a les illes de l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Làrissa i més per temperatura."
   },
-  "heatwave-croatia": {
-    "title": "Onada de calor a Croàcia — Temperatures en directe",
-    "label": "Croàcia",
-    "metaTitle": "Onada de calor a Croàcia — les ciutats més caloroses en directe",
-    "metaDesc": "Rànquing de calor en directe de Croàcia: les ciutats més caloroses, de la plana panònica d'Eslavònia a la costa dàlmata, ordenades per temperatura i actualitzades cada hora.",
-    "leadCity": "Ara mateix, el lloc més calorós de Croàcia és {city}, amb {value} °C. De la plana panònica d'Eslavònia fins a la costa dàlmata, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
-    "leadEmpty": "On fa més calor a Croàcia ara mateix, a l'interior d'Eslavònia o a la costa dàlmata? Quan arribin les lectures, aquest rànquing en directe ordenarà Zagreb, Split, Osijek i més per temperatura."
+  "heatwave-india": {
+    "title": "Onada de calor a l'Índia — Temperatures en directe",
+    "label": "Índia",
+    "metaTitle": "Onada de calor a l'Índia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Índia: les ciutats més caloroses, de l'àrid nord-oest del Rajasthan a través de les planes indogangètiques, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de l'Índia és {city}, amb {value} °C. De l'àrid nord-oest del Rajasthan a través de les planes indogangètiques, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Índia ara mateix, al desert del Rajasthan o a les planes centrals? Quan arribin les lectures, aquest rànquing en directe ordenarà Delhi, Jaipur, Nagpur, Hyderabad i més per temperatura."
+  },
+  "heatwave-indonesia": {
+    "title": "Onada de calor a Indonèsia — Temperatures en directe",
+    "label": "Indonèsia",
+    "metaTitle": "Onada de calor a Indonèsia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Indonèsia: les ciutats més caloroses de Java, Sumatra i l'arxipèlag, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa d'Indonèsia és {city}, amb {value} °C. Per Java, Sumatra i la resta de l'arxipèlag, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Indonèsia ara mateix, a Java o a Sumatra? Quan arribin les lectures, aquest rànquing en directe ordenarà Jakarta, Surabaya, Semarang, Medan i més per temperatura."
+  },
+  "heatwave-iran": {
+    "title": "Onada de calor a l'Iran — Temperatures en directe",
+    "label": "Iran",
+    "metaTitle": "Onada de calor a l'Iran — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Iran: les ciutats més caloroses, de la plana del Khuzestan als deserts del sud, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa de l'Iran és {city}, amb {value} °C. De la plana del Khuzestan —entre els llocs més calorosos de la Terra— als deserts del sud, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Iran ara mateix, al Khuzestan o als deserts del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Ahvaz, Bandar Abbas, Zahedan, Teheran i més per temperatura."
+  },
+  "heatwave-iraq": {
+    "title": "Onada de calor a l'Iraq — Temperatures en directe",
+    "label": "Iraq",
+    "metaTitle": "Onada de calor a l'Iraq — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Iraq: les ciutats més caloroses de la plana mesopotàmica, de Bagdad a Bàssora —entre les més càlides del planeta—, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de l'Iraq és {city}, amb {value} °C. Per la plana mesopotàmica, entre el Tigris i l'Eufrates —on Bàssora figura entre les ciutats més càlides del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Iraq ara mateix, a Bagdad o a les planes del sud al voltant de Bàssora? Quan arribin les lectures, aquest rànquing en directe ordenarà Bagdad, Bàssora, Mossul i més per temperatura."
+  },
+  "heatwave-ireland": {
+    "title": "Onada de calor a Irlanda — Temperatures en directe",
+    "label": "Irlanda",
+    "metaTitle": "Onada de calor a Irlanda — les ciutats més càlides en directe",
+    "metaDesc": "Rànquing de calor en directe d'Irlanda: les ciutats i poblacions més càlides, de les arrecerades terres centrals al sud-est, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més càlid d'Irlanda és {city}, amb {value} °C. De les arrecerades terres centrals fins al sud-est més assolellat, aquest rànquing en directe recull les {count} ciutats més càlides del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Irlanda ara mateix, a les terres centrals o al sud-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Dublín, Cork, Limerick, Kilkenny i més per temperatura."
+  },
+  "heatwave-italy": {
+    "title": "Onada de calor a Itàlia — Temperatures en directe",
+    "label": "Itàlia",
+    "metaTitle": "Onada de calor a Itàlia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Itàlia: les ciutats més caloroses, de la plana del Po fins a Sicília i Sardenya, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós d'Itàlia és {city}, amb {value} °C. De la xafogosa plana del Po fins a Sicília i Sardenya, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Itàlia ara mateix, a la plana del Po o a les illes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Milà, Nàpols, Palerm i més per temperatura."
+  },
+  "heatwave-japan": {
+    "title": "Onada de calor al Japó — Temperatures en directe",
+    "label": "Japó",
+    "metaTitle": "Onada de calor al Japó — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Japó: les ciutats més caloroses, de les conques interiors de Honshu a la plana de Kanto, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós del Japó és {city}, amb {value} °C. De les xafogoses conques interiors de Honshu fins a la plana de Kanto, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Japó ara mateix, a les conques interiors o a la plana de Kanto? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Kumagaya i més per temperatura."
+  },
+  "heatwave-kuwait": {
+    "title": "Onada de calor a Kuwait — Temperatures en directe",
+    "label": "Kuwait",
+    "metaTitle": "Onada de calor a Kuwait — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Kuwait: les ciutats més caloroses al fons del Golf, entre els llocs més càlids del planeta, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El lloc més calorós de Kuwait en aquest instant és {city}, amb {value} °C. Al fons del Golf —on les lectures d'estiu figuren entre les més altes del planeta—, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és intensa la calor a Kuwait ara mateix? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Kuwait, Al-Àhmadi, Hawalli i més per temperatura."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Onada de calor a Liechtenstein — Temperatures en directe",
+    "label": "Liechtenstein",
+    "metaTitle": "Onada de calor a Liechtenstein — Temperatures en directe",
+    "metaDesc": "Panorama de calor en directe de Liechtenstein: fins a quina temperatura s'arriba a la vall alpina del Rin, de Vaduz a Schaan, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el lloc més càlid de Liechtenstein és {city}, amb {value} °C. A l'arrecerada vall alpina del Rin, aquest rànquing en directe segueix les {count} poblacions més càlides del principat, actualitzat cada hora.",
+    "leadEmpty": "Fins a quina temperatura s'escalfa la vall alpina del Rin, a Liechtenstein? Quan arribin les lectures, aquest rànquing en directe ordenarà Vaduz, Schaan, Triesen i més per temperatura."
+  },
+  "heatwave-luxembourg": {
+    "title": "Onada de calor a Luxemburg — Temperatures en directe",
+    "label": "Luxemburg",
+    "metaTitle": "Onada de calor a Luxemburg — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Luxemburg: les poblacions més caloroses, de la vall del Mosel·la a la capital i l'Éislek, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Luxemburg en aquest moment és {city}, amb {value} °C. De l'arrecerada vall del Mosel·la fins a la capital i les terres altes de l'Éislek, aquest rànquing en directe recull les {count} poblacions més caloroses del Gran Ducat, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Luxemburg ara mateix, a la vall del Mosel·la o a la capital? Quan arribin les lectures, aquest rànquing en directe ordenarà la ciutat de Luxemburg, Esch-sur-Alzette, Differdange i més per temperatura."
+  },
+  "heatwave-malta": {
+    "title": "Onada de calor a Malta — Temperatures en directe",
+    "label": "Malta",
+    "metaTitle": "Onada de calor a Malta — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Malta: les poblacions més caloroses de les illes quan bufa el siroco, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Malta en aquest moment és {city}, amb {value} °C. Per les illes colrades pel sol —sobretot quan el siroco puja des d'Àfrica—, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "Quina calor fa a Malta ara mateix, amb el siroco venint del mar? Quan arribin les lectures, aquest rànquing en directe ordenarà La Valletta, Birkirkara, Mosta, Sliema i més per temperatura."
+  },
+  "heatwave-mexico": {
+    "title": "Onada de calor a Mèxic — Temperatures en directe",
+    "label": "Mèxic",
+    "metaTitle": "Onada de calor a Mèxic — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Mèxic: les ciutats més caloroses, del desert de Sonora al nord a la depressió del Balsas, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Mèxic en aquest moment és {city}, amb {value} °C. Del desert de Sonora, al nord, fins a la depressió del Balsas, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Mèxic ara mateix, als deserts del nord o a les terres baixes del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Mèxic, Guadalajara, Monterrey, Mexicali i més per temperatura."
+  },
+  "heatwave-morocco": {
+    "title": "Onada de calor al Marroc — Temperatures en directe",
+    "label": "Marroc",
+    "metaTitle": "Onada de calor al Marroc — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Marroc: les ciutats més caloroses, de la costa atlàntica a través de l'Atles fins al sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós del Marroc en aquest moment és {city}, amb {value} °C. De la costa atlàntica, travessant les serralades de l'Atles fins al sud saharià, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Marroc ara mateix, a la costa atlàntica o a les planes presaharianes? Quan arribin les lectures, aquest rànquing en directe ordenarà Marràqueix, Casablanca, Fes i més per temperatura."
+  },
+  "heatwave-namibia": {
+    "title": "Onada de calor a Namíbia — Temperatures en directe",
+    "label": "Namíbia",
+    "metaTitle": "Onada de calor a Namíbia — les poblacions més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Namíbia: les poblacions més caloroses, de la costa del desert del Namib a l'interior del Kalahari, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Namíbia en aquest moment és {city}, amb {value} °C. Entre el desert del Namib, a l'Atlàntic, i l'interior del Kalahari, aquest rànquing en directe recull les {count} poblacions més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Namíbia ara mateix, a la costa desèrtica o a l'interior del Kalahari? Quan arribin les lectures, aquest rànquing en directe ordenarà Windhoek, Walvis Bay, Oshakati i més per temperatura."
+  },
+  "heatwave-oman": {
+    "title": "Onada de calor a Oman — Temperatures en directe",
+    "label": "Oman",
+    "metaTitle": "Onada de calor a Oman — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Oman: les ciutats més caloroses, de la costa de la Batinah a l'interior desèrtic i les muntanyes del Hajar, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Oman en aquest moment és {city}, amb {value} °C. De la costa de la Batinah fins a l'interior desèrtic i les muntanyes del Hajar, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Oman ara mateix, a la costa o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Masqat, Seeb, Salalah, Sohar i més per temperatura."
+  },
+  "heatwave-pakistan": {
+    "title": "Onada de calor al Pakistan — Temperatures en directe",
+    "label": "Pakistan",
+    "metaTitle": "Onada de calor al Pakistan — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Pakistan: les ciutats més caloroses, de les planes del Sind al sud del Panjab, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa del Pakistan és {city}, amb {value} °C. De les planes del Sind —que registren algunes de les lectures més altes de la Terra— al sud del Panjab, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Pakistan ara mateix, al Sind o al sud del Panjab? Quan arribin les lectures, aquest rànquing en directe ordenarà Jacobabad, Sibi, Multan, Karachi i més per temperatura."
+  },
+  "heatwave-peru": {
+    "title": "Onada de calor al Perú — Temperatures en directe",
+    "label": "Perú",
+    "metaTitle": "Onada de calor al Perú — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Perú: les ciutats més caloroses, de la costa desèrtica del nord a la selva amazònica, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós del Perú és {city}, amb {value} °C. De la costa desèrtica del nord fins a la selva amazònica, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Perú ara mateix, a la costa del nord o a l'Amazònia? Quan arribin les lectures, aquest rànquing en directe ordenarà Lima, Piura, Trujillo, Iquitos i més per temperatura."
+  },
+  "heatwave-philippines": {
+    "title": "Onada de calor a les Filipines — Temperatures en directe",
+    "label": "Filipines",
+    "metaTitle": "Onada de calor a les Filipines — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de les Filipines: les ciutats més caloroses de Luzon, les Visayas i Mindanao, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa de les Filipines és {city}, amb {value} °C. Per les planes centrals de Luzon, les Visayas i Mindanao, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a les Filipines ara mateix, a les planes de Luzon o a Mindanao? Quan arribin les lectures, aquest rànquing en directe ordenarà Manila, Tuguegarao, Cebu, Davao i més per temperatura."
+  },
+  "heatwave-portugal": {
+    "title": "Onada de calor a Portugal — Temperatures en directe",
+    "label": "Portugal",
+    "metaTitle": "Onada de calor a Portugal — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Portugal: les ciutats més caloroses, de les planes de l'Alentejo a l'Algarve i l'interior, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Portugal és {city}, amb {value} °C. De les ardents planes de l'Alentejo fins a l'Algarve i l'interior, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Portugal ara mateix, a l'interior de l'Alentejo o a l'Algarve? Quan arribin les lectures, aquest rànquing en directe ordenarà Lisboa, Évora, Beja, Faro i més per temperatura."
+  },
+  "heatwave-qatar": {
+    "title": "Onada de calor a Qatar — Temperatures en directe",
+    "label": "Qatar",
+    "metaTitle": "Onada de calor a Qatar — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Qatar: les ciutats més caloroses de la península del Golf, de Doha a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Qatar en aquest moment és {city}, amb {value} °C. De Doha, a la costa del Golf, fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Qatar ara mateix, a la humida costa del Golf o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Doha, Al-Rayyan, Al-Wakrah i més per temperatura."
+  },
+  "heatwave-russia": {
+    "title": "Onada de calor a Rússia — Temperatures en directe",
+    "label": "Rússia",
+    "metaTitle": "Onada de calor a Rússia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Rússia: les ciutats més caloroses, de l'estepa del sud del Volga i el Don a l'interior, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Rússia en aquest moment és {city}, amb {value} °C. De l'estepa del sud, al llarg del Volga i el Don, fins a l'interior continental, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Rússia ara mateix, a l'estepa del sud o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Moscou, Volgograd, Rostov del Don, Astracan i més per temperatura."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Onada de calor a l'Aràbia Saudita — Temperatures en directe",
+    "label": "Aràbia Saudita",
+    "metaTitle": "Onada de calor a l'Aràbia Saudita — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de l'Aràbia Saudita: les ciutats més caloroses, de la costa de la mar Roja al desert d'Aràbia fins a Riad, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de l'Aràbia Saudita en aquest moment és {city}, amb {value} °C. De la costa de la mar Roja, travessant el desert d'Aràbia fins a Riad, aquest rànquing en directe recull les {count} ciutats més caloroses del regne, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a l'Aràbia Saudita ara mateix, a la costa de la mar Roja o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Riad, Gedda, la Meca i més per temperatura."
+  },
+  "heatwave-south-africa": {
+    "title": "Onada de calor a Sud-àfrica — Temperatures en directe",
+    "label": "Sud-àfrica",
+    "metaTitle": "Onada de calor a Sud-àfrica — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Sud-àfrica: les ciutats més caloroses, del Cap Nord i el lowveld del Limpopo fins a l'Highveld, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Sud-àfrica és {city}, amb {value} °C. Del Cap Nord i el lowveld del Limpopo fins a l'altiplà de l'Highveld, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Sud-àfrica ara mateix, al Cap Nord o al lowveld del Limpopo? Quan arribin les lectures, aquest rànquing en directe ordenarà Johannesburg, Pretòria, Durban, Polokwane i més per temperatura."
+  },
+  "heatwave-spain": {
+    "title": "Onada de calor a Espanya — Temperatures en directe",
+    "label": "Espanya",
+    "metaTitle": "Onada de calor a Espanya — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe d'Espanya: les ciutats més caloroses, de la conca del Guadalquivir andalusa a la meseta central, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós d'Espanya en aquest moment és {city}, amb {value} °C. De la conca del Guadalquivir, a Andalusia —un dels racons més càlids d'Europa—, fins a la meseta central, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Espanya ara mateix, a la vall del Guadalquivir andalusa o a la meseta central? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Còrdova, Madrid i més per temperatura."
   },
   "heatwave-switzerland": {
     "title": "Onada de calor a Suïssa — Temperatures en directe",
@@ -151,12 +575,476 @@
     "leadCity": "El punt més calorós de Suïssa en aquest moment és {city}, amb {value} °C. Del Ticino assolellat, al sud dels Alps, fins a les valls del Roine i del Rin, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
     "leadEmpty": "On fa més calor a Suïssa ara mateix, al Ticino al sud dels Alps o a la vall del Roine? Quan arribin les lectures, aquest rànquing en directe ordenarà Ginebra, Zuric, Basilea, Lugano i més per temperatura."
   },
-  "heatwave-liechtenstein": {
-    "title": "Onada de calor a Liechtenstein — Temperatures en directe",
-    "label": "Liechtenstein",
-    "metaTitle": "Onada de calor a Liechtenstein — Temperatures en directe",
-    "metaDesc": "Panorama de calor en directe de Liechtenstein: fins a quina temperatura s'arriba a la vall alpina del Rin, de Vaduz a Schaan, actualitzat cada hora.",
-    "leadCity": "Ara mateix, el lloc més càlid de Liechtenstein és {city}, amb {value} °C. A l'arrecerada vall alpina del Rin, aquest rànquing en directe segueix les {count} poblacions més càlides del principat, actualitzat cada hora.",
-    "leadEmpty": "Fins a quina temperatura s'escalfa la vall alpina del Rin, a Liechtenstein? Quan arribin les lectures, aquest rànquing en directe ordenarà Vaduz, Schaan, Triesen i més per temperatura."
+  "heatwave-thailand": {
+    "title": "Onada de calor a Tailàndia — Temperatures en directe",
+    "label": "Tailàndia",
+    "metaTitle": "Onada de calor a Tailàndia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Tailàndia: les ciutats més caloroses, de les planes centrals al nord, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa de Tailàndia és {city}, amb {value} °C. De les planes centrals a les valls del nord, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Tailàndia ara mateix, a les planes centrals o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Bangkok, Nakhon Ratchasima, Udon Thani, Lampang i més per temperatura."
+  },
+  "heatwave-tunisia": {
+    "title": "Onada de calor a Tunísia — Temperatures en directe",
+    "label": "Tunísia",
+    "metaTitle": "Onada de calor a Tunísia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Tunísia: les ciutats més caloroses, del litoral mediterrani al sud saharià, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, la ciutat més calorosa de Tunísia és {city}, amb {value} °C. Del litoral mediterrani fins a les portes del Sàhara, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Tunísia ara mateix, a la costa o al sud saharià? Quan arribin les lectures, aquest rànquing en directe ordenarà Tunis, Sfax, Sussa i més per temperatura."
+  },
+  "heatwave-turkey": {
+    "title": "Onada de calor a Turquia — Temperatures en directe",
+    "label": "Turquia",
+    "metaTitle": "Onada de calor a Turquia — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Turquia: les ciutats més caloroses, de la conca del sud-est d'Anatòlia a l'Egeu, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós de Turquia és {city}, amb {value} °C. De la conca del sud-est d'Anatòlia fins a les costes de l'Egeu i la Mediterrània, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Turquia ara mateix, al sud-est o a l'Egeu? Quan arribin les lectures, aquest rànquing en directe ordenarà Istanbul, Ankara, Esmirna, Şanlıurfa i més per temperatura."
+  },
+  "heatwave-uae": {
+    "title": "Onada de calor als Emirats Àrabs Units — Temperatures en directe",
+    "label": "Emirats Àrabs Units",
+    "metaTitle": "Onada de calor als Emirats Àrabs Units — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe dels Emirats Àrabs Units: les ciutats més caloroses, de la costa del Golf a l'interior desèrtic, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós dels Emirats Àrabs Units és {city}, amb {value} °C. De la humida costa del Golf fins a l'interior desèrtic, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor als Emirats Àrabs Units ara mateix, a la costa humida o a l'interior desèrtic? Quan arribin les lectures, aquest rànquing en directe ordenarà Dubai, Abu Dhabi, Xarja, Al-Ain i més per temperatura."
+  },
+  "heatwave-uk": {
+    "title": "Onada de calor al Regne Unit — Temperatures en directe",
+    "label": "el Regne Unit",
+    "metaTitle": "Onada de calor al Regne Unit — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe del Regne Unit: les ciutats més caloroses, del sud-est d'Anglaterra cap al nord, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós del Regne Unit és {city}, amb {value} °C. Del sud-est d'Anglaterra —on la calor britànica arriba al màxim— cap al nord del país, aquest rànquing en directe recull les {count} ciutats més caloroses, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor al Regne Unit ara mateix, al sud-est o a les Midlands? Quan arribin les lectures, aquest rànquing en directe ordenarà Londres, Birmingham, Manchester, Cardiff i més per temperatura."
+  },
+  "heatwave-usa": {
+    "title": "Onada de calor als EUA — Temperatures en directe",
+    "label": "els EUA",
+    "metaTitle": "Onada de calor als EUA — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe dels EUA: les ciutats més caloroses, del sud-oest desèrtic a les planes del sud, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "Ara mateix, el lloc més calorós dels EUA és {city}, amb {value} °C. Del sud-oest desèrtic i la Vall de la Mort fins a les planes del sud, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor als EUA ara mateix, al sud-oest desèrtic o a les planes del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Phoenix, Las Vegas, Dallas, Sacramento i més per temperatura."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Onada de calor a Zimbàbue — Temperatures en directe",
+    "label": "Zimbàbue",
+    "metaTitle": "Onada de calor a Zimbàbue — les ciutats més caloroses en directe",
+    "metaDesc": "Rànquing de calor en directe de Zimbàbue: les ciutats més caloroses, del lowveld de la vall del Zambezi a l'Highveld, ordenades per temperatura i actualitzades cada hora.",
+    "leadCity": "El punt més calorós de Zimbàbue en aquest moment és {city}, amb {value} °C. De la vall del Zambezi i el lowveld del sud fins a l'Highveld, aquest rànquing en directe recull les {count} ciutats més caloroses del país, actualitzat cada hora.",
+    "leadEmpty": "On fa més calor a Zimbàbue ara mateix, al lowveld del Zambezi o a l'Highveld? Quan arribin les lectures, aquest rànquing en directe ordenarà Harare, Bulawayo, Mutare i més per temperatura."
+  },
+  "heavy-rain-brazil": {
+    "title": "Pluja intensa al Brasil — Seguiment en directe",
+    "label": "Brasil",
+    "metaTitle": "Pluja intensa al Brasil — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe del Brasil: on els xàfecs tropicals són més intensos ara mateix, de l'Amazònia a la costa sud, actualitzat cada hora.",
+    "leadCity": "La pluja més intensa del Brasil en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. De la conca amazònica fins a la costa sud amarada per la pluja, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força al Brasil ara mateix, a l'Amazònia o a la costa sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Belém, Manaus, Rio de Janeiro, Blumenau i més per precipitació."
+  },
+  "heavy-rain-india": {
+    "title": "Pluja intensa a l'Índia — Seguiment en directe",
+    "label": "Índia",
+    "metaTitle": "Pluja intensa a l'Índia — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe de l'Índia: on el monsó descarrega amb més força ara mateix, dels Ghats occidentals al nord-est, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la pluja més intensa de l'Índia és a {city}, amb {value} mm en la finestra de previsió immediata. Dels Ghats occidentals al nord-est amarat pel monsó, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força a l'Índia ara mateix, als Ghats occidentals o al nord-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Bombai, Kochi, Guwahati, Calcuta i més per precipitació."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Pluja intensa a Indonèsia — Seguiment en directe",
+    "label": "Indonèsia",
+    "metaTitle": "Pluja intensa a Indonèsia — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe d'Indonèsia: on els xàfecs tropicals són més intensos ara mateix a Java, Sumatra i més enllà, actualitzat cada hora.",
+    "leadCity": "La pluja més intensa d'Indonèsia en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. Per Java, Sumatra i la franja tropical de l'arxipèlag, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força a Indonèsia ara mateix, a Java o a Sumatra? Quan arribin les lectures, aquest rànquing en directe ordenarà Jakarta, Bandung, Medan, Surabaya i més per precipitació."
+  },
+  "heavy-rain-japan": {
+    "title": "Pluja intensa al Japó — Seguiment en directe",
+    "label": "Japó",
+    "metaTitle": "Pluja intensa al Japó — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe del Japó: on el front baiu i les pluges dels tifons són més intensos ara mateix, de Kyushu cap al nord, actualitzat cada hora.",
+    "leadCity": "La pluja més intensa del Japó en aquest moment és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el front de pluja baiu i els tifons de pas amaren l'arxipèlag, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força al Japó ara mateix, a Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Fukuoka, Kagoshima i més per precipitació."
+  },
+  "heavy-rain-philippines": {
+    "title": "Pluja intensa a les Filipines — Seguiment en directe",
+    "label": "les Filipines",
+    "metaTitle": "Pluja intensa a les Filipines — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe de les Filipines: on les pluges del monsó i dels tifons són més intenses ara mateix a les illes, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la pluja més intensa de les Filipines és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que el monsó habagat i els tifons de pas amaren les illes, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força a les Filipines ara mateix, a Luzon o a les Visayas? Quan arribin les lectures, aquest rànquing en directe ordenarà Manila, Baguio, Cebu, Davao i més per precipitació."
+  },
+  "heavy-rain-uk": {
+    "title": "Pluja intensa al Regne Unit — Seguiment en directe",
+    "label": "el Regne Unit",
+    "metaTitle": "Pluja intensa al Regne Unit — on plou amb més força en directe",
+    "metaDesc": "Rànquing de pluja en directe del Regne Unit: on els fronts atlàntics descarreguen més pluja ara mateix, dels turons de l'oest cap a l'est, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la pluja més intensa del Regne Unit és a {city}, amb {value} mm en la finestra de previsió immediata. A mesura que els fronts atlàntics s'amunteguen als turons de l'oest, aquest rànquing en directe recull les {count} ciutats més plujoses del país, actualitzat cada hora.",
+    "leadEmpty": "On plou amb més força al Regne Unit ara mateix, als turons de l'oest o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Cardiff, Manchester, Glasgow, Belfast i més per precipitació."
+  },
+  "mugginess-india": {
+    "title": "Xafogor a l'Índia — Rànquing d'humitat en directe",
+    "label": "Índia",
+    "metaTitle": "Xafogor a l'Índia — on l'aire és més opressiu en directe",
+    "metaDesc": "Rànquing de xafogor en directe de l'Índia: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, per les costes i la plana del Ganges, actualitzat cada hora.",
+    "leadCity": "El lloc més xafogós de l'Índia ara mateix és {city}, amb un punt de rosada de {value} °C. Amb la humitat del monsó per les costes i la plana del Ganges, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
+    "leadEmpty": "On fa més xafogor a l'Índia ara mateix, a les costes o a la plana del Ganges? Quan arribin les lectures, aquest rànquing en directe ordenarà Bombai, Calcuta, Chennai, Kochi i més per punt de rosada."
+  },
+  "mugginess-japan": {
+    "title": "Xafogor al Japó — Rànquing d'humitat en directe",
+    "label": "Japó",
+    "metaTitle": "Xafogor al Japó — on l'aire és més opressiu en directe",
+    "metaDesc": "Rànquing de xafogor en directe del Japó: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, actualitzat cada hora.",
+    "leadCity": "El lloc més xafogós del Japó ara mateix és {city}, amb un punt de rosada de {value} °C. Durant l'enganxós estiu japonès, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
+    "leadEmpty": "On fa més xafogor al Japó ara mateix, a la plana de Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per punt de rosada."
+  },
+  "mugginess-thailand": {
+    "title": "Xafogor a Tailàndia — Rànquing d'humitat en directe",
+    "label": "Tailàndia",
+    "metaTitle": "Xafogor a Tailàndia — on l'aire és més opressiu en directe",
+    "metaDesc": "Rànquing de xafogor en directe de Tailàndia: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, de Bangkok al sud, actualitzat cada hora.",
+    "leadCity": "El lloc més xafogós de Tailàndia ara mateix és {city}, amb un punt de rosada de {value} °C. En l'aire tropical enganxós de Bangkok al sud, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
+    "leadEmpty": "On fa més xafogor a Tailàndia ara mateix, a Bangkok o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Bangkok, Nonthaburi, Hat Yai, Pattaya i més per punt de rosada."
+  },
+  "mugginess-usa": {
+    "title": "Xafogor als EUA — Rànquing d'humitat en directe",
+    "label": "Estats Units",
+    "metaTitle": "Xafogor als EUA — on l'aire és més opressiu en directe",
+    "metaDesc": "Rànquing de xafogor en directe dels Estats Units: on l'aire se sent més opressiu ara mateix, segons el punt de rosada, des de la costa del Golf cap enfora, actualitzat cada hora.",
+    "leadCity": "El lloc més xafogós dels EUA ara mateix és {city}, amb un punt de rosada de {value} °C. De la costa del Golf al Mig Oest humit, aquest rànquing en directe recull les {count} ciutats on l'aire és més opressiu, actualitzat cada hora.",
+    "leadEmpty": "On fa més xafogor als EUA ara mateix, a la costa del Golf o al Mig Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Houston, Nova Orleans, Miami, Chicago i més per punt de rosada."
+  },
+  "pollen-france": {
+    "title": "Pol·len a França — Rànquing d'al·lèrgies en directe",
+    "label": "França",
+    "metaTitle": "Pol·len a França — on el recompte és més alt en directe",
+    "metaDesc": "Rànquing de pol·len en directe de França: on la càrrega al·lèrgica és més alta ara mateix, de la vall del Roine cap enfora, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la càrrega de pol·len més alta de França és a {city}, amb {value} grans/m³. De la vall del Roine al sud-oest, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor el pol·len a França ara mateix, a la vall del Roine o al sud-oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Lió, Bordeus, Tolosa de Llenguadoc, París i més per recompte de pol·len."
+  },
+  "pollen-japan": {
+    "title": "Pol·len al Japó — Rànquing d'al·lèrgies en directe",
+    "label": "Japó",
+    "metaTitle": "Pol·len al Japó — on la concentració és més alta en directe",
+    "metaDesc": "Rànquing de pol·len en directe del Japó: on la càrrega de febre del fenc és més alta ara mateix, amb el pol·len de cedre i xiprer al màxim, actualitzat cada hora.",
+    "leadCity": "La càrrega de pol·len més alta del Japó en aquest moment és a {city}, amb {value} grans/m³. Amb el pol·len de sugi (cedre) i hinoki (xiprer) escampant-se pel país, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor el pol·len del Japó ara mateix, a Kanto o a l'oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Tòquio, Osaka, Nagoya, Fukuoka i més per concentració de pol·len."
+  },
+  "pollen-uk": {
+    "title": "Pol·len al Regne Unit — Rànquing d'al·lèrgies en directe",
+    "label": "Regne Unit",
+    "metaTitle": "Pol·len al Regne Unit — on la concentració és més alta en directe",
+    "metaDesc": "Rànquing de pol·len en directe del Regne Unit: on la càrrega de febre del fenc és més alta ara mateix, actualitzat cada hora.",
+    "leadCity": "La càrrega de pol·len més alta del Regne Unit en aquest moment és a {city}, amb {value} grans/m³. Amb el pol·len de gramínies al màxim arreu del país, aquest rànquing en directe recull les {count} ciutats amb la pitjor càrrega de febre del fenc, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor el pol·len del Regne Unit ara mateix, al sud o a les Midlands? Quan arribin les lectures, aquest rànquing en directe ordenarà Londres, Birmingham, Bristol, Nottingham i més per concentració de pol·len."
+  },
+  "pollen-usa": {
+    "title": "Pol·len als EUA — Rànquing d'al·lèrgies en directe",
+    "label": "Estats Units",
+    "metaTitle": "Pol·len als EUA — on la concentració és més alta en directe",
+    "metaDesc": "Rànquing de pol·len en directe dels Estats Units: on la càrrega al·lergènica és més alta ara mateix, del sud al Mig Oest, actualitzat cada hora.",
+    "leadCity": "La càrrega de pol·len més alta dels EUA en aquest moment és a {city}, amb {value} grans/m³. Amb el pol·len d'arbres, gramínies i ambròsia al màxim del sud al Mig Oest, aquest rànquing en directe recull les {count} ciutats amb el pitjor pol·len, actualitzat cada hora.",
+    "leadEmpty": "On és pitjor el pol·len dels EUA ara mateix, al sud o al Mig Oest? Quan arribin les lectures, aquest rànquing en directe ordenarà Atlanta, Dallas, Houston, Kansas City i més per concentració de pol·len."
+  },
+  "sea-temperature-croatia": {
+    "title": "Temperatura del mar a Croàcia — Rànquing en directe",
+    "label": "Croàcia",
+    "metaTitle": "Temperatura del mar a Croàcia — l'aigua de bany més càlida en directe",
+    "metaDesc": "Rànquing de temperatura del mar en directe de Croàcia: on l'aigua de bany de l'Adriàtic és més càlida ara mateix, d'Ístria a Dalmàcia, actualitzat cada hora.",
+    "leadCity": "L'aigua de bany més càlida de Croàcia ara mateix és a {city}, a {value}°C. Al llarg de l'Adriàtic, d'Ístria a Dalmàcia, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
+    "leadEmpty": "On és més càlid el mar de Croàcia ara mateix, a Ístria o a Dalmàcia? Quan arribin les lectures, aquest rànquing en directe ordenarà Split, Dubrovnik, Zadar, Rijeka i més per temperatura del mar."
+  },
+  "sea-temperature-greece": {
+    "title": "Temperatura del mar a Grècia — Rànquing en directe",
+    "label": "Grècia",
+    "metaTitle": "Temperatura del mar a Grècia — l'aigua de bany més càlida en directe",
+    "metaDesc": "Rànquing de temperatura del mar en directe de Grècia: on l'aigua de bany és més càlida ara mateix, per l'Egeu i el Jònic, actualitzat cada hora.",
+    "leadCity": "L'aigua de bany més càlida de Grècia ara mateix és a {city}, a {value}°C. Per l'Egeu i les illes Jòniques, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
+    "leadEmpty": "On és més càlid el mar de Grècia ara mateix, a l'Egeu o al Jònic? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Tessalònica, Iràklio, Rodes i més per temperatura del mar."
+  },
+  "sea-temperature-italy": {
+    "title": "Temperatura del mar a Itàlia — Rànquing en directe",
+    "label": "Itàlia",
+    "metaTitle": "Temperatura del mar a Itàlia — l'aigua de bany més càlida en directe",
+    "metaDesc": "Rànquing de temperatura del mar en directe d'Itàlia: on l'aigua de bany és més càlida ara mateix, de l'Adriàtic a Sicília i Sardenya, actualitzat cada hora.",
+    "leadCity": "L'aigua de bany més càlida d'Itàlia ara mateix és a {city}, a {value}°C. De l'Adriàtic a les costes de Sicília i Sardenya, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
+    "leadEmpty": "On és més càlid el mar d'Itàlia ara mateix, a l'Adriàtic o al voltant de les illes? Quan arribin les lectures, aquest rànquing en directe ordenarà Nàpols, Palerm, Bari, Càller i més per temperatura del mar."
+  },
+  "sea-temperature-spain": {
+    "title": "Temperatura del mar a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Temperatura del mar a Espanya — l'aigua de bany més càlida en directe",
+    "metaDesc": "Rànquing de temperatura del mar en directe d'Espanya: on l'aigua de bany és més càlida ara mateix, del Mediterrani a les Canàries, actualitzat cada hora.",
+    "leadCity": "L'aigua de bany més càlida d'Espanya ara mateix és a {city}, a {value}°C. Del litoral mediterrani a les illes Canàries, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
+    "leadEmpty": "On és més càlid el mar d'Espanya ara mateix, al Mediterrani o a les Canàries? Quan arribin les lectures, aquest rànquing en directe ordenarà Màlaga, València, Palma, Las Palmas i més per temperatura del mar."
+  },
+  "sea-temperature-turkey": {
+    "title": "Temperatura del mar a Turquia — Rànquing en directe",
+    "label": "Turquia",
+    "metaTitle": "Temperatura del mar a Turquia — l'aigua de bany més càlida en directe",
+    "metaDesc": "Rànquing de temperatura del mar en directe de Turquia: on l'aigua de bany és més càlida ara mateix, de l'Egeu a la costa mediterrània, actualitzat cada hora.",
+    "leadCity": "L'aigua de bany més càlida de Turquia ara mateix és a {city}, a {value}°C. Al llarg de l'Egeu i la costa mediterrània turquesa, aquest rànquing en directe recull els {count} punts costaners amb el mar més càlid, actualitzat cada hora.",
+    "leadEmpty": "On és més càlid el mar de Turquia ara mateix, a l'Egeu o a la costa mediterrània? Quan arribin les lectures, aquest rànquing en directe ordenarà Antalya, Esmirna, Bodrum, Mersin i més per temperatura del mar."
+  },
+  "snow-austria": {
+    "title": "Neu fresca a Àustria — Rànquing en directe",
+    "label": "Àustria",
+    "metaTitle": "Neu fresca a Àustria — els llocs més nevats en directe",
+    "metaDesc": "Rànquing de neu en directe d'Àustria: on cau més neu fresca ara mateix pel Tirol i els Alps, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la nevada fresca més abundant d'Àustria és a {city}, amb {value} cm previstos durant la setmana vinent. De l'Arlberg i el Tirol als Tauern, aquest rànquing en directe recull els {count} llocs més nevats del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més a Àustria ara mateix, a l'Arlberg o als Tauern? Quan arribin les lectures, aquest rànquing en directe ordenarà Innsbruck, St. Anton, Sölden, Lienz i més per neu fresca."
+  },
+  "snow-canada": {
+    "title": "Neu fresca al Canadà — Rànquing en directe",
+    "label": "Canadà",
+    "metaTitle": "Neu fresca al Canadà — les ciutats més nevades en directe",
+    "metaDesc": "Rànquing de neu en directe del Canadà: on cau més neu fresca ara mateix, de les Rocalloses al cinturó de neu del Quebec, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la nevada fresca més abundant del Canadà és a {city}, amb {value} cm previstos durant la setmana vinent. De les Rocalloses de la Colúmbia Britànica al cinturó de neu del Quebec, aquest rànquing en directe recull les {count} ciutats més nevades del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més al Canadà ara mateix, a les Rocalloses o al cinturó de neu del Quebec? Quan arribin les lectures, aquest rànquing en directe ordenarà Ciutat de Quebec, St. John's, Sudbury, Whistler i més per neu fresca."
+  },
+  "snow-finland": {
+    "title": "Neu fresca a Finlàndia — Rànquing en directe",
+    "label": "Finlàndia",
+    "metaTitle": "Neu fresca a Finlàndia — les poblacions més nevades en directe",
+    "metaDesc": "Rànquing de neu en directe de Finlàndia: on cau més neu fresca ara mateix, de Lapònia cap al sud, actualitzat cada hora.",
+    "leadCity": "La nevada fresca més abundant de Finlàndia en aquest moment és a {city}, amb {value} cm previstos durant la setmana vinent. De les muntanyes de Lapònia cap al sud, aquest rànquing en directe recull les {count} poblacions més nevades del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més a Finlàndia ara mateix, a Lapònia o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Levi, Kuusamo, Rovaniemi, Kajaani i més per neu fresca."
+  },
+  "snow-japan": {
+    "title": "Neu fresca al Japó — Rànquing en directe",
+    "label": "Japó",
+    "metaTitle": "Neu fresca al Japó — les ciutats més nevades en directe",
+    "metaDesc": "Rànquing de neu en directe del Japó: on cau més neu fresca ara mateix, de Hokkaido a la costa del mar del Japó, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la nevada fresca més abundant del Japó és a {city}, amb {value} cm previstos durant la setmana vinent. De la pols de Hokkaido al cinturó de neu del mar del Japó, aquest rànquing en directe recull les {count} ciutats més nevades del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més al Japó ara mateix, a Hokkaido o a la costa del mar del Japó? Quan arribin les lectures, aquest rànquing en directe ordenarà Sapporo, Aomori, Niigata, Nagano i més per neu fresca."
+  },
+  "snow-norway": {
+    "title": "Neu fresca a Noruega — Rànquing en directe",
+    "label": "Noruega",
+    "metaTitle": "Neu fresca a Noruega — les poblacions més nevades en directe",
+    "metaDesc": "Rànquing de neu en directe de Noruega: on cau més neu fresca ara mateix, de les muntanyes occidentals a l'extrem nord, actualitzat cada hora.",
+    "leadCity": "La nevada fresca més abundant de Noruega en aquest moment és a {city}, amb {value} cm previstos durant la setmana vinent. De les muntanyes de l'oest fins a l'extrem nord, aquest rànquing en directe recull les {count} poblacions més nevades del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més a Noruega ara mateix, a les muntanyes o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Tromsø, Lillehammer, Bodø, Røros i més per neu fresca."
+  },
+  "snow-russia": {
+    "title": "Neu fresca a Rússia — Rànquing en directe",
+    "label": "Rússia",
+    "metaTitle": "Neu fresca a Rússia — les ciutats amb més neu en directe",
+    "metaDesc": "Rànquing de neu en directe de Rússia: on cau més neu fresca ara mateix, de la plana europea a Sibèria, actualitzat cada hora.",
+    "leadCity": "La major nevada fresca de Rússia ara mateix és a {city}, amb {value} cm previstos per a la setmana vinent. De la plana europea als Urals i Sibèria, aquest rànquing en directe recull les {count} ciutats amb més neu del país, actualitzat cada hora.",
+    "leadEmpty": "On està nevant més a Rússia ara mateix, a la plana europea o a Sibèria? Quan arribin les lectures, aquest rànquing en directe ordenarà Moscou, Iekaterinburg, Novosibirsk, Múrmansk i més per neu fresca."
+  },
+  "snow-sweden": {
+    "title": "Neu fresca a Suècia — Rànquing en directe",
+    "label": "Suècia",
+    "metaTitle": "Neu fresca a Suècia — les poblacions més nevades en directe",
+    "metaDesc": "Rànquing de neu en directe de Suècia: on cau més neu fresca ara mateix, de les muntanyes de Norrland fins al sud, actualitzat cada hora.",
+    "leadCity": "Ara mateix, la nevada fresca més abundant de Suècia és a {city}, amb {value} cm previstos durant la setmana vinent. De les muntanyes de Norrland cap al sud, aquest rànquing en directe recull les {count} poblacions més nevades del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més a Suècia ara mateix, a les muntanyes de Norrland o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Kiruna, Östersund, Åre, Umeå i més per neu fresca."
+  },
+  "snow-switzerland": {
+    "title": "Neu fresca a Suïssa — Rànquing en directe",
+    "label": "Suïssa",
+    "metaTitle": "Neu fresca a Suïssa — els llocs més nevats en directe",
+    "metaDesc": "Rànquing de neu en directe de Suïssa: on cau més neu fresca ara mateix arreu dels Alps, actualitzat cada hora.",
+    "leadCity": "La nevada fresca més abundant de Suïssa en aquest moment és a {city}, amb {value} cm previstos durant la setmana vinent. Arreu dels Alps suïssos, del Valais als Grisons, aquest rànquing en directe recull els {count} llocs més nevats del país, actualitzat cada hora.",
+    "leadEmpty": "On neva més a Suïssa ara mateix, al Valais o als Grisons? Quan arribin les lectures, aquest rànquing en directe ordenarà Davos, Zermatt, St. Moritz, Andermatt i més per neu fresca."
+  },
+  "snow-usa": {
+    "title": "Neu fresca als EUA — Rànquing en directe",
+    "label": "Estats Units",
+    "metaTitle": "Neu fresca als EUA — les ciutats amb més neu en directe",
+    "metaDesc": "Rànquing de neu en directe dels Estats Units: on cau més neu fresca ara mateix, de les Rocalloses al cinturó de neu dels Grans Llacs, actualitzat cada hora.",
+    "leadCity": "La major nevada fresca dels EUA ara mateix és a {city}, amb {value} cm previstos per a la setmana vinent. De les Rocalloses de Colorado al cinturó de neu dels Grans Llacs, aquest rànquing en directe recull les {count} ciutats amb més neu del país, actualitzat cada hora.",
+    "leadEmpty": "On està nevant més als EUA ara mateix, a les Rocalloses o al cinturó de neu dels Grans Llacs? Quan arribin les lectures, aquest rànquing en directe ordenarà Denver, Buffalo, Syracuse, Salt Lake City i més per neu fresca."
+  },
+  "storm-australia": {
+    "title": "Temporals a Austràlia — Vent i pluja en directe",
+    "label": "Austràlia",
+    "metaTitle": "Temporals a Austràlia — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe d'Austràlia: les ciutats amb més vent mentre les depressions de la costa est i els ciclons tropicals hi passen, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent d'Austràlia ara mateix és {city}, amb {value} km/h. Mentre les depressions de la costa est i els ciclons tropicals hi passen, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuosa Austràlia ara mateix, al nord tropical o a la costa sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Cairns, Darwin, Melbourne, Hobart i més per velocitat del vent."
+  },
+  "storm-france": {
+    "title": "Temporals a França — Vent i pluja en directe",
+    "label": "França",
+    "metaTitle": "Temporals a França — les ciutats més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe de França: les ciutats més ventoses, de la costa atlàntica al corredor del mistral de la vall del Roine, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el lloc més ventós de França és {city}, amb {value} km/h. De la costa atlàntica al corredor del mistral, a la vall del Roine, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt està tempestuosa França ara mateix, a la costa atlàntica o amb el mistral del sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Brest, Marsella, Nantes, Lilla i més per velocitat del vent."
+  },
+  "storm-greece": {
+    "title": "Temporals a Grècia — Vent i pluja en directe",
+    "label": "Grècia",
+    "metaTitle": "Temporals a Grècia — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe de Grècia: les ciutats amb més vent mentre el meltemi bramula per l'Egeu, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent de Grècia ara mateix és {city}, amb {value} km/h. Mentre el meltemi bramula per l'Egeu i les Cíclades, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuosa Grècia ara mateix, a les illes de l'Egeu o al continent? Quan arribin les lectures, aquest rànquing en directe ordenarà Atenes, Míkonos, Iràklio, Rodes i més per velocitat del vent."
+  },
+  "storm-iceland": {
+    "title": "Temporals a Islàndia — Vent i pluja en directe",
+    "label": "Islàndia",
+    "metaTitle": "Temporals a Islàndia — les poblacions més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe d'Islàndia: les poblacions més ventoses quan les baixes pressions profundes de l'Atlàntic Nord assoten les costes i les terres altes, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el lloc més ventós d'Islàndia és {city}, amb {value} km/h. A mesura que les baixes pressions profundes de l'Atlàntic Nord assoten les costes i les terres altes, aquest rànquing en directe recull les {count} poblacions més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt està tempestuosa Islàndia ara mateix, a la costa sud exposada o a les terres altes? Quan arribin les lectures, aquest rànquing en directe ordenarà Reykjavík, Akureyri, Vík, Höfn i més per velocitat del vent."
+  },
+  "storm-ireland": {
+    "title": "Temporals a Irlanda — Vent i pluja en directe",
+    "label": "Irlanda",
+    "metaTitle": "Temporals a Irlanda — les ciutats més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe d'Irlanda: les ciutats i poblacions més ventoses quan els fronts atlàntics arriben pel litoral occidental, actualitzat cada hora.",
+    "leadCity": "El lloc més ventós d'Irlanda en aquest moment és {city}, amb {value} km/h. A mesura que els fronts atlàntics arriben pel litoral occidental, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt està tempestuosa Irlanda ara mateix, a l'oest atlàntic o a l'est? Quan arribin les lectures, aquest rànquing en directe ordenarà Galway, Cork, Limerick, Dublín i més per velocitat del vent."
+  },
+  "storm-italy": {
+    "title": "Temporals a Itàlia — Vent i pluja en directe",
+    "label": "Itàlia",
+    "metaTitle": "Temporals a Itàlia — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe d'Itàlia: les ciutats amb més vent de la costa lígur al sud, mentre bufen la tramuntana i el llebeig, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent d'Itàlia ara mateix és {city}, amb {value} km/h. Mentre la tramuntana i el llebeig escombren de la costa lígur al sud, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuosa Itàlia ara mateix, a la costa nord-oest o al sud? Quan arribin les lectures, aquest rànquing en directe ordenarà Gènova, Trieste, Càller, Bari i més per velocitat del vent."
+  },
+  "storm-japan": {
+    "title": "Temporals i tifons al Japó — Vent i pluja en directe",
+    "label": "Japó",
+    "metaTitle": "Temporals al Japó — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe del Japó: les ciutats amb més vent mentre els tifons i els fronts estacionals pugen per l'arxipèlag, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent del Japó ara mateix és {city}, amb {value} km/h. Mentre els tifons i els fronts estacionals pugen per l'arxipèlag, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuós el Japó ara mateix, a Okinawa i Kyushu o a la costa del Pacífic? Quan arribin les lectures, aquest rànquing en directe ordenarà Naha, Kagoshima, Tòquio, Osaka i més per velocitat del vent."
+  },
+  "storm-netherlands": {
+    "title": "Temporals als Països Baixos — Vent i pluja en directe",
+    "label": "els Països Baixos",
+    "metaTitle": "Temporals als Països Baixos — les ciutats més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe dels Països Baixos: les ciutats més ventoses quan els temporals del mar del Nord travessen les terres baixes i planes, actualitzat cada hora.",
+    "leadCity": "El lloc més ventós dels Països Baixos en aquest moment és {city}, amb {value} km/h. A mesura que els temporals del mar del Nord travessen les terres baixes, planes i exposades, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt estan tempestuosos els Països Baixos ara mateix, a la costa o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Rotterdam, l'Haia, Amsterdam, Groningen i més per velocitat del vent."
+  },
+  "storm-norway": {
+    "title": "Temporals a Noruega — Vent i pluja en directe",
+    "label": "Noruega",
+    "metaTitle": "Temporals a Noruega — les poblacions més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe de Noruega: les poblacions més ventoses quan els temporals atlàntics topen amb la costa i les muntanyes occidentals, actualitzat cada hora.",
+    "leadCity": "El lloc més ventós de Noruega en aquest moment és {city}, amb {value} km/h. A mesura que els temporals atlàntics topen amb la costa i les muntanyes de l'oest, aquest rànquing en directe recull les {count} poblacions més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt està tempestuosa Noruega ara mateix, a la costa oest o a les muntanyes? Quan arribin les lectures, aquest rànquing en directe ordenarà Bergen, Ålesund, Bodø, Stavanger i més per velocitat del vent."
+  },
+  "storm-portugal": {
+    "title": "Temporals a Portugal — Vent i pluja en directe",
+    "label": "Portugal",
+    "metaTitle": "Temporals a Portugal — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe de Portugal: les ciutats amb més vent mentre els sistemes atlàntics escombren la costa, del nord a l'Algarve, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent de Portugal ara mateix és {city}, amb {value} km/h. Mentre els sistemes atlàntics entren per la costa, del nord a l'Algarve, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuós Portugal ara mateix, al nord atlàntic o a l'Algarve? Quan arribin les lectures, aquest rànquing en directe ordenarà Porto, Lisboa, Sagres, Faro i més per velocitat del vent."
+  },
+  "storm-spain": {
+    "title": "Temporals a Espanya — Vent i pluja en directe",
+    "label": "Espanya",
+    "metaTitle": "Temporals a Espanya — les ciutats amb més vent en directe",
+    "metaDesc": "Rànquing de vent en directe d'Espanya: les ciutats amb més vent, del nord-oest atlàntic a l'estret de Gibraltar i el Mediterrani, actualitzat cada hora.",
+    "leadCity": "El lloc amb més vent d'Espanya ara mateix és {city}, amb {value} km/h. Del nord-oest atlàntic a l'embut de vent de l'estret de Gibraltar, aquest rànquing en directe recull les {count} ciutats amb més vent del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt és tempestuosa Espanya ara mateix, a Galícia o a l'estret de Gibraltar? Quan arribin les lectures, aquest rànquing en directe ordenarà la Corunya, Bilbao, Tarifa, Barcelona i més per velocitat del vent."
+  },
+  "storm-uk": {
+    "title": "Temporals al Regne Unit — Vent i pluja en directe",
+    "label": "el Regne Unit",
+    "metaTitle": "Temporals al Regne Unit — les ciutats més ventoses en directe",
+    "metaDesc": "Rànquing de vent en directe del Regne Unit: les ciutats més ventoses quan passen les depressions atlàntiques, de la costa oest exposada cap a l'interior, actualitzat cada hora.",
+    "leadCity": "Ara mateix, el lloc més ventós del Regne Unit és {city}, amb {value} km/h. A mesura que les depressions atlàntiques entren des de l'oest, aquest rànquing en directe recull les {count} ciutats més ventoses del país, actualitzat cada hora.",
+    "leadEmpty": "Fins a quin punt està tempestuós el Regne Unit ara mateix, a la costa oest exposada o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Glasgow, Belfast, Plymouth, Aberdeen i més per velocitat del vent."
+  },
+  "sunshine-hours-australia": {
+    "title": "Insolació a Austràlia — Rànquing en directe",
+    "label": "Austràlia",
+    "metaTitle": "Insolació a Austràlia — les ciutats més assolellades en directe",
+    "metaDesc": "Rànquing d'insolació en directe d'Austràlia: on el sol ha brillat més estona avui, de l'interior a les costes, actualitzat cada hora.",
+    "leadCity": "El lloc més assolellat d'Austràlia avui és {city}, amb {value} h de sol. De l'interior xopat de sol a les costes, aquest rànquing en directe recull les {count} ciutats més assolellades d'avui, actualitzat cada hora.",
+    "leadEmpty": "On fa més sol a Austràlia avui, a l'interior o a la costa? Quan arribin les lectures, aquest rànquing en directe ordenarà Perth, Adelaida, Alice Springs, Brisbane i més per hores de sol."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Insolació a Egipte — Rànquing en directe",
+    "label": "Egipte",
+    "metaTitle": "Insolació a Egipte — les ciutats més assolellades en directe",
+    "metaDesc": "Rànquing d'insolació en directe d'Egipte: on el sol ha brillat més estona avui, al llarg del Nil i pel desert, actualitzat cada hora.",
+    "leadCity": "El lloc més assolellat d'Egipte avui és {city}, amb {value} h de sol. Al llarg del Nil i pel desert que l'envolta, aquest rànquing en directe recull les {count} ciutats més assolellades d'avui, actualitzat cada hora.",
+    "leadEmpty": "On fa més sol a Egipte avui, al desert o a la costa? Quan arribin les lectures, aquest rànquing en directe ordenarà Assuan, Luxor, el Caire, Assiut i més per hores de sol."
+  },
+  "sunshine-hours-spain": {
+    "title": "Insolació a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Insolació a Espanya — les ciutats més assolellades en directe",
+    "metaDesc": "Rànquing d'insolació en directe d'Espanya: on el sol ha brillat més estona avui, d'Andalusia a la meseta central, actualitzat cada hora.",
+    "leadCity": "El lloc més assolellat d'Espanya avui és {city}, amb {value} h de sol. D'Andalusia a la meseta central, aquest rànquing en directe recull les {count} ciutats més assolellades d'avui, actualitzat cada hora.",
+    "leadEmpty": "On fa més sol a Espanya avui, a Andalusia o a la costa del sud-est? Quan arribin les lectures, aquest rànquing en directe ordenarà Sevilla, Alacant, Múrcia, Almeria i més per hores de sol."
+  },
+  "tropical-nights-italy": {
+    "title": "Nits tropicals a Itàlia — Rànquing en directe",
+    "label": "Itàlia",
+    "metaTitle": "Nits tropicals a Itàlia — on les nits són més caloroses en directe",
+    "metaDesc": "Rànquing de nits tropicals en directe d'Itàlia: on la mínima nocturna es manté més alta ara mateix, des de les costes i la plana del Po, actualitzat cada hora.",
+    "leadCity": "La nit més calorosa d'Itàlia ara mateix és a {city}, on la mínima només baixa fins als {value} °C. Al llarg de les costes i per la xafogosa plana del Po, aquest rànquing en directe recull els {count} llocs amb les nits més caloroses, actualitzat cada hora.",
+    "leadEmpty": "On són més caloroses les nits d'Itàlia ara mateix, a les costes o a la plana del Po? Quan arribin les lectures, aquest rànquing en directe ordenarà Roma, Nàpols, Palerm, Milà i més per mínima nocturna."
+  },
+  "tropical-nights-spain": {
+    "title": "Nits tropicals a Espanya — Rànquing en directe",
+    "label": "Espanya",
+    "metaTitle": "Nits tropicals a Espanya — on les nits són més caloroses en directe",
+    "metaDesc": "Rànquing de nits tropicals en directe d'Espanya: on la mínima nocturna es manté més alta ara mateix, des del litoral mediterrani cap enfora, actualitzat cada hora.",
+    "leadCity": "La nit més calorosa d'Espanya ara mateix és a {city}, on la mínima només baixa fins als {value} °C. Al llarg del litoral mediterrani i a les ciutats del sud, aquest rànquing en directe recull els {count} llocs amb les nits més caloroses, actualitzat cada hora.",
+    "leadEmpty": "On són més caloroses les nits d'Espanya ara mateix, al litoral mediterrani o a Andalusia? Quan arribin les lectures, aquest rànquing en directe ordenarà Barcelona, València, Màlaga, Palma i més per mínima nocturna."
+  },
+  "uv-index-australia": {
+    "title": "Índex UV a Austràlia — Rànquing en directe",
+    "label": "Austràlia",
+    "metaTitle": "Índex UV a Austràlia — on el sol és més intens en directe",
+    "metaDesc": "Rànquing d'UV en directe d'Austràlia: on el sol és més intens ara mateix, del nord tropical a l'interior, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'UV més intens d'Austràlia és a {city}, amb un UV {value}. Sota el sol implacable d'Austràlia, del nord tropical a l'interior, aquest rànquing en directe recull les {count} ciutats amb l'UV més alt, actualitzat cada hora.",
+    "leadEmpty": "On és més intens l'UV a Austràlia ara mateix, al nord tropical o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Darwin, Brisbane, Perth, Alice Springs i més per índex UV."
+  },
+  "uv-index-chile": {
+    "title": "Índex UV a Xile — Rànquing en directe",
+    "label": "Xile",
+    "metaTitle": "Índex UV a Xile — on el sol és més intens en directe",
+    "metaDesc": "Rànquing d'UV en directe de Xile: on el sol és més intens ara mateix —entre els UV més alts de la Terra—, de l'Atacama cap al sud, actualitzat cada hora.",
+    "leadCity": "L'UV més intens de Xile ara mateix és a {city}, amb UV {value}. Sota el sol intens dels Andes i l'Atacama —entre els UV més alts de la Terra—, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
+    "leadEmpty": "On és més intens l'UV de Xile ara mateix, a l'Atacama o a la vall central? Quan arribin les lectures, aquest rànquing en directe ordenarà Antofagasta, Santiago, La Serena, Arica i més per índex UV."
+  },
+  "uv-index-new-zealand": {
+    "title": "Índex UV a Nova Zelanda — Rànquing en directe",
+    "label": "Nova Zelanda",
+    "metaTitle": "Índex UV a Nova Zelanda — on el sol és més intens en directe",
+    "metaDesc": "Rànquing d'UV en directe de Nova Zelanda: on el sol és més intens ara mateix —entre els més alts del món—, actualitzat cada hora.",
+    "leadCity": "Ara mateix, l'UV més intens de Nova Zelanda és a {city}, amb un UV {value}. Sota un dels sols més nítids i intensos de la Terra, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
+    "leadEmpty": "On és més intens l'UV a Nova Zelanda ara mateix, al nord o al sud alpí? Quan arribin les lectures, aquest rànquing en directe ordenarà Auckland, Christchurch, Napier, Nelson i més per índex UV."
+  },
+  "uv-index-south-africa": {
+    "title": "Índex UV a Sud-àfrica — Rànquing en directe",
+    "label": "Sud-àfrica",
+    "metaTitle": "Índex UV a Sud-àfrica — on el sol és més intens en directe",
+    "metaDesc": "Rànquing d'UV en directe de Sud-àfrica: on el sol és més intens ara mateix, del Highveld al Cap Nord, actualitzat cada hora.",
+    "leadCity": "L'UV més intens de Sud-àfrica ara mateix és a {city}, amb UV {value}. Sota el sol d'altitud del Highveld i el Cap Nord, aquest rànquing en directe recull els {count} llocs amb l'UV més alt, actualitzat cada hora.",
+    "leadEmpty": "On és més intens l'UV de Sud-àfrica ara mateix, al Highveld o al Cap Nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Johannesburg, Pretòria, Bloemfontein, Upington i més per índex UV."
+  },
+  "wind-chill-canada": {
+    "title": "Sensació de fred al Canadà — Rànquing en directe",
+    "label": "Canadà",
+    "metaTitle": "Sensació de fred al Canadà — on es nota més fred en directe",
+    "metaDesc": "Rànquing de sensació de fred en directe del Canadà: on es nota més fred ara mateix un cop es té en compte el vent, de les Praderies al nord, actualitzat cada hora.",
+    "leadCity": "Ara mateix, on fa més fred al Canadà és a {city}, amb una sensació de {value} °C. Amb el vent tingut en compte per les Praderies i el nord, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
+    "leadEmpty": "On es nota més fred al Canadà ara mateix, a les Praderies o al nord? Quan arribin les lectures, aquest rànquing en directe ordenarà Winnipeg, Regina, Edmonton, Yellowknife i més per sensació de fred."
+  },
+  "wind-chill-finland": {
+    "title": "Sensació de fred a Finlàndia — Rànquing en directe",
+    "label": "Finlàndia",
+    "metaTitle": "Sensació de fred a Finlàndia — on es nota més fred en directe",
+    "metaDesc": "Rànquing de sensació de fred en directe de Finlàndia: on es nota més fred ara mateix amb el vent tingut en compte, de Lapònia cap al sud, actualitzat cada hora.",
+    "leadCity": "Ara mateix, on fa més fred a Finlàndia és a {city}, amb una sensació de {value} °C. Amb el vent tingut en compte, de Lapònia cap al sud, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
+    "leadEmpty": "On es nota més fred a Finlàndia ara mateix, a Lapònia o a l'interior? Quan arribin les lectures, aquest rànquing en directe ordenarà Sodankylä, Kuusamo, Rovaniemi, Kajaani i més per sensació de fred."
+  },
+  "wind-chill-russia": {
+    "title": "Sensació de fred a Rússia — Rànquing en directe",
+    "label": "Rússia",
+    "metaTitle": "Sensació de fred a Rússia — on es nota més fred en directe",
+    "metaDesc": "Rànquing de sensació de fred en directe de Rússia: on es nota més fred ara mateix amb el vent tingut en compte, de Sibèria als Urals, actualitzat cada hora.",
+    "leadCity": "Ara mateix, on fa més fred a Rússia és a {city}, amb una sensació de {value} °C. De l'interior siberià als Urals, aquest rànquing en directe recull els {count} llocs on es nota més fred, actualitzat cada hora.",
+    "leadEmpty": "On es nota més fred a Rússia ara mateix, a Sibèria o als Urals? Quan arribin les lectures, aquest rànquing en directe ordenarà Iakutsk, Novosibirsk, Omsk, Cheliàbinsk i més per sensació de fred."
   }
 }

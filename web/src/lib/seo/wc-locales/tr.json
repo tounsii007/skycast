@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Tunus'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Tunus",
-    "metaTitle": "Tunus'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Tunus için canlı sıcaklık sıralaması: Akdeniz kıyısından Sahra'nın güneyine kadar en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Tunus'ta şu anda en sıcak şehir {value} °C ile {city}. Akdeniz kıyısından Sahra'nın eşiğine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Tunus'ta sıcak şu an nerede vuruyor — kıyıda mı, güneydeki Sahra'da mı? Ölçümler geldiğinde bu canlı sıralama Tunus, Sıfaks, Sus ve daha fazlasını sıcaklığa göre dizer."
+  "air-quality-china": {
+    "title": "Çin'de Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Çin",
+    "metaTitle": "Çin'de hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "Çin için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Kuzey Çin Ovası'ndan dışa doğru, saatlik güncellenir.",
+    "leadCity": "Çin'de şu anda en kirli hava, ABD AQI {value} ile {city}. Kuzey Çin Ovası'ndan sanayi merkezine kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Çin'in havası şu anda nerede en kötü — Kuzey Çin Ovası mı yoksa sanayileşmiş doğu mu? Ölçümler geldiğinde bu canlı sıralama Pekin, Şanghay, Chengdu, Shijiazhuang ve daha fazlasını ABD AQI değerine göre sıralar."
   },
-  "heatwave-qatar": {
-    "title": "Katar'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Katar",
-    "metaTitle": "Katar'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Katar için canlı sıcaklık sıralaması: Doha'dan çöl içlerine, Körfez yarımadasının en sıcak şehirleri, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Katar'da şu an en sıcak nokta {value} °C ile {city}. Körfez kıyısındaki Doha'dan çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Katar'da en sıcak yer şu an nemli Körfez kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Doha, Reyyan, Vekre ve daha fazlasını sıcaklığa göre dizer."
+  "air-quality-egypt": {
+    "title": "Mısır'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da hava kalitesi — en kirli şehirler canlı",
+    "metaDesc": "Mısır için canlı hava kalitesi sıralaması: ABD AQI'ye göre havası şu an en kötü şehirler, Büyük Kahire'nin dumanından Nil Deltası'na, saat başı güncellenir.",
+    "leadCity": "Mısır'da şu an en kötü hava {city}, ABD AQI {value}. Büyük Kahire'nin dumanından Nil Deltası'na bu canlı sıralama, ülkenin en kirli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Mısır'da hava şu an en kötü nerede — Büyük Kahire'de mi, Delta'da mı? Ölçümler geldiğinde bu canlı sıralama Kahire, Gize, İskenderiye, Şubra el-Hayme ve daha fazlasını ABD AQI'ye göre dizer."
   },
-  "heatwave-kuwait": {
-    "title": "Kuveyt'te Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Kuveyt",
-    "metaTitle": "Kuveyt'te Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Kuveyt için canlı sıcaklık sıralaması: Körfez'in kuzey ucundaki, dünyanın en sıcak yerleri arasında sayılan şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Kuveyt'te şu an en sıcak nokta {value} °C ile {city}. Yaz ölçümlerinin dünya genelinde en yüksekler arasında yer aldığı Körfez'in kuzey ucunda, bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Kuveyt'in sıcağı şu an ne kadar amansız? Ölçümler geldiğinde bu canlı sıralama Kuveyt, Ahmedi, Havalli ve daha fazlasını sıcaklığa göre dizer."
+  "air-quality-india": {
+    "title": "Hindistan'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "Hindistan için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Indus-Ganj Ovası'ndan dışa doğru, saatlik güncellenir.",
+    "leadCity": "Hindistan'da şu anda en kirli hava, ABD AQI {value} ile {city}. Indus-Ganj Ovası boyunca ve büyük metropollerde bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Hindistan'ın havası şu anda nerede en kötü — Delhi ve kuzey ovaları mı yoksa başka yerler mi? Ölçümler geldiğinde bu canlı sıralama Delhi, Mumbai, Kalküta, Kanpur ve daha fazlasını ABD AQI değerine göre sıralar."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Suudi Arabistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Suudi Arabistan",
-    "metaTitle": "Suudi Arabistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Suudi Arabistan canlı sıcaklık sıralaması: Kızıldeniz kıyısından Arap çölü boyunca Riyad'a en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
-    "leadCity": "Suudi Arabistan'da şu an en sıcak nokta {value} °C ile {city}. Kızıldeniz kıyısından Arap çölü boyunca Riyad'a uzanan bu canlı sıralama, krallığın en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Suudi Arabistan'ın en sıcak yeri şu an Kızıldeniz kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke ve daha fazlasını sıcaklığa göre dizer."
+  "air-quality-indonesia": {
+    "title": "Endonezya'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Endonezya",
+    "metaTitle": "Endonezya'da hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "Endonezya için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Cakarta'dan yangın mevsiminin dumanına kadar, saatlik güncellenir.",
+    "leadCity": "Endonezya'da şu anda en kirli hava, ABD AQI {value} ile {city}. Cakarta'nın trafik sisinden Sumatra ve Kalimantan üzerindeki turba yangını dumanına kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Endonezya'nın havası şu anda nerede en kötü — Cakarta mı yoksa yangın mevsiminin dumanı mı? Ölçümler geldiğinde bu canlı sıralama Cakarta, Bandung, Palembang, Pekanbaru ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-iran": {
+    "title": "İran'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "İran",
+    "metaTitle": "İran'da hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "İran için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Tahran havzasından dışa doğru, saatlik güncellenir.",
+    "leadCity": "İran'da şu anda en kirli hava, ABD AQI {value} ile {city}. Tahran havzasından sanayi şehirlerine kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İran'ın havası şu anda nerede en kötü — Tahran havzası mı yoksa başka yerler mi? Ölçümler geldiğinde bu canlı sıralama Tahran, Ahvaz, İsfahan, Kerec ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-mexico": {
+    "title": "Meksika'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Meksika",
+    "metaTitle": "Meksika'da hava kalitesi — en kirli şehirler canlı",
+    "metaDesc": "Meksika için canlı hava kalitesi sıralaması: ABD AQI'ye göre havası şu an en kötü şehirler, Meksika Vadisi'nden sanayi bölgesi Bajío'ya, saat başı güncellenir.",
+    "leadCity": "Meksika'da şu an en kötü hava {city}, ABD AQI {value}. Yüksek rakımlı Meksika Vadisi'nden sanayi bölgesi Bajío'ya bu canlı sıralama, ülkenin en kirli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Meksika'da hava şu an en kötü nerede — Meksika Vadisi'nde mi, Bajío'da mı? Ölçümler geldiğinde bu canlı sıralama Meksiko, Toluca, Guadalajara, Monterrey ve daha fazlasını ABD AQI'ye göre dizer."
+  },
+  "air-quality-pakistan": {
+    "title": "Pakistan'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Pakistan",
+    "metaTitle": "Pakistan'da hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "Pakistan için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Pencap sis kuşağından dışa doğru, saatlik güncellenir.",
+    "leadCity": "Pakistan'da şu anda en kirli hava, ABD AQI {value} ile {city}. Pencap sis kuşağı ve büyük şehirler boyunca bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Pakistan'ın havası şu anda nerede en kötü — Lahor ve Pencap mı yoksa başka yerler mi? Ölçümler geldiğinde bu canlı sıralama Lahor, Karaçi, Faisalabad, Peşaver ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-thailand": {
+    "title": "Tayland'da Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Tayland",
+    "metaTitle": "Tayland'da hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "Tayland için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler, Bangkok'tan kuzeydeki anız yakma mevsimine kadar, saatlik güncellenir.",
+    "leadCity": "Tayland'da şu anda en kirli hava, ABD AQI {value} ile {city}. Bangkok'un trafik dumanından kuzeydeki ekin yakma mevsimine kadar bu canlı sıralama, ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Tayland'ın havası şu anda nerede en kötü — Bangkok mu yoksa dumanlı kuzey mi? Ölçümler geldiğinde bu canlı sıralama Bangkok, Chiang Mai, Nonthaburi, Chiang Rai ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "air-quality-turkey": {
+    "title": "Türkiye'de Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "Türkiye",
+    "metaTitle": "Türkiye'de hava kalitesi — en kirli şehirler canlı",
+    "metaDesc": "Türkiye için canlı hava kalitesi sıralaması: ABD AQI'ye göre havası şu an en kötü şehirler, İstanbul'dan kömürle ısınan iç kesimlere, saat başı güncellenir.",
+    "leadCity": "Türkiye'de şu an en kötü hava {city}, ABD AQI {value}. İstanbul'un trafik pusundan kömürle ısınan iç kesimlere bu canlı sıralama, ülkenin en kirli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Türkiye'de hava şu an en kötü nerede — İstanbul'da mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama İstanbul, Ankara, Bursa, Konya ve daha fazlasını ABD AQI'ye göre dizer."
+  },
+  "air-quality-usa": {
+    "title": "ABD'de Hava Kalitesi — Canlı AQI Sıralaması",
+    "label": "ABD",
+    "metaTitle": "ABD'de hava kalitesi — en kirli havaya sahip şehirler canlı",
+    "metaDesc": "ABD için canlı hava kalitesi sıralaması: ABD AQI değerine göre şu anda en kirli havaya sahip şehirler — yaz sisi de orman yangını dumanı da — saatlik güncellenir.",
+    "leadCity": "ABD'de şu anda en kirli hava, ABD AQI {value} ile {city}. İster yaz sisi ister sürüklenen orman yangını dumanı olsun, bu canlı sıralama ülkenin en kirli havaya sahip {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "ABD'nin havası şu anda nerede en kötü — Kaliforniya sisi mi yoksa iç kesimlerdeki orman yangını dumanı mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Fresno, Phoenix, New York ve daha fazlasını ABD AQI değerine göre sıralar."
+  },
+  "cold-snap-canada": {
+    "title": "Kanada'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Kanada",
+    "metaTitle": "Kanada'da soğuk hava dalgası — en soğuk şehirler canlı",
+    "metaDesc": "Kanada için canlı soğuk sıralaması: Preri'lerden kuzey topraklarına kadar en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Kanada'da şu anda en soğuk yer {value} °C ile {city}. Rüzgârın kamçıladığı Preri'lerden kuzey topraklarına kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Kanada şu anda nerede en soğuk — Preri'ler mi yoksa uzak kuzey mi? Ölçümler geldiğinde bu canlı sıralama Winnipeg, Edmonton, Regina, Yellowknife ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-finland": {
+    "title": "Finlandiya'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Finlandiya",
+    "metaTitle": "Finlandiya'da soğuk hava dalgası — en soğuk kasabalar canlı",
+    "metaDesc": "Finlandiya için canlı soğuk sıralaması: Laponya'dan güneye kadar en soğuk kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Finlandiya'da şu anda en soğuk yer {value} °C ile {city}. Laponya'nın çıplak tepelerinden güney kıyısına kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Finlandiya şu anda nerede en soğuk — Laponya mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Helsinki ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Kazakistan'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Kazakistan",
+    "metaTitle": "Kazakistan'da soğuk hava dalgası — en soğuk şehirler canlı",
+    "metaDesc": "Kazakistan için canlı soğuk sıralaması: kuzey bozkırındaki en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Kazakistan'da şu anda en soğuk yer {value} °C ile {city}. Rüzgârın kamçıladığı kuzey bozkırı boyunca bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Kazakistan şu anda nerede en soğuk — kuzey bozkırı mı yoksa doğu mu? Ölçümler geldiğinde bu canlı sıralama Astana, Kostanay, Pavlodar, Petropavl ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-norway": {
+    "title": "Norveç'te Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Norveç",
+    "metaTitle": "Norveç'te soğuk hava dalgası — en soğuk kasabalar canlı",
+    "metaDesc": "Norveç için canlı soğuk sıralaması: Finnmark yaylası ve iç vadilerden kıyıya kadar en soğuk kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Norveç'te şu anda en soğuk yer {value} °C ile {city}. Finnmark yaylası ve iç vadilerden daha ılıman kıyıya kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Norveç şu anda nerede en soğuk — Finnmark yaylası mı yoksa iç vadiler mi? Ölçümler geldiğinde bu canlı sıralama Karasjok, Røros, Lillehammer, Oslo ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-russia": {
+    "title": "Rusya'da Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Rusya",
+    "metaTitle": "Rusya'da soğuk hava dalgası — en soğuk şehirler canlı",
+    "metaDesc": "Rusya için canlı soğuk sıralaması: Sibirya'dan Urallar'a kadar en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Rusya'da şu anda en soğuk yer {value} °C ile {city}. Sibirya iç kesimlerinden Urallar'a ve Avrupa ovasına kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Rusya şu anda nerede en soğuk — Sibirya mı yoksa Urallar mı? Ölçümler geldiğinde bu canlı sıralama Yakutsk, Norilsk, Novosibirsk, Omsk ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-sweden": {
+    "title": "İsveç'te Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "İsveç",
+    "metaTitle": "İsveç'te soğuk hava dalgası — en soğuk kasabalar canlı",
+    "metaDesc": "İsveç için canlı soğuk sıralaması: Norrland iç kesimlerinden güneye kadar en soğuk kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "İsveç'te şu anda en soğuk yer {value} °C ile {city}. Norrland'ın iç kesimlerinden güneye kadar bu canlı sıralama, ülkenin en soğuk {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İsveç şu anda nerede en soğuk — Norrland iç kesimleri mi yoksa kuzey mi? Ölçümler geldiğinde bu canlı sıralama Kiruna, Östersund, Umeå, Stockholm ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "cold-snap-usa": {
+    "title": "ABD'de Soğuk Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "ABD",
+    "metaTitle": "ABD'de soğuk hava dalgası — en soğuk şehirler canlı",
+    "metaDesc": "ABD için canlı soğuk sıralaması: Yukarı Ortabatı ve Kuzey Ovalar'dan Kayalık Dağlar'a kadar en soğuk şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "ABD'de şu anda en soğuk yer {value} °C ile {city}. Yukarı Ortabatı ve Kuzey Ovalar'dan yüksek Kayalık Dağlar'a kadar bu canlı sıralama, ülkenin en soğuk {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "ABD şu anda nerede en soğuk — Yukarı Ortabatı mı yoksa Kayalık Dağlar mı? Ölçümler geldiğinde bu canlı sıralama Minneapolis, Fargo, Bismarck, International Falls ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "dry-spell-australia": {
+    "title": "Avustralya'da Kurak Dönem — Canlı Sıralama",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da kurak dönem — en uzun yağışsız süre canlı",
+    "metaDesc": "Avustralya için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, iç kesimler ve güney boyunca, saat başı güncellenir.",
+    "leadCity": "Avustralya'da şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kavrulan iç kesimler ve güney boyunca bu canlı sıralama, en uzun süredir yağış almayan {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Avustralya en uzun nerede yağışsız kaldı — iç kesimlerde mi, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Alice Springs, Adelaide, Perth, Mildura ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
+  },
+  "dry-spell-spain": {
+    "title": "İspanya'da Kurak Dönem — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da kurak dönem — en uzun yağışsız süre canlı",
+    "metaDesc": "İspanya için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, güneydoğudan iç kesimlere, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kurak güneydoğudan iç kesimlere bu canlı sıralama, en uzun süredir yağış almayan {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya en uzun nerede yağışsız kaldı — güneydoğuda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Almería, Murcia, Alicante, Madrid ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
+  },
+  "dry-spell-usa": {
+    "title": "ABD'de Kurak Dönem — Canlı Sıralama",
+    "label": "Amerika Birleşik Devletleri",
+    "metaTitle": "ABD'de kurak dönem — en uzun yağışsız süre canlı",
+    "metaDesc": "Amerika Birleşik Devletleri için canlı kurak dönem sıralaması: en uzun süredir yağış almayan yerler, Güneybatı'dan dışarıya, saat başı güncellenir.",
+    "leadCity": "ABD'de şu an en uzun kurak dönem {city}, son yağıştan bu yana {value} gün. Kurak Güneybatı'dan güney Ovaları'na bu canlı sıralama, en uzun süredir yağış almayan {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "ABD en uzun nerede yağışsız kaldı — Güneybatı'da mı, Kaliforniya'da mı? Ölçümler geldiğinde bu canlı sıralama Phoenix, Las Vegas, Los Angeles, El Paso ve daha fazlasını son yağıştan bu yana geçen güne göre dizer."
+  },
+  "feels-like-egypt": {
+    "title": "Mısır'da Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "Mısır için canlı hissedilen sıcaklık sıralaması: hissedilen sıcaklığın şu an en yüksek olduğu yerler, nemli kıyı ve Nil şehirleri boyunca, saat başı güncellenir.",
+    "leadCity": "Mısır'da şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Kıyı ve Nil boyunca sıcak ve nemin birleştiği yerlerde bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Mısır şu an en sıcak nerede hissediliyor — nemli kıyıda mı, iç şehirlerde mi? Ölçümler geldiğinde bu canlı sıralama Kahire, İskenderiye, Luksor, Asvan ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "feels-like-greece": {
+    "title": "Yunanistan'da Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "Yunanistan",
+    "metaTitle": "Yunanistan'da hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "Yunanistan için canlı hissedilen sıcaklık sıralaması: hissedilen sıcaklığın şu an en yüksek olduğu yerler, iç ovalardan adalara, saat başı güncellenir.",
+    "leadCity": "Yunanistan'da şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Sıcak ve nemin birleştiği yerlerde bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Yunanistan şu an en sıcak nerede hissediliyor — iç ovalarda mı, adalarda mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Larisa, Heraklion ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "feels-like-italy": {
+    "title": "İtalya'da Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "İtalya için canlı hissedilen sıcaklık sıralaması: hissedilen sıcaklığın şu an en yüksek olduğu yerler, Po Ovası'ndan güneye, saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Sıcak ve nemin üst üste bindiği yerlerde — Po Ovası'ndan güneye — bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya şu an en sıcak nerede hissediliyor — Po Ovası'nda mı, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Roma, Napoli, Bologna, Palermo ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "feels-like-spain": {
+    "title": "İspanya'da Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "İspanya için canlı hissedilen sıcaklık sıralaması: hissedilen sıcaklığın şu an en yüksek olduğu yerler, Endülüs'ten Levante'ye, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Sıcak ve nemin birleştiği yerlerde — Endülüs'ten Levante kıyısına — bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya şu an en sıcak nerede hissediliyor — Endülüs'te mi, Levante'de mi? Ölçümler geldiğinde bu canlı sıralama Sevilla, Córdoba, Murcia, Valensiya ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "feels-like-turkey": {
+    "title": "Türkiye'de Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "Türkiye",
+    "metaTitle": "Türkiye'de hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "Türkiye için canlı hissedilen sıcaklık sıralaması: hissedilen sıcaklığın şu an en yüksek olduğu yerler, güneydoğudan Ege ve Akdeniz kıyılarına, saat başı güncellenir.",
+    "leadCity": "Türkiye'de şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Sıcak ve kıyı neminin birleştiği yerlerde bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Türkiye şu an en sıcak nerede hissediliyor — güneydoğuda mı, Ege'de mi? Ölçümler geldiğinde bu canlı sıralama İstanbul, Adana, İzmir, Şanlıurfa ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "feels-like-uae": {
+    "title": "BAE'de Hissedilen Sıcaklık — Canlı Sıralama",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "BAE'de hissedilen sıcaklık — en sıcak hissedilen yer canlı",
+    "metaDesc": "Birleşik Arap Emirlikleri için canlı hissedilen sıcaklık sıralaması: Körfez nemi sıcağı katmerlerken hissedilen sıcaklığın şu an en yüksek olduğu yerler, saat başı güncellenir.",
+    "leadCity": "BAE'de şu an en sıcak hissedilen yer {city}, hissedilen sıcaklık {value} °C. Nemli Körfez havası çöl sıcağını katmerlerken bu canlı sıralama, en sıcak hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "BAE şu an en sıcak nerede hissediliyor — kıyıda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarika, El Ayn ve daha fazlasını hissedilen sıcaklığa göre dizer."
+  },
+  "fire-weather-australia": {
+    "title": "Avustralya'da Yangın Havası — Canlı Sıralama",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da yangın havası — en yüksek çalı yangını tehlikesi canlı",
+    "metaDesc": "Avustralya için canlı yangın tehlikesi sıralaması: çalı yangını koşullarının şu an en tehlikeli olduğu yerler, iç kesimlerden güneydoğuya, saat başı güncellenir.",
+    "leadCity": "Avustralya'da şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Avustralya'da yangın tehlikesi şu an en yüksek nerede — güneydoğuda mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sydney, Adelaide, Canberra, Perth ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "fire-weather-greece": {
+    "title": "Yunanistan'da Yangın Havası — Canlı Sıralama",
+    "label": "Yunanistan",
+    "metaTitle": "Yunanistan'da yangın havası — en yüksek orman yangını tehlikesi canlı",
+    "metaDesc": "Yunanistan için canlı yangın tehlikesi sıralaması: sıcak ve meltem araziyi kuruturken orman yangını koşullarının şu an en tehlikeli olduğu yerler, saat başı güncellenir.",
+    "leadCity": "Yunanistan'da şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Yaz sıcağı ve meltem rüzgârı araziyi kuruturken bu canlı sıralama, yangın havasının en tehlikeli olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Yunanistan'da yangın tehlikesi şu an en yüksek nerede — Attika'da mı, adalarda mı? Ölçümler geldiğinde bu canlı sıralama Atina, Patras, Heraklion, Volos ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "fire-weather-portugal": {
+    "title": "Portekiz'de Yangın Havası — Canlı Sıralama",
+    "label": "Portekiz",
+    "metaTitle": "Portekiz'de yangın havası — en yüksek orman yangını tehlikesi canlı",
+    "metaDesc": "Portekiz için canlı yangın tehlikesi sıralaması: orman yangını koşullarının şu an en tehlikeli olduğu yerler, iç kesimler ve kuzey boyunca, saat başı güncellenir.",
+    "leadCity": "Portekiz'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. İç kesimler ve kuzeyde sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, en tehlikeli {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Portekiz'de yangın tehlikesi şu an en yüksek nerede — iç kesimlerde mi, kuzeyde mi? Ölçümler geldiğinde bu canlı sıralama Lizbon, Porto, Coimbra, Vila Real ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "fire-weather-spain": {
+    "title": "İspanya'da Yangın Havası — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da yangın havası — en yüksek orman yangını tehlikesi canlı",
+    "metaDesc": "İspanya için canlı yangın tehlikesi sıralaması: orman yangını koşullarının şu an en tehlikeli olduğu yerler, iç kesimler ve kuzeybatı boyunca, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. İç kesimler ve kuzeybatı boyunca sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, en tehlikeli {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya'da yangın tehlikesi şu an en yüksek nerede — iç kesimlerde mi, kuzeybatıda mı? Ölçümler geldiğinde bu canlı sıralama Ourense, Cáceres, Córdoba, Zamora ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "fire-weather-usa": {
+    "title": "ABD'de Yangın Havası — Canlı Sıralama",
+    "label": "Amerika Birleşik Devletleri",
+    "metaTitle": "ABD'de yangın havası — en yüksek orman yangını tehlikesi canlı",
+    "metaDesc": "Amerika Birleşik Devletleri için canlı yangın tehlikesi sıralaması: orman yangını koşullarının şu an en tehlikeli olduğu yerler, Kaliforniya'dan iç Batı'ya, saat başı güncellenir.",
+    "leadCity": "ABD'de şu an en yüksek yangın tehlikesi {city}, yangın-hava puanı {value}. Kaliforniya ve iç Batı boyunca sıcak, rüzgâr ve kuraklık birleşirken bu canlı sıralama, en tehlikeli {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "ABD'de yangın tehlikesi şu an en yüksek nerede — Kaliforniya'da mı, iç Batı'da mı? Ölçümler geldiğinde bu canlı sıralama Los Angeles, Sacramento, Phoenix, Denver ve daha fazlasını yangın-hava puanına göre dizer."
+  },
+  "frost-germany": {
+    "title": "Almanya'da Ayaz — Canlı Sıralama",
+    "label": "Almanya",
+    "metaTitle": "Almanya'da ayaz — en soğuk geceler canlı",
+    "metaDesc": "Almanya için canlı ayaz sıralaması: gece en düşük sıcaklığın şu an en düşük olduğu yerler, Alp eteğinden doğu ovalarına, saat başı güncellenir.",
+    "leadCity": "Almanya'da bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Alp eteğinden alçak dağların ayaz çukurlarına bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
+    "leadEmpty": "Almanya'da ayaz bu gece en sert nerede — Alp eteğinde mi, doğu ovalarında mı? Ölçümler geldiğinde bu canlı sıralama Münih, Oberstdorf, Dresden, Cottbus ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "frost-ireland": {
+    "title": "İrlanda'da Ayaz — Canlı Sıralama",
+    "label": "İrlanda",
+    "metaTitle": "İrlanda'da ayaz — en soğuk geceler canlı",
+    "metaDesc": "İrlanda için canlı ayaz sıralaması: gece en düşük sıcaklığın şu an en düşük olduğu yerler, orta bölgeden korunaklı vadilere, saat başı güncellenir.",
+    "leadCity": "İrlanda'da bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Ayaza yatkın orta bölgeden korunaklı iç çukurlara bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
+    "leadEmpty": "İrlanda'da ayaz bu gece en sert nerede — orta bölgede mi, batıda mı? Ölçümler geldiğinde bu canlı sıralama Athlone, Mullingar, Birr, Kilkenny ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "frost-uk": {
+    "title": "Birleşik Krallık'ta Ayaz — Canlı Sıralama",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta ayaz — en soğuk geceler canlı",
+    "metaDesc": "Birleşik Krallık için canlı ayaz sıralaması: gece en düşük sıcaklığın şu an en düşük olduğu yerler, İskoç vadilerinden güneye, saat başı güncellenir.",
+    "leadCity": "Birleşik Krallık'ta bu gece en sert ayaz {city}, gece en düşüğü {value} °C. Ayaza yatkın İskoç vadilerinden korunaklı iç çukurlara bu canlı sıralama, gece en soğuk {count} noktayı saat başı güncelleyerek listeler.",
+    "leadEmpty": "Birleşik Krallık'ta ayaz bu gece en sert nerede — İskoç vadilerinde mi, iç İngiltere'de mi? Ölçümler geldiğinde bu canlı sıralama Aviemore, Braemar, Shawbury, Benson ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "heatwave-algeria": {
+    "title": "Cezayir'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Cezayir",
+    "metaTitle": "Cezayir'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Cezayir canlı sıcaklık sıralaması: Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Cezayir'de şu an en sıcak nokta {value} °C ile {city}. Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Cezayir'de en sıcak yer şu an kıyı mı, Sahra güneyi mi? Ölçümler geldiğinde bu canlı sıralama Cezayir, Vahran, Konstantin, Vergla ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-argentina": {
+    "title": "Arjantin'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Arjantin",
+    "metaTitle": "Arjantin'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Arjantin için canlı sıcaklık sıralaması: kuzeydeki Chaco'dan Pampalar'a kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Arjantin'de şu anda en sıcak yer {value} °C ile {city}. Kuzeydeki Chaco ovalarından Pampalar'a ve Cuyo'ya kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Arjantin şu anda nerede daha sıcak — kuzeydeki Chaco mu yoksa Pampalar mı? Ölçümler geldiğinde bu canlı sıralama Buenos Aires, Córdoba, Rosario, Santiago del Estero ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-australia": {
+    "title": "Avustralya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Avustralya için canlı sıcaklık sıralaması: iç kesimdeki Outback'ten kıyı başkentlerine kadar en sıcak şehirler ve kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Avustralya'da şu an en sıcak yer {value} °C ile {city}. Kurak Outback'in iç kesimlerinden kıyıdaki başkentlere kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Avustralya şu anda nerede daha sıcak — Outback mi yoksa kıyı mı? Ölçümler geldiğinde bu canlı sıralama Sidney, Melbourne, Perth, Adelaide ve daha fazlasını sıcaklığa göre sıralar."
   },
   "heatwave-bahrain": {
     "title": "Bahreyn'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -39,13 +303,53 @@
     "leadCity": "Bahreyn'de şu an en sıcak nokta {value} °C ile {city}. Nemin sıcağı daha da ısırgan kıldığı bu alçak Körfez adasında, canlı sıralama ülkenin en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
     "leadEmpty": "Bahreyn'de sıcak şu an ne kadar yakıcı? Ölçümler geldiğinde bu canlı sıralama Manama, Rifa, Muharrak ve daha fazlasını sıcaklığa göre dizer."
   },
-  "heatwave-morocco": {
-    "title": "Fas'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Fas",
-    "metaTitle": "Fas'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Fas için canlı sıcaklık sıralaması: Atlantik kıyısından Atlaslar üzerinden Sahra'nın güneyine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Fas'ta şu an en sıcak nokta {value} °C ile {city}. Atlantik kıyısından Atlas sıradağları üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Fas'ta en sıcak yer şu an Atlantik kıyısı mı, Sahra öncesi ovalar mı? Ölçümler geldiğinde bu canlı sıralama Marakeş, Kazablanka, Fes ve daha fazlasını sıcaklığa göre dizer."
+  "heatwave-botswana": {
+    "title": "Botsvana'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Botsvana",
+    "metaTitle": "Botsvana'da sıcak hava dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Botsvana için canlı sıcaklık sıralaması: Kalahari boyunca ve Okavango kıyısındaki en sıcak kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Botsvana'da şu anda en sıcak yer {value} °C ile {city}. Kalahari kumlarında ve Okavango kıyısı boyunca bu canlı sıralama, ülkenin en sıcak {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Botsvana şu anda nerede daha sıcak — Kalahari mi yoksa kuzey mi? Ölçümler geldiğinde bu canlı sıralama Gaborone, Francistown, Maun ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-brazil": {
+    "title": "Brezilya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Brezilya",
+    "metaTitle": "Brezilya'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Brezilya için canlı sıcaklık sıralaması: kuzeydoğudaki sertão'dan Orta-Batı'ya kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Brezilya'da şu anda en sıcak yer {value} °C ile {city}. Yarı kurak kuzeydoğu sertão'sundan Orta-Batı yaylasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Brezilya şu anda nerede daha sıcak — kuzeydoğu sertão'su mu yoksa Orta-Batı mı? Ölçümler geldiğinde bu canlı sıralama São Paulo, Rio de Janeiro, Cuiabá, Teresina ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-canada": {
+    "title": "Kanada'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Kanada",
+    "metaTitle": "Kanada'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Kanada için canlı sıcaklık sıralaması: güney Preri bölgesinden Ontario'ya ve British Columbia'nın iç kesimlerine kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Kanada'da şu anda en sıcak yer {value} °C ile {city}. Güney Preri'lerden Ontario'ya ve British Columbia'nın Okanagan vadisine kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Kanada şu anda nerede daha sıcak — Preri'ler mi yoksa British Columbia'nın iç kesimleri mi? Ölçümler geldiğinde bu canlı sıralama Toronto, Montreal, Winnipeg, Kelowna ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-china": {
+    "title": "Çin'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Çin",
+    "metaTitle": "Çin'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Çin için canlı sıcaklık sıralaması: Yangçe havzasının 'fırın şehirleri'nden Turfan çöküntüsüne kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Çin'de şu anda en sıcak yer {value} °C ile {city}. Yangçe havzasının 'fırın şehirleri'nden Sincan'daki Turfan çöküntüsüne kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Çin şu anda nerede daha sıcak — Yangçe havzası mı yoksa Sincan çölü mü? Ölçümler geldiğinde bu canlı sıralama Chongqing, Wuhan, Xi'an, Turfan ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-croatia": {
+    "title": "Hırvatistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Hırvatistan",
+    "metaTitle": "Hırvatistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Hırvatistan için canlı sıcaklık sıralaması: Slavonya'nın Panonya ovasından Dalmaçya kıyısına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Hırvatistan'da şu an en sıcak nokta {value} °C ile {city}. Slavonya'nın Panonya ovasından Dalmaçya kıyısına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Hırvatistan'da en sıcak yer şu an iç kesimdeki Slavonya mı, Dalmaçya kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Zagreb, Split, Osijek ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-denmark": {
+    "title": "Danimarka'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Danimarka",
+    "metaTitle": "Danimarka'da sıcak hava dalgası — en ılık şehirler canlı",
+    "metaDesc": "Danimarka için canlı sıcaklık sıralaması: Jutland yarımadasından Zelanda'ya kadar en ılık şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Danimarka'da şu anda en ılık yer {value} °C ile {city}. Jutland yarımadasından Fünen üzerinden Zelanda'ya kadar bu canlı sıralama, ülkenin en ılık {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Danimarka şu anda nerede daha ılık — Jutland mı yoksa Zelanda mı? Ölçümler geldiğinde bu canlı sıralama Kopenhag, Aarhus, Odense, Aalborg ve daha fazlasını sıcaklığa göre sıralar."
   },
   "heatwave-egypt": {
     "title": "Mısır'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -54,70 +358,6 @@
     "metaDesc": "Mısır için canlı sıcaklık sıralaması: Kahire'den Asvan'a, Nil boyunca ve çöl içlerinde en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
     "leadCity": "Mısır'da şu an en sıcak nokta {value} °C ile {city}. Nil boyunca ve çevredeki çölde, Kahire'den güneyde Asvan'a kadar uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Mısır'da en sıcak yer şu an Nil Deltası mı, güneydeki çöl mü? Ölçümler geldiğinde bu canlı sıralama Kahire, Gize, Luksor, Asvan ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-italy": {
-    "title": "İtalya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "İtalya",
-    "metaTitle": "İtalya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "İtalya için canlı sıcaklık sıralaması: Po Ovası'ndan Sicilya ve Sardinya'ya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "İtalya'da şu an en sıcak nokta {value} °C ile {city}. Bunaltıcı Po Ovası'ndan güneyde Sicilya ve Sardinya'ya inen bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "İtalya'da en sıcak yer şu an Po Ovası mı, güneydeki adalar mı? Ölçümler geldiğinde bu canlı sıralama Roma, Milano, Napoli, Palermo ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-spain": {
-    "title": "İspanya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "İspanya",
-    "metaTitle": "İspanya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "İspanya için canlı sıcaklık sıralaması: Endülüs'ün Guadalquivir vadisinden orta yaylaya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "İspanya'da şu an en sıcak nokta {value} °C ile {city}. Avrupa'nın en kızgın köşelerinden Endülüs'teki Guadalquivir vadisinden orta yaylaya uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "İspanya'da en sıcak yer şu an Endülüs'ün Guadalquivir vadisi mi, orta plato mu? Ölçümler geldiğinde bu canlı sıralama Sevilla, Córdoba, Madrid ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-portugal": {
-    "title": "Portekiz'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Portekiz",
-    "metaTitle": "Portekiz'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Portekiz için canlı sıcaklık sıralaması: Alentejo ovalarından Algarve'ye ve iç kesimlere en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Portekiz'de şu an en sıcak nokta {value} °C ile {city}. Kavrulan Alentejo ovalarından Algarve'ye ve iç kesimlere uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Portekiz'de en sıcak yer şu an Alentejo iç kesimi mi, Algarve mi? Ölçümler geldiğinde bu canlı sıralama Lizbon, Évora, Beja, Faro ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-luxembourg": {
-    "title": "Lüksemburg'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Lüksemburg",
-    "metaTitle": "Lüksemburg'da Sıcak Hava Dalgası — en sıcak kasabalar canlı",
-    "metaDesc": "Lüksemburg için canlı sıcaklık sıralaması: Moselle vadisinden başkente ve Éislek'e en sıcak kasabalar, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Lüksemburg'da şu an en sıcak nokta {value} °C ile {city}. Rüzgârdan korunaklı Moselle vadisinden başkente ve Éislek yaylalarına uzanan bu canlı sıralama, Büyük Düklüğün en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
-    "leadEmpty": "Lüksemburg'da en sıcak yer şu an Moselle vadisi mi, başkent mi? Ölçümler geldiğinde bu canlı sıralama Lüksemburg, Esch-sur-Alzette, Differdange ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-uae": {
-    "title": "Birleşik Arap Emirlikleri'nde Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Birleşik Arap Emirlikleri",
-    "metaTitle": "BAE'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Birleşik Arap Emirlikleri için canlı sıcaklık sıralaması: Körfez kıyısından çöl içlerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "BAE'de şu an en sıcak nokta {value} °C ile {city}. Nemli Körfez kıyısından çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "BAE'de en sıcak yer şu an nemli kıyı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarja, Al Ain ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-oman": {
-    "title": "Umman'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Umman",
-    "metaTitle": "Umman'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Umman için canlı sıcaklık sıralaması: Batına kıyısından iç çöllere ve Hacer dağlarına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Umman'da şu an en sıcak nokta {value} °C ile {city}. Batına kıyısından iç çöllere ve Hacer dağlarına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Umman'da en sıcak yer şu an kıyı mı, iç çöl mü? Ölçümler geldiğinde bu canlı sıralama Maskat, Seeb, Salala, Sohar ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-iraq": {
-    "title": "Irak'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Irak",
-    "metaTitle": "Irak'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Irak canlı sıcaklık sıralaması: Bağdat'tan Basra'ya Mezopotamya ovasındaki, dünyanın en sıcakları arasındaki şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
-    "leadCity": "Irak'ta şu an en sıcak nokta {value} °C ile {city}. Dicle ile Fırat arasındaki Mezopotamya ovasında — ki Basra dünyanın en sıcak şehirleri arasında sayılır — bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Irak'ta en sıcak yer şu an Bağdat mı, Basra çevresindeki güney ovaları mı? Ölçümler geldiğinde bu canlı sıralama Bağdat, Basra, Musul ve daha fazlasını sıcaklığa göre dizer."
-  },
-  "heatwave-algeria": {
-    "title": "Cezayir'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Cezayir",
-    "metaTitle": "Cezayir'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Cezayir canlı sıcaklık sıralaması: Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
-    "leadCity": "Cezayir'de şu an en sıcak nokta {value} °C ile {city}. Akdeniz kıyısından yüksek platolar üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Cezayir'de en sıcak yer şu an kıyı mı, Sahra güneyi mi? Ölçümler geldiğinde bu canlı sıralama Cezayir, Vahran, Konstantin, Vergla ve daha fazlasını sıcaklığa göre dizer."
   },
   "heatwave-france": {
     "title": "Fransa'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -135,13 +375,197 @@
     "leadCity": "Yunanistan'da şu an en sıcak nokta {value} °C ile {city}. İç kesimdeki Teselya ovasından Ege adalarına ve Girit'e uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "Yunanistan'da en sıcak yer şu an iç ovalar mı, Ege adaları mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Larisa ve daha fazlasını sıcaklığa göre dizer."
   },
-  "heatwave-croatia": {
-    "title": "Hırvatistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Hırvatistan",
-    "metaTitle": "Hırvatistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
-    "metaDesc": "Hırvatistan için canlı sıcaklık sıralaması: Slavonya'nın Panonya ovasından Dalmaçya kıyısına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
-    "leadCity": "Hırvatistan'da şu an en sıcak nokta {value} °C ile {city}. Slavonya'nın Panonya ovasından Dalmaçya kıyısına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
-    "leadEmpty": "Hırvatistan'da en sıcak yer şu an iç kesimdeki Slavonya mı, Dalmaçya kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Zagreb, Split, Osijek ve daha fazlasını sıcaklığa göre dizer."
+  "heatwave-india": {
+    "title": "Hindistan'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Hindistan için canlı sıcaklık sıralaması: Rajasthan'ın kurak kuzeybatısından Indus-Ganj ovalarına kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Hindistan'da şu anda en sıcak yer {value} °C ile {city}. Rajasthan'ın kurak kuzeybatısından Indus-Ganj ovalarına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Hindistan şu anda nerede daha sıcak — Rajasthan çölü mü yoksa iç ovalar mı? Ölçümler geldiğinde bu canlı sıralama Delhi, Jaipur, Nagpur, Haydarabad ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-indonesia": {
+    "title": "Endonezya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Endonezya",
+    "metaTitle": "Endonezya'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Endonezya için canlı sıcaklık sıralaması: Java, Sumatra ve takımadalar genelinde en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Endonezya'da şu an en sıcak nokta {value} °C ile {city}. Java, Sumatra ve daha geniş takımadalar boyunca bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Endonezya'da en sıcak yer şu an Java mı, Sumatra mı? Ölçümler geldiğinde bu canlı sıralama Cakarta, Surabaya, Semarang, Medan ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-iran": {
+    "title": "İran'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İran",
+    "metaTitle": "İran'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İran için canlı sıcaklık sıralaması: Huzistan ovasından güney çöllerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İran'da şu an en sıcak nokta {value} °C ile {city}. Dünyanın en sıcak yerleri arasında sayılan Huzistan ovasından güney çöllerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İran'da en sıcak yer şu an Huzistan mı, güney çölleri mi? Ölçümler geldiğinde bu canlı sıralama Ahvaz, Bender Abbas, Zahedan, Tahran ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-iraq": {
+    "title": "Irak'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Irak",
+    "metaTitle": "Irak'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Irak canlı sıcaklık sıralaması: Bağdat'tan Basra'ya Mezopotamya ovasındaki, dünyanın en sıcakları arasındaki şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Irak'ta şu an en sıcak nokta {value} °C ile {city}. Dicle ile Fırat arasındaki Mezopotamya ovasında — ki Basra dünyanın en sıcak şehirleri arasında sayılır — bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Irak'ta en sıcak yer şu an Bağdat mı, Basra çevresindeki güney ovaları mı? Ölçümler geldiğinde bu canlı sıralama Bağdat, Basra, Musul ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-ireland": {
+    "title": "İrlanda'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "İrlanda",
+    "metaTitle": "İrlanda'da sıcak hava dalgası — en ılık şehirler canlı",
+    "metaDesc": "İrlanda için canlı sıcaklık sıralaması: korunaklı iç bölgelerden güneydoğuya kadar en ılık şehirler ve kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "İrlanda'da şu anda en ılık yer {value} °C ile {city}. Korunaklı iç bölgelerden daha güneşli güneydoğuya kadar bu canlı sıralama, ülkenin en ılık {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İrlanda şu anda nerede daha ılık — iç bölgeler mi yoksa güneydoğu mu? Ölçümler geldiğinde bu canlı sıralama Dublin, Cork, Limerick, Kilkenny ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-italy": {
+    "title": "İtalya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İtalya için canlı sıcaklık sıralaması: Po Ovası'ndan Sicilya ve Sardinya'ya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en sıcak nokta {value} °C ile {city}. Bunaltıcı Po Ovası'ndan güneyde Sicilya ve Sardinya'ya inen bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya'da en sıcak yer şu an Po Ovası mı, güneydeki adalar mı? Ölçümler geldiğinde bu canlı sıralama Roma, Milano, Napoli, Palermo ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-japan": {
+    "title": "Japonya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Japonya için canlı sıcaklık sıralaması: Honshu'nun iç havzalarından Kanto ovasına kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Japonya'da şu anda en sıcak yer {value} °C ile {city}. Honshu'nun bunaltıcı iç havzalarından Kanto ovasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Japonya şu anda nerede daha sıcak — iç havzalar mı yoksa Kanto ovası mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Kumagaya ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-kuwait": {
+    "title": "Kuveyt'te Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Kuveyt",
+    "metaTitle": "Kuveyt'te Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Kuveyt için canlı sıcaklık sıralaması: Körfez'in kuzey ucundaki, dünyanın en sıcak yerleri arasında sayılan şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Kuveyt'te şu an en sıcak nokta {value} °C ile {city}. Yaz ölçümlerinin dünya genelinde en yüksekler arasında yer aldığı Körfez'in kuzey ucunda, bu canlı sıralama ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Kuveyt'in sıcağı şu an ne kadar amansız? Ölçümler geldiğinde bu canlı sıralama Kuveyt, Ahmedi, Havalli ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Lihtenştayn",
+    "metaTitle": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "metaDesc": "Lihtenştayn için canlı sıcaklık özeti: Alp Ren vadisi Vaduz'dan Schaan'a ne kadar ısınır, saat başı güncellenir.",
+    "leadCity": "Lihtenştayn'da şu an en sıcak yer {value} °C ile {city}. Korunaklı Alp Ren vadisinde bu canlı sıralama, prensliğin en sıcak {count} kasabasını saat başı güncelleyerek izler.",
+    "leadEmpty": "Lihtenştayn'da Alp Ren vadisi ne kadar ısınır? Ölçümler geldiğinde bu canlı sıralama Vaduz, Schaan, Triesen ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-luxembourg": {
+    "title": "Lüksemburg'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Lüksemburg",
+    "metaTitle": "Lüksemburg'da Sıcak Hava Dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Lüksemburg için canlı sıcaklık sıralaması: Moselle vadisinden başkente ve Éislek'e en sıcak kasabalar, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Lüksemburg'da şu an en sıcak nokta {value} °C ile {city}. Rüzgârdan korunaklı Moselle vadisinden başkente ve Éislek yaylalarına uzanan bu canlı sıralama, Büyük Düklüğün en sıcak {count} kasabasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Lüksemburg'da en sıcak yer şu an Moselle vadisi mi, başkent mi? Ölçümler geldiğinde bu canlı sıralama Lüksemburg, Esch-sur-Alzette, Differdange ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-malta": {
+    "title": "Malta'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Malta",
+    "metaTitle": "Malta'da sıcak hava dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Malta için canlı sıcaklık sıralaması: siroko rüzgârı estiğinde adalardaki en sıcak kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Malta'da şu anda en sıcak yer {value} °C ile {city}. Güneşin kavurduğu adalarda — özellikle siroko Afrika'dan yukarı doğru estiğinde — bu canlı sıralama, ülkenin en sıcak {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Denizden gelen siroko ile Malta şu anda ne kadar sıcak? Ölçümler geldiğinde bu canlı sıralama Valletta, Birkirkara, Mosta, Sliema ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-mexico": {
+    "title": "Meksika'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Meksika",
+    "metaTitle": "Meksika'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Meksika için canlı sıcaklık sıralaması: kuzeydeki Sonora Çölü'nden Balsas çöküntüsüne kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Meksika'da şu anda en sıcak yer {value} °C ile {city}. Kuzeydeki Sonora Çölü'nden Balsas çöküntüsüne kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Meksika şu anda nerede daha sıcak — kuzeydeki çöller mi yoksa Pasifik ovaları mı? Ölçümler geldiğinde bu canlı sıralama Meksiko, Guadalajara, Monterrey, Mexicali ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-morocco": {
+    "title": "Fas'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Fas",
+    "metaTitle": "Fas'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Fas için canlı sıcaklık sıralaması: Atlantik kıyısından Atlaslar üzerinden Sahra'nın güneyine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Fas'ta şu an en sıcak nokta {value} °C ile {city}. Atlantik kıyısından Atlas sıradağları üzerinden Sahra güneyine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Fas'ta en sıcak yer şu an Atlantik kıyısı mı, Sahra öncesi ovalar mı? Ölçümler geldiğinde bu canlı sıralama Marakeş, Kazablanka, Fes ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-namibia": {
+    "title": "Namibya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Namibya",
+    "metaTitle": "Namibya'da sıcak hava dalgası — en sıcak kasabalar canlı",
+    "metaDesc": "Namibya için canlı sıcaklık sıralaması: Namib Çölü kıyısından Kalahari iç kesimlerine kadar en sıcak kasabalar, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Namibya'da şu anda en sıcak yer {value} °C ile {city}. Atlantik kıyısındaki Namib Çölü ile Kalahari iç kesimleri arasında bu canlı sıralama, ülkenin en sıcak {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Namibya şu anda nerede daha sıcak — çöl kıyısı mı yoksa Kalahari iç kesimleri mi? Ölçümler geldiğinde bu canlı sıralama Windhoek, Walvis Bay, Oshakati ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-oman": {
+    "title": "Umman'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Umman",
+    "metaTitle": "Umman'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Umman için canlı sıcaklık sıralaması: Batına kıyısından iç çöllere ve Hacer dağlarına en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Umman'da şu an en sıcak nokta {value} °C ile {city}. Batına kıyısından iç çöllere ve Hacer dağlarına uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Umman'da en sıcak yer şu an kıyı mı, iç çöl mü? Ölçümler geldiğinde bu canlı sıralama Maskat, Seeb, Salala, Sohar ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-pakistan": {
+    "title": "Pakistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Pakistan",
+    "metaTitle": "Pakistan'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Pakistan için canlı sıcaklık sıralaması: Sindh ovalarından güney Pencap'a en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Pakistan'da şu an en sıcak nokta {value} °C ile {city}. Dünyanın en yüksek ölçümlerinden bazılarına ev sahipliği yapan Sindh ovalarından güney Pencap'a uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Pakistan'da en sıcak yer şu an Sindh mi, güney Pencap mı? Ölçümler geldiğinde bu canlı sıralama Jacobabad, Sibi, Multan, Karaçi ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-peru": {
+    "title": "Peru'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Peru",
+    "metaTitle": "Peru'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Peru için canlı sıcaklık sıralaması: kuzeydeki çöl kıyısından Amazon selvasına kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Peru'da şu anda en sıcak yer {value} °C ile {city}. Kuzeydeki çöl kıyısından Amazon selvasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Peru şu anda nerede daha sıcak — kuzey kıyısı mı yoksa Amazon mu? Ölçümler geldiğinde bu canlı sıralama Lima, Piura, Trujillo, Iquitos ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-philippines": {
+    "title": "Filipinler'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Filipinler",
+    "metaTitle": "Filipinler'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Filipinler için canlı sıcaklık sıralaması: Luzon, Visayalar ve Mindanao genelinde en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Filipinler'de şu an en sıcak nokta {value} °C ile {city}. Orta Luzon ovaları, Visayalar ve Mindanao boyunca bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Filipinler'de en sıcak yer şu an Luzon ovaları mı, Mindanao mu? Ölçümler geldiğinde bu canlı sıralama Manila, Tuguegarao, Cebu, Davao ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-portugal": {
+    "title": "Portekiz'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Portekiz",
+    "metaTitle": "Portekiz'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Portekiz için canlı sıcaklık sıralaması: Alentejo ovalarından Algarve'ye ve iç kesimlere en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Portekiz'de şu an en sıcak nokta {value} °C ile {city}. Kavrulan Alentejo ovalarından Algarve'ye ve iç kesimlere uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Portekiz'de en sıcak yer şu an Alentejo iç kesimi mi, Algarve mi? Ölçümler geldiğinde bu canlı sıralama Lizbon, Évora, Beja, Faro ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-qatar": {
+    "title": "Katar'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Katar",
+    "metaTitle": "Katar'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Katar için canlı sıcaklık sıralaması: Doha'dan çöl içlerine, Körfez yarımadasının en sıcak şehirleri, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Katar'da şu an en sıcak nokta {value} °C ile {city}. Körfez kıyısındaki Doha'dan çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Katar'da en sıcak yer şu an nemli Körfez kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Doha, Reyyan, Vekre ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-russia": {
+    "title": "Rusya'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Rusya",
+    "metaTitle": "Rusya'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Rusya için canlı sıcaklık sıralaması: Volga ve Don'un güney bozkırından iç kesimlere kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Rusya'da şu anda en sıcak yer {value} °C ile {city}. Volga ve Don boyunca uzanan güney bozkırından karasal iç kesimlere kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Rusya şu anda nerede daha sıcak — güney bozkırı mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Moskova, Volgograd, Rostov-na-Donu, Astrahan ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Suudi Arabistan'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Suudi Arabistan",
+    "metaTitle": "Suudi Arabistan'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Suudi Arabistan canlı sıcaklık sıralaması: Kızıldeniz kıyısından Arap çölü boyunca Riyad'a en sıcak şehirler, sıcaklığa göre dizilir, saat başı güncellenir.",
+    "leadCity": "Suudi Arabistan'da şu an en sıcak nokta {value} °C ile {city}. Kızıldeniz kıyısından Arap çölü boyunca Riyad'a uzanan bu canlı sıralama, krallığın en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Suudi Arabistan'ın en sıcak yeri şu an Kızıldeniz kıyısı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Riyad, Cidde, Mekke ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-south-africa": {
+    "title": "Güney Afrika'da Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Güney Afrika",
+    "metaTitle": "Güney Afrika'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Güney Afrika için canlı sıcaklık sıralaması: Kuzey Cape ve Limpopo alçak ovalarından Highveld yaylasına kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Güney Afrika'da şu anda en sıcak yer {value} °C ile {city}. Kuzey Cape ve Limpopo alçak ovalarından Highveld yaylasına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Güney Afrika şu anda nerede daha sıcak — Kuzey Cape mi yoksa Limpopo alçak ovaları mı? Ölçümler geldiğinde bu canlı sıralama Johannesburg, Pretoria, Durban, Polokwane ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-spain": {
+    "title": "İspanya'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "İspanya için canlı sıcaklık sıralaması: Endülüs'ün Guadalquivir vadisinden orta yaylaya en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en sıcak nokta {value} °C ile {city}. Avrupa'nın en kızgın köşelerinden Endülüs'teki Guadalquivir vadisinden orta yaylaya uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya'da en sıcak yer şu an Endülüs'ün Guadalquivir vadisi mi, orta plato mu? Ölçümler geldiğinde bu canlı sıralama Sevilla, Córdoba, Madrid ve daha fazlasını sıcaklığa göre dizer."
   },
   "heatwave-switzerland": {
     "title": "İsviçre'de Sıcak Hava Dalgası — Canlı Sıcaklıklar",
@@ -151,12 +575,476 @@
     "leadCity": "İsviçre'de şu an en sıcak nokta {value} °C ile {city}. Alpler'in güneyinde güneşte kavrulan Ticino'dan Rhône ve Ren vadilerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
     "leadEmpty": "İsviçre'de en sıcak yer şu an Alpler'in güneyindeki Ticino mu, Rhône vadisi mi? Ölçümler geldiğinde bu canlı sıralama Cenevre, Zürih, Basel, Lugano ve daha fazlasını sıcaklığa göre dizer."
   },
-  "heatwave-liechtenstein": {
-    "title": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "label": "Lihtenştayn",
-    "metaTitle": "Lihtenştayn'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
-    "metaDesc": "Lihtenştayn için canlı sıcaklık özeti: Alp Ren vadisi Vaduz'dan Schaan'a ne kadar ısınır, saat başı güncellenir.",
-    "leadCity": "Lihtenştayn'da şu an en sıcak yer {value} °C ile {city}. Korunaklı Alp Ren vadisinde bu canlı sıralama, prensliğin en sıcak {count} kasabasını saat başı güncelleyerek izler.",
-    "leadEmpty": "Lihtenştayn'da Alp Ren vadisi ne kadar ısınır? Ölçümler geldiğinde bu canlı sıralama Vaduz, Schaan, Triesen ve daha fazlasını sıcaklığa göre dizer."
+  "heatwave-thailand": {
+    "title": "Tayland'da Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Tayland",
+    "metaTitle": "Tayland'da sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Tayland için canlı sıcaklık sıralaması: orta ovalardan kuzeye en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Tayland'da şu an en sıcak nokta {value} °C ile {city}. Orta ovalardan kuzey vadilerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Tayland'da en sıcak yer şu an orta ovalar mı, kuzey mi? Ölçümler geldiğinde bu canlı sıralama Bangkok, Nakhon Ratchasima, Udon Thani, Lampang ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-tunisia": {
+    "title": "Tunus'ta Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Tunus",
+    "metaTitle": "Tunus'ta Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Tunus için canlı sıcaklık sıralaması: Akdeniz kıyısından Sahra'nın güneyine kadar en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "Tunus'ta şu anda en sıcak şehir {value} °C ile {city}. Akdeniz kıyısından Sahra'nın eşiğine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Tunus'ta sıcak şu an nerede vuruyor — kıyıda mı, güneydeki Sahra'da mı? Ölçümler geldiğinde bu canlı sıralama Tunus, Sıfaks, Sus ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-turkey": {
+    "title": "Türkiye'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Türkiye",
+    "metaTitle": "Türkiye'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Türkiye için canlı sıcaklık sıralaması: Güneydoğu Anadolu havzasından Ege'ye kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Türkiye'de şu anda en sıcak yer {value} °C ile {city}. Güneydoğu Anadolu havzasından Ege ve Akdeniz kıyılarına kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Türkiye şu anda nerede daha sıcak — güneydoğu mu yoksa Ege mi? Ölçümler geldiğinde bu canlı sıralama İstanbul, Ankara, İzmir, Şanlıurfa ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-uae": {
+    "title": "Birleşik Arap Emirlikleri'nde Sıcak Hava Dalgası — Canlı Sıcaklıklar",
+    "label": "Birleşik Arap Emirlikleri",
+    "metaTitle": "BAE'de Sıcak Hava Dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Birleşik Arap Emirlikleri için canlı sıcaklık sıralaması: Körfez kıyısından çöl içlerine en sıcak şehirler, sıcaklığa göre dizilir ve saat başı güncellenir.",
+    "leadCity": "BAE'de şu an en sıcak nokta {value} °C ile {city}. Nemli Körfez kıyısından çöl içlerine uzanan bu canlı sıralama, ülkenin en sıcak {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "BAE'de en sıcak yer şu an nemli kıyı mı, çöl içleri mi? Ölçümler geldiğinde bu canlı sıralama Dubai, Abu Dabi, Şarja, Al Ain ve daha fazlasını sıcaklığa göre dizer."
+  },
+  "heatwave-uk": {
+    "title": "Birleşik Krallık'ta Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Birleşik Krallık için canlı sıcaklık sıralaması: İngiltere'nin güneydoğusundan kuzeye doğru en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Birleşik Krallık'ta şu anda en sıcak yer {value} °C ile {city}. İngiliz sıcaklarının zirve yaptığı İngiltere'nin güneydoğusundan ülkenin kuzeyine doğru bu canlı sıralama, en sıcak {count} şehri saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Birleşik Krallık şu anda nerede daha sıcak — güneydoğu mu yoksa Midlands mı? Ölçümler geldiğinde bu canlı sıralama Londra, Birmingham, Manchester, Cardiff ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-usa": {
+    "title": "ABD'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "ABD",
+    "metaTitle": "ABD'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "ABD için canlı sıcaklık sıralaması: Çöl Güneybatısı'ndan güney Ovalar'a kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "ABD'de şu anda en sıcak yer {value} °C ile {city}. Çöl Güneybatısı ve Ölüm Vadisi'nden güney Ovalar'a kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "ABD şu anda nerede daha sıcak — Çöl Güneybatısı mı yoksa güney Ovalar mı? Ölçümler geldiğinde bu canlı sıralama Phoenix, Las Vegas, Dallas, Sacramento ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Zimbabve'de Sıcak Hava Dalgası — Anlık Sıcaklıklar",
+    "label": "Zimbabve",
+    "metaTitle": "Zimbabve'de sıcak hava dalgası — en sıcak şehirler canlı",
+    "metaDesc": "Zimbabve için canlı sıcaklık sıralaması: Zambezi vadisi alçak ovalarından Highveld'e kadar en sıcak şehirler, sıcaklığa göre sıralanır ve saatlik güncellenir.",
+    "leadCity": "Zimbabve'de şu anda en sıcak yer {value} °C ile {city}. Zambezi vadisi ve güneydeki alçak ovalardan Highveld'e kadar bu canlı sıralama, ülkenin en sıcak {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Zimbabve şu anda nerede daha sıcak — Zambezi alçak ovaları mı yoksa Highveld mi? Ölçümler geldiğinde bu canlı sıralama Harare, Bulawayo, Mutare ve daha fazlasını sıcaklığa göre sıralar."
+  },
+  "heavy-rain-brazil": {
+    "title": "Brezilya'da Şiddetli Yağış — Canlı Takip",
+    "label": "Brezilya",
+    "metaTitle": "Brezilya'da şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Brezilya için canlı yağış sıralaması: tropik sağanaklar şu anda en şiddetli nerede yağıyor, Amazon'dan güney kıyısına kadar, saatlik güncellenir.",
+    "leadCity": "Brezilya'da şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Amazon havzasından yağmura doymuş güney kıyısına kadar bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Brezilya'nın yağışı şu anda nerede en şiddetli — Amazon mu yoksa güney kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Belém, Manaus, Rio de Janeiro, Blumenau ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-india": {
+    "title": "Hindistan'da Şiddetli Yağış — Canlı Takip",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Hindistan için canlı yağış sıralaması: muson şu anda en şiddetli nerede yağıyor, Batı Ghatları'ndan kuzeydoğuya kadar, saatlik güncellenir.",
+    "leadCity": "Hindistan'da şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Batı Ghatları'ndan muson yağmurlarına gömülü kuzeydoğuya kadar bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Hindistan'ın yağışı şu anda nerede en şiddetli — Batı Ghatları mı yoksa kuzeydoğu mu? Ölçümler geldiğinde bu canlı sıralama Mumbai, Kochi, Guwahati, Kalküta ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Endonezya'da Şiddetli Yağış — Canlı Takip",
+    "label": "Endonezya",
+    "metaTitle": "Endonezya'da şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Endonezya için canlı yağış sıralaması: tropik sağanaklar şu anda Cava, Sumatra ve ötesinde en şiddetli nerede yağıyor, saatlik güncellenir.",
+    "leadCity": "Endonezya'da şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Cava, Sumatra ve takımadanın tropik kuşağı boyunca bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Endonezya'nın yağışı şu anda nerede en şiddetli — Cava mı yoksa Sumatra mı? Ölçümler geldiğinde bu canlı sıralama Cakarta, Bandung, Medan, Surabaya ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-japan": {
+    "title": "Japonya'da Şiddetli Yağış — Canlı Takip",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Japonya için canlı yağış sıralaması: baiu cephesi ve tayfun yağmurları şu anda en şiddetli nerede yağıyor, Kyushu'dan kuzeye doğru, saatlik güncellenir.",
+    "leadCity": "Japonya'da şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Baiu yağmur cephesi ve geçen tayfunlar takımadayı ıslatırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Japonya'nın yağışı şu anda nerede en şiddetli — Kyushu mu yoksa Pasifik kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Fukuoka, Kagoshima ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-philippines": {
+    "title": "Filipinler'de Şiddetli Yağış — Canlı Takip",
+    "label": "Filipinler",
+    "metaTitle": "Filipinler'de şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Filipinler için canlı yağış sıralaması: muson ve tayfun yağmurları şu anda adalarda en şiddetli nerede yağıyor, saatlik güncellenir.",
+    "leadCity": "Filipinler'de şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Habagat musonu ve geçen tayfunlar adaları ıslatırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Filipinler'in yağışı şu anda nerede en şiddetli — Luzon mu yoksa Visayas mı? Ölçümler geldiğinde bu canlı sıralama Manila, Baguio, Cebu, Davao ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "heavy-rain-uk": {
+    "title": "Birleşik Krallık'ta Şiddetli Yağış — Canlı Takip",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta şiddetli yağış — en çok nerede yağıyor canlı",
+    "metaDesc": "Birleşik Krallık için canlı yağış sıralaması: Atlantik cepheleri şu anda en çok yağmuru nereye bırakıyor, batıdaki tepelerden doğuya doğru, saatlik güncellenir.",
+    "leadCity": "Birleşik Krallık'ta şu anda en şiddetli yağış, nowcast penceresinde {value} mm ile {city}. Atlantik cepheleri batıdaki tepelere yığılırken bu canlı sıralama, ülkenin en yağışlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Birleşik Krallık'ın yağışı şu anda nerede en şiddetli — batıdaki tepeler mi yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Cardiff, Manchester, Glasgow, Belfast ve daha fazlasını yağış miktarına göre sıralar."
+  },
+  "mugginess-india": {
+    "title": "Hindistan'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "label": "Hindistan",
+    "metaTitle": "Hindistan'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
+    "metaDesc": "Hindistan için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, kıyılar ve Ganj ovası boyunca, saat başı güncellenir.",
+    "leadCity": "Hindistan'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Kıyılar ve Ganj ovası boyunca muson nemi altında bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Hindistan şu an en çok nerede bunaltıyor — kıyılarda mı, Ganj ovasında mı? Ölçümler geldiğinde bu canlı sıralama Mumbai, Kalküta, Chennai, Kochi ve daha fazlasını çiy noktasına göre dizer."
+  },
+  "mugginess-japan": {
+    "title": "Japonya'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
+    "metaDesc": "Japonya için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, saat başı güncellenir.",
+    "leadCity": "Japonya'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Yapışkan Japon yazı boyunca bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Japonya şu an en çok nerede bunaltıyor — Kanto ovasında mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını çiy noktasına göre dizer."
+  },
+  "mugginess-thailand": {
+    "title": "Tayland'da Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "label": "Tayland",
+    "metaTitle": "Tayland'da bunaltıcı nem — havanın en boğucu olduğu yer canlı",
+    "metaDesc": "Tayland için canlı bunaltıcı nem sıralaması: havanın çiy noktasına göre şu an en boğucu hissedildiği yerler, Bangkok'tan güneye, saat başı güncellenir.",
+    "leadCity": "Tayland'da şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Bangkok'tan güneye yapışkan tropik havada bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Tayland şu an en çok nerede bunaltıyor — Bangkok'ta mı, güneyde mi? Ölçümler geldiğinde bu canlı sıralama Bangkok, Nonthaburi, Hat Yai, Pattaya ve daha fazlasını çiy noktasına göre dizer."
+  },
+  "mugginess-usa": {
+    "title": "ABD'de Bunaltıcı Nem — Canlı Nem Sıralaması",
+    "label": "Amerika Birleşik Devletleri",
+    "metaTitle": "ABD'de bunaltıcı nem — havanın en boğucu olduğu yer canlı",
+    "metaDesc": "Amerika Birleşik Devletleri için canlı bunaltıcı nem sıralaması: Meksika Körfezi kıyısından içerilere, çiy noktasına göre havanın en boğucu olduğu yerler, saat başı güncellenir.",
+    "leadCity": "ABD'de şu an en bunaltıcı yer {city}, çiy noktası {value} °C. Meksika Körfezi kıyısından nemli Ortabatı'ya bu canlı sıralama, havanın en boğucu olduğu {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "ABD şu an en çok nerede bunaltıyor — Körfez kıyısında mı, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Houston, New Orleans, Miami, Chicago ve daha fazlasını çiy noktasına göre dizer."
+  },
+  "pollen-france": {
+    "title": "Fransa'da Polen — Canlı Alerji Sıralaması",
+    "label": "Fransa",
+    "metaTitle": "Fransa'da polen — sayımın en yüksek olduğu yerler canlı",
+    "metaDesc": "Fransa için canlı polen sıralaması: alerji yükünün şu anda en yüksek olduğu yerler, Rhône vadisinden dışa doğru, saatlik güncellenir.",
+    "leadCity": "Fransa'da şu anda en yüksek polen yükü, polen {value}/m³ ile {city}. Rhône vadisinden güneybatıya kadar bu canlı sıralama, poleni en kötü {count} şehri saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Fransa'da polen şu anda nerede en kötü — Rhône vadisi mi yoksa güneybatı mı? Ölçümler geldiğinde bu canlı sıralama Lyon, Bordeaux, Toulouse, Paris ve daha fazlasını polen sayımına göre sıralar."
+  },
+  "pollen-japan": {
+    "title": "Japonya'da Polen — Canlı Alerji Sıralaması",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da polen — sayımın şu an en yüksek olduğu yer",
+    "metaDesc": "Japonya için canlı polen sıralaması: sedir ve servi poleni zirveye çıkarken saman nezlesi yükünün şu an en ağır olduğu yerler, saat başı güncellenir.",
+    "leadCity": "Japonya'da şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Sugi (sedir) ve hinoki (servi) poleni ülkeyi kaplarken bu canlı sıralama, poleni en kötü {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Japonya'da polen şu an en kötü nerede — Kanto'da mı, batıda mı? Ölçümler geldiğinde bu canlı sıralama Tokyo, Osaka, Nagoya, Fukuoka ve daha fazlasını polen sayımına göre dizer."
+  },
+  "pollen-uk": {
+    "title": "Birleşik Krallık'ta Polen — Canlı Alerji Sıralaması",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta polen — sayımın şu an en yüksek olduğu yer",
+    "metaDesc": "Birleşik Krallık için canlı polen sıralaması: saman nezlesi yükünün şu an en ağır olduğu yerler, saat başı güncellenir.",
+    "leadCity": "Birleşik Krallık'ta şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Ülke genelinde çayır poleni zirveye çıkarken bu canlı sıralama, saman nezlesi yükünün en ağır olduğu {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Birleşik Krallık'ta polen şu an nerede en kötü — güneyde mi, Midlands'te mi? Ölçümler geldiğinde bu canlı sıralama Londra, Birmingham, Bristol, Nottingham ve daha fazlasını polen sayımına göre dizer."
+  },
+  "pollen-usa": {
+    "title": "ABD'de Polen — Canlı Alerji Sıralaması",
+    "label": "Amerika Birleşik Devletleri",
+    "metaTitle": "ABD'de polen — sayımın şu an en yüksek olduğu yer",
+    "metaDesc": "Amerika Birleşik Devletleri için canlı polen sıralaması: alerji yükünün şu an en ağır olduğu yerler, Güney'den Ortabatı'ya, saat başı güncellenir.",
+    "leadCity": "ABD'de şu an en yüksek polen yükünü {city} taşıyor: polen {value}/m³. Ağaç, çayır ve kısır otu poleni Güney'den Ortabatı'ya zirveye çıkarken bu canlı sıralama, poleni en kötü {count} şehri saat başı güncelleyerek listeler.",
+    "leadEmpty": "ABD'de polen şu an en kötü nerede — Güney'de mi, Ortabatı'da mı? Ölçümler geldiğinde bu canlı sıralama Atlanta, Dallas, Houston, Kansas City ve daha fazlasını polen sayımına göre dizer."
+  },
+  "sea-temperature-croatia": {
+    "title": "Hırvatistan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "Hırvatistan",
+    "metaTitle": "Hırvatistan'da deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "Hırvatistan için canlı deniz suyu sıcaklığı sıralaması: Adriyatik yüzme suyunun şu an en sıcak olduğu yerler, İstria'dan Dalmaçya'ya, saat başı güncellenir.",
+    "leadCity": "Hırvatistan'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. İstria'dan Dalmaçya'ya Adriyatik boyunca bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Hırvatistan'da deniz şu an en sıcak nerede — İstria'da mı, Dalmaçya'da mı? Ölçümler geldiğinde bu canlı sıralama Split, Dubrovnik, Zadar, Rijeka ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-greece": {
+    "title": "Yunanistan'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "Yunanistan",
+    "metaTitle": "Yunanistan'da deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "Yunanistan için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Ege ve İyonya boyunca, saat başı güncellenir.",
+    "leadCity": "Yunanistan'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Ege ve İyonya adaları boyunca bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Yunanistan'da deniz şu an en sıcak nerede — Ege'de mi, İyonya'da mı? Ölçümler geldiğinde bu canlı sıralama Atina, Selanik, Heraklion, Rodos ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-italy": {
+    "title": "İtalya'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "İtalya için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Adriyatik'ten Sicilya ve Sardinya'ya, saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Adriyatik'ten Sicilya ve Sardinya kıyılarına bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya'da deniz şu an en sıcak nerede — Adriyatik'te mi, adaların çevresinde mi? Ölçümler geldiğinde bu canlı sıralama Napoli, Palermo, Bari, Cagliari ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-spain": {
+    "title": "İspanya'da Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "İspanya için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Akdeniz'den Kanarya Adaları'na, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Akdeniz kıyısından Kanarya Adaları'na bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya'da deniz şu an en sıcak nerede — Akdeniz'de mi, Kanarya'da mı? Ölçümler geldiğinde bu canlı sıralama Malaga, Valensiya, Palma, Las Palmas ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "sea-temperature-turkey": {
+    "title": "Türkiye'de Deniz Suyu Sıcaklığı — Canlı Sıralama",
+    "label": "Türkiye",
+    "metaTitle": "Türkiye'de deniz sıcaklığı — en sıcak yüzme suyu canlı",
+    "metaDesc": "Türkiye için canlı deniz suyu sıcaklığı sıralaması: yüzme suyunun şu an en sıcak olduğu yerler, Ege'den Akdeniz kıyısına, saat başı güncellenir.",
+    "leadCity": "Türkiye'de şu an en sıcak yüzme suyu {value}°C ile {city} açıklarında. Ege ve turkuaz Akdeniz kıyısı boyunca bu canlı sıralama, denizi en sıcak olan {count} kıyı noktasını saat başı güncelleyerek listeler.",
+    "leadEmpty": "Türkiye'de deniz şu an en sıcak nerede — Ege'de mi, Akdeniz kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Antalya, İzmir, Bodrum, Mersin ve daha fazlasını deniz sıcaklığına göre dizer."
+  },
+  "snow-austria": {
+    "title": "Avusturya'da Taze Kar — Canlı Sıralama",
+    "label": "Avusturya",
+    "metaTitle": "Avusturya'da taze kar — en karlı yerler canlı",
+    "metaDesc": "Avusturya için canlı kar sıralaması: şu anda Tirol ve Alpler boyunca en fazla taze kar nereye yağıyor, saatlik güncellenir.",
+    "leadCity": "Avusturya'da şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Arlberg ve Tirol'den Tauern'e kadar bu canlı sıralama, ülkenin en karlı {count} yerini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Avusturya şu anda en çok karı nerede alıyor — Arlberg mi yoksa Tauern mi? Ölçümler geldiğinde bu canlı sıralama Innsbruck, St. Anton, Sölden, Lienz ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-canada": {
+    "title": "Kanada'da Taze Kar — Canlı Sıralama",
+    "label": "Kanada",
+    "metaTitle": "Kanada'da taze kar — en karlı şehirler canlı",
+    "metaDesc": "Kanada için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, Kayalık Dağlar'dan Quebec kar kuşağına kadar, saatlik güncellenir.",
+    "leadCity": "Kanada'da şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. British Columbia'daki Kayalık Dağlar'dan Quebec kar kuşağına kadar bu canlı sıralama, ülkenin en karlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Kanada şu anda en çok karı nerede alıyor — Kayalık Dağlar mı yoksa Quebec kar kuşağı mı? Ölçümler geldiğinde bu canlı sıralama Quebec, St. John's, Sudbury, Whistler ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-finland": {
+    "title": "Finlandiya'da Taze Kar — Canlı Sıralama",
+    "label": "Finlandiya",
+    "metaTitle": "Finlandiya'da taze kar — en karlı kasabalar canlı",
+    "metaDesc": "Finlandiya için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, Laponya'dan güneye kadar, saatlik güncellenir.",
+    "leadCity": "Finlandiya'da şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Laponya'nın çıplak tepelerinden güneye doğru bu canlı sıralama, ülkenin en karlı {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Finlandiya şu anda en çok karı nerede alıyor — Laponya mı yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Levi, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-japan": {
+    "title": "Japonya'da Taze Kar — Canlı Sıralama",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da taze kar — en karlı şehirler canlı",
+    "metaDesc": "Japonya için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, Hokkaido'dan Japon Denizi kıyısına kadar, saatlik güncellenir.",
+    "leadCity": "Japonya'da şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Hokkaido'nun toz karından Japon Denizi kar kuşağına kadar bu canlı sıralama, ülkenin en karlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Japonya şu anda en çok karı nerede alıyor — Hokkaido mu yoksa Japon Denizi kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Sapporo, Aomori, Niigata, Nagano ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-norway": {
+    "title": "Norveç'te Taze Kar — Canlı Sıralama",
+    "label": "Norveç",
+    "metaTitle": "Norveç'te taze kar — en karlı kasabalar canlı",
+    "metaDesc": "Norveç için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, batı dağlarından uzak kuzeye kadar, saatlik güncellenir.",
+    "leadCity": "Norveç'te şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Batı dağlarından uzak kuzeye kadar bu canlı sıralama, ülkenin en karlı {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Norveç şu anda en çok karı nerede alıyor — dağlar mı yoksa kuzey mi? Ölçümler geldiğinde bu canlı sıralama Tromsø, Lillehammer, Bodø, Røros ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-russia": {
+    "title": "Rusya'da Taze Kar — Canlı Sıralama",
+    "label": "Rusya",
+    "metaTitle": "Rusya'da taze kar — en karlı şehirler canlı",
+    "metaDesc": "Rusya için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Avrupa ovasından Sibirya'ya, saat başı güncellenir.",
+    "leadCity": "Rusya'da şu an en çok taze kar {city}, önümüzdeki hafta {value} cm bekleniyor. Avrupa ovasından Urallar ve Sibirya'ya bu canlı sıralama, ülkenin en karlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Rusya şu an en çok kar nerede alıyor — Avrupa ovasında mı, Sibirya'da mı? Ölçümler geldiğinde bu canlı sıralama Moskova, Yekaterinburg, Novosibirsk, Murmansk ve daha fazlasını taze kara göre dizer."
+  },
+  "snow-sweden": {
+    "title": "İsveç'te Taze Kar — Canlı Sıralama",
+    "label": "İsveç",
+    "metaTitle": "İsveç'te taze kar — en karlı kasabalar canlı",
+    "metaDesc": "İsveç için canlı kar sıralaması: şu anda en fazla taze kar nereye yağıyor, Norrland tepelerinden güneye kadar, saatlik güncellenir.",
+    "leadCity": "İsveç'te şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Norrland'ın çıplak tepelerinden güneye doğru bu canlı sıralama, ülkenin en karlı {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İsveç şu anda en çok karı nerede alıyor — Norrland tepeleri mi yoksa güney mi? Ölçümler geldiğinde bu canlı sıralama Kiruna, Östersund, Åre, Umeå ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-switzerland": {
+    "title": "İsviçre'de Taze Kar — Canlı Sıralama",
+    "label": "İsviçre",
+    "metaTitle": "İsviçre'de taze kar — en karlı yerler canlı",
+    "metaDesc": "İsviçre için canlı kar sıralaması: şu anda Alpler boyunca en fazla taze kar nereye yağıyor, saatlik güncellenir.",
+    "leadCity": "İsviçre'de şu anda en fazla taze kar, önümüzdeki hafta beklenen {value} cm ile {city}. Valais'ten Graubünden'e kadar İsviçre Alpleri boyunca bu canlı sıralama, ülkenin en karlı {count} yerini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İsviçre şu anda en çok karı nerede alıyor — Valais mı yoksa Graubünden mi? Ölçümler geldiğinde bu canlı sıralama Davos, Zermatt, St. Moritz, Andermatt ve daha fazlasını taze kara göre sıralar."
+  },
+  "snow-usa": {
+    "title": "ABD'de Taze Kar — Canlı Sıralama",
+    "label": "Amerika Birleşik Devletleri",
+    "metaTitle": "ABD'de taze kar — en karlı şehirler canlı",
+    "metaDesc": "Amerika Birleşik Devletleri için canlı kar sıralaması: şu an en çok taze karın yağdığı yerler, Kayalık Dağlar'dan Büyük Göller kar kuşağına, saat başı güncellenir.",
+    "leadCity": "ABD'de şu an en çok taze kar {city}, önümüzdeki hafta {value} cm bekleniyor. Colorado'daki Kayalık Dağlar'dan Büyük Göller kar kuşağına bu canlı sıralama, ülkenin en karlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "ABD şu an en çok kar nerede alıyor — Kayalık Dağlar'da mı, Büyük Göller kar kuşağında mı? Ölçümler geldiğinde bu canlı sıralama Denver, Buffalo, Syracuse, Salt Lake City ve daha fazlasını taze kara göre dizer."
+  },
+  "storm-australia": {
+    "title": "Avustralya'da Fırtınalar — Canlı Rüzgâr ve Yağış",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Avustralya için canlı rüzgâr sıralaması: doğu kıyısı alçak basınçları ve tropik siklonlar geçerken en rüzgârlı şehirler, saat başı güncellenir.",
+    "leadCity": "Avustralya'da şu an en rüzgârlı yer {value} km/s ile {city}. Doğu kıyısı alçak basınçları ve tropik siklonlar geçerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Avustralya şu an ne kadar fırtınalı — tropik kuzey mi, güney kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Cairns, Darwin, Melbourne, Hobart ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-france": {
+    "title": "Fransa'da Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "Fransa",
+    "metaTitle": "Fransa'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Fransa için canlı rüzgâr sıralaması: Atlantik kıyısından Rhône'un Mistral koridoruna kadar en rüzgârlı şehirler, saatlik güncellenir.",
+    "leadCity": "Fransa'da şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik kıyısından Rhône vadisinin Mistral koridoruna kadar bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Fransa şu anda ne kadar fırtınalı — Atlantik kıyısı mı yoksa güneydeki Mistral mı? Ölçümler geldiğinde bu canlı sıralama Brest, Marsilya, Nantes, Lille ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-greece": {
+    "title": "Yunanistan'da Fırtınalar — Canlı Rüzgâr ve Yağış",
+    "label": "Yunanistan",
+    "metaTitle": "Yunanistan'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Yunanistan için canlı rüzgâr sıralaması: meltem Ege boyunca kükrerken en rüzgârlı şehirler, saat başı güncellenir.",
+    "leadCity": "Yunanistan'da şu an en rüzgârlı yer {value} km/s ile {city}. Meltem Ege ve Kikladlar boyunca kükrerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Yunanistan şu an ne kadar fırtınalı — Ege adaları mı, anakara mı? Ölçümler geldiğinde bu canlı sıralama Atina, Mikonos, Heraklion, Rodos ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-iceland": {
+    "title": "İzlanda'da Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "İzlanda",
+    "metaTitle": "İzlanda'da fırtınalar — en rüzgârlı kasabalar canlı",
+    "metaDesc": "İzlanda için canlı rüzgâr sıralaması: derin Kuzey Atlantik alçak basınçları kıyıları ve yaylaları döverken en rüzgârlı kasabalar, saatlik güncellenir.",
+    "leadCity": "İzlanda'da şu anda en rüzgârlı yer {value} km/s ile {city}. Derin Kuzey Atlantik alçak basınçları kıyıları ve yaylaları döverken bu canlı sıralama, ülkenin en rüzgârlı {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İzlanda şu anda ne kadar fırtınalı — açık güney kıyısı mı yoksa yaylalar mı? Ölçümler geldiğinde bu canlı sıralama Reykjavík, Akureyri, Vík, Höfn ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-ireland": {
+    "title": "İrlanda'da Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "İrlanda",
+    "metaTitle": "İrlanda'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "İrlanda için canlı rüzgâr sıralaması: Atlantik cepheleri batı kıyısından içeri girerken en rüzgârlı şehirler ve kasabalar, saatlik güncellenir.",
+    "leadCity": "İrlanda'da şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik cepheleri batı kıyısından içeri girerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "İrlanda şu anda ne kadar fırtınalı — Atlantik'e bakan batı mı yoksa doğu mu? Ölçümler geldiğinde bu canlı sıralama Galway, Cork, Limerick, Dublin ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-italy": {
+    "title": "İtalya'da Fırtınalar — Canlı Rüzgâr ve Yağış",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "İtalya için canlı rüzgâr sıralaması: tramontana ve libeccio eserken Liguria kıyısından güneye en rüzgârlı şehirler, saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en rüzgârlı yer {value} km/s ile {city}. Tramontana ve libeccio rüzgârları Liguria kıyısından güneye süpürürken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya şu an ne kadar fırtınalı — kuzeybatı kıyısı mı, güney mi? Ölçümler geldiğinde bu canlı sıralama Cenova, Trieste, Cagliari, Bari ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-japan": {
+    "title": "Japonya'da Fırtınalar ve Tayfunlar — Canlı Rüzgâr ve Yağış",
+    "label": "Japonya",
+    "metaTitle": "Japonya'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Japonya için canlı rüzgâr sıralaması: tayfunlar ve mevsimsel cepheler takımadayı boydan boya geçerken en rüzgârlı şehirler, saat başı güncellenir.",
+    "leadCity": "Japonya'da şu an en rüzgârlı yer {value} km/s ile {city}. Tayfunlar ve mevsimsel cepheler takımadayı boydan boya geçerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Japonya şu an ne kadar fırtınalı — Okinawa ve Kyushu mu, Pasifik kıyısı mı? Ölçümler geldiğinde bu canlı sıralama Naha, Kagoshima, Tokyo, Osaka ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-netherlands": {
+    "title": "Hollanda'da Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "Hollanda",
+    "metaTitle": "Hollanda'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Hollanda için canlı rüzgâr sıralaması: Kuzey Denizi fırtınaları düz, açık alçak ülkeyi süpürürken en rüzgârlı şehirler, saatlik güncellenir.",
+    "leadCity": "Hollanda'da şu anda en rüzgârlı yer {value} km/s ile {city}. Kuzey Denizi fırtınaları düz ve açık alçak ülkeyi süpürürken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Hollanda şu anda ne kadar fırtınalı — kıyı mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Rotterdam, Lahey, Amsterdam, Groningen ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-norway": {
+    "title": "Norveç'te Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "Norveç",
+    "metaTitle": "Norveç'te fırtınalar — en rüzgârlı kasabalar canlı",
+    "metaDesc": "Norveç için canlı rüzgâr sıralaması: Atlantik fırtınaları batı kıyısına ve dağlara çarparken en rüzgârlı kasabalar, saatlik güncellenir.",
+    "leadCity": "Norveç'te şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik fırtınaları batı kıyısına ve dağlara çarparken bu canlı sıralama, ülkenin en rüzgârlı {count} kasabasını saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Norveç şu anda ne kadar fırtınalı — batı kıyısı mı yoksa dağlar mı? Ölçümler geldiğinde bu canlı sıralama Bergen, Ålesund, Bodø, Stavanger ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "storm-portugal": {
+    "title": "Portekiz'de Fırtınalar — Canlı Rüzgâr ve Yağış",
+    "label": "Portekiz",
+    "metaTitle": "Portekiz'de fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Portekiz için canlı rüzgâr sıralaması: Atlantik sistemleri kıyıyı süpürürken en rüzgârlı şehirler, kuzeyden Algarve'ye, saat başı güncellenir.",
+    "leadCity": "Portekiz'de şu an en rüzgârlı yer {value} km/s ile {city}. Atlantik sistemleri kuzeyden Algarve'ye kıyı boyunca ilerlerken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Portekiz şu an ne kadar fırtınalı — Atlantik kuzeyi mi, Algarve mi? Ölçümler geldiğinde bu canlı sıralama Porto, Lizbon, Sagres, Faro ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-spain": {
+    "title": "İspanya'da Fırtınalar — Canlı Rüzgâr ve Yağış",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "İspanya için canlı rüzgâr sıralaması: Atlantik kuzeybatısından Cebelitarık Boğazı ve Akdeniz'e en rüzgârlı şehirler, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en rüzgârlı yer {value} km/s ile {city}. Atlantik kuzeybatısından Cebelitarık Boğazı'nın rüzgâr hunisine bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya şu an ne kadar fırtınalı — Galiçya mı, Cebelitarık Boğazı mı? Ölçümler geldiğinde bu canlı sıralama A Coruña, Bilbao, Tarifa, Barselona ve daha fazlasını rüzgâr hızına göre dizer."
+  },
+  "storm-uk": {
+    "title": "Birleşik Krallık'ta Fırtınalar — Anlık Rüzgâr ve Yağış",
+    "label": "Birleşik Krallık",
+    "metaTitle": "Birleşik Krallık'ta fırtınalar — en rüzgârlı şehirler canlı",
+    "metaDesc": "Birleşik Krallık için canlı rüzgâr sıralaması: Atlantik alçak basınçları geçerken en rüzgârlı şehirler, açık batı kıyısından iç kesimlere doğru, saatlik güncellenir.",
+    "leadCity": "Birleşik Krallık'ta şu anda en rüzgârlı yer {value} km/s ile {city}. Atlantik alçak basınçları batıdan içeri süzülürken bu canlı sıralama, ülkenin en rüzgârlı {count} şehrini saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Birleşik Krallık şu anda ne kadar fırtınalı — açık batı kıyısı mı yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Glasgow, Belfast, Plymouth, Aberdeen ve daha fazlasını rüzgâr hızına göre sıralar."
+  },
+  "sunshine-hours-australia": {
+    "title": "Avustralya'da Güneşlenme — Canlı Sıralama",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da güneşlenme — en güneşli şehirler canlı",
+    "metaDesc": "Avustralya için canlı güneşlenme sıralaması: bugün güneşin en uzun süre parladığı yerler, iç kesimlerden kıyılara, saat başı güncellenir.",
+    "leadCity": "Avustralya'da bugün en güneşli yer {city}, {value} sa güneşle. Güneşe boğulan iç kesimlerden kıyılara bu canlı sıralama, bugünün en güneşli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Avustralya bugün en güneşli nerede — iç kesimlerde mi, kıyıda mı? Ölçümler geldiğinde bu canlı sıralama Perth, Adelaide, Alice Springs, Brisbane ve daha fazlasını güneşlenme süresine göre dizer."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Mısır'da Güneşlenme — Canlı Sıralama",
+    "label": "Mısır",
+    "metaTitle": "Mısır'da güneşlenme — en güneşli şehirler canlı",
+    "metaDesc": "Mısır için canlı güneşlenme sıralaması: bugün güneşin en uzun süre parladığı yerler, Nil boyunca ve çöl içlerinde, saat başı güncellenir.",
+    "leadCity": "Mısır'da bugün en güneşli yer {city}, {value} sa güneşle. Nil boyunca ve çevredeki çölde bu canlı sıralama, bugünün en güneşli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "Mısır bugün en güneşli nerede — çölde mi, kıyıda mı? Ölçümler geldiğinde bu canlı sıralama Asvan, Luksor, Kahire, Asyut ve daha fazlasını güneşlenme süresine göre dizer."
+  },
+  "sunshine-hours-spain": {
+    "title": "İspanya'da Güneşlenme — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da güneşlenme — en güneşli şehirler canlı",
+    "metaDesc": "İspanya için canlı güneşlenme sıralaması: bugün güneşin en uzun süre parladığı yerler, Endülüs'ten orta yaylaya, saat başı güncellenir.",
+    "leadCity": "İspanya'da bugün en güneşli yer {city}, {value} sa güneşle. Endülüs'ten orta yaylaya bu canlı sıralama, bugünün en güneşli {count} şehrini saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya bugün en güneşli nerede — Endülüs'te mi, güneydoğu kıyısında mı? Ölçümler geldiğinde bu canlı sıralama Sevilla, Alicante, Murcia, Almería ve daha fazlasını güneşlenme süresine göre dizer."
+  },
+  "tropical-nights-italy": {
+    "title": "İtalya'da Tropik Geceler — Canlı Sıralama",
+    "label": "İtalya",
+    "metaTitle": "İtalya'da tropik geceler — gecelerin en sıcak kaldığı yer canlı",
+    "metaDesc": "İtalya için canlı tropik gece sıralaması: gece en düşük sıcaklığın şu an en yüksek kaldığı yerler, kıyılardan Po Ovası'na, saat başı güncellenir.",
+    "leadCity": "İtalya'da şu an en sıcak geceyi {city} yaşıyor: en düşük sıcaklık {value} °C ile sınırlı kalıyor. Kıyılar boyunca ve bunaltıcı Po Ovası'nda bu canlı sıralama, gecelerin en sıcak geçtiği {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İtalya'da geceler şu an en sıcak nerede — kıyılarda mı, Po Ovası'nda mı? Ölçümler geldiğinde bu canlı sıralama Roma, Napoli, Palermo, Milano ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "tropical-nights-spain": {
+    "title": "İspanya'da Tropik Geceler — Canlı Sıralama",
+    "label": "İspanya",
+    "metaTitle": "İspanya'da tropik geceler — gecelerin en sıcak kaldığı yer canlı",
+    "metaDesc": "İspanya için canlı tropik gece sıralaması: gece en düşük sıcaklığın şu an en yüksek kaldığı yerler, Akdeniz kıyısından içerilere, saat başı güncellenir.",
+    "leadCity": "İspanya'da şu an en sıcak geceyi {city} yaşıyor: en düşük sıcaklık {value} °C ile sınırlı kalıyor. Akdeniz kıyısı ve güney şehirleri boyunca bu canlı sıralama, gecelerin en sıcak geçtiği {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "İspanya'da geceler şu an en sıcak nerede — Akdeniz kıyısında mı, Endülüs'te mi? Ölçümler geldiğinde bu canlı sıralama Barselona, Valensiya, Malaga, Palma ve daha fazlasını gece en düşük sıcaklığına göre dizer."
+  },
+  "uv-index-australia": {
+    "title": "Avustralya'da UV İndeksi — Canlı Sıralama",
+    "label": "Avustralya",
+    "metaTitle": "Avustralya'da UV indeksi — güneşin en güçlü olduğu yerler canlı",
+    "metaDesc": "Avustralya için canlı UV sıralaması: güneşin şu anda en güçlü olduğu yerler, tropik kuzeyden iç kesimlere kadar, saatlik güncellenir.",
+    "leadCity": "Avustralya'da şu anda en güçlü UV, UV {value} ile {city}. Tropik kuzeyden iç kesimlere kadar kavurucu Avustralya güneşi altında bu canlı sıralama, UV'si en yüksek {count} şehri saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Avustralya'da UV şu anda nerede en güçlü — tropik kuzey mi yoksa iç kesimler mi? Ölçümler geldiğinde bu canlı sıralama Darwin, Brisbane, Perth, Alice Springs ve daha fazlasını UV indeksine göre sıralar."
+  },
+  "uv-index-chile": {
+    "title": "Şili'de UV İndeksi — Canlı Sıralama",
+    "label": "Şili",
+    "metaTitle": "Şili'de UV indeksi — güneşin en güçlü olduğu yer canlı",
+    "metaDesc": "Şili için canlı UV sıralaması: güneşin şu an en güçlü olduğu yerler — dünyanın en yüksek UV değerleri arasında, Atacama'dan güneye — saat başı güncellenir.",
+    "leadCity": "Şili'de şu an en güçlü UV {city}, UV {value}. And ve Atacama'nın yoğun güneşi altında — dünyanın en yüksek UV değerleri arasında — bu canlı sıralama, UV'nin en yüksek olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Şili'de UV şu an en güçlü nerede — Atacama'da mı, orta vadide mi? Ölçümler geldiğinde bu canlı sıralama Antofagasta, Santiago, La Serena, Arica ve daha fazlasını UV indeksine göre dizer."
+  },
+  "uv-index-new-zealand": {
+    "title": "Yeni Zelanda'da UV İndeksi — Canlı Sıralama",
+    "label": "Yeni Zelanda",
+    "metaTitle": "Yeni Zelanda'da UV indeksi — güneşin en güçlü olduğu yerler canlı",
+    "metaDesc": "Yeni Zelanda için canlı UV sıralaması: güneşin şu anda en güçlü olduğu yerler — dünyanın en yüksek UV değerleri arasında — saatlik güncellenir.",
+    "leadCity": "Yeni Zelanda'da şu anda en güçlü UV, UV {value} ile {city}. Dünyanın en berrak ve en yoğun güneşlerinden biri altında bu canlı sıralama, UV'si en yüksek {count} yeri saatlik güncellemeyle listeliyor.",
+    "leadEmpty": "Yeni Zelanda'da UV şu anda nerede en güçlü — kuzey mi yoksa alpin güney mi? Ölçümler geldiğinde bu canlı sıralama Auckland, Christchurch, Napier, Nelson ve daha fazlasını UV indeksine göre sıralar."
+  },
+  "uv-index-south-africa": {
+    "title": "Güney Afrika'da UV İndeksi — Canlı Sıralama",
+    "label": "Güney Afrika",
+    "metaTitle": "Güney Afrika'da UV indeksi — güneşin en güçlü olduğu yer canlı",
+    "metaDesc": "Güney Afrika için canlı UV sıralaması: güneşin şu an en güçlü olduğu yerler, Highveld'den Northern Cape'e, saat başı güncellenir.",
+    "leadCity": "Güney Afrika'da şu an en güçlü UV {city}, UV {value}. Yüksek rakımlı Highveld ve Northern Cape güneşi altında bu canlı sıralama, UV'nin en yüksek olduğu {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Güney Afrika'da UV şu an en güçlü nerede — Highveld'de mi, Northern Cape'te mi? Ölçümler geldiğinde bu canlı sıralama Johannesburg, Pretoria, Bloemfontein, Upington ve daha fazlasını UV indeksine göre dizer."
+  },
+  "wind-chill-canada": {
+    "title": "Kanada'da Rüzgâr Soğuğu — Canlı Sıralama",
+    "label": "Kanada",
+    "metaTitle": "Kanada'da rüzgâr soğuğu — en soğuk hissedilen yer canlı",
+    "metaDesc": "Kanada için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Preri ovalarından kuzeye, saat başı güncellenir.",
+    "leadCity": "Kanada'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Preri ovaları ve kuzeyde rüzgâr da hesaba katıldığında bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Kanada şu an en soğuk nerede hissediliyor — Preri ovalarında mı, kuzeyde mi? Ölçümler geldiğinde bu canlı sıralama Winnipeg, Regina, Edmonton, Yellowknife ve daha fazlasını rüzgâr soğuğuna göre dizer."
+  },
+  "wind-chill-finland": {
+    "title": "Finlandiya'da Rüzgâr Soğuğu — Canlı Sıralama",
+    "label": "Finlandiya",
+    "metaTitle": "Finlandiya'da rüzgâr soğuğu — en soğuk hissedilen yer canlı",
+    "metaDesc": "Finlandiya için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Laponya'dan güneye, saat başı güncellenir.",
+    "leadCity": "Finlandiya'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Laponya'dan güneye rüzgâr da hesaba katıldığında bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Finlandiya şu an en soğuk nerede hissediliyor — Laponya'da mı, iç kesimlerde mi? Ölçümler geldiğinde bu canlı sıralama Sodankylä, Kuusamo, Rovaniemi, Kajaani ve daha fazlasını rüzgâr soğuğuna göre dizer."
+  },
+  "wind-chill-russia": {
+    "title": "Rusya'da Rüzgâr Soğuğu — Canlı Sıralama",
+    "label": "Rusya",
+    "metaTitle": "Rusya'da rüzgâr soğuğu — en soğuk hissedilen yer canlı",
+    "metaDesc": "Rusya için canlı rüzgâr soğuğu sıralaması: rüzgâr da hesaba katıldığında şu an en soğuk hissedilen yerler, Sibirya'dan Urallar'a, saat başı güncellenir.",
+    "leadCity": "Rusya'da şu an en soğuk hissedilen yer {city}, rüzgâr soğuğu {value} °C. Sibirya içlerinden Urallar'a bu canlı sıralama, en soğuk hissedilen {count} yeri saat başı güncelleyerek listeler.",
+    "leadEmpty": "Rusya şu an en soğuk nerede hissediliyor — Sibirya'da mı, Urallar'da mı? Ölçümler geldiğinde bu canlı sıralama Yakutsk, Novosibirsk, Omsk, Çelyabinsk ve daha fazlasını rüzgâr soğuğuna göre dizer."
   }
 }
