@@ -175,6 +175,9 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
             <Link
               key={href}
               href={localePath(href, code)}
+              // See Sidebar: the bottom nav is always on screen, so default prefetch
+              // pulled every vertical's heavy route tree on load. Load on click instead.
+              prefetch={false}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -282,6 +285,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                     <Link
                       key={href}
                       href={localePath(href, code)}
+                      prefetch={false}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMoreOpen(false)}
                       className={cn(

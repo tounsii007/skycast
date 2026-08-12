@@ -127,6 +127,12 @@ export function Sidebar() {
             <Link
               key={href}
               href={localePath(href, code)}
+              // Don't auto-prefetch the vertical routes: the rail is always in the
+              // viewport, so the default prefetch pulled EVERY vertical's route tree
+              // on page load — e.g. /travel-weather's ~2.9 MB (all-locale i18n +
+              // travel-data) landed as "unused JS" on the homepage. Each route now
+              // loads on click (fast: static + ISR + edge-cached) instead.
+              prefetch={false}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",

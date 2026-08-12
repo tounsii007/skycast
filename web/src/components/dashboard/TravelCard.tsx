@@ -261,6 +261,9 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
 
       <Link
         href={localePath("/travel-weather", code)}
+        // /travel-weather is a heavy route (~2.9 MB: all-locale i18n + travel-data).
+        // Don't prefetch it from this always-rendered sidebar card; load on click.
+        prefetch={false}
         className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-veil px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-white/[0.1] hover:text-ink"
       >
         {t("sec.exploreTravel")} <ArrowRight className="size-4 rtl:-scale-x-100" />

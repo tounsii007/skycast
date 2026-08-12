@@ -130,6 +130,9 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
               <li key={h.href}>
                 <Link
                   href={`${prefix}${h.href}`}
+                  // Hub links point at the heavy vertical routes (e.g. travel-weather).
+                  // Don't prefetch their route trees on scroll-in; load on click.
+                  prefetch={false}
                   className="flex items-start gap-3 rounded-2xl glass px-3.5 py-3 transition hover:bg-veil"
                 >
                   <Icon className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
