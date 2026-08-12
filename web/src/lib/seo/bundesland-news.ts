@@ -4775,6 +4775,117 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Egypt — whole-country AIR-QUALITY ranking (country "EG", kind aqi, en+ar) ════
+  {
+    slug: "air-quality-egypt", kind: "aqi", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Egypt — Live AQI Ranking",
+        label: "Egypt",
+        metaTitle: "Air quality in Egypt — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Egypt: the cities with the worst air right now by US AQI, from Greater Cairo's smog to the Nile Delta, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Egypt is in ${d.city}, at a US AQI of ${round(d.value!)}. From Greater Cairo's smog to the Nile Delta, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Egypt's air worst right now — Greater Cairo or the Delta? Once readings arrive, this live ranking sorts Cairo, Giza, Alexandria, Shubra El Kheima and more by US AQI.",
+      },
+      ar: {
+        title: "جودة الهواء في مصر — تصنيف مباشر لمؤشر AQI",
+        label: "مصر",
+        metaTitle: "جودة الهواء في مصر — أكثر المدن تلوثاً مباشرةً",
+        metaDesc: "تصنيف مباشر لجودة الهواء في مصر: المدن الأسوأ هواءً الآن حسب مؤشر AQI الأمريكي، من القاهرة الكبرى إلى الدلتا، ويُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أسوأ هواء في مصر الآن في ${d.city}، بمؤشر AQI أمريكي ${round(d.value!)}. من ضباب القاهرة الكبرى إلى دلتا النيل، يعرض هذا التصنيف المباشر أكثر ${d.count} مدينة تلوثاً في البلاد، ويُحدَّث كل ساعة.`
+          : "أين الهواء الأسوأ في مصر الآن — في القاهرة الكبرى أم في الدلتا؟ فور توفّر القياسات، يرتّب هذا التصنيف المباشر القاهرة والجيزة والإسكندرية وشبرا الخيمة وغيرها حسب مؤشر AQI الأمريكي.",
+      },
+    },
+  },
+  // ══ Türkiye — whole-country AIR-QUALITY ranking (country "TR", kind aqi, en+tr) ══
+  {
+    slug: "air-quality-turkey", kind: "aqi", country: "TR", wholeCountry: true, regionSlug: "turkey", regionEn: "Türkiye", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Türkiye — Live AQI Ranking",
+        label: "Türkiye",
+        metaTitle: "Air quality in Türkiye — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Türkiye: the cities with the worst air right now by US AQI, from Istanbul to the coal-heated interior, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Türkiye is in ${d.city}, at a US AQI of ${round(d.value!)}. From Istanbul's traffic haze to the coal-heated interior, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Türkiye's air worst right now — Istanbul or the interior? Once readings arrive, this live ranking sorts Istanbul, Ankara, Bursa, Konya and more by US AQI.",
+      },
+      tr: {
+        title: "Türkiye'de Hava Kalitesi — Canlı AQI Sıralaması",
+        label: "Türkiye",
+        metaTitle: "Türkiye'de hava kalitesi — en kirli şehirler canlı",
+        metaDesc: "Türkiye için canlı hava kalitesi sıralaması: ABD AQI'sine göre havası en kötü şehirler, İstanbul'dan iç bölgelere, saatlik güncellenir.",
+        lead: (d) => d.city
+          ? `Türkiye'de şu anda havası en kötü yer ${d.city}, ABD AQI değeri ${round(d.value!)}. İstanbul'un trafik dumanından kömürle ısınan iç bölgelere, bu canlı sıralama ülkenin en kirli ${d.count} şehrini saatlik güncellemeyle listeler.`
+          : "Türkiye'de hava şu an nerede en kötü — İstanbul'da mı, iç bölgelerde mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Ankara, Bursa, Konya ve daha fazlasını ABD AQI'sine göre sıralar.",
+      },
+    },
+  },
+  // ══ Mexico — whole-country AIR-QUALITY ranking (country "MX", kind aqi, en+es) ═══
+  {
+    slug: "air-quality-mexico", kind: "aqi", country: "MX", wholeCountry: true, regionSlug: "mexico", regionEn: "Mexico", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Mexico — Live AQI Ranking",
+        label: "Mexico",
+        metaTitle: "Air quality in Mexico — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Mexico: the cities with the worst air right now by US AQI, from the Valley of Mexico to the industrial Bajío, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Mexico is in ${d.city}, at a US AQI of ${round(d.value!)}. From the high-altitude Valley of Mexico to the industrial Bajío, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Mexico's air worst right now — the Valley of Mexico or the Bajío? Once readings arrive, this live ranking sorts Mexico City, Toluca, Guadalajara, Monterrey and more by US AQI.",
+      },
+      es: {
+        title: "Calidad del aire en México — clasificación en directo del AQI",
+        label: "México",
+        metaTitle: "Calidad del aire en México — las ciudades más contaminadas en directo",
+        metaDesc: "Clasificación de la calidad del aire en directo para México: las ciudades con peor aire ahora según el AQI de EE. UU., del Valle de México al Bajío, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El peor aire de México está ahora mismo en ${d.city}, con un AQI de EE. UU. de ${round(d.value!)}. Del Valle de México en altura al Bajío industrial, esta clasificación en directo muestra las ${d.count} ciudades más contaminadas del país, actualizada cada hora.`
+          : "¿Dónde está peor el aire en México ahora — en el Valle de México o en el Bajío? En cuanto llegan los datos, esta clasificación en directo ordena Ciudad de México, Toluca, Guadalajara, Monterrey y más por AQI de EE. UU.",
+      },
+    },
+  },
+  // ══ United States — whole-country FRESH-SNOW ranking (country "US", kind snow, en) ═
+  {
+    slug: "snow-usa", kind: "snow", country: "US", wholeCountry: true, regionSlug: "united-states", regionEn: "United States", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in the USA — Live Ranking",
+        label: "United States",
+        metaTitle: "Fresh snow in the USA — the snowiest cities live",
+        metaDesc: "Live snow ranking for the United States: where the most fresh snow is falling right now, from the Rockies to the Great Lakes snowbelt, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in the USA right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the Colorado Rockies to the Great Lakes snowbelt, this live ranking lists the country's ${d.count} snowiest cities, updated hourly.`
+          : "Where is the USA getting the most snow right now — the Rockies or the Great Lakes snowbelt? Once readings arrive, this live ranking sorts Denver, Buffalo, Syracuse, Salt Lake City and more by fresh snow.",
+      },
+    },
+  },
+  // ══ Russia — whole-country FRESH-SNOW ranking (country "RU", kind snow, en+ru) ═══
+  {
+    slug: "snow-russia", kind: "snow", country: "RU", wholeCountry: true, regionSlug: "russia", regionEn: "Russia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Fresh Snow in Russia — Live Ranking",
+        label: "Russia",
+        metaTitle: "Fresh snow in Russia — the snowiest cities live",
+        metaDesc: "Live snow ranking for Russia: where the most fresh snow is falling right now, from the European plain to Siberia, updated hourly.",
+        lead: (d) => d.city
+          ? `The most fresh snow in Russia right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. From the European plain to the Urals and Siberia, this live ranking lists the country's ${d.count} snowiest cities, updated hourly.`
+          : "Where is Russia getting the most snow right now — the European plain or Siberia? Once readings arrive, this live ranking sorts Moscow, Yekaterinburg, Novosibirsk, Murmansk and more by fresh snow.",
+      },
+      ru: {
+        title: "Свежий снег в России — рейтинг в реальном времени",
+        label: "Россия",
+        metaTitle: "Свежий снег в России — самые снежные города в реальном времени",
+        metaDesc: "Живой рейтинг снега по России: где сейчас выпадает больше всего свежего снега, от Русской равнины до Сибири, обновляется каждый час.",
+        lead: (d) => d.city
+          ? `Больше всего свежего снега в России сейчас в ${d.city} — ${round(d.value!)} см ожидается в ближайшую неделю. От Русской равнины до Урала и Сибири этот живой рейтинг показывает ${d.count} самых снежных городов страны и обновляется каждый час.`
+          : "Где в России сейчас больше всего снега — на Русской равнине или в Сибири? Как только поступят данные, этот живой рейтинг отсортирует Москву, Екатеринбург, Новосибирск, Мурманск и другие города по свежему снегу.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
