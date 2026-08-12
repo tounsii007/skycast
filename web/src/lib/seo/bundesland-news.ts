@@ -8,7 +8,10 @@
 //
 // COVERAGE: all 16 German federal states (country "DE") + the largest/best-known Dutch provinces
 // (country "NL") + the largest US states (country "US") + the largest Canadian provinces (country
-// "CA") + Tunisia as a whole-country heat ranking (country "TN", wholeCountry).
+// "CA") + a growing set of whole-country heat rankings for hot countries (wholeCountry): Tunisia
+// ("TN"), the Gulf states Qatar/Kuwait/Saudi Arabia/Bahrain ("QA"/"KW"/"SA"/"BH"), Morocco ("MA"),
+// Egypt ("EG") and the hot southern-European countries Italy/Spain/Portugal/Luxembourg
+// ("IT"/"ES"/"PT"/"LU").
 //
 // SELF-CONTAINED COPY: unlike the national topics (which route through ps()/NEWS_TOPICS_LOCALES and
 // the client NEWS_I18N table), every region topic carries its own copy right here — one source of
@@ -24,9 +27,10 @@
 export type BundeslandKind = "heat" | "storm";
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
- *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr, Tunisia en+ar+fr+de.
- *  `en` is always present (canonical + inline fallback). */
-export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar";
+ *  en+de, Dutch provinces en+nl+de, US states en, Canadian provinces en+fr, Tunisia + Gulf states +
+ *  Egypt en+ar (Morocco also +fr), and the southern-European countries their own tongue: Italy en+it,
+ *  Spain en+es, Portugal en+pt, Luxembourg en+fr+de. `en` is always present (canonical + inline fallback). */
+export type BundeslandLang = "en" | "de" | "nl" | "fr" | "ar" | "it" | "es" | "pt";
 
 export interface BundeslandLead {
   city?: string;
@@ -50,7 +54,7 @@ export interface BundeslandTopic {
   slug: string;
   kind: BundeslandKind;
   /** ISO-2 country the region belongs to (drives citiesInRegion + city links). Defaults to "DE". */
-  country?: "DE" | "NL" | "US" | "CA" | "TN";
+  country?: "DE" | "NL" | "US" | "CA" | "TN" | "QA" | "KW" | "SA" | "BH" | "MA" | "EG" | "IT" | "ES" | "PT" | "LU";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -2006,6 +2010,264 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Qatar — whole-country heat ranking (country "QA", en+ar) ═════════════════════
+  {
+    slug: "heatwave-qatar", kind: "heat", country: "QA", wholeCountry: true, regionSlug: "qatar", regionEn: "Qatar", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Qatar — Live Temperatures",
+        label: "Qatar",
+        metaTitle: "Heatwave in Qatar — the hottest cities live",
+        metaDesc: "Live heat ranking for Qatar: the hottest cities on the Gulf peninsula, from Doha to the desert interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Qatar right now is ${d.city} at ${round(d.value!)} °C. From Doha on the Gulf coast to the desert interior, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Qatar hottest right now — the humid Gulf coast or the desert interior? Once readings arrive, this live ranking sorts Doha, Al Rayyan, Al Wakrah and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في قطر — درجات الحرارة المباشرة",
+        label: "قطر",
+        metaTitle: "موجة حر في قطر — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في قطر: أحرّ المدن على شبه الجزيرة الخليجية، من الدوحة إلى الداخل الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في قطر الآن هي ${d.city} عند ${round(d.value!)}°C. من الدوحة على ساحل الخليج إلى الداخل الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في قطر الآن — على ساحل الخليج الرطب أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر الدوحة والريّان والوكرة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Kuwait — whole-country heat ranking (country "KW", en+ar) ════════════════════
+  {
+    slug: "heatwave-kuwait", kind: "heat", country: "KW", wholeCountry: true, regionSlug: "kuwait", regionEn: "Kuwait", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Kuwait — Live Temperatures",
+        label: "Kuwait",
+        metaTitle: "Heatwave in Kuwait — the hottest cities live",
+        metaDesc: "Live heat ranking for Kuwait: the hottest cities at the head of the Gulf, among the hottest places on Earth, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Kuwait right now is ${d.city} at ${round(d.value!)} °C. At the head of the Gulf — where summer readings rank among the highest on Earth — this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "How fierce is Kuwait's heat right now? Once readings arrive, this live ranking sorts Kuwait City, Al Ahmadi, Hawalli and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في الكويت — درجات الحرارة المباشرة",
+        label: "الكويت",
+        metaTitle: "موجة حر في الكويت — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في الكويت: أحرّ المدن في رأس الخليج، من بين أشدّ البقاع حرارةً على الأرض، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في الكويت الآن هي ${d.city} عند ${round(d.value!)}°C. في رأس الخليج، حيث تُعدّ قراءات الصيف من الأعلى على الأرض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "كم تبلغ شدّة الحرّ في الكويت الآن؟ يرتّب هذا التصنيف المباشر مدينة الكويت والأحمدي وحولي وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Saudi Arabia — whole-country heat ranking (country "SA", en+ar) ══════════════
+  {
+    slug: "heatwave-saudi-arabia", kind: "heat", country: "SA", wholeCountry: true, regionSlug: "saudi-arabia", regionEn: "Saudi Arabia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Saudi Arabia — Live Temperatures",
+        label: "Saudi Arabia",
+        metaTitle: "Heatwave in Saudi Arabia — the hottest cities live",
+        metaDesc: "Live heat ranking for Saudi Arabia: the hottest cities from the Red Sea coast across the Arabian desert to Riyadh, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Saudi Arabia right now is ${d.city} at ${round(d.value!)} °C. From the Red Sea coast across the Arabian desert to Riyadh, this live ranking lists the kingdom's ${d.count} hottest cities, updated hourly.`
+          : "Where is Saudi Arabia hottest right now — the Red Sea coast or the desert interior? Once readings arrive, this live ranking sorts Riyadh, Jeddah, Mecca and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في السعودية — درجات الحرارة المباشرة",
+        label: "السعودية",
+        metaTitle: "موجة حر في السعودية — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في السعودية: أحرّ المدن من ساحل البحر الأحمر عبر الصحراء العربية حتى الرياض، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في السعودية الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل البحر الأحمر عبر الصحراء العربية حتى الرياض، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في المملكة، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في السعودية الآن — على ساحل البحر الأحمر أم في الداخل الصحراوي؟ يرتّب هذا التصنيف المباشر الرياض وجدة ومكة وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Bahrain — whole-country heat ranking (country "BH", en+ar) ═══════════════════
+  {
+    slug: "heatwave-bahrain", kind: "heat", country: "BH", wholeCountry: true, regionSlug: "bahrain", regionEn: "Bahrain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Bahrain — Live Temperatures",
+        label: "Bahrain",
+        metaTitle: "Heatwave in Bahrain — the hottest towns live",
+        metaDesc: "Live heat ranking for Bahrain: the hottest towns across the Gulf island, from Manama to the south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Bahrain right now is ${d.city} at ${round(d.value!)} °C. Across the low Gulf island — where humidity makes the heat bite harder — this live ranking lists the country's ${d.count} hottest towns, updated hourly.`
+          : "How intense is Bahrain's heat right now? Once readings arrive, this live ranking sorts Manama, Riffa, Muharraq and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في البحرين — درجات الحرارة المباشرة",
+        label: "البحرين",
+        metaTitle: "موجة حر في البحرين — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في البحرين: أحرّ المدن في الجزيرة الخليجية، من المنامة إلى الجنوب، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في البحرين الآن هي ${d.city} عند ${round(d.value!)}°C. في الجزيرة الخليجية المنخفضة، حيث تزيد الرطوبة من وطأة الحرّ، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "كم تبلغ شدّة الحرّ في البحرين الآن؟ يرتّب هذا التصنيف المباشر المنامة والرفاع والمحرّق وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Morocco — whole-country heat ranking (country "MA", en+ar+fr) ════════════════
+  {
+    slug: "heatwave-morocco", kind: "heat", country: "MA", wholeCountry: true, regionSlug: "morocco", regionEn: "Morocco", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Morocco — Live Temperatures",
+        label: "Morocco",
+        metaTitle: "Heatwave in Morocco — the hottest cities live",
+        metaDesc: "Live heat ranking for Morocco: the hottest cities from the Atlantic coast across the Atlas to the Saharan south, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Morocco right now is ${d.city} at ${round(d.value!)} °C. From the Atlantic coast across the Atlas ranges to the Saharan south, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Morocco hottest right now — the Atlantic coast or the pre-Saharan plains? Once readings arrive, this live ranking sorts Marrakesh, Casablanca, Fès and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في المغرب — درجات الحرارة المباشرة",
+        label: "المغرب",
+        metaTitle: "موجة حر في المغرب — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في المغرب: أحرّ المدن من ساحل المحيط الأطلسي عبر الأطلس حتى الجنوب الصحراوي، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في المغرب الآن هي ${d.city} عند ${round(d.value!)}°C. من ساحل الأطلسي عبر سلاسل الأطلس حتى الجنوب الصحراوي، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في المغرب الآن — على الساحل الأطلسي أم في السهول شبه الصحراوية؟ يرتّب هذا التصنيف المباشر مراكش والدار البيضاء وفاس وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+      fr: {
+        title: "Canicule au Maroc — températures en direct",
+        label: "Maroc",
+        metaTitle: "Canicule au Maroc — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour le Maroc : les villes les plus chaudes, du littoral atlantique jusqu'au sud saharien en passant par l'Atlas, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Maroc, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. Du littoral atlantique aux chaînes de l'Atlas jusqu'au sud saharien, ce classement en direct présente les ${d.count} villes les plus chaudes du pays, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud au Maroc — sur le littoral atlantique ou dans les plaines présahariennes? Ce classement en direct trie Marrakech, Casablanca, Fès et d'autres villes selon la température dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Egypt — whole-country heat ranking (country "EG", en+ar) ═════════════════════
+  {
+    slug: "heatwave-egypt", kind: "heat", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Egypt — Live Temperatures",
+        label: "Egypt",
+        metaTitle: "Heatwave in Egypt — the hottest cities live",
+        metaDesc: "Live heat ranking for Egypt: the hottest cities along the Nile and across the desert, from Cairo to Aswan, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Egypt right now is ${d.city} at ${round(d.value!)} °C. Along the Nile and across the surrounding desert, from Cairo down to Aswan, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Egypt hottest right now — the Nile Delta or the southern desert? Once readings arrive, this live ranking sorts Cairo, Giza, Luxor, Aswan and more by temperature.",
+      },
+      ar: {
+        title: "موجة حر في مصر — درجات الحرارة المباشرة",
+        label: "مصر",
+        metaTitle: "موجة حر في مصر — أحرّ المدن مباشرةً",
+        metaDesc: "تصنيف مباشر للحرارة في مصر: أحرّ المدن على ضفاف النيل وعبر الصحراء، من القاهرة إلى أسوان، مرتَّبة حسب درجة الحرارة وتُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أحرّ مدينة في مصر الآن هي ${d.city} عند ${round(d.value!)}°C. على ضفاف النيل وعبر الصحراء المحيطة، من القاهرة حتى أسوان، يعرض هذا التصنيف المباشر أحرّ ${d.count} مدينة في البلاد، ويُحدَّث كل ساعة.`
+          : "أين تشتدّ الحرارة في مصر الآن — في دلتا النيل أم في الصحراء الجنوبية؟ يرتّب هذا التصنيف المباشر القاهرة والجيزة والأقصر وأسوان وغيرها حسب درجة الحرارة فور توفّر القياسات.",
+      },
+    },
+  },
+  // ══ Italy — whole-country heat ranking (country "IT", en+it) ═════════════════════
+  {
+    slug: "heatwave-italy", kind: "heat", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Italy — Live Temperatures",
+        label: "Italy",
+        metaTitle: "Heatwave in Italy — the hottest cities live",
+        metaDesc: "Live heat ranking for Italy: the hottest cities from the Po valley down to Sicily and Sardinia, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Italy right now is ${d.city} at ${round(d.value!)} °C. From the sultry Po valley down to Sicily and Sardinia, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Italy hottest right now — the Po valley or the southern islands? Once readings arrive, this live ranking sorts Rome, Milan, Naples, Palermo and more by temperature.",
+      },
+      it: {
+        title: "Ondata di caldo in Italia — temperature in diretta",
+        label: "Italia",
+        metaTitle: "Ondata di caldo in Italia — le città più calde in diretta",
+        metaDesc: "Classifica del caldo in diretta per l'Italia: le città più calde dalla Pianura Padana fino a Sicilia e Sardegna, ordinate per temperatura e aggiornate ogni ora.",
+        lead: (d) => d.city
+          ? `In Italia la città più calda in questo momento è ${d.city} con ${round(d.value!)} °C. Dalla Pianura Padana afosa fino a Sicilia e Sardegna, questa classifica in diretta elenca le ${d.count} città più calde del Paese, aggiornata ogni ora.`
+          : "Dove fa più caldo in Italia adesso — nella Pianura Padana o nelle isole del Sud? Appena arrivano i dati, questa classifica in diretta ordina Roma, Milano, Napoli, Palermo e altre per temperatura.",
+      },
+    },
+  },
+  // ══ Spain — whole-country heat ranking (country "ES", en+es) ═════════════════════
+  {
+    slug: "heatwave-spain", kind: "heat", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Spain — Live Temperatures",
+        label: "Spain",
+        metaTitle: "Heatwave in Spain — the hottest cities live",
+        metaDesc: "Live heat ranking for Spain: the hottest cities from the Guadalquivir basin of Andalusia to the central meseta, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Spain right now is ${d.city} at ${round(d.value!)} °C. From the Guadalquivir basin of Andalusia — among Europe's hottest corners — to the central meseta, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Spain hottest right now — Andalusia's Guadalquivir valley or the central plateau? Once readings arrive, this live ranking sorts Seville, Córdoba, Madrid and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en España — temperaturas en directo",
+        label: "España",
+        metaTitle: "Ola de calor en España — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para España: las ciudades más calurosas, del valle del Guadalquivir en Andalucía a la meseta central, ordenadas por temperatura y actualizadas cada hora.",
+        lead: (d) => d.city
+          ? `En España, la ciudad más calurosa en este momento es ${d.city} con ${round(d.value!)} °C. Del valle del Guadalquivir en Andalucía —uno de los rincones más cálidos de Europa— a la meseta central, esta clasificación en directo muestra las ${d.count} ciudades más calurosas del país, actualizada cada hora.`
+          : "¿Dónde hace más calor en España ahora mismo, en el valle del Guadalquivir o en la meseta? En cuanto llegan los datos, esta clasificación en directo ordena Sevilla, Córdoba, Madrid y más por temperatura.",
+      },
+    },
+  },
+  // ══ Portugal — whole-country heat ranking (country "PT", en+pt) ══════════════════
+  {
+    slug: "heatwave-portugal", kind: "heat", country: "PT", wholeCountry: true, regionSlug: "portugal", regionEn: "Portugal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Portugal — Live Temperatures",
+        label: "Portugal",
+        metaTitle: "Heatwave in Portugal — the hottest cities live",
+        metaDesc: "Live heat ranking for Portugal: the hottest cities from the Alentejo plains to the Algarve and the interior, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Portugal right now is ${d.city} at ${round(d.value!)} °C. From the baking Alentejo plains to the Algarve and the interior, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Portugal hottest right now — the Alentejo interior or the Algarve? Once readings arrive, this live ranking sorts Lisbon, Évora, Beja, Faro and more by temperature.",
+      },
+      pt: {
+        title: "Onda de calor em Portugal — temperaturas em direto",
+        label: "Portugal",
+        metaTitle: "Onda de calor em Portugal — as cidades mais quentes em direto",
+        metaDesc: "Classificação do calor em direto para Portugal: as cidades mais quentes, das planícies do Alentejo ao Algarve e ao interior, ordenadas por temperatura e atualizadas de hora a hora.",
+        lead: (d) => d.city
+          ? `Em Portugal, a cidade mais quente neste momento é ${d.city} com ${round(d.value!)} °C. Das planícies escaldantes do Alentejo ao Algarve e ao interior, esta classificação em direto apresenta as ${d.count} cidades mais quentes do país, atualizada de hora a hora.`
+          : "Onde está mais quente em Portugal agora — no interior alentejano ou no Algarve? Assim que chegam os dados, esta classificação em direto ordena Lisboa, Évora, Beja, Faro e outras por temperatura.",
+      },
+    },
+  },
+  // ══ Luxembourg — whole-country heat ranking (country "LU", en+fr+de) ═════════════
+  {
+    slug: "heatwave-luxembourg", kind: "heat", country: "LU", wholeCountry: true, regionSlug: "luxembourg", regionEn: "Luxembourg", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Luxembourg — Live Temperatures",
+        label: "Luxembourg",
+        metaTitle: "Heatwave in Luxembourg — the hottest towns live",
+        metaDesc: "Live heat ranking for Luxembourg: the hottest towns from the Moselle valley to the capital and the Éislek, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in Luxembourg right now is ${d.city} at ${round(d.value!)} °C. From the sheltered Moselle valley to the capital and the Éislek uplands, this live ranking lists the Grand Duchy's ${d.count} hottest towns, updated hourly.`
+          : "Where is Luxembourg hottest right now — the Moselle valley or the capital? Once readings arrive, this live ranking sorts Luxembourg City, Esch-sur-Alzette, Differdange and more by temperature.",
+      },
+      fr: {
+        title: "Canicule au Luxembourg — températures en direct",
+        label: "Luxembourg",
+        metaTitle: "Canicule au Luxembourg — les villes les plus chaudes en direct",
+        metaDesc: "Classement de la chaleur en direct pour le Luxembourg : les villes les plus chaudes, de la vallée de la Moselle à la capitale et à l'Éislek, mises à jour chaque heure.",
+        lead: (d) => d.city
+          ? `Au Luxembourg, la ville la plus chaude est actuellement ${d.city} avec ${round(d.value!)} °C. De la vallée abritée de la Moselle à la capitale et à l'Éislek, ce classement en direct présente les ${d.count} villes les plus chaudes du Grand-Duché, mis à jour chaque heure.`
+          : "Où fait-il le plus chaud au Luxembourg — dans la vallée de la Moselle ou dans la capitale? Ce classement en direct trie Luxembourg, Esch-sur-Alzette, Differdange et d'autres selon la température dès que les relevés arrivent.",
+      },
+      de: {
+        title: "Hitze in Luxemburg — Live-Temperaturen",
+        label: "Luxemburg",
+        metaTitle: "Hitze in Luxemburg — die heißesten Städte live",
+        metaDesc: "Live-Hitze-Ranking für Luxemburg: die heißesten Städte vom Moseltal über die Hauptstadt bis ins Éislek, nach Temperatur sortiert und stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am heißesten ist es in Luxemburg gerade in ${d.city} mit ${round(d.value!)} °C. Vom geschützten Moseltal über die Hauptstadt bis ins Éislek führt dieses Live-Ranking die ${d.count} heißesten Städte des Großherzogtums, stündlich aktualisiert.`
+          : "Wo wird es in Luxemburg am heißesten — im Moseltal oder in der Hauptstadt? Dieses Live-Ranking sortiert Luxemburg-Stadt, Esch-sur-Alzette, Differdingen & Co. nach Temperatur, sobald Messwerte vorliegen.",
+      },
+    },
+  },
 ];
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
@@ -2024,7 +2286,7 @@ export function isBundeslandNewsSlug(slug: string): boolean {
 }
 
 /** ISO-2 country of a topic (defaults to Germany). */
-export function bundeslandCountry(topic: BundeslandTopic): "DE" | "NL" | "US" | "CA" | "TN" {
+export function bundeslandCountry(topic: BundeslandTopic): NonNullable<BundeslandTopic["country"]> {
   return topic.country ?? "DE";
 }
 
@@ -2051,18 +2313,28 @@ export function bundeslandLocalePredicate(slug: string): (lang: string) => boole
   return (lang: string) => (topic ? bundeslandHasLocale(topic, lang) : false);
 }
 
+/** Countries whose heat rankings roll up into the Europe-wide heatwave topic (for onward links). */
+const EUROPE_HEAT_ROLLUP = new Set(["DE", "NL", "IT", "ES", "PT", "LU"]);
+
 /** The national topic a region page rolls up into (for onward links), or null when none applies.
- *  European regions' heat pages roll up into the Europe-wide heatwave topic; German regions' storm
- *  pages into storm-germany. Non-European regions (US/CA) have no matching national topic yet. */
+ *  European regions'/countries' heat pages roll up into the Europe-wide heatwave topic; German
+ *  regions' storm pages into storm-germany. Non-European countries (US/CA and the MENA whole-country
+ *  heat rankings) have no matching national topic — they interlink via siblingBundesland instead. */
 export function nationalCounterpart(topic: BundeslandTopic): string | null {
   const cc = bundeslandCountry(topic);
-  if (topic.kind === "heat") return cc === "DE" || cc === "NL" ? "heatwave-europe" : null;
+  if (topic.kind === "heat") return EUROPE_HEAT_ROLLUP.has(cc) ? "heatwave-europe" : null;
   return cc === "DE" ? "storm-germany" : null;
 }
 
-/** Sibling region topics of the same kind AND same country (current excluded) — so a German state
- *  links to German states and a Dutch province to Dutch provinces, never across the border. */
+/** Sibling topics of the same kind for the onward-links cluster (current excluded). A subnational
+ *  region links to same-country regions — a German state to German states, a Dutch province to Dutch
+ *  provinces, never across the border. A whole-country ranking has no same-country peer, so it forms
+ *  a cross-border cluster with the OTHER whole-country rankings of its kind (the "national heat
+ *  rankings" tier: Tunisia ↔ the Gulf states ↔ Italy/Spain/Portugal/…). */
 export function siblingBundesland(topic: BundeslandTopic): BundeslandTopic[] {
+  if (topic.wholeCountry) {
+    return BUNDESLAND_TOPICS.filter((t) => t.wholeCountry && t.kind === topic.kind && t.slug !== topic.slug);
+  }
   const cc = bundeslandCountry(topic);
-  return BUNDESLAND_TOPICS.filter((t) => t.kind === topic.kind && bundeslandCountry(t) === cc && t.slug !== topic.slug);
+  return BUNDESLAND_TOPICS.filter((t) => !t.wholeCountry && t.kind === topic.kind && bundeslandCountry(t) === cc && t.slug !== topic.slug);
 }

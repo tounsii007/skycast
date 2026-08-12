@@ -222,6 +222,23 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('dir="rtl"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks the whole country (topCitiesOf) for the Egypt topic, RTL in Arabic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-egypt", lang: "ar" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("EG", 30); // whole-country, not an admin1 region
+    expect(html).toContain('data-topic="heatwave-egypt"');
+    expect(html).toContain('data-lang="ar"');
+    expect(html).toContain('dir="rtl"');
+    expect(html).toContain("data-ranking");
+  });
+
+  it("ranks the whole country (topCitiesOf) for the Italy topic, localized in it", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-italy", lang: "it" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("IT", 30);
+    expect(html).toContain('data-topic="heatwave-italy"');
+    expect(html).toContain('data-lang="it"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -276,5 +293,36 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
     expect(Object.keys(langs).sort()).toEqual(["ar", "de", "en", "fr", "x-default"]);
     expect(langs.ar).toContain("/ar/weather-news/heatwave-tunisia");
+  });
+
+  it("advertises the Egypt whole-country heat topic in en + ar", async () => {
+    const meta = await weatherNewsMetadata("heatwave-egypt", "en");
+    expect(meta.title).toBe("Heatwave in Egypt — the hottest cities live");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["ar", "en", "x-default"]);
+    expect(langs.ar).toContain("/ar/weather-news/heatwave-egypt");
+  });
+
+  it("advertises the Morocco topic in en + ar + fr (Arabic + francophone)", async () => {
+    const meta = await weatherNewsMetadata("heatwave-morocco", "en");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["ar", "en", "fr", "x-default"]);
+  });
+
+  it("advertises the Italy topic in en + it", async () => {
+    const meta = await weatherNewsMetadata("heatwave-italy", "en");
+    expect(meta.title).toBe("Heatwave in Italy — the hottest cities live"); // en param → English metaTitle
+    const it = await weatherNewsMetadata("heatwave-italy", "it");
+    expect(it.title).toBe("Ondata di caldo in Italia — le città più calde in diretta"); // /it twin → native
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["en", "it", "x-default"]);
+    expect(langs.it).toContain("/it/weather-news/heatwave-italy");
+  });
+
+  it("advertises the Luxembourg topic in en + fr + de (officially trilingual)", async () => {
+    const meta = await weatherNewsMetadata("heatwave-luxembourg", "en");
+    const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
+    expect(Object.keys(langs).sort()).toEqual(["de", "en", "fr", "x-default"]);
+    expect(langs.fr).toContain("/fr/weather-news/heatwave-luxembourg");
   });
 });
