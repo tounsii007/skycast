@@ -1,0 +1,162 @@
+{
+  "heatwave-tunisia": {
+    "title": "Nắng nóng ở Tunisia — Nhiệt độ trực tiếp",
+    "label": "Tunisia",
+    "metaTitle": "Nắng nóng ở Tunisia — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Tunisia: các thành phố nóng nhất trải từ bờ Địa Trung Hải xuống miền nam Sahara, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Ngay lúc này, {city} là thành phố nóng nhất Tunisia với {value} °C. Trải dài từ bờ Địa Trung Hải đến rìa sa mạc Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Tunisia đang nóng nhất ở đâu — vùng ven biển hay miền nam Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Tunis, Sfax, Sousse và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-qatar": {
+    "title": "Nắng nóng ở Qatar — Nhiệt độ trực tiếp",
+    "label": "Qatar",
+    "metaTitle": "Nắng nóng ở Qatar — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Qatar: các thành phố nóng nhất trên bán đảo Vịnh Ba Tư, từ Doha tới vùng sa mạc nội địa, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Qatar hiện giờ là {city} với {value} °C. Từ Doha bên bờ Vịnh Ba Tư đến vùng sa mạc nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Qatar đang nóng nhất ở đâu — bờ Vịnh ẩm ướt hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Doha, Al Rayyan, Al Wakrah và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-kuwait": {
+    "title": "Nắng nóng ở Kuwait — Nhiệt độ trực tiếp",
+    "label": "Kuwait",
+    "metaTitle": "Nắng nóng ở Kuwait — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Kuwait: các thành phố nóng nhất ở đầu Vịnh Ba Tư, thuộc hàng nóng nhất Trái Đất, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Kuwait lúc này là {city} với {value} °C. Nằm ở đầu Vịnh Ba Tư — nơi số liệu mùa hè thuộc hàng cao nhất Trái Đất — bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Cái nóng ở Kuwait hiện dữ dội đến mức nào? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Kuwait City, Al Ahmadi, Hawalli và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Nắng nóng ở Ả Rập Xê Út — Nhiệt độ trực tiếp",
+    "label": "Ả Rập Xê Út",
+    "metaTitle": "Nắng nóng ở Ả Rập Xê Út — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Ả Rập Xê Út: các thành phố nóng nhất từ bờ Biển Đỏ, băng qua sa mạc Ả Rập tới Riyadh, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Ả Rập Xê Út ngay bây giờ là {city} với {value} °C. Từ bờ Biển Đỏ băng qua sa mạc Ả Rập tới Riyadh, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất vương quốc, cập nhật mỗi giờ.",
+    "leadEmpty": "Ả Rập Xê Út đang nóng nhất ở đâu — bờ Biển Đỏ hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Riyadh, Jeddah, Mecca và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-bahrain": {
+    "title": "Nắng nóng ở Bahrain — Nhiệt độ trực tiếp",
+    "label": "Bahrain",
+    "metaTitle": "Nắng nóng ở Bahrain — những thị trấn nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Bahrain: các thị trấn nóng nhất trên đảo Vịnh Ba Tư, từ Manama xuống phía nam, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Bahrain hiện giờ là {city} với {value} °C. Trên hòn đảo thấp giữa Vịnh Ba Tư — nơi độ ẩm khiến cái nóng càng gay gắt — bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Cái nóng ở Bahrain hiện gay gắt đến đâu? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Manama, Riffa, Muharraq và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-morocco": {
+    "title": "Nắng nóng ở Maroc — Nhiệt độ trực tiếp",
+    "label": "Maroc",
+    "metaTitle": "Nắng nóng ở Maroc — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Maroc: các thành phố nóng nhất từ bờ Đại Tây Dương, vượt dãy Atlas tới miền nam Sahara, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Maroc lúc này là {city} với {value} °C. Từ bờ Đại Tây Dương, vượt các rặng Atlas tới miền nam Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Maroc đang nóng nhất ở đâu — bờ Đại Tây Dương hay vùng đồng bằng tiền Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Marrakesh, Casablanca, Fès và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-egypt": {
+    "title": "Nắng nóng ở Ai Cập — Nhiệt độ trực tiếp",
+    "label": "Ai Cập",
+    "metaTitle": "Nắng nóng ở Ai Cập — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Ai Cập: các thành phố nóng nhất dọc sông Nile và khắp sa mạc, từ Cairo tới Aswan, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Ai Cập ngay bây giờ là {city} với {value} °C. Dọc sông Nile và khắp vùng sa mạc bao quanh, từ Cairo xuống tới Aswan, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Ai Cập đang nóng nhất ở đâu — đồng bằng sông Nile hay sa mạc phía nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Cairo, Giza, Luxor, Aswan và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-italy": {
+    "title": "Nắng nóng ở Ý — Nhiệt độ trực tiếp",
+    "label": "Ý",
+    "metaTitle": "Nắng nóng ở Ý — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Ý: các thành phố nóng nhất từ đồng bằng sông Po xuống tận Sicilia và Sardegna, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất nước Ý hiện giờ là {city} với {value} °C. Từ đồng bằng sông Po oi ả xuống tận Sicilia và Sardegna, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Nước Ý đang nóng nhất ở đâu — đồng bằng sông Po hay các đảo miền nam? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Roma, Milano, Napoli, Palermo và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-spain": {
+    "title": "Nắng nóng ở Tây Ban Nha — Nhiệt độ trực tiếp",
+    "label": "Tây Ban Nha",
+    "metaTitle": "Nắng nóng ở Tây Ban Nha — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Tây Ban Nha: các thành phố nóng nhất từ lưu vực Guadalquivir vùng Andalusia tới cao nguyên meseta trung tâm, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Tây Ban Nha lúc này là {city} với {value} °C. Từ lưu vực Guadalquivir vùng Andalusia — một trong những góc nóng nhất châu Âu — tới cao nguyên meseta trung tâm, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Tây Ban Nha đang nóng nhất ở đâu — thung lũng Guadalquivir vùng Andalusia hay cao nguyên trung tâm? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Sevilla, Córdoba, Madrid và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-portugal": {
+    "title": "Nắng nóng ở Bồ Đào Nha — Nhiệt độ trực tiếp",
+    "label": "Bồ Đào Nha",
+    "metaTitle": "Nắng nóng ở Bồ Đào Nha — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Bồ Đào Nha: các thành phố nóng nhất từ đồng bằng Alentejo tới Algarve và vùng nội địa, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Bồ Đào Nha hiện giờ là {city} với {value} °C. Từ đồng bằng Alentejo nóng như thiêu tới Algarve và vùng nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Bồ Đào Nha đang nóng nhất ở đâu — vùng nội địa Alentejo hay Algarve? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Lisboa, Évora, Beja, Faro và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-luxembourg": {
+    "title": "Nắng nóng ở Luxembourg — Nhiệt độ trực tiếp",
+    "label": "Luxembourg",
+    "metaTitle": "Nắng nóng ở Luxembourg — những thị trấn nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Luxembourg: các thị trấn nóng nhất từ thung lũng Moselle tới thủ đô và vùng Éislek, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Luxembourg lúc này là {city} với {value} °C. Từ thung lũng Moselle khuất gió tới thủ đô và vùng cao Éislek, bảng xếp hạng trực tiếp này liệt kê {count} thị trấn nóng nhất Đại công quốc, cập nhật mỗi giờ.",
+    "leadEmpty": "Luxembourg đang nóng nhất ở đâu — thung lũng Moselle hay thủ đô? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Luxembourg City, Esch-sur-Alzette, Differdange và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-uae": {
+    "title": "Nắng nóng ở UAE — Nhiệt độ trực tiếp",
+    "label": "Các Tiểu vương quốc Ả Rập Thống nhất",
+    "metaTitle": "Nắng nóng ở UAE — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Các Tiểu vương quốc Ả Rập Thống nhất: các thành phố nóng nhất từ bờ Vịnh Ba Tư tới sa mạc nội địa, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất UAE ngay bây giờ là {city} với {value} °C. Từ bờ Vịnh Ba Tư ẩm ướt tới sa mạc nội địa, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "UAE đang nóng nhất ở đâu — vùng ven biển ẩm ướt hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Dubai, Abu Dhabi, Sharjah, Al Ain và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-oman": {
+    "title": "Nắng nóng ở Oman — Nhiệt độ trực tiếp",
+    "label": "Oman",
+    "metaTitle": "Nắng nóng ở Oman — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Oman: các thành phố nóng nhất từ bờ Batinah tới sa mạc nội địa và dãy Hajar, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Oman hiện giờ là {city} với {value} °C. Từ bờ Batinah tới sa mạc nội địa và dãy núi Hajar, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Oman đang nóng nhất ở đâu — vùng ven biển hay sa mạc nội địa? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Muscat, Seeb, Salalah, Sohar và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-iraq": {
+    "title": "Nắng nóng ở Iraq — Nhiệt độ trực tiếp",
+    "label": "Iraq",
+    "metaTitle": "Nắng nóng ở Iraq — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Iraq: các thành phố nóng nhất khắp đồng bằng Lưỡng Hà, từ Baghdad tới Basra — thuộc hàng nóng nhất Trái Đất — sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Iraq ngay bây giờ là {city} với {value} °C. Trên đồng bằng Lưỡng Hà giữa hai con sông Tigris và Euphrates — nơi Basra thuộc hàng thành phố nóng nhất Trái Đất — bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Iraq đang nóng nhất ở đâu — Baghdad hay vùng đồng bằng phía nam quanh Basra? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Baghdad, Basra, Mosul và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-algeria": {
+    "title": "Nắng nóng ở Algeria — Nhiệt độ trực tiếp",
+    "label": "Algeria",
+    "metaTitle": "Nắng nóng ở Algeria — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Algeria: các thành phố nóng nhất từ bờ Địa Trung Hải, qua các cao nguyên tới miền nam Sahara, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Algeria lúc này là {city} với {value} °C. Từ bờ Địa Trung Hải, băng qua các cao nguyên tới miền nam Sahara, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Algeria đang nóng nhất ở đâu — vùng ven biển hay miền nam Sahara? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Algiers, Oran, Constantine, Ouargla và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-france": {
+    "title": "Nắng nóng ở Pháp — Nhiệt độ trực tiếp",
+    "label": "Pháp",
+    "metaTitle": "Nắng nóng ở Pháp — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Pháp: các thành phố nóng nhất từ thung lũng sông Rhône tới miền nam Địa Trung Hải và vùng tây nam, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất nước Pháp hiện giờ là {city} với {value} °C. Từ thung lũng sông Rhône tới miền nam Địa Trung Hải và đồng bằng tây nam, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Nước Pháp đang nóng nhất ở đâu — thung lũng sông Rhône hay miền nam Địa Trung Hải? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Paris, Marseille, Lyon, Toulouse và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-greece": {
+    "title": "Nắng nóng ở Hy Lạp — Nhiệt độ trực tiếp",
+    "label": "Hy Lạp",
+    "metaTitle": "Nắng nóng ở Hy Lạp — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Hy Lạp: các thành phố nóng nhất từ đồng bằng Thessaly tới các đảo Aegea và Crete, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Hy Lạp lúc này là {city} với {value} °C. Từ đồng bằng Thessaly nội địa tới các đảo Aegea và Crete, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Hy Lạp đang nóng nhất ở đâu — các đồng bằng nội địa hay các đảo Aegea? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Athens, Thessaloniki, Larissa và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-croatia": {
+    "title": "Nắng nóng ở Croatia — Nhiệt độ trực tiếp",
+    "label": "Croatia",
+    "metaTitle": "Nắng nóng ở Croatia — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Croatia: các thành phố nóng nhất từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nơi nóng nhất Croatia hiện giờ là {city} với {value} °C. Từ đồng bằng Pannonia vùng Slavonia tới bờ biển Dalmatia, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Croatia đang nóng nhất ở đâu — vùng nội địa Slavonia hay bờ biển Dalmatia? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Zagreb, Split, Osijek và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-switzerland": {
+    "title": "Nắng nóng ở Thụy Sĩ — Nhiệt độ trực tiếp",
+    "label": "Thụy Sĩ",
+    "metaTitle": "Nắng nóng ở Thụy Sĩ — những thành phố nóng nhất trực tiếp",
+    "metaDesc": "Bảng xếp hạng nhiệt trực tiếp của Thụy Sĩ: các thành phố nóng nhất từ Ticino phía nam dãy Alps tới thung lũng sông Rhône và sông Rhine, sắp theo nhiệt độ và cập nhật mỗi giờ.",
+    "leadCity": "Nóng nhất Thụy Sĩ lúc này là {city} với {value} °C. Từ Ticino cháy nắng phía nam dãy Alps tới thung lũng sông Rhône và sông Rhine, bảng xếp hạng trực tiếp này liệt kê {count} thành phố nóng nhất cả nước, cập nhật mỗi giờ.",
+    "leadEmpty": "Thụy Sĩ đang nóng nhất ở đâu — Ticino phía nam dãy Alps hay thung lũng sông Rhône? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Genève, Zürich, Basel, Lugano và nhiều nơi khác theo nhiệt độ."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Nắng nóng ở Liechtenstein — Nhiệt độ trực tiếp",
+    "label": "Liechtenstein",
+    "metaTitle": "Nắng nóng ở Liechtenstein — Nhiệt độ trực tiếp",
+    "metaDesc": "Tổng quan nhiệt trực tiếp của Liechtenstein: thung lũng sông Rhine vùng Alps nóng đến đâu, từ Vaduz tới Schaan, cập nhật mỗi giờ.",
+    "leadCity": "Ấm nhất Liechtenstein hiện giờ là {city} với {value} °C. Trong thung lũng sông Rhine khuất gió giữa dãy Alps, bảng xếp hạng trực tiếp này theo dõi {count} thị trấn ấm nhất công quốc, cập nhật mỗi giờ.",
+    "leadEmpty": "Thung lũng sông Rhine vùng Alps ở Liechtenstein nóng đến đâu? Khi có số liệu, bảng xếp hạng trực tiếp này sẽ sắp Vaduz, Schaan, Triesen và nhiều nơi khác theo nhiệt độ."
+  }
+}
