@@ -5181,6 +5181,145 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Spain — HEAT rankings per autonomous community (country "ES", REGIONAL, en+es) ═
+  {
+    slug: "heatwave-andalusia", kind: "heat", country: "ES", regionSlug: "andalusia", regionSlugAlt: "andalucia", regionEn: "Andalusia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Andalusia — Live Temperatures",
+        label: "Andalusia",
+        metaTitle: "Heatwave in Andalusia — the hottest cities live",
+        metaDesc: "Live heat ranking for Andalusia: the hottest cities in the Guadalquivir valley — among Europe's hottest — sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Andalusia right now is ${d.city} at ${round(d.value!)} °C. In the Guadalquivir valley — among Europe's hottest ground — this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Andalusia hottest right now — the Guadalquivir valley or the coast? Once readings arrive, this live ranking sorts Córdoba, Seville, Écija, Jaén and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en Andalucía — temperaturas en directo",
+        label: "Andalucía",
+        metaTitle: "Ola de calor en Andalucía — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para Andalucía: las ciudades más calurosas del valle del Guadalquivir —de las más cálidas de Europa—, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de Andalucía en este momento es ${d.city}, con ${round(d.value!)} °C. En el valle del Guadalquivir —de los rincones más cálidos de Europa—, esta clasificación en directo muestra las ${d.count} ciudades más calurosas de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en Andalucía ahora mismo, en el valle del Guadalquivir o en la costa? En cuanto llegan los datos, esta clasificación en directo ordena Córdoba, Sevilla, Écija, Jaén y más por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-extremadura", kind: "heat", country: "ES", regionSlug: "extremadura", regionEn: "Extremadura", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Extremadura — Live Temperatures",
+        label: "Extremadura",
+        metaTitle: "Heatwave in Extremadura — the hottest cities live",
+        metaDesc: "Live heat ranking for Extremadura: the hottest cities across the plains of the Guadiana and Tagus, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Extremadura right now is ${d.city} at ${round(d.value!)} °C. Across the baking plains of the Guadiana and Tagus, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Extremadura hottest right now — Badajoz or the north? Once readings arrive, this live ranking sorts Badajoz, Mérida, Cáceres, Don Benito and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en Extremadura — temperaturas en directo",
+        label: "Extremadura",
+        metaTitle: "Ola de calor en Extremadura — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para Extremadura: las ciudades más calurosas de las llanuras del Guadiana y el Tajo, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de Extremadura en este momento es ${d.city}, con ${round(d.value!)} °C. Por las llanuras abrasadoras del Guadiana y el Tajo, esta clasificación en directo muestra las ${d.count} ciudades más calurosas de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en Extremadura ahora mismo, en Badajoz o en el norte? En cuanto llegan los datos, esta clasificación en directo ordena Badajoz, Mérida, Cáceres, Don Benito y más por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-castile-la-mancha", kind: "heat", country: "ES", regionSlug: "castile-la-mancha", regionSlugAlt: "castilla-la-mancha", regionEn: "Castile-La Mancha", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in Castile-La Mancha — Live Temperatures",
+        label: "Castile-La Mancha",
+        metaTitle: "Heatwave in Castile-La Mancha — the hottest cities live",
+        metaDesc: "Live heat ranking for Castile-La Mancha: the hottest cities across the central meseta, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in Castile-La Mancha right now is ${d.city} at ${round(d.value!)} °C. Across the central meseta, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Castile-La Mancha hottest right now — the Guadiana plains or the meseta? Once readings arrive, this live ranking sorts Ciudad Real, Toledo, Albacete, Talavera de la Reina and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en Castilla-La Mancha — temperaturas en directo",
+        label: "Castilla-La Mancha",
+        metaTitle: "Ola de calor en Castilla-La Mancha — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para Castilla-La Mancha: las ciudades más calurosas de la meseta central, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de Castilla-La Mancha en este momento es ${d.city}, con ${round(d.value!)} °C. Por la meseta central, esta clasificación en directo muestra las ${d.count} ciudades más calurosas de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en Castilla-La Mancha ahora mismo, en las llanuras del Guadiana o en la meseta? En cuanto llegan los datos, esta clasificación en directo ordena Ciudad Real, Toledo, Albacete, Talavera de la Reina y más por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-madrid", kind: "heat", country: "ES", regionSlug: "madrid", regionSlugAlt: "comunidad-de-madrid", regionEn: "Community of Madrid", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the Madrid Region — Live Temperatures",
+        label: "Madrid",
+        metaTitle: "Heatwave in the Madrid region — the hottest places live",
+        metaDesc: "Live heat ranking for the Madrid region: the hottest places across the capital and its southern towns, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest place in the Madrid region right now is ${d.city} at ${round(d.value!)} °C. Across the capital and its southern towns, this live ranking lists the region's ${d.count} hottest places, updated hourly.`
+          : "Where is the Madrid region hottest right now — the south or the capital? Once readings arrive, this live ranking sorts Aranjuez, Getafe, Madrid, Alcalá de Henares and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en la Comunidad de Madrid — temperaturas en directo",
+        label: "Madrid",
+        metaTitle: "Ola de calor en la Comunidad de Madrid — los lugares más calurosos en directo",
+        metaDesc: "Clasificación del calor en directo para la Comunidad de Madrid: los lugares más calurosos de la capital y los municipios del sur, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El lugar más caluroso de la Comunidad de Madrid en este momento es ${d.city}, con ${round(d.value!)} °C. Por la capital y los municipios del sur, esta clasificación en directo muestra los ${d.count} lugares más calurosos de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en la Comunidad de Madrid ahora mismo, en el sur o en la capital? En cuanto llegan los datos, esta clasificación en directo ordena Aranjuez, Getafe, Madrid, Alcalá de Henares y más por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-murcia", kind: "heat", country: "ES", regionSlug: "murcia", regionSlugAlt: "region-de-murcia", regionEn: "Region of Murcia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the Region of Murcia — Live Temperatures",
+        label: "Murcia",
+        metaTitle: "Heatwave in Murcia — the hottest cities live",
+        metaDesc: "Live heat ranking for the Region of Murcia: the hottest cities across the arid south-east, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in the Region of Murcia right now is ${d.city} at ${round(d.value!)} °C. Across the arid south-east, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is Murcia hottest right now — the interior or the coast? Once readings arrive, this live ranking sorts Murcia, Lorca, Cieza, Cartagena and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en la Región de Murcia — temperaturas en directo",
+        label: "Murcia",
+        metaTitle: "Ola de calor en Murcia — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para la Región de Murcia: las ciudades más calurosas del árido sureste, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de la Región de Murcia en este momento es ${d.city}, con ${round(d.value!)} °C. Por el árido sureste, esta clasificación en directo muestra las ${d.count} ciudades más calurosas de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en la Región de Murcia ahora mismo, en el interior o en la costa? En cuanto llegan los datos, esta clasificación en directo ordena Murcia, Lorca, Cieza, Cartagena y más por temperatura.",
+      },
+    },
+  },
+  {
+    slug: "heatwave-valencia", kind: "heat", country: "ES", regionSlug: "valencia", regionSlugAlt: "comunidad-valenciana", regionEn: "Valencian Community", inSitemap: true,
+    copy: {
+      en: {
+        title: "Heatwave in the Valencian Community — Live Temperatures",
+        label: "Valencian Community",
+        metaTitle: "Heatwave in the Valencian Community — the hottest cities live",
+        metaDesc: "Live heat ranking for the Valencian Community: the hottest cities from the interior to the Mediterranean coast, sorted by temperature and updated hourly.",
+        lead: (d) => d.city
+          ? `The hottest city in the Valencian Community right now is ${d.city} at ${round(d.value!)} °C. From the interior to the Mediterranean coast, this live ranking lists the region's ${d.count} hottest cities, updated hourly.`
+          : "Where is the Valencian Community hottest right now — the interior or the coast? Once readings arrive, this live ranking sorts Xàtiva, Ontinyent, Valencia, Alicante and more by temperature.",
+      },
+      es: {
+        title: "Ola de calor en la Comunidad Valenciana — temperaturas en directo",
+        label: "Comunidad Valenciana",
+        metaTitle: "Ola de calor en la Comunidad Valenciana — las ciudades más calurosas en directo",
+        metaDesc: "Clasificación del calor en directo para la Comunidad Valenciana: las ciudades más calurosas, del interior a la costa mediterránea, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más calurosa de la Comunidad Valenciana en este momento es ${d.city}, con ${round(d.value!)} °C. Del interior a la costa mediterránea, esta clasificación en directo muestra las ${d.count} ciudades más calurosas de la comunidad, actualizada cada hora.`
+          : "¿Dónde hace más calor en la Comunidad Valenciana ahora mismo, en el interior o en la costa? En cuanto llegan los datos, esta clasificación en directo ordena Xàtiva, Ontinyent, Valencia, Alicante y más por temperatura.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
