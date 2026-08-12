@@ -28,13 +28,15 @@ import type { NewsMetric } from "./news-metrics";
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 
 export type BundeslandKind =
-  | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels";
+  | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels"
+  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost";
 
 /** Maps a topic's kind to the NewsMetric that drives its ranking direction, value format, colour band
  *  and alarm threshold (news-metrics.ts). "storm" ranks wind; every other kind is its own metric. */
 export const BUNDESLAND_METRIC: Record<BundeslandKind, NewsMetric> = {
   heat: "heat", cold: "cold", storm: "wind", aqi: "aqi", rain: "rain", snow: "snow",
   uv: "uv", pollen: "pollen", mugginess: "mugginess", warmNight: "warmNight", feels: "feels",
+  sea: "sea", sun: "sun", fire: "fire", drought: "drought", windChill: "windChill", frost: "frost",
 };
 
 /** Locales a topic may author natively; every other language falls back to `en`. German states ship
@@ -3771,6 +3773,141 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         lead: (d) => d.city
           ? `La notte più calda in Italia in questo momento è a ${d.city}, dove la minima non scende sotto i ${round(d.value!)} °C. Lungo le coste e nell'afosa Pianura Padana, questa classifica in diretta elenca i ${d.count} luoghi con le notti più calde, aggiornata ogni ora.`
           : "Dove le notti sono più calde in Italia adesso — sulle coste o nella Pianura Padana? Appena arrivano i dati, questa classifica in diretta ordina Roma, Napoli, Palermo, Milano e altri per minima notturna.",
+      },
+    },
+  },
+  // ══ Spain — whole-country SEA-TEMPERATURE ranking (country "ES", kind sea, en+es) ═
+  {
+    slug: "sea-temperature-spain", kind: "sea", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Sea temperature in Spain — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Spain: where the bathing water is warmest right now, from the Mediterranean to the Canaries, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Spain right now is at ${d.city}, at ${round(d.value!)}°C. From the Mediterranean coast to the Canary Islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          : "Where is Spain's sea warmest right now — the Mediterranean or the Canaries? Once readings arrive, this live ranking sorts Málaga, Valencia, Palma, Las Palmas and more by sea temperature.",
+      },
+      es: {
+        title: "Temperatura del mar en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Temperatura del mar en España — el agua de baño más cálida en directo",
+        metaDesc: "Clasificación de la temperatura del mar en directo para España: dónde el agua de baño está más cálida ahora, del Mediterráneo a Canarias, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El agua de baño más cálida de España está ahora mismo en ${d.city}, a ${round(d.value!)}°C. Del litoral mediterráneo a las islas Canarias, esta clasificación en directo muestra los ${d.count} puntos costeros con el mar más cálido, actualizada cada hora.`
+          : "¿Dónde está más cálido el mar en España ahora mismo, en el Mediterráneo o en Canarias? En cuanto llegan los datos, esta clasificación en directo ordena Málaga, Valencia, Palma, Las Palmas y más por temperatura del agua.",
+      },
+    },
+  },
+  // ══ Greece — whole-country SEA-TEMPERATURE ranking (country "GR", kind sea, en+el) ═
+  {
+    slug: "sea-temperature-greece", kind: "sea", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Greece — Live Ranking",
+        label: "Greece",
+        metaTitle: "Sea temperature in Greece — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Greece: where the bathing water is warmest right now, across the Aegean and Ionian, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Greece right now is at ${d.city}, at ${round(d.value!)}°C. Across the Aegean and the Ionian islands, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          : "Where is Greece's sea warmest right now — the Aegean or the Ionian? Once readings arrive, this live ranking sorts Athens, Thessaloniki, Heraklion, Rhodes and more by sea temperature.",
+      },
+      el: {
+        title: "Θερμοκρασία θάλασσας στην Ελλάδα — ζωντανή κατάταξη",
+        label: "Ελλάδα",
+        metaTitle: "Θερμοκρασία θάλασσας στην Ελλάδα — τα πιο ζεστά νερά ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη θερμοκρασίας θάλασσας για την Ελλάδα: πού είναι πιο ζεστά τα νερά κολύμβησης τώρα, από το Αιγαίο ως το Ιόνιο, με ωριαία ενημέρωση.",
+        lead: (d) => d.city
+          ? `Τα πιο ζεστά νερά κολύμβησης στην Ελλάδα αυτή τη στιγμή είναι στη ${d.city}, στους ${round(d.value!)}°C. Από το Αιγαίο ως τα Ιόνια νησιά, αυτή η ζωντανή κατάταξη παρουσιάζει τα ${d.count} παράκτια σημεία με την πιο ζεστή θάλασσα, με ωριαία ενημέρωση.`
+          : "Πού είναι πιο ζεστή η θάλασσα στην Ελλάδα τώρα — στο Αιγαίο ή στο Ιόνιο; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Θεσσαλονίκη, Ηράκλειο, Ρόδο και άλλα κατά θερμοκρασία θάλασσας.",
+      },
+    },
+  },
+  // ══ Italy — whole-country SEA-TEMPERATURE ranking (country "IT", kind sea, en+it) ═
+  {
+    slug: "sea-temperature-italy", kind: "sea", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sea Temperature in Italy — Live Ranking",
+        label: "Italy",
+        metaTitle: "Sea temperature in Italy — the warmest bathing water live",
+        metaDesc: "Live sea-temperature ranking for Italy: where the bathing water is warmest right now, from the Adriatic to Sicily and Sardinia, updated hourly.",
+        lead: (d) => d.city
+          ? `The warmest bathing water in Italy right now is at ${d.city}, at ${round(d.value!)}°C. From the Adriatic to the coasts of Sicily and Sardinia, this live ranking lists the ${d.count} coastal spots with the warmest sea, updated hourly.`
+          : "Where is Italy's sea warmest right now — the Adriatic or around the islands? Once readings arrive, this live ranking sorts Naples, Palermo, Bari, Cagliari and more by sea temperature.",
+      },
+      it: {
+        title: "Temperatura del mare in Italia — classifica in diretta",
+        label: "Italia",
+        metaTitle: "Temperatura del mare in Italia — le acque di balneazione più calde in diretta",
+        metaDesc: "Classifica della temperatura del mare in diretta per l'Italia: dove l'acqua è più calda adesso, dall'Adriatico a Sicilia e Sardegna, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `L'acqua di balneazione più calda in Italia in questo momento è a ${d.city}, a ${round(d.value!)}°C. Dall'Adriatico alle coste di Sicilia e Sardegna, questa classifica in diretta elenca i ${d.count} tratti costieri con il mare più caldo, aggiornata ogni ora.`
+          : "Dove il mare è più caldo in Italia adesso — nell'Adriatico o attorno alle isole? Appena arrivano i dati, questa classifica in diretta ordina Napoli, Palermo, Bari, Cagliari e altri per temperatura del mare.",
+      },
+    },
+  },
+  // ══ Spain — whole-country SUNSHINE-HOURS ranking (country "ES", kind sun, en+es) ═
+  {
+    slug: "sunshine-hours-spain", kind: "sun", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sunshine in Spain — Live Ranking",
+        label: "Spain",
+        metaTitle: "Sunshine in Spain — the sunniest cities live",
+        metaDesc: "Live sunshine ranking for Spain: where the sun has shone longest today, from Andalusia to the central plateau, updated hourly.",
+        lead: (d) => d.city
+          ? `The sunniest place in Spain today is ${d.city}, with ${round(d.value!)} h of sunshine. From Andalusia to the central plateau, this live ranking lists the ${d.count} sunniest cities today, updated hourly.`
+          : "Where is Spain sunniest today — Andalusia or the south-east coast? Once readings arrive, this live ranking sorts Seville, Alicante, Murcia, Almería and more by sunshine hours.",
+      },
+      es: {
+        title: "Horas de sol en España — clasificación en directo",
+        label: "España",
+        metaTitle: "Horas de sol en España — las ciudades más soleadas en directo",
+        metaDesc: "Clasificación de horas de sol en directo para España: dónde ha lucido más el sol hoy, de Andalucía a la meseta, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `El lugar más soleado de España hoy es ${d.city}, con ${round(d.value!)} h de sol. De Andalucía a la meseta central, esta clasificación en directo muestra las ${d.count} ciudades más soleadas del día, actualizada cada hora.`
+          : "¿Dónde luce más el sol en España hoy, en Andalucía o en el sureste? En cuanto llegan los datos, esta clasificación en directo ordena Sevilla, Alicante, Murcia, Almería y más por horas de sol.",
+      },
+    },
+  },
+  // ══ Australia — whole-country SUNSHINE-HOURS ranking (country "AU", kind sun, en) ═
+  {
+    slug: "sunshine-hours-australia", kind: "sun", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sunshine in Australia — Live Ranking",
+        label: "Australia",
+        metaTitle: "Sunshine in Australia — the sunniest cities live",
+        metaDesc: "Live sunshine ranking for Australia: where the sun has shone longest today, from the interior to the coasts, updated hourly.",
+        lead: (d) => d.city
+          ? `The sunniest place in Australia today is ${d.city}, with ${round(d.value!)} h of sunshine. From the sun-drenched interior to the coasts, this live ranking lists the ${d.count} sunniest cities today, updated hourly.`
+          : "Where is Australia sunniest today — the interior or the coast? Once readings arrive, this live ranking sorts Perth, Adelaide, Alice Springs, Brisbane and more by sunshine hours.",
+      },
+    },
+  },
+  // ══ Egypt — whole-country SUNSHINE-HOURS ranking (country "EG", kind sun, en+ar) ═
+  {
+    slug: "sunshine-hours-egypt", kind: "sun", country: "EG", wholeCountry: true, regionSlug: "egypt", regionEn: "Egypt", inSitemap: true,
+    copy: {
+      en: {
+        title: "Sunshine in Egypt — Live Ranking",
+        label: "Egypt",
+        metaTitle: "Sunshine in Egypt — the sunniest cities live",
+        metaDesc: "Live sunshine ranking for Egypt: where the sun has shone longest today, along the Nile and across the desert, updated hourly.",
+        lead: (d) => d.city
+          ? `The sunniest place in Egypt today is ${d.city}, with ${round(d.value!)} h of sunshine. Along the Nile and across the surrounding desert, this live ranking lists the ${d.count} sunniest cities today, updated hourly.`
+          : "Where is Egypt sunniest today — the desert or the coast? Once readings arrive, this live ranking sorts Aswan, Luxor, Cairo, Asyut and more by sunshine hours.",
+      },
+      ar: {
+        title: "ساعات الشمس في مصر — تصنيف مباشر",
+        label: "مصر",
+        metaTitle: "ساعات الشمس في مصر — أكثر المدن سطوعاً للشمس مباشرةً",
+        metaDesc: "تصنيف مباشر لساعات سطوع الشمس في مصر: أين سطعت الشمس أطول اليوم، على ضفاف النيل وعبر الصحراء، ويُحدَّث كل ساعة.",
+        lead: (d) => d.city
+          ? `أكثر مكان مشمس في مصر اليوم هو ${d.city}، بـ ${round(d.value!)} ساعة شمس. على ضفاف النيل وعبر الصحراء المحيطة، يعرض هذا التصنيف المباشر أكثر ${d.count} مدينة سطعت فيها الشمس اليوم، ويُحدَّث كل ساعة.`
+          : "أين تسطع الشمس أطول في مصر اليوم — في الصحراء أم على الساحل؟ فور توفّر القياسات، يرتّب هذا التصنيف المباشر أسوان والأقصر والقاهرة وأسيوط وغيرها حسب ساعات الشمس.",
       },
     },
   },

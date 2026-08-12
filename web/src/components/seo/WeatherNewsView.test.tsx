@@ -15,8 +15,10 @@ const getAirBriefs = vi.hoisted(() => vi.fn());
 const getAirQualityDirect = vi.hoisted(() => vi.fn());
 const getNowcastDirect = vi.hoisted(() => vi.fn());
 const getSnowDirect = vi.hoisted(() => vi.fn());
+const getMarineDirect = vi.hoisted(() => vi.fn());
+const getSolarDirect = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf, citiesInRegion }));
-vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect }));
+vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect, getMarineDirect, getSolarDirect }));
 vi.mock("@/lib/nowcast-server", () => ({ getNowcastDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
@@ -50,6 +52,8 @@ describe("WeatherNewsView", () => {
     getSnowDirect.mockImplementation((lat: number) =>
       Promise.resolve({ snowDepthCm: 30, freshSnow7dCm: 5 + lat, days: [], tempMax: -2, tempMin: -8, weatherCode: 71, windSpeed: 15, windGustMax: 40, freezingLevelM: 1200, isDay: true, elevationM: 1500 }),
     );
+    getMarineDirect.mockImplementation((lat: number) => Promise.resolve({ waterTemp: 20 + (lat % 8), waveHeight: 0.5, wavePeriod: 6 }));
+    getSolarDirect.mockImplementation((lat: number) => Promise.resolve({ days: [{ sunshineSeconds: (6 + (lat % 6)) * 3600 }] }));
   });
 
   it("renders chrome, hero, ranking and more-news for a data-backed topic (heatwave, en)", async () => {
@@ -335,6 +339,22 @@ describe("WeatherNewsView", () => {
     expect(html).toContain('data-topic="uv-index-australia"');
     expect(html).toContain("data-ranking");
   });
+
+  it("ranks whole-country sea temperature (getMarineDirect) for the Spain sea topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "sea-temperature-spain", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("ES", 30);
+    expect(getMarineDirect).toHaveBeenCalled(); // ranked by sea-surface temperature
+    expect(html).toContain('data-topic="sea-temperature-spain"');
+    expect(html).toContain("data-ranking");
+  });
+
+  it("ranks whole-country sunshine hours (getSolarDirect) for the Australia sunshine topic", async () => {
+    const html = renderToStaticMarkup(await WeatherNewsView({ slug: "sunshine-hours-australia", lang: "en" }));
+    expect(topCitiesOf).toHaveBeenCalledWith("AU", 30);
+    expect(getSolarDirect).toHaveBeenCalled(); // ranked by today's sunshine duration
+    expect(html).toContain('data-topic="sunshine-hours-australia"');
+    expect(html).toContain("data-ranking");
+  });
 });
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
@@ -543,5 +563,15 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     expect(Object.keys((es.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "es", "x-default"]);
     const au = await weatherNewsMetadata("uv-index-australia", "en");
     expect(Object.keys((au.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "x-default"]);
+  });
+
+  it("advertises the new-vertical topics (sea Spain en+es, sea Greece en+el, sunshine Egypt en+ar)", async () => {
+    const es = await weatherNewsMetadata("sea-temperature-spain", "en");
+    expect(Object.keys((es.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["en", "es", "x-default"]);
+    expect(es.title).toBe("Sea temperature in Spain — the warmest bathing water live");
+    const gr = await weatherNewsMetadata("sea-temperature-greece", "en");
+    expect(Object.keys((gr.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["el", "en", "x-default"]);
+    const eg = await weatherNewsMetadata("sunshine-hours-egypt", "en");
+    expect(Object.keys((eg.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(["ar", "en", "x-default"]);
   });
 });

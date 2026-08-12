@@ -7,7 +7,9 @@ import { tempColor, aqiBand, uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 
-export type NewsMetric = "heat" | "cold" | "wind" | "uv" | "aqi" | "pollen" | "dust" | "rain" | "snow" | "warmNight" | "feels" | "mugginess";
+export type NewsMetric =
+  | "heat" | "cold" | "wind" | "uv" | "aqi" | "pollen" | "dust" | "rain" | "snow" | "warmNight" | "feels" | "mugginess"
+  | "sea" | "sun" | "fire" | "drought" | "windChill" | "frost";
 
 const round = (n: number) => Math.round(n);
 
@@ -18,6 +20,14 @@ const windColor = (w: number) => (w >= 50 ? ACCENTS.bad : w >= 35 ? ACCENTS.warn
 const rainColor = (mm: number) => (mm >= 20 ? ACCENTS.bad : mm >= 10 ? ACCENTS.warn : mm >= 2 ? ACCENTS.info : ACCENTS.teal);
 const snowColor = (cm: number) => (cm >= 30 ? "var(--color-extreme)" : cm >= 10 ? "var(--color-brand-2)" : cm >= 2 ? "var(--color-info)" : "var(--color-m-neutral)");
 const dustColor = (pm: number) => (pm >= 100 ? ACCENTS.bad : pm >= 50 ? ACCENTS.warn : pm >= 25 ? ACCENTS.mod : ACCENTS.good);
+// Sea-surface temperature (bathing water): warm end reads hot, cool end teal.
+const seaColor = (t: number) => (t >= 26 ? ACCENTS.bad : t >= 22 ? ACCENTS.warn : t >= 18 ? ACCENTS.info : ACCENTS.teal);
+// Sunshine hours (today): amber for long sun, teal for dull.
+const sunColor = (h: number) => (h >= 12 ? ACCENTS.warn : h >= 9 ? ACCENTS.mod : h >= 5 ? ACCENTS.info : ACCENTS.teal);
+// Fire-danger score: green → extreme red.
+const fireColor = (v: number) => (v >= 30 ? "var(--color-extreme)" : v >= 20 ? ACCENTS.bad : v >= 10 ? ACCENTS.warn : v >= 5 ? ACCENTS.mod : ACCENTS.good);
+// Dry spell (days since ≥1 mm rain, capped at the 10-day window): teal → deep red.
+const droughtColor = (d: number) => (d >= 10 ? ACCENTS.bad : d >= 7 ? ACCENTS.warn : d >= 3 ? ACCENTS.mod : ACCENTS.teal);
 
 export interface MetricCfg {
   /** Ranking direction: coldest-first for a cold snap, biggest-first for everything else. */
@@ -46,6 +56,13 @@ export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
   warmNight: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // tropical night ≥ 20 °C
   feels: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 33 },
   mugginess: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v >= 20 }, // dew point ≥ 20 °C = oppressive
+  // New verticals (Beach / Solar / Fire / winter): each ranks its own live metric.
+  sea: { dir: "desc", fmt: (v) => `${round(v)}°C`, color: seaColor, alarm: () => false }, // warmest bathing water
+  sun: { dir: "desc", fmt: (v) => `${round(v)} h`, color: sunColor, alarm: () => false }, // sunniest (sunshine hours today)
+  fire: { dir: "desc", fmt: (v) => `${round(v)}`, color: fireColor, alarm: (v) => v >= 30 }, // highest fire-danger score
+  drought: { dir: "desc", fmt: (v) => `${round(v)} d`, color: droughtColor, alarm: (v) => v >= 10 }, // days since ≥1 mm rain
+  windChill: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -15 }, // coldest wind-chill
+  frost: { dir: "asc", fmt: (v) => `${round(v)}°C`, color: tempColor, alarm: (v) => v <= -10 }, // hardest overnight frost (tempMin)
 };
 
 /** Representative value in the middle of each band → drives the legend chips for banded metrics.

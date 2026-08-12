@@ -168,7 +168,9 @@ async function metricRows(pool: Array<{ name: string; lat: number; lon: number; 
     case "uv":
     case "warmNight":
     case "feels":
-    case "mugginess": {
+    case "mugginess":
+    case "windChill":
+    case "frost": {
       const briefs = await getBriefsDirect(pts);
       rows = pool
         .map((_, i) => {
@@ -177,8 +179,8 @@ async function metricRows(pool: Array<{ name: string; lat: number; lon: number; 
           const value =
             metric === "wind" ? b.windSpeed
             : metric === "uv" ? b.uvIndexMax
-            : metric === "warmNight" ? b.tempMin
-            : metric === "feels" ? b.apparentTemperature
+            : metric === "warmNight" || metric === "frost" ? b.tempMin
+            : metric === "feels" || metric === "windChill" ? b.apparentTemperature
             : metric === "mugginess" ? dewPoint(b.temperature, b.humidity)
             : b.temperature;
           return at(i, value, wx(b));
@@ -242,6 +244,53 @@ async function metricRows(pool: Array<{ name: string; lat: number; lon: number; 
           const value = s.freshSnow7dCm ?? 0;
           if (value <= 0) return null;
           return at(i, value, { tempMax: s.tempMax, tempMin: s.tempMin, wind: s.windSpeed, code: s.weatherCode });
+        })
+        .filter((x): x is NewsRow => x !== null);
+      break;
+    }
+    case "sea": {
+      // Sea-surface temperature (warmest bathing water). Per-point marine grid; inland points have
+      // no marine data (waterTemp null) and drop out, so the ranking is coastal cities only.
+      const { getMarineDirect } = await import("@/lib/forecast-server");
+      const [marine, briefs] = await Promise.all([
+        Promise.all(pts.map((p) => getMarineDirect(p.lat, p.lon).catch(() => null))),
+        getBriefsDirect(pts).catch(() => []),
+      ]);
+      rows = pool
+        .map((_, i) => {
+          const t = marine[i]?.waterTemp;
+          if (t == null) return null;
+          const b = briefs[i];
+          return at(i, t, b ? wx(b) : {});
+        })
+        .filter((x): x is NewsRow => x !== null);
+      break;
+    }
+    case "sun": {
+      // Sunshine hours today (sunniest cities) from the solar helper's daily sunshine_duration.
+      const { getSolarDirect } = await import("@/lib/forecast-server");
+      const sd = await Promise.all(pts.map((p) => getSolarDirect(p.lat, p.lon).catch(() => null)));
+      rows = pool
+        .map((_, i) => {
+          const secs = sd[i]?.days?.[0]?.sunshineSeconds;
+          if (secs == null) return null;
+          return at(i, secs / 3600, {});
+        })
+        .filter((x): x is NewsRow => x !== null);
+      break;
+    }
+    case "fire":
+    case "drought": {
+      // Fire danger (headline score) OR dry spell (days since ≥1 mm rain) — both from the fire helper.
+      const { getFireDirect } = await import("@/lib/fire-server");
+      const fd = await Promise.all(pts.map((p) => getFireDirect(p.lat, p.lon).catch(() => null)));
+      rows = pool
+        .map((_, i) => {
+          const f = fd[i];
+          if (!f) return null;
+          const value = metric === "fire" ? f.score : f.daysSinceRain;
+          if (value == null) return null;
+          return at(i, value, { temp: f.current.tempC ?? undefined, wind: f.current.windKmh ?? undefined });
         })
         .filter((x): x is NewsRow => x !== null);
       break;
