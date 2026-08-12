@@ -157,7 +157,17 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-ink-soft">{a.detail}</p>
+              {/* Clamp the detail to 2 lines. For an OFFICIAL warning `detail` is the
+                  affected-area list (a long semicolon-separated zone string, e.g.
+                  "San Francisco; North Bay Interior Valleys; …") which, since it paints
+                  LATE (after the client warnings fetch resolves post-geolocation), was
+                  a big enough late text block to become the desktop LCP candidate.
+                  Bounding it to 2 lines keeps every alert-detail element smaller than
+                  the hero temperature, so the LCP stays the early hero paint (~2.1 s);
+                  the critical warning type + severity live in the title above, and the
+                  full area text stays available on hover (title=). Derived advisories
+                  are one short sentence, so they are unaffected. */}
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft" title={a.detail}>{a.detail}</p>
             </motion.div>
           ))}
         </div>
