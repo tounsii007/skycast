@@ -14,6 +14,7 @@ import type { GeoPlace, UnitSystem } from "./types";
 import { reverseLocalizePlace } from "./geo-relocalize";
 import { detectIpLocation, IP_FALLBACK_NAME } from "./geo-ip";
 import { settleLocation } from "./location-gate";
+import { primeForecast } from "./hooks";
 import { useLocale } from "./i18n";
 
 const DEFAULT_PLACE: GeoPlace = {
@@ -223,6 +224,16 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       // and trigger extra forecast fetches. Language switches AFTER load still
       // re-localize normally (the refs are keyed by locale + coord).
       const finalPlace = await resolveFinalPlace(ip, code, ctrl.signal);
+      if (cancelled) return;
+      // Warm the forecast for the final place BEFORE revealing it, so the temperature
+      // is ready in the SAME swap (the hero's city name and its temperature appear
+      // together — no anchor temperature briefly showing under the new city). Bounded
+      // by a 2.5 s cap so a slow/rate-limited forecast never blocks the reveal: on a
+      // miss, useForecast fetches normally on reveal (busy-gate keeps the anchor).
+      await Promise.race([
+        primeForecast(finalPlace.latitude, finalPlace.longitude, finalPlace.timezone, ctrl.signal),
+        new Promise((resolve) => setTimeout(resolve, 2500)),
+      ]);
       if (cancelled) return;
       relocalizedKey.current = `${finalPlace.id}:${code}`;
       enrichedKey.current = `${finalPlace.latitude.toFixed(3)},${finalPlace.longitude.toFixed(3)}`;
