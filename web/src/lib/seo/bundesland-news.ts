@@ -72,7 +72,7 @@ export interface BundeslandTopic {
     | "IT" | "ES" | "PT" | "LU" | "FR" | "GR" | "HR" | "CH" | "LI" | "GB" | "IE" | "DK" | "MT" | "RU" | "TR"
     | "ZA" | "NA" | "BW" | "ZW"
     | "BR" | "AR" | "PE" | "MX"
-    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT";
+    | "AU" | "JP" | "IN" | "CN" | "SE" | "NO" | "FI" | "IS" | "KZ" | "ID" | "PH" | "AT" | "PK" | "TH" | "IR" | "NZ";
   /** When true the ranking spans the WHOLE country (topCitiesOf) instead of one admin1 region —
    *  for a country-level topic like Tunisia. `regionSlug` is then unused. */
   wholeCountry?: boolean;
@@ -3549,6 +3549,75 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Pakistan — whole-country AIR-QUALITY ranking (country "PK", kind aqi, en) ════
+  {
+    slug: "air-quality-pakistan", kind: "aqi", country: "PK", wholeCountry: true, regionSlug: "pakistan", regionEn: "Pakistan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Pakistan — Live AQI Ranking",
+        label: "Pakistan",
+        metaTitle: "Air quality in Pakistan — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Pakistan: the cities with the worst air right now by US AQI, from the Punjab smog belt outward, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Pakistan is in ${d.city}, at a US AQI of ${round(d.value!)}. Across the Punjab smog belt and the major cities, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Pakistan's air worst right now — Lahore and Punjab or elsewhere? Once readings arrive, this live ranking sorts Lahore, Karachi, Faisalabad, Peshawar and more by US AQI.",
+      },
+    },
+  },
+  // ══ Thailand — whole-country AIR-QUALITY ranking (country "TH", kind aqi, en) ════
+  {
+    slug: "air-quality-thailand", kind: "aqi", country: "TH", wholeCountry: true, regionSlug: "thailand", regionEn: "Thailand", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Thailand — Live AQI Ranking",
+        label: "Thailand",
+        metaTitle: "Air quality in Thailand — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Thailand: the cities with the worst air right now by US AQI, from Bangkok to the northern burning season, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Thailand is in ${d.city}, at a US AQI of ${round(d.value!)}. From Bangkok's traffic haze to the northern crop-burning season, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Thailand's air worst right now — Bangkok or the smoky north? Once readings arrive, this live ranking sorts Bangkok, Chiang Mai, Nonthaburi, Chiang Rai and more by US AQI.",
+      },
+    },
+  },
+  // ══ Iran — whole-country AIR-QUALITY ranking (country "IR", kind aqi, en+fa) ═════
+  {
+    slug: "air-quality-iran", kind: "aqi", country: "IR", wholeCountry: true, regionSlug: "iran", regionEn: "Iran", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Iran — Live AQI Ranking",
+        label: "Iran",
+        metaTitle: "Air quality in Iran — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Iran: the cities with the worst air right now by US AQI, from the Tehran basin outward, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Iran is in ${d.city}, at a US AQI of ${round(d.value!)}. From the Tehran basin to the industrial cities, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Iran's air worst right now — the Tehran basin or elsewhere? Once readings arrive, this live ranking sorts Tehran, Ahvaz, Isfahan, Karaj and more by US AQI.",
+      },
+      fa: {
+        title: "کیفیت هوا در ایران — رتبه‌بندی زنده AQI",
+        label: "ایران",
+        metaTitle: "کیفیت هوا در ایران — آلوده‌ترین شهرها به‌صورت زنده",
+        metaDesc: "رتبه‌بندی زنده کیفیت هوا برای ایران: شهرهایی که هم‌اکنون بدترین هوا را بر اساس شاخص AQI آمریکا دارند، از تهران به بیرون، به‌روزرسانی ساعت‌به‌ساعت.",
+        lead: (d) => d.city
+          ? `در حال حاضر بدترین هوای ایران در ${d.city} با شاخص AQI آمریکا برابر ${round(d.value!)} است. از حوضه تهران تا شهرهای صنعتی، این جدول زنده ${d.count} شهر آلوده‌ی کشور را برمی‌شمارد و هر ساعت به‌روز می‌شود.`
+          : "هم‌اکنون بدترین هوای ایران کجاست — حوضه تهران یا جای دیگر؟ به‌محض دریافت داده‌ها، این جدول زنده تهران، اهواز، اصفهان، کرج و شهرهای دیگر را بر اساس شاخص AQI آمریکا مرتب می‌کند.",
+      },
+    },
+  },
+  // ══ Indonesia — whole-country AIR-QUALITY ranking (country "ID", kind aqi, en) ═══
+  {
+    slug: "air-quality-indonesia", kind: "aqi", country: "ID", wholeCountry: true, regionSlug: "indonesia", regionEn: "Indonesia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Air Quality in Indonesia — Live AQI Ranking",
+        label: "Indonesia",
+        metaTitle: "Air quality in Indonesia — the most polluted cities live",
+        metaDesc: "Live air-quality ranking for Indonesia: the cities with the worst air right now by US AQI, from Jakarta to the haze of the fire season, updated hourly.",
+        lead: (d) => d.city
+          ? `Right now the worst air in Indonesia is in ${d.city}, at a US AQI of ${round(d.value!)}. From Jakarta's traffic smog to the peat-fire haze over Sumatra and Kalimantan, this live ranking lists the country's ${d.count} most polluted cities, updated hourly.`
+          : "Where is Indonesia's air worst right now — Jakarta or the fire-season haze? Once readings arrive, this live ranking sorts Jakarta, Bandung, Palembang, Pekanbaru and more by US AQI.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
@@ -3639,8 +3708,8 @@ const WC_CONTINENT: Record<string, string> = {
   LI: "europe", GB: "europe", IE: "europe", DK: "europe", MT: "europe", RU: "europe", TR: "europe",
   SE: "europe", NO: "europe", FI: "europe", IS: "europe", AT: "europe",
   CA: "americas", BR: "americas", AR: "americas", PE: "americas", MX: "americas", US: "americas",
-  IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia",
-  AU: "oceania",
+  IN: "asia", CN: "asia", JP: "asia", KZ: "asia", ID: "asia", PH: "asia", PK: "asia", TH: "asia", IR: "asia",
+  AU: "oceania", NZ: "oceania",
 };
 
 /** The Europe-wide national topic per metric (for onward rollup links). Metrics without a Europe-wide
