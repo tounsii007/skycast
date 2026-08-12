@@ -1,35 +1,299 @@
 {
-  "heatwave-tunisia": {
-    "title": "Hittegolf in Tunesië — Live temperaturen",
-    "label": "Tunesië",
-    "metaTitle": "Hittegolf in Tunesië — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Tunesië: de heetste steden van de Middellandse Zeekust tot het Saharagebied in het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste stad van Tunesië is op dit moment {city} met {value} °C. Van de Middellandse Zeekust tot de rand van de Sahara zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Tunesië — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Tunis, Sfax, Sousse en meer op temperatuur."
+  "air-quality-china": {
+    "title": "Luchtkwaliteit in China — Live AQI-klassement",
+    "label": "China",
+    "metaTitle": "Luchtkwaliteit in China — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor China: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf de Noord-Chinese Laagvlakte naar buiten toe, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in China is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van de Noord-Chinese Laagvlakte tot het industriële kerngebied zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in China nu het slechtst — op de Noord-Chinese Laagvlakte of in het industriële oosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Peking, Shanghai, Chengdu, Shijiazhuang en meer op Amerikaanse AQI."
   },
-  "heatwave-qatar": {
-    "title": "Hittegolf in Qatar — Live temperaturen",
-    "label": "Qatar",
-    "metaTitle": "Hittegolf in Qatar — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Qatar: de heetste steden op het Golfschiereiland, van Doha tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Qatar is nu {city} met {value} °C. Van Doha aan de Golfkust tot diep in het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Qatar — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Doha, Al Rayyan, Al Wakrah en meer op temperatuur."
+  "air-quality-egypt": {
+    "title": "Luchtkwaliteit in Egypte — live AQI-ranglijst",
+    "label": "Egypte",
+    "metaTitle": "Luchtkwaliteit in Egypte — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsranglijst voor Egypte: de steden met de slechtste lucht op dit moment volgens de Amerikaanse AQI, van de smog van Groot-Caïro tot de Nijldelta, elk uur bijgewerkt.",
+    "leadCity": "Op dit moment is de slechtste lucht in Egypte in {city}, met een Amerikaanse AQI van {value}. Van de smog van Groot-Caïro tot de Nijldelta toont deze live ranglijst de {count} meest vervuilde steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Egypte nu het slechtst — Groot-Caïro of de Delta? Zodra er metingen binnenkomen, sorteert deze live ranglijst Caïro, Gizeh, Alexandrië, Shubra El Kheima en meer op Amerikaanse AQI."
   },
-  "heatwave-kuwait": {
-    "title": "Hittegolf in Koeweit — Live temperaturen",
-    "label": "Koeweit",
-    "metaTitle": "Hittegolf in Koeweit — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Koeweit: de heetste steden aan de kop van de Perzische Golf, tot de heetste plekken op aarde, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Koeweit is nu {city} met {value} °C. Aan de kop van de Perzische Golf — waar de zomermetingen tot de hoogste ter wereld behoren — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Hoe meedogenloos is de hitte in Koeweit op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Koeweit-Stad, Al Ahmadi, Hawalli en meer op temperatuur."
+  "air-quality-india": {
+    "title": "Luchtkwaliteit in India — Live AQI-klassement",
+    "label": "India",
+    "metaTitle": "Luchtkwaliteit in India — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor India: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf de Indo-Gangesvlakte naar buiten toe, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in India is op dit moment in {city}, met een Amerikaanse AQI van {value}. Over de Indo-Gangesvlakte en de grote metropolen zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in India nu het slechtst — Delhi en de noordelijke vlakten of elders? Zodra de metingen binnenkomen, rangschikt dit live klassement Delhi, Mumbai, Kolkata, Kanpur en meer op Amerikaanse AQI."
   },
-  "heatwave-saudi-arabia": {
-    "title": "Hittegolf in Saoedi-Arabië — Live temperaturen",
-    "label": "Saoedi-Arabië",
-    "metaTitle": "Hittegolf in Saoedi-Arabië — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Saoedi-Arabië: de heetste steden van de Rode Zeekust dwars door de Arabische woestijn naar Riyad, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Saoedi-Arabië is nu {city} met {value} °C. Van de Rode Zeekust dwars door de Arabische woestijn tot aan Riyad zet dit live klassement de {count} heetste steden van het koninkrijk op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Saoedi-Arabië — aan de Rode Zeekust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Riyad, Jeddah, Mekka en meer op temperatuur."
+  "air-quality-indonesia": {
+    "title": "Luchtkwaliteit in Indonesië — Live AQI-klassement",
+    "label": "Indonesië",
+    "metaTitle": "Luchtkwaliteit in Indonesië — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor Indonesië: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, van Jakarta tot de nevel van het brandseizoen, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in Indonesië is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van de verkeerssmog in Jakarta tot de veenbrandnevel boven Sumatra en Kalimantan zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Indonesië nu het slechtst — in Jakarta of in de nevel van het brandseizoen? Zodra de metingen binnenkomen, rangschikt dit live klassement Jakarta, Bandung, Palembang, Pekanbaru en meer op Amerikaanse AQI."
+  },
+  "air-quality-iran": {
+    "title": "Luchtkwaliteit in Iran — Live AQI-klassement",
+    "label": "Iran",
+    "metaTitle": "Luchtkwaliteit in Iran — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor Iran: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf het bekken van Teheran naar buiten toe, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in Iran is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van het bekken van Teheran tot de industriesteden zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Iran nu het slechtst — in het bekken van Teheran of elders? Zodra de metingen binnenkomen, rangschikt dit live klassement Teheran, Ahvaz, Isfahan, Karaj en meer op Amerikaanse AQI."
+  },
+  "air-quality-mexico": {
+    "title": "Luchtkwaliteit in Mexico — live AQI-ranglijst",
+    "label": "Mexico",
+    "metaTitle": "Luchtkwaliteit in Mexico — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsranglijst voor Mexico: de steden met de slechtste lucht op dit moment volgens de Amerikaanse AQI, van de Vallei van Mexico tot de industriële Bajío, elk uur bijgewerkt.",
+    "leadCity": "Op dit moment is de slechtste lucht in Mexico in {city}, met een Amerikaanse AQI van {value}. Van de hooggelegen Vallei van Mexico tot de industriële Bajío toont deze live ranglijst de {count} meest vervuilde steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Mexico nu het slechtst — de Vallei van Mexico of de Bajío? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mexico-Stad, Toluca, Guadalajara, Monterrey en meer op Amerikaanse AQI."
+  },
+  "air-quality-pakistan": {
+    "title": "Luchtkwaliteit in Pakistan — Live AQI-klassement",
+    "label": "Pakistan",
+    "metaTitle": "Luchtkwaliteit in Pakistan — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor Pakistan: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, vanaf de smoggordel van Punjab naar buiten toe, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in Pakistan is op dit moment in {city}, met een Amerikaanse AQI van {value}. Over de smoggordel van Punjab en de grote steden zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Pakistan nu het slechtst — Lahore en Punjab of elders? Zodra de metingen binnenkomen, rangschikt dit live klassement Lahore, Karachi, Faisalabad, Peshawar en meer op Amerikaanse AQI."
+  },
+  "air-quality-thailand": {
+    "title": "Luchtkwaliteit in Thailand — Live AQI-klassement",
+    "label": "Thailand",
+    "metaTitle": "Luchtkwaliteit in Thailand — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor Thailand: de steden met nu de slechtste lucht volgens de Amerikaanse AQI, van Bangkok tot het noordelijke brandseizoen, elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in Thailand is op dit moment in {city}, met een Amerikaanse AQI van {value}. Van de verkeersnevel in Bangkok tot het noordelijke seizoen van landbouwbranden zet dit live klassement de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Thailand nu het slechtst — in Bangkok of in het rokerige noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Bangkok, Chiang Mai, Nonthaburi, Chiang Rai en meer op Amerikaanse AQI."
+  },
+  "air-quality-turkey": {
+    "title": "Luchtkwaliteit in Turkije — live AQI-ranglijst",
+    "label": "Turkije",
+    "metaTitle": "Luchtkwaliteit in Turkije — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsranglijst voor Turkije: de steden met de slechtste lucht op dit moment volgens de Amerikaanse AQI, van Istanbul tot het met kolen verwarmde binnenland, elk uur bijgewerkt.",
+    "leadCity": "Op dit moment is de slechtste lucht in Turkije in {city}, met een Amerikaanse AQI van {value}. Van de verkeersnevel van Istanbul tot het met kolen verwarmde binnenland toont deze live ranglijst de {count} meest vervuilde steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in Turkije nu het slechtst — Istanbul of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Istanbul, Ankara, Bursa, Konya en meer op Amerikaanse AQI."
+  },
+  "air-quality-usa": {
+    "title": "Luchtkwaliteit in de VS — Live AQI-klassement",
+    "label": "Verenigde Staten",
+    "metaTitle": "Luchtkwaliteit in de VS — de meest vervuilde steden live",
+    "metaDesc": "Live luchtkwaliteitsklassement voor de Verenigde Staten: de steden met nu de slechtste lucht volgens de Amerikaanse AQI — zomersmog en bosbrandrook — elk uur bijgewerkt.",
+    "leadCity": "De slechtste lucht in de VS is op dit moment in {city}, met een Amerikaanse AQI van {value}. Of het nu zomersmog of overwaaiende bosbrandrook is, dit live klassement zet de {count} meest vervuilde steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de lucht in de VS nu het slechtst — Californische smog of bosbrandrook in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Los Angeles, Fresno, Phoenix, New York en meer op Amerikaanse AQI."
+  },
+  "cold-snap-canada": {
+    "title": "Koudegolf in Canada — Live temperaturen",
+    "label": "Canada",
+    "metaTitle": "Koudegolf in Canada — de koudste steden live",
+    "metaDesc": "Live koudeklassement voor Canada: de koudste steden van de Prairies tot de noordelijke territoria, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Canada is op dit moment {city} met {value} °C. Van de winderige Prairies tot de noordelijke territoria zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Canada — op de Prairies of in het hoge noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Winnipeg, Edmonton, Regina, Yellowknife en meer op temperatuur."
+  },
+  "cold-snap-finland": {
+    "title": "Koudegolf in Finland — Live temperaturen",
+    "label": "Finland",
+    "metaTitle": "Koudegolf in Finland — de koudste plaatsen live",
+    "metaDesc": "Live koudeklassement voor Finland: de koudste plaatsen van Lapland tot het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Finland is nu {city} met {value} °C. Van de fjällen van Lapland tot de zuidkust zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Finland — in Lapland of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Sodankylä, Kuusamo, Rovaniemi, Helsinki en meer op temperatuur."
+  },
+  "cold-snap-kazakhstan": {
+    "title": "Koudegolf in Kazachstan — Live temperaturen",
+    "label": "Kazachstan",
+    "metaTitle": "Koudegolf in Kazachstan — de koudste steden live",
+    "metaDesc": "Live koudeklassement voor Kazachstan: de koudste steden op de noordelijke steppe, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Kazachstan is nu {city} met {value} °C. Over de winderige noordelijke steppe zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Kazachstan — op de noordelijke steppe of in het oosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Astana, Kostanaj, Pavlodar, Petropavl en meer op temperatuur."
+  },
+  "cold-snap-norway": {
+    "title": "Koudegolf in Noorwegen — Live temperaturen",
+    "label": "Noorwegen",
+    "metaTitle": "Koudegolf in Noorwegen — de koudste plaatsen live",
+    "metaDesc": "Live koudeklassement voor Noorwegen: de koudste plaatsen van het Finnmark-plateau en de binnenlandse valleien tot de kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Noorwegen is nu {city} met {value} °C. Van het Finnmark-plateau en de binnenlandse valleien tot de mildere kust zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Noorwegen — op het Finnmark-plateau of in de binnenlandse valleien? Zodra de metingen binnenkomen, rangschikt dit live klassement Karasjok, Røros, Lillehammer, Oslo en meer op temperatuur."
+  },
+  "cold-snap-russia": {
+    "title": "Koudegolf in Rusland — Live temperaturen",
+    "label": "Rusland",
+    "metaTitle": "Koudegolf in Rusland — de koudste steden live",
+    "metaDesc": "Live koudeklassement voor Rusland: de koudste steden van Siberië tot de Oeral, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Rusland is nu {city} met {value} °C. Van het Siberische binnenland tot de Oeral en de Europese vlakte zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Rusland — in Siberië of aan de Oeral? Zodra de metingen binnenkomen, rangschikt dit live klassement Jakoetsk, Norilsk, Novosibirsk, Omsk en meer op temperatuur."
+  },
+  "cold-snap-sweden": {
+    "title": "Koudegolf in Zweden — Live temperaturen",
+    "label": "Zweden",
+    "metaTitle": "Koudegolf in Zweden — de koudste plaatsen live",
+    "metaDesc": "Live koudeklassement voor Zweden: de koudste plaatsen van het binnenland van Norrland tot het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in Zweden is nu {city} met {value} °C. Van het binnenland van Norrland tot het zuiden zet dit live klassement de {count} koudste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in Zweden — in het binnenland van Norrland of in het noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Kiruna, Östersund, Umeå, Stockholm en meer op temperatuur."
+  },
+  "cold-snap-usa": {
+    "title": "Koudegolf in de VS — Live temperaturen",
+    "label": "Verenigde Staten",
+    "metaTitle": "Koudegolf in de VS — de koudste steden live",
+    "metaDesc": "Live koudeklassement voor de Verenigde Staten: de koudste steden van het noordelijke Middenwesten en de Northern Plains tot de Rocky Mountains, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De koudste plek in de VS is nu {city} met {value} °C. Van het noordelijke Middenwesten en de Northern Plains tot de hoge Rocky Mountains zet dit live klassement de {count} koudste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het koudst in de VS — in het noordelijke Middenwesten of in de Rocky Mountains? Zodra de metingen binnenkomen, rangschikt dit live klassement Minneapolis, Fargo, Bismarck, International Falls en meer op temperatuur."
+  },
+  "dry-spell-australia": {
+    "title": "Droge periode in Australië — live ranglijst",
+    "label": "Australië",
+    "metaTitle": "Droge periode in Australië — het langst zonder regen live",
+    "metaDesc": "Live ranglijst van droge periodes voor Australië: waar het het langst niet heeft geregend, in het binnenland en het zuiden, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode in Australië is nu bij {city}, {value} dagen sinds de laatste regen. In het verdorde binnenland en het zuiden toont deze live ranglijst de {count} plaatsen waar het het langst niet heeft geregend, elk uur bijgewerkt.",
+    "leadEmpty": "Waar heeft het in Australië het langst niet geregend — het binnenland of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Alice Springs, Adelaide, Perth, Mildura en meer op dagen sinds de laatste regen."
+  },
+  "dry-spell-spain": {
+    "title": "Droge periode in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Droge periode in Spanje — het langst zonder regen live",
+    "metaDesc": "Live ranglijst van droge periodes voor Spanje: waar het het langst niet heeft geregend, van het zuidoosten tot het binnenland, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode in Spanje is nu bij {city}, {value} dagen sinds de laatste regen. Van het dorre zuidoosten tot het binnenland toont deze live ranglijst de {count} steden waar het het langst niet heeft geregend, elk uur bijgewerkt.",
+    "leadEmpty": "Waar heeft het in Spanje het langst niet geregend — het zuidoosten of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Almería, Murcia, Alicante, Madrid en meer op dagen sinds de laatste regen."
+  },
+  "dry-spell-usa": {
+    "title": "Droge periode in de VS — live ranglijst",
+    "label": "Verenigde Staten",
+    "metaTitle": "Droge periode in de VS — het langst zonder regen live",
+    "metaDesc": "Live ranglijst van droge periodes voor de Verenigde Staten: waar het het langst niet heeft geregend, vanaf het Zuidwesten naar buiten, elk uur bijgewerkt.",
+    "leadCity": "De langste droge periode in de VS is nu bij {city}, {value} dagen sinds de laatste regen. Van het dorre Zuidwesten tot de zuidelijke Great Plains toont deze live ranglijst de {count} steden waar het het langst niet heeft geregend, elk uur bijgewerkt.",
+    "leadEmpty": "Waar heeft het in de VS het langst niet geregend — het Zuidwesten of Californië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Phoenix, Las Vegas, Los Angeles, El Paso en meer op dagen sinds de laatste regen."
+  },
+  "feels-like-egypt": {
+    "title": "Gevoelstemperatuur in Egypte — live ranglijst",
+    "label": "Egypte",
+    "metaTitle": "Gevoelstemperatuur in Egypte — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor Egypte: waar de gevoelstemperatuur op dit moment het hoogst is, langs de vochtige kust en de steden aan de Nijl, elk uur bijgewerkt.",
+    "leadCity": "Egypte voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Waar hitte en luchtvochtigheid samenkomen langs de kust en de Nijl, toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Egypte nu het heetst aan — de vochtige kust of de binnenlandse steden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Caïro, Alexandrië, Luxor, Aswan en meer op gevoelstemperatuur."
+  },
+  "feels-like-greece": {
+    "title": "Gevoelstemperatuur in Griekenland — live ranglijst",
+    "label": "Griekenland",
+    "metaTitle": "Gevoelstemperatuur in Griekenland — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor Griekenland: waar de gevoelstemperatuur op dit moment het hoogst is, van de binnenlandse vlaktes tot de eilanden, elk uur bijgewerkt.",
+    "leadCity": "Griekenland voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Waar hitte en luchtvochtigheid samenkomen, toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Griekenland nu het heetst aan — de binnenlandse vlaktes of de eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Thessaloniki, Larissa, Heraklion en meer op gevoelstemperatuur."
+  },
+  "feels-like-italy": {
+    "title": "Gevoelstemperatuur in Italië — live ranglijst",
+    "label": "Italië",
+    "metaTitle": "Gevoelstemperatuur in Italië — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor Italië: waar de gevoelstemperatuur op dit moment het hoogst is, van de Povlakte tot het zuiden, elk uur bijgewerkt.",
+    "leadCity": "Italië voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Waar hitte en luchtvochtigheid zich opstapelen — van de Povlakte tot het zuiden — toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Italië nu het heetst aan — de Povlakte of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Rome, Napels, Bologna, Palermo en meer op gevoelstemperatuur."
+  },
+  "feels-like-spain": {
+    "title": "Gevoelstemperatuur in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Gevoelstemperatuur in Spanje — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor Spanje: waar de gevoelstemperatuur op dit moment het hoogst is, van Andalusië tot de Levante, elk uur bijgewerkt.",
+    "leadCity": "Spanje voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Waar hitte en luchtvochtigheid samenkomen — van Andalusië tot de Levantekust — toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Spanje nu het heetst aan — Andalusië of de Levante? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sevilla, Córdoba, Murcia, Valencia en meer op gevoelstemperatuur."
+  },
+  "feels-like-turkey": {
+    "title": "Gevoelstemperatuur in Turkije — live ranglijst",
+    "label": "Turkije",
+    "metaTitle": "Gevoelstemperatuur in Turkije — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor Turkije: waar de gevoelstemperatuur op dit moment het hoogst is, van het zuidoosten tot de Egeïsche en de Middellandse Zeekust, elk uur bijgewerkt.",
+    "leadCity": "Turkije voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Waar hitte en de vochtige kustlucht samenkomen, toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Turkije nu het heetst aan — het zuidoosten of de Egeïsche kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Istanbul, Adana, Izmir, Şanlıurfa en meer op gevoelstemperatuur."
+  },
+  "feels-like-uae": {
+    "title": "Gevoelstemperatuur in de VAE — live ranglijst",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Gevoelstemperatuur in de VAE — waar het het heetst aanvoelt",
+    "metaDesc": "Live gevoelstemperatuurranglijst voor de Verenigde Arabische Emiraten: waar de gevoelstemperatuur op dit moment het hoogst is, nu de vochtigheid van de Golf de hitte versterkt, elk uur bijgewerkt.",
+    "leadCity": "De VAE voelt nu het heetst aan in {city}, met een gevoelstemperatuur van {value} °C. Nu de vochtige Golflucht de woestijnhitte versterkt, toont deze live ranglijst de {count} plaatsen die het heetst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt de VAE nu het heetst aan — de kust of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Dubai, Abu Dhabi, Sharjah, Al Ain en meer op gevoelstemperatuur."
+  },
+  "fire-weather-australia": {
+    "title": "Natuurbrandgevaar in Australië — live ranglijst",
+    "label": "Australië",
+    "metaTitle": "Natuurbrandgevaar in Australië — hoogste bosbrandgevaar live",
+    "metaDesc": "Live ranglijst van het brandgevaar voor Australië: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, van het binnenland tot het zuidoosten, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in Australië is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen, toont deze live ranglijst de {count} plaatsen met de gevaarlijkste weersomstandigheden voor natuurbranden, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in Australië nu het hoogst — het zuidoosten of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sydney, Adelaide, Canberra, Perth en meer op brandgevaarscore."
+  },
+  "fire-weather-greece": {
+    "title": "Natuurbrandgevaar in Griekenland — live ranglijst",
+    "label": "Griekenland",
+    "metaTitle": "Natuurbrandgevaar in Griekenland — hoogste natuurbrandgevaar live",
+    "metaDesc": "Live ranglijst van het brandgevaar voor Griekenland: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, terwijl hitte en de meltemi het landschap uitdrogen, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in Griekenland is nu bij {city}, met een brandgevaarscore van {value}. Nu de zomerhitte en de meltemi het landschap uitdrogen, toont deze live ranglijst de {count} plaatsen met de gevaarlijkste weersomstandigheden voor natuurbranden, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in Griekenland nu het hoogst — Attica of de eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Patras, Heraklion, Volos en meer op brandgevaarscore."
+  },
+  "fire-weather-portugal": {
+    "title": "Natuurbrandgevaar in Portugal — live ranglijst",
+    "label": "Portugal",
+    "metaTitle": "Natuurbrandgevaar in Portugal — hoogste natuurbrandgevaar live",
+    "metaDesc": "Live ranglijst van het brandgevaar voor Portugal: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, in het binnenland en het noorden, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in Portugal is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen in het binnenland en het noorden, toont deze live ranglijst de {count} gevaarlijkste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in Portugal nu het hoogst — het binnenland of het noorden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Lissabon, Porto, Coimbra, Vila Real en meer op brandgevaarscore."
+  },
+  "fire-weather-spain": {
+    "title": "Natuurbrandgevaar in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Natuurbrandgevaar in Spanje — hoogste natuurbrandgevaar live",
+    "metaDesc": "Live ranglijst van het brandgevaar voor Spanje: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, in het binnenland en het noordwesten, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in Spanje is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen in het binnenland en het noordwesten, toont deze live ranglijst de {count} gevaarlijkste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in Spanje nu het hoogst — het binnenland of het noordwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Ourense, Cáceres, Córdoba, Zamora en meer op brandgevaarscore."
+  },
+  "fire-weather-usa": {
+    "title": "Natuurbrandgevaar in de VS — live ranglijst",
+    "label": "Verenigde Staten",
+    "metaTitle": "Natuurbrandgevaar in de VS — hoogste natuurbrandgevaar live",
+    "metaDesc": "Live ranglijst van het brandgevaar voor de Verenigde Staten: waar de weersomstandigheden voor natuurbranden op dit moment het gevaarlijkst zijn, van Californië tot het binnenland van het Westen, elk uur bijgewerkt.",
+    "leadCity": "Het hoogste brandgevaar in de VS is nu bij {city}, met een brandgevaarscore van {value}. Nu hitte, wind en droogte samenkomen in Californië en het binnenland van het Westen, toont deze live ranglijst de {count} gevaarlijkste plaatsen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het brandgevaar in de VS nu het hoogst — Californië of het binnenland van het Westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Los Angeles, Sacramento, Phoenix, Denver en meer op brandgevaarscore."
+  },
+  "frost-germany": {
+    "title": "Vorst in Duitsland — live ranglijst",
+    "label": "Duitsland",
+    "metaTitle": "Vorst in Duitsland — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Duitsland: waar de nachtelijke minimumtemperatuur op dit moment het laagst is, van het Alpenvoorland tot de oostelijke laaglanden, elk uur bijgewerkt.",
+    "leadCity": "De strengste vorst in Duitsland vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van het Alpenvoorland tot de vorstkommen van de middelgebergten toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de vorst in Duitsland vannacht het strengst — het Alpenvoorland of de oostelijke laaglanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst München, Oberstdorf, Dresden, Cottbus en meer op nachtelijke minimumtemperatuur."
+  },
+  "frost-ireland": {
+    "title": "Vorst in Ierland — live ranglijst",
+    "label": "Ierland",
+    "metaTitle": "Vorst in Ierland — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor Ierland: waar de nachtelijke minimumtemperatuur op dit moment het laagst is, van de Midlands tot de beschutte dalen, elk uur bijgewerkt.",
+    "leadCity": "De strengste vorst in Ierland vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van de vorstgevoelige Midlands tot beschutte binnenlandse laagtes toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de vorst in Ierland vannacht het strengst — de Midlands of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athlone, Mullingar, Birr, Kilkenny en meer op nachtelijke minimumtemperatuur."
+  },
+  "frost-uk": {
+    "title": "Vorst in het VK — live ranglijst",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Vorst in het VK — de koudste nachten live",
+    "metaDesc": "Live vorstranglijst voor het Verenigd Koninkrijk: waar de nachtelijke minimumtemperatuur op dit moment het laagst is, van de Schotse glens zuidwaarts, elk uur bijgewerkt.",
+    "leadCity": "De strengste vorst in het VK vannacht is bij {city}, waar het minimum tot {value} °C zakt. Van de vorstgevoelige Schotse glens tot beschutte binnenlandse laagtes toont deze live ranglijst de {count} koudste plekken van de nacht, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de vorst in het VK vannacht het strengst — de Schotse glens of het binnenland van Engeland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Aviemore, Braemar, Shawbury, Benson en meer op nachtelijke minimumtemperatuur."
+  },
+  "heatwave-algeria": {
+    "title": "Hittegolf in Algerije — Live temperaturen",
+    "label": "Algerije",
+    "metaTitle": "Hittegolf in Algerije — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Algerije: de heetste steden van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Algerije is nu {city} met {value} °C. Van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Algerije — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Algiers, Oran, Constantine, Ouargla en meer op temperatuur."
+  },
+  "heatwave-argentina": {
+    "title": "Hittegolf in Argentinië — Live temperaturen",
+    "label": "Argentinië",
+    "metaTitle": "Hittegolf in Argentinië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Argentinië: de heetste steden van de noordelijke Chaco tot de Pampa, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Argentinië is nu {city} met {value} °C. Van de noordelijke Chaco-vlakten tot de Pampa en Cuyo zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Argentinië — in de noordelijke Chaco of op de Pampa? Zodra de metingen binnenkomen, rangschikt dit live klassement Buenos Aires, Córdoba, Rosario, Santiago del Estero en meer op temperatuur."
+  },
+  "heatwave-australia": {
+    "title": "Hittegolf in Australië — Live temperaturen",
+    "label": "Australië",
+    "metaTitle": "Hittegolf in Australië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Australië: de heetste steden en plaatsen van de outback in het binnenland tot de kusthoofdsteden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Australië is nu {city} met {value} °C. Van de dorre outback in het binnenland tot de hoofdsteden aan de kust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Australië — in de outback of aan de kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Sydney, Melbourne, Perth, Adelaide en meer op temperatuur."
   },
   "heatwave-bahrain": {
     "title": "Hittegolf in Bahrein — Live temperaturen",
@@ -39,13 +303,53 @@
     "leadCity": "De heetste plek in Bahrein is nu {city} met {value} °C. Over het lage Golfeiland — waar de vochtigheid de hitte extra laat bijten — zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Hoe intens is de hitte in Bahrein op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Manama, Riffa, Muharraq en meer op temperatuur."
   },
-  "heatwave-morocco": {
-    "title": "Hittegolf in Marokko — Live temperaturen",
-    "label": "Marokko",
-    "metaTitle": "Hittegolf in Marokko — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Marokko: de heetste steden van de Atlantische kust over de Atlas tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Marokko is nu {city} met {value} °C. Van de Atlantische kust over de Atlasgebergten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Marokko — aan de Atlantische kust of op de pre-Sahara-vlakten? Zodra de metingen binnenkomen, rangschikt dit live klassement Marrakech, Casablanca, Fez en meer op temperatuur."
+  "heatwave-botswana": {
+    "title": "Hittegolf in Botswana — Live temperaturen",
+    "label": "Botswana",
+    "metaTitle": "Hittegolf in Botswana — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Botswana: de heetste plaatsen in de Kalahari en langs de rand van de Okavango, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Botswana is nu {city} met {value} °C. Over de zanden van de Kalahari en langs de rand van de Okavango zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Botswana — in de Kalahari of in het noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Gaborone, Francistown, Maun en meer op temperatuur."
+  },
+  "heatwave-brazil": {
+    "title": "Hittegolf in Brazilië — Live temperaturen",
+    "label": "Brazilië",
+    "metaTitle": "Hittegolf in Brazilië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Brazilië: de heetste steden van de sertão in het noordoosten tot het Centraal-Westen, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Brazilië is nu {city} met {value} °C. Van de halfdroge sertão in het noordoosten tot het plateau van het Centraal-Westen zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Brazilië — in de noordoostelijke sertão of in het Centraal-Westen? Zodra de metingen binnenkomen, rangschikt dit live klassement São Paulo, Rio de Janeiro, Cuiabá, Teresina en meer op temperatuur."
+  },
+  "heatwave-canada": {
+    "title": "Hittegolf in Canada — Live temperaturen",
+    "label": "Canada",
+    "metaTitle": "Hittegolf in Canada — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Canada: de heetste steden van de zuidelijke Prairies via Ontario tot het binnenland van Brits-Columbia, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Canada is op dit moment {city} met {value} °C. Van de zuidelijke Prairies via Ontario tot de Okanaganvallei in Brits-Columbia zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Canada — op de Prairies of in het binnenland van Brits-Columbia? Zodra de metingen binnenkomen, rangschikt dit live klassement Toronto, Montreal, Winnipeg, Kelowna en meer op temperatuur."
+  },
+  "heatwave-china": {
+    "title": "Hittegolf in China — Live temperaturen",
+    "label": "China",
+    "metaTitle": "Hittegolf in China — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor China: de heetste steden van de 'ovensteden' in het Yangtze-bekken tot de Turpan-laagte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in China is nu {city} met {value} °C. Van de 'ovensteden' in het Yangtze-bekken tot de Turpan-laagte in Xinjiang zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in China — in het Yangtze-bekken of in de woestijn van Xinjiang? Zodra de metingen binnenkomen, rangschikt dit live klassement Chongqing, Wuhan, Xi'an, Turpan en meer op temperatuur."
+  },
+  "heatwave-croatia": {
+    "title": "Hittegolf in Kroatië — Live temperaturen",
+    "label": "Kroatië",
+    "metaTitle": "Hittegolf in Kroatië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Kroatië: de heetste steden van de Pannonische vlakte van Slavonië tot de Dalmatische kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Kroatië is nu {city} met {value} °C. Van de Pannonische vlakte van Slavonië tot de Dalmatische kust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Kroatië — in het Slavonische binnenland of aan de Dalmatische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Zagreb, Split, Osijek en meer op temperatuur."
+  },
+  "heatwave-denmark": {
+    "title": "Hittegolf in Denemarken — Live temperaturen",
+    "label": "Denemarken",
+    "metaTitle": "Hittegolf in Denemarken — de warmste steden live",
+    "metaDesc": "Live warmteklassement voor Denemarken: de warmste steden van het schiereiland Jutland tot Seeland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De warmste plek in Denemarken is nu {city} met {value} °C. Van het schiereiland Jutland via Funen tot Seeland zet dit live klassement de {count} warmste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het warmst in Denemarken — op Jutland of op Seeland? Zodra de metingen binnenkomen, rangschikt dit live klassement Kopenhagen, Aarhus, Odense, Aalborg en meer op temperatuur."
   },
   "heatwave-egypt": {
     "title": "Hittegolf in Egypte — Live temperaturen",
@@ -54,70 +358,6 @@
     "metaDesc": "Live hitteklassement voor Egypte: de heetste steden langs de Nijl en door de woestijn, van Caïro tot Aswan, gerangschikt op temperatuur en elk uur bijgewerkt.",
     "leadCity": "De heetste plek in Egypte is nu {city} met {value} °C. Langs de Nijl en door de omringende woestijn, van Caïro tot Aswan in het zuiden, zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Egypte — in de Nijldelta of in de zuidelijke woestijn? Zodra de metingen binnenkomen, rangschikt dit live klassement Caïro, Gizeh, Luxor, Aswan en meer op temperatuur."
-  },
-  "heatwave-italy": {
-    "title": "Hittegolf in Italië — Live temperaturen",
-    "label": "Italië",
-    "metaTitle": "Hittegolf in Italië — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Italië: de heetste steden van de Povlakte tot Sicilië en Sardinië, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Italië is nu {city} met {value} °C. Van de drukkende Povlakte tot Sicilië en Sardinië zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Italië — in de Povlakte of op de zuidelijke eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Rome, Milaan, Napels, Palermo en meer op temperatuur."
-  },
-  "heatwave-spain": {
-    "title": "Hittegolf in Spanje — Live temperaturen",
-    "label": "Spanje",
-    "metaTitle": "Hittegolf in Spanje — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Spanje: de heetste steden van het dal van de Guadalquivir in Andalusië tot de centrale meseta, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Spanje is nu {city} met {value} °C. Van het dal van de Guadalquivir in Andalusië — een van de heetste uithoeken van Europa — tot de centrale meseta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Spanje — in het dal van de Guadalquivir in Andalusië of op de centrale hoogvlakte? Zodra de metingen binnenkomen, rangschikt dit live klassement Sevilla, Córdoba, Madrid en meer op temperatuur."
-  },
-  "heatwave-portugal": {
-    "title": "Hittegolf in Portugal — Live temperaturen",
-    "label": "Portugal",
-    "metaTitle": "Hittegolf in Portugal — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Portugal: de heetste steden van de Alentejo-vlakten tot de Algarve en het binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Portugal is nu {city} met {value} °C. Van de gloeiende Alentejo-vlakten tot de Algarve en het binnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Portugal — in het Alentejo-binnenland of in de Algarve? Zodra de metingen binnenkomen, rangschikt dit live klassement Lissabon, Évora, Beja, Faro en meer op temperatuur."
-  },
-  "heatwave-luxembourg": {
-    "title": "Hittegolf in Luxemburg — Live temperaturen",
-    "label": "Luxemburg",
-    "metaTitle": "Hittegolf in Luxemburg — de heetste plaatsen live",
-    "metaDesc": "Live hitteklassement voor Luxemburg: de heetste plaatsen van het Moezeldal tot de hoofdstad en de Éislek, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Luxemburg is nu {city} met {value} °C. Van het beschutte Moezeldal tot de hoofdstad en het Éislek-heuvelland zet dit live klassement de {count} heetste plaatsen van het groothertogdom op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Luxemburg — in het Moezeldal of in de hoofdstad? Zodra de metingen binnenkomen, rangschikt dit live klassement Luxemburg-Stad, Esch-sur-Alzette, Differdange en meer op temperatuur."
-  },
-  "heatwave-uae": {
-    "title": "Hittegolf in de Verenigde Arabische Emiraten — Live temperaturen",
-    "label": "Verenigde Arabische Emiraten",
-    "metaTitle": "Hittegolf in de Verenigde Arabische Emiraten — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor de Verenigde Arabische Emiraten: de heetste steden van de Golfkust tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in de Verenigde Arabische Emiraten is nu {city} met {value} °C. Van de vochtige Golfkust tot het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in de Emiraten — aan de vochtige kust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Dubai, Abu Dhabi, Sharjah, Al Ain en meer op temperatuur."
-  },
-  "heatwave-oman": {
-    "title": "Hittegolf in Oman — Live temperaturen",
-    "label": "Oman",
-    "metaTitle": "Hittegolf in Oman — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Oman: de heetste steden van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Oman is nu {city} met {value} °C. Van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Oman — aan de kust of in de binnenlandse woestijn? Zodra de metingen binnenkomen, rangschikt dit live klassement Muscat, Seeb, Salalah, Sohar en meer op temperatuur."
-  },
-  "heatwave-iraq": {
-    "title": "Hittegolf in Irak — Live temperaturen",
-    "label": "Irak",
-    "metaTitle": "Hittegolf in Irak — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Irak: de heetste steden op de Mesopotamische vlakte, van Bagdad tot Basra — tot de heetste op aarde — gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Irak is nu {city} met {value} °C. Op de Mesopotamische vlakte tussen de Tigris en de Eufraat — waar Basra tot de heetste steden ter wereld behoort — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Irak — in Bagdad of op de zuidelijke vlakten rond Basra? Zodra de metingen binnenkomen, rangschikt dit live klassement Bagdad, Basra, Mosul en meer op temperatuur."
-  },
-  "heatwave-algeria": {
-    "title": "Hittegolf in Algerije — Live temperaturen",
-    "label": "Algerije",
-    "metaTitle": "Hittegolf in Algerije — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Algerije: de heetste steden van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Algerije is nu {city} met {value} °C. Van de Middellandse Zeekust over de hoogvlakten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Algerije — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Algiers, Oran, Constantine, Ouargla en meer op temperatuur."
   },
   "heatwave-france": {
     "title": "Hittegolf in Frankrijk — Live temperaturen",
@@ -135,13 +375,197 @@
     "leadCity": "De heetste plek in Griekenland is nu {city} met {value} °C. Van de binnenlandse vlakte van Thessalië tot de Egeïsche eilanden en Kreta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Griekenland — op de binnenlandse vlakten of op de Egeïsche eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Athene, Thessaloniki, Larissa en meer op temperatuur."
   },
-  "heatwave-croatia": {
-    "title": "Hittegolf in Kroatië — Live temperaturen",
-    "label": "Kroatië",
-    "metaTitle": "Hittegolf in Kroatië — de heetste steden live",
-    "metaDesc": "Live hitteklassement voor Kroatië: de heetste steden van de Pannonische vlakte van Slavonië tot de Dalmatische kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
-    "leadCity": "De heetste plek in Kroatië is nu {city} met {value} °C. Van de Pannonische vlakte van Slavonië tot de Dalmatische kust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
-    "leadEmpty": "Waar is het nu het heetst in Kroatië — in het Slavonische binnenland of aan de Dalmatische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Zagreb, Split, Osijek en meer op temperatuur."
+  "heatwave-india": {
+    "title": "Hittegolf in India — Live temperaturen",
+    "label": "India",
+    "metaTitle": "Hittegolf in India — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor India: de heetste steden van het droge noordwesten van Rajasthan tot de Indo-Gangesvlakte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in India is nu {city} met {value} °C. Van het droge noordwesten van Rajasthan tot de Indo-Gangesvlakte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in India — in de woestijn van Rajasthan of op de centrale vlakten? Zodra de metingen binnenkomen, rangschikt dit live klassement Delhi, Jaipur, Nagpur, Hyderabad en meer op temperatuur."
+  },
+  "heatwave-indonesia": {
+    "title": "Hittegolf in Indonesië — live temperaturen",
+    "label": "Indonesië",
+    "metaTitle": "Hittegolf in Indonesië — de heetste steden live",
+    "metaDesc": "Live hitteranglijst voor Indonesië: de heetste steden over Java, Sumatra en de archipel, gesorteerd op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Indonesië is nu {city} met {value} °C. Over Java, Sumatra en de rest van de archipel toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Indonesië nu het heetst — Java of Sumatra? Zodra er metingen binnenkomen, sorteert deze live ranglijst Jakarta, Surabaya, Semarang, Medan en meer op temperatuur."
+  },
+  "heatwave-iran": {
+    "title": "Hittegolf in Iran — live temperaturen",
+    "label": "Iran",
+    "metaTitle": "Hittegolf in Iran — de heetste steden live",
+    "metaDesc": "Live hitteranglijst voor Iran: de heetste steden van de Khuzestan-vlakte tot de zuidelijke woestijnen, gesorteerd op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Iran is nu {city} met {value} °C. Van de Khuzestan-vlakte — een van de heetste plekken op aarde — tot de zuidelijke woestijnen toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Iran nu het heetst — Khuzestan of de zuidelijke woestijnen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Ahvaz, Bandar Abbas, Zahedan, Teheran en meer op temperatuur."
+  },
+  "heatwave-iraq": {
+    "title": "Hittegolf in Irak — Live temperaturen",
+    "label": "Irak",
+    "metaTitle": "Hittegolf in Irak — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Irak: de heetste steden op de Mesopotamische vlakte, van Bagdad tot Basra — tot de heetste op aarde — gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Irak is nu {city} met {value} °C. Op de Mesopotamische vlakte tussen de Tigris en de Eufraat — waar Basra tot de heetste steden ter wereld behoort — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Irak — in Bagdad of op de zuidelijke vlakten rond Basra? Zodra de metingen binnenkomen, rangschikt dit live klassement Bagdad, Basra, Mosul en meer op temperatuur."
+  },
+  "heatwave-ireland": {
+    "title": "Hittegolf in Ierland — Live temperaturen",
+    "label": "Ierland",
+    "metaTitle": "Hittegolf in Ierland — de warmste steden live",
+    "metaDesc": "Live warmteklassement voor Ierland: de warmste steden en plaatsen van het beschutte middenland tot het zuidoosten, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De warmste plek in Ierland is nu {city} met {value} °C. Van het beschutte middenland tot het zonnigere zuidoosten zet dit live klassement de {count} warmste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het warmst in Ierland — in het middenland of in het zuidoosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Dublin, Cork, Limerick, Kilkenny en meer op temperatuur."
+  },
+  "heatwave-italy": {
+    "title": "Hittegolf in Italië — Live temperaturen",
+    "label": "Italië",
+    "metaTitle": "Hittegolf in Italië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Italië: de heetste steden van de Povlakte tot Sicilië en Sardinië, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Italië is nu {city} met {value} °C. Van de drukkende Povlakte tot Sicilië en Sardinië zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Italië — in de Povlakte of op de zuidelijke eilanden? Zodra de metingen binnenkomen, rangschikt dit live klassement Rome, Milaan, Napels, Palermo en meer op temperatuur."
+  },
+  "heatwave-japan": {
+    "title": "Hittegolf in Japan — Live temperaturen",
+    "label": "Japan",
+    "metaTitle": "Hittegolf in Japan — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Japan: de heetste steden van de binnenlandse bekkens van Honshu tot de Kanto-vlakte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Japan is nu {city} met {value} °C. Van de bloedhete binnenlandse bekkens van Honshu tot de Kanto-vlakte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Japan — in de binnenlandse bekkens of op de Kanto-vlakte? Zodra de metingen binnenkomen, rangschikt dit live klassement Tokio, Osaka, Nagoya, Kumagaya en meer op temperatuur."
+  },
+  "heatwave-kuwait": {
+    "title": "Hittegolf in Koeweit — Live temperaturen",
+    "label": "Koeweit",
+    "metaTitle": "Hittegolf in Koeweit — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Koeweit: de heetste steden aan de kop van de Perzische Golf, tot de heetste plekken op aarde, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Koeweit is nu {city} met {value} °C. Aan de kop van de Perzische Golf — waar de zomermetingen tot de hoogste ter wereld behoren — zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe meedogenloos is de hitte in Koeweit op dit moment? Zodra de metingen binnenkomen, rangschikt dit live klassement Koeweit-Stad, Al Ahmadi, Hawalli en meer op temperatuur."
+  },
+  "heatwave-liechtenstein": {
+    "title": "Hittegolf in Liechtenstein — Live temperaturen",
+    "label": "Liechtenstein",
+    "metaTitle": "Hittegolf in Liechtenstein — Live temperaturen",
+    "metaDesc": "Live hitteoverzicht voor Liechtenstein: hoe warm het wordt in het Alpine Rijndal, van Vaduz tot Schaan, elk uur bijgewerkt.",
+    "leadCity": "De warmste plek in Liechtenstein is nu {city} met {value} °C. In het beschutte Alpine Rijndal volgt dit live klassement de {count} warmste plaatsen van het vorstendom, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe warm wordt het in het Alpine Rijndal van Liechtenstein? Zodra de metingen binnenkomen, rangschikt dit live klassement Vaduz, Schaan, Triesen en meer op temperatuur."
+  },
+  "heatwave-luxembourg": {
+    "title": "Hittegolf in Luxemburg — Live temperaturen",
+    "label": "Luxemburg",
+    "metaTitle": "Hittegolf in Luxemburg — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Luxemburg: de heetste plaatsen van het Moezeldal tot de hoofdstad en de Éislek, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Luxemburg is nu {city} met {value} °C. Van het beschutte Moezeldal tot de hoofdstad en het Éislek-heuvelland zet dit live klassement de {count} heetste plaatsen van het groothertogdom op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Luxemburg — in het Moezeldal of in de hoofdstad? Zodra de metingen binnenkomen, rangschikt dit live klassement Luxemburg-Stad, Esch-sur-Alzette, Differdange en meer op temperatuur."
+  },
+  "heatwave-malta": {
+    "title": "Hittegolf in Malta — Live temperaturen",
+    "label": "Malta",
+    "metaTitle": "Hittegolf in Malta — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Malta: de heetste plaatsen op de eilanden wanneer de sirocco opsteekt, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Malta is nu {city} met {value} °C. Over de door de zon geblakerde eilanden — vooral wanneer de sirocco vanuit Afrika opsteekt — zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe heet is het nu in Malta, met de sirocco vanaf zee? Zodra de metingen binnenkomen, rangschikt dit live klassement Valletta, Birkirkara, Mosta, Sliema en meer op temperatuur."
+  },
+  "heatwave-mexico": {
+    "title": "Hittegolf in Mexico — Live temperaturen",
+    "label": "Mexico",
+    "metaTitle": "Hittegolf in Mexico — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Mexico: de heetste steden van de Sonorawoestijn in het noorden tot de Balsas-laagte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Mexico is nu {city} met {value} °C. Van de Sonorawoestijn in het noorden tot de Balsas-laagte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Mexico — in de noordelijke woestijnen of in de laaglanden aan de Grote Oceaan? Zodra de metingen binnenkomen, rangschikt dit live klassement Mexico-Stad, Guadalajara, Monterrey, Mexicali en meer op temperatuur."
+  },
+  "heatwave-morocco": {
+    "title": "Hittegolf in Marokko — Live temperaturen",
+    "label": "Marokko",
+    "metaTitle": "Hittegolf in Marokko — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Marokko: de heetste steden van de Atlantische kust over de Atlas tot het Saharazuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Marokko is nu {city} met {value} °C. Van de Atlantische kust over de Atlasgebergten tot het Saharazuiden zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Marokko — aan de Atlantische kust of op de pre-Sahara-vlakten? Zodra de metingen binnenkomen, rangschikt dit live klassement Marrakech, Casablanca, Fez en meer op temperatuur."
+  },
+  "heatwave-namibia": {
+    "title": "Hittegolf in Namibië — Live temperaturen",
+    "label": "Namibië",
+    "metaTitle": "Hittegolf in Namibië — de heetste plaatsen live",
+    "metaDesc": "Live hitteklassement voor Namibië: de heetste plaatsen van de Namibwoestijn aan de kust tot het Kalahari-binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Namibië is nu {city} met {value} °C. Tussen de Namibwoestijn aan de Atlantische Oceaan en het Kalahari-binnenland zet dit live klassement de {count} heetste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Namibië — aan de woestijnkust of in het Kalahari-binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Windhoek, Walvisbaai, Oshakati en meer op temperatuur."
+  },
+  "heatwave-oman": {
+    "title": "Hittegolf in Oman — Live temperaturen",
+    "label": "Oman",
+    "metaTitle": "Hittegolf in Oman — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Oman: de heetste steden van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Oman is nu {city} met {value} °C. Van de Batinah-kust tot de binnenlandse woestijn en het Hajargebergte zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Oman — aan de kust of in de binnenlandse woestijn? Zodra de metingen binnenkomen, rangschikt dit live klassement Muscat, Seeb, Salalah, Sohar en meer op temperatuur."
+  },
+  "heatwave-pakistan": {
+    "title": "Hittegolf in Pakistan — live temperaturen",
+    "label": "Pakistan",
+    "metaTitle": "Hittegolf in Pakistan — de heetste steden live",
+    "metaDesc": "Live hitteranglijst voor Pakistan: de heetste steden van de Sindh-vlakte tot zuidelijk Punjab, gesorteerd op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Pakistan is nu {city} met {value} °C. Van de Sindh-vlakte — met enkele van de hoogste metingen op aarde — tot zuidelijk Punjab toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Pakistan nu het heetst — Sindh of zuidelijk Punjab? Zodra er metingen binnenkomen, sorteert deze live ranglijst Jacobabad, Sibi, Multan, Karachi en meer op temperatuur."
+  },
+  "heatwave-peru": {
+    "title": "Hittegolf in Peru — Live temperaturen",
+    "label": "Peru",
+    "metaTitle": "Hittegolf in Peru — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Peru: de heetste steden van de noordelijke woestijnkust tot de Amazoneselva, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Peru is nu {city} met {value} °C. Van de noordelijke woestijnkust tot de Amazoneselva zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Peru — aan de noordkust of in het Amazonegebied? Zodra de metingen binnenkomen, rangschikt dit live klassement Lima, Piura, Trujillo, Iquitos en meer op temperatuur."
+  },
+  "heatwave-philippines": {
+    "title": "Hittegolf in de Filipijnen — live temperaturen",
+    "label": "Filipijnen",
+    "metaTitle": "Hittegolf in de Filipijnen — de heetste steden live",
+    "metaDesc": "Live hitteranglijst voor de Filipijnen: de heetste steden over Luzon, de Visayas en Mindanao, gesorteerd op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in de Filipijnen is nu {city} met {value} °C. Over de centrale vlaktes van Luzon, de Visayas en Mindanao toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in de Filipijnen nu het heetst — de vlaktes van Luzon of Mindanao? Zodra er metingen binnenkomen, sorteert deze live ranglijst Manila, Tuguegarao, Cebu, Davao en meer op temperatuur."
+  },
+  "heatwave-portugal": {
+    "title": "Hittegolf in Portugal — Live temperaturen",
+    "label": "Portugal",
+    "metaTitle": "Hittegolf in Portugal — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Portugal: de heetste steden van de Alentejo-vlakten tot de Algarve en het binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Portugal is nu {city} met {value} °C. Van de gloeiende Alentejo-vlakten tot de Algarve en het binnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Portugal — in het Alentejo-binnenland of in de Algarve? Zodra de metingen binnenkomen, rangschikt dit live klassement Lissabon, Évora, Beja, Faro en meer op temperatuur."
+  },
+  "heatwave-qatar": {
+    "title": "Hittegolf in Qatar — Live temperaturen",
+    "label": "Qatar",
+    "metaTitle": "Hittegolf in Qatar — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Qatar: de heetste steden op het Golfschiereiland, van Doha tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Qatar is nu {city} met {value} °C. Van Doha aan de Golfkust tot diep in het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Qatar — aan de vochtige Golfkust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Doha, Al Rayyan, Al Wakrah en meer op temperatuur."
+  },
+  "heatwave-russia": {
+    "title": "Hittegolf in Rusland — Live temperaturen",
+    "label": "Rusland",
+    "metaTitle": "Hittegolf in Rusland — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Rusland: de heetste steden van de zuidelijke steppe langs de Wolga en de Don tot het binnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Rusland is nu {city} met {value} °C. Van de zuidelijke steppe langs de Wolga en de Don tot het continentale binnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Rusland — op de zuidelijke steppe of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Moskou, Wolgograd, Rostov aan de Don, Astrachan en meer op temperatuur."
+  },
+  "heatwave-saudi-arabia": {
+    "title": "Hittegolf in Saoedi-Arabië — Live temperaturen",
+    "label": "Saoedi-Arabië",
+    "metaTitle": "Hittegolf in Saoedi-Arabië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Saoedi-Arabië: de heetste steden van de Rode Zeekust dwars door de Arabische woestijn naar Riyad, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Saoedi-Arabië is nu {city} met {value} °C. Van de Rode Zeekust dwars door de Arabische woestijn tot aan Riyad zet dit live klassement de {count} heetste steden van het koninkrijk op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Saoedi-Arabië — aan de Rode Zeekust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Riyad, Jeddah, Mekka en meer op temperatuur."
+  },
+  "heatwave-south-africa": {
+    "title": "Hittegolf in Zuid-Afrika — Live temperaturen",
+    "label": "Zuid-Afrika",
+    "metaTitle": "Hittegolf in Zuid-Afrika — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Zuid-Afrika: de heetste steden van de Noord-Kaap en het Limpopo-lowveld tot de Highveld, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Zuid-Afrika is nu {city} met {value} °C. Van de Noord-Kaap en het Limpopo-lowveld tot het Highveld-plateau zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Zuid-Afrika — in de Noord-Kaap of in het Limpopo-lowveld? Zodra de metingen binnenkomen, rangschikt dit live klassement Johannesburg, Pretoria, Durban, Polokwane en meer op temperatuur."
+  },
+  "heatwave-spain": {
+    "title": "Hittegolf in Spanje — Live temperaturen",
+    "label": "Spanje",
+    "metaTitle": "Hittegolf in Spanje — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Spanje: de heetste steden van het dal van de Guadalquivir in Andalusië tot de centrale meseta, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Spanje is nu {city} met {value} °C. Van het dal van de Guadalquivir in Andalusië — een van de heetste uithoeken van Europa — tot de centrale meseta zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Spanje — in het dal van de Guadalquivir in Andalusië of op de centrale hoogvlakte? Zodra de metingen binnenkomen, rangschikt dit live klassement Sevilla, Córdoba, Madrid en meer op temperatuur."
   },
   "heatwave-switzerland": {
     "title": "Hittegolf in Zwitserland — Live temperaturen",
@@ -151,12 +575,476 @@
     "leadCity": "De heetste plek in Zwitserland is nu {city} met {value} °C. Van het zonovergoten Ticino ten zuiden van de Alpen tot de Rhône- en Rijndalen zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
     "leadEmpty": "Waar is het nu het heetst in Zwitserland — in Ticino ten zuiden van de Alpen of in het Rhônedal? Zodra de metingen binnenkomen, rangschikt dit live klassement Genève, Zürich, Bazel, Lugano en meer op temperatuur."
   },
-  "heatwave-liechtenstein": {
-    "title": "Hittegolf in Liechtenstein — Live temperaturen",
-    "label": "Liechtenstein",
-    "metaTitle": "Hittegolf in Liechtenstein — Live temperaturen",
-    "metaDesc": "Live hitteoverzicht voor Liechtenstein: hoe warm het wordt in het Alpine Rijndal, van Vaduz tot Schaan, elk uur bijgewerkt.",
-    "leadCity": "De warmste plek in Liechtenstein is nu {city} met {value} °C. In het beschutte Alpine Rijndal volgt dit live klassement de {count} warmste plaatsen van het vorstendom, elk uur bijgewerkt.",
-    "leadEmpty": "Hoe warm wordt het in het Alpine Rijndal van Liechtenstein? Zodra de metingen binnenkomen, rangschikt dit live klassement Vaduz, Schaan, Triesen en meer op temperatuur."
+  "heatwave-thailand": {
+    "title": "Hittegolf in Thailand — live temperaturen",
+    "label": "Thailand",
+    "metaTitle": "Hittegolf in Thailand — de heetste steden live",
+    "metaDesc": "Live hitteranglijst voor Thailand: de heetste steden van de centrale vlakte tot het noorden, gesorteerd op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Thailand is nu {city} met {value} °C. Van de centrale vlakte tot de noordelijke valleien toont deze live ranglijst de {count} heetste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Thailand nu het heetst — de centrale vlakte of het noorden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Bangkok, Nakhon Ratchasima, Udon Thani, Lampang en meer op temperatuur."
+  },
+  "heatwave-tunisia": {
+    "title": "Hittegolf in Tunesië — Live temperaturen",
+    "label": "Tunesië",
+    "metaTitle": "Hittegolf in Tunesië — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Tunesië: de heetste steden van de Middellandse Zeekust tot het Saharagebied in het zuiden, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste stad van Tunesië is op dit moment {city} met {value} °C. Van de Middellandse Zeekust tot de rand van de Sahara zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Tunesië — aan de kust of in het Saharazuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Tunis, Sfax, Sousse en meer op temperatuur."
+  },
+  "heatwave-turkey": {
+    "title": "Hittegolf in Turkije — Live temperaturen",
+    "label": "Turkije",
+    "metaTitle": "Hittegolf in Turkije — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Turkije: de heetste steden van het bekken van Zuidoost-Anatolië tot de Egeïsche kust, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Turkije is nu {city} met {value} °C. Van het bekken van Zuidoost-Anatolië tot de Egeïsche en Middellandse Zeekust zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Turkije — in het zuidoosten of aan de Egeïsche kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Istanbul, Ankara, Izmir, Şanlıurfa en meer op temperatuur."
+  },
+  "heatwave-uae": {
+    "title": "Hittegolf in de Verenigde Arabische Emiraten — Live temperaturen",
+    "label": "Verenigde Arabische Emiraten",
+    "metaTitle": "Hittegolf in de Verenigde Arabische Emiraten — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor de Verenigde Arabische Emiraten: de heetste steden van de Golfkust tot het woestijnbinnenland, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in de Verenigde Arabische Emiraten is nu {city} met {value} °C. Van de vochtige Golfkust tot het woestijnbinnenland zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in de Emiraten — aan de vochtige kust of in het woestijnbinnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Dubai, Abu Dhabi, Sharjah, Al Ain en meer op temperatuur."
+  },
+  "heatwave-uk": {
+    "title": "Hittegolf in het Verenigd Koninkrijk — Live temperaturen",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Hittegolf in het Verenigd Koninkrijk — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor het Verenigd Koninkrijk: de heetste steden vanaf het zuidoosten van Engeland noordwaarts, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in het Verenigd Koninkrijk is nu {city} met {value} °C. Vanaf het zuidoosten van Engeland — waar de Britse hitte piekt — noordwaarts door het land zet dit live klassement de {count} heetste steden op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in het Verenigd Koninkrijk — in het zuidoosten of in de Midlands? Zodra de metingen binnenkomen, rangschikt dit live klassement Londen, Birmingham, Manchester, Cardiff en meer op temperatuur."
+  },
+  "heatwave-usa": {
+    "title": "Hittegolf in de VS — Live temperaturen",
+    "label": "Verenigde Staten",
+    "metaTitle": "Hittegolf in de VS — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor de Verenigde Staten: de heetste steden van het woestijnzuidwesten tot de zuidelijke Great Plains, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in de VS is nu {city} met {value} °C. Van het woestijnzuidwesten en Death Valley tot de zuidelijke Great Plains zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in de VS — in het woestijnzuidwesten of op de zuidelijke Great Plains? Zodra de metingen binnenkomen, rangschikt dit live klassement Phoenix, Las Vegas, Dallas, Sacramento en meer op temperatuur."
+  },
+  "heatwave-zimbabwe": {
+    "title": "Hittegolf in Zimbabwe — Live temperaturen",
+    "label": "Zimbabwe",
+    "metaTitle": "Hittegolf in Zimbabwe — de heetste steden live",
+    "metaDesc": "Live hitteklassement voor Zimbabwe: de heetste steden van het lowveld in het Zambezidal tot de Highveld, gerangschikt op temperatuur en elk uur bijgewerkt.",
+    "leadCity": "De heetste plek in Zimbabwe is nu {city} met {value} °C. Van het Zambezidal en het zuidelijke lowveld tot de Highveld zet dit live klassement de {count} heetste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het nu het heetst in Zimbabwe — in het lowveld van de Zambezi of op de Highveld? Zodra de metingen binnenkomen, rangschikt dit live klassement Harare, Bulawayo, Mutare en meer op temperatuur."
+  },
+  "heavy-rain-brazil": {
+    "title": "Zware regen in Brazilië — Live tracker",
+    "label": "Brazilië",
+    "metaTitle": "Zware regen in Brazilië — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor Brazilië: waar de tropische buien nu het zwaarst zijn, van het Amazonegebied tot de zuidkust, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in Brazilië valt nu in {city}, met {value} mm in het nowcastvenster. Van het Amazonebekken tot de door regen doorweekte zuidkust zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in Brazilië nu — in het Amazonegebied of aan de zuidkust? Zodra de metingen binnenkomen, rangschikt dit live klassement Belém, Manaus, Rio de Janeiro, Blumenau en meer op neerslag."
+  },
+  "heavy-rain-india": {
+    "title": "Zware regen in India — Live tracker",
+    "label": "India",
+    "metaTitle": "Zware regen in India — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor India: waar de moesson nu het hardst neervalt, van de West-Ghats tot het noordoosten, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in India valt nu in {city}, met {value} mm in het nowcastvenster. Van de West-Ghats tot het door de moesson doorweekte noordoosten zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in India nu — in de West-Ghats of in het noordoosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Mumbai, Kochi, Guwahati, Kolkata en meer op neerslag."
+  },
+  "heavy-rain-indonesia": {
+    "title": "Zware regen in Indonesië — Live tracker",
+    "label": "Indonesië",
+    "metaTitle": "Zware regen in Indonesië — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor Indonesië: waar de tropische buien nu het zwaarst zijn over Java, Sumatra en daarbuiten, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in Indonesië valt nu in {city}, met {value} mm in het nowcastvenster. Over Java, Sumatra en de tropische gordel van de archipel zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in Indonesië nu — op Java of op Sumatra? Zodra de metingen binnenkomen, rangschikt dit live klassement Jakarta, Bandung, Medan, Surabaya en meer op neerslag."
+  },
+  "heavy-rain-japan": {
+    "title": "Zware regen in Japan — Live tracker",
+    "label": "Japan",
+    "metaTitle": "Zware regen in Japan — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor Japan: waar het baiu-regenfront en de tyfoonregens nu het zwaarst zijn, van Kyushu noordwaarts, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in Japan valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl het baiu-regenfront en overtrekkende tyfoons de archipel doorweken, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in Japan nu — op Kyushu of aan de Pacifische kust? Zodra de metingen binnenkomen, rangschikt dit live klassement Tokio, Osaka, Fukuoka, Kagoshima en meer op neerslag."
+  },
+  "heavy-rain-philippines": {
+    "title": "Zware regen in de Filipijnen — Live tracker",
+    "label": "Filipijnen",
+    "metaTitle": "Zware regen in de Filipijnen — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor de Filipijnen: waar de moesson- en tyfoonregens nu het zwaarst zijn over de eilanden, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in de Filipijnen valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl de habagat-moesson en overtrekkende tyfoons de eilanden doorweken, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in de Filipijnen nu — op Luzon of in de Visayas? Zodra de metingen binnenkomen, rangschikt dit live klassement Manilla, Baguio, Cebu, Davao en meer op neerslag."
+  },
+  "heavy-rain-uk": {
+    "title": "Zware regen in het Verenigd Koninkrijk — Live tracker",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Zware regen in het Verenigd Koninkrijk — waar het nu het hardst regent, live",
+    "metaDesc": "Live regenklassement voor het Verenigd Koninkrijk: waar Atlantische fronten nu de meeste regen brengen, van de westelijke heuvels oostwaarts, elk uur bijgewerkt.",
+    "leadCity": "De zwaarste regen in het Verenigd Koninkrijk valt nu in {city}, met {value} mm in het nowcastvenster. Terwijl Atlantische fronten zich tegen de westelijke heuvels opstapelen, zet dit live klassement de {count} natste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt de zwaarste regen in het Verenigd Koninkrijk nu — in de westelijke heuvels of in het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Cardiff, Manchester, Glasgow, Belfast en meer op neerslag."
+  },
+  "mugginess-india": {
+    "title": "Benauwdheid in India — live vochtigheidsranglijst",
+    "label": "India",
+    "metaTitle": "Benauwdheid in India — waar de lucht het drukkendst aanvoelt",
+    "metaDesc": "Live benauwdheidsranglijst voor India: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, langs de kusten en de Ganges-vlakte, elk uur bijgewerkt.",
+    "leadCity": "De benauwdste plek in India is nu {city}, met een dauwpunt van {value} °C. Door de moessonvochtigheid langs de kusten en de Ganges-vlakte toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in India nu het benauwdst — de kusten of de Ganges-vlakte? Zodra er metingen binnenkomen, sorteert deze live ranglijst Mumbai, Kolkata, Chennai, Kochi en meer op dauwpunt."
+  },
+  "mugginess-japan": {
+    "title": "Benauwdheid in Japan — live vochtigheidsranglijst",
+    "label": "Japan",
+    "metaTitle": "Benauwdheid in Japan — waar de lucht het drukkendst aanvoelt",
+    "metaDesc": "Live benauwdheidsranglijst voor Japan: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, elk uur bijgewerkt.",
+    "leadCity": "De benauwdste plek in Japan is nu {city}, met een dauwpunt van {value} °C. Tijdens de plakkerige Japanse zomer toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Japan nu het benauwdst — de Kanto-vlakte of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op dauwpunt."
+  },
+  "mugginess-thailand": {
+    "title": "Benauwdheid in Thailand — live vochtigheidsranglijst",
+    "label": "Thailand",
+    "metaTitle": "Benauwdheid in Thailand — waar de lucht het drukkendst aanvoelt",
+    "metaDesc": "Live benauwdheidsranglijst voor Thailand: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, van Bangkok tot het zuiden, elk uur bijgewerkt.",
+    "leadCity": "De benauwdste plek in Thailand is nu {city}, met een dauwpunt van {value} °C. In de plakkerige tropische lucht van Bangkok tot het zuiden toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Thailand nu het benauwdst — Bangkok of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Bangkok, Nonthaburi, Hat Yai, Pattaya en meer op dauwpunt."
+  },
+  "mugginess-usa": {
+    "title": "Benauwdheid in de VS — live vochtigheidsranglijst",
+    "label": "Verenigde Staten",
+    "metaTitle": "Benauwdheid in de VS — waar de lucht het drukkendst aanvoelt",
+    "metaDesc": "Live benauwdheidsranglijst voor de Verenigde Staten: waar de lucht op dit moment het drukkendst aanvoelt, op basis van het dauwpunt, vanaf de Golfkust naar buiten, elk uur bijgewerkt.",
+    "leadCity": "De benauwdste plek in de VS is nu {city}, met een dauwpunt van {value} °C. Van de Golfkust tot het vochtige Midwesten toont deze live ranglijst de {count} steden waar de lucht het drukkendst aanvoelt, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in de VS nu het benauwdst — de Golfkust of het Midwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Houston, New Orleans, Miami, Chicago en meer op dauwpunt."
+  },
+  "pollen-france": {
+    "title": "Pollen in Frankrijk — Live allergieklassement",
+    "label": "Frankrijk",
+    "metaTitle": "Pollen in Frankrijk — waar de telling nu het hoogst is, live",
+    "metaDesc": "Live pollenklassement voor Frankrijk: waar de allergiebelasting nu het hoogst is, vanaf het Rhônedal naar buiten toe, elk uur bijgewerkt.",
+    "leadCity": "De hoogste pollenconcentratie in Frankrijk is nu in {city}, met {value} korrels/m³. Van het Rhônedal tot het zuidwesten zet dit live klassement de {count} steden met de meeste pollen op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de pollen in Frankrijk nu het ergst — in het Rhônedal of in het zuidwesten? Zodra de metingen binnenkomen, rangschikt dit live klassement Lyon, Bordeaux, Toulouse, Parijs en meer op pollentelling."
+  },
+  "pollen-japan": {
+    "title": "Pollen in Japan — live allergieranglijst",
+    "label": "Japan",
+    "metaTitle": "Pollen in Japan — waar de concentratie nu het hoogst is",
+    "metaDesc": "Live pollenranglijst voor Japan: waar de hooikoortsbelasting op dit moment het hoogst is, nu de pollen van ceder en cipres pieken, elk uur bijgewerkt.",
+    "leadCity": "De hoogste pollenconcentratie in Japan is nu in {city}, met {value} korrels/m³. Nu de pollen van sugi (ceder) en hinoki (cipres) door het land waaien, toont deze live ranglijst de {count} steden met de meeste pollen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de pollenoverlast in Japan nu het ergst — Kanto of het westen? Zodra er metingen binnenkomen, sorteert deze live ranglijst Tokio, Osaka, Nagoya, Fukuoka en meer op pollenconcentratie."
+  },
+  "pollen-uk": {
+    "title": "Pollen in het VK — live allergieranglijst",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Pollen in het VK — waar de concentratie nu het hoogst is",
+    "metaDesc": "Live pollenranglijst voor het Verenigd Koninkrijk: waar de hooikoortsbelasting op dit moment het hoogst is, elk uur bijgewerkt.",
+    "leadCity": "De hoogste pollenconcentratie in het VK is nu in {city}, met {value} korrels/m³. Nu de graspollen overal in het land pieken, toont deze live ranglijst de {count} steden met de zwaarste hooikoortsbelasting, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de pollenoverlast in het VK nu het ergst — het zuiden of de Midlands? Zodra er metingen binnenkomen, sorteert deze live ranglijst Londen, Birmingham, Bristol, Nottingham en meer op pollenconcentratie."
+  },
+  "pollen-usa": {
+    "title": "Pollen in de VS — live allergieranglijst",
+    "label": "Verenigde Staten",
+    "metaTitle": "Pollen in de VS — waar de concentratie nu het hoogst is",
+    "metaDesc": "Live pollenranglijst voor de Verenigde Staten: waar de allergiebelasting op dit moment het hoogst is, van het Zuiden tot het Midwesten, elk uur bijgewerkt.",
+    "leadCity": "De hoogste pollenconcentratie in de VS is nu in {city}, met {value} korrels/m³. Nu de pollen van bomen, gras en ambrosia pieken van het Zuiden tot het Midwesten, toont deze live ranglijst de {count} steden met de meeste pollen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de pollenoverlast in de VS nu het ergst — het Zuiden of het Midwesten? Zodra er metingen binnenkomen, sorteert deze live ranglijst Atlanta, Dallas, Houston, Kansas City en meer op pollenconcentratie."
+  },
+  "sea-temperature-croatia": {
+    "title": "Zeewatertemperatuur in Kroatië — live ranglijst",
+    "label": "Kroatië",
+    "metaTitle": "Zeewatertemperatuur in Kroatië — het warmste zwemwater live",
+    "metaDesc": "Live zeewatertemperatuurranglijst voor Kroatië: waar het zwemwater in de Adriatische Zee op dit moment het warmst is, van Istrië tot Dalmatië, elk uur bijgewerkt.",
+    "leadCity": "Het warmste zwemwater in Kroatië is nu bij {city}, met {value}°C. Langs de Adriatische Zee van Istrië tot Dalmatië toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de zee in Kroatië nu het warmst — Istrië of Dalmatië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Split, Dubrovnik, Zadar, Rijeka en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-greece": {
+    "title": "Zeewatertemperatuur in Griekenland — live ranglijst",
+    "label": "Griekenland",
+    "metaTitle": "Zeewatertemperatuur in Griekenland — het warmste zwemwater live",
+    "metaDesc": "Live zeewatertemperatuurranglijst voor Griekenland: waar het zwemwater op dit moment het warmst is, over de Egeïsche en de Ionische Zee, elk uur bijgewerkt.",
+    "leadCity": "Het warmste zwemwater in Griekenland is nu bij {city}, met {value}°C. Over de Egeïsche Zee en de Ionische eilanden toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de zee in Griekenland nu het warmst — de Egeïsche of de Ionische Zee? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Thessaloniki, Heraklion, Rhodos en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-italy": {
+    "title": "Zeewatertemperatuur in Italië — live ranglijst",
+    "label": "Italië",
+    "metaTitle": "Zeewatertemperatuur in Italië — het warmste zwemwater live",
+    "metaDesc": "Live zeewatertemperatuurranglijst voor Italië: waar het zwemwater op dit moment het warmst is, van de Adriatische Zee tot Sicilië en Sardinië, elk uur bijgewerkt.",
+    "leadCity": "Het warmste zwemwater in Italië is nu bij {city}, met {value}°C. Van de Adriatische Zee tot de kusten van Sicilië en Sardinië toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de zee in Italië nu het warmst — de Adriatische Zee of rond de eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Napels, Palermo, Bari, Cagliari en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-spain": {
+    "title": "Zeewatertemperatuur in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Zeewatertemperatuur in Spanje — het warmste zwemwater live",
+    "metaDesc": "Live zeewatertemperatuurranglijst voor Spanje: waar het zwemwater op dit moment het warmst is, van de Middellandse Zee tot de Canarische Eilanden, elk uur bijgewerkt.",
+    "leadCity": "Het warmste zwemwater in Spanje is nu bij {city}, met {value}°C. Van de mediterrane kust tot de Canarische Eilanden toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de zee in Spanje nu het warmst — de Middellandse Zee of de Canarische Eilanden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Málaga, Valencia, Palma, Las Palmas en meer op zeewatertemperatuur."
+  },
+  "sea-temperature-turkey": {
+    "title": "Zeewatertemperatuur in Turkije — live ranglijst",
+    "label": "Turkije",
+    "metaTitle": "Zeewatertemperatuur in Turkije — het warmste zwemwater live",
+    "metaDesc": "Live zeewatertemperatuurranglijst voor Turkije: waar het zwemwater op dit moment het warmst is, van de Egeïsche tot de Middellandse Zeekust, elk uur bijgewerkt.",
+    "leadCity": "Het warmste zwemwater in Turkije is nu bij {city}, met {value}°C. Langs de Egeïsche kust en de turquoise Middellandse Zeekust toont deze live ranglijst de {count} kustplaatsen met de warmste zee, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de zee in Turkije nu het warmst — de Egeïsche of de Middellandse Zeekust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Antalya, Izmir, Bodrum, Mersin en meer op zeewatertemperatuur."
+  },
+  "snow-austria": {
+    "title": "Verse sneeuw in Oostenrijk — Live klassement",
+    "label": "Oostenrijk",
+    "metaTitle": "Verse sneeuw in Oostenrijk — de sneeuwrijkste plekken live",
+    "metaDesc": "Live sneeuwklassement voor Oostenrijk: waar nu de meeste verse sneeuw valt in Tirol en de Alpen, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Oostenrijk valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Arlberg en Tirol tot de Tauern zet dit live klassement de {count} sneeuwrijkste plekken van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Oostenrijk — op de Arlberg of in de Tauern? Zodra de metingen binnenkomen, rangschikt dit live klassement Innsbruck, St. Anton, Sölden, Lienz en meer op verse sneeuw."
+  },
+  "snow-canada": {
+    "title": "Verse sneeuw in Canada — Live klassement",
+    "label": "Canada",
+    "metaTitle": "Verse sneeuw in Canada — de sneeuwrijkste steden live",
+    "metaDesc": "Live sneeuwklassement voor Canada: waar nu de meeste verse sneeuw valt, van de Rocky Mountains tot de sneeuwgordel van Quebec, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Canada valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Rocky Mountains van Brits-Columbia tot de sneeuwgordel van Quebec zet dit live klassement de {count} sneeuwrijkste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Canada — in de Rocky Mountains of in de sneeuwgordel van Quebec? Zodra de metingen binnenkomen, rangschikt dit live klassement Quebec-Stad, St. John's, Sudbury, Whistler en meer op verse sneeuw."
+  },
+  "snow-finland": {
+    "title": "Verse sneeuw in Finland — Live klassement",
+    "label": "Finland",
+    "metaTitle": "Verse sneeuw in Finland — de sneeuwrijkste plaatsen live",
+    "metaDesc": "Live sneeuwklassement voor Finland: waar nu de meeste verse sneeuw valt, van Lapland zuidwaarts, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Finland valt nu bij {city}, met {value} cm verwacht in de komende week. Van de fjällen van Lapland zuidwaarts zet dit live klassement de {count} sneeuwrijkste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Finland — in Lapland of in het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Levi, Kuusamo, Rovaniemi, Kajaani en meer op verse sneeuw."
+  },
+  "snow-japan": {
+    "title": "Verse sneeuw in Japan — Live klassement",
+    "label": "Japan",
+    "metaTitle": "Verse sneeuw in Japan — de sneeuwrijkste steden live",
+    "metaDesc": "Live sneeuwklassement voor Japan: waar nu de meeste verse sneeuw valt, van Hokkaido tot de kust aan de Japanse Zee, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Japan valt nu bij {city}, met {value} cm verwacht in de komende week. Van de poeder van Hokkaido tot de sneeuwgordel aan de Japanse Zee zet dit live klassement de {count} sneeuwrijkste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Japan — op Hokkaido of aan de kust van de Japanse Zee? Zodra de metingen binnenkomen, rangschikt dit live klassement Sapporo, Aomori, Niigata, Nagano en meer op verse sneeuw."
+  },
+  "snow-norway": {
+    "title": "Verse sneeuw in Noorwegen — Live klassement",
+    "label": "Noorwegen",
+    "metaTitle": "Verse sneeuw in Noorwegen — de sneeuwrijkste plaatsen live",
+    "metaDesc": "Live sneeuwklassement voor Noorwegen: waar nu de meeste verse sneeuw valt, van de westelijke bergen tot het hoge noorden, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Noorwegen valt nu bij {city}, met {value} cm verwacht in de komende week. Van de westelijke bergen tot het hoge noorden zet dit live klassement de {count} sneeuwrijkste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Noorwegen — in de bergen of in het noorden? Zodra de metingen binnenkomen, rangschikt dit live klassement Tromsø, Lillehammer, Bodø, Røros en meer op verse sneeuw."
+  },
+  "snow-russia": {
+    "title": "Verse sneeuw in Rusland — live ranglijst",
+    "label": "Rusland",
+    "metaTitle": "Verse sneeuw in Rusland — de sneeuwrijkste steden live",
+    "metaDesc": "Live sneeuwranglijst voor Rusland: waar op dit moment de meeste verse sneeuw valt, van de Europese vlakte tot Siberië, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Rusland valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Europese vlakte tot de Oeral en Siberië toont deze live ranglijst de {count} sneeuwrijkste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt in Rusland nu de meeste sneeuw — de Europese vlakte of Siberië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Moskou, Jekaterinenburg, Novosibirsk, Moermansk en meer op verse sneeuw."
+  },
+  "snow-sweden": {
+    "title": "Verse sneeuw in Zweden — Live klassement",
+    "label": "Zweden",
+    "metaTitle": "Verse sneeuw in Zweden — de sneeuwrijkste plaatsen live",
+    "metaDesc": "Live sneeuwklassement voor Zweden: waar nu de meeste verse sneeuw valt, van de fjällen van Norrland tot het zuiden, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Zweden valt nu bij {city}, met {value} cm verwacht in de komende week. Van de fjällen van Norrland zuidwaarts zet dit live klassement de {count} sneeuwrijkste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Zweden — in de fjällen van Norrland of in het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Kiruna, Östersund, Åre, Umeå en meer op verse sneeuw."
+  },
+  "snow-switzerland": {
+    "title": "Verse sneeuw in Zwitserland — Live klassement",
+    "label": "Zwitserland",
+    "metaTitle": "Verse sneeuw in Zwitserland — de sneeuwrijkste plekken live",
+    "metaDesc": "Live sneeuwklassement voor Zwitserland: waar nu de meeste verse sneeuw valt in de Alpen, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in Zwitserland valt nu bij {city}, met {value} cm verwacht in de komende week. Door de Zwitserse Alpen van Wallis tot Graubünden zet dit live klassement de {count} sneeuwrijkste plekken van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt nu de meeste sneeuw in Zwitserland — in Wallis of in Graubünden? Zodra de metingen binnenkomen, rangschikt dit live klassement Davos, Zermatt, St. Moritz, Andermatt en meer op verse sneeuw."
+  },
+  "snow-usa": {
+    "title": "Verse sneeuw in de VS — live ranglijst",
+    "label": "Verenigde Staten",
+    "metaTitle": "Verse sneeuw in de VS — de sneeuwrijkste steden live",
+    "metaDesc": "Live sneeuwranglijst voor de Verenigde Staten: waar op dit moment de meeste verse sneeuw valt, van de Rockies tot de sneeuwgordel bij de Grote Meren, elk uur bijgewerkt.",
+    "leadCity": "De meeste verse sneeuw in de VS valt nu bij {city}, met {value} cm verwacht in de komende week. Van de Colorado Rockies tot de sneeuwgordel bij de Grote Meren toont deze live ranglijst de {count} sneeuwrijkste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Waar valt in de VS nu de meeste sneeuw — de Rockies of de sneeuwgordel bij de Grote Meren? Zodra er metingen binnenkomen, sorteert deze live ranglijst Denver, Buffalo, Syracuse, Salt Lake City en meer op verse sneeuw."
+  },
+  "storm-australia": {
+    "title": "Storm in Australië — live wind & regen",
+    "label": "Australië",
+    "metaTitle": "Storm in Australië — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Australië: de winderigste steden terwijl east-coast lows en tropische cyclonen doortrekken, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Australië is nu {city} met {value} km/h. Terwijl east-coast lows en tropische cyclonen doortrekken, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Australië — het tropische noorden of de zuidkust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Cairns, Darwin, Melbourne, Hobart en meer op windsnelheid."
+  },
+  "storm-france": {
+    "title": "Storm in Frankrijk — Live wind en regen",
+    "label": "Frankrijk",
+    "metaTitle": "Storm in Frankrijk — de winderigste steden live",
+    "metaDesc": "Live windklassement voor Frankrijk: de winderigste steden van de Atlantische kust tot de mistralcorridor van de Rhône, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Frankrijk is nu {city} met {value} km/h. Van de Atlantische kust tot de mistralcorridor in het Rhônedal zet dit live klassement de {count} winderigste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Frankrijk — aan de Atlantische kust of in de mistral van het zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Brest, Marseille, Nantes, Rijsel en meer op windsnelheid."
+  },
+  "storm-greece": {
+    "title": "Storm in Griekenland — live wind & regen",
+    "label": "Griekenland",
+    "metaTitle": "Storm in Griekenland — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Griekenland: de winderigste steden terwijl de meltemi over de Egeïsche Zee raast, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Griekenland is nu {city} met {value} km/h. Terwijl de meltemi over de Egeïsche Zee en de Cycladen raast, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Griekenland — de Egeïsche eilanden of het vasteland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Athene, Mykonos, Heraklion, Rhodos en meer op windsnelheid."
+  },
+  "storm-iceland": {
+    "title": "Storm in IJsland — Live wind en regen",
+    "label": "IJsland",
+    "metaTitle": "Storm in IJsland — de winderigste plaatsen live",
+    "metaDesc": "Live windklassement voor IJsland: de winderigste plaatsen terwijl diepe Noord-Atlantische depressies de kust en het hoogland teisteren, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in IJsland is nu {city} met {value} km/h. Terwijl diepe Noord-Atlantische depressies de kusten en het hoogland teisteren, zet dit live klassement de {count} winderigste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in IJsland — aan de blootgestelde zuidkust of in het hoogland? Zodra de metingen binnenkomen, rangschikt dit live klassement Reykjavík, Akureyri, Vík, Höfn en meer op windsnelheid."
+  },
+  "storm-ireland": {
+    "title": "Storm in Ierland — Live wind en regen",
+    "label": "Ierland",
+    "metaTitle": "Storm in Ierland — de winderigste steden live",
+    "metaDesc": "Live windklassement voor Ierland: de winderigste steden en plaatsen terwijl Atlantische fronten vanaf de westkust binnenrollen, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Ierland is nu {city} met {value} km/h. Terwijl Atlantische fronten vanaf de westkust binnenrollen, zet dit live klassement de {count} winderigste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Ierland — aan de Atlantische westkust of in het oosten? Zodra de metingen binnenkomen, rangschikt dit live klassement Galway, Cork, Limerick, Dublin en meer op windsnelheid."
+  },
+  "storm-italy": {
+    "title": "Storm in Italië — live wind & regen",
+    "label": "Italië",
+    "metaTitle": "Storm in Italië — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Italië: de winderigste steden van de Ligurische kust tot het zuiden, terwijl de tramontana en de libeccio waaien, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Italië is nu {city} met {value} km/h. Terwijl de tramontana en de libeccio van de Ligurische kust tot het zuiden waaien, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Italië — de noordwestkust of het zuiden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Genua, Triëst, Cagliari, Bari en meer op windsnelheid."
+  },
+  "storm-japan": {
+    "title": "Stormen & tyfoons in Japan — live wind & regen",
+    "label": "Japan",
+    "metaTitle": "Stormen in Japan — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Japan: de winderigste steden terwijl tyfoons en seizoensfronten over de archipel trekken, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Japan is nu {city} met {value} km/h. Terwijl tyfoons en seizoensfronten over de archipel trekken, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Japan — Okinawa en Kyushu of de Pacifische kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Naha, Kagoshima, Tokio, Osaka en meer op windsnelheid."
+  },
+  "storm-netherlands": {
+    "title": "Storm in Nederland — Live wind en regen",
+    "label": "Nederland",
+    "metaTitle": "Storm in Nederland — de winderigste steden live",
+    "metaDesc": "Live windklassement voor Nederland: de winderigste steden terwijl Noordzeestormen over het vlakke, open land jagen, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Nederland is nu {city} met {value} km/h. Terwijl Noordzeestormen over het vlakke, open land jagen, zet dit live klassement de {count} winderigste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Nederland — aan de kust of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Rotterdam, Den Haag, Amsterdam, Groningen en meer op windsnelheid."
+  },
+  "storm-norway": {
+    "title": "Storm in Noorwegen — Live wind en regen",
+    "label": "Noorwegen",
+    "metaTitle": "Storm in Noorwegen — de winderigste plaatsen live",
+    "metaDesc": "Live windklassement voor Noorwegen: de winderigste plaatsen terwijl Atlantische stormen op de westkust en de bergen beuken, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Noorwegen is nu {city} met {value} km/h. Terwijl Atlantische stormen op de westkust en de bergen beuken, zet dit live klassement de {count} winderigste plaatsen van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Noorwegen — aan de westkust of in de bergen? Zodra de metingen binnenkomen, rangschikt dit live klassement Bergen, Ålesund, Bodø, Stavanger en meer op windsnelheid."
+  },
+  "storm-portugal": {
+    "title": "Storm in Portugal — live wind & regen",
+    "label": "Portugal",
+    "metaTitle": "Storm in Portugal — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Portugal: de winderigste steden terwijl Atlantische systemen langs de kust trekken, van het noorden tot de Algarve, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Portugal is nu {city} met {value} km/h. Terwijl Atlantische systemen langs de kust binnentrekken, van het noorden tot de Algarve, toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Portugal — het Atlantische noorden of de Algarve? Zodra er metingen binnenkomen, sorteert deze live ranglijst Porto, Lissabon, Sagres, Faro en meer op windsnelheid."
+  },
+  "storm-spain": {
+    "title": "Storm in Spanje — live wind & regen",
+    "label": "Spanje",
+    "metaTitle": "Storm in Spanje — de winderigste steden live",
+    "metaDesc": "Live windranglijst voor Spanje: de winderigste steden van het Atlantische noordwesten tot de Straat van Gibraltar en de Middellandse Zee, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in Spanje is nu {city} met {value} km/h. Van het Atlantische noordwesten tot de windtrechter van de Straat van Gibraltar toont deze live ranglijst de {count} winderigste steden van het land, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in Spanje — Galicië of de Straat van Gibraltar? Zodra er metingen binnenkomen, sorteert deze live ranglijst A Coruña, Bilbao, Tarifa, Barcelona en meer op windsnelheid."
+  },
+  "storm-uk": {
+    "title": "Storm in het Verenigd Koninkrijk — Live wind en regen",
+    "label": "Verenigd Koninkrijk",
+    "metaTitle": "Storm in het Verenigd Koninkrijk — de winderigste steden live",
+    "metaDesc": "Live windklassement voor het Verenigd Koninkrijk: de winderigste steden terwijl Atlantische depressies overtrekken, van de blootgestelde westkust tot het binnenland, elk uur bijgewerkt.",
+    "leadCity": "De winderigste plek in het Verenigd Koninkrijk is nu {city} met {value} km/h. Terwijl Atlantische depressies vanuit het westen binnenvallen, zet dit live klassement de {count} winderigste steden van het land op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Hoe stormachtig is het nu in het Verenigd Koninkrijk — aan de blootgestelde westkust of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Glasgow, Belfast, Plymouth, Aberdeen en meer op windsnelheid."
+  },
+  "sunshine-hours-australia": {
+    "title": "Zonneschijn in Australië — live ranglijst",
+    "label": "Australië",
+    "metaTitle": "Zonneschijn in Australië — de zonnigste steden live",
+    "metaDesc": "Live zonneschijnranglijst voor Australië: waar de zon vandaag het langst heeft geschenen, van het binnenland tot de kusten, elk uur bijgewerkt.",
+    "leadCity": "De zonnigste plek in Australië is vandaag {city}, met {value} uur zon. Van het zonovergoten binnenland tot de kusten toont deze live ranglijst de {count} zonnigste steden van vandaag, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Australië vandaag het zonnigst — het binnenland of de kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Perth, Adelaide, Alice Springs, Brisbane en meer op zonuren."
+  },
+  "sunshine-hours-egypt": {
+    "title": "Zonneschijn in Egypte — live ranglijst",
+    "label": "Egypte",
+    "metaTitle": "Zonneschijn in Egypte — de zonnigste steden live",
+    "metaDesc": "Live zonneschijnranglijst voor Egypte: waar de zon vandaag het langst heeft geschenen, langs de Nijl en door de woestijn, elk uur bijgewerkt.",
+    "leadCity": "De zonnigste plek in Egypte is vandaag {city}, met {value} uur zon. Langs de Nijl en door de omringende woestijn toont deze live ranglijst de {count} zonnigste steden van vandaag, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Egypte vandaag het zonnigst — de woestijn of de kust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Aswan, Luxor, Caïro, Asyut en meer op zonuren."
+  },
+  "sunshine-hours-spain": {
+    "title": "Zonneschijn in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Zonneschijn in Spanje — de zonnigste steden live",
+    "metaDesc": "Live zonneschijnranglijst voor Spanje: waar de zon vandaag het langst heeft geschenen, van Andalusië tot het centrale plateau, elk uur bijgewerkt.",
+    "leadCity": "De zonnigste plek in Spanje is vandaag {city}, met {value} uur zon. Van Andalusië tot het centrale plateau toont deze live ranglijst de {count} zonnigste steden van vandaag, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is het in Spanje vandaag het zonnigst — Andalusië of de zuidoostkust? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sevilla, Alicante, Murcia, Almería en meer op zonuren."
+  },
+  "tropical-nights-italy": {
+    "title": "Tropische nachten in Italië — live ranglijst",
+    "label": "Italië",
+    "metaTitle": "Tropische nachten in Italië — waar de nachten het heetst blijven",
+    "metaDesc": "Live ranglijst van tropische nachten voor Italië: waar de nachtelijke minimumtemperatuur op dit moment het hoogst blijft, vanaf de kusten en de Povlakte, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Italië is nu in {city}, waar het minimum slechts tot {value} °C daalt. Langs de kusten en in de drukkende Povlakte toont deze live ranglijst de {count} plaatsen met de heetste nachten, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Italië nu het warmst — de kusten of de Povlakte? Zodra er metingen binnenkomen, sorteert deze live ranglijst Rome, Napels, Palermo, Milaan en meer op nachtelijke minimumtemperatuur."
+  },
+  "tropical-nights-spain": {
+    "title": "Tropische nachten in Spanje — live ranglijst",
+    "label": "Spanje",
+    "metaTitle": "Tropische nachten in Spanje — waar de nachten het heetst blijven",
+    "metaDesc": "Live ranglijst van tropische nachten voor Spanje: waar de nachtelijke minimumtemperatuur op dit moment het hoogst blijft, vanaf de mediterrane kust naar buiten, elk uur bijgewerkt.",
+    "leadCity": "De warmste nacht in Spanje is nu in {city}, waar het minimum slechts tot {value} °C daalt. Langs de mediterrane kust en in de zuidelijke steden toont deze live ranglijst de {count} plaatsen met de heetste nachten, elk uur bijgewerkt.",
+    "leadEmpty": "Waar zijn de nachten in Spanje nu het warmst — de mediterrane kust of Andalusië? Zodra er metingen binnenkomen, sorteert deze live ranglijst Barcelona, Valencia, Málaga, Palma en meer op nachtelijke minimumtemperatuur."
+  },
+  "uv-index-australia": {
+    "title": "UV-index in Australië — Live klassement",
+    "label": "Australië",
+    "metaTitle": "UV-index in Australië — waar de zon nu het sterkst is, live",
+    "metaDesc": "Live UV-klassement voor Australië: waar de zon nu het sterkst is, van het tropische noorden tot het binnenland, elk uur bijgewerkt.",
+    "leadCity": "De sterkste UV in Australië is nu in {city}, met UV {value}. Onder de felle Australische zon, van het tropische noorden tot het binnenland, zet dit live klassement de {count} steden met de hoogste UV op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de UV in Australië nu het sterkst — in het tropische noorden of in het binnenland? Zodra de metingen binnenkomen, rangschikt dit live klassement Darwin, Brisbane, Perth, Alice Springs en meer op UV-index."
+  },
+  "uv-index-chile": {
+    "title": "UV-index in Chili — live ranglijst",
+    "label": "Chili",
+    "metaTitle": "UV-index in Chili — waar de zon het sterkst is live",
+    "metaDesc": "Live UV-ranglijst voor Chili: waar de zon op dit moment het sterkst is — met de hoogste UV-waarden op aarde, van de Atacama zuidwaarts — elk uur bijgewerkt.",
+    "leadCity": "De sterkste UV in Chili is nu in {city}, met UV {value}. Onder de intense zon van de Andes en de Atacama — met de hoogste UV-waarden op aarde — toont deze live ranglijst de {count} plaatsen met de hoogste UV, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de UV in Chili nu het sterkst — de Atacama of de centrale vallei? Zodra er metingen binnenkomen, sorteert deze live ranglijst Antofagasta, Santiago, La Serena, Arica en meer op UV-index."
+  },
+  "uv-index-new-zealand": {
+    "title": "UV-index in Nieuw-Zeeland — Live klassement",
+    "label": "Nieuw-Zeeland",
+    "metaTitle": "UV-index in Nieuw-Zeeland — waar de zon nu het sterkst is, live",
+    "metaDesc": "Live UV-klassement voor Nieuw-Zeeland: waar de zon nu het sterkst is — met een van de hoogste UV-waarden ter wereld — elk uur bijgewerkt.",
+    "leadCity": "De sterkste UV in Nieuw-Zeeland is nu in {city}, met UV {value}. Onder een van de helderste en meest intense zonneschijn op aarde zet dit live klassement de {count} plekken met de hoogste UV op een rij, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de UV in Nieuw-Zeeland nu het sterkst — in het noorden of in het alpiene zuiden? Zodra de metingen binnenkomen, rangschikt dit live klassement Auckland, Christchurch, Napier, Nelson en meer op UV-index."
+  },
+  "uv-index-south-africa": {
+    "title": "UV-index in Zuid-Afrika — live ranglijst",
+    "label": "Zuid-Afrika",
+    "metaTitle": "UV-index in Zuid-Afrika — waar de zon het sterkst is live",
+    "metaDesc": "Live UV-ranglijst voor Zuid-Afrika: waar de zon op dit moment het sterkst is, van de Highveld tot de Noord-Kaap, elk uur bijgewerkt.",
+    "leadCity": "De sterkste UV in Zuid-Afrika is nu in {city}, met UV {value}. Onder de hooggelegen zon van de Highveld en de Noord-Kaap toont deze live ranglijst de {count} plaatsen met de hoogste UV, elk uur bijgewerkt.",
+    "leadEmpty": "Waar is de UV in Zuid-Afrika nu het sterkst — de Highveld of de Noord-Kaap? Zodra er metingen binnenkomen, sorteert deze live ranglijst Johannesburg, Pretoria, Bloemfontein, Upington en meer op UV-index."
+  },
+  "wind-chill-canada": {
+    "title": "Gevoelstemperatuur door wind in Canada — live ranglijst",
+    "label": "Canada",
+    "metaTitle": "Windchill in Canada — waar het het koudst aanvoelt live",
+    "metaDesc": "Live windchillranglijst voor Canada: waar het op dit moment het koudst aanvoelt zodra de wind is meegerekend, van de Prairies tot het noorden, elk uur bijgewerkt.",
+    "leadCity": "Het voelt nu het koudst aan in Canada bij {city}, met een gevoelstemperatuur van {value} °C. Met de wind meegerekend, van de Prairies tot het noorden, toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Canada nu het koudst aan — de Prairies of het noorden? Zodra er metingen binnenkomen, sorteert deze live ranglijst Winnipeg, Regina, Edmonton, Yellowknife en meer op gevoelstemperatuur."
+  },
+  "wind-chill-finland": {
+    "title": "Gevoelstemperatuur door wind in Finland — live ranglijst",
+    "label": "Finland",
+    "metaTitle": "Windchill in Finland — waar het het koudst aanvoelt live",
+    "metaDesc": "Live windchillranglijst voor Finland: waar het op dit moment het koudst aanvoelt met de wind meegerekend, van Lapland zuidwaarts, elk uur bijgewerkt.",
+    "leadCity": "Het voelt nu het koudst aan in Finland bij {city}, met een gevoelstemperatuur van {value} °C. Met de wind meegerekend, van Lapland zuidwaarts, toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Finland nu het koudst aan — Lapland of het binnenland? Zodra er metingen binnenkomen, sorteert deze live ranglijst Sodankylä, Kuusamo, Rovaniemi, Kajaani en meer op gevoelstemperatuur."
+  },
+  "wind-chill-russia": {
+    "title": "Gevoelstemperatuur door wind in Rusland — live ranglijst",
+    "label": "Rusland",
+    "metaTitle": "Windchill in Rusland — waar het het koudst aanvoelt live",
+    "metaDesc": "Live windchillranglijst voor Rusland: waar het op dit moment het koudst aanvoelt met de wind meegerekend, van Siberië tot de Oeral, elk uur bijgewerkt.",
+    "leadCity": "Het voelt nu het koudst aan in Rusland bij {city}, met een gevoelstemperatuur van {value} °C. Van het Siberische binnenland tot de Oeral toont deze live ranglijst de {count} plaatsen die het koudst aanvoelen, elk uur bijgewerkt.",
+    "leadEmpty": "Waar voelt Rusland nu het koudst aan — Siberië of de Oeral? Zodra er metingen binnenkomen, sorteert deze live ranglijst Jakoetsk, Novosibirsk, Omsk, Tsjeljabinsk en meer op gevoelstemperatuur."
   }
 }
