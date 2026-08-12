@@ -14,6 +14,7 @@ export function CountUp({
   format,
   duration = 0.9,
   immediate = false,
+  animateChange = true,
 }: {
   value: number;
   format: (n: number) => string;
@@ -22,15 +23,24 @@ export function CountUp({
    *  so the SSR LCP number is meaningful rather than "0°". The count-up still plays on later value
    *  CHANGES (e.g. anchor → the visitor's city), just not on the initial mount. */
   immediate?: boolean;
+  /** When false, value CHANGES snap to the new value with no tween (still formatted). Used for the
+   *  hero temperature: the anchor → visitor's-city swap otherwise ran a 0.9 s per-frame rAF tween
+   *  (e.g. 72 → 70 → 60 across the Lighthouse filmstrip) that churned the biggest text element and
+   *  added main-thread work exactly during the late mobile swap. Snapping keeps the number stable
+   *  per value. Other consumers (gauges) keep the default count-up. */
+  animateChange?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(immediate ? value : 0);
-  const fromRef = useRef(immediate ? value : 0);
+  // "still" = never tween on value change: reduced-motion OR an explicit opt-out. Rendered value
+  // is taken straight from `value` (like the reduced-motion path), so no rAF, no per-frame setState.
+  const still = reduce || !animateChange;
+  const [display, setDisplay] = useState(immediate || still ? value : 0);
+  const fromRef = useRef(immediate || still ? value : 0);
 
   useEffect(() => {
-    // Reduced motion: render the final value directly (handled below) — no
+    // Reduced motion / snap mode: render the final value directly (handled below) — no
     // animation, and crucially no synchronous setState in the effect body.
-    if (reduce) return;
+    if (still) return;
     const from = fromRef.current;
     // Already at the target (seeded first paint, or an unchanged re-render) → nothing to tween.
     if (from === value) return;
@@ -57,7 +67,7 @@ export function CountUp({
       cancelAnimationFrame(raf);
       clearTimeout(settle);
     };
-  }, [value, duration, reduce]);
+  }, [value, duration, still]);
 
-  return <>{format(reduce ? value : display)}</>;
+  return <>{format(still ? value : display)}</>;
 }

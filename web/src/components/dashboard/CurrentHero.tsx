@@ -248,7 +248,11 @@ export function CurrentHero() {
               {/* immediate: this is the LCP element — on the server-seeded first paint it must show
                   the real temperature, not tween up from 0°. It still counts up when the value
                   CHANGES (anchor → the visitor's city). */}
-              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} immediate />
+              {/* animateChange={false}: the anchor → visitor's-city swap must NOT run the 0.9 s
+                  count-up tween on the LCP element — it churned the biggest text (72 → 70 → 60 in
+                  the filmstrip) and added main-thread work during the late mobile swap. The number
+                  snaps to each value; `immediate` still gives a meaningful SSR value. */}
+              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} immediate animateChange={false} />
             </span>
             <span className="ms-1 mt-3 text-xl font-medium text-ink-soft">{u}</span>
           </motion.div>
