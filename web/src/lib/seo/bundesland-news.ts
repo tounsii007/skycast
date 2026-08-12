@@ -4028,6 +4028,132 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Canada — whole-country WIND-CHILL ranking (country "CA", kind windChill, en+fr) ═
+  {
+    slug: "wind-chill-canada", kind: "windChill", country: "CA", wholeCountry: true, regionSlug: "canada", regionEn: "Canada", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Canada — Live Ranking",
+        label: "Canada",
+        metaTitle: "Wind chill in Canada — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Canada: where it feels coldest right now once the wind is factored in, from the Prairies to the north, updated hourly.",
+        lead: (d) => d.city
+          ? `It feels coldest in Canada right now at ${d.city}, a wind chill of ${round(d.value!)} °C. With the wind factored in across the Prairies and the north, this live ranking lists the ${d.count} places that feel coldest, updated hourly.`
+          : "Where does Canada feel coldest right now — the Prairies or the north? Once readings arrive, this live ranking sorts Winnipeg, Regina, Edmonton, Yellowknife and more by wind chill.",
+      },
+      fr: {
+        title: "Refroidissement éolien au Canada — classement en direct",
+        label: "Canada",
+        metaTitle: "Refroidissement éolien au Canada — où il fait le plus froid ressenti en direct",
+        metaDesc: "Classement du refroidissement éolien en direct pour le Canada : où il fait le plus froid ressenti, vent compris, des Prairies au Grand Nord, mis à jour chaque heure.",
+        lead: (d) => d.city
+          ? `C'est à ${d.city} qu'il fait le plus froid ressenti au Canada en ce moment, avec un refroidissement éolien de ${round(d.value!)} °C. Vent compris, des Prairies au Grand Nord, ce classement en direct présente les ${d.count} endroits où le ressenti est le plus froid, mis à jour chaque heure.`
+          : "Où fait-il le plus froid ressenti au Canada en ce moment — dans les Prairies ou le Grand Nord ? Ce classement en direct trie Winnipeg, Regina, Edmonton, Yellowknife et d'autres selon le refroidissement éolien dès que les relevés arrivent.",
+      },
+    },
+  },
+  // ══ Russia — whole-country WIND-CHILL ranking (country "RU", kind windChill, en+ru) ═
+  {
+    slug: "wind-chill-russia", kind: "windChill", country: "RU", wholeCountry: true, regionSlug: "russia", regionEn: "Russia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Russia — Live Ranking",
+        label: "Russia",
+        metaTitle: "Wind chill in Russia — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Russia: where it feels coldest right now with the wind factored in, from Siberia to the Urals, updated hourly.",
+        lead: (d) => d.city
+          ? `It feels coldest in Russia right now at ${d.city}, a wind chill of ${round(d.value!)} °C. From the Siberian interior to the Urals, this live ranking lists the ${d.count} places that feel coldest, updated hourly.`
+          : "Where does Russia feel coldest right now — Siberia or the Urals? Once readings arrive, this live ranking sorts Yakutsk, Novosibirsk, Omsk, Chelyabinsk and more by wind chill.",
+      },
+      ru: {
+        title: "Ощущаемая температура в России — рейтинг в реальном времени",
+        label: "Россия",
+        metaTitle: "Ощущаемая температура в России — где холоднее всего по ощущению",
+        metaDesc: "Живой рейтинг ощущаемой температуры (с учётом ветра) по России: где холоднее всего по ощущению, от Сибири до Урала, обновляется каждый час.",
+        lead: (d) => d.city
+          ? `Холоднее всего по ощущению в России сейчас в ${d.city} — ${round(d.value!)} °C с учётом ветра. От Сибири до Урала этот живой рейтинг показывает ${d.count} мест с самой низкой ощущаемой температурой и обновляется каждый час.`
+          : "Где в России сейчас холоднее всего по ощущению — в Сибири или на Урале? Как только поступят данные, этот живой рейтинг отсортирует Якутск, Новосибирск, Омск, Челябинск и другие города по ощущаемой температуре.",
+      },
+    },
+  },
+  // ══ Finland — whole-country WIND-CHILL ranking (country "FI", kind windChill, en+fi) ═
+  {
+    slug: "wind-chill-finland", kind: "windChill", country: "FI", wholeCountry: true, regionSlug: "finland", regionEn: "Finland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Wind Chill in Finland — Live Ranking",
+        label: "Finland",
+        metaTitle: "Wind chill in Finland — where it feels coldest live",
+        metaDesc: "Live wind-chill ranking for Finland: where it feels coldest right now with the wind factored in, from Lapland southward, updated hourly.",
+        lead: (d) => d.city
+          ? `It feels coldest in Finland right now at ${d.city}, a wind chill of ${round(d.value!)} °C. With the wind factored in from Lapland southward, this live ranking lists the ${d.count} places that feel coldest, updated hourly.`
+          : "Where does Finland feel coldest right now — Lapland or the interior? Once readings arrive, this live ranking sorts Sodankylä, Kuusamo, Rovaniemi, Kajaani and more by wind chill.",
+      },
+      fi: {
+        title: "Pakkasen purevuus Suomessa — reaaliaikainen listaus",
+        label: "Suomi",
+        metaTitle: "Pakkasen purevuus Suomessa — missä tuntuu kylmimmältä reaaliajassa",
+        metaDesc: "Reaaliaikainen tuntolämpötilalistaus Suomelle: missä tuntuu kylmimmältä tuuli huomioiden, Lapista etelään, päivittyy tunneittain.",
+        lead: (d) => d.city
+          ? `Kylmimmältä Suomessa tuntuu juuri nyt paikkakunnalla ${d.city}, jossa tuntolämpötila on ${round(d.value!)} °C. Tuuli huomioiden Lapista etelään tämä reaaliaikainen listaus luettelee ${d.count} kylmimmältä tuntuvaa paikkakuntaa, päivittyy tunneittain.`
+          : "Missä Suomessa tuntuu kylmimmältä juuri nyt — Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut tuntolämpötilan mukaan.",
+      },
+    },
+  },
+  // ══ United Kingdom — whole-country FROST ranking (country "GB", kind frost, en) ══
+  {
+    slug: "frost-uk", kind: "frost", country: "GB", wholeCountry: true, regionSlug: "united-kingdom", regionEn: "United Kingdom", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in the UK — Live Ranking",
+        label: "United Kingdom",
+        metaTitle: "Frost in the UK — the coldest nights live",
+        metaDesc: "Live frost ranking for the United Kingdom: where the overnight low is coldest right now, from the Scottish glens southward, updated hourly.",
+        lead: (d) => d.city
+          ? `The hardest frost in the UK tonight is at ${d.city}, where the low reaches ${round(d.value!)} °C. From the frost-prone Scottish glens to sheltered inland hollows, this live ranking lists the ${d.count} coldest overnight spots, updated hourly.`
+          : "Where is the UK's frost hardest tonight — the Scottish glens or inland England? Once readings arrive, this live ranking sorts Aviemore, Braemar, Shawbury, Benson and more by overnight low.",
+      },
+    },
+  },
+  // ══ Germany — whole-country FROST ranking (country "DE", kind frost, en+de) ══════
+  {
+    slug: "frost-germany", kind: "frost", country: "DE", wholeCountry: true, regionSlug: "germany", regionEn: "Germany", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Germany — Live Ranking",
+        label: "Germany",
+        metaTitle: "Frost in Germany — the coldest nights live",
+        metaDesc: "Live frost ranking for Germany: where the overnight low is coldest right now, from the Alpine foreland to the eastern lowlands, updated hourly.",
+        lead: (d) => d.city
+          ? `The hardest frost in Germany tonight is at ${d.city}, where the low reaches ${round(d.value!)} °C. From the Alpine foreland to the frost hollows of the low mountains, this live ranking lists the ${d.count} coldest overnight spots, updated hourly.`
+          : "Where is Germany's frost hardest tonight — the Alpine foreland or the eastern lowlands? Once readings arrive, this live ranking sorts Munich, Oberstdorf, Dresden, Cottbus and more by overnight low.",
+      },
+      de: {
+        title: "Frost in Deutschland — Live-Rangliste",
+        label: "Deutschland",
+        metaTitle: "Frost in Deutschland — die kältesten Nächte live",
+        metaDesc: "Live-Frost-Ranking für Deutschland: wo das nächtliche Minimum gerade am tiefsten sinkt, vom Alpenvorland bis ins ostdeutsche Tiefland, stündlich aktualisiert.",
+        lead: (d) => d.city
+          ? `Am stärksten friert es in Deutschland heute Nacht in ${d.city}, wo das Tief auf ${round(d.value!)} °C sinkt. Vom Alpenvorland bis in die Frostmulden der Mittelgebirge führt dieses Live-Ranking die ${d.count} kältesten Orte der Nacht, stündlich aktualisiert.`
+          : "Wo friert es in Deutschland heute Nacht am stärksten — im Alpenvorland oder im Osten? Dieses Live-Ranking sortiert München, Oberstdorf, Dresden, Cottbus & Co. nach dem nächtlichen Tief, sobald Messwerte vorliegen.",
+      },
+    },
+  },
+  // ══ Ireland — whole-country FROST ranking (country "IE", kind frost, en) ═════════
+  {
+    slug: "frost-ireland", kind: "frost", country: "IE", wholeCountry: true, regionSlug: "ireland", regionEn: "Ireland", inSitemap: true,
+    copy: {
+      en: {
+        title: "Frost in Ireland — Live Ranking",
+        label: "Ireland",
+        metaTitle: "Frost in Ireland — the coldest nights live",
+        metaDesc: "Live frost ranking for Ireland: where the overnight low is coldest right now, from the midlands to the sheltered valleys, updated hourly.",
+        lead: (d) => d.city
+          ? `The hardest frost in Ireland tonight is at ${d.city}, where the low reaches ${round(d.value!)} °C. From the frost-prone midlands to sheltered inland hollows, this live ranking lists the ${d.count} coldest overnight spots, updated hourly.`
+          : "Where is Ireland's frost hardest tonight — the midlands or the west? Once readings arrive, this live ranking sorts Athlone, Mullingar, Birr, Kilkenny and more by overnight low.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
