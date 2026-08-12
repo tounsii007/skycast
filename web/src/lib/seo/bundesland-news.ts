@@ -4640,6 +4640,141 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       },
     },
   },
+  // ══ Portugal — whole-country STORM ranking (country "PT", kind storm, en+pt) ═════
+  {
+    slug: "storm-portugal", kind: "storm", country: "PT", wholeCountry: true, regionSlug: "portugal", regionEn: "Portugal", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Portugal — Live Wind & Rain",
+        label: "Portugal",
+        metaTitle: "Storms in Portugal — the windiest cities live",
+        metaDesc: "Live wind ranking for Portugal: the windiest cities as Atlantic systems sweep the coast, from the north to the Algarve, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Portugal right now is ${d.city} at ${round(d.value!)} km/h. As Atlantic systems sweep in along the coast from the north to the Algarve, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Portugal right now — the Atlantic north or the Algarve? Once readings arrive, this live ranking sorts Porto, Lisbon, Sagres, Faro and more by wind speed.",
+      },
+      pt: {
+        title: "Tempestades em Portugal — vento e chuva ao vivo",
+        label: "Portugal",
+        metaTitle: "Tempestades em Portugal — as cidades mais ventosas ao vivo",
+        metaDesc: "Classificação do vento ao vivo para Portugal: as cidades mais ventosas quando os sistemas atlânticos varrem a costa, do norte ao Algarve, atualizada a cada hora.",
+        lead: (d) => d.city
+          ? `A cidade mais ventosa de Portugal neste momento é ${d.city}, com ${round(d.value!)} km/h. Quando os sistemas atlânticos varrem a costa, do norte ao Algarve, esta classificação ao vivo apresenta as ${d.count} cidades mais ventosas do país, atualizada a cada hora.`
+          : "Onde está mais ventoso em Portugal agora — no norte atlântico ou no Algarve? Assim que chegam os dados, esta classificação ao vivo ordena Porto, Lisboa, Sagres, Faro e outras por velocidade do vento.",
+      },
+    },
+  },
+  // ══ Spain — whole-country STORM ranking (country "ES", kind storm, en+es) ════════
+  {
+    slug: "storm-spain", kind: "storm", country: "ES", wholeCountry: true, regionSlug: "spain", regionEn: "Spain", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Spain — Live Wind & Rain",
+        label: "Spain",
+        metaTitle: "Storms in Spain — the windiest cities live",
+        metaDesc: "Live wind ranking for Spain: the windiest cities from the Atlantic north-west to the Strait of Gibraltar and the Mediterranean, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Spain right now is ${d.city} at ${round(d.value!)} km/h. From the Atlantic north-west to the wind-funnel of the Strait of Gibraltar, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Spain right now — Galicia or the Strait of Gibraltar? Once readings arrive, this live ranking sorts A Coruña, Bilbao, Tarifa, Barcelona and more by wind speed.",
+      },
+      es: {
+        title: "Tormentas en España — viento y lluvia en directo",
+        label: "España",
+        metaTitle: "Tormentas en España — las ciudades más ventosas en directo",
+        metaDesc: "Clasificación del viento en directo para España: las ciudades más ventosas, del noroeste atlántico al estrecho de Gibraltar y el Mediterráneo, actualizada cada hora.",
+        lead: (d) => d.city
+          ? `La ciudad más ventosa de España en este momento es ${d.city}, con ${round(d.value!)} km/h. Del noroeste atlántico al embudo de viento del estrecho de Gibraltar, esta clasificación en directo muestra las ${d.count} ciudades más ventosas del país, actualizada cada hora.`
+          : "¿Dónde hay más viento en España ahora mismo, en Galicia o en el estrecho de Gibraltar? En cuanto llegan los datos, esta clasificación en directo ordena A Coruña, Bilbao, Tarifa, Barcelona y más por velocidad del viento.",
+      },
+    },
+  },
+  // ══ Italy — whole-country STORM ranking (country "IT", kind storm, en+it) ════════
+  {
+    slug: "storm-italy", kind: "storm", country: "IT", wholeCountry: true, regionSlug: "italy", regionEn: "Italy", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Italy — Live Wind & Rain",
+        label: "Italy",
+        metaTitle: "Storms in Italy — the windiest cities live",
+        metaDesc: "Live wind ranking for Italy: the windiest cities from the Ligurian coast to the south, as the tramontana and libeccio blow, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Italy right now is ${d.city} at ${round(d.value!)} km/h. As the tramontana and libeccio winds sweep from the Ligurian coast to the south, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Italy right now — the north-west coast or the south? Once readings arrive, this live ranking sorts Genoa, Trieste, Cagliari, Bari and more by wind speed.",
+      },
+      it: {
+        title: "Tempeste in Italia — vento e pioggia in diretta",
+        label: "Italia",
+        metaTitle: "Tempeste in Italia — le città più ventose in diretta",
+        metaDesc: "Classifica del vento in diretta per l'Italia: le città più ventose, dalla costa ligure al Sud, quando soffiano tramontana e libeccio, aggiornata ogni ora.",
+        lead: (d) => d.city
+          ? `La città più ventosa d'Italia in questo momento è ${d.city}, con ${round(d.value!)} km/h. Quando tramontana e libeccio soffiano dalla costa ligure al Sud, questa classifica in diretta elenca le ${d.count} città più ventose del Paese, aggiornata ogni ora.`
+          : "Dove c'è più vento in Italia adesso — sulla costa nord-occidentale o al Sud? Appena arrivano i dati, questa classifica in diretta ordina Genova, Trieste, Cagliari, Bari e altre per velocità del vento.",
+      },
+    },
+  },
+  // ══ Greece — whole-country STORM ranking (country "GR", kind storm, en+el) ═══════
+  {
+    slug: "storm-greece", kind: "storm", country: "GR", wholeCountry: true, regionSlug: "greece", regionEn: "Greece", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Greece — Live Wind & Rain",
+        label: "Greece",
+        metaTitle: "Storms in Greece — the windiest cities live",
+        metaDesc: "Live wind ranking for Greece: the windiest cities as the meltemi roars across the Aegean, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Greece right now is ${d.city} at ${round(d.value!)} km/h. As the meltemi roars across the Aegean and the Cyclades, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Greece right now — the Aegean islands or the mainland? Once readings arrive, this live ranking sorts Athens, Mykonos, Heraklion, Rhodes and more by wind speed.",
+      },
+      el: {
+        title: "Καταιγίδες στην Ελλάδα — άνεμος & βροχή ζωντανά",
+        label: "Ελλάδα",
+        metaTitle: "Καταιγίδες στην Ελλάδα — οι πιο ανεμώδεις πόλεις ζωντανά",
+        metaDesc: "Ζωντανή κατάταξη ανέμου για την Ελλάδα: οι πιο ανεμώδεις πόλεις καθώς το μελτέμι σαρώνει το Αιγαίο, με ωριαία ενημέρωση.",
+        lead: (d) => d.city
+          ? `Η πιο ανεμώδης πόλη στην Ελλάδα αυτή τη στιγμή είναι η ${d.city} με ${round(d.value!)} km/h. Καθώς το μελτέμι σαρώνει το Αιγαίο και τις Κυκλάδες, αυτή η ζωντανή κατάταξη παρουσιάζει τις ${d.count} πιο ανεμώδεις πόλεις της χώρας, με ωριαία ενημέρωση.`
+          : "Πόσο θυελλώδης είναι η Ελλάδα τώρα — στα νησιά του Αιγαίου ή στην ηπειρωτική χώρα; Μόλις φτάσουν οι μετρήσεις, αυτή η ζωντανή κατάταξη ταξινομεί Αθήνα, Μύκονο, Ηράκλειο, Ρόδο και άλλες κατά την ταχύτητα του ανέμου.",
+      },
+    },
+  },
+  // ══ Japan — whole-country STORM/TYPHOON ranking (country "JP", kind storm, en+ja) ═
+  {
+    slug: "storm-japan", kind: "storm", country: "JP", wholeCountry: true, regionSlug: "japan", regionEn: "Japan", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms & Typhoons in Japan — Live Wind & Rain",
+        label: "Japan",
+        metaTitle: "Storms in Japan — the windiest cities live",
+        metaDesc: "Live wind ranking for Japan: the windiest cities as typhoons and seasonal fronts track up the archipelago, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Japan right now is ${d.city} at ${round(d.value!)} km/h. As typhoons and seasonal fronts track up the archipelago, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Japan right now — Okinawa and Kyushu or the Pacific coast? Once readings arrive, this live ranking sorts Naha, Kagoshima, Tokyo, Osaka and more by wind speed.",
+      },
+      ja: {
+        title: "日本の暴風・台風——リアルタイムの風と雨",
+        label: "日本",
+        metaTitle: "日本の暴風——最も風が強い都市をライブで",
+        metaDesc: "日本のリアルタイム強風ランキング。台風や前線が列島を進むなか、今どこで最も風が強いか、毎時更新。",
+        lead: (d) => d.city
+          ? `現在日本で最も風が強いのは${d.city}で、${round(d.value!)} km/h です。台風や季節の前線が列島を北上するなか、この実時間ランキングは全国${d.count}の最も風が強い都市を毎時更新でお届けします。`
+          : "いま日本で最も風が強いのは沖縄・九州か、それとも太平洋岸か——データが届き次第、那覇・鹿児島・東京・大阪などを風速順に並べます。",
+      },
+    },
+  },
+  // ══ Australia — whole-country STORM ranking (country "AU", kind storm, en) ═══════
+  {
+    slug: "storm-australia", kind: "storm", country: "AU", wholeCountry: true, regionSlug: "australia", regionEn: "Australia", inSitemap: true,
+    copy: {
+      en: {
+        title: "Storms in Australia — Live Wind & Rain",
+        label: "Australia",
+        metaTitle: "Storms in Australia — the windiest cities live",
+        metaDesc: "Live wind ranking for Australia: the windiest cities as east-coast lows and tropical cyclones move through, updated hourly.",
+        lead: (d) => d.city
+          ? `The windiest place in Australia right now is ${d.city} at ${round(d.value!)} km/h. As east-coast lows and tropical cyclones move through, this live ranking lists the country's ${d.count} windiest cities, updated hourly.`
+          : "How stormy is Australia right now — the tropical north or the southern coast? Once readings arrive, this live ranking sorts Cairns, Darwin, Melbourne, Hobart and more by wind speed.",
+      },
+    },
+  },
 ];
 
 // ── Full-locale merge for the whole-country heat rankings ────────────────────
