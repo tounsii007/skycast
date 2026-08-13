@@ -292,7 +292,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pv("riskSection")}</div>
             <div className="text-lg font-semibold" style={{ color: riskColor }}>{riskLabel}</div>
-            <div className="max-w-lg text-sm text-ink-dim">{riskLead}</div>
+            <div className="text-sm text-ink-dim">{riskLead}</div>
           </div>
         </div>
       </section>

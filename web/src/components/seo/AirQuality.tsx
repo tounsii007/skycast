@@ -185,7 +185,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
             <div className="text-lg font-semibold text-ink">{band.label}</div>
-            <div className="max-w-md text-sm text-ink-dim">{advice}</div>
+            <div className="text-sm text-ink-dim">{advice}</div>
           </div>
           {/* European AQI (CAMS) alongside the US AQI — the dual-standard reading pros expect. */}
           {euLevel != null && euAqi != null && (
