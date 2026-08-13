@@ -137,9 +137,6 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const p = await resolveBestTime(segments);
   if (!p) notFound();
   localizeName(p, lang);
-  // The same-city /climate link shares the 50k gate with this page — link it only where indexable
-  // (below the gate both are noindex, so linking just chains one noindex page to another).
-  const secondaryIndexable = citySecondaryIndexable(p);
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
@@ -188,6 +185,9 @@ function BestTimeSkeleton() {
 async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  // The same-city /climate link shares the 50k gate with this page — link it only where indexable
+  // (below the gate both are noindex, so linking just chains one noindex page to another).
+  const secondaryIndexable = citySecondaryIndexable(p);
   // Localized month + date formatters.
   const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
