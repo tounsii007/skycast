@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { TN_SLUG_REDIRECTS } from "./src/generated/tn-slug-redirects";
 import os from "node:os";
 import { createRequire } from "node:module";
 
@@ -157,6 +158,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/airwatch/:path*", destination: `${AIRWATCH_ORIGIN}/:path*` },
     ];
+  },
+  // 301s for TN places whose slug was the numeric OSM id (Arabic name → empty slugify →
+  // id fallback at import). After transliteration the slug was regenerated from the Latin
+  // name; these keep the old numeric URLs from 404-ing. See src/generated/tn-slug-redirects.ts.
+  async redirects() {
+    return TN_SLUG_REDIRECTS;
   },
   async headers() {
     return [

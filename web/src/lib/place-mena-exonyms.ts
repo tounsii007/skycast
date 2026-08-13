@@ -1374,4 +1374,23 @@ export const MENA_EXONYMS: Record<string, { ar: string; fa?: string }> = {
   "’Aïn el Bell": { ar: "عين الابل" },
   "’Aïn el Melh": { ar: "عين الملح" },
   "’Aïn el Turk": { ar: "عين الترك" },
+  // ── Post-rename aliases (2026-08-13) ─────────────────────────────────────
+  // The TN places DB was corrected to canonical Latin spellings (name column);
+  // MENA_EXONYMS is keyed by the EXACT DB name, so these NEW keys keep the
+  // Arabic lookup working after the rename. Old keys above are kept too, so ar
+  // resolves regardless of deploy order. See memory tn-place-conventions.
+  "La Soukra": { ar: "سكرة" },
+  "Ariana": { ar: "أريانة" },
+  "Kalâat el-Andalous": { ar: "قلعة الأندلس" },
+  "Hammam Lif": { ar: "حمام الأنف" },
+  "Ezzahra": { ar: "الزهراء" },
+  "Borj Cédria": { ar: "برج السدرية" },
+  "Médenine": { ar: "مدنين" },
+  "Jemmal": { ar: "جمّال" },
+  "Dar Chaabane": { ar: "دار شعبان" },
+  "Sakiet Eddaïer": { ar: "ساقية الدائر" },
+  "El Aïn": { ar: "العين" },
+  "M'saken": { ar: "مساكن" },
+  "Kalâa Kebira": { ar: "القلعة الكبرى" },
+  "Kalâa Seghira": { ar: "القلعة الصغرى" },
 };
