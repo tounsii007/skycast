@@ -5,7 +5,7 @@ import Link from "next/link";
 import { tint } from "@/lib/colors";
 import { slugify } from "@/lib/slug";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
-import { Building2, Umbrella, Snowflake, Loader2, ArrowUp, ArrowDown, Droplets } from "lucide-react";
+import { Building2, Umbrella, Snowflake, ArrowUp, ArrowDown, Droplets } from "lucide-react";
 import { useLocale, tFor } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -103,9 +103,17 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
       </div>
 
       {loading || !rows ? (
-        <div className="glass flex items-center justify-center gap-2 rounded-2xl py-12 text-sm text-ink-dim">
-          <Loader2 className="size-4 animate-spin" aria-hidden="true" /> …
-        </div>
+        // Skeleton grid mirrors the LOADED layout — same columns, gap and card height,
+        // and the same count as the default "cities" list (12) — so the section reserves
+        // its final height up-front. The old short spinner box collapsed to ~120px and then
+        // expanded to the full grid on data arrival, shoving everything below it down (~1400px
+        // on the single-column mobile layout) → the view's dominant CLS. A tab switch later is
+        // user-initiated (hadRecentInput) so its resize never counts toward CLS.
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <li key={i} className="glass h-[132px] animate-pulse rounded-2xl" />
+          ))}
+        </ol>
       ) : rows.length === 0 ? (
         <div className="glass rounded-2xl py-12 text-center text-sm text-ink-dim">—</div>
       ) : (
