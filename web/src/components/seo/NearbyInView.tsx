@@ -6,6 +6,7 @@
 // straight into the SSR HTML at zero client cost. Copy comes from the 34-language nearby table.
 import Link from "next/link";
 import { nearbyCities } from "@/lib/db/seo";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { localizedCity } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { nearbyStrings } from "@/lib/seo/nearby-i18n";
@@ -25,14 +26,22 @@ export async function NearbyInView({
   lang,
   hrefFor,
   count = 8,
+  indexable = citySecondaryIndexable,
 }: {
   city: City;
   lang: PageLang;
   hrefFor: (c: City) => string;
   count?: number;
+  /** Keep only neighbours whose target page in this view is INDEXABLE — every consumer of this
+   *  strip (climate · weather-history · outdoor-weather) is a 50k `cityDataRobots` vertical, so the
+   *  default mirrors that gate. A neighbour below the gate renders noindex, so linking it would just
+   *  fan Googlebot into the noindex tail. Fetch a wider radius first so the filter rarely starves
+   *  the strip below its 3-link floor. Callers on a 300k micro-niche view pass cityMicroNicheIndexable. */
+  indexable?: (c: City) => boolean;
 }) {
-  const near = (await nearbyCities(city, count + 6))
+  const near = (await nearbyCities(city, count * 4 + 6))
     .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
+    .filter(indexable)
     .slice(0, count);
   if (near.length < 3) return null;
   const t = nearbyStrings(lang);

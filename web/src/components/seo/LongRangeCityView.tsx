@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
@@ -111,7 +111,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       ? s("summaryOutlook", { outlookTo: dShort(lr.outlookTo!, bcp), mean: num(outlookMean) })
       : s("summaryNoOutlook"));
 
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // Keep only sibling cities whose long-range page is indexable (50k gate); fetch a wider pool
+  // first so small countries still fill the strip. Same predicate gates the same-city chips below.
+  const secondaryIndexable = citySecondaryIndexable(city);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
 
   const faqs = [
     { q: s("faqQ1", { city: cityLoc }), a: summary },
@@ -170,8 +173,12 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
-          <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
+          {secondaryIndexable && (
+            <>
+              <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
+            </>
+          )}
         </div>
       </section>
 

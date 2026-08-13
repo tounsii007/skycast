@@ -14,7 +14,7 @@ import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -71,6 +71,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const year = new Date().getUTCFullYear();
   const clim = await getClimateCached(city.lat, city.lon, year);
   const cSlug = citySlug(city);
+  // Same-city cross-links (climate/future · best-time-to-visit) share the 50k gate with this page;
+  // link them only where indexable so a sub-threshold (noindex) climate page doesn't chain onward.
+  const secondaryIndexable = citySecondaryIndexable(city);
 
   // No ERA5 data → graceful fallback (never a 404 on a transient upstream failure).
   if (!clim || !hasClimateData(clim)) {
@@ -252,9 +255,11 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <p className="mt-3 max-w-3xl text-sm text-ink-soft">
             {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
           </p>
-          <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-veil px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-veil-strong transition hover:bg-veil-strong">
-            {p("climate.city.projected", { city: cityLoc })}
-          </Link>
+          {secondaryIndexable && (
+            <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-veil px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-veil-strong transition hover:bg-veil-strong">
+              {p("climate.city.projected", { city: cityLoc })}
+            </Link>
+          )}
         </section>
       )}
 
@@ -266,9 +271,13 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}/climate/${cSlug}/future`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
+          {secondaryIndexable && (
+            <Link href={`${prefix}/climate/${cSlug}/future`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
+          )}
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
-          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+          {secondaryIndexable && (
+            <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+          )}
         </div>
       </section>
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}/climate/${citySlug(c)}`} />

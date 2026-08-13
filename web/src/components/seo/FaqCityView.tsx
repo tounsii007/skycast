@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
@@ -108,14 +108,22 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
             nav.* strings via tstr, so no new i18n keys are needed. */}
         <div className="mt-3 flex flex-wrap gap-2">
           {[
+            // The primary forecast page is indexable down to pop 2k, so it is always linked. The
+            // seven secondary verticals below share the 50k gate: link them only where the target
+            // is indexable, otherwise a sub-threshold faq page just fans Googlebot into 7 more
+            // noindex pages per language (citySecondaryIndexable mirrors their cityDataRobots gate).
             { href: `${prefix}${cityPath(city)}`, label: s("linkForecast") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
-            { href: `${prefix}/climate/${citySlug(city)}`, label: tstr(lang, "nav.climate") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}`, label: tstr(lang, "nav.airQuality") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/uv-index/")}`, label: tstr(lang, "nav.uv") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`, label: tstr(lang, "nav.nowcast") },
-            { href: `${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`, label: s("linkOutdoor") },
+            ...(citySecondaryIndexable(city)
+              ? [
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
+                  { href: `${prefix}/climate/${citySlug(city)}`, label: tstr(lang, "nav.climate") },
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}`, label: tstr(lang, "nav.airQuality") },
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/uv-index/")}`, label: tstr(lang, "nav.uv") },
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`, label: tstr(lang, "nav.nowcast") },
+                  { href: `${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`, label: s("linkOutdoor") },
+                ]
+              : []),
           ].map((l) => (
             <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
           ))}

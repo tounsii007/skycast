@@ -1028,10 +1028,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
           )}
           <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(countryLoc)}</Link>
-          {/* Best-time-to-visit IS localized (/<lang>/best-time-to-visit/…), so it's
-              linked on EVERY language with the localized prefix + label — no longer
-              gated to EN, which had starved the 33 localized city trees of this edge. */}
-          <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
+          {/* Best-time-to-visit IS localized (/<lang>/best-time-to-visit/…), so it's linked on
+              EVERY language — but it is itself a 50k cityDataRobots vertical, so gate it on
+              secondaryIndexable like the others (below the gate its page is noindex). */}
+          {secondaryIndexable && (
+            <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
+          )}
           {/* climate + weather-history graduated to full SEO_NATIVE (localized per-city
               twins), so link them on EVERY language with the localized prefix + label —
               but ONLY where they are indexable (secondaryIndexable). Below the 50k gate both

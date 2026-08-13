@@ -23,7 +23,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -137,6 +137,9 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const p = await resolveBestTime(segments);
   if (!p) notFound();
   localizeName(p, lang);
+  // The same-city /climate link shares the 50k gate with this page — link it only where indexable
+  // (below the gate both are noindex, so linking just chains one noindex page to another).
+  const secondaryIndexable = citySecondaryIndexable(p);
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
@@ -245,7 +248,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           </section>
         )}
         <div className="flex flex-wrap gap-2">
-          <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+          {secondaryIndexable && (
+            <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+          )}
           <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
         </div>
       </>
@@ -455,9 +460,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-dim">
           <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)}°C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)}°C)` : "—" })}
         </p>
-        <p className="mt-2 text-xs text-ink-dim">
-          <Link href={`${prefix}/climate/${p.slug}`} className="text-ink-soft underline-offset-2 transition hover:text-ink hover:underline">{t("fullClimate")}</Link>
-        </p>
+        {secondaryIndexable && (
+          <p className="mt-2 text-xs text-ink-dim">
+            <Link href={`${prefix}/climate/${p.slug}`} className="text-ink-soft underline-offset-2 transition hover:text-ink hover:underline">{t("fullClimate")}</Link>
+          </p>
+        )}
       </section>
 
       {/* Mid-page ad (responsive: in-article fills tablet/desktop, mobile banner on phones). */}
@@ -483,7 +490,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <AdBanner />
       <AdMobileBanner />
       <div className="flex flex-wrap gap-2">
-        <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
+        {secondaryIndexable && (
+          <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
+        )}
         <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
         {/* If this destination is a curated beach, link to its marine forecast — reciprocal with
             BeachView's best-time chip. Reuses the localized beach crumb label (no extra i18n). */}

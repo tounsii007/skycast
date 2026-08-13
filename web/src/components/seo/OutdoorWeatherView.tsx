@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -182,7 +182,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <h2 className="text-sm font-semibold text-ink">{p("common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
-          <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
+          {/* air-quality sibling shares the 50k gate — link only where indexable. */}
+          {citySecondaryIndexable(city) && (
+            <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
+          )}
         </div>
       </section>
 
