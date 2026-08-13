@@ -8,6 +8,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFireCached } from "@/lib/seo/fire-cached";
 import { hasFireData } from "@/lib/seo/data-quality";
@@ -69,7 +70,10 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
   // Fire-danger gradient bar: green → amber → orange → red → purple with a marker at the score.
   const barGradient = `linear-gradient(90deg, ${ACCENTS.good} 0%, ${ACCENTS.good} 16%, ${ACCENTS.mod} 32%, ${ACCENTS.warn} 52%, ${ACCENTS.bad} 72%, ${ACCENTS.extreme} 92%, ${ACCENTS.extreme} 100%)`;
 
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
+  // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
+  const secondaryIndexable = citySecondaryIndexable(city);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
@@ -213,8 +217,12 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "heatstress.breadcrumb")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/farming-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "farming.breadcrumb")}</Link>
+          {secondaryIndexable && (
+            <>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "heatstress.breadcrumb")}</Link>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/farming-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "farming.breadcrumb")}</Link>
+            </>
+          )}
         </div>
       </section>
 

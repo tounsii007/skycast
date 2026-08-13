@@ -7,6 +7,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirAnnualMeans, type AirHistory } from "@/lib/forecast-server";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
@@ -55,6 +56,10 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const weatherHref = `${prefix}${cityPath(city)}`;
   const airHref = `${prefix}/air-quality/${slug.join("/")}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
+  // The same-city cross-vertical chips point at 50k verticals (air-quality / pollen), so gate them
+  // with the secondary predicate; the sibling comparison mesh (other cities' air-quality-history,
+  // a micro-niche vertical) is filtered with the 300k micro-niche gate below.
+  const secondaryIndexable = citySecondaryIndexable(city);
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
   const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
   const monthLong = (m: number) => new Intl.DateTimeFormat(bcp, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
@@ -68,7 +73,9 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+          {secondaryIndexable && (
+            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+          )}
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
         </div>
       </div>
@@ -109,7 +116,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const thisMean = (compareYear && h.yearly.find((y) => y.year === compareYear)?.pm25) || pm25;
   let compareRows: Array<{ name: string; value: number; self: boolean; href?: string }> = [];
   if (compareYear) {
-    const nearby = (await topCitiesOf(city.countryCode, 10)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 6);
+    const nearby = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 6);
     const means = await getAirAnnualMeans(nearby.map((c) => ({ lat: c.lat, lon: c.lon })), compareYear);
     const others = nearby.map((c, i) => ({
       name: localizedCity(c.name, lang),
@@ -356,9 +363,13 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hMethod")}</h2>
         <p className="mt-2 max-w-3xl text-xs text-ink-soft">{aht(lang, "methodText")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+          {secondaryIndexable && (
+            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+          )}
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
-          <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForPollen")}</Link>
+          {secondaryIndexable && (
+            <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForPollen")}</Link>
+          )}
         </div>
       </section>
 

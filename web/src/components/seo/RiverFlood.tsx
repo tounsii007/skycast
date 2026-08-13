@@ -9,6 +9,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { localizedRiverName } from "@/lib/seo/flood-rivers";
 import { getFloodCached, getWarningsCached, getFloodMembersCached, getFloodDriversCached } from "@/lib/seo/air-cached";
@@ -106,7 +107,10 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
 
   // Crawlable city cross-links (this country) → the same view. Plain links (discharge is not a
   // comparable badge across rivers), so no extra upstream fan-out here.
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
+  // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
+  const secondaryIndexable = citySecondaryIndexable(city);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
 
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
@@ -411,7 +415,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
             <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           )}
           <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
-          {!river && (
+          {!river && secondaryIndexable && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
           )}
           {river && (

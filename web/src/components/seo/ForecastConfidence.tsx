@@ -7,6 +7,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getEnsembleCached } from "@/lib/seo/ensemble-cached";
 import { hasEnsembleData } from "@/lib/seo/data-quality";
@@ -94,7 +95,11 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
   }));
 
   // Cross-links: this country's other cities' confidence pages.
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // The sibling mesh is a micro-niche vertical (300k gate); the same-city cross-vertical chips
+  // point at 50k verticals (mountain/nowcast), so they use the secondary gate. Wider fetch keeps the
+  // country strip full for small countries.
+  const secondaryIndexable = citySecondaryIndexable(city);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
@@ -263,8 +268,12 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "nowcast.breadcrumb")}</Link>
+          {secondaryIndexable && (
+            <>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "nowcast.breadcrumb")}</Link>
+            </>
+          )}
         </div>
       </section>
 

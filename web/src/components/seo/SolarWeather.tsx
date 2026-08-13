@@ -9,6 +9,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
@@ -83,11 +84,15 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   // add zero upstream load, while strengthening the internal-link graph across the worldwide
   // solar pages. A dead backend degrades the country list to empty (never throws).
   const linkFor = (weatherPath: string) => `${prefix}${weatherPath.replace("/weather/", "/solar-weather/")}`;
+  // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
+  // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
+  const secondaryIndexable = citySecondaryIndexable(city);
   let countryCities: Array<{ name: string; href: string; cc?: string }> = [];
   try {
-    const tops = await topCitiesOf(city.countryCode, 14);
+    const tops = await topCitiesOf(city.countryCode, 24);
     countryCities = tops
       .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
+      .filter(citySecondaryIndexable)
       .slice(0, 12)
       .map((c) => ({ name: localizedCity(c.name, lang), href: linkFor(cityPath(c)), cc: city.countryCode }));
   } catch {
@@ -437,10 +442,14 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
           {[
             { label: ps(lang, "common.weatherForecast"), href: weatherHref },
             { label: tstr(lang, "page.hourlyTitle"), href: `${weatherHref}/hourly` },
-            { label: ps(lang, "common.airQuality"), href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}` },
-            { label: ps(lang, "common.pollenForecast"), href: `${prefix}${cityPath(city).replace("/weather/", "/pollen/")}` },
-            { label: tstr(lang, "page.floodRiskTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/flood-risk/")}` },
-            { label: tstr(lang, "page.riverWeatherTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/river-weather/")}` },
+            ...(secondaryIndexable
+              ? [
+                  { label: ps(lang, "common.airQuality"), href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}` },
+                  { label: ps(lang, "common.pollenForecast"), href: `${prefix}${cityPath(city).replace("/weather/", "/pollen/")}` },
+                  { label: tstr(lang, "page.floodRiskTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/flood-risk/")}` },
+                  { label: tstr(lang, "page.riverWeatherTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/river-weather/")}` },
+                ]
+              : []),
             { label: ps(lang, "solar.proBoardLink"), href: proHref },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">

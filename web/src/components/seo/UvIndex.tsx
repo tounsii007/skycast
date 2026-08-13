@@ -7,6 +7,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getUvCached } from "@/lib/seo/uv-cached";
 import { hasUvData } from "@/lib/seo/data-quality";
@@ -97,7 +98,10 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
     },
   }));
 
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
+  // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
+  const secondaryIndexable = citySecondaryIndexable(city);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
@@ -273,8 +277,12 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "heatstress.breadcrumb")}</Link>
-          <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+          {secondaryIndexable && (
+            <>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/heat-stress/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "heatstress.breadcrumb")}</Link>
+              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+            </>
+          )}
         </div>
       </section>
 
