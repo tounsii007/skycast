@@ -18,6 +18,7 @@
 //   --paths         comma list of page templates to warm per city (default: the heavy ones)
 //   --skip-verticals  don't warm the event/beach/ski pages (default: warm them)
 //   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
+//   --skip-sitemaps   don't warm the /sitemaps/<cat>-<n>.xml chunks (default: warm them)
 //
 // Cron example (every 6 h):
 //   0 */6 * * *  SITE_ORIGIN=https://weathervio.example node /app/scripts/warm-cache.mjs --top=500
@@ -95,6 +96,33 @@ async function verticalTargets() {
   }
 }
 
+/** Enumerate every sitemap CHUNK url from the live index (/sitemap.xml). The chunks are the
+ *  files Google actually fetches, and they are the SLOWEST cold render on the whole site: the
+ *  first request after a deploy/worker-restart pays the full computeCategories() fan-out (top-city
+ *  + cityPathsAbovePop + editorial + compare DB queries) — measured at ~43 s for a cold
+ *  air-quality chunk, which overruns Google's sitemap-fetch timeout and surfaces in Search Console
+ *  as "Sitemap konnte nicht gelesen werden / Allgemeiner HTTP-Fehler". Warming them keeps the ISR
+ *  render (+ the in-memory category cache) hot so the crawler always gets a fast stale-while-
+ *  revalidate response. Returns [] on any failure (the index itself is cheap and rarely cold). */
+async function sitemapChunkUrls() {
+  const url = `${SITE}/sitemap.xml`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) { log(`sitemap index ${res.status} from ${url} — skipping sitemap warm`); return []; }
+    const xml = await res.text();
+    // The index lists each chunk as <loc>https://…/sitemaps/<cat>-<n>.xml</loc>. Pull them out and
+    // re-root onto SITE so warming hits the same origin we're priming (the index emits SITE_URL).
+    const locs = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)]
+      .map((m) => m[1].trim())
+      .filter((u) => /\/sitemaps\/[^/]+\.xml$/.test(u))
+      .map((u) => u.replace(/^https?:\/\/[^/]+/, SITE));
+    return [...new Set(locs)];
+  } catch (e) {
+    log(`sitemap index failed (${e?.name || e}) — skipping sitemap warm`);
+    return [];
+  }
+}
+
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
 async function warm(url) {
   const t0 = Date.now();
@@ -150,6 +178,15 @@ async function main() {
     for (const s of be) urls.push(`${SITE}/beach-weather/${s}`);
     for (const s of sk) urls.push(`${SITE}/ski-weather/${s}`);
     log(`+ verticals: ${ev.length}/${events.length} events, ${be.length}/${beaches.length} beaches, ${sk.length}/${ski.length} ski`);
+  }
+  // Warm the sitemap CHUNKS themselves — the files Google fetches and the slowest cold render on
+  // the site (a cold air-quality chunk measured ~43 s, tipping past Google's fetch timeout →
+  // "Allgemeiner HTTP-Fehler" in Search Console). Enumerated from the live index. `--skip-sitemaps`
+  // disables this leg. Kept last so the heavy DB fan-out warms after the city pages.
+  if (!("skip-sitemaps" in args)) {
+    const chunks = await sitemapChunkUrls();
+    for (const u of chunks) urls.push(u);
+    log(`+ ${chunks.length} sitemap chunks`);
   }
 
   let ok = 0;
