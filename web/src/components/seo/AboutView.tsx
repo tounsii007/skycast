@@ -41,7 +41,7 @@ export function AboutView() {
 
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("about.h1")}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("about.intro")}</p>
+        <p className="mt-2 text-sm text-ink-soft">{t("about.intro")}</p>
       </header>
 
       <Card title={t("about.h2power")} delay={1}>

@@ -114,7 +114,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{t("unavailableBody")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{t("unavailableBody")}</p>
       </div>
     );
   }
@@ -243,9 +243,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         </div>
       </section>
 
-      {leadSentence && <p className="max-w-3xl text-sm font-medium text-ink">{leadSentence}</p>}
-      <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
-      <p className="max-w-3xl text-sm text-ink-soft">{seasonText}</p>
+      {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
+      <p className="text-sm text-ink-soft">{summary}</p>
+      <p className="text-sm text-ink-soft">{seasonText}</p>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}

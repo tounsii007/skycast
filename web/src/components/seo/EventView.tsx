@@ -232,11 +232,11 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           )}
           <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
         </div>
-        {blurbSentence && <p className="mt-2 max-w-3xl text-sm font-medium text-ink-soft">{blurbSentence}</p>}
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{matters}</p>
+        {blurbSentence && <p className="mt-2 text-sm font-medium text-ink-soft">{blurbSentence}</p>}
+        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{matters}</p>
         {locContext && (
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{locContext}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{locContext}</p>
         )}
         {!edition.exact && (
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) })}</p>

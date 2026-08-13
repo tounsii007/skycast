@@ -71,7 +71,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
       <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.hubH1")} summary={p("surfspot.hubTagline")} dir={rtl ? "rtl" : "ltr"} />
 
       <section className="rounded-3xl glass p-5">
-        <p className="max-w-3xl text-[13px] leading-relaxed text-ink-dim">{p("surfspot.hubIntro")}</p>
+        <p className="text-[13px] leading-relaxed text-ink-dim">{p("surfspot.hubIntro")}</p>
       </section>
 
       {/* Ad zone 1 — viewport-exclusive pair right after the intro, so phone and

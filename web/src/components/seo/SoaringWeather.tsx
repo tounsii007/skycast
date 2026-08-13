@@ -48,7 +48,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
   }
@@ -188,7 +188,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
       {/* ── Thermal profile through the day (the hero chart) ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ScrubOverlay ariaLabel={p("profileHeading")} cols={profileCols} className="w-full">
           <div className="relative h-40 w-full" dir="ltr">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full" aria-hidden>
@@ -215,7 +215,7 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
       {/* ── Wind at flight levels ───────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("windHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
         <div className="grid gap-3 sm:grid-cols-3">
           {windBands.map((b) => (
             <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} km/h`} tip={{ label: b.label, value: `${n(b.v)} km/h`, sub: b.note, accent: ACCENTS.info }}>

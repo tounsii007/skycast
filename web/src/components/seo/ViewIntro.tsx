@@ -17,7 +17,7 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
   if (!intro) return null;
   return (
     <section className="mb-6" aria-label="Overview">
-      <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
+      <p className="text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (
           <li key={g.label} className="inset-surface rounded-2xl px-3.5 py-3">

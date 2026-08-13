@@ -216,7 +216,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <p data-speakable className="max-w-3xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        <p data-speakable className="text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
         {fbOutlook.length > 0 && (
           <section className="rounded-3xl glass p-5">
             <div className="flex items-center gap-2">
@@ -318,7 +318,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <p data-speakable className="animate-rise -mt-1 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <p data-speakable className="animate-rise -mt-1 text-sm text-ink-soft">{summary}</p>
 
       {bestNames.length > 0 && (
         <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 19)}` }}>

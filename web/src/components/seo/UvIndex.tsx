@@ -50,7 +50,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
   }
@@ -210,7 +210,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {hrs.length >= 4 && (
         <section className="rounded-3xl glass p-5" aria-label={p("todayHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
-          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("todayNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote")}</p>
           <ScrubOverlay ariaLabel={p("todayHeading")} cols={curveCols}>
             <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "8.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
               <defs>
@@ -237,7 +237,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
-          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={days.map((day, i) => ({

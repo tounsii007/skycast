@@ -41,21 +41,21 @@ export function ActivityGuide({ activity, lang = "en", act }: { activity: Activi
       <h2 id={`actguide-${activity}`} className="text-sm font-semibold text-ink">
         {sub(M.heading, { act })}
       </h2>
-      <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
+      <p className="text-sm leading-relaxed text-ink-soft">
         {sub(M.lead, { act, ...band, factor: factorNoun(d.dominant) })}
       </p>
       {M[`nuance.${activity}`] && (
-        <p className="max-w-3xl text-sm leading-relaxed text-ink-dim">{M[`nuance.${activity}`]}</p>
+        <p className="text-sm leading-relaxed text-ink-dim">{M[`nuance.${activity}`]}</p>
       )}
       <ul className="space-y-1.5">
         {d.factors.map((f) => (
           <li key={f} className="flex gap-2 text-sm text-ink-dim">
             <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ink/30" />
-            <span className="max-w-3xl">{factorDesc(f)}</span>
+            <span>{factorDesc(f)}</span>
           </li>
         ))}
       </ul>
-      <p className="max-w-3xl text-[11px] leading-relaxed text-ink-dim">{sub(M.method, { act })}</p>
+      <p className="text-[11px] leading-relaxed text-ink-dim">{sub(M.method, { act })}</p>
     </section>
   );
 }

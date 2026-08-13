@@ -131,7 +131,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("beach.h1")}</h1>
             </div>
-            <p className="max-w-3xl text-sm text-white/85 drop-shadow">{t("beach.intro")}</p>
+            <p className="text-sm text-white/85 drop-shadow">{t("beach.intro")}</p>
           </div>
         </div>
       </header>

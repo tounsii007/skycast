@@ -95,7 +95,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {crumb}
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1Fallback", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("outdoor.unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("outdoor.unavailable")}</p>
       </div>
     );
   }
@@ -162,7 +162,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
 
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityName, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div
           className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"

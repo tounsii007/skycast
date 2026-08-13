@@ -49,7 +49,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
         <Link href={`${prefix}${cityPath(city)}`} className="mt-4 inline-block inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
           {ps(lang, "common.weatherForecast")}
         </Link>
@@ -168,7 +168,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
             </div>
           </HoverTip>
         </div>
-        <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
+        <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
       </section>
 
       <AdInArticle />
@@ -177,7 +177,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
-          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
           <ScrubOverlay ariaLabel={p("outlookHeading")} cols={outlookCols}>
             <div className="flex items-end justify-between gap-2" dir="ltr">
               {days.map((d) => {

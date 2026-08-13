@@ -55,7 +55,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
       </nav>
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-2xl text-sm text-ink-soft">{lead}</p>
+        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
       </header>
       <div className="flex flex-wrap gap-2">
         <Link href={`${p}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.currentClimate}</Link>
@@ -114,7 +114,7 @@ export function ClimateChangeShell({
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
+        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
       </header>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate
@@ -148,7 +148,7 @@ export function ClimateChangeShell({
 
       <section className="rounded-3xl glass p-5" aria-label={d.method.title}>
         <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">{fmt(d.method.body, { models: modelCount })}</p>
+        <p className="mt-1 text-sm text-ink-soft">{fmt(d.method.body, { models: modelCount })}</p>
       </section>
 
       <section className="rounded-3xl glass p-5">

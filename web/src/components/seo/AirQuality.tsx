@@ -48,7 +48,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
       </div>
     );
   }

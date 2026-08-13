@@ -173,7 +173,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         </span>
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+          <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
 

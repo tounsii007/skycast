@@ -50,7 +50,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "region.h1", vars)}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
+        <p className="mt-2 text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
       </header>
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "region.cities", vars)}>

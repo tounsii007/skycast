@@ -115,7 +115,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "best.metaDesc", { country })}</p>
+        <p className="mt-2 text-sm text-ink-soft">{ps(lang, "best.metaDesc", { country })}</p>
       </header>
 
       {/* Mid-content ad — this content page shows 2 ads on small/medium. */}

@@ -203,7 +203,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
-        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-dim">{localizedSurfBlurb(spot.blurb, lang)}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-dim">{localizedSurfBlurb(spot.blurb, lang)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
             <span className="text-ink-dim">{p("surfspot.breakType")}:</span> {breakLabel}
@@ -229,7 +229,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           <div className="text-ink-soft">
             <SurfSeasonStrip months={season} bcp={bcp} color={SWELL} ariaLabel={`${p("surfspot.season.heading")}${seasonLabel ? `: ${seasonLabel}` : ""}`} />
           </div>
-          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.season.note")}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("surfspot.season.note")}</p>
         </section>
       )}
 
@@ -252,7 +252,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.coldMonth)}</div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.sst.note")}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("surfspot.sst.note")}</p>
         </section>
       )}
 
@@ -294,7 +294,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             </div>
           </HoverTip>
         </div>
-        <p className="mt-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{s("splitNote")}</p>
+        <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{s("splitNote")}</p>
       </section>
 
       {/* ── Wind vs swell: offshore / onshore ───────────────────────────────── */}
@@ -327,7 +327,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom) : "—"}</div>
                 </div>
               </div>
-              <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{shMeta ? p(`surfspot.wind.note.${shMeta.note}`) : p("surfspot.wind.none")}</p>
+              <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{shMeta ? p(`surfspot.wind.note.${shMeta.note}`) : p("surfspot.wind.none")}</p>
               {sh && windFrom != null && swellFrom != null && shMeta && (
                 <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-ink-dim">
                   <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: shMeta.color }} />{p("surfspot.wind.windLabel")} · {compass(windFrom)}</span>
@@ -375,7 +375,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextLow ? mtr(tide.nextLow.m) : ""}</div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.tide.note")}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("surfspot.tide.note")}</p>
         </section>
       )}
 
@@ -398,7 +398,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo) : "—"}</div>
             </div>
           </div>
-          <p className="mt-3 max-w-2xl text-[12px] leading-relaxed text-ink-dim">{p("surfspot.current.note")}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("surfspot.current.note")}</p>
         </section>
       )}
 
@@ -408,7 +408,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={s("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
-          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
           <ScrubOverlay ariaLabel={s("outlookHeading")} cols={outlookCols}>
             <div className="flex items-end justify-between gap-2" dir="ltr">
               {days.map((d) => {

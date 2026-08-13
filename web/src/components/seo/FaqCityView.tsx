@@ -66,7 +66,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
   }
@@ -93,7 +93,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
 
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
+        <p className="mt-2 text-sm text-ink-soft">{s("intro", { city: cityLoc, country })}</p>
       </header>
 
       <FaqAccordion items={faqs} />

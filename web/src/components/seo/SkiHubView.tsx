@@ -132,7 +132,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("ski.h1")}</h1>
             </div>
-            <p className="max-w-3xl text-sm text-white/85 drop-shadow">{t("ski.intro")}</p>
+            <p className="text-sm text-white/85 drop-shadow">{t("ski.intro")}</p>
           </div>
         </div>
       </header>

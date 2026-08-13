@@ -451,7 +451,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       {hasExplainer && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{explainTitle}</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{explainBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{explainBody}</p>
         </section>
       )}
 

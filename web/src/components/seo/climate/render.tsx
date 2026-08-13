@@ -141,7 +141,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         </Panel>
 
         <Panel title={d.temperature.agreeTitle}>
-          <p className="mb-3 max-w-3xl text-sm text-ink-soft">{fmt(d.temperature.agreeBody, { city: city.name, low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh) })}</p>
+          <p className="mb-3 text-sm text-ink-soft">{fmt(d.temperature.agreeBody, { city: city.name, low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh) })}</p>
           <ModelRangeBar metric={proj.meanTemp} unit="°C" d={d} />
         </Panel>
 
@@ -207,7 +207,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         </Panel>
 
         <Panel title={d.heatRisk.agreeTitle}>
-          <p className="mb-3 max-w-3xl text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0) })}</p>
+          <p className="mb-3 text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0) })}</p>
           <ModelRangeBar metric={proj.hotDays} unit=" d" d={d} />
         </Panel>
       </ClimateChangeShell>
@@ -234,7 +234,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
 
       <Panel title={d.rainfall.seasonShift} aside={<span className="text-[11px] text-ink-dim">{d.ui.pctChange}</span>}>
         <SeasonPrecipBars seasons={proj.seasons} labels={labels} />
-        <p className="mt-3 max-w-3xl text-xs text-ink-soft">{d.rainfall.seasonShiftNote}</p>
+        <p className="mt-3 text-xs text-ink-soft">{d.rainfall.seasonShiftNote}</p>
       </Panel>
 
       <Panel title={d.rainfall.indicators}>
@@ -251,7 +251,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
       </Panel>
 
       <Panel title={d.rainfall.totalVsIntensity}>
-        <p className="mb-3 max-w-3xl text-sm text-ink-soft">{d.rainfall.totalVsIntensityNote}</p>
+        <p className="mb-3 text-sm text-ink-soft">{d.rainfall.totalVsIntensityNote}</p>
         <CompareBars
           tone="wet"
           d={d}

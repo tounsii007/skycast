@@ -79,7 +79,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{h("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{h("unavailable")}</p>
         <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, river ? (variant === "flood" ? "common.floodRisk" : "common.riverWeather") : "common.weatherForecast")}</Link></div>
       </div>
     );
@@ -179,7 +179,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const secEnsemble = (
     <section key="ensemble" className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
       <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
-      <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
+      <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
       {hasFan ? (
         <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
       ) : (
@@ -190,7 +190,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const secSeason = (
     <section key="season" className="rounded-3xl glass p-5" aria-label={h("seasonSection")}>
       <h2 className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
-      <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
+      <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
       <MonthlyFlowChart
         monthlyNormal={data.monthlyNormal}
         monthlyHigh={data.monthlyHigh}
@@ -365,7 +365,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       {drivers && (
         <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
-          <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {drivers.rain7 != null && (
               <div className="metric-tile px-3.5 py-3">
@@ -393,7 +393,7 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
               </div>
             )}
           </div>
-          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">
             {drivers.rain7 != null && h("driverRainLead", { rain: dnum(drivers.rain7, bcp) })}
             {soilLeadKey && ` ${h(soilLeadKey)}`}
             {snowCm != null && ` ${h("driverSnowLead", { depth: `${snowCm} cm` })}`}

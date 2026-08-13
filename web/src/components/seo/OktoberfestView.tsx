@@ -194,7 +194,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
         </div>
       </motion.header>
 
-      <motion.p variants={item} className="max-w-3xl text-sm leading-relaxed text-ink-soft">
+      <motion.p variants={item} className="text-sm leading-relaxed text-ink-soft">
         {interp(t("okt.lead"), { year, city: lCity, country: lCountry, first: facts.firstHeld })}
       </motion.p>
 
@@ -221,7 +221,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       {avgMax != null && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
           <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
-          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
             {interp(t("okt.expectBody"), {
               city: lCity,
               max: fmtTemp(avgMax, units, true, tag),
@@ -431,7 +431,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       {/* Venue */}
       <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.whereTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("okt.whereTitle")}</h2>
-        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-soft">
+        <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
           {interp(t("okt.whereBody"), { venue: venue.name, area: facts.areaHectares, city: lCity, country: lCountry, tents: facts.bigTents })}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">

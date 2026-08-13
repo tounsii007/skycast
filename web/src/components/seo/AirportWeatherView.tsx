@@ -77,7 +77,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: a.name, iata: a.iata })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
   }
@@ -167,7 +167,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <AirportPlanes accent={categoryColor(cat)} />
         <div className="relative z-10">
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: a.name, iata: a.iata })}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+          <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
 

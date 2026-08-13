@@ -87,7 +87,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
         {crumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })}</h1>
-        <p className="max-w-2xl text-sm text-ink-dim">{note}</p>
+        <p className="text-sm text-ink-dim">{note}</p>
         <Link href={histPath} className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateBackLink", { city: cityLoc })}</Link>
       </div>
     );
@@ -126,7 +126,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
+        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
       </header>
 
       <HistoryDayViz

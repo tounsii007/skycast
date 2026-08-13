@@ -15,7 +15,7 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
   const { lead, groups } = proIntro(propLang ?? code);
   return (
     <section className="mb-6" aria-label="About the Pro Weather Board">
-      <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">{lead}</p>
+      <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
           <li key={g.label} className="inset-surface rounded-2xl px-3.5 py-3">

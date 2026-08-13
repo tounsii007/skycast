@@ -26,7 +26,7 @@ function Header({ title, intro, showUpdated }: { title: string; intro: string; s
   return (
     <header className="animate-rise">
       <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
-      <p className="mt-2 max-w-3xl text-sm text-ink-soft">{intro}</p>
+      <p className="mt-2 text-sm text-ink-soft">{intro}</p>
       {showUpdated && (
         <p className="mt-1 text-xs text-ink-dim">
           {legalT(code, "legal.updated")}: <time dateTime={LEGAL_UPDATED}>{LEGAL_UPDATED}</time>

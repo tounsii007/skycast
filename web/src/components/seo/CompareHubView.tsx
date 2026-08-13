@@ -81,14 +81,14 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("cmp.h1")}</h1>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{t("cmp.intro")}</p>
+        <p className="mt-3 text-sm text-ink-soft">{t("cmp.intro")}</p>
       </header>
 
       {/* Compare-your-location CTA */}
       <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, #9a7bff28, #9a7bff10)", border: "1px solid #9a7bff40" }}>
         <div>
           <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "#9a7bff" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
-          <p className="mt-1 max-w-xl text-sm text-ink-soft">{t("cmp.ctaText")}</p>
+          <p className="mt-1 text-sm text-ink-soft">{t("cmp.ctaText")}</p>
         </div>
         <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60">
           {t("cmp.ctaBtn")}

@@ -38,7 +38,7 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
   return (
     <section dir={rtl ? "rtl" : "ltr"} className="mt-4 rounded-3xl glass p-5" aria-label={heading}>
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      <p className="mt-1 max-w-3xl text-xs text-ink-dim">{intro}</p>
+      <p className="mt-1 text-xs text-ink-dim">{intro}</p>
       <div className="mt-4 space-y-4">
         {POPULAR_CITIES_BY_REGION.map((group) => (
           <div key={group.region}>

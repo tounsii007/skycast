@@ -55,7 +55,7 @@ export function NewsDistribution({
   return (
     <section className="rounded-3xl glass p-5" aria-label={title}>
       <h2 className="text-sm font-semibold text-ink">{title}</h2>
-      <p className="mt-1 max-w-2xl text-xs text-ink-dim">{caption}</p>
+      <p className="mt-1 text-xs text-ink-dim">{caption}</p>
       <div className="relative mt-4 h-2.5 rounded-full" style={{ background: `linear-gradient(90deg, ${stops})` }}>
         {/* Specular sheen sweeping across the scale (inset-0 → never exceeds the track). */}
         <span className="news-sheen pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />

@@ -99,7 +99,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
         <h2 id="explore-heading" className="text-lg font-semibold text-ink">
           {tstr(l, "home.exploreTitle")}
         </h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
+        <p className="text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
       </div>
 
       {/* Popular cities — deep links into the /weather tree */}

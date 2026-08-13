@@ -55,7 +55,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
   }
@@ -186,7 +186,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
       {/* ── Wind profile by height (the shear hero) ─────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b) => {
             const widthPct = Math.max(6, ((b.windKmh ?? 0) / maxWind) * 100);
@@ -218,7 +218,7 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
       {/* ── Turbine power curve, with the current wind marked ───────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("powerCurveHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("powerCurveHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("powerCurveNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("powerCurveNote")}</p>
         <ScrubOverlay ariaLabel={p("powerCurveHeading")} cols={curveCols}>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
             <defs>

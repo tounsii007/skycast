@@ -55,7 +55,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
   }
@@ -211,7 +211,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       {win.length >= 4 && (apparentLine || wetBulbLine) && (
         <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
-          <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("timelineNote")}</p>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("timelineNote")}</p>
           <ScrubOverlay ariaLabel={p("timelineHeading")} cols={scrubCols}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-40 w-full overflow-visible" role="presentation">
               {/* Heat-stress level bands (wet-bulb thresholds). */}

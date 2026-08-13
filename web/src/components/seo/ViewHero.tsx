@@ -42,7 +42,7 @@ export function ViewHero({
           </span>
         )}
         <h1 className={`text-2xl font-semibold tracking-tight text-ink sm:text-3xl ${eyebrow ? "mt-2.5" : ""}`}>{title}</h1>
-        {summary && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{summary}</p>}
+        {summary && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{summary}</p>}
       </div>
     </header>
   );

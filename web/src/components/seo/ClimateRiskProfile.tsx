@@ -145,7 +145,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       {assessment && (
         <section className="rounded-3xl glass p-5" aria-label={fillCr(t.assessTitle, { city: city.name })}>
           <h2 className="text-sm font-semibold text-ink">{fillCr(t.assessTitle, { city: city.name })}</h2>
-          <p className="mt-1 max-w-3xl text-sm text-ink-soft">{assessment}</p>
+          <p className="mt-1 text-sm text-ink-soft">{assessment}</p>
         </section>
       )}
 
@@ -166,7 +166,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
 
       <section className="rounded-3xl glass p-5" aria-label={t.howTitle}>
         <h2 className="text-sm font-semibold text-ink">{t.howTitle}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">
+        <p className="mt-1 text-sm text-ink-soft">
           {fillCr(t.howBody, {
             city: city.name,
             models: brief.models.join(", "),

@@ -82,7 +82,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
   }
@@ -163,7 +163,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{headline}</p>
+        <p className="mt-2 text-sm text-ink-soft">{headline}</p>
       </header>
 
       {year && (
@@ -198,7 +198,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <>
           <section className="rounded-3xl glass p-5" aria-label={s("last3wTitle")}>
             <h2 className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
-            {recentSummary && <p className="mt-1 max-w-3xl text-sm text-ink-soft">{recentSummary}</p>}
+            {recentSummary && <p className="mt-1 text-sm text-ink-soft">{recentSummary}</p>}
             <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} colLabels={{ high: s("thHigh"), low: s("thLow") }} /></div>
           </section>
 
@@ -222,7 +222,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">{s("moreBody")}</p>
+        <p className="mt-1 text-sm text-ink-soft">{s("moreBody")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}

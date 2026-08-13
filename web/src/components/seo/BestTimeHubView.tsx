@@ -79,7 +79,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
             </div>
-            <p className="max-w-3xl text-sm text-ink-soft">{t("bt.intro")}</p>
+            <p className="text-sm text-ink-soft">{t("bt.intro")}</p>
           </div>
         </div>
       </header>
@@ -145,7 +145,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           one thing this page can say that a list of destinations cannot. */}
       <section className="rounded-3xl glass p-5" aria-labelledby="bt-method">
         <h2 id="bt-method" className="text-base font-semibold text-ink">{t("bt.methodTitle")}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{t("bt.method")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("bt.method")}</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
           {[["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => (
             <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
@@ -154,7 +154,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
             </li>
           ))}
         </ul>
-        <p className="mt-4 max-w-3xl text-[13px] leading-relaxed text-ink-dim">{t("bt.limits")}</p>
+        <p className="mt-4 text-[13px] leading-relaxed text-ink-dim">{t("bt.limits")}</p>
       </section>
 
       {/* Ad zone 2 — tablet/desktop rectangle between the destinations grid and the FAQ. */}

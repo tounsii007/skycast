@@ -95,7 +95,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         </nav>
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
+          <p className="mt-2 text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
         </header>
         <div className="flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
@@ -186,7 +186,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
       </header>
 
       <section className="rounded-3xl glass p-5">
@@ -231,7 +231,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       {dayStats.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={p("climate.city.typicalYear", { city: cityLoc })}>
           <h2 className="text-sm font-semibold text-ink">{p("climate.city.typicalYear", { city: cityLoc })}</h2>
-          <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline: clim.baseline })}</p>
+          <p className="mt-1 text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline: clim.baseline })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {dayStats.map((d) => (
               <div key={d.label} className="inset-surface rounded-2xl p-3">
@@ -252,7 +252,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
               <WarmingStripes stripes={trend.annualMeans} ariaLabel={p("climate.city.warmingTrend")} firstLabel={String(trend.firstYear)} lastLabel={String(trend.lastYear)} />
             </div>
           )}
-          <p className="mt-3 max-w-3xl text-sm text-ink-soft">
+          <p className="mt-3 text-sm text-ink-soft">
             {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
           </p>
           {secondaryIndexable && (
@@ -265,7 +265,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
       <section className="rounded-3xl glass p-5" aria-label={p("climate.city.howCalc")}>
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.howCalc")}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("climate.city.methodology", { baseline: clim.baseline })}</p>
+        <p className="mt-1 text-sm text-ink-soft">{p("climate.city.methodology", { baseline: clim.baseline })}</p>
       </section>
 
       <section className="rounded-3xl glass p-5">

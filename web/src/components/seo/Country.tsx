@@ -71,7 +71,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "country.h1", { country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "country.metaDesc", { country })}</p>
+        <p className="mt-2 text-sm text-ink-soft">{ps(lang, "country.metaDesc", { country })}</p>
       </header>
 
       <section className="rounded-3xl glass p-5">

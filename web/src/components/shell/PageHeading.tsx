@@ -55,7 +55,7 @@ export function PageHeading({
           {tr(titleKey)}
           {placeName && <span className="text-ink-soft"> · {placeName}</span>}
         </h1>
-        <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-soft">{tr(descKey)}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{tr(descKey)}</p>
       </div>
     </header>
   );

@@ -214,7 +214,7 @@ export function NewsHeader({ topic, lead, lang }: { topic: NewsTopic | string; l
   return (
     <header>
       <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
-      <p className="mt-2 max-w-3xl text-sm text-ink-soft">{entry.lead(lead)}</p>
+      <p className="mt-2 text-sm text-ink-soft">{entry.lead(lead)}</p>
     </header>
   );
 }

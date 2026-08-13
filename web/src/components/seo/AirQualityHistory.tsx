@@ -71,7 +71,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
     return (
       <div dir={dir} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {secondaryIndexable && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
@@ -205,7 +205,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(vd.color, 15), color: vd.color }}>
                 {vd.label} · {fmtNum(whoTimes, bcp)}{aht(lang, "lTimesWho")}
               </span>
-              <p className="mt-2 max-w-2xl text-sm text-ink-soft">{summary}</p>
+              <p className="mt-2 text-sm text-ink-soft">{summary}</p>
               <p className="mt-1 text-xs text-ink-dim">
                 {aht(lang, "periodTpl", { years: h.yearsWithData, first: h.firstYear ?? "", last: h.lastYear ?? "" })}
                 {shortWindow && <> {aht(lang, "coverageShort")}</>}
@@ -225,7 +225,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {/* ── WHO / EU comparison ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hGuide")}</h2>
-        <p className="mt-1 max-w-3xl text-xs text-ink-dim">{aht(lang, "guideIntro")}</p>
+        <p className="mt-1 text-xs text-ink-dim">{aht(lang, "guideIntro")}</p>
         <div className="mt-4 space-y-4">
           {GUIDE.map((g) => {
             const v = h.overall[g.key];
@@ -317,14 +317,14 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {/* ── Diurnal cycle ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hCycle")}</h2>
-        <p className="mt-1 max-w-3xl text-xs text-ink-dim">{aht(lang, "cycleIntro")}</p>
+        <p className="mt-1 text-xs text-ink-dim">{aht(lang, "cycleIntro")}</p>
         <HourlyBarStrip heading={aht(lang, "lHour")} bars={cycleBars} />
       </section>
 
       {/* ── Air-quality calendar ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hCalendar")}</h2>
-        <p className="mt-1 max-w-3xl text-xs text-ink-dim">{aht(lang, "calendarIntro")}</p>
+        <p className="mt-1 text-xs text-ink-dim">{aht(lang, "calendarIntro")}</p>
         <AirCalendar days={h.calendar} lang={lang} />
       </section>
 
@@ -332,7 +332,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {compareRows.length >= 3 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{aht(lang, "hCompare")}</h2>
-          <p className="mt-1 max-w-3xl text-xs text-ink-dim">{aht(lang, "compareIntro")}</p>
+          <p className="mt-1 text-xs text-ink-dim">{aht(lang, "compareIntro")}</p>
           <div className="mt-4 space-y-2" dir="ltr">
             {compareRows.map((r) => (
               <div key={r.name + (r.self ? "-self" : "")} className="flex items-center gap-3">
@@ -361,7 +361,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       {/* ── Method / links / FAQ ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hMethod")}</h2>
-        <p className="mt-2 max-w-3xl text-xs text-ink-soft">{aht(lang, "methodText")}</p>
+        <p className="mt-2 text-xs text-ink-soft">{aht(lang, "methodText")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {secondaryIndexable && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>

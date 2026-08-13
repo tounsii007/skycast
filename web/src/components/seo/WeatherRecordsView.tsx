@@ -109,7 +109,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("records.h1Fallback", { country })}</h1>
-        <p className="max-w-2xl text-sm text-ink-dim">{p("records.unavailable")}</p>
+        <p className="text-sm text-ink-dim">{p("records.unavailable")}</p>
       </div>
     );
   }
@@ -162,7 +162,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("records.h1", { country })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
       </header>
 
       <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label={p("records.crumb")}>
@@ -197,7 +197,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label={p("records.allTime")}>
         <h2 className="text-sm font-semibold text-ink">{p("records.allTime")}</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
+        <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ranked.slice(0, 12).map((r) => (
             <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>

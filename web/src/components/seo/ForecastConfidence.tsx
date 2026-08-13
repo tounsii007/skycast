@@ -45,7 +45,7 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{p("unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
   }
@@ -171,7 +171,7 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
       {/* ── Temperature uncertainty cone ────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("coneHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
         <ScrubOverlay ariaLabel={p("coneHeading")} cols={coneCols}>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
             {bandD && <path d={bandD} fill={tint(ACCENTS.info, 22)} stroke="none" />}
@@ -194,7 +194,7 @@ export async function ForecastConfidence({ city, lang, slug }: { city: City; lan
       {/* ── Rain agreement ──────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("rainHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
-        <p className="mb-4 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{p("rainNote")}</p>
+        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("rainNote")}</p>
         <ScrubOverlay
           ariaLabel={p("rainHeading")}
           cols={days.map((d, i) => ({

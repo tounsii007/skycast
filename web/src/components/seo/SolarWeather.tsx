@@ -61,7 +61,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityName, country })}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
+        <p className="mt-3 text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
       </div>
     );
   }
@@ -350,7 +350,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       {climo && (
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.climoHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.climoHeading")}</h2>
-          <p className="mb-3 max-w-3xl text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.climoNote", { years: climo.years })}</p>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.climoNote", { years: climo.years })}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Tile label={ps(lang, "solar.annualYield")} value={fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 })} unit="kWh/kWp" color={ACCENTS.hot} big />
             {typicalToday != null && (
@@ -386,7 +386,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
           </div>
           </ScrubOverlay>
           <div className="mt-1 text-[10px] text-ink-dim">{ps(lang, "solar.monthlyResource")} · kWh/kWp/d</div>
-          {climoLead && <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-ink-soft">{climoLead}</p>}
+          {climoLead && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{climoLead}</p>}
         </section>
       )}
 

@@ -194,7 +194,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h("dir.h1")}</h1>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{h("dir.intro")}</p>
+        <p className="mt-3 text-sm text-ink-soft">{h("dir.intro")}</p>
       </header>
 
       {/* Search */}
@@ -394,7 +394,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               rendered, so this costs no extra query. */}
           <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
             <h2 id="dir-about" className="text-base font-semibold text-ink">{h("dir.aboutTitle")}</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
             <dl className="mt-4 grid grid-cols-3 gap-2">
               {[
                 [h("dir.statCountries"), fmtNum(groups.length, tag)],

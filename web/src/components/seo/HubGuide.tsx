@@ -161,7 +161,7 @@ export function HubGuide({ view }: { view: HubView }) {
       </h2>
       <div className="space-y-3 text-sm leading-relaxed text-ink-dim">
         {c.lead.map((p, i) => (
-          <p key={i} className="max-w-3xl">{p}</p>
+          <p key={i}>{p}</p>
         ))}
       </div>
 
@@ -188,7 +188,7 @@ export function HubGuide({ view }: { view: HubView }) {
         <h3 className="text-sm font-semibold text-ink-soft">{c.termsTitle}</h3>
         <dl className="space-y-2 text-sm">
           {c.terms.map((t) => (
-            <div key={t.term} className="max-w-3xl">
+            <div key={t.term}>
               <dt className="inline font-medium text-ink">{t.term}. </dt>
               <dd className="inline text-ink-dim">{t.def}</dd>
             </div>
@@ -196,7 +196,7 @@ export function HubGuide({ view }: { view: HubView }) {
         </dl>
       </div>
 
-      <div className="max-w-3xl space-y-1">
+      <div className="space-y-1">
         <h3 className="text-sm font-semibold text-ink-soft">{c.sourceTitle}</h3>
         <p className="text-sm leading-relaxed text-ink-dim">{c.source}</p>
       </div>

@@ -92,7 +92,7 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>
             </div>
-            <p className="max-w-3xl text-sm text-ink-soft">{t("records.hubIntro")}</p>
+            <p className="text-sm text-ink-soft">{t("records.hubIntro")}</p>
           </div>
         </div>
       </header>
