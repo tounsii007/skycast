@@ -77,6 +77,7 @@ export function ClimateChangeShell({
   children,
   d = EN_DICT,
   lang = "en",
+  indexable = true,
 }: {
   city: City;
   active: SubSeg;
@@ -89,6 +90,9 @@ export function ClimateChangeShell({
   children: ReactNode;
   d?: ClimateChangeDict;
   lang?: string;
+  /** When false (sub-50k → noindex), suppress the crawlable sub-page tabs + climate/best-time
+   *  links so a noindex climate sub-page doesn't fan Googlebot across its noindex siblings. */
+  indexable?: boolean;
 }) {
   const slug = citySlug(city);
   const p = langPrefix(lang);
@@ -113,7 +117,9 @@ export function ClimateChangeShell({
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
       </header>
 
-      {/* sub-navigation across the climate-change set */}
+      {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate
+          these sub-pages are noindex, so the tab strip would just fan crawl across them). */}
+      {indexable && (
       <nav aria-label="Climate change sections" className="flex flex-wrap gap-2">
         {CLIMATE_SUBPAGES.map((s) => {
           const href = `${p}/climate/${slug}/${s.seg}`;
@@ -134,6 +140,7 @@ export function ClimateChangeShell({
           );
         })}
       </nav>
+      )}
 
       {children}
 
@@ -147,9 +154,13 @@ export function ClimateChangeShell({
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{fmt(d.explore.title, { city: city.name })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${p}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.currentClimate}</Link>
+          {indexable && (
+            <Link href={`${p}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.currentClimate}</Link>
+          )}
           <Link href={`${p}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.forecast}</Link>
-          <Link href={`${p}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.bestTime}</Link>
+          {indexable && (
+            <Link href={`${p}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.bestTime}</Link>
+          )}
         </div>
       </section>
 

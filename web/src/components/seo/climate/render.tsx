@@ -8,6 +8,7 @@ import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { countryName } from "@/lib/seo/place-format";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { getClimateProjectionCached } from "@/lib/seo/climate-projection-cached";
 import { hasProjectionData } from "@/lib/climate-change-projection";
 import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
@@ -50,7 +51,11 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
   const content = buildContent(seg, city, country, proj, d, lang);
   const ld = projectionLd(seg, city, content.h1, content.lead, content.faqs, content.variables, lang);
   const models = proj.models.length;
-  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang } as const;
+  // Below the 50k gate this climate sub-page (and its siblings) render noindex, so the shell must
+  // not emit the crawlable sub-page tabs / climate / best-time links — they'd just fan Googlebot
+  // across the noindex climate sub-cluster (future/heat-risk/…) in all 34 languages.
+  const indexable = citySecondaryIndexable(city);
+  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {
     const cat = warmingCategory(proj.meanTemp.delta);

@@ -5,6 +5,7 @@
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { topCitiesOf, topWorldCities } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-projection";
@@ -182,8 +183,13 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
         <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: city.name })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
-          <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
-          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>
+          {/* climate + best-time share the 50k gate — link only where indexable. */}
+          {citySecondaryIndexable(city) && (
+            <>
+              <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
+              <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>
+            </>
+          )}
         </div>
       </section>
 

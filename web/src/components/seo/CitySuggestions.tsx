@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { topCitiesOf, nearestCityToCoord, nearbyCities, looseCitySlug } from "@/lib/db/seo";
 import { countryName } from "@/lib/seo/place-format";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import type { City } from "@/lib/world-cities";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
@@ -16,12 +17,15 @@ import { Flag } from "@/components/ui/Flag";
  */
 export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en", countryCode, excludeSlug }: { lat: number; lon: number; basePath: string; heading: string; lang?: string; countryCode?: string; excludeSlug?: string }) {
   const cc = countryCode || (await nearestCityToCoord(lat, lon))?.countryCode;
+  // These suggestions target the loose 50k verticals (best-time-to-visit, …); keep only cities
+  // whose target page is indexable so we don't suggest — and invite a crawl into — noindex pages.
+  // Wider fetch preserves the 8-item list for smaller countries.
   let pool: City[];
   if (cc) {
-    pool = await topCitiesOf(cc, 16);
+    pool = (await topCitiesOf(cc, 24)).filter(citySecondaryIndexable);
   } else {
     const a = await nearestCityToCoord(lat, lon);
-    pool = a ? await nearbyCities(a, 16) : [];
+    pool = a ? (await nearbyCities(a, 24)).filter(citySecondaryIndexable) : [];
   }
   const seen = new Set<string>();
   const withSlugs = await Promise.all(pool.map(async (c) => ({ c, slug: await looseCitySlug(c) })));
