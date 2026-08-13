@@ -34,6 +34,7 @@ import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
+import { citySecondaryIndexable } from "@/lib/seo/robots";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
@@ -413,6 +414,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // their links keep the language prefix (weatherPrefix defined above).
   const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
   const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
+  // Only surface INTERNAL LINKS to the secondary verticals (air-quality · pollen · weather-history
+  // · climate · faq · outdoor · solar · farming · wind-energy · uv · fire · heat-stress ·
+  // best-time-to-visit) where the target is actually indexable. Below the 50k gate they render
+  // noindex, so linking them from every city page (down to pop 2,000) × 34 languages just fans
+  // Googlebot into the noindex tail and starves the indexable pages of crawl budget ("Crawled –
+  // currently not indexed"). citySecondaryIndexable mirrors the exact gate those pages use (incl.
+  // the admin-seat exemption + shadow rule), so no indexable page ever loses a link — shared helper
+  // so every fan-out component gates identically.
+  const secondaryIndexable = citySecondaryIndexable(city);
   // Only surface the pollen link where the air source actually returns pollen (e.g.
   // Europe). Mirrors the Pollen page's own hasData check (grains != null), so we
   // never link to a page that would just show "no data".
@@ -975,7 +985,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <section className="rounded-3xl glass p-5" aria-label={t.airPollen}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-ink">{t.airPollen}</h2>
-            <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
+            {/* Link to the full air-quality page only where it is indexable; below the 50k
+                gate that page is noindex, so the live AQI tile stays (UX) but we don't invite
+                a crawl into the noindex secondary vertical. */}
+            {secondaryIndexable && (
+              <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
+            )}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(aqi.color, 12)}`, color: aqi.color }}>{round(air.aqi)}</span>
@@ -1006,8 +1021,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <section className="rounded-3xl glass p-5" aria-label={t.moreFor(cityLoc)}>
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(cityLoc)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
-          {hasPollen && (
+          {secondaryIndexable && (
+            <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
+          )}
+          {secondaryIndexable && hasPollen && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
           )}
           <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(countryLoc)}</Link>
@@ -1016,12 +1033,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               gated to EN, which had starved the 33 localized city trees of this edge. */}
           <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
           {/* climate + weather-history graduated to full SEO_NATIVE (localized per-city
-              twins), so link them on EVERY language with the localized prefix + label. */}
-          <Link href={`${weatherPrefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
-          <Link href={`${weatherPrefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>
+              twins), so link them on EVERY language with the localized prefix + label —
+              but ONLY where they are indexable (secondaryIndexable). Below the 50k gate both
+              targets render noindex, so linking them just fans Googlebot into the noindex tail
+              in all 34 languages instead of feeding crawl equity to pages that can rank. */}
+          {secondaryIndexable && (
+            <>
+              <Link href={`${weatherPrefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
+              <Link href={`${weatherPrefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>
+            </>
+          )}
           {/* outdoor-weather + faq keep their per-city ×33 index surface held out (pending
-              operator decision), so they stay EN-only to avoid de→en cross-language links. */}
-          {lang === "en" && (
+              operator decision), so they stay EN-only to avoid de→en cross-language links —
+              and, like the other secondary verticals, only where indexable (sub-50k = noindex). */}
+          {lang === "en" && secondaryIndexable && (
             <>
               <Link href={cityPath(city).replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
               <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>

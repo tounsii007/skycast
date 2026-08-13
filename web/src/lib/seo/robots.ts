@@ -77,3 +77,35 @@ export function cityDataRobots(
 ): Metadata["robots"] {
   return cityIndexRobots(city, threshold) ?? (hasData ? undefined : { index: false, follow: true });
 }
+
+/**
+ * ── Internal-LINK gate (the mirror image of the robots gate above) ──────────────────────────
+ * Whether a per-city SECONDARY vertical page — air-quality · pollen · weather-history · climate
+ * (+ heat-risk / future / rainfall-change / temperature-change) · faq · outdoor-weather ·
+ * rain-nowcast · flood-risk · river-weather · solar-weather · farming-weather · wind-energy ·
+ * uv-index · fire-weather · heat-stress · best-time-to-visit — is INDEXABLE for this city.
+ *
+ * Every one of those pages gates its own metadata with cityDataRobots (population 50k +
+ * admin-seat exemption + shadow rule, then a per-page data check), so this predicate reuses the
+ * SAME cityIndexRobots core. It deliberately omits the data-availability half (that needs a
+ * per-vertical upstream fetch we must not do just to render a link) — the population proxy is
+ * exactly what the XML sitemap uses to decide inclusion, so link emission and sitemap stay aligned.
+ *
+ * Use it to decide whether to emit a CRAWLABLE internal link to such a page: below the gate the
+ * target renders `noindex,follow`, so linking it does not help it rank — it only invites Googlebot
+ * to crawl the sub-threshold small-town tail in all 34 languages, diluting the crawl budget that
+ * should reach the indexable pages (the GSC "Crawled – currently not indexed" backlog). Above the
+ * gate the predicate is true and nothing changes, so no indexable page ever loses an internal link.
+ */
+export function citySecondaryIndexable(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+): boolean {
+  return cityIndexRobots(city) === undefined;
+}
+
+/** Link gate for the MICRO-NICHE verticals (soaring-weather / forecast-confidence /
+ * air-quality-history), which gate at 300k WITHOUT the admin-seat exemption (microNicheRobots).
+ * Same purpose as citySecondaryIndexable: only link where the target can actually index. */
+export function cityMicroNicheIndexable(city: { pop: number; shadowed?: boolean }): boolean {
+  return microNicheRobots(city, true) === undefined;
+}
