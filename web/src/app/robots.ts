@@ -15,6 +15,7 @@ const AI_CRAWLERS = [
   "ClaudeBot",
   "anthropic-ai",
   "Claude-Web",
+  "Claude-SearchBot",
   "Amazonbot",
   "Amzn-SearchBot",
   "CCBot",
