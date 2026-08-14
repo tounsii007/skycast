@@ -6,6 +6,7 @@ import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { comparePairSlug } from "@/lib/slug";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
 import { canonicalCityName, localizedCity } from "@/lib/place-i18n";
@@ -195,12 +196,24 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     if (countryCities.length >= 14) break;
   }
 
+  // Ad monetizability mirrors the page's own index decision (compareDetailMetadata):
+  // only the canonical showcase/indexable pair carries ads; the reverse direction,
+  // country-scoped forms and non-curated pairs are noindex → ad-free. Data is known
+  // available here (the !ba||!bb branch returned above).
+  const adBareSlug = comparePairSlug(citySlug(a), citySlug(b));
+  const adIndexedSlug = SHOWCASE_PAIRS.includes(slug)
+    ? slug
+    : SHOWCASE_CANONICAL[adBareSlug] ?? ((await isIndexableComparePair(adBareSlug)) ? adBareSlug : null);
+  const compareIndexable = adIndexedSlug != null && slug === adIndexedSlug;
+
   return (
+    <AdsAllowedProvider value={compareIndexable}>
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} />
       <FreshnessNote lang={inLanguage} />
     </>
+    </AdsAllowedProvider>
   );
 }
