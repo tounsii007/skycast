@@ -293,6 +293,12 @@ const FR_CITIES = ["paris", "marseille", "lyon", "toulouse", "nice", "nantes", "
 const IT_CITIES = ["rome", "milan", "naples", "turin", "palermo", "genoa", "bologna", "florence",
   "bari", "catania", "venice", "verona", "messina", "padua", "trieste", "brescia", "parma",
   "taranto", "prato", "modena"];
+// Spanish mainland cities — compared with their OWN islands (Balearics/Canaries, already in
+// DE_HOLIDAY) + abroad. sevilla (native DB slug), not seville; malaga/alicante/benidorm/marbella
+// already live in DE_HOLIDAY, so they're omitted here.
+const ES_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "zaragoza", "murcia", "bilbao",
+  "cordoba", "valladolid", "vigo", "gijon", "granada", "a-coruna", "vitoria", "oviedo",
+  "santander", "pamplona", "san-sebastian", "salamanca", "burgos"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
@@ -300,6 +306,7 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [NL_CITIES, DE_HOLIDAY],
   [FR_CITIES, DE_HOLIDAY],
   [IT_CITIES, DE_HOLIDAY],
+  [ES_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
   [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
