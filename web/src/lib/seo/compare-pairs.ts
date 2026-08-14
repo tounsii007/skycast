@@ -13,7 +13,7 @@
 //    b-vs-a stays noindex (handled by the page) → no duplicate content.
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
-import { topWorldCities, primaryCityPerCountry, topCitiesOf } from "@/lib/db/seo";
+import { topWorldCities, primaryCityPerCountry, topCitiesOf, resolveBareSlug } from "@/lib/db/seo";
 import { citySlug } from "@/lib/seo/place-format";
 import { comparePairSlug } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
@@ -106,6 +106,25 @@ async function topBySlug(): Promise<Map<string, City>> {
   };
   for (const c of await topWorldCities(COUNTRY_SCAN)) add(c);
   for (const c of await primaryCityPerCountry()) add(c);
+  // Curated famous destinations (islands/resorts) whose population sits BELOW the
+  // topWorldCities(COUNTRY_SCAN) cutoff, so the pop-based scan above never puts them in the
+  // map — which would exclude the highest-intent holiday comparisons ("Ibiza vs Mallorca",
+  // "Santorini vs Mykonos", "Rhodes vs Kos") from the sitemap. Inject each ONLY if its bare
+  // slug resolves (resolveBareSlug = most-populous of that name = exactly what the URL points
+  // at) AND the resolved city's own slug equals the bare slug — so we never force in an
+  // ambiguous name that a bigger same-name city would shadow, and no 404 URL can be emitted.
+  // Only DESTINATION lists are eligible (home-city lists stay pop-guarded, e.g. bare "venice"
+  // is left dropped because it can resolve to a larger US Venice).
+  const curatedDest = new Set<string>([
+    ...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH, ...FAMOUS,
+  ]);
+  await Promise.all(
+    [...curatedDest].map(async (s) => {
+      if (m.has(s)) return;
+      const c = await resolveBareSlug(s);
+      if (c && citySlug(c) === s) m.set(s, c);
+    }),
+  );
   topBySlugCache = m;
   return m;
 }

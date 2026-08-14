@@ -16,6 +16,10 @@ vi.mock("@/lib/db/seo", () => ({
     Array.from({ length: Math.min(n, 60) }, (_, i) => ({
       name: `${cc}City${i}`, countryCode: cc, lat: (i % 89), lon: (i % 179), pop: 500_000 - i, slug: `${cc.toLowerCase()}-town${i}`,
     })),
+  // The curated-destination allowlist in topBySlug() resolves each bare slug here. The mock
+  // dataset has no island/resort towns, so returning null keeps the structural invariants
+  // (bounds/dedup/canonical-order) driven purely by the pooled tiers above.
+  resolveBareSlug: async () => null,
 }));
 
 import {
