@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_ANDES1: Mountain[] = [
   // ---- The Santa Cruz / Alpamayo group ----
   { name: "Alpamayo", slug: "alpamayo", lat: -8.8733, lon: -77.6544, summitM: 5947, prominenceM: 640, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
-  { name: "Artesonraju", slug: "artesonraju", lat: -8.9500, lon: -77.6300, summitM: 6025, prominenceM: 700, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Artesonraju", slug: "artesonraju", lat: -8.9500, lon: -77.6300, summitM: 6025, prominenceM: 700, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, blurb: "A flawless snow pyramid in the Cordillera Blanca, often said to be the peak behind the Paramount logo." },
   { name: "Quitaraju", slug: "quitaraju", lat: -8.8800, lon: -77.6600, summitM: 6036, prominenceM: 500, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Santa Cruz", slug: "santa-cruz-peak", lat: -8.9000, lon: -77.6300, summitM: 6241, prominenceM: 900, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, aliases: ["nevado-santa-cruz"] },
   { name: "Chacraraju", slug: "chacraraju", lat: -9.0000, lon: -77.6200, summitM: 6112, prominenceM: 700, valleyM: 3900, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },

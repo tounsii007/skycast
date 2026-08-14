@@ -26,7 +26,7 @@ export const MOUNTAINS_EU3: Mountain[] = [
   { name: "Pic dels Pessons", slug: "pic-dels-pessons", lat: 42.5344, lon: 1.7061, summitM: 2865, prominenceM: 300, valleyM: 2050, range: "Pyrenees", country: "Andorra", countryCode: "AD", continent: "Europe", tier: 1 },
 
   // ---- French Pyrenees ----
-  { name: "Pic du Midi de Bigorre", slug: "pic-du-midi-de-bigorre", lat: 42.9369, lon: 0.1411, summitM: 2877, prominenceM: 800, valleyM: 850, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 2 },
+  { name: "Pic du Midi de Bigorre", slug: "pic-du-midi-de-bigorre", lat: 42.9369, lon: 0.1411, summitM: 2877, prominenceM: 800, valleyM: 850, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "A Pyrenean summit crowned by a historic observatory, with a sweeping view along the whole range." },
   { name: "Pic du Canigou", slug: "pic-du-canigou", lat: 42.5194, lon: 2.4564, summitM: 2784, prominenceM: 1577, valleyM: 500, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["canigou"], blurb: "The sacred mountain of the Catalans, a Pyrenean landmark lit by midsummer bonfires each Sant Joan." },
   { name: "Pic Carlit", slug: "pic-carlit", lat: 42.5706, lon: 1.9339, summitM: 2921, prominenceM: 1140, valleyM: 1600, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["carlit"] },
 ];

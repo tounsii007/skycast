@@ -26,7 +26,7 @@ export const MOUNTAINS_ASIA7: Mountain[] = [
   { name: "Mulkila", slug: "mulkila", lat: 32.5000, lon: 77.4000, summitM: 6517, prominenceM: 900, valleyM: 3000, range: "Lahaul", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
 
   // ---- Sikkim ----
-  { name: "Siniolchu", slug: "siniolchu", lat: 27.7500, lon: 88.3000, summitM: 6888, prominenceM: 700, valleyM: 2000, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
+  { name: "Siniolchu", slug: "siniolchu", lat: 27.7500, lon: 88.3000, summitM: 6888, prominenceM: 700, valleyM: 2000, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "A slender ice peak in Sikkim, once called one of the most beautiful mountains in the world." },
   { name: "Pauhunri", slug: "pauhunri", lat: 27.9000, lon: 88.7500, summitM: 7128, prominenceM: 1200, valleyM: 3500, range: "Himalaya", country: "India", countryCode: "IN", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
   { name: "Kangchengyao", slug: "kangchengyao", lat: 27.9800, lon: 88.7000, summitM: 6889, prominenceM: 700, valleyM: 3500, range: "Himalaya", country: "India", countryCode: "IN", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
   { name: "Rathong", slug: "rathong", lat: 27.6000, lon: 88.1000, summitM: 6678, prominenceM: 500, valleyM: 2500, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },

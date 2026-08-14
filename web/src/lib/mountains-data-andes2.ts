@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_ANDES2: Mountain[] = [
   // ---- Cordillera Huayhuash ----
   { name: "Yerupajá", slug: "yerupaja", lat: -10.2900, lon: -76.9100, summitM: 6635, prominenceM: 2841, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, blurb: "The sheer, fluted crown of the Cordillera Huayhuash and the second-highest peak in Peru." },
-  { name: "Siula Grande", slug: "siula-grande", lat: -10.2900, lon: -76.9000, summitM: 6344, prominenceM: 750, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Siula Grande", slug: "siula-grande", lat: -10.2900, lon: -76.9000, summitM: 6344, prominenceM: 750, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, blurb: "The Andean peak of Touching the Void, where a legendary survival epic played out on its icy west face." },
   { name: "Jirishanca", slug: "jirishanca", lat: -10.2700, lon: -76.9300, summitM: 6094, prominenceM: 700, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Rasac", slug: "rasac", lat: -10.3200, lon: -76.9400, summitM: 6017, prominenceM: 600, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Sarapo", slug: "sarapo", lat: -10.3100, lon: -76.8900, summitM: 6127, prominenceM: 500, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },

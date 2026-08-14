@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_ASIA4: Mountain[] = [
   // ---- The Gasherbrum group (subsidiary giants) ----
   { name: "Gasherbrum III", slug: "gasherbrum-iii", lat: 35.7594, lon: 76.6417, summitM: 7952, prominenceM: 355, valleyM: 5000, range: "Karakoram", country: "Pakistan", countryCode: "PK", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
-  { name: "Gasherbrum IV", slug: "gasherbrum-iv", lat: 35.7597, lon: 76.6161, summitM: 7925, prominenceM: 715, valleyM: 5000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2 },
+  { name: "Gasherbrum IV", slug: "gasherbrum-iv", lat: 35.7597, lon: 76.6161, summitM: 7925, prominenceM: 715, valleyM: 5000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "Just short of eight thousand metres, a Karakoram masterpiece prized for its luminous Shining Wall." },
   { name: "Gasherbrum V", slug: "gasherbrum-v", lat: 35.7458, lon: 76.6000, summitM: 7147, prominenceM: 640, valleyM: 5000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
 
   // ---- The Baltoro giants ----
@@ -22,10 +22,10 @@ export const MOUNTAINS_ASIA4: Mountain[] = [
   { name: "Biarchedi", slug: "biarchedi", lat: 35.6000, lon: 76.6000, summitM: 6781, prominenceM: 600, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
 
   // ---- The Trango Towers ----
-  { name: "Great Trango Tower", slug: "great-trango-tower", lat: 35.8600, lon: 76.2200, summitM: 6286, prominenceM: 860, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["great-trango"] },
+  { name: "Great Trango Tower", slug: "great-trango-tower", lat: 35.8600, lon: 76.2200, summitM: 6286, prominenceM: 860, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["great-trango"], blurb: "A colossal Karakoram spire whose east face is one of the greatest sheer cliffs on Earth." },
   { name: "Trango Nameless Tower", slug: "trango-nameless-tower", lat: 35.8547, lon: 76.2100, summitM: 6239, prominenceM: 200, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["nameless-tower"] },
   { name: "Mitre Peak", slug: "mitre-peak-baltoro", lat: 35.7000, lon: 76.3000, summitM: 6010, prominenceM: 300, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
-  { name: "Laila Peak", slug: "laila-peak", lat: 35.4000, lon: 76.3000, summitM: 6096, prominenceM: 700, valleyM: 3500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2 },
+  { name: "Laila Peak", slug: "laila-peak", lat: 35.4000, lon: 76.3000, summitM: 6096, prominenceM: 700, valleyM: 3500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "A slender, blade-like spire in the Karakoram, famed as one of the most photogenic peaks on Earth." },
 
   // ---- The K6 / K7 group (Charakusa) ----
   { name: "K6", slug: "k6", lat: 35.4200, lon: 76.5500, summitM: 7282, prominenceM: 1962, valleyM: 3600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["baltistan-peak"] },

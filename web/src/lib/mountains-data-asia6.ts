@@ -24,12 +24,12 @@ export const MOUNTAINS_ASIA6: Mountain[] = [
   { name: "Mana Peak", slug: "mana-peak", lat: 30.8800, lon: 79.6200, summitM: 7272, prominenceM: 730, valleyM: 3100, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Chaukhamba", slug: "chaukhamba", lat: 30.7500, lon: 79.2800, summitM: 7138, prominenceM: 1594, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Satopanth", slug: "satopanth", lat: 30.7800, lon: 79.3000, summitM: 7075, prominenceM: 700, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
-  { name: "Nilkanth", slug: "nilkanth", lat: 30.7500, lon: 79.4200, summitM: 6596, prominenceM: 720, valleyM: 3100, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, aliases: ["neelkanth"] },
+  { name: "Nilkanth", slug: "nilkanth", lat: 30.7500, lon: 79.4200, summitM: 6596, prominenceM: 720, valleyM: 3100, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, aliases: ["neelkanth"], blurb: "A sharply pyramidal peak towering over the holy town of Badrinath, named for the god Shiva." },
 
   // ---- The Gangotri granite spires ----
   { name: "Shivling", slug: "shivling", lat: 30.8767, lon: 79.0658, summitM: 6543, prominenceM: 630, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
   { name: "Meru Peak", slug: "meru-peak", lat: 30.8700, lon: 79.0300, summitM: 6660, prominenceM: 450, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 2, aliases: ["sharks-fin"] },
-  { name: "Thalay Sagar", slug: "thalay-sagar", lat: 30.8500, lon: 79.0500, summitM: 6904, prominenceM: 750, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
+  { name: "Thalay Sagar", slug: "thalay-sagar", lat: 30.8500, lon: 79.0500, summitM: 6904, prominenceM: 750, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "A steep and coveted spire above the Gangotri glacier, one of the Garhwal Himalaya's hardest climbs." },
   { name: "Bhagirathi III", slug: "bhagirathi-iii", lat: 30.8700, lon: 79.0800, summitM: 6454, prominenceM: 400, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Bhrigupanth", slug: "bhrigupanth", lat: 30.8600, lon: 79.0800, summitM: 6772, prominenceM: 500, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Sudarshan Parbat", slug: "sudarshan-parbat", lat: 30.8000, lon: 79.1500, summitM: 6507, prominenceM: 500, valleyM: 3100, range: "Gangotri Group", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },

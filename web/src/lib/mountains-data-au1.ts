@@ -32,7 +32,7 @@ export const MOUNTAINS_AU1: Mountain[] = [
 
   // ---- South & Western Australia ----
   { name: "St Mary Peak", slug: "st-mary-peak", lat: -31.4667, lon: 138.5830, summitM: 1171, prominenceM: 700, valleyM: 300, range: "Flinders Ranges", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["ngarri-mudlanha"] },
-  { name: "Mount Augustus", slug: "mount-augustus", lat: -24.3333, lon: 116.8330, summitM: 1105, prominenceM: 860, valleyM: 450, range: "Gascoyne", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["burringurrah"] },
+  { name: "Mount Augustus", slug: "mount-augustus", lat: -24.3333, lon: 116.8330, summitM: 1105, prominenceM: 860, valleyM: 450, range: "Gascoyne", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["burringurrah"], blurb: "Claimed as the world's largest rock, this lonely outback monolith dwarfs even Uluru." },
   { name: "Toolbrunup", slug: "toolbrunup", lat: -34.3833, lon: 118.1500, summitM: 1052, prominenceM: 500, valleyM: 250, range: "Stirling Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
 
   // ---- Northern Territory (Red Centre) ----
