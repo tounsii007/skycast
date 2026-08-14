@@ -4,7 +4,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
     "season": "أفضل أشهر الشاطئ في {name}: {from}–{to}.",
     "seasonYear": "{name} وجهة شاطئية على مدار السنة.",
-    "blurbLead": "{name} مشهورة بـ {blurb}.",
+    "blurbLead": "{name} ({country}) وجهة شاطئية شهيرة – {blurb}.",
     "bdAir": "دفء الهواء",
     "bdSun": "سطوع الشمس",
     "bdWater": "دفء الماء",
@@ -61,7 +61,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "bg": {
     "season": "Най-надеждните плажни месеци в {name}: {from}–{to}.",
     "seasonYear": "{name} е плажна дестинация целогодишно.",
-    "blurbLead": "{name} е известен с {blurb}.",
+    "blurbLead": "{name} ({country}) е популярна плажна дестинация – {blurb}.",
     "bdAir": "Топлина на въздуха",
     "bdSun": "Слънчево греене",
     "bdWater": "Топлина на водата",
@@ -118,7 +118,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ca": {
     "season": "Els mesos de platja més fiables a {name} van de {from} a {to}.",
     "seasonYear": "{name} és una destinació de platja tot l'any.",
-    "blurbLead": "{name} és coneguda per {blurb}.",
+    "blurbLead": "{name} ({country}) és una destinació de platja molt popular – {blurb}.",
     "bdAir": "Calor de l'aire",
     "bdSun": "Sol",
     "bdWater": "Calor de l'aigua",
@@ -175,7 +175,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "cs": {
     "season": "Nejspolehlivější měsíce na pláž v {name}: {from}–{to}.",
     "seasonYear": "{name} je plážová destinace po celý rok.",
-    "blurbLead": "{name} je známé díky {blurb}.",
+    "blurbLead": "{name} ({country}) je oblíbená plážová destinace – {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Sluneční svit",
     "bdWater": "Teplo vody",
@@ -232,7 +232,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "da": {
     "season": "De mest pålidelige strandmåneder i {name} er fra {from} til {to}.",
     "seasonYear": "{name} er en stranddestination hele året.",
-    "blurbLead": "{name} er kendt for {blurb}.",
+    "blurbLead": "{name} ({country}) er en populær stranddestination – {blurb}.",
     "bdAir": "Luftvarme",
     "bdSun": "Solskin",
     "bdWater": "Vandvarme",
@@ -289,7 +289,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "el": {
     "season": "Οι καλύτεροι μήνες για παραλία στο {name}: {from}–{to}.",
     "seasonYear": "Το {name} είναι προορισμός για παραλία όλο τον χρόνο.",
-    "blurbLead": "{name} φημίζεται για {blurb}.",
+    "blurbLead": "{name} ({country}) είναι δημοφιλής παραλιακός προορισμός – {blurb}.",
     "bdAir": "Ζέστη αέρα",
     "bdSun": "Λιακάδα",
     "bdWater": "Ζέστη νερού",
@@ -346,7 +346,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "es": {
     "season": "Los meses de playa más fiables en {name} van de {from} a {to}.",
     "seasonYear": "{name} es un destino de playa durante todo el año.",
-    "blurbLead": "{name} es conocida por {blurb}.",
+    "blurbLead": "{name} ({country}) es un destino de playa muy popular – {blurb}.",
     "bdAir": "Calor del aire",
     "bdSun": "Sol",
     "bdWater": "Calor del agua",
@@ -403,7 +403,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "et": {
     "season": "Kõige kindlamad rannakuud {name}: {from}–{to}.",
     "seasonYear": "{name} sobib rannasihtkohaks aasta läbi.",
-    "blurbLead": "{name} on tuntud {blurb} poolest.",
+    "blurbLead": "{name} ({country}) on populaarne rannasihtkoht – {blurb}.",
     "bdAir": "Õhusoojus",
     "bdSun": "Päikesepaiste",
     "bdWater": "Veesoojus",
@@ -460,7 +460,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "fa": {
     "season": "بهترین ماه‌های ساحلی در {name}: از {from} تا {to}.",
     "seasonYear": "{name} یک مقصد ساحلی در تمام سال است.",
-    "blurbLead": "{name} به‌خاطر {blurb} مشهور است.",
+    "blurbLead": "{name} ({country}) یک مقصد ساحلی محبوب است – {blurb}.",
     "bdAir": "گرمای هوا",
     "bdSun": "آفتاب",
     "bdWater": "گرمای آب",
@@ -517,7 +517,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "fi": {
     "season": "Luotettavimmat rantakuukaudet kohteessa {name}: {from}–{to}.",
     "seasonYear": "{name} on ympärivuotinen rantakohde.",
-    "blurbLead": "{name} on tunnettu {blurb} ansiosta.",
+    "blurbLead": "{name} ({country}) on suosittu rantakohde – {blurb}.",
     "bdAir": "Ilman lämpö",
     "bdSun": "Auringonpaiste",
     "bdWater": "Veden lämpö",
@@ -574,7 +574,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "fr": {
     "season": "Les mois de plage les plus fiables à {name} vont de {from} à {to}.",
     "seasonYear": "{name} est une destination balnéaire toute l'année.",
-    "blurbLead": "{name} est réputée pour {blurb}.",
+    "blurbLead": "{name} ({country}) est une destination balnéaire très prisée – {blurb}.",
     "bdAir": "Chaleur de l'air",
     "bdSun": "Ensoleillement",
     "bdWater": "Chaleur de l'eau",
@@ -631,7 +631,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "hr": {
     "season": "Najpouzdaniji mjeseci za plažu u {name}: {from}–{to}.",
     "seasonYear": "{name} je cjelogodišnja destinacija za plažu.",
-    "blurbLead": "{name} poznat je po {blurb}.",
+    "blurbLead": "{name} ({country}) popularno je odredište za plažni odmor – {blurb}.",
     "bdAir": "Toplina zraka",
     "bdSun": "Sunčanost",
     "bdWater": "Toplina mora",
@@ -688,7 +688,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "hu": {
     "season": "A legmegbízhatóbb strandhónapok itt: {name} — {from}–{to}.",
     "seasonYear": "{name} egész évben strandcélpont.",
-    "blurbLead": "{name} nevezetessége: {blurb}.",
+    "blurbLead": "{name} ({country}) népszerű tengerparti úti cél – {blurb}.",
     "bdAir": "Levegő melege",
     "bdSun": "Napsütés",
     "bdWater": "Víz melege",
@@ -745,7 +745,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "is": {
     "season": "Áreiðanlegustu strandmánuðirnir á {name} eru frá {from} til {to}.",
     "seasonYear": "{name} er strandáfangastaður allt árið.",
-    "blurbLead": "{name} er þekkt fyrir {blurb}.",
+    "blurbLead": "{name} ({country}) er vinsæll strandáfangastaður – {blurb}.",
     "bdAir": "Lofthlýja",
     "bdSun": "Sólskin",
     "bdWater": "Sjávarhlýja",
@@ -802,7 +802,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "it": {
     "season": "I mesi da spiaggia più affidabili a {name} vanno da {from} a {to}.",
     "seasonYear": "{name} è una meta balneare tutto l'anno.",
-    "blurbLead": "{name} è nota per {blurb}.",
+    "blurbLead": "{name} ({country}) è una rinomata meta balneare – {blurb}.",
     "bdAir": "Calore dell'aria",
     "bdSun": "Sole",
     "bdWater": "Calore dell'acqua",
@@ -859,7 +859,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ja": {
     "season": "{name}のベストな海水浴シーズンは{from}から{to}です。",
     "seasonYear": "{name}は一年を通して楽しめるビーチデスティネーションです。",
-    "blurbLead": "{name}は{blurb}で知られています。",
+    "blurbLead": "{name}（{country}）は人気のビーチリゾート、{blurb}。",
     "bdAir": "気温の暖かさ",
     "bdSun": "日差し",
     "bdWater": "海水の暖かさ",
@@ -916,7 +916,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ko": {
     "season": "{name}에서 가장 안정적인 해변 시즌은 {from}부터 {to}까지입니다.",
     "seasonYear": "{name} 지역은 사계절 내내 즐길 수 있는 해변 여행지입니다.",
-    "blurbLead": "{name} 지역은 {blurb}로 유명합니다.",
+    "blurbLead": "{name}({country})은(는) 인기 있는 해변 여행지입니다 – {blurb}.",
     "bdAir": "기온의 따뜻함",
     "bdSun": "햇볕",
     "bdWater": "수온의 따뜻함",
@@ -973,7 +973,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "lt": {
     "season": "Patikimiausi paplūdimio mėnesiai {name}: {from}–{to}.",
     "seasonYear": "{name} yra ištisus metus tinkama paplūdimio kryptis.",
-    "blurbLead": "{name} garsėja {blurb}.",
+    "blurbLead": "{name} ({country}) yra populiari paplūdimio kryptis – {blurb}.",
     "bdAir": "Oro šiluma",
     "bdSun": "Saulė",
     "bdWater": "Vandens šiluma",
@@ -1030,7 +1030,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "lv": {
     "season": "Uzticamākie pludmales mēneši {name}: {from}–{to}.",
     "seasonYear": "{name} ir pludmales galamērķis visu gadu.",
-    "blurbLead": "{name} ir pazīstams ar {blurb}.",
+    "blurbLead": "{name} ({country}) ir iecienīts pludmales galamērķis – {blurb}.",
     "bdAir": "Gaisa siltums",
     "bdSun": "Saule",
     "bdWater": "Ūdens siltums",
@@ -1087,7 +1087,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "nb": {
     "season": "De mest pålitelige strandmånedene i {name} er fra {from} til {to}.",
     "seasonYear": "{name} er et strandmål hele året.",
-    "blurbLead": "{name} er kjent for {blurb}.",
+    "blurbLead": "{name} ({country}) er et populært strandmål – {blurb}.",
     "bdAir": "Luftvarme",
     "bdSun": "Solskinn",
     "bdWater": "Vannvarme",
@@ -1144,7 +1144,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "nl": {
     "season": "De betrouwbaarste strandmaanden in {name} lopen van {from} tot {to}.",
     "seasonYear": "{name} is het hele jaar door een strandbestemming.",
-    "blurbLead": "{name} staat bekend om {blurb}.",
+    "blurbLead": "{name} ({country}) is een populaire strandbestemming – {blurb}.",
     "bdAir": "Luchtwarmte",
     "bdSun": "Zonneschijn",
     "bdWater": "Waterwarmte",
@@ -1201,7 +1201,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "pl": {
     "season": "Najbardziej niezawodne miesiące plażowe w {name}: {from}–{to}.",
     "seasonYear": "{name} to całoroczny kierunek plażowy.",
-    "blurbLead": "{name} słynie z {blurb}.",
+    "blurbLead": "{name} ({country}) to popularny kierunek plażowy – {blurb}.",
     "bdAir": "Ciepło powietrza",
     "bdSun": "Nasłonecznienie",
     "bdWater": "Ciepło wody",
@@ -1258,7 +1258,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "pt": {
     "season": "Os meses de praia mais fiáveis em {name} vão de {from} a {to}.",
     "seasonYear": "{name} é um destino de praia durante todo o ano.",
-    "blurbLead": "{name} é conhecida por {blurb}.",
+    "blurbLead": "{name} ({country}) é um destino de praia muito procurado – {blurb}.",
     "bdAir": "Calor do ar",
     "bdSun": "Sol",
     "bdWater": "Calor da água",
@@ -1315,7 +1315,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ro": {
     "season": "Cele mai sigure luni de plajă la {name} sunt din {from} până în {to}.",
     "seasonYear": "{name} este o destinație de plajă tot anul.",
-    "blurbLead": "{name} este cunoscută pentru {blurb}.",
+    "blurbLead": "{name} ({country}) este o destinație de plajă foarte îndrăgită – {blurb}.",
     "bdAir": "Căldura aerului",
     "bdSun": "Soare",
     "bdWater": "Căldura apei",
@@ -1372,7 +1372,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ru": {
     "season": "Самые надёжные пляжные месяцы в {name}: {from}–{to}.",
     "seasonYear": "{name} подходит для пляжного отдыха круглый год.",
-    "blurbLead": "{name} известен благодаря {blurb}.",
+    "blurbLead": "{name} ({country}) — популярное пляжное направление – {blurb}.",
     "bdAir": "Тепло воздуха",
     "bdSun": "Солнечность",
     "bdWater": "Тепло воды",
@@ -1429,7 +1429,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "sk": {
     "season": "Najspoľahlivejšie mesiace na pláž v {name}: {from}–{to}.",
     "seasonYear": "{name} je plážová destinácia po celý rok.",
-    "blurbLead": "{name} je známe vďaka {blurb}.",
+    "blurbLead": "{name} ({country}) je obľúbená plážová destinácia – {blurb}.",
     "bdAir": "Teplo vzduchu",
     "bdSun": "Slnečný svit",
     "bdWater": "Teplo vody",
@@ -1486,7 +1486,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "sl": {
     "season": "Najzanesljivejši meseci za plažo v {name}: {from}–{to}.",
     "seasonYear": "{name} je plažna destinacija vse leto.",
-    "blurbLead": "{name} je znan po {blurb}.",
+    "blurbLead": "{name} ({country}) je priljubljena plažna destinacija – {blurb}.",
     "bdAir": "Toplota zraka",
     "bdSun": "Sončnost",
     "bdWater": "Toplota vode",
@@ -1543,7 +1543,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "sv": {
     "season": "De mest pålitliga strandmånaderna i {name} är från {from} till {to}.",
     "seasonYear": "{name} är ett strandmål året runt.",
-    "blurbLead": "{name} är känt för {blurb}.",
+    "blurbLead": "{name} ({country}) är ett populärt strandmål – {blurb}.",
     "bdAir": "Luftvärme",
     "bdSun": "Solsken",
     "bdWater": "Vattenvärme",
@@ -1600,7 +1600,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "tr": {
     "season": "{name} için en iyi plaj ayları: {from}–{to}.",
     "seasonYear": "{name} yıl boyunca bir plaj destinasyonudur.",
-    "blurbLead": "{name}, {blurb} ile ünlüdür.",
+    "blurbLead": "{name} ({country}) popüler bir plaj destinasyonudur – {blurb}.",
     "bdAir": "Hava sıcaklığı",
     "bdSun": "Güneş",
     "bdWater": "Su sıcaklığı",
@@ -1657,7 +1657,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "uk": {
     "season": "Найнадійніші пляжні місяці в {name}: {from}–{to}.",
     "seasonYear": "{name} підходить для пляжного відпочинку цілий рік.",
-    "blurbLead": "{name} відомий завдяки {blurb}.",
+    "blurbLead": "{name} ({country}) — популярний пляжний напрямок – {blurb}.",
     "bdAir": "Тепло повітря",
     "bdSun": "Сонячність",
     "bdWater": "Тепло води",
@@ -1714,7 +1714,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "vi": {
     "season": "Những tháng biển đẹp nhất ở {name} kéo dài từ {from} đến {to}.",
     "seasonYear": "{name} là điểm đến biển quanh năm.",
-    "blurbLead": "{name} nổi tiếng với {blurb}.",
+    "blurbLead": "{name} ({country}) là một điểm đến biển nổi tiếng – {blurb}.",
     "bdAir": "Độ ấm không khí",
     "bdSun": "Nắng",
     "bdWater": "Độ ấm nước biển",
@@ -1771,7 +1771,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "zh": {
     "season": "{name}最可靠的海滩月份为{from}至{to}。",
     "seasonYear": "{name}是全年皆宜的海滩目的地。",
-    "blurbLead": "{name}以{blurb}闻名。",
+    "blurbLead": "{name}（{country}）是广受欢迎的海滨度假胜地，{blurb}。",
     "bdAir": "空气暖度",
     "bdSun": "日照",
     "bdWater": "海水暖度",
