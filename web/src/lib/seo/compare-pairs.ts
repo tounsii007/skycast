@@ -328,6 +328,14 @@ const ES_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "zaragoza", "mu
 const DK_CITIES = ["copenhagen", "aarhus", "odense", "aalborg", "esbjerg", "randers", "kolding",
   "horsens", "vejle", "roskilde", "herning", "silkeborg", "fredericia", "viborg", "koge",
   "holstebro", "slagelse", "svendborg", "frederikshavn", "taastrup", "greve", "ballerup"];
+// Portuguese mainland cities — huge sun-holiday market (Balearics/Canaries, Greece, Turkey,
+// Egypt + their own Algarve/Madeira). faro/albufeira/funchal already live in DE_HOLIDAY as
+// DESTINATIONS, so they're omitted here; rio-tinto dropped (ambiguous with the Spanish mining
+// area). ASCII DB slugs; resolve-guarded so any non-resolver is dropped (no 404 URL).
+const PT_CITIES = ["lisbon", "porto", "braga", "coimbra", "amadora", "almada", "setubal",
+  "aveiro", "guimaraes", "viseu", "leiria", "evora", "queluz", "cascais", "sintra",
+  "matosinhos", "vila-nova-de-gaia", "barreiro", "loures", "odivelas", "viana-do-castelo",
+  "portimao"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
@@ -337,6 +345,7 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [IT_CITIES, DE_HOLIDAY],
   [ES_CITIES, DE_HOLIDAY],
   [DK_CITIES, DE_HOLIDAY],
+  [PT_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [UK_CITIES, DE_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
