@@ -1,0 +1,238 @@
+<title>Weathervio · Ad-Umsatz-Projektion 24 Monate</title>
+<style>
+  :root{
+    --ground:#FBFBFC; --surface:#FFFFFF; --surface-2:#F5F6F8;
+    --ink:#161A22; --muted:#5C6472; --faint:#8A93A2; --hair:#E4E7EC;
+    --kons:#6E7C97; --real:#0E9C7A; --opt:#C67F1E;
+    --real-soft:rgba(14,156,122,.10); --band:rgba(14,156,122,.055);
+    --shadow:0 1px 2px rgba(20,26,38,.04),0 8px 24px rgba(20,26,38,.06);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1C222B;
+    --ink:#E7EAF0; --muted:#98A2B2; --faint:#6C7686; --hair:#262D38;
+    --kons:#8D9BB6; --real:#2CBE97; --opt:#E0A43B;
+    --real-soft:rgba(44,190,151,.12); --band:rgba(44,190,151,.06);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1C222B;
+    --ink:#E7EAF0; --muted:#98A2B2; --faint:#6C7686; --hair:#262D38;
+    --kons:#8D9BB6; --real:#2CBE97; --opt:#E0A43B;
+    --real-soft:rgba(44,190,151,.12); --band:rgba(44,190,151,.06);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--real);margin:0 0 10px}
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+  .lede{font-size:16px;color:var(--muted);margin:0;max-width:60ch}
+  .lede b{color:var(--ink);font-weight:600}
+  section{margin-top:40px}
+  h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+  .card .name{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin:0 0 10px}
+  .card .big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .card .big small{font-size:15px;font-weight:500;color:var(--muted)}
+  .card .sub{font-size:13px;color:var(--muted);margin-top:8px}
+  .card .sub b{color:var(--ink);font-weight:600}
+  .chartcard{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:20px 18px 14px;box-shadow:var(--shadow)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 4px 8px;font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+  .legend i{width:22px;height:3px;border-radius:2px;background:var(--l)}
+  .legend b{color:var(--ink);font-weight:600}
+  .chart-scroll{overflow-x:auto}
+  svg{display:block;width:100%;min-width:560px;height:auto}
+  .gl{stroke:var(--hair);stroke-width:1}
+  .axis{fill:var(--faint);font-size:11px;font-weight:500}
+  .band{fill:var(--band)}
+  .bandlab{fill:var(--faint);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .ln{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+  .tablewrap{overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+  th,td{padding:9px 12px;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--surface)}
+  .grouphead th{text-align:center;padding-bottom:3px;color:var(--muted)}
+  .grouphead .gk{color:var(--kons)} .grouphead .gr{color:var(--real)} .grouphead .go{color:var(--opt)}
+  tbody td{border-bottom:1px solid var(--hair)}
+  tbody td.c{color:var(--muted)}
+  tbody tr.q{background:var(--surface-2)}
+  tbody tr.q td{font-weight:600;color:var(--ink)}
+  tbody tr:last-child td{border-bottom:none}
+  .mile td:nth-child(4),.mile td:nth-child(5){color:var(--real)}
+  .note{font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--opt);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:14px}
+  .assum{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .assum div{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+  .assum b{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:3px}
+  ul.caveat{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  ul.caveat li{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:13px 16px 13px 14px;font-size:14px;color:var(--muted);border-left:3px solid var(--hair)}
+  ul.caveat li b{color:var(--ink);font-weight:600}
+  .foot{margin-top:36px;font-size:12.5px;color:var(--faint);text-align:center}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}.assum{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Weathervio · Modellrechnung</p>
+  <h1>Ad-Umsatz-Projektion, 24 Monate</h1>
+  <p class="lede">Hochrechnung auf Basis der <b>echten Besucherzahlen</b> (~40.000 menschliche Seitenaufrufe/Monat, Bots ausgeschlossen) bei <b>Page-RPM ≈ 2,50 €</b>. Startpunkt heute: <b>~100 €/Monat</b>. Drei Wachstumspfade — keine Garantie, sondern plausible Spannen.</p>
+
+  <section>
+    <h2>Stand nach Monat 24</h2>
+    <div class="cards">
+      <div class="card" style="--c:var(--kons)">
+        <p class="name">Konservativ</p>
+        <div class="big">256 €<small>/Mon</small></div>
+        <p class="sub">kumuliert <b>4.065 €</b> · +4 %/Mon</p>
+      </div>
+      <div class="card" style="--c:var(--real)">
+        <p class="name">Realistisch</p>
+        <div class="big">682 €<small>/Mon</small></div>
+        <p class="sub">kumuliert <b>7.927 €</b> · SEO greift</p>
+      </div>
+      <div class="card" style="--c:var(--opt)">
+        <p class="name">Optimistisch</p>
+        <div class="big">1.875 €<small>/Mon</small></div>
+        <p class="sub">kumuliert <b>17.271 €</b> · LatAm+DACH</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Monatlicher Umsatz über 24 Monate</h2>
+    <div class="chartcard">
+      <div class="legend">
+        <span style="--l:var(--kons)"><i></i><b>Konservativ</b></span>
+        <span style="--l:var(--real)"><i></i><b>Realistisch</b></span>
+        <span style="--l:var(--opt)"><i></i><b>Optimistisch</b></span>
+      </div>
+      <div class="chart-scroll">
+        <svg viewBox="0 0 780 372" role="img" aria-label="Umsatzkurven der drei Szenarien über 24 Monate">
+          <!-- SEO-Ramp band (Monate 4–12) -->
+          <rect class="band" x="149.8" y="18" width="244.9" height="322"></rect>
+          <text class="bandlab" x="272" y="32" text-anchor="middle">SEO-Ramp</text>
+          <!-- gridlines + y labels -->
+          <g>
+            <line class="gl" x1="58" y1="340" x2="762" y2="340"></line>
+            <line class="gl" x1="58" y1="259.5" x2="762" y2="259.5"></line>
+            <line class="gl" x1="58" y1="179" x2="762" y2="179"></line>
+            <line class="gl" x1="58" y1="98.5" x2="762" y2="98.5"></line>
+            <line class="gl" x1="58" y1="18" x2="762" y2="18"></line>
+            <text class="axis" x="50" y="343" text-anchor="end">0</text>
+            <text class="axis" x="50" y="263" text-anchor="end">500</text>
+            <text class="axis" x="50" y="182" text-anchor="end">1.000</text>
+            <text class="axis" x="50" y="102" text-anchor="end">1.500</text>
+            <text class="axis" x="50" y="21" text-anchor="end">2.000 €</text>
+          </g>
+          <!-- x labels -->
+          <g>
+            <text class="axis" x="58" y="356" text-anchor="middle">1</text>
+            <text class="axis" x="119.2" y="356" text-anchor="middle">3</text>
+            <text class="axis" x="211" y="356" text-anchor="middle">6</text>
+            <text class="axis" x="302.9" y="356" text-anchor="middle">9</text>
+            <text class="axis" x="394.7" y="356" text-anchor="middle">12</text>
+            <text class="axis" x="486.5" y="356" text-anchor="middle">15</text>
+            <text class="axis" x="578.3" y="356" text-anchor="middle">18</text>
+            <text class="axis" x="670.2" y="356" text-anchor="middle">21</text>
+            <text class="axis" x="762" y="356" text-anchor="middle">24 Mon</text>
+          </g>
+          <!-- lines -->
+          <polyline class="ln" style="stroke:var(--kons)" points="58.0,323.3 88.6,322.6 119.2,322.0 149.8,321.2 180.4,320.4 211.0,319.6 241.7,318.7 272.3,317.9 302.9,317.1 333.5,316.2 364.1,315.2 394.7,314.2 425.3,313.1 455.9,312.1 486.5,311.0 517.1,309.9 547.7,308.6 578.3,307.3 609.0,306.0 639.6,304.7 670.2,303.3 700.8,301.8 731.4,300.4 762.0,298.8"></polyline>
+          <polyline class="ln" style="stroke:var(--real)" points="58.0,323.4 88.6,322.9 119.2,322.5 149.8,320.4 180.4,317.9 211.0,315.2 241.7,312.3 272.3,308.9 302.9,305.2 333.5,301.0 364.1,296.4 394.7,291.2 425.3,287.8 455.9,284.1 486.5,280.3 517.1,276.1 547.7,271.6 578.3,266.7 609.0,261.6 639.6,256.1 670.2,250.3 700.8,244.0 731.4,237.3 762.0,230.2"></polyline>
+          <polyline class="ln" style="stroke:var(--opt)" points="58.0,323.1 88.6,322.3 119.2,321.3 149.8,317.6 180.4,313.1 211.0,307.8 241.7,301.4 272.3,293.6 302.9,284.3 333.5,273.2 364.1,259.8 394.7,243.9 425.3,234.2 455.9,223.6 486.5,212.0 517.1,199.1 547.7,185.1 578.3,169.7 609.0,152.6 639.6,133.9 670.2,113.3 700.8,90.6 731.4,65.7 762.0,38.1"></polyline>
+          <!-- endpoints -->
+          <circle cx="762" cy="298.8" r="3.6" fill="var(--kons)"></circle>
+          <circle cx="762" cy="230.2" r="3.6" fill="var(--real)"></circle>
+          <circle cx="762" cy="38.1" r="3.6" fill="var(--opt)"></circle>
+        </svg>
+      </div>
+    </div>
+    <p class="note"><b>Wachstumsphasen im Modell:</b> Monat 1–3 flach (Google re-indexiert erst), Monat 4–12 Beschleunigung (SEO greift, Content-Ausbau), Monat 13–24 abflachend (Sättigung). Genau dieses „S-Kurven"-Muster zeigt organisches Wachstum in der Praxis.</p>
+  </section>
+
+  <section>
+    <h2>Meilensteine (monatlicher Umsatz · kumuliert)</h2>
+    <div class="tablewrap">
+      <table class="mile">
+        <thead>
+          <tr class="grouphead"><th></th><th class="gk" colspan="2">Konservativ</th><th class="gr" colspan="2">Realistisch</th><th class="go" colspan="2">Optimistisch</th></tr>
+          <tr><th>Monat</th><th>mtl.</th><th>kum.</th><th>mtl.</th><th>kum.</th><th>mtl.</th><th>kum.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>3</td><td>112</td><td class="c">324</td><td>109</td><td class="c">318</td><td>116</td><td class="c">331</td></tr>
+          <tr><td>6</td><td>127</td><td class="c">690</td><td>154</td><td class="c">731</td><td>200</td><td class="c">837</td></tr>
+          <tr><td>12</td><td>160</td><td class="c">1.563</td><td>303</td><td class="c">2.128</td><td>597</td><td class="c">3.221</td></tr>
+          <tr><td>18</td><td>203</td><td class="c">2.668</td><td>455</td><td class="c">4.447</td><td>1.058</td><td class="c">8.291</td></tr>
+          <tr><td>24</td><td>256</td><td class="c">4.065</td><td>682</td><td class="c">7.928</td><td>1.875</td><td class="c">17.271</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Alle 24 Monate (€ · hervorgehobene = Meilensteine)</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr class="grouphead"><th></th><th class="gk" colspan="2">Konservativ</th><th class="gr" colspan="2">Realistisch</th><th class="go" colspan="2">Optimistisch</th></tr>
+          <tr><th>Mon</th><th>mtl.</th><th>kum.</th><th>mtl.</th><th>kum.</th><th>mtl.</th><th>kum.</th></tr>
+        </thead>
+        <tbody>
+<tr><td>1</td><td>104</td><td class=c>104</td><td>103</td><td class=c>103</td><td>105</td><td class=c>105</td></tr>
+<tr><td>2</td><td>108</td><td class=c>212</td><td>106</td><td class=c>209</td><td>110</td><td class=c>215</td></tr>
+<tr class=q><td>3</td><td>112</td><td class=c>324</td><td>109</td><td class=c>318</td><td>116</td><td class=c>331</td></tr>
+<tr><td>4</td><td>117</td><td class=c>441</td><td>122</td><td class=c>440</td><td>139</td><td class=c>470</td></tr>
+<tr><td>5</td><td>122</td><td class=c>563</td><td>137</td><td class=c>577</td><td>167</td><td class=c>637</td></tr>
+<tr class=q><td>6</td><td>127</td><td class=c>690</td><td>154</td><td class=c>731</td><td>200</td><td class=c>837</td></tr>
+<tr><td>7</td><td>132</td><td class=c>822</td><td>172</td><td class=c>903</td><td>240</td><td class=c>1.077</td></tr>
+<tr><td>8</td><td>137</td><td class=c>959</td><td>193</td><td class=c>1.096</td><td>288</td><td class=c>1.365</td></tr>
+<tr><td>9</td><td>142</td><td class=c>1.101</td><td>216</td><td class=c>1.312</td><td>346</td><td class=c>1.711</td></tr>
+<tr><td>10</td><td>148</td><td class=c>1.249</td><td>242</td><td class=c>1.554</td><td>415</td><td class=c>2.126</td></tr>
+<tr><td>11</td><td>154</td><td class=c>1.403</td><td>271</td><td class=c>1.825</td><td>498</td><td class=c>2.624</td></tr>
+<tr class=q><td>12</td><td>160</td><td class=c>1.563</td><td>303</td><td class=c>2.128</td><td>597</td><td class=c>3.221</td></tr>
+<tr><td>13</td><td>167</td><td class=c>1.730</td><td>324</td><td class=c>2.452</td><td>657</td><td class=c>3.878</td></tr>
+<tr><td>14</td><td>173</td><td class=c>1.903</td><td>347</td><td class=c>2.799</td><td>723</td><td class=c>4.601</td></tr>
+<tr><td>15</td><td>180</td><td class=c>2.083</td><td>371</td><td class=c>3.170</td><td>795</td><td class=c>5.396</td></tr>
+<tr><td>16</td><td>187</td><td class=c>2.270</td><td>397</td><td class=c>3.567</td><td>875</td><td class=c>6.271</td></tr>
+<tr><td>17</td><td>195</td><td class=c>2.465</td><td>425</td><td class=c>3.992</td><td>962</td><td class=c>7.233</td></tr>
+<tr class=q><td>18</td><td>203</td><td class=c>2.668</td><td>455</td><td class=c>4.447</td><td>1.058</td><td class=c>8.291</td></tr>
+<tr><td>19</td><td>211</td><td class=c>2.879</td><td>487</td><td class=c>4.934</td><td>1.164</td><td class=c>9.455</td></tr>
+<tr><td>20</td><td>219</td><td class=c>3.098</td><td>521</td><td class=c>5.455</td><td>1.280</td><td class=c>10.735</td></tr>
+<tr><td>21</td><td>228</td><td class=c>3.326</td><td>557</td><td class=c>6.012</td><td>1.408</td><td class=c>12.143</td></tr>
+<tr><td>22</td><td>237</td><td class=c>3.563</td><td>596</td><td class=c>6.608</td><td>1.549</td><td class=c>13.692</td></tr>
+<tr><td>23</td><td>246</td><td class=c>3.809</td><td>638</td><td class=c>7.246</td><td>1.704</td><td class=c>15.396</td></tr>
+<tr class=q><td>24</td><td>256</td><td class=c>4.065</td><td>682</td><td class=c>7.928</td><td>1.875</td><td class=c>17.271</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Annahmen</h2>
+    <div class="assum">
+      <div><b>Basis-Reichweite</b>~40.000 echte Seitenaufrufe/Monat (aus 8.715 in 6 Tagen, Bots & Cloud herausgefiltert).</div>
+      <div><b>Page-RPM 2,50 €</b>Gemischter Wert für den Geo-Mix (viel LatAm/Emerging niedrig, DE/CH/UK hoch). Konstant gehalten.</div>
+      <div><b>Wachstum</b>Kons. +4 %/Mon durchgehend · Real. 3→12→7 % · Opt. 5→20→10 % je Phase.</div>
+      <div><b>Startumsatz</b>~100 €/Monat heute (40k × 2,50 € ÷ 1000).</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ehrliche Einordnung</h2>
+    <ul class="caveat">
+      <li><b>Das erste Jahr ist Taschengeld.</b> In allen Szenarien liegt der Umsatz Monat 1–12 unter ~600 €/Mon. Die AdSense-Auszahlschwelle (70 €) wird zwar ab Monat 1 erreicht, aber es ist Nebeneinkommen, kein Gehalt.</li>
+      <li><b>Wachstum ist die einzige unsichere Variable — und sie entscheidet alles.</b> Zwischen konservativ (4.065 €) und optimistisch (17.271 €) liegt Faktor 4. Der Hebel ist echter Menschen-Traffic, nicht Ad-Tuning.</li>
+      <li><b>Der Geo-Mix deckelt den RPM.</b> Deine aktivsten Nutzer (Peru, Moldau, Chile) zahlen wenig pro Aufruf. Mehr DACH/UK-Traffic würde den RPM — und damit alle drei Kurven — anheben.</li>
+      <li><b>Bots zählen null.</b> Die Millionen Crawler-Anfragen bringen 0 € und sind ein Risiko (Invalid Traffic), kein Umsatz. Nur die echte Basis ist gerechnet.</li>
+    </ul>
+  </section>
+
+  <p class="foot">Modellrechnung, keine Zusage. Basis: reale nginx-Logdaten 8.–13. Aug 2026 · Page-RPM 2,50 € · Erstellt für Weathervio.</p>
+</div>
