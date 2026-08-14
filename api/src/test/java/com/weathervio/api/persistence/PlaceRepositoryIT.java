@@ -140,6 +140,17 @@ class PlaceRepositoryIT {
     }
 
     @Test
+    void regionHubInfoReturnsNameAndIndexability() {
+        // Bavaria: real display name, ≫10 cities, and no city whose slug is "bavaria" → indexable.
+        PlaceRepository.RegionHubInfo bav = repo.regionHubInfo("DE", "bavaria", 10);
+        assertThat(bav.name()).isEqualTo("Bavaria");
+        assertThat(bav.indexable()).isTrue();
+        // The threshold is the only gate on an existing region — an absurd minimum flips it off
+        // while the name is unaffected (mirrors regionHubPaths' HAVING count(*) >= minCities).
+        assertThat(repo.regionHubInfo("DE", "bavaria", 10_000_000).indexable()).isFalse();
+    }
+
+    @Test
     void cityCountOfCountryIsLarge() {
         assertThat(repo.cityCountOf("DE")).isGreaterThan(100_000);
         assertThat(repo.cityCountsAll()).containsKey("DE");

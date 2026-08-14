@@ -13,7 +13,7 @@
 //    b-vs-a stays noindex (handled by the page) → no duplicate content.
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
-import { topWorldCities, primaryCityPerCountry, topCitiesOf } from "@/lib/db/seo";
+import { topWorldCities, primaryCityPerCountry, topCitiesOf, resolveBareSlug } from "@/lib/db/seo";
 import { citySlug } from "@/lib/seo/place-format";
 import { comparePairSlug } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
@@ -106,6 +106,26 @@ async function topBySlug(): Promise<Map<string, City>> {
   };
   for (const c of await topWorldCities(COUNTRY_SCAN)) add(c);
   for (const c of await primaryCityPerCountry()) add(c);
+  // Curated famous destinations (islands/resorts) whose population sits BELOW the
+  // topWorldCities(COUNTRY_SCAN) cutoff, so the pop-based scan above never puts them in the
+  // map — which would exclude the highest-intent holiday comparisons ("Ibiza vs Mallorca",
+  // "Santorini vs Mykonos", "Rhodes vs Kos") from the sitemap. Inject each ONLY if its bare
+  // slug resolves (resolveBareSlug = most-populous of that name = exactly what the URL points
+  // at) AND the resolved city's own slug equals the bare slug — so we never force in an
+  // ambiguous name that a bigger same-name city would shadow, and no 404 URL can be emitted.
+  // Only DESTINATION lists are eligible (home-city lists stay pop-guarded, e.g. bare "venice"
+  // is left dropped because it can resolve to a larger US Venice).
+  const curatedDest = new Set<string>([
+    ...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH, ...FAMOUS,
+    ...NOMAD_POOL, ...SUNBELT_POOL, ...HONEYMOON_POOL, ...CITYBREAK_POOL,
+  ]);
+  await Promise.all(
+    [...curatedDest].map(async (s) => {
+      if (m.has(s)) return;
+      const c = await resolveBareSlug(s);
+      if (c && citySlug(c) === s) m.set(s, c);
+    }),
+  );
   topBySlugCache = m;
   return m;
 }
@@ -229,7 +249,9 @@ export async function comparePairSlugs(): Promise<string[]> {
 // an unambiguous slug (santa-cruz-de-tenerife, rodos, arrecife). A runtime
 // resolveCityLoose() guard drops any slug that ever falls out of the dataset, so
 // the set can never emit a 404 URL. These feed the /compare-picks sitemap.
-const DE_CITIES = ["berlin", "hamburg", "munich", "koln", "dusseldorf", "stuttgart"];
+const DE_CITIES = ["berlin", "hamburg", "munich", "koln", "dusseldorf", "stuttgart",
+  "frankfurt-am-main", "bremen", "bonn", "freiburg", "leipzig", "dresden", "rostock",
+  "kassel", "hannover", "nurnberg", "essen", "dortmund", "mannheim", "wiesbaden", "munster"];
 const DE_HOLIDAY = [
   "palma", "ibiza", "antalya", "alanya", "side", "bodrum", "marmaris", "kemer", "fethiye",
   "hurghada", "sharm-el-sheikh", "marsa-alam", "dahab", "agadir", "marrakesh",
@@ -238,14 +260,24 @@ const DE_HOLIDAY = [
   "rodos", "kos", "corfu", "chania", "irakleio", "zakynthos", "mykonos", "naxos", "paros",
   "dubrovnik", "split", "zadar", "rovinj", "rimini", "budva", "kotor", "varna",
   "paphos", "larnaca", "protaras", "westerland", "norderney",
+  // Menorca (mahon), Fuerteventura (puerto-del-rosario), Gran Canaria (las-palmas),
+  // Formentera, Santorini (fira), Bali (denpasar) + big-metro destinations Germans compare
+  // against (Miami, Geneva). Unambiguous, 200-verified; the resolve-guard drops any miss.
+  "mahon", "puerto-del-rosario", "las-palmas", "formentera", "fira", "denpasar", "miami", "geneva",
 ];
-const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh"];
+const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh",
+  "leeds", "sheffield", "bristol", "cardiff", "newcastle", "nottingham", "leicester", "belfast",
+  "brighton", "southampton", "portsmouth", "coventry", "hull", "plymouth", "reading", "aberdeen",
+  "dundee", "swansea", "oxford", "cambridge", "york", "bournemouth"];
 const UK_HOLIDAY = [
   "benidorm", "malaga", "alicante", "marbella", "ibiza", "palma", "arrecife",
   "santa-cruz-de-tenerife", "faro", "albufeira", "paphos", "larnaca", "protaras",
   "corfu", "kos", "rodos", "zakynthos", "marmaris", "bodrum", "antalya", "dubrovnik", "funchal",
 ];
-const US_CITIES = ["new-york-city", "los-angeles", "chicago", "miami", "las-vegas", "boston", "san-francisco", "orlando"];
+const US_CITIES = ["new-york-city", "los-angeles", "chicago", "miami", "las-vegas", "boston", "san-francisco", "orlando",
+  "seattle", "denver", "atlanta", "dallas", "houston", "phoenix", "philadelphia", "washington", "san-diego", "austin",
+  "nashville", "new-orleans", "portland", "minneapolis", "tampa", "charlotte", "san-antonio", "san-jose", "sacramento",
+  "pittsburgh", "detroit", "cleveland", "memphis", "milwaukee"];
 const US_HOLIDAY = [
   "cancun", "playa-del-carmen", "cabo-san-lucas", "puerto-vallarta", "cozumel", "tulum",
   "honolulu", "punta-cana", "san-juan", "nassau", "montego-bay", "oranjestad",
@@ -266,19 +298,160 @@ const FAMOUS = [
   "barcelona", "istanbul", "amsterdam", "nice", "venice", "lisbon", "marrakesh", "cancun",
   "punta-cana", "male", "palma", "ibiza",
 ];
+// Swiss cities — compared with the SAME holiday-destination list as the German cities
+// (islands, resorts, big metros). One spelling per city (lucerne, not luzern) to avoid a
+// duplicate-slug twin; the resolve-guard drops any that don't resolve to the intended city.
+const CH_CITIES = ["zurich", "geneva", "basel", "bern", "lausanne", "lucerne", "lugano",
+  "winterthur", "st-gallen", "interlaken", "biel", "thun"];
+// Dutch cities — the Mediterranean/island resorts are a huge NL holiday market. One spelling
+// per city (the-hague, not den-haag) to avoid a duplicate-slug twin; resolve-guarded.
+const NL_CITIES = ["amsterdam", "rotterdam", "the-hague", "utrecht", "eindhoven", "groningen",
+  "tilburg", "almere", "breda", "nijmegen", "haarlem", "arnhem", "maastricht", "leiden",
+  "delft", "amersfoort", "apeldoorn", "zwolle", "enschede"];
+// French cities — strong Mediterranean/Maghreb holiday flows (Spain, Greece, Morocco, Tunisia).
+const FR_CITIES = ["paris", "marseille", "lyon", "toulouse", "nice", "nantes", "montpellier",
+  "strasbourg", "bordeaux", "lille", "rennes", "reims", "le-havre", "saint-etienne", "toulon",
+  "grenoble", "dijon", "angers", "nimes", "aix-en-provence"];
+// Italian cities — big Mediterranean/island holiday market (Greece, Spain, Egypt, domestic isles).
+const IT_CITIES = ["rome", "milan", "naples", "turin", "palermo", "genoa", "bologna", "florence",
+  "bari", "catania", "venice", "verona", "messina", "padua", "trieste", "brescia", "parma",
+  "taranto", "prato", "modena"];
+// Spanish mainland cities — compared with their OWN islands (Balearics/Canaries, already in
+// DE_HOLIDAY) + abroad. sevilla (native DB slug), not seville; malaga/alicante/benidorm/marbella
+// already live in DE_HOLIDAY, so they're omitted here.
+const ES_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "zaragoza", "murcia", "bilbao",
+  "cordoba", "valladolid", "vigo", "gijon", "granada", "a-coruna", "vitoria", "oviedo",
+  "santander", "pamplona", "san-sebastian", "salamanca", "burgos"];
+// Danish cities — big sun-holiday market (Med/Canaries/Greece/Turkey/Egypt). ASCII DB slugs
+// only; the ø/æ towns (Helsingør, Næstved, Hillerød, Sønderborg, Hjørring) resolve under no
+// unambiguous bare slug so they're omitted (elsinore left out too — shadowed by US Lake
+// Elsinore). resolve-guarded, so any slug that stops resolving to its Danish city is dropped.
+const DK_CITIES = ["copenhagen", "aarhus", "odense", "aalborg", "esbjerg", "randers", "kolding",
+  "horsens", "vejle", "roskilde", "herning", "silkeborg", "fredericia", "viborg", "koge",
+  "holstebro", "slagelse", "svendborg", "frederikshavn", "taastrup", "greve", "ballerup"];
+// Portuguese mainland cities — huge sun-holiday market (Balearics/Canaries, Greece, Turkey,
+// Egypt + their own Algarve/Madeira). faro/albufeira/funchal already live in DE_HOLIDAY as
+// DESTINATIONS, so they're omitted here; rio-tinto dropped (ambiguous with the Spanish mining
+// area). ASCII DB slugs; resolve-guarded so any non-resolver is dropped (no 404 URL).
+const PT_CITIES = ["lisbon", "porto", "braga", "coimbra", "amadora", "almada", "setubal",
+  "aveiro", "guimaraes", "viseu", "leiria", "evora", "queluz", "cascais", "sintra",
+  "matosinhos", "vila-nova-de-gaia", "barreiro", "loures", "odivelas", "viana-do-castelo",
+  "portimao"];
+// Greek MAINLAND/major cities — the Greek ISLANDS (rodos, kos, corfu, mykonos, naxos, paros,
+// fira, chania, irakleio, zakynthos) already live in DE_HOLIDAY as destinations, so they're
+// omitted here. One spelling per city (larissa, not larisa). resolve-guarded.
+const GR_CITIES = ["athens", "thessaloniki", "patras", "piraeus", "larissa", "volos", "ioannina",
+  "kavala", "chalkida", "serres", "katerini", "kalamata", "trikala", "lamia", "komotini",
+  "alexandroupoli", "xanthi", "agrinio", "drama", "veria", "kozani", "karditsa"];
+// Canadian cities — sun-holiday market (Caribbean/Mexico + the Med/island set). Unambiguous
+// bare slugs (quebec-city, not quebec; victoria/london/hamilton dropped — shadowed by bigger
+// same-name cities). resolve-guarded.
+const CA_CITIES = ["toronto", "montreal", "vancouver", "calgary", "edmonton", "ottawa", "winnipeg",
+  "quebec-city", "mississauga", "brampton", "surrey", "laval", "halifax", "saskatoon", "regina",
+  "kelowna", "sherbrooke", "barrie", "guelph", "kitchener", "gatineau", "burnaby", "markham",
+  "vaughan", "oakville"];
+// Austrian cities — big Med/island holiday market (Balearics, Greece, Turkey, Egypt, Croatia).
+const AT_CITIES = ["vienna", "graz", "linz", "salzburg", "innsbruck", "klagenfurt", "villach",
+  "wels", "sankt-polten", "dornbirn", "wiener-neustadt", "steyr", "feldkirch", "bregenz",
+  "leonding", "klosterneuburg", "krems"];
+// Russian cities — Med/Red-Sea/island holiday flows (Turkey, Egypt, Greece, Cyprus, UAE) +
+// domestic Sochi. Bare slugs resolve to the (largest) Russian city (moscow, saint-petersburg …).
+const RU_CITIES = ["moscow", "saint-petersburg", "novosibirsk", "yekaterinburg", "kazan",
+  "nizhny-novgorod", "chelyabinsk", "samara", "omsk", "rostov-on-don", "ufa", "krasnoyarsk",
+  "voronezh", "perm", "volgograd", "krasnodar", "sochi", "kaliningrad"];
+// Polish cities — huge charter-holiday market (Balearics, Canaries, Greece, Turkey, Egypt).
+const PL_CITIES = ["warsaw", "krakow", "lodz", "wroclaw", "poznan", "gdansk", "szczecin",
+  "bydgoszcz", "lublin", "katowice", "bialystok", "gdynia", "czestochowa", "radom", "torun",
+  "sosnowiec", "kielce", "gliwice"];
+// Liechtenstein — tiny; only the primary (vaduz) is in the top set, the rest are resolve-guarded
+// away, but listing them documents intent and is 404-safe.
+const LI_CITIES = ["vaduz", "schaan", "triesen", "balzers", "eschen"];
+// Luxembourg — small; luxembourg (city, the primary) drives most pairs, rest resolve-guarded.
+const LU_CITIES = ["luxembourg", "esch-sur-alzette", "differdange", "dudelange", "ettelbruck"];
+// Irish cities — strong Med/Canaries/Algarve holiday market. Unambiguous bare slugs.
+const IE_CITIES = ["dublin", "cork", "limerick", "galway", "waterford", "drogheda", "dundalk",
+  "swords", "bray", "navan", "kilkenny", "ennis", "tralee", "carlow", "naas", "sligo", "wexford",
+  "athlone", "letterkenny", "mullingar"];
+// Swedish cities — big Med/Canaries/Greece/Turkey charter market. One spelling per city
+// (gothenburg, not goteborg). ASCII DB slugs; resolve-guarded.
+const SE_CITIES = ["stockholm", "gothenburg", "malmo", "uppsala", "vasteras", "orebro", "linkoping",
+  "helsingborg", "jonkoping", "norrkoping", "lund", "umea", "gavle", "boras", "sodertalje",
+  "eskilstuna", "halmstad", "vaxjo", "karlstad"];
+// Australian cities — compared with the island/beach set (SE-Asia, Pacific + the Med list).
+// perth resolves to the AU city (largest of the name); newcastle omitted (shadowed by UK).
+const AU_CITIES = ["sydney", "melbourne", "brisbane", "perth", "adelaide", "gold-coast", "canberra",
+  "wollongong", "hobart", "geelong", "townsville", "cairns", "darwin", "toowoomba", "ballarat",
+  "bendigo", "launceston", "sunshine-coast"];
+// New Zealand cities — Pacific/island + Med holiday set. hamilton omitted (shadowed by CA).
+const NZ_CITIES = ["auckland", "wellington", "christchurch", "tauranga", "napier", "dunedin",
+  "palmerston-north", "nelson", "rotorua", "whangarei", "invercargill", "new-plymouth",
+  "queenstown"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
+  [CH_CITIES, DE_HOLIDAY],
+  [NL_CITIES, DE_HOLIDAY],
+  [FR_CITIES, DE_HOLIDAY],
+  [IT_CITIES, DE_HOLIDAY],
+  [ES_CITIES, DE_HOLIDAY],
+  [DK_CITIES, DE_HOLIDAY],
+  [PT_CITIES, DE_HOLIDAY],
+  [GR_CITIES, DE_HOLIDAY],
+  [CA_CITIES, DE_HOLIDAY],
+  [AT_CITIES, DE_HOLIDAY],
+  [RU_CITIES, DE_HOLIDAY],
+  [PL_CITIES, DE_HOLIDAY],
+  [LI_CITIES, DE_HOLIDAY],
+  [LU_CITIES, DE_HOLIDAY],
+  [IE_CITIES, DE_HOLIDAY],
+  [SE_CITIES, DE_HOLIDAY],
+  [AU_CITIES, DE_HOLIDAY],
+  [NZ_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
+  [UK_CITIES, DE_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
+  [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
 ];
+// Southeast/East-Asia beach cities the lists above miss — unambiguous bare slugs, verified
+// to resolve (koh-lanta/langkawi/boracay/koh-phangan were dropped: no unambiguous bare-slug
+// bearer). Folded into the holiday pool so they pair with every holiday spot ("Krabi vs
+// Phuket", "Da Nang vs Bali", "Sanya vs Mykonos"). The resolveCityLoose guard drops any that
+// ever stop resolving to their intended city, so this can never emit a 404 URL.
+const ASIA_BEACH = ["krabi", "koh-samui", "hoi-an", "da-nang", "nha-trang", "sanya"];
 // The full holiday-destination pool (all resorts + islands, deduped) — paired with
 // EACH OTHER so destination-vs-destination decisions get indexed pages: "Mallorca vs
 // Kreta" (palma-vs-irakleio), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
 // the highest-intent "which holiday spot?" comparisons, not just home-city × spot.
-const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS]));
+const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]));
+// Intent-driven audience pools — each paired WITHIN itself so the high-demand "which of these
+// two?" decisions get indexed pages. All slugs live-verified (HTTP 200); the small ones are
+// folded into the topBySlug allowlist so the guard keeps them (else they'd fall below the
+// pop-scan cutoff). Kept as distinct pools (not one mega-pool) so we DON'T emit zero-intent
+// cross-pairs like "Phoenix vs Tbilisi".
+// #1 Relocation / digital-nomad hubs — "where to live/winter, climate compared".
+const NOMAD_POOL = ["lisbon", "barcelona", "valencia", "malaga", "funchal", "las-palmas",
+  "chiang-mai", "bangkok", "da-nang", "ho-chi-minh-city", "denpasar", "kuala-lumpur",
+  "mexico-city", "medellin", "buenos-aires", "cape-town", "tbilisi", "istanbul", "budapest",
+  "prague", "tallinn", "dubai", "tirana", "split", "canggu"];
+// #2 US Sun-Belt / "moving to…" — huge US domestic "which city has better weather" demand.
+const SUNBELT_POOL = ["phoenix", "scottsdale", "las-vegas", "san-diego", "los-angeles", "miami",
+  "tampa", "orlando", "sarasota", "fort-lauderdale", "austin", "san-antonio", "houston", "dallas",
+  "charlotte", "raleigh", "nashville", "atlanta", "jacksonville", "denver"];
+// #3 Long-haul honeymoon / beach paradises — highest-intent "which dream island?" (Seychelles =
+// mahe; Bora Bora omitted — no unambiguous bare slug).
+const HONEYMOON_POOL = ["male", "denpasar", "port-louis", "mahe", "phuket", "zanzibar", "nadi",
+  "papeete", "colombo", "punta-cana"];
+// #4 European city-break rivals — weekend-trip "X vs Y" demand (sevilla, not the seville twin).
+const CITYBREAK_POOL = ["prague", "budapest", "vienna", "krakow", "amsterdam", "berlin", "lisbon",
+  "porto", "rome", "florence", "venice", "barcelona", "madrid", "sevilla", "dubrovnik", "split",
+  "athens"];
 // pools → every unordered within-pool pair. HOLIDAY_POOL ⊇ ISLANDS (island pairs kept).
-const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS];
+const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS, NOMAD_POOL, SUNBELT_POOL, HONEYMOON_POOL, CITYBREAK_POOL];
+// The ONE sensible cross-pool pairing: nomad hubs × European city-break rivals — heavy overlap,
+// both "which livable European city?" intent ("Lisbon vs Prague", "Barcelona vs Budapest"). The
+// other cross-pool combinations (US Sun-Belt × nomad, honeymoon × city-break, …) have ~zero search
+// intent, so they are deliberately NOT emitted — that would be thin doorway content.
+const CURATED_POOL_CROSS: Array<[string[], string[]]> = [[NOMAD_POOL, CITYBREAK_POOL]];
 
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
@@ -306,8 +479,17 @@ export async function curatedComparePairs(): Promise<string[]> {
     const P = V(pool);
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) add(P[i], P[j]);
   }
-  curatedCache = out;
-  return out;
+  for (const [left, right] of CURATED_POOL_CROSS) {
+    const L = V(left);
+    const R = V(right);
+    for (const a of L) for (const b of R) add(a, b);
+  }
+  // Hard cap: the curated corpus itself must never exceed the index budget. Without this a large
+  // enough set of pools/crosses would push curated past COMPARE_PAIR_INDEX_BUDGET, and since the
+  // generic tier only fills (budget − curated), the sitemap total would silently blow the budget.
+  // Earlier entries (CURATED_CROSS home×destination, then the pools in order) win the budget.
+  curatedCache = out.length > COMPARE_PAIR_INDEX_BUDGET ? out.slice(0, COMPARE_PAIR_INDEX_BUDGET) : out;
+  return curatedCache;
 }
 
 // The candidate set is intentionally modest, and one hard budget controls both sitemap

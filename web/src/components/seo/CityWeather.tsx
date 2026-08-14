@@ -600,6 +600,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <span className="mx-1.5 opacity-40">/</span>
           <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
           <span className="mx-1.5 opacity-40">/</span>
+          {city.region && city.regionName && city.regionHubIndexable && (
+            <>
+              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{city.regionName}</Link>
+              <span className="mx-1.5 opacity-40">/</span>
+            </>
+          )}
           <Link href={`${weatherPrefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
         </nav>
 
@@ -848,6 +854,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
+        {city.region && city.regionName && city.regionHubIndexable && (
+          <>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{city.regionName}</Link>
+            <span className="mx-1.5 opacity-40">/</span>
+          </>
+        )}
         <span className="text-ink-soft">{cityLoc}</span>
       </nav>
 

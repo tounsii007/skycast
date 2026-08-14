@@ -196,7 +196,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // A hand-written lead sentence (per beach, per language) reads more naturally than the generic
   // "{name} is known for {blurb}." template; fall back to that template when there's no override.
   const descOverride = beachDescOverride(slug, lang, name);
-  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb }) : undefined);
+  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb, country }) : undefined);
   const placeDesc = leadSentence;
   const metaDescription = t("metaDesc", { name, country });
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;

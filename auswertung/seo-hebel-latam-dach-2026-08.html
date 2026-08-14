@@ -1,0 +1,165 @@
+<title>SEO-Hebel · LatAm-Spanisch & DACH ausbauen</title>
+<style>
+  :root{
+    --ground:#FBFBFC; --surface:#FFFFFF; --surface-2:#F5F6F8;
+    --ink:#161A22; --muted:#5C6472; --faint:#8A93A2; --hair:#E4E7EC;
+    --latam:#C6603A; --dach:#2C6E9C; --both:#0E9C7A;
+    --hi:#0E9C7A; --mid:#C67F1E; --lo:#6E7C97;
+    --shadow:0 1px 2px rgba(20,26,38,.04),0 8px 24px rgba(20,26,38,.06);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1C222B;
+    --ink:#E7EAF0; --muted:#98A2B2; --faint:#6C7686; --hair:#262D38;
+    --latam:#E0855C; --dach:#5BA3D4; --both:#2CBE97;
+    --hi:#2CBE97; --mid:#E0A43B; --lo:#8D9BB6;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1C222B;
+    --ink:#E7EAF0; --muted:#98A2B2; --faint:#6C7686; --hair:#262D38;
+    --latam:#E0855C; --dach:#5BA3D4; --both:#2CBE97;
+    --hi:#2CBE97; --mid:#E0A43B; --lo:#8D9BB6;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 24px 80px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--both);margin:0 0 10px}
+  h1{font-size:clamp(26px,4.4vw,36px);line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+  .lede{font-size:16px;color:var(--muted);margin:0;max-width:64ch}
+  .lede b{color:var(--ink);font-weight:600}
+  section{margin-top:44px}
+  h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 18px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+  .tl{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .tl p{margin:0 0 12px}.tl p:last-child{margin:0}
+  .tl b{color:var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:4px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--hair);white-space:nowrap}
+  thead th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  tbody tr:last-child td{border-bottom:none}
+  td.n{text-align:right;font-weight:600}
+  .lever{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;position:relative;border-left:4px solid var(--mk)}
+  .lever .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .lever .num{font-size:13px;font-weight:700;color:var(--mk);letter-spacing:.02em}
+  .lever h3{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em;flex:1;min-width:200px}
+  .badges{display:flex;gap:6px}
+  .badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+  .b-hi{background:color-mix(in srgb,var(--hi) 16%,transparent);color:var(--hi)}
+  .b-mid{background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--mid)}
+  .b-lo{background:color-mix(in srgb,var(--lo) 20%,transparent);color:var(--lo)}
+  .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
+  .t-latam{background:color-mix(in srgb,var(--latam) 15%,transparent);color:var(--latam)}
+  .t-dach{background:color-mix(in srgb,var(--dach) 15%,transparent);color:var(--dach)}
+  .t-both{background:color-mix(in srgb,var(--both) 15%,transparent);color:var(--both)}
+  .lever p{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+  .lever p b{color:var(--ink);font-weight:600}
+  .lever .do{margin-top:12px;padding:12px 14px;background:var(--surface-2);border-radius:10px;font-size:13.5px}
+  .lever .do b{color:var(--ink)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--ink);border:1px solid var(--hair)}
+  .ev{font-size:13px;color:var(--muted);margin-top:8px;padding-left:12px;border-left:2px solid var(--hair)}
+  ol.seq{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  ol.seq li{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:13px 16px 13px 52px;position:relative;font-size:14px;color:var(--muted)}
+  ol.seq li b{color:var(--ink)}
+  ol.seq li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--both);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .foot{margin-top:36px;font-size:12.5px;color:var(--faint);text-align:center}
+  @media(max-width:600px){.lever h3{font-size:16px}}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Weathervio · SEO-Strategie</p>
+  <h1>LatAm-Spanisch &amp; DACH gezielt ausbauen</h1>
+  <p class="lede">Analyse aus <b>echten Besucherdaten</b> (6 Tage, GeoIP-gefiltert) plus vollständigem <b>Code-Audit</b> der es/de-SEO-Struktur. Ergebnis: Die Technik ist stark — die Lücken liegen in der <b>Markt-Ausrichtung</b>. Sechs konkrete Hebel, priorisiert.</p>
+
+  <section>
+    <h2>Kernbefund</h2>
+    <div class="tl">
+      <p>Die Infrastruktur behandelt <b>es und de fast perfekt symmetrisch</b>: beide sind Voll-SEO-Sprachen mit nativer Städte- &amp; Vertical-Copy, hreflang und Sitemap emittieren beide, die Indexier-Gates sind sprachneutral. Es gibt <b>keine „englische Fallback-Falle"</b> für es/de.</p>
+      <p>Die Ranking-Lücken sitzen woanders — und sie erklären das <b>Sprach-Leck</b> aus den Logs (LatAm landet auf <b>Englisch statt Spanisch</b>):</p>
+      <p>① Spanisch ist <b>Spanien-Spanisch</b> und passt nicht zur LatAm-Suchsprache. ② Es gibt <b>keine subnationale LatAm-Ebene</b> (die News-Hub-Schicht existiert nur für DACH/EU/NA). ③ hreflang ist <b>generisch „es/de"</b> ohne Länder-Targeting (kein es-MX, de-CH).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was die echten Nutzer anschauen (6 Tage)</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Markt</th><th>Sprach-Prefix</th><th>Magnet-Verticals</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t-latam">LatAm</span></td><td><b>en 1.934</b> · es 1.017 · pt 954</td><td>best-time, beach, mountains, uv-index, climate-risk</td></tr>
+          <tr><td><span class="tag t-latam">Spanien</span></td><td>es 112 · en 16</td><td><b>flood-risk (39)</b>, weather-maps, travel, copilot, beach</td></tr>
+          <tr><td><span class="tag t-dach">DACH</span></td><td>de 746 · <b>en 596</b> · fr 91</td><td><b>weather-compare (204)</b>, farming (94), river/flood, news, climate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ev"><b>Sprach-Leck:</b> LatAm ruft fast doppelt so viel Englisch (1.934) wie Spanisch (1.017) auf, DACH 596× Englisch trotz 746× Deutsch. Ihre lokalsprachige Suche wird nicht eingefangen → das ist der Kern-Hebel. Schweiz (464 Aufrufe, fr 91 = Romandie) ist ein starker, high-RPM Nebenmarkt.</p>
+  </section>
+
+  <section>
+    <h2>Die sechs Hebel</h2>
+
+    <div class="lever" style="--mk:var(--latam)">
+      <div class="top"><span class="num">Hebel 1</span><h3>Spanisch von Spanien auf LatAm umstellen</h3>
+        <div class="badges"><span class="badge b-hi">Impact hoch</span><span class="badge b-mid">Aufwand mittel</span></div></div>
+      <span class="tag t-latam">LatAm-spezifisch · größter Hebel</span>
+      <p>Die Titel/H1 nutzen <b>„El tiempo en …"</b> (peninsular, Spanien). LatAm sucht aber <b>„clima en &lt;ciudad&gt;"</b> und <b>„pronóstico del tiempo"</b>. Im ganzen es-Korpus: „El tiempo en" ~50× vs. „clima en" nur 3×. Dazu <code>es → es-ES</code> (BCP47/OG) — die ganze spanische Fläche ist als <b>Spanien</b> modelliert, nicht LatAm (es-419).</p>
+      <p class="ev">Beweis: LatAm-Nutzer landen auf EN (1.934) statt ES (1.017) — ihre Suchbegriffe matchen die Spanien-Titel nicht, Google rankt die englische Seite.</p>
+      <div class="do"><b>Umsetzen:</b> LatAm-Query-Templates einführen — „Clima en &lt;ciudad&gt;" / „Pronóstico del tiempo en &lt;ciudad&gt;" im es-Block <code>i18n-seo.ts</code> (DICTS, Z. 254–291) + Länder-/Hub-H1 in <code>i18n-seo-pages.ts</code>. OG/BCP47 auf <code>es-419</code> öffnen.</div>
+    </div>
+
+    <div class="lever" style="--mk:var(--latam)">
+      <div class="top"><span class="num">Hebel 2</span><h3>Länder-Targeting via hreflang (es-MX/de-CH …)</h3>
+        <div class="badges"><span class="badge b-hi">Impact hoch</span><span class="badge b-hi">Aufwand niedrig</span></div></div>
+      <span class="tag t-both">beide Märkte</span>
+      <p>Aktuell wird nur <b>generisches „es" und „de"</b> als hreflang ausgegeben (<code>pathHreflang</code>/<code>localizedHreflang</code>, <code>i18n-seo.ts:1337/1364</code>). Eine einzige <code>/es/</code>-URL wird allen spanischen Märkten angeboten → Google kann sie nicht bevorzugt an Mexiko vs. Argentinien vs. Chile ausliefern; <code>/de/</code> lässt sich nicht für AT/CH splitten.</p>
+      <div class="do"><b>Umsetzen:</b> Länder-Varianten emittieren: <code>es-419</code> (+ optional es-MX/es-AR/es-CL) und <code>de-AT</code>/<code>de-CH</code>. Kleiner, gezielter Eingriff in zwei Funktionen — hohe Hebelwirkung.</div>
+    </div>
+
+    <div class="lever" style="--mk:var(--latam)">
+      <div class="top"><span class="num">Hebel 3</span><h3>Subnationale News-Hub-Schicht auf LatAm ausweiten</h3>
+        <div class="badges"><span class="badge b-hi">Impact hoch</span><span class="badge b-mid">Aufwand mittel</span></div></div>
+      <span class="tag t-latam">LatAm-spezifisch · neue Seiten-Ebene</span>
+      <p><code>bundesland-news.ts</code> baut live <b>Storm/Heat-Ranking-Seiten pro Region</b> (<code>/weather-news/storm-&lt;region&gt;</code>) — aber nur für <b>16 DE-Länder, NL, US, CA</b> + einige Hitze-Länder. <b>Kein einziges LatAm-Land</b> ist dabei. DACH hat eine reiche subnationale Editorial-Ebene; LatAm hat null.</p>
+      <div class="do"><b>Umsetzen:</b> Whole-Country Heat/Storm-Rankings für MX/CO/CL/AR/PE/VE/EC, dann pro departamento/región wo ≥5 Städte Daten haben — als neue Objekte in <code>BUNDESLAND_TOPICS</code>. Jede Seite = neuer indexierbarer Einstiegspunkt.</div>
+    </div>
+
+    <div class="lever" style="--mk:var(--latam)">
+      <div class="top"><span class="num">Hebel 4</span><h3>LatAm-Placedata-Vollständigkeit auditieren</h3>
+        <div class="badges"><span class="badge b-mid">Impact mittel-hoch</span><span class="badge b-hi">Aufwand niedrig</span></div></div>
+      <span class="tag t-latam">LatAm-spezifisch · Voraussetzung</span>
+      <p>Indexierbarkeit &amp; Region-Hubs hängen <b>ausschließlich</b> an <code>population</code> + <code>admin1</code>/<code>region_slug</code> in Postgres (Gates sind sprachneutral). Sind LatAm-Zeilen unterbevölkert oder ohne admin1-Tag, fallen Städte unter die 50k/300k-Schwelle und ihre departamento-Hubs verschwinden — <b>ohne jedes Signal</b>.</p>
+      <div class="do"><b>Umsetzen:</b> Fill-Rate von population + region_slug für PE/CL/CO/AR/MX/VE/EC gegen DACH prüfen; Lücken nachfüllen. Kann viele Städte + Regional-Hubs auf einen Schlag freischalten.</div>
+    </div>
+
+    <div class="lever" style="--mk:var(--dach)">
+      <div class="top"><span class="num">Hebel 5</span><h3>Magnet-Verticals gezielt intern verlinken</h3>
+        <div class="badges"><span class="badge b-mid">Impact mittel</span><span class="badge b-mid">Aufwand mittel</span></div></div>
+      <span class="tag t-both">beide · nutzt vorhandenen Content</span>
+      <p>Jeder Markt hat klare Vorlieben (siehe Tabelle oben). Interne Verlinkung steuert Crawl-Priorität <b>und</b> Ranking — die Magnete gehören auf den Länder-/Stadt-Hubs prominent verlinkt.</p>
+      <p class="ev">DACH: weather-compare (204!) + farming-weather (94) + river/flood hervorheben. Spanien: flood-risk + weather-maps + beach. LatAm: best-time-to-visit + beach + mountains + climate-risk.</p>
+      <div class="do"><b>Umsetzen:</b> Vertical-Cluster pro Markt in den Stadt-/Länder-Views nach oben ziehen (die Link-Gate-Logik aus <code>robots.ts</code> respektieren, damit nur Indexierbares verlinkt wird).</div>
+    </div>
+
+    <div class="lever" style="--mk:var(--dach)">
+      <div class="top"><span class="num">Hebel 6</span><h3>es-Vertical-Copy nativ überarbeiten</h3>
+        <div class="badges"><span class="badge b-lo">Impact niedrig-mittel</span><span class="badge b-mid">Aufwand mittel</span></div></div>
+      <span class="tag t-latam">Qualität</span>
+      <p>Die <b>de</b>-Vertical-Copy ist handgeschrieben inline (<code>view-seo.ts</code>), die <b>es</b>-Vertical-Copy ist <b>maschinen-generiert</b> (aus <code>*-view-locales.ts</code>, Header „GENERATED") → liest sich eher als Übersetzung. Schwächt CTR &amp; wahrgenommene Qualität.</p>
+      <div class="do"><b>Umsetzen:</b> es-Vertical-Hub-Copy muttersprachlich nachziehen (das L10n-Review-Instrumentarium existiert bereits) — idealerweise gleich in LatAm-Register (Hebel 1).</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Empfohlene Reihenfolge</h2>
+    <ol class="seq">
+      <li><b>Quick Wins zuerst:</b> Hebel 2 (Länder-hreflang) + Hebel 4 (Placedata-Audit) — niedriger Aufwand, schalten Sichtbarkeit &amp; Seiten frei.</li>
+      <li><b>Größter Hebel:</b> Hebel 1 (LatAm-Query-Templates „clima/pronóstico") — direkt auf die stärkste engagierte Spur, fängt das Sprach-Leck ein.</li>
+      <li><b>Neue Seiten-Ebene:</b> Hebel 3 (LatAm News-Hubs) — mehr indexierbare Einstiegspunkte, sobald 1+4 stehen.</li>
+      <li><b>Feinschliff:</b> Hebel 5 (interne Verlinkung) + Hebel 6 (es-Copy-Qualität) — heben Conversion &amp; CTR des dann rankenden Traffics.</li>
+    </ol>
+  </section>
+
+  <p class="foot">Analyse: reale nginx-Logs 8.–13. Aug 2026 (GeoIP+ASN-gefiltert) + Code-Audit web/src/lib/seo. Kein Ranking-Versprechen — priorisierte, umsetzbare Hebel. Erstellt für Weathervio.</p>
+</div>
