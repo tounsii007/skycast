@@ -18,6 +18,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -155,6 +156,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -199,5 +201,6 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

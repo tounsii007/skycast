@@ -23,6 +23,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { aht } from "@/lib/seo/air-history-i18n";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -167,6 +168,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   );
 
   return (
+    <AdsAllowedProvider value={cityMicroNicheIndexable(city)}>
     <div dir={dir} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -382,6 +384,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
       <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">{aht(lang, "source")}</p>
     </div>
+    </AdsAllowedProvider>
   );
 }
 

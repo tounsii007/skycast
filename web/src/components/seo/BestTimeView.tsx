@@ -34,6 +34,7 @@ import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -316,6 +317,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const destinations = await worldDestinations(lang);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <p data-speakable className="animate-rise -mt-1 text-sm text-ink-soft">{summary}</p>
@@ -507,5 +509,6 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
     </>
+    </AdsAllowedProvider>
   );
 }

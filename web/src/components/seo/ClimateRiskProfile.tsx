@@ -19,6 +19,7 @@ import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
@@ -126,6 +127,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
     <div className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -227,6 +229,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       <AdMobileBanner />
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.footer}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }
 

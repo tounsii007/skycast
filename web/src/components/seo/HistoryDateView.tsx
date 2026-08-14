@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 
 // Emoji per weather kind — a small, script-independent condition glyph for the day chip.
 const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
@@ -120,6 +121,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
@@ -161,5 +163,6 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
     </div>
+    </AdsAllowedProvider>
   );
 }

@@ -17,6 +17,7 @@ import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
@@ -232,6 +233,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="mx-auto max-w-5xl space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -430,5 +432,6 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "pollen.source")}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }

@@ -21,6 +21,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -149,6 +150,7 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
   ]);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -328,5 +330,6 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }

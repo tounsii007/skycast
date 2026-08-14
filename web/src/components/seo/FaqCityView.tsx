@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/json
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLoose(slug);
@@ -80,6 +81,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -133,5 +135,6 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <AdInArticle />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

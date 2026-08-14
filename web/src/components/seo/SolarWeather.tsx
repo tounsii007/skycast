@@ -22,6 +22,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -196,6 +197,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   );
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -475,6 +477,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "solar.source", { pr: prPct })}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }
 

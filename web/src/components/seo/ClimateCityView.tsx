@@ -19,6 +19,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { WarmingStripes } from "@/components/seo/WarmingStripes";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -172,6 +173,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   ]);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -287,5 +289,6 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <AdMobileBanner />
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{p("climate.city.footer")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }
