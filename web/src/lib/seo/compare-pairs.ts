@@ -117,6 +117,7 @@ async function topBySlug(): Promise<Map<string, City>> {
   // is left dropped because it can resolve to a larger US Venice).
   const curatedDest = new Set<string>([
     ...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH, ...FAMOUS,
+    ...NOMAD_POOL, ...SUNBELT_POOL, ...HONEYMOON_POOL, ...CITYBREAK_POOL,
   ]);
   await Promise.all(
     [...curatedDest].map(async (s) => {
@@ -422,8 +423,30 @@ const ASIA_BEACH = ["krabi", "koh-samui", "hoi-an", "da-nang", "nha-trang", "san
 // Kreta" (palma-vs-irakleio), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
 // the highest-intent "which holiday spot?" comparisons, not just home-city × spot.
 const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]));
+// Intent-driven audience pools — each paired WITHIN itself so the high-demand "which of these
+// two?" decisions get indexed pages. All slugs live-verified (HTTP 200); the small ones are
+// folded into the topBySlug allowlist so the guard keeps them (else they'd fall below the
+// pop-scan cutoff). Kept as distinct pools (not one mega-pool) so we DON'T emit zero-intent
+// cross-pairs like "Phoenix vs Tbilisi".
+// #1 Relocation / digital-nomad hubs — "where to live/winter, climate compared".
+const NOMAD_POOL = ["lisbon", "barcelona", "valencia", "malaga", "funchal", "las-palmas",
+  "chiang-mai", "bangkok", "da-nang", "ho-chi-minh-city", "denpasar", "kuala-lumpur",
+  "mexico-city", "medellin", "buenos-aires", "cape-town", "tbilisi", "istanbul", "budapest",
+  "prague", "tallinn", "dubai", "tirana", "split", "canggu"];
+// #2 US Sun-Belt / "moving to…" — huge US domestic "which city has better weather" demand.
+const SUNBELT_POOL = ["phoenix", "scottsdale", "las-vegas", "san-diego", "los-angeles", "miami",
+  "tampa", "orlando", "sarasota", "fort-lauderdale", "austin", "san-antonio", "houston", "dallas",
+  "charlotte", "raleigh", "nashville", "atlanta", "jacksonville", "denver"];
+// #3 Long-haul honeymoon / beach paradises — highest-intent "which dream island?" (Seychelles =
+// mahe; Bora Bora omitted — no unambiguous bare slug).
+const HONEYMOON_POOL = ["male", "denpasar", "port-louis", "mahe", "phuket", "zanzibar", "nadi",
+  "papeete", "colombo", "punta-cana"];
+// #4 European city-break rivals — weekend-trip "X vs Y" demand (sevilla, not the seville twin).
+const CITYBREAK_POOL = ["prague", "budapest", "vienna", "krakow", "amsterdam", "berlin", "lisbon",
+  "porto", "rome", "florence", "venice", "barcelona", "madrid", "sevilla", "dubrovnik", "split",
+  "athens"];
 // pools → every unordered within-pool pair. HOLIDAY_POOL ⊇ ISLANDS (island pairs kept).
-const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS];
+const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS, NOMAD_POOL, SUNBELT_POOL, HONEYMOON_POOL, CITYBREAK_POOL];
 
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
@@ -451,8 +474,12 @@ export async function curatedComparePairs(): Promise<string[]> {
     const P = V(pool);
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) add(P[i], P[j]);
   }
-  curatedCache = out;
-  return out;
+  // Hard cap: the curated corpus itself must never exceed the index budget. Without this a large
+  // enough set of pools/crosses would push curated past COMPARE_PAIR_INDEX_BUDGET, and since the
+  // generic tier only fills (budget − curated), the sitemap total would silently blow the budget.
+  // Earlier entries (CURATED_CROSS home×destination, then the pools in order) win the budget.
+  curatedCache = out.length > COMPARE_PAIR_INDEX_BUDGET ? out.slice(0, COMPARE_PAIR_INDEX_BUDGET) : out;
+  return curatedCache;
 }
 
 // The candidate set is intentionally modest, and one hard budget controls both sitemap
