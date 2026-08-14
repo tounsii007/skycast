@@ -38,5 +38,5 @@ export const MOUNTAINS_ASIA9: Mountain[] = [
 
   // ---- Yunnan: the snow mountains ----
   { name: "Yulong Xueshan", slug: "yulong-xueshan", lat: 27.1000, lon: 100.2000, summitM: 5596, prominenceM: 2596, valleyM: 2400, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["jade-dragon-snow-mountain", "yulong"], blurb: "The Jade Dragon Snow Mountain above Lijiang, a glittering unclimbed ridge of thirteen peaks." },
-  { name: "Haba Xueshan", slug: "haba-xueshan", lat: 27.3500, lon: 100.1000, summitM: 5396, prominenceM: 1700, valleyM: 1800, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["haba"] },
+  { name: "Haba Xueshan", slug: "haba-xueshan", lat: 27.3500, lon: 100.1000, summitM: 5396, prominenceM: 1700, valleyM: 1800, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["haba"], blurb: "The Haba Snow Mountain of Yunnan, facing the Jade Dragon across the depths of Tiger Leaping Gorge." },
 ];

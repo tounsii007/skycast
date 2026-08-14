@@ -36,6 +36,6 @@ export const MOUNTAINS_US1: Mountain[] = [
 
   // ---- Cascade volcanoes ----
   { name: "Mount Adams", slug: "mount-adams-washington", lat: 46.2024, lon: -121.4910, summitM: 3743, prominenceM: 2650, valleyM: 600, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, aliases: ["mount-adams"], blurb: "The broad-shouldered second-highest volcano in Washington, a hulking presence south of Mount Rainier." },
-  { name: "South Sister", slug: "south-sister", lat: 44.1035, lon: -121.7690, summitM: 3159, prominenceM: 1750, valleyM: 1600, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["the-three-sisters"] },
-  { name: "Mount Jefferson", slug: "mount-jefferson-oregon", lat: 44.6742, lon: -121.8000, summitM: 3199, prominenceM: 1789, valleyM: 900, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "South Sister", slug: "south-sister", lat: 44.1035, lon: -121.7690, summitM: 3159, prominenceM: 1750, valleyM: 1600, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["the-three-sisters"], blurb: "The tallest of Oregon's Three Sisters, a young volcano crowned by a small summit crater lake." },
+  { name: "Mount Jefferson", slug: "mount-jefferson-oregon", lat: 44.6742, lon: -121.8000, summitM: 3199, prominenceM: 1789, valleyM: 900, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "Oregon's second-highest peak, a steep and glaciated volcano deep in the Cascade wilderness." },
 ];

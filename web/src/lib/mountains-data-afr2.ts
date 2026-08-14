@@ -23,7 +23,7 @@ export const MOUNTAINS_AFR2: Mountain[] = [
   { name: "Jbel Aklim", slug: "jbel-aklim", lat: 30.3000, lon: -8.3000, summitM: 2531, prominenceM: 1300, valleyM: 1000, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jebel-aklim"] },
   { name: "Jbel Bou Naceur", slug: "jbel-bou-naceur", lat: 33.2500, lon: -4.0800, summitM: 3340, prominenceM: 1700, valleyM: 1300, range: "Middle Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["bou-naceur"] },
   { name: "Jbel Bou Iblane", slug: "jbel-bou-iblane", lat: 33.5800, lon: -4.0500, summitM: 3081, prominenceM: 1200, valleyM: 1300, range: "Middle Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["bou-iblane"] },
-  { name: "Jbel Tidighine", slug: "jbel-tidighine", lat: 34.8500, lon: -4.5500, summitM: 2456, prominenceM: 1800, valleyM: 600, range: "Rif Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["tidiquin", "jbel-tidiquin"] },
+  { name: "Jbel Tidighine", slug: "jbel-tidighine", lat: 34.8500, lon: -4.5500, summitM: 2456, prominenceM: 1800, valleyM: 600, range: "Rif Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["tidiquin", "jbel-tidiquin"], blurb: "The highest peak of the Rif, a rugged crown above the mountain villages of northern Morocco." },
 
   // ---- Algeria — Hoggar & Aurès & Saharan Atlas ----
   { name: "Assekrem", slug: "assekrem", lat: 23.2700, lon: 5.6300, summitM: 2728, prominenceM: 500, valleyM: 1400, range: "Hoggar", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["mount-assekrem"] },

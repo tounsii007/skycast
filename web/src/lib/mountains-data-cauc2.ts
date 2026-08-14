@@ -31,6 +31,6 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
   { name: "Gora Pobeda", slug: "gora-pobeda", lat: 65.2000, lon: 146.0000, summitM: 3003, prominenceM: 2000, valleyM: 700, range: "Chersky Range", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "The highest peak of the Chersky Range, in the frozen heart of northeastern Siberia." },
 
   // ---- The Urals ----
-  { name: "Narodnaya", slug: "narodnaya", lat: 65.0300, lon: 60.1100, summitM: 1895, prominenceM: 1772, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, aliases: ["gora-narodnaya"] },
+  { name: "Narodnaya", slug: "narodnaya", lat: 65.0300, lon: 60.1100, summitM: 1895, prominenceM: 1772, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, aliases: ["gora-narodnaya"], blurb: "The highest peak of the Ural Mountains, the modest crown of the range that divides Europe from Asia." },
   { name: "Manaraga", slug: "manaraga", lat: 65.0300, lon: 59.7700, summitM: 1662, prominenceM: 500, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1 },
 ];

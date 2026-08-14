@@ -25,11 +25,11 @@ export const MOUNTAINS_EU10: Mountain[] = [
   { name: "Pizzo Badile", slug: "pizzo-badile", lat: 46.2919, lon: 9.6800, summitM: 3308, prominenceM: 500, valleyM: 1100, range: "Bregaglia Range", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 1, aliases: ["piz-badile"] },
 
   // ---- Apennines ----
-  { name: "Monte Amaro", slug: "monte-amaro", lat: 42.0872, lon: 14.0861, summitM: 2793, prominenceM: 1812, valleyM: 700, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["monte-amaro-maiella"] },
+  { name: "Monte Amaro", slug: "monte-amaro", lat: 42.0872, lon: 14.0861, summitM: 2793, prominenceM: 1812, valleyM: 700, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["monte-amaro-maiella"], blurb: "The bare white dome of the Maiella, the second-highest peak of the Apennines above Abruzzo." },
   { name: "Monte Velino", slug: "monte-velino", lat: 42.1439, lon: 13.3761, summitM: 2486, prominenceM: 1522, valleyM: 900, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Vettore", slug: "monte-vettore", lat: 42.8333, lon: 13.2761, summitM: 2476, prominenceM: 1476, valleyM: 900, range: "Sibillini Mountains", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Terminillo", slug: "monte-terminillo", lat: 42.4658, lon: 13.0169, summitM: 2217, prominenceM: 1226, valleyM: 700, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
-  { name: "Monte Cimone", slug: "monte-cimone", lat: 44.1939, lon: 10.7008, summitM: 2165, prominenceM: 1820, valleyM: 700, range: "Northern Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Monte Cimone", slug: "monte-cimone", lat: 44.1939, lon: 10.7008, summitM: 2165, prominenceM: 1820, valleyM: 700, range: "Northern Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The highest peak of the Northern Apennines, a lone summit and weather sentinel above Emilia." },
   { name: "Corno alle Scale", slug: "corno-alle-scale", lat: 44.1289, lon: 10.8219, summitM: 1945, prominenceM: 400, valleyM: 900, range: "Northern Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Pollino", slug: "monte-pollino", lat: 39.8919, lon: 16.1919, summitM: 2248, prominenceM: 1610, valleyM: 900, range: "Pollino Massif", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
 

@@ -13,7 +13,7 @@ export const MOUNTAINS_CAUC3: Mountain[] = [
   { name: "Kazbek", slug: "kazbek", lat: 42.6960, lon: 44.5170, summitM: 5033, prominenceM: 2353, valleyM: 1800, range: "Caucasus", country: "Georgia", countryCode: "GE", alsoCountryCodes: ["RU"], continent: "Asia", tier: 2, aliases: ["mkinvartsveri", "mount-kazbek"], blurb: "A dormant Caucasus volcano steeped in the Prometheus legend, with the lonely Gergeti church keeping watch at its foot." },
   { name: "Ushba", slug: "ushba", lat: 43.1030, lon: 42.7060, summitM: 4710, prominenceM: 1000, valleyM: 1500, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 2, blurb: "The twin-horned Matterhorn of the Caucasus, looming fierce and beautiful over Svaneti." },
   { name: "Tetnuldi", slug: "tetnuldi", lat: 43.0300, lon: 43.0500, summitM: 4858, prominenceM: 900, valleyM: 1500, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 1 },
-  { name: "Tebulosmta", slug: "tebulosmta", lat: 42.5500, lon: 45.3000, summitM: 4493, prominenceM: 1700, valleyM: 1200, range: "Caucasus", country: "Georgia", countryCode: "GE", alsoCountryCodes: ["RU"], continent: "Asia", tier: 1 },
+  { name: "Tebulosmta", slug: "tebulosmta", lat: 42.5500, lon: 45.3000, summitM: 4493, prominenceM: 1700, valleyM: 1200, range: "Caucasus", country: "Georgia", countryCode: "GE", alsoCountryCodes: ["RU"], continent: "Asia", tier: 1, blurb: "The highest peak of the eastern Caucasus, a stark tower above the remote valleys of Tusheti." },
   { name: "Chaukhi", slug: "chaukhi", lat: 42.5000, lon: 44.7000, summitM: 3842, prominenceM: 700, valleyM: 1700, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 1 },
 
   // ---- Armenia ----
@@ -33,7 +33,7 @@ export const MOUNTAINS_CAUC3: Mountain[] = [
   { name: "Demirkazık", slug: "demirkazik", lat: 37.8300, lon: 35.1500, summitM: 3756, prominenceM: 2000, valleyM: 1500, range: "Aladağlar", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1, blurb: "The highest peak of the Aladağlar, a sheer limestone spire beloved by Türkiye's climbers." },
   { name: "Kızılkaya", slug: "kizilkaya", lat: 37.8000, lon: 35.2000, summitM: 3767, prominenceM: 900, valleyM: 1500, range: "Aladağlar", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1 },
   { name: "Hasan Dağı", slug: "hasan-dagi", lat: 38.1300, lon: 34.1700, summitM: 3253, prominenceM: 1700, valleyM: 1100, range: "Central Anatolia", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1 },
-  { name: "Uludağ", slug: "uludag", lat: 40.0700, lon: 29.2200, summitM: 2543, prominenceM: 1800, valleyM: 200, range: "Uludağ", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["mount-olympus-mysia"] },
+  { name: "Uludağ", slug: "uludag", lat: 40.0700, lon: 29.2200, summitM: 2543, prominenceM: 1800, valleyM: 200, range: "Uludağ", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["mount-olympus-mysia"], blurb: "The ancient Mysian Olympus above Bursa, today Türkiye's most famous ski mountain." },
   { name: "Munzur", slug: "munzur", lat: 39.3800, lon: 39.4000, summitM: 3463, prominenceM: 1600, valleyM: 1200, range: "Munzur Mountains", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1 },
   { name: "Nemrut", slug: "nemrut-bitlis", lat: 38.6500, lon: 42.2300, summitM: 2948, prominenceM: 1000, valleyM: 1700, range: "Armenian Highlands", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["nemrut-volcano"] },
 ];

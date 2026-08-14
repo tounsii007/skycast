@@ -34,6 +34,6 @@ export const MOUNTAINS_TURKEY1: Mountain[] = [
   { name: "Davraz", slug: "davraz", lat: 37.8500, lon: 30.7500, summitM: 2635, prominenceM: 1200, valleyM: 900, range: "Western Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["davraz-dagi"] },
 
   // ---- Aegean & Marmara ----
-  { name: "Honaz", slug: "honaz", lat: 37.6800, lon: 29.2700, summitM: 2571, prominenceM: 1800, valleyM: 400, range: "Aegean Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["honaz-dagi", "cadmus"] },
+  { name: "Honaz", slug: "honaz", lat: 37.6800, lon: 29.2700, summitM: 2571, prominenceM: 1800, valleyM: 400, range: "Aegean Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["honaz-dagi", "cadmus"], blurb: "The highest mountain of western Anatolia, rising green above Denizli and the pools of Pamukkale." },
   { name: "Kaz Dağı", slug: "kaz-dagi", lat: 39.7000, lon: 26.8500, summitM: 1774, prominenceM: 1500, valleyM: 100, range: "Kaz Mountains", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["mount-ida-turkey", "kazdagi"] },
 ];
