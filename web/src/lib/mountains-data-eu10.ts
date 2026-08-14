@@ -17,7 +17,7 @@ export const MOUNTAINS_EU10: Mountain[] = [
   // ---- Western Alps (Graian / Maritime) ----
   { name: "Grivola", slug: "grivola", lat: 45.6297, lon: 7.2708, summitM: 3969, prominenceM: 636, valleyM: 1500, range: "Graian Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Rocciamelone", slug: "rocciamelone", lat: 45.2039, lon: 7.0772, summitM: 3538, prominenceM: 1234, valleyM: 500, range: "Graian Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
-  { name: "Monte Argentera", slug: "monte-argentera", lat: 44.1725, lon: 7.2969, summitM: 3297, prominenceM: 1642, valleyM: 900, range: "Maritime Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Monte Argentera", slug: "monte-argentera", lat: 44.1725, lon: 7.2969, summitM: 3297, prominenceM: 1642, valleyM: 900, range: "Maritime Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The highest peak of the Maritime Alps, a granite crown near where the mountains meet the Mediterranean." },
 
   // ---- Ortler-Cevedale & Bregaglia ----
   { name: "Monte Cevedale", slug: "monte-cevedale", lat: 46.4386, lon: 10.6197, summitM: 3769, prominenceM: 350, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1 },

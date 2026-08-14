@@ -17,7 +17,7 @@ export const MOUNTAINS_CAMERICA1: Mountain[] = [
   { name: "Volcán Atitlán", slug: "volcan-atitlan", lat: 14.5830, lon: -91.1860, summitM: 3535, prominenceM: 1700, valleyM: 1560, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1, blurb: "A perfect volcanic cone rising above the blue waters of Lake Atitlán in Guatemala." },
 
   // ---- Nicaragua ----
-  { name: "Concepción", slug: "concepcion", lat: 11.5380, lon: -85.6220, summitM: 1700, prominenceM: 1700, valleyM: 40, range: "Cordillera de los Maribios", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1, aliases: ["volcan-concepcion"] },
+  { name: "Concepción", slug: "concepcion", lat: 11.5380, lon: -85.6220, summitM: 1700, prominenceM: 1700, valleyM: 40, range: "Cordillera de los Maribios", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1, aliases: ["volcan-concepcion"], blurb: "A flawless volcanic cone rising from Ometepe island in the heart of Lake Nicaragua." },
   { name: "San Cristóbal", slug: "volcan-san-cristobal", lat: 12.7020, lon: -87.0040, summitM: 1745, prominenceM: 1600, valleyM: 100, range: "Cordillera de los Maribios", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1 },
   { name: "Momotombo", slug: "momotombo", lat: 12.4220, lon: -86.5400, summitM: 1297, prominenceM: 1200, valleyM: 40, range: "Cordillera de los Maribios", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1 },
   { name: "Mombacho", slug: "mombacho", lat: 11.8260, lon: -85.9680, summitM: 1344, prominenceM: 1100, valleyM: 40, range: "Nicaragua", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1 },

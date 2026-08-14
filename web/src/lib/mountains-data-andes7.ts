@@ -29,7 +29,7 @@ export const MOUNTAINS_ANDES7: Mountain[] = [
   { name: "Reventador", slug: "reventador", lat: -0.0780, lon: -77.6560, summitM: 3562, prominenceM: 1300, valleyM: 1000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
 
   // ---- The northern inter-Andean cones ----
-  { name: "Cotacachi", slug: "cotacachi", lat: 0.3600, lon: -78.3400, summitM: 4944, prominenceM: 1600, valleyM: 2400, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
+  { name: "Cotacachi", slug: "cotacachi", lat: 0.3600, lon: -78.3400, summitM: 4944, prominenceM: 1600, valleyM: 2400, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, blurb: "An extinct Ecuadorean volcano rising above the deep blue crater lake of Cuicocha." },
   { name: "Imbabura", slug: "imbabura", lat: 0.2600, lon: -78.1800, summitM: 4621, prominenceM: 1700, valleyM: 2200, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, blurb: "A dormant Ecuadorean volcano revered in local legend as Taita Imbabura, father of the northern highlands." },
   { name: "Fuya Fuya", slug: "fuya-fuya", lat: 0.1300, lon: -78.2800, summitM: 4263, prominenceM: 500, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
   { name: "Chiles", slug: "chiles", lat: 0.8200, lon: -77.9400, summitM: 4723, prominenceM: 1200, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", alsoCountryCodes: ["CO"], continent: "South America", tier: 1 },

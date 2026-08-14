@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_CASIA1: Mountain[] = [
   // ---- Kazakhstan ----
   { name: "Marble Wall", slug: "marble-wall", lat: 42.2000, lon: 80.1500, summitM: 6140, prominenceM: 700, valleyM: 3200, range: "Tian Shan", country: "Kazakhstan", countryCode: "KZ", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1, aliases: ["mramornaya-stena"] },
-  { name: "Sayram Peak", slug: "sayram-peak", lat: 42.3000, lon: 70.5500, summitM: 4238, prominenceM: 1600, valleyM: 1500, range: "Western Tian Shan", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["sairam", "sayram-su"] },
+  { name: "Sayram Peak", slug: "sayram-peak", lat: 42.3000, lon: 70.5500, summitM: 4238, prominenceM: 1600, valleyM: 1500, range: "Western Tian Shan", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["sairam", "sayram-su"], blurb: "The highest peak of the western Tian Shan, a glaciated crown above the steppes of southern Kazakhstan." },
   { name: "Peak Abai", slug: "peak-abai", lat: 43.0500, lon: 76.9800, summitM: 4010, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["abai-peak"] },
 
   // ---- Uzbekistan ----
@@ -27,7 +27,7 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
   { name: "Kharkhiraa", slug: "kharkhiraa", lat: 49.6500, lon: 91.2000, summitM: 4037, prominenceM: 1500, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["kharkhiraa-uul"] },
   { name: "Turgen", slug: "turgen", lat: 49.8000, lon: 91.0000, summitM: 3965, prominenceM: 1200, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["turgen-uul"] },
   { name: "Tsengel Khairkhan", slug: "tsengel-khairkhan", lat: 48.9500, lon: 89.1000, summitM: 3943, prominenceM: 1300, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["tsengel-khairkhan-uul"] },
-  { name: "Baatar Khairkhan", slug: "baatar-khairkhan", lat: 46.6500, lon: 92.3000, summitM: 3984, prominenceM: 1600, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["baatar-khairkhan-uul"] },
+  { name: "Baatar Khairkhan", slug: "baatar-khairkhan", lat: 46.6500, lon: 92.3000, summitM: 3984, prominenceM: 1600, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["baatar-khairkhan-uul"], blurb: "A glaciated and sacred peak of the Mongolian Altai, a lonely white landmark of the far west." },
   { name: "Ikh Bogd", slug: "ikh-bogd", lat: 45.0000, lon: 100.3500, summitM: 3957, prominenceM: 2300, valleyM: 1600, range: "Gobi-Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["ikh-bogd-uul"], blurb: "The highest peak of the Gobi Altai, standing over the desert steppe of southern Mongolia." },
 
   // ---- Russian Altai ----

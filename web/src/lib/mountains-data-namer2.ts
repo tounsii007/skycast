@@ -10,12 +10,12 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_NAMER2: Mountain[] = [
   // ---- The St. Elias Mountains (Yukon) ----
-  { name: "Mount Lucania", slug: "mount-lucania", lat: 61.0200, lon: -140.4600, summitM: 5240, prominenceM: 1600, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
+  { name: "Mount Lucania", slug: "mount-lucania", lat: 61.0200, lon: -140.4600, summitM: 5240, prominenceM: 1600, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1, blurb: "One of the highest and most remote peaks of Canada, a snowbound giant deep in the Yukon." },
   { name: "King Peak", slug: "king-peak", lat: 60.5900, lon: -140.6400, summitM: 5173, prominenceM: 400, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
   { name: "Mount Steele", slug: "mount-steele", lat: 61.0900, lon: -140.3100, summitM: 5073, prominenceM: 800, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
   { name: "Mount Wood", slug: "mount-wood", lat: 61.2400, lon: -140.4100, summitM: 4842, prominenceM: 800, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
   { name: "Mount Vancouver", slug: "mount-vancouver", lat: 60.3400, lon: -139.6900, summitM: 4812, prominenceM: 1200, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", alsoCountryCodes: ["US"], continent: "North America", tier: 1 },
-  { name: "Mount Hubbard", slug: "mount-hubbard", lat: 60.3190, lon: -139.0720, summitM: 4557, prominenceM: 1600, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", alsoCountryCodes: ["US"], continent: "North America", tier: 1 },
+  { name: "Mount Hubbard", slug: "mount-hubbard", lat: 60.3190, lon: -139.0720, summitM: 4557, prominenceM: 1600, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", alsoCountryCodes: ["US"], continent: "North America", tier: 1, blurb: "A vast glaciated peak on the Alaska–Yukon border, deep in the Saint Elias ice fields." },
   { name: "Mount Kennedy", slug: "mount-kennedy", lat: 60.3500, lon: -139.0000, summitM: 4238, prominenceM: 800, valleyM: 800, range: "Saint Elias Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
 
   // ---- The Canadian Rockies ----

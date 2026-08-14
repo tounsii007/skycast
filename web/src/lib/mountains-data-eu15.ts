@@ -29,7 +29,7 @@ export const MOUNTAINS_EU15: Mountain[] = [
   { name: "Panachaiko", slug: "panachaiko", lat: 38.2167, lon: 21.8500, summitM: 1926, prominenceM: 1200, valleyM: 100, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
 
   // ---- Macedonia & Thrace ----
-  { name: "Voras", slug: "voras-kaimaktsalan", lat: 40.9830, lon: 21.8080, summitM: 2524, prominenceM: 1673, valleyM: 600, range: "Macedonia", country: "Greece", countryCode: "GR", alsoCountryCodes: ["MK"], continent: "Europe", tier: 1, aliases: ["kaimaktsalan"] },
+  { name: "Voras", slug: "voras-kaimaktsalan", lat: 40.9830, lon: 21.8080, summitM: 2524, prominenceM: 1673, valleyM: 600, range: "Macedonia", country: "Greece", countryCode: "GR", alsoCountryCodes: ["MK"], continent: "Europe", tier: 1, aliases: ["kaimaktsalan"], blurb: "A border peak of Greek Macedonia, its slopes marked by a fierce First World War battle and now by ski runs." },
   { name: "Falakro", slug: "falakro", lat: 41.2833, lon: 24.0500, summitM: 2232, prominenceM: 1350, valleyM: 500, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Vermio", slug: "vermio", lat: 40.5333, lon: 22.1500, summitM: 2052, prominenceM: 1300, valleyM: 500, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Pieria", slug: "pieria", lat: 40.2833, lon: 22.2000, summitM: 2190, prominenceM: 1200, valleyM: 400, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["pierian-mountains"] },

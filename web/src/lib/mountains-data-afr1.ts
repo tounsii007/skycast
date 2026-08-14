@@ -28,7 +28,7 @@ export const MOUNTAINS_AFR1: Mountain[] = [
   { name: "Mount Hanang", slug: "mount-hanang", lat: -4.4330, lon: 35.4050, summitM: 3420, prominenceM: 1500, valleyM: 1500, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 1 },
 
   // ---- The Atlas & Algerian ranges ----
-  { name: "M'Goun", slug: "mgoun", lat: 31.5170, lon: -6.4170, summitM: 4071, prominenceM: 1600, valleyM: 1800, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["ighil-mgoun"] },
+  { name: "M'Goun", slug: "mgoun", lat: 31.5170, lon: -6.4170, summitM: 4071, prominenceM: 1600, valleyM: 1800, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["ighil-mgoun"], blurb: "The second-highest summit of Morocco, a long high ridge deep in the central High Atlas." },
   { name: "Jebel Ayachi", slug: "jebel-ayachi", lat: 32.4700, lon: -4.9500, summitM: 3757, prominenceM: 1900, valleyM: 1500, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, blurb: "A long, snow-crested ridge of the eastern High Atlas, once believed to be Morocco's highest mountain." },
   { name: "Lalla Khedidja", slug: "lalla-khedidja", lat: 36.4500, lon: 4.2000, summitM: 2308, prominenceM: 1600, valleyM: 400, range: "Djurdjura", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1 },
 

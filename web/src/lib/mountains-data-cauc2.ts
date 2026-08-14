@@ -17,7 +17,7 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
   { name: "Kronotsky", slug: "kronotsky", lat: 54.7530, lon: 160.5270, summitM: 3528, prominenceM: 3300, valleyM: 200, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A near-perfect volcanic cone above Kronotsky Lake, jewel of Kamchatka's wild nature reserve." },
   { name: "Koryaksky", slug: "koryaksky", lat: 53.3200, lon: 158.7100, summitM: 3456, prominenceM: 3456, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A steep, active stratovolcano looming over Petropavlovsk on Russia's Kamchatka coast." },
   { name: "Shiveluch", slug: "shiveluch", lat: 56.6530, lon: 161.3600, summitM: 3283, prominenceM: 2618, valleyM: 200, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "One of Kamchatka's largest and most restless volcanoes, forever rebuilding its shattered dome." },
-  { name: "Avachinsky", slug: "avachinsky", lat: 53.2560, lon: 158.8300, summitM: 2741, prominenceM: 1655, valleyM: 400, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["avacha"] },
+  { name: "Avachinsky", slug: "avachinsky", lat: 53.2560, lon: 158.8300, summitM: 2741, prominenceM: 1655, valleyM: 400, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["avacha"], blurb: "An active volcano rising close to Petropavlovsk, one of the home volcanoes of Kamchatka." },
   { name: "Mutnovsky", slug: "mutnovsky", lat: 52.4530, lon: 158.1950, summitM: 2322, prominenceM: 1000, valleyM: 500, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
 
   // ---- The Altai & Sayan ----
