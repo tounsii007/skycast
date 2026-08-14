@@ -37,7 +37,10 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
     const b = briefs[i];
     if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
   });
-  const regions = await regionsOf(countryCode, 24);
+  // Surface ALL admin1 regions as inbound links (was 24 — capped US at 24/50, Brazil at 24/27,
+  // etc., orphaning the rest of the region hubs). The country hub is the primary discovery path
+  // for the region tier, so link the whole set. 64 covers every country's admin1 count.
+  const regions = await regionsOf(countryCode, 64);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `country.faqQ${n}`, { country }), a: ps(lang, `country.faqA${n}`, { country }) }));

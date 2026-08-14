@@ -368,7 +368,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const uniq = (a: string[]): string[] => Array.from(new Set(a));
   const defs: Array<[string, number, string[]]> = [
     ["countries", 0.9, countries],
-    ["region-hubs", 0.7, regionHubs],
+    // Region hubs are a structural tier ABOVE cities (they distribute link-equity + crawl
+    // priority down to the cities in each admin1 region). They were under-prioritised at 0.7
+    // (below city pages at 0.9) and sat un-crawled; lift to 0.9 so Google ranks them on par
+    // with the country/city tiers they connect.
+    ["region-hubs", 0.9, regionHubs],
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
