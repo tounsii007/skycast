@@ -266,6 +266,12 @@ const VACATION_ALIASES: Record<string, Destination> = {
   nizwa: { name: "Nizwa", country: "Oman", countryCode: "OM", lat: 22.93, lon: 57.53, blurb: "Oman heritage town" },
   musandam: { name: "Musandam", country: "Oman", countryCode: "OM", lat: 26.2, lon: 56.25, blurb: "Fjords of Arabia" },
   alula: { name: "AlUla", country: "Saudi Arabia", countryCode: "SA", lat: 26.62, lon: 37.92, blurb: "Desert heritage" },
+  // ── Batch 5: major European cities missing from the editorial best-time set (have pages, not listed) ──
+  brighton: { name: "Brighton", country: "United Kingdom", countryCode: "GB", lat: 50.822, lon: -0.137, blurb: "English seaside" },
+  ljubljana: { name: "Ljubljana", country: "Slovenia", countryCode: "SI", lat: 46.056, lon: 14.508, blurb: "Slovenian capital" },
+  podgorica: { name: "Podgorica", country: "Montenegro", countryCode: "ME", lat: 42.441, lon: 19.262, blurb: "Montenegro capital" },
+  batumi: { name: "Batumi", country: "Georgia", countryCode: "GE", lat: 41.64, lon: 41.64, blurb: "Black Sea resort" },
+  kutaisi: { name: "Kutaisi", country: "Georgia", countryCode: "GE", lat: 42.267, lon: 42.706, blurb: "Georgian heritage city" },
 };
 
 /** Explicit famous-island/region alias ONLY — used as a HIGH-priority match (before the
