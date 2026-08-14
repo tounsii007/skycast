@@ -321,6 +321,13 @@ const IT_CITIES = ["rome", "milan", "naples", "turin", "palermo", "genoa", "bolo
 const ES_CITIES = ["madrid", "barcelona", "valencia", "sevilla", "zaragoza", "murcia", "bilbao",
   "cordoba", "valladolid", "vigo", "gijon", "granada", "a-coruna", "vitoria", "oviedo",
   "santander", "pamplona", "san-sebastian", "salamanca", "burgos"];
+// Danish cities — big sun-holiday market (Med/Canaries/Greece/Turkey/Egypt). ASCII DB slugs
+// only; the ø/æ towns (Helsingør, Næstved, Hillerød, Sønderborg, Hjørring) resolve under no
+// unambiguous bare slug so they're omitted (elsinore left out too — shadowed by US Lake
+// Elsinore). resolve-guarded, so any slug that stops resolving to its Danish city is dropped.
+const DK_CITIES = ["copenhagen", "aarhus", "odense", "aalborg", "esbjerg", "randers", "kolding",
+  "horsens", "vejle", "roskilde", "herning", "silkeborg", "fredericia", "viborg", "koge",
+  "holstebro", "slagelse", "svendborg", "frederikshavn", "taastrup", "greve", "ballerup"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
@@ -329,6 +336,7 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [FR_CITIES, DE_HOLIDAY],
   [IT_CITIES, DE_HOLIDAY],
   [ES_CITIES, DE_HOLIDAY],
+  [DK_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [UK_CITIES, DE_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
