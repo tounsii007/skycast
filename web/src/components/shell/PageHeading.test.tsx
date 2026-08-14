@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 import { render, cleanup } from "@testing-library/react";
-import { afterEach, describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { LocaleProvider } from "@/lib/i18n";
 import { PageHeading } from "./PageHeading";
+
+// PageHeading reads the visitor's place (for the optional withPlace H1 suffix) via useLocation.
+// This test renders it outside the app's LocationProvider, so stub the hook — mirrors how the
+// sibling AlertsCard test isolates its data providers. Nothing here exercises withPlace.
+vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ place: { name: "Marburg" } }) }));
 
 afterEach(cleanup);
 
