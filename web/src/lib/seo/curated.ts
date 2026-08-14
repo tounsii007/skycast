@@ -221,6 +221,51 @@ const VACATION_ALIASES: Record<string, Destination> = {
   ios: { name: "Ios", country: "Greece", countryCode: "GR", lat: 36.72, lon: 25.28, blurb: "Cyclades island" },
   // Italian coast.
   "amalfi-coast": { name: "Amalfi Coast", country: "Italy", countryCode: "IT", lat: 40.63, lon: 14.6, blurb: "Cliffside villages" },
+  // ── Batch 4: North Africa & Middle East holiday spots (deduped; cities like Agadir/Antalya skipped) ──
+  // Tunisia.
+  hammamet: { name: "Hammamet", country: "Tunisia", countryCode: "TN", lat: 36.4, lon: 10.61, blurb: "Cap Bon beaches" },
+  sousse: { name: "Sousse", country: "Tunisia", countryCode: "TN", lat: 35.83, lon: 10.64, blurb: "Sahel coast" },
+  monastir: { name: "Monastir", country: "Tunisia", countryCode: "TN", lat: 35.78, lon: 10.83, blurb: "Ribat & marina" },
+  mahdia: { name: "Mahdia", country: "Tunisia", countryCode: "TN", lat: 35.5, lon: 11.06, blurb: "Quiet beach town" },
+  tozeur: { name: "Tozeur", country: "Tunisia", countryCode: "TN", lat: 33.92, lon: 8.13, blurb: "Sahara oasis" },
+  tabarka: { name: "Tabarka", country: "Tunisia", countryCode: "TN", lat: 36.95, lon: 8.76, blurb: "Coral coast" },
+  "sidi-bou-said": { name: "Sidi Bou Saïd", country: "Tunisia", countryCode: "TN", lat: 36.87, lon: 10.35, blurb: "Blue & white village" },
+  nabeul: { name: "Nabeul", country: "Tunisia", countryCode: "TN", lat: 36.46, lon: 10.74, blurb: "Cap Bon pottery town" },
+  kairouan: { name: "Kairouan", country: "Tunisia", countryCode: "TN", lat: 35.68, lon: 10.1, blurb: "Holy city" },
+  gammarth: { name: "Gammarth", country: "Tunisia", countryCode: "TN", lat: 36.92, lon: 10.29, blurb: "Tunis beach suburb" },
+  // Morocco.
+  essaouira: { name: "Essaouira", country: "Morocco", countryCode: "MA", lat: 31.51, lon: -9.77, blurb: "Atlantic windsurf town" },
+  chefchaouen: { name: "Chefchaouen", country: "Morocco", countryCode: "MA", lat: 35.17, lon: -5.27, blurb: "Blue city" },
+  merzouga: { name: "Merzouga", country: "Morocco", countryCode: "MA", lat: 31.1, lon: -4.01, blurb: "Sahara dunes" },
+  ouarzazate: { name: "Ouarzazate", country: "Morocco", countryCode: "MA", lat: 30.92, lon: -6.89, blurb: "Desert gateway" },
+  taghazout: { name: "Taghazout", country: "Morocco", countryCode: "MA", lat: 30.54, lon: -9.71, blurb: "Surf village" },
+  asilah: { name: "Asilah", country: "Morocco", countryCode: "MA", lat: 35.47, lon: -6.03, blurb: "Atlantic medina" },
+  ifrane: { name: "Ifrane", country: "Morocco", countryCode: "MA", lat: 33.53, lon: -5.11, blurb: "Atlas mountain town" },
+  // Egypt (Red Sea & desert).
+  "marsa-alam": { name: "Marsa Alam", country: "Egypt", countryCode: "EG", lat: 25.07, lon: 34.9, blurb: "Red Sea reefs" },
+  "el-gouna": { name: "El Gouna", country: "Egypt", countryCode: "EG", lat: 27.4, lon: 33.68, blurb: "Red Sea resort" },
+  taba: { name: "Taba", country: "Egypt", countryCode: "EG", lat: 29.49, lon: 34.9, blurb: "Gulf of Aqaba" },
+  siwa: { name: "Siwa", country: "Egypt", countryCode: "EG", lat: 29.2, lon: 25.52, blurb: "Desert oasis" },
+  // Türkiye Mediterranean & Aegean coast.
+  bodrum: { name: "Bodrum", country: "Türkiye", countryCode: "TR", lat: 37.04, lon: 27.43, blurb: "Aegean resort" },
+  marmaris: { name: "Marmaris", country: "Türkiye", countryCode: "TR", lat: 36.86, lon: 28.27, blurb: "Turquoise coast" },
+  fethiye: { name: "Fethiye", country: "Türkiye", countryCode: "TR", lat: 36.62, lon: 29.12, blurb: "Lycian coast" },
+  kas: { name: "Kaş", country: "Türkiye", countryCode: "TR", lat: 36.2, lon: 29.64, blurb: "Diving & Lycian" },
+  cesme: { name: "Çeşme", country: "Türkiye", countryCode: "TR", lat: 38.32, lon: 26.3, blurb: "Aegean peninsula" },
+  pamukkale: { name: "Pamukkale", country: "Türkiye", countryCode: "TR", lat: 37.92, lon: 29.12, blurb: "Travertine terraces" },
+  oludeniz: { name: "Ölüdeniz", country: "Türkiye", countryCode: "TR", lat: 36.55, lon: 29.12, blurb: "Blue Lagoon" },
+  kusadasi: { name: "Kuşadası", country: "Türkiye", countryCode: "TR", lat: 37.86, lon: 27.26, blurb: "Aegean resort" },
+  side: { name: "Side", country: "Türkiye", countryCode: "TR", lat: 36.77, lon: 31.39, blurb: "Ancient coast" },
+  belek: { name: "Belek", country: "Türkiye", countryCode: "TR", lat: 36.86, lon: 31.06, blurb: "Golf & beach resort" },
+  // Levant & Gulf.
+  aqaba: { name: "Aqaba", country: "Jordan", countryCode: "JO", lat: 29.53, lon: 35.01, blurb: "Red Sea gateway" },
+  eilat: { name: "Eilat", country: "Israel", countryCode: "IL", lat: 29.56, lon: 34.95, blurb: "Red Sea resort" },
+  byblos: { name: "Byblos", country: "Lebanon", countryCode: "LB", lat: 34.12, lon: 35.65, blurb: "Ancient port" },
+  fujairah: { name: "Fujairah", country: "United Arab Emirates", countryCode: "AE", lat: 25.13, lon: 56.34, blurb: "Gulf of Oman coast" },
+  salalah: { name: "Salalah", country: "Oman", countryCode: "OM", lat: 17.02, lon: 54.09, blurb: "Monsoon coast" },
+  nizwa: { name: "Nizwa", country: "Oman", countryCode: "OM", lat: 22.93, lon: 57.53, blurb: "Oman heritage town" },
+  musandam: { name: "Musandam", country: "Oman", countryCode: "OM", lat: 26.2, lon: 56.25, blurb: "Fjords of Arabia" },
+  alula: { name: "AlUla", country: "Saudi Arabia", countryCode: "SA", lat: 26.62, lon: 37.92, blurb: "Desert heritage" },
 };
 
 /** Explicit famous-island/region alias ONLY — used as a HIGH-priority match (before the
