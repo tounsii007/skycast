@@ -447,6 +447,11 @@ const CITYBREAK_POOL = ["prague", "budapest", "vienna", "krakow", "amsterdam", "
   "athens"];
 // pools → every unordered within-pool pair. HOLIDAY_POOL ⊇ ISLANDS (island pairs kept).
 const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS, NOMAD_POOL, SUNBELT_POOL, HONEYMOON_POOL, CITYBREAK_POOL];
+// The ONE sensible cross-pool pairing: nomad hubs × European city-break rivals — heavy overlap,
+// both "which livable European city?" intent ("Lisbon vs Prague", "Barcelona vs Budapest"). The
+// other cross-pool combinations (US Sun-Belt × nomad, honeymoon × city-break, …) have ~zero search
+// intent, so they are deliberately NOT emitted — that would be thin doorway content.
+const CURATED_POOL_CROSS: Array<[string[], string[]]> = [[NOMAD_POOL, CITYBREAK_POOL]];
 
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
@@ -473,6 +478,11 @@ export async function curatedComparePairs(): Promise<string[]> {
   for (const pool of CURATED_POOLS) {
     const P = V(pool);
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) add(P[i], P[j]);
+  }
+  for (const [left, right] of CURATED_POOL_CROSS) {
+    const L = V(left);
+    const R = V(right);
+    for (const a of L) for (const b of R) add(a, b);
   }
   // Hard cap: the curated corpus itself must never exceed the index budget. Without this a large
   // enough set of pools/crosses would push curated past COMPARE_PAIR_INDEX_BUDGET, and since the
