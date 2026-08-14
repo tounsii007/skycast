@@ -21,7 +21,7 @@ export const MOUNTAINS_MIDEAST1: Mountain[] = [
   { name: "Sahand", slug: "sahand", lat: 37.7500, lon: 46.4300, summitM: 3707, prominenceM: 2000, valleyM: 1400, range: "Sahand", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
 
   // ---- The Zagros ----
-  { name: "Dena", slug: "dena", lat: 30.9000, lon: 51.4400, summitM: 4409, prominenceM: 2100, valleyM: 1500, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, aliases: ["qash-mastan"] },
+  { name: "Dena", slug: "dena", lat: 30.9000, lon: 51.4400, summitM: 4409, prominenceM: 2100, valleyM: 1500, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, aliases: ["qash-mastan"], blurb: "The highest massif of the Zagros, a long snowbound ridge running through the heart of Iran." },
   { name: "Zard-Kuh", slug: "zard-kuh", lat: 32.3600, lon: 50.1100, summitM: 4221, prominenceM: 1600, valleyM: 1800, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Oshtorankuh", slug: "oshtorankuh", lat: 33.3000, lon: 49.4000, summitM: 4150, prominenceM: 1500, valleyM: 1600, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Kuh-e Bul", slug: "kuh-e-bul", lat: 30.7000, lon: 52.0000, summitM: 4135, prominenceM: 1300, valleyM: 1800, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },

@@ -17,7 +17,7 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
 
   // ---- Antarctica: the Transantarctic Mountains ----
   { name: "Mount Kirkpatrick", slug: "mount-kirkpatrick", lat: -84.3300, lon: 166.4000, summitM: 4528, prominenceM: 2600, valleyM: 2000, range: "Queen Alexandra Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "The highest peak of the Transantarctic Mountains, a stark summit near the great polar plateau." },
-  { name: "Mount Markham", slug: "mount-markham", lat: -82.9000, lon: 161.4000, summitM: 4350, prominenceM: 2000, valleyM: 2000, range: "Transantarctic Mountains", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
+  { name: "Mount Markham", slug: "mount-markham", lat: -82.9000, lon: 161.4000, summitM: 4350, prominenceM: 2000, valleyM: 2000, range: "Transantarctic Mountains", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "One of the highest summits of the Transantarctic Mountains, a remote peak near the Ross Ice Shelf." },
 
   // ---- Antarctica: Marie Byrd Land & the Peninsula ----
   { name: "Mount Sidley", slug: "mount-sidley", lat: -77.0500, lon: -126.1000, summitM: 4285, prominenceM: 2517, valleyM: 2000, range: "Executive Committee Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 2, blurb: "The highest volcano in Antarctica, a dormant giant with a vast caldera in Marie Byrd Land." },

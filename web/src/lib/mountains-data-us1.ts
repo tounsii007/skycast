@@ -30,7 +30,7 @@ export const MOUNTAINS_US1: Mountain[] = [
 
   // ---- Alaska ----
   { name: "Mount Foraker", slug: "mount-foraker", lat: 62.9603, lon: -151.4000, summitM: 5304, prominenceM: 2185, valleyM: 500, range: "Alaska Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "The icy neighbour of Denali, second-highest in the Alaska Range and known to locals as Sultana." },
-  { name: "Mount Bona", slug: "mount-bona", lat: 61.3856, lon: -141.7500, summitM: 5044, prominenceM: 2153, valleyM: 800, range: "Saint Elias Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Bona", slug: "mount-bona", lat: 61.3856, lon: -141.7500, summitM: 5044, prominenceM: 2153, valleyM: 800, range: "Saint Elias Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "One of the highest volcanoes in the United States, an ice-buried giant of Alaska's Saint Elias Mountains." },
   { name: "Mount Blackburn", slug: "mount-blackburn", lat: 61.7300, lon: -143.4030, summitM: 4996, prominenceM: 3400, valleyM: 500, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The icy high point of Alaska's Wrangell Mountains, a vast eroded volcano cloaked in glaciers." },
   { name: "Mount Sanford", slug: "mount-sanford", lat: 62.2131, lon: -144.1300, summitM: 4949, prominenceM: 2431, valleyM: 600, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A giant Alaskan volcano of the Wrangells, its south face one of the steepest big walls in North America." },
 
