@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { citySlug, countryName, cityPath } from "@/lib/seo/place-format";
 import { localizedHreflang, selfHreflang, BCP47 } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection";
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
@@ -67,7 +67,7 @@ export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, la
   const desc = (hasData && lead) || `${title} — ${countryName(city.countryCode)}.`;
   const canonical = `${SITE_URL}${subPath(seg, slug, lang)}`;
   const enPath = subPathEn(seg, slug);
-  const robots = cityDataRobots(city, hasData);
+  const robots = cityDataRobotsLang(city, hasData, lang);
   const languages = robots ? undefined : localizedHreflang(enPath, SITE_URL, hasClimateLocale);
   const ogLocale = BCP47[lang as keyof typeof BCP47]?.replace("-", "_");
   return {
