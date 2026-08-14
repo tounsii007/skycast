@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { translate, LOCALES, STRINGS } from "./i18n";
+import { LOCALES } from "./i18n";
+import { translate } from "./i18n-server";
+import { STRINGS } from "./i18n-strings";
 // translate is an alias of i18n-server's tstr — one implementation, two names.
 import { EXTRA } from "./i18n-extra";
 

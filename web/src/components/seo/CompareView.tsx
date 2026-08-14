@@ -13,7 +13,7 @@ import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
-import { tstr } from "@/lib/i18n-server";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
@@ -141,9 +141,10 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
   // survives SSR (useLocale would render English until hydration). On the app route no
   // `lang` is passed, so it behaves exactly as before (follows the user's locale).
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
   const tag = lang ? (BCP47[lang as keyof typeof BCP47] ?? lang) : loc.tag;
-  const t = lang ? (k: string) => tstr(lang, k) : loc.t;
+  const t = lang ? tRoute : loc.t;
   const [copied, setCopied] = useState(false);
   const share = SHARE_I18N[code] ?? SHARE_I18N.en;
   const onShare = async () => {

@@ -8,6 +8,9 @@
 // corrects <html lang> after hydration; the SSR hreflang <link>s + og:locale carry the
 // machine-readable cluster.
 import { isSeoLang, isRtlLang, BCP47 } from "@/lib/seo/i18n-seo";
+import { I18nSeed } from "@/components/i18n/I18nSeed";
+import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
+import { mergedDict } from "@/lib/i18n-dict";
 
 export default async function LangLayout({
   children,
@@ -32,7 +35,14 @@ export default async function LangLayout({
   return (
     <div lang={bcp} dir={dir} style={{ display: "contents" }}>
       <script dangerouslySetInnerHTML={{ __html: setHtmlLang }} />
-      {children}
+      {/* Seed the route language's dictionary (on top of the root's `en` seed) so the
+          client LocaleProvider hydrates /<lang>/ pages in that language synchronously —
+          no all-languages bundle, no hydration mismatch. */}
+      <I18nSeed locale={lang} />
+      {/* Seed the route language's full dict as hydration DATA so the components that SSR in the
+          route language (PageHeading, ViewFaq, breadcrumbs, hub explorers) read it from context
+          instead of importing the ~1.6 MB all-languages table into the client bundle. */}
+      <RouteDictProvider dict={mergedDict(lang)}>{children}</RouteDictProvider>
     </div>
   );
 }

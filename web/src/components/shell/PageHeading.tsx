@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useT, useLocale } from "@/lib/i18n";
-import { tstr } from "@/lib/i18n-server";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { localizedCity } from "@/lib/place-i18n";
 import { tint } from "@/lib/colors";
@@ -35,11 +35,12 @@ export function PageHeading({
   withPlace?: boolean;
 }) {
   const t = useT();
+  const tRoute = useRouteDict();
   const { code } = useLocale();
   const { place } = useLocation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const tr = (k: string) => (propLang ? tstr(propLang, k) : t(k));
+  const tr = (k: string) => (propLang ? tRoute(k) : t(k));
   const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code) : null;
   const th = viewTheme(view ?? "");
   return (

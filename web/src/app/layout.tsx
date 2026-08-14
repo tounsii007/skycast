@@ -9,6 +9,7 @@ import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
+import { I18nSeed } from "@/components/i18n/I18nSeed";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
@@ -123,6 +124,10 @@ export default function RootLayout({
             script string lives in lib/theme.ts next to the provider that owns
             the same rules (ADR-0005). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH_SCRIPT }} />
+        {/* Per-locale i18n seed: the English dictionary is the universal fallback and is
+            serialized on every page so the client LocaleProvider reads it synchronously
+            (no all-languages bundle). The /<lang>/ layout adds the route language on top. */}
+        <I18nSeed locale="en" />
         {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader so ad
             cookies are denied until the visitor consents (carried over from any prior
             choice in localStorage). The cookie banner calls consent 'update' on choice. */}

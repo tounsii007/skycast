@@ -9,7 +9,8 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowDownAZ, Thermometer, Globe } from "lucide-react";
-import { useLocale, tFor, localeTag } from "@/lib/i18n";
+import { useLocale, localeTag } from "@/lib/i18n";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
@@ -87,9 +88,10 @@ const COUNTRIES_CACHE_KEY = "countries:snapshot:v1";
 // a crawler saw an English hub under a localized hreflang. The un-prefixed route omits it.
 export function CountriesExplorer({ countries, temps, lang }: { countries: Country[]; temps?: Record<string, Temp>; lang?: string }) {
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
   const tag = lang ? localeTag(lang) : loc.tag;
-  const t = lang ? tFor(lang) : loc.t;
+  const t = lang ? tRoute : loc.t;
   const { units } = useLocation();
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [query, setQuery] = useState("");

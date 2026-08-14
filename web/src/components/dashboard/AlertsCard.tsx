@@ -58,7 +58,7 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   if (!forecast) {
     return <Skeleton className="h-[200px] rounded-3xl glass" />;
   }
-  const alerts = [...official, ...deriveAlerts(forecast, air, code, units)];
+  const alerts = [...official, ...deriveAlerts(forecast, air, t, units)];
 
   // Derive the live-region text directly. React leaves an unchanged text node alone,
   // so ordinary forecast ticks do not re-announce the same warning.

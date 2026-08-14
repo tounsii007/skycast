@@ -14,8 +14,11 @@ import { usePathname } from "next/navigation";
 // Runs BEFORE the browser paints on the client (so a locale flip is never visible),
 // but degrades to useEffect on the server where useLayoutEffect would warn.
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-import { EXTRA } from "./i18n-extra";
-import { STRINGS } from "./i18n-strings";
+// NOTE: the full per-language STRINGS + EXTRA tables are deliberately NOT imported here — that
+// static import is exactly the ~1.6 MB all-languages bundle this split removes from client JS.
+// The client `t` resolves from the per-locale dict the server SERIALIZED into the page (seeded
+// `en` + the route language) and lazily fetches any other language from /api/i18n/<locale>. The
+// full tables stay server-side (i18n-server.ts / i18n-dict.ts) for SSR + metadata only.
 
 /** A supported UI language: BCP-47 code, native name, and ISO country for its flag. */
 export interface Locale {
@@ -156,10 +159,6 @@ export function resolveInitialLocale(opts: { seg?: string | null; saved?: string
  */
 export const REVIEWED_LOCALES = new Set(["en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi"]);
 
-// The per-language STRINGS dictionary lives in ./i18n-strings (kept out of this
-// logic module); re-exported so existing `import { STRINGS } from "@/lib/i18n"` works.
-export { STRINGS } from "./i18n-strings";
-
 // Cache canonicalization so repeated lookups (every render reads `tag`) don't
 // re-run Intl each time.
 const TAG_CACHE = new Map<string, string>();
@@ -204,8 +203,48 @@ interface LocaleState {
 const Ctx = createContext<LocaleState | null>(null);
 const LOCALE_KEY = "weathervio.locale";
 
+type Dict = Record<string, string>;
+
+// Read every <script data-wv-i18n> the server serialized into the page (the root layout
+// emits `en`; the /<lang>/ layout adds the route language) into a { locale: dict } map.
+// Client-only — the SSR render has no DOM to read and resolves via the static tables, so
+// hydration starts from `en` (matching the server) before the mount effects re-localize.
+function readSeededDicts(): Record<string, Dict> {
+  const out: Record<string, Dict> = {};
+  if (typeof document === "undefined") return out;
+  try {
+    document.querySelectorAll<HTMLScriptElement>("script[data-wv-i18n]").forEach((el) => {
+      const loc = el.getAttribute("data-wv-i18n");
+      if (loc && el.textContent) out[loc] = JSON.parse(el.textContent) as Dict;
+    });
+  } catch {
+    /* malformed seed → t() falls back to the static tables, never blank */
+  }
+  return out;
+}
+
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [code, setCodeState] = useState("en");
+  // Serialized per-locale dictionaries (client). Seeded synchronously from the page so a
+  // /<lang>/ page hydrates from the EXACT strings the server rendered; extended on demand
+  // when the visitor switches to a language that was not seeded (fetched once from
+  // /api/i18n/<code> and remembered). The server render sees {} and uses the static tables.
+  const [dicts, setDicts] = useState<Record<string, Dict>>(() => readSeededDicts());
+
+  // Lazy-load a locale's dict when it becomes active and was not seeded — a client-side
+  // language switch, or an un-prefixed page whose visitor resolves to a non-English app
+  // language. Until it arrives, t() falls back to en then the static table, so no key is
+  // ever blank and no layout waits on it.
+  useEffect(() => {
+    const base = code.split("-")[0];
+    if (dicts[code] || dicts[base]) return;
+    let alive = true;
+    fetch(`/api/i18n/${encodeURIComponent(code)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<Dict>) : Promise.reject(r.status)))
+      .then((d) => { if (alive) setDicts((prev) => ({ ...prev, [code]: d })); })
+      .catch(() => { /* offline / 404 → static + en fallback in t() */ });
+    return () => { alive = false; };
+  }, [code, dicts]);
 
   // Resolve the initial language once on mount. useLayoutEffect (not useEffect) so the
   // EN→DE flip on a /de deep link happens BEFORE the browser paints — no visible flash
@@ -277,18 +316,25 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<LocaleState>(() => {
     const locale = LOCALES.find((l) => l.code === code) ?? LOCALES[0];
+    const base = code.split("-")[0];
+    // Resolve from the serialized/loaded dict for the active locale, then its base subtag, then
+    // the always-seeded `en` (universal fallback), then the raw key. mergedDict() carries EVERY
+    // key STRINGS+EXTRA define for a locale and the i18n-coverage tests keep every locale complete,
+    // so `en` guarantees no key ever renders blank even before a lazily-fetched language arrives.
     const t = (key: string) =>
-      STRINGS[code]?.[key] ?? EXTRA[code]?.[key] ?? STRINGS.en[key] ?? EXTRA.en[key] ?? key;
+      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? key;
     return { code, locale, setCode, t, tag: localeTag(code) };
-  }, [code]);
+  }, [code, dicts]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-// translate()/tFor() are aliases of tstr() in ./i18n-server — a module WITHOUT "use client", so server
-// components can call them too (a function exported from a client module cannot be invoked on
-// the server). Re-exported here so existing `from "@/lib/i18n"` imports keep working.
-export { translate, tFor } from "./i18n-server";
+// NOTE: translate()/tFor() are NOT re-exported here on purpose. They live in ./i18n-server, which
+// statically imports the full per-language STRINGS+EXTRA tables — re-exporting them from THIS
+// "use client" module dragged those ~1.6 MB tables into every client bundle that imports @/lib/i18n
+// (i.e. every page, via useLocale). Callers that need the route-language, full-table lookup import
+// `tFor`/`translate` directly from "@/lib/i18n-server" instead (server components, and the few
+// client hub views that deliberately SSR in the route language and accept the page-scoped table).
 
 export function useLocale(): LocaleState {
   const ctx = useContext(Ctx);

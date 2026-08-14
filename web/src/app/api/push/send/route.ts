@@ -15,6 +15,7 @@ import { allPushSubscriptions, deletePushSubscription, markPushSent } from "@/li
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { deriveAlerts, type Severity, type WeatherAlert } from "@/lib/alerts";
+import { tstr } from "@/lib/i18n-server";
 import type { UnitSystem } from "@/lib/types";
 
 const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
@@ -41,7 +42,7 @@ async function topAlert(lat: number, lon: number, lang: string, units: UnitSyste
       getForecastDirect(lat, lon, 1800, await timezoneForCoords(lat, lon)),
       getAirQualityDirect(lat, lon).catch(() => null),
     ]);
-    return deriveAlerts(f, air, lang, units).find((a) => PUSHABLE.has(a.severity)) ?? null;
+    return deriveAlerts(f, air, (k) => tstr(lang, k), units).find((a) => PUSHABLE.has(a.severity)) ?? null;
   } catch {
     return null;
   }

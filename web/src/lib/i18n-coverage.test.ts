@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { STRINGS, LOCALES } from "@/lib/i18n";
+import { LOCALES } from "@/lib/i18n";
+import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 
 const LANGS = LOCALES.map((l) => l.code);

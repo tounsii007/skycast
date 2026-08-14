@@ -2,8 +2,21 @@
 // component/integration tests (data-only tests run in the node env and are
 // unaffected — the polyfills are guarded by `typeof window`).
 import "@testing-library/jest-dom/vitest";
+import { mergedDict } from "@/lib/i18n-dict";
 
 if (typeof window !== "undefined") {
+  // Seed the `en` UI dictionary exactly the way the server does in production (a
+  // <script data-wv-i18n> that the client LocaleProvider reads synchronously). The app no
+  // longer bundles the per-language tables into client JS, so without this seed a component
+  // test rendering <LocaleProvider> would resolve raw keys instead of English strings.
+  if (!document.querySelector('script[data-wv-i18n="en"]')) {
+    const el = document.createElement("script");
+    el.type = "application/json";
+    el.setAttribute("data-wv-i18n", "en");
+    el.textContent = JSON.stringify(mergedDict("en"));
+    document.head.appendChild(el);
+  }
+
   if (!window.matchMedia) {
     // Minimal matchMedia stub. Report prefers-reduced-motion = true so motion-gated
     // components (e.g. CountUp via useReducedMotion) render their FINAL value

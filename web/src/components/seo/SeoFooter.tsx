@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useLocale, tFor } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -107,15 +107,16 @@ export function SeoFooter() {
   const loc = useLocale();
   const pathname = usePathname();
 
-  // On a localized route the URL's language wins over the app locale — the same rule the
-  // LocaleProvider already applies to <html lang>. Without it this footer, which sits in the ROOT
-  // layout and therefore renders on every page of the site, shipped its SSR HTML in English on
-  // every /<lang>/ URL: the provider resolves the language in a layout effect, so useLocale()
-  // returns "en" during SSR. A visitor never sees that render (the client re-renders before
-  // paint); a crawler sees nothing else — across ~1.15M localized URLs.
+  // `code` (route language from the URL) drives the localized link HREFs below. Labels use the
+  // provider's app-locale t() — which SSRs in English and re-localizes on the client from the
+  // per-locale seed. This footer previously forced route-language SSR via a static per-locale
+  // table (tFor), but that table IS the ~1.6 MB all-languages bundle; it now lives server-side and
+  // is seeded per page, so the footer trades route-language SSR of its boilerplate link TEXT — the
+  // HREFs stay localized, so crawl/discovery is unchanged — for dropping that table from every
+  // page's JS. The client re-localizes the text before paint, so a visitor never sees English.
   const seg = (pathname ?? "").split("/")[1] ?? "";
   const code = (SEO_LANGS as readonly string[]).includes(seg) ? seg : loc.code;
-  const t = code === loc.code ? loc.t : tFor(code);
+  const t = loc.t;
 
   // Localized routes exist only for the SEO languages; otherwise link the EN route.
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";

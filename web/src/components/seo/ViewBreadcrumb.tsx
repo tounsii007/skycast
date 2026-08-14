@@ -8,16 +8,17 @@
 // renders the default (English) surface, matching the indexable self-canonical page.
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
-import { tstr } from "@/lib/i18n-server";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { isRtlLang } from "@/lib/seo/i18n-seo";
 
 // `lang` (optional): SSR-localizes the trail + points Home at /<lang>/ for the localized
 // /<lang>/<view> routes (see ViewIntro). Un-prefixed app-views omit it (client-localized).
 export function ViewBreadcrumb({ titleKey, className = "", lang: propLang }: { titleKey: string; className?: string; lang?: string }) {
   const { t, code } = useLocale();
+  const tRoute = useRouteDict();
   const lang = propLang ?? code;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
-  const tr = (k: string) => (propLang ? tstr(propLang, k) : t(k));
+  const tr = (k: string) => (propLang ? tRoute(k) : t(k));
   const homeHref = propLang ? `/${propLang}/` : "/";
   return (
     <nav dir={dir} className={`text-xs text-ink-dim ${className}`} aria-label={tr("lbl.breadcrumb")}>

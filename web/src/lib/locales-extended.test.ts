@@ -4,7 +4,8 @@
 // (the broad completeness gate lives in i18n-coverage.test.ts; this file pins the
 // per-language specifics: flag/tag, detection, and a few sentinel translations).
 import { describe, it, expect } from "vitest";
-import { LOCALES, localeTag, resolveInitialLocale, isRtlLang, STRINGS } from "@/lib/i18n";
+import { LOCALES, localeTag, resolveInitialLocale, isRtlLang } from "@/lib/i18n";
+import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { conditionLabel } from "@/lib/weather-codes";
 import { fmtNum, fmtZoned } from "@/lib/units";

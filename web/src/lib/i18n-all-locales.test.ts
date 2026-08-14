@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { LOCALES, STRINGS, resolveInitialLocale, isRtlLang } from "./i18n";
+import { LOCALES, resolveInitialLocale, isRtlLang } from "./i18n";
+import { STRINGS } from "./i18n-strings";
 import { EXTRA } from "./i18n-extra";
 import { resolveLocale, pickFromAcceptLanguage } from "../proxy";
 

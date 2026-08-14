@@ -1,7 +1,6 @@
 import type { AirQuality, Forecast, UnitSystem } from "./types";
 import { toSpeed, toTemp } from "./units";
 import { weatherKind } from "./weather-codes";
-import { EXTRA } from "./i18n-extra";
 import { ACCENTS } from "./colors";
 import type { WarnKind } from "./warn-i18n";
 
@@ -29,19 +28,23 @@ export const severityColor: Record<Severity, string> = {
   advisory: ACCENTS.mod,
 };
 
-/** Localized alert string, falling back to English, with {placeholder} filling. */
-function tr(lang: string, key: string, vars: Record<string, string | number> = {}): string {
-  let s = EXTRA[lang]?.[key] ?? EXTRA.en[key] ?? key;
+/** Fill {placeholder} tokens in an already-localized alert string. */
+function fill(s: string, vars: Record<string, string | number>): string {
   for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
   return s;
 }
 
 export function deriveAlerts(
   f: Forecast,
-  air?: AirQuality | null,
-  lang = "en",
+  air: AirQuality | null | undefined,
+  // Injected localized lookup: the full-table tstr(lang, …) on the server, or the
+  // per-locale seeded t() on the client. deriveAlerts no longer imports the ~1.6 MB
+  // all-languages EXTRA table itself — importing it used to drag that whole table into
+  // every client bundle that renders alerts (the homepage AlertsCard, severe/warnings views).
+  t: (key: string) => string,
   units: UnitSystem = "metric",
 ): WeatherAlert[] {
+  const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(key), vars);
   const out: WeatherAlert[] = [];
   const now = new Date(f.current.time).getTime();
   // Imperial: convert the numbers AND swap the unit notation baked into the
@@ -56,8 +59,8 @@ export function deriveAlerts(
   if (stormSoon) {
     out.push({
       id: "storm", severity: "warning", icon: "⛈️",
-      title: tr(lang, "alert.storm.t"),
-      detail: tr(lang, "alert.storm.d"),
+      title: tr("alert.storm.t"),
+      detail: tr("alert.storm.d"),
     });
   }
 
@@ -65,8 +68,8 @@ export function deriveAlerts(
   if (today && today.precipitationSum >= 25) {
     out.push({
       id: "flood", severity: "watch", icon: "🌊",
-      title: tr(lang, "alert.flood.t"),
-      detail: tr(lang, "alert.flood.d", { mm: today.precipitationSum.toFixed(0) }),
+      title: tr("alert.flood.t"),
+      detail: tr("alert.flood.d", { mm: today.precipitationSum.toFixed(0) }),
     });
   }
 
@@ -78,8 +81,8 @@ export function deriveAlerts(
   if (maxGust >= 60) {
     out.push({
       id: "wind", severity: maxGust >= 90 ? "warning" : "watch", icon: "💨",
-      title: tr(lang, "alert.wind.t"),
-      detail: unitize(tr(lang, "alert.wind.d", { gust: toSpeed(maxGust, units).toFixed(0) })),
+      title: tr("alert.wind.t"),
+      detail: unitize(tr("alert.wind.d", { gust: toSpeed(maxGust, units).toFixed(0) })),
     });
   }
 
@@ -87,8 +90,8 @@ export function deriveAlerts(
   if (hotDay) {
     out.push({
       id: "heat", severity: hotDay.tempMax >= 40 ? "warning" : "watch", icon: "🔥",
-      title: tr(lang, "alert.heat.t"),
-      detail: unitize(tr(lang, "alert.heat.d", { temp: toTemp(hotDay.tempMax, units).toFixed(0) })),
+      title: tr("alert.heat.t"),
+      detail: unitize(tr("alert.heat.d", { temp: toTemp(hotDay.tempMax, units).toFixed(0) })),
     });
   }
 
@@ -96,24 +99,24 @@ export function deriveAlerts(
   if (coldDay) {
     out.push({
       id: "cold", severity: "watch", icon: "🥶",
-      title: tr(lang, "alert.cold.t"),
-      detail: unitize(tr(lang, "alert.cold.d", { temp: toTemp(coldDay.tempMin, units).toFixed(0) })),
+      title: tr("alert.cold.t"),
+      detail: unitize(tr("alert.cold.d", { temp: toTemp(coldDay.tempMin, units).toFixed(0) })),
     });
   }
 
   if (f.current.uvIndex >= 8) {
     out.push({
       id: "uv", severity: "advisory", icon: "☀️",
-      title: tr(lang, "alert.uv.t"),
-      detail: tr(lang, "alert.uv.d", { uv: f.current.uvIndex.toFixed(0) }),
+      title: tr("alert.uv.t"),
+      detail: tr("alert.uv.d", { uv: f.current.uvIndex.toFixed(0) }),
     });
   }
 
   if (air && air.aqi >= 150) {
     out.push({
       id: "air", severity: air.aqi >= 200 ? "warning" : "advisory", icon: "😷",
-      title: tr(lang, "alert.air.t"),
-      detail: tr(lang, "alert.air.d", { aqi: Math.round(air.aqi) }),
+      title: tr("alert.air.t"),
+      detail: tr("alert.air.d", { aqi: Math.round(air.aqi) }),
     });
   }
 

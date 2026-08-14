@@ -11,7 +11,8 @@ import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
-import { useLocale, tFor, localeTag } from "@/lib/i18n";
+import { useLocale, localeTag } from "@/lib/i18n";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -98,9 +99,10 @@ function CityChip({ city, code }: { city: DirCity; code: string }) {
 // stay mount-gated either way, so SSR stays deterministic.
 export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[]; popular: DirCity[]; lang?: string }) {
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
   const tag = lang ? localeTag(lang) : loc.tag;
-  const t = lang ? tFor(lang) : loc.t;
+  const t = lang ? tRoute : loc.t;
   const h = hubStrings(code); // dir.* + home copy (client-localized hub strings)
   const { place, resolved, recents, favorites } = useLocation();
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";

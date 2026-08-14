@@ -5,7 +5,7 @@
 // dead code — a silent "I edited the string but nothing changed" trap. This test
 // keeps the two tables shadow-free (the 457 historical duplicates were removed).
 import { describe, expect, it } from "vitest";
-import { STRINGS } from "@/lib/i18n";
+import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 
 describe("i18n tables are shadow-free", () => {

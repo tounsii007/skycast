@@ -9,7 +9,8 @@ import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
-import { useLocale, tFor, localeTag } from "@/lib/i18n";
+import { useLocale, localeTag } from "@/lib/i18n";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -100,8 +101,9 @@ const EVENT_COUNTRY_MIN = 8;
 // the client-localized behaviour unchanged.
 export function EventsHubView({ cards, children, lang, regionName, related }: { cards: HubCard[]; children?: React.ReactNode; lang?: string; regionName?: string; related?: RelatedEventHubs }) {
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
-  const t = lang ? tFor(lang) : loc.t;
+  const t = lang ? tRoute : loc.t;
   const tag = lang ? localeTag(lang) : loc.tag;
   const reduce = useReducedMotion() ?? false;
   // localizedCity/localizedCountry use Intl.DisplayNames, whose ICU data differs between Node (SSR)
