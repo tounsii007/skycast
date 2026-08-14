@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_CAUC3: Mountain[] = [
   // ---- Georgia (Svaneti & Khevi) ----
   { name: "Kazbek", slug: "kazbek", lat: 42.6960, lon: 44.5170, summitM: 5033, prominenceM: 2353, valleyM: 1800, range: "Caucasus", country: "Georgia", countryCode: "GE", alsoCountryCodes: ["RU"], continent: "Asia", tier: 2, aliases: ["mkinvartsveri", "mount-kazbek"], blurb: "A dormant Caucasus volcano steeped in the Prometheus legend, with the lonely Gergeti church keeping watch at its foot." },
-  { name: "Ushba", slug: "ushba", lat: 43.1030, lon: 42.7060, summitM: 4710, prominenceM: 1000, valleyM: 1500, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 2 },
+  { name: "Ushba", slug: "ushba", lat: 43.1030, lon: 42.7060, summitM: 4710, prominenceM: 1000, valleyM: 1500, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 2, blurb: "The twin-horned Matterhorn of the Caucasus, looming fierce and beautiful over Svaneti." },
   { name: "Tetnuldi", slug: "tetnuldi", lat: 43.0300, lon: 43.0500, summitM: 4858, prominenceM: 900, valleyM: 1500, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 1 },
   { name: "Tebulosmta", slug: "tebulosmta", lat: 42.5500, lon: 45.3000, summitM: 4493, prominenceM: 1700, valleyM: 1200, range: "Caucasus", country: "Georgia", countryCode: "GE", alsoCountryCodes: ["RU"], continent: "Asia", tier: 1 },
   { name: "Chaukhi", slug: "chaukhi", lat: 42.5000, lon: 44.7000, summitM: 3842, prominenceM: 700, valleyM: 1700, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 1 },

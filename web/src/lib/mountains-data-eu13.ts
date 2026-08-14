@@ -31,7 +31,7 @@ export const MOUNTAINS_EU13: Mountain[] = [
   { name: "Hårteigen", slug: "harteigen", lat: 60.1850, lon: 7.0330, summitM: 1690, prominenceM: 400, valleyM: 1100, range: "Hardangervidda", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["haarteigen"] },
   { name: "Snota", slug: "snota-trollheimen", lat: 62.7500, lon: 9.2670, summitM: 1668, prominenceM: 900, valleyM: 100, range: "Trollheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["snota"] },
   { name: "Trollhetta", slug: "trollhetta", lat: 62.7200, lon: 9.1500, summitM: 1616, prominenceM: 500, valleyM: 100, range: "Trollheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1 },
-  { name: "Stetind", slug: "stetind", lat: 68.1656, lon: 16.5828, summitM: 1392, prominenceM: 1268, valleyM: 0, range: "Tysfjord", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2 },
+  { name: "Stetind", slug: "stetind", lat: 68.1656, lon: 16.5828, summitM: 1392, prominenceM: 1268, valleyM: 0, range: "Tysfjord", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, blurb: "Voted Norway's national mountain, a sheer granite obelisk rising straight from the fjord." },
   { name: "Møysalen", slug: "moysalen", lat: 68.5500, lon: 15.4170, summitM: 1262, prominenceM: 1262, valleyM: 0, range: "Vesterålen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["moeysalen"] },
 
   // ---- Jan Mayen (territory SJ) ----

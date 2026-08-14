@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_MIDEAST1: Mountain[] = [
   // ---- The Alborz ----
-  { name: "Alam-Kuh", slug: "alam-kuh", lat: 36.4000, lon: 51.1000, summitM: 4850, prominenceM: 1000, valleyM: 2200, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 2, aliases: ["alam-kooh"] },
+  { name: "Alam-Kuh", slug: "alam-kuh", lat: 36.4000, lon: 51.1000, summitM: 4850, prominenceM: 1000, valleyM: 2200, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 2, aliases: ["alam-kooh"], blurb: "Iran's second-highest summit, a granite wall in the Alborz beloved by the country's climbers." },
   { name: "Takht-e Suleyman", slug: "takht-e-suleyman", lat: 36.4200, lon: 51.0000, summitM: 4659, prominenceM: 700, valleyM: 2200, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Khaleno", slug: "khaleno", lat: 36.0000, lon: 51.3000, summitM: 4375, prominenceM: 600, valleyM: 2200, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Azad Kuh", slug: "azad-kuh", lat: 36.1000, lon: 51.3000, summitM: 4355, prominenceM: 600, valleyM: 2200, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },

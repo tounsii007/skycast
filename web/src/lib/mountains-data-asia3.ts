@@ -26,7 +26,7 @@ export const MOUNTAINS_ASIA3: Mountain[] = [
   { name: "Pachermo", slug: "pachermo", lat: 27.9000, lon: 86.3000, summitM: 6273, prominenceM: 400, valleyM: 3800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- Kanchenjunga group (eastern Nepal) ----
-  { name: "Jannu", slug: "jannu", lat: 27.6800, lon: 88.0442, summitM: 7710, prominenceM: 1036, valleyM: 3900, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["kumbhakarna"] },
+  { name: "Jannu", slug: "jannu", lat: 27.6800, lon: 88.0442, summitM: 7710, prominenceM: 1036, valleyM: 3900, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["kumbhakarna"], blurb: "A fearsome, steep-walled Himalayan peak near Kangchenjunga, known in Nepal as Kumbhakarna." },
   { name: "Kabru", slug: "kabru", lat: 27.6200, lon: 88.1200, summitM: 7412, prominenceM: 780, valleyM: 4000, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1 },
   { name: "Kirat Chuli", slug: "kirat-chuli", lat: 27.7200, lon: 88.1800, summitM: 7365, prominenceM: 490, valleyM: 4000, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1 },
   { name: "Nepal Peak", slug: "nepal-peak", lat: 27.7500, lon: 88.1700, summitM: 7177, prominenceM: 560, valleyM: 4000, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1 },

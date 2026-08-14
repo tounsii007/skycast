@@ -13,7 +13,7 @@ export const MOUNTAINS_ASIA1: Mountain[] = [
   // ---- The great Everest-massif neighbours ----
   { name: "Nuptse", slug: "nuptse", lat: 27.9667, lon: 86.8889, summitM: 7861, prominenceM: 319, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2 },
   { name: "Gyachung Kang", slug: "gyachung-kang", lat: 28.0983, lon: 86.7442, summitM: 7952, prominenceM: 700, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2 },
-  { name: "Pumori", slug: "pumori", lat: 28.0147, lon: 86.8300, summitM: 7161, prominenceM: 901, valleyM: 5140, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["pumo-ri"] },
+  { name: "Pumori", slug: "pumori", lat: 28.0147, lon: 86.8300, summitM: 7161, prominenceM: 901, valleyM: 5140, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["pumo-ri"], blurb: "Called Everest's Daughter, a shapely pyramid whose flank holds the classic Kala Patthar viewpoint." },
   { name: "Baruntse", slug: "baruntse", lat: 27.8722, lon: 87.0883, summitM: 7129, prominenceM: 620, valleyM: 4800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- The Sherpa skyline ----

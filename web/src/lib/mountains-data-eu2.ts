@@ -29,6 +29,6 @@ export const MOUNTAINS_EU2: Mountain[] = [
   // ---- Iceland ----
   { name: "Hekla", slug: "hekla", lat: 63.9925, lon: -19.6600, summitM: 1491, prominenceM: 800, valleyM: 200, range: "Iceland volcanic zone", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 2 },
   { name: "Eyjafjallajökull", slug: "eyjafjallajokull", lat: 63.6300, lon: -19.6200, summitM: 1651, prominenceM: 1000, valleyM: 50, range: "Iceland volcanic zone", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 2, aliases: ["eyjafjallajoekull"] },
-  { name: "Snæfellsjökull", slug: "snaefellsjokull", lat: 64.8000, lon: -23.7800, summitM: 1446, prominenceM: 1446, valleyM: 20, range: "Snæfellsnes", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 2, aliases: ["snaefellsjoekull"] },
+  { name: "Snæfellsjökull", slug: "snaefellsjokull", lat: 64.8000, lon: -23.7800, summitM: 1446, prominenceM: 1446, valleyM: 20, range: "Snæfellsnes", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 2, aliases: ["snaefellsjoekull"], blurb: "The glacier-capped volcano of Snæfellsnes, Jules Verne's gateway to the centre of the Earth." },
   { name: "Herðubreið", slug: "herdubreid", lat: 65.1783, lon: -16.3400, summitM: 1682, prominenceM: 1060, valleyM: 350, range: "Iceland highlands", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 1, aliases: ["herdubreid-iceland"] },
 ];

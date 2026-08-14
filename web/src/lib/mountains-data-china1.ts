@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_CHINA1: Mountain[] = [
   // ---- The remaining Five Great Mountains ----
-  { name: "Hua Shan", slug: "hua-shan", lat: 34.4800, lon: 110.0800, summitM: 2154, prominenceM: 1200, valleyM: 400, range: "Qinling", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["mount-hua", "huashan"] },
+  { name: "Hua Shan", slug: "hua-shan", lat: 34.4800, lon: 110.0800, summitM: 2154, prominenceM: 1200, valleyM: 400, range: "Qinling", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["mount-hua", "huashan"], blurb: "One of China's Five Great Mountains, a sacred Taoist peak famed for its vertiginous plank paths." },
   { name: "Heng Shan (North)", slug: "heng-shan-north", lat: 39.6800, lon: 113.7400, summitM: 2017, prominenceM: 900, valleyM: 1000, range: "Shanxi", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-heng-shanxi", "beiyue-heng"] },
   { name: "Heng Shan (South)", slug: "heng-shan-south", lat: 27.2500, lon: 112.6600, summitM: 1300, prominenceM: 900, valleyM: 100, range: "Hunan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-heng-hunan", "zhurong-peak"] },
   { name: "Song Shan", slug: "song-shan", lat: 34.4900, lon: 113.0300, summitM: 1492, prominenceM: 900, valleyM: 200, range: "Henan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-song", "shaolin-mountain"] },
@@ -21,7 +21,7 @@ export const MOUNTAINS_CHINA1: Mountain[] = [
   { name: "Wudang Shan", slug: "wudang-shan", lat: 32.4000, lon: 111.0000, summitM: 1612, prominenceM: 1000, valleyM: 300, range: "Hubei", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-wudang", "tianzhu-peak"] },
 
   // ---- Iconic scenic ranges ----
-  { name: "Huangshan", slug: "huangshan", lat: 30.1300, lon: 118.1600, summitM: 1864, prominenceM: 1200, valleyM: 200, range: "Anhui", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["yellow-mountain", "lianhua-peak"] },
+  { name: "Huangshan", slug: "huangshan", lat: 30.1300, lon: 118.1600, summitM: 1864, prominenceM: 1200, valleyM: 200, range: "Anhui", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["yellow-mountain", "lianhua-peak"], blurb: "The Yellow Mountains of Anhui, whose granite spires and seas of cloud have inspired Chinese painters for centuries." },
   { name: "Lushan", slug: "lushan", lat: 29.5500, lon: 115.9800, summitM: 1474, prominenceM: 1200, valleyM: 50, range: "Jiangxi", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-lu", "hanyang-peak"] },
   { name: "Sanqingshan", slug: "sanqingshan", lat: 28.9100, lon: 118.0600, summitM: 1817, prominenceM: 1100, valleyM: 200, range: "Jiangxi", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-sanqing", "yujing-peak"] },
   { name: "Fanjingshan", slug: "fanjingshan", lat: 27.9100, lon: 108.6900, summitM: 2570, prominenceM: 1600, valleyM: 500, range: "Wuling Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-fanjing"] },

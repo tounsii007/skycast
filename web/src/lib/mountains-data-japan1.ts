@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_JAPAN1: Mountain[] = [
   // ---- The Northern Japanese Alps (Hida) ----
-  { name: "Hotaka-dake", slug: "hotaka-dake", lat: 36.2894, lon: 137.6478, summitM: 3190, prominenceM: 1500, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["oku-hotaka", "hotakadake"] },
+  { name: "Hotaka-dake", slug: "hotaka-dake", lat: 36.2894, lon: 137.6478, summitM: 3190, prominenceM: 1500, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["oku-hotaka", "hotakadake"], blurb: "The rugged crown of the Northern Japan Alps and the third-highest mountain in Japan." },
   { name: "Tsurugi-dake", slug: "tsurugi-dake", lat: 36.6236, lon: 137.6169, summitM: 2999, prominenceM: 400, valleyM: 1000, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
   { name: "Norikura", slug: "norikura", lat: 36.1061, lon: 137.5539, summitM: 3026, prominenceM: 1400, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["norikura-dake"] },
   { name: "Kasa-ga-take", slug: "kasa-ga-take", lat: 36.3500, lon: 137.5700, summitM: 2898, prominenceM: 700, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },

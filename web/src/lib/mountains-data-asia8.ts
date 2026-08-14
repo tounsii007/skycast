@@ -38,7 +38,7 @@ export const MOUNTAINS_ASIA8: Mountain[] = [
   // ---- Sacred peaks of the eastern plateau ----
   { name: "Kawagarbo", slug: "kawagarbo", lat: 28.4500, lon: 98.6800, summitM: 6740, prominenceM: 2680, valleyM: 2000, range: "Meili Xueshan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["meili-xueshan", "kawadgarbo"], blurb: "A sacred, still-unclimbed pyramid in Yunnan, among the holiest peaks in Tibetan Buddhism." },
   { name: "Anyemaqen", slug: "anyemaqen", lat: 34.8000, lon: 99.4000, summitM: 6282, prominenceM: 2402, valleyM: 3700, range: "Amne Machin", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["amne-machin", "amnye-machen"], blurb: "A sacred Tibetan massif in Qinghai, once rumoured to rival Everest and still circled by pilgrims." },
-  { name: "Xiannairi", slug: "xiannairi", lat: 28.4000, lon: 100.3000, summitM: 6032, prominenceM: 1000, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["chenrezig", "xiannairi-yading"] },
+  { name: "Xiannairi", slug: "xiannairi", lat: 28.4000, lon: 100.3000, summitM: 6032, prominenceM: 1000, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["chenrezig", "xiannairi-yading"], blurb: "A sacred snow peak of Yading in Sichuan, revered by Tibetans as the bodhisattva Chenrezig." },
 
   // ---- Tian Shan foreland (Xinjiang) ----
   { name: "Bogda Peak", slug: "bogda-peak", lat: 43.8100, lon: 88.3400, summitM: 5445, prominenceM: 4053, valleyM: 1900, range: "Tian Shan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["bogda-feng"] },

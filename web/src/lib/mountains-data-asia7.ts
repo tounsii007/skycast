@@ -11,7 +11,7 @@ export const MOUNTAINS_ASIA7: Mountain[] = [
   // ---- Ladakh & Zanskar ----
   { name: "Nun", slug: "nun", lat: 33.9800, lon: 76.0200, summitM: 7135, prominenceM: 2404, valleyM: 3500, range: "Zanskar Range", country: "India", countryCode: "IN", continent: "Asia", tier: 2, aliases: ["nun-kun"], blurb: "One of the highest peaks lying entirely within India, crowning the Nun-Kun massif of the Zanskar Range." },
   { name: "Kun", slug: "kun", lat: 34.0000, lon: 76.0500, summitM: 7077, prominenceM: 700, valleyM: 3500, range: "Zanskar Range", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
-  { name: "Stok Kangri", slug: "stok-kangri", lat: 34.0000, lon: 77.5000, summitM: 6153, prominenceM: 1253, valleyM: 3500, range: "Ladakh Range", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
+  { name: "Stok Kangri", slug: "stok-kangri", lat: 34.0000, lon: 77.5000, summitM: 6153, prominenceM: 1253, valleyM: 3500, range: "Ladakh Range", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "A high trekking peak above Leh in Ladakh, long a favourite first Himalayan summit." },
   { name: "Kang Yatse", slug: "kang-yatse", lat: 33.8000, lon: 77.6000, summitM: 6400, prominenceM: 750, valleyM: 3800, range: "Zanskar Range", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Mentok Kangri", slug: "mentok-kangri", lat: 33.0000, lon: 78.3000, summitM: 6250, prominenceM: 600, valleyM: 4500, range: "Rupshu", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
 
