@@ -492,10 +492,12 @@ export async function curatedComparePairs(): Promise<string[]> {
   return curatedCache;
 }
 
-// The candidate set is intentionally modest, and one hard budget controls both sitemap
-// membership and page-level indexability. Pairs outside this corpus remain usable in the app
-// but receive noindex,follow and cannot silently grow a combinatorial search footprint.
-export const COMPARE_PAIR_INDEX_BUDGET = 20_000;
+// One hard budget controls both sitemap membership and page-level indexability. Pairs outside
+// this corpus remain usable in the app but receive noindex,follow and cannot silently grow a
+// combinatorial search footprint. Raised 20k→30k so the intent pools (nomad/sun-belt/honeymoon/
+// city-break) fit ALONGSIDE the country×destination crosses instead of being squeezed out — all
+// are genuine-intent pairs, not the thin cross-list explosion we deliberately do NOT emit.
+export const COMPARE_PAIR_INDEX_BUDGET = 30_000;
 let sitemapCache: string[] | null = null;
 let indexablePairSet: Set<string> | null = null;
 export async function sitemapComparePairs(): Promise<string[]> {
