@@ -33,7 +33,7 @@ export const MOUNTAINS_SEASIA3: Mountain[] = [
   { name: "Mount Popa", slug: "mount-popa", lat: 20.8700, lon: 95.2500, summitM: 1518, prominenceM: 1100, valleyM: 200, range: "Central Myanmar", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 2, aliases: ["popa", "taung-ma-gyi"], blurb: "An extinct volcano beside the cliff-top monastery of Taung Kalat, revered as the home of Myanmar's guardian spirits." },
 
   // ---- Laos ----
-  { name: "Phou Xai Lai Leng", slug: "phou-xai-lai-leng", lat: 19.2000, lon: 104.1500, summitM: 2720, prominenceM: 1600, valleyM: 700, range: "Annamite Range", country: "Laos", countryCode: "LA", alsoCountryCodes: ["VN"], continent: "Asia", tier: 1, aliases: ["phou-xailaileng"] },
+  { name: "Phou Xai Lai Leng", slug: "phou-xai-lai-leng", lat: 19.2000, lon: 104.1500, summitM: 2720, prominenceM: 1600, valleyM: 700, range: "Annamite Range", country: "Laos", countryCode: "LA", alsoCountryCodes: ["VN"], continent: "Asia", tier: 1, aliases: ["phou-xailaileng"], blurb: "The highest peak of Laos, a remote forested summit on the Annamite crest bordering Vietnam." },
   { name: "Phou Louey", slug: "phou-louey", lat: 20.2000, lon: 103.2500, summitM: 2257, prominenceM: 1200, valleyM: 800, range: "Northern Laos", country: "Laos", countryCode: "LA", continent: "Asia", tier: 1, aliases: ["nam-et-phou-louey"] },
 
   // ---- Cambodia ----

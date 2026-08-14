@@ -17,7 +17,7 @@ export const MOUNTAINS_ASIA7: Mountain[] = [
 
   // ---- Himachal Pradesh ----
   { name: "Reo Purgyil", slug: "reo-purgyil", lat: 31.9500, lon: 78.7200, summitM: 6816, prominenceM: 1922, valleyM: 2800, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["leo-pargial"] },
-  { name: "Manirang", slug: "manirang", lat: 32.0000, lon: 78.3000, summitM: 6593, prominenceM: 1500, valleyM: 2800, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
+  { name: "Manirang", slug: "manirang", lat: 32.0000, lon: 78.3000, summitM: 6593, prominenceM: 1500, valleyM: 2800, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1, blurb: "A high Himalayan peak of Himachal Pradesh, watching over the old trade route between Spiti and Kinnaur." },
   { name: "Kinnaur Kailash", slug: "kinnaur-kailash", lat: 31.5500, lon: 78.4200, summitM: 6050, prominenceM: 1400, valleyM: 2600, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Shilla", slug: "shilla", lat: 32.0000, lon: 78.4000, summitM: 6132, prominenceM: 700, valleyM: 3500, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Deo Tibba", slug: "deo-tibba", lat: 32.2000, lon: 77.5000, summitM: 6001, prominenceM: 900, valleyM: 2000, range: "Pir Panjal", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },

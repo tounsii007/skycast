@@ -31,7 +31,7 @@ export const MOUNTAINS_EU10: Mountain[] = [
   { name: "Monte Terminillo", slug: "monte-terminillo", lat: 42.4658, lon: 13.0169, summitM: 2217, prominenceM: 1226, valleyM: 700, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Cimone", slug: "monte-cimone", lat: 44.1939, lon: 10.7008, summitM: 2165, prominenceM: 1820, valleyM: 700, range: "Northern Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The highest peak of the Northern Apennines, a lone summit and weather sentinel above Emilia." },
   { name: "Corno alle Scale", slug: "corno-alle-scale", lat: 44.1289, lon: 10.8219, summitM: 1945, prominenceM: 400, valleyM: 900, range: "Northern Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
-  { name: "Monte Pollino", slug: "monte-pollino", lat: 39.8919, lon: 16.1919, summitM: 2248, prominenceM: 1610, valleyM: 900, range: "Pollino Massif", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Monte Pollino", slug: "monte-pollino", lat: 39.8919, lon: 16.1919, summitM: 2248, prominenceM: 1610, valleyM: 900, range: "Pollino Massif", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "A great peak of the Pollino massif, guardian of Italy's largest national park and its ancient loricate pines." },
 
   // ---- Volcano & Prealps ----
   { name: "Monte Amiata", slug: "monte-amiata", lat: 42.8883, lon: 11.6197, summitM: 1738, prominenceM: 1348, valleyM: 500, range: "Tuscan Antiapennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },

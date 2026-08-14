@@ -29,7 +29,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   { name: "Monte Antelao", slug: "monte-antelao", lat: 46.4547, lon: 12.2631, summitM: 3264, prominenceM: 1360, valleyM: 1000, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["antelao"] },
   { name: "Cimon della Pala", slug: "cimon-della-pala", lat: 46.2803, lon: 11.8489, summitM: 3184, prominenceM: 470, valleyM: 1400, range: "Pale di San Martino", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Punta La Marmora", slug: "punta-la-marmora", lat: 39.9931, lon: 9.3086, summitM: 1834, prominenceM: 1656, valleyM: 800, range: "Gennargentu", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["gennargentu"], blurb: "The highest peak of Sardinia, a bare stony crest at the heart of the wild Gennargentu." },
-  { name: "Grigna", slug: "grigna", lat: 45.9469, lon: 9.3847, summitM: 2410, prominenceM: 1615, valleyM: 300, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["grignone"] },
+  { name: "Grigna", slug: "grigna", lat: 45.9469, lon: 9.3847, summitM: 2410, prominenceM: 1615, valleyM: 300, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["grignone"], blurb: "A jagged limestone landmark above Lake Como, a cradle of Italian rock climbing." },
 
   // ---- Austria ----
   { name: "Hochkönig", slug: "hochkonig", lat: 47.4206, lon: 13.0631, summitM: 2941, prominenceM: 2181, valleyM: 800, range: "Berchtesgaden Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2, blurb: "The highest of the Berchtesgaden Alps, its broad summit capped by a shrinking plateau glacier." },

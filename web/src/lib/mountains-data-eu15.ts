@@ -14,7 +14,7 @@ export const MOUNTAINS_EU15: Mountain[] = [
   { name: "Vasilitsa", slug: "vasilitsa", lat: 39.9333, lon: 21.1333, summitM: 2249, prominenceM: 500, valleyM: 1200, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
 
   // ---- Central Greece ----
-  { name: "Giona", slug: "giona", lat: 38.6333, lon: 22.2833, summitM: 2510, prominenceM: 1613, valleyM: 500, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Giona", slug: "giona", lat: 38.6333, lon: 22.2833, summitM: 2510, prominenceM: 1613, valleyM: 500, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, blurb: "The highest peak of southern mainland Greece, a great limestone wall west of Parnassus." },
   { name: "Vardousia", slug: "vardousia", lat: 38.7000, lon: 22.1333, summitM: 2495, prominenceM: 1150, valleyM: 500, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Oiti", slug: "oiti", lat: 38.8167, lon: 22.2667, summitM: 2152, prominenceM: 950, valleyM: 400, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Dirfys", slug: "dirfys", lat: 38.6333, lon: 23.8500, summitM: 1743, prominenceM: 1400, valleyM: 100, range: "Euboea", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
