@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ANDES5: Mountain[] = [
   // ---- The northern Altiplano ----
-  { name: "Parinacota", slug: "parinacota", lat: -18.1700, lon: -69.1500, summitM: 6348, prominenceM: 2848, valleyM: 4400, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["BO"], continent: "South America", tier: 2, aliases: ["volcan-parinacota"] },
+  { name: "Parinacota", slug: "parinacota", lat: -18.1700, lon: -69.1500, summitM: 6348, prominenceM: 2848, valleyM: 4400, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["BO"], continent: "South America", tier: 2, aliases: ["volcan-parinacota"], blurb: "One of the twin Payachata volcanoes, a flawless cone mirrored in the lakes of the Chile–Bolivia altiplano." },
   { name: "Pomerape", slug: "pomerape", lat: -18.1300, lon: -69.1300, summitM: 6282, prominenceM: 700, valleyM: 4400, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["BO"], continent: "South America", tier: 1 },
   { name: "Guallatiri", slug: "guallatiri", lat: -18.4200, lon: -69.0900, summitM: 6071, prominenceM: 1700, valleyM: 4400, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
   { name: "Acotango", slug: "acotango", lat: -18.3800, lon: -69.0500, summitM: 6052, prominenceM: 1000, valleyM: 4400, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["BO"], continent: "South America", tier: 1 },

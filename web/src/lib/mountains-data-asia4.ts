@@ -15,7 +15,7 @@ export const MOUNTAINS_ASIA4: Mountain[] = [
   { name: "Gasherbrum V", slug: "gasherbrum-v", lat: 35.7458, lon: 76.6000, summitM: 7147, prominenceM: 640, valleyM: 5000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
 
   // ---- The Baltoro giants ----
-  { name: "Masherbrum", slug: "masherbrum", lat: 35.6408, lon: 76.3050, summitM: 7821, prominenceM: 2457, valleyM: 3300, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["k1"] },
+  { name: "Masherbrum", slug: "masherbrum", lat: 35.6408, lon: 76.3050, summitM: 7821, prominenceM: 2457, valleyM: 3300, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["k1"], blurb: "Once labelled K1, the first Karakoram giant ever surveyed, a steep and seldom-climbed fortress of ice." },
   { name: "Chogolisa", slug: "chogolisa", lat: 35.6200, lon: 76.5700, summitM: 7665, prominenceM: 1624, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["bride-peak"] },
   { name: "Baltoro Kangri", slug: "baltoro-kangri", lat: 35.5800, lon: 76.6600, summitM: 7312, prominenceM: 1200, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["golden-throne"] },
   { name: "Muztagh Tower", slug: "muztagh-tower", lat: 35.8267, lon: 76.3722, summitM: 7284, prominenceM: 1710, valleyM: 4300, range: "Karakoram", country: "Pakistan", countryCode: "PK", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },

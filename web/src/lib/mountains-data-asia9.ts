@@ -17,7 +17,7 @@ export const MOUNTAINS_ASIA9: Mountain[] = [
   { name: "Youyi Peak", slug: "youyi-peak", lat: 49.1700, lon: 87.8200, summitM: 4374, prominenceM: 2100, valleyM: 2200, range: "Altai", country: "China", countryCode: "CN", alsoCountryCodes: ["MN", "RU"], continent: "Asia", tier: 1, aliases: ["friendship-peak", "tavan-bogd"] },
 
   // ---- Sichuan: Qionglai (Siguniang) & Shaluli ----
-  { name: "Siguniang", slug: "siguniang", lat: 31.1000, lon: 102.9000, summitM: 6250, prominenceM: 2450, valleyM: 3200, range: "Qionglai", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["four-sisters-mountain"] },
+  { name: "Siguniang", slug: "siguniang", lat: 31.1000, lon: 102.9000, summitM: 6250, prominenceM: 2450, valleyM: 3200, range: "Qionglai", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["four-sisters-mountain"], blurb: "The sharp granite spire of the Four Sisters, the crowning summit of Sichuan's Qionglai Mountains." },
   { name: "Genyen", slug: "genyen", lat: 29.9000, lon: 99.9000, summitM: 6204, prominenceM: 1600, valleyM: 3800, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
   { name: "Queer Shan", slug: "queer-shan", lat: 31.8000, lon: 98.9000, summitM: 6168, prominenceM: 1600, valleyM: 4000, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["chola-shan"] },
   { name: "Zhara Lhatse", slug: "zhara-lhatse", lat: 30.5000, lon: 101.5000, summitM: 5820, prominenceM: 1600, valleyM: 3400, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["yala-shan"] },
@@ -37,6 +37,6 @@ export const MOUNTAINS_ASIA9: Mountain[] = [
   { name: "Sepu Kangri", slug: "sepu-kangri", lat: 30.9000, lon: 93.8000, summitM: 6956, prominenceM: 2260, valleyM: 4300, range: "Nyenchen Tanglha", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
 
   // ---- Yunnan: the snow mountains ----
-  { name: "Yulong Xueshan", slug: "yulong-xueshan", lat: 27.1000, lon: 100.2000, summitM: 5596, prominenceM: 2596, valleyM: 2400, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["jade-dragon-snow-mountain", "yulong"] },
+  { name: "Yulong Xueshan", slug: "yulong-xueshan", lat: 27.1000, lon: 100.2000, summitM: 5596, prominenceM: 2596, valleyM: 2400, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["jade-dragon-snow-mountain", "yulong"], blurb: "The Jade Dragon Snow Mountain above Lijiang, a glittering unclimbed ridge of thirteen peaks." },
   { name: "Haba Xueshan", slug: "haba-xueshan", lat: 27.3500, lon: 100.1000, summitM: 5396, prominenceM: 1700, valleyM: 1800, range: "Yunnan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["haba"] },
 ];

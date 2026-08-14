@@ -36,7 +36,7 @@ export const MOUNTAINS_ASIA8: Mountain[] = [
   { name: "Jieqinnalagangri", slug: "jieqinnalagangri", lat: 28.2000, lon: 90.2000, summitM: 7018, prominenceM: 700, valleyM: 4000, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
 
   // ---- Sacred peaks of the eastern plateau ----
-  { name: "Kawagarbo", slug: "kawagarbo", lat: 28.4500, lon: 98.6800, summitM: 6740, prominenceM: 2680, valleyM: 2000, range: "Meili Xueshan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["meili-xueshan", "kawadgarbo"] },
+  { name: "Kawagarbo", slug: "kawagarbo", lat: 28.4500, lon: 98.6800, summitM: 6740, prominenceM: 2680, valleyM: 2000, range: "Meili Xueshan", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["meili-xueshan", "kawadgarbo"], blurb: "A sacred, still-unclimbed pyramid in Yunnan, among the holiest peaks in Tibetan Buddhism." },
   { name: "Anyemaqen", slug: "anyemaqen", lat: 34.8000, lon: 99.4000, summitM: 6282, prominenceM: 2402, valleyM: 3700, range: "Amne Machin", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["amne-machin", "amnye-machen"] },
   { name: "Xiannairi", slug: "xiannairi", lat: 28.4000, lon: 100.3000, summitM: 6032, prominenceM: 1000, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["chenrezig", "xiannairi-yading"] },
 

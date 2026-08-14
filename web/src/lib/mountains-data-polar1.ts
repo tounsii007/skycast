@@ -20,7 +20,7 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Markham", slug: "mount-markham", lat: -82.9000, lon: 161.4000, summitM: 4350, prominenceM: 2000, valleyM: 2000, range: "Transantarctic Mountains", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
 
   // ---- Antarctica: Marie Byrd Land & the Peninsula ----
-  { name: "Mount Sidley", slug: "mount-sidley", lat: -77.0500, lon: -126.1000, summitM: 4285, prominenceM: 2517, valleyM: 2000, range: "Executive Committee Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 2 },
+  { name: "Mount Sidley", slug: "mount-sidley", lat: -77.0500, lon: -126.1000, summitM: 4285, prominenceM: 2517, valleyM: 2000, range: "Executive Committee Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 2, blurb: "The highest volcano in Antarctica, a dormant giant with a vast caldera in Marie Byrd Land." },
   { name: "Mount Berlin", slug: "mount-berlin", lat: -76.0500, lon: -136.0000, summitM: 3478, prominenceM: 1800, valleyM: 2000, range: "Flood Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
   { name: "Mount Jackson", slug: "mount-jackson-antarctica", lat: -71.3800, lon: -63.4000, summitM: 3184, prominenceM: 2000, valleyM: 500, range: "Antarctic Peninsula", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
 

@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA5: Mountain[] = [
   // ---- Rakaposhi–Haramosh massif ----
-  { name: "Rakaposhi", slug: "rakaposhi", lat: 36.1442, lon: 74.4894, summitM: 7788, prominenceM: 2818, valleyM: 1900, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2 },
+  { name: "Rakaposhi", slug: "rakaposhi", lat: 36.1442, lon: 74.4894, summitM: 7788, prominenceM: 2818, valleyM: 1900, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "Famous for rising nearly six vertical kilometres straight from the Hunza valley in one unbroken sweep." },
   { name: "Diran", slug: "diran", lat: 36.1200, lon: 74.6600, summitM: 7266, prominenceM: 1325, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Malubiting", slug: "malubiting", lat: 36.0000, lon: 74.8700, summitM: 7458, prominenceM: 2193, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Haramosh", slug: "haramosh", lat: 35.8300, lon: 74.9000, summitM: 7409, prominenceM: 2277, valleyM: 1500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
@@ -24,7 +24,7 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
   { name: "Ladyfinger Peak", slug: "ladyfinger-peak", lat: 36.3500, lon: 74.6500, summitM: 6000, prominenceM: 200, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["bublimotin"] },
 
   // ---- The Hispar Muztagh ----
-  { name: "Distaghil Sar", slug: "distaghil-sar", lat: 36.3200, lon: 75.1900, summitM: 7885, prominenceM: 2525, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2 },
+  { name: "Distaghil Sar", slug: "distaghil-sar", lat: 36.3200, lon: 75.1900, summitM: 7885, prominenceM: 2525, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "The high point of the Hispar Muztagh, a rarely attempted Karakoram giant among the world's twenty highest." },
   { name: "Kunyang Chhish", slug: "kunyang-chhish", lat: 36.2050, lon: 75.2000, summitM: 7852, prominenceM: 1765, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["khinyang-chhish"] },
   { name: "Kanjut Sar", slug: "kanjut-sar", lat: 36.1900, lon: 75.4200, summitM: 7760, prominenceM: 1690, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Trivor", slug: "trivor", lat: 36.2900, lon: 75.0800, summitM: 7577, prominenceM: 990, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },

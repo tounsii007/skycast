@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ANDES2: Mountain[] = [
   // ---- Cordillera Huayhuash ----
-  { name: "Yerupajá", slug: "yerupaja", lat: -10.2900, lon: -76.9100, summitM: 6635, prominenceM: 2841, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Yerupajá", slug: "yerupaja", lat: -10.2900, lon: -76.9100, summitM: 6635, prominenceM: 2841, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, blurb: "The sheer, fluted crown of the Cordillera Huayhuash and the second-highest peak in Peru." },
   { name: "Siula Grande", slug: "siula-grande", lat: -10.2900, lon: -76.9000, summitM: 6344, prominenceM: 750, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
   { name: "Jirishanca", slug: "jirishanca", lat: -10.2700, lon: -76.9300, summitM: 6094, prominenceM: 700, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Rasac", slug: "rasac", lat: -10.3200, lon: -76.9400, summitM: 6017, prominenceM: 600, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
@@ -24,12 +24,12 @@ export const MOUNTAINS_ANDES2: Mountain[] = [
   { name: "Colque Cruz", slug: "colque-cruz", lat: -13.7500, lon: -71.0500, summitM: 6102, prominenceM: 700, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 
   // ---- Cordillera Vilcabamba (Machu Picchu) ----
-  { name: "Salcantay", slug: "salcantay", lat: -13.3336, lon: -72.5450, summitM: 6271, prominenceM: 2541, valleyM: 3900, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["salkantay"] },
+  { name: "Salcantay", slug: "salcantay", lat: -13.3336, lon: -72.5450, summitM: 6271, prominenceM: 2541, valleyM: 3900, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["salkantay"], blurb: "The sacred snow peak of the Vilcabamba, presiding over the trekking route to Machu Picchu." },
   { name: "Pumasillo", slug: "pumasillo", lat: -13.2500, lon: -72.7000, summitM: 5991, prominenceM: 1400, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Sacsarayoc", slug: "sacsarayoc", lat: -13.3000, lon: -72.6500, summitM: 5990, prominenceM: 900, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 
   // ---- The volcanoes of Arequipa ----
-  { name: "Coropuna", slug: "coropuna", lat: -15.5200, lon: -72.6500, summitM: 6377, prominenceM: 2900, valleyM: 4200, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["nevado-coropuna"] },
+  { name: "Coropuna", slug: "coropuna", lat: -15.5200, lon: -72.6500, summitM: 6377, prominenceM: 2900, valleyM: 4200, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["nevado-coropuna"], blurb: "Peru's highest volcano, its broad summit smothered under one of the largest ice caps in the tropics." },
   { name: "Ampato", slug: "ampato", lat: -15.8200, lon: -71.8600, summitM: 6288, prominenceM: 1900, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Chachani", slug: "chachani", lat: -16.1900, lon: -71.5300, summitM: 6057, prominenceM: 1900, valleyM: 2400, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Sabancaya", slug: "sabancaya", lat: -15.7870, lon: -71.8570, summitM: 5976, prominenceM: 600, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },

@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA2: Mountain[] = [
   // ---- Annapurna Himal ----
-  { name: "Annapurna II", slug: "annapurna-ii", lat: 28.5347, lon: 84.1225, summitM: 7937, prominenceM: 2437, valleyM: 3500, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2 },
+  { name: "Annapurna II", slug: "annapurna-ii", lat: 28.5347, lon: 84.1225, summitM: 7937, prominenceM: 2437, valleyM: 3500, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, blurb: "The soaring eastern anchor of the Annapurna massif, a giant in its own right above the Marsyangdi valley." },
   { name: "Annapurna III", slug: "annapurna-iii", lat: 28.5850, lon: 83.9394, summitM: 7555, prominenceM: 703, valleyM: 3500, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
   { name: "Annapurna IV", slug: "annapurna-iv", lat: 28.5378, lon: 84.0819, summitM: 7525, prominenceM: 445, valleyM: 3500, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
   { name: "Annapurna South", slug: "annapurna-south", lat: 28.5178, lon: 83.8078, summitM: 7219, prominenceM: 775, valleyM: 3200, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["annapurna-dakshin"] },

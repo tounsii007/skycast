@@ -20,7 +20,7 @@ export const MOUNTAINS_ASIA6: Mountain[] = [
   { name: "Panwali Dwar", slug: "panwali-dwar", lat: 30.3800, lon: 79.9000, summitM: 6663, prominenceM: 450, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
 
   // ---- The high Garhwal (Chamoli / Badrinath) ----
-  { name: "Kamet", slug: "kamet", lat: 30.9200, lon: 79.5919, summitM: 7756, prominenceM: 2825, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
+  { name: "Kamet", slug: "kamet", lat: 30.9200, lon: 79.5919, summitM: 7756, prominenceM: 2825, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "A remote Himalayan giant near the Tibetan frontier, second only to Nanda Devi in India's Garhwal." },
   { name: "Mana Peak", slug: "mana-peak", lat: 30.8800, lon: 79.6200, summitM: 7272, prominenceM: 730, valleyM: 3100, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Chaukhamba", slug: "chaukhamba", lat: 30.7500, lon: 79.2800, summitM: 7138, prominenceM: 1594, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Satopanth", slug: "satopanth", lat: 30.7800, lon: 79.3000, summitM: 7075, prominenceM: 700, valleyM: 3000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
