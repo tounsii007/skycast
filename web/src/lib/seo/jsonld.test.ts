@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { jsonLdScript, webPageLd, datasetLd } from "./jsonld";
+import { jsonLdScript, webPageLd, datasetLd, breadcrumbLd } from "./jsonld";
 
 // jsonLdScript is the XSS boundary for every inline <script type="application/ld+json">
 // across the SEO pages (20+ call sites). It must escape "<" so a value (e.g. a city
@@ -86,5 +86,37 @@ describe("datasetLd", () => {
       license: "https://example.com/terms",
     }) as Record<string, unknown>;
     expect(custom.license).toBe("https://example.com/terms");
+  });
+});
+
+describe("breadcrumbLd (city → region → city tier)", () => {
+  const base = { name: "Serra", countryCode: "BR", lat: -20.13, lon: -40.31, pop: 500_000, slug: "serra" };
+  type Item = { position: number; name: string; item: string };
+  const items = (ld: object) => (ld as { itemListElement: Item[] }).itemListElement;
+
+  it("inserts the region hub as position 3 (city → 4) when the region is indexable", () => {
+    const list = items(breadcrumbLd({ ...base, region: "espirito-santo", regionName: "Espírito Santo", regionHubIndexable: true }));
+    expect(list.map((i) => i.position)).toEqual([1, 2, 3, 4]); // sequential, no gap
+    expect(list[2]).toMatchObject({ position: 3, name: "Espírito Santo", item: expect.stringContaining("/weather/brazil/espirito-santo") });
+    expect(list[3]).toMatchObject({ position: 4, name: "Serra" });
+  });
+
+  it("omits the region tier when the hub is NOT indexable (city stays position 3)", () => {
+    const list = items(breadcrumbLd({ ...base, region: "espirito-santo", regionName: "Espírito Santo", regionHubIndexable: false }));
+    expect(list).toHaveLength(3);
+    expect(list.map((i) => i.position)).toEqual([1, 2, 3]);
+    expect(list[2]).toMatchObject({ position: 3, name: "Serra" });
+    expect(JSON.stringify(list)).not.toContain("espirito-santo");
+  });
+
+  it("omits the region tier when the display name is missing, even if indexable", () => {
+    expect(items(breadcrumbLd({ ...base, region: "espirito-santo", regionHubIndexable: true }))).toHaveLength(3);
+  });
+
+  it("is unchanged for a region-less city (Home / Country / City)", () => {
+    const list = items(breadcrumbLd({ ...base }));
+    expect(list).toHaveLength(3);
+    expect(list[1].item).toContain("/country/brazil");
+    expect(list[2]).toMatchObject({ position: 3, name: "Serra" });
   });
 });

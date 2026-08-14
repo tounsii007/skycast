@@ -57,7 +57,9 @@ public class PlaceRepository {
                 rs.getString("slug"),
                 rs.getBoolean("is_shadowed"),
                 emptyToNull(rs.getString("timezone")),
-                emptyToNull(rs.getString("feature_code")));
+                emptyToNull(rs.getString("feature_code")),
+                null,   // regionName — populated only by SeoService on the /resolve path
+                null);  // regionHubIndexable — idem
     };
 
     // Radians-per-degree + great-circle distance (mirrors db/seo.ts haversine) for the
@@ -264,6 +266,26 @@ public class PlaceRepository {
         String name = rows.isEmpty() ? null : rows.get(0);
         return (name == null || name.isEmpty()) ? regionSlug : name;
     }
+
+    /** Region display name + whether its hub is INDEXABLE, in ONE round-trip — the exact gate of
+     *  {@link #regionHubPaths} (≥ minCities places AND no same-slug city collision). Feeds the
+     *  city → region breadcrumb: link the hub only when indexable, so we never point at a
+     *  noindex/unreachable region. {@code name} is null if the region is absent from `regions`. */
+    public RegionHubInfo regionHubInfo(String countryCode, String regionSlug, int minCities) {
+        return jdbc.queryForObject(
+                "SELECT (SELECT r.name FROM regions r WHERE r.country_code = ? AND r.slug = ? LIMIT 1) AS region_name,"
+                        + " (SELECT count(*) FROM places pc WHERE pc.country_code = ? AND pc.region_slug = ?) AS city_count,"
+                        + " EXISTS (SELECT 1 FROM places px WHERE px.country_code = ? AND px.slug = ?) AS slug_collision",
+                (rs, i) -> {
+                    String name = rs.getString("region_name");
+                    boolean indexable = rs.getLong("city_count") >= minCities && !rs.getBoolean("slug_collision");
+                    return new RegionHubInfo((name == null || name.isEmpty()) ? null : name, indexable);
+                },
+                countryCode, regionSlug, countryCode, regionSlug, countryCode, regionSlug);
+    }
+
+    /** {@link #regionHubInfo} result: admin1 display name (nullable) + region-hub indexability. */
+    public record RegionHubInfo(String name, boolean indexable) {}
 
     // ── Geo proximity (internal linking) ─────────────────────────────────────────
     // A cos-lat-corrected bbox window (widened once if sparse) fetched via the places_lat_lon

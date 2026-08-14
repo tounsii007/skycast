@@ -70,15 +70,18 @@ export function siteIdentityLd(): object[] {
 }
 
 export function breadcrumbLd(city: City, prefix = ""): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
-      { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(city.countryCode)}` },
-      { "@type": "ListItem", position: 3, name: city.name, item: `${SITE_URL}${prefix}${cityPath(city)}` },
-    ],
-  };
+  const items: object[] = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
+    { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(city.countryCode)}` },
+  ];
+  // Region tier — inserted ONLY when the region hub is reachable/indexable (≥10 cities, no slug
+  // collision), so the breadcrumb never links a noindex region. Mirrors the visible HTML breadcrumb
+  // in CityWeather. position stays sequential (items.length + 1) whether or not the region appears.
+  if (city.region && city.regionName && city.regionHubIndexable) {
+    items.push({ "@type": "ListItem", position: items.length + 1, name: city.regionName, item: `${SITE_URL}${prefix}/weather/${countrySlug(city.countryCode)}/${city.region}` });
+  }
+  items.push({ "@type": "ListItem", position: items.length + 1, name: city.name, item: `${SITE_URL}${prefix}${cityPath(city)}` });
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
 }
 
 export function countryBreadcrumbLd(countryCode: string, prefix = ""): object {

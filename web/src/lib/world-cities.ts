@@ -9,6 +9,14 @@ export interface City {
   /** admin1 region slug (e.g. "hesse") — only populated for the SEO world-places
    *  dataset, to disambiguate same-name cities via a 3-level URL. */
   region?: string;
+  /** admin1 region DISPLAY name (e.g. "Hesse") — populated ONLY on the /resolve country/city
+   *  path by the Java SeoService, alongside {@link regionHubIndexable}. Drives the
+   *  city → region-hub breadcrumb (Home / Country / Region / City). Absent on list-derived cities. */
+  regionName?: string;
+  /** Whether this city's region hub (/weather/<country>/<region>) is indexable — the region has
+   *  ≥10 cities and no same-slug city collision. Set only on the /resolve path. The breadcrumb
+   *  links the region hub ONLY when true, so we never point at a noindex/unreachable region. */
+  regionHubIndexable?: boolean;
   /** Canonical DB URL slug (a curated exonym for major cities, e.g. München → "munich").
    *  Present on places resolved via the Java /places tier or lib/db/seo; the pure cityPath
    *  in lib/seo/place-format prefers it over slugify(name). Absent for live-geocoded places. */
