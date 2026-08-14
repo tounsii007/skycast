@@ -33,6 +33,6 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
   { name: "Taal", slug: "taal", lat: 14.0020, lon: 120.9930, summitM: 311, prominenceM: 200, valleyM: 5, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["taal-volcano"] },
 
   // ---- Malaysia & Myanmar ----
-  { name: "Mount Tahan", slug: "mount-tahan", lat: 4.6330, lon: 102.2400, summitM: 2187, prominenceM: 1900, valleyM: 200, range: "Titiwangsa", country: "Malaysia", countryCode: "MY", continent: "Asia", tier: 1, aliases: ["gunung-tahan"] },
+  { name: "Mount Tahan", slug: "mount-tahan", lat: 4.6330, lon: 102.2400, summitM: 2187, prominenceM: 1900, valleyM: 200, range: "Titiwangsa", country: "Malaysia", countryCode: "MY", continent: "Asia", tier: 1, aliases: ["gunung-tahan"], blurb: "The highest peak of Peninsular Malaysia, deep in the ancient rainforest of Taman Negara." },
   { name: "Nat Ma Taung", slug: "nat-ma-taung", lat: 21.2170, lon: 93.9330, summitM: 3053, prominenceM: 2560, valleyM: 800, range: "Chin Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["mount-victoria-myanmar"], blurb: "Also called Mount Victoria, the highest peak of western Myanmar and a haven for rare birds." },
 ];

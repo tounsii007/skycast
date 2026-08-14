@@ -31,7 +31,7 @@ export const MOUNTAINS_CAMERICA1: Mountain[] = [
 
   // ---- El Salvador ----
   { name: "Santa Ana", slug: "santa-ana-volcano", lat: 13.8530, lon: -89.6300, summitM: 2381, prominenceM: 1700, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["ilamatepec"] },
-  { name: "San Miguel", slug: "san-miguel-volcano", lat: 13.4340, lon: -88.2690, summitM: 2130, prominenceM: 1900, valleyM: 100, range: "El Salvador", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["chaparrastique"] },
+  { name: "San Miguel", slug: "san-miguel-volcano", lat: 13.4340, lon: -88.2690, summitM: 2130, prominenceM: 1900, valleyM: 100, range: "El Salvador", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["chaparrastique"], blurb: "One of El Salvador's most active volcanoes, the perfect cone of Chaparrastique above San Miguel." },
   { name: "Izalco", slug: "izalco", lat: 13.8130, lon: -89.6330, summitM: 1950, prominenceM: 500, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1 },
 
   // ---- Island national high points ----

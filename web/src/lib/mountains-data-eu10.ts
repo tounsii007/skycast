@@ -36,7 +36,7 @@ export const MOUNTAINS_EU10: Mountain[] = [
   // ---- Volcano & Prealps ----
   { name: "Monte Amiata", slug: "monte-amiata", lat: 42.8883, lon: 11.6197, summitM: 1738, prominenceM: 1348, valleyM: 500, range: "Tuscan Antiapennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Grappa", slug: "monte-grappa", lat: 45.8722, lon: 11.8000, summitM: 1775, prominenceM: 1385, valleyM: 300, range: "Venetian Prealps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
-  { name: "Pizzo di Coca", slug: "pizzo-coca", lat: 46.0300, lon: 9.9831, summitM: 3050, prominenceM: 1878, valleyM: 900, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Pizzo di Coca", slug: "pizzo-coca", lat: 46.0300, lon: 9.9831, summitM: 3050, prominenceM: 1878, valleyM: 900, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The highest peak of the Bergamo Alps, a rocky crown above the valleys north of the city." },
   { name: "Presolana", slug: "presolana", lat: 45.9389, lon: 10.0481, summitM: 2521, prominenceM: 900, valleyM: 1200, range: "Bergamasque Prealps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Monte Legnone", slug: "monte-legnone", lat: 46.1080, lon: 9.3839, summitM: 2609, prominenceM: 1522, valleyM: 200, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Resegone", slug: "resegone", lat: 45.8622, lon: 9.4622, summitM: 1875, prominenceM: 723, valleyM: 200, range: "Bergamasque Prealps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["monte-resegone"] },

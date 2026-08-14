@@ -29,7 +29,7 @@ export const MOUNTAINS_AFR1: Mountain[] = [
 
   // ---- The Atlas & Algerian ranges ----
   { name: "M'Goun", slug: "mgoun", lat: 31.5170, lon: -6.4170, summitM: 4071, prominenceM: 1600, valleyM: 1800, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["ighil-mgoun"] },
-  { name: "Jebel Ayachi", slug: "jebel-ayachi", lat: 32.4700, lon: -4.9500, summitM: 3757, prominenceM: 1900, valleyM: 1500, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1 },
+  { name: "Jebel Ayachi", slug: "jebel-ayachi", lat: 32.4700, lon: -4.9500, summitM: 3757, prominenceM: 1900, valleyM: 1500, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, blurb: "A long, snow-crested ridge of the eastern High Atlas, once believed to be Morocco's highest mountain." },
   { name: "Lalla Khedidja", slug: "lalla-khedidja", lat: 36.4500, lon: 4.2000, summitM: 2308, prominenceM: 1600, valleyM: 400, range: "Djurdjura", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1 },
 
   // ---- The Drakensberg ----

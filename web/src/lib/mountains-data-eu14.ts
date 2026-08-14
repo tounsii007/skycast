@@ -42,5 +42,5 @@ export const MOUNTAINS_EU14: Mountain[] = [
   // ---- Canary Islands (continent Africa, like Teide) ----
   { name: "Roque de los Muchachos", slug: "roque-de-los-muchachos", lat: 28.7544, lon: -17.8810, summitM: 2426, prominenceM: 2426, valleyM: 0, range: "La Palma", country: "Spain", countryCode: "ES", continent: "Africa", tier: 2, blurb: "The high point of La Palma, its clear skies home to one of the world's great observatories." },
   { name: "Pico Viejo", slug: "pico-viejo", lat: 28.2570, lon: -16.6570, summitM: 3135, prominenceM: 300, valleyM: 2000, range: "Tenerife", country: "Spain", countryCode: "ES", continent: "Africa", tier: 1, aliases: ["montana-chahorra"] },
-  { name: "Pico de las Nieves", slug: "pico-de-las-nieves", lat: 27.9610, lon: -15.5700, summitM: 1949, prominenceM: 1949, valleyM: 0, range: "Gran Canaria", country: "Spain", countryCode: "ES", continent: "Africa", tier: 1, aliases: ["morro-de-la-agujerada"] },
+  { name: "Pico de las Nieves", slug: "pico-de-las-nieves", lat: 27.9610, lon: -15.5700, summitM: 1949, prominenceM: 1949, valleyM: 0, range: "Gran Canaria", country: "Spain", countryCode: "ES", continent: "Africa", tier: 1, aliases: ["morro-de-la-agujerada"], blurb: "The highest point of Gran Canaria, a volcanic peak with sweeping views to Teide across the sea." },
 ];

@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU3: Mountain[] = [
   // ---- Spain (mainland + islands) ----
-  { name: "Torre de Cerredo", slug: "torre-de-cerredo", lat: 43.1897, lon: -4.8517, summitM: 2650, prominenceM: 1936, valleyM: 300, range: "Picos de Europa", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
+  { name: "Torre de Cerredo", slug: "torre-de-cerredo", lat: 43.1897, lon: -4.8517, summitM: 2650, prominenceM: 1936, valleyM: 300, range: "Picos de Europa", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "The highest summit of the Picos de Europa, a limestone tower deep in northern Spain." },
   { name: "Posets", slug: "posets", lat: 42.6597, lon: 0.4283, summitM: 3375, prominenceM: 1109, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, aliases: ["pico-posets", "llardana"] },
   { name: "Peñalara", slug: "penalara", lat: 40.8506, lon: -3.9583, summitM: 2428, prominenceM: 855, valleyM: 1200, range: "Sierra de Guadarrama", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, aliases: ["penyalara"] },
   { name: "Moncayo", slug: "moncayo", lat: 41.7897, lon: -1.8367, summitM: 2314, prominenceM: 1610, valleyM: 700, range: "Sistema Ibérico", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },

@@ -18,7 +18,7 @@ export const MOUNTAINS_ANDES8: Mountain[] = [
   { name: "Galeras", slug: "galeras", lat: 1.2200, lon: -77.3600, summitM: 4276, prominenceM: 1600, valleyM: 2500, range: "Cordillera Central", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
   { name: "Nevado del Cumbal", slug: "nevado-del-cumbal", lat: 0.9500, lon: -77.8900, summitM: 4764, prominenceM: 1200, valleyM: 3000, range: "Cordillera Central", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
   { name: "Azufral", slug: "volcan-azufral", lat: 1.0800, lon: -77.7100, summitM: 4070, prominenceM: 900, valleyM: 2800, range: "Cordillera Occidental", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
-  { name: "Cerro Tatamá", slug: "cerro-tatama", lat: 5.1500, lon: -76.0300, summitM: 4200, prominenceM: 1900, valleyM: 1500, range: "Cordillera Occidental", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
+  { name: "Cerro Tatamá", slug: "cerro-tatama", lat: 5.1500, lon: -76.0300, summitM: 4200, prominenceM: 1900, valleyM: 1500, range: "Cordillera Occidental", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1, blurb: "A pristine páramo summit of Colombia's western Andes, one of the few never touched by grazing." },
   { name: "Pan de Azúcar", slug: "pan-de-azucar", lat: 6.4400, lon: -72.2900, summitM: 5100, prominenceM: 500, valleyM: 3000, range: "Sierra Nevada del Cocuy", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
 
   // ---- Venezuela: Sierra Nevada de Mérida ----

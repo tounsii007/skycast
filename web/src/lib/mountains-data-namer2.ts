@@ -28,7 +28,7 @@ export const MOUNTAINS_NAMER2: Mountain[] = [
   { name: "Mount Andromeda", slug: "mount-andromeda", lat: 52.1600, lon: -117.2400, summitM: 3450, prominenceM: 400, valleyM: 1900, range: "Canadian Rockies", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
 
   // ---- The Selkirks & Purcells ----
-  { name: "Mount Sir Sandford", slug: "mount-sir-sandford", lat: 51.6500, lon: -117.9200, summitM: 3519, prominenceM: 1800, valleyM: 800, range: "Selkirk Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
+  { name: "Mount Sir Sandford", slug: "mount-sir-sandford", lat: 51.6500, lon: -117.9200, summitM: 3519, prominenceM: 1800, valleyM: 800, range: "Selkirk Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1, blurb: "The highest peak of the Selkirk Mountains, a remote glaciated summit in the wilds of British Columbia." },
   { name: "Bugaboo Spire", slug: "bugaboo-spire", lat: 50.7500, lon: -116.7300, summitM: 3204, prominenceM: 500, valleyM: 1400, range: "Purcell Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
 
   // ---- The Coast Mountains ----
