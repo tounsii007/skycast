@@ -18,7 +18,7 @@ export const MOUNTAINS_MIDEAST1: Mountain[] = [
 
   // ---- The north-western volcanoes ----
   { name: "Sabalan", slug: "sabalan", lat: 38.3000, lon: 47.8300, summitM: 4811, prominenceM: 3296, valleyM: 1500, range: "Sabalan", country: "Iran", countryCode: "IR", continent: "Asia", tier: 2, aliases: ["savalan"], blurb: "A dormant Iranian volcano cradling a jewel-like crater lake, long revered in local tradition." },
-  { name: "Sahand", slug: "sahand", lat: 37.7500, lon: 46.4300, summitM: 3707, prominenceM: 2000, valleyM: 1400, range: "Sahand", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
+  { name: "Sahand", slug: "sahand", lat: 37.7500, lon: 46.4300, summitM: 3707, prominenceM: 2000, valleyM: 1400, range: "Sahand", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, blurb: "A broad dormant volcano near Tabriz, its many peaks and meadows crowning northwestern Iran." },
 
   // ---- The Zagros ----
   { name: "Dena", slug: "dena", lat: 30.9000, lon: 51.4400, summitM: 4409, prominenceM: 2100, valleyM: 1500, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, aliases: ["qash-mastan"], blurb: "The highest massif of the Zagros, a long snowbound ridge running through the heart of Iran." },
@@ -29,8 +29,8 @@ export const MOUNTAINS_MIDEAST1: Mountain[] = [
   // ---- The eastern & south-eastern ranges ----
   { name: "Hazaran", slug: "hazaran", lat: 29.4200, lon: 57.3000, summitM: 4501, prominenceM: 2400, valleyM: 1800, range: "Kerman", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, blurb: "The highest peak of southeastern Iran, a snow-dusted crown above the deserts of Kerman." },
   { name: "Lalehzar", slug: "lalehzar", lat: 29.5000, lon: 56.8000, summitM: 4374, prominenceM: 1400, valleyM: 1800, range: "Kerman", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
-  { name: "Shirkuh", slug: "shirkuh", lat: 31.6300, lon: 54.0500, summitM: 4075, prominenceM: 2000, valleyM: 1500, range: "Central Iran", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
+  { name: "Shirkuh", slug: "shirkuh", lat: 31.6300, lon: 54.0500, summitM: 4075, prominenceM: 2000, valleyM: 1500, range: "Central Iran", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, blurb: "The highest peak near Yazd, a snow-streaked massif looming over the deserts of central Iran." },
   { name: "Karkas", slug: "karkas", lat: 33.4600, lon: 51.7000, summitM: 3899, prominenceM: 1700, valleyM: 1600, range: "Central Iran", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
-  { name: "Taftan", slug: "taftan", lat: 28.6000, lon: 61.1300, summitM: 4050, prominenceM: 2000, valleyM: 1500, range: "Baluchestan", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
+  { name: "Taftan", slug: "taftan", lat: 28.6000, lon: 61.1300, summitM: 4050, prominenceM: 2000, valleyM: 1500, range: "Baluchestan", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, blurb: "A remote, fuming volcano on the deserts of southeastern Iran, near the Pakistani border." },
   { name: "Binalud", slug: "binalud", lat: 36.5000, lon: 58.9000, summitM: 3211, prominenceM: 1600, valleyM: 1200, range: "Binalud", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
 ];

@@ -30,8 +30,8 @@ export const MOUNTAINS_ANDES2: Mountain[] = [
 
   // ---- The volcanoes of Arequipa ----
   { name: "Coropuna", slug: "coropuna", lat: -15.5200, lon: -72.6500, summitM: 6377, prominenceM: 2900, valleyM: 4200, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["nevado-coropuna"], blurb: "Peru's highest volcano, its broad summit smothered under one of the largest ice caps in the tropics." },
-  { name: "Ampato", slug: "ampato", lat: -15.8200, lon: -71.8600, summitM: 6288, prominenceM: 1900, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
-  { name: "Chachani", slug: "chachani", lat: -16.1900, lon: -71.5300, summitM: 6057, prominenceM: 1900, valleyM: 2400, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Ampato", slug: "ampato", lat: -15.8200, lon: -71.8600, summitM: 6288, prominenceM: 1900, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "The Peruvian volcano where the frozen Inca girl known as Juanita, the Ice Maiden, was found near its summit." },
+  { name: "Chachani", slug: "chachani", lat: -16.1900, lon: -71.5300, summitM: 6057, prominenceM: 1900, valleyM: 2400, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "A towering volcano above Arequipa, counted among the most accessible six-thousanders in the world." },
   { name: "Sabancaya", slug: "sabancaya", lat: -15.7870, lon: -71.8570, summitM: 5976, prominenceM: 600, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Hualca Hualca", slug: "hualca-hualca", lat: -15.7200, lon: -71.8700, summitM: 6025, prominenceM: 1300, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 

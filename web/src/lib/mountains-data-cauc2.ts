@@ -28,7 +28,7 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
 
   // ---- Chersky Range & Transbaikal ----
   { name: "Peak BAM", slug: "peak-bam", lat: 56.1700, lon: 117.7500, summitM: 3072, prominenceM: 1300, valleyM: 900, range: "Kodar", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["pik-bam"] },
-  { name: "Gora Pobeda", slug: "gora-pobeda", lat: 65.2000, lon: 146.0000, summitM: 3003, prominenceM: 2000, valleyM: 700, range: "Chersky Range", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
+  { name: "Gora Pobeda", slug: "gora-pobeda", lat: 65.2000, lon: 146.0000, summitM: 3003, prominenceM: 2000, valleyM: 700, range: "Chersky Range", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "The highest peak of the Chersky Range, in the frozen heart of northeastern Siberia." },
 
   // ---- The Urals ----
   { name: "Narodnaya", slug: "narodnaya", lat: 65.0300, lon: 60.1100, summitM: 1895, prominenceM: 1772, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, aliases: ["gora-narodnaya"] },

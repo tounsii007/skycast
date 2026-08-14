@@ -20,7 +20,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   { name: "Mount Timpanogos", slug: "mount-timpanogos", lat: 40.3908, lon: -111.6461, summitM: 3582, prominenceM: 1745, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "A beloved landmark of the Wasatch above Utah Valley, second only to Mount Nebo in the range." },
   { name: "Mount Nebo", slug: "mount-nebo-utah", lat: 39.8221, lon: -111.7600, summitM: 3636, prominenceM: 1096, valleyM: 1500, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Lone Peak", slug: "lone-peak", lat: 40.5024, lon: -111.7580, summitM: 3427, prominenceM: 800, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
-  { name: "Mount Peale", slug: "mount-peale", lat: 38.4380, lon: -109.2290, summitM: 4123, prominenceM: 1943, valleyM: 1500, range: "La Sal Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Peale", slug: "mount-peale", lat: 38.4380, lon: -109.2290, summitM: 4123, prominenceM: 1943, valleyM: 1500, range: "La Sal Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest peak of the La Sal Mountains, a snowy island of summits above the red desert near Moab." },
 
   // ---- More Colorado 14ers ----
   { name: "Mount Evans", slug: "mount-evans", lat: 39.5883, lon: -105.6438, summitM: 4348, prominenceM: 750, valleyM: 2400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["mount-blue-sky"] },

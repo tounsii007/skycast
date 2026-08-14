@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_TURKEY1: Mountain[] = [
   // ---- Central & Western Taurus ----
-  { name: "Medetsiz", slug: "medetsiz", lat: 37.4020, lon: 34.6250, summitM: 3524, prominenceM: 2000, valleyM: 700, range: "Bolkar Mountains", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["bolkar", "mount-medetsiz"] },
+  { name: "Medetsiz", slug: "medetsiz", lat: 37.4020, lon: 34.6250, summitM: 3524, prominenceM: 2000, valleyM: 700, range: "Bolkar Mountains", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["bolkar", "mount-medetsiz"], blurb: "The highest summit of the Bolkar Mountains, a stony crown of the central Taurus." },
   { name: "Dedegöl", slug: "dedegol", lat: 37.5500, lon: 31.3500, summitM: 2992, prominenceM: 1700, valleyM: 900, range: "Western Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["dedegol-dagi"] },
   { name: "Barla", slug: "barla", lat: 38.0500, lon: 30.6500, summitM: 2799, prominenceM: 1500, valleyM: 900, range: "Western Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["barla-dagi"] },
   { name: "Akdağ", slug: "akdag-lycia", lat: 36.5000, lon: 29.5500, summitM: 3016, prominenceM: 2200, valleyM: 200, range: "Lycian Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["lycian-akdag", "akdagi"], blurb: "The White Mountain of the Lycian Taurus, its snowy crest rising over Türkiye's turquoise coast." },

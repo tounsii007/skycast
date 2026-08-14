@@ -18,7 +18,7 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
   { name: "Raung", slug: "raung", lat: -8.1250, lon: 114.0420, summitM: 3332, prominenceM: 3000, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-raung"], blurb: "One of Java's most active volcanoes, its summit gouged by a vast, smoking caldera." },
 
   // ---- Sumatra, Sumbawa, Krakatoa ----
-  { name: "Leuser", slug: "leuser", lat: 3.7500, lon: 97.1550, summitM: 3466, prominenceM: 2000, valleyM: 800, range: "Barisan Mountains", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-leuser"] },
+  { name: "Leuser", slug: "leuser", lat: 3.7500, lon: 97.1550, summitM: 3466, prominenceM: 2000, valleyM: 800, range: "Barisan Mountains", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-leuser"], blurb: "The peak that names Sumatra's great Leuser rainforest, a last refuge of wild orangutans." },
   { name: "Tambora", slug: "tambora", lat: -8.2500, lon: 118.0000, summitM: 2850, prominenceM: 2850, valleyM: 100, range: "Sumbawa", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, blurb: "The volcano whose 1815 eruption, the largest in recorded history, chilled the whole world into a year without a summer." },
   { name: "Krakatoa", slug: "krakatoa", lat: -6.1020, lon: 105.4230, summitM: 813, prominenceM: 813, valleyM: 0, range: "Sunda Strait", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 2, aliases: ["anak-krakatau", "krakatau"], blurb: "The volcano whose cataclysmic 1883 eruption was heard around the world and reshaped the Sunda Strait." },
 

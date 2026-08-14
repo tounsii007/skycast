@@ -16,7 +16,7 @@ export const MOUNTAINS_CHINA1: Mountain[] = [
   { name: "Song Shan", slug: "song-shan", lat: 34.4900, lon: 113.0300, summitM: 1492, prominenceM: 900, valleyM: 200, range: "Henan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-song", "shaolin-mountain"] },
 
   // ---- Sacred Buddhist & Taoist mountains ----
-  { name: "Wutai Shan", slug: "wutai-shan", lat: 39.0500, lon: 113.5500, summitM: 3061, prominenceM: 2000, valleyM: 1000, range: "Shanxi", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-wutai", "beitai-ding"] },
+  { name: "Wutai Shan", slug: "wutai-shan", lat: 39.0500, lon: 113.5500, summitM: 3061, prominenceM: 2000, valleyM: 1000, range: "Shanxi", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-wutai", "beitai-ding"], blurb: "One of China's four sacred Buddhist mountains, a temple-crowned plateau and the roof of North China." },
   { name: "Jiuhua Shan", slug: "jiuhua-shan", lat: 30.4800, lon: 117.8000, summitM: 1342, prominenceM: 800, valleyM: 100, range: "Anhui", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-jiuhua"] },
   { name: "Wudang Shan", slug: "wudang-shan", lat: 32.4000, lon: 111.0000, summitM: 1612, prominenceM: 1000, valleyM: 300, range: "Hubei", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-wudang", "tianzhu-peak"] },
 

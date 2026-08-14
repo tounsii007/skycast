@@ -27,7 +27,7 @@ export const MOUNTAINS_JAPAN1: Mountain[] = [
 
   // ---- The active volcanoes ----
   { name: "Asama", slug: "asama", lat: 36.4061, lon: 138.5231, summitM: 2568, prominenceM: 900, valleyM: 1000, range: "Honshu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["mount-asama"] },
-  { name: "Chokai", slug: "chokai", lat: 39.0990, lon: 140.0490, summitM: 2236, prominenceM: 2000, valleyM: 100, range: "Dewa", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["mount-chokai"] },
+  { name: "Chokai", slug: "chokai", lat: 39.0990, lon: 140.0490, summitM: 2236, prominenceM: 2000, valleyM: 100, range: "Dewa", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["mount-chokai"], blurb: "A graceful volcano rising from the Sea of Japan coast, revered as the Fuji of the Dewa country." },
   { name: "Sakurajima", slug: "sakurajima", lat: 31.5800, lon: 130.6570, summitM: 1117, prominenceM: 1117, valleyM: 5, range: "Kyushu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
   { name: "Kirishima", slug: "kirishima", lat: 31.9340, lon: 130.8620, summitM: 1700, prominenceM: 900, valleyM: 300, range: "Kyushu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["karakuni-dake"] },
 

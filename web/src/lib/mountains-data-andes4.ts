@@ -37,5 +37,5 @@ export const MOUNTAINS_ANDES4: Mountain[] = [
 
   // ---- Tierra del Fuego ----
   { name: "Monte Sarmiento", slug: "monte-sarmiento", lat: -54.4500, lon: -70.8300, summitM: 2246, prominenceM: 2145, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, blurb: "A dazzling ice pyramid in Tierra del Fuego, the peak that awed Darwin from the deck of the Beagle." },
-  { name: "Monte Darwin", slug: "monte-darwin", lat: -54.7000, lon: -69.2000, summitM: 2488, prominenceM: 2000, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
+  { name: "Monte Darwin", slug: "monte-darwin", lat: -54.7000, lon: -69.2000, summitM: 2488, prominenceM: 2000, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 1, blurb: "A glaciated peak of Tierra del Fuego named for Charles Darwin, high in the cordillera that also bears his name." },
 ];

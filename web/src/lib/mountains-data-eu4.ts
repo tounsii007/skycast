@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU4: Mountain[] = [
   // ---- Greece ----
-  { name: "Smolikas", slug: "smolikas", lat: 40.0872, lon: 20.9161, summitM: 2637, prominenceM: 2035, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
+  { name: "Smolikas", slug: "smolikas", lat: 40.0872, lon: 20.9161, summitM: 2637, prominenceM: 2035, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, blurb: "The second-highest mountain in Greece, a vast Pindus peak sheltering an alpine Dragon Lake." },
   { name: "Mount Parnassus", slug: "parnassus", lat: 38.5356, lon: 22.6206, summitM: 2457, prominenceM: 1519, valleyM: 800, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["parnassos", "liakoura"], blurb: "The mountain of Apollo and the Muses, rising above the ancient sanctuary of Delphi." },
   { name: "Psiloritis", slug: "psiloritis", lat: 35.2281, lon: 24.7728, summitM: 2456, prominenceM: 2456, valleyM: 400, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["mount-ida-crete", "timios-stavros"], blurb: "The highest peak of Crete, where legend cradled the infant Zeus in the Idaean Cave." },
   { name: "Taygetus", slug: "taygetus", lat: 37.0764, lon: 22.3583, summitM: 2407, prominenceM: 2344, valleyM: 400, range: "Taygetus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["taygetos", "profitis-ilias"], blurb: "The highest peak of the Peloponnese, a rugged ridge that has watched over Sparta since antiquity." },
@@ -43,7 +43,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Bobotov Kuk", slug: "bobotov-kuk", lat: 43.1231, lon: 19.0311, summitM: 2523, prominenceM: 1521, valleyM: 700, range: "Durmitor", country: "Montenegro", countryCode: "ME", continent: "Europe", tier: 2, blurb: "The rocky crown of Montenegro's Durmitor, one of the country's highest and most striking peaks." },
 
   // ---- Albania ----
-  { name: "Maja Jezerce", slug: "maja-jezerce", lat: 42.4344, lon: 19.8006, summitM: 2694, prominenceM: 2036, valleyM: 700, range: "Accursed Mountains (Prokletije)", country: "Albania", countryCode: "AL", continent: "Europe", tier: 1, aliases: ["jezerca"] },
+  { name: "Maja Jezerce", slug: "maja-jezerce", lat: 42.4344, lon: 19.8006, summitM: 2694, prominenceM: 2036, valleyM: 700, range: "Accursed Mountains (Prokletije)", country: "Albania", countryCode: "AL", continent: "Europe", tier: 1, aliases: ["jezerca"], blurb: "The highest peak of the Accursed Mountains, a rugged crown above the glacial lakes of the Albanian Alps." },
 
   // ---- North Macedonia ----
   { name: "Titov Vrv", slug: "titov-vrv", lat: 42.0006, lon: 20.8331, summitM: 2748, prominenceM: 1666, valleyM: 900, range: "Sar Mountains", country: "North Macedonia", countryCode: "MK", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["titov-vrh"], blurb: "The rooftop of North Macedonia, set high on the grassy ridges of the Šar Mountains." },
