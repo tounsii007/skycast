@@ -336,6 +336,55 @@ const PT_CITIES = ["lisbon", "porto", "braga", "coimbra", "amadora", "almada", "
   "aveiro", "guimaraes", "viseu", "leiria", "evora", "queluz", "cascais", "sintra",
   "matosinhos", "vila-nova-de-gaia", "barreiro", "loures", "odivelas", "viana-do-castelo",
   "portimao"];
+// Greek MAINLAND/major cities — the Greek ISLANDS (rodos, kos, corfu, mykonos, naxos, paros,
+// fira, chania, irakleio, zakynthos) already live in DE_HOLIDAY as destinations, so they're
+// omitted here. One spelling per city (larissa, not larisa). resolve-guarded.
+const GR_CITIES = ["athens", "thessaloniki", "patras", "piraeus", "larissa", "volos", "ioannina",
+  "kavala", "chalkida", "serres", "katerini", "kalamata", "trikala", "lamia", "komotini",
+  "alexandroupoli", "xanthi", "agrinio", "drama", "veria", "kozani", "karditsa"];
+// Canadian cities — sun-holiday market (Caribbean/Mexico + the Med/island set). Unambiguous
+// bare slugs (quebec-city, not quebec; victoria/london/hamilton dropped — shadowed by bigger
+// same-name cities). resolve-guarded.
+const CA_CITIES = ["toronto", "montreal", "vancouver", "calgary", "edmonton", "ottawa", "winnipeg",
+  "quebec-city", "mississauga", "brampton", "surrey", "laval", "halifax", "saskatoon", "regina",
+  "kelowna", "sherbrooke", "barrie", "guelph", "kitchener", "gatineau", "burnaby", "markham",
+  "vaughan", "oakville"];
+// Austrian cities — big Med/island holiday market (Balearics, Greece, Turkey, Egypt, Croatia).
+const AT_CITIES = ["vienna", "graz", "linz", "salzburg", "innsbruck", "klagenfurt", "villach",
+  "wels", "sankt-polten", "dornbirn", "wiener-neustadt", "steyr", "feldkirch", "bregenz",
+  "leonding", "klosterneuburg", "krems"];
+// Russian cities — Med/Red-Sea/island holiday flows (Turkey, Egypt, Greece, Cyprus, UAE) +
+// domestic Sochi. Bare slugs resolve to the (largest) Russian city (moscow, saint-petersburg …).
+const RU_CITIES = ["moscow", "saint-petersburg", "novosibirsk", "yekaterinburg", "kazan",
+  "nizhny-novgorod", "chelyabinsk", "samara", "omsk", "rostov-on-don", "ufa", "krasnoyarsk",
+  "voronezh", "perm", "volgograd", "krasnodar", "sochi", "kaliningrad"];
+// Polish cities — huge charter-holiday market (Balearics, Canaries, Greece, Turkey, Egypt).
+const PL_CITIES = ["warsaw", "krakow", "lodz", "wroclaw", "poznan", "gdansk", "szczecin",
+  "bydgoszcz", "lublin", "katowice", "bialystok", "gdynia", "czestochowa", "radom", "torun",
+  "sosnowiec", "kielce", "gliwice"];
+// Liechtenstein — tiny; only the primary (vaduz) is in the top set, the rest are resolve-guarded
+// away, but listing them documents intent and is 404-safe.
+const LI_CITIES = ["vaduz", "schaan", "triesen", "balzers", "eschen"];
+// Luxembourg — small; luxembourg (city, the primary) drives most pairs, rest resolve-guarded.
+const LU_CITIES = ["luxembourg", "esch-sur-alzette", "differdange", "dudelange", "ettelbruck"];
+// Irish cities — strong Med/Canaries/Algarve holiday market. Unambiguous bare slugs.
+const IE_CITIES = ["dublin", "cork", "limerick", "galway", "waterford", "drogheda", "dundalk",
+  "swords", "bray", "navan", "kilkenny", "ennis", "tralee", "carlow", "naas", "sligo", "wexford",
+  "athlone", "letterkenny", "mullingar"];
+// Swedish cities — big Med/Canaries/Greece/Turkey charter market. One spelling per city
+// (gothenburg, not goteborg). ASCII DB slugs; resolve-guarded.
+const SE_CITIES = ["stockholm", "gothenburg", "malmo", "uppsala", "vasteras", "orebro", "linkoping",
+  "helsingborg", "jonkoping", "norrkoping", "lund", "umea", "gavle", "boras", "sodertalje",
+  "eskilstuna", "halmstad", "vaxjo", "karlstad"];
+// Australian cities — compared with the island/beach set (SE-Asia, Pacific + the Med list).
+// perth resolves to the AU city (largest of the name); newcastle omitted (shadowed by UK).
+const AU_CITIES = ["sydney", "melbourne", "brisbane", "perth", "adelaide", "gold-coast", "canberra",
+  "wollongong", "hobart", "geelong", "townsville", "cairns", "darwin", "toowoomba", "ballarat",
+  "bendigo", "launceston", "sunshine-coast"];
+// New Zealand cities — Pacific/island + Med holiday set. hamilton omitted (shadowed by CA).
+const NZ_CITIES = ["auckland", "wellington", "christchurch", "tauranga", "napier", "dunedin",
+  "palmerston-north", "nelson", "rotorua", "whangarei", "invercargill", "new-plymouth",
+  "queenstown"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
@@ -346,6 +395,17 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [ES_CITIES, DE_HOLIDAY],
   [DK_CITIES, DE_HOLIDAY],
   [PT_CITIES, DE_HOLIDAY],
+  [GR_CITIES, DE_HOLIDAY],
+  [CA_CITIES, DE_HOLIDAY],
+  [AT_CITIES, DE_HOLIDAY],
+  [RU_CITIES, DE_HOLIDAY],
+  [PL_CITIES, DE_HOLIDAY],
+  [LI_CITIES, DE_HOLIDAY],
+  [LU_CITIES, DE_HOLIDAY],
+  [IE_CITIES, DE_HOLIDAY],
+  [SE_CITIES, DE_HOLIDAY],
+  [AU_CITIES, DE_HOLIDAY],
+  [NZ_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [UK_CITIES, DE_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
