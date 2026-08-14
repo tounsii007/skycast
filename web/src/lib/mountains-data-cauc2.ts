@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_CAUC2: Mountain[] = [
   // ---- Kamchatka ----
-  { name: "Klyuchevskaya Sopka", slug: "klyuchevskaya-sopka", lat: 56.0560, lon: 160.6420, summitM: 4750, prominenceM: 4649, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 2, aliases: ["klyuchevskaya", "kliuchevskoi"] },
+  { name: "Klyuchevskaya Sopka", slug: "klyuchevskaya-sopka", lat: 56.0560, lon: 160.6420, summitM: 4750, prominenceM: 4649, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 2, aliases: ["klyuchevskaya", "kliuchevskoi"], blurb: "Eurasia's highest active volcano, a steep, smoking cone at the fiery heart of Kamchatka." },
   { name: "Kamen", slug: "kamen", lat: 56.0200, lon: 160.6000, summitM: 4585, prominenceM: 800, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
   { name: "Ushkovsky", slug: "ushkovsky", lat: 56.1100, lon: 160.4700, summitM: 3943, prominenceM: 700, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
   { name: "Tolbachik", slug: "tolbachik", lat: 55.8300, lon: 160.3300, summitM: 3682, prominenceM: 1600, valleyM: 500, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["plosky-tolbachik"] },

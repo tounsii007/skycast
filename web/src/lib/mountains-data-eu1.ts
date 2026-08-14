@@ -39,7 +39,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   { name: "Ötscher", slug: "otscher", lat: 47.8608, lon: 15.2036, summitM: 1893, prominenceM: 1218, valleyM: 600, range: "Northern Limestone Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["oetscher"] },
 
   // ---- Switzerland ----
-  { name: "Finsteraarhorn", slug: "finsteraarhorn", lat: 46.5372, lon: 8.1161, summitM: 4274, prominenceM: 2280, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2 },
+  { name: "Finsteraarhorn", slug: "finsteraarhorn", lat: 46.5372, lon: 8.1161, summitM: 4274, prominenceM: 2280, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A dark, elegant pyramid of rock, it reigns over the Bernese Alps as their highest point." },
   { name: "Aletschhorn", slug: "aletschhorn", lat: 46.4647, lon: 8.0186, summitM: 4194, prominenceM: 1015, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Grand Combin", slug: "grand-combin", lat: 45.9411, lon: 7.2992, summitM: 4314, prominenceM: 1517, valleyM: 1500, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Tödi", slug: "todi", lat: 46.8117, lon: 8.9169, summitM: 3614, prominenceM: 1570, valleyM: 700, range: "Glarus Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["toedi"] },

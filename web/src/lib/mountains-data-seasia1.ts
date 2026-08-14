@@ -27,7 +27,7 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
   { name: "Puncak Trikora", slug: "trikora", lat: -4.2500, lon: 138.6800, summitM: 4750, prominenceM: 1200, valleyM: 2500, range: "Maoke Mountains", country: "Indonesia", countryCode: "ID", continent: "Oceania", tier: 1, aliases: ["mount-trikora"] },
 
   // ---- The Philippines ----
-  { name: "Mayon", slug: "mayon", lat: 13.2570, lon: 123.6850, summitM: 2463, prominenceM: 2447, valleyM: 100, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 2, aliases: ["mount-mayon"] },
+  { name: "Mayon", slug: "mayon", lat: 13.2570, lon: 123.6850, summitM: 2463, prominenceM: 2447, valleyM: 100, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 2, aliases: ["mount-mayon"], blurb: "Prized for the most symmetrical cone on Earth, this restless volcano lifts straight out of the Luzon plains." },
   { name: "Kanlaon", slug: "kanlaon", lat: 10.4120, lon: 123.1320, summitM: 2465, prominenceM: 2435, valleyM: 500, range: "Negros", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["kanla-on"] },
   { name: "Pinatubo", slug: "pinatubo", lat: 15.1430, lon: 120.3490, summitM: 1486, prominenceM: 700, valleyM: 200, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["mount-pinatubo"] },
   { name: "Taal", slug: "taal", lat: 14.0020, lon: 120.9930, summitM: 311, prominenceM: 200, valleyM: 5, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["taal-volcano"] },

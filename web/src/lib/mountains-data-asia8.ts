@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA8: Mountain[] = [
   // ---- Far-western Tibet: the sacred peaks ----
-  { name: "Mount Kailash", slug: "mount-kailash", lat: 31.0672, lon: 81.3119, summitM: 6638, prominenceM: 1319, valleyM: 4600, range: "Kailas Range", country: "China", countryCode: "CN", continent: "Asia", tier: 3, aliases: ["kailash", "kang-rinpoche", "gang-rinpoche"] },
+  { name: "Mount Kailash", slug: "mount-kailash", lat: 31.0672, lon: 81.3119, summitM: 6638, prominenceM: 1319, valleyM: 4600, range: "Kailas Range", country: "China", countryCode: "CN", continent: "Asia", tier: 3, aliases: ["kailash", "kang-rinpoche", "gang-rinpoche"], blurb: "Sacred to four faiths and never once climbed, this pyramidal Tibetan peak is circled on foot by pilgrims from across Asia." },
   { name: "Gurla Mandhata", slug: "gurla-mandhata", lat: 30.4400, lon: 81.3000, summitM: 7694, prominenceM: 2788, valleyM: 4600, range: "Nalakankar", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["naimonanyi"] },
 
   // ---- The eastern Himalaya syntaxis ----
