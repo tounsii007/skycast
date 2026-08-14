@@ -19,6 +19,13 @@ export interface AdGate {
   position?: string;
   /** Premium users never see ads. Defaults to false. */
   isPremium?: boolean;
+  /**
+   * Page-level monetizability (see AdsAllowedContext). A THIN long-tail page
+   * (below the index/value gate) passes `false` so no ad renders on it, even
+   * when ads are globally enabled — the "monetize only what we index" rule.
+   * Defaults to allowed (undefined → not thin).
+   */
+  adsAllowed?: boolean;
 }
 
 /**
@@ -32,6 +39,10 @@ export interface AdGate {
 export function shouldShowAds(gate: AdGate = {}): boolean {
   // 1. Premium users: never (forward-compatible — see usePremium()).
   if (gate.isPremium) return false;
+
+  // 1b. Thin long-tail pages opt out of ads entirely (AdSense low-value-content
+  //     policy). Only an EXPLICIT false suppresses — undefined stays allowed.
+  if (gate.adsAllowed === false) return false;
 
   // 2. Master switch (NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED).
   if (!ADS_ENABLED) return false;
