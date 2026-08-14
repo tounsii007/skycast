@@ -229,7 +229,9 @@ export async function comparePairSlugs(): Promise<string[]> {
 // an unambiguous slug (santa-cruz-de-tenerife, rodos, arrecife). A runtime
 // resolveCityLoose() guard drops any slug that ever falls out of the dataset, so
 // the set can never emit a 404 URL. These feed the /compare-picks sitemap.
-const DE_CITIES = ["berlin", "hamburg", "munich", "koln", "dusseldorf", "stuttgart"];
+const DE_CITIES = ["berlin", "hamburg", "munich", "koln", "dusseldorf", "stuttgart",
+  "frankfurt-am-main", "bremen", "bonn", "freiburg", "leipzig", "dresden", "rostock",
+  "kassel", "hannover", "nurnberg", "essen", "dortmund", "mannheim", "wiesbaden", "munster"];
 const DE_HOLIDAY = [
   "palma", "ibiza", "antalya", "alanya", "side", "bodrum", "marmaris", "kemer", "fethiye",
   "hurghada", "sharm-el-sheikh", "marsa-alam", "dahab", "agadir", "marrakesh",
@@ -238,6 +240,10 @@ const DE_HOLIDAY = [
   "rodos", "kos", "corfu", "chania", "irakleio", "zakynthos", "mykonos", "naxos", "paros",
   "dubrovnik", "split", "zadar", "rovinj", "rimini", "budva", "kotor", "varna",
   "paphos", "larnaca", "protaras", "westerland", "norderney",
+  // Menorca (mahon), Fuerteventura (puerto-del-rosario), Gran Canaria (las-palmas),
+  // Formentera, Santorini (fira), Bali (denpasar) + big-metro destinations Germans compare
+  // against (Miami, Geneva). Unambiguous, 200-verified; the resolve-guard drops any miss.
+  "mahon", "puerto-del-rosario", "las-palmas", "formentera", "fira", "denpasar", "miami", "geneva",
 ];
 const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh"];
 const UK_HOLIDAY = [
