@@ -28,7 +28,7 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
   { name: "Turgen", slug: "turgen", lat: 49.8000, lon: 91.0000, summitM: 3965, prominenceM: 1200, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["turgen-uul"] },
   { name: "Tsengel Khairkhan", slug: "tsengel-khairkhan", lat: 48.9500, lon: 89.1000, summitM: 3943, prominenceM: 1300, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["tsengel-khairkhan-uul"] },
   { name: "Baatar Khairkhan", slug: "baatar-khairkhan", lat: 46.6500, lon: 92.3000, summitM: 3984, prominenceM: 1600, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["baatar-khairkhan-uul"] },
-  { name: "Ikh Bogd", slug: "ikh-bogd", lat: 45.0000, lon: 100.3500, summitM: 3957, prominenceM: 2300, valleyM: 1600, range: "Gobi-Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["ikh-bogd-uul"] },
+  { name: "Ikh Bogd", slug: "ikh-bogd", lat: 45.0000, lon: 100.3500, summitM: 3957, prominenceM: 2300, valleyM: 1600, range: "Gobi-Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["ikh-bogd-uul"], blurb: "The highest peak of the Gobi Altai, standing over the desert steppe of southern Mongolia." },
 
   // ---- Russian Altai ----
   { name: "Maashei-Bashi", slug: "maashei-bashi", lat: 50.0800, lon: 87.7500, summitM: 4177, prominenceM: 900, valleyM: 1600, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["mashey-bashi", "maashey"] },

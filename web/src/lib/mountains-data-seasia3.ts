@@ -28,7 +28,7 @@ export const MOUNTAINS_SEASIA3: Mountain[] = [
 
   // ---- Myanmar ----
   { name: "Gamlang Razi", slug: "gamlang-razi", lat: 28.1500, lon: 97.3500, summitM: 5870, prominenceM: 1200, valleyM: 1500, range: "Hkakabo Range", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["gamlang"] },
-  { name: "Saramati", slug: "saramati", lat: 25.7300, lon: 95.0300, summitM: 3826, prominenceM: 2500, valleyM: 800, range: "Naga Hills", country: "Myanmar", countryCode: "MM", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1, aliases: ["mount-saramati"] },
+  { name: "Saramati", slug: "saramati", lat: 25.7300, lon: 95.0300, summitM: 3826, prominenceM: 2500, valleyM: 800, range: "Naga Hills", country: "Myanmar", countryCode: "MM", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1, aliases: ["mount-saramati"], blurb: "The high point of the Naga Hills, a forested summit on the border of India and Myanmar." },
   { name: "Loi Leng", slug: "loi-leng", lat: 22.2500, lon: 98.0000, summitM: 2673, prominenceM: 1500, valleyM: 900, range: "Shan Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["loi-pangnao"] },
   { name: "Mount Popa", slug: "mount-popa", lat: 20.8700, lon: 95.2500, summitM: 1518, prominenceM: 1100, valleyM: 200, range: "Central Myanmar", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 2, aliases: ["popa", "taung-ma-gyi"], blurb: "An extinct volcano beside the cliff-top monastery of Taung Kalat, revered as the home of Myanmar's guardian spirits." },
 

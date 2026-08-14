@@ -26,7 +26,7 @@ export const MOUNTAINS_NAMER1: Mountain[] = [
   { name: "Volcán Tequila", slug: "volcan-tequila", lat: 20.7900, lon: -103.8400, summitM: 2920, prominenceM: 1200, valleyM: 1200, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1 },
 
   // ---- The southern & northern sierras ----
-  { name: "Tacaná", slug: "tacana", lat: 15.1320, lon: -92.1090, summitM: 4060, prominenceM: 2480, valleyM: 1000, range: "Sierra Madre de Chiapas", country: "Mexico", countryCode: "MX", alsoCountryCodes: ["GT"], continent: "North America", tier: 1 },
+  { name: "Tacaná", slug: "tacana", lat: 15.1320, lon: -92.1090, summitM: 4060, prominenceM: 2480, valleyM: 1000, range: "Sierra Madre de Chiapas", country: "Mexico", countryCode: "MX", alsoCountryCodes: ["GT"], continent: "North America", tier: 1, blurb: "An active volcano straddling the Mexico–Guatemala border, the second-highest in Central America." },
   { name: "Cerro El Potosí", slug: "cerro-el-potosi", lat: 24.8700, lon: -100.2300, summitM: 3700, prominenceM: 1800, valleyM: 1800, range: "Sierra Madre Oriental", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1 },
   { name: "Cerro Peña Nevada", slug: "cerro-pena-nevada", lat: 23.7900, lon: -99.8500, summitM: 3540, prominenceM: 2000, valleyM: 1500, range: "Sierra Madre Oriental", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1 },
   { name: "Cerro Mohinora", slug: "cerro-mohinora", lat: 25.9600, lon: -107.0500, summitM: 3300, prominenceM: 1600, valleyM: 2000, range: "Sierra Madre Occidental", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1 },

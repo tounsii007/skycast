@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_INDIA1: Mountain[] = [
   // ---- Western Ghats & South India ----
-  { name: "Anamudi", slug: "anamudi", lat: 10.1700, lon: 77.0600, summitM: 2695, prominenceM: 2479, valleyM: 500, range: "Western Ghats", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["ana-mudi"] },
+  { name: "Anamudi", slug: "anamudi", lat: 10.1700, lon: 77.0600, summitM: 2695, prominenceM: 2479, valleyM: 500, range: "Western Ghats", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["ana-mudi"], blurb: "The highest peak in South India, rising over the tea hills of Munnar in the Western Ghats." },
   { name: "Meesapulimala", slug: "meesapulimala", lat: 10.1600, lon: 77.2200, summitM: 2640, prominenceM: 700, valleyM: 500, range: "Western Ghats", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["meesapuli"] },
   { name: "Doddabetta", slug: "doddabetta", lat: 11.4000, lon: 76.7400, summitM: 2637, prominenceM: 1400, valleyM: 800, range: "Nilgiri Hills", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["dodabetta"] },
   { name: "Mukurthi", slug: "mukurthi", lat: 11.3700, lon: 76.5300, summitM: 2554, prominenceM: 600, valleyM: 800, range: "Nilgiri Hills", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["mukurthi-peak"] },

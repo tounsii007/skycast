@@ -13,7 +13,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_CAMERICA1: Mountain[] = [
   // ---- Guatemala ----
-  { name: "Volcán de Agua", slug: "volcan-de-agua", lat: 14.4650, lon: -90.7430, summitM: 3760, prominenceM: 2552, valleyM: 1500, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1, aliases: ["volcan-agua"] },
+  { name: "Volcán de Agua", slug: "volcan-de-agua", lat: 14.4650, lon: -90.7430, summitM: 3760, prominenceM: 2552, valleyM: 1500, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1, aliases: ["volcan-agua"], blurb: "The Volcano of Water above Antigua, whose 1541 mudflow swept away Guatemala's first capital." },
   { name: "Volcán Atitlán", slug: "volcan-atitlan", lat: 14.5830, lon: -91.1860, summitM: 3535, prominenceM: 1700, valleyM: 1560, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1 },
 
   // ---- Nicaragua ----

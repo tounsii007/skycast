@@ -18,7 +18,7 @@ export const MOUNTAINS_AFR2: Mountain[] = [
   { name: "Angour", slug: "angour", lat: 31.2100, lon: -7.7800, summitM: 3616, prominenceM: 600, valleyM: 2600, range: "High Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jbel-angour", "oukaimeden-angour"] },
 
   // ---- Morocco — Anti-Atlas & Middle Atlas & Rif ----
-  { name: "Jbel Siroua", slug: "jbel-siroua", lat: 30.8500, lon: -7.6000, summitM: 3305, prominenceM: 2200, valleyM: 1500, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["sirwa", "jbel-sirwa"] },
+  { name: "Jbel Siroua", slug: "jbel-siroua", lat: 30.8500, lon: -7.6000, summitM: 3305, prominenceM: 2200, valleyM: 1500, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["sirwa", "jbel-sirwa"], blurb: "A volcanic massif bridging the High Atlas and Anti-Atlas, rising above Morocco's saffron villages." },
   { name: "Jbel Saghro", slug: "jbel-saghro", lat: 31.1500, lon: -5.9000, summitM: 2712, prominenceM: 1300, valleyM: 1200, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["amalou-n-mansour", "jebel-saghro"] },
   { name: "Jbel Aklim", slug: "jbel-aklim", lat: 30.3000, lon: -8.3000, summitM: 2531, prominenceM: 1300, valleyM: 1000, range: "Anti-Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["jebel-aklim"] },
   { name: "Jbel Bou Naceur", slug: "jbel-bou-naceur", lat: 33.2500, lon: -4.0800, summitM: 3340, prominenceM: 1700, valleyM: 1300, range: "Middle Atlas", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["bou-naceur"] },

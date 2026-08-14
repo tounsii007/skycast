@@ -27,7 +27,7 @@ export const MOUNTAINS_MIDEAST1: Mountain[] = [
   { name: "Kuh-e Bul", slug: "kuh-e-bul", lat: 30.7000, lon: 52.0000, summitM: 4135, prominenceM: 1300, valleyM: 1800, range: "Zagros", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
 
   // ---- The eastern & south-eastern ranges ----
-  { name: "Hazaran", slug: "hazaran", lat: 29.4200, lon: 57.3000, summitM: 4501, prominenceM: 2400, valleyM: 1800, range: "Kerman", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
+  { name: "Hazaran", slug: "hazaran", lat: 29.4200, lon: 57.3000, summitM: 4501, prominenceM: 2400, valleyM: 1800, range: "Kerman", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1, blurb: "The highest peak of southeastern Iran, a snow-dusted crown above the deserts of Kerman." },
   { name: "Lalehzar", slug: "lalehzar", lat: 29.5000, lon: 56.8000, summitM: 4374, prominenceM: 1400, valleyM: 1800, range: "Kerman", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Shirkuh", slug: "shirkuh", lat: 31.6300, lon: 54.0500, summitM: 4075, prominenceM: 2000, valleyM: 1500, range: "Central Iran", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
   { name: "Karkas", slug: "karkas", lat: 33.4600, lon: 51.7000, summitM: 3899, prominenceM: 1700, valleyM: 1600, range: "Central Iran", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },

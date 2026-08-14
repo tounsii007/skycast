@@ -28,11 +28,11 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
 
   // ---- The Philippines ----
   { name: "Mayon", slug: "mayon", lat: 13.2570, lon: 123.6850, summitM: 2463, prominenceM: 2447, valleyM: 100, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 2, aliases: ["mount-mayon"], blurb: "Prized for the most symmetrical cone on Earth, this restless volcano lifts straight out of the Luzon plains." },
-  { name: "Kanlaon", slug: "kanlaon", lat: 10.4120, lon: 123.1320, summitM: 2465, prominenceM: 2435, valleyM: 500, range: "Negros", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["kanla-on"] },
+  { name: "Kanlaon", slug: "kanlaon", lat: 10.4120, lon: 123.1320, summitM: 2465, prominenceM: 2435, valleyM: 500, range: "Negros", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["kanla-on"], blurb: "The most active volcano of the central Philippines and the highest point of Negros island." },
   { name: "Pinatubo", slug: "pinatubo", lat: 15.1430, lon: 120.3490, summitM: 1486, prominenceM: 700, valleyM: 200, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["mount-pinatubo"] },
   { name: "Taal", slug: "taal", lat: 14.0020, lon: 120.9930, summitM: 311, prominenceM: 200, valleyM: 5, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 1, aliases: ["taal-volcano"] },
 
   // ---- Malaysia & Myanmar ----
   { name: "Mount Tahan", slug: "mount-tahan", lat: 4.6330, lon: 102.2400, summitM: 2187, prominenceM: 1900, valleyM: 200, range: "Titiwangsa", country: "Malaysia", countryCode: "MY", continent: "Asia", tier: 1, aliases: ["gunung-tahan"] },
-  { name: "Nat Ma Taung", slug: "nat-ma-taung", lat: 21.2170, lon: 93.9330, summitM: 3053, prominenceM: 2560, valleyM: 800, range: "Chin Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["mount-victoria-myanmar"] },
+  { name: "Nat Ma Taung", slug: "nat-ma-taung", lat: 21.2170, lon: 93.9330, summitM: 3053, prominenceM: 2560, valleyM: 800, range: "Chin Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["mount-victoria-myanmar"], blurb: "Also called Mount Victoria, the highest peak of western Myanmar and a haven for rare birds." },
 ];

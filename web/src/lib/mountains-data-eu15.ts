@@ -37,6 +37,6 @@ export const MOUNTAINS_EU15: Mountain[] = [
   { name: "Mount Athos", slug: "mount-athos", lat: 40.1572, lon: 24.3269, summitM: 2033, prominenceM: 2012, valleyM: 0, range: "Chalkidiki", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["athos", "agion-oros"], blurb: "The Holy Mountain of Orthodox Christianity, a monastic peninsula crowned by a marble pyramid over the Aegean." },
 
   // ---- Crete ----
-  { name: "Pachnes", slug: "pachnes", lat: 35.3000, lon: 24.0170, summitM: 2453, prominenceM: 2453, valleyM: 300, range: "Lefka Ori", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["lefka-ori", "white-mountains-crete"] },
+  { name: "Pachnes", slug: "pachnes", lat: 35.3000, lon: 24.0170, summitM: 2453, prominenceM: 2453, valleyM: 300, range: "Lefka Ori", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["lefka-ori", "white-mountains-crete"], blurb: "A high, snow-streaked summit of Crete's White Mountains, second only to Psiloritis." },
   { name: "Dikti", slug: "dikti", lat: 35.1000, lon: 25.4833, summitM: 2148, prominenceM: 1600, valleyM: 800, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["spathi"] },
 ];
