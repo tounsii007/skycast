@@ -7,6 +7,7 @@ import { slugify } from "@/lib/slug";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Building2, Umbrella, Snowflake, ArrowUp, ArrowDown, Droplets } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedBlurb } from "@/lib/travel-blurbs";
@@ -39,16 +40,16 @@ function scoreColor(s: number): string {
   return "#ef4444";
 }
 
-// `lang` (optional): passed by the localized /<lang>/travel-weather route — used for the localized
-// destination-link prefixes below. Labels use the provider's t(), which SSRs in English and
-// re-localizes on the client from the per-locale seed (invisible: the client re-renders before
-// paint). Previously the labels forced route-language SSR via a static per-locale table (tFor), but
-// that table IS the ~1.6 MB all-languages bundle — now served server-side + seeded per page — so
-// this trades route-language SSR of the heading/tab labels for dropping that table from the JS.
+// `lang` (optional): passed by the localized /<lang>/travel-weather route. When set, labels render
+// in the route language at SSR via the RouteDictProvider's seeded dict (useRouteDict) — the same
+// per-locale seed the layout ships as hydration data, so there is NO all-languages table in the
+// client bundle and no SEO regression. Without `lang` (the un-prefixed route) labels follow the
+// app locale via loc.t. `code` drives the localized destination-link prefixes below.
 export function ExploreSection({ lang }: { lang?: string } = {}) {
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
-  const tr = loc.t;
+  const tr = lang ? tRoute : loc.t;
   // Locale prefix for the destination links: /best-time-to-visit has localized twins only for the
   // SEO languages, so prefix only for those (never leak a language cluster to the English twin).
   const linkLang = (SEO_LANGS as readonly string[]).includes(code) ? code : "en";

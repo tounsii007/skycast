@@ -8,6 +8,7 @@ import { useDestinationBriefs } from "@/lib/hooks";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale, localeTag } from "@/lib/i18n";
+import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
@@ -243,18 +244,17 @@ const CAT_ICON_CLASS: Record<Cat, string> = {
   industrial: "text-[#9fb2d0]",
 };
 
-// `lang` (optional): the localized /<lang>/travel-weather route passes it — used for the localized
-// link prefixes (`code`) and stable per-locale number/date formatting (`tag`, kept lang-based so
-// figures never reformat across hydration). Labels use the provider's t(), which SSRs in English
-// and re-localizes on the client from the per-locale seed. The labels previously forced
-// route-language SSR via a static per-locale table (tFor); that table IS the ~1.6 MB all-languages
-// bundle — now served server-side + seeded per page — so this trades route-language SSR of the tab/
-// filter labels for dropping that table from the JS (the client re-localizes them before paint).
+// `lang` (optional): the localized /<lang>/travel-weather route passes it. When set, the tab bar and
+// region/distance filter labels render in the route language at SSR via the RouteDictProvider's
+// seeded dict (useRouteDict) — the same per-locale seed the layout ships as hydration data, so there
+// is NO all-languages table in the client bundle and no SEO regression. `code` drives the localized
+// link prefixes; `tag` stays lang-based so figures never reformat across hydration.
 export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const { units, setPlace, place, toggleFavorite, isFavorite } = useLocation();
   const loc = useLocale();
+  const tRoute = useRouteDict();
   const code = lang ?? loc.code;
-  const t = loc.t;
+  const t = lang ? tRoute : loc.t;
   const tag = lang ? localeTag(lang) : loc.tag;
   const router = useRouter();
   // Destination cards stay an interactive picker (click loads the place on the home dashboard) but
