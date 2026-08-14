@@ -315,7 +315,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const travel: string[] = [];
   const climSeen = new Set<string>();
   for (const c of editorialCities) {
-    const s = citySlug(c);
+    // Use the DB CANONICAL slug (curated exonym, e.g. München → "munich"), NOT slugify(name)
+    // ("munchen"). Mirrors cityPath()/pollen/flood-risk so these editorial verticals (climate,
+    // climate-risk, climate-change, best-time) list the exact URL the page canonicalises to,
+    // instead of a self-canonical duplicate under the native-name slug (the DACH-city dup bug).
+    const s = c.slug && c.slug.length ? c.slug : citySlug(c);
     if (climSeen.has(s)) continue;
     climSeen.add(s);
     climate.push(`/climate/${s}`);
