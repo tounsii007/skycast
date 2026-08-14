@@ -40,7 +40,7 @@ export const MOUNTAINS_EU14: Mountain[] = [
   { name: "Puig de Massanella", slug: "puig-de-massanella", lat: 39.8160, lon: 2.8680, summitM: 1364, prominenceM: 300, valleyM: 500, range: "Serra de Tramuntana", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
 
   // ---- Canary Islands (continent Africa, like Teide) ----
-  { name: "Roque de los Muchachos", slug: "roque-de-los-muchachos", lat: 28.7544, lon: -17.8810, summitM: 2426, prominenceM: 2426, valleyM: 0, range: "La Palma", country: "Spain", countryCode: "ES", continent: "Africa", tier: 2 },
+  { name: "Roque de los Muchachos", slug: "roque-de-los-muchachos", lat: 28.7544, lon: -17.8810, summitM: 2426, prominenceM: 2426, valleyM: 0, range: "La Palma", country: "Spain", countryCode: "ES", continent: "Africa", tier: 2, blurb: "The high point of La Palma, its clear skies home to one of the world's great observatories." },
   { name: "Pico Viejo", slug: "pico-viejo", lat: 28.2570, lon: -16.6570, summitM: 3135, prominenceM: 300, valleyM: 2000, range: "Tenerife", country: "Spain", countryCode: "ES", continent: "Africa", tier: 1, aliases: ["montana-chahorra"] },
   { name: "Pico de las Nieves", slug: "pico-de-las-nieves", lat: 27.9610, lon: -15.5700, summitM: 1949, prominenceM: 1949, valleyM: 0, range: "Gran Canaria", country: "Spain", countryCode: "ES", continent: "Africa", tier: 1, aliases: ["morro-de-la-agujerada"] },
 ];

@@ -19,7 +19,7 @@ export const MOUNTAINS_ANDES2: Mountain[] = [
   { name: "Carnicero", slug: "carnicero", lat: -10.3300, lon: -76.8800, summitM: 5960, prominenceM: 500, valleyM: 4200, range: "Cordillera Huayhuash", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 
   // ---- Cordillera Vilcanota (Cusco) ----
-  { name: "Ausangate", slug: "ausangate", lat: -13.7900, lon: -71.2300, summitM: 6384, prominenceM: 2094, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 2 },
+  { name: "Ausangate", slug: "ausangate", lat: -13.7900, lon: -71.2300, summitM: 6384, prominenceM: 2094, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, blurb: "The highest peak above Cusco, a revered Apu ringed by the turquoise lakes of the Vilcanota." },
   { name: "Callangate", slug: "callangate", lat: -13.7000, lon: -71.1500, summitM: 6110, prominenceM: 800, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Colque Cruz", slug: "colque-cruz", lat: -13.7500, lon: -71.0500, summitM: 6102, prominenceM: 700, valleyM: 4000, range: "Cordillera Vilcanota", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 

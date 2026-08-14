@@ -31,7 +31,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   { name: "Sandia Crest", slug: "sandia-crest", lat: 35.2075, lon: -106.4480, summitM: 3255, prominenceM: 1300, valleyM: 1600, range: "Sandia Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Lemmon", slug: "mount-lemmon", lat: 32.4425, lon: -110.7880, summitM: 2792, prominenceM: 1600, valleyM: 800, range: "Santa Catalina Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Sierra Blanca Peak", slug: "sierra-blanca-peak", lat: 33.3744, lon: -105.8090, summitM: 3652, prominenceM: 1800, valleyM: 2000, range: "Sacramento Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["sierra-blanca-new-mexico"] },
-  { name: "Telescope Peak", slug: "telescope-peak", lat: 36.1697, lon: -117.0890, summitM: 3366, prominenceM: 1900, valleyM: -85, range: "Panamint Range", country: "United States", countryCode: "US", continent: "North America", tier: 2 },
+  { name: "Telescope Peak", slug: "telescope-peak", lat: 36.1697, lon: -117.0890, summitM: 3366, prominenceM: 1900, valleyM: -85, range: "Panamint Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "The high point above Death Valley, its Panamint crest gazing from the lowest ground in North America." },
 
   // ---- Oregon Cascade volcanoes ----
   { name: "Mount McLoughlin", slug: "mount-mcloughlin", lat: 42.4453, lon: -122.3150, summitM: 2894, prominenceM: 1200, valleyM: 1400, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },

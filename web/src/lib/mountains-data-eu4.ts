@@ -12,7 +12,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
   // ---- Greece ----
   { name: "Smolikas", slug: "smolikas", lat: 40.0872, lon: 20.9161, summitM: 2637, prominenceM: 2035, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Mount Parnassus", slug: "parnassus", lat: 38.5356, lon: 22.6206, summitM: 2457, prominenceM: 1519, valleyM: 800, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["parnassos", "liakoura"] },
-  { name: "Psiloritis", slug: "psiloritis", lat: 35.2281, lon: 24.7728, summitM: 2456, prominenceM: 2456, valleyM: 400, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["mount-ida-crete", "timios-stavros"] },
+  { name: "Psiloritis", slug: "psiloritis", lat: 35.2281, lon: 24.7728, summitM: 2456, prominenceM: 2456, valleyM: 400, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["mount-ida-crete", "timios-stavros"], blurb: "The highest peak of Crete, where legend cradled the infant Zeus in the Idaean Cave." },
   { name: "Taygetus", slug: "taygetus", lat: 37.0764, lon: 22.3583, summitM: 2407, prominenceM: 2344, valleyM: 400, range: "Taygetus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["taygetos", "profitis-ilias"] },
 
   // ---- Bulgaria ----

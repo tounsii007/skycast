@@ -28,7 +28,7 @@ export const MOUNTAINS_ANDES5: Mountain[] = [
   { name: "Tupungatito", slug: "tupungatito", lat: -33.4000, lon: -69.8000, summitM: 5682, prominenceM: 500, valleyM: 1500, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
 
   // ---- The Lake District cones ----
-  { name: "Lanín", slug: "lanin", lat: -39.6360, lon: -71.5000, summitM: 3776, prominenceM: 2340, valleyM: 900, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 2, aliases: ["volcan-lanin"] },
+  { name: "Lanín", slug: "lanin", lat: -39.6360, lon: -71.5000, summitM: 3776, prominenceM: 2340, valleyM: 900, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 2, aliases: ["volcan-lanin"], blurb: "A near-perfect ice-clad cone on the Chile–Argentina frontier, held sacred by the Mapuche." },
   { name: "Antuco", slug: "antuco", lat: -37.4060, lon: -71.3490, summitM: 2979, prominenceM: 1200, valleyM: 1000, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
   { name: "Calbuco", slug: "calbuco", lat: -41.3300, lon: -72.6100, summitM: 2003, prominenceM: 1500, valleyM: 100, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
   { name: "Copahue", slug: "volcan-copahue", lat: -37.8500, lon: -71.1700, summitM: 2997, prominenceM: 900, valleyM: 1400, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1 },

@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU7: Mountain[] = [
   // ---- Russia (Caucasus, European side) ----
-  { name: "Dykh-Tau", slug: "dykh-tau", lat: 43.0525, lon: 43.1283, summitM: 5205, prominenceM: 2002, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 2, aliases: ["dykhtau"] },
+  { name: "Dykh-Tau", slug: "dykh-tau", lat: 43.0525, lon: 43.1283, summitM: 5205, prominenceM: 2002, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 2, aliases: ["dykhtau"], blurb: "The second-highest peak of the Caucasus and of Russia, a steep black wall of rock and ice." },
   { name: "Koshtantau", slug: "koshtantau", lat: 43.0561, lon: 43.2172, summitM: 5152, prominenceM: 822, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1 },
 
   // ---- Switzerland / Italy (Monte Rosa & Pennine 4000ers) ----

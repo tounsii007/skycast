@@ -13,7 +13,7 @@ export const MOUNTAINS_ANDES4: Mountain[] = [
   // ---- The highest of Patagonia ----
   { name: "Monte San Valentín", slug: "monte-san-valentin", lat: -46.5900, lon: -73.3300, summitM: 4058, prominenceM: 3696, valleyM: 300, range: "Northern Patagonian Icefield", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, aliases: ["san-valentin"], blurb: "The highest summit in Patagonia, a storm-lashed dome rising from the Northern Patagonian Ice Field." },
   { name: "Volcán Lautaro", slug: "volcan-lautaro", lat: -49.0200, lon: -73.5500, summitM: 3607, prominenceM: 2418, valleyM: 300, range: "Southern Patagonian Icefield", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
-  { name: "Cerro San Lorenzo", slug: "cerro-san-lorenzo", lat: -47.5900, lon: -72.3000, summitM: 3706, prominenceM: 2200, valleyM: 400, range: "Patagonian Andes", country: "Argentina", countryCode: "AR", alsoCountryCodes: ["CL"], continent: "South America", tier: 2, aliases: ["monte-san-lorenzo", "cochrane"] },
+  { name: "Cerro San Lorenzo", slug: "cerro-san-lorenzo", lat: -47.5900, lon: -72.3000, summitM: 3706, prominenceM: 2200, valleyM: 400, range: "Patagonian Andes", country: "Argentina", countryCode: "AR", alsoCountryCodes: ["CL"], continent: "South America", tier: 2, aliases: ["monte-san-lorenzo", "cochrane"], blurb: "A storm-wracked Patagonian giant, second in height only to San Valentín along the southern Andes." },
   { name: "Monte Tronador", slug: "monte-tronador", lat: -41.1550, lon: -71.8830, summitM: 3491, prominenceM: 1780, valleyM: 800, range: "Patagonian Andes", country: "Argentina", countryCode: "AR", alsoCountryCodes: ["CL"], continent: "South America", tier: 2, aliases: ["tronador"] },
 
   // ---- The Southern Patagonian Icefield ----
@@ -31,11 +31,11 @@ export const MOUNTAINS_ANDES4: Mountain[] = [
   { name: "Cerro Huemul", slug: "cerro-huemul", lat: -49.2800, lon: -72.9000, summitM: 2677, prominenceM: 900, valleyM: 400, range: "Southern Patagonian Andes", country: "Argentina", countryCode: "AR", continent: "South America", tier: 1 },
 
   // ---- Torres del Paine ----
-  { name: "Cerro Paine Grande", slug: "cerro-paine-grande", lat: -51.0000, lon: -73.1000, summitM: 2884, prominenceM: 2408, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 2 },
+  { name: "Cerro Paine Grande", slug: "cerro-paine-grande", lat: -51.0000, lon: -73.1000, summitM: 2884, prominenceM: 2408, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, blurb: "The snow-crowned high point of the Torres del Paine, presiding over Patagonia's most famous skyline." },
   { name: "Torres del Paine", slug: "torres-del-paine", lat: -50.9420, lon: -73.0000, summitM: 2500, prominenceM: 600, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, aliases: ["torre-central-paine"] },
   { name: "Cuernos del Paine", slug: "cuernos-del-paine", lat: -50.9600, lon: -72.9800, summitM: 2600, prominenceM: 500, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
 
   // ---- Tierra del Fuego ----
-  { name: "Monte Sarmiento", slug: "monte-sarmiento", lat: -54.4500, lon: -70.8300, summitM: 2246, prominenceM: 2145, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 2 },
+  { name: "Monte Sarmiento", slug: "monte-sarmiento", lat: -54.4500, lon: -70.8300, summitM: 2246, prominenceM: 2145, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, blurb: "A dazzling ice pyramid in Tierra del Fuego, the peak that awed Darwin from the deck of the Beagle." },
   { name: "Monte Darwin", slug: "monte-darwin", lat: -54.7000, lon: -69.2000, summitM: 2488, prominenceM: 2000, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
 ];

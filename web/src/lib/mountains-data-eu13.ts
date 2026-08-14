@@ -35,5 +35,5 @@ export const MOUNTAINS_EU13: Mountain[] = [
   { name: "Møysalen", slug: "moysalen", lat: 68.5500, lon: 15.4170, summitM: 1262, prominenceM: 1262, valleyM: 0, range: "Vesterålen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["moeysalen"] },
 
   // ---- Jan Mayen (territory SJ) ----
-  { name: "Beerenberg", slug: "beerenberg", lat: 71.0830, lon: -8.1670, summitM: 2277, prominenceM: 2277, valleyM: 0, range: "Jan Mayen", country: "Jan Mayen", countryCode: "SJ", continent: "Europe", tier: 2 },
+  { name: "Beerenberg", slug: "beerenberg", lat: 71.0830, lon: -8.1670, summitM: 2277, prominenceM: 2277, valleyM: 0, range: "Jan Mayen", country: "Jan Mayen", countryCode: "SJ", continent: "Europe", tier: 2, blurb: "The world's northernmost active volcano, a glacier-draped cone on the lonely Arctic island of Jan Mayen." },
 ];

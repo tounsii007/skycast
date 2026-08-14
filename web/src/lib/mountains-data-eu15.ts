@@ -34,7 +34,7 @@ export const MOUNTAINS_EU15: Mountain[] = [
   { name: "Vermio", slug: "vermio", lat: 40.5333, lon: 22.1500, summitM: 2052, prominenceM: 1300, valleyM: 500, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Pieria", slug: "pieria", lat: 40.2833, lon: 22.2000, summitM: 2190, prominenceM: 1200, valleyM: 400, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["pierian-mountains"] },
   { name: "Pangaion", slug: "pangaion", lat: 40.9333, lon: 24.0833, summitM: 1956, prominenceM: 1500, valleyM: 100, range: "Macedonia", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["pangaion-hills"] },
-  { name: "Mount Athos", slug: "mount-athos", lat: 40.1572, lon: 24.3269, summitM: 2033, prominenceM: 2012, valleyM: 0, range: "Chalkidiki", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["athos", "agion-oros"] },
+  { name: "Mount Athos", slug: "mount-athos", lat: 40.1572, lon: 24.3269, summitM: 2033, prominenceM: 2012, valleyM: 0, range: "Chalkidiki", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["athos", "agion-oros"], blurb: "The Holy Mountain of Orthodox Christianity, a monastic peninsula crowned by a marble pyramid over the Aegean." },
 
   // ---- Crete ----
   { name: "Pachnes", slug: "pachnes", lat: 35.3000, lon: 24.0170, summitM: 2453, prominenceM: 2453, valleyM: 300, range: "Lefka Ori", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["lefka-ori", "white-mountains-crete"] },

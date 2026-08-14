@@ -32,7 +32,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   { name: "Grigna", slug: "grigna", lat: 45.9469, lon: 9.3847, summitM: 2410, prominenceM: 1615, valleyM: 300, range: "Bergamasque Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["grignone"] },
 
   // ---- Austria ----
-  { name: "Hochkönig", slug: "hochkonig", lat: 47.4206, lon: 13.0631, summitM: 2941, prominenceM: 2181, valleyM: 800, range: "Berchtesgaden Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2 },
+  { name: "Hochkönig", slug: "hochkonig", lat: 47.4206, lon: 13.0631, summitM: 2941, prominenceM: 2181, valleyM: 800, range: "Berchtesgaden Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2, blurb: "The highest of the Berchtesgaden Alps, its broad summit capped by a shrinking plateau glacier." },
   { name: "Kitzsteinhorn", slug: "kitzsteinhorn", lat: 47.1889, lon: 12.6875, summitM: 3203, valleyM: 760, range: "Hohe Tauern", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2 },
   { name: "Grosser Möseler", slug: "grosser-moseler", lat: 47.0306, lon: 11.8792, summitM: 3480, prominenceM: 807, valleyM: 1100, range: "Zillertal Alps", country: "Austria", countryCode: "AT", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1, aliases: ["grosser-moeseler"] },
   { name: "Schneeberg", slug: "schneeberg-austria", lat: 47.7672, lon: 15.8078, summitM: 2076, prominenceM: 1330, valleyM: 580, range: "Northern Limestone Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1 },

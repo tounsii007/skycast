@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA12: Mountain[] = [
   // ---- Bhutan ----
-  { name: "Jomolhari", slug: "jomolhari", lat: 27.8272, lon: 89.2703, summitM: 7326, prominenceM: 2077, valleyM: 4000, range: "Himalaya", country: "Bhutan", countryCode: "BT", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["chomolhari"] },
+  { name: "Jomolhari", slug: "jomolhari", lat: 27.8272, lon: 89.2703, summitM: 7326, prominenceM: 2077, valleyM: 4000, range: "Himalaya", country: "Bhutan", countryCode: "BT", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["chomolhari"], blurb: "A holy Himalayan peak on the Bhutan–Tibet border, revered as the bride of Kangchenjunga." },
   { name: "Masang Gang", slug: "masang-gang", lat: 28.0600, lon: 90.1500, summitM: 7194, prominenceM: 1300, valleyM: 3800, range: "Himalaya", country: "Bhutan", countryCode: "BT", continent: "Asia", tier: 1 },
   { name: "Jitchu Drake", slug: "jitchu-drake", lat: 27.9000, lon: 89.3000, summitM: 6714, prominenceM: 700, valleyM: 4000, range: "Himalaya", country: "Bhutan", countryCode: "BT", continent: "Asia", tier: 1 },
   { name: "Tserim Kang", slug: "tserim-kang", lat: 27.9500, lon: 89.3200, summitM: 7024, prominenceM: 700, valleyM: 4000, range: "Himalaya", country: "Bhutan", countryCode: "BT", continent: "Asia", tier: 1 },
