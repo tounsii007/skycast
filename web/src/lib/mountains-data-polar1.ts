@@ -16,7 +16,7 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Craddock", slug: "mount-craddock", lat: -78.6500, lon: -85.2000, summitM: 4368, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
 
   // ---- Antarctica: the Transantarctic Mountains ----
-  { name: "Mount Kirkpatrick", slug: "mount-kirkpatrick", lat: -84.3300, lon: 166.4000, summitM: 4528, prominenceM: 2600, valleyM: 2000, range: "Queen Alexandra Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
+  { name: "Mount Kirkpatrick", slug: "mount-kirkpatrick", lat: -84.3300, lon: 166.4000, summitM: 4528, prominenceM: 2600, valleyM: 2000, range: "Queen Alexandra Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "The highest peak of the Transantarctic Mountains, a stark summit near the great polar plateau." },
   { name: "Mount Markham", slug: "mount-markham", lat: -82.9000, lon: 161.4000, summitM: 4350, prominenceM: 2000, valleyM: 2000, range: "Transantarctic Mountains", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
 
   // ---- Antarctica: Marie Byrd Land & the Peninsula ----
@@ -30,10 +30,10 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
 
   // ---- Alaska ----
   { name: "Mount Hunter", slug: "mount-hunter", lat: 62.9500, lon: -151.0900, summitM: 4442, prominenceM: 1500, valleyM: 700, range: "Alaska Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["begguya"] },
-  { name: "Mount Marcus Baker", slug: "mount-marcus-baker", lat: 61.4340, lon: -147.7500, summitM: 4016, prominenceM: 3000, valleyM: 500, range: "Chugach Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Marcus Baker", slug: "mount-marcus-baker", lat: 61.4340, lon: -147.7500, summitM: 4016, prominenceM: 3000, valleyM: 500, range: "Chugach Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest summit of Alaska's Chugach Mountains, a remote and storm-lashed wall of ice." },
   { name: "Mount Drum", slug: "mount-drum", lat: 62.1160, lon: -144.6390, summitM: 3661, prominenceM: 2200, valleyM: 500, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
 
   // ---- Hawaii & Cascades ----
   { name: "Kilauea", slug: "kilauea", lat: 19.4210, lon: -155.2870, summitM: 1247, prominenceM: 60, valleyM: 5, range: "Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["kilauea-volcano"] },
-  { name: "Mount Baker", slug: "mount-baker-washington", lat: 48.7770, lon: -121.8140, summitM: 3286, prominenceM: 2700, valleyM: 300, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["koma-kulshan"] },
+  { name: "Mount Baker", slug: "mount-baker-washington", lat: 48.7770, lon: -121.8140, summitM: 3286, prominenceM: 2700, valleyM: 300, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["koma-kulshan"], blurb: "A glacier-heavy Cascade volcano near the Canadian border, holder of world snowfall records." },
 ];

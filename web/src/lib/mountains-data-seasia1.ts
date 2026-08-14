@@ -11,15 +11,15 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_SEASIA1: Mountain[] = [
   // ---- Java (Mount Merapi is already in the core) ----
   { name: "Ijen", slug: "ijen", lat: -8.0580, lon: 114.2420, summitM: 2799, prominenceM: 700, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["kawah-ijen"] },
-  { name: "Slamet", slug: "slamet", lat: -7.2420, lon: 109.2080, summitM: 3428, prominenceM: 3080, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-slamet"] },
-  { name: "Sumbing", slug: "sumbing", lat: -7.3840, lon: 110.0700, summitM: 3371, prominenceM: 2577, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-sumbing"] },
+  { name: "Slamet", slug: "slamet", lat: -7.2420, lon: 109.2080, summitM: 3428, prominenceM: 3080, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-slamet"], blurb: "The second-highest volcano on Java, a broad and restless cone in the island's heart." },
+  { name: "Sumbing", slug: "sumbing", lat: -7.3840, lon: 110.0700, summitM: 3371, prominenceM: 2577, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-sumbing"], blurb: "A symmetrical Central Java volcano, twin to neighbouring Sindoro across a high mountain pass." },
   { name: "Merbabu", slug: "merbabu", lat: -7.4500, lon: 110.4400, summitM: 3145, prominenceM: 1345, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-merbabu"] },
-  { name: "Lawu", slug: "lawu", lat: -7.6250, lon: 111.1920, summitM: 3265, prominenceM: 3118, valleyM: 700, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-lawu"] },
-  { name: "Raung", slug: "raung", lat: -8.1250, lon: 114.0420, summitM: 3332, prominenceM: 3000, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-raung"] },
+  { name: "Lawu", slug: "lawu", lat: -7.6250, lon: 111.1920, summitM: 3265, prominenceM: 3118, valleyM: 700, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-lawu"], blurb: "A dormant Javanese volcano wreathed in mist and legend, long a place of pilgrimage." },
+  { name: "Raung", slug: "raung", lat: -8.1250, lon: 114.0420, summitM: 3332, prominenceM: 3000, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-raung"], blurb: "One of Java's most active volcanoes, its summit gouged by a vast, smoking caldera." },
 
   // ---- Sumatra, Sumbawa, Krakatoa ----
   { name: "Leuser", slug: "leuser", lat: 3.7500, lon: 97.1550, summitM: 3466, prominenceM: 2000, valleyM: 800, range: "Barisan Mountains", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-leuser"] },
-  { name: "Tambora", slug: "tambora", lat: -8.2500, lon: 118.0000, summitM: 2850, prominenceM: 2850, valleyM: 100, range: "Sumbawa", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1 },
+  { name: "Tambora", slug: "tambora", lat: -8.2500, lon: 118.0000, summitM: 2850, prominenceM: 2850, valleyM: 100, range: "Sumbawa", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, blurb: "The volcano whose 1815 eruption, the largest in recorded history, chilled the whole world into a year without a summer." },
   { name: "Krakatoa", slug: "krakatoa", lat: -6.1020, lon: 105.4230, summitM: 813, prominenceM: 813, valleyM: 0, range: "Sunda Strait", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 2, aliases: ["anak-krakatau", "krakatau"], blurb: "The volcano whose cataclysmic 1883 eruption was heard around the world and reshaped the Sunda Strait." },
 
   // ---- Sulawesi & Papua ----
