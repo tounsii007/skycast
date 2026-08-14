@@ -251,7 +251,10 @@ const UK_HOLIDAY = [
   "santa-cruz-de-tenerife", "faro", "albufeira", "paphos", "larnaca", "protaras",
   "corfu", "kos", "rodos", "zakynthos", "marmaris", "bodrum", "antalya", "dubrovnik", "funchal",
 ];
-const US_CITIES = ["new-york-city", "los-angeles", "chicago", "miami", "las-vegas", "boston", "san-francisco", "orlando"];
+const US_CITIES = ["new-york-city", "los-angeles", "chicago", "miami", "las-vegas", "boston", "san-francisco", "orlando",
+  "seattle", "denver", "atlanta", "dallas", "houston", "phoenix", "philadelphia", "washington", "san-diego", "austin",
+  "nashville", "new-orleans", "portland", "minneapolis", "tampa", "charlotte", "san-antonio", "san-jose", "sacramento",
+  "pittsburgh", "detroit", "cleveland", "memphis", "milwaukee"];
 const US_HOLIDAY = [
   "cancun", "playa-del-carmen", "cabo-san-lucas", "puerto-vallarta", "cozumel", "tulum",
   "honolulu", "punta-cana", "san-juan", "nassau", "montego-bay", "oranjestad",
@@ -283,6 +286,7 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [CH_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
+  [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
 ];
 // Southeast/East-Asia beach cities the lists above miss — unambiguous bare slugs, verified
 // to resolve (koh-lanta/langkawi/boracay/koh-phangan were dropped: no unambiguous bare-slug
