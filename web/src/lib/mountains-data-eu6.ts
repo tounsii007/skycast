@@ -14,7 +14,7 @@ export const MOUNTAINS_EU6: Mountain[] = [
   { name: "Ben Lomond", slug: "ben-lomond-scotland", lat: 56.1906, lon: -4.6331, summitM: 974, prominenceM: 819, valleyM: 10, range: "Grampian Mountains", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["ben-lomond-uk"], blurb: "The most southerly of Scotland's Munros and one of its best-loved climbs, rising above Loch Lomond." },
 
   // ---- Wales ----
-  { name: "Tryfan", slug: "tryfan", lat: 53.1131, lon: -3.9058, summitM: 918, prominenceM: 180, valleyM: 150, range: "Snowdonia", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2 },
+  { name: "Tryfan", slug: "tryfan", lat: 53.1131, lon: -3.9058, summitM: 918, prominenceM: 180, valleyM: 150, range: "Snowdonia", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, blurb: "A craggy Welsh favourite in Snowdonia, crowned by the leaping stones known as Adam and Eve." },
 
   // ---- Northern Ireland ----
   { name: "Slieve Donard", slug: "slieve-donard", lat: 54.1803, lon: -5.9219, summitM: 850, prominenceM: 819, valleyM: 5, range: "Mourne Mountains", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["sliabh-donairt"], blurb: "The highest peak in Northern Ireland, sweeping down to the Irish Sea from the granite Mournes." },

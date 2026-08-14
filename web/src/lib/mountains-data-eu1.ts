@@ -12,7 +12,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   // ---- France (Alps) ----
   { name: "Aiguille Verte", slug: "aiguille-verte", lat: 45.9014, lon: 6.9628, summitM: 4122, prominenceM: 660, valleyM: 1030, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
   { name: "Grandes Jorasses", slug: "grandes-jorasses", lat: 45.8667, lon: 6.9856, summitM: 4208, prominenceM: 813, valleyM: 1300, range: "Mont Blanc Massif", country: "France", countryCode: "FR", alsoCountryCodes: ["IT"], continent: "Europe", tier: 2, blurb: "A giant of the Mont Blanc massif, its formidable north face among the great walls of the Alps." },
-  { name: "Aiguille du Midi", slug: "aiguille-du-midi", lat: 45.8785, lon: 6.8873, summitM: 3842, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 2 },
+  { name: "Aiguille du Midi", slug: "aiguille-du-midi", lat: 45.8785, lon: 6.8873, summitM: 3842, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "A granite needle above Chamonix, its cable-car terrace one of the most spectacular balconies in the Alps." },
   { name: "Grande Casse", slug: "grande-casse", lat: 45.4022, lon: 6.7647, summitM: 3855, prominenceM: 1327, valleyM: 1550, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
   { name: "Mont Pelvoux", slug: "mont-pelvoux", lat: 44.9175, lon: 6.4053, summitM: 3932, valleyM: 1250, range: "Massif des Écrins", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
   { name: "Mont Aiguille", slug: "mont-aiguille", lat: 44.8408, lon: 5.5494, summitM: 1878, prominenceM: 250, valleyM: 900, range: "Vercors", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
@@ -33,7 +33,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
 
   // ---- Austria ----
   { name: "Hochkönig", slug: "hochkonig", lat: 47.4206, lon: 13.0631, summitM: 2941, prominenceM: 2181, valleyM: 800, range: "Berchtesgaden Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2, blurb: "The highest of the Berchtesgaden Alps, its broad summit capped by a shrinking plateau glacier." },
-  { name: "Kitzsteinhorn", slug: "kitzsteinhorn", lat: 47.1889, lon: 12.6875, summitM: 3203, valleyM: 760, range: "Hohe Tauern", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2 },
+  { name: "Kitzsteinhorn", slug: "kitzsteinhorn", lat: 47.1889, lon: 12.6875, summitM: 3203, valleyM: 760, range: "Hohe Tauern", country: "Austria", countryCode: "AT", continent: "Europe", tier: 2, blurb: "A glacier peak above Kaprun, home to Austria's first and best-known year-round ski slopes." },
   { name: "Grosser Möseler", slug: "grosser-moseler", lat: 47.0306, lon: 11.8792, summitM: 3480, prominenceM: 807, valleyM: 1100, range: "Zillertal Alps", country: "Austria", countryCode: "AT", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1, aliases: ["grosser-moeseler"] },
   { name: "Schneeberg", slug: "schneeberg-austria", lat: 47.7672, lon: 15.8078, summitM: 2076, prominenceM: 1330, valleyM: 580, range: "Northern Limestone Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1 },
   { name: "Ötscher", slug: "otscher", lat: 47.8608, lon: 15.2036, summitM: 1893, prominenceM: 1218, valleyM: 600, range: "Northern Limestone Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["oetscher"] },
@@ -45,7 +45,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   { name: "Tödi", slug: "todi", lat: 46.8117, lon: 8.9169, summitM: 3614, prominenceM: 1570, valleyM: 700, range: "Glarus Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["toedi"] },
   { name: "Piz Palü", slug: "piz-palu", lat: 46.3792, lon: 9.9678, summitM: 3900, prominenceM: 236, valleyM: 1800, range: "Bernina Range", country: "Switzerland", countryCode: "CH", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
   { name: "Dents du Midi", slug: "dents-du-midi", lat: 46.1636, lon: 6.9236, summitM: 3257, prominenceM: 1300, valleyM: 400, range: "Chablais Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
-  { name: "Gornergrat", slug: "gornergrat", lat: 45.9836, lon: 7.7861, summitM: 3135, valleyM: 1620, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2 },
+  { name: "Gornergrat", slug: "gornergrat", lat: 45.9836, lon: 7.7861, summitM: 3135, valleyM: 1620, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A cog-railway summit facing the Matterhorn, one of the great grandstand views of the Alps." },
 
   // ---- Slovenia ----
   { name: "Škrlatica", slug: "skrlatica", lat: 46.3975, lon: 13.8497, summitM: 2740, prominenceM: 314, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1 },

@@ -33,6 +33,6 @@ export const MOUNTAINS_ASIA1: Mountain[] = [
   { name: "Chukhung Ri", slug: "chukhung-ri", lat: 27.9000, lon: 86.9000, summitM: 5550, prominenceM: 300, valleyM: 4730, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- The iconic viewpoints ----
-  { name: "Kala Patthar", slug: "kala-patthar", lat: 27.9950, lon: 86.8280, summitM: 5644, prominenceM: 10, valleyM: 5164, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["kalapatthar", "kala-pathar"] },
-  { name: "Gokyo Ri", slug: "gokyo-ri", lat: 27.9550, lon: 86.6797, summitM: 5357, prominenceM: 100, valleyM: 4790, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["gokyo"] },
+  { name: "Kala Patthar", slug: "kala-patthar", lat: 27.9950, lon: 86.8280, summitM: 5644, prominenceM: 10, valleyM: 5164, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["kalapatthar", "kala-pathar"], blurb: "The classic viewpoint for close-up sunset views of Everest, perched on the flank of Pumori." },
+  { name: "Gokyo Ri", slug: "gokyo-ri", lat: 27.9550, lon: 86.6797, summitM: 5357, prominenceM: 100, valleyM: 4790, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["gokyo"], blurb: "A famed trekking viewpoint above the turquoise Gokyo lakes, gazing across four eight-thousanders." },
 ];

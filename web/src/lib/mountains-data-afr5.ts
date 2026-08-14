@@ -10,9 +10,9 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_AFR5: Mountain[] = [
   // ---- Indian Ocean islands (new territories/countries) ----
-  { name: "Piton des Neiges", slug: "piton-des-neiges", lat: -21.0975, lon: 55.4783, summitM: 3070, prominenceM: 3070, valleyM: 100, range: "Réunion", country: "Réunion", countryCode: "RE", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["piton-neiges"] },
+  { name: "Piton des Neiges", slug: "piton-des-neiges", lat: -21.0975, lon: 55.4783, summitM: 3070, prominenceM: 3070, valleyM: 100, range: "Réunion", country: "Réunion", countryCode: "RE", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["piton-neiges"], blurb: "The highest point of Réunion and of the whole Indian Ocean, an extinct volcano ringed by wild cirques." },
   { name: "Piton de la Fournaise", slug: "piton-de-la-fournaise", lat: -21.2440, lon: 55.7080, summitM: 2632, prominenceM: 800, valleyM: 100, range: "Réunion", country: "Réunion", countryCode: "RE", continent: "Africa", tier: 2, aliases: ["fournaise", "la-fournaise"], blurb: "One of the world's most active volcanoes, a fiery shield forever reshaping the island of Réunion." },
-  { name: "Mount Karthala", slug: "karthala", lat: -11.7500, lon: 43.3800, summitM: 2361, prominenceM: 2361, valleyM: 0, range: "Grande Comore", country: "Comoros", countryCode: "KM", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["karthala-volcano", "mont-karthala"] },
+  { name: "Mount Karthala", slug: "karthala", lat: -11.7500, lon: 43.3800, summitM: 2361, prominenceM: 2361, valleyM: 0, range: "Grande Comore", country: "Comoros", countryCode: "KM", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["karthala-volcano", "mont-karthala"], blurb: "The highest point of the Comoros, an active volcano bearing one of the largest craters on Earth." },
   { name: "Pic Boby", slug: "pic-boby", lat: -22.1800, lon: 46.9200, summitM: 2658, prominenceM: 1200, valleyM: 900, range: "Andringitra", country: "Madagascar", countryCode: "MG", continent: "Africa", tier: 1, aliases: ["imarivolanitra", "pic-imarivolanitra"] },
 
   // ---- New mainland national high points ----
