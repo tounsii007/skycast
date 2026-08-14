@@ -26,7 +26,7 @@ export const MOUNTAINS_ASIA1: Mountain[] = [
 
   // ---- Classic trekking peaks ----
   { name: "Island Peak", slug: "island-peak", lat: 27.9214, lon: 86.9350, summitM: 6189, prominenceM: 400, valleyM: 5087, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["imja-tse"] },
-  { name: "Mera Peak", slug: "mera-peak", lat: 27.7075, lon: 86.8722, summitM: 6476, prominenceM: 650, valleyM: 4800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["mera"] },
+  { name: "Mera Peak", slug: "mera-peak", lat: 27.7075, lon: 86.8722, summitM: 6476, prominenceM: 650, valleyM: 4800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["mera"], blurb: "The highest trekking peak in Nepal, offering a rare view of five eight-thousanders at once." },
   { name: "Lobuche East", slug: "lobuche-east", lat: 27.9497, lon: 86.7856, summitM: 6119, prominenceM: 480, valleyM: 4900, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["lobuche"] },
   { name: "Pokalde", slug: "pokalde", lat: 27.9333, lon: 86.8333, summitM: 5806, prominenceM: 434, valleyM: 4730, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
   { name: "Cho Polu", slug: "cho-polu", lat: 27.9028, lon: 87.0011, summitM: 6734, prominenceM: 550, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },

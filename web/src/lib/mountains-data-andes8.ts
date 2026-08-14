@@ -22,7 +22,7 @@ export const MOUNTAINS_ANDES8: Mountain[] = [
   { name: "Pan de Azúcar", slug: "pan-de-azucar", lat: 6.4400, lon: -72.2900, summitM: 5100, prominenceM: 500, valleyM: 3000, range: "Sierra Nevada del Cocuy", country: "Colombia", countryCode: "CO", continent: "South America", tier: 1 },
 
   // ---- Venezuela: Sierra Nevada de Mérida ----
-  { name: "Pico Humboldt", slug: "pico-humboldt", lat: 8.5500, lon: -70.9800, summitM: 4940, prominenceM: 700, valleyM: 1600, range: "Cordillera de Mérida", country: "Venezuela", countryCode: "VE", continent: "South America", tier: 2 },
+  { name: "Pico Humboldt", slug: "pico-humboldt", lat: 8.5500, lon: -70.9800, summitM: 4940, prominenceM: 700, valleyM: 1600, range: "Cordillera de Mérida", country: "Venezuela", countryCode: "VE", continent: "South America", tier: 2, blurb: "Venezuela's second-highest summit, which until recently cradled the country's very last glacier." },
   { name: "Pico Bonpland", slug: "pico-bonpland", lat: 8.5400, lon: -70.9900, summitM: 4883, prominenceM: 300, valleyM: 1600, range: "Cordillera de Mérida", country: "Venezuela", countryCode: "VE", continent: "South America", tier: 1 },
   { name: "Pico La Concha", slug: "pico-la-concha", lat: 8.5600, lon: -71.0000, summitM: 4922, prominenceM: 400, valleyM: 1600, range: "Cordillera de Mérida", country: "Venezuela", countryCode: "VE", continent: "South America", tier: 1 },
   { name: "Pico Espejo", slug: "pico-espejo", lat: 8.5400, lon: -71.0500, summitM: 4765, prominenceM: 300, valleyM: 1600, range: "Cordillera de Mérida", country: "Venezuela", countryCode: "VE", continent: "South America", tier: 1 },

@@ -17,7 +17,7 @@ export const MOUNTAINS_EU6: Mountain[] = [
   { name: "Tryfan", slug: "tryfan", lat: 53.1131, lon: -3.9058, summitM: 918, prominenceM: 180, valleyM: 150, range: "Snowdonia", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2 },
 
   // ---- Northern Ireland ----
-  { name: "Slieve Donard", slug: "slieve-donard", lat: 54.1803, lon: -5.9219, summitM: 850, prominenceM: 819, valleyM: 5, range: "Mourne Mountains", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["sliabh-donairt"] },
+  { name: "Slieve Donard", slug: "slieve-donard", lat: 54.1803, lon: -5.9219, summitM: 850, prominenceM: 819, valleyM: 5, range: "Mourne Mountains", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["sliabh-donairt"], blurb: "The highest peak in Northern Ireland, sweeping down to the Irish Sea from the granite Mournes." },
 
   // ---- Republic of Ireland ----
   { name: "Lugnaquilla", slug: "lugnaquilla", lat: 52.9678, lon: -6.4644, summitM: 925, prominenceM: 905, valleyM: 200, range: "Wicklow Mountains", country: "Ireland", countryCode: "IE", continent: "Europe", tier: 1, aliases: ["lug"] },

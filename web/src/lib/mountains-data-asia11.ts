@@ -22,7 +22,7 @@ export const MOUNTAINS_ASIA11: Mountain[] = [
   { name: "Oguz-Bashy", slug: "oguz-bashy", lat: 42.4000, lon: 78.5500, summitM: 5168, prominenceM: 700, valleyM: 2600, range: "Terskey Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 1, aliases: ["ak-oguz"] },
 
   // ---- Ala-Archa (Kyrgyz Alatau) ----
-  { name: "Free Korea Peak", slug: "free-korea-peak", lat: 42.5300, lon: 74.4800, summitM: 4740, prominenceM: 700, valleyM: 2100, range: "Kyrgyz Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 2, aliases: ["svobodnaya-korea"] },
+  { name: "Free Korea Peak", slug: "free-korea-peak", lat: 42.5300, lon: 74.4800, summitM: 4740, prominenceM: 700, valleyM: 2100, range: "Kyrgyz Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 2, aliases: ["svobodnaya-korea"], blurb: "A striking north-faced peak of the Ala Archa gorge, a proving ground for Central Asian alpinists." },
   { name: "Korona Peak", slug: "korona-peak", lat: 42.5300, lon: 74.5000, summitM: 4860, prominenceM: 500, valleyM: 2100, range: "Kyrgyz Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 1 },
   { name: "Semenov-Tian-Shansky Peak", slug: "semenov-tian-shansky-peak", lat: 42.5500, lon: 74.5000, summitM: 4875, prominenceM: 500, valleyM: 2100, range: "Kyrgyz Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 1 },
   { name: "Uchitel Peak", slug: "uchitel-peak", lat: 42.5700, lon: 74.4800, summitM: 4527, prominenceM: 400, valleyM: 2100, range: "Kyrgyz Alatau", country: "Kyrgyzstan", countryCode: "KG", continent: "Asia", tier: 1 },

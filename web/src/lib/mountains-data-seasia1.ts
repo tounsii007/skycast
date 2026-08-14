@@ -20,7 +20,7 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
   // ---- Sumatra, Sumbawa, Krakatoa ----
   { name: "Leuser", slug: "leuser", lat: 3.7500, lon: 97.1550, summitM: 3466, prominenceM: 2000, valleyM: 800, range: "Barisan Mountains", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-leuser"] },
   { name: "Tambora", slug: "tambora", lat: -8.2500, lon: 118.0000, summitM: 2850, prominenceM: 2850, valleyM: 100, range: "Sumbawa", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1 },
-  { name: "Krakatoa", slug: "krakatoa", lat: -6.1020, lon: 105.4230, summitM: 813, prominenceM: 813, valleyM: 0, range: "Sunda Strait", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 2, aliases: ["anak-krakatau", "krakatau"] },
+  { name: "Krakatoa", slug: "krakatoa", lat: -6.1020, lon: 105.4230, summitM: 813, prominenceM: 813, valleyM: 0, range: "Sunda Strait", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 2, aliases: ["anak-krakatau", "krakatau"], blurb: "The volcano whose cataclysmic 1883 eruption was heard around the world and reshaped the Sunda Strait." },
 
   // ---- Sulawesi & Papua ----
   { name: "Latimojong", slug: "latimojong", lat: -3.3830, lon: 120.0170, summitM: 3478, prominenceM: 3478, valleyM: 800, range: "Sulawesi", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["rantemario"] },

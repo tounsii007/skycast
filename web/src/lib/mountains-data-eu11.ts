@@ -20,7 +20,7 @@ export const MOUNTAINS_EU11: Mountain[] = [
   // ---- Bernese & central Alps ----
   { name: "Schreckhorn", slug: "schreckhorn", lat: 46.5883, lon: 8.1189, summitM: 4078, prominenceM: 619, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Gross Fiescherhorn", slug: "gross-fiescherhorn", lat: 46.5478, lon: 8.0750, summitM: 4049, prominenceM: 305, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
-  { name: "Wetterhorn", slug: "wetterhorn", lat: 46.6000, lon: 8.1108, summitM: 3692, prominenceM: 621, valleyM: 940, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2 },
+  { name: "Wetterhorn", slug: "wetterhorn", lat: 46.6000, lon: 8.1108, summitM: 3692, prominenceM: 621, valleyM: 940, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A shapely peak above Grindelwald whose 1854 ascent is often said to have launched the golden age of alpinism." },
   { name: "Bietschhorn", slug: "bietschhorn", lat: 46.3906, lon: 7.8580, summitM: 3934, prominenceM: 1127, valleyM: 900, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Dammastock", slug: "dammastock", lat: 46.6440, lon: 8.4210, summitM: 3630, prominenceM: 1470, valleyM: 1400, range: "Urner Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
 
@@ -32,7 +32,7 @@ export const MOUNTAINS_EU11: Mountain[] = [
   { name: "Basòdino", slug: "basodino", lat: 46.4128, lon: 8.4780, summitM: 3273, prominenceM: 883, valleyM: 900, range: "Lepontine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
 
   // ---- Tourist / cable-car & funicular peaks ----
-  { name: "Niesen", slug: "niesen", lat: 46.6453, lon: 7.6520, summitM: 2362, prominenceM: 730, valleyM: 560, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2 },
+  { name: "Niesen", slug: "niesen", lat: 46.6453, lon: 7.6520, summitM: 2362, prominenceM: 730, valleyM: 560, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A near-perfect pyramid above Lake Thun, its shape long a muse for Swiss painters." },
   { name: "Corvatsch", slug: "corvatsch", lat: 46.4181, lon: 9.8200, summitM: 3451, prominenceM: 250, valleyM: 1800, range: "Bernina Range", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["piz-corvatsch"] },
   { name: "Diavolezza", slug: "diavolezza", lat: 46.4114, lon: 9.9680, summitM: 2978, valleyM: 1800, range: "Bernina Range", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Gemsstock", slug: "gemsstock", lat: 46.5850, lon: 8.6070, summitM: 2961, valleyM: 1440, range: "Urner Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
