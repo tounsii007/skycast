@@ -39,7 +39,7 @@ export const MOUNTAINS_EU9: Mountain[] = [
 
   // ---- France — Massif Central (volcanoes) ----
   { name: "Puy de Sancy", slug: "puy-de-sancy", lat: 45.5289, lon: 2.8144, summitM: 1885, prominenceM: 1327, valleyM: 900, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["sancy"], blurb: "The highest peak of the Massif Central, an old volcano from which the river Dordogne springs." },
-  { name: "Puy de Dôme", slug: "puy-de-dome", lat: 45.7722, lon: 2.9644, summitM: 1465, prominenceM: 500, valleyM: 400, range: "Chaîne des Puys", country: "France", countryCode: "FR", continent: "Europe", tier: 2 },
+  { name: "Puy de Dôme", slug: "puy-de-dome", lat: 45.7722, lon: 2.9644, summitM: 1465, prominenceM: 500, valleyM: 400, range: "Chaîne des Puys", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "The emblem of the Chaîne des Puys volcanoes, once crowned by a Roman temple to Mercury." },
   { name: "Plomb du Cantal", slug: "plomb-du-cantal", lat: 45.0492, lon: 2.7594, summitM: 1855, prominenceM: 1197, valleyM: 700, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
 
   // ---- France — Vosges & Jura ----

@@ -22,7 +22,7 @@ export const MOUNTAINS_AU1: Mountain[] = [
   // ---- Tasmania ----
   { name: "Frenchmans Cap", slug: "frenchmans-cap", lat: -42.2333, lon: 145.8330, summitM: 1446, prominenceM: 700, valleyM: 200, range: "Tasmanian Wilderness", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
   { name: "Mount Anne", slug: "mount-anne", lat: -42.9333, lon: 146.4170, summitM: 1423, prominenceM: 900, valleyM: 300, range: "Tasmanian Wilderness", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
-  { name: "Federation Peak", slug: "federation-peak", lat: -43.2667, lon: 146.4500, summitM: 1224, prominenceM: 500, valleyM: 200, range: "Arthur Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2 },
+  { name: "Federation Peak", slug: "federation-peak", lat: -43.2667, lon: 146.4500, summitM: 1224, prominenceM: 500, valleyM: 200, range: "Arthur Range", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, blurb: "A savage rock fang in Tasmania's wilderness, widely reckoned Australia's hardest mountain to climb." },
   { name: "Ben Lomond", slug: "ben-lomond-tasmania", lat: -41.5333, lon: 147.6500, summitM: 1572, prominenceM: 700, valleyM: 600, range: "Ben Lomond", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["legges-tor"] },
 
   // ---- Queensland ----
@@ -37,6 +37,6 @@ export const MOUNTAINS_AU1: Mountain[] = [
 
   // ---- Northern Territory (Red Centre) ----
   { name: "Mount Sonder", slug: "mount-sonder", lat: -23.6167, lon: 132.5500, summitM: 1380, prominenceM: 500, valleyM: 600, range: "West MacDonnell Ranges", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, aliases: ["rwetyepme"] },
-  { name: "Uluru", slug: "uluru", lat: -25.3444, lon: 131.0369, summitM: 863, prominenceM: 348, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["ayers-rock"] },
-  { name: "Kata Tjuta", slug: "kata-tjuta", lat: -25.2989, lon: 130.7370, summitM: 1066, prominenceM: 550, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["mount-olga", "the-olgas"] },
+  { name: "Uluru", slug: "uluru", lat: -25.3444, lon: 131.0369, summitM: 863, prominenceM: 348, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["ayers-rock"], blurb: "The great red monolith at the heart of Australia, sacred to the Anangu and glowing at sunset." },
+  { name: "Kata Tjuta", slug: "kata-tjuta", lat: -25.2989, lon: 130.7370, summitM: 1066, prominenceM: 550, valleyM: 500, range: "Uluru-Kata Tjuta", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 2, aliases: ["mount-olga", "the-olgas"], blurb: "A cluster of great red domes sacred to the Anangu, rising from the desert beside Uluru." },
 ];

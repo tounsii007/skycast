@@ -18,7 +18,7 @@ export const MOUNTAINS_AFR3: Mountain[] = [
   { name: "Compassberg", slug: "compassberg", lat: -31.8000, lon: 24.5500, summitM: 2504, prominenceM: 1500, valleyM: 1200, range: "Sneeuberg", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1, aliases: ["kompasberg"] },
   { name: "Seweweekspoortpiek", slug: "seweweekspoortpiek", lat: -33.3800, lon: 21.4000, summitM: 2325, prominenceM: 1400, valleyM: 700, range: "Swartberg", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1, aliases: ["seweweekspoort-peak"] },
   { name: "Matroosberg", slug: "matroosberg", lat: -33.3800, lon: 19.6800, summitM: 2249, prominenceM: 1400, valleyM: 700, range: "Hex River Mountains", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1, aliases: ["matroosberg-western-cape"] },
-  { name: "Spitzkoppe", slug: "spitzkoppe", lat: -21.8300, lon: 15.1940, summitM: 1728, prominenceM: 600, valleyM: 900, range: "Namib", country: "Namibia", countryCode: "NA", continent: "Africa", tier: 2, aliases: ["spitzkop", "matterhorn-of-namibia"] },
+  { name: "Spitzkoppe", slug: "spitzkoppe", lat: -21.8300, lon: 15.1940, summitM: 1728, prominenceM: 600, valleyM: 900, range: "Namib", country: "Namibia", countryCode: "NA", continent: "Africa", tier: 2, aliases: ["spitzkop", "matterhorn-of-namibia"], blurb: "The Matterhorn of Namibia, a glowing granite dome rising abruptly from the Namib and etched with ancient San art." },
   { name: "Thaba Putsoa", slug: "thaba-putsoa", lat: -29.5000, lon: 28.1500, summitM: 3096, prominenceM: 700, valleyM: 2000, range: "Maloti Mountains", country: "Lesotho", countryCode: "LS", continent: "Africa", tier: 1, aliases: ["thaba-putsua"] },
 
   // ---- East Africa — Rwenzori, Ethiopia, Kenya, Tanzania ----

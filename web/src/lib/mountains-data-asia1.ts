@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA1: Mountain[] = [
   // ---- The great Everest-massif neighbours ----
-  { name: "Nuptse", slug: "nuptse", lat: 27.9667, lon: 86.8889, summitM: 7861, prominenceM: 319, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2 },
+  { name: "Nuptse", slug: "nuptse", lat: 27.9667, lon: 86.8889, summitM: 7861, prominenceM: 319, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, blurb: "The great fluted rampart that guards the southern approach to Everest." },
   { name: "Gyachung Kang", slug: "gyachung-kang", lat: 28.0983, lon: 86.7442, summitM: 7952, prominenceM: 700, valleyM: 5000, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, blurb: "The highest mountain in the world below eight thousand metres, hidden between Everest and Cho Oyu." },
   { name: "Pumori", slug: "pumori", lat: 28.0147, lon: 86.8300, summitM: 7161, prominenceM: 901, valleyM: 5140, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["pumo-ri"], blurb: "Called Everest's Daughter, a shapely pyramid whose flank holds the classic Kala Patthar viewpoint." },
   { name: "Baruntse", slug: "baruntse", lat: 27.8722, lon: 87.0883, summitM: 7129, prominenceM: 620, valleyM: 4800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
@@ -25,7 +25,7 @@ export const MOUNTAINS_ASIA1: Mountain[] = [
   { name: "Ombigaichan", slug: "ombigaichan", lat: 27.8500, lon: 86.9000, summitM: 6340, prominenceM: 500, valleyM: 4300, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- Classic trekking peaks ----
-  { name: "Island Peak", slug: "island-peak", lat: 27.9214, lon: 86.9350, summitM: 6189, prominenceM: 400, valleyM: 5087, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["imja-tse"] },
+  { name: "Island Peak", slug: "island-peak", lat: 27.9214, lon: 86.9350, summitM: 6189, prominenceM: 400, valleyM: 5087, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["imja-tse"], blurb: "A hugely popular first Himalayan summit near Everest, known to the Sherpa as Imja Tse." },
   { name: "Mera Peak", slug: "mera-peak", lat: 27.7075, lon: 86.8722, summitM: 6476, prominenceM: 650, valleyM: 4800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, aliases: ["mera"], blurb: "The highest trekking peak in Nepal, offering a rare view of five eight-thousanders at once." },
   { name: "Lobuche East", slug: "lobuche-east", lat: 27.9497, lon: 86.7856, summitM: 6119, prominenceM: 480, valleyM: 4900, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["lobuche"] },
   { name: "Pokalde", slug: "pokalde", lat: 27.9333, lon: 86.8333, summitM: 5806, prominenceM: 434, valleyM: 4730, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },

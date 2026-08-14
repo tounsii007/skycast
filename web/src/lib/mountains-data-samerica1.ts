@@ -21,7 +21,7 @@ export const MOUNTAINS_SAMERICA1: Mountain[] = [
   { name: "Pedra Açu", slug: "pedra-acu", lat: -22.3500, lon: -42.5500, summitM: 2232, prominenceM: 700, valleyM: 200, range: "Serra dos Órgãos", country: "Brazil", countryCode: "BR", continent: "South America", tier: 1, aliases: ["pedra-assu"] },
   { name: "Pico do Itambé", slug: "pico-do-itambe", lat: -18.4000, lon: -43.3300, summitM: 2062, prominenceM: 900, valleyM: 900, range: "Espinhaço", country: "Brazil", countryCode: "BR", continent: "South America", tier: 1, aliases: ["itambe"] },
   { name: "Pico Paraná", slug: "pico-parana", lat: -25.2500, lon: -48.8500, summitM: 1877, prominenceM: 1000, valleyM: 300, range: "Serra do Mar", country: "Brazil", countryCode: "BR", continent: "South America", tier: 1, aliases: ["parana-peak"] },
-  { name: "Dedo de Deus", slug: "dedo-de-deus", lat: -22.4830, lon: -43.0200, summitM: 1692, prominenceM: 300, valleyM: 100, range: "Serra dos Órgãos", country: "Brazil", countryCode: "BR", continent: "South America", tier: 2, aliases: ["gods-finger"] },
+  { name: "Dedo de Deus", slug: "dedo-de-deus", lat: -22.4830, lon: -43.0200, summitM: 1692, prominenceM: 300, valleyM: 100, range: "Serra dos Órgãos", country: "Brazil", countryCode: "BR", continent: "South America", tier: 2, aliases: ["gods-finger"], blurb: "God's Finger, a slender granite spire pointing skyward above the Serra dos Órgãos near Rio." },
   { name: "Monte Caburaí", slug: "monte-caburai", lat: 5.2000, lon: -60.1800, summitM: 1465, prominenceM: 500, valleyM: 400, range: "Serra de Pacaraima", country: "Brazil", countryCode: "BR", continent: "South America", tier: 1, aliases: ["caburai"] },
 
   // ---- Guiana Shield tepuis ----

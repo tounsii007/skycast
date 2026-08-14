@@ -13,7 +13,7 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Koshtantau", slug: "koshtantau", lat: 43.0561, lon: 43.2172, summitM: 5152, prominenceM: 822, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1 },
 
   // ---- Switzerland / Italy (Monte Rosa & Pennine 4000ers) ----
-  { name: "Signalkuppe", slug: "signalkuppe", lat: 45.9269, lon: 7.8767, summitM: 4554, prominenceM: 213, valleyM: 1600, range: "Monte Rosa", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 2, aliases: ["punta-gnifetti"] },
+  { name: "Signalkuppe", slug: "signalkuppe", lat: 45.9269, lon: 7.8767, summitM: 4554, prominenceM: 213, valleyM: 1600, range: "Monte Rosa", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 2, aliases: ["punta-gnifetti"], blurb: "A high summit of Monte Rosa crowned by the Margherita Hut, the loftiest building in Europe." },
   { name: "Lyskamm", slug: "lyskamm", lat: 45.9219, lon: 7.8347, summitM: 4527, prominenceM: 375, valleyM: 1600, range: "Monte Rosa", country: "Switzerland", countryCode: "CH", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
   { name: "Dent Blanche", slug: "dent-blanche", lat: 46.0344, lon: 7.6117, summitM: 4357, prominenceM: 915, valleyM: 1600, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Zinalrothorn", slug: "zinalrothorn", lat: 46.0525, lon: 7.6889, summitM: 4221, prominenceM: 490, valleyM: 1600, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },

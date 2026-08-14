@@ -8,7 +8,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU2: Mountain[] = [
   // ---- Norway ----
-  { name: "Glittertind", slug: "glittertind", lat: 61.6517, lon: 8.5558, summitM: 2452, prominenceM: 445, valleyM: 1150, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2 },
+  { name: "Glittertind", slug: "glittertind", lat: 61.6517, lon: 8.5558, summitM: 2452, prominenceM: 445, valleyM: 1150, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, blurb: "A glacier-capped giant of the Jotunheimen, long Norway's highest until its ice crown melted below Galdhøpiggen." },
   { name: "Store Skagastølstind", slug: "store-skagastolstind", lat: 61.4728, lon: 7.8817, summitM: 2405, prominenceM: 887, valleyM: 1000, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["storen"] },
   { name: "Snøhetta", slug: "snohetta", lat: 62.3247, lon: 9.2694, summitM: 2286, prominenceM: 1675, valleyM: 900, range: "Dovrefjell", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, aliases: ["snoehetta"], blurb: "The proud peak of the Dovrefjell, long a symbol of Norway and home to wild musk oxen." },
   { name: "Gaustatoppen", slug: "gaustatoppen", lat: 59.8508, lon: 8.6553, summitM: 1883, prominenceM: 1013, valleyM: 500, range: "Telemark", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, blurb: "A famous Telemark viewpoint from which, on a clear day, one can see a sixth of all Norway." },

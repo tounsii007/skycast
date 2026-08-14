@@ -25,7 +25,7 @@ export const MOUNTAINS_TURKEY1: Mountain[] = [
   { name: "Mescit", slug: "mescit-dagi", lat: 40.3500, lon: 41.4200, summitM: 3239, prominenceM: 1400, valleyM: 1600, range: "Pontic Mountains", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["mescit-daglari"] },
   { name: "Palandöken", slug: "palandoken", lat: 39.8500, lon: 41.2500, summitM: 3271, prominenceM: 1000, valleyM: 1850, range: "East Anatolia", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["palandoken-dagi", "ejder"] },
   { name: "Karacadağ", slug: "karacadag", lat: 37.6700, lon: 39.8300, summitM: 1957, prominenceM: 900, valleyM: 700, range: "East Anatolia", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["karacadag-diyarbakir"] },
-  { name: "Nemrut", slug: "nemrut-adiyaman", lat: 37.9800, lon: 38.7410, summitM: 2134, prominenceM: 500, valleyM: 700, range: "Anti-Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 2, aliases: ["mount-nemrut-adiyaman", "nemrut-dagi-commagene"] },
+  { name: "Nemrut", slug: "nemrut-adiyaman", lat: 37.9800, lon: 38.7410, summitM: 2134, prominenceM: 500, valleyM: 700, range: "Anti-Taurus", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 2, aliases: ["mount-nemrut-adiyaman", "nemrut-dagi-commagene"], blurb: "The mountain of colossal stone heads, where a Commagene king built his tomb among the gods." },
 
   // ---- Pontic & northern hiking / ski massifs ----
   { name: "Verçenik", slug: "vercenik", lat: 40.8300, lon: 41.1300, summitM: 3711, prominenceM: 1400, valleyM: 1200, range: "Kaçkar Mountains", country: "Türkiye", countryCode: "TR", continent: "Asia", tier: 1, aliases: ["vercenik-dagi", "kavron"] },

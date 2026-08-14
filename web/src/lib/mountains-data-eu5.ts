@@ -11,7 +11,7 @@ export const MOUNTAINS_EU5: Mountain[] = [
   // ---- Poland ----
   { name: "Świnica", slug: "swinica", lat: 49.2231, lon: 20.0089, summitM: 2301, prominenceM: 219, valleyM: 1000, range: "Tatra Mountains", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1 },
   { name: "Kasprowy Wierch", slug: "kasprowy-wierch", lat: 49.2319, lon: 19.9817, summitM: 1987, prominenceM: 130, valleyM: 900, range: "Tatra Mountains", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 2 },
-  { name: "Giewont", slug: "giewont", lat: 49.2508, lon: 19.9331, summitM: 1895, prominenceM: 350, valleyM: 900, range: "Tatra Mountains", country: "Poland", countryCode: "PL", continent: "Europe", tier: 2 },
+  { name: "Giewont", slug: "giewont", lat: 49.2508, lon: 19.9331, summitM: 1895, prominenceM: 350, valleyM: 900, range: "Tatra Mountains", country: "Poland", countryCode: "PL", continent: "Europe", tier: 2, blurb: "The Tatra peak above Zakopane whose profile recalls a sleeping knight, crowned by a great iron cross." },
   { name: "Babia Góra", slug: "babia-gora", lat: 49.5731, lon: 19.5292, summitM: 1725, prominenceM: 1073, valleyM: 700, range: "Beskids", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1 },
 
   // ---- Czechia ----
@@ -20,7 +20,7 @@ export const MOUNTAINS_EU5: Mountain[] = [
   { name: "Ještěd", slug: "jested", lat: 50.7328, lon: 14.9836, summitM: 1012, prominenceM: 507, valleyM: 350, range: "Jested-Kozakov Ridge", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1 },
 
   // ---- Slovakia ----
-  { name: "Kriváň", slug: "krivan", lat: 49.1625, lon: 19.9992, summitM: 2495, prominenceM: 351, valleyM: 900, range: "High Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 2 },
+  { name: "Kriváň", slug: "krivan", lat: 49.1625, lon: 19.9992, summitM: 2495, prominenceM: 351, valleyM: 900, range: "High Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 2, blurb: "A beloved symbol of Slovakia, its hooked summit one of the most cherished shapes in the High Tatras." },
   { name: "Lomnický štít", slug: "lomnicky-stit", lat: 49.1953, lon: 20.2131, summitM: 2634, prominenceM: 217, valleyM: 900, range: "High Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 2, aliases: ["lomnicky-peak"] },
   { name: "Ďumbier", slug: "dumbier", lat: 48.9331, lon: 19.6303, summitM: 2043, prominenceM: 1023, valleyM: 700, range: "Low Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 1 },
 

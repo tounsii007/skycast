@@ -6,7 +6,7 @@
 import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EXTRA3: Mountain[] = [
-  { name: "Naranjo de Bulnes", slug: "naranjo-de-bulnes", lat: 43.2, lon: -4.8167, summitM: 2519, prominenceM: 500, valleyM: 650, range: "Picos de Europa", country: "Spain", countryCode: "ES", continent: "Europe", tier: 2 },
+  { name: "Naranjo de Bulnes", slug: "naranjo-de-bulnes", lat: 43.2, lon: -4.8167, summitM: 2519, prominenceM: 500, valleyM: 650, range: "Picos de Europa", country: "Spain", countryCode: "ES", continent: "Europe", tier: 2, blurb: "A sheer limestone tower in the Picos de Europa, the cradle of Spanish rock climbing." },
   { name: "Pico Almanzor", slug: "pico-almanzor", lat: 40.2467, lon: -5.2978, summitM: 2592, prominenceM: 1689, valleyM: 900, range: "Sierra de Gredos", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
   { name: "Veleta", slug: "veleta", lat: 37.0567, lon: -3.3658, summitM: 3396, valleyM: 900, range: "Sierra Nevada", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
   { name: "Barre des Écrins", slug: "barre-des-ecrins", lat: 44.9225, lon: 6.36, summitM: 4102, prominenceM: 2045, valleyM: 1500, range: "Massif des Écrins", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "The southernmost four-thousander in the Alps, its glaciers form the icy crown of the French Écrins." },
