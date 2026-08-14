@@ -272,9 +272,15 @@ const FAMOUS = [
   "barcelona", "istanbul", "amsterdam", "nice", "venice", "lisbon", "marrakesh", "cancun",
   "punta-cana", "male", "palma", "ibiza",
 ];
+// Swiss cities — compared with the SAME holiday-destination list as the German cities
+// (islands, resorts, big metros). One spelling per city (lucerne, not luzern) to avoid a
+// duplicate-slug twin; the resolve-guard drops any that don't resolve to the intended city.
+const CH_CITIES = ["zurich", "geneva", "basel", "bern", "lausanne", "lucerne", "lugano",
+  "winterthur", "st-gallen", "interlaken", "biel", "thun"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
+  [CH_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
 ];
