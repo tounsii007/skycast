@@ -108,6 +108,28 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     freezing: m(now.freezingLevelM),
   });
 
+  // Deep, data-driven lead for peaks without a curated blurb: composes 2–3 fact-grounded
+  // sentences from the mountain's own figures (height, national-highpoint status, prominence
+  // class, valley→summit relief) and closes with a short live-weather line. Localized via the
+  // summit.auto.* template keys; used only when there is no override/tagline blurb.
+  const autoLead = (() => {
+    const parts: string[] = [];
+    const prom = mt.prominenceM;
+    const relief = mt.valleyM != null ? mt.summitM - mt.valleyM : null;
+    if (mt.nationalPeak && mt.range) parts.push(p("auto.baseNatRange", { mountain: displayName, height: m(mt.summitM), range: mt.range, country }));
+    else if (mt.nationalPeak) parts.push(p("auto.baseNat", { mountain: displayName, height: m(mt.summitM), country }));
+    else if (mt.range) parts.push(p("auto.baseRange", { mountain: displayName, height: m(mt.summitM), range: mt.range, country }));
+    else parts.push(p("auto.base", { mountain: displayName, height: m(mt.summitM), country }));
+    if (prom != null) {
+      if (prom >= 1500) parts.push(p("auto.promHigh", { prominence: m(prom) }));
+      else if (prom >= 500) parts.push(p("auto.promMid", { prominence: m(prom) }));
+      else parts.push(p("auto.promLow"));
+    }
+    if (relief != null && relief >= 1000 && mt.valleyM != null) parts.push(p("auto.relief", { valley: m(mt.valleyM), relief: m(relief) }));
+    parts.push(p("auto.weather", { summitTemp: `${n(now.summitTempC, 0)} °C`, freezing: m(now.freezingLevelM) }));
+    return parts.join(" ");
+  })();
+
   // ── Suggestion pools (mutually exclusive → a peak appears in exactly ONE group; the client
   //    component re-samples each on load for variety). Consumed by specificity so nothing repeats:
   //    same range → same country → geographically nearby → the rest of each continent. ────────────
@@ -237,7 +259,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <span className="text-ink-soft">{displayName}</span>
       </nav>
 
-      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("h1", { mountain: displayName })} summary={`${displayBlurb ? `${displayBlurb} ` : ""}${summary}`} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("h1", { mountain: displayName })} summary={displayBlurb ? `${displayBlurb} ${summary}` : autoLead} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
       <p className="px-1 text-[13px] text-ink-soft" dir="ltr">
         <span className="tnum font-semibold">{m(mt.summitM)}</span>
         {mt.range ? <> · {mt.range}</> : null} · {country}
