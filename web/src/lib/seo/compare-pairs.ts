@@ -280,10 +280,16 @@ const FAMOUS = [
 // duplicate-slug twin; the resolve-guard drops any that don't resolve to the intended city.
 const CH_CITIES = ["zurich", "geneva", "basel", "bern", "lausanne", "lucerne", "lugano",
   "winterthur", "st-gallen", "interlaken", "biel", "thun"];
+// Dutch cities — the Mediterranean/island resorts are a huge NL holiday market. One spelling
+// per city (the-hague, not den-haag) to avoid a duplicate-slug twin; resolve-guarded.
+const NL_CITIES = ["amsterdam", "rotterdam", "the-hague", "utrecht", "eindhoven", "groningen",
+  "tilburg", "almere", "breda", "nijmegen", "haarlem", "arnhem", "maastricht", "leiden",
+  "delft", "amersfoort", "apeldoorn", "zwolle", "enschede"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
   [CH_CITIES, DE_HOLIDAY],
+  [NL_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
   [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
