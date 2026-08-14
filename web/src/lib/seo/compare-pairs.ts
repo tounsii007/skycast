@@ -272,11 +272,17 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
 ];
+// Southeast/East-Asia beach cities the lists above miss — unambiguous bare slugs, verified
+// to resolve (koh-lanta/langkawi/boracay/koh-phangan were dropped: no unambiguous bare-slug
+// bearer). Folded into the holiday pool so they pair with every holiday spot ("Krabi vs
+// Phuket", "Da Nang vs Bali", "Sanya vs Mykonos"). The resolveCityLoose guard drops any that
+// ever stop resolving to their intended city, so this can never emit a 404 URL.
+const ASIA_BEACH = ["krabi", "koh-samui", "hoi-an", "da-nang", "nha-trang", "sanya"];
 // The full holiday-destination pool (all resorts + islands, deduped) — paired with
 // EACH OTHER so destination-vs-destination decisions get indexed pages: "Mallorca vs
 // Kreta" (palma-vs-irakleio), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
 // the highest-intent "which holiday spot?" comparisons, not just home-city × spot.
-const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS]));
+const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]));
 // pools → every unordered within-pool pair. HOLIDAY_POOL ⊇ ISLANDS (island pairs kept).
 const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS];
 
