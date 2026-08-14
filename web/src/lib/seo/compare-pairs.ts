@@ -245,7 +245,10 @@ const DE_HOLIDAY = [
   // against (Miami, Geneva). Unambiguous, 200-verified; the resolve-guard drops any miss.
   "mahon", "puerto-del-rosario", "las-palmas", "formentera", "fira", "denpasar", "miami", "geneva",
 ];
-const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh"];
+const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh",
+  "leeds", "sheffield", "bristol", "cardiff", "newcastle", "nottingham", "leicester", "belfast",
+  "brighton", "southampton", "portsmouth", "coventry", "hull", "plymouth", "reading", "aberdeen",
+  "dundee", "swansea", "oxford", "cambridge", "york", "bournemouth"];
 const UK_HOLIDAY = [
   "benidorm", "malaga", "alicante", "marbella", "ibiza", "palma", "arrecife",
   "santa-cruz-de-tenerife", "faro", "albufeira", "paphos", "larnaca", "protaras",
@@ -308,6 +311,7 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [IT_CITIES, DE_HOLIDAY],
   [ES_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
+  [UK_CITIES, DE_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
   [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
 ];
