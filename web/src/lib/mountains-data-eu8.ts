@@ -9,9 +9,9 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU8: Mountain[] = [
   // ---- New countries / territories (national high point) ----
-  { name: "Monte Titano", slug: "monte-titano", lat: 43.9346, lon: 12.4463, summitM: 739, prominenceM: 436, valleyM: 100, range: "Apennines", country: "San Marino", countryCode: "SM", continent: "Europe", tier: 2, nationalPeak: true },
+  { name: "Monte Titano", slug: "monte-titano", lat: 43.9346, lon: 12.4463, summitM: 739, prominenceM: 436, valleyM: 100, range: "Apennines", country: "San Marino", countryCode: "SM", continent: "Europe", tier: 2, nationalPeak: true, blurb: "The limestone crag that carries San Marino and its three medieval towers high above the Adriatic plain." },
   { name: "Slættaratindur", slug: "slaettaratindur", lat: 62.2939, lon: -7.0028, summitM: 880, prominenceM: 880, valleyM: 0, range: "Eysturoy", country: "Faroe Islands", countryCode: "FO", continent: "Europe", tier: 1, nationalPeak: true, aliases: ["slaettaratindur-faroe"] },
-  { name: "Rock of Gibraltar", slug: "rock-of-gibraltar", lat: 36.1408, lon: -5.3436, summitM: 426, prominenceM: 426, valleyM: 0, range: "Gibraltar", country: "Gibraltar", countryCode: "GI", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["gibraltar-rock", "calpe"] },
+  { name: "Rock of Gibraltar", slug: "rock-of-gibraltar", lat: 36.1408, lon: -5.3436, summitM: 426, prominenceM: 426, valleyM: 0, range: "Gibraltar", country: "Gibraltar", countryCode: "GI", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["gibraltar-rock", "calpe"], blurb: "One of the ancient Pillars of Hercules, a sheer limestone monolith guarding the strait and home to Europe's only wild monkeys." },
   { name: "Snaefell", slug: "snaefell-isle-of-man", lat: 54.2653, lon: -4.4642, summitM: 621, prominenceM: 594, valleyM: 100, range: "Isle of Man", country: "Isle of Man", countryCode: "IM", continent: "Europe", tier: 1, nationalPeak: true, aliases: ["snaefell-man"] },
   { name: "Newtontoppen", slug: "newtontoppen", lat: 79.0233, lon: 17.3592, summitM: 1717, prominenceM: 1717, valleyM: 0, range: "Spitsbergen", country: "Svalbard", countryCode: "SJ", continent: "Europe", tier: 1, nationalPeak: true },
 

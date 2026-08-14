@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA9: Mountain[] = [
   // ---- Xinjiang: Pamir & Kunlun ----
-  { name: "Kongur Tagh", slug: "kongur-tagh", lat: 38.5900, lon: 75.3100, summitM: 7649, prominenceM: 3585, valleyM: 3600, range: "Kunlun", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["kongur"] },
+  { name: "Kongur Tagh", slug: "kongur-tagh", lat: 38.5900, lon: 75.3100, summitM: 7649, prominenceM: 3585, valleyM: 3600, range: "Kunlun", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["kongur"], blurb: "The highest of the Kunlun ranges, a remote ice giant rising in westernmost China." },
   { name: "Kongur Tiube", slug: "kongur-tiube", lat: 38.6200, lon: 75.1900, summitM: 7530, prominenceM: 840, valleyM: 3600, range: "Kunlun", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
   { name: "Ulugh Muztagh", slug: "ulugh-muztagh", lat: 36.4200, lon: 87.4000, summitM: 6973, prominenceM: 2680, valleyM: 4800, range: "Kunlun", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
   { name: "Xuelian Peak", slug: "xuelian-peak", lat: 43.2000, lon: 81.9000, summitM: 6627, prominenceM: 2354, valleyM: 2500, range: "Tian Shan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["xuelian-feng"] },

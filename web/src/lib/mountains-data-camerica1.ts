@@ -37,6 +37,6 @@ export const MOUNTAINS_CAMERICA1: Mountain[] = [
   // ---- Island national high points ----
   { name: "Pidurutalagala", slug: "pidurutalagala", lat: 7.0000, lon: 80.7730, summitM: 2524, prominenceM: 1868, valleyM: 500, range: "Central Highlands", country: "Sri Lanka", countryCode: "LK", continent: "Asia", tier: 1, nationalPeak: true, aliases: ["mount-pedro"] },
   { name: "Morne Diablotins", slug: "morne-diablotins", lat: 15.5100, lon: -61.4200, summitM: 1447, prominenceM: 1447, valleyM: 50, range: "Dominica", country: "Dominica", countryCode: "DM", continent: "North America", tier: 1, nationalPeak: true },
-  { name: "Mont Pelée", slug: "mont-pelee", lat: 14.8090, lon: -61.1650, summitM: 1397, prominenceM: 1397, valleyM: 10, range: "Martinique", country: "Martinique", countryCode: "MQ", continent: "North America", tier: 2, nationalPeak: true },
+  { name: "Mont Pelée", slug: "mont-pelee", lat: 14.8090, lon: -61.1650, summitM: 1397, prominenceM: 1397, valleyM: 10, range: "Martinique", country: "Martinique", countryCode: "MQ", continent: "North America", tier: 2, nationalPeak: true, blurb: "The volcano whose 1902 eruption wiped out the town of Saint-Pierre in minutes, the deadliest of the twentieth century." },
   { name: "La Grande Soufrière", slug: "la-grande-soufriere", lat: 16.0440, lon: -61.6640, summitM: 1467, prominenceM: 1467, valleyM: 10, range: "Guadeloupe", country: "Guadeloupe", countryCode: "GP", continent: "North America", tier: 1, aliases: ["soufriere-guadeloupe"], nationalPeak: true },
 ];

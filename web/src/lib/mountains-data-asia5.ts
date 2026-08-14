@@ -16,7 +16,7 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
   { name: "Haramosh", slug: "haramosh", lat: 35.8300, lon: 74.9000, summitM: 7409, prominenceM: 2277, valleyM: 1500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
 
   // ---- The Batura Muztagh ----
-  { name: "Batura Sar", slug: "batura-sar", lat: 36.5100, lon: 74.5300, summitM: 7795, prominenceM: 3118, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["batura-i"] },
+  { name: "Batura Sar", slug: "batura-sar", lat: 36.5100, lon: 74.5300, summitM: 7795, prominenceM: 3118, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["batura-i"], blurb: "The high point of the Batura Muztagh, presiding over one of the longest glaciers outside the polar regions." },
   { name: "Passu Sar", slug: "passu-sar", lat: 36.4900, lon: 74.6000, summitM: 7476, prominenceM: 645, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Shispare", slug: "shispare", lat: 36.4400, lon: 74.6800, summitM: 7611, prominenceM: 1240, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["shispar-sar"] },
   { name: "Ultar Sar", slug: "ultar-sar", lat: 36.4000, lon: 74.7000, summitM: 7388, prominenceM: 700, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["ultar"] },

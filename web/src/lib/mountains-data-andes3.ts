@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ANDES3: Mountain[] = [
   // ---- The highest of the Argentine Andes (Monte Pissis & Mercedario are already cored) ----
-  { name: "Tupungato", slug: "tupungato", lat: -33.3583, lon: -69.7700, summitM: 6570, prominenceM: 3000, valleyM: 2500, range: "Andes", country: "Argentina", countryCode: "AR", alsoCountryCodes: ["CL"], continent: "South America", tier: 2, aliases: ["cerro-tupungato"] },
+  { name: "Tupungato", slug: "tupungato", lat: -33.3583, lon: -69.7700, summitM: 6570, prominenceM: 3000, valleyM: 2500, range: "Andes", country: "Argentina", countryCode: "AR", alsoCountryCodes: ["CL"], continent: "South America", tier: 2, aliases: ["cerro-tupungato"], blurb: "A massive Andean volcano on the Chile–Argentina line, visible on clear days from Santiago itself." },
   { name: "Walther Penck", slug: "walther-penck", lat: -27.7700, lon: -68.8300, summitM: 6658, prominenceM: 700, valleyM: 4200, range: "Andes", country: "Argentina", countryCode: "AR", continent: "South America", tier: 1, aliases: ["cerro-walther-penck"] },
 
   // ---- The Puna de Atacama volcanoes ----

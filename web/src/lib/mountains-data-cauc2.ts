@@ -21,7 +21,7 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
   { name: "Mutnovsky", slug: "mutnovsky", lat: 52.4530, lon: 158.1950, summitM: 2322, prominenceM: 1000, valleyM: 500, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
 
   // ---- The Altai & Sayan ----
-  { name: "Belukha", slug: "belukha", lat: 49.8070, lon: 86.5910, summitM: 4506, prominenceM: 3342, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", alsoCountryCodes: ["KZ"], continent: "Asia", tier: 2 },
+  { name: "Belukha", slug: "belukha", lat: 49.8070, lon: 86.5910, summitM: 4506, prominenceM: 3342, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", alsoCountryCodes: ["KZ"], continent: "Asia", tier: 2, blurb: "The twin-peaked crown of the Altai, sacred to the peoples of the region and the source of the Katun river." },
   { name: "Maashej-Bash", slug: "maashej-bash", lat: 50.0800, lon: 87.7500, summitM: 4173, prominenceM: 900, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
   { name: "Aktru", slug: "aktru", lat: 50.0500, lon: 87.7000, summitM: 4075, prominenceM: 700, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
   { name: "Munku-Sardyk", slug: "munku-sardyk", lat: 51.7200, lon: 100.6000, summitM: 3491, prominenceM: 1900, valleyM: 1500, range: "Eastern Sayan", country: "Russia", countryCode: "RU", alsoCountryCodes: ["MN"], continent: "Asia", tier: 1 },

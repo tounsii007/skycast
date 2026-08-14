@@ -17,7 +17,7 @@ export const MOUNTAINS_MIDEAST1: Mountain[] = [
   { name: "Tochal", slug: "tochal", lat: 35.8800, lon: 51.4000, summitM: 3964, prominenceM: 700, valleyM: 1500, range: "Alborz", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
 
   // ---- The north-western volcanoes ----
-  { name: "Sabalan", slug: "sabalan", lat: 38.3000, lon: 47.8300, summitM: 4811, prominenceM: 3296, valleyM: 1500, range: "Sabalan", country: "Iran", countryCode: "IR", continent: "Asia", tier: 2, aliases: ["savalan"] },
+  { name: "Sabalan", slug: "sabalan", lat: 38.3000, lon: 47.8300, summitM: 4811, prominenceM: 3296, valleyM: 1500, range: "Sabalan", country: "Iran", countryCode: "IR", continent: "Asia", tier: 2, aliases: ["savalan"], blurb: "A dormant Iranian volcano cradling a jewel-like crater lake, long revered in local tradition." },
   { name: "Sahand", slug: "sahand", lat: 37.7500, lon: 46.4300, summitM: 3707, prominenceM: 2000, valleyM: 1400, range: "Sahand", country: "Iran", countryCode: "IR", continent: "Asia", tier: 1 },
 
   // ---- The Zagros ----

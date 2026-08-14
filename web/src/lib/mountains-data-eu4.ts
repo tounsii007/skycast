@@ -46,5 +46,5 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Maja Jezerce", slug: "maja-jezerce", lat: 42.4344, lon: 19.8006, summitM: 2694, prominenceM: 2036, valleyM: 700, range: "Accursed Mountains (Prokletije)", country: "Albania", countryCode: "AL", continent: "Europe", tier: 1, aliases: ["jezerca"] },
 
   // ---- North Macedonia ----
-  { name: "Titov Vrv", slug: "titov-vrv", lat: 42.0006, lon: 20.8331, summitM: 2748, prominenceM: 1666, valleyM: 900, range: "Sar Mountains", country: "North Macedonia", countryCode: "MK", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["titov-vrh"] },
+  { name: "Titov Vrv", slug: "titov-vrv", lat: 42.0006, lon: 20.8331, summitM: 2748, prominenceM: 1666, valleyM: 900, range: "Sar Mountains", country: "North Macedonia", countryCode: "MK", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["titov-vrh"], blurb: "The rooftop of North Macedonia, set high on the grassy ridges of the Šar Mountains." },
 ];

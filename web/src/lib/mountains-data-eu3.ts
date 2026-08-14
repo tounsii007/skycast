@@ -17,7 +17,7 @@ export const MOUNTAINS_EU3: Mountain[] = [
   { name: "Peña Vieja", slug: "pena-vieja", lat: 43.1758, lon: -4.8014, summitM: 2617, prominenceM: 300, valleyM: 900, range: "Picos de Europa", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
 
   // ---- Portugal ----
-  { name: "Ponta do Pico", slug: "ponta-do-pico", lat: 38.4686, lon: -28.3986, summitM: 2351, prominenceM: 2351, valleyM: 0, range: "Azores", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["montanha-do-pico", "mount-pico"] },
+  { name: "Ponta do Pico", slug: "ponta-do-pico", lat: 38.4686, lon: -28.3986, summitM: 2351, prominenceM: 2351, valleyM: 0, range: "Azores", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["montanha-do-pico", "mount-pico"], blurb: "Portugal's highest summit, a classic volcanic cone rising sheer from the Atlantic on the island of Pico." },
   { name: "Fóia", slug: "foia", lat: 37.3175, lon: -8.6000, summitM: 902, prominenceM: 767, valleyM: 200, range: "Serra de Monchique", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1 },
   { name: "Pico da Vara", slug: "pico-da-vara", lat: 37.8069, lon: -25.2072, summitM: 1103, prominenceM: 1103, valleyM: 100, range: "São Miguel", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1 },
 

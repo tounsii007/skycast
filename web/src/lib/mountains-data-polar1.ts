@@ -25,7 +25,7 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Jackson", slug: "mount-jackson-antarctica", lat: -71.3800, lon: -63.4000, summitM: 3184, prominenceM: 2000, valleyM: 500, range: "Antarctic Peninsula", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
 
   // ---- Greenland ----
-  { name: "Gunnbjørn Fjeld", slug: "gunnbjorn-fjeld", lat: 68.9200, lon: -29.9000, summitM: 3694, prominenceM: 3694, valleyM: 500, range: "Watkins Range", country: "Greenland", countryCode: "GL", continent: "North America", tier: 2, nationalPeak: true, aliases: ["gunnbjorn", "hvitserk"] },
+  { name: "Gunnbjørn Fjeld", slug: "gunnbjorn-fjeld", lat: 68.9200, lon: -29.9000, summitM: 3694, prominenceM: 3694, valleyM: 500, range: "Watkins Range", country: "Greenland", countryCode: "GL", continent: "North America", tier: 2, nationalPeak: true, aliases: ["gunnbjorn", "hvitserk"], blurb: "The highest point in the Arctic, an ice-bound nunatak crowning the remote Watkins Range of East Greenland." },
   { name: "Mount Forel", slug: "mount-forel", lat: 66.9200, lon: -36.8300, summitM: 3383, prominenceM: 2400, valleyM: 300, range: "Schweizerland", country: "Greenland", countryCode: "GL", continent: "North America", tier: 1 },
 
   // ---- Alaska ----

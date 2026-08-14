@@ -18,7 +18,7 @@ export const MOUNTAINS_ASIA12: Mountain[] = [
   { name: "Liankang Kangri", slug: "liankang-kangri", lat: 28.0600, lon: 90.4700, summitM: 7535, prominenceM: 550, valleyM: 4000, range: "Himalaya", country: "China", countryCode: "CN", alsoCountryCodes: ["BT"], continent: "Asia", tier: 1, aliases: ["gangkhar-puensum-north"] },
 
   // ---- Hindu Kush (Chitral & Afghanistan) ----
-  { name: "Tirich Mir", slug: "tirich-mir", lat: 36.2553, lon: 71.8414, summitM: 7708, prominenceM: 3910, valleyM: 1500, range: "Hindu Kush", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2 },
+  { name: "Tirich Mir", slug: "tirich-mir", lat: 36.2553, lon: 71.8414, summitM: 7708, prominenceM: 3910, valleyM: 1500, range: "Hindu Kush", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "The crowning summit of the Hindu Kush, towering over the valleys of Chitral in northern Pakistan." },
   { name: "Istor-o-Nal", slug: "istor-o-nal", lat: 36.3800, lon: 71.9000, summitM: 7403, prominenceM: 1040, valleyM: 2500, range: "Hindu Kush", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Saraghrar", slug: "saraghrar", lat: 36.5500, lon: 72.1000, summitM: 7338, prominenceM: 1900, valleyM: 2500, range: "Hindu Kush", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Buni Zom", slug: "buni-zom", lat: 36.2000, lon: 72.3000, summitM: 6551, prominenceM: 2100, valleyM: 2500, range: "Hindu Kush", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
@@ -28,7 +28,7 @@ export const MOUNTAINS_ASIA12: Mountain[] = [
   { name: "Koh-e Bandaka", slug: "koh-e-bandaka", lat: 36.5000, lon: 71.3000, summitM: 6843, prominenceM: 1900, valleyM: 3000, range: "Hindu Kush", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1 },
 
   // ---- Mongolian Altai & Khangai ----
-  { name: "Khüiten Peak", slug: "khuiten-peak", lat: 49.1700, lon: 87.8200, summitM: 4374, prominenceM: 1800, valleyM: 2500, range: "Altai", country: "Mongolia", countryCode: "MN", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, nationalPeak: true, aliases: ["huiten", "nairamdal"] },
+  { name: "Khüiten Peak", slug: "khuiten-peak", lat: 49.1700, lon: 87.8200, summitM: 4374, prominenceM: 1800, valleyM: 2500, range: "Altai", country: "Mongolia", countryCode: "MN", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, nationalPeak: true, aliases: ["huiten", "nairamdal"], blurb: "Mongolia's highest peak, a glaciated summit where the country meets Russia and China deep in the Altai." },
   { name: "Munkh Khairkhan", slug: "munkh-khairkhan", lat: 46.8500, lon: 91.1500, summitM: 4362, prominenceM: 2500, valleyM: 2500, range: "Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1 },
   { name: "Tsambagarav", slug: "tsambagarav", lat: 48.6500, lon: 90.8500, summitM: 4165, prominenceM: 2000, valleyM: 2500, range: "Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1 },
   { name: "Sutai", slug: "sutai", lat: 46.5500, lon: 93.6000, summitM: 4220, prominenceM: 2400, valleyM: 2500, range: "Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1 },

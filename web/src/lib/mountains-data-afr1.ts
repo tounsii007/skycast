@@ -33,7 +33,7 @@ export const MOUNTAINS_AFR1: Mountain[] = [
   { name: "Lalla Khedidja", slug: "lalla-khedidja", lat: 36.4500, lon: 4.2000, summitM: 2308, prominenceM: 1600, valleyM: 400, range: "Djurdjura", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1 },
 
   // ---- The Drakensberg ----
-  { name: "Mafadi", slug: "mafadi", lat: -29.2000, lon: 29.3600, summitM: 3450, prominenceM: 1100, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 2, nationalPeak: true },
+  { name: "Mafadi", slug: "mafadi", lat: -29.2000, lon: 29.3600, summitM: 3450, prominenceM: 1100, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 2, nationalPeak: true, blurb: "South Africa's highest point, tucked along the great basalt escarpment of the Drakensberg." },
   { name: "Injasuti", slug: "injasuti", lat: -29.1500, lon: 29.4500, summitM: 3459, prominenceM: 500, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1 },
   { name: "Champagne Castle", slug: "champagne-castle", lat: -29.1700, lon: 29.3600, summitM: 3377, prominenceM: 400, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 1 },
 ];

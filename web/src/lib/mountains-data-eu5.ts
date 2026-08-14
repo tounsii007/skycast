@@ -30,5 +30,5 @@ export const MOUNTAINS_EU5: Mountain[] = [
   { name: "Brebeneskul", slug: "brebeneskul", lat: 48.1214, lon: 24.5731, summitM: 2035, prominenceM: 200, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1 },
 
   // ---- Hungary ----
-  { name: "Kékes", slug: "kekes", lat: 47.8722, lon: 20.0169, summitM: 1014, prominenceM: 763, valleyM: 300, range: "Matra", country: "Hungary", countryCode: "HU", continent: "Europe", tier: 2, nationalPeak: true },
+  { name: "Kékes", slug: "kekes", lat: 47.8722, lon: 20.0169, summitM: 1014, prominenceM: 763, valleyM: 300, range: "Matra", country: "Hungary", countryCode: "HU", continent: "Europe", tier: 2, nationalPeak: true, blurb: "Hungary's highest hill, a wooded high point among the volcanic Mátra range." },
 ];
