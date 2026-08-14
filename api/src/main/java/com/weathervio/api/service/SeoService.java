@@ -48,14 +48,29 @@ public class SeoService {
      * 1 segment = bare slug (most-populous of that name worldwide, exonym fallback); 2 = country/city;
      * 3 = country/region/city (region disambiguates a same-name collision).
      */
+    /** Region hubs are indexable at ≥ this many places — mirrors the front-end REGION_HUB_MIN_CITIES
+     *  and the {@link com.weathervio.api.persistence.PlaceRepository#regionHubPaths} sitemap gate. */
+    private static final int REGION_HUB_MIN_CITIES = 10;
+
     public Optional<PlaceDto> resolveCity(List<String> segments) {
         if (segments == null) return Optional.empty();
         return switch (segments.size()) {
+            // 1 = bare slug (suggestion strips / loose verticals, ~16×/render): NOT enriched — those
+            // callers only need the path, and the breadcrumb lives on the canonical country/city page.
             case 1 -> places.resolveBareSlug(segments.get(0));
-            case 2 -> places.resolveCountryCity(segments.get(0), segments.get(1), null);
-            case 3 -> places.resolveCountryCity(segments.get(0), segments.get(2), segments.get(1));
+            case 2 -> places.resolveCountryCity(segments.get(0), segments.get(1), null).map(this::withRegionHub);
+            case 3 -> places.resolveCountryCity(segments.get(0), segments.get(2), segments.get(1)).map(this::withRegionHub);
             default -> Optional.empty();
         };
+    }
+
+    /** Enrich a resolved country/city with its region-hub breadcrumb info (display name +
+     *  indexability) via one scalar query — only when the city carries an admin1 region slug. */
+    private PlaceDto withRegionHub(PlaceDto p) {
+        String region = p.region();
+        if (region == null || region.isEmpty()) return p;
+        var info = places.regionHubInfo(p.countryCode(), region, REGION_HUB_MIN_CITIES);
+        return p.withRegionHub(info.name(), info.indexable());
     }
 
     /** Top-N most-populous places worldwide. */
