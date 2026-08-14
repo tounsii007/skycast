@@ -41,5 +41,5 @@ export const MOUNTAINS_ASIA8: Mountain[] = [
   { name: "Xiannairi", slug: "xiannairi", lat: 28.4000, lon: 100.3000, summitM: 6032, prominenceM: 1000, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["chenrezig", "xiannairi-yading"], blurb: "A sacred snow peak of Yading in Sichuan, revered by Tibetans as the bodhisattva Chenrezig." },
 
   // ---- Tian Shan foreland (Xinjiang) ----
-  { name: "Bogda Peak", slug: "bogda-peak", lat: 43.8100, lon: 88.3400, summitM: 5445, prominenceM: 4053, valleyM: 1900, range: "Tian Shan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["bogda-feng"] },
+  { name: "Bogda Peak", slug: "bogda-peak", lat: 43.8100, lon: 88.3400, summitM: 5445, prominenceM: 4053, valleyM: 1900, range: "Tian Shan", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["bogda-feng"], blurb: "A sacred, glacier-hung peak of the eastern Tian Shan, towering above the Heavenly Lake of Xinjiang." },
 ];

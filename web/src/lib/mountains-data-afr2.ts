@@ -32,5 +32,5 @@ export const MOUNTAINS_AFR2: Mountain[] = [
   { name: "Djebel Aïssa", slug: "djebel-aissa", lat: 32.8500, lon: -0.3000, summitM: 2236, prominenceM: 1000, valleyM: 1200, range: "Saharan Atlas", country: "Algeria", countryCode: "DZ", continent: "Africa", tier: 1, aliases: ["jbel-aissa"] },
 
   // ---- Mauritania (new national high point) ----
-  { name: "Kediet ej Jill", slug: "kediet-ej-jill", lat: 22.6500, lon: -12.7500, summitM: 915, prominenceM: 700, valleyM: 300, range: "Kediet ej Jill", country: "Mauritania", countryCode: "MR", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["kediet-ijill", "kedia-idjil"] },
+  { name: "Kediet ej Jill", slug: "kediet-ej-jill", lat: 22.6500, lon: -12.7500, summitM: 915, prominenceM: 700, valleyM: 300, range: "Kediet ej Jill", country: "Mauritania", countryCode: "MR", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["kediet-ijill", "kedia-idjil"], blurb: "Mauritania's highest mountain, an iron-rich massif near Zouérat said to unsettle a compass needle." },
 ];

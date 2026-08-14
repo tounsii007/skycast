@@ -16,8 +16,8 @@ export const MOUNTAINS_AFR5: Mountain[] = [
   { name: "Pic Boby", slug: "pic-boby", lat: -22.1800, lon: 46.9200, summitM: 2658, prominenceM: 1200, valleyM: 900, range: "Andringitra", country: "Madagascar", countryCode: "MG", continent: "Africa", tier: 1, aliases: ["imarivolanitra", "pic-imarivolanitra"] },
 
   // ---- New mainland national high points ----
-  { name: "Mount Kinyeti", slug: "kinyeti", lat: 3.9500, lon: 32.9000, summitM: 3187, prominenceM: 1800, valleyM: 800, range: "Imatong Mountains", country: "South Sudan", countryCode: "SS", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["mount-kinyeti", "imatong"] },
-  { name: "Mount Heha", slug: "mount-heha", lat: -3.6200, lon: 29.5500, summitM: 2684, prominenceM: 1000, valleyM: 1600, range: "Congo-Nile Divide", country: "Burundi", countryCode: "BI", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["heha"] },
+  { name: "Mount Kinyeti", slug: "kinyeti", lat: 3.9500, lon: 32.9000, summitM: 3187, prominenceM: 1800, valleyM: 800, range: "Imatong Mountains", country: "South Sudan", countryCode: "SS", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["mount-kinyeti", "imatong"], blurb: "The highest peak of South Sudan, rising green from the forested Imatong Mountains near the Ugandan border." },
+  { name: "Mount Heha", slug: "mount-heha", lat: -3.6200, lon: 29.5500, summitM: 2684, prominenceM: 1000, valleyM: 1600, range: "Congo-Nile Divide", country: "Burundi", countryCode: "BI", continent: "Africa", tier: 1, nationalPeak: true, aliases: ["heha"], blurb: "The highest point of Burundi, standing on the great Congo–Nile watershed above Bujumbura." },
 
   // ---- Chad, Cameroon ----
   { name: "Toussidé", slug: "tousside", lat: 21.0330, lon: 16.4500, summitM: 3265, prominenceM: 1100, valleyM: 1500, range: "Tibesti", country: "Chad", countryCode: "TD", continent: "Africa", tier: 1, aliases: ["tarso-tousside", "pic-tousside"] },

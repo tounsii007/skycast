@@ -23,7 +23,7 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
   { name: "Krakatoa", slug: "krakatoa", lat: -6.1020, lon: 105.4230, summitM: 813, prominenceM: 813, valleyM: 0, range: "Sunda Strait", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 2, aliases: ["anak-krakatau", "krakatau"], blurb: "The volcano whose cataclysmic 1883 eruption was heard around the world and reshaped the Sunda Strait." },
 
   // ---- Sulawesi & Papua ----
-  { name: "Latimojong", slug: "latimojong", lat: -3.3830, lon: 120.0170, summitM: 3478, prominenceM: 3478, valleyM: 800, range: "Sulawesi", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["rantemario"] },
+  { name: "Latimojong", slug: "latimojong", lat: -3.3830, lon: 120.0170, summitM: 3478, prominenceM: 3478, valleyM: 800, range: "Sulawesi", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["rantemario"], blurb: "The highest peak of Sulawesi, a remote highland crown deep in the Indonesian island's interior." },
   { name: "Puncak Trikora", slug: "trikora", lat: -4.2500, lon: 138.6800, summitM: 4750, prominenceM: 1200, valleyM: 2500, range: "Maoke Mountains", country: "Indonesia", countryCode: "ID", continent: "Oceania", tier: 1, aliases: ["mount-trikora"] },
 
   // ---- The Philippines ----
