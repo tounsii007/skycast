@@ -289,12 +289,17 @@ const NL_CITIES = ["amsterdam", "rotterdam", "the-hague", "utrecht", "eindhoven"
 const FR_CITIES = ["paris", "marseille", "lyon", "toulouse", "nice", "nantes", "montpellier",
   "strasbourg", "bordeaux", "lille", "rennes", "reims", "le-havre", "saint-etienne", "toulon",
   "grenoble", "dijon", "angers", "nimes", "aix-en-provence"];
+// Italian cities — big Mediterranean/island holiday market (Greece, Spain, Egypt, domestic isles).
+const IT_CITIES = ["rome", "milan", "naples", "turin", "palermo", "genoa", "bologna", "florence",
+  "bari", "catania", "venice", "verona", "messina", "padua", "trieste", "brescia", "parma",
+  "taranto", "prato", "modena"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
 const CURATED_CROSS: Array<[string[], string[]]> = [
   [DE_CITIES, DE_HOLIDAY],
   [CH_CITIES, DE_HOLIDAY],
   [NL_CITIES, DE_HOLIDAY],
   [FR_CITIES, DE_HOLIDAY],
+  [IT_CITIES, DE_HOLIDAY],
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
   [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
