@@ -11,12 +11,12 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_EU4: Mountain[] = [
   // ---- Greece ----
   { name: "Smolikas", slug: "smolikas", lat: 40.0872, lon: 20.9161, summitM: 2637, prominenceM: 2035, valleyM: 900, range: "Pindus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
-  { name: "Mount Parnassus", slug: "parnassus", lat: 38.5356, lon: 22.6206, summitM: 2457, prominenceM: 1519, valleyM: 800, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["parnassos", "liakoura"] },
+  { name: "Mount Parnassus", slug: "parnassus", lat: 38.5356, lon: 22.6206, summitM: 2457, prominenceM: 1519, valleyM: 800, range: "Central Greece", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["parnassos", "liakoura"], blurb: "The mountain of Apollo and the Muses, rising above the ancient sanctuary of Delphi." },
   { name: "Psiloritis", slug: "psiloritis", lat: 35.2281, lon: 24.7728, summitM: 2456, prominenceM: 2456, valleyM: 400, range: "Crete", country: "Greece", countryCode: "GR", continent: "Europe", tier: 2, aliases: ["mount-ida-crete", "timios-stavros"], blurb: "The highest peak of Crete, where legend cradled the infant Zeus in the Idaean Cave." },
   { name: "Taygetus", slug: "taygetus", lat: 37.0764, lon: 22.3583, summitM: 2407, prominenceM: 2344, valleyM: 400, range: "Taygetus", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["taygetos", "profitis-ilias"] },
 
   // ---- Bulgaria ----
-  { name: "Vihren", slug: "vihren", lat: 41.7658, lon: 23.4108, summitM: 2914, prominenceM: 1783, valleyM: 1000, range: "Pirin", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 2 },
+  { name: "Vihren", slug: "vihren", lat: 41.7658, lon: 23.4108, summitM: 2914, prominenceM: 1783, valleyM: 1000, range: "Pirin", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 2, blurb: "Bulgaria's second-highest summit, a sharp marble peak crowning the Pirin mountains." },
   { name: "Botev Peak", slug: "botev-peak", lat: 42.7150, lon: 24.9203, summitM: 2376, prominenceM: 1567, valleyM: 500, range: "Balkan Mountains", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1, aliases: ["botev"] },
   { name: "Cherni Vrah", slug: "cherni-vrah", lat: 42.5628, lon: 23.2814, summitM: 2290, prominenceM: 1231, valleyM: 550, range: "Vitosha", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1 },
   { name: "Malyovitsa", slug: "malyovitsa", lat: 42.1806, lon: 23.3703, summitM: 2729, prominenceM: 300, valleyM: 1700, range: "Rila", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1 },
@@ -40,7 +40,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Cvrsnica", slug: "cvrsnica", lat: 43.6208, lon: 17.6289, summitM: 2228, prominenceM: 1067, valleyM: 300, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1, aliases: ["plocno"] },
 
   // ---- Montenegro ----
-  { name: "Bobotov Kuk", slug: "bobotov-kuk", lat: 43.1231, lon: 19.0311, summitM: 2523, prominenceM: 1521, valleyM: 700, range: "Durmitor", country: "Montenegro", countryCode: "ME", continent: "Europe", tier: 2 },
+  { name: "Bobotov Kuk", slug: "bobotov-kuk", lat: 43.1231, lon: 19.0311, summitM: 2523, prominenceM: 1521, valleyM: 700, range: "Durmitor", country: "Montenegro", countryCode: "ME", continent: "Europe", tier: 2, blurb: "The rocky crown of Montenegro's Durmitor, one of the country's highest and most striking peaks." },
 
   // ---- Albania ----
   { name: "Maja Jezerce", slug: "maja-jezerce", lat: 42.4344, lon: 19.8006, summitM: 2694, prominenceM: 2036, valleyM: 700, range: "Accursed Mountains (Prokletije)", country: "Albania", countryCode: "AL", continent: "Europe", tier: 1, aliases: ["jezerca"] },

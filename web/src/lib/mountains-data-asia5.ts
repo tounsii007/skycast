@@ -25,7 +25,7 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
 
   // ---- The Hispar Muztagh ----
   { name: "Distaghil Sar", slug: "distaghil-sar", lat: 36.3200, lon: 75.1900, summitM: 7885, prominenceM: 2525, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "The high point of the Hispar Muztagh, a rarely attempted Karakoram giant among the world's twenty highest." },
-  { name: "Kunyang Chhish", slug: "kunyang-chhish", lat: 36.2050, lon: 75.2000, summitM: 7852, prominenceM: 1765, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["khinyang-chhish"] },
+  { name: "Kunyang Chhish", slug: "kunyang-chhish", lat: 36.2050, lon: 75.2000, summitM: 7852, prominenceM: 1765, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["khinyang-chhish"], blurb: "A steep, storm-guarded Karakoram giant in the Hispar Muztagh, among the hardest of the high peaks to climb." },
   { name: "Kanjut Sar", slug: "kanjut-sar", lat: 36.1900, lon: 75.4200, summitM: 7760, prominenceM: 1690, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Trivor", slug: "trivor", lat: 36.2900, lon: 75.0800, summitM: 7577, prominenceM: 990, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
   { name: "Yukshin Gardan Sar", slug: "yukshin-gardan-sar", lat: 36.2500, lon: 75.3700, summitM: 7641, prominenceM: 1313, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },

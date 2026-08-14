@@ -10,7 +10,7 @@ export const MOUNTAINS_EU2: Mountain[] = [
   // ---- Norway ----
   { name: "Glittertind", slug: "glittertind", lat: 61.6517, lon: 8.5558, summitM: 2452, prominenceM: 445, valleyM: 1150, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2 },
   { name: "Store Skagastølstind", slug: "store-skagastolstind", lat: 61.4728, lon: 7.8817, summitM: 2405, prominenceM: 887, valleyM: 1000, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1, aliases: ["storen"] },
-  { name: "Snøhetta", slug: "snohetta", lat: 62.3247, lon: 9.2694, summitM: 2286, prominenceM: 1675, valleyM: 900, range: "Dovrefjell", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, aliases: ["snoehetta"] },
+  { name: "Snøhetta", slug: "snohetta", lat: 62.3247, lon: 9.2694, summitM: 2286, prominenceM: 1675, valleyM: 900, range: "Dovrefjell", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, aliases: ["snoehetta"], blurb: "The proud peak of the Dovrefjell, long a symbol of Norway and home to wild musk oxen." },
   { name: "Gaustatoppen", slug: "gaustatoppen", lat: 59.8508, lon: 8.6553, summitM: 1883, prominenceM: 1013, valleyM: 500, range: "Telemark", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2 },
   { name: "Falketind", slug: "falketind", lat: 61.3811, lon: 7.9861, summitM: 2062, prominenceM: 377, valleyM: 1050, range: "Jotunheimen", country: "Norway", countryCode: "NO", continent: "Europe", tier: 1 },
   { name: "Trolltindene", slug: "trolltindene", lat: 62.5017, lon: 7.7500, summitM: 1788, prominenceM: 780, valleyM: 60, range: "Romsdal Alps", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, aliases: ["trolltinder"] },

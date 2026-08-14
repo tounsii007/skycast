@@ -11,12 +11,12 @@ export const MOUNTAINS_ANDES7: Mountain[] = [
   // ---- The high volcanoes ----
   { name: "Illiniza Sur", slug: "illiniza-sur", lat: -0.6600, lon: -78.7100, summitM: 5248, prominenceM: 800, valleyM: 2900, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, aliases: ["iliniza-sur"] },
   { name: "Illiniza Norte", slug: "illiniza-norte", lat: -0.6500, lon: -78.7100, summitM: 5126, prominenceM: 400, valleyM: 2900, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1, aliases: ["iliniza-norte"] },
-  { name: "Sangay", slug: "sangay", lat: -2.0050, lon: -78.3410, summitM: 5230, prominenceM: 1600, valleyM: 1500, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2 },
+  { name: "Sangay", slug: "sangay", lat: -2.0050, lon: -78.3410, summitM: 5230, prominenceM: 1600, valleyM: 1500, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2, blurb: "One of the most continuously active volcanoes on Earth, smouldering deep in the Ecuadorean Andes." },
   { name: "Carihuairazo", slug: "carihuairazo", lat: -1.4000, lon: -78.7500, summitM: 5018, prominenceM: 700, valleyM: 3400, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
   { name: "Sara Urco", slug: "sara-urco", lat: -0.2000, lon: -78.0000, summitM: 4676, prominenceM: 900, valleyM: 3000, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
 
   // ---- The Pichinchas (above Quito) ----
-  { name: "Guagua Pichincha", slug: "guagua-pichincha", lat: -0.1710, lon: -78.6000, summitM: 4784, prominenceM: 1600, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2, aliases: ["pichincha"] },
+  { name: "Guagua Pichincha", slug: "guagua-pichincha", lat: -0.1710, lon: -78.6000, summitM: 4784, prominenceM: 1600, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 2, aliases: ["pichincha"], blurb: "An active volcano looming right above Quito, whose 1999 eruption blanketed the capital in ash." },
   { name: "Rucu Pichincha", slug: "rucu-pichincha", lat: -0.1700, lon: -78.5300, summitM: 4696, prominenceM: 500, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
   { name: "Atacazo", slug: "atacazo", lat: -0.3500, lon: -78.6200, summitM: 4463, prominenceM: 900, valleyM: 2850, range: "Andes", country: "Ecuador", countryCode: "EC", continent: "South America", tier: 1 },
 

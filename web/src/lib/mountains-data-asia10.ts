@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA10: Mountain[] = [
   // ---- The Trans-Alay & Academy of Sciences seven-thousanders ----
-  { name: "Ibn Sina Peak", slug: "ibn-sina-peak", lat: 39.3411, lon: 72.8786, summitM: 7134, prominenceM: 1526, valleyM: 3600, range: "Trans-Alay", country: "Tajikistan", countryCode: "TJ", alsoCountryCodes: ["KG"], continent: "Asia", tier: 2, aliases: ["lenin-peak", "avicenna-peak"] },
+  { name: "Ibn Sina Peak", slug: "ibn-sina-peak", lat: 39.3411, lon: 72.8786, summitM: 7134, prominenceM: 1526, valleyM: 3600, range: "Trans-Alay", country: "Tajikistan", countryCode: "TJ", alsoCountryCodes: ["KG"], continent: "Asia", tier: 2, aliases: ["lenin-peak", "avicenna-peak"], blurb: "Once called Lenin Peak, a Pamir seven-thousander famed as one of the most attainable of its height." },
   { name: "Peak Korzhenevskaya", slug: "korzhenevskaya", lat: 39.0500, lon: 72.0200, summitM: 7105, prominenceM: 1113, valleyM: 3600, range: "Academy of Sciences", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, aliases: ["korzhenevskoy"] },
   { name: "Revolution Peak", slug: "peak-revolution", lat: 38.4000, lon: 72.3500, summitM: 6974, prominenceM: 1300, valleyM: 3400, range: "Yazgulem Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, aliases: ["pik-revolyutsii"] },
   { name: "Peak 26 Baku Commissars", slug: "peak-baku-commissars", lat: 38.7100, lon: 72.0000, summitM: 6848, prominenceM: 900, valleyM: 3400, range: "Academy of Sciences", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, aliases: ["pik-26-bakinskikh-komissarov"] },

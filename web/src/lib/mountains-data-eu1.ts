@@ -18,7 +18,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
   { name: "Mont Aiguille", slug: "mont-aiguille", lat: 44.8408, lon: 5.5494, summitM: 1878, prominenceM: 250, valleyM: 900, range: "Vercors", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
 
   // ---- Italy (Alps, Dolomites, volcanoes, islands) ----
-  { name: "Monviso", slug: "monviso", lat: 44.6672, lon: 7.0911, summitM: 3841, prominenceM: 1660, valleyM: 1300, range: "Cottian Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 2, aliases: ["monte-viso"] },
+  { name: "Monviso", slug: "monviso", lat: 44.6672, lon: 7.0911, summitM: 3841, prominenceM: 1660, valleyM: 1300, range: "Cottian Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 2, aliases: ["monte-viso"], blurb: "The lone pyramid of the Cottian Alps and the source of Italy's great river, the Po." },
   { name: "Adamello", slug: "adamello", lat: 46.1614, lon: 10.4967, summitM: 3539, prominenceM: 1281, valleyM: 1200, range: "Adamello-Presanella Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Presanella", slug: "presanella", lat: 46.2331, lon: 10.6675, summitM: 3558, prominenceM: 1288, valleyM: 1200, range: "Adamello-Presanella Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
   { name: "Sassolungo", slug: "sassolungo", lat: 46.5108, lon: 11.7628, summitM: 3181, prominenceM: 619, valleyM: 2100, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 2, aliases: ["langkofel"] },

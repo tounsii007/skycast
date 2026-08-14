@@ -23,7 +23,7 @@ export const MOUNTAINS_ASIA2: Mountain[] = [
   { name: "Chulu West", slug: "chulu-west", lat: 28.7200, lon: 84.0500, summitM: 6419, prominenceM: 600, valleyM: 3500, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["chulu"] },
 
   // ---- Manaslu Himal ----
-  { name: "Himalchuli", slug: "himalchuli", lat: 28.4381, lon: 84.6403, summitM: 7893, prominenceM: 1633, valleyM: 2700, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2 },
+  { name: "Himalchuli", slug: "himalchuli", lat: 28.4381, lon: 84.6403, summitM: 7893, prominenceM: 1633, valleyM: 2700, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, blurb: "A massive Nepalese giant in the Mansiri Himal, rising just south of its neighbour Manaslu." },
   { name: "Ngadi Chuli", slug: "ngadi-chuli", lat: 28.5031, lon: 84.5675, summitM: 7871, prominenceM: 1020, valleyM: 2700, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["peak-29"] },
   { name: "Shringi Himal", slug: "shringi-himal", lat: 28.6500, lon: 84.8200, summitM: 7187, prominenceM: 1697, valleyM: 2600, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 

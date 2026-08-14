@@ -32,7 +32,7 @@ export const MOUNTAINS_JAPAN1: Mountain[] = [
   { name: "Kirishima", slug: "kirishima", lat: 31.9340, lon: 130.8620, summitM: 1700, prominenceM: 900, valleyM: 300, range: "Kyushu", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["karakuni-dake"] },
 
   // ---- Hokkaido, Chugoku & Shikoku highpoints ----
-  { name: "Asahi-dake", slug: "asahi-dake", lat: 43.6636, lon: 142.8544, summitM: 2291, prominenceM: 1891, valleyM: 500, range: "Daisetsuzan", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["daisetsuzan"] },
+  { name: "Asahi-dake", slug: "asahi-dake", lat: 43.6636, lon: 142.8544, summitM: 2291, prominenceM: 1891, valleyM: 500, range: "Daisetsuzan", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["daisetsuzan"], blurb: "Hokkaidō's highest peak, a steaming volcano at the heart of the wild Daisetsuzan highlands." },
   { name: "Mount Yotei", slug: "yotei", lat: 42.8267, lon: 140.8114, summitM: 1898, prominenceM: 1700, valleyM: 200, range: "Hokkaido", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["ezo-fuji"] },
   { name: "Daisen", slug: "daisen", lat: 35.3710, lon: 133.5460, summitM: 1729, prominenceM: 1634, valleyM: 100, range: "Chugoku", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
   { name: "Ishizuchi", slug: "ishizuchi", lat: 33.7686, lon: 133.1147, summitM: 1982, prominenceM: 1745, valleyM: 300, range: "Shikoku", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },

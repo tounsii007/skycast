@@ -17,7 +17,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   { name: "Brasstown Bald", slug: "brasstown-bald", lat: 34.8741, lon: -83.8110, summitM: 1458, prominenceM: 900, valleyM: 500, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
 
   // ---- Utah & Great Basin ----
-  { name: "Mount Timpanogos", slug: "mount-timpanogos", lat: 40.3908, lon: -111.6461, summitM: 3582, prominenceM: 1745, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 2 },
+  { name: "Mount Timpanogos", slug: "mount-timpanogos", lat: 40.3908, lon: -111.6461, summitM: 3582, prominenceM: 1745, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "A beloved landmark of the Wasatch above Utah Valley, second only to Mount Nebo in the range." },
   { name: "Mount Nebo", slug: "mount-nebo-utah", lat: 39.8221, lon: -111.7600, summitM: 3636, prominenceM: 1096, valleyM: 1500, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Lone Peak", slug: "lone-peak", lat: 40.5024, lon: -111.7580, summitM: 3427, prominenceM: 800, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Peale", slug: "mount-peale", lat: 38.4380, lon: -109.2290, summitM: 4123, prominenceM: 1943, valleyM: 1500, range: "La Sal Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },

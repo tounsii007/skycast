@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_ASIA3: Mountain[] = [
   // ---- Langtang Himal ----
-  { name: "Langtang Lirung", slug: "langtang-lirung", lat: 28.2558, lon: 85.5169, summitM: 7227, prominenceM: 1520, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2 },
+  { name: "Langtang Lirung", slug: "langtang-lirung", lat: 28.2558, lon: 85.5169, summitM: 7227, prominenceM: 1520, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, blurb: "The towering high point of the Langtang Himal, the great peak closest to Kathmandu." },
   { name: "Langtang Ri", slug: "langtang-ri", lat: 28.3620, lon: 85.6860, summitM: 7205, prominenceM: 660, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
   { name: "Dorje Lakpa", slug: "dorje-lakpa", lat: 28.2500, lon: 85.7500, summitM: 6966, prominenceM: 700, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
   { name: "Gangchenpo", slug: "gangchenpo", lat: 28.2200, lon: 85.6500, summitM: 6387, prominenceM: 600, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
@@ -21,7 +21,7 @@ export const MOUNTAINS_ASIA3: Mountain[] = [
   { name: "Paldor", slug: "paldor", lat: 28.2800, lon: 85.2800, summitM: 5928, prominenceM: 500, valleyM: 2400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- Rolwaling Himal ----
-  { name: "Gauri Sankar", slug: "gauri-sankar", lat: 27.9550, lon: 86.3360, summitM: 7134, prominenceM: 1709, valleyM: 1600, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["gaurishankar"] },
+  { name: "Gauri Sankar", slug: "gauri-sankar", lat: 27.9550, lon: 86.3360, summitM: 7134, prominenceM: 1709, valleyM: 1600, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["gaurishankar"], blurb: "A sacred twin-summited peak on the Nepal–Tibet border, named for the goddess Gauri and the god Shankar." },
   { name: "Melungtse", slug: "melungtse", lat: 28.0200, lon: 86.4300, summitM: 7181, prominenceM: 1552, valleyM: 3000, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["jobo-garu"] },
   { name: "Pachermo", slug: "pachermo", lat: 27.9000, lon: 86.3000, summitM: 6273, prominenceM: 400, valleyM: 3800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 

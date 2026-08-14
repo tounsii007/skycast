@@ -11,7 +11,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_ASIA6: Mountain[] = [
   // ---- Nanda Devi Sanctuary (Kumaon) ----
   { name: "Nanda Devi East", slug: "nanda-devi-east", lat: 30.3700, lon: 80.0000, summitM: 7434, prominenceM: 500, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["sunanda-devi"] },
-  { name: "Trisul", slug: "trisul", lat: 30.3089, lon: 79.7767, summitM: 7120, prominenceM: 1616, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
+  { name: "Trisul", slug: "trisul", lat: 30.3089, lon: 79.7767, summitM: 7120, prominenceM: 1616, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "Named for Shiva's trident, this Garhwal peak was the first summit above 7000 metres ever climbed." },
   { name: "Dunagiri", slug: "dunagiri", lat: 30.5300, lon: 79.9000, summitM: 7066, prominenceM: 700, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Changabang", slug: "changabang", lat: 30.5100, lon: 79.8900, summitM: 6864, prominenceM: 340, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 2 },
   { name: "Kalanka", slug: "kalanka", lat: 30.5200, lon: 79.9300, summitM: 6931, prominenceM: 420, valleyM: 2000, range: "Garhwal Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },

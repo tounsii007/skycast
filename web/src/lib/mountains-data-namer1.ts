@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_NAMER1: Mountain[] = [
   // ---- The high Trans-Mexican Volcanic Belt ----
-  { name: "Iztaccíhuatl", slug: "iztaccihuatl", lat: 19.1790, lon: -98.6420, summitM: 5230, prominenceM: 1560, valleyM: 2300, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 2, aliases: ["izta"] },
+  { name: "Iztaccíhuatl", slug: "iztaccihuatl", lat: 19.1790, lon: -98.6420, summitM: 5230, prominenceM: 1560, valleyM: 2300, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 2, aliases: ["izta"], blurb: "The Sleeping Woman of Mexican legend, a dormant volcano whose snowy ridges trace a reclining figure beside Popocatépetl." },
   { name: "Sierra Negra", slug: "sierra-negra", lat: 18.9800, lon: -97.3100, summitM: 4640, prominenceM: 400, valleyM: 2500, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1, aliases: ["cerro-la-negra"] },
   { name: "Nevado de Toluca", slug: "nevado-de-toluca", lat: 19.1080, lon: -99.7580, summitM: 4680, prominenceM: 2000, valleyM: 2600, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1, aliases: ["xinantecatl"] },
   { name: "La Malinche", slug: "la-malinche", lat: 19.2310, lon: -98.0320, summitM: 4461, prominenceM: 2000, valleyM: 2300, range: "Trans-Mexican Volcanic Belt", country: "Mexico", countryCode: "MX", continent: "North America", tier: 1, aliases: ["matlalcueitl"] },

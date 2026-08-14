@@ -24,7 +24,7 @@ export const MOUNTAINS_AFR1: Mountain[] = [
   { name: "Abuna Yosef", slug: "abuna-yosef", lat: 12.1300, lon: 39.2000, summitM: 4260, prominenceM: 1400, valleyM: 3000, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1 },
 
   // ---- The East African volcanoes ----
-  { name: "Ol Doinyo Lengai", slug: "ol-doinyo-lengai", lat: -2.7640, lon: 35.9140, summitM: 2962, prominenceM: 1600, valleyM: 600, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 2 },
+  { name: "Ol Doinyo Lengai", slug: "ol-doinyo-lengai", lat: -2.7640, lon: 35.9140, summitM: 2962, prominenceM: 1600, valleyM: 600, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 2, blurb: "The Maasai Mountain of God, the only volcano on Earth to erupt cool, black carbonatite lava." },
   { name: "Mount Hanang", slug: "mount-hanang", lat: -4.4330, lon: 35.4050, summitM: 3420, prominenceM: 1500, valleyM: 1500, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 1 },
 
   // ---- The Atlas & Algerian ranges ----
