@@ -25,7 +25,7 @@ export const MOUNTAINS_AFR5: Mountain[] = [
 
   // ---- Ethiopia ----
   { name: "Amba Farit", slug: "amba-farit", lat: 10.9000, lon: 39.0500, summitM: 3975, prominenceM: 1500, valleyM: 2500, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["amba-ferit"] },
-  { name: "Mount Kaka", slug: "mount-kaka", lat: 7.7500, lon: 39.1000, summitM: 4180, prominenceM: 1500, valleyM: 2600, range: "Arsi Mountains", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["kaka-mountain", "chike"] },
+  { name: "Mount Kaka", slug: "mount-kaka", lat: 7.7500, lon: 39.1000, summitM: 4180, prominenceM: 1500, valleyM: 2600, range: "Arsi Mountains", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["kaka-mountain", "chike"], blurb: "A high Afro-alpine summit of Ethiopia's Arsi Mountains, above the moorlands of the southern highlands." },
   { name: "Guge", slug: "guge", lat: 6.1500, lon: 37.5500, summitM: 4200, prominenceM: 2000, valleyM: 1200, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["gughe", "mount-guge"], blurb: "A high, green summit of the Ethiopian Highlands, rising above the Rift Valley lakes near Arba Minch." },
 
   // ---- East African fills ----

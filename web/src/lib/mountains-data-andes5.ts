@@ -23,7 +23,7 @@ export const MOUNTAINS_ANDES5: Mountain[] = [
 
   // ---- The central Andes (near Santiago) ----
   { name: "Cerro El Plomo", slug: "cerro-el-plomo", lat: -33.2400, lon: -70.2200, summitM: 5424, prominenceM: 1400, valleyM: 1000, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1, aliases: ["el-plomo"] },
-  { name: "Nevado San José", slug: "nevado-san-jose", lat: -33.7800, lon: -69.9000, summitM: 5856, prominenceM: 1500, valleyM: 1200, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1, aliases: ["volcan-san-jose"] },
+  { name: "Nevado San José", slug: "nevado-san-jose", lat: -33.7800, lon: -69.9000, summitM: 5856, prominenceM: 1500, valleyM: 1200, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1, aliases: ["volcan-san-jose"], blurb: "A high Andean volcano on the Chile–Argentina frontier, its snows overlooking the valleys near Santiago." },
   { name: "Maipo", slug: "maipo", lat: -34.1600, lon: -69.8300, summitM: 5264, prominenceM: 1900, valleyM: 1500, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1, aliases: ["volcan-maipo"], blurb: "A shapely Andean volcano on the Chile–Argentina line, giving its name to the valley near Santiago." },
   { name: "Tupungatito", slug: "tupungatito", lat: -33.4000, lon: -69.8000, summitM: 5682, prominenceM: 500, valleyM: 1500, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
 

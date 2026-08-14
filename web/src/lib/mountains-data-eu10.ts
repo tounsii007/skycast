@@ -21,7 +21,7 @@ export const MOUNTAINS_EU10: Mountain[] = [
 
   // ---- Ortler-Cevedale & Bregaglia ----
   { name: "Monte Cevedale", slug: "monte-cevedale", lat: 46.4386, lon: 10.6197, summitM: 3769, prominenceM: 350, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1 },
-  { name: "Monte Disgrazia", slug: "monte-disgrazia", lat: 46.2989, lon: 9.7472, summitM: 3678, prominenceM: 1541, valleyM: 1000, range: "Bregaglia Range", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Monte Disgrazia", slug: "monte-disgrazia", lat: 46.2989, lon: 9.7472, summitM: 3678, prominenceM: 1541, valleyM: 1000, range: "Bregaglia Range", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "A shapely glaciated peak of the Italian Alps, its ominous name masking a mountaineer's delight." },
   { name: "Pizzo Badile", slug: "pizzo-badile", lat: 46.2919, lon: 9.6800, summitM: 3308, prominenceM: 500, valleyM: 1100, range: "Bregaglia Range", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 1, aliases: ["piz-badile"] },
 
   // ---- Apennines ----

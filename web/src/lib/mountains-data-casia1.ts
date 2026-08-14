@@ -21,7 +21,7 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
 
   // ---- Turkmenistan ----
   { name: "Shahshah", slug: "shahshah", lat: 38.0500, lon: 57.6500, summitM: 2912, prominenceM: 1200, valleyM: 700, range: "Kopet Dag", country: "Turkmenistan", countryCode: "TM", continent: "Asia", tier: 1, aliases: ["shah-shah", "kopetdag-high"] },
-  { name: "Arlan", slug: "arlan", lat: 39.7000, lon: 54.4800, summitM: 1880, prominenceM: 1600, valleyM: 100, range: "Great Balkhan", country: "Turkmenistan", countryCode: "TM", continent: "Asia", tier: 1, aliases: ["mount-arlan"] },
+  { name: "Arlan", slug: "arlan", lat: 39.7000, lon: 54.4800, summitM: 1880, prominenceM: 1600, valleyM: 100, range: "Great Balkhan", country: "Turkmenistan", countryCode: "TM", continent: "Asia", tier: 1, aliases: ["mount-arlan"], blurb: "The highest peak of western Turkmenistan, a lone desert massif above the old Caspian shore." },
 
   // ---- Mongolia — Altai, Khangai, Gobi-Altai ----
   { name: "Kharkhiraa", slug: "kharkhiraa", lat: 49.6500, lon: 91.2000, summitM: 4037, prominenceM: 1500, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["kharkhiraa-uul"] },

@@ -26,9 +26,9 @@ export const MOUNTAINS_ANDES6: Mountain[] = [
 
   // ---- Southern Altiplano volcanoes ----
   { name: "Uturuncu", slug: "uturuncu", lat: -22.2700, lon: -67.1800, summitM: 6008, prominenceM: 1600, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1, blurb: "A dormant Bolivian volcano swelling slowly above one of the largest magma bodies in the Andes." },
-  { name: "Cerro Lípez", slug: "cerro-lipez", lat: -21.9000, lon: -67.0500, summitM: 5929, prominenceM: 1500, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
+  { name: "Cerro Lípez", slug: "cerro-lipez", lat: -21.9000, lon: -67.0500, summitM: 5929, prominenceM: 1500, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1, blurb: "A high, wind-scoured peak of the Lípez highlands in Bolivia's far southwest." },
   { name: "Nuevo Mundo", slug: "nuevo-mundo", lat: -19.7800, lon: -66.4800, summitM: 5438, prominenceM: 1200, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
-  { name: "Sillajhuay", slug: "sillajhuay", lat: -19.7500, lon: -68.7000, summitM: 5982, prominenceM: 1500, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", alsoCountryCodes: ["CL"], continent: "South America", tier: 1 },
+  { name: "Sillajhuay", slug: "sillajhuay", lat: -19.7500, lon: -68.7000, summitM: 5982, prominenceM: 1500, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", alsoCountryCodes: ["CL"], continent: "South America", tier: 1, blurb: "A glacier-topped volcano on the Bolivia–Chile altiplano, sacred to the peoples of the high desert." },
   { name: "Cabaray", slug: "cabaray", lat: -18.0800, lon: -69.0500, summitM: 5860, prominenceM: 1300, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
   { name: "Jach'a Kunturiri", slug: "jach-a-kunturiri", lat: -17.4000, lon: -69.1000, summitM: 5620, prominenceM: 900, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", alsoCountryCodes: ["CL"], continent: "South America", tier: 1 },
 

@@ -29,7 +29,7 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Forel", slug: "mount-forel", lat: 66.9200, lon: -36.8300, summitM: 3383, prominenceM: 2400, valleyM: 300, range: "Schweizerland", country: "Greenland", countryCode: "GL", continent: "North America", tier: 1, blurb: "A remote ice pyramid of southeastern Greenland, long thought to be the island's highest peak." },
 
   // ---- Alaska ----
-  { name: "Mount Hunter", slug: "mount-hunter", lat: 62.9500, lon: -151.0900, summitM: 4442, prominenceM: 1500, valleyM: 700, range: "Alaska Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["begguya"] },
+  { name: "Mount Hunter", slug: "mount-hunter", lat: 62.9500, lon: -151.0900, summitM: 4442, prominenceM: 1500, valleyM: 700, range: "Alaska Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["begguya"], blurb: "Known to the Koyukon as Begguya, a steep and serious Alaskan peak in the shadow of Denali." },
   { name: "Mount Marcus Baker", slug: "mount-marcus-baker", lat: 61.4340, lon: -147.7500, summitM: 4016, prominenceM: 3000, valleyM: 500, range: "Chugach Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest summit of Alaska's Chugach Mountains, a remote and storm-lashed wall of ice." },
   { name: "Mount Drum", slug: "mount-drum", lat: 62.1160, lon: -144.6390, summitM: 3661, prominenceM: 2200, valleyM: 500, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The westernmost of the great Wrangell volcanoes, a broad Alaskan cone seen from far across the plains." },
 
