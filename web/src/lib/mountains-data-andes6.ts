@@ -25,7 +25,7 @@ export const MOUNTAINS_ANDES6: Mountain[] = [
   { name: "Akamani", slug: "akamani", lat: -14.8500, lon: -69.0000, summitM: 5300, prominenceM: 700, valleyM: 4000, range: "Cordillera Apolobamba", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
 
   // ---- Southern Altiplano volcanoes ----
-  { name: "Uturuncu", slug: "uturuncu", lat: -22.2700, lon: -67.1800, summitM: 6008, prominenceM: 1600, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
+  { name: "Uturuncu", slug: "uturuncu", lat: -22.2700, lon: -67.1800, summitM: 6008, prominenceM: 1600, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1, blurb: "A dormant Bolivian volcano swelling slowly above one of the largest magma bodies in the Andes." },
   { name: "Cerro Lípez", slug: "cerro-lipez", lat: -21.9000, lon: -67.0500, summitM: 5929, prominenceM: 1500, valleyM: 4300, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
   { name: "Nuevo Mundo", slug: "nuevo-mundo", lat: -19.7800, lon: -66.4800, summitM: 5438, prominenceM: 1200, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", continent: "South America", tier: 1 },
   { name: "Sillajhuay", slug: "sillajhuay", lat: -19.7500, lon: -68.7000, summitM: 5982, prominenceM: 1500, valleyM: 4000, range: "Andes", country: "Bolivia", countryCode: "BO", alsoCountryCodes: ["CL"], continent: "South America", tier: 1 },

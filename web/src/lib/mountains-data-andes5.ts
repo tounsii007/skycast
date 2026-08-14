@@ -19,7 +19,7 @@ export const MOUNTAINS_ANDES5: Mountain[] = [
   { name: "Ollagüe", slug: "ollague", lat: -21.3000, lon: -68.1800, summitM: 5868, prominenceM: 1400, valleyM: 3700, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["BO"], continent: "South America", tier: 1 },
   { name: "San Pedro", slug: "san-pedro-volcano", lat: -21.2900, lon: -68.4000, summitM: 6145, prominenceM: 2100, valleyM: 3700, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1, aliases: ["volcan-san-pedro"], blurb: "One of the world's highest active volcanoes, a great cone on the altiplano above the Atacama." },
   { name: "Aucanquilcha", slug: "aucanquilcha", lat: -21.2200, lon: -68.4700, summitM: 6176, prominenceM: 1300, valleyM: 3700, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
-  { name: "Socompa", slug: "socompa", lat: -24.4000, lon: -68.2500, summitM: 6051, prominenceM: 1600, valleyM: 3500, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1 },
+  { name: "Socompa", slug: "socompa", lat: -24.4000, lon: -68.2500, summitM: 6051, prominenceM: 1600, valleyM: 3500, range: "Andes", country: "Chile", countryCode: "CL", alsoCountryCodes: ["AR"], continent: "South America", tier: 1, blurb: "An Andean volcano on the Chile–Argentina line, marked by one of the largest landslides ever known." },
 
   // ---- The central Andes (near Santiago) ----
   { name: "Cerro El Plomo", slug: "cerro-el-plomo", lat: -33.2400, lon: -70.2200, summitM: 5424, prominenceM: 1400, valleyM: 1000, range: "Andes", country: "Chile", countryCode: "CL", continent: "South America", tier: 1, aliases: ["el-plomo"] },

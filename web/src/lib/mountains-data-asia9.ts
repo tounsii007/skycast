@@ -18,8 +18,8 @@ export const MOUNTAINS_ASIA9: Mountain[] = [
 
   // ---- Sichuan: Qionglai (Siguniang) & Shaluli ----
   { name: "Siguniang", slug: "siguniang", lat: 31.1000, lon: 102.9000, summitM: 6250, prominenceM: 2450, valleyM: 3200, range: "Qionglai", country: "China", countryCode: "CN", continent: "Asia", tier: 2, aliases: ["four-sisters-mountain"], blurb: "The sharp granite spire of the Four Sisters, the crowning summit of Sichuan's Qionglai Mountains." },
-  { name: "Genyen", slug: "genyen", lat: 29.9000, lon: 99.9000, summitM: 6204, prominenceM: 1600, valleyM: 3800, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
-  { name: "Queer Shan", slug: "queer-shan", lat: 31.8000, lon: 98.9000, summitM: 6168, prominenceM: 1600, valleyM: 4000, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["chola-shan"] },
+  { name: "Genyen", slug: "genyen", lat: 29.9000, lon: 99.9000, summitM: 6204, prominenceM: 1600, valleyM: 3800, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1, blurb: "A sacred, seldom-seen Tibetan peak in the Shaluli mountains of western Sichuan." },
+  { name: "Queer Shan", slug: "queer-shan", lat: 31.8000, lon: 98.9000, summitM: 6168, prominenceM: 1600, valleyM: 4000, range: "Shaluli", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["chola-shan"], blurb: "A glaciated giant of the Chola range in western Sichuan, towering over the old tea-horse road." },
   { name: "Zhara Lhatse", slug: "zhara-lhatse", lat: 30.5000, lon: 101.5000, summitM: 5820, prominenceM: 1600, valleyM: 3400, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["yala-shan"] },
 
   // ---- Sichuan: Minya Konka (Gongga) satellites ----

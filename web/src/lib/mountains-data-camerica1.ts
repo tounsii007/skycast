@@ -14,7 +14,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_CAMERICA1: Mountain[] = [
   // ---- Guatemala ----
   { name: "Volcán de Agua", slug: "volcan-de-agua", lat: 14.4650, lon: -90.7430, summitM: 3760, prominenceM: 2552, valleyM: 1500, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1, aliases: ["volcan-agua"], blurb: "The Volcano of Water above Antigua, whose 1541 mudflow swept away Guatemala's first capital." },
-  { name: "Volcán Atitlán", slug: "volcan-atitlan", lat: 14.5830, lon: -91.1860, summitM: 3535, prominenceM: 1700, valleyM: 1560, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1 },
+  { name: "Volcán Atitlán", slug: "volcan-atitlan", lat: 14.5830, lon: -91.1860, summitM: 3535, prominenceM: 1700, valleyM: 1560, range: "Sierra Madre", country: "Guatemala", countryCode: "GT", continent: "North America", tier: 1, blurb: "A perfect volcanic cone rising above the blue waters of Lake Atitlán in Guatemala." },
 
   // ---- Nicaragua ----
   { name: "Concepción", slug: "concepcion", lat: 11.5380, lon: -85.6220, summitM: 1700, prominenceM: 1700, valleyM: 40, range: "Cordillera de los Maribios", country: "Nicaragua", countryCode: "NI", continent: "North America", tier: 1, aliases: ["volcan-concepcion"] },
@@ -30,7 +30,7 @@ export const MOUNTAINS_CAMERICA1: Mountain[] = [
   { name: "Miravalles", slug: "volcan-miravalles", lat: 10.7480, lon: -85.1530, summitM: 2028, prominenceM: 1300, valleyM: 600, range: "Cordillera de Guanacaste", country: "Costa Rica", countryCode: "CR", continent: "North America", tier: 1 },
 
   // ---- El Salvador ----
-  { name: "Santa Ana", slug: "santa-ana-volcano", lat: 13.8530, lon: -89.6300, summitM: 2381, prominenceM: 1700, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["ilamatepec"] },
+  { name: "Santa Ana", slug: "santa-ana-volcano", lat: 13.8530, lon: -89.6300, summitM: 2381, prominenceM: 1700, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["ilamatepec"], blurb: "The highest volcano in El Salvador, its crater cradling a steaming turquoise lake." },
   { name: "San Miguel", slug: "san-miguel-volcano", lat: 13.4340, lon: -88.2690, summitM: 2130, prominenceM: 1900, valleyM: 100, range: "El Salvador", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["chaparrastique"], blurb: "One of El Salvador's most active volcanoes, the perfect cone of Chaparrastique above San Miguel." },
   { name: "Izalco", slug: "izalco", lat: 13.8130, lon: -89.6330, summitM: 1950, prominenceM: 500, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1 },
 

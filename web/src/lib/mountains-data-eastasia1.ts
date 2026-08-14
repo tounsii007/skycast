@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EASTASIA1: Mountain[] = [
   // ---- South Korea — Baekdudaegan national parks ----
-  { name: "Jirisan", slug: "jirisan", lat: 35.3372, lon: 127.7306, summitM: 1915, prominenceM: 1712, valleyM: 200, range: "Sobaek Mountains", country: "South Korea", countryCode: "KR", continent: "Asia", tier: 1, aliases: ["mount-jiri", "cheonwang-jiri"] },
+  { name: "Jirisan", slug: "jirisan", lat: 35.3372, lon: 127.7306, summitM: 1915, prominenceM: 1712, valleyM: 200, range: "Sobaek Mountains", country: "South Korea", countryCode: "KR", continent: "Asia", tier: 1, aliases: ["mount-jiri", "cheonwang-jiri"], blurb: "The highest peak of the Korean mainland, a sacred and beloved massif at the heart of Korea's oldest national park." },
   { name: "Seoraksan", slug: "seoraksan", lat: 38.1194, lon: 128.4656, summitM: 1708, prominenceM: 1364, valleyM: 100, range: "Taebaek Mountains", country: "South Korea", countryCode: "KR", continent: "Asia", tier: 1, aliases: ["mount-seorak", "daecheongbong"] },
   { name: "Deogyusan", slug: "deogyusan", lat: 35.8603, lon: 127.7472, summitM: 1614, prominenceM: 1100, valleyM: 400, range: "Sobaek Mountains", country: "South Korea", countryCode: "KR", continent: "Asia", tier: 1, aliases: ["mount-deogyu", "hyangjeokbong"] },
   { name: "Taebaeksan", slug: "taebaeksan", lat: 37.0956, lon: 128.9156, summitM: 1567, prominenceM: 900, valleyM: 700, range: "Taebaek Mountains", country: "South Korea", countryCode: "KR", continent: "Asia", tier: 1, aliases: ["mount-taebaek"] },
@@ -28,7 +28,7 @@ export const MOUNTAINS_EASTASIA1: Mountain[] = [
 
   // ---- Taiwan — Baiyue of the Xueshan and Central Mountain ranges ----
   { name: "Xueshan", slug: "xueshan", lat: 24.3833, lon: 121.2300, summitM: 3886, prominenceM: 2733, valleyM: 800, range: "Xueshan Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["snow-mountain", "hsuehshan", "sylvia"], blurb: "Taiwan's second-highest peak, the Snow Mountain, crowned by glacial cirques from the last ice age." },
-  { name: "Mount Xiuguluan", slug: "xiuguluan", lat: 23.4967, lon: 121.0575, summitM: 3825, prominenceM: 1697, valleyM: 800, range: "Central Mountain Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["hsiukuluan", "mount-hsiuguluan"] },
+  { name: "Mount Xiuguluan", slug: "xiuguluan", lat: 23.4967, lon: 121.0575, summitM: 3825, prominenceM: 1697, valleyM: 800, range: "Central Mountain Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["hsiukuluan", "mount-hsiuguluan"], blurb: "A high summit of Taiwan's Central Mountain Range, deep in the island's wild alpine spine." },
   { name: "Mount Nanhu", slug: "nanhu", lat: 24.3617, lon: 121.4394, summitM: 3742, prominenceM: 1360, valleyM: 800, range: "Central Mountain Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["nanhu-dashan", "mount-nanhudashan"] },
   { name: "Mount Qilai", slug: "qilai", lat: 24.0860, lon: 121.3230, summitM: 3607, prominenceM: 700, valleyM: 800, range: "Central Mountain Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["chilai", "mount-chilai"] },
   { name: "Mount Dabajian", slug: "dabajian", lat: 24.4661, lon: 121.2581, summitM: 3492, prominenceM: 700, valleyM: 800, range: "Xueshan Range", country: "Taiwan", countryCode: "TW", continent: "Asia", tier: 1, aliases: ["tapachien", "mount-tapachien"] },
