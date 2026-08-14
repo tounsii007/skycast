@@ -34,5 +34,5 @@ export const MOUNTAINS_ASIA7: Mountain[] = [
 
   // ---- Arunachal Pradesh ----
   { name: "Kangto", slug: "kangto", lat: 27.8600, lon: 92.5200, summitM: 7060, prominenceM: 2195, valleyM: 1500, range: "Himalaya", country: "India", countryCode: "IN", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
-  { name: "Gorichen", slug: "gorichen", lat: 27.7000, lon: 92.3000, summitM: 6488, prominenceM: 1400, valleyM: 1500, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
+  { name: "Gorichen", slug: "gorichen", lat: 27.7000, lon: 92.3000, summitM: 6488, prominenceM: 1400, valleyM: 1500, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1, blurb: "One of the highest peaks of Arunachal Pradesh, a sacred Himalayan giant of India's far northeast." },
 ];

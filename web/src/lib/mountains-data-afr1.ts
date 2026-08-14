@@ -25,7 +25,7 @@ export const MOUNTAINS_AFR1: Mountain[] = [
 
   // ---- The East African volcanoes ----
   { name: "Ol Doinyo Lengai", slug: "ol-doinyo-lengai", lat: -2.7640, lon: 35.9140, summitM: 2962, prominenceM: 1600, valleyM: 600, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 2, blurb: "The Maasai Mountain of God, the only volcano on Earth to erupt cool, black carbonatite lava." },
-  { name: "Mount Hanang", slug: "mount-hanang", lat: -4.4330, lon: 35.4050, summitM: 3420, prominenceM: 1500, valleyM: 1500, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 1 },
+  { name: "Mount Hanang", slug: "mount-hanang", lat: -4.4330, lon: 35.4050, summitM: 3420, prominenceM: 1500, valleyM: 1500, range: "Gregory Rift", country: "Tanzania", countryCode: "TZ", continent: "Africa", tier: 1, blurb: "An isolated extinct volcano of northern Tanzania, a sacred landmark of the Barbaig herders." },
 
   // ---- The Atlas & Algerian ranges ----
   { name: "M'Goun", slug: "mgoun", lat: 31.5170, lon: -6.4170, summitM: 4071, prominenceM: 1600, valleyM: 1800, range: "Atlas Mountains", country: "Morocco", countryCode: "MA", continent: "Africa", tier: 1, aliases: ["ighil-mgoun"], blurb: "The second-highest summit of Morocco, a long high ridge deep in the central High Atlas." },

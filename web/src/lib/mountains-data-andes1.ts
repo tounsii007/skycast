@@ -31,7 +31,7 @@ export const MOUNTAINS_ANDES1: Mountain[] = [
   { name: "Contrahierbas", slug: "contrahierbas", lat: -9.2800, lon: -77.4800, summitM: 6036, prominenceM: 800, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 
   // ---- The Quilcayhuanca / Huantsán group ----
-  { name: "Huantsán", slug: "huantsan", lat: -9.5500, lon: -77.4200, summitM: 6369, prominenceM: 1400, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Huantsán", slug: "huantsan", lat: -9.5500, lon: -77.4200, summitM: 6369, prominenceM: 1400, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "A steep and formidable ice peak of the Cordillera Blanca, among the highest in all of Peru." },
   { name: "Palcaraju", slug: "palcaraju", lat: -9.4200, lon: -77.4000, summitM: 6274, prominenceM: 900, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Pucaranra", slug: "pucaranra", lat: -9.4300, lon: -77.4200, summitM: 6156, prominenceM: 600, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
   { name: "Chinchey", slug: "chinchey", lat: -9.4500, lon: -77.4000, summitM: 6222, prominenceM: 800, valleyM: 3800, range: "Cordillera Blanca", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },

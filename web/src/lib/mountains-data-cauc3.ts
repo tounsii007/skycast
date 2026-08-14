@@ -17,7 +17,7 @@ export const MOUNTAINS_CAUC3: Mountain[] = [
   { name: "Chaukhi", slug: "chaukhi", lat: 42.5000, lon: 44.7000, summitM: 3842, prominenceM: 700, valleyM: 1700, range: "Caucasus", country: "Georgia", countryCode: "GE", continent: "Asia", tier: 1 },
 
   // ---- Armenia ----
-  { name: "Kaputjugh", slug: "kaputjugh", lat: 39.3700, lon: 46.0300, summitM: 3906, prominenceM: 1500, valleyM: 1500, range: "Zangezur", country: "Armenia", countryCode: "AM", alsoCountryCodes: ["AZ"], continent: "Asia", tier: 1 },
+  { name: "Kaputjugh", slug: "kaputjugh", lat: 39.3700, lon: 46.0300, summitM: 3906, prominenceM: 1500, valleyM: 1500, range: "Zangezur", country: "Armenia", countryCode: "AM", alsoCountryCodes: ["AZ"], continent: "Asia", tier: 1, blurb: "A pyramidal peak of the Zangezur range, one of the highest in Armenia on the border with Azerbaijan." },
   { name: "Azhdahak", slug: "azhdahak", lat: 40.2800, lon: 44.9800, summitM: 3597, prominenceM: 1200, valleyM: 1900, range: "Geghama", country: "Armenia", countryCode: "AM", continent: "Asia", tier: 1 },
 
   // ---- Azerbaijan ----

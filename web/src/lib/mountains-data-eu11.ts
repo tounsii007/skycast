@@ -22,7 +22,7 @@ export const MOUNTAINS_EU11: Mountain[] = [
   { name: "Gross Fiescherhorn", slug: "gross-fiescherhorn", lat: 46.5478, lon: 8.0750, summitM: 4049, prominenceM: 305, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Wetterhorn", slug: "wetterhorn", lat: 46.6000, lon: 8.1108, summitM: 3692, prominenceM: 621, valleyM: 940, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A shapely peak above Grindelwald whose 1854 ascent is often said to have launched the golden age of alpinism." },
   { name: "Bietschhorn", slug: "bietschhorn", lat: 46.3906, lon: 7.8580, summitM: 3934, prominenceM: 1127, valleyM: 900, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
-  { name: "Dammastock", slug: "dammastock", lat: 46.6440, lon: 8.4210, summitM: 3630, prominenceM: 1470, valleyM: 1400, range: "Urner Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
+  { name: "Dammastock", slug: "dammastock", lat: 46.6440, lon: 8.4210, summitM: 3630, prominenceM: 1470, valleyM: 1400, range: "Urner Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "The highest peak of the Urner Alps, rising above the melting ice of the Rhône glacier." },
 
   // ---- Graubünden & Ticino ----
   { name: "Rheinwaldhorn", slug: "rheinwaldhorn", lat: 46.4919, lon: 9.0320, summitM: 3402, prominenceM: 1264, valleyM: 1000, range: "Adula Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["adula"] },

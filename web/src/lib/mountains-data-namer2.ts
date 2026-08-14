@@ -32,7 +32,7 @@ export const MOUNTAINS_NAMER2: Mountain[] = [
   { name: "Bugaboo Spire", slug: "bugaboo-spire", lat: 50.7500, lon: -116.7300, summitM: 3204, prominenceM: 500, valleyM: 1400, range: "Purcell Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
 
   // ---- The Coast Mountains ----
-  { name: "Mount Garibaldi", slug: "mount-garibaldi", lat: 49.8500, lon: -123.0040, summitM: 2678, prominenceM: 1500, valleyM: 200, range: "Coast Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1 },
+  { name: "Mount Garibaldi", slug: "mount-garibaldi", lat: 49.8500, lon: -123.0040, summitM: 2678, prominenceM: 1500, valleyM: 200, range: "Coast Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 1, blurb: "A glacier-clad volcano of British Columbia, a striking landmark on the road to Whistler." },
   { name: "Blackcomb Peak", slug: "blackcomb-peak", lat: 50.0814, lon: -122.8708, summitM: 2436, valleyM: 650, range: "Coast Mountains", country: "Canada", countryCode: "CA", continent: "North America", tier: 2, aliases: ["blackcomb-mountain"], blurb: "The high point of Blackcomb Mountain, half of the vast Whistler Blackcomb ski resort in British Columbia's Coast Mountains." },
 
   // ---- Banff tourist landmark ----

@@ -22,7 +22,7 @@ export const MOUNTAINS_EU15: Mountain[] = [
   { name: "Ossa", slug: "ossa-kissavos", lat: 39.7967, lon: 22.6833, summitM: 1978, prominenceM: 1400, valleyM: 5, range: "Thessaly", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["kissavos"] },
 
   // ---- Peloponnese ----
-  { name: "Kyllini", slug: "kyllini", lat: 37.9333, lon: 22.4000, summitM: 2376, prominenceM: 1520, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["ziria"] },
+  { name: "Kyllini", slug: "kyllini", lat: 37.9333, lon: 22.4000, summitM: 2376, prominenceM: 1520, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["ziria"], blurb: "A high massif of the Peloponnese, in myth the mountain where the god Hermes was born." },
   { name: "Helmos", slug: "helmos", lat: 37.9833, lon: 22.1833, summitM: 2355, prominenceM: 1367, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1, aliases: ["aroania"] },
   { name: "Erymanthos", slug: "erymanthos", lat: 37.9500, lon: 21.8333, summitM: 2224, prominenceM: 1240, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },
   { name: "Mainalo", slug: "mainalo", lat: 37.6333, lon: 22.2833, summitM: 1981, prominenceM: 900, valleyM: 700, range: "Peloponnese", country: "Greece", countryCode: "GR", continent: "Europe", tier: 1 },

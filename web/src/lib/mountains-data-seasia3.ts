@@ -15,7 +15,7 @@ export const MOUNTAINS_SEASIA3: Mountain[] = [
   { name: "Ky Quan San", slug: "ky-quan-san", lat: 22.6000, lon: 103.6000, summitM: 3046, prominenceM: 700, valleyM: 500, range: "Hoang Lien Son", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["bach-moc-luong-tu"] },
   { name: "Ta Xua", slug: "ta-xua", lat: 21.2500, lon: 104.5000, summitM: 2865, prominenceM: 900, valleyM: 600, range: "Hoang Lien Son", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["ta-xua-son-la"] },
   { name: "Ngoc Linh", slug: "ngoc-linh", lat: 15.0700, lon: 107.9800, summitM: 2598, prominenceM: 1700, valleyM: 500, range: "Annamite Range", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["ngok-linh"], blurb: "The highest peak of Vietnam's central Annamite range, famed for the rare ginseng on its slopes." },
-  { name: "Chu Yang Sin", slug: "chu-yang-sin", lat: 12.4000, lon: 108.3500, summitM: 2442, prominenceM: 1500, valleyM: 700, range: "Central Highlands", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["chuyangsin"] },
+  { name: "Chu Yang Sin", slug: "chu-yang-sin", lat: 12.4000, lon: 108.3500, summitM: 2442, prominenceM: 1500, valleyM: 700, range: "Central Highlands", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["chuyangsin"], blurb: "The highest peak of Vietnam's Central Highlands, a misty forest summit above the coffee country." },
   { name: "Lang Biang", slug: "lang-biang", lat: 12.0500, lon: 108.4400, summitM: 2167, prominenceM: 700, valleyM: 1400, range: "Central Highlands", country: "Vietnam", countryCode: "VN", continent: "Asia", tier: 1, aliases: ["langbiang", "lam-vien"] },
 
   // ---- Thailand ----
@@ -29,7 +29,7 @@ export const MOUNTAINS_SEASIA3: Mountain[] = [
   // ---- Myanmar ----
   { name: "Gamlang Razi", slug: "gamlang-razi", lat: 28.1500, lon: 97.3500, summitM: 5870, prominenceM: 1200, valleyM: 1500, range: "Hkakabo Range", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["gamlang"] },
   { name: "Saramati", slug: "saramati", lat: 25.7300, lon: 95.0300, summitM: 3826, prominenceM: 2500, valleyM: 800, range: "Naga Hills", country: "Myanmar", countryCode: "MM", alsoCountryCodes: ["IN"], continent: "Asia", tier: 1, aliases: ["mount-saramati"], blurb: "The high point of the Naga Hills, a forested summit on the border of India and Myanmar." },
-  { name: "Loi Leng", slug: "loi-leng", lat: 22.2500, lon: 98.0000, summitM: 2673, prominenceM: 1500, valleyM: 900, range: "Shan Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["loi-pangnao"] },
+  { name: "Loi Leng", slug: "loi-leng", lat: 22.2500, lon: 98.0000, summitM: 2673, prominenceM: 1500, valleyM: 900, range: "Shan Hills", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 1, aliases: ["loi-pangnao"], blurb: "The highest peak of the Shan Hills, a remote highland crown in eastern Myanmar." },
   { name: "Mount Popa", slug: "mount-popa", lat: 20.8700, lon: 95.2500, summitM: 1518, prominenceM: 1100, valleyM: 200, range: "Central Myanmar", country: "Myanmar", countryCode: "MM", continent: "Asia", tier: 2, aliases: ["popa", "taung-ma-gyi"], blurb: "An extinct volcano beside the cliff-top monastery of Taung Kalat, revered as the home of Myanmar's guardian spirits." },
 
   // ---- Laos ----

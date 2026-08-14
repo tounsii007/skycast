@@ -21,10 +21,10 @@ export const MOUNTAINS_AFR5: Mountain[] = [
 
   // ---- Chad, Cameroon ----
   { name: "Toussidé", slug: "tousside", lat: 21.0330, lon: 16.4500, summitM: 3265, prominenceM: 1100, valleyM: 1500, range: "Tibesti", country: "Chad", countryCode: "TD", continent: "Africa", tier: 1, aliases: ["tarso-tousside", "pic-tousside"] },
-  { name: "Mount Manengouba", slug: "manengouba", lat: 5.0300, lon: 9.8300, summitM: 2411, prominenceM: 1500, valleyM: 700, range: "Cameroon Line", country: "Cameroon", countryCode: "CM", continent: "Africa", tier: 1, aliases: ["manenguba", "muanenguba"] },
+  { name: "Mount Manengouba", slug: "manengouba", lat: 5.0300, lon: 9.8300, summitM: 2411, prominenceM: 1500, valleyM: 700, range: "Cameroon Line", country: "Cameroon", countryCode: "CM", continent: "Africa", tier: 1, aliases: ["manenguba", "muanenguba"], blurb: "A Cameroonian volcano cradling twin crater lakes, one dark and one light in local lore." },
 
   // ---- Ethiopia ----
-  { name: "Amba Farit", slug: "amba-farit", lat: 10.9000, lon: 39.0500, summitM: 3975, prominenceM: 1500, valleyM: 2500, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["amba-ferit"] },
+  { name: "Amba Farit", slug: "amba-farit", lat: 10.9000, lon: 39.0500, summitM: 3975, prominenceM: 1500, valleyM: 2500, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["amba-ferit"], blurb: "A high moorland peak of the central Ethiopian Highlands, watching over the plateaus of Amhara." },
   { name: "Mount Kaka", slug: "mount-kaka", lat: 7.7500, lon: 39.1000, summitM: 4180, prominenceM: 1500, valleyM: 2600, range: "Arsi Mountains", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["kaka-mountain", "chike"], blurb: "A high Afro-alpine summit of Ethiopia's Arsi Mountains, above the moorlands of the southern highlands." },
   { name: "Guge", slug: "guge", lat: 6.1500, lon: 37.5500, summitM: 4200, prominenceM: 2000, valleyM: 1200, range: "Ethiopian Highlands", country: "Ethiopia", countryCode: "ET", continent: "Africa", tier: 1, aliases: ["gughe", "mount-guge"], blurb: "A high, green summit of the Ethiopian Highlands, rising above the Rift Valley lakes near Arba Minch." },
 
