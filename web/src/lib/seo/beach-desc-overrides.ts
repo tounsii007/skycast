@@ -13,7 +13,7 @@ type DescMap = Record<string, string>;
 const OVERRIDES: Record<string, DescMap> = {
   "malcolms-road-beach": {
     en: "{name} lies secluded on the west coast of Providenciales, prized for its clear water and snorkeling on the offshore reef.",
-    de: "{name} liegt abgeschieden an der Westküste von Providenciales und ist besonders für sein klares Wasser und die Schnorchelmöglichkeiten am vorgelagerten Riff bekannt.",
+    de: "Abgeschieden an der Westküste von Providenciales gelegen, überzeugt {name} mit klarem Wasser und einem vorgelagerten Riff zum Schnorcheln.",
     fr: "{name} s'étend à l'écart sur la côte ouest de Providenciales, appréciée pour ses eaux claires et le snorkeling sur le récif au large.",
     es: "{name} se encuentra apartada en la costa oeste de Providenciales, apreciada por sus aguas cristalinas y el esnórquel en el arrecife cercano a la costa.",
     it: "{name} si trova appartata sulla costa occidentale di Providenciales, apprezzata per le sue acque limpide e lo snorkeling sulla barriera corallina al largo.",
@@ -49,7 +49,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maldives": {
     en: "{name} is famed for its ring-shaped coral atolls and clear turquoise lagoons.",
-    de: "{name} sind für ihre ringförmigen Korallenatolle und klaren, türkisfarbenen Lagunen berühmt.",
+    de: "Ringförmige Korallenatolle und klare, türkisfarbene Lagunen prägen {name}.",
     fr: "Les {name} sont réputées pour leurs atolls coralliens en forme d'anneau et leurs lagons turquoise cristallins.",
     es: "Las {name} son famosas por sus atolones de coral en forma de anillo y sus lagunas turquesas cristalinas.",
     it: "Le {name} sono celebri per i loro atolli corallini a forma di anello e le limpide lagune turchesi.",
@@ -121,7 +121,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maui": {
     en: "{name} draws visitors with famous surf breaks, varied coastlines, and the golden beaches of Hawaii.",
-    de: "{name} lockt mit bekannten Surfspots, abwechslungsreichen Küsten und den goldenen Stränden Hawaiis.",
+    de: "Bekannte Surfspots, abwechslungsreiche Küsten und goldene Strände machen {name} zu einem Höhepunkt Hawaiis.",
     fr: "{name} attire les visiteurs avec ses spots de surf réputés, ses côtes variées et les plages dorées d'Hawaï.",
     es: "{name} atrae a los visitantes con sus famosas olas para el surf, sus costas variadas y las playas doradas de Hawái.",
     it: "{name} attira i visitatori con le sue famose onde da surf, le coste variegate e le spiagge dorate delle Hawaii.",
@@ -157,7 +157,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "waikiki": {
     en: "{name} is Honolulu's iconic shoreline, known for gentle surf and its skyline backdrop.",
-    de: "{name} ist Honolulus berühmte Küste, bekannt für sanfte Wellen und die Skyline im Hintergrund.",
+    de: "{name} ist Honolulus berühmte Küste mit sanften Wellen und der Skyline im Hintergrund.",
     fr: "{name} est le littoral emblématique de Honolulu, réputé pour ses vagues douces et sa toile de fond de gratte-ciel.",
     es: "{name} es el litoral emblemático de Honolulu, conocido por su oleaje suave y el telón de fondo de sus rascacielos.",
     it: "{name} è il litorale iconico di Honolulu, noto per le onde dolci e lo sfondo dei suoi grattacieli.",
@@ -193,7 +193,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cancun": {
     en: "{name} is known for its long white-sand beaches, turquoise Caribbean water, and lively nightlife.",
-    de: "{name} ist bekannt für seine langen weißen Sandstrände, das türkisfarbene Karibikwasser und sein lebhaftes Nachtleben.",
+    de: "Lange weiße Sandstrände, türkisfarbenes Karibikwasser und ein lebhaftes Nachtleben prägen {name}.",
     fr: "{name} est réputée pour ses longues plages de sable blanc, les eaux turquoise des Caraïbes et sa vie nocturne animée.",
     es: "{name} es conocida por sus largas playas de arena blanca, las aguas turquesas del Caribe y su animada vida nocturna.",
     it: "{name} è nota per le sue lunghe spiagge di sabbia bianca, le acque turchesi dei Caraibi e la vivace vita notturna.",
@@ -265,7 +265,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "punta-cana": {
     en: "{name} is known for its long, palm-fringed sandy beaches and the turquoise water of the Dominican Republic.",
-    de: "{name} ist bekannt für lange, palmengesäumte Sandstrände und das türkisfarbene Wasser der Dominikanischen Republik.",
+    de: "Lange, palmengesäumte Sandstrände und das türkisfarbene Wasser der Dominikanischen Republik erwarten Besucher in {name}.",
     fr: "{name} est réputée pour ses longues plages de sable bordées de palmiers et les eaux turquoise de la République dominicaine.",
     es: "{name} es conocida por sus largas playas de arena bordeadas de palmeras y las aguas turquesas de la República Dominicana.",
     it: "{name} è nota per le sue lunghe spiagge di sabbia orlate di palme e le acque turchesi della Repubblica Dominicana.",
@@ -301,7 +301,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "varadero": {
     en: "{name} stretches along the slender Hicacos Peninsula, known for its powder-soft white sand and clear Caribbean water.",
-    de: "{name} erstreckt sich entlang der schmalen Halbinsel Hicacos und ist für seinen puderweichen weißen Sand und das klare Karibikwasser bekannt.",
+    de: "Entlang der schmalen Halbinsel Hicacos erstreckt sich {name} mit puderweichem weißem Sand und klarem Karibikwasser.",
     fr: "{name} s'étire le long de l'étroite péninsule de Hicacos, réputée pour son sable blanc d'une douceur poudreuse et ses eaux claires des Caraïbes.",
     es: "{name} se extiende a lo largo de la estrecha península de Hicacos, conocida por su arena blanca de suavidad de polvo y sus aguas cristalinas del Caribe.",
     it: "{name} si estende lungo la stretta penisola di Hicacos, nota per la sua sabbia bianca soffice come cipria e le limpide acque dei Caraibi.",
@@ -373,7 +373,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "algarve": {
     en: "{name} is known for its golden sandstone cliffs, hidden coves, and long sandy beaches along Portugal's south coast.",
-    de: "Die {name} ist bekannt für goldene Sandsteinklippen, versteckte Buchten und lange Sandstrände an Portugals Südküste.",
+    de: "Goldene Sandsteinklippen, versteckte Buchten und lange Sandstrände prägen die {name} an Portugals Südküste.",
     fr: "L'{name} est réputée pour ses falaises de grès doré, ses criques cachées et ses longues plages de sable le long de la côte sud du Portugal.",
     es: "El {name} es conocido por sus acantilados de arenisca dorada, sus calas escondidas y sus largas playas de arena a lo largo de la costa sur de Portugal.",
     it: "L'{name} è nota per le sue scogliere di arenaria dorata, le insenature nascoste e le lunghe spiagge di sabbia lungo la costa meridionale del Portogallo.",
@@ -409,7 +409,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ibiza": {
     en: "{name} pairs clear Balearic waters with a legendary beach-club scene.",
-    de: "{name} verbindet klares balearisches Wasser mit einer legendären Beachclub-Szene.",
+    de: "Klares balearisches Wasser und eine legendäre Beachclub-Szene machen {name} unverwechselbar.",
     fr: "{name} marie les eaux limpides des Baléares à une scène de beach-clubs légendaire.",
     es: "{name} combina las aguas cristalinas de las Baleares con una legendaria escena de clubes de playa.",
     it: "{name} unisce le acque cristalline delle Baleari a una leggendaria scena di beach club.",
@@ -481,7 +481,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "amalfi": {
     en: "{name} is known for its dramatic cliffside coves along Italy's Amalfi Coast.",
-    de: "{name} ist bekannt für seine spektakulären Felsbuchten an der italienischen Amalfiküste.",
+    de: "Spektakuläre Felsbuchten an der italienischen Amalfiküste zeichnen {name} aus.",
     fr: "{name} est réputée pour ses spectaculaires criques au pied des falaises, le long de la côte amalfitaine.",
     es: "{name} es conocida por sus espectaculares calas al pie de los acantilados de la costa Amalfitana.",
     it: "{name} è nota per le sue spettacolari cale ai piedi delle scogliere lungo la Costiera Amalfitana.",
@@ -517,7 +517,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mykonos": {
     en: "{name} is known for its sparkling Aegean waters and lively beach scene.",
-    de: "{name} ist bekannt für sein glitzerndes ägäisches Wasser und die lebhafte Strandszene.",
+    de: "{name} steht für glitzerndes ägäisches Wasser und eine lebhafte Strandszene.",
     fr: "{name} est réputée pour ses eaux scintillantes de la mer Égée et son ambiance de plage animée.",
     es: "{name} es conocida por sus resplandecientes aguas del mar Egeo y su animado ambiente playero.",
     it: "{name} è nota per le sue scintillanti acque del Mar Egeo e la vivace vita da spiaggia.",
@@ -553,7 +553,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "santorini": {
     en: "{name} is known for its volcanic caldera cliffs and distinctive red and black sand beaches.",
-    de: "{name} ist bekannt für seine vulkanischen Caldera-Klippen und die markanten rot- und schwarzsandigen Strände.",
+    de: "Vulkanische Caldera-Klippen und markante rot- und schwarzsandige Strände prägen {name}.",
     fr: "{name} est connue pour ses falaises de caldeira volcanique et ses plages singulières de sable rouge et noir.",
     es: "{name} es conocida por los acantilados de su caldera volcánica y sus singulares playas de arena roja y negra.",
     it: "{name} è nota per le scogliere della sua caldera vulcanica e le caratteristiche spiagge di sabbia rossa e nera.",
@@ -589,7 +589,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "antalya": {
     en: "{name} anchors Turkey's Turquoise Coast, blending pebbly shores with ancient ruins.",
-    de: "{name} ist das Herz der türkischen Türkisküste und verbindet Kieselstrände mit antiken Ruinen.",
+    de: "Als Herz der türkischen Türkisküste vereint {name} Kieselstrände und antike Ruinen.",
     fr: "{name} est le cœur de la côte turquoise de Turquie, mêlant plages de galets et ruines antiques.",
     es: "{name} es el corazón de la Costa Turquesa de Turquía, donde las playas de guijarros se combinan con ruinas antiguas.",
     it: "{name} è il cuore della Costa Turchese della Turchia, dove le spiagge di ciottoli si fondono con antiche rovine.",
@@ -625,7 +625,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sharm-el-sheikh": {
     en: "{name} is renowned for its vibrant Red Sea coral reefs and world-class diving.",
-    de: "{name} ist berühmt für seine farbenprächtigen Korallenriffe im Roten Meer und erstklassiges Tauchen.",
+    de: "Farbenprächtige Korallenriffe im Roten Meer und erstklassiges Tauchen machen {name} berühmt.",
     fr: "{name} est réputée pour ses récifs coralliens éclatants de la mer Rouge et sa plongée de classe mondiale.",
     es: "{name} es célebre por sus vibrantes arrecifes de coral del mar Rojo y su buceo de categoría mundial.",
     it: "{name} è rinomata per i vivaci reef corallini del Mar Rosso e le immersioni di livello mondiale.",
@@ -661,7 +661,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "zanzibar": {
     en: "{name} is known for its white-sand beaches, turquoise water, and tropical coastal scenery in the Indian Ocean.",
-    de: "{name} ist bekannt für weiße Sandstrände, türkisfarbenes Wasser und tropische Küstenlandschaften im Indischen Ozean.",
+    de: "Weiße Sandstrände, türkisfarbenes Wasser und tropische Küstenlandschaften im Indischen Ozean prägen {name}.",
     fr: "{name} est réputée pour ses plages de sable blanc, ses eaux turquoise et ses paysages côtiers tropicaux de l'océan Indien.",
     es: "{name} es conocida por sus playas de arena blanca, sus aguas turquesas y sus paisajes costeros tropicales del océano Índico.",
     it: "{name} è nota per le sue spiagge di sabbia bianca, le acque turchesi e i paesaggi costieri tropicali dell'oceano Indiano.",
@@ -697,7 +697,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "seychelles": {
     en: "{name} is famed for its sculpted granite boulders and secluded palm-backed coves.",
-    de: "{name} sind berühmt für ihre geschwungenen Granitfelsen und abgeschiedenen, von Palmen gesäumten Buchten.",
+    de: "Geschwungene Granitfelsen und abgeschiedene, von Palmen gesäumte Buchten machen {name} berühmt.",
     fr: "Les {name} sont réputées pour leurs rochers de granit sculptés et leurs criques isolées bordées de palmiers.",
     es: "Las {name} son famosas por sus esculpidas rocas de granito y sus apartadas calas rodeadas de palmeras.",
     it: "Le {name} sono celebri per i loro scolpiti massi di granito e le cale appartate contornate da palme.",
@@ -733,7 +733,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "phuket": {
     en: "{name} is Thailand's largest island, known for its Andaman Sea beaches and limestone scenery.",
-    de: "{name} ist Thailands größte Insel, bekannt für ihre Strände an der Andamansee und die Kalksteinlandschaft.",
+    de: "Als Thailands größte Insel besticht {name} mit Stränden an der Andamanensee und einer markanten Kalksteinlandschaft.",
     fr: "{name} est la plus grande île de Thaïlande, réputée pour ses plages de la mer d'Andaman et ses paysages de calcaire.",
     es: "{name} es la mayor isla de Tailandia, conocida por sus playas del mar de Andamán y sus paisajes de piedra caliza.",
     it: "{name} è l'isola più grande della Thailandia, nota per le sue spiagge del Mar delle Andamane e i paesaggi di roccia calcarea.",
@@ -769,7 +769,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "playa-del-carmen": {
     en: "{name} is the buzzing heart of the Riviera Maya, where a white-sand Caribbean shore meets the lively Quinta Avenida promenade.",
-    de: "{name} ist das pulsierende Herz der Riviera Maya, wo ein karibischer Strand aus weißem Sand auf die belebte Promenade Quinta Avenida trifft.",
+    de: "Im pulsierenden Herzen der Riviera Maya trifft in {name} ein karibischer Strand aus weißem Sand auf die belebte Promenade Quinta Avenida.",
     fr: "{name} est le cœur trépidant de la Riviera Maya, là où une plage caribéenne de sable blanc rencontre l'animation de la promenade de la Quinta Avenida.",
     es: "{name} es el corazón bullicioso de la Riviera Maya, donde una orilla caribeña de arena blanca se encuentra con el animado paseo de la Quinta Avenida.",
     it: "{name} è il cuore pulsante della Riviera Maya, dove una spiaggia caraibica di sabbia bianca incontra la vivace passeggiata della Quinta Avenida.",
@@ -805,7 +805,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "negril": {
     en: "{name} is famed for the soft sands of Seven Mile Beach and the spectacular cliff-top sunsets of the West End.",
-    de: "{name} ist berühmt für den Seven Mile Beach mit seinem weichen Sand sowie für die spektakulären Sonnenuntergänge an den Klippen des West End.",
+    de: "Der Seven Mile Beach mit seinem weichen Sand und spektakuläre Sonnenuntergänge an den Klippen des West End machen {name} berühmt.",
     fr: "{name} est réputée pour le sable fin de Seven Mile Beach et les couchers de soleil spectaculaires depuis les falaises du West End.",
     es: "{name} es famosa por la fina arena de Seven Mile Beach y las espectaculares puestas de sol desde los acantilados del West End.",
     it: "{name} è celebre per la sabbia soffice di Seven Mile Beach e per gli spettacolari tramonti dalle scogliere del West End.",
@@ -841,7 +841,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nassau": {
     en: "{name} pairs the resort-lined Cable Beach with the clear turquoise water and coral reefs of the Bahamas.",
-    de: "{name} verbindet den von Resorts gesäumten Cable Beach mit dem klaren, türkisfarbenen Wasser und den Korallenriffen der Bahamas.",
+    de: "In {name} liegen der von Resorts gesäumte Cable Beach und das klare, türkisfarbene Wasser der Bahamas mit seinen Korallenriffen nah beieinander.",
     fr: "{name} marie Cable Beach, bordée d'hôtels, aux eaux turquoise limpides et aux récifs coralliens des Bahamas.",
     es: "{name} combina Cable Beach, jalonada de complejos turísticos, con las aguas turquesas y transparentes y los arrecifes de coral de las Bahamas.",
     it: "{name} unisce Cable Beach, costellata di resort, alle acque turchesi e cristalline e alle barriere coralline delle Bahamas.",
@@ -877,7 +877,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "florianopolis": {
     en: "{name} spreads across an island of more than forty beaches, a favourite with surfers, its varied scenery shaped by dunes, lagoons, and the Atlantic coast.",
-    de: "{name} erstreckt sich über eine Insel mit mehr als vierzig Stränden, die besonders bei Surfern beliebt sind und von Dünen, Lagunen und der Atlantikküste geprägt werden.",
+    de: "Über vierzig Strände verteilen sich in {name} über eine Insel aus Dünen, Lagunen und Atlantikküste, die besonders bei Surfern beliebt ist.",
     fr: "{name} s'étend sur une île aux plus de quarante plages, prisée des surfeurs, dont les paysages variés sont façonnés par les dunes, les lagunes et la côte atlantique.",
     es: "{name} se extiende por una isla de más de cuarenta playas, muy apreciada por los surfistas, con paisajes variados que modelan las dunas, las lagunas y la costa atlántica.",
     it: "{name} si estende su un'isola con oltre quaranta spiagge, amata dai surfisti, dai paesaggi vari plasmati da dune, lagune e dalla costa atlantica.",
@@ -913,7 +913,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "costa-del-sol": {
     en: "The {name} lines the sunny Mediterranean coast of southern Spain, blending long sandy beaches with lively seafront promenades.",
-    de: "Die {name} säumt die sonnige Mittelmeerküste Südspaniens und verbindet lange Sandstrände mit lebhaften Strandpromenaden.",
+    de: "Entlang der sonnigen Mittelmeerküste Südspaniens reihen sich an der {name} lange Sandstrände und lebhafte Strandpromenaden.",
     fr: "La {name} borde la côte méditerranéenne ensoleillée du sud de l'Espagne, mêlant de longues plages de sable à d'animées promenades du front de mer.",
     es: "La {name} bordea la soleada costa mediterránea del sur de España, combinando largas playas de arena con animados paseos marítimos.",
     it: "La {name} costeggia la soleggiata costa mediterranea della Spagna meridionale, alternando lunghe spiagge di sabbia a vivaci lungomari.",
@@ -949,7 +949,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "palma-de-mallorca": {
     en: "{name} sits on a wide Balearic bay, where golden beaches meet the backdrop of the Gothic La Seu cathedral and a lively marina.",
-    de: "{name} liegt an einer weiten Bucht der Balearen, wo goldene Strände auf die Kulisse der gotischen Kathedrale La Seu und einen lebhaften Yachthafen treffen.",
+    de: "An einer weiten Bucht der Balearen treffen in {name} goldene Strände auf die Kulisse der gotischen Kathedrale La Seu und einen lebhaften Yachthafen.",
     fr: "{name} borde une vaste baie des Baléares, où des plages dorées se déploient devant la cathédrale gothique de La Seu et une marina animée.",
     es: "{name} se asienta en una amplia bahía balear, donde las playas doradas se abren ante la catedral gótica de La Seu y un puerto deportivo lleno de vida.",
     it: "{name} si affaccia su un'ampia baia delle Baleari, dove le spiagge dorate si stagliano davanti alla cattedrale gotica di La Seu e a un vivace porto turistico.",
@@ -985,7 +985,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "gran-canaria": {
     en: "{name} is known for the rolling dunes of Maspalomas and golden Canary Island beaches under a mild year-round climate.",
-    de: "{name} ist bekannt für die wogenden Dünen von Maspalomas und die goldenen Strände der Kanarischen Inseln bei ganzjährig mildem Klima.",
+    de: "Die wogenden Dünen von Maspalomas, goldene Strände und ganzjährig mildes Klima zeichnen {name} aus.",
     fr: "{name} est réputée pour les dunes ondulantes de Maspalomas et les plages dorées des îles Canaries, sous un climat doux toute l'année.",
     es: "{name} es conocida por las dunas ondulantes de Maspalomas y las playas doradas de las islas Canarias, bajo un clima suave durante todo el año.",
     it: "{name} è nota per le dune ondulate di Maspalomas e le spiagge dorate delle isole Canarie, sotto un clima mite tutto l'anno.",
@@ -1021,7 +1021,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "saint-tropez": {
     en: "{name} is a glamorous Côte d'Azur resort, best known for the broad sandy beach of Pampelonne.",
-    de: "{name} ist ein glamouröser Badeort an der Côte d'Azur und vor allem für den weitläufigen Sandstrand von Pampelonne bekannt.",
+    de: "{name} ist ein glamouröser Badeort an der Côte d'Azur, vor allem bekannt für den weitläufigen Sandstrand von Pampelonne.",
     fr: "{name} est une station glamour de la Côte d'Azur, célèbre avant tout pour la vaste plage de sable de Pampelonne.",
     es: "{name} es un glamuroso destino de la Costa Azul, conocido sobre todo por la extensa playa de arena de Pampelonne.",
     it: "{name} è una glamour località della Costa Azzurra, nota soprattutto per l'ampia spiaggia sabbiosa di Pampelonne.",
@@ -1057,7 +1057,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "crete": {
     en: "{name}, the largest of the Greek islands, is celebrated for the pink-tinged sands of Elafonissi and the turquoise Balos lagoon.",
-    de: "{name}, die größte der griechischen Inseln, ist berühmt für den rosa schimmernden Sand von Elafonissi und die türkisfarbene Lagune von Balos.",
+    de: "Als größte der griechischen Inseln beeindruckt {name} mit dem rosa schimmernden Sand von Elafonissi und der türkisfarbenen Lagune von Balos.",
     fr: "{name}, la plus grande des îles grecques, est réputée pour les sables teintés de rose d'Elafonissi et le lagon turquoise de Balos.",
     es: "{name}, la mayor de las islas griegas, es célebre por las arenas teñidas de rosa de Elafonissi y la laguna turquesa de Balos.",
     it: "{name}, la più grande delle isole greche, è celebre per le sabbie rosate di Elafonissi e la laguna turchese di Balos.",
@@ -1093,7 +1093,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "rhodes": {
     en: "{name} draws visitors with sun-soaked beaches, a medieval old town, and the picturesque bays around Lindos.",
-    de: "{name} lockt mit sonnenverwöhnten Stränden, der mittelalterlichen Altstadt von Rhodos und malerischen Buchten rund um Lindos.",
+    de: "Sonnenverwöhnte Strände, die mittelalterliche Altstadt von Rhodos und malerische Buchten rund um Lindos erwarten Besucher auf {name}.",
     fr: "{name} séduit les visiteurs par ses plages baignées de soleil, sa vieille ville médiévale et les baies pittoresques des environs de Lindos.",
     es: "{name} atrae a los visitantes con sus playas bañadas de sol, su casco antiguo medieval y las pintorescas bahías de los alrededores de Lindos.",
     it: "{name} conquista i visitatori con spiagge baciate dal sole, un centro storico medievale e le pittoresche baie intorno a Lindos.",
@@ -1165,7 +1165,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "dubrovnik": {
     en: "{name} sits on the Adriatic beneath its famous medieval walls, with pebbly coves and clear blue water at their feet.",
-    de: "{name} liegt an der Adria unterhalb seiner berühmten mittelalterlichen Stadtmauern, mit Kieselbuchten und klarem blauem Wasser zu ihren Füßen.",
+    de: "Unterhalb seiner berühmten mittelalterlichen Stadtmauern liegt {name} an der Adria, mit Kieselbuchten und klarem blauem Wasser zu ihren Füßen.",
     fr: "{name} se dresse sur l'Adriatique au pied de ses célèbres remparts médiévaux, où des criques de galets bordent une eau d'un bleu limpide.",
     es: "{name} se asoma al Adriático al pie de sus célebres murallas medievales, con calas de guijarros y aguas de un azul transparente.",
     it: "{name} si affaccia sull'Adriatico ai piedi delle sue celebri mura medievali, tra insenature di ciottoli e acque di un azzurro cristallino.",
@@ -1201,7 +1201,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bodrum": {
     en: "{name}, a whitewashed town on the Aegean, is known for its Crusader castle, lively marina, and clear bays.",
-    de: "{name}, ein weiß getünchtes Städtchen an der Ägäis, ist bekannt für seine Kreuzritterburg, den lebhaften Yachthafen und klare Buchten.",
+    de: "Das weiß getünchte Städtchen {name} an der Ägäis ist bekannt für seine Kreuzritterburg, den lebhaften Yachthafen und klare Buchten.",
     fr: "{name}, cité aux maisons blanchies à la chaux au bord de la mer Égée, est connue pour son château des Croisés, sa marina animée et ses baies limpides.",
     es: "{name}, una localidad de casas encaladas a orillas del mar Egeo, es conocida por su castillo cruzado, su animado puerto deportivo y sus bahías cristalinas.",
     it: "{name}, cittadina dalle case imbiancate a calce affacciata sull'Egeo, è nota per il suo castello dei Crociati, il vivace porto turistico e le baie cristalline.",
@@ -1237,7 +1237,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hammamet": {
     en: "{name}, Tunisia's classic seaside town, is known for its jasmine-scented medina and long, gently shelving sandy beaches.",
-    de: "{name}, Tunesiens klassisches Seebad, ist bekannt für seine nach Jasmin duftende Medina und lange, sanft abfallende Sandstrände.",
+    de: "Tunesiens klassisches Seebad {name} ist bekannt für seine nach Jasmin duftende Medina und lange, sanft abfallende Sandstrände.",
     fr: "{name}, station balnéaire emblématique de la Tunisie, est réputée pour sa médina parfumée au jasmin et ses longues plages de sable en pente douce.",
     es: "{name}, el clásico pueblo costero de Túnez, es conocido por su medina perfumada de jazmín y sus largas playas de arena en suave pendiente.",
     it: "{name}, classica cittadina balneare della Tunisia, è nota per la sua medina profumata di gelsomino e le lunghe spiagge sabbiose dal fondale digradante.",
@@ -1273,7 +1273,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "djerba": {
     en: "{name} is a sun-drenched island off southern Tunisia, ringed by soft sandy beaches, palm groves, and whitewashed villages.",
-    de: "{name} ist eine sonnenverwöhnte Insel vor der Südküste Tunesiens, umgeben von weichen Sandstränden, Palmenhainen und weiß getünchten Dörfern.",
+    de: "Vor der Südküste Tunesiens liegt die sonnenverwöhnte Insel {name} mit weichen Sandstränden, Palmenhainen und weiß getünchten Dörfern.",
     fr: "{name} est une île baignée de soleil au large du sud de la Tunisie, ceinturée de plages de sable fin, de palmeraies et de villages blanchis à la chaux.",
     es: "{name} es una isla bañada por el sol frente al sur de Túnez, rodeada de playas de arena fina, palmerales y pueblos encalados.",
     it: "{name} è un'isola baciata dal sole al largo della Tunisia meridionale, circondata da morbide spiagge sabbiose, palmeti e villaggi imbiancati a calce.",
@@ -1309,7 +1309,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mauritius": {
     en: "{name} lies in the Indian Ocean, encircled by coral reefs, turquoise lagoons, and white-sand beaches beneath Le Morne mountain.",
-    de: "{name} liegt im Indischen Ozean, umschlossen von Korallenriffen, türkisfarbenen Lagunen und weißen Sandstränden unterhalb des Berges Le Morne.",
+    de: "Korallenriffe, türkisfarbene Lagunen und weiße Sandstrände unterhalb des Berges Le Morne umgeben {name} im Indischen Ozean.",
     fr: "{name} repose au cœur de l'océan Indien, enserrée de récifs coralliens, de lagons turquoise et de plages de sable blanc au pied de la montagne du Morne.",
     es: "{name} se encuentra en el océano Índico, rodeada de arrecifes de coral, lagunas turquesas y playas de arena blanca al pie de la montaña de Le Morne.",
     it: "{name} sorge nell'oceano Indiano, circondata da barriere coralline, lagune turchesi e spiagge di sabbia bianca ai piedi del monte Le Morne.",
@@ -1345,7 +1345,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "montego-bay": {
     en: "{name} is a lively Jamaican resort town, known for reef-sheltered beaches, turquoise water, and a vibrant music and nightlife scene.",
-    de: "{name} ist ein lebhafter jamaikanischer Ferienort, bekannt für riffgeschützte Strände, türkisfarbenes Wasser und eine lebendige Musik- und Ausgehszene.",
+    de: "Der lebhafte jamaikanische Ferienort {name} ist bekannt für riffgeschützte Strände, türkisfarbenes Wasser und eine lebendige Musik- und Ausgehszene.",
     fr: "{name} est une station balnéaire animée de la Jamaïque, connue pour ses plages protégées par les récifs, son eau turquoise et sa scène musicale et nocturne trépidante.",
     es: "{name} es un animado centro turístico de Jamaica, conocido por sus playas resguardadas por arrecifes, sus aguas turquesas y su vibrante escena musical y nocturna.",
     it: "{name} è una vivace località turistica della Giamaica, nota per le spiagge riparate dalle barriere coralline, l'acqua turchese e una vivace scena musicale e notturna.",
@@ -1381,7 +1381,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "aruba-palm-beach": {
     en: "{name} is a resort-lined white-sand beach on Aruba's west coast, where steady Caribbean trade winds keep conditions pleasant.",
-    de: "{name} ist ein von Resorts gesäumter weißer Sandstrand an Arubas Westküste, an dem stetige karibische Passatwinde für angenehme Bedingungen sorgen.",
+    de: "An Arubas Westküste sorgen stetige karibische Passatwinde am von Resorts gesäumten weißen Sandstrand {name} für angenehme Bedingungen.",
     fr: "{name} est une plage de sable blanc bordée de complexes hôteliers sur la côte ouest d'Aruba, où les alizés réguliers des Caraïbes maintiennent des conditions agréables.",
     es: "{name} es una playa de arena blanca flanqueada por complejos turísticos en la costa oeste de Aruba, donde los constantes vientos alisios del Caribe mantienen unas condiciones agradables.",
     it: "{name} è una spiaggia di sabbia bianca costeggiata da resort sulla costa occidentale di Aruba, dove i costanti alisei caraibici mantengono condizioni piacevoli.",
@@ -1417,7 +1417,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "punta-del-este": {
     en: "{name} is Uruguay's glamorous Atlantic resort, where calm bay beaches meet the surf of the open ocean.",
-    de: "{name} ist Uruguays mondäner Ferienort am Atlantik, wo ruhige Buchtstrände auf die Brandung des offenen Ozeans treffen.",
+    de: "In Uruguays mondänem Ferienort {name} am Atlantik treffen ruhige Buchtstrände auf die Brandung des offenen Ozeans.",
     fr: "{name} est la glamour station atlantique de l'Uruguay, où les plages tranquilles de la baie rencontrent les vagues de l'océan ouvert.",
     es: "{name} es el glamuroso balneario atlántico de Uruguay, donde las tranquilas playas de la bahía se encuentran con el oleaje del océano abierto.",
     it: "{name} è la glamour località atlantica dell'Uruguay, dove le tranquille spiagge della baia incontrano le onde dell'oceano aperto.",
@@ -1453,7 +1453,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nice-cote-dazur": {
     en: "{name} lines the French Riviera with its pebbly shore and the palm-lined Promenade des Anglais.",
-    de: "{name} säumt die Côte d'Azur mit seinem Kieselstrand und der palmengesäumten Promenade des Anglais.",
+    de: "An der Côte d'Azur liegt {name} mit seinem Kieselstrand und der palmengesäumten Promenade des Anglais.",
     fr: "{name} borde la Côte d'Azur avec son rivage de galets et la Promenade des Anglais plantée de palmiers.",
     es: "{name} bordea la Costa Azul con su orilla de guijarros y la Promenade des Anglais flanqueada de palmeras.",
     it: "{name} costeggia la Costa Azzurra con la sua riva di ciottoli e la Promenade des Anglais orlata di palme.",
@@ -1489,7 +1489,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sardinia-costa-smeralda": {
     en: "{name} is famed for the emerald-green water and granite-fringed coves of northern Sardinia.",
-    de: "{name} ist berühmt für smaragdgrünes Wasser und von Granitfelsen gesäumte Buchten im Norden Sardiniens.",
+    de: "Smaragdgrünes Wasser und von Granitfelsen gesäumte Buchten im Norden Sardiniens machen {name} berühmt.",
     fr: "{name} est célèbre pour ses eaux vert émeraude et ses criques bordées de granit dans le nord de la Sardaigne.",
     es: "{name} es famosa por sus aguas de color verde esmeralda y sus calas orladas de granito en el norte de Cerdeña.",
     it: "{name} è famosa per le acque verde smeraldo e le calette bordate di granito della Sardegna settentrionale.",
@@ -1525,7 +1525,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "split": {
     en: "{name} lies on Croatia's Adriatic coast, combining pebble beaches with the historic old town around the Roman Diocletian's Palace.",
-    de: "{name} liegt an der kroatischen Adriaküste und verbindet Kiesstrände mit der historischen Altstadt rund um den römischen Diokletianpalast.",
+    de: "An der kroatischen Adriaküste vereint {name} Kiesstrände und die historische Altstadt rund um den römischen Diokletianpalast.",
     fr: "{name} s'étend sur la côte adriatique de la Croatie, alliant plages de galets et vieille ville historique autour du palais romain de Dioclétien.",
     es: "{name} se asienta en la costa adriática de Croacia y combina playas de guijarros con el casco histórico que rodea el romano Palacio de Diocleciano.",
     it: "{name} si affaccia sulla costa adriatica della Croazia, unendo spiagge di ciottoli al centro storico attorno al romano Palazzo di Diocleziano.",
@@ -1561,7 +1561,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "budva": {
     en: "{name} is the heart of the Budva Riviera, ringed by sandy coves and a walled medieval old town on Montenegro's coast.",
-    de: "{name} ist das Herz der Budva-Riviera, umgeben von sandigen Buchten und einer von Mauern umgebenen mittelalterlichen Altstadt an Montenegros Küste.",
+    de: "Im Herzen der Budva-Riviera liegt {name}, umgeben von sandigen Buchten und einer von Mauern umgebenen mittelalterlichen Altstadt an Montenegros Küste.",
     fr: "{name} est le cœur de la riviera de Budva, entourée de criques sablonneuses et d'une vieille ville médiévale fortifiée sur la côte du Monténégro.",
     es: "{name} es el corazón de la Riviera de Budva, rodeada de calas de arena y un casco antiguo medieval amurallado en la costa de Montenegro.",
     it: "{name} è il cuore della Riviera di Budva, circondata da calette sabbiose e da un centro storico medievale cinto da mura sulla costa del Montenegro.",
@@ -1597,7 +1597,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sousse": {
     en: "{name} lies on Tunisia's Sahel coast, combining long golden sandy beaches with its UNESCO-listed historic medina.",
-    de: "{name} liegt an Tunesiens Sahelküste und verbindet lange goldene Sandstrände mit seiner UNESCO-geschützten historischen Medina.",
+    de: "An Tunesiens Sahelküste vereint {name} lange goldene Sandstrände und eine UNESCO-geschützte historische Medina.",
     fr: "{name} s'étend sur la côte du Sahel tunisien, alliant longues plages de sable doré et médina historique classée au patrimoine de l'UNESCO.",
     es: "{name} se asienta en la costa del Sahel tunecino y combina largas playas de arena dorada con su histórica medina declarada Patrimonio de la Humanidad por la UNESCO.",
     it: "{name} si affaccia sulla costa del Sahel tunisino, unendo lunghe spiagge di sabbia dorata alla sua storica medina tutelata dall'UNESCO.",
@@ -1633,7 +1633,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mahdia": {
     en: "{name} is a quiet Tunisian coastal town, prized for long sandy beaches and clear, turquoise, gently shelving water.",
-    de: "{name} ist eine ruhige tunesische Küstenstadt, geschätzt für lange Sandstrände und klares, türkisfarbenes, flach abfallendes Wasser.",
+    de: "Die ruhige tunesische Küstenstadt {name} wird für ihre langen Sandstrände und das klare, türkisfarbene, flach abfallende Wasser geschätzt.",
     fr: "{name} est une paisible ville côtière tunisienne, réputée pour ses longues plages de sable et son eau claire, turquoise et en pente douce.",
     es: "{name} es una tranquila localidad costera de Túnez, apreciada por sus largas playas de arena y su agua clara, turquesa y de suave pendiente.",
     it: "{name} è una tranquilla cittadina costiera della Tunisia, apprezzata per le lunghe spiagge sabbiose e l'acqua limpida, turchese e digradante dolcemente.",
@@ -1669,7 +1669,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "agadir": {
     en: "{name} lies on a wide Atlantic bay in southern Morocco, known for its long golden beach and lively seafront promenade.",
-    de: "{name} liegt an einer weiten Atlantikbucht im Süden Marokkos und ist für seinen langen goldenen Sandstrand und die lebhafte Strandpromenade bekannt.",
+    de: "An einer weiten Atlantikbucht im Süden Marokkos liegt {name}, bekannt für seinen langen goldenen Sandstrand und die lebhafte Strandpromenade.",
     fr: "{name} s'étend le long d'une vaste baie atlantique dans le sud du Maroc, connue pour sa longue plage dorée et son animée promenade en bord de mer.",
     es: "{name} se extiende sobre una amplia bahía atlántica en el sur de Marruecos, conocida por su larga playa dorada y su animado paseo marítimo.",
     it: "{name} si affaccia su un'ampia baia atlantica nel sud del Marocco, nota per la sua lunga spiaggia dorata e il vivace lungomare.",
@@ -1705,7 +1705,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hurghada": {
     en: "{name} is a Red Sea resort on Egypt's coast, renowned for its coral reefs and year-round diving and snorkeling.",
-    de: "{name} ist ein Ferienort am Roten Meer an Ägyptens Küste, bekannt für seine Korallenriffe und ganzjähriges Tauchen und Schnorcheln.",
+    de: "Der Ferienort {name} an Ägyptens Küste am Roten Meer ist bekannt für seine Korallenriffe und ganzjähriges Tauchen und Schnorcheln.",
     fr: "{name} est une station de la mer Rouge sur la côte de l'Égypte, réputée pour ses récifs coralliens et sa plongée et son snorkeling toute l'année.",
     es: "{name} es un centro turístico del mar Rojo en la costa de Egipto, célebre por sus arrecifes de coral y su buceo y esnórquel durante todo el año.",
     it: "{name} è una località del mar Rosso sulla costa dell'Egitto, rinomata per le sue barriere coralline e per le immersioni e lo snorkeling tutto l'anno.",
@@ -1741,7 +1741,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mombasa-diani": {
     en: "Diani Beach south of Mombasa is known for its long powder-white sand and the warm water of the Indian Ocean.",
-    de: "Diani Beach südlich von Mombasa ist für seinen langen puderweißen Sandstrand und das warme Wasser des Indischen Ozeans bekannt.",
+    de: "Südlich von Mombasa besticht Diani Beach mit seinem langen puderweißen Sandstrand und dem warmen Wasser des Indischen Ozeans.",
     fr: "Diani Beach, au sud de Mombasa, est réputée pour son long sable blanc et poudreux et l'eau chaude de l'océan Indien.",
     es: "Diani Beach, al sur de Mombasa, es conocida por su larga arena blanca y fina y las cálidas aguas del océano Índico.",
     it: "Diani Beach, a sud di Mombasa, è nota per la sua lunga sabbia bianca e finissima e le calde acque dell'oceano Indiano.",
@@ -1777,7 +1777,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cape-town-camps-bay": {
     en: "Camps Bay in Cape Town lies on the Atlantic beneath the Twelve Apostles, known for its white sand and spectacular sunsets.",
-    de: "Camps Bay in Kapstadt liegt am Atlantik unterhalb der Zwölf Apostel und ist für seinen weißen Sand und spektakuläre Sonnenuntergänge bekannt.",
+    de: "Unterhalb der Zwölf Apostel liegt Camps Bay in Kapstadt am Atlantik, bekannt für seinen weißen Sand und spektakuläre Sonnenuntergänge.",
     fr: "Camps Bay au Cap borde l'Atlantique au pied des Douze Apôtres, célèbre pour son sable blanc et ses couchers de soleil spectaculaires.",
     es: "Camps Bay, en Ciudad del Cabo, se asoma al Atlántico a los pies de los Doce Apóstoles, célebre por su arena blanca y sus espectaculares puestas de sol.",
     it: "Camps Bay a Città del Capo si affaccia sull'Atlantico ai piedi dei Dodici Apostoli, celebre per la sua sabbia bianca e i tramonti spettacolari.",
@@ -1813,7 +1813,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "durban": {
     en: "{name} is known for the Golden Mile, a warm Indian Ocean beachfront of surf, promenades, and subtropical sun on South Africa's east coast.",
-    de: "{name} ist bekannt für die Golden Mile, eine warme Strandpromenade am Indischen Ozean mit Brandung und subtropischer Sonne an Südafrikas Ostküste.",
+    de: "An Südafrikas Ostküste liegt {name} mit der Golden Mile, einer warmen Strandpromenade am Indischen Ozean mit Brandung und subtropischer Sonne.",
     fr: "{name} est connue pour le Golden Mile, un front de mer chaud sur l'océan Indien fait de vagues, de promenades et de soleil subtropical sur la côte est de l'Afrique du Sud.",
     es: "{name} es conocida por el Golden Mile, un cálido frente marítimo del océano Índico de oleaje, paseos y sol subtropical en la costa este de Sudáfrica.",
     it: "{name} è nota per il Golden Mile, un caldo lungomare sull'oceano Indiano fatto di onde, passeggiate e sole subtropicale sulla costa orientale del Sudafrica.",
@@ -1849,7 +1849,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "krabi": {
     en: "{name} is famed for the dramatic limestone cliffs rising above the Andaman Sea, with Railay's beaches reached only by boat.",
-    de: "{name} ist berühmt für die markanten Kalksteinfelsen über der Andamanensee, mit den nur per Boot erreichbaren Stränden von Railay.",
+    de: "Markante Kalksteinfelsen über der Andamanensee und die nur per Boot erreichbaren Strände von Railay machen {name} berühmt.",
     fr: "{name} est célèbre pour les spectaculaires falaises calcaires qui s'élèvent au-dessus de la mer d'Andaman, avec les plages de Railay accessibles uniquement par bateau.",
     es: "{name} es famosa por los espectaculares acantilados de piedra caliza que se alzan sobre el mar de Andamán, con las playas de Railay accesibles solo en barco.",
     it: "{name} è famosa per le spettacolari scogliere calcaree che si ergono sul mare delle Andamane, con le spiagge di Railay raggiungibili solo in barca.",
@@ -1885,7 +1885,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "koh-samui": {
     en: "{name} is a palm-lined island in the Gulf of Thailand, known for the white sand of Chaweng, tropical coconut palms, and numerous sheltered bays.",
-    de: "{name} ist eine palmengesäumte Insel im Golf von Thailand, bekannt für den weißen Sand von Chaweng, tropische Kokospalmen und zahlreiche geschützte Buchten.",
+    de: "Die palmengesäumte Insel {name} im Golf von Thailand ist bekannt für den weißen Sand von Chaweng, tropische Kokospalmen und zahlreiche geschützte Buchten.",
     fr: "{name} est une île bordée de palmiers dans le golfe de Thaïlande, connue pour le sable blanc de Chaweng, ses cocotiers tropicaux et ses nombreuses baies abritées.",
     es: "{name} es una isla bordeada de palmeras en el golfo de Tailandia, conocida por la arena blanca de Chaweng, sus cocoteros tropicales y sus numerosas bahías resguardadas.",
     it: "{name} è un'isola costeggiata da palme nel golfo della Thailandia, nota per la sabbia bianca di Chaweng, le palme da cocco tropicali e le numerose baie riparate.",
@@ -1921,7 +1921,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "boracay": {
     en: "{name} is celebrated for White Beach, a four-kilometre ribbon of powder-soft sand and clear water in the Philippines.",
-    de: "{name} ist berühmt für den White Beach, ein vier Kilometer langes Band aus puderweichem Sand und klarem Wasser auf den Philippinen.",
+    de: "Der White Beach, ein vier Kilometer langes Band aus puderweichem Sand und klarem Wasser, macht {name} auf den Philippinen berühmt.",
     fr: "{name} est réputée pour White Beach, un ruban de quatre kilomètres de sable poudreux et d'eau limpide aux Philippines.",
     es: "{name} es célebre por White Beach, una cinta de cuatro kilómetros de arena fina como el polvo y aguas cristalinas en Filipinas.",
     it: "{name} è celebre per White Beach, un nastro di quattro chilometri di sabbia finissima e acque cristalline nelle Filippine.",
@@ -1957,7 +1957,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "palawan-el-nido": {
     en: "{name} is renowned for the hidden lagoons and towering limestone cliffs of the Bacuit archipelago.",
-    de: "{name} ist berühmt für die versteckten Lagunen und aufragenden Kalksteinfelsen des Bacuit-Archipels.",
+    de: "Versteckte Lagunen und aufragende Kalksteinfelsen des Bacuit-Archipels machen {name} berühmt.",
     fr: "{name} est renommée pour les lagons cachés et les imposantes falaises calcaires de l'archipel de Bacuit.",
     es: "{name} es renombrada por las lagunas ocultas y los imponentes acantilados de piedra caliza del archipiélago de Bacuit.",
     it: "{name} è rinomata per le lagune nascoste e le imponenti scogliere calcaree dell'arcipelago di Bacuit.",
@@ -1993,7 +1993,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "langkawi": {
     en: "{name} is a Malaysian archipelago in the Andaman Sea, known for palm-lined beaches, tropical rainforest, and a relaxed island atmosphere.",
-    de: "{name} ist ein malaysischer Archipel in der Andamanensee, bekannt für palmengesäumte Strände, tropischen Regenwald und eine entspannte Inselatmosphäre.",
+    de: "Der malaysische Archipel {name} in der Andamanensee ist bekannt für palmengesäumte Strände, tropischen Regenwald und eine entspannte Inselatmosphäre.",
     fr: "{name} est un archipel malaisien de la mer d'Andaman, réputé pour ses plages bordées de palmiers, sa forêt tropicale et son atmosphère insulaire détendue.",
     es: "{name} es un archipiélago malasio en el mar de Andamán, conocido por sus playas bordeadas de palmeras, su selva tropical y su relajado ambiente insular.",
     it: "{name} è un arcipelago malese nel mare delle Andamane, noto per le spiagge costeggiate da palme, la foresta pluviale tropicale e la rilassata atmosfera insulare.",
@@ -2065,7 +2065,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "lombok-gili": {
     en: "{name} draws snorkellers to the car-free Gili Islands, where turquoise shallows teem with reef fish and sea turtles.",
-    de: "{name} zieht Schnorchler zu den autofreien Gili-Inseln, wo türkisfarbenes Flachwasser voller Rifffische und Meeresschildkröten ist.",
+    de: "Schnorchler zieht es zu den autofreien Gili-Inseln von {name}, wo türkisfarbenes Flachwasser voller Rifffische und Meeresschildkröten ist.",
     fr: "{name} attire les amateurs de snorkeling vers les îles Gili sans voitures, où les eaux turquoise peu profondes regorgent de poissons de récif et de tortues de mer.",
     es: "{name} atrae a los aficionados al esnórquel a las islas Gili sin coches, donde las aguas turquesas someras rebosan de peces de arrecife y tortugas marinas.",
     it: "{name} attira gli appassionati di snorkeling verso le isole Gili senza automobili, dove le basse acque turchesi pullulano di pesci di barriera e tartarughe marine.",
@@ -2101,7 +2101,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nha-trang": {
     en: "{name} lies on a long bay on Vietnam's coast, combining a palm-lined city beach with offshore islands and clear water.",
-    de: "{name} liegt an einer langen Bucht an Vietnams Küste und verbindet einen palmengesäumten Stadtstrand mit vorgelagerten Inseln und klarem Wasser.",
+    de: "An einer langen Bucht an Vietnams Küste vereint {name} einen palmengesäumten Stadtstrand, vorgelagerte Inseln und klares Wasser.",
     fr: "{name} s'étend le long d'une grande baie sur la côte du Vietnam, alliant une plage urbaine bordée de palmiers à des îles au large et une eau limpide.",
     es: "{name} se asienta en una larga bahía de la costa de Vietnam y combina una playa urbana bordeada de palmeras con islas frente al litoral y aguas cristalinas.",
     it: "{name} si estende lungo un'ampia baia sulla costa del Vietnam, unendo una spiaggia cittadina costeggiata da palme a isole al largo e acque limpide.",
@@ -2137,7 +2137,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "da-nang": {
     en: "{name} is known for My Khe Beach, a long stretch of fine sand and gentle surf below the Marble Mountains.",
-    de: "{name} ist bekannt für den My-Khe-Strand, einen langen Streifen feinen Sandes und sanfte Brandung unterhalb der Marmorberge.",
+    de: "Der My-Khe-Strand, ein langer Streifen feinen Sandes mit sanfter Brandung unterhalb der Marmorberge, prägt {name}.",
     fr: "{name} est connue pour My Khe Beach, une longue étendue de sable fin et de vagues douces au pied des Marble Mountains.",
     es: "{name} es conocida por My Khe Beach, una larga franja de arena fina y suave oleaje al pie de las Marble Mountains.",
     it: "{name} è nota per My Khe Beach, una lunga distesa di sabbia fine e onde delicate ai piedi delle Marble Mountains.",
@@ -2173,7 +2173,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "goa": {
     en: "{name} lines India's Arabian Sea coast with palm-fringed sands, from lively beaches in the north to quiet coves in the south.",
-    de: "{name} säumt Indiens Küste am Arabischen Meer mit palmengesäumten Stränden, von lebhaften Stränden im Norden bis zu ruhigen Buchten im Süden.",
+    de: "An Indiens Küste am Arabischen Meer reihen sich in {name} palmengesäumte Strände, von lebhaften Stränden im Norden bis zu ruhigen Buchten im Süden.",
     fr: "{name} borde la côte indienne de la mer d'Arabie de sables bordés de palmiers, des plages animées du nord aux criques tranquilles du sud.",
     es: "{name} bordea la costa india del mar Arábigo con arenales orlados de palmeras, desde animadas playas en el norte hasta tranquilas calas en el sur.",
     it: "{name} costeggia la costa indiana del mar Arabico con arenili orlati di palme, dalle vivaci spiagge del nord alle tranquille calette del sud.",
@@ -2209,7 +2209,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bentota": {
     en: "{name} lines Sri Lanka's palm-fringed southwest coast, where a broad golden beach meets a calm river mouth ideal for watersports.",
-    de: "{name} säumt Sri Lankas palmengesäumte Südwestküste, wo ein breiter goldener Strand auf eine ruhige Flussmündung trifft, ideal für Wassersport.",
+    de: "An Sri Lankas palmengesäumter Südwestküste trifft in {name} ein breiter goldener Strand auf eine ruhige Flussmündung, ideal für Wassersport.",
     fr: "{name} borde la côte sud-ouest du Sri Lanka bordée de palmiers, où une vaste plage dorée rencontre une embouchure de rivière paisible idéale pour les sports nautiques.",
     es: "{name} bordea la costa suroeste de Sri Lanka, orlada de palmeras, donde una amplia playa dorada se une a una tranquila desembocadura ideal para los deportes acuáticos.",
     it: "{name} costeggia la costa sud-occidentale dello Sri Lanka orlata di palme, dove un'ampia spiaggia dorata incontra una tranquilla foce fluviale ideale per gli sport acquatici.",
@@ -2281,7 +2281,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "byron-bay": {
     en: "{name} lies near the easternmost point of mainland Australia, known for its surf beaches, laid-back atmosphere, and the lighthouse at Cape Byron.",
-    de: "{name} liegt nahe dem östlichsten Punkt des australischen Festlands und ist für seine Surfstrände, entspannte Atmosphäre und den Leuchtturm am Cape Byron bekannt.",
+    de: "Nahe dem östlichsten Punkt des australischen Festlands liegt {name}, bekannt für seine Surfstrände, die entspannte Atmosphäre und den Leuchtturm am Cape Byron.",
     fr: "{name} se situe près du point le plus oriental du continent australien, connu pour ses plages de surf, son ambiance décontractée et le phare de Cape Byron.",
     es: "{name} se sitúa cerca del punto más oriental de la Australia continental, conocido por sus playas de surf, su ambiente relajado y el faro de Cape Byron.",
     it: "{name} si trova vicino al punto più orientale dell'Australia continentale, noto per le sue spiagge da surf, l'atmosfera rilassata e il faro di Cape Byron.",
@@ -2353,7 +2353,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "whitsundays": {
     en: "The {name} are a group of 74 islands on the Great Barrier Reef, famed for the exceptionally white sand of Whitehaven Beach.",
-    de: "Die {name} sind eine Gruppe von 74 Inseln am Great Barrier Reef und berühmt für den außergewöhnlich weißen Sand des Whitehaven Beach.",
+    de: "Die {name} umfassen 74 Inseln am Great Barrier Reef und sind berühmt für den außergewöhnlich weißen Sand des Whitehaven Beach.",
     fr: "Les {name} forment un groupe de 74 îles sur la Grande Barrière de corail, célèbres pour le sable exceptionnellement blanc de Whitehaven Beach.",
     es: "Las {name} son un grupo de 74 islas en la Gran Barrera de Coral, famosas por la arena excepcionalmente blanca de Whitehaven Beach.",
     it: "Le {name} sono un gruppo di 74 isole sulla Grande Barriera Corallina, famose per la sabbia eccezionalmente bianca di Whitehaven Beach.",
@@ -2389,7 +2389,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bay-of-islands": {
     en: "The {name} lies in subtropical northern New Zealand, where some 144 islands scatter across sheltered coves and sailing waters.",
-    de: "Die {name} liegt im subtropischen Norden Neuseelands, wo sich rund 144 Inseln über geschützte Buchten und Segelreviere verteilen.",
+    de: "Im subtropischen Norden Neuseelands verteilen sich in der {name} rund 144 Inseln über geschützte Buchten und Segelreviere.",
     fr: "La {name} se trouve dans le nord subtropical de la Nouvelle-Zélande, où quelque 144 îles se dispersent entre criques abritées et plans d'eau propices à la voile.",
     es: "La {name} se encuentra en el norte subtropical de Nueva Zelanda, donde unas 144 islas se dispersan entre calas resguardadas y aguas propicias para la navegación a vela.",
     it: "La {name} si trova nel nord subtropicale della Nuova Zelanda, dove circa 144 isole si disperdono tra insenature riparate e acque adatte alla vela.",
@@ -2425,7 +2425,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "fiji-nadi": {
     en: "Nadi is a key gateway to Fiji's islands and beaches, with tropical shores and reef-sheltered lagoons nearby.",
-    de: "Nadi ist ein wichtiger Ausgangspunkt zu Fidschis Inseln und Stränden, mit tropischen Küsten und riffgeschützten Lagunen in der Umgebung.",
+    de: "Nadi ist ein wichtiger Ausgangspunkt zu Fidschis Inseln und Stränden, umgeben von tropischen Küsten und riffgeschützten Lagunen.",
     fr: "Nadi est une porte d'entrée majeure vers les îles et les plages des Fidji, avec des rivages tropicaux et des lagons protégés par les récifs à proximité.",
     es: "Nadi es una de las principales puertas de entrada a las islas y playas de Fiyi, con costas tropicales y lagunas resguardadas por arrecifes en los alrededores.",
     it: "Nadi è una delle principali porte d'accesso alle isole e alle spiagge delle Figi, con coste tropicali e lagune riparate dalle barriere coralline nelle vicinanze.",
@@ -2461,7 +2461,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tahiti": {
     en: "{name} is the largest of French Polynesia's islands, ringed by black volcanic sand and calm turquoise lagoons.",
-    de: "{name} ist die größte Insel Französisch-Polynesiens, gesäumt von schwarzem Vulkansand und ruhigen türkisfarbenen Lagunen.",
+    de: "Als größte Insel Französisch-Polynesiens ist {name} von schwarzem Vulkansand und ruhigen türkisfarbenen Lagunen gesäumt.",
     fr: "{name} est la plus grande des îles de Polynésie française, ceinturée de sable volcanique noir et de lagons turquoise paisibles.",
     es: "{name} es la mayor de las islas de la Polinesia Francesa, rodeada de arena volcánica negra y tranquilas lagunas turquesas.",
     it: "{name} è la più grande delle isole della Polinesia francese, cinta di sabbia vulcanica nera e tranquille lagune turchesi.",
@@ -2497,7 +2497,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "miami-beach": {
     en: "{name} fronts the Atlantic with wide, pale sand beside the pastel Art Deco district of South Beach.",
-    de: "{name} liegt am Atlantik mit breitem, hellem Sand neben dem pastellfarbenen Art-déco-Viertel von South Beach.",
+    de: "Am Atlantik liegt {name} mit breitem, hellem Sand neben dem pastellfarbenen Art-déco-Viertel von South Beach.",
     fr: "{name} fait face à l'Atlantique avec son sable large et clair, aux côtés du quartier Art déco aux tons pastel de South Beach.",
     es: "{name} se asoma al Atlántico con su arena ancha y clara, junto al distrito Art Déco de tonos pastel de South Beach.",
     it: "{name} si affaccia sull'Atlantico con la sua ampia sabbia chiara, accanto al quartiere Art Déco dai toni pastello di South Beach.",
@@ -2533,7 +2533,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "malibu": {
     en: "{name} stretches along the California coast, its Pacific surf breaks such as Zuma and Surfrider drawing surfers year-round.",
-    de: "{name} erstreckt sich entlang der kalifornischen Küste, seine pazifischen Surfspots wie Zuma und Surfrider ziehen ganzjährig Surfer an.",
+    de: "Entlang der kalifornischen Küste ziehen die pazifischen Surfspots von {name} wie Zuma und Surfrider ganzjährig Surfer an.",
     fr: "{name} s'étire le long de la côte californienne, ses spots de surf du Pacifique tels que Zuma et Surfrider attirant les surfeurs toute l'année.",
     es: "{name} se extiende a lo largo de la costa de California, con sus rompientes del Pacífico como Zuma y Surfrider que atraen surfistas todo el año.",
     it: "{name} si estende lungo la costa della California, con i suoi spot da surf del Pacifico come Zuma e Surfrider che attirano surfisti tutto l'anno.",
@@ -2569,7 +2569,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "san-diego": {
     en: "{name} enjoys a mild Southern California climate, from the sea-lion coves of La Jolla to wide surf beaches.",
-    de: "{name} genießt ein mildes südkalifornisches Klima, von den Seelöwen-Buchten von La Jolla bis zu weiten Surfstränden.",
+    de: "Von den Seelöwen-Buchten von La Jolla bis zu weiten Surfstränden genießt {name} ein mildes südkalifornisches Klima.",
     fr: "{name} jouit d'un climat doux de Californie du Sud, des criques aux otaries de La Jolla jusqu'aux vastes plages de surf.",
     es: "{name} disfruta de un clima suave del sur de California, desde las calas con leones marinos de La Jolla hasta amplias playas de surf.",
     it: "{name} gode di un mite clima della California meridionale, dalle insenature con i leoni marini di La Jolla alle ampie spiagge da surf.",
@@ -2605,7 +2605,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "myrtle-beach": {
     en: "{name} is the heart of the Grand Strand, a roughly 100-kilometre coastal region of wide sandy beaches on the Atlantic.",
-    de: "{name} ist das Zentrum des Grand Strand, einer rund 100 Kilometer langen Küstenregion mit breiten Sandstränden am Atlantik.",
+    de: "Im Zentrum des rund 100 Kilometer langen Grand Strand bietet {name} breite Sandstrände am Atlantik.",
     fr: "{name} est le cœur du Grand Strand, une région côtière d'environ 100 kilomètres faite de larges plages de sable au bord de l'Atlantique.",
     es: "{name} es el corazón del Grand Strand, una región costera de unos 100 kilómetros de amplias playas de arena a orillas del Atlántico.",
     it: "{name} è il cuore del Grand Strand, una regione costiera di circa 100 chilometri fatta di ampie spiagge sabbiose sull'Atlantico.",
@@ -2677,7 +2677,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tamarindo": {
     en: "{name} is a relaxed surf town on Costa Rica's Guanacaste coast, known for warm Pacific waves and golden sunsets.",
-    de: "{name} ist ein entspanntes Surferstädtchen an Costa Ricas Guanacaste-Küste, bekannt für warme Pazifikwellen und goldene Sonnenuntergänge.",
+    de: "Das entspannte Surferstädtchen {name} an Costa Ricas Guanacaste-Küste ist bekannt für warme Pazifikwellen und goldene Sonnenuntergänge.",
     fr: "{name} est une ville de surf détendue sur la côte du Guanacaste au Costa Rica, réputée pour ses vagues chaudes du Pacifique et ses couchers de soleil dorés.",
     es: "{name} es un tranquilo pueblo surfero en la costa de Guanacaste, en Costa Rica, conocido por sus cálidas olas del Pacífico y sus atardeceres dorados.",
     it: "{name} è una rilassata cittadina di surfisti sulla costa del Guanacaste in Costa Rica, nota per le calde onde del Pacifico e i tramonti dorati.",
@@ -2713,7 +2713,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bocas-del-toro": {
     en: "{name} is a Caribbean archipelago off Panama, laced with mangroves, coral reefs, and over-water bungalows.",
-    de: "{name} ist ein karibischer Archipel vor Panama, durchzogen von Mangroven, Korallenriffen und Überwasserbungalows.",
+    de: "Der karibische Archipel {name} vor Panama ist durchzogen von Mangroven, Korallenriffen und Überwasserbungalows.",
     fr: "{name} est un archipel des Caraïbes au large du Panama, sillonné de mangroves, de récifs coralliens et de bungalows sur pilotis.",
     es: "{name} es un archipiélago caribeño frente a Panamá, entrelazado de manglares, arrecifes de coral y bungalós sobre el agua.",
     it: "{name} è un arcipelago caraibico al largo di Panama, intrecciato di mangrovie, barriere coralline e bungalow sull'acqua.",
@@ -2749,7 +2749,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cartagena": {
     en: "{name} is a walled colonial city on Colombia's Caribbean coast and a gateway to white-sand islands like the Rosarios.",
-    de: "{name} ist eine von Mauern umgebene Kolonialstadt an Kolumbiens Karibikküste und Ausgangspunkt zu weißen Sandinseln wie den Rosario-Inseln.",
+    de: "Die von Mauern umgebene Kolonialstadt {name} an Kolumbiens Karibikküste ist Ausgangspunkt zu weißen Sandinseln wie den Rosario-Inseln.",
     fr: "{name} est une ville coloniale fortifiée sur la côte caraïbe de la Colombie et un point de départ vers des îles de sable blanc comme les Rosario.",
     es: "{name} es una ciudad colonial amurallada en la costa caribeña de Colombia y punto de partida hacia islas de arena blanca como las Rosario.",
     it: "{name} è una città coloniale fortificata sulla costa caraibica della Colombia e punto di partenza verso isole di sabbia bianca come le Rosario.",
@@ -2785,7 +2785,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mancora": {
     en: "{name} basks in near-constant sunshine on Peru's northern coast, a laid-back town of warm water and reliable surf.",
-    de: "{name} genießt fast ganzjährigen Sonnenschein an Perus Nordküste, ein entspannter Ort mit warmem Wasser und verlässlichen Wellen.",
+    de: "An Perus Nordküste genießt {name} fast ganzjährigen Sonnenschein, ein entspannter Ort mit warmem Wasser und verlässlichen Wellen.",
     fr: "{name} baigne dans un soleil presque constant sur la côte nord du Pérou, une ville décontractée aux eaux chaudes et aux vagues fiables.",
     es: "{name} disfruta de un sol casi constante en la costa norte del Perú, un pueblo relajado de aguas cálidas y oleaje fiable.",
     it: "{name} si crogiola in un sole quasi costante sulla costa settentrionale del Perù, una cittadina rilassata dalle acque calde e dalle onde affidabili.",
@@ -2821,7 +2821,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "barbados": {
     en: "{name} pairs the calm, resort-lined Platinum Coast in the west with lively Atlantic surf along its eastern shore.",
-    de: "{name} verbindet die ruhige, von Resorts gesäumte Platinum Coast im Westen mit lebhafter Atlantikbrandung an seiner Ostküste.",
+    de: "{name} vereint die ruhige, von Resorts gesäumte Platinum Coast im Westen und die lebhafte Atlantikbrandung an seiner Ostküste.",
     fr: "{name} associe la paisible Platinum Coast bordée de complexes hôteliers à l'ouest aux vagues atlantiques animées de sa rive orientale.",
     es: "{name} combina la tranquila Platinum Coast bordeada de complejos turísticos al oeste con el animado oleaje atlántico de su costa oriental.",
     it: "{name} unisce la tranquilla Platinum Coast costellata di resort a ovest alle vivaci onde atlantiche della sua costa orientale.",
@@ -2857,7 +2857,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "st-lucia": {
     en: "{name} is a lush Caribbean island, famed for the beaches nestled beneath the twin Piton peaks.",
-    de: "{name} ist eine üppig grüne Karibikinsel, berühmt für die Strände zu Füßen der beiden Piton-Gipfel.",
+    de: "Die üppig grüne Karibikinsel {name} ist berühmt für die Strände zu Füßen der beiden Piton-Gipfel.",
     fr: "{name} est une île luxuriante des Caraïbes, célèbre pour ses plages nichées au pied des deux sommets des Pitons.",
     es: "{name} es una exuberante isla del Caribe, célebre por sus playas enclavadas al pie de los dos picos Pitons.",
     it: "{name} è una rigogliosa isola caraibica, celebre per le spiagge raccolte ai piedi delle due vette dei Pitons.",
@@ -2929,7 +2929,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "curacao": {
     en: "{name} is a Dutch Caribbean island dotted with small coves of white sand and clear water, such as Playa Kenepa.",
-    de: "{name} ist eine Insel der niederländischen Karibik, gesprenkelt mit kleinen Buchten aus weißem Sand und klarem Wasser wie Playa Kenepa.",
+    de: "Kleine Buchten aus weißem Sand und klarem Wasser wie Playa Kenepa sprenkeln die Insel {name} in der niederländischen Karibik.",
     fr: "{name} est une île des Caraïbes néerlandaises parsemée de petites criques de sable blanc et d'eau limpide, comme Playa Kenepa.",
     es: "{name} es una isla del Caribe neerlandés salpicada de pequeñas calas de arena blanca y aguas cristalinas, como Playa Kenepa.",
     it: "{name} è un'isola dei Caraibi olandesi punteggiata di piccole insenature di sabbia bianca e acque cristalline, come Playa Kenepa.",
@@ -2965,7 +2965,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "madeira": {
     en: "{name} is a volcanic Portuguese island in the Atlantic, shaped by steep cliffs, dark pebble beaches, natural sea pools, and a dramatic coastline.",
-    de: "{name} ist eine vulkanische portugiesische Insel im Atlantik, geprägt von steilen Klippen, dunklen Kiesstränden, natürlichen Meeresschwimmbecken und einer dramatischen Küstenlandschaft.",
+    de: "Die vulkanische portugiesische Insel {name} im Atlantik ist geprägt von steilen Klippen, dunklen Kiesstränden, natürlichen Meeresschwimmbecken und einer dramatischen Küstenlandschaft.",
     fr: "{name} est une île portugaise volcanique de l'Atlantique, façonnée par des falaises abruptes, des plages de galets sombres, des piscines naturelles et un littoral spectaculaire.",
     es: "{name} es una isla portuguesa volcánica del Atlántico, moldeada por acantilados escarpados, playas de guijarros oscuros, piscinas naturales de mar y un litoral impresionante.",
     it: "{name} è un'isola portoghese vulcanica dell'Atlantico, plasmata da ripide falesie, spiagge di ciottoli scuri, piscine naturali di mare e una costa spettacolare.",
@@ -3001,7 +3001,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "azores-ponta-delgada": {
     en: "The Azores around Ponta Delgada rise green and volcanic from the Atlantic, marked by dark-sand coves and dramatic cliffs.",
-    de: "Die Azoren rund um Ponta Delgada erheben sich grün und vulkanisch aus dem Atlantik und sind von dunklen Buchten und dramatischen Klippen geprägt.",
+    de: "Grün und vulkanisch erheben sich die Azoren rund um Ponta Delgada aus dem Atlantik, geprägt von dunklen Buchten und dramatischen Klippen.",
     fr: "Les Açores autour de Ponta Delgada se dressent, vertes et volcaniques, au-dessus de l'Atlantique, marquées par des criques de sable noir et des falaises spectaculaires.",
     es: "Las Azores, en torno a Ponta Delgada, se alzan verdes y volcánicas sobre el Atlántico, marcadas por calas de arena oscura y acantilados imponentes.",
     it: "Le Azzorre intorno a Ponta Delgada si ergono verdi e vulcaniche dall'Atlantico, segnate da calette di sabbia scura e falesie spettacolari.",
@@ -3037,7 +3037,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "malta-sliema": {
     en: "Sliema lies on Malta's northeast coast, known for its rocky bathing spots, long waterfront promenade, and views across the harbour toward Valletta.",
-    de: "Sliema liegt an Maltas Nordostküste und ist für seine felsigen Badeplätze, die lange Uferpromenade und den Blick über den Hafen in Richtung Valletta bekannt.",
+    de: "An Maltas Nordostküste ist Sliema bekannt für seine felsigen Badeplätze, die lange Uferpromenade und den Blick über den Hafen in Richtung Valletta.",
     fr: "Sliema borde la côte nord-est de Malte, connue pour ses zones de baignade rocheuses, sa longue promenade en bord de mer et sa vue sur le port en direction de La Valette.",
     es: "Sliema se sitúa en la costa noreste de Malta, conocida por sus zonas de baño rocosas, su largo paseo marítimo y sus vistas del puerto hacia La Valeta.",
     it: "Sliema si affaccia sulla costa nord-orientale di Malta, nota per i suoi punti di balneazione rocciosi, il lungo lungomare e la vista sul porto verso La Valletta.",
@@ -3073,7 +3073,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cyprus-ayia-napa": {
     en: "Ayia Napa in southeast Cyprus is famed for the golden sand of Nissi Beach, clear Mediterranean water, and its lively summer nightlife.",
-    de: "Ayia Napa im Südosten Zyperns ist berühmt für den goldenen Sand des Nissi Beach, klares Mittelmeerwasser und sein lebhaftes Sommernachtleben.",
+    de: "Im Südosten Zyperns besticht Ayia Napa mit dem goldenen Sand des Nissi Beach, klarem Mittelmeerwasser und einem lebhaften Sommernachtleben.",
     fr: "Ayia Napa, dans le sud-est de Chypre, est célèbre pour le sable doré de Nissi Beach, l'eau claire de la Méditerranée et sa vie nocturne estivale animée.",
     es: "Ayia Napa, en el sureste de Chipre, es célebre por la arena dorada de Nissi Beach, las aguas cristalinas del Mediterráneo y su animada vida nocturna estival.",
     it: "Ayia Napa, nel sud-est di Cipro, è famosa per la sabbia dorata di Nissi Beach, le acque limpide del Mediterraneo e la vivace vita notturna estiva.",
@@ -3109,7 +3109,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "phu-quoc": {
     en: "{name} is Vietnam's largest island, set in the Gulf of Thailand and edged by white-sand beaches such as Bai Sao.",
-    de: "{name} ist Vietnams größte Insel, gelegen im Golf von Thailand und gesäumt von weißen Sandstränden wie Bai Sao.",
+    de: "Vietnams größte Insel {name} liegt im Golf von Thailand und ist von weißen Sandstränden wie Bai Sao gesäumt.",
     fr: "{name} est la plus grande île du Vietnam, posée dans le golfe de Thaïlande et bordée de plages de sable blanc comme Bai Sao.",
     es: "{name} es la mayor isla de Vietnam, situada en el golfo de Tailandia y bordeada de playas de arena blanca como Bai Sao.",
     it: "{name} è l'isola più grande del Vietnam, adagiata nel golfo di Thailandia e orlata da spiagge di sabbia bianca come Bai Sao.",
@@ -3145,7 +3145,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hikkaduwa": {
     en: "{name} draws snorkellers and surfers to Sri Lanka's southwest coast, where a shallow coral reef fringes the shore.",
-    de: "{name} lockt Schnorchler und Surfer an Sri Lankas Südwestküste, wo ein flaches Korallenriff die Küste säumt.",
+    de: "An Sri Lankas Südwestküste zieht {name} Schnorchler und Surfer an, wo ein flaches Korallenriff die Küste säumt.",
     fr: "{name} attire plongeurs avec tuba et surfeurs sur la côte sud-ouest du Sri Lanka, où un récif corallien peu profond frange le rivage.",
     es: "{name} atrae a buceadores de superficie y surfistas a la costa suroeste de Sri Lanka, donde un arrecife de coral poco profundo bordea la orilla.",
     it: "{name} richiama appassionati di snorkeling e surfisti sulla costa sud-occidentale dello Sri Lanka, dove una barriera corallina poco profonda costeggia la riva.",
@@ -3181,7 +3181,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "boa-vista": {
     en: "{name} is a Cape Verde island where pale dune landscapes meet long, windswept Atlantic beaches.",
-    de: "{name} ist eine Insel Kap Verdes, auf der helle Dünenlandschaften auf lange, windreiche Atlantikstrände treffen.",
+    de: "Auf der Kapverden-Insel {name} treffen helle Dünenlandschaften auf lange, windreiche Atlantikstrände.",
     fr: "{name} est une île du Cap-Vert où de pâles paysages de dunes rencontrent de longues plages atlantiques balayées par le vent.",
     es: "{name} es una isla de Cabo Verde donde los pálidos paisajes de dunas se funden con largas playas atlánticas azotadas por el viento.",
     it: "{name} è un'isola di Capo Verde dove pallidi paesaggi di dune incontrano lunghe spiagge atlantiche battute dal vento.",
@@ -3253,7 +3253,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "lamu": {
     en: "{name} is a Swahili island town on Kenya's coast, where sailing dhows drift past quiet dune-backed beaches.",
-    de: "{name} ist eine Swahili-Inselstadt an Kenias Küste, wo Dhau-Segelboote an ruhigen, dünengesäumten Stränden vorbeiziehen.",
+    de: "In der Swahili-Inselstadt {name} an Kenias Küste ziehen Dhau-Segelboote an ruhigen, dünengesäumten Stränden vorbei.",
     fr: "{name} est une ville insulaire swahilie de la côte du Kenya, où les boutres à voile glissent le long de plages tranquilles adossées aux dunes.",
     es: "{name} es una ciudad insular suajili en la costa de Kenia, donde los dhows a vela se deslizan junto a tranquilas playas resguardadas por dunas.",
     it: "{name} è una cittadina insulare swahili sulla costa del Kenya, dove i dhow a vela scivolano lungo tranquille spiagge protette dalle dune.",
@@ -3289,7 +3289,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nosy-be": {
     en: "{name} is Madagascar's leading island resort, ringed by Indian Ocean reefs and calm, palm-lined bays.",
-    de: "{name} ist Madagaskars führende Ferieninsel, umgeben von Riffen des Indischen Ozeans und ruhigen, palmengesäumten Buchten.",
+    de: "Madagaskars führende Ferieninsel {name} ist umgeben von Riffen des Indischen Ozeans und ruhigen, palmengesäumten Buchten.",
     fr: "{name} est la principale île de villégiature de Madagascar, cernée par les récifs de l'océan Indien et des baies calmes bordées de palmiers.",
     es: "{name} es el principal enclave turístico insular de Madagascar, rodeado de arrecifes del océano Índico y bahías tranquilas bordeadas de palmeras.",
     it: "{name} è la principale isola turistica del Madagascar, cinta dalle barriere coralline dell'oceano Indiano e da baie tranquille bordate di palme.",
@@ -3325,7 +3325,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "pondicherry": {
     en: "{name} blends a French colonial seafront with the beaches of India's Coromandel Coast.",
-    de: "{name} verbindet eine französisch-koloniale Strandpromenade mit den Stränden der indischen Koromandelküste.",
+    de: "In {name} treffen eine französisch-koloniale Strandpromenade und die Strände der indischen Koromandelküste aufeinander.",
     fr: "{name} marie un front de mer colonial français aux plages de la côte de Coromandel, en Inde.",
     es: "{name} combina un paseo marítimo colonial francés con las playas de la costa de Coromandel, en la India.",
     it: "{name} unisce un lungomare coloniale francese alle spiagge della costa di Coromandel, in India.",
@@ -3361,7 +3361,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "pattaya": {
     en: "{name} is a lively resort city on the Gulf of Thailand, pairing curving bay beaches with famous nightlife.",
-    de: "{name} ist eine lebhafte Ferienstadt am Golf von Thailand und verbindet geschwungene Buchtstrände mit berühmtem Nachtleben.",
+    de: "Die lebhafte Ferienstadt {name} am Golf von Thailand vereint geschwungene Buchtstrände und ein berühmtes Nachtleben.",
     fr: "{name} est une station balnéaire animée du golfe de Thaïlande, qui allie des plages en arc de baie à une vie nocturne célèbre.",
     es: "{name} es una animada ciudad turística del golfo de Tailandia, que une playas de bahía curvadas con una vida nocturna famosa.",
     it: "{name} è una vivace città balneare sul golfo di Thailandia, che abbina spiagge dalle baie sinuose a una celebre vita notturna.",
@@ -3397,7 +3397,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hua-hin": {
     en: "{name} is a storied Thai seaside resort with a long, gently shelving sandy beach and a history as a royal retreat.",
-    de: "{name} ist ein traditionsreicher thailändischer Badeort mit einem langen, flach abfallenden Sandstrand und einer Geschichte als königlicher Ferienort.",
+    de: "Der traditionsreiche thailändische Badeort {name} bietet einen langen, flach abfallenden Sandstrand und blickt auf eine Geschichte als königlicher Ferienort zurück.",
     fr: "{name} est une station balnéaire thaïlandaise de renom, dotée d'une longue plage de sable en pente douce et d'un passé de villégiature royale.",
     es: "{name} es un legendario centro turístico costero de Tailandia, con una larga playa de arena de suave pendiente y un pasado como retiro real.",
     it: "{name} è una rinomata località balneare thailandese, con una lunga spiaggia sabbiosa dal dolce declivio e un passato come residenza reale.",
@@ -3433,7 +3433,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sanya": {
     en: "{name} lies at the tropical southern tip of China's Hainan Island, known for palm-lined bays like Yalong Bay.",
-    de: "{name} liegt an der tropischen Südspitze der chinesischen Insel Hainan, bekannt für palmengesäumte Buchten wie die Yalong-Bucht.",
+    de: "An der tropischen Südspitze der chinesischen Insel Hainan liegt {name}, bekannt für palmengesäumte Buchten wie die Yalong-Bucht.",
     fr: "{name} s'étend à la pointe sud tropicale de l'île de Hainan en Chine, connue pour ses baies bordées de palmiers comme Yalong Bay.",
     es: "{name} se sitúa en el tropical extremo sur de la isla de Hainan, en China, conocida por sus bahías bordeadas de palmeras como Yalong Bay.",
     it: "{name} sorge sulla tropicale punta meridionale dell'isola di Hainan, in Cina, nota per baie orlate di palme come Yalong Bay.",
@@ -3613,7 +3613,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "salvador-bahia": {
     en: "{name} pairs Afro-Brazilian culture with the warm tropical beaches of Brazil's Bahia coast.",
-    de: "{name} verbindet afrobrasilianische Kultur mit den warmen tropischen Stränden der brasilianischen Küste von Bahia.",
+    de: "In {name} an der Küste von Bahia treffen afrobrasilianische Kultur und warme Tropenstrände aufeinander.",
     fr: "{name} allie la culture afro-brésilienne aux chaudes plages tropicales de la côte de Bahia, au Brésil.",
     es: "{name} combina la cultura afrobrasileña con las cálidas playas tropicales de la costa de Bahía, en Brasil.",
     it: "{name} abbina la cultura afro-brasiliana alle calde spiagge tropicali della costa di Bahia, in Brasile.",
@@ -3649,7 +3649,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "fortaleza": {
     en: "{name} is a sun-soaked city on Brazil's northeast coast, lined with broad urban beaches and steady trade winds.",
-    de: "{name} ist eine sonnenverwöhnte Stadt an Brasiliens Nordostküste, gesäumt von breiten Stadtstränden und stetigen Passatwinden.",
+    de: "Breite Stadtstrände und stetige Passatwinde prägen {name} an Brasiliens sonniger Nordostküste.",
     fr: "{name} est une ville baignée de soleil sur la côte nord-est du Brésil, bordée de larges plages urbaines et balayée par des alizés réguliers.",
     es: "{name} es una ciudad bañada por el sol en la costa nordeste de Brasil, bordeada de amplias playas urbanas y de constantes vientos alisios.",
     it: "{name} è una città baciata dal sole sulla costa nord-orientale del Brasile, orlata da ampie spiagge urbane e da costanti venti alisei.",
@@ -3685,7 +3685,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "natal": {
     en: "{name} is known for its expansive beaches, high sand dunes, and warm Atlantic waters on Brazil's sunny northeast coast.",
-    de: "{name} ist bekannt für seine weitläufigen Strände, hohen Sanddünen und warmen Atlantikgewässer an Brasiliens sonnenreicher Nordostküste.",
+    de: "Weitläufige Strände, hohe Sanddünen und warmes Atlantikwasser prägen {name} an Brasiliens sonnenreicher Nordostküste.",
     fr: "{name} est réputée pour ses plages étendues, ses hautes dunes de sable et les eaux chaudes de l'Atlantique sur la côte nord-est ensoleillée du Brésil.",
     es: "{name} es conocida por sus extensas playas, sus altas dunas de arena y las cálidas aguas del Atlántico en la soleada costa noreste de Brasil.",
     it: "{name} è nota per le sue spiagge estese, le alte dune di sabbia e le calde acque atlantiche sulla soleggiata costa nord-orientale del Brasile.",
@@ -3757,7 +3757,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "roatan": {
     en: "{name} is a Honduran island on the Mesoamerican Reef, renowned for world-class diving and snorkeling.",
-    de: "{name} ist eine honduranische Insel am mesoamerikanischen Riff, bekannt für erstklassiges Tauchen und Schnorcheln.",
+    de: "{name} ist eine honduranische Insel am mesoamerikanischen Riff mit erstklassigen Tauch- und Schnorchelrevieren.",
     fr: "{name} est une île hondurienne du récif mésoaméricain, réputée pour sa plongée et son snorkeling de classe mondiale.",
     es: "{name} es una isla hondureña en el arrecife mesoamericano, célebre por su buceo y su snorkel de talla mundial.",
     it: "{name} è un'isola honduregna sulla barriera mesoamericana, rinomata per immersioni e snorkeling di livello mondiale.",
@@ -3793,7 +3793,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "phi-phi": {
     en: "{name} is famed for the towering limestone cliffs and clear waters of Maya Bay in the Andaman Sea.",
-    de: "{name} ist berühmt für die aufragenden Kalksteinfelsen und das klare Wasser der Maya Bay in der Andamanensee.",
+    de: "Aufragende Kalksteinfelsen und das klare Wasser der Maya Bay prägen {name} in der Andamanensee.",
     fr: "{name} est réputée pour les falaises calcaires imposantes et les eaux claires de Maya Bay, en mer d'Andaman.",
     es: "{name} es famosa por los imponentes acantilados calizos y las aguas cristalinas de Maya Bay, en el mar de Andamán.",
     it: "{name} è celebre per le imponenti scogliere calcaree e le acque cristalline di Maya Bay, nel mare delle Andamane.",
@@ -3829,7 +3829,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bintan": {
     en: "{name} is an Indonesian island in the Riau archipelago near Singapore, known for its resorts, white-sand beaches, and calm tropical bays.",
-    de: "{name} ist eine indonesische Insel im Riau-Archipel nahe Singapur, bekannt für ihre Resorts, weißen Sandstrände und ruhigen tropischen Buchten.",
+    de: "{name}, eine indonesische Insel im Riau-Archipel nahe Singapur, lockt mit Resorts, weißen Sandstränden und ruhigen tropischen Buchten.",
     fr: "{name} est une île indonésienne de l'archipel de Riau, près de Singapour, connue pour ses complexes hôteliers, ses plages de sable blanc et ses paisibles baies tropicales.",
     es: "{name} es una isla indonesia del archipiélago de Riau, cerca de Singapur, conocida por sus complejos turísticos, sus playas de arena blanca y sus tranquilas bahías tropicales.",
     it: "{name} è un'isola indonesiana dell'arcipelago di Riau, vicino a Singapore, nota per i suoi resort, le spiagge di sabbia bianca e le tranquille baie tropicali.",
@@ -3865,7 +3865,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cape-verde-mindelo": {
     en: "Mindelo sits on a sheltered bay on São Vicente, combining vibrant Cape Verdean culture with beaches and the island's striking Atlantic coast.",
-    de: "Mindelo liegt an einer geschützten Bucht auf São Vicente und verbindet lebendige kapverdische Kultur mit Stränden und der markanten Atlantikküste der Insel.",
+    de: "Mindelo liegt an einer geschützten Bucht auf São Vicente, wo lebendige kapverdische Kultur, Strände und die markante Atlantikküste zusammenkommen.",
     fr: "Mindelo se niche dans une baie abritée de São Vicente, mêlant la culture capverdienne vibrante à ses plages et à la remarquable côte atlantique de l'île.",
     es: "Mindelo se ubica en una bahía resguardada de São Vicente y combina la vibrante cultura caboverdiana con sus playas y la llamativa costa atlántica de la isla.",
     it: "Mindelo sorge in una baia riparata di São Vicente, unendo la vivace cultura capoverdiana alle sue spiagge e alla suggestiva costa atlantica dell'isola.",
@@ -3901,7 +3901,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "marbella": {
     en: "{name} is the glamorous heart of Spain's Costa del Sol, blending sandy beaches with the yachts of Puerto Banús.",
-    de: "{name} ist das mondäne Herz der spanischen Costa del Sol und verbindet Sandstrände mit den Yachten von Puerto Banús.",
+    de: "Sandstrände und die Yachten von Puerto Banús prägen {name}, das mondäne Herz der spanischen Costa del Sol.",
     fr: "{name} est le cœur glamour de la Costa del Sol espagnole, mêlant plages de sable et yachts de Puerto Banús.",
     es: "{name} es el glamuroso corazón de la Costa del Sol española, que combina playas de arena con los yates de Puerto Banús.",
     it: "{name} è il cuore glamour della Costa del Sol spagnola, che fonde spiagge sabbiose con gli yacht di Puerto Banús.",
@@ -3973,7 +3973,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "fuerteventura": {
     en: "{name} is a Canary Island famed for endless white dunes, turquoise water, and steady winds for surfing and kitesurfing.",
-    de: "{name} ist eine Kanareninsel, berühmt für endlose weiße Dünen, türkisfarbenes Wasser und beständige Winde zum Surfen und Kitesurfen.",
+    de: "Endlose weiße Dünen, türkisfarbenes Wasser und beständige Winde machen die Kanareninsel {name} zum Revier für Surfer und Kitesurfer.",
     fr: "{name} est une île des Canaries réputée pour ses dunes blanches infinies, son eau turquoise et ses vents réguliers propices au surf et au kitesurf.",
     es: "{name} es una isla de las Canarias famosa por sus interminables dunas blancas, sus aguas turquesas y sus vientos constantes ideales para el surf y el kitesurf.",
     it: "{name} è un'isola delle Canarie famosa per le infinite dune bianche, l'acqua turchese e i venti costanti ideali per il surf e il kitesurf.",
@@ -4081,7 +4081,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "costa-brava-lloret-de-mar": {
     en: "{name} lines the Catalan coast with pine-backed cliffs and sheltered coves of clear Mediterranean water.",
-    de: "{name} säumt die katalanische Küste mit von Pinien gesäumten Klippen und geschützten Buchten aus klarem Mittelmeerwasser.",
+    de: "{name} zieht sich entlang der katalanischen Küste, mit pinienbestandenen Klippen und geschützten Buchten aus klarem Mittelmeerwasser.",
     fr: "{name} borde la côte catalane de falaises tapissées de pins et de criques abritées aux eaux méditerranéennes limpides.",
     es: "{name} bordea la costa catalana con acantilados cubiertos de pinos y calas resguardadas de aguas mediterráneas cristalinas.",
     it: "{name} costeggia la costa catalana con scogliere ricoperte di pini e cale riparate dalle limpide acque mediterranee.",
@@ -4153,7 +4153,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "valencia-malvarrosa": {
     en: "{name} is Valencia's broad city beach, a wide stretch of golden sand backed by a promenade of seafood restaurants.",
-    de: "{name} ist Valencias breiter Stadtstrand, ein weiter goldener Sandstreifen mit einer Promenade voller Fischrestaurants.",
+    de: "{name} ist Valencias breiter Stadtstrand, ein goldener Sandstreifen mit einer Promenade voller Fischrestaurants.",
     fr: "{name} est la vaste plage urbaine de Valence, une large étendue de sable doré bordée d'une promenade de restaurants de fruits de mer.",
     es: "{name} es la amplia playa urbana de Valencia, una extensa franja de arena dorada respaldada por un paseo de restaurantes de marisco.",
     it: "{name} è l'ampia spiaggia cittadina di Valencia, una vasta distesa di sabbia dorata affiancata da un lungomare di ristoranti di pesce.",
@@ -4261,7 +4261,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "lagos": {
     en: "{name} is famed for the golden cliffs and sea grottoes of the western Algarve, with hidden coves like Praia Dona Ana.",
-    de: "{name} ist berühmt für die goldenen Klippen und Felsgrotten der westlichen Algarve, mit versteckten Buchten wie der Praia Dona Ana.",
+    de: "Goldene Klippen und Felsgrotten prägen {name} an der westlichen Algarve, mit versteckten Buchten wie der Praia Dona Ana.",
     fr: "{name} est réputée pour les falaises dorées et les grottes marines de l'ouest de l'Algarve, avec des criques cachées comme la Praia Dona Ana.",
     es: "{name} es famosa por los acantilados dorados y las grutas marinas del oeste del Algarve, con calas escondidas como la Praia Dona Ana.",
     it: "{name} è famosa per le scogliere dorate e le grotte marine dell'Algarve occidentale, con cale nascoste come Praia Dona Ana.",
@@ -4297,7 +4297,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "albufeira": {
     en: "{name} pairs the sandy cliffs of the central Algarve with a lively old town and buzzing summer nightlife.",
-    de: "{name} verbindet die sandigen Klippen der zentralen Algarve mit einer lebhaften Altstadt und pulsierendem Sommer-Nachtleben.",
+    de: "Sandige Klippen, eine lebhafte Altstadt und pulsierendes Sommer-Nachtleben treffen in {name} an der zentralen Algarve zusammen.",
     fr: "{name} associe les falaises sableuses du centre de l'Algarve à une vieille ville animée et à une vie nocturne estivale trépidante.",
     es: "{name} combina los acantilados de arena del centro del Algarve con un animado casco antiguo y una bulliciosa vida nocturna veraniega.",
     it: "{name} unisce le scogliere sabbiose dell'Algarve centrale a un vivace centro storico e a una frizzante vita notturna estiva.",
@@ -4333,7 +4333,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cascais": {
     en: "{name} is an elegant resort town on the Lisbon coast, blending sheltered bay beaches with a historic marina.",
-    de: "{name} ist ein eleganter Ferienort an der Küste bei Lissabon und verbindet geschützte Buchtstrände mit einem historischen Yachthafen.",
+    de: "{name} ist ein eleganter Ferienort an der Küste bei Lissabon, mit geschützten Buchtstränden und einem historischen Yachthafen.",
     fr: "{name} est une élégante station balnéaire de la côte de Lisbonne, mariant des plages de baie abritées à une marina historique.",
     es: "{name} es un elegante pueblo turístico de la costa de Lisboa, que combina playas de bahía resguardadas con un puerto deportivo histórico.",
     it: "{name} è un'elegante località turistica sulla costa di Lisbona, che unisce spiagge di baie riparate a un porto turistico storico.",
@@ -4369,7 +4369,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nazare": {
     en: "{name} is a Portuguese fishing town famous for the record-breaking giant waves that surfers ride each winter.",
-    de: "{name} ist ein portugiesisches Fischerstädtchen, berühmt für die rekordverdächtigen Riesenwellen, die Surfer jeden Winter reiten.",
+    de: "Jeden Winter reiten Surfer in {name} die rekordverdächtigen Riesenwellen des portugiesischen Fischerstädtchens.",
     fr: "{name} est une ville de pêcheurs portugaise célèbre pour les vagues géantes et record que les surfeurs chevauchent chaque hiver.",
     es: "{name} es un pueblo pesquero portugués famoso por las gigantescas olas récord que los surfistas cabalgan cada invierno.",
     it: "{name} è un borgo di pescatori portoghese famoso per le onde giganti da record che i surfisti cavalcano ogni inverno.",
@@ -4405,7 +4405,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "porto-santo": {
     en: "{name} is a Madeiran island prized for its single, uninterrupted nine-kilometre beach of soft golden sand.",
-    de: "{name} ist eine zu Madeira gehörende Insel, geschätzt für ihren einzigen, neun Kilometer langen Strand aus weichem goldenem Sand.",
+    de: "Ein einziger, neun Kilometer langer Strand aus weichem goldenem Sand macht {name}, die kleine Nachbarinsel Madeiras, aus.",
     fr: "{name} est une île de Madère prisée pour son unique plage ininterrompue de neuf kilomètres de sable doré et fin.",
     es: "{name} es una isla de Madeira apreciada por su única playa ininterrumpida de nueve kilómetros de suave arena dorada.",
     it: "{name} è un'isola di Madeira apprezzata per la sua unica spiaggia ininterrotta di nove chilometri di soffice sabbia dorata.",
@@ -4477,7 +4477,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "marseille-prado": {
     en: "{name} pairs the man-made Prado beaches with the white limestone Calanques along France's Mediterranean coast.",
-    de: "{name} verbindet die angelegten Prado-Strände mit den weißen Kalkstein-Calanques an Frankreichs Mittelmeerküste.",
+    de: "In {name} an Frankreichs Mittelmeerküste liegen die angelegten Prado-Strände nahe den weißen Kalkstein-Calanques.",
     fr: "{name} associe les plages artificielles du Prado aux Calanques de calcaire blanc le long de la côte méditerranéenne française.",
     es: "{name} combina las playas artificiales del Prado con las Calanques de piedra caliza blanca a lo largo de la costa mediterránea de Francia.",
     it: "{name} unisce le spiagge artificiali del Prado alle Calanques di calcare bianco lungo la costa mediterranea francese.",
@@ -4657,7 +4657,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "deauville": {
     en: "{name} is a chic Normandy resort, known for its wooden boardwalk, parasol-dotted sand, and belle-epoque villas.",
-    de: "{name} ist ein schicker Badeort in der Normandie, bekannt für seine hölzerne Strandpromenade, den mit Sonnenschirmen gesprenkelten Sand und Belle-Époque-Villen.",
+    de: "{name} ist ein schicker Badeort in der Normandie, mit hölzerner Strandpromenade, sonnenschirmgesprenkeltem Sand und Belle-Époque-Villen.",
     fr: "{name} est une chic station de Normandie, connue pour ses Planches en bois, son sable parsemé de parasols et ses villas Belle Époque.",
     es: "{name} es un elegante destino de Normandía, conocido por su paseo entablado de madera, su arena salpicada de sombrillas y sus villas de la Belle Époque.",
     it: "{name} è una chic località della Normandia, nota per la sua passeggiata in legno, la sabbia punteggiata di ombrelloni e le ville Belle Époque.",
@@ -4693,7 +4693,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "menton": {
     en: "{name} is the last major town on the French Riviera before Italy, known for its mild climate, pebble beaches, and pastel facades.",
-    de: "{name} ist die letzte größere Stadt der Côte d'Azur vor Italien und bekannt für mildes Klima, Kiesstrände und pastellfarbene Fassaden.",
+    de: "{name} ist die letzte größere Stadt der Côte d'Azur vor Italien, mit mildem Klima, Kiesstränden und pastellfarbenen Fassaden.",
     fr: "{name} est la dernière grande ville de la Côte d'Azur avant l'Italie, connue pour son climat doux, ses plages de galets et ses façades pastel.",
     es: "{name} es la última localidad importante de la Riviera francesa antes de Italia, conocida por su clima suave, sus playas de guijarros y sus fachadas pastel.",
     it: "{name} è l'ultima cittadina importante della Costa Azzurra prima dell'Italia, nota per il clima mite, le spiagge di ciottoli e le facciate color pastello.",
@@ -4801,7 +4801,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "capri": {
     en: "{name} is a glamorous island in the Bay of Naples, famed for its dramatic cliffs, the glowing Blue Grotto, and pebbly coves in the Tyrrhenian Sea.",
-    de: "{name} ist eine mondäne Insel im Golf von Neapel, berühmt für steile Felsen, die leuchtende Blaue Grotte und Kieselbuchten im Tyrrhenischen Meer.",
+    de: "{name} ist eine mondäne Insel im Golf von Neapel, mit steilen Felsen, der leuchtenden Blauen Grotte und Kieselbuchten im Tyrrhenischen Meer.",
     fr: "{name} est une île glamour de la baie de Naples, célèbre pour ses falaises spectaculaires, la lumineuse Blue Grotto et ses criques de galets en mer Tyrrhénienne.",
     es: "{name} es una glamurosa isla de la bahía de Nápoles, célebre por sus espectaculares acantilados, la luminosa Blue Grotto y sus calas de guijarros en el mar Tirreno.",
     it: "{name} è un'isola glamour del Golfo di Napoli, celebre per le sue spettacolari scogliere, la luminosa Grotta Azzurra e le cale di ciottoli nel Mar Tirreno.",
@@ -4945,7 +4945,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "rimini": {
     en: "{name} is the heart of Italy's Adriatic Riviera, known for kilometres of groomed sandy beach, lidos, and lively nightlife.",
-    de: "{name} ist das Herz der italienischen Adriaküste, bekannt für kilometerlange gepflegte Sandstrände, Strandbäder und lebhaftes Nachtleben.",
+    de: "{name} ist das Herz der italienischen Adriaküste mit kilometerlangen gepflegten Sandstränden, Strandbädern und lebhaftem Nachtleben.",
     fr: "{name} est le cœur de la Riviera adriatique italienne, réputée pour ses kilomètres de plage de sable entretenue, ses lidos et sa vie nocturne animée.",
     es: "{name} es el corazón de la Riviera adriática italiana, conocida por sus kilómetros de playa de arena cuidada, sus balnearios y su animada vida nocturna.",
     it: "{name} è il cuore della Riviera adriatica italiana, nota per i suoi chilometri di spiaggia sabbiosa curata, i bagni e la vivace vita notturna.",
@@ -5053,7 +5053,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "zakynthos": {
     en: "{name} is an Ionian island famed for Navagio, the cliff-ringed Shipwreck Beach reachable only by boat, and its clear blue water.",
-    de: "{name} ist eine ionische Insel, berühmt für Navagio, den nur per Boot erreichbaren, von Klippen umgebenen Schiffswrackstrand, und ihr klares blaues Wasser.",
+    de: "Die ionische Insel {name} ist die Heimat von Navagio, dem nur per Boot erreichbaren Schiffswrackstrand zwischen hohen Klippen, und lockt mit klarem blauem Wasser.",
     fr: "{name} est une île ionienne célèbre pour Navagio, la Shipwreck Beach cernée de falaises et accessible seulement par bateau, et pour son eau d'un bleu limpide.",
     es: "{name} es una isla jónica célebre por Navagio, la Shipwreck Beach rodeada de acantilados y accesible solo en barco, y por sus aguas de un azul cristalino.",
     it: "{name} è un'isola ionica celebre per Navagio, la Shipwreck Beach racchiusa tra le scogliere e raggiungibile solo in barca, e per le sue acque di un azzurro cristallino.",
@@ -5089,7 +5089,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kos": {
     en: "{name} is a Dodecanese island lined with long sandy beaches, warm, gently shelving water, and ancient Greek ruins.",
-    de: "{name} ist eine Insel des Dodekanes, gesäumt von langen Sandstränden, warmem, flach abfallendem Wasser und antiken griechischen Ruinen.",
+    de: "{name} ist eine Insel des Dodekanes mit langen Sandstränden, warmem, flach abfallendem Wasser und antiken griechischen Ruinen.",
     fr: "{name} est une île du Dodécanèse bordée de longues plages de sable, d'eaux chaudes en pente douce et de ruines de la Grèce antique.",
     es: "{name} es una isla del Dodecaneso jalonada de largas playas de arena, aguas cálidas de suave pendiente y ruinas de la antigua Grecia.",
     it: "{name} è un'isola del Dodecaneso costellata di lunghe spiagge sabbiose, acque calde dal fondale digradante e rovine dell'antica Grecia.",
@@ -5161,7 +5161,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "naxos": {
     en: "{name} is the largest of the Cyclades, known for long sandy beaches, the ancient Portara gateway, and green mountain villages.",
-    de: "{name} ist die größte der Kykladen, bekannt für lange Sandstrände, die antike Portara und grüne Bergdörfer.",
+    de: "Als größte der Kykladen bietet {name} lange Sandstrände, die antike Portara und grüne Bergdörfer.",
     fr: "{name} est la plus grande des Cyclades, réputée pour ses longues plages de sable, l'antique porte de la Portara et ses villages verdoyants de montagne.",
     es: "{name} es la mayor de las Cícladas, conocida por sus largas playas de arena, la antigua puerta de la Portara y sus verdes pueblos de montaña.",
     it: "{name} è la più grande delle Cicladi, nota per le lunghe spiagge sabbiose, l'antica porta della Portara e i verdi villaggi di montagna.",
@@ -5233,7 +5233,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "milos": {
     en: "{name} is a volcanic Cycladic island, famed for the white lunar rock of Sarakiniko and dozens of colourful coves.",
-    de: "{name} ist eine vulkanische Kykladeninsel, berühmt für das weiße Mondgestein von Sarakiniko und Dutzende farbenfroher Buchten.",
+    de: "Das weiße Mondgestein von Sarakiniko und Dutzende farbenfroher Buchten prägen die vulkanische Kykladeninsel {name}.",
     fr: "{name} est une île volcanique des Cyclades, célèbre pour la roche lunaire blanche de Sarakiniko et ses dizaines de criques colorées.",
     es: "{name} es una isla volcánica de las Cícladas, célebre por la blanca roca lunar de Sarakiniko y sus decenas de coloridas calas.",
     it: "{name} è un'isola vulcanica delle Cicladi, celebre per la bianca roccia lunare di Sarakiniko e le sue decine di cale colorate.",
@@ -5269,7 +5269,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "hvar": {
     en: "{name} is a chic Croatian island in the Adriatic, blending lavender fields and a historic old town with clear-water bays and offshore islets.",
-    de: "{name} ist eine mondäne kroatische Insel in der Adria, die Lavendelfelder und eine historische Altstadt mit klaren Badebuchten und vorgelagerten Inselchen verbindet.",
+    de: "{name} ist eine mondäne kroatische Adriainsel mit Lavendelfeldern, einer historischen Altstadt, klaren Badebuchten und vorgelagerten Inselchen.",
     fr: "{name} est une île croate chic de l'Adriatique, mêlant champs de lavande et vieille ville historique à des baies aux eaux claires et des îlots au large.",
     es: "{name} es una elegante isla croata del Adriático, que combina campos de lavanda y un casco antiguo histórico con bahías de aguas claras e islotes cercanos.",
     it: "{name} è un'elegante isola croata dell'Adriatico, che unisce campi di lavanda e un centro storico ricco di storia a baie dalle acque limpide e isolotti al largo.",
@@ -5305,7 +5305,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "zadar": {
     en: "{name} is a Dalmatian coastal city known for its wave-powered Sea Organ, Roman ruins, and pebbly beaches with famous sunsets.",
-    de: "{name} ist eine dalmatinische Küstenstadt, bekannt für ihre von Wellen gespeiste Meeresorgel, römische Ruinen und Kiesstrände mit berühmten Sonnenuntergängen.",
+    de: "In {name} an der dalmatinischen Küste spielt eine von Wellen gespeiste Meeresorgel neben römischen Ruinen und Kiesstränden mit gefeierten Sonnenuntergängen.",
     fr: "{name} est une ville côtière dalmate connue pour son Sea Organ actionné par les vagues, ses ruines romaines et ses plages de galets aux couchers de soleil célèbres.",
     es: "{name} es una ciudad costera dálmata conocida por su Sea Organ accionado por las olas, sus ruinas romanas y sus playas de guijarros de célebres puestas de sol.",
     it: "{name} è una città costiera dalmata nota per il suo Sea Organ azionato dalle onde, le rovine romane e le spiagge di ciottoli dai celebri tramonti.",
@@ -5413,7 +5413,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "fethiye-oludeniz": {
     en: "Oludeniz near Fethiye is famed for its sheltered Blue Lagoon, a calm turquoise inlet backed by pine-clad mountains on Turkey's coast.",
-    de: "Ölüdeniz bei Fethiye ist berühmt für seine geschützte Blaue Lagune, eine ruhige türkisfarbene Bucht vor pinienbewachsenen Bergen an der türkischen Küste.",
+    de: "Ölüdeniz bei Fethiye umschließt die geschützte Blaue Lagune, eine ruhige türkisfarbene Bucht vor pinienbewachsenen Bergen an der türkischen Küste.",
     fr: "Ölüdeniz, près de Fethiye, est célèbre pour son Blue Lagoon abrité, une calme crique turquoise adossée à des montagnes couvertes de pins sur la côte turque.",
     es: "Ölüdeniz, cerca de Fethiye, es célebre por su resguardado Blue Lagoon, una tranquila ensenada turquesa respaldada por montañas cubiertas de pinos en la costa turca.",
     it: "Ölüdeniz, presso Fethiye, è celebre per la sua riparata Blue Lagoon, una tranquilla insenatura turchese ai piedi di montagne coperte di pini sulla costa turca.",
@@ -5557,7 +5557,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kusadasi": {
     en: "{name} is a busy Aegean resort near ancient Ephesus, known for Ladies Beach and a palm-lined seafront.",
-    de: "{name} ist ein belebter Ferienort an der Ägäis nahe dem antiken Ephesos, bekannt für den Ladies Beach und eine palmengesäumte Uferpromenade.",
+    de: "{name} ist ein belebter Ägäis-Ferienort nahe dem antiken Ephesos, mit dem Ladies Beach und einer palmengesäumten Uferpromenade.",
     fr: "{name} est une station égéenne animée près de l'antique Éphèse, connue pour Ladies Beach et son front de mer bordé de palmiers.",
     es: "{name} es un bullicioso centro turístico del Egeo cerca de la antigua Éfeso, conocido por Ladies Beach y su paseo marítimo bordeado de palmeras.",
     it: "{name} è una vivace località dell'Egeo vicino all'antica Efeso, nota per Ladies Beach e un lungomare fiancheggiato da palme.",
@@ -5665,7 +5665,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "paphos": {
     en: "{name} lies on Cyprus's southwest coast, combining sandy and rocky bays with ancient mosaics and the mythology of Aphrodite.",
-    de: "{name} liegt an der Südwestküste Zyperns und verbindet sandige und felsige Buchten mit antiken Mosaiken und der Mythologie um Aphrodite.",
+    de: "An der Südwestküste Zyperns treffen in {name} sandige und felsige Buchten auf antike Mosaiken und die Mythologie um Aphrodite.",
     fr: "{name} se trouve sur la côte sud-ouest de Chypre et associe des baies de sable et de rochers à d'anciennes mosaïques et à la mythologie d'Aphrodite.",
     es: "{name} se encuentra en la costa suroeste de Chipre y combina bahías de arena y roca con antiguos mosaicos y la mitología de Afrodita.",
     it: "{name} si trova sulla costa sud-occidentale di Cipro e unisce baie sabbiose e rocciose ad antichi mosaici e alla mitologia di Afrodite.",
@@ -5701,7 +5701,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "protaras": {
     en: "{name} is a resort on Cyprus's east coast, famed for the golden sand and clear shallows of Fig Tree Bay.",
-    de: "{name} ist ein Ferienort an der Ostküste Zyperns, berühmt für den goldenen Sand und das klare Flachwasser der Fig Tree Bay.",
+    de: "Der goldene Sand und das klare Flachwasser der Fig Tree Bay machen {name} an Zyperns Ostküste aus.",
     fr: "{name} est une station balnéaire de la côte est de Chypre, réputée pour le sable doré et les eaux peu profondes et limpides de Fig Tree Bay.",
     es: "{name} es un centro turístico de la costa este de Chipre, famoso por la arena dorada y las aguas cristalinas y poco profundas de Fig Tree Bay.",
     it: "{name} è una località balneare sulla costa orientale di Cipro, celebre per la sabbia dorata e le acque basse e cristalline di Fig Tree Bay.",
@@ -5953,7 +5953,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "varna": {
     en: "{name} is Bulgaria's seaside capital on the Black Sea, known for its long Sea Garden park and city beaches.",
-    de: "{name} ist Bulgariens Küstenmetropole am Schwarzen Meer, bekannt für ihren langen Meeresgarten-Park und Stadtstrände.",
+    de: "{name} ist Bulgariens Küstenmetropole am Schwarzen Meer mit ihrem langen Meeresgarten-Park und Stadtstränden.",
     fr: "{name} est la capitale balnéaire de la Bulgarie sur la mer Noire, connue pour son long parc Sea Garden et ses plages urbaines.",
     es: "{name} es la capital costera de Bulgaria en el mar Negro, conocida por su extenso parque Sea Garden y sus playas urbanas.",
     it: "{name} è la capitale balneare della Bulgaria sul Mar Nero, nota per il suo lungo parco Sea Garden e le sue spiagge cittadine.",
@@ -6169,7 +6169,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sylt": {
     en: "{name} is Germany's chic North Frisian island, known for kilometres of sandy beach, striking dune landscapes, and bracing North Sea air.",
-    de: "{name} ist Deutschlands mondäne nordfriesische Insel, bekannt für kilometerlange Sandstrände, markante Dünenlandschaften und frische Nordseeluft.",
+    de: "{name} ist Deutschlands mondäne nordfriesische Insel mit kilometerlangen Sandstränden, markanten Dünenlandschaften und frischer Nordseeluft.",
     fr: "{name} est l'élégante île de la Frise-du-Nord allemande, réputée pour ses kilomètres de plage de sable, ses paysages de dunes saisissants et l'air vivifiant de la mer du Nord.",
     es: "{name} es la elegante isla alemana de Frisia Septentrional, conocida por sus kilómetros de playa de arena, sus llamativos paisajes de dunas y el aire vigorizante del mar del Norte.",
     it: "{name} è la chic isola tedesca della Frisia Settentrionale, nota per i chilometri di spiaggia sabbiosa, i suggestivi paesaggi di dune e l'aria frizzante del mare del Nord.",
@@ -6277,7 +6277,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "timmendorfer-strand": {
     en: "{name} is an elegant Baltic resort on Lübeck Bay, known for its wide sandy beach and seaside promenade.",
-    de: "{name} ist ein elegantes Ostseebad an der Lübecker Bucht, bekannt für seinen breiten Sandstrand und die Strandpromenade.",
+    de: "{name} ist ein elegantes Ostseebad an der Lübecker Bucht mit breitem Sandstrand und Strandpromenade.",
     fr: "{name} est une élégante station balnéaire de la Baltique sur la baie de Lübeck, connue pour sa large plage de sable et sa promenade en bord de mer.",
     es: "{name} es un elegante centro turístico báltico en la bahía de Lübeck, conocido por su amplia playa de arena y su paseo marítimo.",
     it: "{name} è un'elegante località balneare baltica sulla baia di Lübeck, nota per l'ampia spiaggia sabbiosa e la passeggiata sul mare.",
@@ -6313,7 +6313,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "skagen": {
     en: "{name} sits at Denmark's northern tip, where the North and Baltic seas meet on a sandy spit famed for its luminous light.",
-    de: "{name} liegt an Dänemarks Nordspitze, wo Nord- und Ostsee auf einer Sandzunge aufeinandertreffen, berühmt für ihr leuchtendes Licht.",
+    de: "{name} liegt an Dänemarks Nordspitze, wo Nord- und Ostsee auf einer Sandzunge zusammentreffen, berühmt für ihr leuchtendes Licht.",
     fr: "{name} se trouve à la pointe nord du Danemark, là où la mer du Nord et la mer Baltique se rejoignent sur une langue de sable réputée pour sa lumière éclatante.",
     es: "{name} se asienta en el extremo norte de Dinamarca, donde el mar del Norte y el mar Báltico se encuentran en una lengua de arena famosa por su radiante luz.",
     it: "{name} si trova all'estremità settentrionale della Danimarca, dove il Mare del Nord e il Mar Baltico si incontrano su una lingua di sabbia celebre per la sua luce splendente.",
@@ -6349,7 +6349,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "monastir": {
     en: "{name} is a Tunisian coastal town known for its historic ribat fortress, a modern marina, and sandy Mediterranean beaches.",
-    de: "{name} ist eine tunesische Küstenstadt, bekannt für ihr historisches Ribat, einen modernen Yachthafen und sandige Mittelmeerstrände.",
+    de: "{name} ist eine tunesische Küstenstadt mit historischem Ribat, modernem Yachthafen und sandigen Mittelmeerstränden.",
     fr: "{name} est une ville côtière tunisienne connue pour son ribat historique, sa marina moderne et ses plages de sable de la Méditerranée.",
     es: "{name} es una localidad costera tunecina conocida por su histórico ribat, un puerto deportivo moderno y sus playas de arena del Mediterráneo.",
     it: "{name} è una cittadina costiera tunisina nota per il suo storico ribat, un moderno porto turistico e le spiagge sabbiose del Mediterraneo.",
@@ -6385,7 +6385,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nabeul": {
     en: "{name} lies on Tunisia's Cap Bon peninsula, known for long sandy beaches, citrus groves, and traditional pottery.",
-    de: "{name} liegt auf der tunesischen Halbinsel Cap Bon, bekannt für lange Sandstrände, Zitrushaine und traditionelle Töpferkunst.",
+    de: "Lange Sandstrände, Zitrushaine und traditionelle Töpferkunst prägen {name} auf der tunesischen Halbinsel Cap Bon.",
     fr: "{name} se situe sur la péninsule tunisienne du Cap Bon, connue pour ses longues plages de sable, ses vergers d'agrumes et sa poterie traditionnelle.",
     es: "{name} se encuentra en la península tunecina de Cap Bon, conocida por sus largas playas de arena, sus huertos de cítricos y su alfarería tradicional.",
     it: "{name} sorge sulla penisola tunisina di Cap Bon, nota per le lunghe spiagge sabbiose, gli agrumeti e la ceramica tradizionale.",
@@ -6565,7 +6565,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "taghazout": {
     en: "{name} is a laid-back Moroccan fishing village on the Atlantic, famed for its consistent surf breaks and golden beaches.",
-    de: "{name} ist ein entspanntes marokkanisches Fischerdorf am Atlantik, berühmt für seine beständigen Surfbreaks und goldenen Strände.",
+    de: "{name} ist ein entspanntes marokkanisches Fischerdorf am Atlantik mit beständigen Surfbreaks und goldenen Stränden.",
     fr: "{name} est un village de pêcheurs marocain nonchalant sur l'Atlantique, réputé pour ses vagues régulières et ses plages dorées.",
     es: "{name} es un tranquilo pueblo pesquero marroquí en el Atlántico, famoso por sus constantes olas para surfear y sus playas doradas.",
     it: "{name} è un rilassato villaggio di pescatori marocchino sull'Atlantico, celebre per le sue onde costanti e le spiagge dorate.",
@@ -6637,7 +6637,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "marsa-alam": {
     en: "{name} is a tranquil Red Sea resort in southern Egypt, known for coral reefs, dugongs, and clear water.",
-    de: "{name} ist ein ruhiger Ferienort am Roten Meer im Süden Ägyptens, bekannt für Korallenriffe, Dugongs und klares Wasser.",
+    de: "{name} ist ein ruhiger Ferienort am Roten Meer im Süden Ägyptens mit Korallenriffen, Dugongs und klarem Wasser.",
     fr: "{name} est une station balnéaire paisible de la mer Rouge, dans le sud de l'Égypte, réputée pour ses récifs coralliens, ses dugongs et ses eaux limpides.",
     es: "{name} es un tranquilo centro turístico del mar Rojo, en el sur de Egipto, conocido por sus arrecifes de coral, sus dugongos y sus aguas cristalinas.",
     it: "{name} è una tranquilla località del mar Rosso nel sud dell'Egitto, nota per le barriere coralline, i dugonghi e le acque cristalline.",
@@ -6673,7 +6673,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "dahab": {
     en: "{name} is a relaxed Red Sea town on the Sinai coast, famed for the Blue Hole dive site and easygoing beachfront cafes.",
-    de: "{name} ist ein entspannter Ort am Roten Meer an der Sinai-Küste, berühmt für das Tauchrevier Blue Hole und gemütliche Strandcafés.",
+    de: "{name} ist ein entspannter Ort am Roten Meer an der Sinai-Küste, mit dem Tauchrevier Blue Hole und gemütlichen Strandcafés.",
     fr: "{name} est une ville tranquille de la mer Rouge sur la côte du Sinaï, célèbre pour le site de plongée du Blue Hole et ses cafés décontractés en bord de mer.",
     es: "{name} es un relajado pueblo del mar Rojo en la costa del Sinaí, famoso por el punto de buceo Blue Hole y sus despreocupados cafés frente al mar.",
     it: "{name} è una rilassata cittadina del Mar Rosso sulla costa del Sinai, famosa per il sito di immersione del Blue Hole e per i tranquilli caffè sul lungomare.",
@@ -6745,7 +6745,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "malindi": {
     en: "{name} is a historic town on Kenya's coast, fringed by palm-lined beaches and a coral marine national park.",
-    de: "{name} ist eine geschichtsträchtige Stadt an Kenias Küste, gesäumt von palmengesäumten Stränden und einem Korallen-Meeresnationalpark.",
+    de: "{name} ist eine geschichtsträchtige Stadt an Kenias Küste mit palmengesäumten Stränden und einem Korallen-Meeresnationalpark.",
     fr: "{name} est une ville historique de la côte du Kenya, bordée de plages ourlées de palmiers et d'un parc national marin corallien.",
     es: "{name} es una ciudad histórica de la costa de Kenia, bordeada de playas orladas de palmeras y un parque nacional marino de coral.",
     it: "{name} è una storica cittadina sulla costa del Kenya, incorniciata da spiagge orlate di palme e da un parco nazionale marino corallino.",
@@ -6781,7 +6781,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "plettenberg-bay": {
     en: "{name} is a resort on South Africa's Garden Route, known for long white beaches, whale watching, and the Indian Ocean coastline.",
-    de: "{name} ist ein Ferienort an Südafrikas Garden Route, bekannt für lange weiße Strände, Walbeobachtungen und die Küste des Indischen Ozeans.",
+    de: "An Südafrikas Garden Route lockt {name} mit langen weißen Stränden, Walbeobachtungen und der Küste des Indischen Ozeans.",
     fr: "{name} est une station balnéaire sur la Garden Route d'Afrique du Sud, réputée pour ses longues plages blanches, l'observation des baleines et son littoral bordant l'océan Indien.",
     es: "{name} es un centro turístico de la Garden Route de Sudáfrica, conocido por sus largas playas blancas, el avistamiento de ballenas y su litoral del océano Índico.",
     it: "{name} è una località balneare sulla Garden Route del Sudafrica, nota per le lunghe spiagge bianche, l'avvistamento delle balene e la costa dell'oceano Indiano.",
@@ -6853,7 +6853,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "abu-dhabi-saadiyat": {
     en: "Saadiyat Island in Abu Dhabi is known for its long, protected white-sand beach on the Persian Gulf, home to nesting sea turtles.",
-    de: "Die Insel Saadiyat in Abu Dhabi ist bekannt für ihren langen, geschützten weißen Sandstrand am Persischen Golf, an dem Meeresschildkröten nisten.",
+    de: "Auf der Insel Saadiyat in Abu Dhabi nisten Meeresschildkröten an einem langen, geschützten weißen Sandstrand am Persischen Golf.",
     fr: "L'île de Saadiyat à Abou Dhabi est connue pour sa longue plage protégée de sable blanc sur le golfe Persique, où nichent des tortues marines.",
     es: "La isla de Saadiyat en Abu Dabi es conocida por su larga y protegida playa de arena blanca en el golfo Pérsico, donde anidan tortugas marinas.",
     it: "L'isola di Saadiyat ad Abu Dhabi è nota per la sua lunga e protetta spiaggia di sabbia bianca sul golfo Persico, dove nidificano le tartarughe marine.",
@@ -6925,7 +6925,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "koh-phangan": {
     en: "{name} is a Thai island in the Gulf of Thailand, famed for its Full Moon parties and quiet palm-fringed coves.",
-    de: "{name} ist eine thailändische Insel im Golf von Thailand, berühmt für ihre Full-Moon-Partys und ruhige, palmengesäumte Buchten.",
+    de: "Full-Moon-Partys und ruhige, palmengesäumte Buchten prägen {name}, eine thailändische Insel im Golf von Thailand.",
     fr: "{name} est une île thaïlandaise du golfe de Thaïlande, célèbre pour ses fêtes de la pleine lune et ses criques tranquilles bordées de palmiers.",
     es: "{name} es una isla tailandesa en el golfo de Tailandia, famosa por sus fiestas de la luna llena y sus tranquilas calas orladas de palmeras.",
     it: "{name} è un'isola thailandese nel golfo della Thailandia, famosa per i suoi Full Moon party e per le tranquille insenature orlate di palme.",
@@ -6997,7 +6997,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "khao-lak": {
     en: "{name} is a quiet stretch of the Thai Andaman coast, known for long sandy beaches, calm water, and access to the Similan Islands.",
-    de: "{name} ist ein ruhiger Abschnitt der thailändischen Andamanküste, bekannt für lange Sandstrände, ruhiges Wasser und den Zugang zu den Similan-Inseln.",
+    de: "{name} ist ein beschaulicher Abschnitt der thailändischen Andamanküste mit langen Sandstränden, sanftem Wasser und Zugang zu den Similan-Inseln.",
     fr: "{name} est un tronçon paisible de la côte thaïlandaise de la mer d'Andaman, connu pour ses longues plages de sable, ses eaux calmes et son accès aux îles Similan.",
     es: "{name} es un tramo tranquilo de la costa tailandesa del mar de Andamán, conocido por sus largas playas de arena, sus aguas serenas y el acceso a las islas Similan.",
     it: "{name} è un tratto tranquillo della costa thailandese del mare delle Andamane, noto per le lunghe spiagge sabbiose, le acque calme e l'accesso alle isole Similan.",
@@ -7141,7 +7141,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "nusa-penida": {
     en: "{name} is a rugged island off Bali, famed for the dramatic Kelingking cliff, hidden coves, and clear diving water with manta rays.",
-    de: "{name} ist eine schroffe Insel vor Bali, berühmt für die spektakuläre Kelingking-Klippe, versteckte Buchten und klares Tauchwasser mit Mantarochen.",
+    de: "{name} ist eine schroffe Insel vor Bali mit der spektakulären Kelingking-Klippe, versteckten Buchten und klarem Tauchwasser voller Mantarochen.",
     fr: "{name} est une île escarpée au large de Bali, célèbre pour la spectaculaire falaise de Kelingking, ses criques cachées et ses eaux de plongée limpides fréquentées par les raies manta.",
     es: "{name} es una escarpada isla frente a Bali, famosa por el espectacular acantilado de Kelingking, sus calas ocultas y sus cristalinas aguas de buceo con mantarrayas.",
     it: "{name} è un'aspra isola al largo di Bali, celebre per la spettacolare scogliera di Kelingking, le insenature nascoste e le limpide acque per le immersioni con le mante.",
@@ -7177,7 +7177,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mui-ne": {
     en: "{name} is a coastal town in southern Vietnam, known for red and white sand dunes, steady winds for kitesurfing, and a long palm-lined beach.",
-    de: "{name} ist ein Küstenort im Süden Vietnams, bekannt für rote und weiße Sanddünen, beständige Winde zum Kitesurfen und einen langen palmengesäumten Strand.",
+    de: "Rote und weiße Sanddünen, beständige Kitesurf-Winde und ein langer palmengesäumter Strand prägen {name}, einen Küstenort im Süden Vietnams.",
     fr: "{name} est une ville côtière du sud du Vietnam, réputée pour ses dunes de sable rouge et blanc, ses vents réguliers propices au kitesurf et sa longue plage bordée de palmiers.",
     es: "{name} es una localidad costera del sur de Vietnam, conocida por sus dunas de arena roja y blanca, sus vientos constantes ideales para el kitesurf y su larga playa bordeada de palmeras.",
     it: "{name} è una cittadina costiera del Vietnam meridionale, nota per le dune di sabbia rossa e bianca, i venti costanti ideali per il kitesurf e una lunga spiaggia orlata di palme.",
@@ -7249,7 +7249,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "siargao": {
     en: "{name} is the Philippines' surfing capital, a palm-covered island famed for the Cloud 9 reef break and mangrove lagoons.",
-    de: "{name} ist die Surf-Hauptstadt der Philippinen, eine palmenbedeckte Insel, berühmt für den Riffbreak Cloud 9 und Mangrovenlagunen.",
+    de: "{name}, die Surf-Hauptstadt der Philippinen, ist eine palmenbedeckte Insel mit dem Riffbreak Cloud 9 und Mangrovenlagunen.",
     fr: "{name} est la capitale du surf des Philippines, une île couverte de palmiers célèbre pour la vague de récif Cloud 9 et ses lagunes de mangroves.",
     es: "{name} es la capital del surf de Filipinas, una isla cubierta de palmeras famosa por la ola de arrecife Cloud 9 y sus lagunas de manglar.",
     it: "{name} è la capitale del surf delle Filippine, un'isola ricoperta di palme famosa per l'onda di barriera Cloud 9 e per le lagune di mangrovie.",
@@ -7321,7 +7321,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bohol-panglao": {
     en: "Panglao Island off Bohol is known for the white sand of Alona Beach, clear water, coral reefs, and dolphin-watching trips.",
-    de: "Die Insel Panglao vor Bohol ist bekannt für den weißen Sand des Alona Beach, klares Wasser, Korallenriffe und Ausflüge zur Beobachtung von Delfinen.",
+    de: "Die Insel Panglao vor Bohol lockt mit dem weißen Sand des Alona Beach, klarem Wasser, Korallenriffen und Ausflügen zur Delfinbeobachtung.",
     fr: "L'île de Panglao, au large de Bohol, est réputée pour le sable blanc d'Alona Beach, ses eaux limpides, ses récifs coralliens et ses sorties d'observation des dauphins.",
     es: "La isla de Panglao, frente a Bohol, es conocida por la arena blanca de Alona Beach, sus aguas cristalinas, sus arrecifes de coral y las excursiones para avistar delfines.",
     it: "L'isola di Panglao, al largo di Bohol, è nota per la sabbia bianca di Alona Beach, le acque cristalline, le barriere coralline e le escursioni per l'avvistamento dei delfini.",
@@ -7465,7 +7465,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kovalam": {
     en: "{name} is a resort on the coast of Kerala, India, known for its crescent sandy beaches and the striking red-and-white lighthouse at Lighthouse Beach.",
-    de: "{name} ist ein Ferienort an Keralas Küste in Indien, bekannt für seine halbmondförmigen Sandstrände und den markanten rot-weißen Leuchtturm am Lighthouse Beach.",
+    de: "{name} ist ein Ferienort an Keralas Küste in Indien mit halbmondförmigen Sandstränden und dem markanten rot-weißen Leuchtturm am Lighthouse Beach.",
     fr: "{name} est une station balnéaire sur la côte du Kerala, en Inde, réputée pour ses plages de sable en croissant et le saisissant phare rouge et blanc de Lighthouse Beach.",
     es: "{name} es un centro turístico en la costa de Kerala, India, conocido por sus playas de arena en forma de media luna y el llamativo faro rojo y blanco de Lighthouse Beach.",
     it: "{name} è una località turistica sulla costa del Kerala, in India, nota per le sue spiagge sabbiose a forma di mezzaluna e il suggestivo faro rosso e bianco di Lighthouse Beach.",
@@ -7537,7 +7537,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "mirissa": {
     en: "{name} is a palm-fringed coastal town on Sri Lanka's south coast, known for its sandy beach, surf conditions, and boat trips for whale watching.",
-    de: "{name} ist ein palmengesäumter Küstenort an Sri Lankas Südküste, bekannt für seinen Sandstrand, Surfbedingungen und Bootstouren zur Walbeobachtung.",
+    de: "{name} ist ein palmengesäumter Küstenort an Sri Lankas Südküste, mit Sandstrand, guten Surfbedingungen und Bootstouren zur Walbeobachtung.",
     fr: "{name} est une ville côtière bordée de palmiers sur la côte sud du Sri Lanka, réputée pour sa plage de sable, ses conditions de surf et ses sorties en bateau pour l'observation des baleines.",
     es: "{name} es una localidad costera bordeada de palmeras en la costa sur de Sri Lanka, conocida por su playa de arena, sus condiciones para el surf y las excursiones en barco para avistar ballenas.",
     it: "{name} è una cittadina costiera contornata di palme sulla costa meridionale dello Sri Lanka, nota per la sua spiaggia sabbiosa, le condizioni per il surf e le escursioni in barca per l'avvistamento delle balene.",
@@ -7609,7 +7609,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "arugam-bay": {
     en: "{name} is a laid-back surf town on Sri Lanka's east coast, known for its long right-hand point break.",
-    de: "{name} ist ein entspannter Surferort an Sri Lankas Ostküste, bekannt für seinen langen, rechtsbrechenden Pointbreak.",
+    de: "{name} ist ein entspannter Surferort an Sri Lankas Ostküste mit einem langen, rechtsbrechenden Pointbreak.",
     fr: "{name} est une ville de surf décontractée sur la côte est du Sri Lanka, connue pour sa longue vague droite déferlant sur une pointe.",
     es: "{name} es un tranquilo pueblo surfero en la costa este de Sri Lanka, conocido por su larga ola derecha de point break.",
     it: "{name} è una rilassata cittadina del surf sulla costa orientale dello Sri Lanka, nota per la sua lunga onda destra da point break.",
@@ -7681,7 +7681,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "koh-rong": {
     en: "{name} is a Cambodian island in the Gulf of Thailand, known for long white-sand beaches, clear water, and bioluminescent plankton.",
-    de: "{name} ist eine kambodschanische Insel im Golf von Thailand, bekannt für lange weiße Sandstrände, klares Wasser und biolumineszentes Plankton.",
+    de: "{name} ist eine kambodschanische Insel im Golf von Thailand mit langen weißen Sandstränden, klarem Wasser und biolumineszentem Plankton.",
     fr: "{name} est une île cambodgienne du golfe de Thaïlande, connue pour ses longues plages de sable blanc, ses eaux limpides et son plancton bioluminescent.",
     es: "{name} es una isla camboyana en el golfo de Tailandia, conocida por sus largas playas de arena blanca, sus aguas cristalinas y su plancton bioluminiscente.",
     it: "{name} è un'isola cambogiana nel Golfo di Thailandia, nota per le lunghe spiagge di sabbia bianca, le acque limpide e il plancton bioluminescente.",
@@ -7789,7 +7789,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "noosa": {
     en: "{name} is a stylish Queensland resort, known for the gentle waves of Main Beach and the coastal walking trails through Noosa National Park.",
-    de: "{name} ist ein stilvoller Ferienort in Queensland, bekannt für die sanften Wellen des Main Beach und die Küstenwanderwege durch den Noosa National Park.",
+    de: "{name} ist ein stilvoller Ferienort in Queensland mit den sanften Wellen des Main Beach und Küstenwanderwegen durch den Noosa National Park.",
     fr: "{name} est une élégante station balnéaire du Queensland, réputée pour les vagues douces de Main Beach et les sentiers de randonnée côtiers à travers le Noosa National Park.",
     es: "{name} es un elegante centro turístico de Queensland, conocido por las suaves olas de Main Beach y los senderos costeros que atraviesan el Noosa National Park.",
     it: "{name} è un'elegante località turistica del Queensland, nota per le onde delicate di Main Beach e i sentieri costieri che attraversano il Noosa National Park.",
@@ -7969,7 +7969,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "clearwater-beach": {
     en: "{name} is a popular resort on Florida's Gulf coast, known for its wide, powder-white sand, clear water, and the lively Pier 60.",
-    de: "{name} ist ein beliebter Ferienort an Floridas Golfküste, bekannt für seinen breiten, puderweißen Sand, klares Wasser und den lebhaften Pier 60.",
+    de: "{name} ist ein beliebter Ferienort an Floridas Golfküste mit breitem, puderweißem Sand, klarem Wasser und dem lebhaften Pier 60.",
     fr: "{name} est une station balnéaire prisée sur la côte du golfe de Floride, réputée pour son vaste sable d'un blanc poudré, son eau claire et l'animé Pier 60.",
     es: "{name} es un popular centro turístico en la costa del Golfo de Florida, conocido por su amplia arena de un blanco impoluto, sus aguas cristalinas y el animado Pier 60.",
     it: "{name} è una rinomata località turistica sulla costa del Golfo della Florida, nota per la sua ampia sabbia di un bianco cipria, le acque limpide e il vivace Pier 60.",
@@ -8041,7 +8041,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "santa-monica": {
     en: "{name} is a classic Southern California beach city, known for its wide sand, historic pier, and clifftop Palisades Park.",
-    de: "{name} ist eine klassische Strandstadt in Südkalifornien, bekannt für ihren breiten Sand, den historischen Pier und den Palisades Park auf der Klippe.",
+    de: "{name} ist eine klassische Strandstadt in Südkalifornien mit breitem Sand, dem historischen Pier und dem Palisades Park auf der Klippe.",
     fr: "{name} est une station balnéaire emblématique du sud de la Californie, connue pour son large sable, sa jetée historique et son Palisades Park perché sur la falaise.",
     es: "{name} es una clásica ciudad costera del sur de California, conocida por su amplia arena, su muelle histórico y el Palisades Park en lo alto del acantilado.",
     it: "{name} è una classica città balneare della California meridionale, nota per la sua ampia sabbia, il molo storico e il Palisades Park in cima alla scogliera.",
@@ -8077,7 +8077,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "virginia-beach": {
     en: "{name} is a resort on the US East Coast, known for its long Atlantic boardwalk and miles of sandy beach.",
-    de: "{name} ist ein Ferienort an der US-Ostküste, bekannt für seine lange Atlantik-Promenade und kilometerlange Sandstrände.",
+    de: "{name} ist ein Ferienort an der US-Ostküste mit einer langen Atlantik-Promenade und kilometerlangen Sandstränden.",
     fr: "{name} est une station balnéaire de la côte est des États-Unis, connue pour sa longue promenade en front de mer atlantique et ses kilomètres de plage de sable.",
     es: "{name} es un centro turístico de la costa este de los Estados Unidos, conocido por su largo paseo marítimo atlántico y sus kilómetros de playa de arena.",
     it: "{name} è una località turistica sulla costa orientale degli Stati Uniti, nota per il suo lungo lungomare atlantico e per chilometri di spiaggia sabbiosa.",
@@ -8221,7 +8221,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cozumel": {
     en: "{name} is a Mexican Caribbean island off the Yucatan, renowned for its coral reefs and world-class diving.",
-    de: "{name} ist eine mexikanische Karibikinsel vor Yucatán, bekannt für ihre Korallenriffe und erstklassiges Tauchen.",
+    de: "{name} ist eine mexikanische Karibikinsel vor Yucatán mit Korallenriffen und erstklassigem Tauchen.",
     fr: "{name} est une île mexicaine des Caraïbes au large du Yucatán, réputée pour ses récifs coralliens et sa plongée de renommée mondiale.",
     es: "{name} es una isla mexicana del Caribe frente al Yucatán, reconocida por sus arrecifes de coral y su buceo de talla mundial.",
     it: "{name} è un'isola messicana dei Caraibi al largo dello Yucatán, rinomata per le sue barriere coralline e le immersioni di livello mondiale.",
@@ -8257,7 +8257,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "acapulco": {
     en: "{name} lies on a wide Pacific bay in Mexico, combining sandy beaches with dramatic cliffs and lively nightlife.",
-    de: "{name} liegt an einer weiten Pazifikbucht in Mexiko und verbindet Sandstrände mit spektakulären Steilklippen und einem lebhaften Nachtleben.",
+    de: "{name} liegt an einer weiten Pazifikbucht in Mexiko, wo Sandstrände, spektakuläre Steilklippen und ein lebhaftes Nachtleben aufeinandertreffen.",
     fr: "{name} s'étend le long d'une vaste baie du Pacifique au Mexique, alliant plages de sable, falaises spectaculaires et vie nocturne animée.",
     es: "{name} se asienta en una amplia bahía del Pacífico en México, combinando playas de arena con espectaculares acantilados y una animada vida nocturna.",
     it: "{name} si affaccia su un'ampia baia del Pacifico in Messico, unendo spiagge sabbiose a scogliere spettacolari e a una vivace vita notturna.",
@@ -8401,7 +8401,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "puerto-plata": {
     en: "On the Dominican Republic's Amber Coast, {name} pairs long Atlantic beaches with a cable car that rises to Mount Isabel de Torres.",
-    de: "An der Bernsteinküste der Dominikanischen Republik verbindet {name} lange Atlantikstrände mit einer Seilbahn, die zum Berg Isabel de Torres hinaufführt.",
+    de: "In {name} an der Bernsteinküste der Dominikanischen Republik führt eine Seilbahn von langen Atlantikstränden hinauf auf den Berg Isabel de Torres.",
     fr: "Sur la Côte d'Ambre de la République dominicaine, {name} associe de longues plages atlantiques à un téléphérique qui monte jusqu'au mont Isabel de Torres.",
     es: "En la Costa Ámbar de la República Dominicana, {name} combina largas playas atlánticas con un teleférico que asciende al monte Isabel de Torres.",
     it: "Sulla Costa dell'Ambra della Repubblica Dominicana, {name} unisce lunghe spiagge atlantiche a una funivia che sale al monte Isabel de Torres.",
@@ -8437,7 +8437,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ocho-rios": {
     en: "{name} is a Jamaican resort town, known for its sandy bays and the terraced cascades of Dunn's River Falls.",
-    de: "{name} ist ein jamaikanischer Ferienort, bekannt für seine Sandbuchten und die terrassenförmigen Kaskaden der Dunn's River Falls.",
+    de: "{name} ist ein jamaikanischer Ferienort mit Sandbuchten und den terrassenförmigen Kaskaden der Dunn's River Falls.",
     fr: "{name} est une station balnéaire jamaïcaine, réputée pour ses baies de sable et les cascades en terrasses de Dunn's River Falls.",
     es: "{name} es un centro turístico jamaicano, conocido por sus bahías de arena y las cascadas escalonadas de Dunn's River Falls.",
     it: "{name} è una località turistica giamaicana, nota per le sue baie sabbiose e le cascate a terrazze di Dunn's River Falls.",
@@ -8689,7 +8689,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "san-juan-condado": {
     en: "Condado is a lively beach district of San Juan in Puerto Rico, known for its Atlantic beach, hotels, and proximity to the historic old town.",
-    de: "Condado ist ein lebhaftes Strandviertel von San Juan in Puerto Rico, bekannt für seinen Atlantikstrand, Hotels und die Nähe zur historischen Altstadt.",
+    de: "Condado ist ein lebhaftes Strandviertel von San Juan in Puerto Rico, mit Atlantikstrand, Hotels und kurzem Weg zur historischen Altstadt.",
     fr: "Condado est un quartier balnéaire animé de San Juan, à Porto Rico, connu pour sa plage sur l'Atlantique, ses hôtels et sa proximité avec la vieille ville historique.",
     es: "Condado es un animado barrio playero de San Juan, en Puerto Rico, conocido por su playa atlántica, sus hoteles y su cercanía al casco antiguo histórico.",
     it: "Condado è un vivace quartiere balneare di San Juan, a Porto Rico, noto per la sua spiaggia atlantica, gli hotel e la vicinanza al centro storico.",
@@ -8833,7 +8833,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "porto-de-galinhas": {
     en: "On Brazil's northeast coast, {name} is known for the natural pools that form among offshore reefs at low tide.",
-    de: "An Brasiliens Nordostküste ist {name} bekannt für die natürlichen Pools, die sich bei Ebbe zwischen vorgelagerten Riffen bilden.",
+    de: "An Brasiliens Nordostküste ist {name} für die natürlichen Pools bekannt, die sich bei Ebbe zwischen vorgelagerten Riffen bilden.",
     fr: "Sur la côte nord-est du Brésil, {name} est connu pour les piscines naturelles qui se forment parmi les récifs au large à marée basse.",
     es: "En la costa noreste de Brasil, {name} es conocido por las piscinas naturales que se forman entre los arrecifes mar adentro con la marea baja.",
     it: "Sulla costa nord-orientale del Brasile, {name} è noto per le piscine naturali che si formano tra le barriere al largo con la bassa marea.",
@@ -8941,7 +8941,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "montanita": {
     en: "{name} is a lively surf town on Ecuador's Pacific coast, known for its point break and buzzing nightlife.",
-    de: "{name} ist ein lebhafter Surferort an Ecuadors Pazifikküste, bekannt für seinen Pointbreak und pulsierendes Nachtleben.",
+    de: "{name} ist ein lebhafter Surferort an Ecuadors Pazifikküste, bekannt für seinen Pointbreak und sein pulsierendes Nachtleben.",
     fr: "{name} est une ville de surf animée sur la côte pacifique de l'Équateur, réputée pour son point break et sa vie nocturne trépidante.",
     es: "{name} es un animado pueblo surfero en la costa pacífica de Ecuador, conocido por su point break y su bulliciosa vida nocturna.",
     it: "{name} è una vivace cittadina di surf sulla costa pacifica dell'Ecuador, nota per il suo point break e la brulicante vita notturna.",
@@ -9877,7 +9877,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ios": {
     en: "A Cycladic island between Naxos and Santorini, {name} balances lively summer nightlife with sandy bays like Mylopotas.",
-    de: "Als kykladische Insel zwischen Naxos und Santorin verbindet {name} lebhaftes Sommer-Nachtleben mit Sandbuchten wie Mylopotas.",
+    de: "Zwischen Naxos und Santorin gelegen, paart die Kykladeninsel {name} lebhaftes Sommer-Nachtleben mit Sandbuchten wie Mylopotas.",
     fr: "Île des Cyclades entre Naxos et Santorin, {name} conjugue une vie nocturne estivale animée et des baies de sable comme Mylopotas.",
     es: "Isla de las Cícladas entre Naxos y Santorini, {name} combina una animada vida nocturna veraniega con calas de arena como Mylopotas.",
     it: "Isola delle Cicladi tra Naxos e Santorini, {name} unisce una vivace vita notturna estiva a baie sabbiose come Mylopotas.",
@@ -10705,7 +10705,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "margaret-river": {
     en: "In south-west Australia, {name} pairs powerful surf breaks with cave country and celebrated vineyards just inland.",
-    de: "Im Südwesten Australiens verbindet {name} kraftvolle Surf-Breaks mit einer Höhlenlandschaft und berühmten Weingütern im Hinterland.",
+    de: "Kraftvolle Surf-Breaks, weitläufige Tropfsteinhöhlen und renommierte Weingüter prägen {name} im Südwesten Australiens.",
     fr: "Dans le sud-ouest de l'Australie, {name} marie de puissants spots de surf à un pays de grottes et à des vignobles réputés, tout près dans les terres.",
     es: "En el suroeste de Australia, {name} combina potentes rompientes de surf con un paisaje de cuevas y célebres viñedos tierra adentro.",
     it: "Nel sud-ovest dell'Australia, {name} unisce potenti onde da surf a un paesaggio di grotte e a rinomati vigneti nell'entroterra.",
@@ -10885,7 +10885,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sifnos": {
     en: "A Cycladic island known for pottery and fine cuisine, {name} pairs whitewashed villages with sheltered sandy bays like Platis Gialos.",
-    de: "Als kykladische Insel, bekannt für Töpferkunst und feine Küche, verbindet {name} weiß getünchte Dörfer mit geschützten Sandbuchten wie Platis Gialos.",
+    de: "Die Kykladeninsel {name}, geschätzt für Töpferkunst und feine Küche, legt weiß getünchte Dörfer über geschützte Sandbuchten wie Platis Gialos.",
     fr: "Île des Cyclades réputée pour sa poterie et sa gastronomie, {name} marie villages blanchis à la chaux et baies de sable abritées comme Platis Gialos.",
     es: "Isla de las Cícladas célebre por su alfarería y su buena cocina, {name} conjuga pueblos encalados con bahías de arena resguardadas como Platis Gialos.",
     it: "Isola delle Cicladi nota per la ceramica e la buona cucina, {name} unisce villaggi imbiancati a calce a baie sabbiose riparate come Platis Gialos.",
@@ -10957,7 +10957,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ischia": {
     en: "Green and volcanic in the Bay of Naples, {name} is famed for thermal spa gardens and beaches warmed by natural hot springs.",
-    de: "Grün und vulkanisch im Golf von Neapel, ist {name} für ihre Thermalgärten und von heißen Quellen erwärmten Strände berühmt.",
+    de: "Grün und vulkanisch im Golf von Neapel, lockt {name} mit Thermalgärten und Stränden, die heiße Quellen erwärmen.",
     fr: "Verte et volcanique dans la baie de Naples, {name} est renommée pour ses jardins thermaux et ses plages réchauffées par des sources chaudes naturelles.",
     es: "Verde y volcánica en la bahía de Nápoles, {name} es célebre por sus jardines termales y sus playas caldeadas por manantiales calientes naturales.",
     it: "Verde e vulcanica nel Golfo di Napoli, {name} è celebre per i giardini termali e le spiagge riscaldate da sorgenti calde naturali.",
@@ -11137,7 +11137,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maragogi": {
     en: "On the coast of Alagoas, {name} is known for reef-ringed natural pools where low tide lays bare gardens of coral and fish.",
-    de: "An der Küste von Alagoas ist {name} für seine von Riffen umschlossenen Naturpools bekannt, in denen die Ebbe Gärten aus Korallen und Fischen freilegt.",
+    de: "An der Küste von Alagoas legt bei {name} die Ebbe von Riffen umschlossene Naturpools frei – Gärten aus Korallen und Fischen.",
     fr: "Sur le littoral de l'Alagoas, {name} est réputée pour ses piscines naturelles cernées de récifs, où la marée basse dévoile des jardins de coraux et de poissons.",
     es: "En el litoral de Alagoas, {name} es célebre por sus piscinas naturales rodeadas de arrecifes, donde la marea baja deja al descubierto jardines de coral y peces.",
     it: "Sulla costa dell'Alagoas, {name} è nota per le piscine naturali cinte da barriere coralline, dove la bassa marea scopre giardini di coralli e pesci.",
@@ -11209,7 +11209,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "gili-trawangan": {
     en: "Off Lombok, {name} is the liveliest of the three Gili Islands — car-free, ringed by reef and known for turtles and sunset bars.",
-    de: "Vor Lombok ist {name} die lebhafteste der drei Gili-Inseln – autofrei, von Riff umgeben und bekannt für Meeresschildkröten und Sunset-Bars.",
+    de: "Vor Lombok ist {name} die lebhafteste der drei Gili-Inseln – autofrei, riffumringt und ein Treffpunkt für Meeresschildkröten und Sunset-Bars.",
     fr: "Au large de Lombok, {name} est la plus animée des trois îles Gili — sans voitures, ceinte de récifs et réputée pour ses tortues et ses bars au coucher du soleil.",
     es: "Frente a Lombok, {name} es la más animada de las tres islas Gili: sin coches, rodeada de arrecifes y famosa por sus tortugas y sus bares al atardecer.",
     it: "Al largo di Lombok, {name} è la più vivace delle tre isole Gili: senza auto, cinta da barriere coralline e famosa per le tartarughe e i bar al tramonto.",
@@ -12001,7 +12001,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "vilamoura": {
     en: "In the central Algarve, {name} pairs a large yacht marina with the golden Praia da Marina and championship golf courses.",
-    de: "In der zentralen Algarve verbindet {name} einen großen Yachthafen mit dem goldenen Strand Praia da Marina und Meisterschafts-Golfplätzen.",
+    de: "In der zentralen Algarve gruppiert {name} einen großen Yachthafen, den goldenen Strand Praia da Marina und Meisterschafts-Golfplätze.",
     fr: "Au cœur de l'Algarve, {name} marie une vaste marina de plaisance à la Praia da Marina dorée et à des parcours de golf de championnat.",
     es: "En el corazón del Algarve, {name} combina un gran puerto deportivo con la dorada Praia da Marina y campos de golf de campeonato.",
     it: "Nel cuore dell'Algarve, {name} unisce un grande porto turistico alla dorata Praia da Marina e a campi da golf da campionato.",
@@ -12037,7 +12037,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "costa-nova": {
     en: "Near Aveiro, {name} is known for its rows of candy-striped fishermen's houses standing between a lagoon and a broad Atlantic beach.",
-    de: "Nahe Aveiro ist {name} für seine Reihen bonbonstreifiger Fischerhäuser zwischen einer Lagune und einem breiten Atlantikstrand bekannt.",
+    de: "Nahe Aveiro reihen sich in {name} bonbonstreifige Fischerhäuser zwischen einer Lagune und einem breiten Atlantikstrand.",
     fr: "Près d'Aveiro, {name} est réputée pour ses rangées de maisons de pêcheurs rayées comme des bonbons, dressées entre une lagune et une large plage atlantique.",
     es: "Cerca de Aveiro, {name} es célebre por sus hileras de casas de pescadores a rayas de caramelo, alzadas entre una laguna y una amplia playa atlántica.",
     it: "Vicino ad Aveiro, {name} è famosa per le sue file di case di pescatori a righe come caramelle, tra una laguna e un'ampia spiaggia atlantica.",
@@ -12109,7 +12109,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "la-baule": {
     en: "On France's Atlantic coast, {name} sweeps one of Europe's longest beaches around a gentle bay lined with Belle Époque villas.",
-    de: "An Frankreichs Atlantikküste schwingt sich {name} als einer der längsten Strände Europas durch eine sanfte, von Belle-Époque-Villen gesäumte Bucht.",
+    de: "An Frankreichs Atlantikküste zieht sich {name} als einer der längsten Strände Europas durch eine sanfte, von Belle-Époque-Villen gesäumte Bucht.",
     fr: "Sur la côte atlantique française, {name} déroule l'une des plus longues plages d'Europe autour d'une baie douce bordée de villas Belle Époque.",
     es: "En la costa atlántica francesa, {name} extiende una de las playas más largas de Europa en torno a una suave bahía jalonada de villas de la Belle Époque.",
     it: "Sulla costa atlantica francese, {name} distende una delle spiagge più lunghe d'Europa attorno a una dolce baia punteggiata di ville Belle Époque.",
@@ -12181,7 +12181,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "biscarrosse": {
     en: "On the Landes coast, {name} joins vast Atlantic surf beaches to pine forest and a string of freshwater lakes.",
-    de: "An der Küste der Landes verbindet {name} weite Atlantik-Surfstrände mit Pinienwald und einer Kette von Süßwasserseen.",
+    de: "An der Küste der Landes liegt {name} zwischen weiten Atlantik-Surfstränden, Pinienwald und einer Kette von Süßwasserseen.",
     fr: "Sur la côte des Landes, {name} conjugue de vastes plages de surf atlantiques, la forêt de pins et un chapelet de lacs d'eau douce.",
     es: "En la costa de las Landas, {name} une amplias playas atlánticas de surf con el bosque de pinos y un rosario de lagos de agua dulce.",
     it: "Sulla costa delle Landes, {name} coniuga vaste spiagge da surf atlantiche con la pineta e una collana di laghi d'acqua dolce.",
@@ -12289,7 +12289,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "chios": {
     en: "In the north Aegean, {name} is famed for the mastic villages of its south and a coastline of black-pebble and sandy beaches.",
-    de: "In der nördlichen Ägäis ist {name} für die Mastixdörfer seines Südens und eine Küste aus schwarzen Kiesel- und Sandstränden berühmt.",
+    de: "Mastixdörfer im Süden und eine Küste aus schwarzen Kiesel- und Sandstränden prägen {name} in der nördlichen Ägäis.",
     fr: "Dans le nord de la mer Égée, {name} est célèbre pour les villages du mastic de son sud et un littoral de plages de sable et de galets noirs.",
     es: "En el norte del Egeo, {name} es célebre por los pueblos del mástique de su sur y un litoral de playas de arena y guijarros negros.",
     it: "Nel nord dell'Egeo, {name} è celebre per i villaggi del mastice del suo meridione e per una costa di spiagge di sabbia e ciottoli neri.",
@@ -12505,7 +12505,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ulcinj": {
     en: "On Montenegro's southern tip near Albania, {name} pairs an old Ottoman town with the country's longest sandy beach.",
-    de: "An Montenegros Südspitze nahe Albanien vereint {name} ein altes osmanisches Städtchen mit dem längsten Sandstrand des Landes.",
+    de: "An Montenegros Südspitze nahe Albanien liegt das alte osmanische Städtchen {name} am längsten Sandstrand des Landes.",
     fr: "À la pointe sud du Monténégro, près de l'Albanie, {name} associe une vieille cité ottomane à la plus longue plage de sable du pays.",
     es: "En el extremo sur de Montenegro, cerca de Albania, {name} combina una antigua ciudad otomana con la playa de arena más larga del país.",
     it: "All'estremità meridionale del Montenegro, vicino all'Albania, {name} unisce un'antica città ottomana alla spiaggia sabbiosa più lunga del paese.",
@@ -13189,7 +13189,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tofo": {
     en: "On Mozambique's Indian Ocean shore, {name} is a laid-back sandy bay famed for diving with manta rays and whale sharks.",
-    de: "An Mosambiks Küste zum Indischen Ozean ist {name} eine entspannte Sandbucht, berühmt für Tauchgänge mit Mantarochen und Walhaien.",
+    de: "An Mosambiks Küste zum Indischen Ozean ist {name} eine entspannte Sandbucht, deren Tauchgründe Mantarochen und Walhaie anziehen.",
     fr: "Sur le littoral mozambicain de l'océan Indien, {name} est une baie de sable nonchalante, célèbre pour la plongée avec les raies mantas et les requins-baleines.",
     es: "En la costa mozambiqueña del océano Índico, {name} es una relajada bahía de arena, famosa por el buceo con mantarrayas y tiburones ballena.",
     it: "Sulla costa mozambicana dell'oceano Indiano, {name} è una tranquilla baia sabbiosa, famosa per le immersioni con mante e squali balena.",
@@ -13513,7 +13513,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "san-vito-lo-capo": {
     en: "At the tip of a Sicilian cape, {name} curves a wide white beach beneath the sheer limestone wall of Monte Monaco.",
-    de: "An der Spitze eines sizilianischen Kaps schwingt sich {name} als breiter weißer Strand unter der senkrechten Kalksteinwand des Monte Monaco.",
+    de: "An der Spitze eines sizilianischen Kaps dehnt sich {name} als breiter weißer Strand unter der senkrechten Kalksteinwand des Monte Monaco.",
     fr: "À la pointe d'un cap sicilien, {name} déploie une large plage blanche au pied de la paroi calcaire abrupte du Monte Monaco.",
     es: "En la punta de un cabo siciliano, {name} dibuja una amplia playa blanca al pie de la pared caliza vertical del Monte Monaco.",
     it: "Sulla punta di un capo siciliano, {name} disegna un'ampia spiaggia bianca ai piedi della parete calcarea a strapiombo del Monte Monaco.",
@@ -13549,7 +13549,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "alghero": {
     en: "On Sardinia's north-west coast, {name} pairs a Catalan-flavoured walled old town with sandy bays and the Riviera del Corallo.",
-    de: "An Sardiniens Nordwestküste vereint {name} eine katalanisch geprägte, ummauerte Altstadt mit Sandbuchten und der Riviera del Corallo.",
+    de: "An Sardiniens Nordwestküste öffnet sich die katalanisch geprägte, ummauerte Altstadt von {name} zu Sandbuchten und der Riviera del Corallo.",
     fr: "Sur la côte nord-ouest de la Sardaigne, {name} marie une vieille ville fortifiée aux accents catalans à des criques de sable et à la Riviera del Corallo.",
     es: "En la costa noroeste de Cerdeña, {name} combina un casco antiguo amurallado de aire catalán con calas de arena y la Riviera del Corallo.",
     it: "Sulla costa nord-occidentale della Sardegna, {name} unisce un centro storico fortificato dai tratti catalani a calette sabbiose e alla Riviera del Corallo.",
@@ -13981,7 +13981,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "le-touquet": {
     en: "On the Opal Coast, {name} pairs a vast tidal beach with dune forest, Belle Époque villas and land-yachting winds.",
-    de: "An der Côte d'Opale verbindet {name} einen weiten Gezeitenstrand mit Dünenwald, Belle-Époque-Villen und Winden zum Strandsegeln.",
+    de: "An der Côte d'Opale bietet {name} einen weiten Gezeitenstrand, Dünenwald, Belle-Époque-Villen und beste Winde zum Strandsegeln.",
     fr: "Sur la Côte d'Opale, {name} marie une immense plage de marée à sa forêt dunaire, ses villas Belle Époque et ses vents propices au char à voile.",
     es: "En la Côte d'Opale, {name} combina una inmensa playa mareal con bosque de dunas, villas de la Belle Époque y vientos ideales para el carro a vela.",
     it: "Sulla Côte d'Opale, {name} unisce un'immensa spiaggia di marea a una foresta di dune, ville Belle Époque e venti perfetti per il carro a vela.",
@@ -14089,7 +14089,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "gijon-san-lorenzo": {
     en: "On Spain's Cantabrian coast, {name} curves a city surf beach of golden sand between two green headlands in Asturias.",
-    de: "An Spaniens kantabrischer Küste schwingt sich {name} als städtischer Surfstrand aus goldenem Sand zwischen zwei grünen Landzungen in Asturien.",
+    de: "Zwischen zwei grünen Landzungen zieht sich {name}, ein städtischer Surfstrand aus goldenem Sand an der kantabrischen Küste von Asturien.",
     fr: "Sur la côte cantabrique espagnole, {name} dessine une plage urbaine de surf, au sable doré lové entre deux caps verdoyants des Asturies.",
     es: "En la costa cantábrica española, {name} traza una playa urbana de surf, de arena dorada, entre dos verdes promontorios de Asturias.",
     it: "Sulla costa cantabrica spagnola, {name} traccia una spiaggia urbana da surf, di sabbia dorata, tra due promontori verdeggianti delle Asturie.",
@@ -14305,7 +14305,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bali-canggu": {
     en: "On Bali's south-west coast, {name} pairs black-sand surf beaches with rice fields, beach clubs and a buzzing café scene.",
-    de: "An Balis Südwestküste verbindet {name} schwarze Surfstrände mit Reisfeldern, Beachclubs und einer pulsierenden Café-Szene.",
+    de: "An Balis Südwestküste treffen in {name} schwarze Surfstrände auf Reisfelder, Beachclubs und eine pulsierende Café-Szene.",
     fr: "Sur la côte sud-ouest de Bali, {name} associe des plages de surf au sable noir aux rizières, aux beach clubs et à une effervescente scène de cafés.",
     es: "En la costa suroeste de Bali, {name} combina playas de surf de arena negra con arrozales, clubes de playa y una efervescente escena de cafés.",
     it: "Sulla costa sud-occidentale di Bali, {name} abbina spiagge da surf di sabbia nera a risaie, beach club e a un'effervescente scena di caffè.",
@@ -14413,7 +14413,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "laguna-beach": {
     en: "On the Southern California coast, {name} tucks dozens of coves and tide pools beneath bluffs in a longtime artists' colony.",
-    de: "An der südkalifornischen Küste bettet {name} Dutzende Buchten und Gezeitentümpel unter Steilküsten in eine alteingesessene Künstlerkolonie.",
+    de: "Dutzende Buchten und Gezeitentümpel unter Steilküsten machen {name} an der südkalifornischen Küste zu einer alteingesessenen Künstlerkolonie.",
     fr: "Sur la côte de Californie du Sud, {name} niche des dizaines de criques et de cuvettes de marée au pied des falaises, dans une colonie d'artistes de longue date.",
     es: "En la costa del sur de California, {name} agazapa decenas de calas y pozas de marea al pie de los acantilados, en una veterana colonia de artistas.",
     it: "Sulla costa della California meridionale, {name} racchiude decine di cale e pozze di marea ai piedi delle scogliere, in una storica colonia di artisti.",
@@ -14557,7 +14557,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "rarotonga": {
     en: "The main island of the Cook Islands, {name} rings a jagged green peak with a shallow turquoise lagoon and the sands of Muri Beach.",
-    de: "Als Hauptinsel der Cookinseln umschließt {name} einen zerklüfteten grünen Gipfel mit einer flachen türkisfarbenen Lagune und dem Sand des Muri Beach.",
+    de: "Als Hauptinsel der Cookinseln vereint {name} einen zerklüfteten grünen Gipfel mit einer flachen türkisfarbenen Lagune und dem Sand des Muri Beach.",
     fr: "Île principale des îles Cook, {name} ceint un pic vert déchiqueté d'un lagon turquoise peu profond et des sables de Muri Beach.",
     es: "Isla principal de las Islas Cook, {name} rodea un escarpado pico verde con una laguna turquesa poco profunda y las arenas de Muri Beach.",
     it: "Isola principale delle Isole Cook, {name} cinge un frastagliato picco verde con una bassa laguna turchese e le sabbie di Muri Beach.",
@@ -14737,7 +14737,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "miyakojima": {
     en: "In Okinawa's far south, {name} is ringed by dazzling white beaches like Yonaha Maehama and bridges leaping between reef-lined islets.",
-    de: "Im äußersten Süden Okinawas ist {name} von strahlend weißen Stränden wie Yonaha Maehama umgeben, mit Brücken, die zwischen riffgesäumten Inselchen springen.",
+    de: "Im äußersten Süden Okinawas ist {name} von strahlend weißen Stränden wie Yonaha Maehama umgeben, mit Brücken zu riffgesäumten Inselchen.",
     fr: "À l'extrême sud d'Okinawa, {name} est cernée de plages d'un blanc éclatant comme Yonaha Maehama, reliées par des ponts qui bondissent entre des îlots frangés de récifs.",
     es: "En el extremo sur de Okinawa, {name} está rodeada de playas de un blanco deslumbrante como Yonaha Maehama, con puentes que saltan entre islotes orlados de arrecifes.",
     it: "All'estremo sud di Okinawa, {name} è cinta da spiagge di un bianco abbagliante come Yonaha Maehama, con ponti che balzano tra isolotti orlati di barriera.",
@@ -14773,7 +14773,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "qingdao": {
     en: "On China's Yellow Sea coast, {name} pairs sandy city beaches with red-roofed old quarters, a long pier and a famous brewery.",
-    de: "An Chinas Gelbmeerküste verbindet {name} sandige Stadtstrände mit rotgedeckten Altstadtvierteln, einer langen Seebrücke und einer berühmten Brauerei.",
+    de: "Sandige Stadtstrände, rotgedeckte Altstadtviertel, eine lange Seebrücke und eine altbekannte Brauerei prägen {name} an Chinas Gelbmeerküste.",
     fr: "Sur la côte chinoise de la mer Jaune, {name} marie plages urbaines de sable et vieux quartiers aux toits rouges, une longue jetée et une brasserie renommée.",
     es: "En la costa china del mar Amarillo, {name} conjuga playas urbanas de arena con barrios antiguos de tejados rojos, un largo muelle y una cervecería famosa.",
     it: "Sulla costa cinese del Mar Giallo, {name} unisce spiagge urbane sabbiose a vecchi quartieri dai tetti rossi, un lungo molo e un celebre birrificio.",
@@ -14953,7 +14953,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "zihuatanejo": {
     en: "On Mexico's Pacific coast, {name} curves a sheltered fishing-village bay of calm beaches beside the resort strip of Ixtapa.",
-    de: "An Mexikos Pazifikküste schwingt sich {name} als geschützte Fischerdorf-Bucht mit ruhigen Stränden neben der Resortmeile von Ixtapa.",
+    de: "An Mexikos Pazifikküste liegt {name} als geschützte Fischerdorf-Bucht mit ruhigen Stränden neben der Resortmeile von Ixtapa.",
     fr: "Sur la côte pacifique du Mexique, {name} dessine une baie de village de pêcheurs abritée, aux plages paisibles, voisine de la zone hôtelière d'Ixtapa.",
     es: "En la costa pacífica de México, {name} traza una resguardada bahía de pueblo pesquero de playas tranquilas, junto a la zona hotelera de Ixtapa.",
     it: "Sulla costa pacifica del Messico, {name} disegna una riparata baia da villaggio di pescatori dalle spiagge tranquille, accanto alla zona turistica di Ixtapa.",
@@ -15061,7 +15061,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "negombo": {
     en: "Just north of Colombo airport, {name} pairs a long palm-lined beach with fishing lagoons and Dutch-canal heritage.",
-    de: "Nördlich des Flughafens von Colombo verbindet {name} einen langen palmengesäumten Strand mit Fischerlagunen und dem Erbe holländischer Kanäle.",
+    de: "Nördlich des Flughafens von Colombo reiht {name} einen langen palmengesäumten Strand an Fischerlagunen und das Erbe holländischer Kanäle.",
     fr: "Juste au nord de l'aéroport de Colombo, {name} marie une longue plage bordée de palmiers à des lagunes de pêche et à un héritage de canaux hollandais.",
     es: "Justo al norte del aeropuerto de Colombo, {name} combina una larga playa flanqueada de palmeras con lagunas de pesca y un legado de canales holandeses.",
     it: "Poco a nord dell'aeroporto di Colombo, {name} unisce una lunga spiaggia orlata di palme a lagune di pesca e a un'eredità di canali olandesi.",
@@ -15097,7 +15097,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maafushi": {
     en: "In the Maldives, {name} pioneered local-island tourism, ringing a small sandbank with guesthouses, reefs and a lagoon sandbar.",
-    de: "Auf den Malediven begründete {name} den Tourismus auf Einheimischen-Inseln und umgibt eine kleine Sandbank mit Gästehäusern, Riffen und einer Lagunen-Sandbank.",
+    de: "Auf den Malediven begründete {name} den Tourismus auf Einheimischen-Inseln – eine kleine Insel voller Gästehäuser, umgeben von Riffen und einer Lagunen-Sandbank.",
     fr: "Aux Maldives, {name} a été pionnière du tourisme sur les îles habitées, entourant un petit banc de sable de maisons d'hôtes, de récifs et d'une langue de sable lagunaire.",
     es: "En las Maldivas, {name} fue pionera del turismo en islas locales, rodeando un pequeño banco de arena de casas de huéspedes, arrecifes y una lengua de arena lagunar.",
     it: "Alle Maldive, {name} ha aperto la strada al turismo sulle isole locali, circondando un piccolo banco di sabbia di guesthouse, barriere coralline e una lingua di sabbia nella laguna.",
@@ -15133,7 +15133,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "gangneung": {
     en: "On South Korea's east coast, {name} lines the clear East Sea with pine-backed sandy beaches and a famous coffee street.",
-    de: "An Südkoreas Ostküste säumt {name} das klare Ostmeer mit pinienbestandenen Sandstränden und einer berühmten Kaffeestraße.",
+    de: "An Südkoreas Ostküste säumt {name} das klare Ostmeer mit pinienbestandenen Sandstränden und einer beliebten Kaffeestraße.",
     fr: "Sur la côte est de la Corée du Sud, {name} borde la mer de l'Est translucide de plages de sable adossées aux pins et d'une célèbre rue du café.",
     es: "En la costa este de Corea del Sur, {name} bordea el transparente mar del Este con playas de arena respaldadas por pinos y una famosa calle del café.",
     it: "Sulla costa orientale della Corea del Sud, {name} orla il limpido mar dell'Est con spiagge sabbiose incorniciate dai pini e una celebre via del caffè.",
@@ -15205,7 +15205,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kep": {
     en: "On Cambodia's Gulf of Thailand coast, {name} is a sleepy former colonial resort known for its crab market and offshore Rabbit Island.",
-    de: "An Kambodschas Küste zum Golf von Thailand ist {name} ein verschlafenes ehemaliges Kolonialbad, bekannt für seinen Krabbenmarkt und die vorgelagerte Kanincheninsel.",
+    de: "An Kambodschas Küste zum Golf von Thailand ist {name} ein verschlafenes ehemaliges Kolonialbad mit seinem Krabbenmarkt und der vorgelagerten Kanincheninsel.",
     fr: "Sur la côte cambodgienne du golfe de Thaïlande, {name} est une paisible ancienne station coloniale réputée pour son marché aux crabes et l'île du Lapin, au large.",
     es: "En la costa camboyana del golfo de Tailandia, {name} es una adormecida antigua colonia de veraneo célebre por su mercado de cangrejos y la cercana isla del Conejo.",
     it: "Sulla costa cambogiana del golfo di Thailandia, {name} è un'assonnata ex località coloniale nota per il mercato dei granchi e la vicina isola del Coniglio.",
@@ -15277,7 +15277,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "noumea": {
     en: "On New Caledonia's main island, {name} curves the sheltered lagoon beaches of Anse Vata beneath a French-Pacific capital.",
-    de: "Auf der Hauptinsel Neukaledoniens schwingt {name} die geschützten Lagunenstrände der Anse Vata unterhalb einer französisch-pazifischen Hauptstadt.",
+    de: "Auf der Hauptinsel Neukaledoniens säumen die geschützten Lagunenstrände der Anse Vata {name}, eine französisch-pazifische Hauptstadt.",
     fr: "Sur l'île principale de la Nouvelle-Calédonie, {name} déroule les plages abritées de la lagune de l'Anse Vata au pied d'une capitale franco-pacifique.",
     es: "En la isla principal de Nueva Caledonia, {name} traza las resguardadas playas lagunares de Anse Vata al pie de una capital francopacífica.",
     it: "Sull'isola principale della Nuova Caledonia, {name} disegna le riparate spiagge lagunari di Anse Vata ai piedi di una capitale franco-pacifica.",
@@ -15601,7 +15601,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maratea": {
     en: "On Italy's short Tyrrhenian coast in Basilicata, {name} tucks pebble coves and a clifftop Christ statue beneath forested mountains.",
-    de: "An Italiens kurzer Tyrrhenischer Küste in der Basilikata bettet {name} Kieselbuchten und eine Christusstatue hoch auf der Klippe unter bewaldete Berge.",
+    de: "An Italiens kurzer tyrrhenischer Küste in der Basilikata liegt {name} mit Kieselbuchten und einer Christusstatue hoch auf der Klippe unter bewaldeten Bergen.",
     fr: "Sur la courte façade tyrrhénienne de la Basilicate, en Italie, {name} niche criques de galets et un Christ perché en haut d'une falaise au pied de montagnes boisées.",
     es: "En el breve litoral tirreno de la Basilicata, en Italia, {name} recoge calas de guijarros y un Cristo sobre un acantilado al abrigo de montañas boscosas.",
     it: "Sul breve tratto tirrenico della Basilicata, {name} raccoglie cale di ciottoli e un Cristo a picco sul mare ai piedi di montagne boscose.",
@@ -15709,7 +15709,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "larnaca": {
     en: "On Cyprus's south coast, {name} lines the palm-fringed Finikoudes promenade with a city beach, a salt lake and flamingos.",
-    de: "An Zyperns Südküste säumt {name} die palmengesäumte Promenade Finikoudes mit Stadtstrand, einem Salzsee und Flamingos.",
+    de: "An Zyperns Südküste erstreckt sich {name} entlang der palmengesäumten Promenade Finikoudes mit Stadtstrand, einem Salzsee und Flamingos.",
     fr: "Sur la côte sud de Chypre, {name} borde la promenade de Finikoudes plantée de palmiers, avec sa plage urbaine, son lac salé et ses flamants roses.",
     es: "En la costa sur de Chipre, {name} bordea el paseo de Finikoudes, jalonado de palmeras, con su playa urbana, un lago salado y flamencos.",
     it: "Sulla costa meridionale di Cipro, {name} costeggia il lungomare di Finikoudes ombreggiato dalle palme, con una spiaggia cittadina, un lago salato e i fenicotteri.",
@@ -15889,7 +15889,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "las-terrenas": {
     en: "On the Dominican Republic's Samaná Peninsula, {name} lines palm-backed golden beaches with a cosmopolitan, French-flavoured village.",
-    de: "Auf der Samaná-Halbinsel der Dominikanischen Republik säumt {name} palmengesäumte goldene Strände mit einem weltoffenen, französisch geprägten Dorf.",
+    de: "Auf der Samaná-Halbinsel der Dominikanischen Republik reihen sich in {name} palmengesäumte goldene Strände an ein weltoffenes, französisch geprägtes Dorf.",
     fr: "Sur la péninsule de Samaná, en République dominicaine, {name} borde des plages dorées ourlées de palmiers d'un village cosmopolite aux airs français.",
     es: "En la península de Samaná, en la República Dominicana, {name} bordea playas doradas orladas de palmeras con un pueblo cosmopolita de aire francés.",
     it: "Sulla penisola di Samaná, nella Repubblica Dominicana, {name} costeggia spiagge dorate orlate di palme con un villaggio cosmopolita dall'aria francese.",
@@ -15925,7 +15925,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "el-tunco": {
     en: "On El Salvador's Pacific coast, {name} is a black-sand surf village famed for the point break at nearby Sunzal.",
-    de: "An El Salvadors Pazifikküste ist {name} ein Surferdorf mit schwarzem Sand, berühmt für den Point-Break beim nahen Sunzal.",
+    de: "An El Salvadors Pazifikküste ist {name} ein Surferdorf mit schwarzem Sand und einem gefeierten Point-Break beim nahen Sunzal.",
     fr: "Sur la côte pacifique du Salvador, {name} est un village de surf au sable noir, réputé pour la vague déferlante du Sunzal voisin.",
     es: "En la costa pacífica de El Salvador, {name} es un pueblo surfero de arena negra, célebre por la ola del cercano Sunzal.",
     it: "Sulla costa pacifica di El Salvador, {name} è un villaggio di surf dalla sabbia nera, famoso per il point break della vicina Sunzal.",
@@ -16033,7 +16033,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "san-juan-del-sur": {
     en: "On Nicaragua's Pacific coast, {name} curves a horseshoe bay of golden sand ringed by surf breaks and a clifftop Christ statue.",
-    de: "An Nicaraguas Pazifikküste schwingt sich {name} als hufeisenförmige Bucht aus goldenem Sand, umgeben von Surf-Breaks und einer Christusstatue auf der Klippe.",
+    de: "An Nicaraguas Pazifikküste bildet {name} eine hufeisenförmige Bucht aus goldenem Sand, umgeben von Surf-Breaks und überragt von einer Christusstatue auf der Klippe.",
     fr: "Sur la côte pacifique du Nicaragua, {name} dessine une baie en fer à cheval de sable doré, cernée de spots de surf et couronnée d'un Christ sur la falaise.",
     es: "En la costa pacífica de Nicaragua, {name} traza una bahía en forma de herradura de arena dorada, rodeada de olas de surf y coronada por un Cristo sobre el acantilado.",
     it: "Sulla costa pacifica del Nicaragua, {name} disegna una baia a ferro di cavallo di sabbia dorata, cinta da onde da surf e sormontata da un Cristo sulla scogliera.",
@@ -16069,7 +16069,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "paracas": {
     en: "On Peru's desert coast, {name} meets the sea in a national reserve of red-sand beaches, sea lions and the wildlife-rich Ballestas Islands.",
-    de: "An Perus Wüstenküste trifft {name} in einem Nationalreservat aus rotsandigen Stränden, Seelöwen und den tierreichen Ballestas-Inseln auf das Meer.",
+    de: "An Perus Wüstenküste vereint {name} in einem Nationalreservat rotsandige Strände, Seelöwen und die tierreichen Ballestas-Inseln.",
     fr: "Sur la côte désertique du Pérou, {name} rejoint la mer dans une réserve nationale de plages de sable rouge, de lions de mer et des îles Ballestas, riches en faune.",
     es: "En la costa desértica del Perú, {name} se encuentra con el mar en una reserva nacional de playas de arena roja, lobos marinos y las islas Ballestas, ricas en fauna.",
     it: "Sulla costa desertica del Perù, {name} incontra il mare in una riserva nazionale di spiagge di sabbia rossa, leoni marini e le isole Ballestas, ricche di fauna.",
@@ -16177,7 +16177,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kota-kinabalu": {
     en: "On the coast of Malaysian Borneo, {name} watches famous sunsets over islands and reefs beneath the peak of Mount Kinabalu.",
-    de: "An der Küste von Malaysisch-Borneo blickt {name} auf berühmte Sonnenuntergänge über Inseln und Riffen unterhalb des Gipfels des Kinabalu.",
+    de: "An der Küste von Malaysisch-Borneo blickt {name} auf spektakuläre Sonnenuntergänge über Inseln und Riffen, überragt vom Gipfel des Kinabalu.",
     fr: "Sur la côte du Bornéo malaisien, {name} contemple de célèbres couchers de soleil sur les îles et les récifs, au pied du mont Kinabalu.",
     es: "En la costa del Borneo malayo, {name} contempla célebres puestas de sol sobre islas y arrecifes, a los pies del monte Kinabalu.",
     it: "Sulla costa del Borneo malese, {name} contempla celebri tramonti su isole e barriere coralline, ai piedi del monte Kinabalu.",
@@ -16429,7 +16429,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "dar-es-salaam": {
     en: "On Tanzania's Indian Ocean coast, {name} edges its harbour city with the palm-lined sands of Coco Beach and boats out to Bongoyo Island.",
-    de: "An Tansanias Küste zum Indischen Ozean säumt {name} seine Hafenstadt mit dem palmengesäumten Sand des Coco Beach und Bootstouren zur Insel Bongoyo.",
+    de: "An Tansanias Küste zum Indischen Ozean lockt die Hafenstadt {name} mit dem palmengesäumten Coco Beach und Bootstouren zur Insel Bongoyo.",
     fr: "Sur la côte tanzanienne de l'océan Indien, {name} borde sa ville portuaire du sable planté de palmiers de Coco Beach et embarque vers l'île de Bongoyo.",
     es: "En la costa tanzana del océano Índico, {name} orla su ciudad portuaria con la arena bordeada de palmeras de Coco Beach y zarpa hacia la isla de Bongoyo.",
     it: "Sulla costa tanzaniana dell'Oceano Indiano, {name} orla la sua città portuale con la sabbia costeggiata di palme di Coco Beach e salpa verso l'isola di Bongoyo.",
@@ -16465,7 +16465,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "jeddah": {
     en: "On Saudi Arabia's Red Sea coast, {name} lines a long corniche of sculpture parks and coral reefs beside the gateway city to Mecca.",
-    de: "An Saudi-Arabiens Rotmeerküste säumt {name} eine lange Corniche mit Skulpturenparks und Korallenriffen neben der Torstadt nach Mekka.",
+    de: "An Saudi-Arabiens Rotmeerküste zieht sich durch {name}, die Torstadt nach Mekka, eine lange Corniche mit Skulpturenparks und Korallenriffen.",
     fr: "Sur la côte saoudienne de la mer Rouge, {name} déroule une longue corniche de parcs de sculptures et de récifs coralliens, aux portes de la ville d'accès à La Mecque.",
     es: "En la costa saudí del mar Rojo, {name} despliega una larga cornisa de parques de esculturas y arrecifes de coral, junto a la ciudad de acceso a La Meca.",
     it: "Sulla costa saudita del Mar Rosso, {name} snoda una lunga corniche di parchi di sculture e barriere coralline, accanto alla città d'accesso alla Mecca.",
@@ -16573,7 +16573,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "alexandria": {
     en: "On Egypt's Mediterranean shore, {name} curves a long corniche of city beaches around the harbour of a storied ancient capital.",
-    de: "An Ägyptens Mittelmeerküste schwingt {name} eine lange Corniche aus Stadtstränden um den Hafen einer geschichtsträchtigen antiken Hauptstadt.",
+    de: "An Ägyptens Mittelmeerküste zieht sich in {name} eine lange Corniche aus Stadtstränden um den Hafen der geschichtsträchtigen antiken Hauptstadt.",
     fr: "Sur le littoral méditerranéen de l'Égypte, {name} déploie une longue corniche de plages urbaines autour du port d'une antique capitale chargée d'histoire.",
     es: "En el litoral mediterráneo de Egipto, {name} traza una larga cornisa de playas urbanas en torno al puerto de una legendaria capital antigua.",
     it: "Sul litorale mediterraneo dell'Egitto, {name} disegna una lunga corniche di spiagge cittadine attorno al porto di una leggendaria capitale antica.",
@@ -16753,7 +16753,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "annaba": {
     en: "On Algeria's eastern coast, {name} pairs a green Mediterranean city with the long sandy beaches of the Seybouse plain.",
-    de: "An Algeriens Ostküste verbindet {name} eine grüne Mittelmeerstadt mit den langen Sandstränden der Seybouse-Ebene.",
+    de: "An Algeriens Ostküste öffnet sich die grüne Mittelmeerstadt {name} zu den langen Sandstränden der Seybouse-Ebene.",
     fr: "Sur la côte est de l'Algérie, {name} marie une ville méditerranéenne verdoyante aux longues plages de sable de la plaine de la Seybouse.",
     es: "En la costa este de Argelia, {name} conjuga una verde ciudad mediterránea con las largas playas de arena de la llanura del Seybouse.",
     it: "Sulla costa orientale dell'Algeria, {name} unisce una verde città mediterranea alle lunghe spiagge sabbiose della piana della Seybouse.",
@@ -17077,7 +17077,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ras-al-khaimah": {
     en: "In the northern United Arab Emirates, {name} sets long Persian-Gulf beaches between desert dunes and the Hajar Mountains.",
-    de: "In den nördlichen Vereinigten Arabischen Emiraten legt {name} lange Strände am Persischen Golf zwischen Wüstendünen und das Hadschar-Gebirge.",
+    de: "In den nördlichen Vereinigten Arabischen Emiraten breitet {name} lange Strände am Persischen Golf zwischen Wüstendünen und dem Hadschar-Gebirge aus.",
     fr: "Dans le nord des Émirats arabes unis, {name} déploie de longues plages sur le golfe Persique, entre dunes du désert et monts Hajar.",
     es: "En el norte de los Emiratos Árabes Unidos, {name} despliega largas playas sobre el golfo Pérsico, entre dunas del desierto y los montes Hayar.",
     it: "Nel nord degli Emirati Arabi Uniti, {name} distende lunghe spiagge sul golfo Persico, tra dune del deserto e i monti Hajar.",
@@ -17113,7 +17113,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "doha-katara": {
     en: "On Qatar's coast, {name} sets a crescent of imported golden sand beside the Katara cultural village and Doha's skyline.",
-    de: "An Katars Küste legt {name} eine Sichel aus aufgeschüttetem goldenem Sand neben das Kulturdorf Katara und die Skyline von Doha.",
+    de: "An Katars Küste breitet {name} einen halbmondförmigen Streifen aufgeschütteten goldenen Sands neben dem Kulturdorf Katara und der Skyline von Doha aus.",
     fr: "Sur la côte du Qatar, {name} déploie un croissant de sable doré rapporté, aux abords du village culturel de Katara et de la skyline de Doha.",
     es: "En la costa de Catar, {name} traza una media luna de arena dorada importada, junto al pueblo cultural de Katara y el skyline de Doha.",
     it: "Sulla costa del Qatar, {name} disegna una mezzaluna di sabbia dorata importata, accanto al villaggio culturale di Katara e allo skyline di Doha.",
@@ -17221,7 +17221,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "maracas-bay": {
     en: "Over the mountains from Port of Spain, {name} is Trinidad's favourite beach, backed by rainforest and famous for its 'bake and shark'.",
-    de: "Jenseits der Berge von Port of Spain ist {name} Trinidads Lieblingsstrand, von Regenwald gesäumt und berühmt für sein „Bake and Shark“.",
+    de: "Jenseits der Berge von Port of Spain ist {name} Trinidads Lieblingsstrand, von Regenwald gesäumt und geliebt für sein „Bake and Shark“.",
     fr: "De l'autre côté des montagnes de Port of Spain, {name} est la plage préférée de Trinité, adossée à la forêt tropicale et célèbre pour son « bake and shark ».",
     es: "Al otro lado de las montañas desde Port of Spain, {name} es la playa favorita de Trinidad, respaldada por la selva y famosa por su «bake and shark».",
     it: "Oltre le montagne di Port of Spain, {name} è la spiaggia prediletta di Trinidad, incorniciata dalla foresta pluviale e celebre per il suo «bake and shark».",
@@ -17257,7 +17257,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "grand-anse": {
     en: "On Grenada's south-west coast, {name} sweeps two miles of pale sand and calm water within sight of the capital, St George's.",
-    de: "An Grenadas Südwestküste schwingt {name} über drei Kilometer hellen Sands und ruhigen Wassers in Sichtweite der Hauptstadt St. George's.",
+    de: "An Grenadas Südwestküste zieht sich {name} über drei Kilometer hellen Sands und ruhigen Wassers in Sichtweite der Hauptstadt St. George's.",
     fr: "Sur la côte sud-ouest de la Grenade, {name} déroule trois kilomètres de sable clair et d'eau calme en vue de la capitale, St George's.",
     es: "En la costa suroeste de Granada, {name} despliega tres kilómetros de arena clara y aguas tranquilas a la vista de la capital, St George's.",
     it: "Sulla costa sud-occidentale di Grenada, {name} distende tre chilometri di sabbia chiara e acque calme in vista della capitale, St George's.",
@@ -17293,7 +17293,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "les-salines": {
     en: "At Martinique's southern tip, {name} is the island's most beloved beach, a coconut-fringed arc of white sand on the Caribbean.",
-    de: "An Martiniques Südspitze ist {name} der beliebteste Strand der Insel – ein von Kokospalmen gesäumter Bogen weißen Sands an der Karibik.",
+    de: "Als beliebtester Strand Martiniques säumt {name} an der Südspitze der Insel einen kokospalmenbestandenen Streifen weißen Karibiksands.",
     fr: "À la pointe sud de la Martinique, {name} est la plage la plus aimée de l'île, un arc de sable blanc bordé de cocotiers sur la mer des Caraïbes.",
     es: "En el extremo sur de Martinica, {name} es la playa más querida de la isla, un arco de arena blanca orlado de cocoteros junto al Caribe.",
     it: "All'estremità meridionale della Martinica, {name} è la spiaggia più amata dell'isola, un arco di sabbia bianca orlato di palme da cocco sui Caraibi.",
@@ -17509,7 +17509,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "st-thomas-magens-bay": {
     en: "On St Thomas in the US Virgin Islands, {name} curves a mile-long heart-shaped bay of calm, palm-backed sand.",
-    de: "Auf St. Thomas in den Amerikanischen Jungferninseln schwingt {name} eine anderthalb Kilometer lange, herzförmige Bucht aus ruhigem, palmengesäumtem Sand.",
+    de: "Eine anderthalb Kilometer lange, herzförmige Bucht aus ruhigem, palmengesäumtem Sand macht {name} auf St. Thomas in den Amerikanischen Jungferninseln aus.",
     fr: "Sur Saint Thomas, dans les îles Vierges américaines, {name} dessine une baie en forme de cœur d'un kilomètre et demi, au sable paisible adossé aux palmiers.",
     es: "En Saint Thomas, en las Islas Vírgenes de EE. UU., {name} traza una bahía en forma de corazón de kilómetro y medio, de arena tranquila respaldada por palmeras.",
     it: "A Saint Thomas, nelle Isole Vergini americane, {name} disegna una baia a forma di cuore lunga un chilometro e mezzo, dalla sabbia tranquilla protetta dalle palme.",
@@ -17545,7 +17545,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tortola": {
     en: "The largest British Virgin Island, {name} lines its north shore with palm-fringed crescents like Cane Garden Bay.",
-    de: "Als größte Britische Jungferninsel säumt {name} ihre Nordküste mit palmengesäumten Sichelbuchten wie der Cane Garden Bay.",
+    de: "Als größte Britische Jungferninsel reiht {name} entlang ihrer Nordküste sichelförmige Palmenbuchten wie die Cane Garden Bay aneinander.",
     fr: "Plus grande des îles Vierges britanniques, {name} borde sa côte nord de croissants ourlés de palmiers comme la Cane Garden Bay.",
     es: "La mayor de las Islas Vírgenes Británicas, {name} bordea su costa norte con ensenadas en forma de media luna orladas de palmeras, como Cane Garden Bay.",
     it: "La più grande delle Isole Vergini Britanniche, {name} orla la sua costa settentrionale di baie a mezzaluna cinte di palme come Cane Garden Bay.",
@@ -17617,7 +17617,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "la-serena": {
     en: "On Chile's Elqui coast, {name} lines a long Pacific beach beneath a colonial city known for its clear stargazing skies.",
-    de: "An Chiles Elqui-Küste säumt {name} einen langen Pazifikstrand unterhalb einer Kolonialstadt, die für ihren klaren Sternenhimmel bekannt ist.",
+    de: "An Chiles Elqui-Küste säumt {name} einen langen Pazifikstrand unterhalb einer Kolonialstadt, deren klarer Sternenhimmel weltberühmt ist.",
     fr: "Sur la côte de l'Elqui au Chili, {name} borde une longue plage du Pacifique au pied d'une ville coloniale réputée pour la pureté de son ciel étoilé.",
     es: "En la costa chilena de Elqui, {name} bordea una larga playa del Pacífico bajo una ciudad colonial célebre por sus cielos límpidos para observar las estrellas.",
     it: "Sulla costa cilena dell'Elqui, {name} costeggia una lunga spiaggia del Pacifico ai piedi di una città coloniale nota per i cieli limpidi ideali per osservare le stelle.",
@@ -17725,7 +17725,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "andros": {
     en: "The greenest of the Cyclades, {name} pairs neoclassical harbours with sandy bays and springs that feed its walking valleys.",
-    de: "Als grünste der Kykladen verbindet {name} neoklassizistische Häfen mit Sandbuchten und Quellen, die ihre Wandertäler speisen.",
+    de: "Als grünste der Kykladen vereint {name} neoklassizistische Häfen, Sandbuchten und Quellen, die seine Wandertäler speisen.",
     fr: "La plus verte des Cyclades, {name} marie des ports néoclassiques à des baies de sable et à des sources qui abreuvent ses vallées de randonnée.",
     es: "La más verde de las Cícladas, {name} combina puertos neoclásicos con calas de arena y manantiales que riegan sus valles de senderismo.",
     it: "La più verde delle Cicladi, {name} unisce porti neoclassici a baie sabbiose e sorgenti che alimentano le sue valli da trekking.",
@@ -18157,7 +18157,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "roses": {
     en: "At the north end of the Costa Brava, {name} curves a broad bay of sandy beaches beneath a Renaissance citadel.",
-    de: "Am Nordende der Costa Brava schwingt {name} eine weite Bucht mit Sandstränden unterhalb einer Renaissance-Zitadelle.",
+    de: "Am Nordende der Costa Brava breitet {name} eine weite Bucht mit Sandstränden unter einer Renaissance-Zitadelle aus.",
     fr: "À l'extrémité nord de la Costa Brava, {name} dessine une vaste baie aux plages de sable au pied d'une citadelle Renaissance.",
     es: "En el extremo norte de la Costa Brava, {name} traza una amplia bahía de playas de arena al pie de una ciudadela renacentista.",
     it: "All'estremità settentrionale della Costa Brava, {name} disegna un'ampia baia di spiagge sabbiose ai piedi di una cittadella rinascimentale.",
@@ -18301,7 +18301,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "coffs-harbour": {
     en: "On New South Wales's mid-north coast, {name} joins surf beaches to banana country, a marina and the island-dotted Solitary Islands reserve.",
-    de: "An der Mid-North-Küste von New South Wales verbindet {name} Surfstrände mit Bananenland, einem Yachthafen und dem inselgesprenkelten Reservat der Solitary Islands.",
+    de: "An der Mid-North-Küste von New South Wales reihen sich bei {name} Surfstrände, Bananenland, ein Yachthafen und das inselgesprenkelte Reservat der Solitary Islands aneinander.",
     fr: "Sur la côte centre-nord de Nouvelle-Galles du Sud, {name} marie plages de surf et plantations de bananiers, une marina et la réserve insulaire des Solitary Islands.",
     es: "En la costa centro-norte de Nueva Gales del Sur, {name} une playas de surf con campos de bananos, un puerto deportivo y la reserva salpicada de islas de las Solitary Islands.",
     it: "Sulla costa centro-settentrionale del Nuovo Galles del Sud, {name} unisce spiagge da surf, piantagioni di banane, un porto turistico e la riserva punteggiata di isole delle Solitary Islands.",
@@ -18337,7 +18337,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "rottnest-island": {
     en: "Off Perth, {name} is a car-free island of some 60 bays and beaches, famous for its resident quokkas.",
-    de: "Vor Perth ist {name} eine autofreie Insel mit rund 60 Buchten und Stränden, berühmt für ihre heimischen Quokkas.",
+    de: "Vor Perth zählt {name} als autofreie Insel rund 60 Buchten und Strände und ist Heimat der heimischen Quokkas.",
     fr: "Au large de Perth, {name} est une île sans voitures aux quelque 60 baies et plages, célèbre pour ses quokkas résidents.",
     es: "Frente a Perth, {name} es una isla sin coches con unas 60 calas y playas, famosa por sus quokkas autóctonos.",
     it: "Al largo di Perth, {name} è un'isola senz'auto con una sessantina di baie e spiagge, celebre per i suoi quokka residenti.",
@@ -18373,7 +18373,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "wineglass-bay-tasmania": {
     en: "In Tasmania's Freycinet National Park, {name} curves a flawless crescent of white sand between pink granite peaks.",
-    de: "Im Freycinet-Nationalpark Tasmaniens schwingt {name} eine makellose Sichel weißen Sands zwischen rosafarbenen Granitgipfeln.",
+    de: "Im Freycinet-Nationalpark Tasmaniens liegt {name} als makellose Sichel weißen Sands zwischen rosafarbenen Granitgipfeln.",
     fr: "Dans le parc national de Freycinet, en Tasmanie, {name} dessine un croissant parfait de sable blanc entre des pics de granit rose.",
     es: "En el Parque Nacional de Freycinet, en Tasmania, {name} traza una media luna impecable de arena blanca entre picos de granito rosado.",
     it: "Nel Parco Nazionale di Freycinet, in Tasmania, {name} traccia una perfetta mezzaluna di sabbia bianca tra picchi di granito rosa.",
@@ -18481,7 +18481,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kaikoura": {
     en: "On the South Island, {name} sets a rocky peninsula where snow-capped mountains drop almost to a sea rich in whales and dolphins.",
-    de: "Auf der Südinsel legt {name} eine felsige Halbinsel an, wo schneebedeckte Berge fast bis an ein wal- und delfinreiches Meer abfallen.",
+    de: "Auf der Südinsel bildet {name} eine felsige Halbinsel, wo schneebedeckte Berge fast bis an ein wal- und delfinreiches Meer abfallen.",
     fr: "Sur l'île du Sud, {name} occupe une péninsule rocheuse où des montagnes enneigées plongent presque jusqu'à une mer riche en baleines et en dauphins.",
     es: "En la Isla Sur, {name} ocupa una península rocosa donde montañas nevadas se precipitan casi hasta un mar rebosante de ballenas y delfines.",
     it: "Sull'Isola del Sud, {name} sorge su una penisola rocciosa dove montagne innevate scendono quasi fino a un mare ricco di balene e delfini.",
@@ -18697,7 +18697,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tumon-bay": {
     en: "On the Micronesian island of Guam, {name} curves a reef-protected resort beach of calm, clear water along a hotel-lined shore.",
-    de: "Auf der mikronesischen Insel Guam schwingt {name} einen riffgeschützten Resortstrand mit ruhigem, klarem Wasser entlang einer von Hotels gesäumten Küste.",
+    de: "Auf der mikronesischen Insel Guam zieht sich {name} als riffgeschützter Resortstrand mit ruhigem, klarem Wasser entlang einer von Hotels gesäumten Küste.",
     fr: "Sur l'île micronésienne de Guam, {name} déploie une plage balnéaire protégée par un récif, aux eaux calmes et limpides, le long d'un rivage bordé d'hôtels.",
     es: "En la isla micronesia de Guam, {name} despliega una playa turística protegida por un arrecife, de aguas tranquilas y claras, junto a una orilla jalonada de hoteles.",
     it: "Sull'isola micronesiana di Guam, {name} distende una spiaggia turistica protetta dalla barriera, dalle acque calme e cristalline, lungo un litorale costellato di hotel.",
@@ -18877,7 +18877,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "newport-beach": {
     en: "In Orange County, {name} pairs ten miles of Pacific sand with a harbour of a thousand boats and the heavy surf of the Wedge.",
-    de: "In Orange County verbindet {name} rund sechzehn Kilometer Pazifiksand mit einem Hafen für tausend Boote und der schweren Brandung des Wedge.",
+    de: "In Orange County treffen bei {name} rund sechzehn Kilometer Pazifiksand, ein Hafen für tausend Boote und die schwere Brandung des Wedge zusammen.",
     fr: "Dans le comté d'Orange, {name} associe seize kilomètres de sable pacifique à un port de mille bateaux et aux vagues puissantes du Wedge.",
     es: "En el condado de Orange, {name} combina dieciséis kilómetros de arena del Pacífico con un puerto de mil embarcaciones y el fuerte oleaje del Wedge.",
     it: "Nella contea di Orange, {name} unisce sedici chilometri di sabbia del Pacifico a un porto da mille barche e alle onde impetuose del Wedge.",
@@ -18985,7 +18985,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "carmel-by-the-sea": {
     en: "On California's Monterey Peninsula, {name} sets a white-sand crescent below a storybook village at the gateway to Big Sur.",
-    de: "Auf der kalifornischen Monterey-Halbinsel legt {name} eine weiße Sandsichel unterhalb eines märchenhaften Dorfes am Tor zum Big Sur.",
+    de: "Auf der kalifornischen Monterey-Halbinsel breitet {name} am Tor zum Big Sur eine weiße Sandsichel unterhalb eines märchenhaften Dorfes aus.",
     fr: "Sur la péninsule de Monterey, en Californie, {name} déploie un croissant de sable blanc au pied d'un village de conte, aux portes de Big Sur.",
     es: "En la península de Monterey, en California, {name} extiende una media luna de arena blanca al pie de un pueblo de cuento, a las puertas de Big Sur.",
     it: "Sulla penisola di Monterey, in California, {name} distende una mezzaluna di sabbia bianca ai piedi di un villaggio da fiaba, alle porte di Big Sur.",
@@ -19129,7 +19129,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "naples-florida": {
     en: "On Florida's Gulf coast, {name} lines miles of soft white sand with a historic pier and famously golden sunsets.",
-    de: "An Floridas Golfküste säumt {name} kilometerweiten weichen weißen Sand mit einem historischen Pier und berühmt goldenen Sonnenuntergängen.",
+    de: "An Floridas Golfküste säumt {name} kilometerweiten weichen weißen Sand mit einem historischen Pier und golden leuchtenden Sonnenuntergängen.",
     fr: "Sur la côte du Golfe en Floride, {name} aligne des kilomètres de sable blanc et doux, une jetée historique et des couchers de soleil d'un or célèbre.",
     es: "En la costa del Golfo de Florida, {name} alinea kilómetros de suave arena blanca, un embarcadero histórico y atardeceres de un dorado famoso.",
     it: "Sulla costa del Golfo, in Florida, {name} allinea chilometri di soffice sabbia bianca, un molo storico e tramonti di un oro celebre.",
@@ -19165,7 +19165,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cannon-beach-oregon": {
     en: "On the wild Oregon coast, {name} sweeps a broad sandy beach past the towering sea stack of Haystack Rock.",
-    de: "An der wilden Küste Oregons schwingt {name} einen breiten Sandstrand am hoch aufragenden Brandungsfelsen Haystack Rock vorbei.",
+    de: "An der wilden Küste Oregons zieht sich {name} als breiter Sandstrand am hoch aufragenden Brandungsfelsen Haystack Rock vorbei.",
     fr: "Sur la côte sauvage de l'Oregon, {name} déroule une vaste plage de sable qui passe au pied de l'imposant rocher de Haystack Rock.",
     es: "En la agreste costa de Oregón, {name} despliega una amplia playa de arena que pasa al pie del imponente peñón de Haystack Rock.",
     it: "Sulla costa selvaggia dell'Oregon, {name} distende un'ampia spiaggia di sabbia che sfila ai piedi dell'imponente faraglione di Haystack Rock.",
@@ -19525,7 +19525,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "utila": {
     en: "On the Mesoamerican reef, {name} is the smallest Bay Island of Honduras, a budget diving hub famed for whale sharks.",
-    de: "Am Mesoamerikanischen Riff ist {name} die kleinste der honduranischen Islas de la Bahía – ein günstiges Tauchzentrum, berühmt für Walhaie.",
+    de: "Am Mesoamerikanischen Riff ist {name} die kleinste der honduranischen Islas de la Bahía – ein günstiges Tauchzentrum, das Walhaie anzieht.",
     fr: "Sur la barrière mésoaméricaine, {name} est la plus petite des Bay Islands du Honduras, un haut lieu de la plongée à petit prix réputé pour ses requins-baleines.",
     es: "En el arrecife mesoamericano, {name} es la más pequeña de las Bay Islands de Honduras, un asequible centro de buceo célebre por sus tiburones ballena.",
     it: "Sulla barriera mesoamericana, {name} è la più piccola delle Bay Islands dell'Honduras, un centro di immersioni economico famoso per gli squali balena.",
@@ -19885,7 +19885,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "barra-da-tijuca-rio": {
     en: "In western Rio de Janeiro, {name} runs the city's longest beach, an 18-kilometre sweep of open Atlantic surf and high-rises.",
-    de: "Im Westen von Rio de Janeiro zieht sich {name} als längster Strand der Stadt – ein 18 Kilometer langer Bogen offener Atlantikbrandung und Hochhäuser.",
+    de: "Im Westen von Rio de Janeiro zieht sich {name} als längster Strand der Stadt – 18 Kilometer offener Atlantikbrandung entlang von Hochhäusern.",
     fr: "À l'ouest de Rio de Janeiro, {name} déroule la plus longue plage de la ville, un ruban de 18 kilomètres de houle atlantique et de tours modernes.",
     es: "En el oeste de Río de Janeiro, {name} extiende la playa más larga de la ciudad, un arco de 18 kilómetros de oleaje atlántico abierto y rascacielos.",
     it: "Nell'ovest di Rio de Janeiro, {name} distende la spiaggia più lunga della città, un nastro di 18 chilometri di risacca atlantica aperta e grattacieli.",
@@ -19921,7 +19921,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "praia-do-frances": {
     en: "Near Maceió in Alagoas, {name} pairs calm reef-sheltered pools with an open surf stretch on Brazil's north-east coast.",
-    de: "Nahe Maceió in Alagoas verbindet {name} ruhige, riffgeschützte Pools mit einem offenen Surfabschnitt an Brasiliens Nordostküste.",
+    de: "Nahe Maceió in Alagoas liegen bei {name} ruhige, riffgeschützte Pools neben einem offenen Surfabschnitt an Brasiliens Nordostküste.",
     fr: "Près de Maceió, dans l'Alagoas, {name} marie des piscines calmes abritées par le récif à une portion de plage ouverte sur la côte nord-est du Brésil.",
     es: "Cerca de Maceió, en Alagoas, {name} combina tranquilas piscinas resguardadas por el arrecife con un tramo de mar abierto en la costa nordeste de Brasil.",
     it: "Vicino a Maceió, in Alagoas, {name} unisce quiete piscine riparate dalla barriera a un tratto di mare aperto sulla costa nord-orientale del Brasile.",
@@ -19957,7 +19957,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "praia-do-rosa": {
     en: "In Santa Catarina, {name} curves a horseshoe of green hills and golden sand where southern right whales calve each winter.",
-    de: "In Santa Catarina schwingt {name} ein Hufeisen aus grünen Hügeln und goldenem Sand, in dem jeden Winter Südkaper ihre Jungen zur Welt bringen.",
+    de: "In Santa Catarina bildet {name} ein Hufeisen aus grünen Hügeln und goldenem Sand, in dem jeden Winter Südkaper ihre Jungen zur Welt bringen.",
     fr: "Dans le Santa Catarina, {name} dessine un fer à cheval de collines verdoyantes et de sable doré où les baleines franches australes mettent bas chaque hiver.",
     es: "En Santa Catarina, {name} traza una herradura de colinas verdes y arena dorada donde las ballenas francas australes paren cada invierno.",
     it: "In Santa Catarina, {name} disegna un ferro di cavallo di colline verdi e sabbia dorata dove le balene franche australi partoriscono ogni inverno.",
@@ -20065,7 +20065,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "praia-dos-carneiros": {
     en: "In Pernambuco, {name} is famed for a tiny beachside chapel standing on the sand above warm, reef-calmed shallows.",
-    de: "In Pernambuco ist {name} berühmt für eine winzige Strandkapelle, die über warmem, von Riffen beruhigtem Flachwasser auf dem Sand steht.",
+    de: "In Pernambuco kennt man {name} vor allem für eine winzige Strandkapelle, die über warmem, von Riffen beruhigtem Flachwasser auf dem Sand steht.",
     fr: "Dans le Pernambouc, {name} est célèbre pour sa minuscule chapelle plantée sur le sable, au-dessus d'eaux chaudes et peu profondes apaisées par le récif.",
     es: "En Pernambuco, {name} es famosa por una diminuta capilla que se alza sobre la arena, encima de aguas cálidas y someras calmadas por el arrecife.",
     it: "In Pernambuco, {name} è celebre per una minuscola cappella che sorge sulla sabbia, sopra bassi fondali caldi resi tranquilli dalla barriera.",
@@ -20281,7 +20281,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "doctors-cave-beach": {
     en: "In Montego Bay, {name} is Jamaica's famous strip of clear, calm water and white sand along the Hip Strip.",
-    de: "In Montego Bay ist {name} Jamaikas berühmter Streifen aus klarem, ruhigem Wasser und weißem Sand entlang der Hip Strip.",
+    de: "In Montego Bay zieht {name} entlang der Hip Strip einen berühmten Streifen aus klarem, ruhigem Wasser und weißem Sand.",
     fr: "À Montego Bay, {name} est la célèbre bande jamaïcaine d'eau claire et calme et de sable blanc qui longe le Hip Strip.",
     es: "En Montego Bay, {name} es la célebre franja jamaicana de aguas claras y tranquilas y arena blanca que bordea el Hip Strip.",
     it: "A Montego Bay, {name} è la celebre striscia giamaicana di acqua limpida e calma e sabbia bianca lungo la Hip Strip.",
@@ -20353,7 +20353,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "treasure-cay": {
     en: "On Great Abaco, {name} sweeps a famous three-mile arc of powder-white sand along calm, waist-deep turquoise water.",
-    de: "Auf Great Abaco schwingt {name} einen berühmten, fünf Kilometer langen Bogen puderweißen Sands entlang ruhigen, hüfthohen türkisfarbenen Wassers.",
+    de: "Auf Great Abaco zieht sich {name} als fünf Kilometer langer Bogen puderweißen Sands entlang ruhigen, hüfthohen türkisfarbenen Wassers.",
     fr: "Sur Great Abaco, {name} déploie son célèbre arc de près de cinq kilomètres de sable blanc poudreux le long d'une eau turquoise calme, à hauteur de taille.",
     es: "En Great Abaco, {name} despliega su famoso arco de casi cinco kilómetros de arena blanca como el talco junto a aguas turquesas tranquilas hasta la cintura.",
     it: "Su Great Abaco, {name} dispiega il suo celebre arco di quasi cinque chilometri di sabbia bianca e farinosa lungo acque turchesi calme, all'altezza della vita.",
@@ -20389,7 +20389,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bimini": {
     en: "Closest of the Bahamas to Florida, {name} is a slender island pair known for Gulf-Stream fishing, wreck-diving and quiet white beaches.",
-    de: "Als Florida nächstgelegene der Bahamas ist {name} ein schmales Inselpaar, bekannt für Golfstrom-Angeln, Wracktauchen und stille weiße Strände.",
+    de: "Als Florida nächstgelegene der Bahamas ist {name} ein schmales Inselpaar, ein Ziel für Golfstrom-Angeln, Wracktauchen und stille weiße Strände.",
     fr: "Point des Bahamas le plus proche de la Floride, {name} est un mince duo d'îles réputé pour la pêche dans le Gulf Stream, la plongée sur épaves et ses plages blanches et tranquilles.",
     es: "El punto de las Bahamas más cercano a Florida, {name} es un esbelto par de islas célebre por la pesca en la Corriente del Golfo, el buceo en pecios y sus tranquilas playas blancas.",
     it: "Il punto delle Bahamas più vicino alla Florida, {name} è una snella coppia di isole nota per la pesca nella Corrente del Golfo, le immersioni sui relitti e le quiete spiagge bianche.",
@@ -20461,7 +20461,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "tarkarli": {
     en: "On the Konkan coast, {name} is known for unusually clear water, backwater houseboats and scuba diving over nearby reefs.",
-    de: "An der Konkan-Küste ist {name} für ungewöhnlich klares Wasser, Hausboote in den Backwaters und Tauchgänge über nahen Riffen bekannt.",
+    de: "An der Konkan-Küste lockt {name} mit ungewöhnlich klarem Wasser, Hausbooten in den Backwaters und Tauchgängen über nahen Riffen.",
     fr: "Sur la côte du Konkan, {name} est réputée pour ses eaux d'une clarté rare, ses péniches des backwaters et la plongée sous-marine sur les récifs voisins.",
     es: "En la costa de Konkan, {name} destaca por sus aguas insólitamente claras, sus casas flotantes en los backwaters y el buceo sobre los arrecifes cercanos.",
     it: "Sulla costa del Konkan, {name} è nota per le acque insolitamente limpide, le houseboat dei backwater e le immersioni sulle scogliere vicine.",
@@ -20641,7 +20641,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kalpitiya": {
     en: "On Sri Lanka's north-west coast, {name} is a windswept lagoon peninsula famed for kitesurfing and dolphin-watching.",
-    de: "An Sri Lankas Nordwestküste ist {name} eine windumwehte Lagunenhalbinsel, berühmt für Kitesurfen und Delfinbeobachtung.",
+    de: "An Sri Lankas Nordwestküste lockt {name} als windumwehte Lagunenhalbinsel Kitesurfer und Delfinbeobachter.",
     fr: "Sur la côte nord-ouest du Sri Lanka, {name} est une péninsule lagunaire balayée par les vents, célèbre pour le kitesurf et l'observation des dauphins.",
     es: "En la costa noroeste de Sri Lanka, {name} es una península lagunar azotada por el viento, famosa por el kitesurf y el avistamiento de delfines.",
     it: "Sulla costa nord-occidentale dello Sri Lanka, {name} è una penisola lagunare battuta dal vento, famosa per il kitesurf e l'avvistamento dei delfini.",
@@ -20713,7 +20713,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "dickwella": {
     en: "On the south coast, {name} curves the sheltered horseshoe cove of Hiriketiya, a favourite of surfers and yogis.",
-    de: "An der Südküste schwingt {name} die geschützte hufeisenförmige Bucht von Hiriketiya, ein Liebling von Surfern und Yogis.",
+    de: "An der Südküste öffnet sich bei {name} die geschützte hufeisenförmige Bucht von Hiriketiya, ein Liebling von Surfern und Yogis.",
     fr: "Sur la côte sud, {name} dessine la crique abritée en fer à cheval de Hiriketiya, chère aux surfeurs et aux yogis.",
     es: "En la costa sur, {name} dibuja la resguardada cala en herradura de Hiriketiya, predilecta de surfistas y yoguis.",
     it: "Sulla costa meridionale, {name} disegna la riparata insenatura a ferro di cavallo di Hiriketiya, prediletta da surfisti e yogi.",
@@ -20749,7 +20749,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "ahangama": {
     en: "Between Galle and Mirissa, {name} strings a run of reef and beach surf breaks past stilt fishermen and palm-lined sand.",
-    de: "Zwischen Galle und Mirissa reiht {name} eine Folge von Riff- und Strand-Surfbreaks an Stelzenfischern und palmengesäumtem Sand vorbei.",
+    de: "Zwischen Galle und Mirissa reiht {name} Riff- und Strand-Surfbreaks an Stelzenfischern und palmengesäumtem Sand auf.",
     fr: "Entre Galle et Mirissa, {name} aligne une succession de spots de surf sur récif et sur plage, au fil des pêcheurs sur échasses et du sable bordé de palmiers.",
     es: "Entre Galle y Mirissa, {name} alinea una sucesión de olas de surf de arrecife y de playa, entre pescadores en zancos y arena bordeada de palmeras.",
     it: "Tra Galle e Mirissa, {name} allinea una serie di break da surf su reef e su spiaggia, tra pescatori sui trampoli e sabbia orlata di palme.",
@@ -20821,7 +20821,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "koh-mak": {
     en: "In the eastern gulf, {name} is a peaceful, low-key island of coconut plantations and calm palm-lined bays.",
-    de: "Im östlichen Golf ist {name} eine friedliche, ruhige Insel aus Kokosplantagen und stillen, palmengesäumten Buchten.",
+    de: "Im östlichen Golf ist {name} eine stille Insel aus Kokosplantagen und palmengesäumten Buchten.",
     fr: "Dans le golfe oriental, {name} est une île paisible et discrète, faite de plantations de cocotiers et de baies calmes bordées de palmiers.",
     es: "En el golfo oriental, {name} es una isla apacible y discreta, de plantaciones de cocoteros y bahías serenas bordeadas de palmeras.",
     it: "Nel golfo orientale, {name} è un'isola tranquilla e riservata, fatta di piantagioni di cocco e baie quiete orlate di palme.",
@@ -20893,7 +20893,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "bali-jimbaran": {
     en: "On Bali's southern bay, {name} pairs a calm sweep of golden sand with grilled-seafood dinners under the sunset.",
-    de: "An Balis südlicher Bucht verbindet {name} einen ruhigen Bogen goldenen Sands mit Grillfisch-Dinnern im Sonnenuntergang.",
+    de: "Grillfisch im Sonnenuntergang und ein ruhiger Bogen goldenen Sands prägen {name} an Balis südlicher Bucht.",
     fr: "Sur la baie sud de Bali, {name} marie une paisible courbe de sable doré aux dîners de fruits de mer grillés au coucher du soleil.",
     es: "En la bahía sur de Bali, {name} combina una serena curva de arena dorada con cenas de marisco a la parrilla bajo la puesta de sol.",
     it: "Sulla baia meridionale di Bali, {name} unisce una serena mezzaluna di sabbia dorata alle cene di pesce alla griglia sotto il tramonto.",
@@ -21037,7 +21037,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "belitung": {
     en: "In the Java Sea, {name} is famed for beaches strewn with giant granite boulders above pale sand and clear water.",
-    de: "In der Javasee ist {name} für Strände berühmt, die riesige Granitfelsen über hellem Sand und klarem Wasser übersäen.",
+    de: "Riesige Granitfelsen über hellem Sand und klarem Wasser prägen die Strände von {name} in der Javasee.",
     fr: "Dans la mer de Java, {name} est réputée pour ses plages parsemées d'énormes blocs de granit dressés au-dessus d'un sable clair et d'une eau limpide.",
     es: "En el mar de Java, {name} es célebre por sus playas sembradas de enormes rocas de granito sobre arena pálida y aguas cristalinas.",
     it: "Nel mar di Giava, {name} è celebre per le spiagge disseminate di giganteschi massi di granito che si ergono su sabbia chiara e acque limpide.",
@@ -21109,7 +21109,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "sumba-nihiwatu": {
     en: "On the wild island of Sumba, {name} pairs a private-feeling stretch of surf sand with cliffs, savanna and a famous left break.",
-    de: "Auf der wilden Insel Sumba verbindet {name} einen privat anmutenden Surfstrand mit Klippen, Savanne und einer berühmten Linkswelle.",
+    de: "Auf der wilden Insel Sumba reiht {name} einen privat anmutenden Surfstrand an Klippen, Savanne und eine berühmte Linkswelle.",
     fr: "Sur l'île sauvage de Sumba, {name} associe une plage de surf aux allures de crique privée à des falaises, une savane et une célèbre vague gauche.",
     es: "En la salvaje isla de Sumba, {name} combina un tramo de arena surfera con aire de playa privada con acantilados, sabana y una famosa ola izquierda.",
     it: "Sulla selvaggia isola di Sumba, {name} unisce un tratto di sabbia da surf dall'aria privata a scogliere, savana e una celebre onda sinistra.",
@@ -21145,7 +21145,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "lombok-tanjung-aan": {
     en: "On Lombok's south coast, {name} curves a horseshoe bay of peppercorn-textured sand between two green headlands.",
-    de: "An Lomboks Südküste schwingt {name} eine hufeisenförmige Bucht aus pfefferkorn-artigem Sand zwischen zwei grünen Landzungen.",
+    de: "An Lomboks Südküste liegt {name} als hufeisenförmige Bucht aus pfefferkorn-artigem Sand zwischen zwei grünen Landzungen.",
     fr: "Sur la côte sud de Lombok, {name} dessine une baie en fer à cheval au sable granuleux comme des grains de poivre, entre deux promontoires verdoyants.",
     es: "En la costa sur de Lombok, {name} traza una bahía en forma de herradura, de arena con textura de granos de pimienta, entre dos verdes promontorios.",
     it: "Sulla costa meridionale di Lombok, {name} disegna una baia a ferro di cavallo, con sabbia granulosa come grani di pepe, tra due verdi promontori.",
@@ -21181,7 +21181,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "malapascua": {
     en: "Off northern Cebu, {name} is a tiny island of white beaches best known for daily dives with thresher sharks.",
-    de: "Vor Nord-Cebu ist {name} eine winzige Insel mit weißen Stränden, vor allem bekannt für tägliche Tauchgänge mit Fuchshaien.",
+    de: "Winzig und weißstrandig, ist {name} vor Nord-Cebu vor allem für tägliche Tauchgänge mit Fuchshaien bekannt.",
     fr: "Au large du nord de Cebu, {name} est une minuscule île aux plages blanches, célèbre pour ses plongées quotidiennes avec les requins-renards.",
     es: "Frente al norte de Cebú, {name} es una diminuta isla de playas blancas, famosa por sus inmersiones diarias con tiburones zorro.",
     it: "Al largo del nord di Cebu, {name} è una minuscola isola dalle spiagge bianche, nota per le immersioni quotidiane con gli squali volpe.",
@@ -21577,7 +21577,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "enoshima": {
     en: "An hour from Tokyo, {name} joins a shrine-topped tidal island to the Shonan coast's beaches by a long causeway bridge.",
-    de: "Eine Stunde von Tokio entfernt verbindet {name} eine von einem Schrein gekrönte Gezeiteninsel über eine lange Dammbrücke mit den Stränden der Shonan-Küste.",
+    de: "Eine Stunde von Tokio entfernt erhebt sich {name} als schreingekrönte Gezeiteninsel, die eine lange Dammbrücke mit den Stränden der Shonan-Küste verknüpft.",
     fr: "À une heure de Tokyo, {name} relie une île à marée coiffée d'un sanctuaire aux plages de la côte de Shonan par un long pont-digue.",
     es: "A una hora de Tokio, {name} une una isla mareal coronada por un santuario con las playas de la costa de Shonan mediante un largo puente sobre un dique.",
     it: "A un'ora da Tokyo, {name} collega un'isola di marea sormontata da un santuario alle spiagge della costa di Shonan tramite un lungo ponte su diga.",
@@ -21613,7 +21613,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "beihai": {
     en: "On China's Guangxi coast, {name} is known for Silver Beach, a broad stretch of fine white sand on the Gulf of Tonkin.",
-    de: "An Chinas Guangxi-Küste ist {name} für den Silberstrand bekannt, einen breiten Abschnitt feinen weißen Sands am Golf von Tonkin.",
+    de: "An Chinas Guangxi-Küste rühmt sich {name} des Silberstrands, eines breiten Abschnitts feinen weißen Sands am Golf von Tonkin.",
     fr: "Sur la côte du Guangxi, en Chine, {name} est réputée pour Silver Beach, une vaste étendue de sable blanc et fin ouverte sur le golfe du Tonkin.",
     es: "En la costa china de Guangxi, {name} es célebre por Silver Beach, una amplia franja de fina arena blanca asomada al golfo de Tonkín.",
     it: "Sulla costa cinese del Guangxi, {name} è nota per Silver Beach, un'ampia distesa di sabbia bianca e fine affacciata sul golfo del Tonchino.",
@@ -21829,7 +21829,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "fakarava": {
     en: "In French Polynesia's Tuamotus, {name} rings a vast lagoon inside a UNESCO biosphere, famed for wall dives through its shark-filled passes.",
-    de: "In den Tuamotus Französisch-Polynesiens umschließt {name} eine riesige Lagune in einem UNESCO-Biosphärenreservat, berühmt für Wandtauchgänge durch ihre haireichen Pässe.",
+    de: "In den Tuamotus Französisch-Polynesiens umschließt {name} eine riesige Lagune in einem UNESCO-Biosphärenreservat, deren haireiche Pässe zu Wandtauchgängen einladen.",
     fr: "Dans les Tuamotu de Polynésie française, {name} enserre un vaste lagon au cœur d'une réserve de biosphère de l'UNESCO, célèbre pour ses plongées dérivantes dans des passes peuplées de requins.",
     es: "En las Tuamotu de la Polinesia Francesa, {name} ciñe una vasta laguna dentro de una reserva de la biosfera de la UNESCO, famosa por sus inmersiones en paredes a través de pasos llenos de tiburones.",
     it: "Nelle Tuamotu della Polinesia francese, {name} cinge un'immensa laguna dentro una riserva della biosfera UNESCO, celebre per le immersioni lungo pareti nei passaggi gremiti di squali.",
@@ -22189,7 +22189,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "elbow-beach": {
     en: "On Bermuda's south shore, {name} curves a long crescent of pale pink sand and reef-calmed turquoise water.",
-    de: "An Bermudas Südküste schwingt {name} eine lange Sichel aus blassrosa Sand und riffberuhigtem türkisfarbenem Wasser.",
+    de: "An Bermudas Südküste zieht sich {name} als lange Sichel aus blassrosa Sand und riffberuhigtem türkisfarbenem Wasser.",
     fr: "Sur la côte sud des Bermudes, {name} dessine un long croissant de sable rose pâle et d'eau turquoise apaisée par les récifs.",
     es: "En la costa sur de Bermudas, {name} traza una larga media luna de arena rosa pálido y aguas turquesas serenadas por los arrecifes.",
     it: "Sulla costa meridionale delle Bermuda, {name} traccia una lunga mezzaluna di sabbia rosa pallido e acque turchesi rese calme dalle barriere.",
@@ -22225,7 +22225,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "warwick-long-bay": {
     en: "On Bermuda's south shore, {name} runs the island's longest beach, a windswept sweep of pink sand and offshore coral heads.",
-    de: "An Bermudas Südküste zieht sich {name} als längster Strand der Insel – ein windumwehter Bogen rosa Sands mit vorgelagerten Korallenköpfen.",
+    de: "Als längster Strand der Insel zieht sich {name} an Bermudas Südküste – ein windumwehter Bogen rosa Sands mit vorgelagerten Korallenköpfen.",
     fr: "Sur la côte sud des Bermudes, {name} déroule la plus longue plage de l'île, un ruban de sable rose balayé par le vent face aux têtes de corail du large.",
     es: "En la costa sur de Bermudas, {name} despliega la playa más larga de la isla, un arco de arena rosa azotado por el viento frente a cabezas de coral mar adentro.",
     it: "Sulla costa meridionale delle Bermuda, {name} srotola la spiaggia più lunga dell'isola, un arco di sabbia rosa spazzato dal vento davanti a teste coralline al largo.",
@@ -22333,7 +22333,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "starfish-point": {
     en: "On Grand Cayman's North Side, {name} is a shallow, calm shore known for the red starfish dotting its clear turquoise flats.",
-    de: "An der Nordseite von Grand Cayman ist {name} ein flaches, ruhiges Ufer, bekannt für die roten Seesterne auf seinen klaren, türkisfarbenen Untiefen.",
+    de: "An der Nordseite von Grand Cayman ist {name} ein flaches, ruhiges Ufer voller roter Seesterne in klaren, türkisfarbenen Untiefen.",
     fr: "Sur le North Side de Grand Cayman, {name} est un rivage calme et peu profond, réputé pour les étoiles de mer rouges qui parsèment ses hauts-fonds turquoise.",
     es: "En el North Side de Grand Cayman, {name} es una orilla tranquila y poco profunda, célebre por las estrellas de mar rojas que salpican sus bajíos turquesas.",
     it: "Sul North Side di Grand Cayman, {name} è una riva calma e poco profonda, nota per le stelle marine rosse che punteggiano i suoi bassi fondali turchesi.",
@@ -22405,7 +22405,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "cane-garden-bay": {
     en: "On Tortola's north shore, {name} curves a palm-lined crescent of calm sand ringed by green hills and beach bars.",
-    de: "An Tortolas Nordküste schwingt {name} eine palmengesäumte Sichel aus ruhigem Sand, umgeben von grünen Hügeln und Strandbars.",
+    de: "An Tortolas Nordküste liegt {name} als palmengesäumte Sichel aus ruhigem Sand zwischen grünen Hügeln und Strandbars.",
     fr: "Sur la côte nord de Tortola, {name} dessine un croissant bordé de palmiers, au sable paisible cerné de collines verdoyantes et de bars de plage.",
     es: "En la costa norte de Tortola, {name} traza una media luna orlada de palmeras, de arena serena rodeada de colinas verdes y chiringuitos.",
     it: "Sulla costa settentrionale di Tortola, {name} traccia una mezzaluna orlata di palme, dalla sabbia tranquilla cinta da colline verdi e beach bar.",
@@ -22693,7 +22693,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "grote-knip-playa-kenepa": {
     en: "On Curaçao's north-west coast, {name} curves a cliff-framed bay of powder sand and vivid turquoise water made for jumping in.",
-    de: "An Curaçaos Nordwestküste schwingt {name} eine klippengerahmte Bucht aus Puderzuckersand und leuchtend türkisfarbenem Wasser, wie geschaffen zum Hineinspringen.",
+    de: "{name} liegt zwischen Kalksteinfelsen an Curaçaos Nordwestküste. Heller Sand und klares türkisfarbenes Wasser machen die geschützte Bucht zu einem der bekanntesten Strände der Insel.",
     fr: "Sur la côte nord-ouest de Curaçao, {name} dessine une baie encadrée de falaises, faite de sable poudreux et d'une eau turquoise éclatante où l'on plonge sans hésiter.",
     es: "En la costa noroeste de Curaçao, {name} traza una bahía flanqueada por acantilados, de arena fina y agua turquesa vibrante hecha para lanzarse de cabeza.",
     it: "Sulla costa nord-occidentale di Curaçao, {name} disegna una baia incorniciata da scogliere, di sabbia finissima e acqua turchese sgargiante, fatta apposta per tuffarcisi.",
@@ -22729,7 +22729,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "playa-porto-mari": {
     en: "On Curaçao's south-west coast, {name} is a calm beach known for a double coral reef and resident wild pigs on the sand.",
-    de: "An Curaçaos Südwestküste ist {name} ein ruhiger Strand, bekannt für ein doppeltes Korallenriff und die freilaufenden Wildschweine am Sand.",
+    de: "An Curaçaos Südwestküste ist {name} ein ruhiger Strand mit doppeltem Korallenriff und freilaufenden Wildschweinen am Sand.",
     fr: "Sur la côte sud-ouest de Curaçao, {name} est une plage paisible réputée pour son double récif corallien et les cochons sauvages qui déambulent sur le sable.",
     es: "En la costa suroeste de Curaçao, {name} es una playa apacible célebre por su doble arrecife de coral y los cerdos salvajes que rondan por la arena.",
     it: "Sulla costa sud-occidentale di Curaçao, {name} è una spiaggia tranquilla nota per il doppio reef corallino e i maiali selvatici che gironzolano sulla sabbia.",
@@ -23125,7 +23125,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "siesta-key": {
     en: "On Florida's Gulf coast, {name} is famed for beaches of quartz sand so fine and white it stays cool underfoot even at midday.",
-    de: "An Floridas Golfküste ist {name} für Strände aus Quarzsand berühmt, der so fein und weiß ist, dass er selbst mittags unter den Füßen kühl bleibt.",
+    de: "An Floridas Golfküste besteht {name} aus so feinem weißem Quarzsand, dass er selbst mittags unter den Füßen kühl bleibt.",
     fr: "Sur la côte du Golfe en Floride, {name} doit sa renommée à ses plages de sable quartzeux, si fin et si blanc qu'il reste frais sous les pieds même en plein midi.",
     es: "En la costa del Golfo de Florida, {name} es célebre por sus playas de arena de cuarzo tan fina y blanca que se mantiene fresca bajo los pies incluso al mediodía.",
     it: "Sulla costa del Golfo, in Florida, {name} è celebre per le spiagge di sabbia quarzosa così fine e bianca da restare fresca sotto i piedi anche a mezzogiorno.",
@@ -23197,7 +23197,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "poipu-kauai": {
     en: "On Kauai's sunny south shore, {name} pairs calm swimming coves with reefs where sea turtles and monk seals bask.",
-    de: "An Kauais sonniger Südküste verbindet {name} ruhige Badebuchten mit Riffen, an denen sich Meeresschildkröten und Mönchsrobben sonnen.",
+    de: "An Kauais sonniger Südküste reiht {name} ruhige Badebuchten an Riffe, auf denen sich Meeresschildkröten und Mönchsrobben sonnen.",
     fr: "Sur la côte sud ensoleillée de Kauai, {name} marie des criques de baignade paisibles à des récifs où lézardent tortues de mer et phoques moines.",
     es: "En la soleada costa sur de Kauai, {name} combina apacibles calas de baño con arrecifes donde toman el sol tortugas marinas y focas monje.",
     it: "Sulla soleggiata costa meridionale di Kauai, {name} unisce tranquille insenature balneari a scogliere dove si crogiolano tartarughe marine e foche monache.",
@@ -23665,7 +23665,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "kolobrzeg": {
     en: "On Poland's Baltic coast, {name} pairs a broad sandy beach and a long pier with a historic spa town of brine springs and parks.",
-    de: "An Polens Ostseeküste verbindet {name} einen breiten Sandstrand und eine lange Seebrücke mit einem historischen Kurort aus Solequellen und Parks.",
+    de: "An Polens Ostseeküste liegt {name}, ein historischer Kurort aus Solequellen und Parks, hinter einem breiten Sandstrand und einer langen Seebrücke.",
     fr: "Sur la côte baltique de la Pologne, {name} marie une large plage de sable et une longue jetée à une ville thermale historique aux sources salées et aux parcs verdoyants.",
     es: "En la costa báltica de Polonia, {name} combina una amplia playa de arena y un largo espigón con una histórica ciudad balneario de manantiales salinos y parques.",
     it: "Sulla costa baltica della Polonia, {name} unisce un'ampia spiaggia di sabbia e un lungo pontile a una storica cittadina termale di sorgenti salse e parchi.",
@@ -24025,7 +24025,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "baska-krk": {
     en: "On the island of Krk, {name} curves the long pebble sweep of Vela Plaža beneath bare limestone mountains.",
-    de: "Auf der Insel Krk schwingt {name} den langen Kieselbogen der Vela Plaža unterhalb kahler Kalksteinberge.",
+    de: "Auf der Insel Krk zieht sich {name} als langer Kieselstrand, die Vela Plaža, unterhalb kahler Kalksteinberge.",
     fr: "Sur l'île de Krk, {name} dessine le long arc de galets de Vela Plaža au pied de montagnes calcaires dénudées.",
     es: "En la isla de Krk, {name} traza la larga curva de guijarros de Vela Plaža al pie de desnudas montañas calizas.",
     it: "Sull'isola di Krk, {name} disegna la lunga curva di ciottoli di Vela Plaža ai piedi di spoglie montagne calcaree.",
