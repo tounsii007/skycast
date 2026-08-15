@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getNowcastCached } from "@/lib/seo/nowcast-cached";
 import { hasNowcastData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(city).replace("/weather/", "/rain-nowcast/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getNowcastCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasNowcastData(data));
+  const robots = cityDataRobotsLang(city, hasNowcastData(data), lang);
   return {
     robots,
     title,

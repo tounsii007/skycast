@@ -29,6 +29,16 @@ describe("shouldShowAds — fail-closed ad gate", () => {
     expect(shouldShowAds({})).toBe(true);
   });
 
+  it("THIN-CONTENT: a page passing adsAllowed:false never shows ads, even fully configured", async () => {
+    const { shouldShowAds } = await load(FULL);
+    // The thin long-tail gate (AdSense low-value-content policy).
+    expect(shouldShowAds({ adsAllowed: false })).toBe(false);
+    expect(shouldShowAds({ adsAllowed: false, format: "banner", pageType: "city-weather" })).toBe(false);
+    // undefined / true are unaffected (strong pages keep ads).
+    expect(shouldShowAds({ adsAllowed: true, format: "banner" })).toBe(true);
+    expect(shouldShowAds({ format: "banner" })).toBe(true);
+  });
+
   it("is off when the master switch is not the trimmed literal \"true\"", async () => {
     for (const v of ["false", "1", "yes", "TRUE", "", "on"]) {
       const { shouldShowAds } = await load({ ...FULL, NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED: v });

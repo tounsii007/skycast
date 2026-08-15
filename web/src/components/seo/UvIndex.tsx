@@ -7,7 +7,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getUvCached } from "@/lib/seo/uv-cached";
 import { hasUvData } from "@/lib/seo/data-quality";
@@ -21,6 +21,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -100,7 +101,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
 
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
@@ -130,6 +131,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   ]);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -308,6 +310,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }
 

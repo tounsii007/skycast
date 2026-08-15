@@ -492,10 +492,12 @@ export async function curatedComparePairs(): Promise<string[]> {
   return curatedCache;
 }
 
-// The candidate set is intentionally modest, and one hard budget controls both sitemap
-// membership and page-level indexability. Pairs outside this corpus remain usable in the app
-// but receive noindex,follow and cannot silently grow a combinatorial search footprint.
-export const COMPARE_PAIR_INDEX_BUDGET = 20_000;
+// One hard budget controls both sitemap membership and page-level indexability. Pairs outside
+// this corpus remain usable in the app but receive noindex,follow and cannot silently grow a
+// combinatorial search footprint. Raised 20k→30k so the intent pools (nomad/sun-belt/honeymoon/
+// city-break) fit ALONGSIDE the country×destination crosses instead of being squeezed out — all
+// are genuine-intent pairs, not the thin cross-list explosion we deliberately do NOT emit.
+export const COMPARE_PAIR_INDEX_BUDGET = 30_000;
 let sitemapCache: string[] | null = null;
 let indexablePairSet: Set<string> | null = null;
 export async function sitemapComparePairs(): Promise<string[]> {
@@ -521,4 +523,82 @@ export async function isIndexableComparePair(slug: string): Promise<boolean> {
     indexablePairSet = new Set([...(await sitemapComparePairs()), ...(await curatedComparePairs())]);
   }
   return indexablePairSet.has(slug);
+}
+
+// slug → all curated (indexable) partner slugs it's compared against. Built once from the
+// budget-capped curated corpus, so every partner link points at an INDEXABLE compare page.
+let partnerIndex: Map<string, string[]> | null = null;
+async function comparePartnerIndex(): Promise<Map<string, string[]>> {
+  if (partnerIndex) return partnerIndex;
+  const m = new Map<string, string[]>();
+  const push = (k: string, v: string) => {
+    const arr = m.get(k);
+    if (arr) arr.push(v);
+    else m.set(k, [v]);
+  };
+  for (const pair of await curatedComparePairs()) {
+    const i = pair.indexOf("-vs-");
+    if (i < 0) continue;
+    push(pair.slice(0, i), pair.slice(i + 4));
+    push(pair.slice(i + 4), pair.slice(0, i));
+  }
+  partnerIndex = m;
+  return m;
+}
+
+/** Up to `limit` INDEXABLE compare pairs involving `slug`, as {pair, partner}. `seed` rotates
+ *  the window so successive ISR renders surface DIFFERENT partners → internal links keep
+ *  changing and Google discovers more of the corpus over time. Empty if the city has none. */
+export async function comparePartnersOf(
+  slug: string,
+  limit = 10,
+  seed = 0,
+): Promise<Array<{ pair: string; partner: string }>> {
+  if (!slug) return [];
+  const partners = (await comparePartnerIndex()).get(slug);
+  if (!partners || partners.length === 0) return [];
+  const n = partners.length;
+  const start = n > limit ? ((seed % n) + n) % n : 0;
+  const out: Array<{ pair: string; partner: string }> = [];
+  for (let k = 0; k < Math.min(limit, n); k++) {
+    const p = partners[(start + k) % n];
+    out.push({ pair: comparePairSlug(slug, p), partner: p });
+  }
+  return out;
+}
+
+// Indexable holiday DESTINATION×DESTINATION comparison pairs ("Ibiza vs Mallorca") — the curated
+// pairs where BOTH sides are resort/island destinations. Built once from the budget-capped set.
+let holidayPairsCache: string[] | null = null;
+async function holidayComparePairs(): Promise<string[]> {
+  if (holidayPairsCache) return holidayPairsCache;
+  const dest = new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]);
+  const out: string[] = [];
+  for (const pair of await curatedComparePairs()) {
+    const i = pair.indexOf("-vs-");
+    if (i < 0) continue;
+    if (dest.has(pair.slice(0, i)) && dest.has(pair.slice(i + 4))) out.push(pair);
+  }
+  holidayPairsCache = out;
+  return out;
+}
+
+/** A rotating window of `limit` INDEXABLE holiday destination-vs-destination compare pairs.
+ *  `seed` rotates it per ISR bucket so the "Urlaubsvergleiche" strip changes over time and
+ *  Google keeps discovering more of the holiday corpus. Used on compare + beach/destination pages. */
+export async function topHolidayComparePairs(
+  limit = 12,
+  seed = 0,
+): Promise<Array<{ pair: string; a: string; b: string }>> {
+  const pairs = await holidayComparePairs();
+  if (pairs.length === 0) return [];
+  const n = pairs.length;
+  const start = n > limit ? ((seed % n) + n) % n : 0;
+  const out: Array<{ pair: string; a: string; b: string }> = [];
+  for (let k = 0; k < Math.min(limit, n); k++) {
+    const pair = pairs[(start + k) % n];
+    const i = pair.indexOf("-vs-");
+    out.push({ pair, a: pair.slice(0, i), b: pair.slice(i + 4) });
+  }
+  return out;
 }

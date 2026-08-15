@@ -14,6 +14,7 @@ import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { trailLd, placeLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 const fmtWhen = (iso: string, lang: string): string => {
@@ -98,6 +99,7 @@ export function ClimateChangeShell({
   const p = langPrefix(lang);
   const when = computedAt ? fmtWhen(computedAt, lang) : "";
   return (
+    <AdsAllowedProvider value={indexable}>
     <div className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -171,5 +173,6 @@ export function ClimateChangeShell({
         {fmt(d.footer.sources, { models: modelCount })}{when ? ` · ${fmt(d.footer.computed, { when })}` : ""}.
       </p>
     </div>
+    </AdsAllowedProvider>
   );
 }

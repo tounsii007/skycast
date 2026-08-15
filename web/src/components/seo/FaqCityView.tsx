@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/json
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLoose(slug);
@@ -29,7 +30,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), undefined, "FAQ");
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
-  const robots = cityDataRobots(r.city, hasForecastData(fc));
+  const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
   return {
@@ -80,6 +81,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -113,7 +115,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
             // is indexable, otherwise a sub-threshold faq page just fans Googlebot into 7 more
             // noindex pages per language (citySecondaryIndexable mirrors their cityDataRobots gate).
             { href: `${prefix}${cityPath(city)}`, label: s("linkForecast") },
-            ...(citySecondaryIndexable(city)
+            ...(citySecondaryIndexableLang(city, lang)
               ? [
                   { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
                   { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
@@ -133,5 +135,6 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <AdInArticle />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

@@ -6,7 +6,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
@@ -19,6 +19,7 @@ import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -157,6 +158,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -268,7 +270,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           {/* Pollen sibling shares the 50k gate with this page: link it only where indexable, so a
               sub-threshold (noindex) air-quality page doesn't chain to another noindex page. */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
           )}
         </div>
@@ -290,5 +292,6 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "aqi.source")}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }

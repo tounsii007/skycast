@@ -24,6 +24,8 @@ import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { comparePartnersOf } from "@/lib/seo/compare-pairs";
+import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
@@ -89,6 +91,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+
+  // Internal compare-suggestion links: this city's INDEXABLE curated compare partners, a
+  // rotating window (30-min ISR bucket) so successive renders surface DIFFERENT pairs and
+  // Google keeps discovering more of the compare corpus. Empty for cities with no curated pair
+  // (the section then doesn't render). Un-orphans the compare vertical the same way the
+  // region-hub breadcrumb un-orphaned the region hubs.
+  const cmpLabels = compareSuggestLabels(lang);
+  const cmpSeed = Math.floor(Date.now() / (30 * 60 * 1000));
+  const cmpKey = citySlug(city);
+  let comparePartners = await comparePartnersOf(cmpKey, 8, cmpSeed);
+  if (comparePartners.length === 0 && city.slug && city.slug !== cmpKey) {
+    comparePartners = await comparePartnersOf(city.slug, 8, cmpSeed);
+  }
+  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 
   // "Best weather today" pools — worldwide, Europe and nearby. The three place-pool DB queries are
   // independent, so run them TOGETHER (not in series). Their conditions come from a SINGLE combined
@@ -815,6 +831,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <AdBanner />
 
+        {comparePartners.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
+          <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {comparePartners.map(({ pair, partner }) => (
+              <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                {prettyPlace(partner)}
+              </Link>
+            ))}
+          </div>
+        </section>
+        )}
+
         {nearChips.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
           <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
@@ -1068,6 +1097,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           )}
         </div>
       </section>
+
+      {comparePartners.length > 0 && (
+      <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
+        <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {comparePartners.map(({ pair, partner }) => (
+            <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+              {prettyPlace(partner)}
+            </Link>
+          ))}
+        </div>
+      </section>
+      )}
 
       {nearChips.length > 0 && (
       <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>

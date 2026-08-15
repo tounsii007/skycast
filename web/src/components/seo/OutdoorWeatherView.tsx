@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -18,6 +18,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -45,7 +46,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback), on top
   // of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
-  const robots = cityDataRobots(r.city, hasForecastData(fc));
+  const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   return {
     robots,
     title,
@@ -155,6 +156,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -183,7 +185,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
           {/* air-quality sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
           )}
         </div>
@@ -199,5 +201,6 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

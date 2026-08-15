@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const translated = isFloodTranslated(lang);
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : enUrl;
   const data = await getFloodCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasFloodData(data));
+  const robots = cityDataRobotsLang(city, hasFloodData(data), lang);
   return {
     robots,
     title,

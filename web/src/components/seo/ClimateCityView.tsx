@@ -14,11 +14,12 @@ import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { WarmingStripes } from "@/components/seo/WarmingStripes";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -42,7 +43,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const translated = lang !== "en" && hasClimateCityLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
-  const robots = cityDataRobots(r.city, hasClimateData(clim));
+  const robots = cityDataRobotsLang(r.city, hasClimateData(clim), lang);
   const images = ogCityImage(cityLoc, country, lang, title);
   return {
     title,
@@ -73,7 +74,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const cSlug = citySlug(city);
   // Same-city cross-links (climate/future · best-time-to-visit) share the 50k gate with this page;
   // link them only where indexable so a sub-threshold (noindex) climate page doesn't chain onward.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
 
   // No ERA5 data → graceful fallback (never a 404 on a transient upstream failure).
   if (!clim || !hasClimateData(clim)) {
@@ -172,6 +173,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   ]);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -287,5 +289,6 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <AdMobileBanner />
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{p("climate.city.footer")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }

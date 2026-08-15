@@ -13,6 +13,7 @@ import {
 } from "@/lib/ads/adConfig";
 import { shouldShowAds } from "@/lib/ads/shouldShowAds";
 import { usePremium } from "@/lib/ads/usePremium";
+import { useAdsAllowed } from "@/lib/ads/AdsAllowedContext";
 
 declare global {
   interface Window {
@@ -47,12 +48,13 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
   const meta = AD_FORMAT[format];
   const slot = ADSENSE_SLOTS[meta.slotKey];
   const isPremium = usePremium();
+  const adsAllowed = useAdsAllowed();
   const { code: localeCode } = useLocale();
   const pushed = useRef(false);
   const containerRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
 
-  const live = shouldShowAds({ format, isPremium }) && Boolean(slot);
+  const live = shouldShowAds({ format, isPremium, adsAllowed }) && Boolean(slot);
 
   // LAZY-LOAD: only request the ad once its slot scrolls within ~600px of the viewport.
   // Raises the viewable-impression rate (AdSense rewards viewability with better fill/CPM →
@@ -83,6 +85,10 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
 
   // Premium → no ads, ever.
   if (isPremium) return null;
+
+  // Thin long-tail page → render nothing at all (not even the dev placeholder),
+  // so an ad-free page looks genuinely ad-free while building.
+  if (!adsAllowed) return null;
 
   // Not live → dev placeholder (so the layout is visible while building),
   // nothing at all in production.

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFarmingCached } from "@/lib/seo/farming-cached";
 import { hasFarmingData } from "@/lib/seo/data-quality";
@@ -20,6 +20,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -76,7 +77,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   // Cross-links: this country's other cities' farming-weather pages.
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
@@ -115,6 +116,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const maxFlow = Math.max(1, ...et0Days.map((d) => Math.max(d.et0 ?? 0, d.precipSum ?? 0)));
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -308,5 +310,6 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }

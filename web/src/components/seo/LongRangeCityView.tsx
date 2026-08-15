@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
@@ -20,6 +20,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -52,7 +53,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const enPath = cityPath(city).replace("/weather/", "/long-range-forecast/");
   const translated = lang !== "en" && hasLongRangeLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const robots = cityDataRobots(city, !!lr);
+  const robots = cityDataRobotsLang(city, !!lr, lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
@@ -113,7 +114,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
 
   // Keep only sibling cities whose long-range page is indexable (50k gate); fetch a wider pool
   // first so small countries still fill the strip. Same predicate gates the same-city chips below.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
 
   const faqs = [
@@ -129,6 +130,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   ]);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -203,5 +205,6 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

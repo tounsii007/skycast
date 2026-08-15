@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
@@ -20,6 +20,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
@@ -42,7 +43,7 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   const translated = lang !== "en" && hasHistoryLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
-  const robots = cityDataRobots(city, hasHistoryData(h) || !!year);
+  const robots = cityDataRobotsLang(city, hasHistoryData(h) || !!year, lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
@@ -150,6 +151,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -226,7 +228,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
           )}
         </div>
@@ -237,5 +239,6 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

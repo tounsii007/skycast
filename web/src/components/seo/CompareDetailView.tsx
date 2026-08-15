@@ -6,6 +6,7 @@ import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { comparePairSlug } from "@/lib/slug";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
 import { canonicalCityName, localizedCity } from "@/lib/place-i18n";
@@ -15,7 +16,8 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, topHolidayComparePairs } from "@/lib/seo/compare-pairs";
+import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -195,12 +197,44 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     if (countryCities.length >= 14) break;
   }
 
+  // Ad monetizability mirrors the page's own index decision (compareDetailMetadata):
+  // only the canonical showcase/indexable pair carries ads; the reverse direction,
+  // country-scoped forms and non-curated pairs are noindex → ad-free. Data is known
+  // available here (the !ba||!bb branch returned above).
+  const adBareSlug = comparePairSlug(citySlug(a), citySlug(b));
+  const adIndexedSlug = SHOWCASE_PAIRS.includes(slug)
+    ? slug
+    : SHOWCASE_CANONICAL[adBareSlug] ?? ((await isIndexableComparePair(adBareSlug)) ? adBareSlug : null);
+  const compareIndexable = adIndexedSlug != null && slug === adIndexedSlug;
+
+  // "Urlaubsvergleiche" — a rotating window of indexable holiday destination-vs-destination
+  // comparisons (replaces the retired World Cup 2026 strip). Server-rendered so the rotation is
+  // deterministic per ISR bucket; over successive revalidations it cycles the whole holiday
+  // corpus, feeding Google fresh internal links each crawl.
+  const cmpLabels = compareSuggestLabels(lang);
+  const holidayCmp = await topHolidayComparePairs(14, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (ch) => ch.toUpperCase());
+
   return (
+    <AdsAllowedProvider value={compareIndexable}>
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} />
+      {holidayCmp.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={cmpLabels.holiday}>
+          <h2 className="text-sm font-semibold text-ink">{cmpLabels.holiday}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {holidayCmp.map(({ pair, a: x, b: y }) => (
+              <Link key={pair} href={`${prefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                {prettyPlace(x)} vs {prettyPlace(y)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <FreshnessNote lang={inLanguage} />
     </>
+    </AdsAllowedProvider>
   );
 }

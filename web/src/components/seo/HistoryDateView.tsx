@@ -4,7 +4,7 @@ import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { FaqList } from "@/components/seo/FaqList";
 import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 
 // Emoji per weather kind — a small, script-independent condition glyph for the day chip.
 const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
@@ -44,7 +45,7 @@ export async function historyDateMetadata(city: City, date: string, lang: PageLa
   const translated = lang !== "en" && hasHistoryLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
-  const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobots(city, true);
+  const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobotsLang(city, true, lang);
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
   return {
     title,
@@ -120,6 +121,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   ]);
 
   return (
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
@@ -149,7 +151,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
         <div className="mt-3 flex flex-wrap gap-2">
           {/* history-overview + climate share the 50k gate — link only where indexable; the
               primary forecast (below) stays unconditional (indexable down to pop 2k). */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <>
               <Link href={histPath} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateLink12mo")}</Link>
               <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkClimate")}</Link>
@@ -161,5 +163,6 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
     </div>
+    </AdsAllowedProvider>
   );
 }

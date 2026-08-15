@@ -79,6 +79,50 @@ export function cityDataRobots(
 }
 
 /**
+ * Population floor for the LOCALIZED (non-English) twins of a secondary vertical.
+ *
+ * The English page indexes from 50k (SECONDARY_CITY_MIN_POP), but the 33 machine-
+ * translated twins of a thin small-town vertical have near-zero search demand in
+ * that language for a foreign place. Google crawls all 34 and files the localized
+ * copies under "Crawled – currently not indexed" (measured: ~88% of that bucket is
+ * localized). Requiring a genuinely large place for the localized copy keeps the
+ * big-city localized pages (which can rank in-language) and drops the long tail to
+ * noindex,follow — concentrating crawl budget + link equity on the pages that rank.
+ *
+ * Tunable: lower it to index more localized pages, raise it to prune harder.
+ */
+export const LOCALIZED_SECONDARY_MIN_POP = 500_000;
+
+/**
+ * Language-aware secondary-vertical robots. English is unchanged (the 50k gate, incl.
+ * the admin-seat exemption). A LOCALIZED twin must clear LOCALIZED_SECONDARY_MIN_POP
+ * on a pure population basis — deliberately WITHOUT the admin-seat exemption, because
+ * the crawled-not-indexed tail is dominated by tiny administrative seats (district
+ * capitals) whose localized copies carry no in-language demand. Shadow + data gates
+ * still apply. Feed it the SAME `lang` the page renders in.
+ */
+export function cityDataRobotsLang(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  hasData: boolean,
+  lang: string,
+): Metadata["robots"] {
+  if (lang === "en") return cityDataRobots(city, hasData);
+  const ok =
+    !city.shadowed && Number.isFinite(city.pop) && city.pop >= LOCALIZED_SECONDARY_MIN_POP && hasData;
+  return ok ? undefined : { index: false, follow: true };
+}
+
+/** Boolean mirror of cityDataRobotsLang (data assumed available) — for a page/shell that
+ *  needs to know "is this exact language's page indexable?" to gate internal links + ads,
+ *  staying in lockstep with the robots meta so link-emission never drifts from indexability. */
+export function citySecondaryIndexableLang(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  lang: string,
+): boolean {
+  return cityDataRobotsLang(city, true, lang) === undefined;
+}
+
+/**
  * ── Internal-LINK gate (the mirror image of the robots gate above) ──────────────────────────
  * Whether a per-city SECONDARY vertical page — air-quality · pollen · weather-history · climate
  * (+ heat-risk / future / rainfall-change / temperature-change) · faq · outdoor-weather ·

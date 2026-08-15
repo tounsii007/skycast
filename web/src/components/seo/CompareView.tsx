@@ -8,7 +8,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Trophy, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { useLocale } from "@/lib/i18n";
@@ -66,16 +66,11 @@ const EURO_SUGGESTIONS: Array<[string, string]> = [
   ["Valletta", "MT"], ["Nicosia", "CY"], ["Bratislava", "SK"], ["Ljubljana", "SI"], ["Zagreb", "HR"],
   ["Reykjavik", "IS"], ["Tallinn", "EE"], ["Riga", "LV"], ["Vilnius", "LT"], ["Moscow", "RU"], ["Kyiv", "UA"],
 ];
-// FIFA World Cup 2026 host cities — USA, Canada, Mexico.
-const WC2026_SUGGESTIONS: Array<[string, string]> = [
-  ["New York City", "US"], ["Los Angeles", "US"], ["Miami", "US"], ["Dallas", "US"],
-  ["Atlanta", "US"], ["Seattle", "US"], ["Boston", "US"], ["Houston", "US"], ["Philadelphia", "US"], ["Kansas City", "US"],
-  ["Toronto", "CA"], ["Vancouver", "CA"],
-  ["Mexico City", "MX"], ["Guadalajara", "MX"], ["Monterrey", "MX"],
-];
-// Three section headers, localized via a local table (no app-i18n coverage gate), the same
-// pattern as BestWeatherRanking TITLES. `country` carries a {country} placeholder.
-const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc: string }> = {
+// Two section headers, localized via a local table (no app-i18n coverage gate), the same
+// pattern as BestWeatherRanking TITLES. `country` carries a {country} placeholder. (The former
+// World Cup 2026 host-city strip was removed post-tournament; holiday comparisons — a rotating,
+// evergreen set — now live in a server-rendered "Urlaubsvergleiche" section in CompareDetailView.)
+const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc?: string }> = {
   en: { country: "More cities in {country}", euro: "More European comparisons", wc: "World Cup 2026 host cities" },
   de: { country: "Weitere Städte in {country}", euro: "Weitere Vergleiche in Europa", wc: "WM-Gastgeberstädte 2026" },
   fr: { country: "Plus de villes en {country}", euro: "Autres comparaisons en Europe", wc: "Villes hôtes de la Coupe du monde 2026" },
@@ -409,13 +404,6 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
                 {labels.euro}
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">{EURO_SUGGESTIONS.map(([n, c]) => pill(n, c, true))}</div>
-            </section>
-            <section className="rounded-3xl glass p-5" aria-label={labels.wc}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
-                {labels.wc}
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">{WC2026_SUGGESTIONS.map(([n, c]) => pill(n, c, true))}</div>
             </section>
           </>
         );

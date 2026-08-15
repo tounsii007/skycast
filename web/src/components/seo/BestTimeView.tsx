@@ -23,7 +23,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -34,6 +34,7 @@ import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -102,7 +103,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title);
-  const robots = cityDataRobots(p, hasClimateData(climate));
+  const robots = cityDataRobotsLang(p, hasClimateData(climate), lang);
   return {
     title,
     description,
@@ -187,7 +188,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).
-  const secondaryIndexable = citySecondaryIndexable(p);
+  const secondaryIndexable = citySecondaryIndexableLang(p, lang);
   // Localized month + date formatters.
   const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
@@ -316,6 +317,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const destinations = await worldDestinations(lang);
 
   return (
+    <AdsAllowedProvider value={secondaryIndexable}>
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <p data-speakable className="animate-rise -mt-1 text-sm text-ink-soft">{summary}</p>
@@ -507,5 +509,6 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
     </>
+    </AdsAllowedProvider>
   );
 }
