@@ -7,7 +7,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFarmingCached } from "@/lib/seo/farming-cached";
 import { hasFarmingData } from "@/lib/seo/data-quality";
@@ -77,7 +77,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   // Cross-links: this country's other cities' farming-weather pages.
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();

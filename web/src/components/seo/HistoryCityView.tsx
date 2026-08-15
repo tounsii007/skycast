@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
@@ -151,7 +151,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   ]);
 
   return (
-    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -228,7 +228,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
           )}
         </div>

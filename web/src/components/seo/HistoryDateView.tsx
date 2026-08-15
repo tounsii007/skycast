@@ -4,7 +4,7 @@ import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
@@ -121,7 +121,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   ]);
 
   return (
-    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
@@ -151,7 +151,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
         <div className="mt-3 flex flex-wrap gap-2">
           {/* history-overview + climate share the 50k gate — link only where indexable; the
               primary forecast (below) stays unconditional (indexable down to pop 2k). */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <>
               <Link href={histPath} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateLink12mo")}</Link>
               <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkClimate")}</Link>

@@ -23,7 +23,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -188,7 +188,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).
-  const secondaryIndexable = citySecondaryIndexable(p);
+  const secondaryIndexable = citySecondaryIndexableLang(p, lang);
   // Localized month + date formatters.
   const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));

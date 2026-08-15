@@ -14,7 +14,7 @@ import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -74,7 +74,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const cSlug = citySlug(city);
   // Same-city cross-links (climate/future · best-time-to-visit) share the 50k gate with this page;
   // link them only where indexable so a sub-threshold (noindex) climate page doesn't chain onward.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
 
   // No ERA5 data → graceful fallback (never a 404 on a transient upstream failure).
   if (!clim || !hasClimateData(clim)) {

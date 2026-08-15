@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -156,7 +156,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   ]);
 
   return (
-    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -185,7 +185,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
           {/* air-quality sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexable(city) && (
+          {citySecondaryIndexableLang(city, lang) && (
             <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
           )}
         </div>

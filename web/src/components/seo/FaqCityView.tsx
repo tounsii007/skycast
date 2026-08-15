@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
@@ -81,7 +81,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   ]);
 
   return (
-    <AdsAllowedProvider value={citySecondaryIndexable(city)}>
+    <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -115,7 +115,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
             // is indexable, otherwise a sub-threshold faq page just fans Googlebot into 7 more
             // noindex pages per language (citySecondaryIndexable mirrors their cityDataRobots gate).
             { href: `${prefix}${cityPath(city)}`, label: s("linkForecast") },
-            ...(citySecondaryIndexable(city)
+            ...(citySecondaryIndexableLang(city, lang)
               ? [
                   { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
                   { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
