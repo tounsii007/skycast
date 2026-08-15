@@ -524,3 +524,45 @@ export async function isIndexableComparePair(slug: string): Promise<boolean> {
   }
   return indexablePairSet.has(slug);
 }
+
+// slug → all curated (indexable) partner slugs it's compared against. Built once from the
+// budget-capped curated corpus, so every partner link points at an INDEXABLE compare page.
+let partnerIndex: Map<string, string[]> | null = null;
+async function comparePartnerIndex(): Promise<Map<string, string[]>> {
+  if (partnerIndex) return partnerIndex;
+  const m = new Map<string, string[]>();
+  const push = (k: string, v: string) => {
+    const arr = m.get(k);
+    if (arr) arr.push(v);
+    else m.set(k, [v]);
+  };
+  for (const pair of await curatedComparePairs()) {
+    const i = pair.indexOf("-vs-");
+    if (i < 0) continue;
+    push(pair.slice(0, i), pair.slice(i + 4));
+    push(pair.slice(i + 4), pair.slice(0, i));
+  }
+  partnerIndex = m;
+  return m;
+}
+
+/** Up to `limit` INDEXABLE compare pairs involving `slug`, as {pair, partner}. `seed` rotates
+ *  the window so successive ISR renders surface DIFFERENT partners → internal links keep
+ *  changing and Google discovers more of the corpus over time. Empty if the city has none. */
+export async function comparePartnersOf(
+  slug: string,
+  limit = 10,
+  seed = 0,
+): Promise<Array<{ pair: string; partner: string }>> {
+  if (!slug) return [];
+  const partners = (await comparePartnerIndex()).get(slug);
+  if (!partners || partners.length === 0) return [];
+  const n = partners.length;
+  const start = n > limit ? ((seed % n) + n) % n : 0;
+  const out: Array<{ pair: string; partner: string }> = [];
+  for (let k = 0; k < Math.min(limit, n); k++) {
+    const p = partners[(start + k) % n];
+    out.push({ pair: comparePairSlug(slug, p), partner: p });
+  }
+  return out;
+}
