@@ -50,6 +50,19 @@ for (const f of files) {
   const src = await readFile(f, "utf8").catch(() => "");
   for (const m of src.matchAll(/\bt\("([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"\)/g)) keys.add(m[1]);
 }
+// UNION with the keys already in the file. The static scan only sees literal t("…") calls in
+// the shell components themselves; several shell keys arrive indirectly (nav tables in lib/,
+// sub-components of the footer) and were established empirically from the served HTML. Losing
+// them would silently reintroduce raw keys, so the existing set is authoritative and the scan
+// can only ADD to it.
+const prevForKeys = await readFile(OUT, "utf8").catch(() => "");
+const SHELL_START = "export const SHELL_DICT: Record<string, ShellDict> = ";
+const sIdx = prevForKeys.indexOf(SHELL_START);
+if (sIdx >= 0) {
+  const from = sIdx + SHELL_START.length;
+  const json = prevForKeys.slice(from, prevForKeys.indexOf(";", from));
+  for (const k of Object.keys(JSON.parse(json).en ?? {})) keys.add(k);
+}
 const KEYS = [...keys].sort();
 if (!KEYS.length) throw new Error("no shell keys found — did the shell move?");
 
@@ -64,6 +77,17 @@ for (const lang of LANGS) {
   if (lang === "en" && missing.length) throw new Error(`keys absent from the en table: ${missing.join(", ")}`);
   dict[lang] = Object.fromEntries(KEYS.filter((k) => full[k]).map((k) => [k, full[k]]));
 }
+
+// PAGE_EN_DICT keys are preserved from the existing file: they are the keys ENGLISH page
+// components render during SSR, which cannot be derived from the shell scan above. Adding a
+// route whose client copy renders raw keys means appending them here (measure with:
+// curl <route> | grep -oE '>[a-z0-9]+[.][a-zA-Z0-9]+<'). Values are always refreshed.
+const prev = await readFile(OUT, "utf8").catch(() => "");
+const pageMatch = prev.match(/export const PAGE_EN_DICT: ShellDict = (\{.*?\});/s);
+const PAGE_KEYS = pageMatch ? Object.keys(JSON.parse(pageMatch[1])) : [];
+if (!PAGE_KEYS.length) throw new Error("PAGE_EN_DICT keys missing — refusing to drop them");
+const enFull = await (await fetch(`${BASE}/api/i18n/en`)).json();
+const pageDict = Object.fromEntries(PAGE_KEYS.filter((k) => enFull[k]).map((k) => [k, enFull[k]]));
 
 const header = await readFile(OUT, "utf8")
   .then((s) => s.slice(0, s.indexOf("export const SHELL_DICT")))
@@ -83,5 +107,22 @@ export function shellString(code: string, key: string): string | undefined {
 }
 `;
 
-await writeFile(OUT, `${header}export const SHELL_DICT: Record<string, ShellDict> = ${body}${tail}`, "utf8");
-console.log(`i18n-shell.ts: ${KEYS.length} keys × ${LANGS.length} languages`);
+const PAGE_MARKER = "// PAGE-content keys";
+const pageStart = prev.indexOf(PAGE_MARKER);
+const pageEnd = prev.indexOf("export const PAGE_EN_DICT");
+if (pageStart < 0 || pageEnd < 0) {
+  throw new Error("PAGE_EN_DICT block not found — refusing to write a file that would drop it");
+}
+const pageBlock = prev.slice(pageStart, pageEnd);
+
+const parts = [
+  header + "export const SHELL_DICT: Record<string, ShellDict> = " + body + ";",
+  "",
+  pageBlock + "export const PAGE_EN_DICT: ShellDict = " + JSON.stringify(pageDict) + ";",
+  tail.slice(tail.indexOf("/**")),
+];
+
+await writeFile(OUT, parts.join("\n"), "utf8");
+console.log(
+  `i18n-shell.ts: ${KEYS.length} shell keys x ${LANGS.length} languages + ${PAGE_KEYS.length} English page keys`,
+);

@@ -10,6 +10,8 @@ import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
 import { I18nSeed } from "@/components/i18n/I18nSeed";
+import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
+import { PAGE_EN_DICT } from "@/lib/i18n-shell";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
@@ -144,7 +146,17 @@ export default function RootLayout({
           {/* On an EN SEO route, sends SEO-language visitors to the localized /<lang>/
               route (title + body in their language); no-ops elsewhere + for Googlebot. */}
           <LocaleRedirect />
-          <AppShell footer={<SeoFooter />}>{children}</AppShell>
+          {/* ENGLISH page copy for the UN-PREFIXED tree (/about, /pollen, …) and /en/*. Those
+              routes are English-canonical but do NOT pass through the /<lang>/ layout, so they
+              have no RouteDictProvider of their own and their client components rendered raw
+              keys ("about.h1") into the served HTML. A /<lang>/ page mounts its own provider
+              INSIDE this one and wins, so this only applies where nothing more specific exists.
+              A SLICE (~90 keys, ~6.5 KB), not the full English table: seeding that was measured
+              at +48 KB raw / +15.6 KB gzip on EVERY page — gzip cannot collapse the duplicate
+              because it falls outside its 32 KB window. */}
+          <RouteDictProvider dict={PAGE_EN_DICT}>
+            <AppShell footer={<SeoFooter />}>{children}</AppShell>
+          </RouteDictProvider>
           {/* GDPR consent banner — localized; drives Consent Mode for AdSense. */}
           <CookieConsent />
           {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
