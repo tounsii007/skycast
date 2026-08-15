@@ -11,6 +11,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { RouteDictCtx } from "@/components/i18n/RouteDictProvider";
+import { shellString } from "./i18n-shell";
 
 // Runs BEFORE the browser paints on the client (so a locale flip is never visible),
 // but degrades to useEffect on the server where useLayoutEffect would warn.
@@ -232,9 +233,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // German (etc.) — a guaranteed text hydration mismatch (React #418) on every page load.
   const routeSeg = (pathname ?? "").split("/")[1] ?? "";
   const [code, setCodeState] = useState(() => (SUPPORTED.has(routeSeg) ? routeSeg : "en"));
-  // The route language's full dictionary, seeded as hydration DATA by the /<lang>/ layout.
-  // This is the only translation source available during SSR (see `t` below).
-  const routeDict = useContext(RouteDictCtx);
+
   // Serialized per-locale dictionaries (client). Seeded synchronously from the page so a
   // /<lang>/ page hydrates from the EXACT strings the server rendered; extended on demand
   // when the visitor switches to a language that was not seeded (fetched once from
@@ -330,14 +329,19 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     // the always-seeded `en` (universal fallback), then the raw key. mergedDict() carries EVERY
     // key STRINGS+EXTRA define for a locale and the i18n-coverage tests keep every locale complete,
     // so `en` guarantees no key ever renders blank even before a lazily-fetched language arrives.
-    // `dicts` is read from the DOM and is therefore EMPTY during SSR, so without the
-    // routeDict step every lookup fell through to `?? key` and the server shipped raw keys
-    // ("nav.overview", "a11y.skip") as visible text. That broke hydration AND meant crawlers
-    // saw placeholder keys instead of real anchor text across the whole navigation.
+    // `dicts` is read from the DOM and is therefore EMPTY during SSR — every lookup then
+    // falls through to `?? key`. Two fallbacks repair that, and they sit in different places
+    // for a structural reason:
+    //   • SHELL_DICT (here) covers the app shell — nav, footer, search, a11y labels — which
+    //     renders ABOVE the /<lang>/ layout and so has no route dictionary in scope at all.
+    //   • the ROUTE dictionary covers page content and is applied in useLocale(), because
+    //     RouteDictProvider is a DESCENDANT of this provider: useContext would always read
+    //     null at this position, so a fallback here could never see it.
+    // Without both, the server shipped raw keys ("nav.overview", "about.h1") as visible text.
     const t = (key: string) =>
-      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? routeDict?.[key] ?? key;
+      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? shellString(code, key) ?? key;
     return { code, locale, setCode, t, tag: localeTag(code) };
-  }, [code, dicts, routeDict]);
+  }, [code, dicts]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -351,8 +355,32 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
 export function useLocale(): LocaleState {
   const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useLocale must be used within LocaleProvider");
-  return ctx;
+  // The ROUTE language's dictionary, seeded as hydration data by the /<lang>/ layout. Read HERE
+  // rather than in the provider: RouteDictProvider sits BELOW LocaleProvider in the tree
+  // (root layout → Providers → AppShell → children → [lang]/layout), so the provider itself can
+  // never see it. At a consumer's position inside the localized subtree it resolves normally.
+  //
+  // This is what stops the server rendering raw keys. During SSR the provider's own `dicts` are
+  // empty (they are parsed out of the DOM, which does not exist yet), so without this every
+  // translated string in every page shipped as its literal key — "nav.overview", "about.h1" —
+  // which broke hydration (React #418) and showed crawlers placeholder text instead of copy.
+  const routeDict = useContext(RouteDictCtx);
+  const value = useMemo<LocaleState | null>(() => {
+    if (!ctx) return null;
+    if (!routeDict) return ctx;
+    const inner = ctx.t;
+    // Only consult the route dict where the primary lookup FAILED (returned the key itself),
+    // so a loaded/serialized dictionary — and a live language switch — always takes precedence.
+    return {
+      ...ctx,
+      t: (key: string) => {
+        const v = inner(key);
+        return v === key ? (routeDict[key] ?? key) : v;
+      },
+    };
+  }, [ctx, routeDict]);
+  if (!value) throw new Error("useLocale must be used within LocaleProvider");
+  return value;
 }
 
 /** Convenience hook returning just the translate function. */

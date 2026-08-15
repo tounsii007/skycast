@@ -1,20 +1,24 @@
 /**
  * REGRESSION: the server used to render raw i18n KEYS.
  *
- * LocaleProvider resolves `t` from `dicts`, which is read out of the DOM (`readSeededDicts`).
- * During SSR there is no DOM, so `dicts` is `{}` and every lookup fell through to `?? key` —
- * the server shipped "nav.overview" / "a11y.skip" as visible text on all 1.15M pages, and the
- * client then replaced them during hydration. Two consequences, both measured on production
- * (weathervio.com: 45 distinct raw keys in the served HTML of every page):
- *   1. a text hydration mismatch (minified React #418) on every single page load, and
- *   2. crawlers saw placeholder keys instead of real anchor text for the entire navigation.
+ * LocaleProvider resolves `t` from `dicts`, which is parsed out of the DOM. During SSR there
+ * is no DOM, so `dicts` is `{}` and every lookup fell through to `?? key`: the server shipped
+ * "nav.overview" / "about.h1" as visible text on all ~1.15M pages, and the client replaced
+ * them during hydration. That caused a text hydration mismatch (React #418) on every page
+ * load AND showed crawlers placeholder keys instead of real copy and anchor text.
  *
- * `code` starting at a hard-coded "en" was the second half of the same bug: even with a
- * dictionary available, a /de/ page hydrated in English over German server markup.
+ * THE TREE SHAPE IS THE WHOLE POINT — an earlier attempt put the fallback in LocaleProvider
+ * and shipped green tests that nested <RouteDictProvider><LocaleProvider>, which is the
+ * REVERSE of the real app. Production proved it inert: RouteDictProvider is mounted by the
+ * /<lang>/ layout and is therefore a DESCENDANT of LocaleProvider, so the provider can never
+ * read it. These tests mirror the real nesting:
  *
- * These assert against renderToStaticMarkup — the ACTUAL server render — rather than a
- * Testing-Library render, whose mount effects immediately resolve the locale and would hide
- * exactly the state being pinned here.
+ *   root layout → <Providers>            (LocaleProvider)
+ *                   <AppShell>           (nav/footer — OUTSIDE the localized subtree)
+ *                     {children} → [lang]/layout → <RouteDictProvider>  (page content)
+ *
+ * They assert against renderToStaticMarkup — the ACTUAL server render — because a
+ * Testing-Library render runs mount effects that resolve the locale and hide this state.
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -29,48 +33,81 @@ function Probe() {
   return (
     <>
       <span id="nav">{t("nav.overview")}</span>
+      <span id="page">{t("about.h1")}</span>
       <span id="code">{code}</span>
     </>
   );
 }
 
-const DE = { "nav.overview": "Wetterübersicht", "a11y.skip": "Zum Inhalt springen" };
+const DE = { "nav.overview": "Wetterübersicht", "about.h1": "Über uns" };
 
-/** The server render of <Probe/> under a given path, with or without a route dictionary. */
-function ssr(path: string, dict?: Record<string, string>): string {
+/** Server render with the REAL nesting: LocaleProvider outermost, RouteDictProvider inside. */
+function ssrPageContent(path: string, dict: Record<string, string>): string {
   mockPathname.mockReturnValue(path);
-  const tree = (
+  return renderToStaticMarkup(
     <LocaleProvider>
-      <Probe />
-    </LocaleProvider>
+      <RouteDictProvider dict={dict}>
+        <Probe />
+      </RouteDictProvider>
+    </LocaleProvider>,
   );
-  return renderToStaticMarkup(dict ? <RouteDictProvider dict={dict}>{tree}</RouteDictProvider> : tree);
 }
 
-describe("LocaleProvider — server render of a localized route", () => {
-  it("renders the TRANSLATION, never the raw key", () => {
-    const html = ssr("/de/about", DE);
+/** Server render of SHELL-position content: inside LocaleProvider, OUTSIDE the route dict. */
+function ssrShell(path: string): string {
+  mockPathname.mockReturnValue(path);
+  return renderToStaticMarkup(
+    <LocaleProvider>
+      <Probe />
+    </LocaleProvider>,
+  );
+}
+
+describe("SSR of a localized route — page content (inside the /<lang>/ subtree)", () => {
+  it("renders TRANSLATIONS, never the raw key", () => {
+    const html = ssrPageContent("/de/about", DE);
     expect(html).toContain("Wetterübersicht");
+    expect(html).toContain("Über uns");
     expect(html).not.toContain("nav.overview");
+    expect(html).not.toContain("about.h1");
   });
 
   it("seeds `code` from the URL's language segment, not a hard-coded 'en'", () => {
-    expect(ssr("/de/about", DE)).toContain('id="code">de<');
+    expect(ssrPageContent("/de/about", DE)).toContain('id="code">de<');
   });
 
-  it("works for any supported locale prefix, not just German", () => {
-    const html = ssr("/fr/about", { "nav.overview": "Aperçu météo" });
+  it("works for any supported locale prefix", () => {
+    const html = ssrPageContent("/fr/about", { "nav.overview": "Aperçu météo", "about.h1": "À propos" });
     expect(html).toContain("Aperçu météo");
     expect(html).toContain('id="code">fr<');
   });
 
-  it("treats a non-locale first segment as English", () => {
-    expect(ssr("/climate/berlin")).toContain('id="code">en<');
+  it("leaves a key untranslated only when the route dict genuinely lacks it", () => {
+    expect(ssrPageContent("/de/about", { "nav.overview": "Wetterübersicht" })).toContain(">about.h1<");
+  });
+});
+
+describe("SSR outside the localized subtree (shell position)", () => {
+  // AppShell's nav/footer render ABOVE [lang]/layout, so no route dictionary is in scope.
+  // SHELL_DICT covers exactly this position — without it the entire navigation shipped as
+  // raw keys, which is what crawlers read as the site's anchor text.
+  it("translates shell keys from SHELL_DICT even with no route dictionary", () => {
+    const html = ssrShell("/de/about");
+    expect(html).toContain("Wetterübersicht");
+    expect(html).not.toContain(">nav.overview<");
   });
 
-  it("falls back to the raw key only when there is genuinely no dictionary", () => {
-    // The un-prefixed tree has no RouteDictProvider; the key is the documented last resort,
-    // so this asserts the fallback chain still ENDS there rather than blank/undefined.
-    expect(ssr("/")).toContain(">nav.overview<");
+  it("translates the shell in other languages too", () => {
+    expect(ssrShell("/fr/about")).not.toContain(">nav.overview<");
+    expect(ssrShell("/es/about")).not.toContain(">nav.overview<");
+  });
+
+  it("leaves NON-shell keys to the route dictionary (slice stays a slice)", () => {
+    // about.h1 is page content, deliberately absent from SHELL_DICT.
+    expect(ssrShell("/de/about")).toContain(">about.h1<");
+  });
+
+  it("still seeds the language from the path", () => {
+    expect(ssrShell("/de/about")).toContain('id="code">de<');
   });
 });
