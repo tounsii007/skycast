@@ -10,6 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
+import { localizedRangePhrase } from "@/lib/seo/range-locatives";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
 import { compass, fmtNum } from "@/lib/units";
@@ -116,17 +117,25 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     const parts: string[] = [];
     const prom = mt.prominenceM;
     const relief = mt.valleyM != null ? mt.summitM - mt.valleyM : null;
-    if (mt.nationalPeak && mt.range) parts.push(p("auto.baseNatRange", { mountain: displayName, height: m(mt.summitM), range: mt.range, country }));
+    // Stable per-slug seed → each summit picks a different sentence variant, but the SAME one on
+    // every render (SSR-safe: no Math.random/Date). Distinct salts decorrelate the four beats so
+    // neighbouring peaks don't fall into the same rhythm.
+    let seed = 5381;
+    for (let i = 0; i < mt.slug.length; i++) seed = (Math.imul(seed, 33) ^ mt.slug.charCodeAt(i)) >>> 0;
+    const vi = (count: number, salt: number) => ((seed ^ Math.imul(salt, 0x9e3779b1)) >>> 0) % count;
+    // Range as a fully localized locative phrase ("in den Anden", "en los Andes", "アンデス山脈で")
+    // carrying its own preposition/article/case — so the geography reads native, not as raw English.
+    const rangePhrase = mt.range ? localizedRangePhrase(mt.range, lang) : null;
+    if (rangePhrase) parts.push(p(`auto.range.v${vi(5, 2)}`, { mountain: displayName, height: m(mt.summitM), rangePhrase, country }));
     else if (mt.nationalPeak) parts.push(p("auto.baseNat", { mountain: displayName, height: m(mt.summitM), country }));
-    else if (mt.range) parts.push(p("auto.baseRange", { mountain: displayName, height: m(mt.summitM), range: mt.range, country }));
     else parts.push(p("auto.base", { mountain: displayName, height: m(mt.summitM), country }));
     if (prom != null) {
-      if (prom >= 1500) parts.push(p("auto.promHigh", { prominence: m(prom) }));
-      else if (prom >= 500) parts.push(p("auto.promMid", { prominence: m(prom) }));
-      else parts.push(p("auto.promLow"));
+      if (prom >= 1500) parts.push(p(`auto.promHigh.v${vi(3, 3)}`, { prominence: m(prom) }));
+      else if (prom >= 500) parts.push(p(`auto.promMid.v${vi(3, 4)}`, { prominence: m(prom) }));
+      else parts.push(p(`auto.promLow.v${vi(3, 5)}`));
     }
-    if (relief != null && relief >= 1000 && mt.valleyM != null) parts.push(p("auto.relief", { valley: m(mt.valleyM), relief: m(relief) }));
-    parts.push(p("auto.weather", { summitTemp: `${n(now.summitTempC, 0)} °C`, freezing: m(now.freezingLevelM) }));
+    if (relief != null && relief >= 1000 && mt.valleyM != null) parts.push(p(`auto.relief.v${vi(3, 6)}`, { valley: m(mt.valleyM), relief: m(relief) }));
+    parts.push(p(`auto.weather.v${vi(3, 7)}`, { summitTemp: `${n(now.summitTempC, 0)} °C`, freezing: m(now.freezingLevelM) }));
     return parts.join(" ");
   })();
 
