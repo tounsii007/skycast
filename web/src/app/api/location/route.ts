@@ -101,8 +101,30 @@ function clientIp(req: Request): string | undefined {
   return ip;
 }
 
+/**
+ * May we ask a provider to geolocate OUR OWN outbound IP (the `ip`-less call)?
+ * Only in local development, where the server IS the user's machine — that is the
+ * one case where the server's IP genuinely is the visitor's location.
+ *
+ * In production it must NEVER happen. The providers answer such a call with the
+ * DATACENTRE's location, and the app then presents it as the visitor's own city —
+ * indistinguishable from a real fix once it has been reverse-geocoded. Measured on
+ * weathervio.com: the VPS IP 87.106.30.105 resolves to `country: France` at
+ * 48.8582/2.3387, which surfaced to every visitor as "Paris 01 Louvre" and was even
+ * persisted over their saved place. Returning "unknown" is strictly better than
+ * returning a confident wrong answer: the caller keeps the SSR anchor / the saved
+ * place, and the visitor can still pick a city or use the precise "My location" button.
+ */
+const ALLOW_SELF_GEOLOCATION = process.env.NODE_ENV !== "production";
+
 async function __GET(req: Request) {
-  const place = await resolveIpLocation(fetch, clientIp(req));
+  const ip = clientIp(req);
+  // No usable client IP (missing/private/reserved/crafted header — e.g. a proxy hop that
+  // dropped the real address). Do NOT fall back to geolocating ourselves in production.
+  if (!ip && !ALLOW_SELF_GEOLOCATION) {
+    return Response.json({ error: true, reason: "no-client-ip" }, { status: 502 });
+  }
+  const place = await resolveIpLocation(fetch, ip);
   return place
     ? Response.json(place)
     : Response.json({ error: true }, { status: 502 });

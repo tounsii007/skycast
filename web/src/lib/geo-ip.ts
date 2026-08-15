@@ -9,6 +9,14 @@ interface IpResult {
   cc: string;
   admin1?: string;
   tz: string;
+  /**
+   * True only when the provider actually named a CITY. `name` falls back to the region
+   * and then the country, so a country-only hit still arrives with a non-empty name
+   * ("France") that reads exactly like a real city fix — but its coordinates are the
+   * provider's country/capital centroid, not the visitor. Those must never win over a
+   * later provider that knows the actual city, so they are kept only as `coarse`.
+   */
+  precise: boolean;
 }
 
 // Generic name used only when NO provider resolves a real city/region — a bare coordinate
@@ -54,6 +62,7 @@ async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | nul
     cc: (j.country_code as string) || "",
     admin1: (j.region as string) || undefined,
     tz: (typeof tz === "object" ? tz?.id : tz) || "auto",
+    precise: !!j.city,
   };
 }
 
@@ -73,6 +82,7 @@ async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null>
     cc: (j.country_code as string) || "",
     admin1: (j.region as string) || undefined,
     tz: (j.timezone as string) || "auto",
+    precise: !!j.city,
   };
 }
 
@@ -91,6 +101,7 @@ async function fromGeojs(f: typeof fetch, ip?: string): Promise<IpResult | null>
     cc: (j.country_code as string) || "",
     admin1: (j.region as string) || undefined,
     tz: (j.timezone as string) || "auto",
+    precise: !!j.city,
   };
 }
 
@@ -107,17 +118,22 @@ export async function resolveIpLocation(
   fetchImpl: typeof fetch = fetch,
   ip?: string,
 ): Promise<GeoPlace | null> {
-  // Prefer a provider that actually resolved a CITY/region name — GeoJS (tried first,
-  // most reliable server-side) often returns valid coordinates but an EMPTY city, which
-  // would surface as the bare "Current location" placeholder even though a later provider
-  // (ipapi / ipwho.is) knows the city. Keep the first valid-coordinate result as a coarse
-  // fallback and only return it if NONE of the providers name the place.
+  // Prefer a provider that actually resolved a CITY — GeoJS (tried first, most reliable
+  // server-side) often returns valid coordinates but an EMPTY city, which would surface as
+  // the bare "Current location" placeholder even though a later provider (ipapi /
+  // ipwho.is) knows the city. Keep the first valid-coordinate result as a coarse fallback
+  // and only return it if NONE of the providers resolve an actual city.
+  //
+  // The gate tests `r.precise`, NOT just a non-empty name: `name` falls back to region and
+  // then country, so a country-only hit ("France", at the country centroid) used to short-
+  // circuit the loop and be returned as if it were a real city — the other providers, which
+  // may well know the city, were never even tried.
   let coarse: GeoPlace | null = null;
   for (const provider of [fromGeojs, fromIpapi, fromIpwhois]) {
     try {
       const r = await provider(fetchImpl, ip);
       if (!r || (r.lat === 0 && r.lon === 0)) continue;
-      if (r.name && r.name !== IP_FALLBACK_NAME) return toPlace(r);
+      if (r.precise && r.name && r.name !== IP_FALLBACK_NAME) return toPlace(r);
       coarse ??= toPlace(r);
     } catch {
       /* try the next provider */

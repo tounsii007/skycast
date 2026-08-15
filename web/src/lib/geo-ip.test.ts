@@ -101,6 +101,53 @@ describe("resolveIpLocation (server-side)", () => {
     expect(r?.latitude).toBeCloseTo(50.11);
     expect(f).toHaveBeenCalledTimes(3); // tried all three before settling for coarse
   });
+  // REGRESSION: a country-only hit must NOT short-circuit the provider loop. `name` falls back
+  // city → region → country, so GeoJS answering with just `country: "France"` produced the
+  // perfectly city-shaped place {name:"France", 48.8582/2.3387} — the country centroid. It was
+  // returned immediately, ipapi/ipwho.is were never asked, and the app displayed it as the
+  // visitor's own city. This is exactly what the production VPS IP resolves to.
+  it("does NOT accept a country-only hit as a city — keeps asking the next provider", async () => {
+    const countryOnly = {
+      country: "France",
+      country_code: "FR",
+      latitude: "48.8582",
+      longitude: "2.3387",
+      timezone: "Europe/Paris",
+    }; // note: no `city`, no `region`
+    const f = vi.fn().mockResolvedValueOnce(ok(countryOnly)).mockResolvedValueOnce(ok(ipapi));
+    const place = await resolveIpLocation(asFetch(f));
+    expect(place).toMatchObject({ name: "Paris", latitude: 48.85 });
+    expect(f).toHaveBeenCalledTimes(2); // the second provider WAS consulted
+  });
+
+  it("does NOT accept a region-only hit as a city either", async () => {
+    const regionOnly = {
+      region: "Hesse",
+      country: "Germany",
+      country_code: "DE",
+      latitude: "50.5",
+      longitude: "9.0",
+      timezone: "Europe/Berlin",
+    }; // no `city`
+    const f = vi.fn().mockResolvedValueOnce(ok(regionOnly)).mockResolvedValueOnce(ok(geojs));
+    const place = await resolveIpLocation(asFetch(f));
+    expect(place).toMatchObject({ name: "Frankfurt am Main" });
+    expect(f).toHaveBeenCalledTimes(2);
+  });
+
+  it("still returns a country-only fix when NO provider resolves a city (better than nothing)", async () => {
+    const countryOnly = {
+      country: "France",
+      country_code: "FR",
+      latitude: "48.8582",
+      longitude: "2.3387",
+      timezone: "Europe/Paris",
+    };
+    const f = vi.fn().mockResolvedValue(ok(countryOnly));
+    const place = await resolveIpLocation(asFetch(f));
+    expect(place).toMatchObject({ name: "France", countryCode: "FR" });
+    expect(f).toHaveBeenCalledTimes(3); // all three were tried first
+  });
 });
 
 describe("detectIpLocation (client → /api/location)", () => {

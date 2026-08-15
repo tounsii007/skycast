@@ -178,12 +178,23 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // resolved=false, so there is no hydration mismatch.
   useEffect(() => {
     let cancelled = false;
+    // The visitor's saved place is AUTHORITATIVE, so it is read (and validated) SYNCHRONOUSLY
+    // here rather than inside the microtask below: it decides whether the IP lookup runs at
+    // all, and that decision must be made before the request is started. Parsed defensively —
+    // corrupt storage falls through to detection instead of stranding the session.
+    let savedPlace: GeoPlace | null = null;
+    try {
+      const raw = localStorage.getItem(PLACE_KEY);
+      const p = raw ? (JSON.parse(raw) as GeoPlace) : null;
+      if (p && typeof p.latitude === "number" && typeof p.longitude === "number") savedPlace = p;
+    } catch {
+      /* corrupt storage → treat as "no saved place" */
+    }
     queueMicrotask(() => {
     if (cancelled) return;
     try {
-      const p = localStorage.getItem(PLACE_KEY);
-      if (p) {
-        setPlaceState(JSON.parse(p));
+      if (savedPlace) {
+        setPlaceState(savedPlace);
         setResolved(true); // a saved place is a real place → reveal it immediately
         settleLocation(); // …and release the coordinate hooks: no placeholder fetch at all
       }
@@ -225,8 +236,22 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     // geolocation is intentionally NOT requested here anymore (see the effect header): the visitor
     // opts in via the header "My location" button, which requests a GPS fix on click and setPlace()s
     // the exact city.
-    detectIpLocation(ctrl.signal).then(async (ip) => {
-      if (!ip || cancelled) return;
+    // A SAVED place ends it here: the visitor already told us where they are, so the coarse IP
+    // fix has nothing to add and must not run. Previously it ran unconditionally and `apply()`
+    // below overwrote both the state AND localStorage — so an explicitly chosen city silently
+    // reverted on every reload (measured: "Marburg" → "Paris 01 Louvre" after one refresh),
+    // which made the visitor's own choice impossible to persist. Re-detection on a real move is
+    // the "My location" button's job, not a silent per-load override.
+    if (!savedPlace) detectIpLocation(ctrl.signal).then(async (ip) => {
+      if (cancelled) return;
+      // Nothing resolved (provider down, or — by design since the self-geolocation guard in
+      // /api/location — no usable client IP). Release the coordinate hooks NOW instead of
+      // letting them idle until LOCATION_SETTLE_DEADLINE_MS: the answer is already known, so
+      // waiting the full deadline would only delay the anchor/default render by seconds.
+      if (!ip) {
+        settleLocation();
+        return;
+      }
       // ATOMIC GEO SWAP (P0-A): resolve the coarse IP fix to the FINAL place
       // (localized region/country + full official name/region) OFF-SCREEN, then
       // reveal it in a SINGLE commit — the hero goes anchor → the visitor's city

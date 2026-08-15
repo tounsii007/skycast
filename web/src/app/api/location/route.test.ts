@@ -200,6 +200,60 @@ describe("GET /api/location — crafted non-IP inputs never reach upstream (secu
   });
 });
 
+describe("GET /api/location — never geolocates the SERVER in production (regression)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  /** Re-import the route with NODE_ENV applied, since the guard is a module-level const. */
+  async function routeWithEnv(env: string) {
+    vi.stubEnv("NODE_ENV", env);
+    vi.resetModules();
+    return (await import("./route")).GET;
+  }
+
+  // THE BUG: with no usable client IP the route used to call the providers WITHOUT an ip, so
+  // they geolocated our own datacentre. On the production VPS (87.106.30.105, hosted in
+  // France) GeoJS answers `country: "France"` at 48.8582/2.3387 with NO city — which the app
+  // reverse-geocoded into "Paris 01 Louvre" and showed to every visitor as their own location.
+  const NO_CLIENT_IP: Array<[string, Record<string, string>]> = [
+    ["no proxy headers at all", {}],
+    ["a private hop (proxy dropped the real address)", { "x-forwarded-for": "172.17.0.1" }],
+    ["an IPv6 loopback hop", { "x-forwarded-for": "::1" }],
+    ["a crafted non-IP header", { "x-forwarded-for": "evil.example.com" }],
+  ];
+
+  for (const [label, headers] of NO_CLIENT_IP) {
+    it(`fails closed with ${label} — no provider call, no server location`, async () => {
+      const GETprod = await routeWithEnv("production");
+      const cap = stubGeoFetch();
+      const res = await GETprod(req(headers));
+      expect(res.status).toBe(502);
+      expect(await res.json()).toEqual({ error: true, reason: "no-client-ip" });
+      // The decisive assertion: we never asked a provider to locate ourselves.
+      expect(cap.firstUrl()).toBe("");
+    });
+  }
+
+  it("still resolves normally in production when a real client IP IS present", async () => {
+    const GETprod = await routeWithEnv("production");
+    const cap = stubGeoFetch();
+    const res = await GETprod(req({ "x-forwarded-for": "8.8.8.8" }));
+    expect(res.status).toBe(200);
+    expect(cap.firstUrl()).toContain("/8.8.8.8.json");
+  });
+
+  it("keeps the ip-less lookup in development (server IS the user's machine)", async () => {
+    const GETdev = await routeWithEnv("development");
+    const cap = stubGeoFetch();
+    const res = await GETdev(req());
+    expect(res.status).toBe(200);
+    expect(cap.firstUrl()).toContain("/v1/ip/geo.json");
+  });
+});
+
 describe("GET /api/location — provider fallback + failure", () => {
   afterEach(() => vi.unstubAllGlobals());
 
