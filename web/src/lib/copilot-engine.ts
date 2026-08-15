@@ -139,13 +139,16 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
   const lowCard = () => rec("🌿", l.p("r.alg.low.t"), l.p("r.alg.low.d"));
   if (!air) return [lowCard()];
   const p = air.pollen as Record<string, number | undefined>;
+  // `k` is the ALLERGEN KEY, not display text — it is translated via l.pollenType() below.
+  // It used to be the hard-coded English genus, which leaked straight into every language
+  // ("Mugwort Pollen: Niedrig" on the German dashboard).
   const items = [
-    { k: "Grass", v: p.grass },
-    { k: "Birch", v: p.birch },
-    { k: "Alder", v: p.alder },
-    { k: "Olive", v: p.olive },
-    { k: "Ragweed", v: p.ragweed },
-    { k: "Mugwort", v: p.mugwort },
+    { k: "grass", v: p.grass },
+    { k: "birch", v: p.birch },
+    { k: "alder", v: p.alder },
+    { k: "olive", v: p.olive },
+    { k: "ragweed", v: p.ragweed },
+    { k: "mugwort", v: p.mugwort },
   ].filter((x) => x.v != null && (x.v as number) > 0) as { k: string; v: number }[];
   if (items.length === 0) return [lowCard()];
   return items
@@ -155,7 +158,7 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
       const levelKey = x.v > 50 ? "High" : x.v > 20 ? "Moderate" : "Low";
       return rec(
         levelKey === "High" ? "🤧" : "🌼",
-        `${x.k} ${l.pollenLevel("pollen")}: ${l.pollenLevel(levelKey)}`,
+        `${l.pollenType(x.k)} ${l.pollenLevel("pollen")}: ${l.pollenLevel(levelKey)}`,
         l.pollenLevel("grain").replace("{n}", fmtNum(Math.round(x.v), l.tag)),
       );
     });

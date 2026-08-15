@@ -9,7 +9,9 @@ type Dict = Record<string, string>;
 // components that SSR in the route language (PageHeading, ViewFaq, ViewBreadcrumb, the hub
 // explorers, …) keep their route-language SSR WITHOUT importing the ~1.6 MB all-languages table
 // into the client bundle: the one route locale travels as ~50 KB of hydration data instead.
-const RouteDictCtx = createContext<Dict | null>(null);
+// Exported so LocaleProvider's `t` can fall back to it during SSR, where its own serialized
+// dicts are necessarily empty (they are read from the DOM, which does not exist yet).
+export const RouteDictCtx = createContext<Dict | null>(null);
 
 export function RouteDictProvider({ dict, children }: { dict: Dict; children: ReactNode }) {
   return <RouteDictCtx.Provider value={dict}>{children}</RouteDictCtx.Provider>;

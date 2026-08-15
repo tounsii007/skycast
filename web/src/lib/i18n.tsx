@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { RouteDictCtx } from "@/components/i18n/RouteDictProvider";
 
 // Runs BEFORE the browser paints on the client (so a locale flip is never visible),
 // but degrades to useEffect on the server where useLayoutEffect would warn.
@@ -224,7 +225,16 @@ function readSeededDicts(): Record<string, Dict> {
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [code, setCodeState] = useState("en");
+  const pathname = usePathname();
+  // The ROUTE language must seed `code`, not a hard-coded "en". usePathname() resolves
+  // identically on the server and in the first client render, so both emit the same markup;
+  // starting at "en" instead made every /<lang>/ page hydrate English over server-rendered
+  // German (etc.) — a guaranteed text hydration mismatch (React #418) on every page load.
+  const routeSeg = (pathname ?? "").split("/")[1] ?? "";
+  const [code, setCodeState] = useState(() => (SUPPORTED.has(routeSeg) ? routeSeg : "en"));
+  // The route language's full dictionary, seeded as hydration DATA by the /<lang>/ layout.
+  // This is the only translation source available during SSR (see `t` below).
+  const routeDict = useContext(RouteDictCtx);
   // Serialized per-locale dictionaries (client). Seeded synchronously from the page so a
   // /<lang>/ page hydrates from the EXACT strings the server rendered; extended on demand
   // when the visitor switches to a language that was not seeded (fetched once from
@@ -292,7 +302,6 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // content, not the visitor's app-locale preference. Elsewhere the app locale drives
   // it. (Reading the pathname here keeps this the SINGLE owner of <html lang>, so it is
   // not clobbered by — nor clobbers — any per-route effect.)
-  const pathname = usePathname();
   useEffect(() => {
     if (typeof document === "undefined") return;
     const seg = (pathname ?? "").split("/")[1] ?? "";
@@ -321,10 +330,14 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     // the always-seeded `en` (universal fallback), then the raw key. mergedDict() carries EVERY
     // key STRINGS+EXTRA define for a locale and the i18n-coverage tests keep every locale complete,
     // so `en` guarantees no key ever renders blank even before a lazily-fetched language arrives.
+    // `dicts` is read from the DOM and is therefore EMPTY during SSR, so without the
+    // routeDict step every lookup fell through to `?? key` and the server shipped raw keys
+    // ("nav.overview", "a11y.skip") as visible text. That broke hydration AND meant crawlers
+    // saw placeholder keys instead of real anchor text across the whole navigation.
     const t = (key: string) =>
-      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? key;
+      dicts[code]?.[key] ?? dicts[base]?.[key] ?? dicts.en?.[key] ?? routeDict?.[key] ?? key;
     return { code, locale, setCode, t, tag: localeTag(code) };
-  }, [code, dicts]);
+  }, [code, dicts, routeDict]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

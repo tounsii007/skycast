@@ -558,6 +558,48 @@ const PHRASES: Record<string, Dict> = {
   },
 };
 
+/* Allergen NAMES. Previously the copilot emitted the hard-coded English genus ("Mugwort
+   Pollen: Niedrig") into every language — the level and the noun were translated, the plant
+   was not. These values are the SAME strings the pollen pages already ship as
+   `pollen.type.*` (lib/seo/i18n-seo-pages.ts), so the two surfaces now agree instead of one
+   silently staying English. */
+const POLLEN_TYPES: Record<string, Dict> = {
+  en: { grass: "Grass", birch: "Birch", mugwort: "Mugwort", ragweed: "Ragweed", olive: "Olive", alder: "Alder" },
+  de: { grass: "Gräser", birch: "Birke", mugwort: "Beifuß", ragweed: "Ambrosia", olive: "Olive", alder: "Erle" },
+  fr: { grass: "Graminées", birch: "Bouleau", mugwort: "Armoise", ragweed: "Ambroisie", olive: "Olivier", alder: "Aulne" },
+  es: { grass: "Gramíneas", birch: "Abedul", mugwort: "Artemisa", ragweed: "Ambrosía", olive: "Olivo", alder: "Aliso" },
+  it: { grass: "Graminacee", birch: "Betulla", mugwort: "Artemisia", ragweed: "Ambrosia", olive: "Olivo", alder: "Ontano" },
+  pt: { grass: "Gramíneas", birch: "Bétula", mugwort: "Artemísia", ragweed: "Ambrósia", olive: "Oliveira", alder: "Amieiro" },
+  nl: { grass: "Gras", birch: "Berk", mugwort: "Bijvoet", ragweed: "Ambrosia", olive: "Olijf", alder: "Els" },
+  pl: { grass: "Trawy", birch: "Brzoza", mugwort: "Bylica", ragweed: "Ambrozja", olive: "Oliwka", alder: "Olcha" },
+  ru: { grass: "Травы", birch: "Берёза", mugwort: "Полынь", ragweed: "Амброзия", olive: "Олива", alder: "Ольха" },
+  uk: { grass: "Трави", birch: "Береза", mugwort: "Полин", ragweed: "Амброзія", olive: "Олива", alder: "Вільха" },
+  ro: { grass: "Graminee", birch: "Mesteacăn", mugwort: "Pelin", ragweed: "Ambrozie", olive: "Măslin", alder: "Arin" },
+  el: { grass: "Αγρωστώδη", birch: "Σημύδα", mugwort: "Αρτεμισία", ragweed: "Αμβροσία", olive: "Ελιά", alder: "Σκλήθρα" },
+  cs: { grass: "Trávy", birch: "Bříza", mugwort: "Pelyněk", ragweed: "Ambrozie", olive: "Olivovník", alder: "Olše" },
+  sk: { grass: "Trávy", birch: "Breza", mugwort: "Palina", ragweed: "Ambrózia", olive: "Olivovník", alder: "Jelša" },
+  hu: { grass: "Fű", birch: "Nyír", mugwort: "Üröm", ragweed: "Parlagfű", olive: "Olajfa", alder: "Éger" },
+  sv: { grass: "Gräs", birch: "Björk", mugwort: "Gråbo", ragweed: "Ambrosia", olive: "Oliv", alder: "Al" },
+  da: { grass: "Græs", birch: "Birk", mugwort: "Bynke", ragweed: "Ambrosie", olive: "Oliven", alder: "El" },
+  fi: { grass: "Heinä", birch: "Koivu", mugwort: "Pujo", ragweed: "Ambrosia", olive: "Oliivi", alder: "Leppä" },
+  nb: { grass: "Gress", birch: "Bjørk", mugwort: "Burot", ragweed: "Ambrosia", olive: "Oliven", alder: "Or" },
+  bg: { grass: "Треви", birch: "Бреза", mugwort: "Пелин", ragweed: "Амброзия", olive: "Маслина", alder: "Елша" },
+  hr: { grass: "Trave", birch: "Breza", mugwort: "Pelin", ragweed: "Ambrozija", olive: "Maslina", alder: "Joha" },
+  sl: { grass: "Trave", birch: "Breza", mugwort: "Pelin", ragweed: "Ambrozija", olive: "Oljka", alder: "Jelša" },
+  lt: { grass: "Žolės", birch: "Beržas", mugwort: "Kietis", ragweed: "Ambrozija", olive: "Alyvmedis", alder: "Alksnis" },
+  lv: { grass: "Graudzāles", birch: "Bērzs", mugwort: "Vībotne", ragweed: "Ambrozija", olive: "Olīvkoks", alder: "Alksnis" },
+  et: { grass: "Kõrrelised", birch: "Kask", mugwort: "Puju", ragweed: "Ambroosia", olive: "Oliivipuu", alder: "Lepp" },
+  ca: { grass: "Gramínies", birch: "Bedoll", mugwort: "Artemísia", ragweed: "Ambròsia", olive: "Olivera", alder: "Vern" },
+  is: { grass: "Gras", birch: "Birki", mugwort: "Malurt", ragweed: "Ambrósía", olive: "Ólífa", alder: "Elri" },
+  tr: { grass: "Çimen", birch: "Huş", mugwort: "Pelin", ragweed: "Kanyaş otu", olive: "Zeytin", alder: "Kızılağaç" },
+  ar: { grass: "النجيليات", birch: "البتولا", mugwort: "الشيح", ragweed: "الأمبروسيا", olive: "الزيتون", alder: "الأَلْنَس" },
+  fa: { grass: "علف", birch: "توس", mugwort: "درمنه", ragweed: "آمبروزیا", olive: "زیتون", alder: "توسکا" },
+  ja: { grass: "イネ科", birch: "シラカバ", mugwort: "ヨモギ", ragweed: "ブタクサ", olive: "オリーブ", alder: "ハンノキ" },
+  zh: { grass: "禾本科", birch: "桦树", mugwort: "艾蒿", ragweed: "豚草", olive: "油橄榄", alder: "桤木" },
+  ko: { grass: "화본과", birch: "자작나무", mugwort: "쑥", ragweed: "돼지풀", olive: "올리브", alder: "오리나무" },
+  vi: { grass: "Cỏ", birch: "Bạch dương", mugwort: "Ngải cứu", ragweed: "Cỏ phấn hương", olive: "Ô liu", alder: "Tống quá sủ" },
+};
+
 export class CopilotL10n {
   readonly lang: string;
   /** Active BCP-47 tag, used to render raw numbers in the locale's native
@@ -604,6 +646,11 @@ export class CopilotL10n {
   }
   pollenLevel(key: string): string {
     return this.g(POLLEN, key);
+  }
+
+  /** Localized allergen name ("Beifuß", "Armoise", …); English is the documented fallback. */
+  pollenType(key: string): string {
+    return this.g(POLLEN_TYPES, key);
   }
   /** Intent keywords in the active language plus English (users mix). */
   keywords(intent: string): string[] {
