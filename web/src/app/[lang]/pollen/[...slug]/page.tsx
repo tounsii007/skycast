@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { hasPollenData, isPollenCoverage } from "@/lib/pollen-region";
 import { getAirExtCached } from "@/lib/seo/air-cached";
 import { SITE_URL } from "@/lib/site";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}/${lang}${path}`;
   const covered = isPollenCoverage(city.lat, city.lon);
   const ext = covered ? await getAirExtCached(city.lat, city.lon) : null;
-  const robots = cityDataRobots(city, covered && hasPollenData(ext));
+  const robots = cityDataRobotsLang(city, covered && hasPollenData(ext), lang);
   return {
     robots,
     title,

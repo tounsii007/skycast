@@ -4,7 +4,7 @@ import type { City } from "@/lib/world-cities";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { fmtNum } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
@@ -45,7 +45,7 @@ export async function historyDateMetadata(city: City, date: string, lang: PageLa
   const translated = lang !== "en" && hasHistoryLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
-  const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobots(city, true);
+  const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobotsLang(city, true, lang);
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
   return {
     title,

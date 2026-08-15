@@ -14,7 +14,7 @@ import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -43,7 +43,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const translated = lang !== "en" && hasClimateCityLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
-  const robots = cityDataRobots(r.city, hasClimateData(clim));
+  const robots = cityDataRobotsLang(r.city, hasClimateData(clim), lang);
   const images = ogCityImage(cityLoc, country, lang, title);
   return {
     title,

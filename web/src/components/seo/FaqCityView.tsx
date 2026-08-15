@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
@@ -30,7 +30,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), undefined, "FAQ");
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
-  const robots = cityDataRobots(r.city, hasForecastData(fc));
+  const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
   return {

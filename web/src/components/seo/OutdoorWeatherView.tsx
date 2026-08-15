@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -46,7 +46,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback), on top
   // of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
-  const robots = cityDataRobots(r.city, hasForecastData(fc));
+  const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   return {
     robots,
     title,

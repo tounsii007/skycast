@@ -6,7 +6,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
@@ -31,7 +31,11 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   const description = fillCr(t.metaDesc, { city: city.name, country });
 
   const brief = await getClimateRiskCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasRiskData(brief));
+  // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a
+  // distinct /<lang>/ page (localized 500k gate); an untranslated one renders English and
+  // canonicalises back to the English URL, so it takes the English gate (no noindex+canonical
+  // conflict — the canonical fold-back already keeps the partly-English twin out of the index).
+  const robots = cityDataRobotsLang(city, hasRiskData(brief), effLang);
   const languages = localizedHreflang(`/climate-risk/${slug}`, SITE_URL, isCrTranslated);
   const images = ogCityImage(city.name, enCountry);
 

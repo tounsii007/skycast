@@ -23,7 +23,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -103,7 +103,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title);
-  const robots = cityDataRobots(p, hasClimateData(climate));
+  const robots = cityDataRobotsLang(p, hasClimateData(climate), lang);
   return {
     title,
     description,

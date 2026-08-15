@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { cityDataRobots, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
@@ -53,7 +53,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const enPath = cityPath(city).replace("/weather/", "/long-range-forecast/");
   const translated = lang !== "en" && hasLongRangeLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const robots = cityDataRobots(city, !!lr);
+  const robots = cityDataRobotsLang(city, !!lr, lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
   const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
