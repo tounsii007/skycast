@@ -1032,7 +1032,7 @@ export function WeatherMap() {
     : "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)";
 
   return (
-    <div className="sticky top-[7rem] flex h-[calc(100dvh-13.5rem-env(safe-area-inset-bottom))] min-h-[360px] flex-col overflow-hidden rounded-3xl glass-strong lg:top-[4.5rem] lg:h-[calc(100dvh-5.5rem)] lg:min-h-[520px]">
+    <div className="relative flex h-[calc(100dvh-13.5rem-env(safe-area-inset-bottom))] min-h-[360px] flex-col overflow-hidden rounded-3xl glass-strong lg:h-[calc(100dvh-5.5rem)] lg:min-h-[520px]">
       <CardEdge variant="ring" />
       {/* Map area — the WebGL canvas plus every floating control. It flex-GROWS so
           the basemap swatch row (a real flex child, below) always sits UNDERNEATH

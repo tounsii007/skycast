@@ -1,60 +1,113 @@
 // Accessible SSR "current conditions in major cities" table — the semantic, crawlable data
 // alternative to the visual weather map (which is client-only WebGL). Gives the /map view
 // real data content + a no-JS fallback. Presentational: the page supplies the rows.
+//
+// Server component: the client islands are <Flag> (an <img> with a retry chain) and the
+// temperature figures (CityTemp/UnitBadge, so the header's °C/°F toggle drives this table).
+// The weather glyphs are static lucide SVGs (no framer-motion) and everything else — names,
+// flags, localized conditions — streams in the SSR HTML.
 import { isRtlLang } from "@/lib/seo/i18n-seo";
+import { majorCitiesCopy } from "./major-cities-i18n";
+import { CityTemp, UnitBadge } from "./major-cities-client";
+import { Flag } from "@/components/ui/Flag";
+import { weatherKind, kindAccent } from "@/lib/weather-codes";
+import { tint } from "@/lib/colors";
+import type { WeatherKind } from "@/lib/types";
+import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Sun, type LucideIcon } from "lucide-react";
 
 export interface CityConditionRow {
   name: string;
   country: string;
+  countryCode: string;
   href: string;
   temp: number; // °C
   high: number;
   low: number;
+  code: number; // WMO weather code (drives the icon)
+  isDay: boolean;
   condition: string; // already-localized label
 }
 
-interface Copy {
-  city: string;
-  now: string;
-  high: string;
-  low: string;
-  conditions: string;
-}
-const EN: Copy = { city: "City", now: "Now (°C)", high: "High (°C)", low: "Low (°C)", conditions: "Conditions" };
-const DE: Copy = { city: "Stadt", now: "Jetzt (°C)", high: "Max (°C)", low: "Min (°C)", conditions: "Wetterlage" };
-const BUNDLES: Record<string, Copy> = { en: EN, de: DE };
+const KIND_ICON: Record<WeatherKind, LucideIcon> = {
+  clear: Sun,
+  partly: CloudSun,
+  cloudy: Cloud,
+  fog: CloudFog,
+  drizzle: CloudDrizzle,
+  rain: CloudRain,
+  snow: CloudSnow,
+  thunder: CloudLightning,
+};
 
-export function MajorCitiesTable({ rows, lang, caption }: { rows: CityConditionRow[]; lang: string; caption: string }) {
+// Cold → warm accent for the current-temperature figure, so the eye reads the hot cities
+// (Dubai) apart from the cold ones (Sydney in winter) at a glance. Buckets are °C.
+function tempColor(t: number): string {
+  if (t <= 0) return "#8ec5ff";
+  if (t <= 10) return "#7fd8ff";
+  if (t <= 18) return "#69dcc0";
+  if (t <= 26) return "#ffd36b";
+  if (t <= 32) return "#ff9f5a";
+  return "#ff6b6b";
+}
+
+export function MajorCitiesTable({ rows, lang }: { rows: CityConditionRow[]; lang: string }) {
   if (!rows.length) return null;
-  const t = BUNDLES[lang] ?? EN;
+  const t = majorCitiesCopy(lang);
   const dir = isRtlLang(lang) ? "rtl" : undefined;
+  // Always hottest-first by current temperature — a stable, at-a-glance ranking (ties keep
+  // the source order). Copy first so we never mutate the caller's array.
+  const sorted = [...rows].sort((a, b) => b.temp - a.temp);
   return (
     <figure className="mt-6">
-      <figcaption className="text-sm font-semibold">{caption}</figcaption>
-      <div className="mt-2 overflow-x-auto">
+      <figcaption className="mb-3 text-sm font-semibold text-ink">
+        {t.caption}
+        <UnitBadge className="ms-2 font-normal text-ink-dim" />
+      </figcaption>
+      <div className="overflow-x-auto rounded-3xl glass">
         <table className="w-full border-collapse text-sm" dir={dir}>
-          <caption className="sr-only">{caption}</caption>
+          <caption className="sr-only">{t.caption}</caption>
           <thead>
-            <tr className="text-left text-xs text-black/60 dark:text-white/60">
-              <th scope="col" className="py-1 pr-3 font-medium">{t.city}</th>
-              <th scope="col" className="py-1 pr-3 font-medium">{t.now}</th>
-              <th scope="col" className="py-1 pr-3 font-medium">{t.high}</th>
-              <th scope="col" className="py-1 pr-3 font-medium">{t.low}</th>
-              <th scope="col" className="py-1 font-medium">{t.conditions}</th>
+            <tr className="text-xs uppercase tracking-wide text-ink-dim">
+              <th scope="col" className="px-2.5 py-3 text-start font-medium sm:px-4">{t.city}</th>
+              <th scope="col" className="px-2 py-3 text-end font-medium sm:px-3">{t.now}</th>
+              <th scope="col" className="px-2 py-3 text-end font-medium sm:px-3">{t.high}</th>
+              <th scope="col" className="px-2 py-3 text-end font-medium sm:px-3">{t.low}</th>
+              <th scope="col" className="px-2.5 py-3 text-start font-medium sm:px-4">
+                <span className="sr-only sm:not-sr-only">{t.conditions}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.href} className="border-t border-black/5 dark:border-white/5">
-                <th scope="row" className="py-1 pr-3 font-normal">
-                  <a href={r.href} className="underline-offset-2 hover:underline">{r.name}</a>
-                </th>
-                <td className="py-1 pr-3">{r.temp}</td>
-                <td className="py-1 pr-3">{r.high}</td>
-                <td className="py-1 pr-3">{r.low}</td>
-                <td className="py-1">{r.condition}</td>
-              </tr>
-            ))}
+            {sorted.map((r) => {
+              const kind = weatherKind(r.code);
+              const Icon = KIND_ICON[kind];
+              const accent = kindAccent(kind, r.isDay);
+              return (
+                <tr key={r.href} className="border-t border-veil transition-colors hover:bg-veil/60">
+                  <th scope="row" className="whitespace-nowrap px-2.5 py-2.5 text-start font-normal sm:px-4">
+                    <a href={r.href} className="group inline-flex items-center gap-2.5 text-ink">
+                      <Flag code={r.countryCode} className="shrink-0 text-base" />
+                      <span className="font-medium underline-offset-2 group-hover:underline">{r.name}</span>
+                    </a>
+                  </th>
+                  <td className="px-2 py-2.5 text-end font-semibold tabular-nums sm:px-3">
+                    <CityTemp celsius={r.temp} style={{ color: tempColor(r.temp) }} />
+                  </td>
+                  <td className="px-2 py-2.5 text-end tabular-nums text-ink-soft sm:px-3"><CityTemp celsius={r.high} /></td>
+                  <td className="px-2 py-2.5 text-end tabular-nums text-ink-dim sm:px-3"><CityTemp celsius={r.low} /></td>
+                  <td className="px-2.5 py-2.5 sm:px-4">
+                    <span className="inline-flex items-center gap-2 text-ink-soft">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-full" style={{ background: tint(accent, 14) }}>
+                        <Icon className="size-4" style={{ color: accent }} aria-hidden="true" />
+                      </span>
+                      {/* Icon-only on phones (the label would force a horizontal scroll); the
+                          text stays in the a11y tree via sr-only so screen readers still read it. */}
+                      <span className="sr-only sm:not-sr-only">{r.condition}</span>
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

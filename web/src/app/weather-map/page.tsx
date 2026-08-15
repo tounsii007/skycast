@@ -10,7 +10,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
 import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/MajorCitiesTable";
 import { cityWeatherPath } from "@/lib/slug";
-import { weatherInfo } from "@/lib/weather-codes";
+import { localizedCondition } from "@/lib/weather-codes";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 
 // ISR: the SSR "major cities now" table refreshes on the forecast cadence, shared across
@@ -29,11 +29,14 @@ export default async function MapPage() {
       return {
         name: c.name,
         country: c.country,
+        countryCode: c.countryCode,
         href: cityWeatherPath(c.name, c.countryCode),
         temp: Math.round(b.temperature),
         high: Math.round(b.tempMax),
         low: Math.round(b.tempMin),
-        condition: weatherInfo(b.weatherCode).label,
+        code: b.weatherCode,
+        isDay: b.isDay,
+        condition: localizedCondition(b.weatherCode, "en"),
       } satisfies CityConditionRow;
     }).filter((r): r is CityConditionRow => r != null && r.href.length > 0);
   } catch {
@@ -42,10 +45,8 @@ export default async function MapPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="map" />
-      {/* SEO/a11y heading kept in the DOM but visually hidden: a visible block here
-          would push the map down and stop the sticky map from pinning right under the
-          app header, which is what let the bottom style-picker drift on scroll. The
-          map itself is the page's visible title. */}
+      {/* SEO/a11y heading kept in the DOM but visually hidden: the map itself is the
+          page's visible title, so a second visible heading here would be redundant. */}
       <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="sr-only" />
       {/* The unified WeatherMap (maplibre-gl, WebGL) is code-split + client-only:
           see WeatherMapLoader. It merges the former radar (/weather-map) and city (/cities)
@@ -58,13 +59,12 @@ export default async function MapPage() {
       {/* Ad — below the map + layer controls, never over them. */}
       <AdBanner />
       <AdMobileBanner />
-      {/* Crawlable intro + FAQ BELOW the map so the sticky map still pins to the top
-          (a visible block above it would push it down). Still in the SSR HTML. */}
+      {/* Crawlable intro + FAQ BELOW the map, in the SSR HTML. */}
       {/* SSR daily strip via getForecastDirect (met.no fallback) — carries data even when
           the city-strip batch above returns empty on an exhausted Open-Meteo quota. */}
       <ViewExampleForecast variant="conditions" heading="Example daily conditions" />
       {/* SSR data + no-JS alternative to the WebGL map: current conditions in major cities. */}
-      <MajorCitiesTable rows={cityRows} lang="en" caption="Current weather in major cities" />
+      <MajorCitiesTable rows={cityRows} lang="en" />
       <ViewFaq view="map" />
       <ViewIntro view="map" />
       <ViewExplore view="map" />

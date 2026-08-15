@@ -14,7 +14,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
 import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/MajorCitiesTable";
 import { cityWeatherPath } from "@/lib/slug";
-import { weatherInfo } from "@/lib/weather-codes";
+import { localizedCondition } from "@/lib/weather-codes";
 
 // Localized twin of /weather-map — see app/[lang]/hourly/page.tsx for the pattern. Note /weather-map has
 // NO ViewBreadcrumb (the map itself is the visible title) and an sr-only heading.
@@ -38,11 +38,14 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       return {
         name: c.name,
         country: c.country,
+        countryCode: c.countryCode,
         href: cityWeatherPath(c.name, c.countryCode),
         temp: Math.round(b.temperature),
         high: Math.round(b.tempMax),
         low: Math.round(b.tempMin),
-        condition: weatherInfo(b.weatherCode).label,
+        code: b.weatherCode,
+        isDay: b.isDay,
+        condition: localizedCondition(b.weatherCode, lang),
       } satisfies CityConditionRow;
     }).filter((r): r is CityConditionRow => r != null && r.href.length > 0);
   } catch {
@@ -58,7 +61,7 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       </Suspense>
       <AdBanner />
       <AdMobileBanner />
-      <MajorCitiesTable rows={cityRows} lang={lang} caption="Current weather in major cities" />
+      <MajorCitiesTable rows={cityRows} lang={lang} />
       <ViewFaq view="map" lang={lang} />
       <ViewIntro view="map" lang={lang} />
       <ViewExplore view="map" lang={lang} />

@@ -4,12 +4,16 @@
 // to the interactive charts + WebGL map (AccessibleForecastTable, MajorCitiesTable). These
 // are the accessible alternative, so proper table semantics (caption, column + row headers
 // with scope) are the whole point — exactly what axe verifies.
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { render, cleanup } from "@testing-library/react";
 import axe from "axe-core";
 import { AccessibleForecastTable } from "./AccessibleForecastTable";
 import { MajorCitiesTable } from "./MajorCitiesTable";
 import type { HourRow, DailyRow } from "@/lib/weather/table-rows";
+
+// MajorCitiesTable's temperature figures read the active unit system via useLocation();
+// rendered here without a LocationProvider, so stub it (metric) like the dashboard tests do.
+vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ units: "metric" }) }));
 
 const JSDOM_BLIND_RULES = {
   "color-contrast": { enabled: false },
@@ -48,10 +52,10 @@ describe("a11y (axe) — accessible forecast tables", () => {
 
   it("MajorCitiesTable has no semantic violations", async () => {
     const rows = [
-      { name: "London", country: "United Kingdom", href: "/weather/united-kingdom/london", temp: 18, high: 21, low: 12, condition: "Partly cloudy" },
-      { name: "Tokyo", country: "Japan", href: "/weather/japan/tokyo", temp: 29, high: 31, low: 24, condition: "Clear sky" },
+      { name: "London", country: "United Kingdom", countryCode: "GB", href: "/weather/united-kingdom/london", temp: 18, high: 21, low: 12, code: 2, isDay: true, condition: "Partly cloudy" },
+      { name: "Tokyo", country: "Japan", countryCode: "JP", href: "/weather/japan/tokyo", temp: 29, high: 31, low: 24, code: 0, isDay: true, condition: "Clear sky" },
     ];
-    const v = await violations(<MajorCitiesTable rows={rows} lang="en" caption="Current weather in major cities" />);
+    const v = await violations(<MajorCitiesTable rows={rows} lang="en" />);
     expect(v, JSON.stringify(v, null, 2)).toEqual([]);
   });
 
