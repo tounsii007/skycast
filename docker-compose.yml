@@ -395,6 +395,15 @@ networks:
   # (The proxy is the only published service.)
   edge:
     driver: bridge
+    # IPv6 on the PUBLIC tier is what preserves the visitor's address. Docker can only
+    # NAT an IPv6 connection to a container that itself has an IPv6 address; without this
+    # it falls back to the userland proxy, which rewrites the source to the bridge gateway
+    # and destroys the client IP (see deploy/nginx.conf's [::]:443 note). ULA subnet — the
+    # containers are never directly routable, the proxy remains the only published service.
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: fd4a:7e2b:1c3d::/64
   # Private database tier. `internal` removes the default external gateway; only
   # explicitly attached API/WetterGetter containers can reach PostgreSQL.
   internal:
