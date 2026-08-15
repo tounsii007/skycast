@@ -299,6 +299,13 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // would ship every saved location's coordinates to the third-party geocoder.
   // Recents keep their stored localized name.
   useEffect(() => {
+    // NEVER run for the unresolved DEFAULT_PLACE. This effect persists its result to
+    // localStorage, so without this gate a visitor whose location never resolves (IP lookup
+    // returns nothing — which, until the IPv6 client-IP path is fixed, is everyone on IPv6)
+    // gets the San-Francisco PLACEHOLDER written to storage as if they had chosen it. On the
+    // next visit "a saved place wins" then pins them to San Francisco for good. The enrich
+    // effect below already guards on `resolved` for exactly this reason.
+    if (!resolved) return;
     const key = `${place.id}:${code}`;
     if (!code || relocalizedKey.current === key) return;
     relocalizedKey.current = key;
@@ -329,7 +336,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       ctrl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [code, place.id]);
+  }, [code, place.id, resolved]);
 
   // Enrich the ACTIVE place from the Postgres place store: fill in the FULL official
   // name (the geocoder / curated travel lists give a bare "Marburg"; the store has
