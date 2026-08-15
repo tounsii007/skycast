@@ -33,6 +33,8 @@ import { worldDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
+import { topHolidayComparePairs } from "@/lib/seo/compare-pairs";
+import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -186,6 +188,11 @@ function BestTimeSkeleton() {
 async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  // "Urlaubsvergleiche" — rotating indexable holiday destination comparisons; per-ISR-bucket
+  // rotation keeps feeding Google new internal links from this high-intent decision surface.
+  const cmpLabels = compareSuggestLabels(lang);
+  const holidayCmp = await topHolidayComparePairs(14, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (ch) => ch.toUpperCase());
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).
   const secondaryIndexable = citySecondaryIndexableLang(p, lang);
@@ -486,6 +493,18 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
       <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
+      {holidayCmp.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={cmpLabels.holiday}>
+          <h2 className="text-sm font-semibold text-ink">{cmpLabels.holiday}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {holidayCmp.map(({ pair, a: x, b: y }) => (
+              <Link key={pair} href={`${prefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                {prettyPlace(x)} vs {prettyPlace(y)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <FaqList faqs={faqs} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}
