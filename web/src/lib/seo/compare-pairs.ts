@@ -566,3 +566,39 @@ export async function comparePartnersOf(
   }
   return out;
 }
+
+// Indexable holiday DESTINATION×DESTINATION comparison pairs ("Ibiza vs Mallorca") — the curated
+// pairs where BOTH sides are resort/island destinations. Built once from the budget-capped set.
+let holidayPairsCache: string[] | null = null;
+async function holidayComparePairs(): Promise<string[]> {
+  if (holidayPairsCache) return holidayPairsCache;
+  const dest = new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]);
+  const out: string[] = [];
+  for (const pair of await curatedComparePairs()) {
+    const i = pair.indexOf("-vs-");
+    if (i < 0) continue;
+    if (dest.has(pair.slice(0, i)) && dest.has(pair.slice(i + 4))) out.push(pair);
+  }
+  holidayPairsCache = out;
+  return out;
+}
+
+/** A rotating window of `limit` INDEXABLE holiday destination-vs-destination compare pairs.
+ *  `seed` rotates it per ISR bucket so the "Urlaubsvergleiche" strip changes over time and
+ *  Google keeps discovering more of the holiday corpus. Used on compare + beach/destination pages. */
+export async function topHolidayComparePairs(
+  limit = 12,
+  seed = 0,
+): Promise<Array<{ pair: string; a: string; b: string }>> {
+  const pairs = await holidayComparePairs();
+  if (pairs.length === 0) return [];
+  const n = pairs.length;
+  const start = n > limit ? ((seed % n) + n) % n : 0;
+  const out: Array<{ pair: string; a: string; b: string }> = [];
+  for (let k = 0; k < Math.min(limit, n); k++) {
+    const pair = pairs[(start + k) % n];
+    const i = pair.indexOf("-vs-");
+    out.push({ pair, a: pair.slice(0, i), b: pair.slice(i + 4) });
+  }
+  return out;
+}
