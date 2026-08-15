@@ -1,5 +1,6 @@
 import { backendAirQuality, backendForecast, num } from "./weathervio-api";
 import { isIanaZone } from "./intl-cache";
+import { dedupeRequest } from "./request-dedupe";
 import type {
   AirQuality,
   CurrentWeather,
@@ -67,7 +68,7 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
 // behaves exactly as before. An optional JSON `body` switches to POST — used by
 // the multi-coordinate /api/grid route, whose coordinate lists are too long for
 // a GET query string.
-async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, maxRetries: number = MAX_RETRIES): Promise<T> {
+async function fetchJSON<T>(url: string, signal?: AbortSignal, body?: unknown, maxRetries: number = MAX_RETRIES): Promise<T> {
   const init: RequestInit = body !== undefined
     ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }
     : { signal };
@@ -94,6 +95,24 @@ async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, max
     }
     throw new Error(`Request failed (${res.status})`);
   }
+}
+
+/**
+ * The call every data path actually uses: `fetchJSON` above, with identical requests coalesced.
+ *
+ * The dashboard composes independent cards that legitimately need the same data, and each owns
+ * its own effect — so one homepage load fired /api/air 7× and /api/travel/nearby 6× for just two
+ * coordinates, every one of them hitting the rate-limited upstream. Sharing them here fixes all
+ * callers at once without coupling the cards together.
+ *
+ * The caller's `signal` is handed to dedupeRequest (not to the underlying fetch) so one component
+ * unmounting cannot abort a request its siblings are still waiting on — see request-dedupe.ts.
+ * POST bodies are part of the identity, so /api/briefs batches only share when the coordinate
+ * list is genuinely the same.
+ */
+function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, maxRetries: number = MAX_RETRIES): Promise<T> {
+  const key = body !== undefined ? `${url}::${JSON.stringify(body)}` : url;
+  return dedupeRequest<T>(key, (inner) => fetchJSON<T>(url, inner, body, maxRetries), signal);
 }
 
 /* ----------------------------- Geocoding ----------------------------- */

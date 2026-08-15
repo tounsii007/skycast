@@ -1,4 +1,5 @@
 import type { GeoPlace } from "./types";
+import { dedupeRequest } from "./request-dedupe";
 
 interface ReverseGeo {
   city?: string;
@@ -44,9 +45,17 @@ export async function reverseLocalizePlace(
       `/api/revgeo` +
       `?lat=${coarsenCoord(latitude)}&lon=${coarsenCoord(longitude)}` +
       `&lang=${encodeURIComponent(lang)}`;
-    const res = await fetchImpl(url, { signal });
-    if (!res.ok) return place;
-    const j = (await res.json()) as ReverseGeo;
+    // Deduped by full URL (coords + lang): geo-relocalize and CommandSearch both reverse-geocode
+    // the active place, so the same lookup ran twice per location change.
+    const j = await dedupeRequest<ReverseGeo | null>(
+      url,
+      async (inner) => {
+        const res = await fetchImpl(url, { signal: inner });
+        return res.ok ? ((await res.json()) as ReverseGeo) : null;
+      },
+      signal,
+    );
+    if (!j) return place;
     const name = j.city || j.locality || j.principalSubdivision || place.name;
     return {
       ...place,

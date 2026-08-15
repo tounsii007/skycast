@@ -5,6 +5,7 @@
 // heuristic and shared types, so a "use client" component can slice the fetched
 // candidates per radius without ever bundling WORLD_CITIES.
 import type { Destination } from "./travel-data";
+import { dedupeRequest } from "./request-dedupe";
 
 const RELAX_COUNT = 6; // when nothing is in-radius, surface this many nearest
 
@@ -43,10 +44,20 @@ export async function fetchNearbyCandidates(
   signal?: AbortSignal,
 ): Promise<NearbyCandidate[]> {
   const qs = new URLSearchParams({ lat: String(lat), lon: String(lon) });
-  const res = await fetch(`/api/travel/nearby?${qs.toString()}`, { signal });
-  if (!res.ok) return [];
-  const data = (await res.json()) as { candidates?: NearbyCandidate[] };
-  return data.candidates ?? [];
+  const url = `/api/travel/nearby?${qs.toString()}`;
+  // Deduped: CitySurroundings ("Umgebung") and NearbyCities ("Städte in der Nähe") both render
+  // on the dashboard and both need this exact scan, so it used to run twice per location — and
+  // the location itself changes mid-load (anchor → resolved place), which multiplied it again
+  // (measured: 6 calls per page load). The scan is expensive server-side, so sharing it matters.
+  const data = await dedupeRequest<{ candidates?: NearbyCandidate[] } | null>(
+    url,
+    async (inner) => {
+      const res = await fetch(url, { signal: inner });
+      return res.ok ? ((await res.json()) as { candidates?: NearbyCandidate[] }) : null;
+    },
+    signal,
+  );
+  return data?.candidates ?? [];
 }
 
 /**

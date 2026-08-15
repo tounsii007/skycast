@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { getDailyForCoords, getCurrentForCoords, getForecast } from "@/lib/open-meteo";
+import { clearRequestDedupe } from "@/lib/request-dedupe";
 
 /**
  * getJSON is module-private, so we exercise it through getDailyForCoords /
@@ -37,6 +38,10 @@ const dailyFixture = {
 
 beforeEach(() => {
   vi.restoreAllMocks();
+  // getJSON now coalesces identical requests in a module-level map (lib/request-dedupe.ts).
+  // Every case here drives the SAME url+body, so without a reset one test's in-flight or
+  // freshly-cached result would be handed to the next and mask its behaviour entirely.
+  clearRequestDedupe();
 });
 
 afterEach(() => {
