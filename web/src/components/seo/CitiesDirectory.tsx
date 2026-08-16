@@ -80,10 +80,15 @@ function initialOf(s: string): string {
   return /[A-Z]/.test(c) ? c : "#";
 }
 
-function CityChip({ city, code }: { city: DirCity; code: string }) {
+// `prefix` is the route's language prefix ("/de", or "" on the English route). city.path is the
+// CANONICAL, un-prefixed /weather/<country>/<city> built server-side, so rendering it as-is sent
+// every one of the ~660 chips on /<lang>/weather-cities to the ENGLISH city page — a localized,
+// index,follow directory linking its whole inventory out of its own language cluster (the country
+// links right beside them were prefixed correctly, which is what made it easy to miss).
+function CityChip({ city, code, prefix }: { city: DirCity; code: string; prefix: string }) {
   return (
     <Link
-      href={city.path}
+      href={`${prefix}${city.path}`}
       className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
       {localizedCity(city.name, code)}
@@ -256,7 +261,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
             <section className="rounded-3xl glass p-5" aria-label={h("dir.nearby")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="size-4" style={{ color: "#5ad1b3" }} aria-hidden="true" />{h("dir.nearby")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
-                {nearby.map((c) => <CityChip key={`nb-${c.cc}-${c.slug}`} city={c} code={code} />)}
+                {nearby.map((c) => <CityChip key={`nb-${c.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
               </div>
             </section>
           )}
@@ -370,7 +375,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
 
                     {/* Städte-Chips */}
                     <div className="relative flex flex-wrap gap-2">
-                      {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} />)}
+                      {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
                     </div>
 
                     {/* Prominente „Alle Städte"-CTA */}
