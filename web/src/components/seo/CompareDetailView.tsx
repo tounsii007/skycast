@@ -17,6 +17,8 @@ import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/se
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel } from "@/lib/seo/compare-pairs";
+import { getClimateDirectCached } from "@/lib/seo/climate-cached";
+import { hasClimateData } from "@/lib/seo/climate-quality";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -127,6 +129,18 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   }
   const [ba, bb] = briefs;
 
+  // Monthly climate normals for the "When to go?" (Wann & Wo) month-by-month comparison — the SEO
+  // long-tail Weathervio is uniquely placed to own ("Wo ist es im November wärmer: Mallorca oder
+  // Teneriffa?"). Cached + best-effort; the section only renders when BOTH places have real data.
+  const climYear = new Date().getUTCFullYear();
+  const [climA, climB] = await Promise.all([
+    getClimateDirectCached(a.lat, a.lon, climYear).catch(() => null),
+    getClimateDirectCached(b.lat, b.lon, climYear).catch(() => null),
+  ]);
+  const monthly = climA && climB && hasClimateData(climA) && hasClimateData(climB)
+    ? { aTemp: climA.monthlyTempNormal, aPrecip: climA.monthlyPrecipNormal, bTemp: climB.monthlyTempNormal, bPrecip: climB.monthlyPrecipNormal }
+    : null;
+
   if (!ba || !bb) {
     const home = tstr(lang, "nav.home");
     return (
@@ -224,7 +238,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} />
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} />
       <FreshnessNote lang={inLanguage} />
     </>
     </AdsAllowedProvider>

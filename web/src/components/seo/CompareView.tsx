@@ -4,7 +4,7 @@
 // English JSON-LD for SEO; this renders the side-by-side comparison in the APP language
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
@@ -12,6 +12,7 @@ import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMe
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { compareQA } from "@/lib/seo/compare-qa-i18n";
+import { compareMonth } from "@/lib/seo/compare-month-i18n";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -132,7 +133,8 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
   ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
 };
 
-export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[] }) {
+export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
+export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], monthly = null }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; monthly?: CompareMonthly | null }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -236,6 +238,15 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   const qaRecommend = tie
     ? interp(qaT.recommendTie, { sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) })
     : interp(qaT.recommend, { w: localizedCity(winner!.name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) });
+
+  // "When to go?" — month-by-month climate comparison. SSR renders a stable month (January) to
+  // avoid a hydration mismatch; the client selects the current month on mount.
+  const monthT = compareMonth(code);
+  const [selMonth, setSelMonth] = useState(0);
+  useEffect(() => { setSelMonth(new Date().getMonth()); }, []);
+  const monthName = (m: number, style: "short" | "long") =>
+    new Intl.DateTimeFormat(tag, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2024, m, 1)));
+  const monthScore = (t: number, p: number) => t - p / 15; // warm + dry = better beach month
 
   const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
     const col = scoreColorOf(side.score);
@@ -391,6 +402,57 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         </dl>
         <p className="mt-3 rounded-2xl bg-veil px-3 py-2 text-sm font-medium text-ink">{qaRecommend}</p>
       </section>
+
+      {/* "When to go?" — Destination × Destination × travel-month. Long-term climate normals per
+          month + a recommendation, the weather-native long-tail ("warmer in November: A or B?"). */}
+      {monthly && (() => {
+        const m = selMonth;
+        const ta = monthly.aTemp[m], tb = monthly.bTemp[m], pa = monthly.aPrecip[m], pb = monthly.bPrecip[m];
+        if (ta == null || tb == null || pa == null || pb == null) return null;
+        const warmA = ta >= tb, dryA = pa <= pb;
+        const monthTie = Math.abs(monthScore(ta, pa) - monthScore(tb, pb)) < 1.5;
+        const pick = monthTie
+          ? interp(monthT.pickTie, { a: aName, b: bName, month: monthName(m, "long") })
+          : interp(monthT.pick, { w: monthScore(ta, pa) >= monthScore(tb, pb) ? aName : bName, month: monthName(m, "long") });
+        const rows = [
+          { label: monthT.avgTemp, av: tmp(ta), bv: tmp(tb), aw: warmA, bw: !warmA },
+          { label: monthT.rainfall, av: `${fmtNum(round(pa), tag)} mm`, bv: `${fmtNum(round(pb), tag)} mm`, aw: dryA, bw: !dryA },
+        ];
+        return (
+          <section className="rounded-3xl glass p-4 sm:p-5" aria-label={monthT.heading}>
+            <h2 className="text-sm font-semibold text-ink">{monthT.heading}</h2>
+            <p className="mt-1 text-xs text-ink-dim">{monthT.subtitle}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {Array.from({ length: 12 }, (_, i) => i).map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setSelMonth(i)}
+                  aria-pressed={i === m}
+                  className={`rounded-full px-2.5 py-1 text-xs capitalize transition ${i === m ? "bg-brand font-medium text-white" : "inset-surface text-ink-soft hover:text-ink"}`}
+                >
+                  {monthName(i, "short")}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 flex items-center gap-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+              <span className="w-20 text-right"><Flag code={a.countryCode} className="text-sm" /></span>
+              <span className="flex-1" />
+              <span className="w-20"><Flag code={b.countryCode} className="text-sm" /></span>
+            </div>
+            <div className="mt-1 space-y-2">
+              {rows.map((r) => (
+                <div key={r.label} className="flex items-center gap-2 text-sm">
+                  <span className={`w-20 text-right tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
+                  <span className="flex-1 text-center text-[10px] uppercase tracking-wide text-ink-dim/80">{r.label}</span>
+                  <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 rounded-2xl bg-veil px-3 py-2 text-sm font-medium text-ink">{pick}</p>
+          </section>
+        );
+      })()}
 
       {/* Ad — after the side-by-side comparison block, before the suggestions. */}
       <AdBanner />
