@@ -7,6 +7,7 @@ import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countrySlugFromCode } from "@/lib/slug";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
@@ -29,9 +30,9 @@ const CITY_POOL: Array<[string, string]> = [
   ["Sydney", "/weather/australia/sydney"], ["Madrid", "/weather/spain/madrid"], ["Rome", "/weather/italy/rome"],
   ["Toronto", "/weather/canada/toronto"], ["Amsterdam", "/weather/netherlands/amsterdam"],
   ["Dubai", "/weather/united-arab-emirates/dubai"], ["Singapore", "/weather/singapore/singapore"],
-  ["Istanbul", "/weather/turkey/istanbul"], ["Barcelona", "/weather/spain/barcelona"],
+  ["Istanbul", "/weather/turkiye/istanbul"], ["Barcelona", "/weather/spain/barcelona"],
   ["Vienna", "/weather/austria/vienna"], ["Munich", "/weather/germany/munich"],
-  ["Los Angeles", "/weather/united-states/los-angeles"], ["Hong Kong", "/weather/hong-kong/hong-kong"],
+  ["Los Angeles", "/weather/united-states/los-angeles"], ["Hong Kong", "/weather/hong-kong-sar-china/hong-kong"],
   ["Lisbon", "/weather/portugal/lisbon"], ["Prague", "/weather/czechia/prague"],
   ["Bangkok", "/weather/thailand/bangkok"], ["Cairo", "/weather/egypt/cairo"],
   ["Stockholm", "/weather/sweden/stockholm"], ["Athens", "/weather/greece/athens"],
@@ -138,7 +139,7 @@ export function SeoFooter() {
   // (all of these routes have a /<lang> twin) instead of dropping back to the English URL.
   const btLinks: Array<[string, string]> = rotate(BESTTIME_POOL, 4, off).map(([cc, name, slug]) => [
     bt("crumb", { name: cc ? localizedCountry(cc, code, name) : localizedCity(name, code) }),
-    `/best-time-to-visit/${slug}`,
+    `/best-time-to-visit/${(cc && countrySlugFromCode(cc)) || slug}`,
   ]);
   const cmpLinks: Array<[string, string]> = rotate(COMPARE_POOL, 2, off).map(([a, b, slug]) => [
     `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
@@ -179,7 +180,7 @@ export function SeoFooter() {
         </Column>
         <Column title={t("foot.topCountries")}>
           {rotate(COUNTRY_POOL, colCount, off).map(([cc, name, slug]) => (
-            <FootLink key={slug} href={`${seoPrefix}/country/${slug}`} label={localizedCountry(cc, code, name)} />
+            <FootLink key={slug} href={`${seoPrefix}/country/${countrySlugFromCode(cc) || slug}`} label={localizedCountry(cc, code, name)} />
           ))}
         </Column>
         <Column title={t("foot.explore")} wide>

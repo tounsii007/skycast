@@ -11,6 +11,8 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
+import { nearbySurfSpots } from "@/lib/seo/surf-spots";
+import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -51,9 +53,23 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
-        <Link href={`${prefix}${cityPath(city)}`} className="mt-4 inline-block inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
-          {ps(lang, "common.weatherForecast")}
-        </Link>
+        {/* The copy tells the visitor to "try a coastal town nearby" — so offer them. Without
+            these the empty state named an action it did not provide, and the only way on was
+            back to the plain forecast. Curated breaks, nearest first. */}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {ps(lang, "common.weatherForecast")}
+          </Link>
+          {nearbySurfSpots(city.lat, city.lon, 3).map((sp) => (
+            <Link
+              key={sp.name}
+              href={`${prefix}/surf-spots/${slugify(sp.name)}`}
+              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            >
+              {localizedCity(sp.name, lang)}
+            </Link>
+          ))}
+        </div>
       </div>
     );
   }

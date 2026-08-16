@@ -70,8 +70,16 @@ export function localizedViewMetadata(opts: {
   // Snippet title where this language has one; otherwise the view's own translated title.
   const metaTitle = (opts.metaTitleView ? viewMetaTitle(effLang, opts.metaTitleView) : null) ?? title;
 
+  // The root layout appends " — Weathervio" to every page title. That is 13 characters, and
+  // Google shows roughly 60: on the long three-part snippet titles the German and Polish
+  // wordings run to 84-100 characters, so the brand was never displayed anyway — it only
+  // pushed real words out of the visible part ("Thermik- & Gleitschirm-Vorhersage — Thermik-
+  // Obergrenze, Wolke…"). Above the threshold, opt out of the template and keep the words.
+  // Short titles keep the suffix: they have room, and the brand helps recognition.
+  const BRAND_SUFFIX_BUDGET = 52;
+
   return {
-    title: metaTitle,
+    title: metaTitle.length > BRAND_SUFFIX_BUDGET ? { absolute: metaTitle } : metaTitle,
     description,
     alternates: { canonical, languages },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: ogLocale, images },
