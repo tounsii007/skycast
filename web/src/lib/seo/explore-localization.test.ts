@@ -87,14 +87,19 @@ describe("the components use the language they are given", () => {
     // this client component contributes; without a lang prop they shipped as English on
     // /<lang>/travel-weather ("Best-weather destinations today" under a Spanish H1).
     const src = read("src/components/travel/ExploreSection.tsx");
-    expect(src).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    // The per-route dictionary used to be fetched with tFor(lang); it now comes from the
+    // RouteDictProvider seed via useRouteDict(), so the resolver reads `lang ? tRoute : loc.t`.
+    // Pin BOTH halves — the hook and the ternary — so the mechanism, not just a name, is guarded.
+    expect(src).toMatch(/useRouteDict\(\)/);
+    expect(src).toMatch(/lang \? tRoute : loc\.t/);
     const route = read("src/app/[lang]/travel-weather/page.tsx");
     expect(route).toMatch(/<ExploreSection lang=\{lang\}/);
     // TravelExplorer's category tabs and filter chips render at SSR too (only the ranked grid is
     // skeleton-gated), so it takes the same lang override — otherwise the tabs stayed English
     // right below the localized heading.
     const explorer = read("src/components/travel/TravelExplorer.tsx");
-    expect(explorer).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(explorer).toMatch(/useRouteDict\(\)/);
+    expect(explorer).toMatch(/lang \? tRoute : loc\.t/);
     expect(explorer).toMatch(/lang \? localeTag\(lang\) : loc\.tag/);
     expect(route).toMatch(/<TravelExplorer lang=\{lang\}/);
   });
@@ -117,7 +122,7 @@ describe("the components use the language they are given", () => {
     const twin = read("src/app/[lang]/weather-cities/page.tsx");
     expect(twin).toMatch(/citiesHubMetadata\(lang\)/);
     expect(twin).toMatch(/<CitiesDirectory[^>]*lang=\{seed\}/);
-    expect(read("src/components/seo/CitiesDirectory.tsx")).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(read("src/components/seo/CitiesDirectory.tsx")).toMatch(/lang \? tRoute : loc\.t/);
     expect(read("src/proxy.ts")).toMatch(/"weather-cities",/);
   });
 

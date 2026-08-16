@@ -3185,7 +3185,7 @@ const d: BlurbDict = {
   "Pinnacle cove": "Rotsnaaldbaai",
   "Cave-backed crescent": "Sikkelstrand voor grotten",
   "Shifting golden horn": "Verschuivende gouden hoorn",
-  "The Beach lagoon": "„The Beach\"-lagune",
+  "The Beach lagoon": "“The Beach”-lagune",
   "Limestone cave shrine": "Grotheiligdom in kalksteen",
   "Surfer's rock gateway": "Rotspoort van de surfers",
   "T-Rex cliff cove": "T-Rex-kliffenbaai",

@@ -23,6 +23,13 @@ vi.mock("@/lib/db/seo", () => ({
     })),
   looseCitySlug: async (c: { slug: string }) => c.slug,
   regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
+  // compare-pairs injects curated holiday destinations (Ibiza, Santorini, …) whose population sits
+  // below the pop scan, resolving each bare slug against the store first. It gained that dependency
+  // after this mock was written, so every test in this file died on "No resolveBareSlug export is
+  // defined on the @/lib/db/seo mock" — 16 failures with one cause. Returning null models "the
+  // curated slug is not in the store", which keeps the pairs deterministic here; the injection
+  // branch itself is covered by compare-pairs.test.ts against its own fixtures.
+  resolveBareSlug: async () => null,
 }));
 
 import {
@@ -34,6 +41,7 @@ import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
 import { hasHubLocale } from "./hub-i18n";
 import { COUNTRY_CODES } from "@/lib/country-geo";
+import { getBundeslandTopic, bundeslandNativeLocales } from "./bundesland-news";
 
 const URL = "https://weathervio.com";
 
@@ -269,9 +277,18 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     expect(Object.keys(ca ?? {}).sort()).toEqual(["en", "fr", "x-default"]);
   });
 
-  it("gates the Tunisia topic to en + ar + fr + de + x-default", async () => {
+  it("advertises the whole-country Tunisia topic in every language it authors", async () => {
+    // This used to assert exactly en + ar + fr + de: the topic authored only its primary tongues
+    // inline. WHOLE_COUNTRY_EXTRA (native-translator output) now fills every remaining SEO
+    // language, so all 34 get a real /<lang> twin — see the merge above BUNDESLAND_TOPICS. The
+    // expectation is therefore derived from the topic itself rather than frozen as a list, so
+    // adding or dropping a language moves both together instead of failing here.
+    const topic = getBundeslandTopic("heatwave-tunisia")!;
+    const expected = ["en", "x-default", ...bundeslandNativeLocales(topic)].sort();
     const tn = await sitemapHreflang("/weather-news/heatwave-tunisia", URL);
-    expect(Object.keys(tn ?? {}).sort()).toEqual(["ar", "de", "en", "fr", "x-default"]);
+    expect(Object.keys(tn ?? {}).sort()).toEqual(expected);
+    // The primary tongues that were authored inline must still be in there.
+    for (const l of ["ar", "fr", "de"]) expect(Object.keys(tn ?? {})).toContain(l);
   });
 
   // The country outlooks were indexable, self-canonical and listed nowhere — the client-side

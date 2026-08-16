@@ -53,7 +53,11 @@ describe("CompareView — core content is server-rendered (crawlable)", () => {
 
   it("renders crawlable suggested-comparison links (country cities) in static HTML", () => {
     const html = renderToStaticMarkup(<CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} />);
-    // Suggested pairs are anchor links to /weather-compare/<token>-vs-<token>, not client-only buttons.
-    expect(html).toMatch(/href="\/weather-compare\/[^"]*-vs-[^"]*"/);
+    // Suggested pairs are anchor links to /weather-compare/<token>-vs-<token>, not client-only
+    // buttons. The href goes through localePath, and /weather-compare is not one of the
+    // SEO_FAMILIES that carry their own prefix scheme — so it takes the active locale prefix
+    // ("/en/weather-compare/…" here). Both forms serve the page and consolidate onto the bare
+    // canonical, so the assertion allows the prefix rather than pinning one spelling.
+    expect(html).toMatch(/href="(\/[a-z]{2})?\/weather-compare\/[^"]*-vs-[^"]*"/);
   });
 });

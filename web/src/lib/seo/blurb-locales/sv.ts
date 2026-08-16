@@ -3173,7 +3173,7 @@ const d: BlurbDict = {
   "Pinnacle cove": "Klippspiravik",
   "Cave-backed crescent": "Skärformad strand framför grottor",
   "Shifting golden horn": "Vandrande gyllene horn",
-  "The Beach lagoon": "\"The Beach\"-lagunen",
+  "The Beach lagoon": "”The Beach”-lagunen",
   "Limestone cave shrine": "Grotthelgedom i kalksten",
   "Surfer's rock gateway": "Surfarnas klipport",
   "T-Rex cliff cove": "T-Rex-klippvik",

@@ -12,14 +12,22 @@ const getForecastCached = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ resolveCityLoose, topCityParams: vi.fn() }));
 vi.mock("@/lib/seo/air-cached", () => ({ getForecastCached }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasForecastData: (fc: unknown) => !!fc }));
-vi.mock("@/lib/seo/robots", () => ({ cityDataRobots: () => undefined }));
 vi.mock("@/lib/place-i18n", () => ({
   localizedCountry: (_cc: string, _l: string, fb: string) => fb,
   localizedCity: (n: string) => n,
 }));
+// Keep this in step with the view's own jsonld imports — a missing export throws at module load
+// and takes down every test in the file (datasetLd was added to the view long after this mock).
 vi.mock("@/lib/seo/jsonld", () => ({
-  trailLd: () => ({}), placeLd: () => ({}), webPageLd: () => ({}), faqLd: () => ({}), jsonLdScript: () => "{}",
+  trailLd: () => ({}), placeLd: () => ({}), webPageLd: () => ({}), faqLd: () => ({}),
+  datasetLd: () => ({}), jsonLdScript: () => "{}",
 }));
+// NearbyInView is an ASYNC server component (it queries the place store for neighbours). This file
+// renders through the synchronous renderToStaticMarkup, which cannot await a nested async child —
+// it suspends and React reports "A component suspended while responding to synchronous input",
+// failing every test in the file. Stub it like the other server children below; the component has
+// its own coverage.
+vi.mock("@/components/seo/NearbyInView", () => ({ NearbyInView: () => null }));
 vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
 vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
 vi.mock("@/components/seo/FreshnessNote", () => ({ FreshnessNote: () => null }));
@@ -38,7 +46,11 @@ vi.mock("@/components/seo/OutdoorBoard", () => ({
 
 const { OutdoorWeatherView } = await import("./OutdoorWeatherView");
 
-const CITY = { name: "Munich", slug: "munich", countryCode: "DE", lat: 48.14, lon: 11.58, timezone: "Europe/Berlin" };
+// pop is load-bearing: the view gates its interlinks and ad slots on citySecondaryIndexableLang,
+// so a fixture without a population reads as "below the index floor" and silently drops the very
+// blocks these tests assert. Munich's real figure keeps the gates true, which is what the old
+// `cityDataRobots: () => undefined` stub was standing in for — with the real predicate running.
+const CITY = { name: "Munich", slug: "munich", countryCode: "DE", lat: 48.14, lon: 11.58, pop: 1_512_000, timezone: "Europe/Berlin" };
 const FC = {
   current: { temperature: 20, windSpeed: 8, cloudCover: 20, weatherCode: 1 },
   daily: Array.from({ length: 7 }, (_, i) => ({

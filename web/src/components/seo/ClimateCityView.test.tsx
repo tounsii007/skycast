@@ -11,6 +11,12 @@ import type { Climate } from "@/lib/climate";
 const resolveCityLoose = vi.hoisted(() => vi.fn());
 const getClimateCached = vi.hoisted(() => vi.fn());
 const hasClimateData = vi.hoisted(() => vi.fn());
+// NearbyInView is an ASYNC server component (it queries the place store for neighbours). This file
+// renders through the synchronous renderToStaticMarkup, which cannot await a nested async child —
+// it suspends and React reports "A component suspended while responding to synchronous input",
+// failing every test in the file. Stub it like the other server children below; the component has
+// its own coverage.
+vi.mock("@/components/seo/NearbyInView", () => ({ NearbyInView: () => null }));
 vi.mock("@/lib/db/seo", () => ({ resolveCityLoose }));
 vi.mock("@/lib/seo/climate-cached", () => ({ getClimateCached }));
 vi.mock("@/lib/seo/climate-quality", () => ({ hasClimateData }));

@@ -75,7 +75,7 @@ describe("the countries hub has a localized twin wired into the proxy", () => {
     const twin = read("src/app/[lang]/weather-countries/page.tsx");
     expect(twin).toMatch(/countriesHubMetadata\(lang\)/);
     expect(twin).toMatch(/<CountriesExplorer[^>]*lang=\{seed\}/);
-    expect(read("src/components/seo/CountriesExplorer.tsx")).toMatch(/lang \? tFor\(lang\) : loc\.t/);
+    expect(read("src/components/seo/CountriesExplorer.tsx")).toMatch(/lang \? tRoute : loc\.t/);
     expect(read("src/proxy.ts")).toMatch(/"weather-countries",/);
   });
 });
