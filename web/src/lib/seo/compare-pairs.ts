@@ -602,3 +602,70 @@ export async function topHolidayComparePairs(
   }
   return out;
 }
+
+// ── "Urlaubsvergleiche" pool with country flags (hybrid SSR-rotating + client-reshuffle strip) ──
+// ISO-2 code per holiday-destination slug, so each place in the strip carries its flag. Covers the
+// full holiday universe (DE/UK/US_HOLIDAY ∪ ISLANDS ∪ ASIA_BEACH). A missing entry → empty flag.
+const HOLIDAY_CC: Record<string, string> = {
+  palma: "ES", ibiza: "ES", antalya: "TR", alanya: "TR", side: "TR", bodrum: "TR", marmaris: "TR",
+  kemer: "TR", fethiye: "TR", hurghada: "EG", "sharm-el-sheikh": "EG", "marsa-alam": "EG", dahab: "EG",
+  agadir: "MA", marrakesh: "MA", hammamet: "TN", sousse: "TN", monastir: "TN", nabeul: "TN", "houmt-souk": "TN",
+  "santa-cruz-de-tenerife": "ES", arrecife: "ES", malaga: "ES", alicante: "ES", benidorm: "ES", marbella: "ES",
+  faro: "PT", albufeira: "PT", funchal: "PT", rodos: "GR", kos: "GR", corfu: "GR", chania: "GR", irakleio: "GR",
+  zakynthos: "GR", mykonos: "GR", naxos: "GR", paros: "GR", dubrovnik: "HR", split: "HR", zadar: "HR", rovinj: "HR",
+  rimini: "IT", budva: "ME", kotor: "ME", varna: "BG", paphos: "CY", larnaca: "CY", protaras: "CY",
+  westerland: "DE", norderney: "DE", mahon: "ES", "puerto-del-rosario": "ES", "las-palmas": "ES", formentera: "ES",
+  fira: "GR", denpasar: "ID", miami: "US", geneva: "CH", cancun: "MX", "playa-del-carmen": "MX",
+  "cabo-san-lucas": "MX", "puerto-vallarta": "MX", cozumel: "MX", tulum: "MX", honolulu: "US", "punta-cana": "DO",
+  "san-juan": "PR", nassau: "BS", "montego-bay": "JM", oranjestad: "AW", bridgetown: "BB", castries: "LC",
+  "charlotte-amalie": "VI", "road-town": "VG", male: "MV", maafushi: "MV", kuta: "ID", phuket: "TH",
+  "george-town": "MY", capri: "IT", palermo: "IT", cagliari: "IT", "ponta-delgada": "PT", nadi: "FJ",
+  papeete: "PF", "port-louis": "MU", zanzibar: "TZ", colombo: "LK", krabi: "TH", "koh-samui": "TH",
+  "hoi-an": "VN", "da-nang": "VN", "nha-trang": "VN", sanya: "CN",
+};
+
+export type HolidayComparePair = { pair: string; a: string; aCc: string; b: string; bCc: string };
+
+/** The capped (≤150) pool of top summer holiday destination-vs-destination comparisons WITH flags.
+ *  The full pool is shipped to the client, which re-shuffles a 20-item window on every page visit;
+ *  the server pre-renders a seeded 20 (sampleHolidayCompare) for crawlable links. */
+let holidayPoolCache: HolidayComparePair[] | null = null;
+export async function holidayComparePool(): Promise<HolidayComparePair[]> {
+  if (holidayPoolCache) return holidayPoolCache;
+  const all: HolidayComparePair[] = [];
+  for (const pair of await holidayComparePairs()) {
+    const i = pair.indexOf("-vs-");
+    if (i < 0) continue;
+    const a = pair.slice(0, i), b = pair.slice(i + 4);
+    all.push({ pair, a, aCc: HOLIDAY_CC[a] ?? "", b, bCc: HOLIDAY_CC[b] ?? "" });
+  }
+  // Cap to a stable, DIVERSE top-150 — a deterministic (fixed-seed) sample across the whole
+  // corpus, not the first 150 in curated order (which cluster around one side). The per-visit
+  // 20-item draws (SSR seeded + client Math.random) then spread evenly over the full spectrum.
+  holidayPoolCache = all.length > 150 ? sampleHolidayCompare(all, 150, 0x5eed) : all;
+  return holidayPoolCache;
+}
+
+// Deterministic seeded PRNG (mulberry32) — server-side sample only; the client re-samples with
+// Math.random per visit (no Date.now/Math.random on the server keeps SSR/ISR deterministic).
+function mulberry32(seed: number): () => number {
+  let t = (seed || 1) >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Seeded random 20-of-pool sample for the SSR baseline (crawlable, rotates via `seed`). */
+export function sampleHolidayCompare(pool: HolidayComparePair[], limit: number, seed: number): HolidayComparePair[] {
+  if (pool.length <= limit) return pool.slice();
+  const rng = mulberry32(seed);
+  const idx = pool.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx.slice(0, limit).map((i) => pool[i]);
+}
