@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Flag } from "@/components/ui/Flag";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { cityWeatherHref } from "@/lib/seo-url";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
@@ -145,7 +146,7 @@ export function CitySurroundings() {
           // (new tab / window) fall through to the browser and navigate the href. The
           // hover label rides on <Tip> (the app's styled title= replacement), so no native
           // title= here — just aria-label for the accessible name.
-          const href = cityWeatherPath(d.name, d.countryCode);
+          const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
           return (
             <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
               <a

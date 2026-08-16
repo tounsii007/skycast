@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { citiesInRegion, type ResolvedRegion } from "@/lib/db/seo";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -20,14 +20,17 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   const country = localizedCountry(region.countryCode, lang, countryName(region.countryCode));
   const cities = await citiesInRegion(region.countryCode, region.regionSlug, 80);
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const vars = { region: region.regionName, country };
+  // The REGION name is English in the place store just like the country name was, so the
+  // localized hub read "Top-Städte in Bavaria". Localize it for every rendered string.
+  const regionLoc = localizedRegion(region.regionName, lang);
+  const vars = { region: regionLoc, country };
   const regionPath = `${prefix}/weather/${region.countrySlug}/${region.regionSlug}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `region.faqQ${n}`, vars), a: ps(lang, `region.faqA${n}`, vars) }));
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: country, url: `${prefix}/country/${region.countrySlug}` },
-      { name: region.regionName, url: regionPath },
+      { name: regionLoc, url: regionPath },
     ]),
     itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) })), prefix),
     // WebPage node with an honest dateModified — the region hub previously shipped only
@@ -38,14 +41,14 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
-      <SetPagePlace name={region.regionName} countryCode={region.countryCode} />
+      <SetPagePlace name={regionLoc} countryCode={region.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${prefix}/country/${region.countrySlug}`} className="transition hover:text-ink">{country}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{region.regionName}</span>
+        <span className="text-ink-soft">{regionLoc}</span>
       </nav>
 
       <header>

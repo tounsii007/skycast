@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Flag } from "@/components/ui/Flag";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { cityWeatherHref } from "@/lib/seo-url";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity } from "@/lib/place-i18n";
@@ -122,7 +123,7 @@ export function NearbyCities() {
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
               : cityName;
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
-          const href = cityWeatherPath(d.name, d.countryCode);
+          const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
           return (
             <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
               <a

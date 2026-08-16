@@ -23,7 +23,7 @@ import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from 
 import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { tstr } from "@/lib/i18n-server";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { comparePartnersOf } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
@@ -72,6 +72,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // stays for the SEO leads + JSON-LD that a default-'en' crawler renders).
   const cityLoc = localizedCity(city.name, lang);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
+  // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
+  // left the middle breadcrumb rung untranslated on every localized page.
+  const regionLoc = localizedRegion(city.regionName, lang);
   // Over-fetch a WIDER nearby candidate pool than we show: the geographically
   // nearest towns are often within ~10 km and share the page city's exact rounded
   // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
@@ -619,7 +622,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <span className="mx-1.5 opacity-40">/</span>
           {city.region && city.regionName && city.regionHubIndexable && (
             <>
-              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{city.regionName}</Link>
+              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{regionLoc}</Link>
               <span className="mx-1.5 opacity-40">/</span>
             </>
           )}
@@ -886,7 +889,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <span className="mx-1.5 opacity-40">/</span>
         {city.region && city.regionName && city.regionHubIndexable && (
           <>
-            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{city.regionName}</Link>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{regionLoc}</Link>
             <span className="mx-1.5 opacity-40">/</span>
           </>
         )}

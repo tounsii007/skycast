@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { topWorldCities } from "@/lib/db/seo";
 import { countryName, citySlug } from "@/lib/seo/place-format";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { crt } from "@/lib/seo/climate-risk-i18n";
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { tstr } from "@/lib/i18n-server";
@@ -62,7 +62,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
             {cities.map((d) => (
               <li key={`${d.cc}/${d.slug}`}>
                 <Link href={`${prefix}/climate-risk/${d.slug}`} className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil">
-                  <span className="truncate font-medium text-ink group-hover:underline">{d.name}</span>
+                  <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(d.name, lang)}</span>
                   <span className="shrink-0 text-xs text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
                 </Link>
               </li>

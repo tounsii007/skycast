@@ -61,6 +61,23 @@ export function localePath(href: string, code: string): string {
   return href === "/" ? `/${code}` : `/${code}${href}`;
 }
 
+/**
+ * The SEO city URL for the ACTIVE app language.
+ *
+ * localePath() deliberately leaves the /weather/ family alone, because on a server-rendered
+ * SEO page the un-prefixed URL is the English x-default and the route language decides the
+ * prefix. In the CLIENT dashboard, though, the active language is already known, and emitting
+ * the bare URL meant a German visitor clicking "Städte in der Nähe" first landed on the
+ * English page and only then got bounced to /de/… by LocaleRedirect — a wasted round trip on
+ * every such click. Prefixing here removes the hop; English (and any non-SEO language) keeps
+ * the bare URL, so the crawlable link graph is unchanged.
+ */
+export function cityWeatherHref(path: string, code: string): string {
+  if (!path) return path;
+  const base = code.split("-")[0];
+  return isSeoLang(base) ? `/${base}${path}` : path;
+}
+
 /** Strip a leading supported-locale prefix from a pathname ("/de/climate" → "/climate",
  *  "/weather/…" → "/weather/…"). For active-link checks across the prefix. */
 export function stripLocale(pathname: string): string {

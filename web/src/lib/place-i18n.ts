@@ -12,6 +12,7 @@
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
+import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 
 const regionCache = new Map<string, Intl.DisplayNames | null>();
 function regionNames(locale: string): Intl.DisplayNames | null {
@@ -739,11 +740,14 @@ const REGION_EXONYMS: Names[] = [
 ];
 
 const REGION_LOOKUP = new Map<string, Names>();
-for (const entry of REGION_EXONYMS) {
+// The MENA/Iran rows above plus the European/US rows in place-region-exonyms — one lookup, so
+// localizedRegion() answers for "Bavaria" exactly as it already did for "Riyadh Region".
+for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
   for (const spelling of Object.values(entry)) {
     const key = spelling.toLowerCase();
     if (!REGION_LOOKUP.has(key)) REGION_LOOKUP.set(key, entry);
   }
+  REGION_LOOKUP.set(entry.en.toLowerCase(), entry);
 }
 
 // Administrative-level qualifier on an English admin1 ("… Region", "… Province",
@@ -751,7 +755,7 @@ for (const entry of REGION_EXONYMS) {
 // can reuse the (vetted) city exonym table, e.g. "Riyadh Region" → "Riyadh" → الرياض,
 // "Cairo Governorate" → "Cairo" → القاهرة, "Isfahan Province" → "Isfahan" → اصفهان.
 const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City)$/i;
-const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|State of)\s+/i;
+const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of)\s+/i;
 
 /**
  * Localized admin1/region name for the active language. Tries, in order: the
@@ -761,16 +765,36 @@ const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqa
  * اصفهان). Returns the input unchanged when nothing matches — so the common case
  * (a region with no curated/city translation) is a no-op, never a wrong guess.
  */
+/** Base subtag of a locale ("de-AT" → "de") so a regional code finds its language's row. */
+function base_lang(locale: string): string {
+  return locale.split("-")[0];
+}
+
 export function localizedRegion(name: string | undefined, locale: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
+  // A row's `en` doubles as its LOOKUP KEY, so for rows keyed on the store's wrapped name
+  // ({ en: "State of Berlin", de: "Berlin" }) the English "value" is the wrapper itself.
+  // Never answer with one: "State of Berlin" is not the region's name in English either.
+  const pick = (e: Names): string | undefined => {
+    const v = e[locale] ?? e[base_lang(locale)] ?? e.en;
+    return v && !REGION_PREFIX.test(v) ? v : undefined;
+  };
   const entry = REGION_LOOKUP.get(raw.toLowerCase());
-  if (entry) return entry[locale] ?? entry.en ?? raw;
+  if (entry) {
+    const v = pick(entry);
+    if (v) return v;
+  }
   // Region named after its capital: strip the admin qualifier and reuse the city table.
   const base = raw.replace(REGION_PREFIX, "").replace(REGION_SUFFIX, "").trim();
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
+    const stripped = REGION_LOOKUP.get(base.toLowerCase());
+    if (stripped) return pick(stripped) ?? base;
     const c = localizedCity(base, locale);
     if (c !== base) return c;
+    // The wrapper is not part of the name in ANY language ("State of Berlin"), so an
+    // untranslated region is still better off without it.
+    return base;
   }
   // Bare emirate/province spelled exactly like its city (e.g. "Dubai", "Isfahan").
   const c2 = localizedCity(raw, locale);

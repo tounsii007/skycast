@@ -17,7 +17,7 @@ import { tstr } from "@/lib/i18n-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { legalT } from "@/lib/legal-i18n";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 
 export { homeExploreItems } from "@/lib/seo/internal-links";
@@ -112,7 +112,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
                 href={`${prefix}${cityPath(c)}`}
                 className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
               >
-                <span className="truncate font-medium text-ink group-hover:underline">{c.name}</span>
+                <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
                 <span className="shrink-0 text-xs text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
               </Link>
             </li>
