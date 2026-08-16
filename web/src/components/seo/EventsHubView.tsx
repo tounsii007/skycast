@@ -4,7 +4,7 @@
 // dates, lifecycle phase, countdown) and emits English JSON-LD; this view renders the cards
 // in the app locale. Events are pre-sorted by the server (soonest first), so the hub always
 // leads with what's happening now or next.
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
@@ -106,16 +106,15 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
   const t = lang ? tRoute : loc.t;
   const tag = lang ? localeTag(lang) : loc.tag;
   const reduce = useReducedMotion() ?? false;
-  // localizedCity/localizedCountry use Intl.DisplayNames, whose ICU data differs between Node (SSR)
-  // and the browser for some places (e.g. "Hong Kong SAR China" vs "Hong Kong") — which would
-  // hydration-mismatch and force React to regenerate the whole tree (replaying the entrance
-  // animation, a visible flash). So render the server-provided English seed names on SSR + the
-  // first client paint, then localize after mount. Mirrors CountriesExplorer / BeachHubView.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  // localizedCity/localizedCountry use Intl.DisplayNames, whose ICU data differs between Node
+  // (SSR) and the browser for some places (e.g. "Hong Kong SAR China" vs "Hong Kong"). That was
+  // handled by rendering the server-provided ENGLISH seed names until after mount, to keep a
+  // mismatch from making React regenerate the tree and replay the entrance animation. But it
+  // also put those English names in the served HTML: /de/event-weather listed "Germany" and
+  // "Turkey" under German copy, which is what crawlers index and what a no-JS visitor keeps.
+  // `code` is the ROUTE language on a /<lang>/ page, so the server already knows the right one;
+  // suppressHydrationWarning on the affected text nodes stops the regeneration instead — it
+  // tells React to leave that text as served rather than patch it.
   const item = {
     hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 10 },
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.35, ease: [0.2, 0.8, 0.2, 1] as const } },
@@ -190,7 +189,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
   const countryLinks = [...ccCounts.entries()]
     .filter(([, n]) => n >= EVENT_COUNTRY_MIN)
     .sort((a, b) => b[1] - a[1])
-    .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: mounted ? localizedCountry(cc, code, ccCountry.get(cc) ?? cc) : ccCountry.get(cc) ?? cc, count: n }));
+    .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: localizedCountry(cc, code, ccCountry.get(cc) ?? cc), count: n }));
 
   const renderCard = (c: HubCard) => {
     const ui = THEME_UI[c.theme] ?? THEME_UI.default;
@@ -209,7 +208,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
             <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
               <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
-              <span className="truncate">{dateLabel(c)} · {mounted ? localizedCity(c.city, code) : c.city}, {mounted ? localizedCountry(c.countryCode, code, c.country) : c.country}</span>
+              <span suppressHydrationWarning className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
             </div>
           </div>
           <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
@@ -285,7 +284,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
               <div className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
-                    {c.label} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                    <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
               </div>
@@ -298,7 +297,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
-                    {c.label} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                    <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
               </div>
@@ -360,7 +359,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, code, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
               </div>
@@ -374,7 +373,7 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, code, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
               </div>

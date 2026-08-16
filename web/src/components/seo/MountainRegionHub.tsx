@@ -6,7 +6,7 @@
 // and flag chips. Peak names localize deterministically from a static map; the COUNTRY name uses
 // Intl.DisplayNames (Node↔browser ICU differs), so it renders the static English name on SSR + the
 // first client paint and localizes after mount — no hydration mismatch (see EventsHubView).
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -47,11 +47,12 @@ export function MountainRegionHub({
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
   const m = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`;
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
+  // the handful of regions whose Intl.DisplayNames spelling differs between Node and the browser
+  // — but that put the ENGLISH name in the served HTML, which is what crawlers index, what a
+  // no-JS visitor keeps and what everyone sees until hydration lands. `lang` is the route
+  // language, so the server already knows the right one; suppressHydrationWarning at the render
+  // sites absorbs the rare ICU spelling difference instead.
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
@@ -60,9 +61,9 @@ export function MountainRegionHub({
       peaks.map((pk) => ({
         ...pk,
         label: localizedMountainName(pk.slug, pk.name, lang),
-        countryLabel: mounted ? localizedCountry(pk.cc, lang, pk.country) : pk.country,
+        countryLabel: localizedCountry(pk.cc, lang, pk.country),
       })),
-    [peaks, mounted, lang],
+    [peaks, lang],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -117,7 +118,7 @@ export function MountainRegionHub({
                   <Flag code={r.cc} />
                 </span>
                 <span className="font-medium">{r.label}</span>
-                <span className="text-ink-dim">· {showCountry ? `${r.countryLabel} · ${m(r.summitM)}` : m(r.summitM)}</span>
+                <span suppressHydrationWarning className="text-ink-dim">· {showCountry ? `${r.countryLabel} · ${m(r.summitM)}` : m(r.summitM)}</span>
               </Link>
             ))}
           </div>
@@ -137,7 +138,7 @@ export function MountainRegionHub({
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
               </div>
@@ -151,7 +152,7 @@ export function MountainRegionHub({
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
               </div>

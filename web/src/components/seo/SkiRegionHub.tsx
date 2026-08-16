@@ -6,7 +6,7 @@
 // COUNTRY name uses Intl.DisplayNames (Node↔browser ICU differs) so it renders the static English
 // name on SSR + the first client paint and localizes after mount — no hydration mismatch. Continent
 // labels reuse the vertical-agnostic beach.continent.* / beach.byContinent keys (all 34 languages).
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -43,11 +43,12 @@ export function SkiRegionHub({
     return s;
   };
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
+  // the handful of regions whose Intl.DisplayNames spelling differs between Node and the browser
+  // — but that put the ENGLISH name in the served HTML, which is what crawlers index, what a
+  // no-JS visitor keeps and what everyone sees until hydration lands. `lang` is the route
+  // language, so the server already knows the right one; suppressHydrationWarning at the render
+  // sites absorbs the rare ICU spelling difference instead.
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
@@ -56,9 +57,9 @@ export function SkiRegionHub({
       resorts.map((r) => ({
         ...r,
         label: localizedCity(r.name, lang),
-        countryLabel: mounted ? localizedCountry(r.cc, lang, r.country) : r.country,
+        countryLabel: localizedCountry(r.cc, lang, r.country),
       })),
-    [resorts, mounted, lang],
+    [resorts, lang],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -113,7 +114,7 @@ export function SkiRegionHub({
                   <Flag code={r.cc} />
                 </span>
                 <span className="font-medium">{r.label}</span>
-                {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+                {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
               </Link>
             ))}
           </div>
@@ -133,7 +134,7 @@ export function SkiRegionHub({
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
               </div>
@@ -147,7 +148,7 @@ export function SkiRegionHub({
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {mounted ? localizedCountry(c.cc, lang, c.name) : c.name} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
               </div>

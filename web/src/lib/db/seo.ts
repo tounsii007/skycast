@@ -192,7 +192,26 @@ export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
 /** Distinct country slugs that have at least one place (for /country, /best-weather …). */
 export async function allCountrySlugs(): Promise<string[]> {
   // The country roster is fixed → shared-Redis cached 6 months; non-empty-guarded.
-  return cachedJson("country-slugs", COUNTRY_LIST_TTL_S, async () => (await placesApi.allCountrySlugs()) ?? [], nonEmpty);
+  const slugs = await cachedJson("country-slugs", COUNTRY_LIST_TTL_S, async () => (await placesApi.allCountrySlugs()) ?? [], nonEmpty);
+  // These feed the SITEMAP and generateStaticParams, so a backend slug that the target page
+  // canonicalises away is handed straight to Google. Re-key onto the canonical form.
+  return slugs.map(canonicalCountrySlug);
+}
+
+// Backend country slug → the slug /country/<slug> actually canonicalises to. The two agree for
+// most countries and disagree for 30 ("turkey" vs "turkiye", "the-netherlands" vs "netherlands",
+// "ivory-coast" vs "cote-divoire"). COUNTRIES_STATIC is a snapshot of the backend roster carrying
+// BOTH the backend slug and the ISO code, so it doubles as the alias table — no extra API call,
+// and it stays correct as long as the snapshot is regenerated with the roster.
+const CANONICAL_COUNTRY_SLUG = new Map<string, string>();
+for (const c of COUNTRIES_STATIC) {
+  const canonical = countrySlugFromCode(c.cc);
+  if (canonical && canonical !== c.slug) CANONICAL_COUNTRY_SLUG.set(c.slug, canonical);
+}
+
+/** The canonical form of a country slug; unknown slugs pass through unchanged. */
+export function canonicalCountrySlug(slug: string): string {
+  return CANONICAL_COUNTRY_SLUG.get(slug) ?? slug;
 }
 
 // ── Geo proximity (internal linking) ─────────────────────────────────────────
@@ -269,8 +288,25 @@ export async function allCountriesDetailed(): Promise<Array<{ slug: string; name
   // cached (non-empty guard), so the bundled static fallback below is never cached in its place —
   // once Java recovers the next call repopulates the shared cache with live data.
   const live = await cachedJson("countries-detailed", COUNTRY_LIST_TTL_S, async () => (await placesApi.allCountriesDetailed()) ?? [], nonEmpty);
-  if (live.length > 0) return live;
-  return COUNTRIES_STATIC.map((c) => ({ slug: c.slug, name: c.name, cc: c.cc, lat: c.lat, lon: c.lon }));
+  return canonicalSlugs(live.length > 0 ? live : COUNTRIES_STATIC.map((c) => ({ slug: c.slug, name: c.name, cc: c.cc, lat: c.lat, lon: c.lon })));
+}
+
+/**
+ * Re-key a country list onto the slug the SITE canonicalises to.
+ *
+ * The Java places API (and therefore the generated COUNTRIES_STATIC snapshot of it) carries its
+ * own slug, while /country/<slug> canonicalises to `countrySlug(cc)` — the Intl-derived form. For
+ * 30 countries the two disagree: the backend says "turkey", "the-netherlands", "ivory-coast", the
+ * canonical is "turkiye", "netherlands", "cote-divoire". The resolver accepts both, so nothing
+ * 404s — but every country grid built from this list linked a URL the target page then disavows,
+ * spending crawl budget on 30 duplicates. Deriving from the ISO code here fixes both the live and
+ * the fallback path at once; the backend slug stays the fallback if Intl yields nothing.
+ */
+function canonicalSlugs<T extends { slug: string; cc: string }>(list: T[]): T[] {
+  return list.map((c) => {
+    const canonical = countrySlugFromCode(c.cc);
+    return canonical && canonical !== c.slug ? { ...c, slug: canonical } : c;
+  });
 }
 
 /** Geographic Europe (incl. transcontinental) — mirrors the Java EUROPE_CC. */

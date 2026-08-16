@@ -5,7 +5,7 @@
 // SSRs every break (crawlable) — search just narrows what's shown. Country names use Intl
 // (Node↔browser ICU differs), so they render the static English name on SSR + first paint and
 // localize after mount — no hydration mismatch (same guard as BeachRegionHub).
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
@@ -37,17 +37,18 @@ export function SurfSpotSearch({
   showCountry?: boolean;
 }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const f = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(f);
-  }, []);
+  // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
+  // the handful of regions whose Intl.DisplayNames spelling differs between Node and the browser
+  // — but that put the ENGLISH name in the served HTML, which is what crawlers index, what a
+  // no-JS visitor keeps and what everyone sees until hydration lands. `lang` is the route
+  // language, so the server already knows the right one; suppressHydrationWarning at the render
+  // sites absorbs the rare ICU spelling difference instead.
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
   const rows = useMemo(
-    () => spots.map((s) => ({ ...s, countryLabel: mounted ? localizedCountry(s.cc, lang, s.country) : s.country })),
-    [spots, mounted, lang],
+    () => spots.map((s) => ({ ...s, countryLabel: localizedCountry(s.cc, lang, s.country)})),
+    [spots, lang],
   );
   type Row = (typeof rows)[number];
   const filtered = q ? rows.filter((r) => r.name.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
@@ -73,7 +74,7 @@ export function SurfSpotSearch({
         <Flag code={r.cc} />
       </span>
       <span className="font-medium">{r.name}</span>
-      {showCountry && <span className="text-ink-dim">· {r.countryLabel}</span>}
+      {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
     </Link>
   );
 

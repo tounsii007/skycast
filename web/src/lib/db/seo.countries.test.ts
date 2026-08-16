@@ -9,7 +9,7 @@ vi.mock("@/lib/api/places", async (importOriginal) => {
 });
 
 import { allCountriesDetailed as apiCountries } from "@/lib/api/places";
-import { allCountriesDetailed } from "./seo";
+import { allCountriesDetailed, canonicalCountrySlug } from "./seo";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
 import { __clearKvMem } from "@/lib/server/kv-cache";
 
@@ -53,11 +53,66 @@ describe("allCountriesDetailed()", () => {
     expect(out).toContainEqual(expect.objectContaining({ slug: "germany", cc: "DE" }));
   });
 
+  // /country/<slug> canonicalises to countrySlug(cc) — the Intl-derived form — while the Java
+  // API and its generated snapshot carry their own slug. For 30 countries the two disagree, so
+  // every grid built from this list linked a URL the target page then disavows.
+  it("re-keys a backend slug that disagrees with the canonical form", async () => {
+    api.mockResolvedValue([
+      { slug: "turkey", name: "Turkey", cc: "TR", lat: 41.0, lon: 28.9 },
+      { slug: "the-netherlands", name: "The Netherlands", cc: "NL", lat: 52.4, lon: 4.9 },
+      { slug: "ivory-coast", name: "Ivory Coast", cc: "CI", lat: 5.3, lon: -4.0 },
+    ]);
+    const out = await allCountriesDetailed();
+    expect(out.map((c) => c.slug)).toEqual(["turkiye", "netherlands", "cote-divoire"]);
+    // Only the slug is re-keyed — the display name and coordinates come from the backend.
+    expect(out[0]).toMatchObject({ name: "Turkey", cc: "TR", lat: 41.0, lon: 28.9 });
+  });
+
+  it("leaves an already-canonical slug untouched", async () => {
+    const live = [{ slug: "france", name: "France", cc: "FR", lat: 48.85, lon: 2.35 }];
+    api.mockResolvedValue(live);
+    await expect(allCountriesDetailed()).resolves.toEqual(live);
+  });
+
+  it("canonicalises the bundled fallback too, not just the live list", async () => {
+    api.mockResolvedValue(null);
+    const out = await allCountriesDetailed();
+    expect(out).toContainEqual(expect.objectContaining({ slug: "turkiye", cc: "TR" }));
+    expect(out.map((c) => c.slug)).not.toContain("turkey");
+    expect(out.map((c) => c.slug)).not.toContain("the-netherlands");
+  });
+
   it("falls back to the bundled list when the backend returns an EMPTY array", async () => {
     api.mockResolvedValue([]);
     const out = await allCountriesDetailed();
     expect(out.length).toBe(COUNTRIES_STATIC.length);
     // Never the empty grid that produced "Keine Länder passen zu Ihrer Suche".
     expect(out.length).toBeGreaterThan(200);
+  });
+});
+
+// allCountrySlugs() feeds the SITEMAP and generateStaticParams, so a backend slug that the
+// target page canonicalises away was handed straight to Google — 30 duplicate country URLs.
+describe("canonicalCountrySlug()", () => {
+  it("re-keys the backend spellings that /country/<slug> canonicalises away", () => {
+    expect(canonicalCountrySlug("turkey")).toBe("turkiye");
+    expect(canonicalCountrySlug("the-netherlands")).toBe("netherlands");
+    expect(canonicalCountrySlug("ivory-coast")).toBe("cote-divoire");
+    expect(canonicalCountrySlug("hong-kong")).toBe("hong-kong-sar-china");
+  });
+
+  it("passes an already-canonical slug through untouched", () => {
+    expect(canonicalCountrySlug("germany")).toBe("germany");
+    expect(canonicalCountrySlug("france")).toBe("france");
+  });
+
+  it("passes an unknown slug through rather than dropping it", () => {
+    expect(canonicalCountrySlug("not-a-country")).toBe("not-a-country");
+    expect(canonicalCountrySlug("")).toBe("");
+  });
+
+  it("is idempotent — the canonical form maps to itself", () => {
+    expect(canonicalCountrySlug(canonicalCountrySlug("turkey"))).toBe("turkiye");
+    expect(canonicalCountrySlug(canonicalCountrySlug("the-netherlands"))).toBe("netherlands");
   });
 });

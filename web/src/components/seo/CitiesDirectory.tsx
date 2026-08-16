@@ -128,8 +128,13 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
   const q = query.trim().toLowerCase();
   const searching = q.length > 0;
 
-  // Country label per group (English on SSR/first paint → localized after mount).
-  const labelOf = (cc: string, fallback: string) => (mounted ? localizedCountry(cc, code, fallback) : fallback);
+  // Country label per group. This used to hold back the localized name until after mount (to
+  // hide the Node-vs-browser ICU spelling difference), which shipped "Germany" and "The
+  // Netherlands" in the served HTML of /de/weather-cities. `code` is the ROUTE language here,
+  // so the server already resolves it correctly; suppressHydrationWarning on the heading
+  // absorbs the rare spelling difference. It also fixes the A-Z order, which was sorted on the
+  // ENGLISH names server-side and then silently re-sorted on the client.
+  const labelOf = (cc: string, fallback: string) => localizedCountry(cc, code, fallback);
 
   // All directory cities flattened once (for search + nearby).
   const allCities = useMemo(() => groups.flatMap((g) => g.cities), [groups]);
@@ -141,7 +146,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
       .map((g) => ({ ...g, label: labelOf(g.cc, ccNameFallback(g.cc)) }))
       .sort((a, b) => a.label.localeCompare(b.label, tag));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups, region, mounted, code, tag]);
+  }, [groups, region, code, tag]);
 
   // Search results — flat, across every directory city, matched on localized + English name.
   const results = useMemo(() => {
@@ -360,7 +365,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-veil text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                           <Flag code={g.cc} />
                         </span>
-                        <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
+                        <span suppressHydrationWarning className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
                       </h3>
                       {g.count > 0 && (
                         <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${tint(accent, 10)}`, color: accent }}>
