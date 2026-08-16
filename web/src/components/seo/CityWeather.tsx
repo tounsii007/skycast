@@ -37,6 +37,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
 import { citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
@@ -1095,6 +1096,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
             </>
           )}
+          {/* The SPECIALIST verticals (uv · heat-stress · rain-nowcast · fire · mountain · solar ·
+              farming · wind-energy · soaring · forecast-confidence). Each renders a real per-city
+              page in all 34 languages, but none of them was linked from anywhere in the UI — the
+              only way in was typing the URL, so a visitor could not reach their own city's
+              heat-stress or fire page at all. cityVerticalLinks applies each target's OWN
+              population gate (50k secondary / 300k micro-niche), so this never links a noindex
+              page; below the gates the list is simply empty and the block stays as it was. */}
+          {cityVerticalLinks(city, lang).map((v) => (
+            <Link key={v.view} href={v.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{v.label}</Link>
+          ))}
         </div>
       </section>
 
