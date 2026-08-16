@@ -6,8 +6,9 @@ import { SITE_URL } from "@/lib/site";
 // for model training. They honor robots.txt, so a blanket Disallow makes them back off within days
 // and frees a large share of the frontend/SSR load at NO cost in real visitors. The nginx aibots
 // throttle stays as a backstop for any that ignore this. NOTE: `Google-Extended` and
-// `Applebot-Extended` are the AI-TRAINING agents — distinct from `Googlebot`/`Applebot` (search),
-// which are deliberately NOT blocked here, so Google/Apple SEARCH indexing is unaffected.
+// `Applebot-Extended` are the AI-TRAINING agents — distinct from `Googlebot`/`Applebot` (search).
+// `Googlebot` is deliberately NOT blocked, so Google SEARCH indexing is unaffected; `Applebot` is
+// blocked, but separately and for a different reason — see BLOCKED_SEARCH_CRAWLERS below.
 const AI_CRAWLERS = [
   "GPTBot",
   "ChatGPT-User",
@@ -45,12 +46,25 @@ const AI_CRAWLERS = [
   "Webzio-Extended",
 ];
 
+// SEARCH crawlers blocked by explicit operator decision. Kept apart from AI_CRAWLERS on purpose,
+// because the trade is genuinely different: disallowing these DOES cost visibility, where the list
+// above costs none.
+//
+// Applebot feeds Siri, Spotlight and Safari suggestions, so we give those up. What bought the
+// decision was load: it was the heaviest source on the server by a wide margin — 44,060 requests in
+// a single day, 3.5× Googlebot's volume — and a dedicated ~600/h nginx cap was already turning away
+// 61% of it without the remainder getting light. Enforced in deploy/nginx.conf via $block_ua (403);
+// this entry is the cooperative half, and the half Apple actually reads.
+const BLOCKED_SEARCH_CRAWLERS = ["Applebot"];
+
 /**
  * /robots.txt (App Router file convention).
  *  • Everyone (`*`): allow the marketing / app surface, keep crawlers out of the JSON API routes
  *    (no SEO value + upstream rate limits) and the query-driven /search utility.
  *  • AI-training crawlers (AI_CRAWLERS): fully disallowed — see the note above; big resource relief,
- *    no traffic loss. SEARCH engines (Googlebot/Bingbot/DuckDuckGo/Applebot) keep the `*` rule.
+ *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
+ *  • BLOCKED_SEARCH_CRAWLERS: also fully disallowed, but as a deliberate visibility trade — see
+ *    the note on that list.
  *
  * Points to the sitemap INDEX (/sitemap.xml) for discovery of the 3-level sitemap hierarchy.
  */
@@ -64,6 +78,10 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: AI_CRAWLERS,
+        disallow: "/",
+      },
+      {
+        userAgent: BLOCKED_SEARCH_CRAWLERS,
         disallow: "/",
       },
     ],
