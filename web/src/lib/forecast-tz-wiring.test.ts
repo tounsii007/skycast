@@ -30,6 +30,10 @@ const CALLERS = [
   "src/lib/event-weather-server.ts",
   "src/lib/oktoberfest-server.ts",
   "src/app/api/push/send/route.ts",
+  // Both verified wired when added here: Pollen passes the DB place's city.timezone straight
+  // through, and home-anchor resolves the anchor's zone via timezoneForCoords before fetching.
+  "src/components/seo/Pollen.tsx",
+  "src/lib/home-anchor.ts",
 ];
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");

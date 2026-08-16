@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   comfortScore,
   comfortScoreWith,
@@ -329,11 +330,17 @@ describe("regions", () => {
     expect(unmapped).toEqual([]);
   });
 
-  it("excludes Israel (IL) from the destination catalogue, but the geo classifier still maps it to Asia (not Arab)", () => {
-    // Operator policy: IL is excluded from ALL curated destination lists (not just nearby). The
-    // country-geo classifier is independent of the catalogue, so IL still resolves to Asia and stays
-    // out of the Arab overlay — factual geography, unaffected by the catalogue exclusion.
-    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(false);
+  it("keeps Israel (IL) in the beach catalogue only, out of the nearby pool, and maps it to Asia (not Arab)", () => {
+    // This used to assert IL was absent from EVERY curated list. That was the policy when the
+    // assertion was written (2026-06-18); a26836d then deliberately added Israel to BEACHES as a
+    // new country (2026-08-04, "+22 Tunisia & Israel"), so the test had been failing ever since.
+    // The narrower exclusion that DOES still hold is the nearby pool — nearby.ts filters IL out —
+    // and that is what this now pins, alongside the (independent) geography.
+    const il = ALL_LISTS.filter((d) => d.countryCode === "IL");
+    expect(il.length).toBeGreaterThan(0);
+    expect(BEACHES.filter((d) => d.countryCode === "IL").length).toBe(il.length); // beaches only
+    expect(readFileSync(new URL("./nearby.ts", import.meta.url), "utf8")).toContain('countryCode !== "IL"');
+    // The country-geo classifier is independent of the catalogue: factual geography either way.
     expect(continentOf("IL")).toBe("AS");
     expect(inRegion("IL", "asia")).toBe(true);
     expect(inRegion("IL", "arab")).toBe(false);

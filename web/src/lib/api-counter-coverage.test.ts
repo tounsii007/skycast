@@ -11,6 +11,10 @@ import { resolve, join } from "node:path";
 const META_ALLOWLIST = new Set([
   "src/app/api/feedback/route.ts",     // anonymous feedback ingest
   "src/app/api/healthz/route.ts",      // liveness probe
+  // Prerendered per-locale dictionary: generateStaticParams builds one static JSON per shipped
+  // language and it is served immutable for a day, so almost no request reaches the handler.
+  // A runtime counter there would under-report by design and put work on a hot static path.
+  "src/app/api/i18n/[locale]/route.ts",// static, edge-cached dictionary asset
   "src/app/api/indexnow/route.ts",     // IndexNow ping
   "src/app/api/seo/dashboard/route.ts",// reads the SEO dashboard
   "src/app/api/seo/ingest/route.ts",   // ingests GSC/AdSense data
