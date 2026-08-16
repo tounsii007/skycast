@@ -118,14 +118,18 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
     return () => cancelAnimationFrame(frame);
   }, [temps]);
 
-  // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
-  // and the browser for a handful of regions (e.g. "Falkland Islands" vs "Falkland Islands
-  // (Islas Malvinas)"). That used to be handled by rendering the ENGLISH name until after
-  // mount — but it made the localized name depend on hydration COMPLETING, so on a page where
-  // hydration aborts (any mismatch anywhere in the tree) every country stayed English on a
-  // /de/ or /fr/ hub. Localize on the server instead: the name is then right in the served
-  // HTML for crawlers, no-JS and the first paint, and suppressHydrationWarning absorbs the
-  // rare ICU spelling difference on the one text node that can actually differ.
+  // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR) and the
+  // browser for a handful of regions (e.g. "Falkland Islands" vs "Falkland Islands (Islas
+  // Malvinas)"). That was handled by rendering the ENGLISH name until after mount — which put
+  // the English name in the SERVED HTML: on /de/weather-countries the page shipped "Germany",
+  // "The Netherlands", "Switzerland" in this grid while the popular-countries strip above it
+  // (server-localized) said "Deutschland" and "Niederlande". That is what crawlers index, what
+  // a no-JS visitor keeps, and what everyone sees until hydration lands. Localize on the server
+  // instead, and let suppressHydrationWarning absorb the rare ICU spelling difference on the
+  // one text node that can actually differ.
+  // NOTE: the same mount-gate is still in place in BeachRegionHub, BestTimeRegionHub,
+  // CitiesDirectory, EventsHubView and the ski/mountain/surf region hubs, which therefore
+  // still ship English country labels in their served HTML.
   // `seed` is 0 for SSR + the first client paint (deterministic, crawlable), then a random
   // value on mount → the popular block + the long tail reshuffle on every page open.
   const [seed, setSeed] = useState(0);
