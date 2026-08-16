@@ -99,17 +99,35 @@ public class PlaceRepository {
         return Optional.ofNullable(ccBySlug().get(slug));
     }
 
-    /** Most-populous place of a bare slug worldwide, else its exonym. Mirrors resolveBareSlug. */
+    /**
+     * Most-populous place of a bare slug worldwide, counting exonyms (place_aliases) as
+     * equal candidates rather than as a fallback.
+     *
+     * The alias table MUST be part of the same ranking, not a second attempt after the direct
+     * slug lookup. Trying `slug` first and only consulting aliases when it returned NOTHING
+     * meant any village whose canonical slug happened to match beat a city reachable only via
+     * its exonym — the comparison never happened, because a non-empty first result ended it.
+     *
+     * That is not a corner case: canonical slugs are largely English/transliterated, so most
+     * non-English names ARE aliases. Measured on production before this fix, 11 of 20 German
+     * exonyms resolved to the wrong country — /de/weather/moskau served "Moskau, Deutschland"
+     * (a German hamlet outranking Moscow), /de/weather/wien served "Wien, Deutschland",
+     * es/weather/roma served "Roma, Lesotho". English was largely unaffected precisely because
+     * its names tend to be the canonical slug.
+     *
+     * NULLS LAST is deliberate: `population DESC` puts NULLs FIRST in Postgres, so a row with
+     * an unknown population would otherwise outrank every real city.
+     */
     public Optional<PlaceDto> resolveBareSlug(String slug) {
         List<PlaceDto> rows = jdbc.query(
-                "SELECT " + COLS + " FROM places WHERE slug = ? ORDER BY population DESC LIMIT 1",
-                PLACE, slug);
-        if (!rows.isEmpty()) return Optional.of(rows.get(0));
-        List<PlaceDto> alias = jdbc.query(
-                "SELECT " + placeCols("p") + " FROM place_aliases a JOIN places p ON p.id = a.place_id"
-                        + " WHERE a.alias_slug = ? ORDER BY p.population DESC LIMIT 1",
-                PLACE, slug);
-        return alias.isEmpty() ? Optional.empty() : Optional.of(alias.get(0));
+                "SELECT " + COLS + " FROM ("
+                        + "SELECT " + COLS + " FROM places WHERE slug = ?"
+                        + " UNION ALL "
+                        + "SELECT " + placeCols("p") + " FROM place_aliases a"
+                        + " JOIN places p ON p.id = a.place_id WHERE a.alias_slug = ?"
+                        + ") c ORDER BY population DESC NULLS LAST LIMIT 1",
+                PLACE, slug, slug);
+        return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
 
     /** Resolve country/city (+ optional region) → a place. Mirrors resolveCountryCity. */
@@ -123,15 +141,18 @@ public class PlaceRepository {
                     PLACE, cc.get(), citySlug, regionSlug);
             if (!r.isEmpty()) return Optional.of(r.get(0));
         }
+        // Same single-ranking rule as resolveBareSlug: slug and alias candidates compete
+        // together. Scoped to the country here, so the collisions are rarer — but a small
+        // village still outranked a city reachable only by its exonym within that country.
         List<PlaceDto> rows = jdbc.query(
-                "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ? ORDER BY population DESC LIMIT 1",
-                PLACE, cc.get(), citySlug);
-        if (!rows.isEmpty()) return Optional.of(rows.get(0));
-        List<PlaceDto> alias = jdbc.query(
-                "SELECT " + placeCols("p") + " FROM place_aliases a JOIN places p ON p.id = a.place_id"
-                        + " WHERE a.country_code = ? AND a.alias_slug = ? ORDER BY p.population DESC LIMIT 1",
-                PLACE, cc.get(), citySlug);
-        return alias.isEmpty() ? Optional.empty() : Optional.of(alias.get(0));
+                "SELECT " + COLS + " FROM ("
+                        + "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ?"
+                        + " UNION ALL "
+                        + "SELECT " + placeCols("p") + " FROM place_aliases a"
+                        + " JOIN places p ON p.id = a.place_id WHERE a.country_code = ? AND a.alias_slug = ?"
+                        + ") c ORDER BY population DESC NULLS LAST LIMIT 1",
+                PLACE, cc.get(), citySlug, cc.get(), citySlug);
+        return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
 
     /** Top-N most-populous places worldwide (pop-desc). Mirrors topWorldCities. */

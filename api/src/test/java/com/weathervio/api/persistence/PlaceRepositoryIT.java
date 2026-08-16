@@ -59,12 +59,39 @@ class PlaceRepositoryIT {
     }
 
     @Test
-    void literalSlugWinsOverAlias() {
-        // A LITERAL place slug beats the alias table (faithful to db/seo.ts): 'cologne' is a
-        // real small place slug (Cologne, IT/US/FR), so it resolves literally, NOT to Köln.
+    void mostPopulousWinsAcrossSlugAndAliasTogether() {
+        // REGRESSION. This used to assert the OPPOSITE — that a literal slug always beats the
+        // alias table — which was adopted for parity with db/seo.ts rather than as a product
+        // decision. It made the comparison impossible: the alias table was only consulted when
+        // the literal lookup returned NOTHING, so any hamlet sharing a canonical slug won.
+        //
+        // Canonical slugs are largely English/transliterated, so most non-English city names
+        // ARE aliases. Measured on production under the old rule: /en/weather/cologne served
+        // "Cologne, Italy" instead of Köln (1.0M), /de/weather/moskau served "Moskau,
+        // Deutschland" (a German hamlet outranking Moscow) and es/weather/roma served "Roma,
+        // Lesotho". 11 of 20 German exonyms resolved to the wrong country.
         Optional<PlaceDto> p = repo.resolveBareSlug("cologne");
         assertThat(p).isPresent();
-        assertThat(p.get().name()).isEqualTo("Cologne");
+        assertThat(p.get().name()).isEqualTo("Köln");
+        assertThat(p.get().countryCode()).isEqualTo("DE");
+    }
+
+    @Test
+    void exonymOutranksSameNamedHamlet() {
+        // The shape that broke in production: a real but tiny place carries the canonical slug
+        // while the big city is reachable only through its exonym. Population decides now.
+        Optional<PlaceDto> moscow = repo.resolveBareSlug("moskau");
+        assertThat(moscow).isPresent();
+        assertThat(moscow.get().countryCode()).isEqualTo("RU");
+
+        Optional<PlaceDto> vienna = repo.resolveBareSlug("wien");
+        assertThat(vienna).isPresent();
+        assertThat(vienna.get().countryCode()).isEqualTo("AT");
+
+        Optional<PlaceDto> muenster = repo.resolveBareSlug("muenster");
+        assertThat(muenster).isPresent();
+        assertThat(muenster.get().name()).isEqualTo("Münster");
+        assertThat(muenster.get().countryCode()).isEqualTo("DE");
     }
 
     @Test
