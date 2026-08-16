@@ -109,7 +109,7 @@ export function AirportConditions({
                     <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} aria-hidden="true" />
                   </span>
                 )}
-                <span dir="ltr" className="tnum truncate text-base font-semibold" style={{ color: accent }}>{m.value}</span>
+                <span dir="ltr" className="tnum min-w-0 text-base font-semibold [overflow-wrap:anywhere] sm:truncate" style={{ color: accent }}>{m.value}</span>
               </dd>
               {viz === "scale" && m.raw != null && <ScaleBar frac={m.raw} color={accent} />}
             </motion.div>

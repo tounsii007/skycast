@@ -44,8 +44,17 @@ function tokenToCity(token: string): Promise<City | null> {
 export async function parseComparePair(slug: string): Promise<[City, City] | null> {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return null;
+  // A city compared with itself ("berlin-vs-berlin") rendered a full 200 page whose every row
+  // held the same number twice. Reject it here — before the resolve — so the route 404s
+  // instead, and no such URL can be linked, crawled or indexed. Both spellings are checked:
+  // the raw tokens catch the obvious form, the resolved ids catch two tokens that name the
+  // same place ("nyc-vs-new-york-city").
+  if (parts[0] === parts[1]) return null;
   const [a, b] = await Promise.all([tokenToCity(parts[0]), tokenToCity(parts[1])]);
   if (!a || !b) return null;
+  // City.slug is optional, so comparing slugs would treat two DIFFERENT live-geocoded places
+  // (both slug-less) as identical. Compare the coordinate instead.
+  if (a.countryCode === b.countryCode && Math.abs(a.lat - b.lat) < 0.01 && Math.abs(a.lon - b.lon) < 0.01) return null;
   return [a, b];
 }
 

@@ -221,7 +221,7 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
                   <div key={s.time} className="flex flex-1 flex-col items-center gap-1.5">
                     <div className="relative flex h-28 w-full items-end justify-center">
                       {(isStart || isStop) && (
-                        <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[8px] font-bold uppercase tracking-wide" style={{ background: tint(isStart ? ACCENTS.info : ACCENTS.good, 22), color: isStart ? ACCENTS.info : ACCENTS.good }}>
+                        <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-wide" style={{ background: tint(isStart ? ACCENTS.info : ACCENTS.good, 22), color: isStart ? ACCENTS.info : ACCENTS.good }}>
                           {isStart ? p("startMarker") : p("stopMarker")}
                         </span>
                       )}

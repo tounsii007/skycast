@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { cityPath, countryName, countrySlug } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
-import { VIEW_RELATED, viewCityTarget, LINK_LABEL_KEY } from "@/lib/seo/internal-links";
+import { VIEW_RELATED, viewCityTarget, LINK_LABEL_KEY, VIEW_BASE_PATH } from "@/lib/seo/internal-links";
 import { legalT } from "@/lib/legal-i18n";
 import { discoveryCitiesFor, regionSpreadCities } from "@/lib/seo/discovery-links";
 import { tstr as translate } from "@/lib/i18n-server";
@@ -61,7 +61,6 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
   const l = lang && (SEO_LANGS as readonly string[]).includes(lang) ? lang : "en";
   const hub = hubStrings(l);
   const prefix = l === "en" ? "" : `/${l}`;
-  const heading = translate(l, "foot.popularCities");
   // The three string tables are separate by design (the legal copy is filled in per language
   // independently of the gated UI table), and the key prefix does not say which one owns a key —
   // "foot.about" is a UI string, "foot.imprint" a legal one. So try each in turn, and fall back
@@ -75,6 +74,15 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
     }
     return fallback;
   };
+  // This grid and the site footer BOTH used the bare "Popular cities" label, so every view
+  // showed the same heading twice within one scroll. They are not the same list: the footer
+  // links /weather/<city>, this one links the CURRENT view for those cities. Scope the heading
+  // with the view's own localized label ("UV-Index · Beliebte Städte"), composed from keys that
+  // already exist in all 34 languages — no new strings, and no duplicate heading.
+  const viewBase = VIEW_BASE_PATH[view];
+  const viewLabel = viewBase ? labelOf(viewBase, "") : "";
+  const popularCities = translate(l, "foot.popularCities");
+  const heading = viewLabel ? `${viewLabel} · ${popularCities}` : popularCities;
 
   return (
     <section aria-labelledby={`explore-${view}`} className="mt-6 grid gap-4">

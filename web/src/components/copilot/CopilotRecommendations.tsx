@@ -245,7 +245,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
 
       {showSun && sunValid && day0 && (
         <GlassCard edge="ring">
-          <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
+          <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset")}</CardLabel>
           <div
             className="relative mt-4 h-2 rounded-full"
             style={{ background: `linear-gradient(90deg,#1b2440,${ACCENTS.warn} 25%,${ACCENTS.mod} 50%,${ACCENTS.warn} 75%,#1b2440)` }}

@@ -49,7 +49,7 @@ export function AirportRunways({ lang, iata, data, lat, lon, tzLabel, windDir, w
               <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-veil"><Icon className="size-4 text-ink-soft" aria-hidden="true" /></span>
               <div className="min-w-0">
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
-                <dd className="tnum truncate text-sm font-medium text-ink" dir="ltr">{value}</dd>
+                <dd className="tnum min-w-0 text-sm font-medium text-ink [overflow-wrap:anywhere] sm:truncate" dir="ltr">{value}</dd>
               </div>
             </div>
           ))}

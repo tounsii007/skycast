@@ -358,7 +358,7 @@ export function SunriseSunsetCard() {
 
   return (
     <GlassCard edge="breathe" className="group">
-      <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
+      <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset")}</CardLabel>
       {/* Cap the arc width (and centre it) so on a wide, full-bleed card the
           semicircle can't balloon to a huge height that crowds the countdown
           against the footer — it stays a tasteful, consistent size everywhere. */}
@@ -669,7 +669,7 @@ export function WindCard() {
           role="img"
           aria-label={`${t("chart.low")} ${fmtSpeed(wMin, units, tag)} ${spd}, ${t("chart.high")} ${fmtSpeed(wMax, units, tag)} ${spd}`}
         >
-          <Tip label={`${t("chart.low")} ${t("m.wind").toLowerCase()}: ${fmtSpeed(wMin, units, tag)} ${spd}`}>
+          <Tip label={`${t("chart.low")} ${t("m.wind")}: ${fmtSpeed(wMin, units, tag)} ${spd}`}>
             <span className="flex items-center gap-0.5" aria-hidden="true">
               <ArrowDown className="size-3 text-ink-dim" />
               {fmtSpeed(wMin, units, tag)}
@@ -679,7 +679,7 @@ export function WindCard() {
               carries "km/h") so a two-digit high like "↑ 14 km/h" can never spill
               past this narrow half-width card and clip to "14 km/". The full unit
               stays in the tooltip + aria-label. */}
-          <Tip label={`${t("chart.high")} ${t("m.wind").toLowerCase()}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>
+          <Tip label={`${t("chart.high")} ${t("m.wind")}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>
             <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
               <ArrowUp className="size-3" />
               {fmtSpeed(wMax, units, tag)}

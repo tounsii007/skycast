@@ -279,6 +279,30 @@ function InfoMenu() {
 
 export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { place, units, toggleUnits, resolved } = useLocation();
+  // Below lg the header stacks three rows (brand + controls, place, full-width search) and is
+  // sticky, so it held 180px — 22% of a 812px phone, and 28% of a 360x640 one — for the whole
+  // session, on top of the 76px bottom bar. Once the visitor has scrolled into the page the
+  // place row is the redundant one (the page itself names the place), so it collapses away and
+  // comes back at the top. Search and the controls stay put; nothing becomes unreachable.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        // Hysteresis: collapse at 96px, restore at 32px, so a header that is itself changing
+        // height cannot oscillate around a single threshold.
+        setScrolled((was) => (was ? window.scrollY > 32 : window.scrollY > 96));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
@@ -412,8 +436,14 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
       {/* Place label on its own full-width row below lg — the city name gets the whole
           width (the brand + controls sit on the row above), so it is never truncated. */}
-      <div className="flex min-w-0 items-center gap-2 text-sm lg:hidden">
-        {renderPlace()}
+      <div
+        className={cn(
+          "grid min-w-0 text-sm transition-[grid-template-rows,opacity] duration-200 lg:hidden",
+          scrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+        )}
+        aria-hidden={scrolled}
+      >
+        <div className="flex min-w-0 items-center gap-2 overflow-hidden">{renderPlace()}</div>
       </div>
 
       {/* Full-width search on small/medium viewports (below lg) — a comfortable tap

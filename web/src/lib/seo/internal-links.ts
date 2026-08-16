@@ -210,6 +210,21 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
  *  variant; the pollen/air-quality hubs point at their own rich per-city SEO pages so the
  *  hub feeds link equity into the surface it is actually about; every other view links to
  *  the always-valid /weather canonical page. */
+/** The app-view's own base route, so a view can look its own localized label up in
+ *  LINK_LABEL_KEY. viewCityTarget() only reveals it for the views that rewrite the city
+ *  path, and not at all for /weather-map or /climate — hence an explicit map. */
+export const VIEW_BASE_PATH: Record<string, string> = {
+  "air-quality": "/air-quality", aviation: "/aviation-weather", climate: "/climate",
+  "climate-risk": "/climate-risk", confidence: "/forecast-confidence", copilot: "/weather-copilot",
+  farming: "/farming-weather", fire: "/fire-weather", "flood-risk": "/flood-risk",
+  heatstress: "/heat-stress", history: "/weather-history", hourly: "/hourly-weather",
+  longrange: "/long-range-forecast", map: "/weather-map", mountain: "/mountain-weather",
+  nowcast: "/rain-nowcast", outlook: "/weather-map-forecast", pollen: "/pollen",
+  pro: "/professional-weather", "river-weather": "/river-weather", severe: "/severe-weather",
+  soaring: "/soaring-weather", solar: "/solar-weather", surf: "/surf-weather",
+  travel: "/travel-weather", uv: "/uv-index", windenergy: "/wind-energy",
+};
+
 export function viewCityTarget(view: string, path: string): string {
   if (view === "hourly") return `${path}/hourly`;
   if (view === "pollen") return path.replace("/weather/", "/pollen/");

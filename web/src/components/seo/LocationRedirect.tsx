@@ -27,9 +27,19 @@ function countrySlugOf(cc: string): string {
   }
 }
 
+// The redirect shell is a real page for the moment it is on screen (and for anyone whose
+// redirect is slow or blocked), so it needs a heading naming what is being opened — it used
+// to render a bare spinner and a place name, with no h1 at all. These keys already ship in
+// all 34 languages, so the heading costs no new strings.
+const TITLE_KEY: Record<string, string> = {
+  "air-quality": "nav.airQuality",
+  pollen: "nav.pollen",
+  "best-weather": "nav.bestWeather",
+};
+
 export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "best-weather" }) {
   const { place } = useLocation();
-  const { code } = useLocale();
+  const { code, t } = useLocale();
   const router = useRouter();
   const label = place.name;
 
@@ -61,6 +71,7 @@ export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "b
   return (
     <div className="flex min-h-[55vh] flex-col items-center justify-center gap-3 text-center">
       <div className="size-8 animate-spin rounded-full border-2 border-white/15 border-t-brand" aria-hidden="true" />
+      <h1 className="text-lg font-semibold tracking-tight text-ink">{t(TITLE_KEY[kind])}</h1>
       <p className="text-sm text-ink-dim">{label}</p>
     </div>
   );
