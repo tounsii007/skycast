@@ -66,8 +66,8 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
-  const aLoc = holidayLabel(citySlug(a)) ?? localizedCity(a.name, lang);
-  const bLoc = holidayLabel(citySlug(b)) ?? localizedCity(b.name, lang);
+  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
+  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
   const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
   const description = interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc });
   const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title);
@@ -108,8 +108,8 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
-  const aLoc = holidayLabel(citySlug(a)) ?? localizedCity(a.name, lang);
-  const bLoc = holidayLabel(citySlug(b)) ?? localizedCity(b.name, lang);
+  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
+  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
   const viewLang = translated ? lang : undefined; // undefined → CompareView follows client locale (EN base)
 
   // Parent-city reverse-geocodes don't depend on the briefs, so fire them off NOW and
@@ -168,7 +168,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   };
 
   const mkSide = (city: City, brief: typeof ba, score: number, context?: string): CompareSide => ({
-    name: holidayLabel(citySlug(city)) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
+    name: holidayLabel(citySlug(city), lang) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
   });

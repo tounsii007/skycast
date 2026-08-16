@@ -12,6 +12,7 @@ import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { Flag } from "@/components/ui/Flag";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
+import { localizeHolidayLabel } from "@/lib/seo/holiday-labels";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 
 /** Fisher–Yates sample of `count` items — client-only (Math.random), fresh per mount/visit. */
@@ -50,17 +51,17 @@ export function HolidayCompareStrip({
     <section className="rounded-3xl glass p-5" aria-label={label}>
       <h2 className="text-sm font-semibold text-ink">{label}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
-        {items.map(({ pair, aLabel, aCc, bLabel, bCc }) => (
+        {items.map(({ pair, a, aLabel, aCc, b, bLabel, bCc }) => (
           <Link
             key={pair}
             href={localePath(`/weather-compare/${pair}`, code)}
             className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
           >
             <Flag code={aCc} className="text-sm" />
-            {aLabel}
+            {localizeHolidayLabel(a, aLabel, code)}
             <span className="text-ink-soft opacity-60">vs</span>
             <Flag code={bCc} className="text-sm" />
-            {bLabel}
+            {localizeHolidayLabel(b, bLabel, code)}
           </Link>
         ))}
       </div>

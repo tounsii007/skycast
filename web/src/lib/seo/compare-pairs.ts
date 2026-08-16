@@ -16,6 +16,7 @@
 import { topWorldCities, primaryCityPerCountry, topCitiesOf, resolveBareSlug } from "@/lib/db/seo";
 import { citySlug } from "@/lib/seo/place-format";
 import { comparePairSlug } from "@/lib/slug";
+import { ISLAND_REGION_SLUGS, localizeHolidayLabel } from "@/lib/seo/holiday-labels";
 import type { City } from "@/lib/world-cities";
 
 // Established, already-known comparison URLs — kept as the canonical form for their pair.
@@ -629,7 +630,7 @@ const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = 
   // Canaries (ES)
   ["santa-cruz-de-tenerife", "Tenerife", "ES", "can", 1], ["lanzarote", "Lanzarote", "ES", "can", 2], ["puerto-del-rosario", "Fuerteventura", "ES", "can", 2],
   // Greek islands (GR)
-  ["irakleio", "Crete", "GR", "grk", 1], ["fira", "Santorini", "GR", "grk", 1], ["rodos", "Rhodos", "GR", "grk", 1], ["corfu", "Corfu", "GR", "grk", 2], ["mykonos", "Mykonos", "GR", "grk", 1], ["kos", "Kos", "GR", "grk", 2], ["zakynthos", "Zakynthos", "GR", "grk", 2], ["naxos", "Naxos", "GR", "grk", 3], ["paros", "Paros", "GR", "grk", 3], ["chania", "Chania", "GR", "grk", 3],
+  ["irakleio", "Crete", "GR", "grk", 1], ["fira", "Santorini", "GR", "grk", 1], ["rodos", "Rhodes", "GR", "grk", 1], ["corfu", "Corfu", "GR", "grk", 2], ["mykonos", "Mykonos", "GR", "grk", 1], ["kos", "Kos", "GR", "grk", 2], ["zakynthos", "Zakynthos", "GR", "grk", 2], ["naxos", "Naxos", "GR", "grk", 3], ["paros", "Paros", "GR", "grk", 3], ["chania", "Chania", "GR", "grk", 3],
   // Turkish Riviera (TR)
   ["antalya", "Antalya", "TR", "tur", 1], ["alanya", "Alanya", "TR", "tur", 2], ["side", "Side", "TR", "tur", 2], ["bodrum", "Bodrum", "TR", "tur", 2], ["marmaris", "Marmaris", "TR", "tur", 2], ["kemer", "Kemer", "TR", "tur", 3], ["fethiye", "Fethiye", "TR", "tur", 2],
   // Italian islands (IT)
@@ -664,10 +665,13 @@ const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = 
 const HOLIDAY_DESTS: HolidayDest[] = HOLIDAY_DEST_ROWS.map(([slug, label, cc, cluster, tier]) => ({ slug, label, cc, cluster, tier }));
 const HOLIDAY_BY_SLUG = new Map<string, HolidayDest>(HOLIDAY_DESTS.map((d) => [d.slug, d]));
 
-/** Natural holiday label for a resolvable slug ("Mallorca" for palma) — undefined for non-holiday
- *  places. Used by the strip AND to relabel the compare page's title/heading for search intent. */
-export function holidayLabel(slug: string): string | undefined {
-  return HOLIDAY_BY_SLUG.get(slug)?.label;
+/** Natural, LOCALIZED holiday label for a resolvable ISLAND/REGION slug ("Mallorca"/"Kreta"/"Крит"
+ *  for palma) — used to relabel the compare page's title/heading for search intent. Returns undefined
+ *  for city destinations (they localize via the normal place-i18n) and non-holiday places. */
+export function holidayLabel(slug: string, lang?: string): string | undefined {
+  if (!ISLAND_REGION_SLUGS.has(slug)) return undefined;
+  const base = HOLIDAY_BY_SLUG.get(slug)?.label;
+  return base ? localizeHolidayLabel(slug, base, lang) : undefined;
 }
 
 // Intent affinity: a destination pair is a real travel ALTERNATIVE only when the two clusters are
