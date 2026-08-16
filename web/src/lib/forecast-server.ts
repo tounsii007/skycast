@@ -3,7 +3,8 @@
 // unreachable at build time and origin-dependent), this hits Open-Meteo directly
 // and lets Next cache the result via `next.revalidate` (ISR). Reuses the shared
 // field lists + mapRawForecast so it can't drift from the rest of the app.
-import { OM, REVGEO, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { localReverseGeocode } from "@/lib/revgeo-local";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { fetchMetNoForecast, fetchMetNoBriefs, fetchMetNoBriefsSparse } from "@/app/api/_metno";
 import {
@@ -150,27 +151,23 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
  *  that 404) a real place the Java tier didn't resolve by slug. Env-tunable. */
 const GEOCODE_TRIES = Number(process.env.GEOCODE_TRIES) > 0 ? Number(process.env.GEOCODE_TRIES) : 3;
 
-/** SERVER-ONLY reverse-geocode (BigDataCloud via REVGEO, honours the backend origin)
- *  → the parent city / locality / region for a coordinate. Used to label a district
- *  with its parent city ("Höchst" → "Frankfurt am Main"). The parent of a fixed
- *  coordinate never changes, so it is cached for a WEEK; returns null on any error
- *  (rate limit / network) so callers degrade gracefully (no parent shown, no break).
- *  Never call this per-item over a large list — it's one cheap, long-cached call. */
+/** SERVER-ONLY reverse-geocode → the parent city / locality / region for a coordinate. Used to
+ *  label a district with its parent city ("Höchst" → "Frankfurt am Main"). Returns null when the
+ *  coordinate cannot be named, so callers degrade gracefully (no parent shown, no break).
+ *
+ *  This used to go out over HTTP to the BigDataCloud passthrough (`REVGEO`). That endpoint is
+ *  client-only by their terms and our server IP is banned from it, so the call answered 400 every
+ *  single time — silently, because the catch below turns any failure into "no parent". Two of
+ *  these fire per compare-page render; at crawl volume that was ~12k dead round-trips a day, and
+ *  the parent-city label was simply missing everywhere. It now reads the local place store, the
+ *  same resolution /api/revgeo has used since the ban (see lib/revgeo-local.ts), Redis-cached for
+ *  a week — the parent of a fixed coordinate does not change. */
 export async function reverseGeocodeDirect(
   lat: number,
   lon: number,
   language = "en",
-  revalidate = 604800,
 ): Promise<{ city?: string; locality?: string; principalSubdivision?: string } | null> {
-  const url = `${REVGEO}?latitude=${lat}&longitude=${lon}&localityLanguage=${encodeURIComponent(language)}`;
-  try {
-    const res = await ssrFetch(url, { revalidate });
-    if (!res.ok) return null;
-    const j = (await res.json()) as { city?: string; locality?: string; principalSubdivision?: string };
-    return { city: j.city, locality: j.locality, principalSubdivision: j.principalSubdivision };
-  } catch {
-    return null;
-  }
+  return localReverseGeocode(lat, lon, language);
 }
 
 /** Open-Meteo air-quality fetch with a small retry — the air-quality API (AQI + the SOLE pollen

@@ -60,9 +60,14 @@ export const OM = BACKEND
       climate: "https://climate-api.open-meteo.com/v1/climate",
     };
 
-// Reverse-geocode (BigDataCloud) + radar tile index (RainViewer) — also routed through
-// the backend passthrough when WEATHERVIO_BACKEND_ORIGIN is set, so no provider is hit directly.
-export const REVGEO = BACKEND ? `${BACKEND}/api/v1/ext/revgeo` : "https://api.bigdatacloud.net/data/reverse-geocode-client";
+// Radar tile index (RainViewer) — also routed through the backend passthrough when
+// WEATHERVIO_BACKEND_ORIGIN is set, so no provider is hit directly.
+//
+// There is deliberately NO reverse-geocode constant here any more. BigDataCloud's keyless
+// endpoint is client-only and our server IP is banned from it, so every server-side call answers
+// 400; the backend's /ext/revgeo passthrough inherits that. Reverse geocoding is local now —
+// import `localReverseGeocode` from lib/revgeo-local.ts instead. A URL constant sitting here is
+// how the SSR path went on calling the banned endpoint long after the route itself was fixed.
 export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = BACKEND ? `${BACKEND}/api/v1/ext/atlas` : "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 

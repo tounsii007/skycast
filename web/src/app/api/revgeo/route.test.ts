@@ -14,6 +14,7 @@ const topCitiesOf = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/db/seo", () => ({ nearestNamedPlace, regionDisplayName, topCitiesOf }));
 
+const { __clearKvMem } = await import("@/lib/server/kv-cache");
 const { GET } = await import("./route");
 
 function get(qs: string): Request {
@@ -21,6 +22,10 @@ function get(qs: string): Request {
 }
 
 beforeEach(() => {
+  // A resolved coordinate is Redis-cached for a week; with no REDIS_URL that is a per-process map.
+  // Two cases below deliberately ask about the SAME coordinate and expect different answers, so
+  // the cache has to be cleared between them or the second one reads the first one's result.
+  __clearKvMem();
   nearestNamedPlace.mockReset();
   regionDisplayName.mockReset();
   topCitiesOf.mockReset();
