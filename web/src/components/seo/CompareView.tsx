@@ -11,6 +11,7 @@ import { m as motion, useReducedMotion } from "framer-motion";
 import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
+import { compareQA } from "@/lib/seo/compare-qa-i18n";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -218,6 +219,24 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
     { q: interp(t("cmp.faqQ2"), { a: aName, b: bName }), a: interp(t("cmp.faqA2"), { a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp) }) },
   ];
 
+  // "Key questions" enrichment — ONE page answers several related intents (warmer? less rain?
+  // calmer? lower UV? nicer climate?) with data-backed one-liners + an overall recommendation, so
+  // a single strong page covers the long-tail instead of many thin per-question pages.
+  const qaT = compareQA(code);
+  const near = (x: number, y: number, eps: number) => Math.abs(x - y) < eps;
+  const pick = (av: number, bv: number, higherWins: boolean): CompareSide => (higherWins ? (av >= bv ? a : b) : (av <= bv ? a : b));
+  const nm = (s: CompareSide) => localizedCity(s.name, code);
+  const qa: Array<{ q: string; a: string }> = [
+    { q: qaT.qWarm, a: near(a.temp, b.temp, 0.5) ? qaT.aTie : interp(qaT.aWarm, { w: nm(pick(a.temp, b.temp, true)), vw: tmp(Math.max(a.temp, b.temp)), vl: tmp(Math.min(a.temp, b.temp)) }) },
+    { q: qaT.qDry, a: near(a.precip, b.precip, 1) ? qaT.aTie : interp(qaT.aDry, { w: nm(pick(a.precip, b.precip, false)), vw: `${fmtNum(round(Math.min(a.precip, b.precip)), tag)}%`, vl: `${fmtNum(round(Math.max(a.precip, b.precip)), tag)}%` }) },
+    { q: qaT.qWind, a: near(a.wind, b.wind, 1) ? qaT.aTie : interp(qaT.aWind, { w: nm(pick(a.wind, b.wind, false)), vw: `${fmtSpeed(Math.min(a.wind, b.wind), units, tag)} ${spd}`, vl: `${fmtSpeed(Math.max(a.wind, b.wind), units, tag)} ${spd}` }) },
+    { q: qaT.qUv, a: near(a.uv, b.uv, 0.5) ? qaT.aTie : interp(qaT.aUv, { w: nm(pick(a.uv, b.uv, false)), vw: fmtNum(round(Math.min(a.uv, b.uv)), tag), vl: fmtNum(round(Math.max(a.uv, b.uv)), tag) }) },
+    { q: qaT.qComfort, a: near(a.score, b.score, 4) ? qaT.aTie : interp(qaT.aComfort, { w: nm(pick(a.score, b.score, true)), vw: fmtNum(Math.max(a.score, b.score), tag), vl: fmtNum(Math.min(a.score, b.score), tag) }) },
+  ];
+  const qaRecommend = tie
+    ? interp(qaT.recommendTie, { sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) })
+    : interp(qaT.recommend, { w: localizedCity(winner!.name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) });
+
   const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
     const col = scoreColorOf(side.score);
     return (
@@ -357,6 +376,21 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         </div>
       </section>
       <p className="text-[11px] text-ink-dim">{t("cmp.scoreNote")}</p>
+
+      {/* "Key questions" — one page, many intents (warmer / less rain / calmer / lower UV / nicer
+          climate) each answered from the live data, capped with an overall recommendation. */}
+      <section className="rounded-3xl glass p-4 sm:p-5" aria-label={qaT.heading}>
+        <h2 className="text-sm font-semibold text-ink">{qaT.heading}</h2>
+        <dl className="mt-3 divide-y divide-veil-strong">
+          {qa.map((it, i) => (
+            <div key={i} className="py-2.5 first:pt-0">
+              <dt className="text-sm font-medium text-ink">{it.q}</dt>
+              <dd className="mt-0.5 text-sm leading-relaxed text-ink-soft">{it.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 rounded-2xl bg-veil px-3 py-2 text-sm font-medium text-ink">{qaRecommend}</p>
+      </section>
 
       {/* Ad — after the side-by-side comparison block, before the suggestions. */}
       <AdBanner />
