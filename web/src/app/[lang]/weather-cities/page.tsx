@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
-import { hasHubLocale, hubStrings } from "@/lib/seo/hub-i18n";
+import { hasHubLocale } from "@/lib/seo/hub-i18n";
+import { tstr } from "@/lib/i18n-server";
 import { citiesHubMetadata, citiesHubLd, buildCitiesGroups, buildPopularCities } from "@/lib/seo/cities-hub";
 import { CitiesDirectory } from "@/components/seo/CitiesDirectory";
 
@@ -25,13 +26,12 @@ export default async function LocalizedCitiesDirectoryPage({ params }: { params:
   const seed = hasHubLocale(lang) ? lang : "en";
   const [groups, popular] = await Promise.all([buildCitiesGroups(), buildPopularCities()]);
   const prefix = seed !== "en" ? `/${seed}` : "";
-  const h = hubStrings(seed);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: citiesHubLd(seed, groups) }} />
       <CitiesDirectory groups={groups} popular={popular} lang={seed} />
       <p className="mt-5 text-sm text-ink-soft">
-        <Link href={`${prefix}/weather-countries`} className="font-medium text-brand hover:underline">{h("ctry.title")}</Link>
+        <Link href={`${prefix}/weather-countries`} className="font-medium text-brand hover:underline">{tstr(seed, "ctry.title")}</Link>
       </p>
     </>
   );
