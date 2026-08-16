@@ -5,6 +5,7 @@
 // whose source happened to carry admin1. Runs on the DB-connected tier; degrades to 503.
 import { withApiCounter } from "@/lib/api-stats";
 import { nearestNamedPlace, regionDisplayName } from "@/lib/db/seo";
+import { cityPath } from "@/lib/seo/place-format";
 import { jsonError } from "../_upstream";
 
 async function __GET(req: Request): Promise<Response> {
@@ -26,6 +27,13 @@ async function __GET(req: Request): Promise<Response> {
           countryCode: city.countryCode,
           lat: city.lat,
           lon: city.lon,
+          // The place's CANONICAL /weather path (region-qualified for a shadowed same-name twin,
+          // DB exonym slug where there is one). The client turns it into any vertical's per-city
+          // URL with a single "/weather/" → "/<vertical>/" swap, which is how the specialist
+          // hubs ("Heat stress worldwide", "Fire weather", …) can offer a link straight to the
+          // visitor's OWN city. Building that path client-side would mean shipping the slug
+          // rules + exonym table to the browser, so it is derived here where they already live.
+          path: cityPath(city),
           // The DB's IANA zone — the client feeds it back into getForecast() so the local clock
           // survives a MET Norway fallback (which otherwise gets a longitude-guessed fixed
           // offset: no half-hour zones, no DST). Omitted when the row has none.

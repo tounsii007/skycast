@@ -6,6 +6,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -55,6 +56,12 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
         <span className="text-ink-soft">{ps(lang, "farming.breadcrumb")}</span>
       </nav>
       <ViewHero view="farming" eyebrow={ps(lang, "farming.breadcrumb")} title={ps(lang, "farming.hubH1")} summary={ps(lang, "farming.hubTagline")} />
+      {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
+          world-wide; without this the only links out are the 24 popular world cities below, so a
+          visitor had no path to their own town's page. Client-rendered on purpose — the target is
+          per-visitor and below the population gates it is noindex, so it must not become an SSR
+          crawl path. */}
+      <ViewMyPlace view="farming" segment="farming-weather" label={ps(lang, "farming.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="farming" lang={lang} />
