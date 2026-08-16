@@ -6,11 +6,11 @@
 // Server component (pulls the server-only place dataset) — the app-view pages are
 // server components, so it renders straight into the SSR HTML at zero client cost.
 import Link from "next/link";
-import { cityPath, countryName } from "@/lib/seo/place-format";
+import { cityPath, countryName, countrySlug } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
 import { VIEW_RELATED, viewCityTarget, LINK_LABEL_KEY } from "@/lib/seo/internal-links";
 import { legalT } from "@/lib/legal-i18n";
-import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
+import { discoveryCitiesFor, regionSpreadCities } from "@/lib/seo/discovery-links";
 import { tstr as translate } from "@/lib/i18n-server";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -24,7 +24,38 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 export async function ViewExplore({ view, lang }: { view: string; lang?: string }) {
   // Deterministic, view-specific slice of a larger pool so different app-views surface
   // different (stable, cacheable) cities instead of the same 24 everywhere.
-  const cities = discoveryCitiesFor(view, await topWorldCities(72), 24);
+  //
+  // HALF the grid comes from the population ranking (where the search volume is) and half from a
+  // region-balanced curated pool. Ranking alone had a blind spot big enough to break the page's
+  // job: /heat-stress spent 9 of its 24 slots on Chinese metros and listed no mid-sized European
+  // or African city at all, so a visitor outside the megacity belt found nothing recognisable —
+  // and no route into the vertical — on a hub whose only outbound links these are. The two halves
+  // are interleaved so the grid reads as one mixed list rather than two blocks, and deduped by
+  // path so a city in both pools (London, Paris) takes one slot, not two.
+  const ranked = discoveryCitiesFor(view, await topWorldCities(72), 24).map((c) => ({
+    path: cityPath(c),
+    name: c.name,
+    cc: c.countryCode,
+  }));
+  const spread = regionSpreadCities(view, 2).map((p) => ({
+    path: `/weather/${countrySlug(p.cc)}/${p.slug}`,
+    name: p.name,
+    cc: p.cc,
+  }));
+  const cities: { path: string; name: string; cc: string }[] = [];
+  const seen = new Set<string>();
+  const take = (c?: { path: string; name: string; cc: string }) => {
+    if (!c || seen.has(c.path) || cities.length >= 24) return;
+    seen.add(c.path);
+    cities.push(c);
+  };
+  for (let i = 0; i < spread.length; i++) {
+    take(ranked[i]);
+    take(spread[i]);
+  }
+  // Top up from the rest of the ranking so a city present in BOTH pools (London, Paris) costs a
+  // slot rather than leaving a hole — the grid always carries its full 24.
+  for (const c of ranked.slice(spread.length)) take(c);
   const related = VIEW_RELATED[view] ?? [];
 
   const l = lang && (SEO_LANGS as readonly string[]).includes(lang) ? lang : "en";
@@ -53,16 +84,16 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
         </h2>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
           {cities.map((c) => (
-            <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
+            <li key={c.path}>
               <Link
                 // viewCityTarget only ever returns /weather/…, /pollen/… or /air-quality/… —
                 // all three have app/[lang]/…/[...slug] twins, so the prefix always resolves.
-                href={`${prefix}${viewCityTarget(view, cityPath(c))}`}
+                href={`${prefix}${viewCityTarget(view, c.path)}`}
                 className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
                 <span className="shrink-0 text-xs text-muted">
-                  {localizedCountry(c.countryCode, l, countryName(c.countryCode))}
+                  {localizedCountry(c.cc, l, countryName(c.cc))}
                 </span>
               </Link>
             </li>

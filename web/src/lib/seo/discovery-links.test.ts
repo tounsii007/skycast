@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { pickForKey, discoveryCitiesFor, seasonForMonth } from "./discovery-links";
+import { pickForKey, discoveryCitiesFor, seasonForMonth, regionSpreadCities } from "./discovery-links";
+import { POPULAR_CITIES_BY_REGION } from "./popular-cities";
 
 const pool = Array.from({ length: 72 }, (_, i) => `city-${i}`);
 
@@ -79,5 +80,31 @@ describe("seasonForMonth", () => {
     expect(seasonForMonth(6)).toBe("summer"); // Jul
     expect(seasonForMonth(9)).toBe("autumn"); // Oct
     expect(seasonForMonth(11)).toBe("winter"); // Dec
+  });
+});
+
+describe("regionSpreadCities — the geographic floor for hub grids", () => {
+  it("returns perRegion cities from every curated region", () => {
+    const out = regionSpreadCities("heatstress", 2);
+    expect(out).toHaveLength(POPULAR_CITIES_BY_REGION.length * 2);
+  });
+
+  it("covers every region — the bug was 24 slots with no European or African city", () => {
+    const picked = new Set(regionSpreadCities("heatstress", 2).map((c) => c.slug));
+    for (const r of POPULAR_CITIES_BY_REGION) {
+      expect(r.cities.some((c) => picked.has(c.slug)), `Region ohne Stadt: ${r.region}`).toBe(true);
+    }
+  });
+
+  it("is deterministic per view (ISR-cacheable) but differs between views", () => {
+    const a = regionSpreadCities("heatstress", 2).map((c) => c.slug);
+    expect(regionSpreadCities("heatstress", 2).map((c) => c.slug)).toEqual(a);
+    const b = regionSpreadCities("fire", 2).map((c) => c.slug);
+    expect(b).not.toEqual(a);
+  });
+
+  it("never repeats a city within one call", () => {
+    const out = regionSpreadCities("soaring", 3).map((c) => `${c.cc}/${c.slug}`);
+    expect(new Set(out).size).toBe(out.length);
   });
 });

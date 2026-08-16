@@ -3,6 +3,7 @@
 // DETERMINISTIC, view-specific subset from a larger pool so different views surface different
 // (but stable, cacheable — never per-request random) cities. Pure + generic over the pool
 // element type, so it's testable without the place dataset and reusable by any link surface.
+import { POPULAR_CITIES_BY_REGION, type PopularCity } from "./popular-cities";
 
 /** Stable 32-bit-ish hash of a string (deterministic, dependency-free). */
 function hashStr(s: string): number {
@@ -65,4 +66,19 @@ export function seasonForMonth(month: number): "winter" | "spring" | "summer" | 
  *  `salt` lets callers fold in extra context (e.g. season) without changing the API. */
 export function discoveryCitiesFor<T>(view: string, pool: T[], limit: number, salt = ""): T[] {
   return pickForKey(`${view}:${salt}`, pool, limit);
+}
+
+/**
+ * `perRegion` cities from EACH curated world region, deterministic per view.
+ *
+ * The hub grids were built purely from topWorldCities(), i.e. ranked by population — which on
+ * /heat-stress meant Hyderabad, Puxi, Pudong, Hefei, Changchun, Nanjing, Qingdao, Wuhan and
+ * Kolkata, and not one mid-sized European or African city in 24 slots. A visitor outside the
+ * megacity belt saw a hub with no city they recognise and no way in. This adds the geographic
+ * floor: every region is represented whatever the population ranking says. The pool is the same
+ * curated, BUNDLED list the /hourly + /travel distributors use (≤3 cities per country, all well
+ * above the 50k index floor), so it also survives a place-backend outage at build time.
+ */
+export function regionSpreadCities(view: string, perRegion: number): PopularCity[] {
+  return POPULAR_CITIES_BY_REGION.flatMap((r) => pickForKey(`${view}:${r.region}`, r.cities, perRegion));
 }
