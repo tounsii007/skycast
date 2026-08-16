@@ -95,7 +95,7 @@ export function SurfSpotSearch({
         <p className="py-12 text-center text-sm text-ink-dim">{ps(lang, "surfspot.none")}</p>
       ) : grouped && groups ? (
         groups.map((g) => (
-          <section key={g.cc} className="rounded-3xl glass p-5">
+          <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
             <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
             <div className="mt-3 flex flex-wrap gap-2">{g.items.map(chip)}</div>
           </section>

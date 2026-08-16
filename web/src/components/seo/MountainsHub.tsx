@@ -143,7 +143,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
 
       {/* By continent */}
       {groups.map((g) => (
-        <section key={g.continent} className="rounded-3xl glass p-5">
+        <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
           <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
           <div className="mt-3 flex flex-wrap gap-2">
             {g.peaks.map((mt) => (

@@ -109,6 +109,23 @@ export const APP_VIEWS = new Set([
 
 const COOKIE = "weathervio.locale";
 
+/**
+ * Stamp the locale cookie ONLY when it would actually change.
+ *
+ * Setting a cookie makes the response uncacheable: a Set-Cookie header forces
+ * `cache-control: private, no-cache, no-store, must-revalidate` onto the HTML, and the proxy
+ * stamped it on EVERY prefixed request. So every /<lang>/ page — the whole localized SEO tree
+ * plus the homepage — was served no-store, while the un-prefixed /weather/<city> pages next to
+ * them carried s-maxage=1800. A returning visitor already has the right value, so re-sending it
+ * bought nothing and cost the shared cache on every localized page view.
+ */
+function stampLocale(res: NextResponse, req: NextRequest, lang: string): NextResponse {
+  if (req.cookies.get(COOKIE)?.value !== lang) {
+    res.cookies.set(COOKIE, lang, { path: "/", maxAge: 31536000, sameSite: "lax" });
+  }
+  return res;
+}
+
 // NOTE: the app-view URLs were renamed to descriptive weather-bearing paths (e.g.
 // /outlook → /weather-map-forecast, /beach → /beach-weather). Because the app was never
 // published, there are NO indexed old URLs to preserve — so no old→new 301 map is kept.
@@ -220,8 +237,7 @@ function route(req: NextRequest): NextResponse {
       // which self-canonicalises) rather than 404 under app/[lang].
       const hubOnlySubPath = SEO_NATIVE_HUB_ONLY.has(seg2) && parts.length > 3;
       if (!hubOnlySubPath) {
-        const res = NextResponse.next();
-        res.cookies.set(COOKIE, seg1, { path: "/", maxAge: 31536000, sameSite: "lax" });
+        const res = stampLocale(NextResponse.next(), req, seg1);
         return res;
       }
     }
@@ -231,8 +247,7 @@ function route(req: NextRequest): NextResponse {
     if (seg2 === "" || APP_VIEWS.has(seg2) || SEO_NATIVE.has(seg2)) {
       const dest = url.clone();
       dest.pathname = parts.length <= 2 ? "/" : "/" + parts.slice(2).join("/");
-      const res = NextResponse.rewrite(dest);
-      res.cookies.set(COOKIE, seg1, { path: "/", maxAge: 31536000, sameSite: "lax" });
+      const res = stampLocale(NextResponse.rewrite(dest), req, seg1);
       return res;
     }
     // Unknown segment under a locale prefix (e.g. a metadata route) → leave it.

@@ -264,3 +264,28 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     }
   });
 });
+
+// A Set-Cookie header makes the HTML uncacheable (private, no-store). The proxy stamped the
+// locale cookie on EVERY prefixed request, so the whole localized tree — and the homepage —
+// was served no-store while the un-prefixed /weather/<city> pages beside it carried
+// s-maxage=1800. Re-sending a value the browser already has buys nothing, so it must not.
+describe("locale cookie is stamped only when it would change", () => {
+  const setCookie = (path: string, cookie?: string) =>
+    proxy(req(path, {}, cookie)).headers.get("set-cookie");
+
+  it("stamps when the visitor has no cookie yet", () => {
+    expect(setCookie("/de/weather/germany/berlin")).toContain("weathervio.locale=de");
+    expect(setCookie("/de")).toContain("weathervio.locale=de");
+  });
+
+  it("stamps when the cookie disagrees with the URL language", () => {
+    expect(setCookie("/de/weather/germany/berlin", "fr")).toContain("weathervio.locale=de");
+    expect(setCookie("/fr/weather-map", "de")).toContain("weathervio.locale=fr");
+  });
+
+  it("does NOT stamp when the cookie already matches — the response stays cacheable", () => {
+    expect(setCookie("/de/weather/germany/berlin", "de")).toBeNull();
+    expect(setCookie("/de", "de")).toBeNull();
+    expect(setCookie("/fr/weather-map", "fr")).toBeNull();
+  });
+});

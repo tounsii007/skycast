@@ -164,7 +164,7 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
             role="tab"
             aria-selected={tab === tb.key}
             onClick={() => setTab(tb.key)}
-            className={`flex-1 rounded-xl px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+            className={`flex min-h-9 flex-1 items-center justify-center rounded-xl px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
               tab === tb.key ? "bg-brand/20 text-brand" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
@@ -186,7 +186,7 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
               type="button"
               aria-pressed={on}
               onClick={() => setCrit(c.key)}
-              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+              className={`flex min-h-8 shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
                 on ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "bg-veil text-ink-dim hover:bg-veil hover:text-ink-soft"
               }`}
             >

@@ -221,7 +221,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
         {filtered.map((g) => {
           const accent = continentAccent(g.cc);
           return (
-            <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5">
+            <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
               {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${tint(accent, 12)}, transparent)` }} aria-hidden="true" />
 
