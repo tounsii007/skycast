@@ -3,13 +3,14 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { viewCityTarget } from "@/lib/seo/internal-links";
 
-// Guard for the hub → per-city entry point. ViewMyPlace takes the route `segment` as a prop
-// (rather than importing the whole internal-links table into the client bundle), so nothing at
-// compile time stops a hub from passing a segment that does not match the route its own view maps
-// to — the card would then link to a 404 for every visitor. This test locks the two together, and
-// also fails if a hub with a per-city route is added without the card at all.
+// Guard for the hub → per-city entry point. ViewMyPlace takes the route `segment` (and URL
+// `shape`) as props rather than importing the whole internal-links table into the client bundle,
+// so nothing at compile time stops a hub from passing a segment its own view does not map to —
+// the card would then link to a 404 for every visitor. This locks the two together, and fails if
+// a hub with a per-city route ships without the card at all.
 const APP = join(process.cwd(), "src", "app");
-const CARD = /<ViewMyPlace view="([a-z-]+)" segment="([a-z-]+)"/g;
+const SEO = join(process.cwd(), "src", "components", "seo");
+const CARD = /<ViewMyPlace view="([a-z-]+)" segment="([a-z-]+)"( shape="(city|country-city)")?/g;
 
 function hubFiles(): string[] {
   const out: string[] = [];
@@ -20,7 +21,16 @@ function hubFiles(): string[] {
       if (existsSync(page)) out.push(page);
     }
   }
-  return out;
+  // Two hubs render through a shared component instead of inlining their body in page.tsx.
+  return out.concat([join(SEO, "ClimateRiskHub.tsx"), join(SEO, "BestTimeHubView.tsx")]);
+}
+
+/** Does `src/app/<segment>/` expose a per-city route that accepts the given URL shape? A
+ *  catch-all takes any depth, so it serves both; a single [slug] serves only the bare-city form. */
+function routeExists(segment: string, shape: string): boolean {
+  const dir = join(APP, segment);
+  if (existsSync(join(dir, "[...slug]"))) return true;
+  return shape === "city" && existsSync(join(dir, "[slug]"));
 }
 
 describe("ViewMyPlace wiring", () => {
@@ -31,18 +41,25 @@ describe("ViewMyPlace wiring", () => {
   });
 
   it("passes a segment that matches the view's own per-city route", () => {
-    let cards = 0;
+    let countryCity = 0;
+    let bareSlug = 0;
     for (const f of files) {
       const src = readFileSync(f, "utf8");
       for (const m of src.matchAll(CARD)) {
-        cards++;
-        const [, view, segment] = m;
+        const [, view, segment, , shape = "country-city"] = m;
+        expect(routeExists(segment, shape), `${f}: /${segment} hat keine ${shape}-Route`).toBe(true);
+        if (shape === "city") {
+          bareSlug++;
+          continue;
+        }
+        countryCity++;
         // viewCityTarget is the single source of truth for "which URL does this view use per city".
         expect(viewCityTarget(view, "/weather/germany/marburg-an-der-lahn"), `${f} (view=${view})`)
           .toBe(`/${segment}/germany/marburg-an-der-lahn`);
       }
     }
-    expect(cards).toBe(22); // 11 verticals × (English hub + /<lang>/ twin)
+    expect(countryCity).toBe(22); // 11 verticals × (English hub + /<lang>/ twin)
+    expect(bareSlug).toBe(2); // climate-risk + best-time-to-visit (one shared component each)
   });
 
   it("puts the card on every hub whose view has a per-city route", () => {

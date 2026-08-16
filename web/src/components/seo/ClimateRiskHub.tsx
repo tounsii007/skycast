@@ -11,6 +11,7 @@ import { tstr } from "@/lib/i18n-server";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { SITE_URL } from "@/lib/site";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -44,6 +45,13 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.hubTitle}</h1>
         <p className="mt-2 text-sm text-ink-soft">{t.hubLead}</p>
       </header>
+
+      {/* Entry point for the visitor's OWN city. The hub lists only major world cities
+          (Shanghai, Beijing, Shenzhen, Guangzhou, Kinshasa, Istanbul …), so a visitor elsewhere
+          had no route to their own profile even though the page renders full data. Client-side:
+          the target is per-visitor and noindex below the population gate, so it must not become
+          an SSR crawl path. Bare-slug shape — /climate-risk/<city>, no country segment. */}
+      <ViewMyPlace view="climate-risk" segment="climate-risk" shape="city" label={t.crumb} lang={lang} />
 
       <ViewIntro view="climate-risk" lang={lang} />
 

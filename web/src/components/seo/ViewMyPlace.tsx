@@ -32,6 +32,7 @@ export function ViewMyPlace({
   segment,
   label,
   lang,
+  shape = "country-city",
 }: {
   /** View key — only used to pick the signature accent colour (viewTheme). */
   view: string;
@@ -41,6 +42,12 @@ export function ViewMyPlace({
   label: string;
   /** Page language — prefixes the target so a localized hub links on to the localized twin. */
   lang: string;
+  /**
+   * URL shape of the per-city route. Most verticals mirror the canonical
+   * /<segment>/<country>/<city>; climate-risk and best-time-to-visit take the bare city slug
+   * (/climate-risk/marburg-an-der-lahn), so they'd 404 on the country-qualified form.
+   */
+  shape?: "country-city" | "city";
 }) {
   const { place, resolved, setPlace } = useLocation();
   const { code } = useLocale();
@@ -51,8 +58,15 @@ export function ViewMyPlace({
 
   // seoPath is the canonical /weather/<country>/<city> path of the nearest named place in the
   // store, filled in by the location context's /api/place enrichment. One segment swap turns it
-  // into this view's per-city URL — the same mapping viewCityTarget applies server-side.
-  const target = resolved && place.seoPath ? place.seoPath.replace("/weather/", `/${segment}/`) : null;
+  // into this view's per-city URL — the same mapping viewCityTarget applies server-side. For the
+  // bare-slug routes only the LAST segment carries over (seoPath is region-qualified for a
+  // shadowed same-name twin, so it is not always the second segment).
+  const target =
+    resolved && place.seoPath
+      ? shape === "city"
+        ? `/${segment}/${place.seoPath.split("/").filter(Boolean).pop()}`
+        : place.seoPath.replace("/weather/", `/${segment}/`)
+      : null;
   const prefix = lang === "en" ? "" : `/${lang}`;
 
   return (

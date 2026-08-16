@@ -59,4 +59,18 @@ describe("ViewMyPlace", () => {
     expect(screen.getByRole("button")).toBeTruthy();
     state.place.seoPath = "/weather/germany/marburg-an-der-lahn";
   });
+
+  it('drops the country segment for the bare-slug routes (shape="city")', () => {
+    state.resolved = true;
+    state.place.seoPath = "/weather/germany/marburg-an-der-lahn";
+    render(<ViewMyPlace view="climate-risk" segment="climate-risk" shape="city" label="Klimarisiko" lang="de" />);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/de/climate-risk/marburg-an-der-lahn");
+  });
+
+  it('takes the LAST segment, so a region-qualified twin path still yields the city slug', () => {
+    state.place.seoPath = "/weather/germany/hesse/marburg";
+    render(<ViewMyPlace view="travel" segment="best-time-to-visit" shape="city" label="Beste Reisezeit" lang="de" />);
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/de/best-time-to-visit/marburg");
+    state.place.seoPath = "/weather/germany/marburg-an-der-lahn";
+  });
 });
