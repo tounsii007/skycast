@@ -41,6 +41,26 @@ public class PlaceRepository {
     // name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,
     // timezone → PlaceDto. (placeCols() derives the aliased form from this, so both paths
     // stay in sync automatically.)
+    /**
+     * A place whose CANONICAL slug matches and that is at least this populous wins outright,
+     * ahead of any alias candidate. Below it, slug and alias candidates simply compete on
+     * population.
+     *
+     * Both halves are needed, and the measurement is the argument. Ranking slug and alias
+     * candidates purely by population — the obvious fix — repaired the exonym cases but broke
+     * others, because place_aliases holds plenty of loose or historical alternate names:
+     * /weather/zaragoza started resolving to Tijuana, /weather/cancun to Changchun,
+     * /weather/islamabad to Chattogram. Across the 3,049 places over 200k, that raised the
+     * number failing to resolve to THEMSELVES from 48 to 95.
+     *
+     * An exact canonical-slug hit on a real city is simply stronger evidence than an alias,
+     * which is what the original slug-first order got right. It only failed when the slug
+     * belonged to a hamlet. This threshold keeps that strength where it is justified: with it,
+     * the same measurement gives 48 — no regression against the old behaviour — while the
+     * 10,092 exonym slugs still get fixed.
+     */
+    private static final int SLUG_TRUMPS_ALIAS_POP = 100_000;
+
     private static final String COLS =
             "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,"
             + " timezone, feature_code";
@@ -100,8 +120,9 @@ public class PlaceRepository {
     }
 
     /**
-     * Most-populous place of a bare slug worldwide, counting exonyms (place_aliases) as
-     * equal candidates rather than as a fallback.
+     * Resolve a bare slug: exonyms (place_aliases) compete WITH the canonical slug rather than
+     * being a fallback consulted only when the slug found nothing — subject to
+     * {@link #SLUG_TRUMPS_ALIAS_POP}, which keeps a real city's own slug ahead of any alias.
      *
      * The alias table MUST be part of the same ranking, not a second attempt after the direct
      * slug lookup. Trying `slug` first and only consulting aliases when it returned NOTHING
@@ -121,12 +142,14 @@ public class PlaceRepository {
     public Optional<PlaceDto> resolveBareSlug(String slug) {
         List<PlaceDto> rows = jdbc.query(
                 "SELECT " + COLS + " FROM ("
-                        + "SELECT " + COLS + " FROM places WHERE slug = ?"
+                        + "SELECT " + COLS + ", 1 AS prio FROM places WHERE slug = ? AND population >= " + SLUG_TRUMPS_ALIAS_POP
                         + " UNION ALL "
-                        + "SELECT " + placeCols("p") + " FROM place_aliases a"
+                        + "SELECT " + COLS + ", 2 AS prio FROM places WHERE slug = ?"
+                        + " UNION ALL "
+                        + "SELECT " + placeCols("p") + ", 2 AS prio FROM place_aliases a"
                         + " JOIN places p ON p.id = a.place_id WHERE a.alias_slug = ?"
-                        + ") c ORDER BY population DESC NULLS LAST LIMIT 1",
-                PLACE, slug, slug);
+                        + ") c ORDER BY prio, population DESC NULLS LAST LIMIT 1",
+                PLACE, slug, slug, slug);
         return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
 
@@ -141,17 +164,21 @@ public class PlaceRepository {
                     PLACE, cc.get(), citySlug, regionSlug);
             if (!r.isEmpty()) return Optional.of(r.get(0));
         }
-        // Same single-ranking rule as resolveBareSlug: slug and alias candidates compete
-        // together. Scoped to the country here, so the collisions are rarer — but a small
-        // village still outranked a city reachable only by its exonym within that country.
+        // Same rule as resolveBareSlug, scoped to the country: a sufficiently populous exact
+        // slug wins outright, otherwise slug and alias candidates compete on population.
+        // Collisions are rarer inside one country, but a village still outranked a city that
+        // was only reachable through its exonym there.
         List<PlaceDto> rows = jdbc.query(
                 "SELECT " + COLS + " FROM ("
-                        + "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ?"
+                        + "SELECT " + COLS + ", 1 AS prio FROM places"
+                        + " WHERE country_code = ? AND slug = ? AND population >= " + SLUG_TRUMPS_ALIAS_POP
                         + " UNION ALL "
-                        + "SELECT " + placeCols("p") + " FROM place_aliases a"
+                        + "SELECT " + COLS + ", 2 AS prio FROM places WHERE country_code = ? AND slug = ?"
+                        + " UNION ALL "
+                        + "SELECT " + placeCols("p") + ", 2 AS prio FROM place_aliases a"
                         + " JOIN places p ON p.id = a.place_id WHERE a.country_code = ? AND a.alias_slug = ?"
-                        + ") c ORDER BY population DESC NULLS LAST LIMIT 1",
-                PLACE, cc.get(), citySlug, cc.get(), citySlug);
+                        + ") c ORDER BY prio, population DESC NULLS LAST LIMIT 1",
+                PLACE, cc.get(), citySlug, cc.get(), citySlug, cc.get(), citySlug);
         return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
 

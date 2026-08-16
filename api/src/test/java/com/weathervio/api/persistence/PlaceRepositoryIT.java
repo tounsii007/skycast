@@ -95,6 +95,23 @@ class PlaceRepositoryIT {
     }
 
     @Test
+    void populousOwnSlugStillBeatsAnAlias() {
+        // The counter-case, and the reason SLUG_TRUMPS_ALIAS_POP exists. place_aliases carries
+        // loose and historical alternate names, so ranking slug and alias purely by population
+        // made /weather/zaragoza resolve to Tijuana and /weather/cancun to Changchun. A real
+        // city's own canonical slug has to keep winning.
+        assertThat(repo.resolveBareSlug("zaragoza")).get()
+                .extracting(PlaceDto::countryCode).isEqualTo("ES");
+        assertThat(repo.resolveBareSlug("cancun")).get()
+                .extracting(PlaceDto::countryCode).isEqualTo("MX");
+        assertThat(repo.resolveBareSlug("islamabad")).get()
+                .extracting(PlaceDto::countryCode).isEqualTo("PK");
+        // A district that is a big city in its own right keeps its slug against its metro.
+        assertThat(repo.resolveBareSlug("manhattan")).get()
+                .extracting(PlaceDto::name).isEqualTo("Manhattan");
+    }
+
+    @Test
     void resolvesExonymViaAliasWhenNoLiteralMatch() {
         // 'nizza' has NO literal place slug, so the alias fallback fires → Nice (FR).
         Optional<PlaceDto> p = repo.resolveBareSlug("nizza");
