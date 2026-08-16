@@ -14,9 +14,6 @@ import { Flag } from "@/components/ui/Flag";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 
-const prettyPlace = (s: string) =>
-  s.replace(/-/g, " ").replace(/(^|\s)\S/g, (ch) => ch.toUpperCase());
-
 /** Fisher–Yates sample of `count` items — client-only (Math.random), fresh per mount/visit. */
 function clientSample<T>(pool: T[], count: number): T[] {
   if (pool.length <= count) return pool.slice();
@@ -53,17 +50,17 @@ export function HolidayCompareStrip({
     <section className="rounded-3xl glass p-5" aria-label={label}>
       <h2 className="text-sm font-semibold text-ink">{label}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
-        {items.map(({ pair, a, aCc, b, bCc }) => (
+        {items.map(({ pair, aLabel, aCc, bLabel, bCc }) => (
           <Link
             key={pair}
             href={localePath(`/weather-compare/${pair}`, code)}
             className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
           >
             <Flag code={aCc} className="text-sm" />
-            {prettyPlace(a)}
+            {aLabel}
             <span className="text-ink-soft opacity-60">vs</span>
             <Flag code={bCc} className="text-sm" />
-            {prettyPlace(b)}
+            {bLabel}
           </Link>
         ))}
       </div>

@@ -118,6 +118,9 @@ async function topBySlug(): Promise<Map<string, City>> {
   const curatedDest = new Set<string>([
     ...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH, ...FAMOUS,
     ...NOMAD_POOL, ...SUNBELT_POOL, ...HONEYMOON_POOL, ...CITYBREAK_POOL,
+    // Verified destination-model slugs (islands/regions/resorts) so the holiday-pool pairs below
+    // resolve + become INDEXABLE. Each was live-verified to resolve to the intended place.
+    ...HOLIDAY_DESTS.map((d) => d.slug),
   ]);
   await Promise.all(
     [...curatedDest].map(async (s) => {
@@ -484,6 +487,12 @@ export async function curatedComparePairs(): Promise<string[]> {
     const R = V(right);
     for (const a of L) for (const b of R) add(a, b);
   }
+  // Destination-model "Urlaubsvergleiche" pool — the curated intent alternatives (Mallorca vs
+  // Crete, Bali vs Phuket, Dubai vs Hurghada) become INDEXABLE so Google ranks them, not just
+  // crawls them. Bounded to the ≤150 pool; each slug is resolve-guarded via ok().
+  for (const p of await holidayComparePool()) {
+    if (ok(p.a) && ok(p.b)) add(p.a, p.b);
+  }
   // Hard cap: the curated corpus itself must never exceed the index budget. Without this a large
   // enough set of pools/crosses would push curated past COMPARE_PAIR_INDEX_BUDGET, and since the
   // generic tier only fills (budget − curated), the sitemap total would silently blow the budget.
@@ -603,47 +612,145 @@ export async function topHolidayComparePairs(
   return out;
 }
 
-// ── "Urlaubsvergleiche" pool with country flags (hybrid SSR-rotating + client-reshuffle strip) ──
-// ISO-2 code per holiday-destination slug, so each place in the strip carries its flag. Covers the
-// full holiday universe (DE/UK/US_HOLIDAY ∪ ISLANDS ∪ ASIA_BEACH). A missing entry → empty flag.
-const HOLIDAY_CC: Record<string, string> = {
-  palma: "ES", ibiza: "ES", antalya: "TR", alanya: "TR", side: "TR", bodrum: "TR", marmaris: "TR",
-  kemer: "TR", fethiye: "TR", hurghada: "EG", "sharm-el-sheikh": "EG", "marsa-alam": "EG", dahab: "EG",
-  agadir: "MA", marrakesh: "MA", hammamet: "TN", sousse: "TN", monastir: "TN", nabeul: "TN", "houmt-souk": "TN",
-  "santa-cruz-de-tenerife": "ES", arrecife: "ES", malaga: "ES", alicante: "ES", benidorm: "ES", marbella: "ES",
-  faro: "PT", albufeira: "PT", funchal: "PT", rodos: "GR", kos: "GR", corfu: "GR", chania: "GR", irakleio: "GR",
-  zakynthos: "GR", mykonos: "GR", naxos: "GR", paros: "GR", dubrovnik: "HR", split: "HR", zadar: "HR", rovinj: "HR",
-  rimini: "IT", budva: "ME", kotor: "ME", varna: "BG", paphos: "CY", larnaca: "CY", protaras: "CY",
-  westerland: "DE", norderney: "DE", mahon: "ES", "puerto-del-rosario": "ES", "las-palmas": "ES", formentera: "ES",
-  fira: "GR", denpasar: "ID", miami: "US", geneva: "CH", cancun: "MX", "playa-del-carmen": "MX",
-  "cabo-san-lucas": "MX", "puerto-vallarta": "MX", cozumel: "MX", tulum: "MX", honolulu: "US", "punta-cana": "DO",
-  "san-juan": "PR", nassau: "BS", "montego-bay": "JM", oranjestad: "AW", bridgetown: "BB", castries: "LC",
-  "charlotte-amalie": "VI", "road-town": "VG", male: "MV", maafushi: "MV", kuta: "ID", phuket: "TH",
-  "george-town": "MY", capri: "IT", palermo: "IT", cagliari: "IT", "ponta-delgada": "PT", nadi: "FJ",
-  papeete: "PF", "port-louis": "MU", zanzibar: "TZ", colombo: "LK", krabi: "TH", "koh-samui": "TH",
-  "hoi-an": "VN", "da-nang": "VN", "nha-trang": "VN", sanya: "CN",
+// ── "Urlaubsvergleiche" destination model (hybrid SSR-rotating + client-reshuffle strip) ──────────
+// A DESTINATION ENTITY registry: cities, islands and holiday regions together. Bare "natural" island
+// names mostly resolve to the WRONG same-named place against the live dataset (verified: mallorca→MX,
+// tenerife→CO, santorini→MX, kreta→BG, sicily→US, bali→IN, mahon→AR, las-palmas→MX, hawaii→GT…), so
+// every entry pairs a LIVE-VERIFIED resolvable `slug` with its natural holiday `label` + country flag.
+// `cluster` + `tier` drive INTENT-based pairing — real travel alternatives (Mallorca vs Kreta, Bali vs
+// Phuket, Dubai vs Hurghada), not random diversity. Cluster codes: bal/can/grk/tur/ita/adr/cym/atl/ibr
+// = Mediterranean; rsa = Red Sea + North Africa; glf = Gulf; sea = SE Asia; ind = Indian Ocean;
+// car = Caribbean/Central America; usa = US sun; pac = Pacific; aus = Australia; nse = North Sea.
+type HolidayTier = 1 | 2 | 3;
+type HolidayDest = { slug: string; label: string; cc: string; cluster: string; tier: HolidayTier };
+const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = [
+  // Balearics (ES)
+  ["palma", "Mallorca", "ES", "bal", 1], ["ibiza", "Ibiza", "ES", "bal", 1], ["formentera", "Formentera", "ES", "bal", 3],
+  // Canaries (ES)
+  ["santa-cruz-de-tenerife", "Tenerife", "ES", "can", 1], ["lanzarote", "Lanzarote", "ES", "can", 2], ["puerto-del-rosario", "Fuerteventura", "ES", "can", 2],
+  // Greek islands (GR)
+  ["irakleio", "Crete", "GR", "grk", 1], ["fira", "Santorini", "GR", "grk", 1], ["rodos", "Rhodos", "GR", "grk", 1], ["corfu", "Corfu", "GR", "grk", 2], ["mykonos", "Mykonos", "GR", "grk", 1], ["kos", "Kos", "GR", "grk", 2], ["zakynthos", "Zakynthos", "GR", "grk", 2], ["naxos", "Naxos", "GR", "grk", 3], ["paros", "Paros", "GR", "grk", 3], ["chania", "Chania", "GR", "grk", 3],
+  // Turkish Riviera (TR)
+  ["antalya", "Antalya", "TR", "tur", 1], ["alanya", "Alanya", "TR", "tur", 2], ["side", "Side", "TR", "tur", 2], ["bodrum", "Bodrum", "TR", "tur", 2], ["marmaris", "Marmaris", "TR", "tur", 2], ["kemer", "Kemer", "TR", "tur", 3], ["fethiye", "Fethiye", "TR", "tur", 2],
+  // Italian islands (IT)
+  ["palermo", "Sicily", "IT", "ita", 2], ["cagliari", "Sardinia", "IT", "ita", 2], ["capri", "Capri", "IT", "ita", 3], ["rimini", "Rimini", "IT", "ita", 3],
+  // Adriatic (HR/ME)
+  ["dubrovnik", "Dubrovnik", "HR", "adr", 2], ["split", "Split", "HR", "adr", 2], ["zadar", "Zadar", "HR", "adr", 3], ["rovinj", "Rovinj", "HR", "adr", 3], ["budva", "Budva", "ME", "adr", 3], ["kotor", "Kotor", "ME", "adr", 3],
+  // Cyprus + Malta (CY/MT)
+  ["paphos", "Cyprus", "CY", "cym", 1], ["larnaca", "Larnaca", "CY", "cym", 3], ["protaras", "Protaras", "CY", "cym", 3], ["valletta", "Malta", "MT", "cym", 2],
+  // Atlantic islands (PT)
+  ["funchal", "Madeira", "PT", "atl", 1], ["ponta-delgada", "Azores", "PT", "atl", 2],
+  // Iberian coast (ES/PT)
+  ["malaga", "Malaga", "ES", "ibr", 2], ["alicante", "Alicante", "ES", "ibr", 3], ["benidorm", "Benidorm", "ES", "ibr", 2], ["marbella", "Marbella", "ES", "ibr", 2], ["faro", "Algarve", "PT", "ibr", 1], ["albufeira", "Albufeira", "PT", "ibr", 2],
+  // Red Sea + North Africa (EG/TN/MA)
+  ["hurghada", "Hurghada", "EG", "rsa", 1], ["sharm-el-sheikh", "Sharm el-Sheikh", "EG", "rsa", 1], ["marsa-alam", "Marsa Alam", "EG", "rsa", 2], ["dahab", "Dahab", "EG", "rsa", 3], ["houmt-souk", "Djerba", "TN", "rsa", 1], ["hammamet", "Hammamet", "TN", "rsa", 2], ["sousse", "Sousse", "TN", "rsa", 3], ["monastir", "Monastir", "TN", "rsa", 3], ["nabeul", "Nabeul", "TN", "rsa", 3], ["agadir", "Agadir", "MA", "rsa", 2], ["marrakesh", "Marrakesh", "MA", "rsa", 2],
+  // Gulf (AE/OM/QA)
+  ["dubai", "Dubai", "AE", "glf", 1], ["abu-dhabi", "Abu Dhabi", "AE", "glf", 2], ["muscat", "Oman", "OM", "glf", 2], ["doha", "Doha", "QA", "glf", 3],
+  // SE Asia (TH/ID)
+  ["phuket", "Phuket", "TH", "sea", 1], ["krabi", "Krabi", "TH", "sea", 2], ["koh-samui", "Koh Samui", "TH", "sea", 2], ["denpasar", "Bali", "ID", "sea", 1], ["mataram", "Lombok", "ID", "sea", 3],
+  // Indian Ocean (MV/MU/SC/TZ/LK)
+  ["male", "Maldives", "MV", "ind", 1], ["port-louis", "Mauritius", "MU", "ind", 1], ["anse-royale", "Seychellen", "SC", "ind", 1], ["zanzibar", "Zanzibar", "TZ", "ind", 2], ["colombo", "Sri Lanka", "LK", "ind", 3],
+  // Caribbean + Central America (MX/DO/CU/JM/AW/CW/BB/BS/PR/LC)
+  ["cancun", "Cancún", "MX", "car", 1], ["playa-del-carmen", "Playa del Carmen", "MX", "car", 2], ["cozumel", "Cozumel", "MX", "car", 3], ["tulum", "Tulum", "MX", "car", 2], ["cabo-san-lucas", "Los Cabos", "MX", "car", 3], ["puerto-vallarta", "Puerto Vallarta", "MX", "car", 3], ["punta-cana", "Punta Cana", "DO", "car", 1], ["varadero", "Cuba", "CU", "car", 2], ["montego-bay", "Jamaica", "JM", "car", 2], ["oranjestad", "Aruba", "AW", "car", 2], ["willemstad", "Curaçao", "CW", "car", 2], ["bridgetown", "Barbados", "BB", "car", 2], ["nassau", "Bahamas", "BS", "car", 2], ["san-juan", "Puerto Rico", "PR", "car", 3], ["castries", "St. Lucia", "LC", "car", 3],
+  // USA sun (US)
+  ["miami", "Miami", "US", "usa", 2], ["honolulu", "Hawaii", "US", "usa", 1],
+  // Pacific (PF/FJ)
+  ["papeete", "Tahiti", "PF", "pac", 2], ["nadi", "Fiji", "FJ", "pac", 2],
+  // Australia (AU)
+  ["sydney", "Sydney", "AU", "aus", 2], ["gold-coast", "Gold Coast", "AU", "aus", 2], ["cairns", "Cairns", "AU", "aus", 2], ["whitsundays", "Whitsundays", "AU", "aus", 2], ["byron-bay", "Byron Bay", "AU", "aus", 3], ["perth", "Perth", "AU", "aus", 3], ["port-douglas", "Port Douglas", "AU", "aus", 3], ["airlie-beach", "Airlie Beach", "AU", "aus", 3],
+  // North Sea (DE)
+  ["westerland", "Sylt", "DE", "nse", 3], ["norderney", "Norderney", "DE", "nse", 3],
+];
+const HOLIDAY_DESTS: HolidayDest[] = HOLIDAY_DEST_ROWS.map(([slug, label, cc, cluster, tier]) => ({ slug, label, cc, cluster, tier }));
+const HOLIDAY_BY_SLUG = new Map<string, HolidayDest>(HOLIDAY_DESTS.map((d) => [d.slug, d]));
+
+/** Natural holiday label for a resolvable slug ("Mallorca" for palma) — undefined for non-holiday
+ *  places. Used by the strip AND to relabel the compare page's title/heading for search intent. */
+export function holidayLabel(slug: string): string | undefined {
+  return HOLIDAY_BY_SLUG.get(slug)?.label;
+}
+
+// Intent affinity: a destination pair is a real travel ALTERNATIVE only when the two clusters are
+// compatible (all Mediterranean clusters pair with each other; Red Sea/Gulf cross into Med for winter
+// sun; SE-Asia↔Indian Ocean for long-haul beach; Caribbean↔US; Pacific↔Australia). This structurally
+// excludes nonsense pairs like "Sylt vs Tahiti" that have no comparison intent.
+const MED_CLUSTERS = new Set(["bal", "can", "grk", "tur", "ita", "adr", "cym", "atl", "ibr"]);
+const CLUSTER_EDGES: Record<string, string[]> = {
+  rsa: ["med", "glf"], glf: ["rsa", "ind", "can", "atl"], sea: ["ind", "pac"], ind: ["sea", "glf"],
+  car: ["usa"], usa: ["car", "pac"], pac: ["sea", "aus", "usa"], aus: ["pac", "sea"], nse: ["bal", "grk"],
 };
+function clustersCompatible(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (MED_CLUSTERS.has(a) && MED_CLUSTERS.has(b)) return true;
+  const edge = (x: string, y: string) => (CLUSTER_EDGES[x] ?? []).some((t) => t === y || (t === "med" && MED_CLUSTERS.has(y)));
+  return edge(a, b) || edge(b, a);
+}
 
-export type HolidayComparePair = { pair: string; a: string; aCc: string; b: string; bCc: string };
+export type HolidayComparePair = { pair: string; a: string; aLabel: string; aCc: string; b: string; bLabel: string; bCc: string };
 
-/** The capped (≤150) pool of top summer holiday destination-vs-destination comparisons WITH flags.
- *  The full pool is shipped to the client, which re-shuffles a 20-item window on every page visit;
- *  the server pre-renders a seeded 20 (sampleHolidayCompare) for crawlable links. */
+// CURATED MARQUEE pairs — the explicit "real travel alternatives" a searcher actually weighs
+// (Mallorca oder Kreta? Bali oder Phuket? Dubai oder Hurghada?). Seeded FIRST so they always appear,
+// then the pool is filled algorithmically. Slugs are the verified registry slugs (labels attached
+// from the registry). Grouped: Mediterranean, winter-sun, long-haul, Australia/Pacific.
+const HOLIDAY_MARQUEE: Array<[string, string]> = [
+  ["palma", "irakleio"], ["palma", "rodos"], ["palma", "antalya"], ["palma", "faro"], ["palma", "santa-cruz-de-tenerife"],
+  ["ibiza", "mykonos"], ["mykonos", "fira"], ["irakleio", "rodos"], ["irakleio", "paphos"], ["paphos", "valletta"],
+  ["antalya", "irakleio"], ["funchal", "santa-cruz-de-tenerife"],
+  ["dubai", "hurghada"], ["dubai", "santa-cruz-de-tenerife"], ["dubai", "muscat"], ["hurghada", "sharm-el-sheikh"],
+  ["hurghada", "marsa-alam"], ["hurghada", "santa-cruz-de-tenerife"], ["houmt-souk", "hurghada"],
+  ["denpasar", "phuket"], ["denpasar", "koh-samui"], ["phuket", "krabi"], ["phuket", "koh-samui"], ["denpasar", "male"],
+  ["male", "port-louis"], ["male", "anse-royale"], ["port-louis", "anse-royale"],
+  ["cancun", "punta-cana"], ["cancun", "playa-del-carmen"], ["cancun", "tulum"], ["punta-cana", "montego-bay"], ["oranjestad", "willemstad"],
+  ["sydney", "gold-coast"], ["cairns", "whitsundays"], ["byron-bay", "gold-coast"], ["papeete", "nadi"], ["honolulu", "papeete"], ["denpasar", "sydney"],
+];
+
+/** The capped (≤150) pool of top summer holiday destination-vs-destination comparisons — natural
+ *  labels + flags. HYBRID: the curated MARQUEE alternatives are seeded first (guaranteed), then the
+ *  remainder is filled by INTENT score (tier + cross-region appeal), diversified with per-destination
+ *  and per-cluster-combo caps so no hotspot floods it. The full pool ships to the client, which
+ *  re-shuffles a 20-item window per visit; the server pre-renders a seeded 20 for crawlable links. */
+const MAX_PER_DEST = 8, MAX_PER_COMBO = 7, POOL_TARGET = 150;
 let holidayPoolCache: HolidayComparePair[] | null = null;
 export async function holidayComparePool(): Promise<HolidayComparePair[]> {
   if (holidayPoolCache) return holidayPoolCache;
-  const all: HolidayComparePair[] = [];
-  for (const pair of await holidayComparePairs()) {
-    const i = pair.indexOf("-vs-");
-    if (i < 0) continue;
-    const a = pair.slice(0, i), b = pair.slice(i + 4);
-    all.push({ pair, a, aCc: HOLIDAY_CC[a] ?? "", b, bCc: HOLIDAY_CC[b] ?? "" });
+  const out: HolidayComparePair[] = [];
+  const seen = new Set<string>();
+  const usedDest = new Map<string, number>();
+  const usedCombo = new Map<string, number>();
+  const key = (a: string, b: string) => [a, b].sort().join("|");
+  const bump = (a: HolidayDest, b: HolidayDest) => {
+    seen.add(key(a.slug, b.slug));
+    const ck = [a.cluster, b.cluster].sort().join("-");
+    usedCombo.set(ck, (usedCombo.get(ck) ?? 0) + 1);
+    usedDest.set(a.slug, (usedDest.get(a.slug) ?? 0) + 1);
+    usedDest.set(b.slug, (usedDest.get(b.slug) ?? 0) + 1);
+    out.push({ pair: `${a.slug}-vs-${b.slug}`, a: a.slug, aLabel: a.label, aCc: a.cc, b: b.slug, bLabel: b.label, bCc: b.cc });
+  };
+  // 1) Curated marquee first (bypasses caps — these are the guaranteed alternatives).
+  for (const [as, bs] of HOLIDAY_MARQUEE) {
+    const a = HOLIDAY_BY_SLUG.get(as), b = HOLIDAY_BY_SLUG.get(bs);
+    if (a && b && !seen.has(key(as, bs))) bump(a, b);
   }
-  // Cap to a stable, DIVERSE top-150 — a deterministic (fixed-seed) sample across the whole
-  // corpus, not the first 150 in curated order (which cluster around one side). The per-visit
-  // 20-item draws (SSR seeded + client Math.random) then spread evenly over the full spectrum.
-  holidayPoolCache = all.length > 150 ? sampleHolidayCompare(all, 150, 0x5eed) : all;
-  return holidayPoolCache;
+  // 2) Algorithmic fill: score every intent-compatible pair, strongest first, respecting the caps.
+  const scored: Array<{ a: HolidayDest; b: HolidayDest; w: number }> = [];
+  for (let i = 0; i < HOLIDAY_DESTS.length; i++) {
+    for (let j = i + 1; j < HOLIDAY_DESTS.length; j++) {
+      const a = HOLIDAY_DESTS[i], b = HOLIDAY_DESTS[j];
+      if (!clustersCompatible(a.cluster, b.cluster)) continue;
+      const w = (4 - a.tier) + (4 - b.tier) + (a.cluster !== b.cluster ? 1 : 0);
+      scored.push({ a, b, w });
+    }
+  }
+  scored.sort((x, y) => y.w - x.w || (x.a.slug + x.b.slug).localeCompare(y.a.slug + y.b.slug));
+  for (const s of scored) {
+    if (out.length >= POOL_TARGET) break;
+    if (seen.has(key(s.a.slug, s.b.slug))) continue;
+    const ck = [s.a.cluster, s.b.cluster].sort().join("-");
+    if ((usedDest.get(s.a.slug) ?? 0) >= MAX_PER_DEST || (usedDest.get(s.b.slug) ?? 0) >= MAX_PER_DEST || (usedCombo.get(ck) ?? 0) >= MAX_PER_COMBO) continue;
+    bump(s.a, s.b);
+  }
+  holidayPoolCache = out;
+  return out;
 }
 
 // Deterministic seeded PRNG (mulberry32) — server-side sample only; the client re-samples with

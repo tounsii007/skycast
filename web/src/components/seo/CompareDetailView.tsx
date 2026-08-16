@@ -16,7 +16,7 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel } from "@/lib/seo/compare-pairs";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -63,8 +63,11 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   if (!pair) return { title: "Compare weather — not found" };
   const [a, b] = pair;
   const translated = lang !== "en" && hasCompareLocale(lang);
-  const aLoc = localizedCity(a.name, lang);
-  const bLoc = localizedCity(b.name, lang);
+  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
+  // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
+  // back to the localized city name for non-holiday places.
+  const aLoc = holidayLabel(citySlug(a)) ?? localizedCity(a.name, lang);
+  const bLoc = holidayLabel(citySlug(b)) ?? localizedCity(b.name, lang);
   const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
   const description = interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc });
   const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title);
@@ -102,8 +105,11 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const translated = lang !== "en" && hasCompareLocale(lang);
   const prefix = translated ? `/${lang}` : "";
   const inLanguage = translated ? lang : "en";
-  const aLoc = localizedCity(a.name, lang);
-  const bLoc = localizedCity(b.name, lang);
+  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
+  // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
+  // back to the localized city name for non-holiday places.
+  const aLoc = holidayLabel(citySlug(a)) ?? localizedCity(a.name, lang);
+  const bLoc = holidayLabel(citySlug(b)) ?? localizedCity(b.name, lang);
   const viewLang = translated ? lang : undefined; // undefined → CompareView follows client locale (EN base)
 
   // Parent-city reverse-geocodes don't depend on the briefs, so fire them off NOW and
@@ -162,7 +168,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   };
 
   const mkSide = (city: City, brief: typeof ba, score: number, context?: string): CompareSide => ({
-    name: city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
+    name: holidayLabel(citySlug(city)) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
   });
