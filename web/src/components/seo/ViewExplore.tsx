@@ -35,16 +35,16 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
   const ranked = discoveryCitiesFor(view, await topWorldCities(72), 24).map((c) => ({
     path: cityPath(c),
     name: c.name,
-    cc: c.countryCode,
+    countryCode: c.countryCode,
   }));
   const spread = regionSpreadCities(view, 2).map((p) => ({
     path: `/weather/${countrySlug(p.cc)}/${p.slug}`,
     name: p.name,
-    cc: p.cc,
+    countryCode: p.cc,
   }));
-  const cities: { path: string; name: string; cc: string }[] = [];
+  const cities: { path: string; name: string; countryCode: string }[] = [];
   const seen = new Set<string>();
-  const take = (c?: { path: string; name: string; cc: string }) => {
+  const take = (c?: { path: string; name: string; countryCode: string }) => {
     if (!c || seen.has(c.path) || cities.length >= 24) return;
     seen.add(c.path);
     cities.push(c);
@@ -93,7 +93,7 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
                 <span className="shrink-0 text-xs text-muted">
-                  {localizedCountry(c.cc, l, countryName(c.cc))}
+                  {localizedCountry(c.countryCode, l, countryName(c.countryCode))}
                 </span>
               </Link>
             </li>
