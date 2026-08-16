@@ -141,15 +141,16 @@ async function resolveFinalPlace(ip: GeoPlace, code: string, signal: AbortSignal
   }
   try {
     const r = await fetch(`/api/place?lat=${out.latitude}&lon=${out.longitude}`, { signal });
-    const d = r.ok ? ((await r.json()) as { place?: { name?: string; admin1?: string | null } }) : null;
+    const d = r.ok ? ((await r.json()) as { place?: { name?: string; admin1?: string | null; path?: string } }) : null;
     const p = d?.place;
     if (p?.name) {
       const cur = (out.name || "").trim();
       const db = p.name.trim();
       // Only replace the NAME when the store clearly describes the SAME place; the
-      // region is coarse, so it is always safe to fill (mirrors the old enrich effect).
+      // region and the canonical city path are coordinate-derived, so both are always
+      // safe to fill (mirrors the old enrich effect).
       const sameCity = !cur || cur === IP_FALLBACK_NAME || db === cur || db.startsWith(cur) || cur.startsWith(db) || db.includes(cur);
-      out = { ...out, name: sameCity ? db : cur, admin1: p.admin1 || out.admin1 };
+      out = { ...out, name: sameCity ? db : cur, admin1: p.admin1 || out.admin1, seoPath: p.path || out.seoPath };
     }
   } catch {
     /* keep the place as-is (offline / store unavailable) */
@@ -354,7 +355,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     const ctrl = new AbortController();
     fetch(`/api/place?lat=${place.latitude}&lon=${place.longitude}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { place?: { name?: string; admin1?: string | null; countryCode?: string } } | null) => {
+      .then((d: { place?: { name?: string; admin1?: string | null; countryCode?: string; path?: string } } | null) => {
         const p = d?.place;
         if (!p?.name) return;
         setPlaceState((prev) => {
@@ -364,8 +365,12 @@ export function LocationProvider({ children }: { children: ReactNode }) {
           const sameCity = !cur || cur === IP_FALLBACK_NAME || db === cur || db.startsWith(cur) || cur.startsWith(db) || db.includes(cur);
           const name = sameCity ? db : cur; // only replace the NAME for the same place
           const admin1 = p.admin1 || prev.admin1; // region is coarse → always safe to fill
-          if (name === prev.name && admin1 === prev.admin1) return prev;
-          const next: GeoPlace = { ...prev, name, admin1 };
+          // The canonical city path is COORDINATE-derived (nearest named place in the store), like
+          // admin1 — so it is taken even when the name guard above declines to rename, and it is
+          // exactly what "show me this view for where I am" should point at.
+          const seoPath = p.path || prev.seoPath;
+          if (name === prev.name && admin1 === prev.admin1 && seoPath === prev.seoPath) return prev;
+          const next: GeoPlace = { ...prev, name, admin1, seoPath };
           try { localStorage.setItem(PLACE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
           return next;
         });

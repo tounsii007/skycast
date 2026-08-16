@@ -64,6 +64,17 @@ export async function resolveCityAny(segments: string[]): Promise<City | null> {
 }
 
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
+  // A LONE COUNTRY SLUG is not a city URL. /heat-stress/germany looks like "heat stress in
+  // Germany", but every consumer of this resolver is a /<vertical>/<country>/<city> route, so the
+  // segment is matched as a CITY name — and the place store obliges with a same-named hamlet
+  // somewhere else entirely. /heat-stress/germany served a 200 reading "Heat stress in Germany,
+  // Belarus", with Minsk, Homyel and Hrodna as its "cities in this country" list; the same held
+  // for /fire-weather/france, /uv-index/mexico and every other vertical, in all 34 languages.
+  // Refuse it here (→ notFound) rather than let a wrong-country page render: a city genuinely
+  // named after a country is still reachable at its canonical two-segment URL
+  // (/heat-stress/belarus/germany).
+  if (segments.length === 1 && countryCcsFromSlug(segments[0]).length > 0) return null;
+
   // Resolution runs through lib/db/seo (the Java /api/v1/places tier) — most-populous wins,
   // exonym + region disambiguation, no giant file in RAM. On ANY backend unavailability we
   // return null here and unknown slugs fall through to the live geocode below, then notFound().
@@ -132,11 +143,18 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
     for (const lang of LANGS) {
       const results = await geocodeDirect(q, lang);
       if (!results.length) continue;
-      const hit = countryCcs
-        ? results.find((r) => countryCcs.includes(r.countryCode))
-        : countrySeg
-          ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg)
-          : results[0];
+      // WITHOUT a country segment there is nothing to constrain the geocode with, and accepting an
+      // unconstrained global hit is exactly how a bare "/weather/marburg" lands in Australia — so a
+      // country-less path never takes a geocode result. That was already the behaviour, but only by
+      // accident: the test used to be `countryCcs ? … : countrySeg ? … : results[0]`, and countryCcs
+      // is an ARRAY — truthy even when empty — so the first branch always won with an always-false
+      // predicate and results[0] was dead code. Spelling it out keeps someone from "fixing" the
+      // truthiness and silently switching the global fallback on.
+      const hit = countrySeg
+        ? countryCcs.length
+          ? results.find((r) => countryCcs.includes(r.countryCode))
+          : results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg)
+        : undefined;
       if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
     }
   }

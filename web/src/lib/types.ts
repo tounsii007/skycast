@@ -26,6 +26,12 @@ export interface GeoPlace {
   timezone: string;
   population?: number;
   featureCode?: string;
+  /** Canonical /weather/<country>/<city> path of the nearest named place in the store, filled in
+   *  by the /api/place enrichment in location-context. Lets any client surface deep-link the
+   *  visitor's OWN location into a per-city page — swap "/weather/" for "/heat-stress/",
+   *  "/fire-weather/", … — without shipping the slug + exonym rules to the browser. Absent until
+   *  the enrichment lands (and for places the store does not cover). */
+  seoPath?: string;
 }
 
 export interface CurrentWeather {

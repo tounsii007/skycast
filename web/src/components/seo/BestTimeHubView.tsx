@@ -17,6 +17,7 @@ import { continentOf } from "@/lib/travel";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
+import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
 
@@ -83,6 +84,12 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           </div>
         </div>
       </header>
+
+      {/* Entry point for the visitor's OWN city. The hub lists curated travel destinations only,
+          so someone looking up their own town had no route to its page even though it renders
+          full data. Client-side: per-visitor target, noindex below the population gate — must not
+          become an SSR crawl path. Bare-slug shape: /best-time-to-visit/<city>. */}
+      <ViewMyPlace view="travel" segment="best-time-to-visit" shape="city" label={t("bt.crumb")} lang={loc} />
 
       <AdBanner />
       <AdMobileBanner />

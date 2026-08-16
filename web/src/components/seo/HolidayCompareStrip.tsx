@@ -1,0 +1,72 @@
+"use client";
+
+// "Urlaubsvergleiche" — a rotating strip of top summer holiday destination-vs-destination
+// compare links, each place carrying its country flag. HYBRID: the server pre-renders a
+// deterministic seeded sample of `count` (crawlable, rotates per ISR bucket so Google keeps
+// discovering the whole ≤150 pool over time); on mount the client re-shuffles a fresh `count`
+// from the full pool, so the list visibly changes on every page visit. useState(initial) keeps
+// the first client render identical to SSR (no hydration mismatch); the effect swaps afterwards.
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
+import { Flag } from "@/components/ui/Flag";
+import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
+import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
+
+const prettyPlace = (s: string) =>
+  s.replace(/-/g, " ").replace(/(^|\s)\S/g, (ch) => ch.toUpperCase());
+
+/** Fisher–Yates sample of `count` items — client-only (Math.random), fresh per mount/visit. */
+function clientSample<T>(pool: T[], count: number): T[] {
+  if (pool.length <= count) return pool.slice();
+  const idx = pool.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx.slice(0, count).map((i) => pool[i]);
+}
+
+export function HolidayCompareStrip({
+  pool,
+  initial,
+  count = 20,
+  lang,
+}: {
+  pool: HolidayComparePair[];
+  initial: HolidayComparePair[];
+  count?: number;
+  lang?: string;
+}) {
+  const loc = useLocale();
+  const code = lang ?? loc.code;
+  const label = compareSuggestLabels(code).holiday;
+  // Start from the SSR sample (matches server HTML), then re-shuffle once after mount.
+  const [items, setItems] = useState<HolidayComparePair[]>(initial);
+  useEffect(() => {
+    setItems(clientSample(pool, count));
+  }, [pool, count]);
+
+  if (items.length === 0) return null;
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={label}>
+      <h2 className="text-sm font-semibold text-ink">{label}</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {items.map(({ pair, a, aCc, b, bCc }) => (
+          <Link
+            key={pair}
+            href={localePath(`/weather-compare/${pair}`, code)}
+            className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+          >
+            <Flag code={aCc} className="text-sm" />
+            {prettyPlace(a)}
+            <span className="text-ink-soft opacity-60">vs</span>
+            <Flag code={bCc} className="text-sm" />
+            {prettyPlace(b)}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

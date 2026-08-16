@@ -6,7 +6,8 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { aht, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
@@ -40,6 +41,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
+  const airHistoryHref = `${prefix}/air-quality-history/${slug.join("/")}`;
 
   // Shared per-request fetch (see air-cached) so generateMetadata already probed this and
   // noindexed the page if it is null — no second upstream call here.
@@ -272,6 +274,19 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
               sub-threshold (noindex) air-quality page doesn't chain to another noindex page. */}
           {citySecondaryIndexableLang(city, lang) && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
+          )}
+          {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
+              cluster: its pages are indexable and in the sitemap, and they link six sibling
+              air-quality-history cities — but nothing outside the cluster linked IN, on any surface
+              or language (checked: home, city page, this page, country page). Crawled, indexable,
+              and unreachable by anyone navigating the site. This is its way in, from the page whose
+              intent it continues.
+              Two gates, both mirroring the target's own metadata: cityMicroNicheIndexable is the
+              300k floor microNicheRobots applies (deliberately without the admin-seat exemption),
+              and isAirHistoryTranslated keeps an English label off a page that claims another
+              language — untranslated locales canonicalise back to the English URL anyway. */}
+          {cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
+            <Link href={airHistoryHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "breadcrumb")}</Link>
           )}
         </div>
       </section>

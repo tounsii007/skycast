@@ -25,6 +25,8 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
+import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
+import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 
 export interface CompareSide {
@@ -129,7 +131,7 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
   ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
 };
 
-export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string }) {
+export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[] }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -408,6 +410,12 @@ export function CompareView({ a, b, countryCities = [], lang }: { a: CompareSide
           </>
         );
       })()}
+
+      {/* Rotating holiday-destination comparisons — BEFORE the FAQ. Hybrid: SSR seeded-sample
+          (crawlable, rotates per ISR bucket) + client re-shuffle per visit, each place flagged. */}
+      {holidayPool.length > 0 && (
+        <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
+      )}
 
       {/* Two mobile ads on this content-heavy page: the native in-article unit
           before the FAQ + a mobile banner right after it. */}

@@ -23,8 +23,8 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
-import { topHolidayComparePairs } from "@/lib/seo/compare-pairs";
-import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
+import { holidayComparePool, sampleHolidayCompare } from "@/lib/seo/compare-pairs";
+import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
@@ -102,12 +102,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const t = beachStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
-  // "Urlaubsvergleiche" — rotating indexable holiday destination comparisons, internal links
-  // that change per ISR bucket so Google keeps discovering the compare corpus from this
-  // high-intent destination surface.
-  const cmpLabels = compareSuggestLabels(lang);
-  const holidayCmp = await topHolidayComparePairs(14, Math.floor(Date.now() / (30 * 60 * 1000)));
-  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (ch) => ch.toUpperCase());
+  // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
+  // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
+  // client re-shuffles a fresh 20 on each visit from this high-intent destination surface.
+  const holidayPool = await holidayComparePool();
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, Math.floor(Date.now() / (30 * 60 * 1000)));
   // Localized display name/country (r stays English for slug + nearby-list matching).
   const name = localizedCity(r.name, lang);
   const country = localizedCountry(r.countryCode, lang, r.country);
@@ -352,17 +351,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           {bestTimeStrings(lang)("crumb", { name })}
         </Link>
       </div>
-      {holidayCmp.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={cmpLabels.holiday}>
-          <h2 className="text-sm font-semibold text-ink">{cmpLabels.holiday}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {holidayCmp.map(({ pair, a: x, b: y }) => (
-              <Link key={pair} href={`${prefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
-                {prettyPlace(x)} vs {prettyPlace(y)}
-              </Link>
-            ))}
-          </div>
-        </section>
+      {holidayPool.length > 0 && (
+        <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       <FaqList faqs={faqs} />
       <FreshnessNote lang={lang as PageLang} />

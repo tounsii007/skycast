@@ -6,6 +6,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { reverseLocalizePlace } from "@/lib/geo-relocalize";
 import { IP_FALLBACK_NAME } from "@/lib/geo-ip";
+import { myLocationLabel } from "@/lib/my-location-label";
 import type { GeoPlace } from "@/lib/types";
 import { Tip } from "@/components/ui/chart-tooltip";
 
@@ -14,23 +15,13 @@ import { Tip } from "@/components/ui/chart-tooltip";
 // browsed to other cities needs a one-tap way back to "here". Requests a precise GPS
 // fix, reverse-geocodes it to a localized place, then setPlace() — the whole dashboard
 // follows. Label lives in a local table (English fallback), mirroring the UNIT_TIP
-// pattern in TopBar, so it needs no global i18n key.
-const LABEL: Record<string, string> = {
-  en: "My location", de: "Mein Standort", fr: "Ma position", es: "Mi ubicación",
-  it: "La mia posizione", pt: "Minha localização", nl: "Mijn locatie", pl: "Moja lokalizacja",
-  ru: "Моё местоположение", uk: "Моє місцезнаходження", ro: "Locația mea", el: "Η τοποθεσία μου",
-  cs: "Moje poloha", sk: "Moja poloha", hu: "Saját helyem", sv: "Min plats", da: "Min placering",
-  fi: "Sijaintini", nb: "Min posisjon", bg: "Моето местоположение", hr: "Moja lokacija",
-  sl: "Moja lokacija", lt: "Mano vieta", lv: "Mana atrašanās vieta", et: "Minu asukoht",
-  ca: "La meva ubicació", is: "Staðsetning mín", tr: "Konumum", ar: "موقعي", fa: "موقعیت من",
-  ja: "現在地", zh: "我的位置", ko: "내 위치", vi: "Vị trí của tôi",
-};
+// pattern in TopBar, so it needs no global i18n key — now shared with ViewMyPlace.
 
 export function LocateButton() {
   const { setPlace } = useLocation();
   const { code } = useLocale();
   const [busy, setBusy] = useState(false);
-  const label = LABEL[code] ?? LABEL[code.split("-")[0]] ?? LABEL.en;
+  const label = myLocationLabel(code);
 
   const locate = () => {
     if (busy || typeof navigator === "undefined" || !navigator.geolocation) return;
