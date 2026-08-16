@@ -262,13 +262,13 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               role="dialog"
               aria-modal="true"
               aria-label={t("nav.proGroup")}
-              className="absolute inset-x-2 bottom-2 rounded-3xl glass-strong p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              className="absolute inset-x-2 bottom-2 flex max-h-[calc(100%-1rem)] flex-col rounded-3xl glass-strong p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: "spring", stiffness: 420, damping: 36 }}
             >
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex shrink-0 items-center justify-between">
                 <span className="eyebrow text-[11px] font-semibold text-ink-dim">{t("nav.proGroup")}</span>
                 <button
                   onClick={() => setMoreOpen(false)}
@@ -278,7 +278,8 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   <X className="size-4" />
                 </button>
               </div>
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1">
+                <div className="grid grid-cols-3 gap-2.5">
                 {proNav.map(({ href, key, icon: Icon, accent }, i) => {
                   const active = isActive(pathname, href);
                   return (
@@ -303,6 +304,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                     </Link>
                   );
                 })}
+                </div>
               </div>
             </motion.div>
           </motion.div>

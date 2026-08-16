@@ -82,16 +82,16 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
               onClick={() => setOpen(isOpen ? null : d.date)}
               aria-expanded={isOpen}
               aria-label={`${d.dayLabel} — ${d.condLabel}. ${labels.expand}`}
-              className="flex w-full items-center gap-3 rounded-xl py-2 text-start transition hover:bg-veil"
+              className="flex w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl py-2 text-start transition hover:bg-veil sm:flex-nowrap sm:gap-3"
             >
               <span className="w-16 shrink-0 text-ink-soft sm:w-24">{d.dayLabel}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={d.windMax} label={d.condLabel} className="size-7 shrink-0" />
-              <span className="min-w-0 flex-1 truncate text-ink-dim">{d.condLabel}</span>
+              <span className="order-last w-full truncate ps-[4.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm">{d.condLabel}</span>
               <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex">
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
                 {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}
               </span>
-              <span className={`tnum w-9 shrink-0 text-right text-xs ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{fmtNum(round(d.precipProb), tag)}%</span>
+              <span className={`tnum ms-auto w-9 shrink-0 text-right text-xs sm:ms-0 ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{fmtNum(round(d.precipProb), tag)}%</span>
               <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
                 <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>

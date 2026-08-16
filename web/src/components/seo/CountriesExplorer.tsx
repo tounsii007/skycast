@@ -119,23 +119,25 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
   }, [temps]);
 
   // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
-  // and the browser for some regions (e.g. "Falkland Islands" vs "Falkland Islands
-  // (Islas Malvinas)") — which would hydration-mismatch. So render the deterministic
-  // English name on SSR + the first client paint, then localize after mount.
-  const [mounted, setMounted] = useState(false);
+  // and the browser for a handful of regions (e.g. "Falkland Islands" vs "Falkland Islands
+  // (Islas Malvinas)"). That used to be handled by rendering the ENGLISH name until after
+  // mount — but it made the localized name depend on hydration COMPLETING, so on a page where
+  // hydration aborts (any mismatch anywhere in the tree) every country stayed English on a
+  // /de/ or /fr/ hub. Localize on the server instead: the name is then right in the served
+  // HTML for crawlers, no-JS and the first paint, and suppressHydrationWarning absorbs the
+  // rare ICU spelling difference on the one text node that can actually differ.
   // `seed` is 0 for SSR + the first client paint (deterministic, crawlable), then a random
   // value on mount → the popular block + the long tail reshuffle on every page open.
   const [seed, setSeed] = useState(0);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setMounted(true);
       setSeed((Math.floor(Math.random() * 0xffffffff) >>> 0) || 1);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
   const localized = useMemo(
-    () => countries.map((c) => ({ ...c, label: mounted ? localizedCountry(c.cc, code, c.name) : c.name })),
-    [countries, code, mounted],
+    () => countries.map((c) => ({ ...c, label: localizedCountry(c.cc, code, c.name) })),
+    [countries, code],
   );
 
   const q = query.trim().toLowerCase();
@@ -256,7 +258,7 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
             aria-pressed={!letter}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink"}`}
           >
-            {t("beach.all")}
+            {t("evh.filterAll")}
           </button>
           {ALPHABET.map((L) => {
             const has = availableLetters.has(L);
@@ -330,13 +332,13 @@ export function CountriesExplorer({ countries, temps, lang }: { countries: Count
                 // outside the viewport, so the initial render + load event no longer
                 // wait on ~220 offscreen cards. contain-intrinsic-size reserves each
                 // card's height so the scrollbar stays stable and find-in-page works.
-                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_44px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
+                className="group inset-surface flex flex-col items-start gap-1 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_66px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:[contain-intrinsic-size:auto_44px]"
               >
-                <span className="flex min-w-0 items-center gap-2.5">
+                <span className="flex w-full min-w-0 items-center gap-2.5 sm:w-auto">
                   <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-veil-strong transition group-hover:scale-105 group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
-                  <span className="truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.label}</span>
+                  <span suppressHydrationWarning className="line-clamp-2 text-sm font-medium text-ink-soft transition group-hover:text-ink sm:truncate">{c.label}</span>
                 </span>
                 {temp && (
                   <span className="flex shrink-0 items-center gap-1.5">
