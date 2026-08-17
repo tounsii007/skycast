@@ -31,7 +31,7 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
   { name: "Ikh Bogd", slug: "ikh-bogd", lat: 45.0000, lon: 100.3500, summitM: 3957, prominenceM: 2300, valleyM: 1600, range: "Gobi-Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["ikh-bogd-uul"], blurb: "The highest peak of the Gobi Altai, standing over the desert steppe of southern Mongolia." },
 
   // ---- Russian Altai ----
-  { name: "Maashei-Bashi", slug: "maashei-bashi", lat: 50.0800, lon: 87.7500, summitM: 4177, prominenceM: 900, valleyM: 1600, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["mashey-bashi", "maashey"] },
+  { name: "Maashei-Bashi", slug: "maashei-bashi", lat: 50.0800, lon: 87.7500, summitM: 4177, prominenceM: 900, valleyM: 1600, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["mashey-bashi", "maashey"], blurb: "A glaciated peak of the North Chuya range in the Altai, rising above the Maashei valley." },
 
   // ---- Afghanistan — Hindu Kush & Koh-e Baba ----
   { name: "Shah Fuladi", slug: "shah-fuladi", lat: 34.6500, lon: 67.9500, summitM: 5050, prominenceM: 1800, valleyM: 2700, range: "Koh-e Baba", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1, aliases: ["shah-foladi"], blurb: "The highest peak of the Koh-e Baba, towering over the Bamyan highlands of central Afghanistan." },

@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_EU7: Mountain[] = [
   // ---- Russia (Caucasus, European side) ----
   { name: "Dykh-Tau", slug: "dykh-tau", lat: 43.0525, lon: 43.1283, summitM: 5205, prominenceM: 2002, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 2, aliases: ["dykhtau"], blurb: "The second-highest peak of the Caucasus and of Russia, a steep black wall of rock and ice." },
-  { name: "Koshtantau", slug: "koshtantau", lat: 43.0561, lon: 43.2172, summitM: 5152, prominenceM: 822, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1 },
+  { name: "Koshtantau", slug: "koshtantau", lat: 43.0561, lon: 43.2172, summitM: 5152, prominenceM: 822, valleyM: 2000, range: "Caucasus", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, blurb: "A formidable glaciated giant of the Bezengi Caucasus, notorious for an early mountaineering tragedy." },
 
   // ---- Switzerland / Italy (Monte Rosa & Pennine 4000ers) ----
   { name: "Signalkuppe", slug: "signalkuppe", lat: 45.9269, lon: 7.8767, summitM: 4554, prominenceM: 213, valleyM: 1600, range: "Monte Rosa", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 2, aliases: ["punta-gnifetti"], blurb: "A high summit of Monte Rosa crowned by the Margherita Hut, the loftiest building in Europe." },
