@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { NextRequest } from "next/server";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { proxy } from "./proxy";
 import { SLUG_REDIRECTS } from "./generated/slug-redirects";
 
@@ -98,5 +100,22 @@ describe("proxy — renamed place slugs", () => {
       expect(segs[0].length, key).toBeGreaterThan(0);
       expect(segs[1].length, key).toBeGreaterThan(0);
     }
+  });
+
+  it("supersedes the old next.config TN map — every rule, same target", () => {
+    // The TN rules used to live in next.config redirects(). They only ever matched the BASE
+    // /weather path, so the same logical move answered 308 there and nothing on the variants,
+    // verticals or language twins. This map replaced them; if a TN rule were missing here, those
+    // old numeric URLs would 404 with no test noticing.
+    const tn = readFileSync(resolve(process.cwd(), "src/generated/tn-slug-redirects.ts"), "utf8");
+    const rules = [...tn.matchAll(/source: "([^"]+)", destination: "([^"]+)"/g)];
+    expect(rules.length).toBeGreaterThan(1000);
+    const missing: string[] = [];
+    for (const [, source, destination] of rules) {
+      const [, , country, oldSlug] = source.split("/");
+      const to = SLUG_REDIRECTS.get(`${country}/${oldSlug}`);
+      if (!to || `/weather/${country}/${to}` !== destination) missing.push(source);
+    }
+    expect(missing.slice(0, 5), `${missing.length} TN-Regeln fehlen oder zeigen woanders hin`).toEqual([]);
   });
 });

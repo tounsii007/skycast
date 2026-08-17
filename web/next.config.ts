@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { TN_SLUG_REDIRECTS } from "./src/generated/tn-slug-redirects";
 import os from "node:os";
 import { createRequire } from "node:module";
 
@@ -159,12 +158,14 @@ const nextConfig: NextConfig = {
       { source: "/airwatch/:path*", destination: `${AIRWATCH_ORIGIN}/:path*` },
     ];
   },
-  // 301s for TN places whose slug was the numeric OSM id (Arabic name → empty slugify →
-  // id fallback at import). After transliteration the slug was regenerated from the Latin
-  // name; these keep the old numeric URLs from 404-ing. See src/generated/tn-slug-redirects.ts.
-  async redirects() {
-    return TN_SLUG_REDIRECTS;
-  },
+  // Renamed place slugs are NOT handled here. They used to be — a static rule per TN place whose
+  // slug was the numeric OSM id — but a rename shows up in far more than the base /weather URL:
+  // the /hourly, /tomorrow, /weekend and /14-days variants, ~18 vertical routes and all of those
+  // again under 33 language prefixes. next.config only ever caught the base path, so the same
+  // logical move answered 308 there and nothing at all elsewhere. src/proxy.ts now matches the
+  // "<country>/<slug>" segment pair instead, which covers every shape with one lookup and a
+  // consistent 301 — and its generated map already contains all 1,183 of the TN rules with
+  // identical targets (pinned by proxy-slug-redirect.test.ts).
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
