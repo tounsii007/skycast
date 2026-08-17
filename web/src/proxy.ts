@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SLUG_REDIRECTS } from "@/generated/slug-redirects";
+import { redirectedPath } from "@/lib/seo/slug-redirect-path";
 
 // App-wide language routing (Next 16 "proxy" = former middleware). Goal: the
 // active language is ALWAYS visible in the URL for the in-app views (dashboard,
@@ -231,20 +231,10 @@ export function proxy(req: NextRequest): NextResponse {
  * resolves 200 rather than 404 — this only upgrades that to an explicit 301, which is what
  * consolidates the old URL's signals fastest.
  */
-function slugRedirect(pathname: string): string | null {
-  if (SLUG_REDIRECTS.size === 0) return null;
-  const parts = pathname.split("/");
-  // Start at 1: parts[0] is the empty string before the leading slash. Stop one short of the end
-  // so parts[i + 1] always exists.
-  for (let i = 1; i < parts.length - 1; i++) {
-    const to = SLUG_REDIRECTS.get(`${parts[i]}/${parts[i + 1]}`);
-    if (!to) continue;
-    const next = parts.slice();
-    next[i + 1] = to;
-    return next.join("/");
-  }
-  return null;
-}
+// The scan itself lives in lib/seo/slug-redirect-path so the SITEMAP can apply the very same
+// test — a URL the proxy 301s must never be advertised, and a second copy of this loop would
+// drift out of step without anything failing.
+const slugRedirect = redirectedPath;
 
 function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;

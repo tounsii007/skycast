@@ -46,7 +46,11 @@ function fromDb() {
      "-v", "ON_ERROR_STOP=1", "-q", "-t", "-A", "-F", "\t", "-c",
      `SELECT r.country_code, r.old_slug, r.new_slug
         FROM slug_redirect r
-        LEFT JOIN places p ON p.country_code = r.country_code AND p.slug = r.new_slug
+        -- A target may be two segments ("hesse/friedberg") when the destination is a shadowed
+        -- twin whose canonical page is region-qualified. The place lives under the LAST segment,
+        -- so the population join has to look there or every such row silently fails the gate.
+        LEFT JOIN places p ON p.country_code = r.country_code
+                          AND p.slug = regexp_replace(r.new_slug, '^.*/', '')
        WHERE COALESCE(p.population, 0) >= ${MIN_POP}
           OR EXISTS (SELECT 1 FROM regions g
                       WHERE g.country_code = r.country_code AND g.slug = r.new_slug)

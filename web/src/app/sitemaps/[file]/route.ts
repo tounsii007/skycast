@@ -1,4 +1,5 @@
 import { CHUNK, STATIC, nonCityCategories } from "@/lib/seo/sitemap-source";
+import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
@@ -16,6 +17,17 @@ import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
  */
 export const revalidate = 86400;
 
+/**
+ * Drop anything the proxy would 301.
+ *
+ * A sitemap that advertises a redirecting URL earns a "Page with redirect" row in Search Console
+ * for every one of them, and spends the crawl on a hop instead of a page. Most renamed slugs
+ * cannot appear here at all — the migration rewrote the row, so the old slug no longer exists to
+ * be listed. The OSM name-twins are the case that can: both rows survive, one of them redirects,
+ * and only this filter keeps it out of the file.
+ */
+const notRedirected = (entries: Entry[]): Entry[] => entries.filter((e) => !isRedirectedPath(e.path));
+
 /** Resolve one category chunk to its URL entries. Returns null for an unknown category. */
 async function entriesFor(category: string, chunk: number): Promise<Entry[] | null> {
   if (category === "core") {
@@ -27,14 +39,16 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     const boundaries = await cityChunkBoundaries(CHUNK);
     const cursor = chunk === 0 ? null : boundaries[chunk - 1] ?? null;
     const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
-    return paths.map((p) => ({ path: p, priority: 0.9 }));
+    return notRedirected(paths.map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
-  return cat
-    .build()
-    .slice(chunk * CHUNK, (chunk + 1) * CHUNK)
-    .map((p) => ({ path: p, priority: cat.priority }));
+  return notRedirected(
+    cat
+      .build()
+      .slice(chunk * CHUNK, (chunk + 1) * CHUNK)
+      .map((p) => ({ path: p, priority: cat.priority })),
+  );
 }
 
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }): Promise<Response> {
