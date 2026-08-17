@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SLUG_REDIRECTS } from "@/generated/slug-redirects";
 
 // App-wide language routing (Next 16 "proxy" = former middleware). Goal: the
 // active language is ALWAYS visible in the URL for the in-app views (dashboard,
@@ -216,11 +217,51 @@ export function proxy(req: NextRequest): NextResponse {
   }
 }
 
+/**
+ * Path with a renamed place slug swapped for its current one, or null when nothing moved.
+ *
+ * A renamed slug is not confined to one URL: the place has its /weather page, the /hourly,
+ * /tomorrow, /weekend and /14-days variants, ~18 vertical routes (/heat-stress/…, /uv-index/…)
+ * and all of those again under 33 language prefixes — 1,038 renamed places accounted for 175,005
+ * URLs in the live sitemap. Rather than enumerate ~80 static rules per place in next.config, this
+ * matches the ONE thing they share: the "<country>/<slug>" segment pair. Every route and language
+ * is covered by a single lookup, wherever in the path that pair sits.
+ *
+ * The rename also writes the old slug into place_aliases, so an un-redirected old URL still
+ * resolves 200 rather than 404 — this only upgrades that to an explicit 301, which is what
+ * consolidates the old URL's signals fastest.
+ */
+function slugRedirect(pathname: string): string | null {
+  if (SLUG_REDIRECTS.size === 0) return null;
+  const parts = pathname.split("/");
+  // Start at 1: parts[0] is the empty string before the leading slash. Stop one short of the end
+  // so parts[i + 1] always exists.
+  for (let i = 1; i < parts.length - 1; i++) {
+    const to = SLUG_REDIRECTS.get(`${parts[i]}/${parts[i + 1]}`);
+    if (!to) continue;
+    const next = parts.slice();
+    next[i + 1] = to;
+    return next.join("/");
+  }
+  return null;
+}
+
 function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
   const seg1 = parts[1] ?? "";
   const seg2 = parts[2] ?? "";
+
+  // Renamed place slug → 301 to the current URL, before any language handling: the rename is
+  // orthogonal to the locale, and redirecting first keeps the two rules from interleaving.
+  const moved = slugRedirect(url.pathname);
+  if (moved) {
+    const dest = url.clone();
+    dest.pathname = moved;
+    // 301, not the default 307: this is a permanent move of a canonical URL. A temporary
+    // redirect would leave the old URL in the index competing with the new one.
+    return NextResponse.redirect(dest, 301);
+  }
 
   if (LOCALES.has(seg1)) {
     // Already prefixed. A /<seoLang>/<seoRoute> path renders natively under app/[lang]/.
