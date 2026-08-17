@@ -18,7 +18,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
   // ---- Bulgaria ----
   { name: "Vihren", slug: "vihren", lat: 41.7658, lon: 23.4108, summitM: 2914, prominenceM: 1783, valleyM: 1000, range: "Pirin", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 2, blurb: "Bulgaria's second-highest summit, a sharp marble peak crowning the Pirin mountains." },
   { name: "Botev Peak", slug: "botev-peak", lat: 42.7150, lon: 24.9203, summitM: 2376, prominenceM: 1567, valleyM: 500, range: "Balkan Mountains", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1, aliases: ["botev"], blurb: "The highest peak of the Balkan Mountains, the great range that gives the whole peninsula its name." },
-  { name: "Cherni Vrah", slug: "cherni-vrah", lat: 42.5628, lon: 23.2814, summitM: 2290, prominenceM: 1231, valleyM: 550, range: "Vitosha", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1 },
+  { name: "Cherni Vrah", slug: "cherni-vrah", lat: 42.5628, lon: 23.2814, summitM: 2290, prominenceM: 1231, valleyM: 550, range: "Vitosha", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1, blurb: "The highest peak of Vitosha, the mountain rising directly above the Bulgarian capital Sofia." },
   { name: "Malyovitsa", slug: "malyovitsa", lat: 42.1806, lon: 23.3703, summitM: 2729, prominenceM: 300, valleyM: 1700, range: "Rila", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1 },
 
   // ---- Romania ----
@@ -32,7 +32,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Rtanj", slug: "rtanj", lat: 43.7783, lon: 21.8931, summitM: 1565, prominenceM: 1000, valleyM: 300, range: "Carpathian foothills", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["siljak"] },
 
   // ---- Croatia ----
-  { name: "Sveti Jure", slug: "sveti-jure", lat: 43.3181, lon: 17.0525, summitM: 1762, prominenceM: 1250, valleyM: 100, range: "Biokovo", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1 },
+  { name: "Sveti Jure", slug: "sveti-jure", lat: 43.3181, lon: 17.0525, summitM: 1762, prominenceM: 1250, valleyM: 100, range: "Biokovo", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, blurb: "The highest peak of the Biokovo range, rising steeply above the Makarska Riviera on the Adriatic." },
   { name: "Vojak", slug: "vojak", lat: 45.2894, lon: 14.2019, summitM: 1401, prominenceM: 936, valleyM: 100, range: "Ucka", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, aliases: ["ucka"] },
 
   // ---- Bosnia and Herzegovina ----

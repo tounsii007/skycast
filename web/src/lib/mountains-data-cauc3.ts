@@ -18,12 +18,12 @@ export const MOUNTAINS_CAUC3: Mountain[] = [
 
   // ---- Armenia ----
   { name: "Kaputjugh", slug: "kaputjugh", lat: 39.3700, lon: 46.0300, summitM: 3906, prominenceM: 1500, valleyM: 1500, range: "Zangezur", country: "Armenia", countryCode: "AM", alsoCountryCodes: ["AZ"], continent: "Asia", tier: 1, blurb: "A pyramidal peak of the Zangezur range, one of the highest in Armenia on the border with Azerbaijan." },
-  { name: "Azhdahak", slug: "azhdahak", lat: 40.2800, lon: 44.9800, summitM: 3597, prominenceM: 1200, valleyM: 1900, range: "Geghama", country: "Armenia", countryCode: "AM", continent: "Asia", tier: 1 },
+  { name: "Azhdahak", slug: "azhdahak", lat: 40.2800, lon: 44.9800, summitM: 3597, prominenceM: 1200, valleyM: 1900, range: "Geghama", country: "Armenia", countryCode: "AM", continent: "Asia", tier: 1, blurb: "The highest peak of the Geghama range, an extinct volcano with a crater lake and ancient petroglyphs." },
 
   // ---- Azerbaijan ----
-  { name: "Shahdagh", slug: "shahdagh", lat: 41.3000, lon: 48.0000, summitM: 4243, prominenceM: 1300, valleyM: 1500, range: "Caucasus", country: "Azerbaijan", countryCode: "AZ", continent: "Asia", tier: 1 },
+  { name: "Shahdagh", slug: "shahdagh", lat: 41.3000, lon: 48.0000, summitM: 4243, prominenceM: 1300, valleyM: 1500, range: "Caucasus", country: "Azerbaijan", countryCode: "AZ", continent: "Asia", tier: 1, blurb: "One of the highest peaks of Azerbaijan, a great limestone massif of the Greater Caucasus." },
   { name: "Tufandag", slug: "tufandag", lat: 41.2500, lon: 48.0500, summitM: 4191, prominenceM: 700, valleyM: 1500, range: "Caucasus", country: "Azerbaijan", countryCode: "AZ", continent: "Asia", tier: 1 },
-  { name: "Babadag", slug: "babadag", lat: 41.0000, lon: 48.3300, summitM: 3629, prominenceM: 1400, valleyM: 1200, range: "Caucasus", country: "Azerbaijan", countryCode: "AZ", continent: "Asia", tier: 1 },
+  { name: "Babadag", slug: "babadag", lat: 41.0000, lon: 48.3300, summitM: 3629, prominenceM: 1400, valleyM: 1200, range: "Caucasus", country: "Azerbaijan", countryCode: "AZ", continent: "Asia", tier: 1, blurb: "A sacred pilgrimage peak of the Greater Caucasus in northern Azerbaijan." },
 
   // ---- Turkey ----
   { name: "Süphan", slug: "suphan", lat: 38.9200, lon: 42.8200, summitM: 4058, prominenceM: 2500, valleyM: 1700, range: "Armenian Highlands", country: "Turkey", countryCode: "TR", continent: "Asia", tier: 2, aliases: ["suphan-dagi"], blurb: "Turkey's second-highest summit, a snow-streaked volcano looming over the shores of Lake Van." },

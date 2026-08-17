@@ -15,8 +15,8 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
   { name: "Peak Abai", slug: "peak-abai", lat: 43.0500, lon: 76.9800, summitM: 4010, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["abai-peak"] },
 
   // ---- Uzbekistan ----
-  { name: "Beshtor Peak", slug: "beshtor-peak", lat: 41.6000, lon: 70.5000, summitM: 4299, prominenceM: 1200, valleyM: 1500, range: "Pskem Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["beshtor"] },
-  { name: "Adelunga", slug: "adelunga", lat: 41.8000, lon: 70.3000, summitM: 4301, prominenceM: 1300, valleyM: 1500, range: "Ugam-Chatkal", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["adelunga-toghi", "mount-adelung"] },
+  { name: "Beshtor Peak", slug: "beshtor-peak", lat: 41.6000, lon: 70.5000, summitM: 4299, prominenceM: 1200, valleyM: 1500, range: "Pskem Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["beshtor"], blurb: "A high summit of the Pskem Range in the Uzbek western Tien Shan." },
+  { name: "Adelunga", slug: "adelunga", lat: 41.8000, lon: 70.3000, summitM: 4301, prominenceM: 1300, valleyM: 1500, range: "Ugam-Chatkal", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["adelunga-toghi", "mount-adelung"], blurb: "A high peak of the Ugam-Chatkal range in the western Tien Shan of Uzbekistan." },
   { name: "Chimgan", slug: "chimgan", lat: 41.5000, lon: 70.0300, summitM: 3309, prominenceM: 900, valleyM: 1200, range: "Chatkal Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["big-chimgan", "greater-chimgan"] },
 
   // ---- Turkmenistan ----
@@ -25,8 +25,8 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
 
   // ---- Mongolia — Altai, Khangai, Gobi-Altai ----
   { name: "Kharkhiraa", slug: "kharkhiraa", lat: 49.6500, lon: 91.2000, summitM: 4037, prominenceM: 1500, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["kharkhiraa-uul"], blurb: "A glaciated massif of the Mongolian Altai, feeding the rivers of the far northwestern steppe." },
-  { name: "Turgen", slug: "turgen", lat: 49.8000, lon: 91.0000, summitM: 3965, prominenceM: 1200, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["turgen-uul"] },
-  { name: "Tsengel Khairkhan", slug: "tsengel-khairkhan", lat: 48.9500, lon: 89.1000, summitM: 3943, prominenceM: 1300, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["tsengel-khairkhan-uul"] },
+  { name: "Turgen", slug: "turgen", lat: 49.8000, lon: 91.0000, summitM: 3965, prominenceM: 1200, valleyM: 1900, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["turgen-uul"], blurb: "A glaciated massif of the far-western Mongolian Altai, home to snow leopards and argali sheep." },
+  { name: "Tsengel Khairkhan", slug: "tsengel-khairkhan", lat: 48.9500, lon: 89.1000, summitM: 3943, prominenceM: 1300, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["tsengel-khairkhan-uul"], blurb: "A sacred snow peak of the far-western Mongolian Altai, revered by the Kazakh and Tuvan people." },
   { name: "Baatar Khairkhan", slug: "baatar-khairkhan", lat: 46.6500, lon: 92.3000, summitM: 3984, prominenceM: 1600, valleyM: 2100, range: "Mongolian Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["baatar-khairkhan-uul"], blurb: "A glaciated and sacred peak of the Mongolian Altai, a lonely white landmark of the far west." },
   { name: "Ikh Bogd", slug: "ikh-bogd", lat: 45.0000, lon: 100.3500, summitM: 3957, prominenceM: 2300, valleyM: 1600, range: "Gobi-Altai", country: "Mongolia", countryCode: "MN", continent: "Asia", tier: 1, aliases: ["ikh-bogd-uul"], blurb: "The highest peak of the Gobi Altai, standing over the desert steppe of southern Mongolia." },
 
