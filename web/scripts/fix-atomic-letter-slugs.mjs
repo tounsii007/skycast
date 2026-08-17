@@ -153,12 +153,20 @@ console.log(`zu ändern: ${changes.length}   bereits korrekt: ${rows.length - ch
 // Neither raises an error — there is no UNIQUE(country_code, slug) — so without this check the
 // write silently succeeds and the resolver's most-populous rule decides which of the two keeps
 // its canonical URL. The other becomes unreachable at its own address. Report, and skip.
+//
+// The lookup is CHUNKED. Passing every candidate as one `IN (…)` list works at a few thousand and
+// then dies with spawnSync E2BIG — the full run has ~48k candidates, and the tuple list blows past
+// the OS argument-size limit for `docker … psql -c`. Splitting keeps each command small; the
+// results are unioned in memory, which the whole candidate set already fits in.
+const KEY_CHUNK = 2000;
 const wantedKeys = [...new Set(changes.map((c) => `${c.cc}\t${c.neu}`))];
-const takenRaw = wantedKeys.length
-  ? psql(`SELECT country_code, slug FROM places WHERE (country_code, slug) IN (${
-      wantedKeys.map((k) => { const [cc, sl] = k.split("\t"); return `(${q(cc)},${q(sl)})`; }).join(",")})`)
-  : "";
-const taken = new Set(takenRaw.split("\n").filter(Boolean).map((l) => l.replace("\t", "\t")));
+const taken = new Set();
+for (let i = 0; i < wantedKeys.length; i += KEY_CHUNK) {
+  const slice = wantedKeys.slice(i, i + KEY_CHUNK);
+  const tuples = slice.map((k) => { const [cc, sl] = k.split("\t"); return `(${q(cc)},${q(sl)})`; }).join(",");
+  const raw = psql(`SELECT country_code, slug FROM places WHERE (country_code, slug) IN (${tuples})`);
+  for (const line of raw.split("\n")) if (line) taken.add(line); // psql already emits "cc\tslug"
+}
 const seenInBatch = new Map();
 for (const c of changes) {
   const k = `${c.cc}\t${c.neu}`;
