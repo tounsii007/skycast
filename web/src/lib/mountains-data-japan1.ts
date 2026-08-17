@@ -12,7 +12,7 @@ export const MOUNTAINS_JAPAN1: Mountain[] = [
   // ---- The Northern Japanese Alps (Hida) ----
   { name: "Hotaka-dake", slug: "hotaka-dake", lat: 36.2894, lon: 137.6478, summitM: 3190, prominenceM: 1500, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 2, aliases: ["oku-hotaka", "hotakadake"], blurb: "The rugged crown of the Northern Japan Alps and the third-highest mountain in Japan." },
   { name: "Tsurugi-dake", slug: "tsurugi-dake", lat: 36.6236, lon: 137.6169, summitM: 2999, prominenceM: 400, valleyM: 1000, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
-  { name: "Norikura", slug: "norikura", lat: 36.1061, lon: 137.5539, summitM: 3026, prominenceM: 1400, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["norikura-dake"] },
+  { name: "Norikura", slug: "norikura", lat: 36.1061, lon: 137.5539, summitM: 3026, prominenceM: 1400, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["norikura-dake"], blurb: "A broad volcano of the Northern Japan Alps, among the most easily reached three-thousanders in the country." },
   { name: "Kasa-ga-take", slug: "kasa-ga-take", lat: 36.3500, lon: 137.5700, summitM: 2898, prominenceM: 700, valleyM: 1500, range: "Hida Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
 
   // ---- The Southern Japanese Alps (Akaishi) ----
@@ -22,7 +22,7 @@ export const MOUNTAINS_JAPAN1: Mountain[] = [
   { name: "Shiomi-dake", slug: "shiomi-dake", lat: 35.5700, lon: 138.1400, summitM: 3052, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
   { name: "Senjo-ga-take", slug: "senjo-ga-take", lat: 35.7100, lon: 138.1800, summitM: 3033, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
   { name: "Kaikoma-ga-take", slug: "kaikoma-ga-take", lat: 35.7580, lon: 138.2360, summitM: 2967, prominenceM: 700, valleyM: 1400, range: "Akaishi Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
-  { name: "Kiso-Komagatake", slug: "kiso-komagatake", lat: 35.7890, lon: 137.8040, summitM: 2956, prominenceM: 1300, valleyM: 1000, range: "Kiso Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1 },
+  { name: "Kiso-Komagatake", slug: "kiso-komagatake", lat: 35.7890, lon: 137.8040, summitM: 2956, prominenceM: 1300, valleyM: 1000, range: "Kiso Mountains", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, blurb: "The highest peak of the Central Japan Alps, a granite summit reached by a soaring ropeway." },
   { name: "Yatsugatake", slug: "yatsugatake", lat: 35.9710, lon: 138.3700, summitM: 2899, prominenceM: 1200, valleyM: 1000, range: "Yatsugatake", country: "Japan", countryCode: "JP", continent: "Asia", tier: 1, aliases: ["aka-dake"] },
 
   // ---- The active volcanoes ----
