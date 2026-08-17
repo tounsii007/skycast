@@ -32,7 +32,7 @@ export const MOUNTAINS_OCEAN1: Mountain[] = [
   { name: "Mitre Peak", slug: "mitre-peak-fiordland", lat: -44.6200, lon: 167.8300, summitM: 1683, prominenceM: 1000, valleyM: 0, range: "Fiordland", country: "New Zealand", countryCode: "NZ", continent: "Oceania", tier: 1, aliases: ["rahotu"], blurb: "The sheer spire rising straight from Milford Sound, one of New Zealand's most photographed peaks." },
 
   // ---- The wider Pacific ----
-  { name: "Mount Gower", slug: "mount-gower", lat: -31.5800, lon: 159.0800, summitM: 875, prominenceM: 875, valleyM: 5, range: "Lord Howe Island", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1 },
+  { name: "Mount Gower", slug: "mount-gower", lat: -31.5800, lon: 159.0800, summitM: 875, prominenceM: 875, valleyM: 5, range: "Lord Howe Island", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, blurb: "The high point of Lord Howe Island, a sea cliff rising sheer from the Pacific to a cloud-forest summit." },
   { name: "Mont Humboldt", slug: "mont-humboldt", lat: -21.8900, lon: 166.0500, summitM: 1618, prominenceM: 1200, valleyM: 100, range: "New Caledonia", country: "New Caledonia", countryCode: "NC", continent: "Oceania", tier: 1 },
   { name: "Mount Yasur", slug: "mount-yasur", lat: -19.5300, lon: 169.4470, summitM: 361, prominenceM: 300, valleyM: 5, range: "Tanna", country: "Vanuatu", countryCode: "VU", continent: "Oceania", tier: 1 },
 ];

@@ -11,7 +11,7 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
   // ---- Kamchatka ----
   { name: "Klyuchevskaya Sopka", slug: "klyuchevskaya-sopka", lat: 56.0560, lon: 160.6420, summitM: 4750, prominenceM: 4649, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 2, aliases: ["klyuchevskaya", "kliuchevskoi"], blurb: "Eurasia's highest active volcano, a steep, smoking cone at the fiery heart of Kamchatka." },
   { name: "Kamen", slug: "kamen", lat: 56.0200, lon: 160.6000, summitM: 4585, prominenceM: 800, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A steep extinct volcano beside the great Klyuchevskaya, among the highest peaks of Kamchatka." },
-  { name: "Ushkovsky", slug: "ushkovsky", lat: 56.1100, lon: 160.4700, summitM: 3943, prominenceM: 700, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
+  { name: "Ushkovsky", slug: "ushkovsky", lat: 56.1100, lon: 160.4700, summitM: 3943, prominenceM: 700, valleyM: 300, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A broad glacier-clad volcano of Kamchatka, rising beside the great Klyuchevskaya group." },
   { name: "Tolbachik", slug: "tolbachik", lat: 55.8300, lon: 160.3300, summitM: 3682, prominenceM: 1600, valleyM: 500, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["plosky-tolbachik"], blurb: "A Kamchatkan volcano whose vast lava fields are so Mars-like that Soviet rovers were tested there." },
   { name: "Ichinsky", slug: "ichinsky", lat: 55.6800, lon: 157.7300, summitM: 3607, prominenceM: 3050, valleyM: 500, range: "Sredinny Range", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "The highest volcano of Kamchatka's central range, a glacier-mantled peak far from any road." },
   { name: "Kronotsky", slug: "kronotsky", lat: 54.7530, lon: 160.5270, summitM: 3528, prominenceM: 3300, valleyM: 200, range: "Kamchatka", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A near-perfect volcanic cone above Kronotsky Lake, jewel of Kamchatka's wild nature reserve." },
@@ -23,7 +23,7 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
   // ---- The Altai & Sayan ----
   { name: "Belukha", slug: "belukha", lat: 49.8070, lon: 86.5910, summitM: 4506, prominenceM: 3342, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", alsoCountryCodes: ["KZ"], continent: "Asia", tier: 2, blurb: "The twin-peaked crown of the Altai, sacred to the peoples of the region and the source of the Katun river." },
   { name: "Maashej-Bash", slug: "maashej-bash", lat: 50.0800, lon: 87.7500, summitM: 4173, prominenceM: 900, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A high summit of the North Chuya range in the Russian Altai, close to the Maashei glacier." },
-  { name: "Aktru", slug: "aktru", lat: 50.0500, lon: 87.7000, summitM: 4075, prominenceM: 700, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1 },
+  { name: "Aktru", slug: "aktru", lat: 50.0500, lon: 87.7000, summitM: 4075, prominenceM: 700, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A glaciated peak of the North Chuya Altai, a base for mountaineering camps near the Aktru glaciers." },
   { name: "Munku-Sardyk", slug: "munku-sardyk", lat: 51.7200, lon: 100.6000, summitM: 3491, prominenceM: 1900, valleyM: 1500, range: "Eastern Sayan", country: "Russia", countryCode: "RU", alsoCountryCodes: ["MN"], continent: "Asia", tier: 1, blurb: "The highest peak of the Sayan Mountains, a glaciated summit on the Russia–Mongolia border near Baikal." },
 
   // ---- Chersky Range & Transbaikal ----
@@ -32,5 +32,5 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
 
   // ---- The Urals ----
   { name: "Narodnaya", slug: "narodnaya", lat: 65.0300, lon: 60.1100, summitM: 1895, prominenceM: 1772, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, aliases: ["gora-narodnaya"], blurb: "The highest peak of the Ural Mountains, the modest crown of the range that divides Europe from Asia." },
-  { name: "Manaraga", slug: "manaraga", lat: 65.0300, lon: 59.7700, summitM: 1662, prominenceM: 500, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1 },
+  { name: "Manaraga", slug: "manaraga", lat: 65.0300, lon: 59.7700, summitM: 1662, prominenceM: 500, valleyM: 300, range: "Ural Mountains", country: "Russia", countryCode: "RU", continent: "Europe", tier: 1, blurb: "A jagged, many-toothed peak of the Subpolar Urals, long an emblem of the Komi wilderness." },
 ];
