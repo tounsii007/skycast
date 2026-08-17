@@ -13,7 +13,7 @@ export const MOUNTAINS_ASIA7: Mountain[] = [
   { name: "Kun", slug: "kun", lat: 34.0000, lon: 76.0500, summitM: 7077, prominenceM: 700, valleyM: 3500, range: "Zanskar Range", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
   { name: "Stok Kangri", slug: "stok-kangri", lat: 34.0000, lon: 77.5000, summitM: 6153, prominenceM: 1253, valleyM: 3500, range: "Ladakh Range", country: "India", countryCode: "IN", continent: "Asia", tier: 2, blurb: "A high trekking peak above Leh in Ladakh, long a favourite first Himalayan summit." },
   { name: "Kang Yatse", slug: "kang-yatse", lat: 33.8000, lon: 77.6000, summitM: 6400, prominenceM: 750, valleyM: 3800, range: "Zanskar Range", country: "India", countryCode: "IN", continent: "Asia", tier: 1, blurb: "A twin-summited peak above the Markha valley in Ladakh, a popular high climb reached from Leh." },
-  { name: "Mentok Kangri", slug: "mentok-kangri", lat: 33.0000, lon: 78.3000, summitM: 6250, prominenceM: 600, valleyM: 4500, range: "Rupshu", country: "India", countryCode: "IN", continent: "Asia", tier: 1 },
+  { name: "Mentok Kangri", slug: "mentok-kangri", lat: 33.0000, lon: 78.3000, summitM: 6250, prominenceM: 600, valleyM: 4500, range: "Rupshu", country: "India", countryCode: "IN", continent: "Asia", tier: 1, blurb: "A high trekking peak above the salt lake of Tso Moriri in the remote Rupshu highlands of Ladakh." },
 
   // ---- Himachal Pradesh ----
   { name: "Reo Purgyil", slug: "reo-purgyil", lat: 31.9500, lon: 78.7200, summitM: 6816, prominenceM: 1922, valleyM: 2800, range: "Himalaya", country: "India", countryCode: "IN", continent: "Asia", tier: 1, aliases: ["leo-pargial"] },

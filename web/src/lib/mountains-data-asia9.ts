@@ -23,15 +23,15 @@ export const MOUNTAINS_ASIA9: Mountain[] = [
   { name: "Zhara Lhatse", slug: "zhara-lhatse", lat: 30.5000, lon: 101.5000, summitM: 5820, prominenceM: 1600, valleyM: 3400, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["yala-shan"], blurb: "A sacred snow peak of the Tibetan grasslands, revered above the temples of Tagong in western Sichuan." },
 
   // ---- Sichuan: Minya Konka (Gongga) satellites ----
-  { name: "Mount Grosvenor", slug: "mount-grosvenor", lat: 29.6000, lon: 101.8500, summitM: 6376, prominenceM: 900, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["riruo"] },
-  { name: "Jiazi", slug: "jiazi", lat: 29.7000, lon: 101.9000, summitM: 6540, prominenceM: 950, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-edgar"] },
+  { name: "Mount Grosvenor", slug: "mount-grosvenor", lat: 29.6000, lon: 101.8500, summitM: 6376, prominenceM: 900, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["riruo"], blurb: "A striking ice peak of the Daxue Mountains near Mount Gongga, named by a National Geographic explorer." },
+  { name: "Jiazi", slug: "jiazi", lat: 29.7000, lon: 101.9000, summitM: 6540, prominenceM: 950, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["mount-edgar"], blurb: "A steep and seldom-climbed ice peak of the Daxue Mountains in western Sichuan." },
   { name: "Reddomain", slug: "reddomain", lat: 29.6500, lon: 101.9000, summitM: 6112, prominenceM: 700, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
   { name: "Little Gongga", slug: "little-gongga", lat: 29.5500, lon: 101.9000, summitM: 5928, prominenceM: 600, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["xiao-gongga"] },
   { name: "Lamo-she", slug: "lamo-she", lat: 29.7500, lon: 101.8500, summitM: 6070, prominenceM: 700, valleyM: 3000, range: "Daxue Mountains", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
 
   // ---- Sichuan: sacred Yading spires ----
-  { name: "Yangmaiyong", slug: "yangmaiyong", lat: 28.3500, lon: 100.3000, summitM: 5958, prominenceM: 900, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["jampelyang"] },
-  { name: "Xianuoduoji", slug: "xianuoduoji", lat: 28.4000, lon: 100.3500, summitM: 5958, prominenceM: 800, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["chana-dorje"] },
+  { name: "Yangmaiyong", slug: "yangmaiyong", lat: 28.3500, lon: 100.3000, summitM: 5958, prominenceM: 900, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["jampelyang"], blurb: "One of the three holy peaks of Yading, revered by Tibetans as the bodhisattva of wisdom." },
+  { name: "Xianuoduoji", slug: "xianuoduoji", lat: 28.4000, lon: 100.3500, summitM: 5958, prominenceM: 800, valleyM: 2900, range: "Yading", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["chana-dorje"], blurb: "One of the three sacred peaks of Yading, worshipped by Tibetans as the bodhisattva of power." },
 
   // ---- Eastern Tibet ----
   { name: "Sepu Kangri", slug: "sepu-kangri", lat: 30.9000, lon: 93.8000, summitM: 6956, prominenceM: 2260, valleyM: 4300, range: "Nyenchen Tanglha", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
