@@ -24,7 +24,7 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Aiguille du Dru", slug: "aiguille-du-dru", lat: 45.9319, lon: 6.9497, summitM: 3754, prominenceM: 250, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["les-drus"] },
 
   // ---- Italy (Ortler & Dolomites) ----
-  { name: "Gran Zebrù", slug: "gran-zebru", lat: 46.4808, lon: 10.5411, summitM: 3851, prominenceM: 700, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["konigspitze"] },
+  { name: "Gran Zebrù", slug: "gran-zebru", lat: 46.4808, lon: 10.5411, summitM: 3851, prominenceM: 700, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["konigspitze"], blurb: "Known as the Konigspitze, an elegant ice pyramid of the Ortler Alps within the Stelvio National Park." },
   { name: "Sass Pordoi", slug: "sass-pordoi", lat: 46.4967, lon: 11.8161, summitM: 2950, valleyM: 2200, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
 
   // ---- Austria (Stubai Alps) ----

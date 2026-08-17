@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_US1: Mountain[] = [
   // ---- Colorado 14ers ----
   { name: "Mount Massive", slug: "mount-massive", lat: 39.1875, lon: -106.4756, summitM: 4396, prominenceM: 550, valleyM: 3000, range: "Sawatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
-  { name: "Mount Harvard", slug: "mount-harvard", lat: 38.9244, lon: -106.3208, summitM: 4395, prominenceM: 671, valleyM: 3000, range: "Sawatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Harvard", slug: "mount-harvard", lat: 38.9244, lon: -106.3208, summitM: 4395, prominenceM: 671, valleyM: 3000, range: "Sawatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The third-highest peak in Colorado, a giant of the Collegiate Peaks in the Sawatch Range." },
   { name: "Blanca Peak", slug: "blanca-peak", lat: 37.5775, lon: -105.4850, summitM: 4372, prominenceM: 1636, valleyM: 2300, range: "Sangre de Cristo Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest peak of the Sangre de Cristo, a sacred eastern boundary mountain of the Navajo world." },
   { name: "La Plata Peak", slug: "la-plata-peak", lat: 39.0294, lon: -106.4730, summitM: 4372, prominenceM: 561, valleyM: 3000, range: "Sawatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Uncompahgre Peak", slug: "uncompahgre-peak", lat: 38.0717, lon: -107.4620, summitM: 4365, prominenceM: 933, valleyM: 3000, range: "San Juan Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest peak of the San Juan Mountains, a flat-topped fourteener towering over Lake City." },
@@ -21,7 +21,7 @@ export const MOUNTAINS_US1: Mountain[] = [
 
   // ---- High Sierra (California) ----
   { name: "Mount Williamson", slug: "mount-williamson", lat: 36.6558, lon: -118.3100, summitM: 4383, prominenceM: 517, valleyM: 1200, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
-  { name: "North Palisade", slug: "north-palisade", lat: 37.0942, lon: -118.5150, summitM: 4341, prominenceM: 727, valleyM: 1600, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "North Palisade", slug: "north-palisade", lat: 37.0942, lon: -118.5150, summitM: 4341, prominenceM: 727, valleyM: 1600, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest of the Palisades, a jagged crest cradling some of the last glaciers of the Sierra Nevada." },
   { name: "Mount Sill", slug: "mount-sill", lat: 37.0994, lon: -118.5030, summitM: 4317, prominenceM: 110, valleyM: 1600, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Russell", slug: "mount-russell", lat: 36.5892, lon: -118.2900, summitM: 4293, prominenceM: 300, valleyM: 1200, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Langley", slug: "mount-langley", lat: 36.5236, lon: -118.2400, summitM: 4275, prominenceM: 335, valleyM: 1200, range: "Sierra Nevada", country: "United States", countryCode: "US", continent: "North America", tier: 1 },

@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU1: Mountain[] = [
   // ---- France (Alps) ----
-  { name: "Aiguille Verte", slug: "aiguille-verte", lat: 45.9014, lon: 6.9628, summitM: 4122, prominenceM: 660, valleyM: 1030, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Aiguille Verte", slug: "aiguille-verte", lat: 45.9014, lon: 6.9628, summitM: 4122, prominenceM: 660, valleyM: 1030, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A coveted and serious four-thousander above Chamonix, without an easy way to its summit." },
   { name: "Grandes Jorasses", slug: "grandes-jorasses", lat: 45.8667, lon: 6.9856, summitM: 4208, prominenceM: 813, valleyM: 1300, range: "Mont Blanc Massif", country: "France", countryCode: "FR", alsoCountryCodes: ["IT"], continent: "Europe", tier: 2, blurb: "A giant of the Mont Blanc massif, its formidable north face among the great walls of the Alps." },
   { name: "Aiguille du Midi", slug: "aiguille-du-midi", lat: 45.8785, lon: 6.8873, summitM: 3842, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "A granite needle above Chamonix, its cable-car terrace one of the most spectacular balconies in the Alps." },
   { name: "Grande Casse", slug: "grande-casse", lat: 45.4022, lon: 6.7647, summitM: 3855, prominenceM: 1327, valleyM: 1550, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "The highest summit of the Vanoise, a glaciated crest at the heart of France's first national park." },

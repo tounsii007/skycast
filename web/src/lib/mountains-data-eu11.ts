@@ -18,7 +18,7 @@ export const MOUNTAINS_EU11: Mountain[] = [
   { name: "Lagginhorn", slug: "lagginhorn", lat: 46.1558, lon: 8.0011, summitM: 4010, prominenceM: 490, valleyM: 1400, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
 
   // ---- Bernese & central Alps ----
-  { name: "Schreckhorn", slug: "schreckhorn", lat: 46.5883, lon: 8.1189, summitM: 4078, prominenceM: 619, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
+  { name: "Schreckhorn", slug: "schreckhorn", lat: 46.5883, lon: 8.1189, summitM: 4078, prominenceM: 619, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "The northernmost four-thousander of the Alps, a dark and serious summit above Grindelwald." },
   { name: "Gross Fiescherhorn", slug: "gross-fiescherhorn", lat: 46.5478, lon: 8.0750, summitM: 4049, prominenceM: 305, valleyM: 1400, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Wetterhorn", slug: "wetterhorn", lat: 46.6000, lon: 8.1108, summitM: 3692, prominenceM: 621, valleyM: 940, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 2, blurb: "A shapely peak above Grindelwald whose 1854 ascent is often said to have launched the golden age of alpinism." },
   { name: "Bietschhorn", slug: "bietschhorn", lat: 46.3906, lon: 7.8580, summitM: 3934, prominenceM: 1127, valleyM: 900, range: "Bernese Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "A sharp horn above the Lotschental, a landmark of the UNESCO Jungfrau-Aletsch region in the Valais." },

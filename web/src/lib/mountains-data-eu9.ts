@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU9: Mountain[] = [
   // ---- Germany — Alps ----
-  { name: "Hochkalter", slug: "hochkalter", lat: 47.5789, lon: 12.8969, summitM: 2607, prominenceM: 665, valleyM: 600, range: "Berchtesgaden Alps", country: "Germany", countryCode: "DE", continent: "Europe", tier: 1 },
+  { name: "Hochkalter", slug: "hochkalter", lat: 47.5789, lon: 12.8969, summitM: 2607, prominenceM: 665, valleyM: 600, range: "Berchtesgaden Alps", country: "Germany", countryCode: "DE", continent: "Europe", tier: 1, blurb: "A peak above Ramsau in the Berchtesgaden Alps, sheltering the Blaueis, the northernmost glacier in Germany." },
   { name: "Mädelegabel", slug: "madelegabel", lat: 47.3050, lon: 10.2919, summitM: 2645, prominenceM: 220, valleyM: 850, range: "Allgäu Alps", country: "Germany", countryCode: "DE", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1, aliases: ["maedelegabel"] },
   { name: "Großer Krottenkopf", slug: "grosser-krottenkopf", lat: 47.3306, lon: 10.4053, summitM: 2656, prominenceM: 512, valleyM: 850, range: "Allgäu Alps", country: "Germany", countryCode: "DE", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1, aliases: ["grosser-krottenkopf-allgaeu"] },
   { name: "Herzogstand", slug: "herzogstand", lat: 47.6053, lon: 11.3053, summitM: 1731, valleyM: 800, range: "Bavarian Prealps", country: "Germany", countryCode: "DE", continent: "Europe", tier: 1 },
@@ -33,7 +33,7 @@ export const MOUNTAINS_EU9: Mountain[] = [
   { name: "La Grande Motte", slug: "la-grande-motte", lat: 45.4536, lon: 6.9300, summitM: 3653, prominenceM: 450, valleyM: 1550, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
 
   // ---- France — Pyrenees ----
-  { name: "Pic Long", slug: "pic-long", lat: 42.7833, lon: 0.1330, summitM: 3192, prominenceM: 743, valleyM: 1200, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Pic Long", slug: "pic-long", lat: 42.7833, lon: 0.1330, summitM: 3192, prominenceM: 743, valleyM: 1200, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A high summit of the Neouvielle massif, standing over a wild scatter of Pyrenean lakes." },
   { name: "Néouvielle", slug: "neouvielle", lat: 42.8342, lon: 0.1206, summitM: 3091, prominenceM: 361, valleyM: 1200, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["pic-de-neouvielle"] },
   { name: "Puigmal", slug: "puigmal", lat: 42.3831, lon: 2.1200, summitM: 2910, prominenceM: 916, valleyM: 1500, range: "Pyrenees", country: "France", countryCode: "FR", alsoCountryCodes: ["ES"], continent: "Europe", tier: 1, blurb: "A high summit of the eastern Pyrenees on the Franco-Spanish border, its ski slopes looking down on the Cerdanya." },
 
