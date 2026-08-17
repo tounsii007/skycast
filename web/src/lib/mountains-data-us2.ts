@@ -25,7 +25,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   // ---- More Colorado 14ers ----
   { name: "Mount Evans", slug: "mount-evans", lat: 39.5883, lon: -105.6438, summitM: 4348, prominenceM: 750, valleyM: 2400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["mount-blue-sky"], blurb: "A Colorado fourteener near Denver, reached by the highest paved road in North America." },
   { name: "Quandary Peak", slug: "quandary-peak", lat: 39.3972, lon: -106.1060, summitM: 4350, prominenceM: 800, valleyM: 3000, range: "Tenmile Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A popular Colorado fourteener near Breckenridge, its slopes home to bands of mountain goats." },
-  { name: "Mount Bierstadt", slug: "mount-bierstadt", lat: 39.5828, lon: -105.6690, summitM: 4287, prominenceM: 300, valleyM: 3400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Bierstadt", slug: "mount-bierstadt", lat: 39.5828, lon: -105.6690, summitM: 4287, prominenceM: 300, valleyM: 3400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "An accessible Colorado fourteener near Denver, named for the painter Albert Bierstadt." },
 
   // ---- Desert Southwest ----
   { name: "Sandia Crest", slug: "sandia-crest", lat: 35.2075, lon: -106.4480, summitM: 3255, prominenceM: 1300, valleyM: 1600, range: "Sandia Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The crest above Albuquerque, reached by aerial tramway and named for the watermelon-pink glow its granite takes at sunset." },

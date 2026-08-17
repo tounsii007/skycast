@@ -15,7 +15,7 @@ export const MOUNTAINS_EU14: Mountain[] = [
   { name: "Cotiella", slug: "cotiella", lat: 42.5120, lon: 0.2710, summitM: 2912, prominenceM: 1367, valleyM: 900, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "An isolated limestone massif in the Aragonese Pyrenees, its karst walls and sinkholes standing apart from the main chain." },
 
   // ---- Sierra Nevada ----
-  { name: "Alcazaba", slug: "alcazaba", lat: 37.0830, lon: -3.3030, summitM: 3371, prominenceM: 400, valleyM: 1600, range: "Sierra Nevada", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
+  { name: "Alcazaba", slug: "alcazaba", lat: 37.0830, lon: -3.3030, summitM: 3371, prominenceM: 400, valleyM: 1600, range: "Sierra Nevada", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "The third-highest peak of the Spanish mainland, a wild summit beside Mulhacen in the Sierra Nevada." },
   { name: "Pico del Caballo", slug: "pico-del-caballo", lat: 37.0520, lon: -3.3830, summitM: 3009, prominenceM: 250, valleyM: 1600, range: "Sierra Nevada", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
 
   // ---- Picos de Europa & Cantabrian Mountains ----
@@ -27,7 +27,7 @@ export const MOUNTAINS_EU14: Mountain[] = [
 
   // ---- Sistema Central & Ibérico ----
   { name: "Bola del Mundo", slug: "bola-del-mundo", lat: 40.7833, lon: -3.9670, summitM: 2265, prominenceM: 200, valleyM: 1100, range: "Sierra de Guadarrama", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, aliases: ["alto-de-las-guarramillas"] },
-  { name: "La Maliciosa", slug: "la-maliciosa", lat: 40.7510, lon: -3.9600, summitM: 2227, prominenceM: 400, valleyM: 1100, range: "Sierra de Guadarrama", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
+  { name: "La Maliciosa", slug: "la-maliciosa", lat: 40.7510, lon: -3.9600, summitM: 2227, prominenceM: 400, valleyM: 1100, range: "Sierra de Guadarrama", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "A bold peak of the Sierra de Guadarrama, looking down on the granite maze of La Pedriza." },
   { name: "Pico del Lobo", slug: "pico-del-lobo", lat: 41.1570, lon: -3.4500, summitM: 2273, prominenceM: 900, valleyM: 1200, range: "Sierra de Ayllón", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "The highest point of the Sierra de Ayllon, the northern bastion of Spain's Central System." },
   { name: "Peña de Francia", slug: "pena-de-francia", lat: 40.5180, lon: -6.1700, summitM: 1727, prominenceM: 700, valleyM: 800, range: "Sistema Central", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "A peak of Spain's Central System above Salamanca, crowned by a centuries-old Dominican sanctuary." },
   { name: "Peñarroya", slug: "penarroya", lat: 40.3930, lon: -1.7500, summitM: 2028, prominenceM: 700, valleyM: 1500, range: "Sistema Ibérico", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "The highest peak of the Iberian System, crowning the Gudar range in the province of Teruel." },
