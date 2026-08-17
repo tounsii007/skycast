@@ -19,6 +19,7 @@ import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
+import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -37,8 +38,16 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 // "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
 // cities (Marburg DE vs Marburg AU) by resolving WITHIN the country.
 function tokenToCity(token: string): Promise<City | null> {
-  const segs = token.includes("_") ? token.split("_").filter(Boolean) : [token];
-  return resolveCityServer(segs);
+  if (token.includes("_")) return resolveCityServer(token.split("_").filter(Boolean));
+  // A LONE COUNTRY SLUG is refused by resolveCityServer on purpose: /heat-stress/germany once
+  // matched a same-named hamlet and rendered "Heat stress in Germany, Belarus". But a compare
+  // token is a bare city slug by design, and a handful of cities ARE their country — Singapore,
+  // Djibouti, Monaco. Those tokens hit that refusal and the whole pair 404'd, while both cities
+  // answered 200 on their own pages: 265 of the 10,171 compare URLs in the live sitemap.
+  // The refusal's own comment names the remedy — such a city stays reachable at its canonical
+  // two-segment URL — so ask for that form rather than give up.
+  if (countryCcsFromSlug(token).length > 0) return resolveCityServer([token, token]);
+  return resolveCityServer([token]);
 }
 
 export async function parseComparePair(slug: string): Promise<[City, City] | null> {

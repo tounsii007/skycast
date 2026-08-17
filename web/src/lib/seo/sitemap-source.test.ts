@@ -23,6 +23,7 @@ vi.mock("@/lib/db/seo", () => ({
     })),
   looseCitySlug: async (c: { slug: string }) => c.slug,
   regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
+  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg", "/weather/united-states/west-virginia/charleston"],
   // compare-pairs injects curated holiday destinations (Ibiza, Santorini, …) whose population sits
   // below the pop scan, resolving each bare slug against the store first. It gained that dependency
   // after this mock was written, so every test in this file died on "No resolveBareSlug export is

@@ -43,6 +43,9 @@ vi.mock("@/lib/db/seo", () => ({
     })),
   looseCitySlug: async (c: { slug: string }) => c.slug,
   regionHubPaths: async () => ["/weather/germany/bavaria"],
+  // Shadowed same-name twins get their own category (v1.20.41); the floor is applied in the
+  // store, so the mock just returns one path to prove it is wired through.
+  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg"],
   resolveBareSlug: async () => null,
 }));
 
