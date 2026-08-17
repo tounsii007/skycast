@@ -28,8 +28,8 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Peleaga", slug: "peleaga", lat: 45.3661, lon: 22.8703, summitM: 2509, prominenceM: 1275, valleyM: 900, range: "Retezat Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, blurb: "The highest peak of the Retezat, a granite range of glacial lakes in the Southern Carpathians." },
 
   // ---- Serbia ----
-  { name: "Pancic Peak", slug: "pancic-peak", lat: 43.2761, lon: 20.8203, summitM: 2017, prominenceM: 1055, valleyM: 900, range: "Kopaonik", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["pancicev-vrh", "kopaonik"] },
-  { name: "Rtanj", slug: "rtanj", lat: 43.7783, lon: 21.8931, summitM: 1565, prominenceM: 1000, valleyM: 300, range: "Carpathian foothills", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["siljak"] },
+  { name: "Pancic Peak", slug: "pancic-peak", lat: 43.2761, lon: 20.8203, summitM: 2017, prominenceM: 1055, valleyM: 900, range: "Kopaonik", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["pancicev-vrh", "kopaonik"], blurb: "The highest peak of Kopaonik, the summit of Serbia's largest ski resort." },
+  { name: "Rtanj", slug: "rtanj", lat: 43.7783, lon: 21.8931, summitM: 1565, prominenceM: 1000, valleyM: 300, range: "Carpathian foothills", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["siljak"], blurb: "A pyramid-shaped mountain of eastern Serbia, long wrapped in legends of mystery." },
 
   // ---- Croatia ----
   { name: "Sveti Jure", slug: "sveti-jure", lat: 43.3181, lon: 17.0525, summitM: 1762, prominenceM: 1250, valleyM: 100, range: "Biokovo", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, blurb: "The highest peak of the Biokovo range, rising steeply above the Makarska Riviera on the Adriatic." },
@@ -37,7 +37,7 @@ export const MOUNTAINS_EU4: Mountain[] = [
 
   // ---- Bosnia and Herzegovina ----
   { name: "Bjelasnica", slug: "bjelasnica", lat: 43.7133, lon: 18.2597, summitM: 2067, prominenceM: 837, valleyM: 900, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1 },
-  { name: "Cvrsnica", slug: "cvrsnica", lat: 43.6208, lon: 17.6289, summitM: 2228, prominenceM: 1067, valleyM: 300, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1, aliases: ["plocno"] },
+  { name: "Cvrsnica", slug: "cvrsnica", lat: 43.6208, lon: 17.6289, summitM: 2228, prominenceM: 1067, valleyM: 300, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1, aliases: ["plocno"], blurb: "A rugged limestone massif of Herzegovina, rising above the emerald Blidinje plateau." },
 
   // ---- Montenegro ----
   { name: "Bobotov Kuk", slug: "bobotov-kuk", lat: 43.1231, lon: 19.0311, summitM: 2523, prominenceM: 1521, valleyM: 700, range: "Durmitor", country: "Montenegro", countryCode: "ME", continent: "Europe", tier: 2, blurb: "The rocky crown of Montenegro's Durmitor, one of the country's highest and most striking peaks." },
