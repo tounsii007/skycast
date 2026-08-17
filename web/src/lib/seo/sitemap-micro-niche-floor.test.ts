@@ -1,0 +1,90 @@
+import { describe, it, expect, vi } from "vitest";
+
+// The three micro-niche families gate their PAGES at 300k with microNicheRobots, which has no
+// admin-seat exemption. The sitemap asked the place store for the same floor through the DEFAULT
+// predicate, which does (`population >= ? OR feature_code IN (PPLC, PPLA, PPLA2, PPLA3)`) — so all
+// ~46k admin seats came back regardless of population and went into the sitemap as noindex URLs:
+// 47,280 entries per family, 141,840 of 326,806 total, 43% of the sitemap, every one noindex.
+// Sampled live 17.08.2026: 18/18 `noindex, follow`. This pins the strict floor.
+//
+// The fixture models the store's two predicates rather than the data: `strict` is a pure
+// population test, the default one additionally lets an admin seat through at any population.
+
+const calls: Array<{ minPop: number; cap: number; strict: boolean }> = [];
+
+// A capital-of-a-tiny-province: an admin seat far below either floor. The default predicate
+// returns it, the strict one must not.
+const ADMIN_SEAT = "/weather/latvia/vilani";
+const BIG_CITY = "/weather/germany/munich"; // 1.5M — above both floors, in either predicate
+const MID_CITY = "/weather/germany/kassel"; // 200k — clears 50k, misses the 300k micro floor
+
+vi.mock("@/lib/db/seo", () => ({
+  allCountrySlugs: async () => ["germany", "latvia"],
+  cityCounts: async () => ({ DE: 100, LV: 100 }),
+  topCityPaths: async (n: number) =>
+    Array.from({ length: Math.min(n, 10) }, (_, i) => `/weather/germany/city${i}`),
+  cityPathsAbovePop: async (minPop: number, cap: number, strict = false) => {
+    calls.push({ minPop, cap, strict });
+    const pop: Record<string, number> = { [BIG_CITY]: 1_512_000, [MID_CITY]: 200_000, [ADMIN_SEAT]: 3_200 };
+    const isAdminSeat = (p: string) => p === ADMIN_SEAT;
+    return [BIG_CITY, MID_CITY, ADMIN_SEAT].filter((p) =>
+      strict ? pop[p] >= minPop : pop[p] >= minPop || isAdminSeat(p),
+    );
+  },
+  topWorldCities: async (n: number) =>
+    Array.from({ length: Math.min(n, 10) }, (_, i) => ({
+      name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: 100_000 - i, slug: `city${i}`,
+    })),
+  primaryCityPerCountry: async () =>
+    [{ name: "Berlin", countryCode: "DE", lat: 52, lon: 13, pop: 3_000_000, slug: "berlin" }],
+  topCitiesOf: async (cc: string, n: number) =>
+    Array.from({ length: Math.min(n, 5) }, (_, i) => ({
+      name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
+    })),
+  looseCitySlug: async (c: { slug: string }) => c.slug,
+  regionHubPaths: async () => ["/weather/germany/bavaria"],
+  resolveBareSlug: async () => null,
+}));
+
+import { nonCityCategories } from "./sitemap-source";
+import { MICRO_NICHE_MIN_POP, SECONDARY_CITY_MIN_POP } from "./robots";
+
+const MICRO_FAMILIES = ["soaring-weather", "forecast-confidence", "air-quality-history"] as const;
+
+async function pathsOf(key: string): Promise<string[]> {
+  const cats = await nonCityCategories();
+  const c = cats.find((cat) => cat.key === key);
+  expect(c, `category ${key} disappeared`).toBeDefined();
+  return c!.build();
+}
+
+describe("micro-niche sitemap families mirror their own page gate", () => {
+  it("asks the place store for the micro floor STRICTLY, and the secondary floor loosely", async () => {
+    await nonCityCategories();
+    const micro = calls.filter((c) => c.minPop === MICRO_NICHE_MIN_POP);
+    expect(micro.length, "no call at the micro-niche floor").toBeGreaterThan(0);
+    for (const c of micro) expect(c.strict, "micro-niche floor must drop the admin-seat exemption").toBe(true);
+
+    const secondary = calls.filter((c) => c.minPop === SECONDARY_CITY_MIN_POP);
+    expect(secondary.length, "no call at the secondary floor").toBeGreaterThan(0);
+    // The 50k floor KEEPS the exemption on purpose — a provincial capital earns its page whatever
+    // the census says, and cityIndexRobots agrees. Flipping it here would silently drop them.
+    for (const c of secondary) expect(c.strict, "secondary floor must keep the admin-seat exemption").toBe(false);
+  });
+
+  it.each(MICRO_FAMILIES)("%s lists only cities above the micro floor", async (family) => {
+    const paths = await pathsOf(family);
+    expect(paths.length).toBeGreaterThan(0);
+    expect(paths).toContain(BIG_CITY.replace("/weather/", `/${family}/`));
+    expect(paths).not.toContain(MID_CITY.replace("/weather/", `/${family}/`));
+    // The regression itself: a 3,200-population admin seat in a sitemap whose pages noindex it.
+    expect(paths, "admin seat below the micro floor is back in the sitemap")
+      .not.toContain(ADMIN_SEAT.replace("/weather/", `/${family}/`));
+  });
+
+  it("leaves the ordinary secondary families on the looser floor", async () => {
+    const aq = await pathsOf("air-quality");
+    expect(aq).toContain(MID_CITY.replace("/weather/", "/air-quality/"));
+    expect(aq).toContain(ADMIN_SEAT.replace("/weather/", "/air-quality/"));
+  });
+});

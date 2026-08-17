@@ -330,9 +330,13 @@ export async function topCityPaths(n: number): Promise<string[]> {
 }
 
 /** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. The secondary
- *  page types noindex below their pop threshold, so the sitemap must never list a sub-threshold one. */
-export async function cityPathsAbovePop(minPop: number, cap: number): Promise<string[]> {
-  return (await placesApi.cityPathsAbovePop(minPop, cap)) ?? [];
+ *  page types noindex below their pop threshold, so the sitemap must never list a sub-threshold one.
+ *
+ *  The default floor keeps the admin-seat exemption (a provincial capital is indexable whatever its
+ *  census figure) — matching cityIndexRobots. `strict` drops it, for the micro-niche families whose
+ *  page gate (microNicheRobots, 300k) has no such exemption. */
+export async function cityPathsAbovePop(minPop: number, cap: number, strict = false): Promise<string[]> {
+  return (await placesApi.cityPathsAbovePop(minPop, cap, strict)) ?? [];
 }
 
 /** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous twin

@@ -191,7 +191,12 @@ public class SeoService {
     public List<CityParam> topCityParams(int n) { return places.topCityParams(n); }
 
     public List<String> cityPathsAbovePop(long minPop, int cap) {
-        return places.cityPathsAbovePop(Math.max(1, minPop), cap);
+        return cityPathsAbovePop(minPop, cap, false);
+    }
+
+    /** `strict` = pure population floor, no admin-seat exemption — see PlaceRepository. */
+    public List<String> cityPathsAbovePop(long minPop, int cap, boolean strict) {
+        return places.cityPathsAbovePop(Math.max(1, minPop), cap, strict);
     }
 
     public List<String> shadowedCityPaths() { return places.shadowedCityPaths(); }

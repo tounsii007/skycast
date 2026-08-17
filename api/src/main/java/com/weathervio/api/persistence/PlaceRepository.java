@@ -467,10 +467,25 @@ public class PlaceRepository {
 
     /** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. Mirrors cityPathsAbovePop. */
     public List<String> cityPathsAbovePop(long minPop, int cap) {
+        return cityPathsAbovePop(minPop, cap, false);
+    }
+
+    /** As above, but `strict` drops the admin-seat exemption so the floor is a PURE population test.
+     *
+     *  ELIGIBLE_P reads `population >= ? OR feature_code IN (PPLC, PPLA, PPLA2, PPLA3)` — the right
+     *  predicate for the 50k secondary floor, where a provincial capital earns a page whatever the
+     *  census says. It is the WRONG one for the micro-niche floor: microNicheRobots on the web side
+     *  gates at 300k WITHOUT that exemption, so the ~46k admin seats came back from this query and
+     *  went straight into the sitemap as noindex URLs. soaring-weather, forecast-confidence and
+     *  air-quality-history carried 47,280 entries each — 141,840 of the sitemap's 326,806 URLs,
+     *  43%, every one of them noindex. A sitemap must never advertise what the page refuses to
+     *  index, so the micro-niche caller asks for the strict form. */
+    public List<String> cityPathsAbovePop(long minPop, int cap, boolean strict) {
+        String eligible = strict ? "p.population >= ?" : ELIGIBLE_P;
         return jdbc.query(
                 "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
                         + " JOIN countries c ON c.code = p.country_code"
-                        + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + " ORDER BY p.population DESC, p.id LIMIT ?",
+                        + " WHERE NOT p.is_shadowed AND " + eligible + " ORDER BY p.population DESC, p.id LIMIT ?",
                 (rs, i) -> rs.getString("path"), minPop, cap);
     }
 

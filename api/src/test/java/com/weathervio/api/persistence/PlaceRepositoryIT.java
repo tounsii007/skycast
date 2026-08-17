@@ -295,4 +295,36 @@ class PlaceRepositoryIT {
         assertThat(repo.shadowedCityPaths()).isNotEmpty();
         assertThat(repo.cityPathsAbovePop(1_000_000, 5).get(0)).isEqualTo("/weather/china/shanghai");
     }
+
+    /**
+     * REGRESSION. The default predicate is `population >= ? OR feature_code IN (PPLC, PPLA, …)`,
+     * which is right for the 50k secondary floor but wrong for the micro-niche one: the web side
+     * gates those pages at 300k with NO admin-seat exemption, so every admin seat this query
+     * returned entered the sitemap as a noindex URL. soaring-weather, forecast-confidence and
+     * air-quality-history each carried 47,280 — 141,840 of 326,806 sitemap URLs, 43%, all noindex
+     * (measured live 17.08.2026). The strict form must be a pure population test.
+     */
+    @Test
+    void strictPathsAbovePopDropsTheAdminSeatExemption() {
+        long floor = 300_000;
+        List<String> loose = repo.cityPathsAbovePop(floor, 100_000, false);
+        List<String> strict = repo.cityPathsAbovePop(floor, 100_000, true);
+
+        // Both are ordered population DESC, so the strict list is the loose one minus the
+        // sub-threshold admin seats trailing behind the genuine big cities.
+        assertThat(strict).isNotEmpty();
+        assertThat(loose).containsAll(strict);
+        assertThat(strict.size())
+                .as("the admin-seat exemption is what inflated the micro-niche families")
+                .isLessThan(loose.size());
+
+        // The invariant that matters: NOTHING under the floor survives the strict predicate.
+        // Verified on a slice — the full list is thousands of rows and each check is a query.
+        for (String path : strict.subList(Math.max(0, strict.size() - 200), strict.size())) {
+            String[] seg = path.split("/");          // ["", "weather", country, slug]
+            Optional<PlaceDto> p = repo.resolveCountryCity(seg[2], seg[3], null);
+            assertThat(p).as(path).isPresent();
+            assertThat(p.get().pop()).as(path).isGreaterThanOrEqualTo(floor);
+        }
+    }
 }

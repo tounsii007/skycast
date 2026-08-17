@@ -180,8 +180,11 @@ export function topCityPaths(n: number): Promise<string[] | null> {
 export function topCityParams(n: number): Promise<Array<{ country: string; city: string }> | null> {
   return get<Array<{ country: string; city: string }>>("/top-params", { n }, 86_400, BULK_TIMEOUT_MS);
 }
-export function cityPathsAbovePop(minPop: number, cap: number): Promise<string[] | null> {
-  return get<string[]>("/paths-above-pop", { minPop, cap }, 86_400, BULK_TIMEOUT_MS);
+/** `strict` asks for a PURE population floor (no admin-seat exemption) — the micro-niche sitemap
+ *  families need it to match their page-level 300k gate. Omitted when false so an older backend,
+ *  which ignores unknown params anyway, keeps serving the identical URL and cache key. */
+export function cityPathsAbovePop(minPop: number, cap: number, strict = false): Promise<string[] | null> {
+  return get<string[]>("/paths-above-pop", { minPop, cap, strict: strict ? 1 : undefined }, 86_400, BULK_TIMEOUT_MS);
 }
 export function shadowedCityPaths(): Promise<string[] | null> {
   return get<string[]>("/shadowed-paths", undefined, 86_400, BULK_TIMEOUT_MS);
