@@ -10,10 +10,10 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_SEASIA1: Mountain[] = [
   // ---- Java (Mount Merapi is already in the core) ----
-  { name: "Ijen", slug: "ijen", lat: -8.0580, lon: 114.2420, summitM: 2799, prominenceM: 700, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["kawah-ijen"] },
+  { name: "Ijen", slug: "ijen", lat: -8.0580, lon: 114.2420, summitM: 2799, prominenceM: 700, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["kawah-ijen"], blurb: "A volcano famed for its turquoise crater lake and the eerie blue flames of its sulphur mines." },
   { name: "Slamet", slug: "slamet", lat: -7.2420, lon: 109.2080, summitM: 3428, prominenceM: 3080, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-slamet"], blurb: "The second-highest volcano on Java, a broad and restless cone in the island's heart." },
   { name: "Sumbing", slug: "sumbing", lat: -7.3840, lon: 110.0700, summitM: 3371, prominenceM: 2577, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-sumbing"], blurb: "A symmetrical Central Java volcano, twin to neighbouring Sindoro across a high mountain pass." },
-  { name: "Merbabu", slug: "merbabu", lat: -7.4500, lon: 110.4400, summitM: 3145, prominenceM: 1345, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-merbabu"] },
+  { name: "Merbabu", slug: "merbabu", lat: -7.4500, lon: 110.4400, summitM: 3145, prominenceM: 1345, valleyM: 800, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-merbabu"], blurb: "A dormant volcano of central Java, its grassy ridges facing the smoking cone of Merapi." },
   { name: "Lawu", slug: "lawu", lat: -7.6250, lon: 111.1920, summitM: 3265, prominenceM: 3118, valleyM: 700, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-lawu"], blurb: "A dormant Javanese volcano wreathed in mist and legend, long a place of pilgrimage." },
   { name: "Raung", slug: "raung", lat: -8.1250, lon: 114.0420, summitM: 3332, prominenceM: 3000, valleyM: 500, range: "Java", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["gunung-raung"], blurb: "One of Java's most active volcanoes, its summit gouged by a vast, smoking caldera." },
 
@@ -24,7 +24,7 @@ export const MOUNTAINS_SEASIA1: Mountain[] = [
 
   // ---- Sulawesi & Papua ----
   { name: "Latimojong", slug: "latimojong", lat: -3.3830, lon: 120.0170, summitM: 3478, prominenceM: 3478, valleyM: 800, range: "Sulawesi", country: "Indonesia", countryCode: "ID", continent: "Asia", tier: 1, aliases: ["rantemario"], blurb: "The highest peak of Sulawesi, a remote highland crown deep in the Indonesian island's interior." },
-  { name: "Puncak Trikora", slug: "trikora", lat: -4.2500, lon: 138.6800, summitM: 4750, prominenceM: 1200, valleyM: 2500, range: "Maoke Mountains", country: "Indonesia", countryCode: "ID", continent: "Oceania", tier: 1, aliases: ["mount-trikora"] },
+  { name: "Puncak Trikora", slug: "trikora", lat: -4.2500, lon: 138.6800, summitM: 4750, prominenceM: 1200, valleyM: 2500, range: "Maoke Mountains", country: "Indonesia", countryCode: "ID", continent: "Oceania", tier: 1, aliases: ["mount-trikora"], blurb: "One of the highest peaks of New Guinea, a rugged summit of the Maoke Mountains in Papua." },
 
   // ---- The Philippines ----
   { name: "Mayon", slug: "mayon", lat: 13.2570, lon: 123.6850, summitM: 2463, prominenceM: 2447, valleyM: 100, range: "Luzon", country: "Philippines", countryCode: "PH", continent: "Asia", tier: 2, aliases: ["mount-mayon"], blurb: "Prized for the most symmetrical cone on Earth, this restless volcano lifts straight out of the Luzon plains." },
