@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { MountainWeather } from "@/components/seo/MountainWeather";
 
@@ -26,7 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   const cityLoc = localizedCity(city.name, lang);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
-  const title = ps(lang, "mountain.metaTitle", { city: cityLoc });
+  // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
+  // has to match it, or the SERP row stays as ambiguous as the page used to be.
+  const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
+  const title = ps(lang, "mountain.metaTitle", { city: cityTitle });
   const description = ps(lang, "mountain.metaDesc", { city: cityLoc, country: countryLoc });
   const path = cityPath(city).replace("/weather/", "/mountain-weather/");
   const canonical = `${SITE_URL}/${lang}${path}`;

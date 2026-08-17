@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { SurfWeather } from "@/components/seo/SurfWeather";
 
 export const revalidate = 1800;
@@ -29,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Surf Weather — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps("en", "surf.metaTitle", { city: city.name });
+  // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
+  // has to match it, or the SERP row stays as ambiguous as the page used to be.
+  const cityTitle = cityLabelWithRegion(city.name, city, "en");
+  const title = ps("en", "surf.metaTitle", { city: cityTitle });
   const description = ps("en", "surf.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/surf-weather/");
   const canonical = `${SITE_URL}${path}`;

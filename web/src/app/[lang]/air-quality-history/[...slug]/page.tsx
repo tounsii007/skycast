@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { aht, airHistoryLanguages, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQualityHistory } from "@/components/seo/AirQualityHistory";
 
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   const cityLoc = localizedCity(city.name, lang);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
-  const title = aht(lang, "metaTitle", { city: cityLoc });
+  // Same-name places carry their region in the <title> here too — the river branch does not,
+  // because a river's name is not ambiguous in the way a town's is.
+  const title = aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
   const description = aht(lang, "metaDesc", { city: cityLoc, country: countryLoc });
   const path = `/air-quality-history/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;

@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, Flower2, Footprints, Leaf, Shirt, Sprout, Sun, Tree
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -51,6 +52,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
@@ -246,7 +250,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="pollen" eyebrow={ps(lang, "pollen.breadcrumb")} title={ps(lang, "pollen.h1", { city: cityName, country })} summary={advice} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="pollen" eyebrow={ps(lang, "pollen.breadcrumb")} title={ps(lang, "pollen.h1", { city: cityLabel, country })} summary={advice} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {hasData && (
         <section className="rounded-3xl glass p-5">

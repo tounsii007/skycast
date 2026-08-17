@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps, floodLanguages } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 // GloFAS discharge updates daily; the snap + climatology fetch is heavy, so the long tail stays
@@ -34,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "Flood risk — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps("en", "flood.metaTitleRiver", { river: city.name }) : ps("en", "flood.metaTitle", { city: city.name });
+  // Same-name places carry their region in the <title> here too — the river branch does not,
+  // because a river's name is not ambiguous in the way a town's is.
+  const title = riverCity ? ps("en", "flood.metaTitleRiver", { river: city.name }) : ps("en", "flood.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
   const description = ps("en", "flood.metaDesc", { city: city.name, country });
   const path = `/flood-risk/${slug.join("/")}`;
   const canonical = `${SITE_URL}${path}`;

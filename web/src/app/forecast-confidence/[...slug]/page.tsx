@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { ForecastConfidence } from "@/components/seo/ForecastConfidence";
 
 export const revalidate = 3600;
@@ -29,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Forecast confidence — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps("en", "confidence.metaTitle", { city: city.name });
+  // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
+  // has to match it, or the SERP row stays as ambiguous as the page used to be.
+  const cityTitle = cityLabelWithRegion(city.name, city, "en");
+  const title = ps("en", "confidence.metaTitle", { city: cityTitle });
   const description = ps("en", "confidence.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/forecast-confidence/");
   const canonical = `${SITE_URL}${path}`;

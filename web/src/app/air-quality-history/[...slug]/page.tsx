@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { aht, airHistoryLanguages } from "@/lib/seo/air-history-i18n";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { AirQualityHistory } from "@/components/seo/AirQualityHistory";
 
 // Historical air-quality analysis is derived from a static multi-year reanalysis, so it can be
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Air quality history — location not found" };
   const country = countryName(city.countryCode);
-  const title = aht("en", "metaTitle", { city: city.name });
+  // Same-name places carry their region in the <title> here too — the river branch does not,
+  // because a river's name is not ambiguous in the way a town's is.
+  const title = aht("en", "metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
   const description = aht("en", "metaDesc", { city: city.name, country });
   const path = `/air-quality-history/${slug.join("/")}`;
   const canonical = `${SITE_URL}${path}`;

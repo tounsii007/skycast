@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexableLang, cityMicroNicheIndexable } from "@/lib/seo/robots";
 import { aht, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
@@ -38,6 +39,9 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
@@ -50,7 +54,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   if (!ext || !hasAirQualityData(ext)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
       </div>
     );
@@ -173,7 +177,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         <span className="text-ink-soft">{ps(lang, "aqi.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         {/* Visible H2 over the AQI block — the section previously led straight into the
