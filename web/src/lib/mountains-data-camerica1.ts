@@ -32,7 +32,7 @@ export const MOUNTAINS_CAMERICA1: Mountain[] = [
   // ---- El Salvador ----
   { name: "Santa Ana", slug: "santa-ana-volcano", lat: 13.8530, lon: -89.6300, summitM: 2381, prominenceM: 1700, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["ilamatepec"], blurb: "The highest volcano in El Salvador, its crater cradling a steaming turquoise lake." },
   { name: "San Miguel", slug: "san-miguel-volcano", lat: 13.4340, lon: -88.2690, summitM: 2130, prominenceM: 1900, valleyM: 100, range: "El Salvador", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, aliases: ["chaparrastique"], blurb: "One of El Salvador's most active volcanoes, the perfect cone of Chaparrastique above San Miguel." },
-  { name: "Izalco", slug: "izalco", lat: 13.8130, lon: -89.6330, summitM: 1950, prominenceM: 500, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1 },
+  { name: "Izalco", slug: "izalco", lat: 13.8130, lon: -89.6330, summitM: 1950, prominenceM: 500, valleyM: 700, range: "Apaneca Range", country: "El Salvador", countryCode: "SV", continent: "North America", tier: 1, blurb: "A young volcano once called the Lighthouse of the Pacific for its centuries of glowing eruptions." },
 
   // ---- Island national high points ----
   { name: "Pidurutalagala", slug: "pidurutalagala", lat: 7.0000, lon: 80.7730, summitM: 2524, prominenceM: 1868, valleyM: 500, range: "Central Highlands", country: "Sri Lanka", countryCode: "LK", continent: "Asia", tier: 1, nationalPeak: true, aliases: ["mount-pedro"], blurb: "Sri Lanka's highest mountain, a mist-wrapped summit rising above the tea country of Nuwara Eliya." },

@@ -22,8 +22,8 @@ export const MOUNTAINS_EU3: Mountain[] = [
   { name: "Pico da Vara", slug: "pico-da-vara", lat: 37.8069, lon: -25.2072, summitM: 1103, prominenceM: 1103, valleyM: 100, range: "São Miguel", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1, blurb: "The highest point of São Miguel in the Azores, home to the rare Azores bullfinch." },
 
   // ---- Andorra ----
-  { name: "Pic de l’Estanyó", slug: "pic-de-lestanyo", lat: 42.6003, lon: 1.5711, summitM: 2915, prominenceM: 415, valleyM: 1400, range: "Pyrenees", country: "Andorra", countryCode: "AD", continent: "Europe", tier: 1 },
-  { name: "Pic dels Pessons", slug: "pic-dels-pessons", lat: 42.5344, lon: 1.7061, summitM: 2865, prominenceM: 300, valleyM: 2050, range: "Pyrenees", country: "Andorra", countryCode: "AD", continent: "Europe", tier: 1 },
+  { name: "Pic de l’Estanyó", slug: "pic-de-lestanyo", lat: 42.6003, lon: 1.5711, summitM: 2915, prominenceM: 415, valleyM: 1400, range: "Pyrenees", country: "Andorra", countryCode: "AD", continent: "Europe", tier: 1, blurb: "A high peak of the Andorran Pyrenees, rising over the valley of Ordino." },
+  { name: "Pic dels Pessons", slug: "pic-dels-pessons", lat: 42.5344, lon: 1.7061, summitM: 2865, prominenceM: 300, valleyM: 2050, range: "Pyrenees", country: "Andorra", countryCode: "AD", continent: "Europe", tier: 1, blurb: "A peak of the Andorran Pyrenees above the Grandvalira ski slopes, ringed by mountain lakes." },
 
   // ---- French Pyrenees ----
   { name: "Pic du Midi de Bigorre", slug: "pic-du-midi-de-bigorre", lat: 42.9369, lon: 0.1411, summitM: 2877, prominenceM: 800, valleyM: 850, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "A Pyrenean summit crowned by a historic observatory, with a sweeping view along the whole range." },

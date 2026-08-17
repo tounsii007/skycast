@@ -22,9 +22,9 @@ export const MOUNTAINS_EU2: Mountain[] = [
   { name: "Åreskutan", slug: "areskutan", lat: 63.4258, lon: 13.1000, summitM: 1420, prominenceM: 800, valleyM: 380, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, blurb: "The mountain above the resort of Åre, one of Sweden's most popular ski destinations." },
 
   // ---- Finland ----
-  { name: "Saana", slug: "saana", lat: 69.0417, lon: 20.8500, summitM: 1029, prominenceM: 550, valleyM: 480, range: "Scandinavian Mountains", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1 },
-  { name: "Ylläs", slug: "yllas", lat: 67.5606, lon: 24.2400, summitM: 719, prominenceM: 400, valleyM: 250, range: "Fell Lapland", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1, aliases: ["yllastunturi"] },
-  { name: "Pallastunturi", slug: "pallastunturi", lat: 68.0800, lon: 24.0500, summitM: 809, prominenceM: 350, valleyM: 300, range: "Fell Lapland", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1, aliases: ["taivaskero"] },
+  { name: "Saana", slug: "saana", lat: 69.0417, lon: 20.8500, summitM: 1029, prominenceM: 550, valleyM: 480, range: "Scandinavian Mountains", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1, blurb: "A sacred fell rising over Kilpisjärvi in the far northwest arm of Finnish Lapland." },
+  { name: "Ylläs", slug: "yllas", lat: 67.5606, lon: 24.2400, summitM: 719, prominenceM: 400, valleyM: 250, range: "Fell Lapland", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1, aliases: ["yllastunturi"], blurb: "A gently rounded fell of Finnish Lapland and one of the country's most popular ski resorts." },
+  { name: "Pallastunturi", slug: "pallastunturi", lat: 68.0800, lon: 24.0500, summitM: 809, prominenceM: 350, valleyM: 300, range: "Fell Lapland", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1, aliases: ["taivaskero"], blurb: "A chain of fells in Finnish Lapland, cradling one of the country's oldest national parks." },
 
   // ---- Iceland ----
   { name: "Hekla", slug: "hekla", lat: 63.9925, lon: -19.6600, summitM: 1491, prominenceM: 800, valleyM: 200, range: "Iceland volcanic zone", country: "Iceland", countryCode: "IS", continent: "Europe", tier: 2, blurb: "One of Iceland's most active volcanoes, feared in the Middle Ages as a gateway to Hell." },

@@ -11,9 +11,9 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_POLAR1: Mountain[] = [
   // ---- Antarctica: the Sentinel Range ----
   { name: "Mount Tyree", slug: "mount-tyree", lat: -78.4000, lon: -85.9300, summitM: 4852, prominenceM: 900, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 2, blurb: "The second-highest mountain in Antarctica, a remote ice peak beside Vinson in the Sentinel Range." },
-  { name: "Mount Shinn", slug: "mount-shinn", lat: -78.2300, lon: -85.9000, summitM: 4661, prominenceM: 500, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
-  { name: "Mount Gardner", slug: "mount-gardner", lat: -78.1300, lon: -85.6300, summitM: 4573, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
-  { name: "Mount Craddock", slug: "mount-craddock", lat: -78.6500, lon: -85.2000, summitM: 4368, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1 },
+  { name: "Mount Shinn", slug: "mount-shinn", lat: -78.2300, lon: -85.9000, summitM: 4661, prominenceM: 500, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "The third-highest mountain in Antarctica, an ice giant of the Sentinel Range." },
+  { name: "Mount Gardner", slug: "mount-gardner", lat: -78.1300, lon: -85.6300, summitM: 4573, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "A high peak of the Sentinel Range in Antarctica, rising near the continent's highest summit." },
+  { name: "Mount Craddock", slug: "mount-craddock", lat: -78.6500, lon: -85.2000, summitM: 4368, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "A remote ice peak of the Sentinel Range, deep in the Antarctic interior." },
 
   // ---- Antarctica: the Transantarctic Mountains ----
   { name: "Mount Kirkpatrick", slug: "mount-kirkpatrick", lat: -84.3300, lon: 166.4000, summitM: 4528, prominenceM: 2600, valleyM: 2000, range: "Queen Alexandra Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "The highest peak of the Transantarctic Mountains, a stark summit near the great polar plateau." },

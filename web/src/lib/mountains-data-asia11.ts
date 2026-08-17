@@ -36,5 +36,5 @@ export const MOUNTAINS_ASIA11: Mountain[] = [
 
   // ---- Zailiysky Alatau (Kazakhstan) ----
   { name: "Talgar Peak", slug: "talgar-peak", lat: 43.0200, lon: 77.2800, summitM: 5017, prominenceM: 2340, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, blurb: "The highest peak of the Trans-Ili Alatau, an icy giant looming above the city of Almaty." },
-  { name: "Nursultan Peak", slug: "nursultan-peak", lat: 43.1000, lon: 76.9800, summitM: 4376, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["komsomol-peak"] },
+  { name: "Nursultan Peak", slug: "nursultan-peak", lat: 43.1000, lon: 76.9800, summitM: 4376, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["komsomol-peak"], blurb: "A glaciated peak of the Zailiysky Alatau above Almaty in the northern Tien Shan." },
 ];

@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_EU6: Mountain[] = [
   // ---- Scotland ----
   { name: "Ben Macdui", slug: "ben-macdui", lat: 57.0703, lon: -3.6689, summitM: 1309, prominenceM: 950, valleyM: 300, range: "Cairngorms", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["beinn-macduibh"], blurb: "The second-highest peak in Britain, a broad Cairngorm dome haunted by the legend of the Grey Man." },
-  { name: "Braeriach", slug: "braeriach", lat: 57.0783, lon: -3.7292, summitM: 1296, prominenceM: 461, valleyM: 300, range: "Cairngorms", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 1 },
+  { name: "Braeriach", slug: "braeriach", lat: 57.0783, lon: -3.7292, summitM: 1296, prominenceM: 461, valleyM: 300, range: "Cairngorms", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 1, blurb: "The third-highest mountain in Britain, a vast plateau summit of the Cairngorms." },
   { name: "Cairn Gorm", slug: "cairn-gorm", lat: 57.1169, lon: -3.6425, summitM: 1245, prominenceM: 200, valleyM: 300, range: "Cairngorms", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 1 },
   { name: "Ben Lomond", slug: "ben-lomond-scotland", lat: 56.1906, lon: -4.6331, summitM: 974, prominenceM: 819, valleyM: 10, range: "Grampian Mountains", country: "United Kingdom", countryCode: "GB", continent: "Europe", tier: 2, aliases: ["ben-lomond-uk"], blurb: "The most southerly of Scotland's Munros and one of its best-loved climbs, rising above Loch Lomond." },
 

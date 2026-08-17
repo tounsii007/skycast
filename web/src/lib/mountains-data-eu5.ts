@@ -17,7 +17,7 @@ export const MOUNTAINS_EU5: Mountain[] = [
   // ---- Czechia ----
   { name: "Praděd", slug: "praded", lat: 50.0833, lon: 17.2306, summitM: 1491, prominenceM: 912, valleyM: 600, range: "Jeseniky", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1, blurb: "The highest peak of the Jeseníky and of Moravia, crowned by a tall telecommunications tower." },
   { name: "Lysá hora", slug: "lysa-hora", lat: 49.5461, lon: 18.4483, summitM: 1323, prominenceM: 883, valleyM: 400, range: "Beskids", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1, blurb: "The highest peak of the Moravian-Silesian Beskids, one of the snowiest and windiest spots in Czechia." },
-  { name: "Ještěd", slug: "jested", lat: 50.7328, lon: 14.9836, summitM: 1012, prominenceM: 507, valleyM: 350, range: "Jested-Kozakov Ridge", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1 },
+  { name: "Ještěd", slug: "jested", lat: 50.7328, lon: 14.9836, summitM: 1012, prominenceM: 507, valleyM: 350, range: "Jested-Kozakov Ridge", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1, blurb: "A landmark peak above Liberec, crowned by a striking hyperboloid tower and hotel." },
 
   // ---- Slovakia ----
   { name: "Kriváň", slug: "krivan", lat: 49.1625, lon: 19.9992, summitM: 2495, prominenceM: 351, valleyM: 900, range: "High Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 2, blurb: "A beloved symbol of Slovakia, its hooked summit one of the most cherished shapes in the High Tatras." },
@@ -25,7 +25,7 @@ export const MOUNTAINS_EU5: Mountain[] = [
   { name: "Ďumbier", slug: "dumbier", lat: 48.9331, lon: 19.6303, summitM: 2043, prominenceM: 1023, valleyM: 700, range: "Low Tatras", country: "Slovakia", countryCode: "SK", continent: "Europe", tier: 1, blurb: "The highest peak of the Low Tatras, a broad summit at the heart of Slovakia." },
 
   // ---- Ukraine ----
-  { name: "Petros", slug: "petros", lat: 48.1611, lon: 24.5306, summitM: 2020, prominenceM: 350, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1 },
+  { name: "Petros", slug: "petros", lat: 48.1611, lon: 24.5306, summitM: 2020, prominenceM: 350, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, blurb: "A striking peak of the Chornohora range in the Ukrainian Carpathians, standing beside Hoverla." },
   { name: "Pip Ivan", slug: "pip-ivan", lat: 48.0450, lon: 24.6197, summitM: 2028, prominenceM: 250, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, aliases: ["pip-ivan-chornohirskyi"] },
   { name: "Brebeneskul", slug: "brebeneskul", lat: 48.1214, lon: 24.5731, summitM: 2035, prominenceM: 200, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1 },
 

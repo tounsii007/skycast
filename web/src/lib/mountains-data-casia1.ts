@@ -12,7 +12,7 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
   // ---- Kazakhstan ----
   { name: "Marble Wall", slug: "marble-wall", lat: 42.2000, lon: 80.1500, summitM: 6140, prominenceM: 700, valleyM: 3200, range: "Tian Shan", country: "Kazakhstan", countryCode: "KZ", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1, aliases: ["mramornaya-stena"], blurb: "A shining pyramid of marble and ice in the central Tien Shan near Khan Tengri." },
   { name: "Sayram Peak", slug: "sayram-peak", lat: 42.3000, lon: 70.5500, summitM: 4238, prominenceM: 1600, valleyM: 1500, range: "Western Tian Shan", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["sairam", "sayram-su"], blurb: "The highest peak of the western Tian Shan, a glaciated crown above the steppes of southern Kazakhstan." },
-  { name: "Peak Abai", slug: "peak-abai", lat: 43.0500, lon: 76.9800, summitM: 4010, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["abai-peak"] },
+  { name: "Peak Abai", slug: "peak-abai", lat: 43.0500, lon: 76.9800, summitM: 4010, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["abai-peak"], blurb: "A peak of the Zailiysky Alatau near Almaty, named for the Kazakh poet Abai." },
 
   // ---- Uzbekistan ----
   { name: "Beshtor Peak", slug: "beshtor-peak", lat: 41.6000, lon: 70.5000, summitM: 4299, prominenceM: 1200, valleyM: 1500, range: "Pskem Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["beshtor"], blurb: "A high summit of the Pskem Range in the Uzbek western Tien Shan." },
