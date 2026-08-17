@@ -10,7 +10,7 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_EU14: Mountain[] = [
   // ---- Pyrenees ----
   { name: "Pica d'Estats", slug: "pica-destats", lat: 42.6683, lon: 1.3980, summitM: 3143, prominenceM: 981, valleyM: 1200, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1, aliases: ["pica-d-estats"], blurb: "The highest point of Catalonia, standing on the French frontier above the Vall Ferrera." },
-  { name: "Balaitús", slug: "balaitus", lat: 42.8464, lon: -0.2910, summitM: 3144, prominenceM: 610, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1 },
+  { name: "Balaitús", slug: "balaitus", lat: 42.8464, lon: -0.2910, summitM: 3144, prominenceM: 610, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1, blurb: "A wild granite tower on the Franco-Spanish border, the first of the Pyrenean three-thousanders to demand real climbing." },
   { name: "Besiberri Sud", slug: "besiberri-sud", lat: 42.5480, lon: 0.9330, summitM: 3017, prominenceM: 300, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
   { name: "Cotiella", slug: "cotiella", lat: 42.5120, lon: 0.2710, summitM: 2912, prominenceM: 1367, valleyM: 900, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "An isolated limestone massif in the Aragonese Pyrenees, its karst walls and sinkholes standing apart from the main chain." },
 

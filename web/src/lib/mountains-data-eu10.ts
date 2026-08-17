@@ -8,9 +8,9 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU10: Mountain[] = [
   // ---- Dolomites ----
-  { name: "Piz Boè", slug: "piz-boe", lat: 46.5089, lon: 11.8228, summitM: 3152, prominenceM: 610, valleyM: 1600, range: "Sella Group", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Piz Boè", slug: "piz-boe", lat: 46.5089, lon: 11.8228, summitM: 3152, prominenceM: 610, valleyM: 1600, range: "Sella Group", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The high point of the Sella group, a broad Dolomite plateau on the famous Sellaronda ski circuit." },
   { name: "Catinaccio", slug: "catinaccio", lat: 46.4700, lon: 11.6300, summitM: 2981, prominenceM: 460, valleyM: 1500, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["rosengarten"] },
-  { name: "Latemar", slug: "latemar", lat: 46.3806, lon: 11.5811, summitM: 2842, prominenceM: 570, valleyM: 1500, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Latemar", slug: "latemar", lat: 46.3806, lon: 11.5811, summitM: 2842, prominenceM: 570, valleyM: 1500, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "A labyrinth of pale Dolomite towers above the Lago di Carezza, near the Val di Fiemme." },
   { name: "Cima Vezzana", slug: "cima-vezzana", lat: 46.2969, lon: 11.8481, summitM: 3192, prominenceM: 720, valleyM: 1400, range: "Pale di San Martino", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The highest peak of the Pale di San Martino, a pale Dolomite crown above San Martino di Castrozza." },
   { name: "Tofana di Rozes", slug: "tofana-di-rozes", lat: 46.5236, lon: 12.0361, summitM: 3225, prominenceM: 300, valleyM: 1600, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["tofane"] },
 
@@ -22,7 +22,7 @@ export const MOUNTAINS_EU10: Mountain[] = [
   // ---- Ortler-Cevedale & Bregaglia ----
   { name: "Monte Cevedale", slug: "monte-cevedale", lat: 46.4386, lon: 10.6197, summitM: 3769, prominenceM: 350, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1 },
   { name: "Monte Disgrazia", slug: "monte-disgrazia", lat: 46.2989, lon: 9.7472, summitM: 3678, prominenceM: 1541, valleyM: 1000, range: "Bregaglia Range", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "A shapely glaciated peak of the Italian Alps, its ominous name masking a mountaineer's delight." },
-  { name: "Pizzo Badile", slug: "pizzo-badile", lat: 46.2919, lon: 9.6800, summitM: 3308, prominenceM: 500, valleyM: 1100, range: "Bregaglia Range", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 1, aliases: ["piz-badile"] },
+  { name: "Pizzo Badile", slug: "pizzo-badile", lat: 46.2919, lon: 9.6800, summitM: 3308, prominenceM: 500, valleyM: 1100, range: "Bregaglia Range", country: "Italy", countryCode: "IT", alsoCountryCodes: ["CH"], continent: "Europe", tier: 1, aliases: ["piz-badile"], blurb: "A legendary granite wall of the Bregaglia on the Italian-Swiss border, its north-east face a classic of big-wall climbing." },
 
   // ---- Apennines ----
   { name: "Monte Amaro", slug: "monte-amaro", lat: 42.0872, lon: 14.0861, summitM: 2793, prominenceM: 1812, valleyM: 700, range: "Apennines", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["monte-amaro-maiella"], blurb: "The bare white dome of the Maiella, the second-highest peak of the Apennines above Abruzzo." },
