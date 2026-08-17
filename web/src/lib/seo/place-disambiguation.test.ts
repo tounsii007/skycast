@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { isAmbiguousPlace, cityLabelWithRegion } from "./place-disambiguation";
-import { AMBIGUOUS_SLUGS } from "@/generated/ambiguous-slugs";
+import { AMBIGUOUS_SLUGS, SAME_REGION_SLUGS } from "@/generated/ambiguous-slugs";
 import type { City } from "@/lib/world-cities";
 
 const place = (over: Partial<City>): City => ({
@@ -62,5 +62,19 @@ describe("cityLabelWithRegion", () => {
   it("does not repeat the name when the region equals the city (Salzburg, Luxembourg…)", () => {
     const same = place({ name: "Salamanca", slug: "salamanca", countryCode: "ES", regionName: "Salamanca" });
     expect(cityLabelWithRegion("Salamanca", same, "en")).toBe("Salamanca");
+  });
+
+  it("stays silent where BOTH twins sit in the same region", () => {
+    // Rheinau: Baden-Württemberg 10,997 vs Baden-Württemberg 10,976 — 30 km apart, same state.
+    // "Rheinau (Baden-Württemberg)" on both pages asserts a difference that does not exist.
+    const rheinau = place({ name: "Rheinau", slug: "rheinau", regionName: "Baden-Württemberg", pop: 10997 });
+    expect(isAmbiguousPlace(rheinau)).toBe(true);
+    expect(SAME_REGION_SLUGS.has("DE/rheinau")).toBe(true);
+    expect(cityLabelWithRegion("Rheinau", rheinau, "de")).toBe("Rheinau");
+  });
+
+  it("still labels the cross-region cases — Friedberg must keep its region", () => {
+    expect(SAME_REGION_SLUGS.has("DE/friedberg")).toBe(false);
+    expect(cityLabelWithRegion("Friedberg", place({}), "de")).toBe("Friedberg (Hessen)");
   });
 });

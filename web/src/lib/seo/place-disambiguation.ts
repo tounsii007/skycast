@@ -10,7 +10,7 @@
 // AMBIGUOUS_SLUGS lists the 4,672 slugs that more than one distinct settlement holds inside one
 // country (duplicate records already collapsed by the generator).
 import type { City } from "@/lib/world-cities";
-import { AMBIGUOUS_SLUGS } from "@/generated/ambiguous-slugs";
+import { AMBIGUOUS_SLUGS, SAME_REGION_SLUGS } from "@/generated/ambiguous-slugs";
 import { citySlug } from "./place-format";
 import { localizedRegion } from "@/lib/place-i18n";
 import type { PageLang } from "./i18n-seo";
@@ -31,6 +31,16 @@ export function isAmbiguousPlace(city: Pick<City, "countryCode" | "name" | "slug
  */
 export function cityLabelWithRegion(cityLoc: string, city: City, lang: PageLang): string {
   if (!isAmbiguousPlace(city)) return cityLoc;
+  // Where the twins share a region the label would REPEAT rather than distinguish: both Rheinaus
+  // sit in Baden-Württemberg, both Oelsnitzes in Saxony, both Wickedes in NRW. Printing
+  // "Rheinau (Baden-Württemberg)" on two different pages is worse than printing neither, because
+  // it asserts a difference that is not there.
+  //
+  // The level below — the district — would separate them, but the store keeps admin2 only as a
+  // numeric code (8632068), with no name to render. Distinguishing these 952 slugs therefore
+  // needs district NAMES imported first; until then, staying silent is the honest option.
+  const slug = city.slug && city.slug.length ? city.slug : citySlug(city);
+  if (SAME_REGION_SLUGS.has(`${city.countryCode}/${slug}`)) return cityLoc;
   const region = localizedRegion(city.regionName, lang);
   return region && region !== cityLoc ? `${cityLoc} (${region})` : cityLoc;
 }
