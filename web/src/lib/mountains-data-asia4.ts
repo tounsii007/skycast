@@ -23,8 +23,8 @@ export const MOUNTAINS_ASIA4: Mountain[] = [
 
   // ---- The Trango Towers ----
   { name: "Great Trango Tower", slug: "great-trango-tower", lat: 35.8600, lon: 76.2200, summitM: 6286, prominenceM: 860, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, aliases: ["great-trango"], blurb: "A colossal Karakoram spire whose east face is one of the greatest sheer cliffs on Earth." },
-  { name: "Trango Nameless Tower", slug: "trango-nameless-tower", lat: 35.8547, lon: 76.2100, summitM: 6239, prominenceM: 200, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["nameless-tower"] },
-  { name: "Mitre Peak", slug: "mitre-peak-baltoro", lat: 35.7000, lon: 76.3000, summitM: 6010, prominenceM: 300, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
+  { name: "Trango Nameless Tower", slug: "trango-nameless-tower", lat: 35.8547, lon: 76.2100, summitM: 6239, prominenceM: 200, valleyM: 3800, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["nameless-tower"], blurb: "A sheer granite spire of the Trango group, one of the most spectacular rock walls on earth." },
+  { name: "Mitre Peak", slug: "mitre-peak-baltoro", lat: 35.7000, lon: 76.3000, summitM: 6010, prominenceM: 300, valleyM: 4600, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "A striking rock pyramid at the head of the Baltoro Glacier, watching over Concordia." },
   { name: "Laila Peak", slug: "laila-peak", lat: 35.4000, lon: 76.3000, summitM: 6096, prominenceM: 700, valleyM: 3500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "A slender, blade-like spire in the Karakoram, famed as one of the most photogenic peaks on Earth." },
 
   // ---- The K6 / K7 group (Charakusa) ----

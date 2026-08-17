@@ -35,5 +35,5 @@ export const MOUNTAINS_CASIA1: Mountain[] = [
 
   // ---- Afghanistan — Hindu Kush & Koh-e Baba ----
   { name: "Shah Fuladi", slug: "shah-fuladi", lat: 34.6500, lon: 67.9500, summitM: 5050, prominenceM: 1800, valleyM: 2700, range: "Koh-e Baba", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1, aliases: ["shah-foladi"], blurb: "The highest peak of the Koh-e Baba, towering over the Bamyan highlands of central Afghanistan." },
-  { name: "Mir Samir", slug: "mir-samir", lat: 35.7200, lon: 69.9000, summitM: 5809, prominenceM: 1300, valleyM: 3200, range: "Hindu Kush", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1, aliases: ["mir-samir-peak"] },
+  { name: "Mir Samir", slug: "mir-samir", lat: 35.7200, lon: 69.9000, summitM: 5809, prominenceM: 1300, valleyM: 3200, range: "Hindu Kush", country: "Afghanistan", countryCode: "AF", continent: "Asia", tier: 1, aliases: ["mir-samir-peak"], blurb: "A glaciated peak of the Hindu Kush, made famous by a classic British travel book about the range." },
 ];

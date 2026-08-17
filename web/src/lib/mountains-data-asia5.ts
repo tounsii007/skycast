@@ -21,7 +21,7 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
   { name: "Shispare", slug: "shispare", lat: 36.4400, lon: 74.6800, summitM: 7611, prominenceM: 1240, valleyM: 2500, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["shispar-sar"] },
   { name: "Ultar Sar", slug: "ultar-sar", lat: 36.4000, lon: 74.7000, summitM: 7388, prominenceM: 700, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["ultar"] },
   { name: "Bojohagur Duanasir", slug: "bojohagur-duanasir", lat: 36.3800, lon: 74.6200, summitM: 7329, prominenceM: 750, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
-  { name: "Ladyfinger Peak", slug: "ladyfinger-peak", lat: 36.3500, lon: 74.6500, summitM: 6000, prominenceM: 200, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["bublimotin"] },
+  { name: "Ladyfinger Peak", slug: "ladyfinger-peak", lat: 36.3500, lon: 74.6500, summitM: 6000, prominenceM: 200, valleyM: 2400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["bublimotin"], blurb: "A slender rock spire of the Batura Muztagh above Hunza, a needle beside the Hunza Peaks." },
 
   // ---- The Hispar Muztagh ----
   { name: "Distaghil Sar", slug: "distaghil-sar", lat: 36.3200, lon: 75.1900, summitM: 7885, prominenceM: 2525, valleyM: 3000, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 2, blurb: "The high point of the Hispar Muztagh, a rarely attempted Karakoram giant among the world's twenty highest." },
@@ -34,6 +34,6 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
   { name: "Spantik", slug: "spantik", lat: 36.0200, lon: 75.0500, summitM: 7027, prominenceM: 1245, valleyM: 2700, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, aliases: ["golden-peak"] },
 
   // ---- Popular viewpoints ----
-  { name: "Shani Peak", slug: "shani-peak", lat: 36.3500, lon: 74.4000, summitM: 5885, prominenceM: 700, valleyM: 2900, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
-  { name: "Rush Peak", slug: "rush-peak", lat: 36.1500, lon: 75.0000, summitM: 5098, prominenceM: 300, valleyM: 3400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1 },
+  { name: "Shani Peak", slug: "shani-peak", lat: 36.3500, lon: 74.4000, summitM: 5885, prominenceM: 700, valleyM: 2900, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "A shapely ice peak of the Karakoram above the Naltar valley, a favourite of Pakistani mountaineers." },
+  { name: "Rush Peak", slug: "rush-peak", lat: 36.1500, lon: 75.0000, summitM: 5098, prominenceM: 300, valleyM: 3400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "A trekking peak of the Nagar valley, offering a grandstand view of Spantik and the Karakoram." },
 ];
