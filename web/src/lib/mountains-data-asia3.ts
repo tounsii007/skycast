@@ -12,13 +12,13 @@ export const MOUNTAINS_ASIA3: Mountain[] = [
   { name: "Langtang Lirung", slug: "langtang-lirung", lat: 28.2558, lon: 85.5169, summitM: 7227, prominenceM: 1520, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 2, blurb: "The towering high point of the Langtang Himal, the great peak closest to Kathmandu." },
   { name: "Langtang Ri", slug: "langtang-ri", lat: 28.3620, lon: 85.6860, summitM: 7205, prominenceM: 660, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1 },
   { name: "Dorje Lakpa", slug: "dorje-lakpa", lat: 28.2500, lon: 85.7500, summitM: 6966, prominenceM: 700, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
-  { name: "Gangchenpo", slug: "gangchenpo", lat: 28.2200, lon: 85.6500, summitM: 6387, prominenceM: 600, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
+  { name: "Gangchenpo", slug: "gangchenpo", lat: 28.2200, lon: 85.6500, summitM: 6387, prominenceM: 600, valleyM: 3400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, blurb: "A shapely peak of the Langtang Himalaya, a striking sight north of Kathmandu." },
   { name: "Naya Kanga", slug: "naya-kanga", lat: 28.2000, lon: 85.5000, summitM: 5844, prominenceM: 400, valleyM: 3800, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, aliases: ["ganja-la-chuli"] },
   { name: "Yala Peak", slug: "yala-peak", lat: 28.2300, lon: 85.6200, summitM: 5520, prominenceM: 200, valleyM: 3900, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
 
   // ---- Ganesh Himal ----
   { name: "Ganesh Himal", slug: "ganesh-himal", lat: 28.3900, lon: 85.1300, summitM: 7422, prominenceM: 2352, valleyM: 2500, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1, aliases: ["yangra"] },
-  { name: "Paldor", slug: "paldor", lat: 28.2800, lon: 85.2800, summitM: 5928, prominenceM: 500, valleyM: 2400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1 },
+  { name: "Paldor", slug: "paldor", lat: 28.2800, lon: 85.2800, summitM: 5928, prominenceM: 500, valleyM: 2400, range: "Himalaya", country: "Nepal", countryCode: "NP", continent: "Asia", tier: 1, blurb: "A trekking peak of the Ganesh Himal, a fine first Himalayan summit north of Kathmandu." },
 
   // ---- Rolwaling Himal ----
   { name: "Gauri Sankar", slug: "gauri-sankar", lat: 27.9550, lon: 86.3360, summitM: 7134, prominenceM: 1709, valleyM: 1600, range: "Himalaya", country: "Nepal", countryCode: "NP", alsoCountryCodes: ["CN"], continent: "Asia", tier: 2, aliases: ["gaurishankar"], blurb: "A sacred twin-summited peak on the Nepal–Tibet border, named for the goddess Gauri and the god Shankar." },
