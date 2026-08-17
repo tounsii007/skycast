@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU14: Mountain[] = [
   // ---- Pyrenees ----
-  { name: "Pica d'Estats", slug: "pica-destats", lat: 42.6683, lon: 1.3980, summitM: 3143, prominenceM: 981, valleyM: 1200, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1, aliases: ["pica-d-estats"] },
+  { name: "Pica d'Estats", slug: "pica-destats", lat: 42.6683, lon: 1.3980, summitM: 3143, prominenceM: 981, valleyM: 1200, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1, aliases: ["pica-d-estats"], blurb: "The highest point of Catalonia, standing on the French frontier above the Vall Ferrera." },
   { name: "Balaitús", slug: "balaitus", lat: 42.8464, lon: -0.2910, summitM: 3144, prominenceM: 610, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", alsoCountryCodes: ["FR"], continent: "Europe", tier: 1 },
   { name: "Besiberri Sud", slug: "besiberri-sud", lat: 42.5480, lon: 0.9330, summitM: 3017, prominenceM: 300, valleyM: 1500, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
   { name: "Cotiella", slug: "cotiella", lat: 42.5120, lon: 0.2710, summitM: 2912, prominenceM: 1367, valleyM: 900, range: "Pyrenees", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "An isolated limestone massif in the Aragonese Pyrenees, its karst walls and sinkholes standing apart from the main chain." },
@@ -33,7 +33,7 @@ export const MOUNTAINS_EU14: Mountain[] = [
   { name: "Peñarroya", slug: "penarroya", lat: 40.3930, lon: -1.7500, summitM: 2028, prominenceM: 700, valleyM: 1500, range: "Sistema Ibérico", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
 
   // ---- Baetic ranges (Andalusia) & Galicia ----
-  { name: "La Sagra", slug: "la-sagra", lat: 37.9580, lon: -2.5730, summitM: 2383, prominenceM: 1150, valleyM: 1100, range: "Baetic System", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
+  { name: "La Sagra", slug: "la-sagra", lat: 37.9580, lon: -2.5730, summitM: 2383, prominenceM: 1150, valleyM: 1100, range: "Baetic System", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "An isolated limestone giant of the Baetic ranges, dominating the high plateaus of northern Granada." },
   { name: "La Maroma", slug: "maroma", lat: 36.8730, lon: -4.0480, summitM: 2069, prominenceM: 1487, valleyM: 500, range: "Sierra de Tejeda", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, aliases: ["maroma-tejeda"], blurb: "Highest summit of the Sierra de Tejeda, rising over the Costa del Sol with views that reach the Rif on clear days." },
   { name: "Torrecilla", slug: "torrecilla", lat: 36.7030, lon: -5.0330, summitM: 1919, prominenceM: 900, valleyM: 700, range: "Sierra de las Nieves", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1 },
   { name: "Pena Trevinca", slug: "pena-trevinca", lat: 42.2380, lon: -6.8090, summitM: 2127, prominenceM: 1275, valleyM: 900, range: "Segundera Range", country: "Spain", countryCode: "ES", continent: "Europe", tier: 1, blurb: "The highest summit of Galicia's inland ranges, its granite slopes cupping glacial lakes on the border with Zamora." },

@@ -28,7 +28,7 @@ export const MOUNTAINS_EU9: Mountain[] = [
 
   // ---- France — Alps ----
   { name: "Aiguille de Bionnassay", slug: "aiguille-de-bionnassay", lat: 45.8378, lon: 6.8189, summitM: 4052, prominenceM: 150, valleyM: 1000, range: "Mont Blanc Massif", country: "France", countryCode: "FR", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
-  { name: "Mont Pourri", slug: "mont-pourri", lat: 45.5289, lon: 6.9628, summitM: 3779, prominenceM: 1015, valleyM: 1000, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Mont Pourri", slug: "mont-pourri", lat: 45.5289, lon: 6.9628, summitM: 3779, prominenceM: 1015, valleyM: 1000, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A heavily glaciated giant of the Vanoise, the second-highest of the massif above the Tarentaise." },
   { name: "Dent Parrachée", slug: "dent-parrachee", lat: 45.2400, lon: 6.7300, summitM: 3697, prominenceM: 850, valleyM: 1300, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
   { name: "La Grande Motte", slug: "la-grande-motte", lat: 45.4536, lon: 6.9300, summitM: 3653, prominenceM: 450, valleyM: 1550, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
 
@@ -40,11 +40,11 @@ export const MOUNTAINS_EU9: Mountain[] = [
   // ---- France — Massif Central (volcanoes) ----
   { name: "Puy de Sancy", slug: "puy-de-sancy", lat: 45.5289, lon: 2.8144, summitM: 1885, prominenceM: 1327, valleyM: 900, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["sancy"], blurb: "The highest peak of the Massif Central, an old volcano from which the river Dordogne springs." },
   { name: "Puy de Dôme", slug: "puy-de-dome", lat: 45.7722, lon: 2.9644, summitM: 1465, prominenceM: 500, valleyM: 400, range: "Chaîne des Puys", country: "France", countryCode: "FR", continent: "Europe", tier: 2, blurb: "The emblem of the Chaîne des Puys volcanoes, once crowned by a Roman temple to Mercury." },
-  { name: "Plomb du Cantal", slug: "plomb-du-cantal", lat: 45.0492, lon: 2.7594, summitM: 1855, prominenceM: 1197, valleyM: 700, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Plomb du Cantal", slug: "plomb-du-cantal", lat: 45.0492, lon: 2.7594, summitM: 1855, prominenceM: 1197, valleyM: 700, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "The second summit of the Cantal, the eroded remnant of the largest stratovolcano in Europe." },
 
   // ---- France — Vosges & Jura ----
-  { name: "Grand Ballon", slug: "grand-ballon", lat: 47.9006, lon: 7.0994, summitM: 1424, prominenceM: 1129, valleyM: 400, range: "Vosges", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["ballon-de-guebwiller"] },
-  { name: "Crêt de la Neige", slug: "cret-de-la-neige", lat: 46.2780, lon: 5.9330, summitM: 1720, prominenceM: 1150, valleyM: 500, range: "Jura", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Grand Ballon", slug: "grand-ballon", lat: 47.9006, lon: 7.0994, summitM: 1424, prominenceM: 1129, valleyM: 400, range: "Vosges", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["ballon-de-guebwiller"], blurb: "The highest summit of the Vosges, a rounded dome looking out over Alsace to the distant Alps." },
+  { name: "Crêt de la Neige", slug: "cret-de-la-neige", lat: 46.2780, lon: 5.9330, summitM: 1720, prominenceM: 1150, valleyM: 500, range: "Jura", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "The highest point of the Jura, a long limestone ridge overlooking Geneva and the Rhone." },
 
   // ---- France — Corsica ----
   { name: "Monte Cinto", slug: "monte-cinto", lat: 42.3831, lon: 8.9247, summitM: 2706, prominenceM: 2404, valleyM: 500, range: "Corsica", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["monte-cintu"], blurb: "The highest summit of Corsica, a rugged granite crown above the island's wild GR20 traverse." },
