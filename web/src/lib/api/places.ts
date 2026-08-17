@@ -186,8 +186,8 @@ export function topCityParams(n: number): Promise<Array<{ country: string; city:
 export function cityPathsAbovePop(minPop: number, cap: number, strict = false): Promise<string[] | null> {
   return get<string[]>("/paths-above-pop", { minPop, cap, strict: strict ? 1 : undefined }, 86_400, BULK_TIMEOUT_MS);
 }
-export function shadowedCityPaths(): Promise<string[] | null> {
-  return get<string[]>("/shadowed-paths", undefined, 86_400, BULK_TIMEOUT_MS);
+export function shadowedCityPaths(minPop: number): Promise<string[] | null> {
+  return get<string[]>("/shadowed-paths", { minPop }, 86_400, BULK_TIMEOUT_MS);
 }
 export async function indexableCityPathCount(): Promise<number | null> {
   const r = await get<{ count: number }>("/sitemap/count", undefined, 86_400, BULK_TIMEOUT_MS);

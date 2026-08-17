@@ -12,7 +12,7 @@ import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       const title = VARIANT_META.metaTitle[variant](label);
       const description = VARIANT_META.metaDesc[variant](r.city.name, country);
       const canonical = `${SITE_URL}${basePath}/${variant}`;
-      const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
+      const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
       const indexable = !robots;
       return {
         title,
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = t.metaTitle(label);
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
-    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
+    const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
@@ -131,7 +131,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
     const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
     const description = variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country);
-    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,

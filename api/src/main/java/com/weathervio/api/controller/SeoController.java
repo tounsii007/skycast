@@ -240,9 +240,9 @@ public class SeoController {
     }
 
     @GetMapping("/shadowed-paths")
-    @Operation(summary = "Region-qualified 3-level paths for shadowed same-name twins")
-    public List<String> shadowedPaths() {
-        return seo.shadowedCityPaths();
+    @Operation(summary = "Region-qualified 3-level paths for shadowed same-name twins (population >= minPop)")
+    public List<String> shadowedPaths(@RequestParam(defaultValue = "10000") long minPop) {
+        return seo.shadowedCityPaths(minPop);
     }
 
     @GetMapping("/sitemap/count")

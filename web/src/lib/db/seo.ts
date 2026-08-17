@@ -1,4 +1,5 @@
 import "server-only";
+import { SHADOWED_TWIN_MIN_POP } from "@/lib/seo/robots";
 // SEO data access — async reads over the Java places tier (/api/v1/places/*), which queries the
 // Postgres places/countries/regions/place_aliases tables server-side. Lets the SEO surface (sitemap,
 // city pages, compare, hubs) scale to ~5M places without shipping/parsing a giant file, holding
@@ -339,10 +340,12 @@ export async function cityPathsAbovePop(minPop: number, cap: number, strict = fa
   return (await placesApi.cityPathsAbovePop(minPop, cap, strict)) ?? [];
 }
 
-/** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous twin
- *  of a name in a country) that carry a region — so each shadowed twin gets its own crawlable URL. */
-export async function shadowedCityPaths(): Promise<string[]> {
-  return (await placesApi.shadowedCityPaths()) ?? [];
+/** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous twin of a
+ *  name in a country) that carry a region — the twin's only page, since its bare URL belongs to
+ *  the bigger place. Gated at SHADOWED_TWIN_MIN_POP to match primaryCityRobots: below that floor
+ *  the page is noindex, and a sitemap must never advertise what the page refuses to index. */
+export async function shadowedCityPaths(minPop = SHADOWED_TWIN_MIN_POP): Promise<string[]> {
+  return (await placesApi.shadowedCityPaths(minPop)) ?? [];
 }
 
 // ── Distinct-place counts (cities directory) ─────────────────────────────────

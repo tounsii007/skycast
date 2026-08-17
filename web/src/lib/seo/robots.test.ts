@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "./robots";
+import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable } from "./robots";
+import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 describe("seoRobots — population-aware noindex gate", () => {
   it("returns undefined (indexable, inherits the site default) at/above the threshold", () => {
@@ -159,5 +160,41 @@ describe("generic district labels are not places", () => {
     // District Heights (MD) and Districtville are settlements, not positional labels.
     expect(cityIndexRobots(d({ slug: "district-heights", pop: 60000 }))).toBeUndefined();
     expect(cityIndexRobots(d({ slug: "sectorul-agricol-ilfov", pop: 60000 }))).toBeUndefined();
+  });
+});
+
+describe("primaryCityRobots — a shadowed twin is a second town, not a duplicate", () => {
+  const twin = (o: Partial<Parameters<typeof primaryCityRobots>[0]> = {}) =>
+    ({ pop: 27484, shadowed: true, region: "hesse", featureCode: "PPLA3", ...o });
+
+  it("indexes a substantial twin on its region-qualified page", () => {
+    // Hesse's Friedberg (27,484) had no indexable page anywhere: the bare URL is Bavaria's,
+    // and this one was noindex. The titles now differ, so they are not duplicates.
+    expect(primaryCityRobots(twin(), true)).toBeUndefined();
+  });
+
+  it("still holds back a small twin — it lives on a query it cannot win", () => {
+    expect(primaryCityRobots(twin({ pop: 9000 }), true)).toEqual({ index: false, follow: true });
+  });
+
+  it("needs a region: without one there is no page of its own to index", () => {
+    expect(primaryCityRobots(twin({ region: undefined }), true)).toEqual({ index: false, follow: true });
+  });
+
+  it("still refuses when the forecast is missing", () => {
+    expect(primaryCityRobots(twin(), false)).toEqual({ index: false, follow: true });
+  });
+
+  it("changes nothing for an ordinary city", () => {
+    const city = { pop: 30000, shadowed: false, featureCode: "PPL" };
+    expect(primaryCityRobots(city, true)).toEqual(cityDataRobots(city, true, PRIMARY_CITY_MIN_POP));
+    const tiny = { pop: 500, shadowed: false, featureCode: "PPL" };
+    expect(primaryCityRobots(tiny, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("does NOT leak into the secondary verticals, where the twin really would multiply", () => {
+    // ~16 near-duplicate pages per language is what the shadow rule exists to prevent.
+    expect(cityDataRobots(twin(), true)).toEqual({ index: false, follow: true });
+    expect(citySecondaryIndexable(twin())).toBe(false);
   });
 });

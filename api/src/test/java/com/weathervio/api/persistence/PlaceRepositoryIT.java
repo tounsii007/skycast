@@ -292,8 +292,21 @@ class PlaceRepositoryIT {
     @Test
     void regionAndShadowedPathsArePresent() {
         assertThat(repo.allRegionPaths()).contains("/weather/germany/bavaria");
-        assertThat(repo.shadowedCityPaths()).isNotEmpty();
+        assertThat(repo.shadowedCityPaths(10_000)).isNotEmpty();
         assertThat(repo.cityPathsAbovePop(1_000_000, 5).get(0)).isEqualTo("/weather/china/shanghai");
+    }
+
+    /**
+     * The floor is the whole point of the parameter. A shadowed twin's page is indexable only from
+     * SHADOWED_TWIN_MIN_POP (web: robots.primaryCityRobots); ungated this query returns 1,032,821
+     * paths, and putting those in a sitemap would repeat, one query over, the noindex-URL flood
+     * that cityPathsAbovePop(strict) was just written to stop.
+     */
+    @Test
+    void shadowedPathsHonourThePopulationFloor() {
+        assertThat(repo.shadowedCityPaths(10_000).size())
+                .isLessThan(repo.shadowedCityPaths(2_000).size());
+        assertThat(repo.shadowedCityPaths(50_000_000)).isEmpty();
     }
 
     /**

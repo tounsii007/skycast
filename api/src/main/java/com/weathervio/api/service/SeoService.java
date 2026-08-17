@@ -199,7 +199,7 @@ public class SeoService {
         return places.cityPathsAbovePop(Math.max(1, minPop), cap, strict);
     }
 
-    public List<String> shadowedCityPaths() { return places.shadowedCityPaths(); }
+    public List<String> shadowedCityPaths(long minPop) { return places.shadowedCityPaths(minPop); }
 
     public long indexableCityPathCount() {
         return places.indexableCityPathCount(sitemapMinPop());

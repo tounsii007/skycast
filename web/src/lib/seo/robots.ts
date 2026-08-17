@@ -96,6 +96,51 @@ export function cityIndexRobots(
 }
 
 /**
+ * Population floor at which a SHADOWED same-name twin gets its own index slot on the PRIMARY
+ * forecast page — and only there.
+ *
+ * A shadowed twin is the non-most-populous holder of a name inside a country: Hesse's Friedberg
+ * (27,484) behind Bavaria's (29,953). Its bare URL belongs to the other town, so its only page is
+ * the region-qualified /weather/<country>/<region>/<slug> — and that page was noindex. The result
+ * was a town of 27,484 people with no indexable page anywhere on the site. Measured: 7,201
+ * shadowed places at or above the index floor, all but one of which own such a URL.
+ *
+ * The shadow rule was right when it was written: two pages titled "Weather in Friedberg, Germany"
+ * ARE duplicates, and suppressing one was the correct call. Disambiguation removed that premise —
+ * the pages now read "Friedberg (Bavaria)" and "Friedberg (Hesse)", answer different queries and
+ * link to each other. What is left is not a duplicate but a second town.
+ *
+ * The floor is 10,000 rather than the ordinary 2,000 because a twin competes for a name it does
+ * not own: the bare query goes to the bigger place, so the twin lives on qualified searches
+ * ("Friedberg Hessen Wetter"), which people only type for a town they know exists. 10,000 admits
+ * 1,674 of the 7,201 — a deliberate first stage into a site that already has a crawl-budget
+ * backlog, not the whole set at once. Lower it once GSC shows how the first tranche indexes.
+ *
+ * DELIBERATELY NOT extended to the secondary verticals. There the shadow rule still earns its
+ * keep: one twin fans out into ~16 near-duplicate pages per language, which is the multiplication
+ * cityIndexRobots was written to prevent.
+ */
+export const SHADOWED_TWIN_MIN_POP = 10_000;
+
+/**
+ * Robots for the PRIMARY /weather page. Identical to cityDataRobots except that a large enough
+ * shadowed twin keeps its index slot — see SHADOWED_TWIN_MIN_POP.
+ */
+export function primaryCityRobots(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; region?: string },
+  hasData: boolean,
+  threshold = PRIMARY_CITY_MIN_POP,
+): Metadata["robots"] {
+  // Only a twin that HAS a region-qualified URL can be indexed under one; without a region its
+  // canonical falls back to the bare URL, which belongs to the other town.
+  const ownUrl = !!city.region;
+  if (city.shadowed && ownUrl && city.pop >= SHADOWED_TWIN_MIN_POP) {
+    return hasData ? seoRobots(city.pop, threshold) : { index: false, follow: true };
+  }
+  return cityDataRobots(city, hasData, threshold);
+}
+
+/**
  * Crawl-budget floor for the MICRO-NICHE routes (soaring-weather / forecast-confidence /
  * air-quality-history). These carry thin, highly specialised demand, so fanning them out across
  * every 50k city spends crawl equity that belongs on the strong pages. Only genuine top cities stay

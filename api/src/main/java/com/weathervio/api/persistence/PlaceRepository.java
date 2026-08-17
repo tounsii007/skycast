@@ -489,13 +489,19 @@ public class PlaceRepository {
                 (rs, i) -> rs.getString("path"), minPop, cap);
     }
 
-    /** Region-qualified 3-level paths for SHADOWED same-name twins (deduped). Mirrors shadowedCityPaths. */
-    public List<String> shadowedCityPaths() {
+    /** Region-qualified 3-level paths for SHADOWED same-name twins (deduped), population >= floor.
+     *
+     *  The floor is not optional. A shadowed twin's page is indexable only from
+     *  SHADOWED_TWIN_MIN_POP on the web side (robots.primaryCityRobots); ungated this query returns
+     *  1,032,821 paths, and advertising them would repeat the mistake cityPathsAbovePop(strict)
+     *  just fixed — a sitemap must never list what the page refuses to index. */
+    public List<String> shadowedCityPaths(long minPop) {
         return jdbc.query(
                 "SELECT DISTINCT '/weather/' || c.slug || '/' || p.region_slug || '/' || p.slug AS path"
                         + " FROM places p JOIN countries c ON c.code = p.country_code"
-                        + " WHERE p.is_shadowed AND p.region_slug IS NOT NULL AND p.region_slug <> ''",
-                (rs, i) -> rs.getString("path"));
+                        + " WHERE p.is_shadowed AND p.region_slug IS NOT NULL AND p.region_slug <> ''"
+                        + " AND p.population >= ?",
+                (rs, i) -> rs.getString("path"), minPop);
     }
 
     /** Count of distinct INDEXABLE city pages (primary, population >= floor). Mirrors indexableCityPathCount. */

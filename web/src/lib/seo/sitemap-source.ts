@@ -10,6 +10,7 @@ import {
   cityPathsAbovePop,
   cityCounts,
   regionHubPaths,
+  shadowedCityPaths,
 } from "@/lib/db/seo";
 import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "@/lib/seo/robots";
@@ -188,6 +189,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // localizable so sitemapHreflang emits the same pathHreflang cluster the page does.
   const regionHubs = await regionHubPaths(REGION_HUB_MIN_CITIES);
   for (const p of regionHubs) localizable.add(p);
+
+  // Shadowed same-name twins, at the floor where their page is indexable (primaryCityRobots).
+  // A twin's bare URL belongs to the bigger place, so this three-level path is the ONLY page it
+  // has — and until now it was in no sitemap at all: the query existed but nothing called it.
+  // Localizable, because the page renders in every language exactly like any other city page.
+  const shadowedTwins = await shadowedCityPaths();
+  for (const p of shadowedTwins) localizable.add(p);
 
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
@@ -383,6 +391,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // (below city pages at 0.9) and sat un-crawled; lift to 0.9 so Google ranks them on par
     // with the country/city tiers they connect.
     ["region-hubs", 0.9, regionHubs],
+    // Same priority as any other primary city page — it is one.
+    ["shadowed-cities", 0.9, shadowedTwins],
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],
