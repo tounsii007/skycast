@@ -22,10 +22,10 @@ export const MOUNTAINS_EU4: Mountain[] = [
   { name: "Malyovitsa", slug: "malyovitsa", lat: 42.1806, lon: 23.3703, summitM: 2729, prominenceM: 300, valleyM: 1700, range: "Rila", country: "Bulgaria", countryCode: "BG", continent: "Europe", tier: 1 },
 
   // ---- Romania ----
-  { name: "Negoiu", slug: "negoiu", lat: 45.5936, lon: 24.5478, summitM: 2535, prominenceM: 320, valleyM: 700, range: "Fagaras Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1 },
-  { name: "Parangul Mare", slug: "parangul-mare", lat: 45.3389, lon: 23.5497, summitM: 2519, prominenceM: 1143, valleyM: 800, range: "Parang Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1 },
-  { name: "Omu", slug: "omu-peak", lat: 45.4456, lon: 25.4569, summitM: 2514, prominenceM: 1489, valleyM: 800, range: "Bucegi Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, aliases: ["varful-omu"] },
-  { name: "Peleaga", slug: "peleaga", lat: 45.3661, lon: 22.8703, summitM: 2509, prominenceM: 1275, valleyM: 900, range: "Retezat Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1 },
+  { name: "Negoiu", slug: "negoiu", lat: 45.5936, lon: 24.5478, summitM: 2535, prominenceM: 320, valleyM: 700, range: "Fagaras Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, blurb: "The second-highest peak of the Făgăraş, the great alpine crest of the Southern Carpathians." },
+  { name: "Parangul Mare", slug: "parangul-mare", lat: 45.3389, lon: 23.5497, summitM: 2519, prominenceM: 1143, valleyM: 800, range: "Parang Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, blurb: "The highest peak of the Parâng, a broad range of the Southern Carpathians." },
+  { name: "Omu", slug: "omu-peak", lat: 45.4456, lon: 25.4569, summitM: 2514, prominenceM: 1489, valleyM: 800, range: "Bucegi Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, aliases: ["varful-omu"], blurb: "The highest point of the Bucegi Mountains, a windswept summit above Romania's Prahova valley." },
+  { name: "Peleaga", slug: "peleaga", lat: 45.3661, lon: 22.8703, summitM: 2509, prominenceM: 1275, valleyM: 900, range: "Retezat Mountains", country: "Romania", countryCode: "RO", continent: "Europe", tier: 1, blurb: "The highest peak of the Retezat, a granite range of glacial lakes in the Southern Carpathians." },
 
   // ---- Serbia ----
   { name: "Pancic Peak", slug: "pancic-peak", lat: 43.2761, lon: 20.8203, summitM: 2017, prominenceM: 1055, valleyM: 900, range: "Kopaonik", country: "Serbia", countryCode: "RS", continent: "Europe", tier: 1, aliases: ["pancicev-vrh", "kopaonik"] },

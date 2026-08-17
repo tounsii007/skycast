@@ -16,10 +16,10 @@ export const MOUNTAINS_EU2: Mountain[] = [
   { name: "Trolltindene", slug: "trolltindene", lat: 62.5017, lon: 7.7500, summitM: 1788, prominenceM: 780, valleyM: 60, range: "Romsdal Alps", country: "Norway", countryCode: "NO", continent: "Europe", tier: 2, aliases: ["trolltinder"], blurb: "The jagged Troll Peaks above the Romsdal, home to the Troll Wall, Europe's tallest vertical rock face." },
 
   // ---- Sweden ----
-  { name: "Sarektjåkkå", slug: "sarektjakka", lat: 67.4139, lon: 17.7597, summitM: 2089, prominenceM: 620, valleyM: 500, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, aliases: ["sarektjakko"] },
-  { name: "Kaskasatjåkka", slug: "kaskasatjakka", lat: 67.9236, lon: 18.4200, summitM: 2076, prominenceM: 100, valleyM: 700, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1 },
-  { name: "Helagsfjället", slug: "helagsfjallet", lat: 62.9219, lon: 12.4500, summitM: 1797, prominenceM: 807, valleyM: 700, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, aliases: ["helags"] },
-  { name: "Åreskutan", slug: "areskutan", lat: 63.4258, lon: 13.1000, summitM: 1420, prominenceM: 800, valleyM: 380, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1 },
+  { name: "Sarektjåkkå", slug: "sarektjakka", lat: 67.4139, lon: 17.7597, summitM: 2089, prominenceM: 620, valleyM: 500, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, aliases: ["sarektjakko"], blurb: "One of the highest peaks in Sweden, deep in the wilderness of Sarek National Park." },
+  { name: "Kaskasatjåkka", slug: "kaskasatjakka", lat: 67.9236, lon: 18.4200, summitM: 2076, prominenceM: 100, valleyM: 700, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, blurb: "A high glaciated peak of Swedish Lapland, rising near the great Kebnekaise." },
+  { name: "Helagsfjället", slug: "helagsfjallet", lat: 62.9219, lon: 12.4500, summitM: 1797, prominenceM: 807, valleyM: 700, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, aliases: ["helags"], blurb: "The highest mountain in Sweden south of the Arctic Circle, carrying the country's southernmost glacier." },
+  { name: "Åreskutan", slug: "areskutan", lat: 63.4258, lon: 13.1000, summitM: 1420, prominenceM: 800, valleyM: 380, range: "Scandinavian Mountains", country: "Sweden", countryCode: "SE", continent: "Europe", tier: 1, blurb: "The mountain above the resort of Åre, one of Sweden's most popular ski destinations." },
 
   // ---- Finland ----
   { name: "Saana", slug: "saana", lat: 69.0417, lon: 20.8500, summitM: 1029, prominenceM: 550, valleyM: 480, range: "Scandinavian Mountains", country: "Finland", countryCode: "FI", continent: "Europe", tier: 1 },
