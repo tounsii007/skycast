@@ -14,7 +14,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   { name: "Mount Mansfield", slug: "mount-mansfield", lat: 44.5438, lon: -72.8143, summitM: 1339, prominenceM: 1150, valleyM: 300, range: "Green Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest peak of Vermont, its long ridge forming a human profile above the Green Mountains." },
   { name: "Camels Hump", slug: "camels-hump", lat: 44.3197, lon: -72.8870, summitM: 1244, prominenceM: 600, valleyM: 300, range: "Green Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Greylock", slug: "mount-greylock", lat: 42.6376, lon: -73.1665, summitM: 1063, prominenceM: 800, valleyM: 200, range: "Berkshires", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
-  { name: "Brasstown Bald", slug: "brasstown-bald", lat: 34.8741, lon: -83.8110, summitM: 1458, prominenceM: 900, valleyM: 500, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Brasstown Bald", slug: "brasstown-bald", lat: 34.8741, lon: -83.8110, summitM: 1458, prominenceM: 900, valleyM: 500, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest point in Georgia, its lookout tower opening a view across four states from the Blue Ridge." },
 
   // ---- Utah & Great Basin ----
   { name: "Mount Timpanogos", slug: "mount-timpanogos", lat: 40.3908, lon: -111.6461, summitM: 3582, prominenceM: 1745, valleyM: 1400, range: "Wasatch Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "A beloved landmark of the Wasatch above Utah Valley, second only to Mount Nebo in the range." },
@@ -24,7 +24,7 @@ export const MOUNTAINS_US2: Mountain[] = [
 
   // ---- More Colorado 14ers ----
   { name: "Mount Evans", slug: "mount-evans", lat: 39.5883, lon: -105.6438, summitM: 4348, prominenceM: 750, valleyM: 2400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["mount-blue-sky"] },
-  { name: "Quandary Peak", slug: "quandary-peak", lat: 39.3972, lon: -106.1060, summitM: 4350, prominenceM: 800, valleyM: 3000, range: "Tenmile Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Quandary Peak", slug: "quandary-peak", lat: 39.3972, lon: -106.1060, summitM: 4350, prominenceM: 800, valleyM: 3000, range: "Tenmile Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A popular Colorado fourteener near Breckenridge, its slopes home to bands of mountain goats." },
   { name: "Mount Bierstadt", slug: "mount-bierstadt", lat: 39.5828, lon: -105.6690, summitM: 4287, prominenceM: 300, valleyM: 3400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
 
   // ---- Desert Southwest ----
@@ -36,10 +36,10 @@ export const MOUNTAINS_US2: Mountain[] = [
   // ---- Oregon Cascade volcanoes ----
   { name: "Mount McLoughlin", slug: "mount-mcloughlin", lat: 42.4453, lon: -122.3150, summitM: 2894, prominenceM: 1200, valleyM: 1400, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A symmetrical volcanic cone over the Klamath Basin, the highest peak between Mount Shasta and the Three Sisters." },
   { name: "Mount Thielsen", slug: "mount-thielsen", lat: 43.1519, lon: -122.0660, summitM: 2799, prominenceM: 1100, valleyM: 1500, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The Lightning Rod of the Cascades, a spiky eroded volcano near Crater Lake often struck by summer storms." },
-  { name: "Mount Bachelor", slug: "mount-bachelor", lat: 43.9792, lon: -121.6880, summitM: 2764, prominenceM: 900, valleyM: 1900, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Bachelor", slug: "mount-bachelor", lat: 43.9792, lon: -121.6880, summitM: 2764, prominenceM: 900, valleyM: 1900, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A stratovolcano and celebrated ski mountain rising above the pine forests near Bend, Oregon." },
 
   // ---- National-park icons & Hawaii ----
   { name: "Devils Tower", slug: "devils-tower", lat: 44.5902, lon: -104.7146, summitM: 1558, prominenceM: 265, valleyM: 1280, range: "Black Hills", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "A colossal fluted rock tower rising from the plains of Wyoming, America's first national monument." },
   { name: "Enchanted Rock", slug: "enchanted-rock", lat: 30.5064, lon: -98.8190, summitM: 579, prominenceM: 130, valleyM: 400, range: "Llano Uplift", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
-  { name: "Hualālai", slug: "hualalai", lat: 19.6920, lon: -155.8700, summitM: 2521, prominenceM: 900, valleyM: 0, range: "Island of Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["hualalai-volcano"] },
+  { name: "Hualālai", slug: "hualalai", lat: 19.6920, lon: -155.8700, summitM: 2521, prominenceM: 900, valleyM: 0, range: "Island of Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["hualalai-volcano"], blurb: "The third and westernmost volcano of the Big Island, its long slopes overlooking the Kona coast." },
 ];

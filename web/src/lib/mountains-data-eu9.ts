@@ -29,13 +29,13 @@ export const MOUNTAINS_EU9: Mountain[] = [
   // ---- France — Alps ----
   { name: "Aiguille de Bionnassay", slug: "aiguille-de-bionnassay", lat: 45.8378, lon: 6.8189, summitM: 4052, prominenceM: 150, valleyM: 1000, range: "Mont Blanc Massif", country: "France", countryCode: "FR", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
   { name: "Mont Pourri", slug: "mont-pourri", lat: 45.5289, lon: 6.9628, summitM: 3779, prominenceM: 1015, valleyM: 1000, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A heavily glaciated giant of the Vanoise, the second-highest of the massif above the Tarentaise." },
-  { name: "Dent Parrachée", slug: "dent-parrachee", lat: 45.2400, lon: 6.7300, summitM: 3697, prominenceM: 850, valleyM: 1300, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Dent Parrachée", slug: "dent-parrachee", lat: 45.2400, lon: 6.7300, summitM: 3697, prominenceM: 850, valleyM: 1300, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A prominent tooth of the Vanoise above Aussois, standing guard over the Maurienne valley." },
   { name: "La Grande Motte", slug: "la-grande-motte", lat: 45.4536, lon: 6.9300, summitM: 3653, prominenceM: 450, valleyM: 1550, range: "Vanoise", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
 
   // ---- France — Pyrenees ----
   { name: "Pic Long", slug: "pic-long", lat: 42.7833, lon: 0.1330, summitM: 3192, prominenceM: 743, valleyM: 1200, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
   { name: "Néouvielle", slug: "neouvielle", lat: 42.8342, lon: 0.1206, summitM: 3091, prominenceM: 361, valleyM: 1200, range: "Pyrenees", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["pic-de-neouvielle"] },
-  { name: "Puigmal", slug: "puigmal", lat: 42.3831, lon: 2.1200, summitM: 2910, prominenceM: 916, valleyM: 1500, range: "Pyrenees", country: "France", countryCode: "FR", alsoCountryCodes: ["ES"], continent: "Europe", tier: 1 },
+  { name: "Puigmal", slug: "puigmal", lat: 42.3831, lon: 2.1200, summitM: 2910, prominenceM: 916, valleyM: 1500, range: "Pyrenees", country: "France", countryCode: "FR", alsoCountryCodes: ["ES"], continent: "Europe", tier: 1, blurb: "A high summit of the eastern Pyrenees on the Franco-Spanish border, its ski slopes looking down on the Cerdanya." },
 
   // ---- France — Massif Central (volcanoes) ----
   { name: "Puy de Sancy", slug: "puy-de-sancy", lat: 45.5289, lon: 2.8144, summitM: 1885, prominenceM: 1327, valleyM: 900, range: "Massif Central", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["sancy"], blurb: "The highest peak of the Massif Central, an old volcano from which the river Dordogne springs." },
