@@ -361,7 +361,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)}°C`;
     if (variant === "tomorrow") {
       const d = fc.daily[1];
-      vH1 = vt.h1.tomorrow(cityLoc);
+      vH1 = vt.h1.tomorrow(cityLabel);
       if (d) {
         vLead = vt.tomorrowLead(cityLoc, countryLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
         vDays = [d];
@@ -371,7 +371,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
         return wd === 6 || wd === 0;
       }).slice(0, 2);
-      vH1 = vt.h1.weekend(cityLoc);
+      vH1 = vt.h1.weekend(cityLabel);
       if (we.length) {
         const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join("; ");
         vLead = vt.weekendLead(cityLoc, countryLoc, days);
@@ -380,10 +380,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     } else if (variant === "14-days") {
       const lo = Math.min(...fc.daily.map((d) => d.tempMin));
       const hi = Math.max(...fc.daily.map((d) => d.tempMax));
-      vH1 = vt.h1["14-days"](cityLoc);
+      vH1 = vt.h1["14-days"](cityLabel);
       vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
     } else if (variant === "hourly") {
-      vH1 = vt.h1.hourly(cityLoc);
+      vH1 = vt.h1.hourly(cityLabel);
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
     }
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
@@ -635,7 +635,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </nav>
 
         <header>
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </header>
 
@@ -904,7 +904,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
