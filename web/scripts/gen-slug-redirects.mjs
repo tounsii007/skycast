@@ -50,6 +50,12 @@ function fromDb() {
        WHERE COALESCE(p.population, 0) >= ${MIN_POP}
           OR EXISTS (SELECT 1 FROM regions g
                       WHERE g.country_code = r.country_code AND g.slug = r.new_slug)
+          -- A bare numeric old_slug (/weather/tunisia/10002024787) is a raw store ID that
+          -- leaked into a URL. It was never a name, nobody will ever type it again, and the
+          -- only thing it can do is 404 — so it earns its redirect whatever the place's
+          -- population. Without this the population gate silently dropped 61 live-verified
+          -- Tunisian redirects the moment the map was regenerated.
+          OR r.old_slug ~ '^[0-9]+$'
        ORDER BY r.country_code, r.old_slug`],
     { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 28 });
 }
