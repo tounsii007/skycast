@@ -25,7 +25,7 @@ export const MOUNTAINS_ANDES2: Mountain[] = [
 
   // ---- Cordillera Vilcabamba (Machu Picchu) ----
   { name: "Salcantay", slug: "salcantay", lat: -13.3336, lon: -72.5450, summitM: 6271, prominenceM: 2541, valleyM: 3900, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 2, aliases: ["salkantay"], blurb: "The sacred snow peak of the Vilcabamba, presiding over the trekking route to Machu Picchu." },
-  { name: "Pumasillo", slug: "pumasillo", lat: -13.2500, lon: -72.7000, summitM: 5991, prominenceM: 1400, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Pumasillo", slug: "pumasillo", lat: -13.2500, lon: -72.7000, summitM: 5991, prominenceM: 1400, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "The highest peak of the Cordillera Vilcabamba, a fanged ice summit not far from Machu Picchu." },
   { name: "Sacsarayoc", slug: "sacsarayoc", lat: -13.3000, lon: -72.6500, summitM: 5990, prominenceM: 900, valleyM: 3500, range: "Cordillera Vilcabamba", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
 
   // ---- The volcanoes of Arequipa ----
@@ -33,8 +33,8 @@ export const MOUNTAINS_ANDES2: Mountain[] = [
   { name: "Ampato", slug: "ampato", lat: -15.8200, lon: -71.8600, summitM: 6288, prominenceM: 1900, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "The Peruvian volcano where the frozen Inca girl known as Juanita, the Ice Maiden, was found near its summit." },
   { name: "Chachani", slug: "chachani", lat: -16.1900, lon: -71.5300, summitM: 6057, prominenceM: 1900, valleyM: 2400, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "A towering volcano above Arequipa, counted among the most accessible six-thousanders in the world." },
   { name: "Sabancaya", slug: "sabancaya", lat: -15.7870, lon: -71.8570, summitM: 5976, prominenceM: 600, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
-  { name: "Hualca Hualca", slug: "hualca-hualca", lat: -15.7200, lon: -71.8700, summitM: 6025, prominenceM: 1300, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Hualca Hualca", slug: "hualca-hualca", lat: -15.7200, lon: -71.8700, summitM: 6025, prominenceM: 1300, valleyM: 4000, range: "Andes", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "A glaciated volcano above the Colca Canyon, its meltwaters long held sacred by the valley below." },
 
   // ---- Cordillera Central ----
-  { name: "Pariacaca", slug: "pariacaca", lat: -12.0500, lon: -75.9000, summitM: 5750, prominenceM: 1300, valleyM: 3800, range: "Cordillera Central", country: "Peru", countryCode: "PE", continent: "South America", tier: 1 },
+  { name: "Pariacaca", slug: "pariacaca", lat: -12.0500, lon: -75.9000, summitM: 5750, prominenceM: 1300, valleyM: 3800, range: "Cordillera Central", country: "Peru", countryCode: "PE", continent: "South America", tier: 1, blurb: "A sacred glaciated peak of the central Andes, revered as a mighty deity long before the Inca." },
 ];
