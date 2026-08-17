@@ -11,6 +11,7 @@ import { isForecastVariant, variantStrings, VARIANT_MIN_POP, type ForecastVarian
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 
@@ -82,7 +83,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
     const t = seoDict("en");
-    const title = t.metaTitle(r.city.name);
+    // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
+    // results in one SERP are indistinguishable, and to a crawler they read as duplicates.
+    const label = cityLabelWithRegion(r.city.name, r.city, "en");
+    const title = t.metaTitle(label);
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
     const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
