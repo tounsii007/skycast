@@ -34,6 +34,6 @@ export const MOUNTAINS_AFR1: Mountain[] = [
 
   // ---- The Drakensberg ----
   { name: "Mafadi", slug: "mafadi", lat: -29.2000, lon: 29.3600, summitM: 3450, prominenceM: 1100, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 2, nationalPeak: true, blurb: "South Africa's highest point, tucked along the great basalt escarpment of the Drakensberg." },
-  { name: "Injasuti", slug: "injasuti", lat: -29.1500, lon: 29.4500, summitM: 3459, prominenceM: 500, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1 },
-  { name: "Champagne Castle", slug: "champagne-castle", lat: -29.1700, lon: 29.3600, summitM: 3377, prominenceM: 400, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 1 },
+  { name: "Injasuti", slug: "injasuti", lat: -29.1500, lon: 29.4500, summitM: 3459, prominenceM: 500, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", continent: "Africa", tier: 1, blurb: "One of the highest peaks in South Africa, a remote basalt summit of the high Drakensberg near Mafadi." },
+  { name: "Champagne Castle", slug: "champagne-castle", lat: -29.1700, lon: 29.3600, summitM: 3377, prominenceM: 400, valleyM: 1400, range: "Drakensberg", country: "South Africa", countryCode: "ZA", alsoCountryCodes: ["LS"], continent: "Africa", tier: 1, blurb: "The second-highest peak in South Africa, on the great escarpment bordering Lesotho." },
 ];
