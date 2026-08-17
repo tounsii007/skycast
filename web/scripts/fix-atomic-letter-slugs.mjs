@@ -56,6 +56,16 @@ const MIN_POP = +(process.argv.find((a) => a.startsWith("--min-pop="))?.split("=
  * canonical URL. Skipping those keeps the migration lossless; they need a manual decision.
  */
 const WITH_COLLISIONS = process.argv.includes("--with-collisions");
+/**
+ * Put every slug recorded in places_slug_rewrite back the way it was, and leave.
+ *
+ * The forward run is only safe to attempt because it is undoable: the snapshot table holds
+ * (place_id, old_slug, new_slug) for every row it touched. Rollback restores the old slug and
+ * drops the 301 entries, but deliberately LEAVES the aliases in place — an alias only ever adds a
+ * way to reach a place, so keeping them means neither the old nor the new URL can 404 while
+ * search engines still hold a mix of both.
+ */
+const ROLLBACK = process.argv.includes("--rollback");
 
 /** Run SQL in the postgres container and return stdout. */
 function psql(sql, { file } = {}) {
@@ -98,6 +108,24 @@ psqlScript(`
     new_slug     text NOT NULL,
     rewritten_at timestamptz NOT NULL DEFAULT now()
   );`);
+
+if (ROLLBACK) {
+  const n = psql(`SELECT count(*) FROM places_slug_rewrite`).trim();
+  console.log(`Rollback: ${n} aufgezeichnete Umbenennungen`);
+  if (DRY) {
+    console.log("--dry-run: nichts zurückgesetzt.");
+  } else {
+    psqlScript(`
+BEGIN;
+UPDATE places p SET slug = r.old_slug FROM places_slug_rewrite r WHERE p.id = r.place_id;
+DELETE FROM slug_redirect s USING places_slug_rewrite r
+ WHERE s.old_slug = r.old_slug AND s.new_slug = r.new_slug;
+DELETE FROM places_slug_rewrite;
+COMMIT;`);
+    console.log("zurückgesetzt. Aliase bleiben bewusst bestehen (sie können nur zusätzlich auflösen).");
+  }
+  process.exit(0);
+}
 
 const raw = psql(
   `SELECT id, country_code, slug, replace(replace(name, E'\\t', ' '), E'\\n', ' ')
