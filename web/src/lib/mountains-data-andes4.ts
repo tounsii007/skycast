@@ -33,7 +33,7 @@ export const MOUNTAINS_ANDES4: Mountain[] = [
   // ---- Torres del Paine ----
   { name: "Cerro Paine Grande", slug: "cerro-paine-grande", lat: -51.0000, lon: -73.1000, summitM: 2884, prominenceM: 2408, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, blurb: "The snow-crowned high point of the Torres del Paine, presiding over Patagonia's most famous skyline." },
   { name: "Torres del Paine", slug: "torres-del-paine", lat: -50.9420, lon: -73.0000, summitM: 2500, prominenceM: 600, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, aliases: ["torre-central-paine"], blurb: "The three sheer granite towers that give Patagonia's most famous national park its name." },
-  { name: "Cuernos del Paine", slug: "cuernos-del-paine", lat: -50.9600, lon: -72.9800, summitM: 2600, prominenceM: 500, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 1 },
+  { name: "Cuernos del Paine", slug: "cuernos-del-paine", lat: -50.9600, lon: -72.9800, summitM: 2600, prominenceM: 500, valleyM: 50, range: "Cordillera del Paine", country: "Chile", countryCode: "CL", continent: "South America", tier: 1, blurb: "The Horns of Paine, the dark-capped granite emblem of the Torres del Paine national park." },
 
   // ---- Tierra del Fuego ----
   { name: "Monte Sarmiento", slug: "monte-sarmiento", lat: -54.4500, lon: -70.8300, summitM: 2246, prominenceM: 2145, valleyM: 5, range: "Cordillera Darwin", country: "Chile", countryCode: "CL", continent: "South America", tier: 2, blurb: "A dazzling ice pyramid in Tierra del Fuego, the peak that awed Darwin from the deck of the Beagle." },
