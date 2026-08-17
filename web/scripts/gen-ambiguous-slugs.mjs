@@ -88,16 +88,20 @@ for (const [key, rows] of groups) {
   // instead of distinguishing. Those need the level below, the district.
   if (new Set(distinct.map((d) => d.region)).size < distinct.length) sameRegion.push(key);
   keys.push(key);
-  // Only regions that resolve to a REACHABLE page: the three-level URL /weather/<country>/
-  // <region>/<slug> is built for shadowed twins, and a twin with no region has none. The most
-  // populous row owns the bare URL and is therefore the page doing the linking, not a target.
+  // EVERY row of the group, not just the runners-up: the reader has to get between these pages in
+  // both directions, and the most populous one is a destination as much as a starting point. Only
+  // rows that resolve to a reachable page are kept — a twin with no region has no three-level URL.
+  //
   // The region NAME travels with the slug: the slug builds the URL, but localizedRegion() looks
   // its table up by name ("North Rhine-Westphalia"), which a slug does not reconstruct.
+  //
+  // The primary is flagged rather than inferred from position: if it happens to carry no region
+  // it drops out of this list entirely, and then "first entry" would silently mean the wrong row.
   const seen = new Set();
-  const pairs = distinct.slice(1)
+  const pairs = distinct
+    .map((d, i) => ({ ...d, primary: i === 0 }))
     .filter((d) => d.region && d.regionName && !seen.has(d.region) && seen.add(d.region))
-    .map((d) => [d.region, d.regionName])
-    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    .map((d) => [d.region, d.regionName, d.primary]);
   if (pairs.length) twins.push([key, pairs]);
 }
 keys.sort();
@@ -129,8 +133,10 @@ ${sameRegion.map((k) => `  "${k}",`).join("\n")}
 // a visitor who wanted Hesse's Friedberg lands on Bavaria's and needs a way across. Only
 // regions are stored — the twins share the name by definition — and only reachable ones, i.e.
 // a twin that carries a region and therefore owns a /weather/<country>/<region>/<slug> page.
-export const AMBIGUOUS_TWINS: ReadonlyMap<string, readonly (readonly [string, string])[]> = new Map([
-${twins.map(([k, rs]) => `  ["${k}", [${rs.map(([sl, nm]) => `["${sl}", "${nm.replace(/"/g, '\\"')}"]`).join(", ")}]],`).join("\n")}
+// The third field marks the most populous row — the one holding the BARE URL, so the link back
+// to it is built without a region segment.
+export const AMBIGUOUS_TWINS: ReadonlyMap<string, readonly (readonly [string, string, boolean])[]> = new Map([
+${twins.map(([k, rs]) => `  ["${k}", [${rs.map(([sl, nm, pr]) => `["${sl}", "${nm.replace(/"/g, '\\"')}", ${pr}]`).join(", ")}]],`).join("\n")}
 ]);
 `, "utf8");
 console.log(`${keys.length} mehrdeutige Slugs (${sameRegion.length} im selben Bundesland, ${twins.length} mit verlinkbarem Zwilling) -> src/generated/ambiguous-slugs.ts  (${dropped} als Doppel-Datensatz verworfen)`);

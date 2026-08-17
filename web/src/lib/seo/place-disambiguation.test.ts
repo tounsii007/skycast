@@ -42,9 +42,17 @@ describe("sameNameTwins", () => {
   });
 
   it("never links a page to itself", () => {
-    // Rendered on Hesse's own page, the only twin entry IS this page — so nothing is emitted.
-    const hesse = city({ region: "hesse", regionName: "Hesse" });
-    expect(sameNameTwins(hesse, "de", "/de")).toEqual([]);
+    const bavaria = city({});
+    expect(sameNameTwins(bavaria, "de", "/de").some((t) => t.href.includes("/bavaria/"))).toBe(false);
+  });
+
+  it("links BACK from the twin, and to the bare URL the primary actually owns", () => {
+    // Hesse's page must reach Bavaria's — and Bavaria's canonical is the two-level URL, so
+    // pointing at /germany/bavaria/friedberg would link a page that redirects away.
+    const hesse = city({ region: "hesse", regionName: "Hesse", pop: 27484 });
+    expect(sameNameTwins(hesse, "de", "/de")).toEqual([
+      { href: "/de/weather/germany/friedberg", label: "Friedberg (Bayern)" },
+    ]);
   });
 
   it("returns nothing for a unique name", () => {

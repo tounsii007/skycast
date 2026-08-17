@@ -67,8 +67,12 @@ export function sameNameTwins(
   const cs = countrySlug(city.countryCode);
   return regions
     .filter(([regionSlug]) => regionSlug !== city.region)
-    .map(([regionSlug, regionName]) => ({
-      href: `${langPrefix}/weather/${cs}/${regionSlug}/${slug}`,
+    .map(([regionSlug, regionName, primary]) => ({
+      // The most populous twin holds the BARE URL — its region-qualified form is not the page
+      // Google was given, so linking it there would point at a canonical that redirects away.
+      href: primary
+        ? `${langPrefix}/weather/${cs}/${slug}`
+        : `${langPrefix}/weather/${cs}/${regionSlug}/${slug}`,
       // The region name is the whole point of the link, so it is localized like the heading is.
       label: `${city.name} (${localizedRegion(regionName, lang) || regionName})`,
     }));
