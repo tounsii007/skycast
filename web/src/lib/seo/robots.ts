@@ -56,9 +56,24 @@ const GENERIC_DISTRICT_SLUGS = new Set([
   "centre-ville", "vieille-ville", "centro-storico", "ciudad-vieja",
 ]);
 
+/**
+ * The NUMBERED half of the same problem: "Sector 3" (Bucharest, 385,439), "15e Arrondissement"
+ * (Paris, 227,746), "Stadtbezirk 3". A bare ordinal names no place — and it is not even unique,
+ * since Paris and Marseille both have a 13e Arrondissement, filed here as two rows with the
+ * identical name. Measured: 62 such rows above the index floor, 40 of them above 50k.
+ *
+ * The store also carries the QUALIFIED form of the very same districts — "Paris 13e
+ * Arrondissement" — which is a real query people type and stays indexable. That is exactly why
+ * the pattern is anchored at both ends: a city qualifier anywhere in the slug fails the match,
+ * so gating the bare form drops a meaningless near-duplicate rather than the page people want.
+ */
+const BARE_DISTRICT_RE =
+  /^(?:\d+(?:e|er|a|o)?-)?(?:arrondissement|stadtbezirk|bezirk|ortsbezirk|municipio|distrito|distrikt|sector|district|circoscrizione|quartier)(?:-\d+)?$/;
+
 /** A positional district label rather than a place name — see GENERIC_DISTRICT_SLUGS. */
 export function isGenericDistrictName(city: { slug?: string; featureCode?: string }): boolean {
-  return city.featureCode === "PPLX" && !!city.slug && GENERIC_DISTRICT_SLUGS.has(city.slug);
+  if (city.featureCode !== "PPLX" || !city.slug) return false;
+  return GENERIC_DISTRICT_SLUGS.has(city.slug) || BARE_DISTRICT_RE.test(city.slug);
 }
 
 export function cityIndexRobots(

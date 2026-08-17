@@ -139,4 +139,25 @@ describe("generic district labels are not places", () => {
     // so the second case is checked above that floor.
     expect(cityIndexRobots(d({ slug: "bayswater", pop: 80000 }))).toBeUndefined();
   });
+  it("noindexes a BARE ordinal district — it names no place and is not even unique", () => {
+    // Bucharest's Sector 3 holds 385,439 people; the page would be titled "Weather in Sector 3".
+    expect(cityIndexRobots(d({ slug: "sector-3", pop: 385439 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "15e-arrondissement", pop: 227746 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "stadtbezirk-3", pop: 122547 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "circoscrizione", pop: 60000 }))).toEqual({ index: false, follow: true });
+  });
+
+  it("keeps the QUALIFIED form of the same district — that one is a real query", () => {
+    // The store holds both "13e Arrondissement" and "Paris 13e Arrondissement"; only the bare
+    // one is dropped, so the page people actually search for survives the gate.
+    expect(cityIndexRobots(d({ slug: "paris-13e-arrondissement", pop: 177833 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "marseille-13e-arrondissement", pop: 92261 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "sector-3-bucuresti", pop: 385439 }))).toBeUndefined();
+  });
+
+  it("does not catch real places whose name merely starts that way", () => {
+    // District Heights (MD) and Districtville are settlements, not positional labels.
+    expect(cityIndexRobots(d({ slug: "district-heights", pop: 60000 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "sectorul-agricol-ilfov", pop: 60000 }))).toBeUndefined();
+  });
 });
