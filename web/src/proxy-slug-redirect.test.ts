@@ -78,4 +78,25 @@ describe("proxy — renamed place slugs", () => {
       expect(key.split("/")[1], key).not.toBe(to);
     }
   });
+
+  it("never chains — a target must not itself be a redirect source", () => {
+    // A -> B where B -> C costs the crawler a second hop and dilutes what the 301 passes on.
+    // It happens naturally when a place is renamed twice (the loader's slug rule changing again),
+    // so the generator must always resolve to the FINAL slug, not the intermediate one.
+    const chained: string[] = [];
+    for (const [key, to] of SLUG_REDIRECTS) {
+      const country = key.split("/")[0];
+      if (SLUG_REDIRECTS.has(`${country}/${to}`)) chained.push(`${key} -> ${to} -> ${SLUG_REDIRECTS.get(`${country}/${to}`)}`);
+    }
+    expect(chained, "Ketten-Redirects (Ziel ist selbst eine Quelle): " + chained.join(" | ")).toEqual([]);
+  });
+
+  it("keys are well-formed: exactly <country>/<slug>, both non-empty", () => {
+    for (const key of SLUG_REDIRECTS.keys()) {
+      const segs = key.split("/");
+      expect(segs.length, key).toBe(2);
+      expect(segs[0].length, key).toBeGreaterThan(0);
+      expect(segs[1].length, key).toBeGreaterThan(0);
+    }
+  });
 });
