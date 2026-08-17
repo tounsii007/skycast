@@ -34,6 +34,6 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Drum", slug: "mount-drum", lat: 62.1160, lon: -144.6390, summitM: 3661, prominenceM: 2200, valleyM: 500, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The westernmost of the great Wrangell volcanoes, a broad Alaskan cone seen from far across the plains." },
 
   // ---- Hawaii & Cascades ----
-  { name: "Kilauea", slug: "kilauea", lat: 19.4210, lon: -155.2870, summitM: 1247, prominenceM: 60, valleyM: 5, range: "Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["kilauea-volcano"] },
+  { name: "Kilauea", slug: "kilauea", lat: 19.4210, lon: -155.2870, summitM: 1247, prominenceM: 60, valleyM: 5, range: "Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["kilauea-volcano"], blurb: "One of the world's most active volcanoes, home of the goddess Pele on the island of Hawaii." },
   { name: "Mount Baker", slug: "mount-baker-washington", lat: 48.7770, lon: -121.8140, summitM: 3286, prominenceM: 2700, valleyM: 300, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["koma-kulshan"], blurb: "A glacier-heavy Cascade volcano near the Canadian border, holder of world snowfall records." },
 ];

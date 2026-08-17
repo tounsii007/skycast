@@ -40,6 +40,6 @@ export const MOUNTAINS_US2: Mountain[] = [
 
   // ---- National-park icons & Hawaii ----
   { name: "Devils Tower", slug: "devils-tower", lat: 44.5902, lon: -104.7146, summitM: 1558, prominenceM: 265, valleyM: 1280, range: "Black Hills", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "A colossal fluted rock tower rising from the plains of Wyoming, America's first national monument." },
-  { name: "Enchanted Rock", slug: "enchanted-rock", lat: 30.5064, lon: -98.8190, summitM: 579, prominenceM: 130, valleyM: 400, range: "Llano Uplift", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Enchanted Rock", slug: "enchanted-rock", lat: 30.5064, lon: -98.8190, summitM: 579, prominenceM: 130, valleyM: 400, range: "Llano Uplift", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A vast pink granite dome of the Texas Hill Country, long held sacred and beloved by climbers." },
   { name: "Hualālai", slug: "hualalai", lat: 19.6920, lon: -155.8700, summitM: 2521, prominenceM: 900, valleyM: 0, range: "Island of Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["hualalai-volcano"], blurb: "The third and westernmost volcano of the Big Island, its long slopes overlooking the Kona coast." },
 ];

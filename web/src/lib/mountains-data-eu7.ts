@@ -20,12 +20,12 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Weissmies", slug: "weissmies", lat: 46.1275, lon: 8.0103, summitM: 4017, prominenceM: 1183, valleyM: 1400, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "A glaciated four-thousander above the Saas valley, long a favourite for climbers tackling their first 4000-metre peak." },
 
   // ---- France (Mont Blanc Massif) ----
-  { name: "Mont Blanc du Tacul", slug: "mont-blanc-du-tacul", lat: 45.8564, lon: 6.8878, summitM: 4248, prominenceM: 118, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Mont Blanc du Tacul", slug: "mont-blanc-du-tacul", lat: 45.8564, lon: 6.8878, summitM: 4248, prominenceM: 118, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "A granite-and-ice satellite of Mont Blanc, the first great step on the classic route from the Aiguille du Midi." },
   { name: "Aiguille du Dru", slug: "aiguille-du-dru", lat: 45.9319, lon: 6.9497, summitM: 3754, prominenceM: 250, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["les-drus"], blurb: "A dramatic granite needle above Chamonix, its sheer faces a proving ground of hard alpine rock." },
 
   // ---- Italy (Ortler & Dolomites) ----
   { name: "Gran Zebrù", slug: "gran-zebru", lat: 46.4808, lon: 10.5411, summitM: 3851, prominenceM: 700, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["konigspitze"], blurb: "Known as the Konigspitze, an elegant ice pyramid of the Ortler Alps within the Stelvio National Park." },
-  { name: "Sass Pordoi", slug: "sass-pordoi", lat: 46.4967, lon: 11.8161, summitM: 2950, valleyM: 2200, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1 },
+  { name: "Sass Pordoi", slug: "sass-pordoi", lat: 46.4967, lon: 11.8161, summitM: 2950, valleyM: 2200, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The terrace of the Dolomites, a plateau of the Sella group reached by cable car from the Pordoi pass." },
 
   // ---- Austria (Stubai Alps) ----
   { name: "Zuckerhütl", slug: "zuckerhutl", lat: 46.9744, lon: 11.1481, summitM: 3507, prominenceM: 1258, valleyM: 1000, range: "Stubai Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["zuckerhuetl"] },
