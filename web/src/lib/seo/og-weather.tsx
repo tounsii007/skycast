@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { ReactElement } from "react";
 import { OG_KINDS, type OgKind } from "./og-kind";
 import { ogIcon } from "./og-icon";
+import { ogMotif } from "./og-motif";
 import { brandIconElement } from "./brand-icon";
 
 // Shared renderer for the DYNAMIC per-city social cards used by the weather routes'
@@ -24,6 +25,11 @@ import { brandIconElement } from "./brand-icon";
 //     sees several of our cards in one feed recognises the second one.
 // Sub-30 px text is decoration at thumbnail size and is treated as such: the chip row carries the
 // page's own subject labels, never anything a reader must read to understand the card.
+//
+// DEPTH comes only from gradients and hairlines: Satori has no blur filter, so every "glow" here
+// is a radial-gradient and every edge highlight a 1–2 px div. `weatherOgCard` returns the element
+// (rather than only the finished PNG) so a review sheet can render several cards side by side at
+// thumbnail scale — which is how this layout was judged.
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
@@ -43,15 +49,17 @@ export function ogSafe(s: string, fallback = ""): string {
 }
 
 // Long place names (e.g. "Nizhny Novgorod", CJK strings) must not overflow the left column —
-// step the headline size down as the name grows. Sized against the 640 px text column, not the
-// full card, because the emblem owns the right half.
+// step the headline size down as the name grows. Sized against the 680 px text column, not the
+// full card, because the emblem owns the right half. Two lines are allowed (lineHeight 0.98), so
+// the step-down stays gentle: "Nizhny Novgorod" reads far better at 104 px over two lines than
+// at 60 px on one.
 function headlineSize(name: string): number {
   const n = name.length;
-  if (n <= 9) return 118;
-  if (n <= 14) return 96;
-  if (n <= 20) return 78;
-  if (n <= 30) return 60;
-  return 48;
+  if (n <= 10) return 122;
+  if (n <= 16) return 104;
+  if (n <= 24) return 84;
+  if (n <= 34) return 66;
+  return 52;
 }
 
 // ── Country flag ─────────────────────────────────────────────────────────────────────────────
@@ -79,38 +87,30 @@ function flagDataUri(cc: string): string | null {
   return uri;
 }
 
-/** Faint map-graticule lines — texture that reads as "a map" at full size and as a subtle
- *  vignette in a thumbnail, at a cost of eleven divs. */
+/** Faint map graticule — texture that reads as "a map" at full size and as a subtle vignette in a
+ *  thumbnail. Every third line is brighter, the way a real graticule marks its major parallels. */
 function graticule(accent: string): ReactElement[] {
   const lines: ReactElement[] = [];
-  for (let i = 1; i <= 7; i++) {
+  for (let i = 1; i <= 9; i++) {
     lines.push(
       <div
         key={`v${i}`}
-        style={{ position: "absolute", left: i * 150, top: 0, width: 1, height: 630, display: "flex", backgroundColor: accent, opacity: 0.05 }}
+        style={{ position: "absolute", left: i * 120, top: 0, width: 1, height: 630, display: "flex", backgroundColor: accent, opacity: i % 3 === 0 ? 0.08 : 0.035 }}
       />,
     );
   }
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 6; i++) {
     lines.push(
       <div
         key={`h${i}`}
-        style={{ position: "absolute", left: 0, top: i * 126, width: 1200, height: 1, display: "flex", backgroundColor: accent, opacity: 0.05 }}
+        style={{ position: "absolute", left: 0, top: i * 90, width: 1200, height: 1, display: "flex", backgroundColor: accent, opacity: i % 3 === 0 ? 0.08 : 0.035 }}
       />,
     );
   }
   return lines;
 }
 
-export function renderWeatherOg({
-  cityName,
-  country,
-  eyebrow,
-  subtitle,
-  kind = "weather",
-  countryCode,
-  chips = [],
-}: {
+export interface WeatherOgCardProps {
   cityName: string;
   country: string;
   /** Small kicker above the place name, e.g. "Rain nowcast" — already localized by the caller. */
@@ -123,7 +123,18 @@ export function renderWeatherOg({
   countryCode?: string;
   /** Up to three short subject labels for this page type, already localized. */
   chips?: string[];
-}): ImageResponse {
+}
+
+/** The card as an element. `renderWeatherOg` turns it into the PNG; the review sheet scales it. */
+export function weatherOgCard({
+  cityName,
+  country,
+  eyebrow,
+  subtitle,
+  kind = "weather",
+  countryCode,
+  chips = [],
+}: WeatherOgCardProps): ReactElement {
   // Sanitize every text field up front so an Arabic/Hebrew value can never reach Satori.
   const safeCity = ogSafe(cityName, "Weathervio");
   const safeCountry = ogSafe(country);
@@ -135,169 +146,177 @@ export function renderWeatherOg({
   const flag = countryCode ? flagDataUri(countryCode) : null;
   // On a COUNTRY card the place name already is the country, so the flag stands alone in that
   // row — at the small "beside the country name" size it would read as a stray pixel block.
-  const flagW = safeCountry ? 60 : 88;
-  const flagH = safeCountry ? 42 : 62;
+  const flagW = safeCountry ? 60 : 92;
+  const flagH = safeCountry ? 42 : 64;
 
-  const res = new ImageResponse(
-    (
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "76px 76px 72px",
+        position: "relative",
+        backgroundColor: "#05080f",
+        fontFamily: "sans-serif",
+        color: "#e6edf7",
+      }}
+    >
+      {/* ── Ground: two accent blooms, a diagonal light sweep and a bottom vignette, each its own
+             layer so the strongest light sits opposite the headline. ── */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: `radial-gradient(760px 520px at 88% -6%, ${accent}33, transparent 68%)` }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: `radial-gradient(680px 460px at -4% 106%, ${accent2}2b, transparent 66%)` }} />
+      {ogMotif(spec.icon, accent, accent2)}
+      {graticule(accent)}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: "linear-gradient(118deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 38%)" }} />
+      <div style={{ position: "absolute", left: 0, top: 330, width: 1200, height: 300, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(3,6,12,0) 0%, rgba(3,6,12,0.72) 100%)" }} />
+      {/* SCRIMS — the motif is decoration and must never cost legibility. A soft scrim over the
+          left column keeps the place name on quiet ground whatever the motif does behind it, and a
+          second one seats the brand lockup: without them the haze bands ran straight through the
+          wordmark and the ray fan crossed the country line. */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 800, height: 630, display: "flex", backgroundImage: "linear-gradient(90deg, rgba(5,8,15,0.93) 0%, rgba(5,8,15,0.66) 46%, rgba(5,8,15,0) 100%)" }} />
+      <div style={{ position: "absolute", left: 760, top: 380, width: 440, height: 250, display: "flex", backgroundImage: "radial-gradient(400px 230px at 80% 84%, rgba(4,7,13,0.99) 0%, rgba(4,7,13,0.78) 46%, rgba(4,7,13,0) 74%)" }} />
+
+      {/* Fixed brand signature: the same accent rule on every card, whatever the crop, with a soft
+          bleed under it so it reads as light rather than as a sticker. */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 8, display: "flex", backgroundImage: `linear-gradient(90deg, ${accent}, ${accent2})` }} />
+      <div style={{ position: "absolute", left: 0, top: 8, width: 1200, height: 26, display: "flex", backgroundImage: `linear-gradient(180deg, ${accent}22, transparent 100%)` }} />
+
+      {/* ── Emblem: an outer ring, a glass disc and the page type's pictogram. ── */}
+      <div style={{ position: "absolute", left: 690, top: 75, width: 480, height: 480, display: "flex", backgroundImage: `radial-gradient(circle at 50% 50%, ${accent}26 0%, ${accent}0d 42%, rgba(0,0,0,0) 66%)` }} />
+      <div style={{ position: "absolute", left: 762, top: 147, width: 336, height: 336, display: "flex", borderRadius: 168, border: `1px solid ${accent}29` }} />
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          position: "absolute",
+          left: 794,
+          top: 179,
+          width: 272,
+          height: 272,
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          padding: "72px 76px",
-          position: "relative",
-          backgroundColor: "#060914",
-          backgroundImage: `radial-gradient(1000px 640px at 84% 4%, ${accent}2e, transparent 62%), radial-gradient(860px 560px at 2% 108%, ${accent2}26, transparent 60%)`,
-          fontFamily: "sans-serif",
-          color: "#e6edf7",
+          borderRadius: 136,
+          border: `1px solid ${accent}5c`,
+          backgroundImage: `radial-gradient(circle at 50% 20%, rgba(255,255,255,0.10) 0%, ${accent}2e 46%, rgba(255,255,255,0.02) 76%)`,
         }}
       >
-        {graticule(accent)}
+        {ogIcon(spec.icon, 148, accent, accent2)}
+      </div>
+      {/* top edge highlight — the one cue that makes a flat circle read as glass */}
+      <div style={{ position: "absolute", left: 852, top: 180, width: 156, height: 2, display: "flex", borderRadius: 1, backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.42), rgba(255,255,255,0))" }} />
 
-        {/* Fixed brand signature: the same accent rule sits on every card, whatever the crop. */}
+      {/* ── Left column: kicker, place, rule, country, chips ── */}
+      <div style={{ display: "flex", flexDirection: "column", width: 680 }}>
         <div
           style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: 1200,
-            height: 10,
-            display: "flex",
-            backgroundImage: `linear-gradient(90deg, ${accent}, ${accent2})`,
-          }}
-        />
-
-        {/* Emblem — the page type, legible at any thumbnail size, filling what used to be
-            600 px of empty background. */}
-        <div
-          style={{
-            position: "absolute",
-            left: 790,
-            top: 168,
-            width: 300,
-            height: 300,
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
-            borderRadius: 150,
-            border: `2px solid ${accent}33`,
-            backgroundImage: `radial-gradient(circle at 50% 45%, ${accent}24 0%, ${accent}0a 55%, rgba(0,0,0,0) 72%)`,
+            alignSelf: "flex-start",
+            gap: 13,
+            padding: "11px 24px 11px 16px",
+            borderRadius: 999,
+            backgroundImage: `linear-gradient(120deg, ${accent}2b, ${accent}12)`,
+            border: `1px solid ${accent}4d`,
+            fontSize: 27,
+            letterSpacing: "3px",
+            textTransform: "uppercase",
+            color: accent,
           }}
         >
-          {ogIcon(spec.icon, 156, accent, accent2)}
+          {ogIcon(spec.icon, 32, accent, accent2)}
+          {safeEyebrow}
         </div>
 
-        {/* ── Left column: kicker, place, country, chips ── */}
-        <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              alignSelf: "flex-start",
-              gap: 14,
-              padding: "12px 26px 12px 18px",
-              borderRadius: 999,
-              backgroundColor: `${accent}1f`,
-              border: `1px solid ${accent}59`,
-              fontSize: 28,
-              letterSpacing: "3px",
-              textTransform: "uppercase",
-              color: accent,
-            }}
-          >
-            {ogIcon(spec.icon, 34, accent, accent2)}
-            {safeEyebrow}
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              marginTop: 30,
-              fontSize: headlineSize(safeCity),
-              fontWeight: 700,
-              letterSpacing: "-2px",
-              lineHeight: 1.02,
-              color: "#ffffff",
-            }}
-          >
-            {safeCity}
-          </div>
-
-          {safeCountry || flag ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20 }}>
-              {flag ? (
-                <div
-                  style={{
-                    display: "flex",
-                    width: flagW,
-                    height: flagH,
-                    borderRadius: 7,
-                    overflow: "hidden",
-                    border: "1px solid rgba(255,255,255,0.22)",
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={flag} width={flagW} height={flagH} alt="" />
-                </div>
-              ) : null}
-              {safeCountry ? (
-                <div style={{ display: "flex", fontSize: 42, fontWeight: 500, color: accent }}>{safeCountry}</div>
-              ) : null}
-            </div>
-          ) : null}
-
-          {safeSubtitle ? (
-            <div style={{ display: "flex", marginTop: 26, fontSize: 30, color: "#8b9ab5", lineHeight: 1.3 }}>
-              {safeSubtitle}
-            </div>
-          ) : null}
-
-          {safeChips.length ? (
-            <div style={{ display: "flex", marginTop: 30, gap: 12 }}>
-              {safeChips.map((c) => (
-                <div
-                  key={c}
-                  style={{
-                    display: "flex",
-                    padding: "9px 20px",
-                    borderRadius: 999,
-                    backgroundColor: "rgba(255,255,255,0.055)",
-                    border: "1px solid rgba(255,255,255,0.10)",
-                    fontSize: 26,
-                    color: "#a9b8d0",
-                  }}
-                >
-                  {c}
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-
-        {/* Brand lockup — same corner, same colours on every card, whatever the kind's accent. */}
         <div
           style={{
-            position: "absolute",
-            right: 76,
-            bottom: 62,
             display: "flex",
-            alignItems: "center",
-            gap: 16,
+            marginTop: 28,
+            fontSize: headlineSize(safeCity),
+            fontWeight: 700,
+            letterSpacing: "-2.5px",
+            lineHeight: 0.98,
+            color: "#ffffff",
+            maxWidth: 680,
           }}
         >
-          <div style={{ display: "flex", width: 54, height: 54 }}>{brandIconElement(54)}</div>
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 600 }}>
-            <span style={{ color: "#4cc9ff" }}>Weather</span>
-            <span style={{ color: "#8b7bff" }}>vio</span>
+          {safeCity}
+        </div>
+
+        {/* short accent rule: structure between the name and its context line, without a divider */}
+        <div style={{ display: "flex", marginTop: 24, width: 84, height: 4, borderRadius: 2, backgroundImage: `linear-gradient(90deg, ${accent}, ${accent}00)` }} />
+
+        {safeCountry || flag ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20 }}>
+            {flag ? (
+              <div
+                style={{
+                  display: "flex",
+                  width: flagW,
+                  height: flagH,
+                  borderRadius: 8,
+                  overflow: "hidden",
+                  border: "1px solid rgba(255,255,255,0.26)",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={flag} width={flagW} height={flagH} alt="" />
+              </div>
+            ) : null}
+            {safeCountry ? (
+              <div style={{ display: "flex", fontSize: 42, fontWeight: 500, color: "#cfe0f5" }}>{safeCountry}</div>
+            ) : null}
           </div>
+        ) : null}
+
+        {safeSubtitle ? (
+          <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: "#93a3bd", lineHeight: 1.3, maxWidth: 640 }}>
+            {safeSubtitle}
+          </div>
+        ) : null}
+
+        {safeChips.length ? (
+          <div style={{ display: "flex", marginTop: 28, gap: 11 }}>
+            {safeChips.map((c) => (
+              <div
+                key={c}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "9px 18px 9px 14px",
+                  borderRadius: 999,
+                  backgroundColor: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.11)",
+                  fontSize: 25,
+                  color: "#aebbd1",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                }}
+              >
+                <div style={{ display: "flex", width: 9, height: 9, borderRadius: 5, backgroundColor: accent }} />
+                {c}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Brand lockup — same corner, same colours on every card, whatever the kind's accent. */}
+      <div style={{ position: "absolute", right: 76, bottom: 60, display: "flex", alignItems: "center", gap: 15 }}>
+        <div style={{ display: "flex", width: 52, height: 52 }}>{brandIconElement(52)}</div>
+        <div style={{ display: "flex", fontSize: 33, fontWeight: 600 }}>
+          <span style={{ color: "#4cc9ff" }}>Weather</span>
+          <span style={{ color: "#8b7bff" }}>vio</span>
         </div>
       </div>
-    ),
-    OG_SIZE,
+    </div>
   );
+}
+
+export function renderWeatherOg(props: WeatherOgCardProps): ImageResponse {
+  const res = new ImageResponse(weatherOgCard(props), OG_SIZE);
   // City/country cards are effectively immutable — let the CDN + social scrapers
   // cache them hard so we never re-render the same card on repeated shares/crawls.
   res.headers.set("Cache-Control", "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800");
