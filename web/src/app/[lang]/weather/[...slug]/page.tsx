@@ -5,6 +5,7 @@ import { countryName, cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-for
 import { citiesInRegion, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -52,7 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const t = seoDict(lang);
     const country = countryName(r.city.countryCode);
     const vs = variant ? variantStrings(lang) : null;
-    const title = vs ? vs.metaTitle[variant!](r.city.name) : t.metaTitle(r.city.name);
+    // Mirror the EN title rule, with the region rendered in THIS page's language:
+    // "Wetter Friedberg (Bayern)" — see place-disambiguation.ts.
+    const label = cityLabelWithRegion(r.city.name, r.city, lang);
+    const title = vs ? vs.metaTitle[variant!](label) : t.metaTitle(label);
     const description = vs ? vs.metaDesc[variant!](r.city.name, country) : t.metaDesc(r.city.name, country);
     const path = cityPath(r.city);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;

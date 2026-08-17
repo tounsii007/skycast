@@ -40,3 +40,24 @@ describe("city page headings use the disambiguated label", () => {
     expect((SRC.match(/<h1 /g) ?? []).length).toBe(3);
   });
 });
+
+/**
+ * The <title> carries the same duty as the H1: two "Friedberg Weather" rows in one SERP are
+ * indistinguishable. Both the English route and its localized twin build titles in a plain and a
+ * variant branch — four call sites, and the first pass covered exactly one of them.
+ */
+const ROUTES = {
+  "weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/weather/[...slug]/page.tsx"), "utf8"),
+  "[lang]/weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/[lang]/weather/[...slug]/page.tsx"), "utf8"),
+};
+
+describe.each(Object.entries(ROUTES))("%s builds its <title> from the label", (_name, src) => {
+  it("derives the label", () => {
+    expect(src).toMatch(/const label = cityLabelWithRegion\(r\.city\.name, r\.city, /);
+  });
+
+  it("no metaTitle call passes the raw name", () => {
+    const raw = [...src.matchAll(/metaTitle(?:\[variant!?\])?\((r\.city\.name)\)/g)].map((m) => m[0]);
+    expect(raw, `metaTitle ohne Label: ${raw.join(" | ")}`).toEqual([]);
+  });
+});

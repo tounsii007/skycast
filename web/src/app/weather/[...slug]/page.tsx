@@ -62,8 +62,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (r) {
     const country = countryName(r.city.countryCode);
     const basePath = cityPath(r.city);
+    // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
+    // results in one SERP are indistinguishable, and to a crawler they read as duplicates. The
+    // variant titles below carry it too — /tomorrow and /weekend are just as ambiguous.
+    const label = cityLabelWithRegion(r.city.name, r.city, "en");
     if (variant) {
-      const title = VARIANT_META.metaTitle[variant](r.city.name);
+      const title = VARIANT_META.metaTitle[variant](label);
       const description = VARIANT_META.metaDesc[variant](r.city.name, country);
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
@@ -83,9 +87,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
     const t = seoDict("en");
-    // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
-    // results in one SERP are indistinguishable, and to a crawler they read as duplicates.
-    const label = cityLabelWithRegion(r.city.name, r.city, "en");
     const title = t.metaTitle(label);
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
