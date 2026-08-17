@@ -17,7 +17,7 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Lyskamm", slug: "lyskamm", lat: 45.9219, lon: 7.8347, summitM: 4527, prominenceM: 375, valleyM: 1600, range: "Monte Rosa", country: "Switzerland", countryCode: "CH", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
   { name: "Dent Blanche", slug: "dent-blanche", lat: 46.0344, lon: 7.6117, summitM: 4357, prominenceM: 915, valleyM: 1600, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Zinalrothorn", slug: "zinalrothorn", lat: 46.0525, lon: 7.6889, summitM: 4221, prominenceM: 490, valleyM: 1600, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
-  { name: "Weissmies", slug: "weissmies", lat: 46.1275, lon: 8.0103, summitM: 4017, prominenceM: 1183, valleyM: 1400, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
+  { name: "Weissmies", slug: "weissmies", lat: 46.1275, lon: 8.0103, summitM: 4017, prominenceM: 1183, valleyM: 1400, range: "Pennine Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "A glaciated four-thousander above the Saas valley, long a favourite for climbers tackling their first 4000-metre peak." },
 
   // ---- France (Mont Blanc Massif) ----
   { name: "Mont Blanc du Tacul", slug: "mont-blanc-du-tacul", lat: 45.8564, lon: 6.8878, summitM: 4248, prominenceM: 118, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
@@ -31,5 +31,5 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Zuckerhütl", slug: "zuckerhutl", lat: 46.9744, lon: 11.1481, summitM: 3507, prominenceM: 1258, valleyM: 1000, range: "Stubai Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["zuckerhuetl"] },
 
   // ---- Germany (Allgäu Alps) ----
-  { name: "Hochvogel", slug: "hochvogel", lat: 47.3833, lon: 10.4394, summitM: 2592, prominenceM: 1230, valleyM: 850, range: "Allgäu Alps", country: "Germany", countryCode: "DE", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1 },
+  { name: "Hochvogel", slug: "hochvogel", lat: 47.3833, lon: 10.4394, summitM: 2592, prominenceM: 1230, valleyM: 850, range: "Allgäu Alps", country: "Germany", countryCode: "DE", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1, blurb: "A sharp peak on the German-Austrian border, watched closely for a widening summit crack that will one day collapse." },
 ];

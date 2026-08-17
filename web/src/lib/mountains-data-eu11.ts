@@ -25,7 +25,7 @@ export const MOUNTAINS_EU11: Mountain[] = [
   { name: "Dammastock", slug: "dammastock", lat: 46.6440, lon: 8.4210, summitM: 3630, prominenceM: 1470, valleyM: 1400, range: "Urner Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, blurb: "The highest peak of the Urner Alps, rising above the melting ice of the Rhône glacier." },
 
   // ---- Graubünden & Ticino ----
-  { name: "Rheinwaldhorn", slug: "rheinwaldhorn", lat: 46.4919, lon: 9.0320, summitM: 3402, prominenceM: 1264, valleyM: 1000, range: "Adula Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["adula"] },
+  { name: "Rheinwaldhorn", slug: "rheinwaldhorn", lat: 46.4919, lon: 9.0320, summitM: 3402, prominenceM: 1264, valleyM: 1000, range: "Adula Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1, aliases: ["adula"], blurb: "The highest of the Adula Alps, a glaciated dome on the Ticino border near the infant sources of the Rhine." },
   { name: "Piz Kesch", slug: "piz-kesch", lat: 46.6170, lon: 9.8670, summitM: 3418, prominenceM: 610, valleyM: 1600, range: "Albula Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Piz Linard", slug: "piz-linard", lat: 46.8470, lon: 10.0630, summitM: 3410, prominenceM: 895, valleyM: 1400, range: "Silvretta Alps", country: "Switzerland", countryCode: "CH", continent: "Europe", tier: 1 },
   { name: "Piz Buin", slug: "piz-buin", lat: 46.8410, lon: 10.1190, summitM: 3312, prominenceM: 495, valleyM: 1400, range: "Silvretta Alps", country: "Switzerland", countryCode: "CH", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1 },

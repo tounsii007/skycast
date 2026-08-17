@@ -48,5 +48,5 @@ export const MOUNTAINS_EU9: Mountain[] = [
 
   // ---- France — Corsica ----
   { name: "Monte Cinto", slug: "monte-cinto", lat: 42.3831, lon: 8.9247, summitM: 2706, prominenceM: 2404, valleyM: 500, range: "Corsica", country: "France", countryCode: "FR", continent: "Europe", tier: 2, aliases: ["monte-cintu"], blurb: "The highest summit of Corsica, a rugged granite crown above the island's wild GR20 traverse." },
-  { name: "Monte Rotondo", slug: "monte-rotondo", lat: 42.2170, lon: 9.0500, summitM: 2622, prominenceM: 1220, valleyM: 600, range: "Corsica", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
+  { name: "Monte Rotondo", slug: "monte-rotondo", lat: 42.2170, lon: 9.0500, summitM: 2622, prominenceM: 1220, valleyM: 600, range: "Corsica", country: "France", countryCode: "FR", continent: "Europe", tier: 1, blurb: "The second-highest peak of Corsica, rising over the island's central crest and a scatter of cirque lakes." },
 ];

@@ -8,7 +8,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_US2: Mountain[] = [
   // ---- Appalachians / eastern high points ----
-  { name: "Mount Rogers", slug: "mount-rogers", lat: 36.6598, lon: -81.5447, summitM: 1746, prominenceM: 1300, valleyM: 600, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Mount Rogers", slug: "mount-rogers", lat: 36.6598, lon: -81.5447, summitM: 1746, prominenceM: 1300, valleyM: 600, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The highest point in Virginia, its spruce-fir summit ringed by the open balds and wild ponies of the Grayson Highlands." },
   { name: "Grandfather Mountain", slug: "grandfather-mountain", lat: 36.0955, lon: -81.8310, summitM: 1818, prominenceM: 700, valleyM: 800, range: "Blue Ridge Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Spruce Knob", slug: "spruce-knob", lat: 38.6998, lon: -79.5320, summitM: 1482, prominenceM: 800, valleyM: 700, range: "Allegheny Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
   { name: "Mount Mansfield", slug: "mount-mansfield", lat: 44.5438, lon: -72.8143, summitM: 1339, prominenceM: 1150, valleyM: 300, range: "Green Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
@@ -28,7 +28,7 @@ export const MOUNTAINS_US2: Mountain[] = [
   { name: "Mount Bierstadt", slug: "mount-bierstadt", lat: 39.5828, lon: -105.6690, summitM: 4287, prominenceM: 300, valleyM: 3400, range: "Front Range", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
 
   // ---- Desert Southwest ----
-  { name: "Sandia Crest", slug: "sandia-crest", lat: 35.2075, lon: -106.4480, summitM: 3255, prominenceM: 1300, valleyM: 1600, range: "Sandia Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1 },
+  { name: "Sandia Crest", slug: "sandia-crest", lat: 35.2075, lon: -106.4480, summitM: 3255, prominenceM: 1300, valleyM: 1600, range: "Sandia Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The crest above Albuquerque, reached by aerial tramway and named for the watermelon-pink glow its granite takes at sunset." },
   { name: "Mount Lemmon", slug: "mount-lemmon", lat: 32.4425, lon: -110.7880, summitM: 2792, prominenceM: 1600, valleyM: 800, range: "Santa Catalina Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "A cool sky island above the Arizona desert, its pine forests towering over the city of Tucson." },
   { name: "Sierra Blanca Peak", slug: "sierra-blanca-peak", lat: 33.3744, lon: -105.8090, summitM: 3652, prominenceM: 1800, valleyM: 2000, range: "Sacramento Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["sierra-blanca-new-mexico"], blurb: "The highest peak of southern New Mexico, a sacred mountain of the Mescalero Apache." },
   { name: "Telescope Peak", slug: "telescope-peak", lat: 36.1697, lon: -117.0890, summitM: 3366, prominenceM: 1900, valleyM: -85, range: "Panamint Range", country: "United States", countryCode: "US", continent: "North America", tier: 2, blurb: "The high point above Death Valley, its Panamint crest gazing from the lowest ground in North America." },
