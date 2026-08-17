@@ -28,7 +28,7 @@ export const MOUNTAINS_EU7: Mountain[] = [
   { name: "Sass Pordoi", slug: "sass-pordoi", lat: 46.4967, lon: 11.8161, summitM: 2950, valleyM: 2200, range: "Dolomites", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, blurb: "The terrace of the Dolomites, a plateau of the Sella group reached by cable car from the Pordoi pass." },
 
   // ---- Austria (Stubai Alps) ----
-  { name: "Zuckerhütl", slug: "zuckerhutl", lat: 46.9744, lon: 11.1481, summitM: 3507, prominenceM: 1258, valleyM: 1000, range: "Stubai Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["zuckerhuetl"] },
+  { name: "Zuckerhütl", slug: "zuckerhutl", lat: 46.9744, lon: 11.1481, summitM: 3507, prominenceM: 1258, valleyM: 1000, range: "Stubai Alps", country: "Austria", countryCode: "AT", continent: "Europe", tier: 1, aliases: ["zuckerhuetl"], blurb: "The highest peak of the Stubai Alps, a snow-capped cone above the glaciers of the Stubai." },
 
   // ---- Germany (Allgäu Alps) ----
   { name: "Hochvogel", slug: "hochvogel", lat: 47.3833, lon: 10.4394, summitM: 2592, prominenceM: 1230, valleyM: 850, range: "Allgäu Alps", country: "Germany", countryCode: "DE", alsoCountryCodes: ["AT"], continent: "Europe", tier: 1, blurb: "A sharp peak on the German-Austrian border, watched closely for a widening summit crack that will one day collapse." },
