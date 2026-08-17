@@ -6,7 +6,7 @@
 // tail, so we try progressively shorter queries (full → last two words → last word →
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
-import { resolveCityDb, topCitiesOf } from "@/lib/db/seo";
+import { resolveCityDb, topCitiesOf, type ResolvedCity } from "@/lib/db/seo";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
@@ -61,6 +61,27 @@ function poolFallback(segments: string[]): City | null {
  *  reverse-geocoded admin names or sub-dataset hamlets). */
 export async function resolveCityAny(segments: string[]): Promise<City | null> {
   return resolveCityServer(segments);
+}
+
+/** `resolveCityLoose` with the SAME recovery chain as the weather page — the ResolvedCity
+ *  wrapper on top of resolveCityServer instead of the bare place-store lookup.
+ *
+ *  The bare lookup 404s on every country whose Intl.DisplayNames slug differs from the name
+ *  the Java tier indexes (netherlands↔the-netherlands, turkiye↔turkey, cote-d-ivoire↔ivory-coast,
+ *  congo-kinshasa, bosnia-herzegovina, hong-kong-sar-china, …) — and since the link layer and the
+ *  canonical tag both build the INTL slug, `/faq/turkey/bigadic` (200, in the sitemap) declared
+ *  `/faq/turkiye/bigadic` as its canonical and that URL 404'd. A sitemap URL pointing its canonical
+ *  at a dead page drops out of the index, so these two routes must resolve exactly what every other
+ *  vertical resolves. */
+export async function resolveCityLooseAny(segments: string[]): Promise<ResolvedCity | null> {
+  const city = await resolveCityServer(segments);
+  if (!city) return null;
+  return {
+    city,
+    countrySlug: countrySlugFromCode(city.countryCode),
+    citySlug: segments[segments.length - 1] ?? city.slug ?? "",
+    region: segments.length === 3 ? segments[1] : undefined,
+  };
 }
 
 export async function resolveCityServer(segments: string[]): Promise<City | null> {

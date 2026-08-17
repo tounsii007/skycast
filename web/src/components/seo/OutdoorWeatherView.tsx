@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
@@ -32,7 +32,7 @@ const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 
  *  a gated hreflang cluster; an untranslated language canonicalises onto the English URL. A thin
  *  (data-down / low-population) render is noindex,follow via cityDataRobots. */
 export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) return { title: "Outdoor weather — location not found" };
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
@@ -59,7 +59,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
 }
 
 export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang: PageLang }) {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) notFound();
   const { city } = r;
   const bcp = BCP47[lang];
