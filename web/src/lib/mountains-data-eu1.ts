@@ -49,7 +49,7 @@ export const MOUNTAINS_EU1: Mountain[] = [
 
   // ---- Slovenia ----
   { name: "Škrlatica", slug: "skrlatica", lat: 46.3975, lon: 13.8497, summitM: 2740, prominenceM: 314, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1 },
-  { name: "Mangart", slug: "mangart", lat: 46.4383, lon: 13.6519, summitM: 2679, prominenceM: 673, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1 },
-  { name: "Jalovec", slug: "jalovec", lat: 46.4231, lon: 13.6828, summitM: 2645, prominenceM: 552, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1 },
-  { name: "Storžič", slug: "storzic", lat: 46.3506, lon: 14.4131, summitM: 2132, prominenceM: 902, valleyM: 500, range: "Kamnik–Savinja Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1 },
+  { name: "Mangart", slug: "mangart", lat: 46.4383, lon: 13.6519, summitM: 2679, prominenceM: 673, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", alsoCountryCodes: ["IT"], continent: "Europe", tier: 1, blurb: "A mighty peak on the Slovenia-Italy border, reached by one of the highest roads in the Julian Alps." },
+  { name: "Jalovec", slug: "jalovec", lat: 46.4231, lon: 13.6828, summitM: 2645, prominenceM: 552, valleyM: 700, range: "Julian Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1, blurb: "A striking horn-shaped peak of the Julian Alps, counted among Slovenia's most beautiful mountains." },
+  { name: "Storžič", slug: "storzic", lat: 46.3506, lon: 14.4131, summitM: 2132, prominenceM: 902, valleyM: 500, range: "Kamnik–Savinja Alps", country: "Slovenia", countryCode: "SI", continent: "Europe", tier: 1, blurb: "A steep limestone peak of the Kamnik-Savinja Alps, rising sharply above the Kranj basin." },
 ];
