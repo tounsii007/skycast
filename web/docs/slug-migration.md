@@ -60,6 +60,35 @@ node web/scripts/fix-atomic-letter-slugs.mjs --min-pop=2000
 node web/scripts/fix-atomic-letter-slugs.mjs
 ```
 
+### Der Canonical hinkt bis zu einer Stunde hinterher
+
+`lib/api/places.ts` löst Orte über die Java-API auf und cached die Antwort mit
+`next: { revalidate: 3600 }`. Dieser Fetch-Cache liegt in **Redis** — er überlebt also
+Container-Neustart und Deploy.
+
+Direkt nach der Migration rendert eine Seite deshalb zwar frisch (`x-nextjs-cache: MISS`), zieht
+den Ort aber aus dem Cache und schreibt den **alten** Slug in `<link rel="canonical">` und
+hreflang. Bei Stufe 1 gemessen: 3 von 8 Städten sofort korrekt, 5 noch alt — je nachdem, ob der
+Ort im Cache lag.
+
+Nichts ist dabei unerreichbar (Alias liefert 200, der Proxy 301). Aber ein Canonical, der auf eine
+selbst umleitende URL zeigt, landet in der Search Console als „Seite mit Weiterleitung" — genau
+wovor `proxy.ts` warnt. Es heilt nach spätestens einer Stunde von selbst.
+
+```bash
+# Prüfen, ob die Canonicals nachgezogen sind (leere Ausgabe = fertig):
+for s in turkiye/sanliurfa turkiye/sirnak; do
+  curl -sk "https://weathervio.com/weather/$s" \
+    | grep -oE '<link rel="canonical" href="[^"]*"' | grep -v "/$s\"" ; done
+```
+
+Erzwingen ginge nur durch Leeren der `weathervio:isr:*`-Schlüssel in Redis — das trifft aber auch
+den ISR-Seiten-Cache und löst kalte Renders über die ganze Seite aus (die dokumentierten
+43-Sekunden-Kaltstarts). Bei ~90 Orten ist Abwarten die bessere Wahl; vor einem grossen Lauf sollte
+der Cache-Ablauf eingeplant werden, bevor eine Sitemap neu eingereicht wird.
+
+## Rollback
+
 Rollback jederzeit: `node web/scripts/fix-atomic-letter-slugs.mjs --rollback`
 (setzt die Slugs zurück, löscht die 301-Einträge, **behält die Aliase** — ein Alias kann nur
 zusätzlich auflösen, nie schaden).
