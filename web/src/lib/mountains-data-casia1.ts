@@ -10,14 +10,14 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_CASIA1: Mountain[] = [
   // ---- Kazakhstan ----
-  { name: "Marble Wall", slug: "marble-wall", lat: 42.2000, lon: 80.1500, summitM: 6140, prominenceM: 700, valleyM: 3200, range: "Tian Shan", country: "Kazakhstan", countryCode: "KZ", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1, aliases: ["mramornaya-stena"] },
+  { name: "Marble Wall", slug: "marble-wall", lat: 42.2000, lon: 80.1500, summitM: 6140, prominenceM: 700, valleyM: 3200, range: "Tian Shan", country: "Kazakhstan", countryCode: "KZ", alsoCountryCodes: ["CN"], continent: "Asia", tier: 1, aliases: ["mramornaya-stena"], blurb: "A shining pyramid of marble and ice in the central Tien Shan near Khan Tengri." },
   { name: "Sayram Peak", slug: "sayram-peak", lat: 42.3000, lon: 70.5500, summitM: 4238, prominenceM: 1600, valleyM: 1500, range: "Western Tian Shan", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["sairam", "sayram-su"], blurb: "The highest peak of the western Tian Shan, a glaciated crown above the steppes of southern Kazakhstan." },
   { name: "Peak Abai", slug: "peak-abai", lat: 43.0500, lon: 76.9800, summitM: 4010, prominenceM: 500, valleyM: 1600, range: "Zailiysky Alatau", country: "Kazakhstan", countryCode: "KZ", continent: "Asia", tier: 1, aliases: ["abai-peak"] },
 
   // ---- Uzbekistan ----
   { name: "Beshtor Peak", slug: "beshtor-peak", lat: 41.6000, lon: 70.5000, summitM: 4299, prominenceM: 1200, valleyM: 1500, range: "Pskem Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["beshtor"], blurb: "A high summit of the Pskem Range in the Uzbek western Tien Shan." },
   { name: "Adelunga", slug: "adelunga", lat: 41.8000, lon: 70.3000, summitM: 4301, prominenceM: 1300, valleyM: 1500, range: "Ugam-Chatkal", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["adelunga-toghi", "mount-adelung"], blurb: "A high peak of the Ugam-Chatkal range in the western Tien Shan of Uzbekistan." },
-  { name: "Chimgan", slug: "chimgan", lat: 41.5000, lon: 70.0300, summitM: 3309, prominenceM: 900, valleyM: 1200, range: "Chatkal Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["big-chimgan", "greater-chimgan"] },
+  { name: "Chimgan", slug: "chimgan", lat: 41.5000, lon: 70.0300, summitM: 3309, prominenceM: 900, valleyM: 1200, range: "Chatkal Range", country: "Uzbekistan", countryCode: "UZ", continent: "Asia", tier: 1, aliases: ["big-chimgan", "greater-chimgan"], blurb: "A beloved peak of the western Tien Shan near Tashkent, the centre of Uzbekistan's main ski area." },
 
   // ---- Turkmenistan ----
   { name: "Shahshah", slug: "shahshah", lat: 38.0500, lon: 57.6500, summitM: 2912, prominenceM: 1200, valleyM: 700, range: "Kopet Dag", country: "Turkmenistan", countryCode: "TM", continent: "Asia", tier: 1, aliases: ["shah-shah", "kopetdag-high"], blurb: "The highest peak of the Kopet Dag, rising on the border between Turkmenistan and Iran." },

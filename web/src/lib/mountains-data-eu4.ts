@@ -33,10 +33,10 @@ export const MOUNTAINS_EU4: Mountain[] = [
 
   // ---- Croatia ----
   { name: "Sveti Jure", slug: "sveti-jure", lat: 43.3181, lon: 17.0525, summitM: 1762, prominenceM: 1250, valleyM: 100, range: "Biokovo", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, blurb: "The highest peak of the Biokovo range, rising steeply above the Makarska Riviera on the Adriatic." },
-  { name: "Vojak", slug: "vojak", lat: 45.2894, lon: 14.2019, summitM: 1401, prominenceM: 936, valleyM: 100, range: "Ucka", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, aliases: ["ucka"] },
+  { name: "Vojak", slug: "vojak", lat: 45.2894, lon: 14.2019, summitM: 1401, prominenceM: 936, valleyM: 100, range: "Ucka", country: "Croatia", countryCode: "HR", continent: "Europe", tier: 1, aliases: ["ucka"], blurb: "The highest point of the Učka range above the Kvarner coast, gazing across the Adriatic to the Alps." },
 
   // ---- Bosnia and Herzegovina ----
-  { name: "Bjelasnica", slug: "bjelasnica", lat: 43.7133, lon: 18.2597, summitM: 2067, prominenceM: 837, valleyM: 900, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1 },
+  { name: "Bjelasnica", slug: "bjelasnica", lat: 43.7133, lon: 18.2597, summitM: 2067, prominenceM: 837, valleyM: 900, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1, blurb: "A mountain above Sarajevo that hosted the 1984 Winter Olympics, now a popular ski resort." },
   { name: "Cvrsnica", slug: "cvrsnica", lat: 43.6208, lon: 17.6289, summitM: 2228, prominenceM: 1067, valleyM: 300, range: "Dinaric Alps", country: "Bosnia and Herzegovina", countryCode: "BA", continent: "Europe", tier: 1, aliases: ["plocno"], blurb: "A rugged limestone massif of Herzegovina, rising above the emerald Blidinje plateau." },
 
   // ---- Montenegro ----

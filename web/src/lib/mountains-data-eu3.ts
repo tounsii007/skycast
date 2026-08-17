@@ -18,7 +18,7 @@ export const MOUNTAINS_EU3: Mountain[] = [
 
   // ---- Portugal ----
   { name: "Ponta do Pico", slug: "ponta-do-pico", lat: 38.4686, lon: -28.3986, summitM: 2351, prominenceM: 2351, valleyM: 0, range: "Azores", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 2, nationalPeak: true, aliases: ["montanha-do-pico", "mount-pico"], blurb: "Portugal's highest summit, a classic volcanic cone rising sheer from the Atlantic on the island of Pico." },
-  { name: "Fóia", slug: "foia", lat: 37.3175, lon: -8.6000, summitM: 902, prominenceM: 767, valleyM: 200, range: "Serra de Monchique", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1 },
+  { name: "Fóia", slug: "foia", lat: 37.3175, lon: -8.6000, summitM: 902, prominenceM: 767, valleyM: 200, range: "Serra de Monchique", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1, blurb: "The highest point of the Algarve, a breezy summit rising over the hills of Monchique." },
   { name: "Pico da Vara", slug: "pico-da-vara", lat: 37.8069, lon: -25.2072, summitM: 1103, prominenceM: 1103, valleyM: 100, range: "São Miguel", country: "Portugal", countryCode: "PT", continent: "Europe", tier: 1, blurb: "The highest point of São Miguel in the Azores, home to the rare Azores bullfinch." },
 
   // ---- Andorra ----

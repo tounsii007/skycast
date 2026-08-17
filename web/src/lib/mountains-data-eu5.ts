@@ -15,8 +15,8 @@ export const MOUNTAINS_EU5: Mountain[] = [
   { name: "Babia Góra", slug: "babia-gora", lat: 49.5731, lon: 19.5292, summitM: 1725, prominenceM: 1073, valleyM: 700, range: "Beskids", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1, blurb: "The highest peak of the Beskids, a great massif on the Polish-Slovak border wreathed in legend." },
 
   // ---- Czechia ----
-  { name: "Praděd", slug: "praded", lat: 50.0833, lon: 17.2306, summitM: 1491, prominenceM: 912, valleyM: 600, range: "Jeseniky", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1 },
-  { name: "Lysá hora", slug: "lysa-hora", lat: 49.5461, lon: 18.4483, summitM: 1323, prominenceM: 883, valleyM: 400, range: "Beskids", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1 },
+  { name: "Praděd", slug: "praded", lat: 50.0833, lon: 17.2306, summitM: 1491, prominenceM: 912, valleyM: 600, range: "Jeseniky", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1, blurb: "The highest peak of the Jeseníky and of Moravia, crowned by a tall telecommunications tower." },
+  { name: "Lysá hora", slug: "lysa-hora", lat: 49.5461, lon: 18.4483, summitM: 1323, prominenceM: 883, valleyM: 400, range: "Beskids", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1, blurb: "The highest peak of the Moravian-Silesian Beskids, one of the snowiest and windiest spots in Czechia." },
   { name: "Ještěd", slug: "jested", lat: 50.7328, lon: 14.9836, summitM: 1012, prominenceM: 507, valleyM: 350, range: "Jested-Kozakov Ridge", country: "Czech Republic", countryCode: "CZ", continent: "Europe", tier: 1 },
 
   // ---- Slovakia ----

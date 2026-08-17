@@ -38,5 +38,5 @@ export const MOUNTAINS_SEASIA3: Mountain[] = [
 
   // ---- Cambodia ----
   { name: "Phnom Samkos", slug: "phnom-samkos", lat: 12.0500, lon: 103.0500, summitM: 1717, prominenceM: 1200, valleyM: 200, range: "Cardamom Mountains", country: "Cambodia", countryCode: "KH", continent: "Asia", tier: 1, aliases: ["samkos"], blurb: "The second-highest peak of Cambodia, deep in the wild rainforest of the Cardamom Mountains." },
-  { name: "Phnom Bokor", slug: "phnom-bokor", lat: 10.6300, lon: 104.0300, summitM: 1081, prominenceM: 900, valleyM: 50, range: "Elephant Mountains", country: "Cambodia", countryCode: "KH", continent: "Asia", tier: 1, aliases: ["bokor"] },
+  { name: "Phnom Bokor", slug: "phnom-bokor", lat: 10.6300, lon: 104.0300, summitM: 1081, prominenceM: 900, valleyM: 50, range: "Elephant Mountains", country: "Cambodia", countryCode: "KH", continent: "Asia", tier: 1, aliases: ["bokor"], blurb: "A misty plateau of the Elephant Mountains above Kampot, dotted with an old French hill station." },
 ];
