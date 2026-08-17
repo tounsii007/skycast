@@ -8,6 +8,7 @@ export const seoSimple: Record<string, string> = {
  "airPollen": "空气质量与花粉",
  "forecast16": "16 天预报",
  "nearbyCities": "周边城市",
+  "sameNameElsewhere": "同名的其他地方",
  "airQuality": "空气质量",
  "pollenForecast": "花粉预报",
  "details": "查看详情 →",

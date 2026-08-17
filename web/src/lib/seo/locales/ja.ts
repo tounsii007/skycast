@@ -8,6 +8,7 @@ export const seoSimple: Record<string, string> = {
  "airPollen": "大気質・花粉",
  "forecast16": "16日間予報",
  "nearbyCities": "近隣の都市",
+  "sameNameElsewhere": "同じ地名の別の場所",
  "airQuality": "大気質",
  "pollenForecast": "花粉予報",
  "details": "詳細 →",

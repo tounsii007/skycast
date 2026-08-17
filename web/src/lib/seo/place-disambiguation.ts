@@ -10,8 +10,8 @@
 // AMBIGUOUS_SLUGS lists the 4,672 slugs that more than one distinct settlement holds inside one
 // country (duplicate records already collapsed by the generator).
 import type { City } from "@/lib/world-cities";
-import { AMBIGUOUS_SLUGS, SAME_REGION_SLUGS } from "@/generated/ambiguous-slugs";
-import { citySlug } from "./place-format";
+import { AMBIGUOUS_SLUGS, SAME_REGION_SLUGS, AMBIGUOUS_TWINS } from "@/generated/ambiguous-slugs";
+import { citySlug, countrySlug } from "./place-format";
 import { localizedRegion } from "@/lib/place-i18n";
 import type { PageLang } from "./i18n-seo";
 
@@ -43,4 +43,33 @@ export function cityLabelWithRegion(cityLoc: string, city: City, lang: PageLang)
   if (SAME_REGION_SLUGS.has(`${city.countryCode}/${slug}`)) return cityLoc;
   const region = localizedRegion(city.regionName, lang);
   return region && region !== cityLoc ? `${cityLoc} (${region})` : cityLoc;
+}
+
+/**
+ * The OTHER places of this name in the same country, as ready-to-render links.
+ *
+ * Naming the region in the heading tells a visitor WHICH Friedberg they are on; it does not
+ * get them to the one they wanted. This closes that gap, and does a second job on the way:
+ * the twins are shadowed, so their region-qualified pages have almost no inbound links —
+ * this is one, from the most relevant page there is.
+ *
+ * Returns [] for a unique name, and for the twins' own pages skips the entry pointing at
+ * themselves, so a page never links to itself.
+ */
+export function sameNameTwins(
+  city: City,
+  lang: PageLang,
+  langPrefix: string,
+): { href: string; label: string }[] {
+  const slug = city.slug && city.slug.length ? city.slug : citySlug(city);
+  const regions = AMBIGUOUS_TWINS.get(`${city.countryCode}/${slug}`);
+  if (!regions) return [];
+  const cs = countrySlug(city.countryCode);
+  return regions
+    .filter(([regionSlug]) => regionSlug !== city.region)
+    .map(([regionSlug, regionName]) => ({
+      href: `${langPrefix}/weather/${cs}/${regionSlug}/${slug}`,
+      // The region name is the whole point of the link, so it is localized like the heading is.
+      label: `${city.name} (${localizedRegion(regionName, lang) || regionName})`,
+    }));
 }

@@ -24,7 +24,7 @@ import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
-import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguation";
 import { comparePartnersOf } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
@@ -100,6 +100,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+  // Naming the region says WHICH Friedberg this is; these links get the visitor to the other
+  // one. They also carry the only real inbound link the shadowed twin's page ever gets.
+  const twins = sameNameTwins(city, lang, weatherPrefix);
 
   // Internal compare-suggestion links: this city's INDEXABLE curated compare partners, a
   // rotating window (30-min ISR bucket) so successive renders surface DIFFERENT pairs and
@@ -908,6 +911,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
+
+      {twins.length > 0 && (
+        // Placed directly under the heading, where a visitor who landed on the wrong town is
+        // still deciding whether to stay. Rendered server-side so the links are crawlable.
+        <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label={t.sameNameElsewhere}>
+          <span className="text-ink-soft">{t.sameNameElsewhere}:</span>
+          {twins.map((tw) => (
+            <Link key={tw.href} href={tw.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tw.label}</Link>
+          ))}
+        </nav>
+      )}
 
       {/* The evergreen SEO prose (climate context · quick-facts · provenance · insights) is
           rendered AFTER the FAQ (see the "evergreen context" block near the bottom) so a visitor
