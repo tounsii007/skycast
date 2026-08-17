@@ -22,7 +22,11 @@
  * committed batches, so it can be interrupted and so the 20 indexes on `places` are not maintained
  * inside one giant transaction — that mistake made the timezone backfill take 41 minutes.
  *
+ * Every replaced slug also lands in slug_redirect, which gen-slug-redirects.mjs turns into the
+ * app's 301 map: the alias keeps the old URL alive, the 301 states the move outright.
+ *
  * Usage:  node scripts/fix-atomic-letter-slugs.mjs [--dry-run] [--batch=5000]
+ *                                                  [--min-pop=50000] [--with-collisions]
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -35,6 +39,23 @@ const REPO = resolve(__dirname, "..", "..");
 
 const DRY = process.argv.includes("--dry-run");
 const BATCH = +(process.argv.find((a) => a.startsWith("--batch="))?.split("=")[1] || 5000);
+/**
+ * Population floor for THIS run. Of the ~48.7k places carrying a wrong slug only ~1k sit above
+ * SITEMAP_MIN_POP (2000) — the rest are noindex and in no sitemap, so renaming them is invisible
+ * to search engines. Staging by population lets the visible tier go first and be watched in
+ * Search Console before the long tail follows:
+ *     --min-pop=50000   the ~87 places carrying essentially all of the ranking value
+ *     --min-pop=2000    everything a crawler can see
+ *     (omitted)         the whole set, tail included
+ */
+const MIN_POP = +(process.argv.find((a) => a.startsWith("--min-pop="))?.split("=")[1] || 0);
+/**
+ * Rename even when another place in the same country already holds the target slug. OFF by
+ * default: there is no UNIQUE(country_code, slug), so the write would succeed and the resolver's
+ * most-populous rule would then silently make the smaller of the two unreachable at its own
+ * canonical URL. Skipping those keeps the migration lossless; they need a manual decision.
+ */
+const WITH_COLLISIONS = process.argv.includes("--with-collisions");
 
 /** Run SQL in the postgres container and return stdout. */
 function psql(sql, { file } = {}) {
@@ -80,13 +101,14 @@ psqlScript(`
 
 const raw = psql(
   `SELECT id, country_code, slug, replace(replace(name, E'\\t', ' '), E'\\n', ' ')
-     FROM places WHERE name ~ ${q(ATOMIC_SQL)} ORDER BY id`);
+     FROM places WHERE name ~ ${q(ATOMIC_SQL)}
+       AND COALESCE(population, 0) >= ${MIN_POP} ORDER BY id`);
 
 const rows = raw.split("\n").filter(Boolean).map((line) => {
   const [id, cc, slug, name] = line.split("\t");
   return { id, cc, slug, name };
 });
-console.log(`Kandidaten mit atomarem Buchstaben: ${rows.length}`);
+console.log(`Kandidaten mit atomarem Buchstaben${MIN_POP ? ` (ab ${MIN_POP} Einwohnern)` : ""}: ${rows.length}`);
 
 const changes = [];
 for (const r of rows) {
@@ -96,18 +118,45 @@ for (const r of rows) {
   changes.push({ id: r.id, cc: r.cc, alt: r.slug, neu, name: r.name });
 }
 console.log(`zu ändern: ${changes.length}   bereits korrekt: ${rows.length - changes.length}`);
-if (changes.length) {
-  console.log("Beispiele:\n" + changes.slice(0, 8)
+
+// ── Collision check ──────────────────────────────────────────────────────────────────────────
+// Two ways the target slug can already be spoken for: another place in the country holds it
+// today, or two places in this very batch transliterate to the same thing (Şanlıurfa/Sanliurfa).
+// Neither raises an error — there is no UNIQUE(country_code, slug) — so without this check the
+// write silently succeeds and the resolver's most-populous rule decides which of the two keeps
+// its canonical URL. The other becomes unreachable at its own address. Report, and skip.
+const wantedKeys = [...new Set(changes.map((c) => `${c.cc}\t${c.neu}`))];
+const takenRaw = wantedKeys.length
+  ? psql(`SELECT country_code, slug FROM places WHERE (country_code, slug) IN (${
+      wantedKeys.map((k) => { const [cc, sl] = k.split("\t"); return `(${q(cc)},${q(sl)})`; }).join(",")})`)
+  : "";
+const taken = new Set(takenRaw.split("\n").filter(Boolean).map((l) => l.replace("\t", "\t")));
+const seenInBatch = new Map();
+for (const c of changes) {
+  const k = `${c.cc}\t${c.neu}`;
+  seenInBatch.set(k, (seenInBatch.get(k) ?? 0) + 1);
+}
+const collides = (c) => taken.has(`${c.cc}\t${c.neu}`) || (seenInBatch.get(`${c.cc}\t${c.neu}`) ?? 0) > 1;
+const blocked = changes.filter(collides);
+const safe = WITH_COLLISIONS ? changes : changes.filter((c) => !collides(c));
+if (blocked.length) {
+  console.log(`Kollisionen: ${blocked.length} (Zielslug im Land bereits vergeben oder doppelt im Lauf)`);
+  console.log("  " + blocked.slice(0, 5).map((c) => `${c.name} [${c.cc}] ${c.alt} -> ${c.neu}`).join("\n  "));
+  console.log(WITH_COLLISIONS ? "  --with-collisions: werden TROTZDEM geschrieben." : "  übersprungen (--with-collisions erzwingt sie).");
+}
+console.log(`wird geschrieben: ${safe.length}`);
+if (safe.length) {
+  console.log("Beispiele:\n" + safe.slice(0, 8)
     .map((c) => `  ${c.name}: ${c.alt} -> ${c.neu}`).join("\n"));
 }
 
 if (DRY) {
   console.log("--dry-run: nichts geschrieben.");
-} else if (changes.length) {
+} else if (safe.length) {
   const dir = mkdtempSync(join(tmpdir(), "slugfix-"));
   let done = 0;
-  for (let i = 0; i < changes.length; i += BATCH) {
-    const slice = changes.slice(i, i + BATCH);
+  for (let i = 0; i < safe.length; i += BATCH) {
+    const slice = safe.slice(i, i + BATCH);
     const values = slice.map((c) => `(${c.id},${q(c.cc)},${q(c.alt)},${q(c.neu)})`).join(",\n");
     const sql = `
 BEGIN;
@@ -122,13 +171,19 @@ UPDATE places p SET slug = f.new_slug FROM _fix f WHERE p.id = f.place_id;
 INSERT INTO places_slug_rewrite (place_id, old_slug, new_slug)
 SELECT place_id, old_slug, new_slug FROM _fix
 ON CONFLICT (place_id) DO NOTHING;
+-- slug_redirect is what gen-slug-redirects.mjs turns into the app's 301 map. The alias above
+-- already keeps the old URL from 404-ing, but it answers 200 with a canonical pointing elsewhere;
+-- a 301 states the move outright and is what consolidates the old URL's signals fastest.
+INSERT INTO slug_redirect (country_code, old_slug, new_slug)
+SELECT cc, old_slug, new_slug FROM _fix
+ON CONFLICT DO NOTHING;
 COMMIT;
 `;
     const f = join(dir, `batch-${i}.sql`);
     writeFileSync(f, sql, "utf8");
     psqlScript(sql);
     done += slice.length;
-    console.log(`  ${done}/${changes.length}`);
+    console.log(`  ${done}/${safe.length}`);
   }
   const left = psql(
     `SELECT count(*) FROM places WHERE name ~ ${q(ATOMIC_SQL)} AND slug ~ '(^|-)-|-$'`).trim();
