@@ -32,5 +32,5 @@ export const MOUNTAINS_SAMERICA1: Mountain[] = [
   { name: "Bellevue de l'Inini", slug: "bellevue-inini", lat: 3.6200, lon: -53.7500, summitM: 851, prominenceM: 500, valleyM: 100, range: "Guiana Highlands", country: "French Guiana", countryCode: "GF", continent: "South America", tier: 1, nationalPeak: true, aliases: ["bellevue-de-linini"], blurb: "The highest point of French Guiana, buried in the untouched rainforest of the Amazon interior." },
 
   // ---- Uruguay ----
-  { name: "Cerro de las Ánimas", slug: "cerro-de-las-animas", lat: -34.7500, lon: -55.3000, summitM: 501, prominenceM: 350, valleyM: 50, range: "Sierra de las Ánimas", country: "Uruguay", countryCode: "UY", continent: "South America", tier: 1, aliases: ["cerro-animas"] },
+  { name: "Cerro de las Ánimas", slug: "cerro-de-las-animas", lat: -34.7500, lon: -55.3000, summitM: 501, prominenceM: 350, valleyM: 50, range: "Sierra de las Ánimas", country: "Uruguay", countryCode: "UY", continent: "South America", tier: 1, aliases: ["cerro-animas"], blurb: "The second-highest point in Uruguay, a granite hill in the rolling Sierra de las Ánimas." },
 ];

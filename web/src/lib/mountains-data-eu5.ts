@@ -9,7 +9,7 @@ import type { Mountain } from "./mountains-data";
 
 export const MOUNTAINS_EU5: Mountain[] = [
   // ---- Poland ----
-  { name: "Świnica", slug: "swinica", lat: 49.2231, lon: 20.0089, summitM: 2301, prominenceM: 219, valleyM: 1000, range: "Tatra Mountains", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1 },
+  { name: "Świnica", slug: "swinica", lat: 49.2231, lon: 20.0089, summitM: 2301, prominenceM: 219, valleyM: 1000, range: "Tatra Mountains", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1, blurb: "A sharp rocky peak on the Polish-Slovak border, a favourite challenge of the High Tatras." },
   { name: "Kasprowy Wierch", slug: "kasprowy-wierch", lat: 49.2319, lon: 19.9817, summitM: 1987, prominenceM: 130, valleyM: 900, range: "Tatra Mountains", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 2, blurb: "A cable-car peak on the Polish–Slovak border, the busy heart of skiing above Zakopane." },
   { name: "Giewont", slug: "giewont", lat: 49.2508, lon: 19.9331, summitM: 1895, prominenceM: 350, valleyM: 900, range: "Tatra Mountains", country: "Poland", countryCode: "PL", continent: "Europe", tier: 2, blurb: "The Tatra peak above Zakopane whose profile recalls a sleeping knight, crowned by a great iron cross." },
   { name: "Babia Góra", slug: "babia-gora", lat: 49.5731, lon: 19.5292, summitM: 1725, prominenceM: 1073, valleyM: 700, range: "Beskids", country: "Poland", countryCode: "PL", alsoCountryCodes: ["SK"], continent: "Europe", tier: 1, blurb: "The highest peak of the Beskids, a great massif on the Polish-Slovak border wreathed in legend." },
@@ -26,8 +26,8 @@ export const MOUNTAINS_EU5: Mountain[] = [
 
   // ---- Ukraine ----
   { name: "Petros", slug: "petros", lat: 48.1611, lon: 24.5306, summitM: 2020, prominenceM: 350, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, blurb: "A striking peak of the Chornohora range in the Ukrainian Carpathians, standing beside Hoverla." },
-  { name: "Pip Ivan", slug: "pip-ivan", lat: 48.0450, lon: 24.6197, summitM: 2028, prominenceM: 250, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, aliases: ["pip-ivan-chornohirskyi"] },
-  { name: "Brebeneskul", slug: "brebeneskul", lat: 48.1214, lon: 24.5731, summitM: 2035, prominenceM: 200, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1 },
+  { name: "Pip Ivan", slug: "pip-ivan", lat: 48.0450, lon: 24.6197, summitM: 2028, prominenceM: 250, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, aliases: ["pip-ivan-chornohirskyi"], blurb: "A peak of the Chornohora crowned by the ruins of an old astronomical observatory, in the Ukrainian Carpathians." },
+  { name: "Brebeneskul", slug: "brebeneskul", lat: 48.1214, lon: 24.5731, summitM: 2035, prominenceM: 200, valleyM: 900, range: "Chornohora", country: "Ukraine", countryCode: "UA", continent: "Europe", tier: 1, blurb: "The second-highest mountain in Ukraine, a grassy summit of the Chornohora above the country's highest lake." },
 
   // ---- Hungary ----
   { name: "Kékes", slug: "kekes", lat: 47.8722, lon: 20.0169, summitM: 1014, prominenceM: 763, valleyM: 300, range: "Matra", country: "Hungary", countryCode: "HU", continent: "Europe", tier: 2, nationalPeak: true, blurb: "Hungary's highest hill, a wooded high point among the volcanic Mátra range." },

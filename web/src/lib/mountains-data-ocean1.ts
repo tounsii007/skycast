@@ -34,5 +34,5 @@ export const MOUNTAINS_OCEAN1: Mountain[] = [
   // ---- The wider Pacific ----
   { name: "Mount Gower", slug: "mount-gower", lat: -31.5800, lon: 159.0800, summitM: 875, prominenceM: 875, valleyM: 5, range: "Lord Howe Island", country: "Australia", countryCode: "AU", continent: "Oceania", tier: 1, blurb: "The high point of Lord Howe Island, a sea cliff rising sheer from the Pacific to a cloud-forest summit." },
   { name: "Mont Humboldt", slug: "mont-humboldt", lat: -21.8900, lon: 166.0500, summitM: 1618, prominenceM: 1200, valleyM: 100, range: "New Caledonia", country: "New Caledonia", countryCode: "NC", continent: "Oceania", tier: 1, blurb: "The second-highest peak of New Caledonia, its slopes rich in the island's unique flora." },
-  { name: "Mount Yasur", slug: "mount-yasur", lat: -19.5300, lon: 169.4470, summitM: 361, prominenceM: 300, valleyM: 5, range: "Tanna", country: "Vanuatu", countryCode: "VU", continent: "Oceania", tier: 1 },
+  { name: "Mount Yasur", slug: "mount-yasur", lat: -19.5300, lon: 169.4470, summitM: 361, prominenceM: 300, valleyM: 5, range: "Tanna", country: "Vanuatu", countryCode: "VU", continent: "Oceania", tier: 1, blurb: "One of the world's most accessible active volcanoes, glowing through the night above the island of Tanna." },
 ];
