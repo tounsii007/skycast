@@ -21,7 +21,7 @@ export const MOUNTAINS_EU7: Mountain[] = [
 
   // ---- France (Mont Blanc Massif) ----
   { name: "Mont Blanc du Tacul", slug: "mont-blanc-du-tacul", lat: 45.8564, lon: 6.8878, summitM: 4248, prominenceM: 118, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1 },
-  { name: "Aiguille du Dru", slug: "aiguille-du-dru", lat: 45.9319, lon: 6.9497, summitM: 3754, prominenceM: 250, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["les-drus"] },
+  { name: "Aiguille du Dru", slug: "aiguille-du-dru", lat: 45.9319, lon: 6.9497, summitM: 3754, prominenceM: 250, valleyM: 1035, range: "Mont Blanc Massif", country: "France", countryCode: "FR", continent: "Europe", tier: 1, aliases: ["les-drus"], blurb: "A dramatic granite needle above Chamonix, its sheer faces a proving ground of hard alpine rock." },
 
   // ---- Italy (Ortler & Dolomites) ----
   { name: "Gran Zebrù", slug: "gran-zebru", lat: 46.4808, lon: 10.5411, summitM: 3851, prominenceM: 700, valleyM: 1900, range: "Ortler Alps", country: "Italy", countryCode: "IT", continent: "Europe", tier: 1, aliases: ["konigspitze"], blurb: "Known as the Konigspitze, an elegant ice pyramid of the Ortler Alps within the Stelvio National Park." },
