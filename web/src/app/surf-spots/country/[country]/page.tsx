@@ -5,6 +5,7 @@ import { OG_LOCALE, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { countrySurfHub, surfCountryParams, surfRegionMeta } from "@/lib/seo/surf-region";
 import { SurfRegionHub } from "@/components/seo/SurfRegionHub";
+import { ogCityImage } from "@/lib/seo/og-url";
 
 export const revalidate = 86400;
 
@@ -23,12 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, description } = surfRegionMeta(data, "en");
   const path = `/surf-spots/country/${country}`;
   const canonical = `${SITE_URL}${path}`;
+  // Region hubs previously shipped NO og:image at all — an `openGraph` block without
+  // `images` suppresses the root file-convention card too, so a share of e.g.
+  // /beach-weather/country/spain previewed as a bare text link.
+  const images = ogCityImage(data.regionName, "", "en", title, { kind: "surfspot" });
   return {
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(path, SITE_URL, hasSurfSpotLocale) },
-    openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

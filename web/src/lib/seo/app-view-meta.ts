@@ -4,6 +4,8 @@ import { SEO_LANGS, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
 import { tstr } from "@/lib/i18n-server";
 import { viewMetaTitle } from "@/lib/seo/view-meta-titles";
+import { viewOgKind } from "@/lib/seo/view-og-kind";
+import type { OgKind } from "@/lib/seo/og-kind";
 
 /**
  * Metadata for a LOCALIZED app-view route (/<lang>/<view>) and its English x-default
@@ -43,6 +45,9 @@ export function localizedViewMetadata(opts: {
    * leaks English into a localized route.
    */
   metaTitleView?: string;
+  /** Card identity (accent + pictogram) for this view's social card. Defaults to the kind
+   *  VIEW_OG_KIND maps the `view` key to, so the 44 call sites needed no change. */
+  ogKind?: OgKind;
 }): Metadata {
   const { view, lang, titleKey, descKey, path } = opts;
   const nativelyTranslated = opts.isTranslated ?? ((l: string) => isViewTranslated(view, l));
@@ -59,7 +64,7 @@ export function localizedViewMetadata(opts: {
   const images = opts.ogEyebrow
     ? [
         {
-          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.ogEyebrow)}&title=${encodeURIComponent(title)}${opts.ogSubtitle ? `&subtitle=${encodeURIComponent(opts.ogSubtitle)}` : ""}`,
+          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.ogEyebrow)}&title=${encodeURIComponent(title)}${opts.ogSubtitle ? `&subtitle=${encodeURIComponent(opts.ogSubtitle)}` : ""}&k=${viewOgKind(view, opts.ogKind)}`,
           width: 1200,
           height: 630,
           alt: title,

@@ -14,6 +14,7 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { ogCityImage } from "@/lib/seo/og-url";
 
 // Hub / distributor for the per-country /weather-records/<slug> leaves. The PRO_NAV "records"
 // entry links to /weather-records, but only the country leaves existed — so the hub itself 404'd
@@ -42,12 +43,15 @@ export function weatherRecordsHubMetadata(lang: string): Metadata {
   const branded = `${title} — Weathervio`;
   const description = `Live weather extremes by country — the hottest, coldest, windiest and wettest cities right now, ranked. Pick a country for its current records.`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
+  // The hub shipped no og:image (an openGraph block without `images` also suppresses the
+  // root card), so a share of the extremes hub previewed as plain text.
+  const images = ogCityImage(title, "", lang, branded, { kind: "records" });
   return {
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(PATH, SITE_URL, recordsHubTranslated) },
-    openGraph: { title: branded, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title: branded, description },
+    openGraph: { title: branded, description, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title: branded, description, images },
   };
 }
 

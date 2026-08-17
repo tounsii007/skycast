@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import type { OgKind } from "@/lib/seo/og-kind";
 
 export function viewMetadata(opts: {
   title: string;
@@ -14,7 +15,7 @@ export function viewMetadata(opts: {
   // Optional branded social card. When given, a 1200×630 /og/view image is attached to
   // both the OpenGraph and Twitter cards so shares/crawls preview a real image instead of
   // a bare text card. eyebrow = small kicker, subtitle = feature line under the headline.
-  og?: { eyebrow: string; title: string; subtitle: string };
+  og?: { eyebrow: string; title: string; subtitle: string; kind?: OgKind };
 }): Metadata {
   const url = `${SITE_URL}${opts.path}`;
   const images = opts.og
@@ -22,7 +23,7 @@ export function viewMetadata(opts: {
         {
           url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.og.eyebrow)}&title=${encodeURIComponent(
             opts.og.title,
-          )}&subtitle=${encodeURIComponent(opts.og.subtitle)}`,
+          )}&subtitle=${encodeURIComponent(opts.og.subtitle)}&k=${opts.og.kind ?? "brand"}`,
           width: 1200,
           height: 630,
           alt: opts.title,
