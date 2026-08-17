@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/wind-energy";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Wind Energy")}&title=${encodeURIComponent("Wind-energy weather")}&subtitle=${encodeURIComponent("Hub-height wind · capacity factor · 7-day generation outlook")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "windenergy.breadcrumb"))}&title=${encodeURIComponent(ps("en", "windenergy.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "windenergy.hubTagline"))}&k=windenergy`,
     width: 1200,
     height: 630,
     alt: ps("en", "windenergy.hubMetaTitle"),

@@ -65,7 +65,7 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   // Branded social card via the shared /og/view route (localized headline).
-  const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(name)}&title=${encodeURIComponent(S.h1(name))}`;
+  const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(name)}&title=${encodeURIComponent(S.h1(name))}&k=outdoor`;
   const images = [{ url: ogImage, width: 1200, height: 630, alt: title }];
   // Thin-content guard: the page's unique substance IS the live world ranking; the prose
   // (H1/summary/FAQ) is a keyword-swap template shared across the five activities. If the

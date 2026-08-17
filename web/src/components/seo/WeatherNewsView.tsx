@@ -352,7 +352,7 @@ export async function weatherNewsMetadata(slug: string, lang: PageLang): Promise
   const enPath = `/weather-news/${slug}`;
   const translated = lang !== "en" && hasLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(title, "", translated ? lang : "en", title, undefined, ogLabel);
+  const images = ogCityImage(title, "", translated ? lang : "en", title, { eyebrow: ogLabel, kind: "news" });
   const rankable = slug !== "weather" && (SKIP_DETAIL_PRERENDER || (await newsDataAvailable(slug)));
   return {
     robots: rankable ? undefined : { index: false, follow: true },
@@ -397,7 +397,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   const nowIso = new Date().toISOString();
   const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
-  const topicImage = ogCityImage(title, "", heroLang ?? "en", title, undefined, ogLabel)[0].url;
+  const topicImage = ogCityImage(title, "", heroLang ?? "en", title, { eyebrow: ogLabel, kind: "news" })[0].url;
   const ld = jsonLdScript([
     trailLd([{ name: p("news.crumbHome"), url: prefix || "/" }, { name: p("news.crumb"), url: `${prefix}/weather-news/${slug}` }]),
     {

@@ -28,7 +28,7 @@ export function skiHubMetadata(lang: string): Metadata {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const title = t("ski.metaTitle");
   const description = t("ski.metaDesc");
-  const images = ogCityImage(t("ski.crumb"), "", translated ? lang : "en", title);
+  const images = ogCityImage(t("ski.crumb"), "", translated ? lang : "en", title, { kind: "ski" });
   return {
     title,
     description,

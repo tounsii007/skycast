@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/fire-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Fire Weather")}&title=${encodeURIComponent("Fire weather & wildfire danger")}&subtitle=${encodeURIComponent("Fire-danger score · heat, humidity, wind & dryness · 7-day outlook")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "fire.breadcrumb"))}&title=${encodeURIComponent(ps("en", "fire.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "fire.hubTagline"))}&k=fire`,
     width: 1200,
     height: 630,
     alt: ps("en", "fire.hubMetaTitle"),

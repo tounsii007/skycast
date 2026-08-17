@@ -71,7 +71,7 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
-  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
+  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "ski", cc: r.countryCode });
   return {
     ...(snowAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
@@ -164,7 +164,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski-weather` }, { name: t("crumb", { name }), url: `${prefix}/ski-weather/${slug}` }]),
     geoPlaceLd({ type: ["SkiResort", "SportsActivityLocation", "TouristAttraction"], name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc, touristAttraction: true }),
-    webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang, undefined, { kind: "ski", cc: r.countryCode })[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 

@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/soaring-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Soaring Weather")}&title=${encodeURIComponent("Soaring Weather")}&subtitle=${encodeURIComponent("Soaring Weather")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "soaring.breadcrumb"))}&title=${encodeURIComponent(ps("en", "soaring.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "soaring.hubTagline"))}&k=soaring`,
     width: 1200,
     height: 630,
     alt: ps("en", "soaring.hubMetaTitle"),

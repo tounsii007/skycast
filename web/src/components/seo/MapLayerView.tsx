@@ -42,7 +42,7 @@ export function mapLayerMetadata(layer: string, lang: string): Metadata {
 
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   // Branded social card via the shared /og/view route (localized headline).
-  const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(t("maps"))}&title=${encodeURIComponent(title)}`;
+  const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(t("maps"))}&title=${encodeURIComponent(title)}&k=map`;
   const images = [{ url: ogImage, width: 1200, height: 630, alt: title }];
   return {
     title,

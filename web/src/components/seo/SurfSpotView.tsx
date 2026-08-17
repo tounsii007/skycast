@@ -494,7 +494,7 @@ export async function surfSpotMetadata(slug: string, lang: PageLang) {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spot.name)}&subtitle=${encodeURIComponent(country)}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(spot.name)}&subtitle=${encodeURIComponent(country)}&k=surfspot`,
       width: 1200,
       height: 630,
       alt: title,

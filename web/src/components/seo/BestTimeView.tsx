@@ -104,7 +104,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const enPath = `/best-time-to-visit/${p.slug}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
-  const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title);
+  const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title, { kind: "besttime", cc: p.countryCode });
   const robots = cityDataRobotsLang(p, hasClimateData(climate), lang);
   return {
     title,
@@ -317,7 +317,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
     geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
-    webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang)[0].url, caption: t("h1", { name: p.name }), width: 1200, height: 630 } }),
+    webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, undefined, { kind: "besttime", cc: p.countryCode })[0].url, caption: t("h1", { name: p.name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 

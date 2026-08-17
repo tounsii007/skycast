@@ -61,7 +61,7 @@ export async function weatherRecordsMetadata(slug: string, lang: PageLang): Prom
   const enPath = `/weather-records/${countrySlug(cc)}`;
   const translated = lang !== "en" && hasWeatherRecordsLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(country, "", (translated ? lang : "en"), title);
+  const images = ogCityImage(country, "", (translated ? lang : "en"), title, { kind: "records" });
   const scored = await getScored(cc);
   const rankable = scored.length >= 5;
   return {

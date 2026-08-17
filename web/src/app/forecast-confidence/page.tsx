@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/forecast-confidence";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Forecast Confidence")}&title=${encodeURIComponent("Forecast confidence")}&subtitle=${encodeURIComponent("Ensemble spread · uncertainty cone · rain agreement")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "confidence.breadcrumb"))}&title=${encodeURIComponent(ps("en", "confidence.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "confidence.hubTagline"))}&k=confidence`,
     width: 1200,
     height: 630,
     alt: ps("en", "confidence.hubMetaTitle"),

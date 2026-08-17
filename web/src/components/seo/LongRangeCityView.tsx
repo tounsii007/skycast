@@ -56,7 +56,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const robots = cityDataRobotsLang(city, !!lr, lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
-  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
+  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title, { kind: "longrange", cc: city.countryCode });
   return {
     robots,
     title,

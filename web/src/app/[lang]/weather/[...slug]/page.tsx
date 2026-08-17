@@ -71,8 +71,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: indexable
         ? { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) }
         : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title, { variant: variant ?? undefined, kind: "weather", cc: r.city.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title, { variant: variant ?? undefined, kind: "weather", cc: r.city.countryCode }) },
     };
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path.
@@ -90,8 +90,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: indexable ? undefined : { index: false, follow: true },
       alternates: indexable ? { canonical, languages: pathHreflang(path, SITE_URL) } : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(reg.regionName, country, lang) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, lang) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(reg.regionName, country, lang, title, { kind: "weather", cc: reg.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, lang, title, { kind: "weather", cc: reg.countryCode }) },
     };
   }
   // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
@@ -119,8 +119,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: indexable
         ? { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) }
         : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang, title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang, title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
     };
   }
   return { title: "Weather — location not found" };

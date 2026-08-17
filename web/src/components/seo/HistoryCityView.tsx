@@ -46,7 +46,7 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   const robots = cityDataRobotsLang(city, hasHistoryData(h) || !!year, lang);
   const title = s("metaTitle", { city: cityLoc });
   const description = s("metaDesc", { city: cityLoc, country });
-  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title);
+  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
   return {
     robots,
     title,

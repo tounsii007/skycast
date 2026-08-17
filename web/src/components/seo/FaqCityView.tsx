@@ -28,7 +28,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const enPath = cityPath(r.city).replace("/weather/", "/faq/");
   const translated = lang !== "en" && hasFaqCityLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), undefined, "FAQ");
+  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), { eyebrow: "FAQ", kind: "faq", cc: r.city.countryCode });
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });

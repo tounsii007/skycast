@@ -42,7 +42,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   const translated = lang !== "en" && hasOutdoorLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLang = (translated ? lang : "en") as PageLang;
-  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), ogLang, `${city} outdoor weather score`, undefined, "Outdoor");
+  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), ogLang, `${city} outdoor weather score`, { eyebrow: "Outdoor", kind: "outdoor", cc: r.city.countryCode });
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback), on top
   // of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);

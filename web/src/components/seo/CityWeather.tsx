@@ -421,7 +421,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // Complete ImageObject (localized caption + intrinsic size) so the card is an eligible
       // image in Google results — the site's image surface WITHOUT a render-blocking hero.
       primaryImage: {
-        url: ogCityImage(city.name, countryName(city.countryCode), lang)[0].url,
+        url: ogCityImage(city.name, countryName(city.countryCode), lang, undefined, { kind: "weather", cc: city.countryCode })[0].url,
         caption: t.h1(cityLoc, countryLoc),
         width: 1200,
         height: 630,

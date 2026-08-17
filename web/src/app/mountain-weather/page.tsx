@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/mountain-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Mountain Weather")}&title=${encodeURIComponent("Mountain & altitude weather")}&subtitle=${encodeURIComponent("Freezing level · snow line · winds aloft · 7-day outlook")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "mountain.breadcrumb"))}&title=${encodeURIComponent(ps("en", "mountain.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "mountain.hubTagline"))}&k=mountain`,
     width: 1200,
     height: 630,
     alt: ps("en", "mountain.hubMetaTitle"),

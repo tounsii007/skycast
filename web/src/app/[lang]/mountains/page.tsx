@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = "/mountains";
   // Untranslated languages consolidate to the English hub URL.
   const canonical = isSummitTranslated(lang) ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
-  const og = ogCityImage("Mountains", "Weathervio", lang, title);
+  const og = ogCityImage("Mountains", "Weathervio", lang, title, { kind: "summit" });
   return {
     title,
     description,

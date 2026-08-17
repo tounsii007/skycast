@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
   const description = ps("en", "summit.hubMetaDesc");
   const path = "/mountains";
   const canonical = `${SITE_URL}${path}`;
-  const og = ogCityImage("Mountains", "Weathervio", "en", title);
+  const og = ogCityImage("Mountains", "Weathervio", "en", title, { kind: "summit" });
   return {
     title,
     description,

@@ -9,7 +9,7 @@ import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { ContactView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
-const CONTACT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Contact")}&title=${encodeURIComponent("Get in touch")}&subtitle=${encodeURIComponent("Questions · feedback · data-protection requests")}`;
+const CONTACT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Contact")}&title=${encodeURIComponent("Get in touch")}&subtitle=${encodeURIComponent("Questions · feedback · data-protection requests")}&k=brand`;
 
 export const metadata: Metadata = legalHubMetadata("contact", "en");
 

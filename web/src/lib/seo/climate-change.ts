@@ -75,8 +75,8 @@ export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, la
     description: desc,
     robots,
     alternates: languages ? { canonical, languages } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description: desc, url: canonical, siteName: "Weathervio", type: "article", ...(ogLocale ? { locale: ogLocale } : {}), images: ogCityImage(city.name, countryName(city.countryCode)) },
-    twitter: { card: "summary_large_image", title, description: desc, images: ogCityImage(city.name, countryName(city.countryCode)) },
+    openGraph: { title, description: desc, url: canonical, siteName: "Weathervio", type: "article", ...(ogLocale ? { locale: ogLocale } : {}), images: ogCityImage(city.name, countryName(city.countryCode), undefined, undefined, { kind: "climate", cc: city.countryCode }) },
+    twitter: { card: "summary_large_image", title, description: desc, images: ogCityImage(city.name, countryName(city.countryCode), undefined, undefined, { kind: "climate", cc: city.countryCode }) },
   };
 }
 

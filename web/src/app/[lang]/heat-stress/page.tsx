@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${isViewTranslated("heatstress", lang) ? `/${lang}` : ""}${HUB_PATH}`;
   const ogImage = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Heat Stress")}&title=${encodeURIComponent(ps(lang, "heatstress.hubH1"))}&subtitle=${encodeURIComponent(ps(lang, "heatstress.hubTagline"))}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps(lang, "heatstress.breadcrumb"))}&title=${encodeURIComponent(ps(lang, "heatstress.hubH1"))}&subtitle=${encodeURIComponent(ps(lang, "heatstress.hubTagline"))}&k=heatstress`,
       width: 1200,
       height: 630,
       alt: title,

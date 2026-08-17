@@ -77,8 +77,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alternates: indexable
           ? { canonical, languages: pathHreflang(`${basePath}/${variant}`, SITE_URL) }
           : { canonical },
-        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, variant) },
-        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, variant) },
+        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, { variant, kind: "weather", cc: r.city.countryCode }) },
+        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, { variant, kind: "weather", cc: r.city.countryCode }) },
       };
     }
     const t = seoDict("en");
@@ -92,8 +92,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots,
       alternates: indexable ? { canonical, languages: pathHreflang(basePath, SITE_URL) } : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, { kind: "weather", cc: r.city.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, { kind: "weather", cc: r.city.countryCode }) },
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).
@@ -111,8 +111,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: indexable ? undefined : { index: false, follow: true },
       alternates: indexable ? { canonical, languages: pathHreflang(regPath, SITE_URL) } : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country, "en", title, { kind: "weather", cc: reg.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, "en", title, { kind: "weather", cc: reg.countryCode }) },
     };
   }
   // Not in the curated dataset (e.g. a reverse-geocoded admin name like
@@ -135,8 +135,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: indexable
         ? { canonical, languages: pathHreflang(`${basePath}${variant ? `/${variant}` : ""}`, SITE_URL) }
         : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
     };
   }
   return { title: "Weather — location not found" };

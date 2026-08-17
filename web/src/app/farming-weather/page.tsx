@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/farming-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Farming Weather")}&title=${encodeURIComponent("Farming Weather")}&subtitle=${encodeURIComponent("Farming Weather")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "farming.breadcrumb"))}&title=${encodeURIComponent(ps("en", "farming.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "farming.hubTagline"))}&k=farming`,
     width: 1200,
     height: 630,
     alt: ps("en", "farming.hubMetaTitle"),

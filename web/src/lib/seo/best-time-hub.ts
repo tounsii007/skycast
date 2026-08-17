@@ -23,7 +23,7 @@ export function bestTimeHubMetadata(lang: string): Metadata {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const title = t("bt.metaTitle");
   const description = t("bt.metaDesc");
-  const images = ogCityImage(t("bt.crumb"), "", translated ? lang : "en", title);
+  const images = ogCityImage(t("bt.crumb"), "", translated ? lang : "en", title, { kind: "besttime" });
   return {
     title,
     description,

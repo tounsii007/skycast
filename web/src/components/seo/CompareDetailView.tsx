@@ -81,7 +81,7 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
   const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
   const description = interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc });
-  const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title);
+  const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title, { kind: "compare" });
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
   // scoped tokens) onto the ONE indexed bare-sorted URL so internal links + the sitemap
   // consolidate to a single page. Showcase pairs stay self-canonical.

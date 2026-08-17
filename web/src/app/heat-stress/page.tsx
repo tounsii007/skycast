@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/heat-stress";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Heat Stress")}&title=${encodeURIComponent("Heat Stress")}&subtitle=${encodeURIComponent("Heat Stress")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "heatstress.breadcrumb"))}&title=${encodeURIComponent(ps("en", "heatstress.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "heatstress.hubTagline"))}&k=heatstress`,
     width: 1200,
     height: 630,
     alt: ps("en", "heatstress.hubMetaTitle"),

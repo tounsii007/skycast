@@ -26,7 +26,7 @@ export function surfSpotsHubMetadata(lang: PageLang): Metadata {
   const translated = lang !== "en" && hasSurfSpotLocale(lang);
   const url = `${SITE_URL}${translated ? `/${lang}` : ""}${HUB_PATH}`;
   const images = [
-    { url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(ps(lang, "surfspot.hubH1"))}`, width: 1200, height: 630, alt: title },
+    { url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf")}&title=${encodeURIComponent(ps(lang, "surfspot.hubH1"))}&k=surfspot`, width: 1200, height: 630, alt: title },
   ];
   return {
     title,

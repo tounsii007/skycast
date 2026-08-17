@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const cardTitle = RTL_LANGS.has(l) ? EVENT_HUB_EN.metaTitle : t.metaTitle;
   const images = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(cardTitle)}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(cardTitle)}&k=event`,
       width: 1200,
       height: 630,
       alt: cardTitle,

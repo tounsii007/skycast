@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/rain-nowcast";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Rain Nowcast")}&title=${encodeURIComponent("Rain Nowcast")}&subtitle=${encodeURIComponent("Rain Nowcast")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "nowcast.breadcrumb"))}&title=${encodeURIComponent(ps("en", "nowcast.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "nowcast.hubTagline"))}&k=nowcast`,
     width: 1200,
     height: 630,
     alt: ps("en", "nowcast.hubMetaTitle"),
