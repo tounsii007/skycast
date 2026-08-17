@@ -34,10 +34,41 @@ export const SECONDARY_CITY_MIN_POP = 50_000;
  * half of the model (retire zero-impression pages after the grace window) needs the GSC
  * store + cron and is wired separately; this gate uses only the hard, safe shadow signal.
  */
+/**
+ * Positional district labels that are not place names: "Innenstadt", "Altstadt", "Stadtmitte",
+ * "downtown". The store carries them as ordinary places, so /weather/germany/innenstadt is served
+ * as if a town were called Innenstadt — with 127,813 inhabitants, because that is Frankfurt's
+ * centre. Measured: 1,173 such rows, 47 above the index floor, 43 of them owning a bare URL.
+ *
+ * A page titled "Weather in Innenstadt" answers no query anyone types and competes with the real
+ * city page for the same area, so it is kept out of the index.
+ *
+ * The name alone is NOT enough to judge: "Centro" is a real town in several countries. The gate
+ * therefore requires the GeoNames feature code PPLX — "section of a populated place" — as well, so
+ * an actual settlement carrying one of these names keeps its page. (Manhattan is PPLX too, which
+ * is exactly why the name list stays this short and explicit rather than blanket-gating PPLX.)
+ */
+const GENERIC_DISTRICT_SLUGS = new Set([
+  "innenstadt", "altstadt", "stadtmitte", "zentrum",
+  "nordstadt", "sudstadt", "weststadt", "oststadt",
+  "neustadt-nord", "neustadt-sud",
+  "downtown", "city-centre", "old-town",
+  "centre-ville", "vieille-ville", "centro-storico", "ciudad-vieja",
+]);
+
+/** A positional district label rather than a place name — see GENERIC_DISTRICT_SLUGS. */
+export function isGenericDistrictName(city: { slug?: string; featureCode?: string }): boolean {
+  return city.featureCode === "PPLX" && !!city.slug && GENERIC_DISTRICT_SLUGS.has(city.slug);
+}
+
 export function cityIndexRobots(
   city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   threshold = SECONDARY_CITY_MIN_POP,
 ): Metadata["robots"] {
+  // A positional district label ("Innenstadt", "Stadtmitte") is judged FIRST, ahead of the
+  // admin-seat exemption below: some of them carry six-figure populations — that is the city
+  // centre's population — and would otherwise sail through every value check.
+  if (isGenericDistrictName(city)) return { index: false, follow: true };
   // An administrative seat clears the floor by STATUS, and must be judged BEFORE the value score:
   // that score is driven by population, and GeoNames records none at all for 12,048 district
   // capitals, so every one of them lands in tier D and would be dropped here — despite carrying

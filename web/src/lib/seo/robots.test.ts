@@ -115,3 +115,28 @@ describe("microNicheRobots — hard crawl-budget floor for the thin-demand route
     expect(microNicheRobots({ pop: Number.NaN }, true)).toEqual({ index: false, follow: true });
   });
 });
+
+describe("generic district labels are not places", () => {
+  const d = (over: Record<string, unknown> = {}) =>
+    ({ pop: 127813, slug: "innenstadt", featureCode: "PPLX", ...over }) as Parameters<typeof cityIndexRobots>[0];
+
+  it("noindexes a positional district label whatever its population", () => {
+    // Frankfurt's centre carries 127,813 inhabitants and would clear every value check.
+    expect(cityIndexRobots(d())).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "stadtmitte", pop: 21841 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "sudstadt", pop: 40557 }))).toEqual({ index: false, follow: true });
+  });
+
+  it("requires the PPLX feature code — a real town of that name keeps its page", () => {
+    // "Centro"/"Zentrum" exist as genuine settlements; only the district record is gated.
+    expect(cityIndexRobots(d({ slug: "zentrum", featureCode: "PPL" }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "altstadt", featureCode: "PPLA2" }))).toBeUndefined();
+  });
+
+  it("leaves other PPLX sections alone — Manhattan is PPLX too", () => {
+    expect(cityIndexRobots(d({ slug: "manhattan", pop: 1_500_000 }))).toBeUndefined();
+    // 20,000 would fail on the ordinary 50k secondary floor, which says nothing about this gate —
+    // so the second case is checked above that floor.
+    expect(cityIndexRobots(d({ slug: "bayswater", pop: 80000 }))).toBeUndefined();
+  });
+});
