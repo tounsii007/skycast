@@ -18,6 +18,11 @@
  * The existing TN map (src/generated/tn-slug-redirects.ts) stays where it is: it redirects
  * numeric OSM-id slugs, a different shape, and next.config already serves it fine at 1,190 rules.
  *
+ * REGION renames come through this table too (fix-atomic-letter-region-slugs.mjs), and they must
+ * not be filtered by --min-pop: a region has no population of its own, so the LEFT JOIN against
+ * `places` yields NULL and the population floor would silently drop every region hub redirect.
+ * They are let through by matching `regions` instead.
+ *
  * Usage:
  *   node scripts/gen-slug-redirects.mjs                 # read the local compose stack
  *   node scripts/gen-slug-redirects.mjs --tsv=dump.tsv  # read "cc<TAB>old<TAB>new" lines
@@ -43,6 +48,8 @@ function fromDb() {
         FROM slug_redirect r
         LEFT JOIN places p ON p.country_code = r.country_code AND p.slug = r.new_slug
        WHERE COALESCE(p.population, 0) >= ${MIN_POP}
+          OR EXISTS (SELECT 1 FROM regions g
+                      WHERE g.country_code = r.country_code AND g.slug = r.new_slug)
        ORDER BY r.country_code, r.old_slug`],
     { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 28 });
 }
