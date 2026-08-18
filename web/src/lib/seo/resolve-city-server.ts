@@ -112,6 +112,51 @@ export async function resolveCityLooseAny(segments: string[]): Promise<ResolvedC
  *  short enough that a genuine outage still fails fast. */
 const RESOLVE_RETRY_DELAY_MS = 300;
 
+/** `resolveCityDb` with ONE spaced retry. The failure mode is a saturated event loop / queued
+ *  request, not a dead backend, so the second attempt usually lands; worst case it costs one more
+ *  timeout. PlaceStoreUnavailableError is RETHROWN either way — an unreachable store must surface
+ *  as a 5xx (one re-crawl) and never as a 404 (an index eviction). */
+async function resolveCityDbRetrying(segments: string[]): Promise<City | null> {
+  try {
+    return await resolveCityDb(segments);
+  } catch (e) {
+    if (!(e instanceof PlaceStoreUnavailableError)) throw e;
+    await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAY_MS));
+    try {
+      return await resolveCityDb(segments);
+    } catch (retryErr) {
+      if (!(retryErr instanceof PlaceStoreUnavailableError)) throw retryErr;
+      console.warn("[resolve-city] place store unavailable after retry:", segments.join("/"), retryErr.message);
+      throw retryErr;
+    }
+  }
+}
+
+/** The countries that ARE a single city, where the lone country slug is the city's canonical URL.
+ *
+ *  Curated rather than derived, because no data threshold draws this line honestly. Measured over
+ *  the place store (city population as a share of its country's, 2026-08-18): Singapore 100.0 %,
+ *  Hong Kong 100.0 %, Monaco 85.2 %, Gibraltar 78.7 % — then Djibouti 65.3 %, San Marino 13.3 %,
+ *  Luxembourg 12.6 %, Mozambique 0.2 %, Colombia 0.0 %. Djibouti sits close enough to Gibraltar
+ *  that any cutoff between them is arbitrary, yet Djibouti is a 23,200 km² country whose capital
+ *  merely shares its name — `/pollen/djibouti` means the country. Area separates them cleanly
+ *  (Gibraltar 6.8 km², Djibouti 23,200) but the store carries no area per place, so the honest
+ *  form is this list.
+ *
+ *  Both slug spellings are listed where the country roster and the place store disagree
+ *  (`vatican`/`vatican-city`, `macao`/`macau`); a spelling the store cannot resolve simply stays a
+ *  404, exactly as before. */
+const CITY_STATE_SLUGS = new Set([
+  "singapore",
+  "hong-kong",
+  "macau",
+  "macao",
+  "monaco",
+  "gibraltar",
+  "vatican",
+  "vatican-city",
+]);
+
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
   // A LONE COUNTRY SLUG is not a city URL. /heat-stress/germany looks like "heat stress in
   // Germany", but every consumer of this resolver is a /<vertical>/<country>/<city> route, so the
@@ -122,7 +167,27 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   // Refuse it here (→ notFound) rather than let a wrong-country page render: a city genuinely
   // named after a country is still reachable at its canonical two-segment URL
   // (/heat-stress/belarus/germany).
-  if (segments.length === 1 && countryCcsFromSlug(segments[0]).length > 0) return null;
+  //
+  // UNLESS THE COUNTRY IS THE CITY. For a city-state the lone slug is not an ambiguous country
+  // name, it is the city's own canonical URL — and refusing it 404'd /pollen/singapore,
+  // /air-quality/monaco, /uv-index/gibraltar and /faq/vatican-city across ELEVEN verticals in all
+  // 34 languages, while /weather/singapore (a different resolver) answered 200 the whole time.
+  // Singapore was the single largest source of real visitors on the day this was measured, and the
+  // warmer walked into the same 404s ~126×/day.
+  //
+  // Resolve the CANONICAL two-segment form rather than the bare name, then confirm the hit's
+  // country: fixing the country is what keeps the original bug dead. `/pollen/monaco` must be the
+  // 32,965-person principality, not the same-named town in New Zealand (2,460) — and the store
+  // holds a "Mexico" in the Philippines (43,694) and "France" hamlets in France (population 0)
+  // that a name match alone would happily serve.
+  if (segments.length === 1) {
+    const ccs = countryCcsFromSlug(segments[0]);
+    if (ccs.length > 0) {
+      if (!CITY_STATE_SLUGS.has(segments[0])) return null;
+      const self = await resolveCityDbRetrying([segments[0], segments[0]]);
+      return self && ccs.includes(self.countryCode) ? self : null;
+    }
+  }
 
   // Resolution runs through lib/db/seo (the Java /api/v1/places tier) — most-populous wins,
   // exonym + region disambiguation, no giant file in RAM.
@@ -134,23 +199,7 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   // all inside two crawler-load windows; every one of them 200 again on retest minutes later).
   // 404 evicts a URL from the index, so the store now signals unavailability explicitly and we
   // RETHROW it: a 5xx costs one re-crawl, a wrong 404 costs the ranking.
-  let dataset: City | null = null;
-  try {
-    dataset = await resolveCityDb(segments);
-  } catch (e) {
-    if (!(e instanceof PlaceStoreUnavailableError)) throw e;
-    // One retry, briefly spaced: the failure mode is a saturated event loop / queued request, not
-    // a dead backend, so the second attempt usually lands. Worst case this costs one more timeout
-    // before we give up — still less than the geocode chain it replaces.
-    await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAY_MS));
-    try {
-      dataset = await resolveCityDb(segments);
-    } catch (retryErr) {
-      if (!(retryErr instanceof PlaceStoreUnavailableError)) throw retryErr;
-      console.warn("[resolve-city] place store unavailable after retry:", segments.join("/"), retryErr.message);
-      throw retryErr;
-    }
-  }
+  const dataset = await resolveCityDbRetrying(segments);
   if (dataset) return dataset;
 
   // Curated travel destination linked from the AQI/pollen lists (exact coords) — before the fuzzy
