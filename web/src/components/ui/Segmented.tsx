@@ -145,10 +145,11 @@ export function Segmented<T extends string>({
             className={
               variant === "track"
                 ? cn(
-                    // min-h-10 (40px) gives a comfortable TOUCH target on phones;
-                    // sm:min-h-0 reverts to the compact strip on pointer devices.
+                    // min-h-11 (44px) meets the WCAG 2.5.5 target size on phones —
+                    // the previous 40px sat just under it; sm:min-h-0 reverts to the
+                    // compact strip on pointer devices.
                     // shrink-0 so items keep their size and the track scrolls (see container).
-                    "inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
+                    "inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
                     selected ? "bg-brand/25 text-brand" : "text-ink-soft hover:text-ink",
                   )
                 : cn(

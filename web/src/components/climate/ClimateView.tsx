@@ -672,8 +672,11 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
               tabIndex={tile.rec ? 0 : undefined}
               aria-label={tile.rec ? `${t(tile.key)}: ${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
             >
+              {/* Hidden on coarse pointers: a tap on Android sticks :hover and
+                  satisfies :focus-within, leaving the tip pinned over the tile.
+                  The tile's aria-label carries the same record. */}
               {tile.rec && (
-                <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+                <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:hidden")}>
                   <TooltipCard content={{ label: t(tile.key), value: tile.fmt(tile.rec.value), sub: fmtDate(tile.rec.date), accent: tile.color }} />
                 </div>
               )}

@@ -43,7 +43,9 @@ export function FavoriteStar({
       aria-label={label}
       aria-pressed={active}
       className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-full transition",
+        // size-8 (32px) is well under the 44px touch guidance, so grow the hit
+        // area on coarse pointers only — the icon itself keeps its visual size.
+        "grid size-8 shrink-0 place-items-center rounded-full transition pointer-coarse:size-11",
         "text-ink-dim hover:bg-veil-strong hover:text-warn",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-now)]",
         active && "text-warn",

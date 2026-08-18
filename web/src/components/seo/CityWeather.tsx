@@ -863,7 +863,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             {nearChips.map((n) => {
               const b = briefByCity.get(n);
               return (
-                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
                   <Flag code={n.countryCode} className="-ms-0.5" />
                   {localizedCity(n.name, lang)}
                   {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
@@ -1154,7 +1154,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link
                 key={`${n.name}-${n.lat}-${n.lon}`}
                 href={`${weatherPrefix}${cityPath(n)}`}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
               >
                 <Flag code={n.countryCode} className="-ms-0.5" />
                 {localizedCity(n.name, lang)}

@@ -164,7 +164,7 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
             role="tab"
             aria-selected={tab === tb.key}
             onClick={() => setTab(tb.key)}
-            className={`flex min-h-9 flex-1 items-center justify-center rounded-xl px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+            className={`flex min-h-9 flex-1 items-center justify-center rounded-xl px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11 ${
               tab === tb.key ? "bg-brand/20 text-brand" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
