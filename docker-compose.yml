@@ -295,10 +295,10 @@ services:
     entrypoint: ["sh", "-c"]
     command:
       - |
-        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, every $${WARM_INTERVAL:-240}s)"
+        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, +Googlebot paths, every $${WARM_INTERVAL:-240}s)"
         sleep 20
         while true; do
-          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} || echo "[warmer] run exited non-zero"
+          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} --warm-bot-paths --bot-window-min=$${WARM_BOT_WINDOW_MIN:-90} --bot-limit=$${WARM_BOT_LIMIT:-800} || echo "[warmer] run exited non-zero"
           sleep $${WARM_INTERVAL:-240}
         done
     environment:
@@ -311,6 +311,12 @@ services:
       WARM_TOP: ${WARM_TOP:-200}
       WARM_INTERVAL: ${WARM_INTERVAL:-240}
       WARM_CONCURRENCY: ${WARM_CONCURRENCY:-6}
+      # P0 — also warm exactly what Googlebot is crawling (from the nginx access log tail, mounted at
+      # ./logs:/logs → /logs/nginx). Targets the cold heavy verticals that surfaced as 5xx in Search
+      # Console. Window/limit are env-tunable without a rebuild; the 5xx pages are warmed first.
+      WARM_BOT_WINDOW_MIN: ${WARM_BOT_WINDOW_MIN:-90}
+      WARM_BOT_LIMIT: ${WARM_BOT_LIMIT:-800}
+      NGINX_LOG_DIR: ${WARM_LOG_DIR:-/logs/nginx}
     depends_on:
       frontend:
         condition: service_healthy
