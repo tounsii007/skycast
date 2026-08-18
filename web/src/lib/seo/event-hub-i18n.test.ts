@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { eventHubStrings, EVENT_HUB_EN, EVENT_HUB_L10N } from "./event-hub-i18n";
+import { EVENT_HUB_COPY } from "./event-hub-copy";
 import { faqLd } from "./jsonld";
 
 describe("event-hub-i18n", () => {
@@ -31,16 +32,25 @@ describe("event-hub-i18n", () => {
 
   it("resolves English (and unknown langs) to the copy that carries intro + FAQ", () => {
     expect(eventHubStrings("en")).toBe(EVENT_HUB_EN);
-    expect(eventHubStrings("xx")).toBe(EVENT_HUB_EN);
+    expect(eventHubStrings("xx")).toBe(EVENT_HUB_EN); // unknown → English, never a half-localized mix
     expect(eventHubStrings("en").faq).toBeDefined();
   });
 
-  it("a language without its own intro/FAQ omits them — never leaks English prose", () => {
-    // de has localized title/desc/heading but no translated intro/faq yet: the fields must be
-    // undefined so the hub renders no block (and no FAQPage) rather than English under German copy.
-    expect(EVENT_HUB_L10N.de.heading).toBe("Event-Wetter");
+  it("merges LOCALIZED intro + FAQ for a translated language (German) — never English prose", () => {
+    // The prose lives in the separate copy table, not inline in the meta entry…
     expect(EVENT_HUB_L10N.de.intro).toBeUndefined();
-    expect(EVENT_HUB_L10N.de.faq).toBeUndefined();
-    expect(eventHubStrings("de").faq).toBeUndefined();
+    // …but eventHubStrings merges it, so the German page gets German meta AND German intro/FAQ.
+    const de = eventHubStrings("de");
+    expect(de.heading).toBe("Event-Wetter");
+    expect(de.intro!.length).toBeGreaterThanOrEqual(2);
+    expect(de.faqHeading).toBe("Eventwetter – häufig gestellte Fragen");
+    expect(de.faq!.length).toBeGreaterThanOrEqual(4);
+    expect(de.faq![0].q).not.toBe(EVENT_HUB_EN.faq![0].q); // German, not the English source
+  });
+
+  it("every localized meta entry also has localized copy — no title in one language, FAQ in another", () => {
+    for (const lang of Object.keys(EVENT_HUB_L10N)) {
+      expect(EVENT_HUB_COPY[lang], `missing event-hub copy for ${lang}`).toBeDefined();
+    }
   });
 });

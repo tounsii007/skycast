@@ -13,6 +13,8 @@
  * Titles target ~48 characters so the layout's " — Weathervio" suffix lands inside Google's
  * ~60-character window; descriptions target ~150.
  */
+import { EVENT_HUB_COPY } from "./event-hub-copy";
+
 interface EventHubStrings {
   metaTitle: string;
   metaDesc: string;
@@ -230,9 +232,14 @@ const L10N: Record<string, EventHubStrings> = {
   },
 };
 
-/** Event-hub copy for a language, falling back to English where a language has no entry. */
+/** Event-hub copy for a language, falling back to English where a language has no entry. The
+ *  localized intro + FAQ prose lives in the separate EVENT_HUB_COPY table (assembled by the
+ *  translator pipeline) and is merged in here; a language present in the meta table but absent from
+ *  the copy table keeps its localized title/heading yet shows no intro/FAQ — never English prose. */
 export function eventHubStrings(lang: string): EventHubStrings {
-  return L10N[lang] ?? L10N[lang.split("-")[0]] ?? EN;
+  const base = L10N[lang] ?? L10N[lang.split("-")[0]] ?? EN;
+  const copy = EVENT_HUB_COPY[lang] ?? EVENT_HUB_COPY[lang.split("-")[0]];
+  return copy ? { ...base, ...copy } : base;
 }
 
 export const EVENT_HUB_L10N = L10N;
