@@ -19,6 +19,7 @@
 //   --skip-verticals  don't warm the event/beach/ski pages (default: warm them)
 //   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
 //   --skip-sitemaps   don't warm the /sitemaps/<cat>-<n>.xml chunks (default: warm them)
+//   --skip-locale-roots  don't warm `/` and the 33 localized roots (default: warm them)
 //   --warm-bot-paths  ALSO warm the content paths Googlebot crawled recently (from the nginx
 //                     access log at $NGINX_LOG_DIR, default /logs/nginx) — targets the cold heavy
 //                     verticals that surface as 5xx in Search Console. Off by default.
@@ -59,6 +60,14 @@ const TIMEOUT_MS = Math.max(2000, Number(args.timeout) || 45_000);
 
 const now = () => new Date().toISOString().slice(11, 19);
 const log = (...m) => console.log(`[${now()}]`, ...m);
+
+// The localized entry points, one per translation language. MUST mirror TRANSLATION_LANGS in
+// src/lib/seo/i18n-seo.ts — warm-cache-locale-roots.test.ts fails if the two drift apart. (This is
+// a plain .mjs run by node with no build step, so the list is restated rather than imported.)
+const LOCALE_ROOTS = [
+  "de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg",
+  "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi",
+];
 
 // Popular /best-time-to-visit destinations — the ones people actually search ("beste Reisezeit
 // für Bali/Mexiko/Spanien"). These are NOT in the top-population city list, yet their pages are the
@@ -272,6 +281,19 @@ async function main() {
     for (const s of be) urls.push(`${SITE}/beach-weather/${s}`);
     for (const s of sk) urls.push(`${SITE}/ski-weather/${s}`);
     log(`+ verticals: ${ev.length}/${events.length} events, ${be.length}/${beaches.length} beaches, ${sk.length}/${ski.length} ski`);
+  }
+  // Warm the LOCALE ROOTS — every legged above builds bare/English paths, so a localized entry
+  // point was only ever warmed by accident, when --warm-bot-paths happened to catch it in the
+  // 90-minute Googlebot window. Measured 2026-08-18: of 155,053 warmer requests just 3,668 (2.4 %)
+  // carried a language prefix, and the roots specifically were warmed 8 times all day — while /de
+  // took 567 real hits at a 2.84 s average with 93 of them over 5 s, against 0.21 s for `/`. Every
+  // deploy empties the ISR cache and the next visitor from a non-English market pays that render.
+  // 34 URLs per cycle is nothing next to the ~1,500 this script already issues.
+  // `--skip-locale-roots` disables this leg.
+  if (!("skip-locale-roots" in args)) {
+    urls.push(`${SITE}/`);
+    for (const l of LOCALE_ROOTS) urls.push(`${SITE}/${l}`);
+    log(`+ ${LOCALE_ROOTS.length + 1} locale roots`);
   }
   // Warm the sitemap CHUNKS themselves — the files Google fetches and the slowest cold render on
   // the site (a cold air-quality chunk measured ~43 s, tipping past Google's fetch timeout →
