@@ -6,7 +6,7 @@
 // tail, so we try progressively shorter queries (full → last two words → last word →
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
-import { resolveCityDb, topCitiesOf, type ResolvedCity } from "@/lib/db/seo";
+import { resolveCityDb, topCitiesOf, storeCountrySlug, type ResolvedCity } from "@/lib/db/seo";
 import { PlaceStoreUnavailableError } from "@/lib/api/places";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
@@ -16,14 +16,37 @@ import type { City } from "@/lib/world-cities";
 
 /** Resolve a city DETERMINISTICALLY from the DB when the country slug is an Intl-derived one
  *  the Java tier doesn't index (netherlands↔the-netherlands, turkiye, congo-kinshasa, cote-divoire,
- *  hong-kong-sar-china…). Maps slug → ISO code(s), then matches the city slug among that country's
- *  most-populous places — no live geocode, so it can't 404 on a transient upstream blip. Covers the
- *  "popular cities" the lists link. Null if the slug isn't a known country, the city isn't among the
- *  top places, or the backend is down. */
+ *  hong-kong-sar-china…). No live geocode, so it can't 404 on a transient upstream blip. Null if
+ *  the slug isn't a known country or the city genuinely isn't there.
+ *
+ *  Two nets, in order of reliability:
+ *
+ *  1. RE-ASK THE STORE under its own name for that country. The site links, canonicalises and
+ *     sitemaps the Intl slug, the store only answers to its own, so the translation is the whole
+ *     fix — and it covers every place in the country, not a prefix of them.
+ *  2. The top-300-by-population scan, kept as a backstop for a country whose store slug is missing
+ *     from the bundled roster.
+ *
+ *  Net 2 alone was the bug: /outdoor-weather/turkiye/aricak 404'd while
+ *  /outdoor-weather/turkey/aricak served 200 AND declared the 404 as its canonical — Arıcak has
+ *  5,168 inhabitants and is nowhere near Türkiye's top 300, so the scan missed it and the request
+ *  fell through to the geocode lottery ("aricak" ≠ "Arıcak"). Every place below a country's top 300
+ *  was in that hole, across all verticals and all 34 languages; a live URL whose canonical is dead
+ *  drops out of the index entirely. */
 async function resolveViaCountrySlug(segments: string[]): Promise<City | null> {
   if (segments.length < 2) return null;
   const ccs = countryCcsFromSlug(segments[0]);
   if (!ccs.length) return null;
+
+  // 1 — the store under its own country slug. Deliberately OUTSIDE the try/catch below: an
+  // unavailable store must propagate (see resolveCityServer), not be mistaken for "not there".
+  const storeSlug = storeCountrySlug(segments[0]);
+  if (storeSlug && storeSlug !== segments[0]) {
+    const viaStore = await resolveCityDb([storeSlug, ...segments.slice(1)]);
+    if (viaStore) return viaStore;
+  }
+
+  // 2 — population-capped backstop.
   const citySlug = segments[segments.length - 1];
   for (const cc of ccs) {
     try {

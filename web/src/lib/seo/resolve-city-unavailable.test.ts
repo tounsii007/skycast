@@ -10,10 +10,16 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const resolveCityDb = vi.fn();
 const topCitiesOf = vi.fn();
 const geocodeDirect = vi.fn();
-vi.mock("@/lib/db/seo", () => ({
-  resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
-  topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
-}));
+vi.mock("@/lib/db/seo", async (importOriginal) => {
+  // storeCountrySlug is a pure lookup over the bundled country roster — keep the REAL one so these
+  // tests exercise the actual Intl→store slug translation instead of a restatement of it.
+  const actual = await importOriginal<typeof import("@/lib/db/seo")>();
+  return {
+    storeCountrySlug: actual.storeCountrySlug,
+    resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
+    topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
+  };
+});
 vi.mock("@/lib/forecast-server", () => ({ geocodeDirect: (...a: unknown[]) => geocodeDirect(...a) }));
 
 import { resolveCityServer, resolveCityLooseAny } from "./resolve-city-server";
