@@ -19,9 +19,19 @@
 //   --skip-verticals  don't warm the event/beach/ski pages (default: warm them)
 //   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
 //   --skip-sitemaps   don't warm the /sitemaps/<cat>-<n>.xml chunks (default: warm them)
+//   --warm-bot-paths  ALSO warm the content paths Googlebot crawled recently (from the nginx
+//                     access log at $NGINX_LOG_DIR, default /logs/nginx) — targets the cold heavy
+//                     verticals that surface as 5xx in Search Console. Off by default.
+//   --bot-window-min=N  how far back to read Googlebot paths (default 90 min)
+//   --bot-limit=N       cap on warmed Googlebot paths per run (default 800)
+//   --bot-tail-mb=N     how many MB from the end of the daily log to scan (default 64)
+//   --dry-run         list the URLs that WOULD be warmed and exit (no fetches)
 //
 // Cron example (every 6 h):
 //   0 */6 * * *  SITE_ORIGIN=https://weathervio.example node /app/scripts/warm-cache.mjs --top=500
+
+import { createReadStream, statSync } from "node:fs";
+import { createInterface } from "node:readline";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -123,6 +133,84 @@ async function sitemapChunkUrls() {
   }
 }
 
+// ---- P0: warm the paths Googlebot is actually crawling -------------------------------------
+// The steady-state 5xx in Search Console are cold HEAVY VERTICALS (rain-nowcast / fire-weather /
+// solar-weather / flood-risk / outdoor-weather / heat-stress / …) that the city + vertical legs
+// above never touch: when Googlebot hits one mid cold-render — or during a brief upstream blip —
+// nginx returns 502/504 and the URL drops out of the crawl. This leg tails the nginx access log,
+// pulls the content paths Googlebot requested in the last `windowMin` minutes, and warms them, so
+// the NEXT crawl lands on a cached 200 (and `proxy_cache_use_stale` can even serve them straight
+// through an upstream blip). It reads only the TAIL of the daily file (bounded IO — the file grows
+// to hundreds of MB) and NEVER throws: any problem yields an empty list so the main warm run is
+// untouched. Enabled with --warm-bot-paths (the compose warmer passes it).
+
+const LOG_DIR = (process.env.NGINX_LOG_DIR || "/logs/nginx").replace(/\/+$/, "");
+
+/** A path worth warming: a real page, not an asset / API / OG image / sitemap (warmed elsewhere). */
+function isWarmablePath(u) {
+  if (!u || u[0] !== "/") return false;
+  if (u.startsWith("/api/") || u.startsWith("/_next/") || u.startsWith("/og/") ||
+      u.startsWith("/apple-icon") || u.startsWith("/icon") || u.startsWith("/manifest")) return false;
+  if (/\/sitemaps?\//.test(u) || u === "/sitemap.xml") return false; // sitemap chunks warmed separately
+  const base = u.split("?")[0];
+  if (base === "/favicon.ico" || base === "/robots.txt") return false;
+  if (/\.(js|css|png|jpe?g|svg|ico|woff2?|ttf|map|webp|gif|json|xml|txt|webmanifest)$/i.test(base)) return false;
+  return true;
+}
+
+/** Tail-read one daily log file, handing each recent Googlebot request to `onHit(uri, status, us)`.
+ *  Starts the read `tailBytes` from the end (dropping the first, partial line) so IO stays bounded
+ *  regardless of how large the day's file has grown. Resolves (never rejects) on any read error. */
+async function scanLogTail(path, cutoffMs, tailBytes, onHit) {
+  let size;
+  try { size = statSync(path).size; } catch { return; } // file absent (rotated away) → skip
+  const start = Math.max(0, size - tailBytes);
+  await new Promise((resolve) => {
+    const rl = createInterface({
+      input: createReadStream(path, { start, encoding: "utf8" }),
+      crlfDelay: Infinity,
+    });
+    let dropFragment = start > 0; // seeked mid-file → the first line is a fragment
+    rl.on("line", (line) => {
+      if (dropFragment) { dropFragment = false; return; }
+      if (line.indexOf("Googlebot") < 0) return;
+      // $time_iso8601 is the first whitespace-delimited field; bail on lines older than the cutoff.
+      const sp = line.indexOf(" ");
+      if (sp > 0) {
+        const t = Date.parse(line.slice(0, sp));
+        if (!Number.isNaN(t) && t < cutoffMs) return;
+      }
+      const m = /"[A-Z]+ (\S+) [^"]*"/.exec(line);
+      if (!m) return;
+      const st = /\bstatus=(\d+)/.exec(line);
+      const us = /\bus=(\d+)/.exec(line);
+      onHit(m[1], st ? +st[1] : 0, us ? +us[1] : 0);
+    });
+    rl.on("close", resolve);
+    rl.on("error", resolve);
+  });
+}
+
+/** Deduped content paths Googlebot requested in the last `windowMin` minutes, most-recent-first
+ *  capped at `limit`. Scans today's + yesterday's file (UTC) so a window crossing midnight is
+ *  covered. Returns [] on any failure. */
+async function botRecentPaths({ windowMin, limit, tailBytes }) {
+  const cutoff = Date.now() - windowMin * 60_000;
+  const day = (ms) => new Date(ms).toISOString().slice(0, 10); // logs + filenames are UTC
+  const files = [...new Set([day(cutoff), day(Date.now())])].map((d) => `${LOG_DIR}/access-${d}.log`);
+  const seen = new Set();
+  const order = [];
+  const onHit = (uri) => {
+    if (seen.has(uri) || !isWarmablePath(uri)) return;
+    seen.add(uri);
+    order.push(uri);
+  };
+  for (const f of files) await scanLogTail(f, cutoff, tailBytes, onHit);
+  // Over the cap → keep the most RECENT (the tail of chronological insertion order): what Google
+  // is crawling right now is likeliest to be crawled again next.
+  return order.length > limit ? order.slice(order.length - limit) : order;
+}
+
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
 async function warm(url) {
   const t0 = Date.now();
@@ -187,6 +275,25 @@ async function main() {
     const chunks = await sitemapChunkUrls();
     for (const u of chunks) urls.push(u);
     log(`+ ${chunks.length} sitemap chunks`);
+  }
+  // P0 — warm exactly what Googlebot is currently crawling (from the nginx access-log tail). This
+  // is the leg that targets the steady-state 5xx: the cold heavy verticals no other leg covers.
+  // Off unless --warm-bot-paths is passed (the compose warmer enables it). --bot-window-min (default
+  // 90), --bot-limit (default 800), --bot-tail-mb (default 64) tune it. Never throws.
+  if ("warm-bot-paths" in args) {
+    const windowMin = Math.max(5, Number(args["bot-window-min"]) || 90);
+    const botLimit = Math.max(1, Number(args["bot-limit"]) || 800);
+    const tailBytes = Math.max(1, Number(args["bot-tail-mb"]) || 64) * 1024 * 1024;
+    const botPaths = await botRecentPaths({ windowMin, limit: botLimit, tailBytes });
+    for (const p of botPaths) urls.push(`${SITE}${p}`);
+    log(`+ ${botPaths.length} Googlebot paths (last ${windowMin} min, cap ${botLimit})`);
+  }
+
+  // --dry-run: list what WOULD be warmed and exit (verify log parsing on the VPS before enabling).
+  if ("dry-run" in args) {
+    log(`dry-run: ${urls.length} URLs (not fetching)`);
+    for (const u of urls) console.log(u.startsWith(SITE) ? u.slice(SITE.length) || "/" : u);
+    process.exit(0);
   }
 
   let ok = 0;
