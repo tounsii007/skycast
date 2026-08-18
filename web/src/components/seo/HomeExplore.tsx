@@ -110,7 +110,12 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
             <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
               <Link
                 href={`${prefix}${cityPath(c)}`}
-                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
+                // py-0.5 leaves these 24px tall — WCAG 2.2 AA (24x24) is met, but they are
+                // standalone nav targets in a grid, not links inside a sentence, so the 44px
+                // guidance applies. Grown via padding rather than min-h so items-baseline keeps
+                // aligning the city against its country label, and only on coarse pointers so the
+                // desktop list stays compact.
+                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3"
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
                 <span className="shrink-0 text-xs text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>

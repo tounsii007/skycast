@@ -97,7 +97,9 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
                 // viewCityTarget only ever returns /weather/…, /pollen/… or /air-quality/… —
                 // all three have app/[lang]/…/[...slug] twins, so the prefix always resolves.
                 href={`${prefix}${viewCityTarget(view, c.path)}`}
-                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
+                // Grown to the 44px touch guidance on coarse pointers via padding (keeps
+                // items-baseline); see HomeExplore for the reasoning.
+                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3"
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
                 <span className="shrink-0 text-xs text-muted">
