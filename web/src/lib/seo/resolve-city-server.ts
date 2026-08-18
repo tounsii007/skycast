@@ -7,6 +7,7 @@
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
 import { resolveCityDb, topCitiesOf, type ResolvedCity } from "@/lib/db/seo";
+import { PlaceStoreUnavailableError } from "@/lib/api/places";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
@@ -84,6 +85,10 @@ export async function resolveCityLooseAny(segments: string[]): Promise<ResolvedC
   };
 }
 
+/** Spacing for the single place-store retry (ms). Long enough to clear a burst-induced queue,
+ *  short enough that a genuine outage still fails fast. */
+const RESOLVE_RETRY_DELAY_MS = 300;
+
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
   // A LONE COUNTRY SLUG is not a city URL. /heat-stress/germany looks like "heat stress in
   // Germany", but every consumer of this resolver is a /<vertical>/<country>/<city> route, so the
@@ -97,17 +102,31 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   if (segments.length === 1 && countryCcsFromSlug(segments[0]).length > 0) return null;
 
   // Resolution runs through lib/db/seo (the Java /api/v1/places tier) — most-populous wins,
-  // exonym + region disambiguation, no giant file in RAM. On ANY backend unavailability we
-  // return null here and unknown slugs fall through to the live geocode below, then notFound().
+  // exonym + region disambiguation, no giant file in RAM.
+  //
+  // An UNAVAILABLE store is not a missing place, and the two must not share an exit. They used to:
+  // resolveCity returned null for both, so a backend blip fell through the recovery chain below —
+  // ~20 s of sequential geocoding that fails for the same reason — and ended at notFound(). On
+  // 2026-08-18 that served Googlebot a hard 404 on 98 pages that exist (median 20.0 s, p90 26.0 s,
+  // all inside two crawler-load windows; every one of them 200 again on retest minutes later).
+  // 404 evicts a URL from the index, so the store now signals unavailability explicitly and we
+  // RETHROW it: a 5xx costs one re-crawl, a wrong 404 costs the ranking.
   let dataset: City | null = null;
   try {
     dataset = await resolveCityDb(segments);
   } catch (e) {
-    console.warn(
-      "[resolve-city] place store unavailable — falling through to live geocode:",
-      e instanceof Error ? e.message : e,
-    );
-    dataset = null;
+    if (!(e instanceof PlaceStoreUnavailableError)) throw e;
+    // One retry, briefly spaced: the failure mode is a saturated event loop / queued request, not
+    // a dead backend, so the second attempt usually lands. Worst case this costs one more timeout
+    // before we give up — still less than the geocode chain it replaces.
+    await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAY_MS));
+    try {
+      dataset = await resolveCityDb(segments);
+    } catch (retryErr) {
+      if (!(retryErr instanceof PlaceStoreUnavailableError)) throw retryErr;
+      console.warn("[resolve-city] place store unavailable after retry:", segments.join("/"), retryErr.message);
+      throw retryErr;
+    }
   }
   if (dataset) return dataset;
 

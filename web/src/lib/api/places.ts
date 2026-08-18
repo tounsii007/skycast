@@ -7,7 +7,10 @@ import "server-only";
 // This is the SOLE data path for the SEO surface: lib/db/seo, lib/db/places and lib/seo/inventory
 // call these and nothing else — there is no node-postgres fallback. Best-effort by design: every
 // function returns null (or the caller degrades to []/not-found) on ANY failure — backend unset,
-// unreachable, timeout, non-200. The base URL is the SERVER-side origin WEATHERVIO_BACKEND_ORIGIN
+// unreachable, timeout, non-200. The ONE exception is resolveCity, the interactive city lookup:
+// there "no answer" and "no such place" have opposite correct responses (5xx vs 404), so it runs
+// STRICT and throws PlaceStoreUnavailableError instead of flattening both to null.
+// The base URL is the SERVER-side origin WEATHERVIO_BACKEND_ORIGIN
 // (e.g. http://api:8080), NOT the public NEXT_PUBLIC_ one — these calls never leave the private network.
 import type { City } from "@/lib/world-cities";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "./internal-auth";
@@ -74,27 +77,75 @@ function qs(params?: Query): string {
   return s ? `?${s}` : "";
 }
 
-/** GET a places endpoint, returning the parsed JSON or null on ANY failure (incl. 404, which the
- *  resolve endpoints use for "not found"). `revalidate` sets the Next fetch-cache TTL (seconds). */
-async function get<T>(path: string, params?: Query, revalidate = 3600, timeoutMs = TIMEOUT_MS): Promise<T | null> {
+/** The place store could not ANSWER: timeout, connection failure, a 5xx, or no backend configured.
+ *  This is emphatically NOT "no such place" — a 404 (how the resolve endpoints spell "not found")
+ *  still returns null.
+ *
+ *  The distinction exists because collapsing the two is what turned a transient backend blip into
+ *  a HARD 404 on live URLs. On 2026-08-18 a crawler surge saturated the frontend; `get()` returned
+ *  null for every resolve, the city resolver read that as "place does not exist", spent ~20 s in
+ *  its geocode recovery chain and then called notFound(). Googlebot was served 404 on 98 pages
+ *  that exist — Exton/GB, Makilala/PH, Vatra Dornei/RO and 95 more, all present in the DB with
+ *  real populations. A 404 tells Google to DROP the URL; a 5xx tells it to come back. Only the
+ *  caller can pick the right one, and only if it is told which failure it hit. */
+export class PlaceStoreUnavailableError extends Error {
+  constructor(readonly path: string, options?: { cause?: unknown }) {
+    super(`place store unavailable: ${path}`, options);
+    this.name = "PlaceStoreUnavailableError";
+  }
+}
+
+/** GET a places endpoint, returning the parsed JSON, or null when the store answered but had
+ *  nothing (404 / unparseable body).
+ *
+ *  `strict` picks what happens when a CONFIGURED store does not answer. Default false keeps the
+ *  best-effort contract the bulk/sitemap/list callers rely on — they degrade to []/static
+ *  snapshots, and a build-time outage must not fail the build (see countries-static.ts). The
+ *  INTERACTIVE resolve path passes true: there a silent null becomes a 404 on a real page, so it
+ *  must raise PlaceStoreUnavailableError and let the caller answer 5xx instead. */
+async function get<T>(
+  path: string,
+  params?: Query,
+  revalidate = 3600,
+  timeoutMs = TIMEOUT_MS,
+  strict = false,
+): Promise<T | null> {
+  // NO BACKEND CONFIGURED is a deployment mode, not an outage: local dev and the offline
+  // `docker build` run this way on purpose and lean on the resolver's live-geocode fallback. Never
+  // throw here — that would 5xx every city page on a laptop and break the build's prerender step.
   if (!PLACES) return null;
+  let res: Response;
   try {
-    const res = await fetch(`${PLACES}${path}${qs(params)}`, {
+    res = await fetch(`${PLACES}${path}${qs(params)}`, {
       signal: AbortSignal.timeout(timeoutMs),
       headers: INTERNAL_ACCEPT_HEADERS,
       next: { revalidate },
     });
-    if (!res.ok) return null;
+  } catch (e) {
+    // Timeout (AbortSignal) or a transport error — the store never answered.
+    if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
+    return null;
+  }
+  if (!res.ok) {
+    // 404 is the resolve endpoints' "not found" and stays a null even in strict mode; a 5xx or a
+    // proxy error means the store is unwell and must not be read as an empty result.
+    if (strict && res.status !== 404) throw new PlaceStoreUnavailableError(`${path} → ${res.status}`);
+    return null;
+  }
+  try {
     return (await res.json()) as T;
-  } catch {
+  } catch (e) {
+    if (strict) throw new PlaceStoreUnavailableError(`${path} → unparseable body`, { cause: e });
     return null;
   }
 }
 
 // ── Resolution ────────────────────────────────────────────────────────────────
-/** Resolve /weather or /compare path segments → a place (or null). Mirrors resolveCityDb. */
+/** Resolve /weather or /compare path segments → a place, or null when the store says there is no
+ *  such place. STRICT: an unreachable/slow/erroring store throws PlaceStoreUnavailableError rather
+ *  than masquerading as "not found" — every per-city vertical turns a null here into notFound(). */
 export function resolveCity(segments: string[]): Promise<PlaceJson | null> {
-  return get<PlaceJson>("/resolve", { segments });
+  return get<PlaceJson>("/resolve", { segments }, 3600, TIMEOUT_MS, true);
 }
 
 /** country slug → ISO code, or null. Mirrors countryCodeForSlug. */
