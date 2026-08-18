@@ -95,7 +95,10 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
         if ((e as { name?: string })?.name !== "AbortError") setNearby({ key: nearbyKey, pool: [] });
       });
     return () => ctrl.abort();
-  }, [tab, nearbyKey, nearby?.key, place.latitude, place.longitude]);
+    // `deferred` belongs in here: when the location gate opens without the
+    // coordinates themselves changing, the effect has to re-run or the nearby
+    // pool stays empty until some other dependency happens to change.
+  }, [deferred, tab, nearbyKey, nearby?.key, place.latitude, place.longitude]);
 
   const nearbyPending = tab === "nearby" && nearby?.key !== nearbyKey;
 

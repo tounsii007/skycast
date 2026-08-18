@@ -25,7 +25,7 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguation";
-import { comparePartnersOf } from "@/lib/seo/compare-pairs";
+import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
@@ -110,7 +110,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // (the section then doesn't render). Un-orphans the compare vertical the same way the
   // region-hub breadcrumb un-orphaned the region hubs.
   const cmpLabels = compareSuggestLabels(lang);
-  const cmpSeed = Math.floor(Date.now() / (30 * 60 * 1000));
+  const cmpSeed = isrRotationSeed();
   const cmpKey = citySlug(city);
   let comparePartners = await comparePartnersOf(cmpKey, 8, cmpSeed);
   if (comparePartners.length === 0 && city.slug && city.slug !== cmpKey) {

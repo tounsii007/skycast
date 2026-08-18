@@ -33,7 +33,7 @@ import { worldDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
-import { holidayComparePool, sampleHolidayCompare } from "@/lib/seo/compare-pairs";
+import { holidayComparePool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -192,7 +192,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
   // client re-shuffles a fresh 20 on each visit from this high-intent decision surface.
   const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).
   const secondaryIndexable = citySecondaryIndexableLang(p, lang);

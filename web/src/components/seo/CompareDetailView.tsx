@@ -16,7 +16,7 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
@@ -249,7 +249,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // bucket so Google keeps discovering the whole ≤150 pool); the client re-shuffles a fresh 20
   // on mount so the list changes on every visit. The full pool ships so the client can resample.
   const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
 
   return (
     <AdsAllowedProvider value={compareIndexable}>

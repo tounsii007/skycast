@@ -14,7 +14,11 @@ export function InfoTip({ label, place = "top", children, className = "" }: { la
       <button
         type="button"
         aria-label={label}
-        className="inline-flex items-center gap-1 rounded-full text-ink-dim outline-none transition hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-white/30"
+        // The glyph is only 14px, far under the 44px touch guidance. Rather than
+        // resize it (it sits inline in tight 2-column definition rows), extend the
+        // HIT AREA with a pseudo-element on coarse pointers — the icon keeps its
+        // size and the row keeps its height.
+        className="relative inline-flex items-center gap-1 rounded-full text-ink-dim outline-none transition hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-white/30 pointer-coarse:before:absolute pointer-coarse:before:-inset-4 pointer-coarse:before:content-['']"
       >
         {children ?? <Info className="size-3.5" aria-hidden="true" />}
       </button>

@@ -70,7 +70,18 @@ const CORE = new Set(["dashboard", "weather-map", "map-forecast", "copilot", "co
 const fleetArg = (process.argv[2] || FLEET.join(",")).split(",").map((s) => s.trim());
 const lang = process.argv[3] || "de";
 const group = process.argv[4] || "all";
-const views = group === "core" ? VIEWS.filter((v) => CORE.has(v.name)) : VIEWS;
+// group: "all" | "core" | a comma list of view names (e.g. "ski,best-time").
+const views =
+  group === "all" ? VIEWS
+  : group === "core" ? VIEWS.filter((v) => CORE.has(v.name))
+  : (() => {
+      const want = new Set(group.split(",").map((s) => s.trim()));
+      const picked = VIEWS.filter((v) => want.has(v.name));
+      const unknown = [...want].filter((n) => !VIEWS.some((v) => v.name === n));
+      if (unknown.length) console.log(`WARN unknown view name(s): ${unknown.join(", ")}`);
+      return picked;
+    })();
+if (views.length === 0) { console.log(`no views matched "${group}" — nothing to audit`); process.exit(1); }
 
 const OUT = "C:/tmp/sc/android";
 fs.mkdirSync(OUT, { recursive: true });
@@ -153,10 +164,21 @@ const AUDIT = () => {
   };
   out.overflow.sort((a, b) => b.over - a.over);
   out.truncated.sort((a, b) => b.lost - a.lost);
+
+  // scrollWidth > clientWidth is NOT proof that the page pans sideways: body carries
+  // overflow-x:hidden, so a clipped decorative child (an oversized hero SVG, say)
+  // still inflates the reported scrollWidth while the user can never reach it.
+  // /ski-weather looked like a +56px overflow for exactly this reason and was not a
+  // defect. Only an actual scroll attempt settles it; restore the position right
+  // after so the screenshot is unaffected.
+  const sx0 = window.scrollX;
+  window.scrollTo(300, window.scrollY);
+  const canScrollX = window.scrollX > 0;
+  window.scrollTo(sx0, window.scrollY);
   return {
     vw, dpr: window.devicePixelRatio, touchPoints: navigator.maxTouchPoints,
     hoverAny: matchMedia("(hover: hover)").matches,
-    docScrollW: de.scrollWidth, fixedH: Math.round(fixedH),
+    docScrollW: de.scrollWidth, canScrollX, fixedH: Math.round(fixedH),
     overflowN: out.overflow.length, overflow: out.overflow.slice(0, 6),
     touchN: out.touch.length, touch: dedupe(out.touch, (t) => t.cls + t.w + t.h).slice(0, 8),
     truncN: out.truncated.length, trunc: out.truncated.slice(0, 6),
@@ -216,6 +238,7 @@ for (const devName of fleetArg) {
       const net = [...new Set(netErrs)].slice(0, 6);
       report.push({ view: v.name, device: devName, url, ...m, consoleErrors: errs, netErrors: net });
       const flags = [
+        m.canScrollX ? "PAGE-SCROLLS-X" : "",
         m.overflowN ? `OVERFLOW:${m.overflowN}` : "",
         m.hoverOnlyN ? `HOVER-ONLY:${m.hoverOnlyN}` : "",
         m.truncN ? `TRUNC:${m.truncN}` : "",
@@ -237,5 +260,5 @@ for (const devName of fleetArg) {
 }
 await browser.close();
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
-const bad = report.filter((r) => r.overflowN || r.hoverOnlyN || (r.consoleErrors || []).length || r.error);
+const bad = report.filter((r) => r.canScrollX || r.overflowN || r.hoverOnlyN || (r.consoleErrors || []).length || r.error);
 console.log(`\n=== ${bad.length}/${report.length} combos with findings -> ${OUT} ===`);
