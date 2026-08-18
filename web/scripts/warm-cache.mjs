@@ -191,24 +191,30 @@ async function scanLogTail(path, cutoffMs, tailBytes, onHit) {
   });
 }
 
-/** Deduped content paths Googlebot requested in the last `windowMin` minutes, most-recent-first
- *  capped at `limit`. Scans today's + yesterday's file (UTC) so a window crossing midnight is
- *  covered. Returns [] on any failure. */
+/** Deduped content paths Googlebot requested in the last `windowMin` minutes. Paths that actually
+ *  returned a 5xx to Googlebot (edge status OR upstream us=5xx) are warmed FIRST — they are the ones
+ *  that dropped out of the crawl and most need a warm cache — then the budget is filled with the
+ *  most recently-crawled paths, capped at `limit`. Scans today's + yesterday's file (UTC) so a
+ *  window crossing midnight is covered. Returns { paths: [], failedCount: 0 } on any failure. */
 async function botRecentPaths({ windowMin, limit, tailBytes }) {
   const cutoff = Date.now() - windowMin * 60_000;
   const day = (ms) => new Date(ms).toISOString().slice(0, 10); // logs + filenames are UTC
   const files = [...new Set([day(cutoff), day(Date.now())])].map((d) => `${LOG_DIR}/access-${d}.log`);
-  const seen = new Set();
-  const order = [];
-  const onHit = (uri) => {
-    if (seen.has(uri) || !isWarmablePath(uri)) return;
-    seen.add(uri);
-    order.push(uri);
+  const rec = new Map(); // uri -> { failed } ; Map preserves first-seen (chronological) order
+  const onHit = (uri, status, us) => {
+    if (!isWarmablePath(uri)) return;
+    const failed = status >= 500 || us >= 500;
+    const prev = rec.get(uri);
+    if (prev) { if (failed) prev.failed = true; return; }
+    rec.set(uri, { failed });
   };
   for (const f of files) await scanLogTail(f, cutoff, tailBytes, onHit);
-  // Over the cap → keep the most RECENT (the tail of chronological insertion order): what Google
-  // is crawling right now is likeliest to be crawled again next.
-  return order.length > limit ? order.slice(order.length - limit) : order;
+  // reverse() turns chronological order into most-recent-first within each bucket.
+  const all = [...rec.entries()];
+  const failedPaths = all.filter(([, v]) => v.failed).map(([u]) => u).reverse();
+  const okPaths = all.filter(([, v]) => !v.failed).map(([u]) => u).reverse();
+  const paths = [...failedPaths, ...okPaths].slice(0, limit);
+  return { paths, failedCount: Math.min(failedPaths.length, paths.length) };
 }
 
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
@@ -284,9 +290,9 @@ async function main() {
     const windowMin = Math.max(5, Number(args["bot-window-min"]) || 90);
     const botLimit = Math.max(1, Number(args["bot-limit"]) || 800);
     const tailBytes = Math.max(1, Number(args["bot-tail-mb"]) || 64) * 1024 * 1024;
-    const botPaths = await botRecentPaths({ windowMin, limit: botLimit, tailBytes });
+    const { paths: botPaths, failedCount } = await botRecentPaths({ windowMin, limit: botLimit, tailBytes });
     for (const p of botPaths) urls.push(`${SITE}${p}`);
-    log(`+ ${botPaths.length} Googlebot paths (last ${windowMin} min, cap ${botLimit})`);
+    log(`+ ${botPaths.length} Googlebot paths (last ${windowMin} min, cap ${botLimit}${failedCount ? `, ${failedCount} recent 5xx first` : ""})`);
   }
 
   // --dry-run: list what WOULD be warmed and exit (verify log parsing on the VPS before enabling).
