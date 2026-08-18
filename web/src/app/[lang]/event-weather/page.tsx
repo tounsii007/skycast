@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang, localizedHreflang, OG_LOCALE, BCP47, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { collectionPageLd, itemListLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EventsHubView } from "@/components/seo/EventsHubView";
 import { buildEventCards } from "@/lib/seo/event-cards";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -83,12 +83,15 @@ export default async function LocalizedEventHubPage({ params }: { params: Promis
         url: `/${lang}/event-weather/${c.slug}`,
       })),
     ),
+    // FAQPage only where localized FAQ copy exists (English now; others as translated) — never
+    // emit an English FAQ graph under a localized URL.
+    ...(t.faq ? [faqLd(t.faq)] : []),
   ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <EventsHubView cards={cards} lang={lang}>
+      <EventsHubView cards={cards} lang={lang} intro={t.intro} faq={t.faq} faqHeading={t.faqHeading}>
         <FreshnessNote lang={lang} />
       </EventsHubView>
     </>
