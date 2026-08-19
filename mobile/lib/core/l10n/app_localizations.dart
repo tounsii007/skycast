@@ -3,6 +3,7 @@ import 'strings_generated.dart';
 import 'activity_strings.dart';
 import 'besttime_strings.dart';
 import 'feedback_strings.dart';
+import 'flood_strings.dart';
 
 /// Lightweight, codegen-free localization. `context.l10n.t('key')` resolves a
 /// string for the active locale, falling back to English. Dates, times, months
@@ -62,11 +63,13 @@ class AppLocalizations {
       activityStrings[code]?[key] ??
       bestTimeStrings[code]?[key] ??
       feedbackStrings[code]?[key] ??
+      floodStrings[code]?[key] ??
       generatedStrings['en']?[key] ??
       _strings['en']![key] ??
       activityStrings['en']?[key] ??
       bestTimeStrings['en']?[key] ??
       feedbackStrings['en']?[key] ??
+      floodStrings['en']?[key] ??
       key;
 }
 
@@ -86,6 +89,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'hydro.noRiver': 'هیچ بستر رودخانه‌ای در مدل نزدیک این مکان وجود ندارد، بنابراین آبدهی‌ای برای گزارش نیست.',
     'diag.title': 'اتصال',
     'diag.sub': 'آنچه برنامه روی سرور در دسترس دارد',
     'diag.origin': 'بک‌اند',
@@ -356,6 +360,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'hydro.noRiver': 'No modelled river channel of any size lies near this place, so there is no discharge to report.',
     'diag.title': 'Connection',
     'diag.sub': 'What this app can reach on the server',
     'diag.origin': 'Backend',
@@ -481,6 +486,7 @@ const Map<String, Map<String, String>> _strings = {
     'lr.outlook': '16-day outlook', 'lr.wettestAround': 'Wettest around {v}', 'lr.noWet': 'No notably wet day expected',
   },
   'de': {
+    'hydro.noRiver': 'In der Nähe dieses Orts liegt kein modellierter Flusslauf, daher gibt es keinen Abfluss zu melden.',
     'diag.title': 'Verbindung',
     'diag.sub': 'Was diese App auf dem Server erreicht',
     'diag.origin': 'Backend',
@@ -606,6 +612,7 @@ const Map<String, Map<String, String>> _strings = {
     'lr.outlook': '16-Tage-Ausblick', 'lr.wettestAround': 'Am nassesten um {v}', 'lr.noWet': 'Kein deutlich nasser Tag erwartet',
   },
   'fr': {
+    'hydro.noRiver': 'Aucun cours d’eau modélisé ne se trouve à proximité de ce lieu ; il n’y a donc aucun débit à signaler.',
     'diag.title': 'Connexion',
     'diag.sub': 'Ce que l’app atteint sur le serveur',
     'diag.origin': 'Backend',
@@ -835,6 +842,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'hydro.noRiver': 'No hay ningún cauce fluvial modelado cerca de este lugar, así que no hay caudal que informar.',
     'diag.title': 'Conexión',
     'diag.sub': 'Lo que la app alcanza en el servidor',
     'diag.origin': 'Backend',
@@ -1064,6 +1072,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'hydro.noRiver': 'Vicino a questo luogo non c’è alcun corso d’acqua modellato, quindi non c’è portata da riportare.',
     'diag.title': 'Connessione',
     'diag.sub': 'Ciò che l’app raggiunge sul server',
     'diag.origin': 'Backend',
@@ -1278,6 +1287,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'hydro.noRiver': 'Não há nenhum curso de água modelado perto deste local, pelo que não há caudal a comunicar.',
     'diag.title': 'Ligação',
     'diag.sub': 'O que a app alcança no servidor',
     'diag.origin': 'Backend',
@@ -1492,6 +1502,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'hydro.noRiver': 'Er ligt geen gemodelleerde rivierloop in de buurt van deze plaats, dus er is geen afvoer te melden.',
     'diag.title': 'Verbinding',
     'diag.sub': 'Wat de app op de server bereikt',
     'diag.origin': 'Backend',
@@ -1706,6 +1717,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'hydro.noRiver': 'W pobliżu tego miejsca nie ma modelowanego koryta rzeki, więc nie ma przepływu do pokazania.',
     'diag.title': 'Połączenie',
     'diag.sub': 'Co aplikacja osiąga na serwerze',
     'diag.origin': 'Backend',
@@ -1920,6 +1932,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'hydro.noRiver': 'Рядом с этим местом нет смоделированного речного русла, поэтому данных о стоке нет.',
     'diag.title': 'Соединение',
     'diag.sub': 'Что приложение получает с сервера',
     'diag.origin': 'Бэкенд',
@@ -2134,6 +2147,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'hydro.noRiver': 'Поблизу цього місця немає змодельованого річкового русла, тож даних про стік немає.',
     'diag.title': 'З’єднання',
     'diag.sub': 'Що застосунок отримує із сервера',
     'diag.origin': 'Бекенд',
@@ -2348,6 +2362,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'hydro.noRiver': 'În apropierea acestui loc nu există niciun curs de apă modelat, deci nu există debit de raportat.',
     'diag.title': 'Conexiune',
     'diag.sub': 'Ce poate accesa aplicația pe server',
     'diag.origin': 'Backend',
@@ -2562,6 +2577,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'hydro.noRiver': 'Δεν υπάρχει καμία μοντελοποιημένη κοίτη ποταμού κοντά σε αυτό το μέρος, οπότε δεν υπάρχει παροχή προς αναφορά.',
     'diag.title': 'Σύνδεση',
     'diag.sub': 'Τι φτάνει η εφαρμογή στον διακομιστή',
     'diag.origin': 'Backend',
@@ -2776,6 +2792,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'hydro.noRiver': 'V blízkosti tohoto místa není žádné modelované říční koryto, takže není co hlásit o průtoku.',
     'diag.title': 'Připojení',
     'diag.sub': 'Co aplikace na serveru zastihne',
     'diag.origin': 'Backend',
@@ -2990,6 +3007,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'hydro.noRiver': 'V blízkosti tohto miesta nie je žiadne modelované riečne koryto, takže nie je čo hlásiť o prietoku.',
     'diag.title': 'Pripojenie',
     'diag.sub': 'Čo aplikácia na serveri zastihne',
     'diag.origin': 'Backend',
@@ -3204,6 +3222,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'hydro.noRiver': 'E hely közelében nincs modellezett folyómeder, ezért nincs jelenthető vízhozam.',
     'diag.title': 'Kapcsolat',
     'diag.sub': 'Mit ér el az alkalmazás a kiszolgálón',
     'diag.origin': 'Backend',
@@ -3418,6 +3437,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'hydro.noRiver': 'Det finns ingen modellerad flodfåra nära den här platsen, så det finns ingen vattenföring att visa.',
     'diag.title': 'Anslutning',
     'diag.sub': 'Vad appen når på servern',
     'diag.origin': 'Backend',
@@ -3632,6 +3652,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'hydro.noRiver': 'Der er intet modelleret vandløb i nærheden af dette sted, så der er ingen vandføring at vise.',
     'diag.title': 'Forbindelse',
     'diag.sub': 'Hvad appen kan nå på serveren',
     'diag.origin': 'Backend',
@@ -3846,6 +3867,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'hydro.noRiver': 'Tämän paikan lähellä ei ole mallinnettua jokiuomaa, joten virtaamaa ei ole raportoitavaksi.',
     'diag.title': 'Yhteys',
     'diag.sub': 'Mihin sovellus yltää palvelimella',
     'diag.origin': 'Taustapalvelu',
@@ -4060,6 +4082,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'hydro.noRiver': 'Det finnes ingen modellert elveløp i nærheten av dette stedet, så det er ingen vannføring å vise.',
     'diag.title': 'Tilkobling',
     'diag.sub': 'Hva appen når på serveren',
     'diag.origin': 'Backend',
@@ -4274,6 +4297,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'hydro.noRiver': 'Близо до това място няма моделирано речно корито, затова няма отток за показване.',
     'diag.title': 'Връзка',
     'diag.sub': 'Какво достига приложението на сървъра',
     'diag.origin': 'Бекенд',
@@ -4488,6 +4512,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'hydro.noRiver': 'U blizini ovog mjesta nema modeliranog riječnog korita, pa nema protoka za prikaz.',
     'diag.title': 'Veza',
     'diag.sub': 'Što aplikacija doseže na poslužitelju',
     'diag.origin': 'Backend',
@@ -4702,6 +4727,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'hydro.noRiver': 'V bližini tega kraja ni modelirane rečne struge, zato ni pretoka za prikaz.',
     'diag.title': 'Povezava',
     'diag.sub': 'Kaj aplikacija doseže na strežniku',
     'diag.origin': 'Zaledje',
@@ -4916,6 +4942,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'hydro.noRiver': 'Netoli šios vietos nėra modeliuotos upės vagos, todėl nėra ką rodyti apie debitą.',
     'diag.title': 'Ryšys',
     'diag.sub': 'Ką programa pasiekia serveryje',
     'diag.origin': 'Serverio dalis',
@@ -5130,6 +5157,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'hydro.noRiver': 'Šīs vietas tuvumā nav modelētas upes gultnes, tāpēc nav ko ziņot par caurplūdumu.',
     'diag.title': 'Savienojums',
     'diag.sub': 'Ko lietotne sasniedz serverī',
     'diag.origin': 'Aizmugursistēma',
@@ -5344,6 +5372,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'hydro.noRiver': 'Selle koha lähedal ei ole modelleeritud jõesängi, seega pole vooluhulka, mida näidata.',
     'diag.title': 'Ühendus',
     'diag.sub': 'Mida rakendus serveris kätte saab',
     'diag.origin': 'Taustsüsteem',
@@ -5558,6 +5587,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'hydro.noRiver': 'No hi ha cap llera fluvial modelada a prop d’aquest lloc, així que no hi ha cabal per informar.',
     'diag.title': 'Connexió',
     'diag.sub': 'Què arriba l’app al servidor',
     'diag.origin': 'Backend',
@@ -5772,6 +5802,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'hydro.noRiver': 'Enginn líkanreiknaður árfarvegur er nálægt þessum stað, svo það er ekkert rennsli til að sýna.',
     'diag.title': 'Tenging',
     'diag.sub': 'Hvað appið nær á þjóninum',
     'diag.origin': 'Bakendi',
@@ -5986,6 +6017,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'hydro.noRiver': 'Bu yerin yakınında modellenmiş bir nehir yatağı yok, bu nedenle bildirilecek bir akım da yok.',
     'diag.title': 'Bağlantı',
     'diag.sub': 'Uygulamanın sunucuda eriştikleri',
     'diag.origin': 'Arka uç',
@@ -6200,6 +6232,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'hydro.noRiver': 'لا يوجد مجرى نهري ممثَّل في النموذج قرب هذا المكان، لذا لا يوجد تصريف للإبلاغ عنه.',
     'diag.title': 'الاتصال',
     'diag.sub': 'ما يصل إليه التطبيق على الخادم',
     'diag.origin': 'الخادم الخلفي',
@@ -6369,6 +6402,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'مؤشر AQI الأمريكي نحو {v}. الهواء غير صحي — يجب على الفئات الحساسة البقاء في الداخل.',
   },
   'ja': {
+    'hydro.noRiver': 'この場所の近くにモデル化された河道がないため、報告できる流量はありません。',
     'diag.title': '接続',
     'diag.sub': 'サーバー側で到達できるもの',
     'diag.origin': 'バックエンド',
@@ -6579,6 +6613,7 @@ const Map<String, Map<String, String>> _strings = {
     'widget.addManual': 'ホーム画面のウィジェットメニューから追加してください。',
   },
   'zh': {
+    'hydro.noRiver': '此地点附近没有模型化的河道，因此没有可显示的流量。',
     'diag.title': '连接',
     'diag.sub': '此应用在服务器上可访问的内容',
     'diag.origin': '后端',
@@ -6789,6 +6824,7 @@ const Map<String, Map<String, String>> _strings = {
     'widget.addManual': '请从主屏幕的小组件菜单中添加。',
   },
   'ko': {
+    'hydro.noRiver': '이 장소 근처에는 모델링된 하천 유로가 없어 보고할 유량이 없습니다.',
     'diag.title': '연결',
     'diag.sub': '서버에서 앱이 도달할 수 있는 것',
     'diag.origin': '백엔드',
@@ -6999,6 +7035,7 @@ const Map<String, Map<String, String>> _strings = {
     'widget.addManual': '홈 화면의 위젯 메뉴에서 추가하세요.',
   },
   'vi': {
+    'hydro.noRiver': 'Không có lòng sông nào được mô hình hóa gần địa điểm này, nên không có lưu lượng để báo cáo.',
     'diag.title': 'Kết nối',
     'diag.sub': 'Những gì ứng dụng truy cập được trên máy chủ',
     'diag.origin': 'Backend',

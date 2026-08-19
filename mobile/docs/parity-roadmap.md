@@ -52,6 +52,14 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       Klimanormalen (`evalMonths`/`bestMonths`, gespiegelt von der Web-BestTimeView)
       + Tests (v1.42.0).
 
+- [x] **Fluss & Hochwasser** (neuer Screen): GloFAS-Abfluss über den Backend-Passthrough
+      `/om/flood` — Fluss-Snap auf das Hauptgerinne, Klimatologie (Perzentil, Monats-
+      normale, Hochwasser-Wiederkehrniveaus 2/5/20 Jahre), Ensemble-Spread über den
+      30-Tage-Risikohorizont und die meteorologischen Treiber (Regen, Bodenfeuchte,
+      Schneedecke). Reine `analyseFlood`-Domain, gespiegelt von `web/src/lib/flood-server.ts`,
+      mit denselben Invarianten getestet; Hydrologie-Texte aus den Web-Übersetzungen in
+      allen 34 Sprachen (v1.45.0).
+
 ## Phase 12 — Play-Store-ASO
 - [x] 34-Sprachen-Store-Listing (Titel/Kurz/Voll/Changelog) generiert aus einer
       Quelle (`store/`) → `fastlane/metadata/android/`, Zeichenlimits erzwungen;

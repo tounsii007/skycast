@@ -19,6 +19,7 @@ import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../cities/presentation/countries_screen.dart';
 import '../../compare/presentation/compare_screen.dart';
+import '../../flood/presentation/flood_screen.dart';
 import '../../weather/presentation/hourly_detail_screen.dart';
 import '../../climate/presentation/climate_screen.dart';
 import '../../history/presentation/history_screen.dart';
@@ -143,6 +144,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.warning_amber_rounded, l.t('title.severe'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SevereScreen()))),
+                _divider(),
+                _tile(Icons.water_rounded, l.t('common.floodRisk'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FloodScreen()))),
               ]),
             ),
             const SizedBox(height: 18),

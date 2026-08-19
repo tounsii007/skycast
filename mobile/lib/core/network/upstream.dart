@@ -18,6 +18,7 @@ class Upstream {
   static const marine = '$_b/om/marine';
   static const archive = '$_b/om/archive';
   static const ensemble = '$_b/om/ensemble';
+  static const flood = '$_b/om/flood'; // GloFAS river discharge
 
   // Other keyless providers — /ext/*.
   static const radarIndex = '$_b/ext/radar';

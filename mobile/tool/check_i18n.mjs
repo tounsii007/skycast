@@ -34,6 +34,7 @@ const app = fs.readFileSync('lib/core/l10n/app_localizations.dart', 'utf8');
 const activity = fs.readFileSync('lib/core/l10n/activity_strings.dart', 'utf8');
 const bestTime = fs.readFileSync('lib/core/l10n/besttime_strings.dart', 'utf8');
 const feedback = fs.readFileSync('lib/core/l10n/feedback_strings.dart', 'utf8');
+const flood = fs.readFileSync('lib/core/l10n/flood_strings.dart', 'utf8');
 const stringsRegion = app.slice(app.indexOf('_strings = {'));
 
 const G = keysByLocale(gen, '"');
@@ -42,7 +43,8 @@ const S = keysByLocale(stringsRegion, "'");
 const A = keysByLocale(activity, String.fromCharCode(34));
 const B = keysByLocale(bestTime, String.fromCharCode(34));
 const F = keysByLocale(feedback, String.fromCharCode(34));
-const maps = [G, S, A, B, F];
+const H = keysByLocale(flood, String.fromCharCode(34));
+const maps = [G, S, A, B, F, H];
 const has = (loc, key) => maps.some((map) => !!(map[loc] && map[loc].has(key)));
 const enKeys = new Set(maps.flatMap((map) => [...(map.en ?? [])]));
 

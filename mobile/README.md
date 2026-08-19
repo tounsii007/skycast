@@ -66,6 +66,7 @@ lib/
     ├── explore/                   # live-ranked travel (cities/beaches/ski/region/nearby)
     ├── air_quality/ · analytics/ · severe/ · pro/                 # weather centers
     ├── outlook/ · history/ · aviation/ · climate/ · longrange/    # weather centers
+    ├── flood/                     # river discharge & flood risk (GloFAS)
     └── profile/                   # units · theme · language · privacy · weather-center hub
 ```
 
@@ -83,7 +84,8 @@ MainShell (IndexedStack + glass bottom nav; off-screen tabs ticker-paused)
 ├── 3 AI        → conversational copilot · suggestions · outdoor score
 ├── 4 Explore   → live-ranked cities/beaches/ski/region/nearby · tap to set location
 └── 5 Profile   → units · theme (system/light/dark) · language (30) · privacy · weather centers →
-                   Air Quality · Analytics · Severe · Pro · Outlook · History · Aviation · Climate · Long-range
+                   Air Quality · Analytics · Severe · Pro · Outlook · History · Aviation
+                   · Climate · Long-range · River & Flood
 ```
 
 Modal: **City Search** (`showCitySearch`) — debounced worldwide geocoding + "use my location".

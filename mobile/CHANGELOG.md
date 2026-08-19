@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.45.0
+- **River & flood — a new screen, and the last big web view with no mobile
+  counterpart.** It reads the same GloFAS river discharge the web's `/flood-risk`
+  and `/river-weather` pages do, through the backend's `/om/flood` passthrough
+  the app had never called:
+  - snaps to the main river channel first (a bare town coordinate lands on a
+    low-flow land cell, so every figure would otherwise describe a ditch),
+  - current discharge against the seasonal normal and its full historical range,
+    with the percentile on a 0–100 scale,
+  - 7 / 30 / 90-day trend plus a 90-day sparkline,
+  - the ensemble min–max and 25th–75th spread over the 30-day risk horizon,
+  - monthly climatology (average + high-water) and the estimated 2 / 5 / 20-year
+    flood return levels,
+  - what is feeding the river: 7-day rain, peak rain chance, topsoil moisture
+    band and snowpack depth.
+  The risk band is model guidance and says so directly beneath itself — the
+  disclaimer sits under the headline number, not at the bottom of the scroll,
+  and links straight to the official warnings.
+- The hydrology maths is a pure `analyseFlood` mirroring
+  `web/src/lib/flood-server.ts`, held to the same invariants as the web's own
+  suite (including that a spike beyond the 30-day horizon must not drive the risk
+  band). All copy is reused from the web's professionally translated `hydro.*`
+  strings — 34 languages, no English fallback anywhere.
+
 ## 1.44.0
 - **Connected to the deployed stack by default.** A build with no `--dart-define`
   now targets `https://weathervio.com` — the nginx edge in front of the VPS
