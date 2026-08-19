@@ -66,7 +66,18 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       ASO-Strategie (25 Kriterien), Grafik-/Data-Safety-/Rating-Specs, HTML-Report.
 
 ## Phase 8 — Robustheit
-- [ ] Fehler/Retry/Offline-Resilienz, Ratenlimits, defensive Parser, mehr Tests
+- [x] **Netzwerk-Schicht** (v1.46.0): identische parallele GETs teilen sich einen
+      Round-Trip (In-Flight-Coalescing, kein Response-Cache — der würde
+      Pull-to-Refresh aushebeln); Retry mit exponentiellem Backoff + Jitter nur
+      für Fehler ohne belastbare Antwort (Timeouts, Verbindungsfehler, 5xx),
+      nicht für 4xx oder Abbruch durch den Aufrufer. Stub-Adapter-Tests zählen
+      die tatsächlichen Requests.
+- [ ] Offline-Resilienz für die neueren Screens, Ratenlimits, defensive Parser
+
+## Phase 9a — Frame-Budget
+- [x] **Asset-Parsing im Hintergrund-Isolate** (v1.46.0): world_cities (727 kB,
+      ~19k Objekte), travel_data (160 kB) und country_outlines (153 kB) wurden im
+      Frame geparst, der sie anzeigen wollte; jetzt via `compute` off-thread.
 
 ## Phase 9 — Moderne UI
 - [ ] Motion/Micro-Interactions, Haptik, Skeletons, konsistente Design-Tokens, A11y

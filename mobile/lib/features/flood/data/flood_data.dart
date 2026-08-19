@@ -187,6 +187,11 @@ final floodProvider = FutureProvider<FloodBundle>((ref) async {
     'timeformat': 'iso8601',
   });
 
+  // The drivers call goes out alongside the two GloFAS calls rather than after them: it
+  // depends only on the snapped cell, so awaiting it in sequence would add a whole round
+  // trip to the time the screen takes to appear.
+  final driversFuture = _drivers(client, snap.lat, snap.lon);
+
   final responses = await Future.wait([recentFuture, climoFuture]);
   final data = analyseFlood(
     snap.lat,
@@ -196,9 +201,10 @@ final floodProvider = FutureProvider<FloodBundle>((ref) async {
     todayUtcIso(),
     snapDistanceKm: snap.distanceKm,
   );
+  final drivers = await driversFuture; // already resolved or nearly so; never throws
   if (data == null || !data.hasSignal) return const FloodBundle(null, null);
 
-  return FloodBundle(data, await _drivers(client, snap.lat, snap.lon));
+  return FloodBundle(data, drivers);
 });
 
 /// Best-effort — a dead driver call leaves the hydrology intact and just hides the panel.

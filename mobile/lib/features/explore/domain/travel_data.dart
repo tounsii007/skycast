@@ -1,5 +1,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -52,15 +55,24 @@ class TravelData {
   }
 }
 
-/// Loads `assets/travel_data.json` once and parses it into [TravelData].
-final travelDataProvider = FutureProvider<TravelData>((ref) async {
-  final raw = await rootBundle.loadString('assets/travel_data.json');
-  final map = jsonDecode(raw) as Map<String, dynamic>;
+/// Parses the curated destination lists. Top-level and pure so it can run in a background
+/// isolate rather than in the frame that opens Explore.
+TravelData parseTravelData(Uint8List bytes) {
+  final map = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
   final byKey = <String, List<Destination>>{};
   map.forEach((k, v) {
     byKey[k] = (v as List).map((e) => Destination.fromJson(e as Map<String, dynamic>)).toList();
   });
   return TravelData(byKey);
+}
+
+/// Loads `assets/travel_data.json` once, decoded off the UI isolate — see [parseTravelData].
+final travelDataProvider = FutureProvider<TravelData>((ref) async {
+  final data = await rootBundle.load('assets/travel_data.json');
+  return compute(
+    parseTravelData,
+    data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+  );
 });
 
 /// JSON key for the curated list backing a category (null = dynamic/derived).

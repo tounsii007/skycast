@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.46.0
+- **The three bundled datasets no longer parse on the UI thread.** Opening the
+  map decoded a 727 kB JSON and built ~19,000 objects inside the frame that was
+  trying to draw it; Explore (160 kB) and the country silhouettes (153 kB, tens
+  of thousands of nested point lists) did the same. All three now hand the raw
+  bytes to `compute`, so the UTF-8 decode and the JSON parse happen on a
+  background isolate and the frame is free. (On web, where there are no isolates,
+  `compute` runs inline — same cost as before, not a regression.)
+- **Identical concurrent requests share one round trip.** `DioClient` coalesces
+  in-flight GETs by url+query, so two widgets asking for the same thing at the
+  same moment cost one fetch. Completed responses are deliberately NOT cached —
+  a hidden response cache would quietly defeat pull-to-refresh — and a request
+  carrying a `CancelToken` opts out entirely, so the search typeahead cancelling
+  a superseded keystroke can never abort a request another caller is awaiting.
+- **Transient failures are retried before the app falls back to its cache.** Two
+  retries with exponential backoff and jitter, for the failures that mean "no
+  considered answer" (timeouts, connection errors, 5xx from the edge). A 4xx is
+  the server's actual answer and a cancellation is the caller's own decision —
+  neither is repeated.
+- River & Flood: the drivers request now goes out alongside the two GloFAS calls
+  instead of after them. It only ever depended on the snapped cell, so awaiting
+  it in sequence was adding a whole round trip to the time the screen took to
+  appear.
+
 ## 1.45.0
 - **River & flood — a new screen, and the last big web view with no mobile
   counterpart.** It reads the same GloFAS river discharge the web's `/flood-risk`
