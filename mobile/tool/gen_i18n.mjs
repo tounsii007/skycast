@@ -3,26 +3,57 @@
 // mobile app reuses, across all 34 locales. Run: node tool/gen_i18n.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const WEB_LIB = 'C:/projects/skycast-suite/web/src/lib';
+// The web app is the sibling package in this monorepo. Overridable for a checkout that
+// keeps the two repos apart: WEATHERVIO_WEB_LIB=/path/to/web/src/lib node tool/<script>.mjs
+const WEB_LIB =
+  process.env.WEATHERVIO_WEB_LIB ??
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'src', 'lib');
 
+/** Evaluate a TypeScript module that is really just data, and hand back one of its
+ *  exported constants.
+ *
+ *  The web i18n files are plain object literals plus type annotations, so stripping the
+ *  annotations is enough to run them. Their `import { X } from "./y"` lines are resolved
+ *  RECURSIVELY and injected as scope globals — the previous version stripped imports and
+ *  hard-coded one special case (LOCALE_UI), so the tool broke the moment i18n-extra.ts
+ *  picked up a second import (FLOOD_PAGE_LOCALES). */
 function loadOne(file, name, globals = {}) {
-  let src = fs.readFileSync(path.join(WEB_LIB, file), 'utf8');
+  const full = file.endsWith('.ts') ? file : `${file}.ts`;
+  let src = fs.readFileSync(path.join(WEB_LIB, full), 'utf8');
+
+  // Resolve every relative named import into the eval scope before stripping them.
+  const scope = { ...globals };
+  const importRe = /^\s*import\s*\{([^}]+)\}\s*from\s*["'](\.[^"']+)["'];?\s*$/gm;
+  for (const m of src.matchAll(importRe)) {
+    const names = m[1].split(',').map((n) => n.trim().split(/\s+as\s+/).pop()).filter(Boolean);
+    for (const n of names) {
+      if (n in scope) continue; // an explicitly supplied global wins (e.g. a stitched LOCALE_UI)
+      const rel = path.join(path.dirname(full), m[2]);
+      try {
+        scope[n] = loadOne(rel, n);
+      } catch (e) {
+        console.warn(`skip import ${n} from ${m[2]}: ${e.message}`);
+      }
+    }
+  }
+
   src = src.replace(/^\s*import .*$/gm, '');
   src = src.replace(/^\s*export type .*$/gm, '');
   src = src.replace(/^\s*type \w+\s*=.*$/gm, '');
   src = src.replace(/\bexport\s+/g, '');                       // keep everything local
   src = src.replace(/\bconst (\w+)\s*:\s*[^=\n]+=/g, 'const $1 ='); // strip type annotations
   const out = {};
-  const gk = Object.keys(globals);
+  const gk = Object.keys(scope);
   // eslint-disable-next-line no-new-func
-  new Function(...gk, 'out', src + `\nout.result = ${name};`)(...gk.map((k) => globals[k]), out);
+  new Function(...gk, 'out', src + `\nout.result = ${name};`)(...gk.map((k) => scope[k]), out);
   return out.result;
 }
 
-// i18n-extra.ts imports LOCALE_UI from ./i18n-locales (which imports the per-language
-// modules). The naive loader strips imports, so we reconstruct LOCALE_UI by loading each
-// module's `ui` export and inject it into the EXTRA eval scope.
+// i18n-extra.ts imports LOCALE_UI from ./i18n-locales, which re-exports the per-language
+// modules through a barrel the naive loader cannot follow; stitch it together by hand and
+// pass it in, so the generic import resolution above leaves it alone.
 const LOCALE_UI = {};
 for (const lang of ['ja', 'zh', 'ko', 'vi']) {
   try {

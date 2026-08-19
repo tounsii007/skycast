@@ -1,9 +1,11 @@
+import '../config/app_config.dart';
 import 'weathervio_api.dart';
 
 /// Backend passthrough URLs. The mobile app routes EVERY provider fetch through the
 /// WEATHERVIO backend (never a weather/geocode provider directly), mirroring the web app's
 /// `OM` gating in web/src/app/api/_upstream.ts. Derived from [WeathervioApi.base]
-/// (WEATHERVIO_API env; default http://localhost:8080/api/v1).
+/// (AppConfig.weatherApiBase — the VPS `api` container behind the nginx edge, or a
+/// WEATHERVIO_ORIGIN / WEATHERVIO_API override).
 class Upstream {
   Upstream._();
 
@@ -21,9 +23,12 @@ class Upstream {
   static const radarIndex = '$_b/ext/radar';
   static const revgeo = '$_b/ext/revgeo';
 
-  /// Best-effort per-place forecast-accuracy feedback beacon (mirrors web /api/feedback).
-  /// A no-op if the backend hasn't deployed the endpoint.
-  static const feedback = '$_b/feedback';
+  /// Per-place forecast-accuracy feedback — the SAME community tally the web app
+  /// writes, so a phone vote and a browser vote land in one score. It lives on the
+  /// Next origin (`/api/feedback`), NOT under `/api/v1`: the edge deliberately 404s
+  /// `/api/v1/(places|push|seo|stats|vitals|feedback)` so those Spring-internal
+  /// surfaces are unreachable from outside the compose network (deploy/nginx.conf).
+  static const feedback = '${AppConfig.webBase}/api/feedback';
 
   /// Backend tile-streamer base. For flutter_map url templates, encode the fixed
   /// host+path PREFIX and append the raw `{z}/{x}/{y}…` so the placeholders survive

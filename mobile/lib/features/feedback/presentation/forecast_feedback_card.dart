@@ -8,18 +8,24 @@ import '../domain/feedback.dart';
 import 'feedback_providers.dart';
 
 /// "Was today's forecast accurate?" — a lightweight 👍/👎 engagement signal per place,
-/// the mobile counterpart of the web M9 ForecastFeedback. Votes are stored locally
-/// (dedup per place/day) and best-effort beaconed. Once voted, shows a thank-you and the
-/// user's personal accuracy track record.
+/// the mobile counterpart of the web ForecastFeedback. The vote is stored locally (dedup
+/// per place/day, so the user is asked at most once a day per spot) AND beaconed into the
+/// same community tally the web pages write to, keyed by the web's city slug — so the
+/// crowd score shown here is the crowd score shown on the site.
 class ForecastFeedbackCard extends ConsumerWidget {
   final double lat;
   final double lon;
   final String countryCode;
+
+  /// Place name, slugified into the shared community key. Empty keeps the vote local.
+  final String placeName;
+
   const ForecastFeedbackCard({
     super.key,
     required this.lat,
     required this.lon,
     this.countryCode = '',
+    this.placeName = '',
   });
 
   @override
@@ -33,6 +39,10 @@ class ForecastFeedbackCard extends ConsumerWidget {
     final tally = store.tally();
     final pct = accuracyPct(tally.accurate, tally.off);
     final voted = existing != null;
+    final community = ref
+        .watch(communityAccuracyProvider((name: placeName, countryCode: countryCode)))
+        .asData
+        ?.value;
 
     return GlassCard(
       child: Column(
@@ -87,6 +97,19 @@ class ForecastFeedbackCard extends ConsumerWidget {
                   ),
                 ),
             ]),
+          if (community != null) ...[
+            const SizedBox(height: 10),
+            Row(children: [
+              Icon(Icons.groups_2_outlined, size: 15, color: AppColors.accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l.t('fb.community').replaceAll('{p}', '$community'),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.accent),
+                ),
+              ),
+            ]),
+          ],
           const SizedBox(height: 8),
           Text(l.t('fb.help'), style: TextStyle(fontSize: 11, height: 1.4, color: AppColors.inkDim.withValues(alpha: 0.85))),
         ],
@@ -106,7 +129,7 @@ class ForecastFeedbackCard extends ConsumerWidget {
       onTap: () {
         HapticFeedback.selectionClick();
         ref.read(feedbackControllerProvider).vote(
-              lat: lat, lon: lon, cc: countryCode, verdict: verdict,
+              lat: lat, lon: lon, cc: countryCode, verdict: verdict, placeName: placeName,
             );
       },
       child: Container(

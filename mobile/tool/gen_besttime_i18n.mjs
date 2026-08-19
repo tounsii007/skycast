@@ -5,8 +5,13 @@
 // across the mobile's 34 locales. Run: node tool/gen_besttime_i18n.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const WEB_LIB = 'C:/projects/skycast-suite/web/src/lib';
+// The web app is the sibling package in this monorepo. Overridable for a checkout that
+// keeps the two repos apart: WEATHERVIO_WEB_LIB=/path/to/web/src/lib node tool/<script>.mjs
+const WEB_LIB =
+  process.env.WEATHERVIO_WEB_LIB ??
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'src', 'lib');
 
 function loadConst(file, name) {
   let src = fs.readFileSync(path.join(WEB_LIB, file), 'utf8');

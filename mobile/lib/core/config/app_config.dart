@@ -27,12 +27,34 @@
 class AppConfig {
   const AppConfig._();
 
-  /// WEATHERVIO backend base (mirrors WeathervioApi.base) — the app routes its copilot
-  /// LLM call through the backend's keyed passthrough so the Anthropic key lives ONLY
-  /// in the backend, never in the app bundle.
+  /// Public origin of the deployed WEATHERVIO stack — the nginx edge in front of the
+  /// VPS compose project, which routes `/api/v1/*` to the Java `api` container and
+  /// everything else to the Next `backend` container (deploy/nginx.conf). Overridable
+  /// for staging or a local stack:
+  ///
+  /// ```sh
+  /// flutter run --dart-define=WEATHERVIO_ORIGIN=http://10.0.2.2:3000   # Android emulator
+  /// ```
+  static const String origin = String.fromEnvironment(
+    'WEATHERVIO_ORIGIN',
+    defaultValue: 'https://weathervio.com',
+  );
+
+  /// Java backend base (mirrors WeathervioApi.base) — the container the app fetches
+  /// EVERY provider payload through, so no weather/geocode provider is ever contacted
+  /// directly and no key ships in the bundle. Derived from [origin] unless overridden
+  /// wholesale with WEATHERVIO_API.
   static const String weatherApiBase = String.fromEnvironment(
     'WEATHERVIO_API',
-    defaultValue: 'http://localhost:8080/api/v1',
+    defaultValue: '$origin/api/v1',
+  );
+
+  /// Next.js frontend base — the origin that serves the keyless SSR endpoints the app
+  /// shares with the web app (`/api/warnings`, `/api/feedback`). Derived from [origin]
+  /// unless overridden wholesale with WEATHERVIO_WEB.
+  static const String webBase = String.fromEnvironment(
+    'WEATHERVIO_WEB',
+    defaultValue: origin,
   );
 
   /// Anthropic Messages endpoint the [LlmCopilotBackend] POSTs to. Defaults to the
@@ -71,21 +93,33 @@ class AppConfig {
   static bool get isLlmConfigured =>
       copilotLlmEndpoint.isNotEmpty && copilotLlmApiKey.isNotEmpty;
 
+  /// Every origin this build will talk to. Kept in one place so the transport check
+  /// below and the Profile connection diagnostics can never drift apart.
+  static List<String> get configuredEndpoints => <String>[
+        weatherApiBase,
+        webBase,
+        if (isLlmConfigured) copilotLlmEndpoint,
+      ];
+
+  /// The subset of [endpoints] a release build must refuse to talk to. PURE — the
+  /// release flag is injected so the policy is unit-tested independently of the
+  /// build-time defines the running app happens to carry.
+  static List<String> insecureEndpoints(
+    Iterable<String> endpoints, {
+    required bool release,
+  }) {
+    if (!release) return const [];
+    return endpoints.where((value) {
+      final uri = Uri.tryParse(value);
+      return uri != null && uri.scheme.toLowerCase() == 'http';
+    }).toList(growable: false);
+  }
+
   /// Fails before the first widget is rendered if a production build would send
   /// weather, location or copilot data over cleartext HTTP. Android also enforces
   /// this in XML; this platform-independent check protects iOS/web and bad defines.
   static void enforceSecureTransport({required bool release}) {
-    if (!release) return;
-    final endpoints = <String>[
-      weatherApiBase,
-      if (isLlmConfigured) copilotLlmEndpoint,
-    ];
-    final insecure = endpoints
-        .where((value) {
-          final uri = Uri.tryParse(value);
-          return uri != null && uri.scheme.toLowerCase() == 'http';
-        })
-        .toList(growable: false);
+    final insecure = insecureEndpoints(configuredEndpoints, release: release);
     if (insecure.isNotEmpty) {
       throw StateError(
         'Release endpoints must use HTTPS. Insecure configuration: '

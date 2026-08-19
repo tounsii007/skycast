@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:weathervio_mobile/core/network/weathervio_api.dart';
 import 'package:weathervio_mobile/core/config/app_config.dart';
+import 'package:weathervio_mobile/core/network/upstream.dart';
+import 'package:weathervio_mobile/core/network/warnings_api.dart';
+import 'package:weathervio_mobile/core/network/weathervio_api.dart';
 
 void main() {
   group('cleartextBaseInRelease', () {
@@ -32,16 +34,66 @@ void main() {
     });
   });
 
-  test('release transport policy is callable and debug remains unrestricted', () {
-    // Build-time defaults are intentionally local HTTP for developer convenience.
-    // The same configuration must therefore be accepted only outside release mode.
-    expect(
-      () => AppConfig.enforceSecureTransport(release: false),
-      returnsNormally,
-    );
-    expect(
-      () => AppConfig.enforceSecureTransport(release: true),
-      throwsStateError,
-    );
+  group('AppConfig.insecureEndpoints', () {
+    test('names every cleartext endpoint in a release build', () {
+      expect(
+        AppConfig.insecureEndpoints(
+          const ['https://ok.example/api/v1', 'http://bad.example', 'http://also.bad'],
+          release: true,
+        ),
+        ['http://bad.example', 'http://also.bad'],
+      );
+    });
+    test('permits anything outside release (local stack, emulator loopback)', () {
+      expect(
+        AppConfig.insecureEndpoints(const ['http://10.0.2.2:3000'], release: false),
+        isEmpty,
+      );
+    });
+    test('an unparseable or schemeless value is not mistaken for cleartext', () {
+      expect(
+        AppConfig.insecureEndpoints(const ['', 'weathervio.com/api/v1'], release: true),
+        isEmpty,
+      );
+    });
+  });
+
+  group('shipped configuration', () {
+    test('the default build targets the deployed stack over HTTPS', () {
+      // The defaults are what a `flutter build` with no --dart-define ships, so they
+      // must be release-safe on their own: an http:// default would either be blocked
+      // by the Android network-security config at runtime or, worse, silently send
+      // location data in the clear on a platform that does not enforce it.
+      expect(AppConfig.origin, startsWith('https://'));
+      expect(AppConfig.weatherApiBase, startsWith('https://'));
+      expect(AppConfig.webBase, startsWith('https://'));
+      expect(() => AppConfig.enforceSecureTransport(release: true), returnsNormally);
+      expect(() => AppConfig.enforceSecureTransport(release: false), returnsNormally);
+    });
+
+    test('every configured endpoint is derived from the one origin', () {
+      for (final endpoint in AppConfig.configuredEndpoints) {
+        expect(endpoint, startsWith(AppConfig.origin),
+            reason: '$endpoint escapes the configured origin');
+      }
+    });
+
+    test('provider traffic is routed through the backend, never a provider directly', () {
+      for (final url in [Upstream.forecast, Upstream.airQuality, Upstream.geocoding,
+                         Upstream.marine, Upstream.archive, Upstream.ensemble,
+                         Upstream.radarIndex, Upstream.revgeo, Upstream.tileBase]) {
+        expect(url, startsWith(WeathervioApi.base),
+            reason: '$url bypasses the backend passthrough');
+      }
+      expect(Upstream.tile('https://tiles.example/0/0/0.png'),
+          startsWith('${WeathervioApi.base}/tiles'));
+    });
+
+    test('the feedback beacon targets the web origin, not the edge-blocked /api/v1', () {
+      // deploy/nginx.conf answers 404 for /api/v1/(places|push|seo|stats|vitals|feedback)
+      // — those are Spring-internal. The community tally lives on the Next origin.
+      expect(Upstream.feedback, '${WarningsApi.webBase}/api/feedback');
+      expect(Upstream.feedback, isNot(contains('/api/v1/')));
+    });
   });
 }

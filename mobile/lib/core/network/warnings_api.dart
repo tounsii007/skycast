@@ -1,4 +1,5 @@
 import 'dio_client.dart';
+import '../config/app_config.dart';
 import '../../features/severe/domain/official_warning.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 
@@ -8,14 +9,12 @@ import '../../features/weather/domain/entities/weather_entities.dart';
 /// so — unlike the copilot, which must hop through the Java backend to keep the
 /// Anthropic key server-side — the app calls the public web endpoint directly.
 ///
-/// Set the web origin with `--dart-define=WEATHERVIO_WEB=https://app.example.com`.
+/// The origin comes from [AppConfig.webBase] (WEATHERVIO_ORIGIN / WEATHERVIO_WEB), so it
+/// is covered by the same release-transport check as every other endpoint.
 /// Every call is best-effort: any failure yields an empty list so the severe screen
 /// and notifications simply fall back to the forecast-derived estimates.
 class WarningsApi {
-  static const webBase = String.fromEnvironment(
-    'WEATHERVIO_WEB',
-    defaultValue: 'http://localhost:3000',
-  );
+  static const webBase = AppConfig.webBase;
 
   final DioClient client;
   WarningsApi(this.client);

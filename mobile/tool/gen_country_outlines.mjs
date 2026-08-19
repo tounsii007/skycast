@@ -4,8 +4,14 @@
 // Run: node tool/gen_country_outlines.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ISO_SRC = 'C:/projects/skycast-suite/web/src/lib/geo/iso-a2-to-num.ts';
+// The web app is the sibling package in this monorepo. Overridable for a checkout that
+// keeps the two repos apart: WEATHERVIO_WEB_LIB=/path/to/web/src/lib node tool/<script>.mjs
+const WEB_LIB =
+  process.env.WEATHERVIO_WEB_LIB ??
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'src', 'lib');
+const ISO_SRC = path.join(WEB_LIB, 'geo', 'iso-a2-to-num.ts');
 const CDN = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 function loadIsoToNum() {

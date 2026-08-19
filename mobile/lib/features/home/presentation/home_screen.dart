@@ -114,6 +114,7 @@ class HomeScreen extends ConsumerWidget {
                             lat: place.latitude,
                             lon: place.longitude,
                             countryCode: place.countryCode,
+                            placeName: place.name,
                           ),
                           const SizedBox(height: 14),
                           const _Favorites(),

@@ -4,8 +4,13 @@
 // Run from anywhere: node tool/gen_assets.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const WEB_LIB = 'C:/projects/skycast-suite/web/src/lib';
+// The web app is the sibling package in this monorepo. Overridable for a checkout that
+// keeps the two repos apart: WEATHERVIO_WEB_LIB=/path/to/web/src/lib node tool/<script>.mjs
+const WEB_LIB =
+  process.env.WEATHERVIO_WEB_LIB ??
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'src', 'lib');
 const OUT = path.resolve('assets');
 fs.mkdirSync(OUT, { recursive: true });
 

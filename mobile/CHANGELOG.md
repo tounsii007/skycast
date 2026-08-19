@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.44.0
+- **Connected to the deployed stack by default.** A build with no `--dart-define`
+  now targets `https://weathervio.com` — the nginx edge in front of the VPS
+  compose project, which routes `/api/v1/*` to the Java `api` container and the
+  rest to the Next `backend`. Both bases derive from one new `WEATHERVIO_ORIGIN`
+  define, so pointing the app at staging or an emulator host is a single flag.
+  The previous defaults were `http://localhost:8080` and `http://localhost:3000`,
+  which meant a default release build could reach nothing and tripped the
+  cleartext guard on its own configuration.
+- **The forecast-accuracy vote now reaches the community tally.** It was posting
+  to `/api/v1/feedback` — a path the production edge deliberately 404s — with a
+  `"52.52,13.41"` lat/lon token as the slug, which the endpoint rejects as
+  invalid anyway. Votes now go to the Next origin's `/api/feedback` under the
+  web's own city slug, so a phone vote and a browser vote land in one bucket, and
+  the card shows the resulting **community accuracy score** (localized, reused
+  from the web's reviewed `feedback.score` in all 34 languages).
+- New `core/utils/slug.dart` — a faithful port of the web `slugify`, including
+  the atomic-glyph transliteration (ß, ø, ł, æ …) and a generated Unicode fold
+  table standing in for `String.normalize("NFKD")`. Verified against the web
+  implementation over all 18,541 shipped city names; pinned by `slug_test.dart`.
+- **Profile → Connection** — an on-device diagnostic that probes the forecast
+  API, the Open-Meteo passthrough, the tile streamer and the official-warnings
+  endpoint, and reports reachable / unexpected reply / no answer with latency.
+  A reachable-but-wrong answer (an edge 404, a captive-portal HTML page) is
+  deliberately not green. Localized in all 34 languages.
+- Repo hygiene: the `tool/gen_*.mjs` generators resolved the web sources through
+  a hard-coded `C:/projects/...` path and `gen_i18n.mjs` had been unrunnable
+  since the web added a second i18n import. They now resolve the sibling `web/`
+  package (overridable with `WEATHERVIO_WEB_LIB`) and follow relative imports
+  recursively.
+
 ## 1.43.0
 - Explore: five new **activity rankings** — sort the travel list by the best
   cities for hiking, running, cycling, camping or grilling, using the shared

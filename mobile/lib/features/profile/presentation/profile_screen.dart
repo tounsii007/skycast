@@ -28,6 +28,7 @@ import '../../pro/presentation/pro_screen.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
+import 'connection_sheet.dart';
 
 /// App version read from the bundle (pubspec) at runtime — never goes stale.
 final appVersionProvider =
@@ -150,6 +151,8 @@ class ProfileScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Column(children: [
                 _tile(Icons.privacy_tip_outlined, l.t('set.privacy'), onTap: () => _showPrivacy(context)),
+                _divider(),
+                _tile(Icons.wifi_tethering_rounded, l.t('diag.title'), onTap: () => showConnectionSheet(context)),
                 _divider(),
                 _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v${ref.watch(appVersionProvider).asData?.value ?? ''}'),
               ]),

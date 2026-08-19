@@ -1,6 +1,6 @@
-# SKYCAST Mobile — AI Weather Intelligence
+# Weathervio Mobile — AI Weather Intelligence
 
-A premium Flutter weather-intelligence app — the mobile counterpart to the SKYCAST
+A premium Flutter weather-intelligence app — the mobile counterpart to the Weathervio
 web platform, at ~100% feature parity. Glassmorphism UI with **light & dark themes**,
 weather-reactive animated backgrounds, live data, **34 languages** (incl. RTL), and
 no first-party secrets in the bundle.
@@ -9,7 +9,7 @@ no first-party secrets in the bundle.
 
 - **Flutter 3.41 / Dart 3.11** (modern Dart 3: records, switch expressions, patterns)
 - **Riverpod 3** — state management (`Notifier`, `FutureProvider`, DI + overrides)
-- **Dio** — networking (all provider traffic routed through the SKYCAST backend passthrough)
+- **Dio** — networking (all provider traffic routed through the Weathervio backend passthrough)
 - **flutter_map** + latlong2 — the unified weather map (keyless tiles)
 - **fl_chart** + custom CustomPainter chart primitives — analytics & pro viz
 - **flutter_animate**, shimmer, glassmorphism, lottie, cached_network_image — motion & UI
@@ -19,13 +19,24 @@ no first-party secrets in the bundle.
 ### Data
 
 Forecast, air quality, geocoding, radar/satellite, reverse-geocoding and the LLM copilot
-are all fetched through the **SKYCAST Spring backend** (`SKYCAST_API`, `core/network/upstream.dart`),
+are all fetched through the **Weathervio Spring backend** (`core/network/upstream.dart`),
 which proxies Open-Meteo / RainViewer / Esri / CARTO / NASA-GIBS / BigDataCloud and keeps
-all keys server-side. Set the backend origin at build time:
+all keys server-side. Official warnings and the community forecast-accuracy tally come from
+the Next frontend on the same origin (`/api/warnings`, `/api/feedback`).
+
+A default build targets the deployed stack (`https://weathervio.com`) over HTTPS — the nginx
+edge routes `/api/v1/*` to the `api` container and everything else to `backend`. Point it
+somewhere else with ONE define:
 
 ```bash
-flutter run --dart-define=SKYCAST_API=https://your-backend.example.com/api/v1
+flutter run --dart-define=WEATHERVIO_ORIGIN=https://staging.example.com
+flutter run --dart-define=WEATHERVIO_ORIGIN=http://10.0.2.2:3000   # Android emulator → host
 ```
+
+`WEATHERVIO_API` and `WEATHERVIO_WEB` still override the two bases individually when the
+Java API and the Next frontend do not share an origin. Every configured endpoint is checked
+for cleartext before the first frame in a release build (`AppConfig.enforceSecureTransport`);
+**Profile → Connection** probes them live on-device.
 
 See `SECURITY.md` for the full posture (release signing, R8, backup off, HTTPS-only,
 coarse-location-only, copilot key server-side).
@@ -38,8 +49,8 @@ lib/
 ├── app/app.dart                   # MaterialApp (light+dark) + reactive palette root
 ├── core/
 │   ├── config/app_config.dart     # build-time config (backend, copilot)
-│   ├── theme/                     # app_colors (SkycastPalette light/dark) · typography · theme · theme_mode_provider
-│   ├── network/                   # dio_client · skycast_api · upstream (backend passthrough)
+│   ├── theme/                     # app_colors (WeathervioPalette light/dark) · typography · theme · theme_mode_provider
+│   ├── network/                   # dio_client · weathervio_api · upstream · backend_health
 │   ├── l10n/                      # AppLocalizations + generated 34-locale strings + check_i18n tool
 │   ├── notifications/             # local_notification_service + controller
 │   ├── providers/app_providers.dart   # DI: prefs, dio, api, repository
@@ -79,7 +90,7 @@ Modal: **City Search** (`showCitySearch`) — debounced worldwide geocoding + "u
 
 ## Quality
 
-- **Theming:** full light + dark, follows the system; palette is a runtime `SkycastPalette`.
+- **Theming:** full light + dark, follows the system; palette is a runtime `WeathervioPalette`.
 - **i18n:** 34 locales, 0 gaps (audited by `tool/check_i18n.mjs`), RTL/Farsi.
 - **a11y:** semantic buttons on tappable cards, labelled gauges + nav, localized tooltips.
 - **Performance:** RepaintBoundary around every animated/painter render, off-screen ticker pausing,
@@ -91,7 +102,8 @@ Modal: **City Search** (`showCitySearch`) — debounced worldwide geocoding + "u
 
 ```bash
 flutter pub get
-flutter run --dart-define=SKYCAST_API=https://your-backend.example.com/api/v1
+flutter run            # defaults to the deployed stack
+flutter run --dart-define=WEATHERVIO_ORIGIN=https://staging.example.com
 flutter analyze        # clean
 flutter test           # green
 flutter build web      # or build apk / ipa (see SECURITY.md for release signing)
