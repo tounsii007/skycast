@@ -201,12 +201,74 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
   ```bash
   docker exec skycast-postgres pg_dump -U skycast -Fc skycast > /opt/skycast/backups/skycast-$(date +\%F).dump
   ```
-- **App-Update später:** `git pull && docker compose up -d --build wetter-getter`
-  (die Datenbank bleibt unberührt).
+- **App-Update später (WetterGetter):** `git pull && docker compose up -d --build wetter-getter`
+  (die Datenbank bleibt unberührt). Für **Weathervio** gilt die Sequenz unten — ein einfaches
+  `up -d` nimmt dort beide Frontend-Replicas gleichzeitig aus dem Verkehr.
 - **Persistenz:** Das Postgres-Volume (`skycast-suite_skycast-pgdata`) macht die DB
   neustart-fest (übersteht Container-/Server-Neustarts und Deploys).
 - **Fotos ergänzen** (nach neuen Orten): `node wetter-getter-frontend/scripts/backfill-all-images.mjs ALL`
   — überspringt fertige Länder (`backfill_swept`), ergänzt neue Orte.
+
+---
+
+## Weathervio-Update auf einen neuen Stand (Runbook)
+
+Die Reihenfolge ist nicht beliebig — jeder Schritt existiert wegen eines Vorfalls.
+
+```bash
+cd /opt/weathervio
+git status --porcelain          # deploy/nginx.conf darf NICHT lokal modifiziert sein (sonst kein ff-Pull)
+docker tag skycast-app:latest skycast-app:prev   # Rollback-Punkt VOR dem Überschreiben von :latest
+git pull --ff-only
+
+# nginx.conf VOR dem Recreate testen — ein Syntaxfehler nimmt sonst die ganze Seite offline.
+# Ohne den certs-Mount schlägt der Test IMMER fehl und verdeckt echte Fehler.
+docker run --rm -v /opt/weathervio/deploy/nginx.conf:/etc/nginx/nginx.conf:ro \
+  -v /opt/weathervio/deploy/certs:/etc/nginx/certs:ro \
+  --entrypoint nginx nginx:1.30.4-alpine -t
+
+# RAM freigeben: der Host ist strukturell überbucht (~130 % der Limits), ein Build daneben
+# treibt ihn in den Swap-Thrash. Eine Replica bedient weiter.
+docker compose stop warmer
+docker stop weathervio-frontend-<n>
+
+# Bauen und den Build VOLLSTÄNDIG abwarten. NIE ein Recreate starten, während der Build läuft —
+# genau das hat den Host am 07.08.2026 drei Stunden eingefroren.
+setsid nohup bash -c 'docker compose build backend' > build.log 2>&1 < /dev/null &
+# ... auf "BUILD_EXIT=0" warten ...
+
+# Rollierend ausrollen: nie null bedienende Replicas.
+docker rm weathervio-frontend-<n>
+docker compose up -d --no-deps --no-recreate --scale frontend=2 frontend
+bash deploy/rolling-frontend.sh
+SERVICE=backend bash deploy/rolling-frontend.sh
+docker compose up -d --force-recreate warmer
+
+# nginx.conf geändert? Dann PFLICHT --force-recreate: die Datei ist als EINZELNE Datei gemountet,
+# git pull gibt ihr eine neue Inode, und ein bloßes `nginx -s reload` liest weiter die alte.
+docker compose up -d --force-recreate proxy
+
+# Caches, die der neue Build ungültig macht (siehe Skript-Kopf für das Warum).
+bash deploy/post-deploy-cache.sh
+```
+
+**Der letzte Schritt ist nicht optional.** Der ISR-Cache in Redis überlebt den Deploy, und ein
+gecachter Seiten-Body verweist auf `/_next/static/chunks/*` des ALTEN Builds — die im neuen Image
+nicht mehr existieren. Beim v1.20.64-Deploy lieferte die Startseite deshalb weiter alte HTML, von
+deren 27 Chunks 6 mit 404 antworteten: die meistbesuchte Seite hydratisierte nicht, bis der Eintrag
+nach `revalidate = 1800` von selbst ausgelaufen wäre. Seiten mit kürzerem Fenster hatten sich da
+längst erneuert — deshalb sieht eine Stichprobe auf Städteseiten unauffällig aus.
+
+**Danach verifizieren** (nicht nur „läuft"):
+
+```bash
+curl -s https://weathervio.com/ | grep -o 'name="version" content="[^"]*"'   # = neue Version?
+curl -s https://weathervio.com/de/weather/germany/marburg | grep -o '<html[^>]*>'  # lang/dir korrekt?
+```
+
+Java-Änderung dabei? Dann zusätzlich `docker compose build api && docker compose up -d api` —
+`api` (Spring) ist ein EIGENES Image; ein reiner Frontend-Deploy lässt Backend-Features still
+ausfallen.
 
 ---
 

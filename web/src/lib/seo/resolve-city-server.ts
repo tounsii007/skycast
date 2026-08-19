@@ -163,6 +163,95 @@ const CITY_STATE_SLUGS = new Set([
   "vatican-city",
 ]);
 
+// ---------------------------------------------------------------------------------------------
+// PLAUSIBILITY GUARD for the live geocode (SOFT-404 FIX)
+//
+// The candidate chain below deliberately feeds SUB-PHRASES of the slug to the geocoder (the tail of
+// "délégation de Djerba - Midoun", the head of "Djerba-Zarzis International Airport"). Open-Meteo
+// matches names by PREFIX, so a fragment of a slug that is not a place at all still hits something:
+// "dieser-ort-existiert-nicht" → tail token "nicht" → "Nichtern, Germany", and
+// /outdoor-weather/germany/dieser-ort-existiert-nicht rendered a 200 titled "Nichtern Outdoor Score".
+// Every invented URL therefore produced an indexable thin page — a soft 404 that burns crawl budget
+// and counts as duplicate content.
+//
+// The chain itself has to stay (it is what keeps real admin names, airports and hamlets off 404).
+// What was missing is validating the ANSWER: a geocode hit is only the place that was asked for if
+// its name is actually RECOGNISABLE in the requested slug. "Midoun" is a word of
+// "delegation-de-djerba-midoun"; "Nichtern" is not a word of "dieser-ort-existiert-nicht" — it only
+// shares a prefix with one. Requiring a whole-word match kills the fragment matches and leaves the
+// legitimate shapes untouched.
+//
+// Residual, on purpose: a slug that EMBEDS a real place name plus junk ("berlin-does-not-exist")
+// still resolves. That is a far narrower and far less generative class than "any string whose last
+// token prefixes some place name", and tightening it further (coverage ratios, head-anchoring) would
+// break the long reverse-geocoded admin names this fallback exists for.
+
+/** Word that carries no identity on its own — a hit whose ONLY overlap with the request is
+ *  "san" / "de" / "new" is not the requested place. Filtered out before the word match, unless the
+ *  name consists of nothing else. */
+const GENERIC_NAME_WORDS = new Set([
+  "de", "del", "della", "des", "der", "den", "di", "da", "do", "dos", "das", "du", "la", "le",
+  "les", "el", "al", "the", "of", "and", "und", "y", "e", "a", "san", "santa", "santo", "sao",
+  "saint", "sainte", "sankt", "st", "new", "nueva", "nuevo", "novo", "nova", "bad", "city",
+  "town", "stadt", "ville", "north", "south", "east", "west", "nord", "sud", "sur", "est",
+  "ouest", "upper", "lower", "old",
+]);
+
+/** Below this length a one-character difference is not a spelling variant, it is a different word
+ *  ("nicht" / "nichts"), so the near-match tolerance only applies from here up. */
+const FUZZY_MIN_LEN = 5;
+
+/** Levenshtein distance ≤ max, bailing out as soon as the whole row exceeds it. Tokens are single
+ *  place words, so the DP is a handful of cells. */
+function withinEdits(a: string, b: string, max: number): boolean {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      const v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      row.push(v);
+      if (v < best) best = v;
+    }
+    if (best > max) return false;
+    prev = row;
+  }
+  return prev[b.length] <= max;
+}
+
+/** Is `token` one of the requested slug's words — exactly, or off by a single character
+ *  (transliteration drift: "muenchen" vs the slugified "München" the geocoder answers)? A PREFIX is
+ *  explicitly not enough: that is precisely how "nicht" reached "Nichtern". */
+function tokenInSlug(token: string, requested: string[]): boolean {
+  if (requested.includes(token)) return true;
+  return (
+    token.length >= FUZZY_MIN_LEN &&
+    requested.some((w) => w.length >= FUZZY_MIN_LEN && withinEdits(w, token, 1))
+  );
+}
+
+/** Minimum similarity a live-geocode hit must have with the slug that was asked for: at least one
+ *  DISTINCTIVE word of the resolved place name must appear as a whole word of the requested slug.
+ *
+ *  Accepts the shapes the fallback exists for — "Midoun" in "delegation-de-djerba-midoun",
+ *  "Djerba" in "djerba-zarzis-international-airport", "Singapur" in "flughafen-singapur" — and stays
+ *  lenient towards a hit whose OFFICIAL name is longer than the slug ("Marburg an der Lahn" for
+ *  "marburg", "Frankfurt am Main" for "frankfurt"), which is why one shared word is enough.
+ *  Rejects the fragment matches: "Nichtern" shares no word with "dieser-ort-existiert-nicht".
+ *
+ *  Exported for the guard test — not a route-level API. */
+export function geocodeHitMatchesSlug(requestedWords: string[], name: string): boolean {
+  const requested = requestedWords.flatMap((w) => slugify(w).split("-")).filter(Boolean);
+  const hit = slugify(name || "").split("-").filter(Boolean);
+  if (!requested.length || !hit.length) return false;
+  if (hit.join("-") === requested.join("-")) return true;
+  const distinctive = hit.filter((t) => !GENERIC_NAME_WORDS.has(t));
+  return (distinctive.length ? distinctive : hit).some((t) => tokenInSlug(t, requested));
+}
+
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
   // A LONE COUNTRY SLUG is not a city URL. /heat-stress/germany looks like "heat stress in
   // Germany", but every consumer of this resolver is a /<vertical>/<country>/<city> route, so the
@@ -274,10 +363,15 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
       // is an ARRAY — truthy even when empty — so the first branch always won with an always-false
       // predicate and results[0] was dead code. Spelling it out keeps someone from "fixing" the
       // truthiness and silently switching the global fallback on.
+      // The hit must satisfy BOTH constraints: the path's country AND the plausibility guard above
+      // (its name has to be recognisable in the requested slug). Combined in ONE pass so a fragment
+      // match at results[0] cannot hide a genuine match further down the same list.
+      const inCountry = (r: { countryCode: string }) =>
+        countryCcs.length
+          ? countryCcs.includes(r.countryCode)
+          : countrySlugFromCode(r.countryCode) === countrySeg;
       const hit = countrySeg
-        ? countryCcs.length
-          ? results.find((r) => countryCcs.includes(r.countryCode))
-          : results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg)
+        ? results.find((r) => inCountry(r) && geocodeHitMatchesSlug(words, r.name))
         : undefined;
       if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
     }
