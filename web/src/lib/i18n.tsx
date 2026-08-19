@@ -353,7 +353,29 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 // `tFor`/`translate` directly from "@/lib/i18n-server" instead (server components, and the few
 // client hub views that deliberately SSR in the route language and accept the page-scoped table).
 
+/**
+ * useLocale, but returns null instead of throwing when no LocaleProvider is above the caller.
+ *
+ * Exists for exactly one situation: the components Next renders when it is ALREADY handling a
+ * failure. A `not-found` (and the error shells around it) can end up outside the provider tree,
+ * and there a throwing hook turns a 404 into a blank error page — measured live on 2026-08-19,
+ * where /weather/germany/nicht and every other un-prefixed 404 rendered "Something went wrong"
+ * instead of the branded page, both in SSR and again on hydration.
+ *
+ * Do NOT reach for this in ordinary views. There, a missing provider is a wiring bug and the
+ * throw is what surfaces it; swallowing it would ship English strings and a dead language picker.
+ */
+export function useLocaleOptional(): LocaleState | null {
+  return useLocaleInner();
+}
+
 export function useLocale(): LocaleState {
+  const value = useLocaleInner();
+  if (!value) throw new Error("useLocale must be used within LocaleProvider");
+  return value;
+}
+
+function useLocaleInner(): LocaleState | null {
   const ctx = useContext(Ctx);
   // The ROUTE language's dictionary, seeded as hydration data by the /<lang>/ layout. Read HERE
   // rather than in the provider: RouteDictProvider sits BELOW LocaleProvider in the tree
@@ -379,7 +401,6 @@ export function useLocale(): LocaleState {
       },
     };
   }, [ctx, routeDict]);
-  if (!value) throw new Error("useLocale must be used within LocaleProvider");
   return value;
 }
 

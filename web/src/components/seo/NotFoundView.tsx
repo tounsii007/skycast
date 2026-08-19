@@ -9,12 +9,35 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CloudOff, Globe2, Home, Plane, Search } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocaleOptional } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { ACCENTS } from "@/lib/colors";
 
+/** The five strings this view needs, for the provider-less case only. Short, self-contained and
+ *  English — importing a dictionary here would defeat the point, since the reason we are in this
+ *  branch is that the normal wiring is absent. Values mirror lib/i18n-shell (PAGE_EN_DICT); the
+ *  guard test pins them so they cannot silently drift from the real table. */
+const NF_FALLBACK_EN: Record<string, string> = {
+  "nav.overview": "Weather overview",
+  "nav.countries": "Countries",
+  "nav.travel": "Travel weather",
+  "nf.search": "Search a city",
+  "nf.body":
+    "This forecast drifted off the map — the page you're looking for doesn't exist, but the weather everywhere else is just a click away.",
+};
+
 export function NotFoundView() {
-  const { t, code } = useLocale();
+  // OPTIONAL on purpose. Next renders this component while it is already handling a failure, and
+  // depending on which shell it picks for a 404 there may be no LocaleProvider above us. A
+  // throwing hook there does not degrade the page, it REPLACES it: measured live on 2026-08-19,
+  // every un-prefixed 404 (/weather/germany/nicht, /beach-weather/kuta, an unmatched URL) served
+  // an empty error document and then hydrated into "Something went wrong". The 404 view is the
+  // last thing that should be able to take down the page it is standing on, so it falls back to
+  // English and keeps rendering. Where a provider IS present — /<lang>/ 404s, and every
+  // notFound() inside the app shell — nothing changes and the copy stays localized.
+  const loc = useLocaleOptional();
+  const t = loc?.t ?? ((key: string) => NF_FALLBACK_EN[key] ?? key);
+  const code = loc?.code ?? "en";
   const router = useRouter();
   // The Overview (dashboard) is the default landing for any invalid path / 404:
   // an unmatched URL or a bad link still ends up somewhere useful instead of a dead

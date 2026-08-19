@@ -91,7 +91,7 @@ describe("resolveCityServer — a country that IS a city", () => {
   it("surfaces an unreachable store as an error, not as a 404", async () => {
     resolveCityDb.mockRejectedValue(new PlaceStoreUnavailableError("/resolve → 503"));
     await expect(resolveCityServer(["singapore"])).rejects.toBeInstanceOf(PlaceStoreUnavailableError);
-    expect(resolveCityDb).toHaveBeenCalledTimes(2); // one spaced retry
+    expect(resolveCityDb).toHaveBeenCalledTimes(3); // first attempt + two spaced retries
   });
 });
 

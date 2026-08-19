@@ -108,28 +108,39 @@ export async function resolveCityLooseAny(segments: string[]): Promise<ResolvedC
   };
 }
 
-/** Spacing for the single place-store retry (ms). Long enough to clear a burst-induced queue,
- *  short enough that a genuine outage still fails fast. */
-const RESOLVE_RETRY_DELAY_MS = 300;
+/** Spacing before each place-store retry (ms), in order — so the wait grows instead of repeating.
+ *
+ *  Measured on 2026-08-19: 32 failures in 12 h, and they arrive in CLUSTERS — nine inside a single
+ *  minute right after a deploy, while the Java store itself sat at 0.13 % CPU answering /resolve in
+ *  0 ms and had never restarted. The timeout is therefore not the store being slow; it is this
+ *  process's event loop being saturated (cold replica + warmer sweep + crawler burst), which is a
+ *  condition that lasts SECONDS. A single 300 ms retry re-entered the same jam and failed with it,
+ *  which is why ~68 real-browser 5xx a day survived it. The second gap is long enough to outlive a
+ *  burst; a genuinely dead store still fails after both, just a little later. */
+const RESOLVE_RETRY_DELAYS_MS = [300, 1500];
 
-/** `resolveCityDb` with ONE spaced retry. The failure mode is a saturated event loop / queued
- *  request, not a dead backend, so the second attempt usually lands; worst case it costs one more
- *  timeout. PlaceStoreUnavailableError is RETHROWN either way — an unreachable store must surface
- *  as a 5xx (one re-crawl) and never as a 404 (an index eviction). */
+/** `resolveCityDb` with spaced retries. PlaceStoreUnavailableError is RETHROWN once they are all
+ *  exhausted — an unreachable store must surface as a 5xx (one re-crawl) and never as a 404 (an
+ *  index eviction). Only availability failures are retried; anything else propagates immediately. */
 async function resolveCityDbRetrying(segments: string[]): Promise<City | null> {
-  try {
-    return await resolveCityDb(segments);
-  } catch (e) {
-    if (!(e instanceof PlaceStoreUnavailableError)) throw e;
-    await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAY_MS));
+  let lastErr: PlaceStoreUnavailableError | undefined;
+  for (let attempt = 0; attempt <= RESOLVE_RETRY_DELAYS_MS.length; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAYS_MS[attempt - 1]));
     try {
       return await resolveCityDb(segments);
-    } catch (retryErr) {
-      if (!(retryErr instanceof PlaceStoreUnavailableError)) throw retryErr;
-      console.warn("[resolve-city] place store unavailable after retry:", segments.join("/"), retryErr.message);
-      throw retryErr;
+    } catch (e) {
+      if (!(e instanceof PlaceStoreUnavailableError)) throw e;
+      lastErr = e;
     }
   }
+  // Log the attempt count too: if this line ever starts reporting exhaustion in bulk, the cause is
+  // the store, not a burst, and the answer is capacity rather than another retry.
+  console.warn(
+    `[resolve-city] place store unavailable after ${RESOLVE_RETRY_DELAYS_MS.length + 1} attempts:`,
+    segments.join("/"),
+    lastErr!.message,
+  );
+  throw lastErr!;
 }
 
 /** The countries that ARE a single city, where the lone country slug is the city's canonical URL.

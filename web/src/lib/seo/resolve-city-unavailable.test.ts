@@ -35,16 +35,24 @@ beforeEach(() => {
 });
 
 describe("resolveCityServer — an unreachable store must not become a 404", () => {
-  it("retries once and succeeds on the second attempt", async () => {
+  it("retries and succeeds on the second attempt", async () => {
     resolveCityDb.mockRejectedValueOnce(down()).mockResolvedValueOnce(EXTON);
     await expect(resolveCityServer(["united-kingdom", "exton"])).resolves.toEqual(EXTON);
     expect(resolveCityDb).toHaveBeenCalledTimes(2);
   });
 
-  it("rethrows when the retry also fails — never returns null", async () => {
+  // The burst that produces these failures lasts seconds, so one 300 ms retry lands inside the
+  // same jam. A second, longer-spaced attempt is what turns the cluster into served pages.
+  it("keeps trying past the first retry — a burst outlives 300 ms", async () => {
+    resolveCityDb.mockRejectedValueOnce(down()).mockRejectedValueOnce(down()).mockResolvedValueOnce(EXTON);
+    await expect(resolveCityServer(["united-kingdom", "exton"])).resolves.toEqual(EXTON);
+    expect(resolveCityDb).toHaveBeenCalledTimes(3);
+  });
+
+  it("rethrows when every attempt fails — never returns null", async () => {
     resolveCityDb.mockRejectedValue(down());
     await expect(resolveCityServer(["united-kingdom", "exton"])).rejects.toBeInstanceOf(PlaceStoreUnavailableError);
-    expect(resolveCityDb).toHaveBeenCalledTimes(2);
+    expect(resolveCityDb).toHaveBeenCalledTimes(3);
   });
 
   it("does NOT run the geocode recovery chain when the store is merely unreachable", async () => {
