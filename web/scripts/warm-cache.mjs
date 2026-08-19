@@ -26,6 +26,8 @@
 //   --bot-window-min=N  how far back to read Googlebot paths (default 90 min)
 //   --bot-limit=N       cap on warmed Googlebot paths per run (default 800)
 //   --bot-tail-mb=N     how many MB from the end of the daily log to scan (default 64)
+//   --rps=N           target request rate across all workers (default 24 — below the 60 r/s wv_html
+//                     and 30 r/s edge nginx zones, so the warmer never bursts into its own throttle)
 //   --dry-run         list the URLs that WOULD be warmed and exit (no fetches)
 //
 // Cron example (every 6 h):
@@ -231,6 +233,33 @@ async function botRecentPaths({ windowMin, limit, tailBytes }) {
  *  fall in step with the limiter, not to wait out a long ban. */
 const RETRY_429_DELAYS_MS = [250, 1000, 3000];
 
+/** Target request rate, shared across all workers. Deliberately BELOW the tightest nginx limiter
+ *  this script passes through: `wv_html` is 60 r/s and `edge` (sitemaps) 30 r/s per IP, so 24 r/s
+ *  leaves headroom for both plus whatever real traffic shares the bucket.
+ *
+ *  WHY pacing and not just the 429 retry: concurrency alone does not bound the RATE. A warm page
+ *  answers in ~5 ms, so six workers issue ~1,200 r/s against a 60 r/s zone — the retry then papers
+ *  over a burst the script should never have sent. Measured on 2026-08-19 with retry alone: all 328
+ *  sitemap chunks recovered, but 76 vertical pages (46 beach, 18 event, 12 ski) were STILL 429 after
+ *  three back-offs, i.e. left cold. Pacing removes the burst; the retry stays as the safety net for
+ *  when real traffic is also drawing on the same bucket.
+ *
+ *  Cost is nothing in practice: it bounds request STARTS, not in-flight work, so slow cold renders
+ *  (the ones worth warming) still overlap freely. ~2,300 URLs at 24 r/s is a ~96 s floor per cycle
+ *  against a 900 s interval. --rps overrides. */
+const TARGET_RPS = Math.max(1, Math.min(500, Number(args.rps) || 24));
+const RATE_GAP_MS = 1000 / TARGET_RPS;
+let nextSlotAt = 0;
+
+/** Claim the next slot in the shared rate budget, then wait for it. */
+async function pace() {
+  const now = Date.now();
+  const slot = Math.max(now, nextSlotAt);
+  nextSlotAt = slot + RATE_GAP_MS;
+  const wait = slot - now;
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+}
+
 async function warm(url) {
   const t0 = Date.now();
   // A 429 means WE outran the edge rate limiter, and the page stays cold — the one outcome this
@@ -241,6 +270,7 @@ async function warm(url) {
   // Docker gateway (see the IPv6 client-IP fix).
   for (let attempt = 0; ; attempt++) {
     try {
+      await pace(); // stay under the nginx per-IP rate rather than burst into it and retry
       const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
       await res.arrayBuffer(); // drain so the connection is reusable
       if (res.status === 429 && attempt < RETRY_429_DELAYS_MS.length) {
