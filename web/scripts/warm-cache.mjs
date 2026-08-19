@@ -227,14 +227,30 @@ async function botRecentPaths({ windowMin, limit, tailBytes }) {
 }
 
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
+/** Back-off steps (ms) for a 429. Short, because the edge zone refills at 30 r/s — the point is to
+ *  fall in step with the limiter, not to wait out a long ban. */
+const RETRY_429_DELAYS_MS = [250, 1000, 3000];
+
 async function warm(url) {
   const t0 = Date.now();
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
-    await res.arrayBuffer(); // drain so the connection is reusable
-    return { url, status: res.status, ms: Date.now() - t0 };
-  } catch (e) {
-    return { url, status: 0, ms: Date.now() - t0, err: e?.name || String(e) };
+  // A 429 means WE outran the edge rate limiter, and the page stays cold — the one outcome this
+  // script exists to prevent. Measured after the 2026-08-18 deploy: 68 of the 328 sitemap chunks
+  // came back 429, i.e. a fifth of exactly the files whose cold render (~43 s) is why sitemap
+  // warming was added. Retry with a short back-off instead of widening the limiter: exempting the
+  // internal ranges in nginx would also exempt every IPv6 visitor, since they arrive masked as the
+  // Docker gateway (see the IPv6 client-IP fix).
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
+      await res.arrayBuffer(); // drain so the connection is reusable
+      if (res.status === 429 && attempt < RETRY_429_DELAYS_MS.length) {
+        await new Promise((r) => setTimeout(r, RETRY_429_DELAYS_MS[attempt]));
+        continue;
+      }
+      return { url, status: res.status, ms: Date.now() - t0, throttled: attempt > 0 || undefined };
+    } catch (e) {
+      return { url, status: 0, ms: Date.now() - t0, err: e?.name || String(e) };
+    }
   }
 }
 
@@ -328,6 +344,8 @@ async function main() {
   let slow = 0;
   let fail = 0;
   let sum = 0;
+  let throttled = 0;
+  let stillThrottled = 0;
   const t0 = Date.now();
   const results = await pool(urls, CONCURRENCY, warm);
   for (const r of results) {
@@ -335,9 +353,14 @@ async function main() {
     if (r.status >= 200 && r.status < 400) ok++;
     else fail++;
     if (r.ms > 3000) slow++;
+    if (r.throttled) throttled++;
+    if (r.status === 429) stillThrottled++;
   }
   const wall = ((Date.now() - t0) / 1000).toFixed(1);
-  log(`done: ${ok}/${urls.length} ok, ${fail} failed, ${slow} slow(>3s), avg ${Math.round(sum / (urls.length || 1))} ms, wall ${wall}s`);
+  // Report the throttling explicitly: a page left at 429 is a page still cold, and a silent count
+  // would read as "warmed everything" when a fifth of the sitemap chunks were refused.
+  const thr = throttled ? `, ${throttled} retried after 429${stillThrottled ? ` (${stillThrottled} STILL 429 — left cold)` : ""}` : "";
+  log(`done: ${ok}/${urls.length} ok, ${fail} failed, ${slow} slow(>3s), avg ${Math.round(sum / (urls.length || 1))} ms, wall ${wall}s${thr}`);
   // Surface the slowest cold renders — these are the ones warming most benefits.
   const worst = results.filter((r) => r.status).sort((a, b) => b.ms - a.ms).slice(0, 5);
   for (const r of worst) log(`  slow ${r.ms} ms  ${r.url.replace(SITE, "")}`);

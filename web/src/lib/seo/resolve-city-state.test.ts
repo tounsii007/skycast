@@ -62,12 +62,30 @@ describe("resolveCityServer — a country that IS a city", () => {
     await expect(resolveCityServer(["macau"])).resolves.toBeNull();
   });
 
-  it("does NOT fall through to the geocode chain for a city-state miss", async () => {
-    // The lone slug either resolves against its own country or it is nothing; the fuzzy chain is
-    // what used to invent a wrong-country match.
+  it("uses the FULL recovery chain for the two-segment form, not just the store", async () => {
+    // Vatican City only resolves past the bare store lookup, so a store-only call left
+    // /pollen/vatican-city 404 in production while /pollen/vatican-city/vatican-city served 200.
+    // The country check — not a narrow lookup — is what keeps the geocode leg honest.
+    resolveCityDb.mockResolvedValue(null); // bare store lookup misses, as it does in production
+    topCitiesOf.mockResolvedValue([VATICAN]); // the country-slug recovery leg is what finds it
+    await expect(resolveCityServer(["vatican-city"])).resolves.toEqual(VATICAN);
+    expect(topCitiesOf).toHaveBeenCalled();
+  });
+
+  it("still rejects a wrong-country hit that arrives from a later leg", async () => {
     resolveCityDb.mockResolvedValue(null);
-    await expect(resolveCityServer(["singapore"])).resolves.toBeNull();
-    expect(geocodeDirect).not.toHaveBeenCalled();
+    topCitiesOf.mockResolvedValue([]);
+    geocodeDirect.mockResolvedValue([
+      { name: "Monaco", country_code: "NZ", latitude: -41.3, longitude: 173.24, population: 2460 },
+    ]);
+    await expect(resolveCityServer(["monaco"])).resolves.toBeNull();
+  });
+
+  it("covers the Intl SAR spellings, which is what gates the branch", async () => {
+    // Intl.DisplayNames yields "Hong Kong SAR China" / "Macao SAR China" — the store knows them as
+    // hong-kong / macao. Only the Intl form reaches this branch.
+    resolveCityDb.mockResolvedValue({ name: "Hong Kong", slug: "hong-kong", countryCode: "HK", lat: 22.3, lon: 114.2, pop: 7396076 });
+    await expect(resolveCityServer(["hong-kong-sar-china"])).resolves.toMatchObject({ countryCode: "HK" });
   });
 
   it("surfaces an unreachable store as an error, not as a 404", async () => {

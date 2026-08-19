@@ -143,14 +143,20 @@ async function resolveCityDbRetrying(segments: string[]): Promise<City | null> {
  *  (Gibraltar 6.8 km², Djibouti 23,200) but the store carries no area per place, so the honest
  *  form is this list.
  *
- *  Both slug spellings are listed where the country roster and the place store disagree
- *  (`vatican`/`vatican-city`, `macao`/`macau`); a spelling the store cannot resolve simply stays a
- *  404, exactly as before. */
+ *  EVERY spelling has to be listed, because three registries disagree on these names. What gates
+ *  this branch is the INTL slug (`countryCcsFromSlug`), which is where the SAR forms come from:
+ *  Intl.DisplayNames gives VA "Vatican City", HK "Hong Kong SAR China" and MO "Macao SAR China",
+ *  while `countries.slug` in the store holds `vatican` and `macao`, and the place itself is
+ *  `vatican-city`. A spelling that is not an Intl country slug never reaches this branch at all
+ *  (that is why /pollen/hong-kong resolved even before this fix), and one the store cannot resolve
+ *  simply stays a 404, exactly as before. */
 const CITY_STATE_SLUGS = new Set([
   "singapore",
   "hong-kong",
+  "hong-kong-sar-china",
   "macau",
   "macao",
+  "macao-sar-china",
   "monaco",
   "gibraltar",
   "vatican",
@@ -180,11 +186,17 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   // 32,965-person principality, not the same-named town in New Zealand (2,460) — and the store
   // holds a "Mexico" in the Philippines (43,694) and "France" hamlets in France (population 0)
   // that a name match alone would happily serve.
+  // The two-segment form is resolved through THIS function, not just the bare store lookup: the
+  // store answers /pollen/singapore/singapore directly, but Vatican City only resolves further down
+  // the recovery chain, so a store-only call left /pollen/vatican-city 404 while
+  // /pollen/vatican-city/vatican-city served 200 (measured live after the v1.20.57 deploy). The
+  // country check below — not a narrow lookup — is what keeps the geocode leg from reintroducing
+  // the original bug. Recursion terminates: the inner call has two segments and cannot re-enter.
   if (segments.length === 1) {
     const ccs = countryCcsFromSlug(segments[0]);
     if (ccs.length > 0) {
       if (!CITY_STATE_SLUGS.has(segments[0])) return null;
-      const self = await resolveCityDbRetrying([segments[0], segments[0]]);
+      const self = await resolveCityServer([segments[0], segments[0]]);
       return self && ccs.includes(self.countryCode) ? self : null;
     }
   }
