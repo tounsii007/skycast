@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { RootDocument } from "@/components/shell/RootDocument";
 import { NotFoundView } from "@/components/seo/NotFoundView";
 import { PAGE_EN_DICT } from "@/lib/i18n-shell";
+import { ROOT_METADATA } from "@/lib/seo/root-metadata";
 
 // The 404 for URLs that match NO route at all (/nonsense, a stale deep link, a crawler
 // probing paths). Those requests never enter a route group, so they have no root layout —
@@ -20,6 +21,11 @@ import { PAGE_EN_DICT } from "@/lib/i18n-shell";
 // No `robots` override: Next injects <meta name="robots" content="noindex"> automatically on
 // anything returning 404, and a second one would only be a contradictory duplicate.
 export const metadata: Metadata = {
+  // metadataBase has to be repeated here. "Bypasses normal rendering" includes the root
+  // layouts, so this route inherits NOTHING from ROOT_METADATA — and without it Next resolves
+  // the inherited OG/Twitter image URLs against http://localhost:3000 and warns once per build
+  // worker. Taken from ROOT_METADATA rather than rebuilt so the origin cannot drift.
+  metadataBase: ROOT_METADATA.metadataBase,
   title: "Page not found — Weathervio",
 };
 
