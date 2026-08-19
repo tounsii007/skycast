@@ -35,5 +35,5 @@ export const MOUNTAINS_ASIA5: Mountain[] = [
 
   // ---- Popular viewpoints ----
   { name: "Shani Peak", slug: "shani-peak", lat: 36.3500, lon: 74.4000, summitM: 5885, prominenceM: 700, valleyM: 2900, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "A shapely ice peak of the Karakoram above the Naltar valley, a favourite of Pakistani mountaineers." },
-  { name: "Rush Peak", slug: "rush-peak", lat: 36.1500, lon: 75.0000, summitM: 5098, prominenceM: 300, valleyM: 3400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "A trekking peak of the Nagar valley, offering a grandstand view of Spantik and the Karakoram." },
+  { name: "Rush Peak", slug: "rush-peak", lat: 36.1500, lon: 75.0000, summitM: 5098, prominenceM: 300, valleyM: 3400, range: "Karakoram", country: "Pakistan", countryCode: "PK", continent: "Asia", tier: 1, blurb: "From the Nagar valley, Rush Peak offers a grandstand view of Spantik and the Karakoram." },
 ];

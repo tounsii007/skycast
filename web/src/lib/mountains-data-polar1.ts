@@ -11,8 +11,8 @@ import type { Mountain } from "./mountains-data";
 export const MOUNTAINS_POLAR1: Mountain[] = [
   // ---- Antarctica: the Sentinel Range ----
   { name: "Mount Tyree", slug: "mount-tyree", lat: -78.4000, lon: -85.9300, summitM: 4852, prominenceM: 900, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 2, blurb: "The second-highest mountain in Antarctica, a remote ice peak beside Vinson in the Sentinel Range." },
-  { name: "Mount Shinn", slug: "mount-shinn", lat: -78.2300, lon: -85.9000, summitM: 4661, prominenceM: 500, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "The third-highest mountain in Antarctica, an ice giant of the Sentinel Range." },
-  { name: "Mount Gardner", slug: "mount-gardner", lat: -78.1300, lon: -85.6300, summitM: 4573, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "A high peak of the Sentinel Range in Antarctica, rising near the continent's highest summit." },
+  { name: "Mount Shinn", slug: "mount-shinn", lat: -78.2300, lon: -85.9000, summitM: 4661, prominenceM: 500, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "An ice giant of the Sentinel Range, Mount Shinn is the third-highest mountain in Antarctica." },
+  { name: "Mount Gardner", slug: "mount-gardner", lat: -78.1300, lon: -85.6300, summitM: 4573, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "In the Sentinel Range of Antarctica, Mount Gardner stands near the continent's highest summit." },
   { name: "Mount Craddock", slug: "mount-craddock", lat: -78.6500, lon: -85.2000, summitM: 4368, prominenceM: 600, valleyM: 2000, range: "Sentinel Range", country: "Antarctica", countryCode: "AQ", continent: "Antarctica", tier: 1, blurb: "A remote ice peak of the Sentinel Range, deep in the Antarctic interior." },
 
   // ---- Antarctica: the Transantarctic Mountains ----
@@ -34,6 +34,6 @@ export const MOUNTAINS_POLAR1: Mountain[] = [
   { name: "Mount Drum", slug: "mount-drum", lat: 62.1160, lon: -144.6390, summitM: 3661, prominenceM: 2200, valleyM: 500, range: "Wrangell Mountains", country: "United States", countryCode: "US", continent: "North America", tier: 1, blurb: "The westernmost of the great Wrangell volcanoes, a broad Alaskan cone seen from far across the plains." },
 
   // ---- Hawaii & Cascades ----
-  { name: "Kilauea", slug: "kilauea", lat: 19.4210, lon: -155.2870, summitM: 1247, prominenceM: 60, valleyM: 5, range: "Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["kilauea-volcano"], blurb: "One of the world's most active volcanoes, home of the goddess Pele on the island of Hawaii." },
+  { name: "Kilauea", slug: "kilauea", lat: 19.4210, lon: -155.2870, summitM: 1247, prominenceM: 60, valleyM: 5, range: "Hawaii", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["kilauea-volcano"], blurb: "Home of the goddess Pele on the island of Hawaii, Kilauea is one of the world's most active volcanoes." },
   { name: "Mount Baker", slug: "mount-baker-washington", lat: 48.7770, lon: -121.8140, summitM: 3286, prominenceM: 2700, valleyM: 300, range: "Cascade Range", country: "United States", countryCode: "US", continent: "North America", tier: 1, aliases: ["koma-kulshan"], blurb: "A glacier-heavy Cascade volcano near the Canadian border, holder of world snowfall records." },
 ];

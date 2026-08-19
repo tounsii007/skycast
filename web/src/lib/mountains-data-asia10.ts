@@ -19,8 +19,8 @@ export const MOUNTAINS_ASIA10: Mountain[] = [
   // ---- The Garmo knot ----
   { name: "Peak Moskva", slug: "peak-moskva", lat: 38.6000, lon: 72.0500, summitM: 6785, prominenceM: 800, valleyM: 3400, range: "Peter the First Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1 },
   { name: "Peak Garmo", slug: "peak-garmo", lat: 38.8000, lon: 72.0000, summitM: 6595, prominenceM: 900, valleyM: 3400, range: "Academy of Sciences", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1 },
-  { name: "Peak Leningrad", slug: "peak-leningrad", lat: 38.5000, lon: 72.2000, summitM: 6507, prominenceM: 600, valleyM: 3400, range: "Yazgulem Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "A high summit of the Yazgulem Range deep in the Tajik Pamirs." },
-  { name: "Peak Kirov", slug: "peak-kirov", lat: 38.4500, lon: 72.1500, summitM: 6372, prominenceM: 500, valleyM: 3400, range: "Yazgulem Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "A glaciated peak of the Yazgulem Range in the remote central Pamirs." },
+  { name: "Peak Leningrad", slug: "peak-leningrad", lat: 38.5000, lon: 72.2000, summitM: 6507, prominenceM: 600, valleyM: 3400, range: "Yazgulem Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "A high summit of the Yazgulem Range, Peak Leningrad lies deep in the Tajik Pamirs." },
+  { name: "Peak Kirov", slug: "peak-kirov", lat: 38.4500, lon: 72.1500, summitM: 6372, prominenceM: 500, valleyM: 3400, range: "Yazgulem Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "Glaciated Peak Kirov marks the remote Yazgulem Range in the central Pamirs." },
 
   // ---- The Trans-Alay border wall ----
   { name: "Peak Dzerzhinsky", slug: "peak-dzerzhinsky", lat: 39.3000, lon: 72.8500, summitM: 6717, prominenceM: 700, valleyM: 3600, range: "Trans-Alay", country: "Tajikistan", countryCode: "TJ", alsoCountryCodes: ["KG"], continent: "Asia", tier: 1 },
@@ -29,6 +29,6 @@ export const MOUNTAINS_ASIA10: Mountain[] = [
   // ---- The Shakhdara & Wakhan wall ----
   { name: "Karl Marx Peak", slug: "karl-marx-peak", lat: 37.5000, lon: 72.4000, summitM: 6726, prominenceM: 1500, valleyM: 2800, range: "Shakhdara Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1 },
   { name: "Engels Peak", slug: "engels-peak", lat: 37.4500, lon: 72.3500, summitM: 6510, prominenceM: 800, valleyM: 2800, range: "Shakhdara Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "A steep glaciated peak of the Shakhdara Range in the southern Pamirs." },
-  { name: "Mayakovskiy Peak", slug: "mayakovskiy-peak", lat: 37.4000, lon: 72.3000, summitM: 6096, prominenceM: 700, valleyM: 2800, range: "Shakhdara Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "A high peak of the Shakhdara Range in the Pamirs, named for the poet Vladimir Mayakovsky." },
-  { name: "Patkhor", slug: "patkhor", lat: 37.6000, lon: 72.2000, summitM: 6083, prominenceM: 900, valleyM: 2800, range: "Rushan Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "The highest peak of the Rushan Range in the western Pamirs of Tajikistan." },
+  { name: "Mayakovskiy Peak", slug: "mayakovskiy-peak", lat: 37.4000, lon: 72.3000, summitM: 6096, prominenceM: 700, valleyM: 2800, range: "Shakhdara Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "Named for the poet Vladimir Mayakovsky, this Pamir summit belongs to the Shakhdara Range of Tajikistan." },
+  { name: "Patkhor", slug: "patkhor", lat: 37.6000, lon: 72.2000, summitM: 6083, prominenceM: 900, valleyM: 2800, range: "Rushan Range", country: "Tajikistan", countryCode: "TJ", continent: "Asia", tier: 1, blurb: "Patkhor is the high point of the Rushan Range, deep in the western Pamirs of Tajikistan." },
 ];

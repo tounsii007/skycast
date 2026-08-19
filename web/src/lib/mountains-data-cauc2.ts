@@ -22,12 +22,12 @@ export const MOUNTAINS_CAUC2: Mountain[] = [
 
   // ---- The Altai & Sayan ----
   { name: "Belukha", slug: "belukha", lat: 49.8070, lon: 86.5910, summitM: 4506, prominenceM: 3342, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", alsoCountryCodes: ["KZ"], continent: "Asia", tier: 2, blurb: "The twin-peaked crown of the Altai, sacred to the peoples of the region and the source of the Katun river." },
-  { name: "Maashej-Bash", slug: "maashej-bash", lat: 50.0800, lon: 87.7500, summitM: 4173, prominenceM: 900, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A high summit of the North Chuya range in the Russian Altai, close to the Maashei glacier." },
-  { name: "Aktru", slug: "aktru", lat: 50.0500, lon: 87.7000, summitM: 4075, prominenceM: 700, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "A glaciated peak of the North Chuya Altai, a base for mountaineering camps near the Aktru glaciers." },
+  { name: "Maashej-Bash", slug: "maashej-bash", lat: 50.0800, lon: 87.7500, summitM: 4173, prominenceM: 900, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "Close to the Maashei glacier, Maashej-Bash is a high summit of the North Chuya range in the Russian Altai." },
+  { name: "Aktru", slug: "aktru", lat: 50.0500, lon: 87.7000, summitM: 4075, prominenceM: 700, valleyM: 2000, range: "Altai", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "Aktru anchors a cluster of mountaineering camps beside its glaciers in the North Chuya Altai." },
   { name: "Munku-Sardyk", slug: "munku-sardyk", lat: 51.7200, lon: 100.6000, summitM: 3491, prominenceM: 1900, valleyM: 1500, range: "Eastern Sayan", country: "Russia", countryCode: "RU", alsoCountryCodes: ["MN"], continent: "Asia", tier: 1, blurb: "The highest peak of the Sayan Mountains, a glaciated summit on the Russia–Mongolia border near Baikal." },
 
   // ---- Chersky Range & Transbaikal ----
-  { name: "Peak BAM", slug: "peak-bam", lat: 56.1700, lon: 117.7500, summitM: 3072, prominenceM: 1300, valleyM: 900, range: "Kodar", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["pik-bam"], blurb: "The highest peak of the remote Kodar range in Siberia, named for the Baikal-Amur railway below." },
+  { name: "Peak BAM", slug: "peak-bam", lat: 56.1700, lon: 117.7500, summitM: 3072, prominenceM: 1300, valleyM: 900, range: "Kodar", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, aliases: ["pik-bam"], blurb: "Named for the Baikal-Amur railway below, Peak BAM is the highest of the remote Kodar range in Siberia." },
   { name: "Gora Pobeda", slug: "gora-pobeda", lat: 65.2000, lon: 146.0000, summitM: 3003, prominenceM: 2000, valleyM: 700, range: "Chersky Range", country: "Russia", countryCode: "RU", continent: "Asia", tier: 1, blurb: "The highest peak of the Chersky Range, in the frozen heart of northeastern Siberia." },
 
   // ---- The Urals ----

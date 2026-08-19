@@ -22,7 +22,7 @@ export const MOUNTAINS_ASIA8: Mountain[] = [
   { name: "Molamenqing", slug: "molamenqing", lat: 28.3500, lon: 85.8100, summitM: 7703, prominenceM: 430, valleyM: 4300, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1, aliases: ["phola-gangchen"] },
   { name: "Porong Ri", slug: "porong-ri", lat: 28.3900, lon: 85.7200, summitM: 7292, prominenceM: 550, valleyM: 4300, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
   { name: "Labuche Kang", slug: "labuche-kang", lat: 28.3000, lon: 86.3500, summitM: 7367, prominenceM: 1957, valleyM: 4300, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
-  { name: "Lhagoi Kangri", slug: "lhagoi-kangri", lat: 28.9000, lon: 86.5000, summitM: 6457, prominenceM: 700, valleyM: 4600, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1, blurb: "A glaciated peak of the Tibetan Himalaya, rising over the high plateau north of the main range." },
+  { name: "Lhagoi Kangri", slug: "lhagoi-kangri", lat: 28.9000, lon: 86.5000, summitM: 6457, prominenceM: 700, valleyM: 4600, range: "Himalaya", country: "China", countryCode: "CN", continent: "Asia", tier: 1, blurb: "North of the main range, glaciated Lhagoi Kangri overlooks the high Tibetan plateau." },
 
   // ---- The Lhasa & Nyainqentanglha region ----
   { name: "Noijin Kangsang", slug: "noijin-kangsang", lat: 29.0000, lon: 90.1800, summitM: 7206, prominenceM: 2160, valleyM: 4400, range: "Lhagoi Kangri", country: "China", countryCode: "CN", continent: "Asia", tier: 1 },
