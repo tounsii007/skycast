@@ -10,6 +10,7 @@ import {
   cityPathsAbovePop,
   cityCounts,
   regionHubPaths,
+  shadowedCityPaths,
 } from "@/lib/db/seo";
 import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "@/lib/seo/robots";
@@ -189,6 +190,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   const regionHubs = await regionHubPaths(REGION_HUB_MIN_CITIES);
   for (const p of regionHubs) localizable.add(p);
 
+  // Shadowed same-name twins, at the floor where their page is indexable (primaryCityRobots).
+  // A twin's bare URL belongs to the bigger place, so this three-level path is the ONLY page it
+  // has — and until now it was in no sitemap at all: the query existed but nothing called it.
+  // Localizable, because the page renders in every language exactly like any other city page.
+  const shadowedTwins = await shadowedCityPaths();
+  for (const p of shadowedTwins) localizable.add(p);
+
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
 
@@ -202,7 +210,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // than the other secondary routes — only genuine top cities (pop >= MICRO_NICHE_MIN_POP) — so the
   // sitemap mirrors their page-level microNicheRobots gate and crawl budget stays on the strong
   // pages instead of being spent on ~50k thin niche URLs each.
-  const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 100_000);
+  //
+  // STRICT is load-bearing, not decoration. Without it the query keeps the admin-seat exemption
+  // (`population >= ? OR feature_code IN (PPLC, PPLA, …)`) and hands back all ~46k admin seats
+  // regardless of population, while microNicheRobots — which has NO such exemption — noindexes
+  // every one of them. Each of the three families shipped 47,280 URLs: 141,840 of the sitemap's
+  // 326,806 entries, 43% of it, all noindex. Measured live 17.08.2026, 18/18 sampled.
+  const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 100_000, true);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
@@ -377,6 +391,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // (below city pages at 0.9) and sat un-crawled; lift to 0.9 so Google ranks them on par
     // with the country/city tiers they connect.
     ["region-hubs", 0.9, regionHubs],
+    // Same priority as any other primary city page — it is one.
+    ["shadowed-cities", 0.9, shadowedTwins],
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, airports],
     ["climate", 0.9, climate],

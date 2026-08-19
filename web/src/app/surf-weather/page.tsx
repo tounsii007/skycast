@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/surf-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Surf Weather")}&title=${encodeURIComponent("Surf Weather")}&subtitle=${encodeURIComponent("Surf Weather")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "surf.breadcrumb"))}&title=${encodeURIComponent(ps("en", "surf.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "surf.hubTagline"))}&k=surf`,
     width: 1200,
     height: 630,
     alt: ps("en", "surf.hubMetaTitle"),

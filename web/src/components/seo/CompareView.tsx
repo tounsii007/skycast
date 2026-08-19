@@ -476,7 +476,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
             <Link
               key={`${name}-${cc}`}
               href={localePath(`/weather-compare/${aTok}-vs-${tk}`, code)}
-              className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+              className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
             >
               <Flag code={cc} className="text-sm" />
               {localizedCity(name, code)}

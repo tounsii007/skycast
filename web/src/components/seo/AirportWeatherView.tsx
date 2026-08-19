@@ -42,7 +42,7 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   const enPath = airportPath(a);
   const translated = lang !== "en" && hasAirportLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(`${a.name} (${a.iata})`, countryName(a.countryCode), (translated ? lang : "en"), title, undefined, "Aviation");
+  const images = ogCityImage(`${a.name} (${a.iata})`, countryName(a.countryCode), (translated ? lang : "en"), title, { eyebrow: "Aviation", kind: "airport", cc: a.countryCode });
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
   const hasData = hasForecastData(fc);
   return {

@@ -66,7 +66,7 @@ export function ThemeToggle() {
     <Tip label={label}>
       <button
         onClick={toggleTheme}
-        className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95"
+        className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 pointer-coarse:h-11 pointer-coarse:min-w-11"
         aria-label={label}
         // State for AT: pressed = light mode active (the "switch" reading).
         aria-pressed={!isDark}

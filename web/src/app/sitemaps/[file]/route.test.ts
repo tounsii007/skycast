@@ -25,6 +25,7 @@ vi.mock("@/lib/db/seo", () => ({
   // through this DB lookup; without it in the mock, building the non-city categories throws.
   looseCitySlug: async (c: { slug: string }) => c.slug,
   regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
+  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg"],
   // compare-pairs injects curated holiday destinations (Ibiza, Santorini, …) that sit below the
   // population scan, resolving each bare slug against the store first. It gained that dependency
   // after this mock was written, so every test here died at module load on the missing export.

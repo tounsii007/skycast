@@ -55,7 +55,7 @@ export function HolidayCompareStrip({
           <Link
             key={pair}
             href={localePath(`/weather-compare/${pair}`, code)}
-            className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
           >
             <Flag code={aCc} className="text-sm" />
             {localizeHolidayLabel(a, aLabel, code)}

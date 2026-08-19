@@ -37,7 +37,7 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // conflict — the canonical fold-back already keeps the partly-English twin out of the index).
   const robots = cityDataRobotsLang(city, hasRiskData(brief), effLang);
   const languages = localizedHreflang(`/climate-risk/${slug}`, SITE_URL, isCrTranslated);
-  const images = ogCityImage(city.name, enCountry);
+  const images = ogCityImage(city.name, enCountry, undefined, undefined, { kind: "climateRisk", cc: city.countryCode });
 
   return {
     title,

@@ -8,6 +8,7 @@ export const seoSimple: Record<string, string> = {
  "airPollen": "Chất lượng không khí & phấn hoa",
  "forecast16": "Dự báo 16 ngày",
  "nearbyCities": "Thành phố lân cận",
+  "sameNameElsewhere": "Cùng tên, khác nơi",
  "airQuality": "Chất lượng không khí",
  "pollenForecast": "Dự báo phấn hoa",
  "details": "Chi tiết →",

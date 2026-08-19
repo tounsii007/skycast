@@ -769,6 +769,19 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+/** The current 30-minute ISR bucket, used as the rotation `seed` for the compare/holiday
+ *  samplers so successive renders surface DIFFERENT pairs and Google keeps discovering more
+ *  of the corpus.
+ *
+ *  Lives here rather than inline in the views on purpose: the clock is an INPUT to this data
+ *  layer (which rotation window to serve), not render state. Calling `Date.now()` directly in
+ *  a component body also trips react-hooks/purity — correctly so for client renders, where an
+ *  incidental re-render would silently reshuffle the links. Reading it here keeps every caller
+ *  on one well-defined bucket. */
+export function isrRotationSeed(bucketMs = 30 * 60 * 1000): number {
+  return Math.floor(Date.now() / bucketMs);
+}
+
 /** Seeded random 20-of-pool sample for the SSR baseline (crawlable, rotates via `seed`). */
 export function sampleHolidayCompare(pool: HolidayComparePair[], limit: number, seed: number): HolidayComparePair[] {
   if (pool.length <= limit) return pool.slice();

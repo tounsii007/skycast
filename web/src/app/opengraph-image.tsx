@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
+import { ogIcon } from "@/lib/seo/og-icon";
+import { brandIconElement } from "@/lib/seo/brand-icon";
 export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nicht beim Build prerendern
 
 // Branded 1200×630 social card used for Open Graph + Twitter link previews.
@@ -7,9 +9,23 @@ export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nic
 // file-convention metadata — absolute URLs are resolved by the framework, so no
 // metadataBase guess is needed. Mirrors the app shell palette (--color-bg
 // #060914, brand #4cc9ff, accent #8b7bff) so a shared link looks like the app.
+//
+// Shares the per-page card's furniture (accent rule, map graticule, emblem, product mark) so the
+// homepage card reads as the same family — this is the one image most likely to appear NEXT TO a
+// place card in a Discover feed or an image-search grid. The three feature pills replaced a
+// centred "Radar · AI Copilot · Travel · Pro forecasts" line that fell apart below ~400 px wide.
 export const alt = "Weathervio — Weather Intelligence";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const ACCENT = "#4cc9ff";
+const ACCENT2 = "#8b7bff";
+const PILLS: { icon: "radar" | "sun" | "pin" | "chart"; label: string }[] = [
+  { icon: "radar", label: "Radar" },
+  { icon: "sun", label: "AI Copilot" },
+  { icon: "pin", label: "Travel" },
+  { icon: "chart", label: "Pro forecasts" },
+];
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -22,56 +38,94 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          padding: "96px",
+          padding: "72px 76px",
+          position: "relative",
           backgroundColor: "#060914",
           backgroundImage:
-            "radial-gradient(1100px 700px at 82% -8%, rgba(76,201,255,0.22), transparent 60%), radial-gradient(900px 600px at 6% 118%, rgba(139,123,255,0.20), transparent 60%)",
+            "radial-gradient(1000px 640px at 84% 4%, rgba(76,201,255,0.20), transparent 62%), radial-gradient(860px 560px at 2% 108%, rgba(139,123,255,0.18), transparent 60%)",
           fontFamily: "sans-serif",
         }}
       >
+        {/* Same map graticule + accent rule as the per-place cards. */}
+        {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <div key={`v${i}`} style={{ position: "absolute", left: i * 150, top: 0, width: 1, height: 630, display: "flex", backgroundColor: ACCENT, opacity: 0.05 }} />
+        ))}
+        {[1, 2, 3, 4].map((i) => (
+          <div key={`h${i}`} style={{ position: "absolute", left: 0, top: i * 126, width: 1200, height: 1, display: "flex", backgroundColor: ACCENT, opacity: 0.05 }} />
+        ))}
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 10, display: "flex", backgroundImage: `linear-gradient(90deg, ${ACCENT}, ${ACCENT2})` }} />
+
         <div
           style={{
+            position: "absolute",
+            left: 800,
+            top: 165,
+            width: 300,
+            height: 300,
             display: "flex",
             alignItems: "center",
-            gap: "20px",
-            fontSize: 30,
-            letterSpacing: "6px",
-            textTransform: "uppercase",
-            color: "#9fb2d0",
+            justifyContent: "center",
+            borderRadius: 150,
+            border: `2px solid ${ACCENT}33`,
+            backgroundImage: `radial-gradient(circle at 50% 45%, ${ACCENT}24 0%, ${ACCENT}0a 55%, rgba(0,0,0,0) 72%)`,
           }}
         >
+          {ogIcon("radar", 170, ACCENT, ACCENT2)}
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
           <div
             style={{
-              width: 18,
-              height: 18,
-              borderRadius: 9,
-              backgroundImage: "linear-gradient(135deg, #4cc9ff, #8b7bff)",
+              display: "flex",
+              alignItems: "center",
+              alignSelf: "flex-start",
+              gap: 14,
+              padding: "12px 26px",
+              borderRadius: 999,
+              backgroundColor: `${ACCENT}1f`,
+              border: `1px solid ${ACCENT}59`,
+              fontSize: 26,
+              letterSpacing: "3px",
+              textTransform: "uppercase",
+              color: ACCENT,
             }}
-          />
-          Global Weather Intelligence
-        </div>
+          >
+            Global Weather Intelligence
+          </div>
 
-        <div style={{ display: "flex", marginTop: 34, fontSize: 132, fontWeight: 700, letterSpacing: "-3px" }}>
-          <span style={{ color: "#4cc9ff" }}>Weather</span>
-          <span style={{ color: "#8b7bff" }}>vio</span>
-        </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 30 }}>
+            <div style={{ display: "flex", width: 96, height: 96 }}>{brandIconElement(96)}</div>
+            <div style={{ display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: "-3px" }}>
+              <span style={{ color: ACCENT }}>Weather</span>
+              <span style={{ color: ACCENT2 }}>vio</span>
+            </div>
+          </div>
 
-        <div style={{ display: "flex", marginTop: 24, fontSize: 46, color: "#e6edf7", fontWeight: 500 }}>
-          Radar · AI Copilot · Travel · Pro forecasts
-        </div>
+          <div style={{ display: "flex", marginTop: 30, gap: 12 }}>
+            {PILLS.map((p) => (
+              <div
+                key={p.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "10px 20px",
+                  borderRadius: 999,
+                  backgroundColor: "rgba(255,255,255,0.055)",
+                  border: "1px solid rgba(255,255,255,0.10)",
+                  fontSize: 26,
+                  color: "#c3d0e6",
+                }}
+              >
+                {ogIcon(p.icon, 26, ACCENT, ACCENT2)}
+                {p.label}
+              </div>
+            ))}
+          </div>
 
-        <div
-          style={{
-            display: "flex",
-            marginTop: 40,
-            fontSize: 30,
-            color: "#7d8aa3",
-            maxWidth: 900,
-            lineHeight: 1.4,
-          }}
-        >
-          A world-class weather platform — global radar, an AI copilot, travel mode and
-          professional-grade forecasts in {LANGUAGE_CLAIM}.
+          <div style={{ display: "flex", marginTop: 30, fontSize: 30, color: "#8b9ab5", maxWidth: 660, lineHeight: 1.35 }}>
+            Live weather, global radar and professional-grade forecasts in {LANGUAGE_CLAIM}.
+          </div>
         </div>
       </div>
     ),

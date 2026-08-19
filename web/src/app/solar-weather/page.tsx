@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/solar-weather";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Solar Forecast")}&title=${encodeURIComponent("Solar power forecast")}&subtitle=${encodeURIComponent("Irradiance · PV yield · self-consumption · 7-day outlook")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "solar.breadcrumb"))}&title=${encodeURIComponent(ps("en", "solar.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "solar.hubTagline"))}&k=solar`,
     width: 1200,
     height: 630,
     alt: ps("en", "solar.hubMetaTitle"),

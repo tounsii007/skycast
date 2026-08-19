@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
@@ -20,7 +20,7 @@ import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) return { title: "Weather FAQ — location not found" };
   const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
   const cityLoc = localizedCity(r.city.name, lang);
@@ -28,7 +28,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const enPath = cityPath(r.city).replace("/weather/", "/faq/");
   const translated = lang !== "en" && hasFaqCityLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), undefined, "FAQ");
+  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), (translated ? lang : "en"), s("h1", { city: cityLoc }), { eyebrow: "FAQ", kind: "faq", cc: r.city.countryCode });
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
   const title = s("metaTitle", { city: cityLoc });
@@ -44,7 +44,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
 }
 
 export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLang }) {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) notFound();
   const { city } = r;
   const bcp = BCP47[lang];

@@ -16,9 +16,10 @@ import { SITE_URL } from "@/lib/site";
 import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
+import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -37,8 +38,16 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 // "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
 // cities (Marburg DE vs Marburg AU) by resolving WITHIN the country.
 function tokenToCity(token: string): Promise<City | null> {
-  const segs = token.includes("_") ? token.split("_").filter(Boolean) : [token];
-  return resolveCityServer(segs);
+  if (token.includes("_")) return resolveCityServer(token.split("_").filter(Boolean));
+  // A LONE COUNTRY SLUG is refused by resolveCityServer on purpose: /heat-stress/germany once
+  // matched a same-named hamlet and rendered "Heat stress in Germany, Belarus". But a compare
+  // token is a bare city slug by design, and a handful of cities ARE their country — Singapore,
+  // Djibouti, Monaco. Those tokens hit that refusal and the whole pair 404'd, while both cities
+  // answered 200 on their own pages: 265 of the 10,171 compare URLs in the live sitemap.
+  // The refusal's own comment names the remedy — such a city stays reachable at its canonical
+  // two-segment URL — so ask for that form rather than give up.
+  if (countryCcsFromSlug(token).length > 0) return resolveCityServer([token, token]);
+  return resolveCityServer([token]);
 }
 
 export async function parseComparePair(slug: string): Promise<[City, City] | null> {
@@ -81,7 +90,7 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
   const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
   const description = interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc });
-  const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title);
+  const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title, { kind: "compare" });
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
   // scoped tokens) onto the ONE indexed bare-sorted URL so internal links + the sitemap
   // consolidate to a single page. Showcase pairs stay self-canonical.
@@ -240,7 +249,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // bucket so Google keeps discovering the whole ≤150 pool); the client re-shuffles a fresh 20
   // on mount so the list changes on every visit. The full pool ships so the client can resample.
   const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
 
   return (
     <AdsAllowedProvider value={compareIndexable}>

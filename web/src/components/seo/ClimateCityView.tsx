@@ -44,7 +44,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
   const robots = cityDataRobotsLang(r.city, hasClimateData(clim), lang);
-  const images = ogCityImage(cityLoc, country, lang, title);
+  const images = ogCityImage(cityLoc, country, lang, title, { kind: "climate", cc: r.city.countryCode });
   return {
     title,
     description,

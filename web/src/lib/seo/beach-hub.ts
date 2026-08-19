@@ -29,7 +29,7 @@ export function beachHubMetadata(lang: string): Metadata {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const title = t("beach.metaTitle");
   const description = t("beach.metaDesc");
-  const images = ogCityImage(t("beach.crumb"), "", translated ? lang : "en", title);
+  const images = ogCityImage(t("beach.crumb"), "", translated ? lang : "en", title, { kind: "beach" });
   return {
     title,
     description,

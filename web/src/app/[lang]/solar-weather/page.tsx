@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${isViewTranslated("solar", lang) ? `/${lang}` : ""}${HUB_PATH}`;
   const ogImage = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Solar Forecast")}&title=${encodeURIComponent(ps(lang, "solar.hubH1"))}&subtitle=${encodeURIComponent(ps(lang, "solar.hubTagline"))}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps(lang, "solar.breadcrumb"))}&title=${encodeURIComponent(ps(lang, "solar.hubH1"))}&subtitle=${encodeURIComponent(ps(lang, "solar.hubTagline"))}&k=solar`,
       width: 1200,
       height: 630,
       alt: title,

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
@@ -31,7 +32,7 @@ const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 
  *  a gated hreflang cluster; an untranslated language canonicalises onto the English URL. A thin
  *  (data-down / low-population) render is noindex,follow via cityDataRobots. */
 export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) return { title: "Outdoor weather — location not found" };
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
@@ -42,7 +43,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   const translated = lang !== "en" && hasOutdoorLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLang = (translated ? lang : "en") as PageLang;
-  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), ogLang, `${city} outdoor weather score`, undefined, "Outdoor");
+  const images = ogCityImage(r.city.name, countryName(r.city.countryCode), ogLang, `${city} outdoor weather score`, { eyebrow: "Outdoor", kind: "outdoor", cc: r.city.countryCode });
   // Also noindex when the live forecast is unavailable (transient failure → thin fallback), on top
   // of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
@@ -58,7 +59,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
 }
 
 export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang: PageLang }) {
-  const r = await resolveCityLoose(slug);
+  const r = await resolveCityLooseAny(slug);
   if (!r) notFound();
   const { city } = r;
   const bcp = BCP47[lang];
@@ -67,6 +68,9 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -95,7 +99,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {crumb}
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1Fallback", { city: cityName, country })}</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1Fallback", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("outdoor.unavailable")}</p>
       </div>
     );
@@ -163,7 +167,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       {crumb}
 
       <header className="animate-rise">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityLabel, country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div

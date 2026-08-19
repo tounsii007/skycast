@@ -106,7 +106,7 @@ export function WorldAirStrip({
             <Link
               key={`${c.name}-${c.lat}-${c.lon}`}
               href={c.href}
-              className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+              className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
             >
               <Flag code={c.countryCode} className="-ms-0.5" />
               {c.label}

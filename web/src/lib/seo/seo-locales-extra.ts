@@ -24,7 +24,8 @@ interface Fns {
 function build(M: Record<string, string>, fns: Fns): SeoDict {
   return {
     home: M.home, freshness: M.freshness, feelsLike: M.feelsLike, airPollen: M.airPollen,
-    forecast16: M.forecast16, nearbyCities: M.nearbyCities, airQuality: M.airQuality,
+    forecast16: M.forecast16, nearbyCities: M.nearbyCities, sameNameElsewhere: M.sameNameElsewhere,
+    airQuality: M.airQuality,
     pollenForecast: M.pollenForecast, details: M.details, usAqi: M.usAqi, breadcrumb: M.breadcrumb,
     forecastRanges: M.forecastRanges, currentConditions: M.currentConditions, hourlyForecast: M.hourlyForecast,
     facts: {

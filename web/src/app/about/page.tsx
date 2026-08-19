@@ -12,7 +12,7 @@ import { AboutView } from "@/components/seo/AboutView";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 // Page-specific branded OG card (was the generic site card) via the /og/view generator.
-const ABOUT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("About")}&title=${encodeURIComponent("How Weathervio works")}&subtitle=${encodeURIComponent("Forecasting approach · sources · scoring methodology")}`;
+const ABOUT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("About")}&title=${encodeURIComponent("How Weathervio works")}&subtitle=${encodeURIComponent("Forecasting approach · sources · scoring methodology")}&k=brand`;
 
 export const metadata: Metadata = legalHubMetadata("about", "en");
 

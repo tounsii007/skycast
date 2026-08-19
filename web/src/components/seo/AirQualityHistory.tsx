@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -52,6 +53,9 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const path = `/air-quality-history/${slug.join("/")}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -71,7 +75,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   if (!h || !hasAirHistoryData(h)) {
     return (
       <div dir={dir} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {secondaryIndexable && (
@@ -189,7 +193,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
             <span className="inline-block size-1.5 rounded-full" style={{ background: vd.color }} />
             {aht(lang, "kicker")} · {fmtNum(h.yearsWithData, bcp)} {aht(lang, "lYearsData")}
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityName, country })}</h1>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-5">
             <HoverTip

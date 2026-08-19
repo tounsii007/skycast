@@ -6,6 +6,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -39,6 +40,9 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   const rtl = isRtlLang(lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `uv.${k}`, vars);
   const n = (v: number | null, digits = 1) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
@@ -50,7 +54,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   if (!data || !hasUvData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
@@ -119,7 +123,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} UV index — sun-safety forecast`,
       description: `UV-index forecast for ${city.name}, ${countryName(city.countryCode)}: the UV index now and its clear-sky reference, today's peak UV and time, the sun-protection window, and a 7-day daily-maximum UV outlook with WHO bands.`,
@@ -144,7 +148,7 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

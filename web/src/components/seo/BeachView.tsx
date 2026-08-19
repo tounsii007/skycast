@@ -23,7 +23,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
-import { holidayComparePool, sampleHolidayCompare } from "@/lib/seo/compare-pairs";
+import { holidayComparePool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -83,7 +83,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   const enPath = `/beach-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
-  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
+  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title, { kind: "beach", cc: r.countryCode });
   return {
     ...(fcAvailable ? {} : { robots: { index: false, follow: true } as const }),
     title,
@@ -106,7 +106,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
   // client re-shuffles a fresh 20 on each visit from this high-intent destination surface.
   const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, Math.floor(Date.now() / (30 * 60 * 1000)));
+  const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
   // Localized display name/country (r stays English for slug + nearby-list matching).
   const name = localizedCity(r.name, lang);
   const country = localizedCountry(r.countryCode, lang, r.country);
@@ -210,7 +210,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
     geoPlaceLd({ type: ["Beach", "TouristAttraction"], name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, description: placeDesc, touristAttraction: true }),
-    webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
+    webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang, undefined, { kind: "beach", cc: r.countryCode })[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 

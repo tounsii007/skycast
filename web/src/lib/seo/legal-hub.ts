@@ -48,7 +48,7 @@ export function legalHubMetadata(page: keyof typeof LEGAL_PAGES | string, lang: 
   const title = resolve(cfg.source, lang, cfg.titleKey);
   const description = clampDesc(resolve(cfg.source, lang, cfg.descKey));
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${cfg.path}`;
-  const images = ogCityImage(cfg.ogEyebrow, "", translated ? lang : "en", title);
+  const images = ogCityImage(cfg.ogEyebrow, "", translated ? lang : "en", title, { kind: "brand" });
   return {
     title,
     description,

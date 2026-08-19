@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 // Same GloFAS source as /flood-risk (one shared per-request fetch), framed around everyday flow.
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) return { title: "River weather — location not found" };
   const country = countryName(city.countryCode);
-  const title = riverCity ? ps("en", "river.metaTitleRiver", { river: city.name }) : ps("en", "river.metaTitle", { city: city.name });
+  // Same-name places carry their region in the <title> here too — the river branch does not,
+  // because a river's name is not ambiguous in the way a town's is.
+  const title = riverCity ? ps("en", "river.metaTitleRiver", { river: city.name }) : ps("en", "river.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
   const description = ps("en", "river.metaDesc", { city: city.name, country });
   // Cross-canonical: /flood-risk is the single canonical Fluss-Seite — same GloFAS discharge,
   // rendered by the same component. river-weather stays live and crawlable but consolidates ALL
@@ -46,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title) },
-    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "river", cc: city.countryCode }) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "river", cc: city.countryCode }) },
   };
 }
 

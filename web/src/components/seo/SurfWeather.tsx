@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -37,6 +38,9 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `surf.${k}`, vars);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
@@ -51,7 +55,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
   if (!data || !hasSurfData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
         {/* The copy tells the visitor to "try a coastal town nearby" — so offer them. Without
             these the empty state named an action it did not provide, and the only way on was
@@ -107,7 +111,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} surf forecast — wave height, swell & sea temperature`,
       description: `Surf and marine sea-state for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo marine model: significant wave height and period, swell versus wind-wave, wave direction and sea-surface temperature, plus a 5-day wave outlook.`,
@@ -146,7 +150,7 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="surf" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="surf" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

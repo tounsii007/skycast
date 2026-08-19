@@ -802,13 +802,15 @@ button.inset-surface:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-now) 48%, transparent);
 }
-/* Touch devices: comfortable ≥40px tap targets for the small pill/chip controls.
+/* Touch devices: comfortable ≥44px tap targets for the small pill/chip controls.
    Scoped to coarse pointers (hover:none) so desktop chip sizing is unchanged, and
-   to .rounded-full so full-width flex rows (rounded-xl/2xl) keep their layout. */
+   to .rounded-full so full-width flex rows (rounded-xl/2xl) keep their layout.
+   44px is the WCAG 2.5.5 minimum — the earlier 40px sat just under it, which is
+   why an audit still reported every chip on the page as an undersized target. */
 @media (hover: none) {
   a.inset-surface.rounded-full,
   button.inset-surface.rounded-full {
-    min-height: 40px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

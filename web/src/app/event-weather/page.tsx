@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, collectionPageLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, collectionPageLd, itemListLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EventsHubView } from "@/components/seo/EventsHubView";
 import { buildEventCards } from "@/lib/seo/event-cards";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { EVENT_HUB_EN } from "@/lib/seo/event-hub-i18n";
 
 export const revalidate = 1800;
 
@@ -44,12 +45,13 @@ export default function EventWeatherHub() {
       "Event weather pages",
       cards.map((c) => ({ name: `${/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`} weather`, url: `/event-weather/${c.slug}` })),
     ),
+    ...(EVENT_HUB_EN.faq ? [faqLd(EVENT_HUB_EN.faq)] : []),
   ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <EventsHubView cards={cards}>
+      <EventsHubView cards={cards} intro={EVENT_HUB_EN.intro} faq={EVENT_HUB_EN.faq} faqHeading={EVENT_HUB_EN.faqHeading}>
         <FreshnessNote lang="en" />
       </EventsHubView>
     </>

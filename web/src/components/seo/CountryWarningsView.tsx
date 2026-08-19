@@ -35,7 +35,7 @@ export async function countryWarningsMetadata(slug: string, lang: PageLang): Pro
   const enPath = `/severe-weather/${countrySlug(cc)}`;
   const translated = lang !== "en" && hasSevereLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(country, "", (translated ? lang : "en"), title);
+  const images = ogCityImage(country, "", (translated ? lang : "en"), title, { kind: "severe" });
   return {
     title,
     description,

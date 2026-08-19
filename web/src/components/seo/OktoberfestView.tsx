@@ -501,7 +501,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                       <Link
                         key={p.href}
                         href={p.href}
-                        className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink hover:ring-1 hover:ring-white/15"
+                        className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink hover:ring-1 hover:ring-white/15"
                       >
                         {g === "nearby" && <Flag code={p.countryCode} />}
                         {localizedCity(p.name, code)}

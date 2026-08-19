@@ -29,9 +29,23 @@ describe("ogCityImage", () => {
   it("puts a free-text eyebrow in `e` (airport/faq), NOT in the variant `v`", () => {
     // Regression guard: airport/faq cards used to pass "Aviation"/"FAQ" as the variant
     // `v`, which the renderer ignored (→ generic eyebrow). They must use `e` instead.
-    const url = ogCityImage("London (LHR)", "United Kingdom", "en", undefined, undefined, "Aviation")[0].url;
+    const url = ogCityImage("London (LHR)", "United Kingdom", "en", undefined, { eyebrow: "Aviation" })[0].url;
     expect(url).toContain("e=Aviation");
     expect(url).not.toContain("v=Aviation");
+  });
+
+  it("carries the page KIND so the card is not a generic city card", () => {
+    // The whole point of `k`: a rain-nowcast share must not preview as "current conditions".
+    expect(ogCityImage("Nampula", "Mozambique", "en", undefined, { kind: "nowcast" })[0].url).toContain("k=nowcast");
+    // The default kind IS the generic card — no need to spend a query param on it.
+    expect(ogCityImage("Nampula", "Mozambique", "en", undefined, { kind: "weather" })[0].url).not.toContain("k=");
+    expect(ogCityImage("Nampula", "Mozambique")[0].url).not.toContain("k=");
+  });
+
+  it("normalises the country code for the flag", () => {
+    const url = ogCityImage("Nampula", "Mozambique", "en", undefined, { kind: "nowcast", cc: "MZ" })[0].url;
+    expect(url).toContain("cc=mz");
+    expect(ogCityImage("Nampula", "Mozambique")[0].url).not.toContain("cc=");
   });
 });
 
@@ -50,5 +64,13 @@ describe("ogEyebrow — the /og/city card eyebrow decision", () => {
   });
   it("prefers a real variant over a free-text eyebrow if both are present", () => {
     expect(ogEyebrow("tomorrow", "Aviation", "en")).not.toBe("Aviation");
+  });
+  it("falls back to the page kind's label before the generic default", () => {
+    // The route passes the KIND label as `fallback`; it must win over "current conditions"
+    // but still lose to a real variant and to an explicit eyebrow.
+    expect(ogEyebrow("", "", "en", "Rain nowcast")).toBe("Rain nowcast");
+    expect(ogEyebrow("", "FAQ", "en", "Rain nowcast")).toBe("FAQ");
+    expect(ogEyebrow("tomorrow", "", "en", "Rain nowcast")).not.toBe("Rain nowcast");
+    expect(ogEyebrow("", "", "en", "")).toBe(ogEyebrow("", "", "en"));
   });
 });

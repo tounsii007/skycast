@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { Pollen } from "@/components/seo/Pollen";
 
 export const revalidate = 1800;
@@ -29,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Pollen forecast — location not found" };
   const country = countryName(city.countryCode);
-  const title = ps("en", "pollen.metaTitle", { city: city.name });
+  // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
+  // has to match it, or the SERP row stays as ambiguous as the page used to be.
+  const cityTitle = cityLabelWithRegion(city.name, city, "en");
+  const title = ps("en", "pollen.metaTitle", { city: cityTitle });
   const description = ps("en", "pollen.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}${path}`;
@@ -45,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title) },
-    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "pollen", cc: city.countryCode }) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "pollen", cc: city.countryCode }) },
   };
 }
 

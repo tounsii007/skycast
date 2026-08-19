@@ -52,7 +52,7 @@ export function citiesHubMetadata(lang: string): Metadata {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
   const title = t("dir.metaTitle");
   const description = t("dir.metaDesc");
-  const images = ogCityImage(t("dir.crumb"), "", translated ? lang : "en", title);
+  const images = ogCityImage(t("dir.crumb"), "", translated ? lang : "en", title, { kind: "cities" });
   return {
     title,
     description,

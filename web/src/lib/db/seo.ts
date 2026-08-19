@@ -1,4 +1,5 @@
 import "server-only";
+import { SHADOWED_TWIN_MIN_POP } from "@/lib/seo/robots";
 // SEO data access — async reads over the Java places tier (/api/v1/places/*), which queries the
 // Postgres places/countries/regions/place_aliases tables server-side. Lets the SEO surface (sitemap,
 // city pages, compare, hubs) scale to ~5M places without shipping/parsing a giant file, holding
@@ -204,14 +205,31 @@ export async function allCountrySlugs(): Promise<string[]> {
 // BOTH the backend slug and the ISO code, so it doubles as the alias table — no extra API call,
 // and it stays correct as long as the snapshot is regenerated with the roster.
 const CANONICAL_COUNTRY_SLUG = new Map<string, string>();
+// ...and the INVERSE, keyed by the canonical slug: the name the STORE indexes that country under.
+// The link layer, the canonical tag and the sitemap all emit the Intl form ("turkiye"), while
+// /resolve only knows the store's ("turkey") — so a URL built by the site is unresolvable by the
+// store for these 30 countries unless it is translated back first. See resolveViaCountrySlug.
+const STORE_COUNTRY_SLUG = new Map<string, string>();
 for (const c of COUNTRIES_STATIC) {
   const canonical = countrySlugFromCode(c.cc);
-  if (canonical && canonical !== c.slug) CANONICAL_COUNTRY_SLUG.set(c.slug, canonical);
+  if (canonical && canonical !== c.slug) {
+    CANONICAL_COUNTRY_SLUG.set(c.slug, canonical);
+    STORE_COUNTRY_SLUG.set(canonical, c.slug);
+  }
 }
 
 /** The canonical form of a country slug; unknown slugs pass through unchanged. */
 export function canonicalCountrySlug(slug: string): string {
   return CANONICAL_COUNTRY_SLUG.get(slug) ?? slug;
+}
+
+/** The slug the PLACE STORE indexes this country under, given the canonical (Intl) slug the site
+ *  links — "turkiye" → "turkey", "netherlands" → "the-netherlands", "cote-divoire" → "ivory-coast".
+ *  Undefined when the two agree (the other ~218 countries) or the slug is not a country. Derived
+ *  from the same bundled roster as canonicalCountrySlug, so it needs no API call and cannot time
+ *  out — which is the point: it is used on the 404-or-not path. */
+export function storeCountrySlug(slug: string): string | undefined {
+  return STORE_COUNTRY_SLUG.get(slug);
 }
 
 // ── Geo proximity (internal linking) ─────────────────────────────────────────
@@ -330,15 +348,21 @@ export async function topCityPaths(n: number): Promise<string[]> {
 }
 
 /** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. The secondary
- *  page types noindex below their pop threshold, so the sitemap must never list a sub-threshold one. */
-export async function cityPathsAbovePop(minPop: number, cap: number): Promise<string[]> {
-  return (await placesApi.cityPathsAbovePop(minPop, cap)) ?? [];
+ *  page types noindex below their pop threshold, so the sitemap must never list a sub-threshold one.
+ *
+ *  The default floor keeps the admin-seat exemption (a provincial capital is indexable whatever its
+ *  census figure) — matching cityIndexRobots. `strict` drops it, for the micro-niche families whose
+ *  page gate (microNicheRobots, 300k) has no such exemption. */
+export async function cityPathsAbovePop(minPop: number, cap: number, strict = false): Promise<string[]> {
+  return (await placesApi.cityPathsAbovePop(minPop, cap, strict)) ?? [];
 }
 
-/** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous twin
- *  of a name in a country) that carry a region — so each shadowed twin gets its own crawlable URL. */
-export async function shadowedCityPaths(): Promise<string[]> {
-  return (await placesApi.shadowedCityPaths()) ?? [];
+/** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous twin of a
+ *  name in a country) that carry a region — the twin's only page, since its bare URL belongs to
+ *  the bigger place. Gated at SHADOWED_TWIN_MIN_POP to match primaryCityRobots: below that floor
+ *  the page is noindex, and a sitemap must never advertise what the page refuses to index. */
+export async function shadowedCityPaths(minPop = SHADOWED_TWIN_MIN_POP): Promise<string[]> {
+  return (await placesApi.shadowedCityPaths(minPop)) ?? [];
 }
 
 // ── Distinct-place counts (cities directory) ─────────────────────────────────

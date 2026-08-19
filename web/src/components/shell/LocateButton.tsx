@@ -62,7 +62,7 @@ export function LocateButton() {
         onClick={locate}
         aria-label={label}
         aria-busy={busy}
-        className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 disabled:opacity-70"
+        className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 disabled:opacity-70 pointer-coarse:h-11 pointer-coarse:min-w-11"
         disabled={busy}
       >
         {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <LocateFixed className="size-4" aria-hidden="true" />}

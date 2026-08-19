@@ -17,7 +17,7 @@ export const revalidate = 86400;
 const HUB_PATH = "/uv-index";
 const ogImage = [
   {
-    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("UV Index")}&title=${encodeURIComponent("UV index & sun safety")}&subtitle=${encodeURIComponent("UV now · peak & protection window · 7-day outlook")}`,
+    url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(ps("en", "uv.breadcrumb"))}&title=${encodeURIComponent(ps("en", "uv.hubH1"))}&subtitle=${encodeURIComponent(ps("en", "uv.hubTagline"))}&k=uv`,
     width: 1200,
     height: 630,
     alt: ps("en", "uv.hubMetaTitle"),

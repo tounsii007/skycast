@@ -34,10 +34,56 @@ export const SECONDARY_CITY_MIN_POP = 50_000;
  * half of the model (retire zero-impression pages after the grace window) needs the GSC
  * store + cron and is wired separately; this gate uses only the hard, safe shadow signal.
  */
+/**
+ * Positional district labels that are not place names: "Innenstadt", "Altstadt", "Stadtmitte",
+ * "downtown". The store carries them as ordinary places, so /weather/germany/innenstadt is served
+ * as if a town were called Innenstadt — with 127,813 inhabitants, because that is Frankfurt's
+ * centre. Measured: 1,173 such rows, 47 above the index floor, 43 of them owning a bare URL.
+ *
+ * A page titled "Weather in Innenstadt" answers no query anyone types and competes with the real
+ * city page for the same area, so it is kept out of the index.
+ *
+ * The name alone is NOT enough to judge: "Centro" is a real town in several countries. The gate
+ * therefore requires the GeoNames feature code PPLX — "section of a populated place" — as well, so
+ * an actual settlement carrying one of these names keeps its page. (Manhattan is PPLX too, which
+ * is exactly why the name list stays this short and explicit rather than blanket-gating PPLX.)
+ */
+const GENERIC_DISTRICT_SLUGS = new Set([
+  "innenstadt", "altstadt", "stadtmitte", "zentrum",
+  "nordstadt", "sudstadt", "weststadt", "oststadt",
+  "neustadt-nord", "neustadt-sud",
+  "downtown", "city-centre", "old-town",
+  "centre-ville", "vieille-ville", "centro-storico", "ciudad-vieja",
+]);
+
+/**
+ * The NUMBERED half of the same problem: "Sector 3" (Bucharest, 385,439), "15e Arrondissement"
+ * (Paris, 227,746), "Stadtbezirk 3". A bare ordinal names no place — and it is not even unique,
+ * since Paris and Marseille both have a 13e Arrondissement, filed here as two rows with the
+ * identical name. Measured: 62 such rows above the index floor, 40 of them above 50k.
+ *
+ * The store also carries the QUALIFIED form of the very same districts — "Paris 13e
+ * Arrondissement" — which is a real query people type and stays indexable. That is exactly why
+ * the pattern is anchored at both ends: a city qualifier anywhere in the slug fails the match,
+ * so gating the bare form drops a meaningless near-duplicate rather than the page people want.
+ */
+const BARE_DISTRICT_RE =
+  /^(?:\d+(?:e|er|a|o)?-)?(?:arrondissement|stadtbezirk|bezirk|ortsbezirk|municipio|distrito|distrikt|sector|district|circoscrizione|quartier)(?:-\d+)?$/;
+
+/** A positional district label rather than a place name — see GENERIC_DISTRICT_SLUGS. */
+export function isGenericDistrictName(city: { slug?: string; featureCode?: string }): boolean {
+  if (city.featureCode !== "PPLX" || !city.slug) return false;
+  return GENERIC_DISTRICT_SLUGS.has(city.slug) || BARE_DISTRICT_RE.test(city.slug);
+}
+
 export function cityIndexRobots(
   city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   threshold = SECONDARY_CITY_MIN_POP,
 ): Metadata["robots"] {
+  // A positional district label ("Innenstadt", "Stadtmitte") is judged FIRST, ahead of the
+  // admin-seat exemption below: some of them carry six-figure populations — that is the city
+  // centre's population — and would otherwise sail through every value check.
+  if (isGenericDistrictName(city)) return { index: false, follow: true };
   // An administrative seat clears the floor by STATUS, and must be judged BEFORE the value score:
   // that score is driven by population, and GeoNames records none at all for 12,048 district
   // capitals, so every one of them lands in tier D and would be dropped here — despite carrying
@@ -47,6 +93,51 @@ export function cityIndexRobots(
   const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
   if (decision.tier === "D") return { index: false, follow: true };
   return seoRobots(city.pop, threshold);
+}
+
+/**
+ * Population floor at which a SHADOWED same-name twin gets its own index slot on the PRIMARY
+ * forecast page — and only there.
+ *
+ * A shadowed twin is the non-most-populous holder of a name inside a country: Hesse's Friedberg
+ * (27,484) behind Bavaria's (29,953). Its bare URL belongs to the other town, so its only page is
+ * the region-qualified /weather/<country>/<region>/<slug> — and that page was noindex. The result
+ * was a town of 27,484 people with no indexable page anywhere on the site. Measured: 7,201
+ * shadowed places at or above the index floor, all but one of which own such a URL.
+ *
+ * The shadow rule was right when it was written: two pages titled "Weather in Friedberg, Germany"
+ * ARE duplicates, and suppressing one was the correct call. Disambiguation removed that premise —
+ * the pages now read "Friedberg (Bavaria)" and "Friedberg (Hesse)", answer different queries and
+ * link to each other. What is left is not a duplicate but a second town.
+ *
+ * The floor is 10,000 rather than the ordinary 2,000 because a twin competes for a name it does
+ * not own: the bare query goes to the bigger place, so the twin lives on qualified searches
+ * ("Friedberg Hessen Wetter"), which people only type for a town they know exists. 10,000 admits
+ * 1,674 of the 7,201 — a deliberate first stage into a site that already has a crawl-budget
+ * backlog, not the whole set at once. Lower it once GSC shows how the first tranche indexes.
+ *
+ * DELIBERATELY NOT extended to the secondary verticals. There the shadow rule still earns its
+ * keep: one twin fans out into ~16 near-duplicate pages per language, which is the multiplication
+ * cityIndexRobots was written to prevent.
+ */
+export const SHADOWED_TWIN_MIN_POP = 10_000;
+
+/**
+ * Robots for the PRIMARY /weather page. Identical to cityDataRobots except that a large enough
+ * shadowed twin keeps its index slot — see SHADOWED_TWIN_MIN_POP.
+ */
+export function primaryCityRobots(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; region?: string },
+  hasData: boolean,
+  threshold = PRIMARY_CITY_MIN_POP,
+): Metadata["robots"] {
+  // Only a twin that HAS a region-qualified URL can be indexed under one; without a region its
+  // canonical falls back to the bare URL, which belongs to the other town.
+  const ownUrl = !!city.region;
+  if (city.shadowed && ownUrl && city.pop >= SHADOWED_TWIN_MIN_POP) {
+    return hasData ? seoRobots(city.pop, threshold) : { index: false, follow: true };
+  }
+  return cityDataRobots(city, hasData, threshold);
 }
 
 /**

@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const url = `${SITE_URL}/${lang}`;
   const images = [
     {
-      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(title)}`,
+      url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(title)}&k=brand`,
       width: 1200,
       height: 630,
       alt: title,

@@ -18,6 +18,12 @@ const SSR_EXPOSED_VIEWS = [
   "components/seo/SearchView.tsx",
   "components/seo/NotFoundView.tsx",
   "components/seo/ForecastFeedback.tsx",
+  // CompareView takes a `lang` prop ONLY on the /<lang>/ twin; the un-prefixed
+  // /weather-compare/<a>-vs-<b> deliberately follows the client locale and therefore renders
+  // through useLocale() — with no route dictionary of its own. Every cmp.* key shipped as its
+  // own literal, "cmp.title" included, so the H1 of the entire English compare pool read
+  // "cmp.title" and Google left those pages crawled-but-not-indexed.
+  "components/seo/CompareView.tsx",
 ];
 
 function keysIn(file: string): string[] {

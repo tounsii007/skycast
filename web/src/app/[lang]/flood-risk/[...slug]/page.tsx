@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { ps, floodLanguages, isFloodTranslated } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
@@ -28,7 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   const cityLoc = localizedCity(city.name, lang);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
-  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLoc });
+  // Same-name places carry their region in the <title> here too — the river branch does not,
+  // because a river's name is not ambiguous in the way a town's is.
+  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
   const description = ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc });
   const path = `/flood-risk/${slug.join("/")}`;
   const enUrl = `${SITE_URL}${path}`;
@@ -43,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: !robots && translated ? { canonical, languages: floodLanguages(path, SITE_URL) } : { canonical },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title) },
-    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
   };
 }
 

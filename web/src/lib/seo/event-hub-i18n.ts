@@ -13,10 +13,20 @@
  * Titles target ~48 characters so the layout's " — Weathervio" suffix lands inside Google's
  * ~60-character window; descriptions target ~150.
  */
+import { EVENT_HUB_COPY } from "./event-hub-copy";
+
 interface EventHubStrings {
   metaTitle: string;
   metaDesc: string;
   heading: string;
+  /** Rich SSR intro paragraphs shown under the H1 on the MAIN hub. Optional on purpose: a language
+   *  with no entry omits the block rather than showing English prose under a localized heading (the
+   *  site's no-English-leak rule) — English gets it now, the rest as each is translated. */
+  intro?: string[];
+  /** Localized H2 for the FAQ section (below). */
+  faqHeading?: string;
+  /** FAQ shown on the main hub AND emitted as FAQPage JSON-LD. Optional for the same reason. */
+  faq?: { q: string; a: string }[];
 }
 
 const EN: EventHubStrings = {
@@ -24,6 +34,33 @@ const EN: EventHubStrings = {
   metaDesc:
     "Weather for the world's biggest recurring events: exact dates, the climate to expect and a live forecast as each one nears.",
   heading: "Event weather",
+  intro: [
+    "Every event here has a page of its own that answers the one question a visitor actually asks: what will the weather be like on the day? While an event is still months away that means the climate normal for its dates — the temperatures, rainfall and daylight that decades of records say to expect. As the event draws near, the page switches automatically to a live, day-by-day forecast for the exact location and dates of this year's edition.",
+    "The hub is organised by region and by category — sport, music and festivals — so you can jump straight to a marathon, a Grand Prix, a beer festival or a Christmas market. Every date is the real, computed date of the edition coming next, never last year's, so the countdown and the forecast always point at the event that is actually ahead of you.",
+  ],
+  faqHeading: "Event weather — frequently asked questions",
+  faq: [
+    {
+      q: "When does the live forecast appear for an event?",
+      a: "Each event page shows the long-term climate you can expect until its dates fall inside the forecast window — usually about two weeks out — at which point it switches automatically to a live, day-by-day forecast for the exact location and dates of this year's edition.",
+    },
+    {
+      q: "Are the dates the real ones for this year's edition?",
+      a: "Yes. Every recurring event's dates are computed for the edition coming next — the nth weekend of a month, a movable feast, or a fixed date each year — so the countdown and forecast always point at the upcoming edition, never last year's.",
+    },
+    {
+      q: "What's the difference between the climate and the forecast?",
+      a: "The climate is the long-run normal for the event's dates, built from decades of records — it answers 'what is this event's weather usually like?'. The forecast is the actual meteorological prediction for this year's dates, available only once the event is near enough to forecast reliably.",
+    },
+    {
+      q: "Which events are covered?",
+      a: "Hundreds of the world's biggest recurring events across every inhabited continent — festivals, Christmas markets and carnivals, major marathons and cycling races, Grands Prix, and Grand Slam and championship sport — each with its own weather page.",
+    },
+    {
+      q: "How reliable is the weather for an event still months away?",
+      a: "Months out, no forecast is trustworthy, so the page deliberately shows the climate normal instead — the most honest answer that far ahead. Reliability rises as the date approaches and the live forecast takes over; within a few days it reflects the current outlook for the exact venue.",
+    },
+  ],
 };
 
 const L10N: Record<string, EventHubStrings> = {
@@ -195,9 +232,14 @@ const L10N: Record<string, EventHubStrings> = {
   },
 };
 
-/** Event-hub copy for a language, falling back to English where a language has no entry. */
+/** Event-hub copy for a language, falling back to English where a language has no entry. The
+ *  localized intro + FAQ prose lives in the separate EVENT_HUB_COPY table (assembled by the
+ *  translator pipeline) and is merged in here; a language present in the meta table but absent from
+ *  the copy table keeps its localized title/heading yet shows no intro/FAQ — never English prose. */
 export function eventHubStrings(lang: string): EventHubStrings {
-  return L10N[lang] ?? L10N[lang.split("-")[0]] ?? EN;
+  const base = L10N[lang] ?? L10N[lang.split("-")[0]] ?? EN;
+  const copy = EVENT_HUB_COPY[lang] ?? EVENT_HUB_COPY[lang.split("-")[0]];
+  return copy ? { ...base, ...copy } : base;
 }
 
 export const EVENT_HUB_L10N = L10N;

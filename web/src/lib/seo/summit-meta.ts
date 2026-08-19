@@ -26,7 +26,7 @@ export async function summitMetadata(mt: Mountain, lang: PageLang): Promise<Meta
 
   const data = await getSummitCached(mt);
   const robots: Metadata["robots"] = hasSummitData(data) ? undefined : { index: false, follow: true };
-  const og = ogCityImage(name, country, lang, title);
+  const og = ogCityImage(name, country, lang, title, { kind: "summit", cc: mt.countryCode });
 
   return {
     robots,

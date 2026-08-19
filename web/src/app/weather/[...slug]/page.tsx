@@ -11,7 +11,8 @@ import { isForecastVariant, variantStrings, VARIANT_MIN_POP, type ForecastVarian
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
-import { cityDataRobots } from "@/lib/seo/robots";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
@@ -61,11 +62,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (r) {
     const country = countryName(r.city.countryCode);
     const basePath = cityPath(r.city);
+    // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
+    // results in one SERP are indistinguishable, and to a crawler they read as duplicates. The
+    // variant titles below carry it too — /tomorrow and /weekend are just as ambiguous.
+    const label = cityLabelWithRegion(r.city.name, r.city, "en");
     if (variant) {
-      const title = VARIANT_META.metaTitle[variant](r.city.name);
+      const title = VARIANT_META.metaTitle[variant](label);
       const description = VARIANT_META.metaDesc[variant](r.city.name, country);
       const canonical = `${SITE_URL}${basePath}/${variant}`;
-      const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
+      const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
       const indexable = !robots;
       return {
         title,
@@ -77,23 +82,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alternates: indexable
           ? { canonical, languages: pathHreflang(`${basePath}/${variant}`, SITE_URL) }
           : { canonical },
-        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, variant) },
-        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, variant) },
+        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, { variant, kind: "weather", cc: r.city.countryCode }) },
+        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, { variant, kind: "weather", cc: r.city.countryCode }) },
       };
     }
     const t = seoDict("en");
-    const title = t.metaTitle(r.city.name);
+    const title = t.metaTitle(label);
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
-    const robots = cityDataRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
+    const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
       description,
       robots,
       alternates: indexable ? { canonical, languages: pathHreflang(basePath, SITE_URL) } : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, { kind: "weather", cc: r.city.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, { kind: "weather", cc: r.city.countryCode }) },
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).
@@ -111,8 +116,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: indexable ? undefined : { index: false, follow: true },
       alternates: indexable ? { canonical, languages: pathHreflang(regPath, SITE_URL) } : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country, "en", title, { kind: "weather", cc: reg.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, "en", title, { kind: "weather", cc: reg.countryCode }) },
     };
   }
   // Not in the curated dataset (e.g. a reverse-geocoded admin name like
@@ -126,7 +131,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
     const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
     const description = variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country);
-    const robots = cityDataRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
@@ -135,8 +140,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: indexable
         ? { canonical, languages: pathHreflang(`${basePath}${variant ? `/${variant}` : ""}`, SITE_URL) }
         : { canonical },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
     };
   }
   return { title: "Weather — location not found" };

@@ -99,7 +99,7 @@ const EVENT_COUNTRY_MIN = 8;
 // visitor never sees but a crawler only ever sees. With an explicit lang the ~12,000 words of
 // SSR HTML are already in the route's language. The un-prefixed /event-weather omits it and keeps
 // the client-localized behaviour unchanged.
-export function EventsHubView({ cards, children, lang, regionName, related }: { cards: HubCard[]; children?: React.ReactNode; lang?: string; regionName?: string; related?: RelatedEventHubs }) {
+export function EventsHubView({ cards, children, lang, regionName, related, intro, faq, faqHeading }: { cards: HubCard[]; children?: React.ReactNode; lang?: string; regionName?: string; related?: RelatedEventHubs; intro?: string[]; faq?: { q: string; a: string }[]; faqHeading?: string }) {
   const loc = useLocale();
   const tRoute = useRouteDict();
   const code = lang ?? loc.code;
@@ -241,6 +241,14 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
           summary={regionName ? interp(t("evh.regionLead"), { region: regionName, count: String(cards.length) }) : t("evh.intro")}
         />
       </motion.div>
+
+      {/* Rich SSR intro — the main hub only. Prose passed from the route (event-hub-i18n), so it is
+          already in the route's language at SSR and never leaks English onto a localized twin. */}
+      {intro && intro.length > 0 && !regionName && (
+        <motion.section variants={item} className="space-y-3 text-[15px] leading-relaxed text-ink-soft">
+          {intro.map((p, i) => (<p key={i}>{p}</p>))}
+        </motion.section>
+      )}
 
       {/* Search — filters by event name, city or country. */}
       <motion.div variants={item} className="relative">
@@ -392,6 +400,26 @@ export function EventsHubView({ cards, children, lang, regionName, related }: { 
               </div>
             </>
           )}
+        </motion.section>
+      )}
+
+      {/* FAQ — main hub only. Rendered from route-supplied localized copy (event-hub-i18n) and
+          mirrored as FAQPage JSON-LD in the route. <details> keeps the answers in the SSR HTML
+          (crawlable) while collapsing them for readers. */}
+      {faq && faq.length > 0 && !regionName && (
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={faqHeading ?? t("evh.heading")}>
+          <h2 className="text-sm font-semibold text-ink">{faqHeading ?? t("evh.heading")}</h2>
+          <div className="mt-1 divide-y divide-white/5">
+            {faq.map((qa, i) => (
+              <details key={i} className="group py-2.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-ink-soft transition hover:text-ink [&::-webkit-details-marker]:hidden">
+                  {qa.q}
+                  <span className="text-ink-dim transition group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{qa.a}</p>
+              </details>
+            ))}
+          </div>
         </motion.section>
       )}
 

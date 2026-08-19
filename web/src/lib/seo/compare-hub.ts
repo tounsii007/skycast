@@ -18,7 +18,7 @@ export function compareHubMetadata(lang: string): Metadata {
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
   const title = t("cmp.metaTitle");
   const description = t("cmp.metaDesc");
-  const images = ogCityImage(t("cmp.crumb"), "", translated ? lang : "en", title);
+  const images = ogCityImage(t("cmp.crumb"), "", translated ? lang : "en", title, { kind: "compare" });
   return {
     title,
     description,

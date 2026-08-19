@@ -61,7 +61,7 @@ export async function weatherRecordsMetadata(slug: string, lang: PageLang): Prom
   const enPath = `/weather-records/${countrySlug(cc)}`;
   const translated = lang !== "en" && hasWeatherRecordsLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(country, "", (translated ? lang : "en"), title);
+  const images = ogCityImage(country, "", (translated ? lang : "en"), title, { kind: "records" });
   const scored = await getScored(cc);
   const rankable = scored.length >= 5;
   return {
@@ -200,7 +200,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ranked.slice(0, 12).map((r) => (
-            <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
+            <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
           ))}
         </div>
       </section>

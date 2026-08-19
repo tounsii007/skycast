@@ -24,7 +24,8 @@ import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
-import { comparePartnersOf } from "@/lib/seo/compare-pairs";
+import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguation";
+import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
@@ -75,6 +76,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
   // left the middle breadcrumb rung untranslated on every localized page.
   const regionLoc = localizedRegion(city.regionName, lang);
+  // Where another settlement in this country holds the same slug, the bare name is not enough:
+  // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
+  // which town this is and stops the two pages reading as duplicates of each other.
+  const cityLabel = cityLabelWithRegion(cityLoc, city, lang);
   // Over-fetch a WIDER nearby candidate pool than we show: the geographically
   // nearest towns are often within ~10 km and share the page city's exact rounded
   // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
@@ -95,6 +100,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+  // Naming the region says WHICH Friedberg this is; these links get the visitor to the other
+  // one. They also carry the only real inbound link the shadowed twin's page ever gets.
+  const twins = sameNameTwins(city, lang, weatherPrefix);
 
   // Internal compare-suggestion links: this city's INDEXABLE curated compare partners, a
   // rotating window (30-min ISR bucket) so successive renders surface DIFFERENT pairs and
@@ -102,7 +110,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // (the section then doesn't render). Un-orphans the compare vertical the same way the
   // region-hub breadcrumb un-orphaned the region hubs.
   const cmpLabels = compareSuggestLabels(lang);
-  const cmpSeed = Math.floor(Date.now() / (30 * 60 * 1000));
+  const cmpSeed = isrRotationSeed();
   const cmpKey = citySlug(city);
   let comparePartners = await comparePartnersOf(cmpKey, 8, cmpSeed);
   if (comparePartners.length === 0 && city.slug && city.slug !== cmpKey) {
@@ -159,7 +167,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
@@ -356,7 +364,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)}°C`;
     if (variant === "tomorrow") {
       const d = fc.daily[1];
-      vH1 = vt.h1.tomorrow(cityLoc);
+      vH1 = vt.h1.tomorrow(cityLabel);
       if (d) {
         vLead = vt.tomorrowLead(cityLoc, countryLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
         vDays = [d];
@@ -366,7 +374,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
         return wd === 6 || wd === 0;
       }).slice(0, 2);
-      vH1 = vt.h1.weekend(cityLoc);
+      vH1 = vt.h1.weekend(cityLabel);
       if (we.length) {
         const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join("; ");
         vLead = vt.weekendLead(cityLoc, countryLoc, days);
@@ -375,10 +383,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     } else if (variant === "14-days") {
       const lo = Math.min(...fc.daily.map((d) => d.tempMin));
       const hi = Math.max(...fc.daily.map((d) => d.tempMax));
-      vH1 = vt.h1["14-days"](cityLoc);
+      vH1 = vt.h1["14-days"](cityLabel);
       vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
     } else if (variant === "hourly") {
-      vH1 = vt.h1.hourly(cityLoc);
+      vH1 = vt.h1.hourly(cityLabel);
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
     }
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
@@ -421,7 +429,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // Complete ImageObject (localized caption + intrinsic size) so the card is an eligible
       // image in Google results — the site's image surface WITHOUT a render-blocking hero.
       primaryImage: {
-        url: ogCityImage(city.name, countryName(city.countryCode), lang)[0].url,
+        url: ogCityImage(city.name, countryName(city.countryCode), lang, undefined, { kind: "weather", cc: city.countryCode })[0].url,
         caption: t.h1(cityLoc, countryLoc),
         width: 1200,
         height: 630,
@@ -630,7 +638,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </nav>
 
         <header>
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </header>
 
@@ -855,7 +863,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             {nearChips.map((n) => {
               const b = briefByCity.get(n);
               return (
-                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
                   <Flag code={n.countryCode} className="-ms-0.5" />
                   {localizedCity(n.name, lang)}
                   {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
@@ -899,10 +907,21 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
+
+      {twins.length > 0 && (
+        // Placed directly under the heading, where a visitor who landed on the wrong town is
+        // still deciding whether to stay. Rendered server-side so the links are crawlable.
+        <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label={t.sameNameElsewhere}>
+          <span className="text-ink-soft">{t.sameNameElsewhere}:</span>
+          {twins.map((tw) => (
+            <Link key={tw.href} href={tw.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tw.label}</Link>
+          ))}
+        </nav>
+      )}
 
       {/* The evergreen SEO prose (climate context · quick-facts · provenance · insights) is
           rendered AFTER the FAQ (see the "evergreen context" block near the bottom) so a visitor
@@ -1135,7 +1154,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link
                 key={`${n.name}-${n.lat}-${n.lon}`}
                 href={`${weatherPrefix}${cityPath(n)}`}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
               >
                 <Flag code={n.countryCode} className="-ms-0.5" />
                 {localizedCity(n.name, lang)}

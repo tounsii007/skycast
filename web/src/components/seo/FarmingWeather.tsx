@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -34,6 +35,9 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `farming.${k}`, vars);
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits, minimumFractionDigits: digits }));
@@ -49,7 +53,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   if (!data || !hasFarmingData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );
@@ -95,7 +99,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: city.name, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({ path, name: p("h1", { city: cityLabel, country: countryName(city.countryCode) }), dateModified: updatedIso, inLanguage: bcp }),
     datasetLd({
       name: `${city.name} farming weather — soil temperature, soil moisture & water balance`,
       description: `Agricultural weather for ${city.name}, ${countryName(city.countryCode)} from the Open-Meteo forecast model: soil temperature and soil moisture by depth, reference evapotranspiration (ET0 FAO) and a 7-day rain-minus-demand water balance, plus a frost watch.`,
@@ -129,7 +133,7 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

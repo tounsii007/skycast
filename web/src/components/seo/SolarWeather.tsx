@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -49,6 +50,9 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
+  // Same-name places carry their region in the HEADING here too, exactly as the /weather page
+  // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
+  const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const proHref = `${prefix}/professional-weather`;
@@ -61,7 +65,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   if (!data || !hasSolarData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityName, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
       </div>
     );
@@ -210,7 +214,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
         <span className="text-ink-soft">{ps(lang, "solar.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityName, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>

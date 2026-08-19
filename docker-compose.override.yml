@@ -66,14 +66,32 @@ services:
         # 0.3→1.5 CPU: the MEASURED top bottleneck. At 0.3 CPU nginx couldn't do TLS handshakes for
         # high-concurrency HTTPS (300 VUs → 97% failed via :8080 while the frontend served them fine
         # over plain HTTP). Memory 128→256M for the new immutable-asset edge cache (proxy_cache_path).
-        limits: { cpus: "1.5", memory: 256M }
-        reservations: { memory: 48M }
+        #
+        # 256→512M (2026-08-19): 256M was NOT enough and the container was quietly suffocating.
+        # cgroup memory.events read `max 241920` over 9 hours — the allocation hit the ceiling and
+        # forced a reclaim ~7.5 times per SECOND — with memory.peak at 259M, i.e. above the limit
+        # itself. No OOM kill and nothing in the nginx log, which is exactly why this went unnoticed:
+        # the only symptom is latency. Every other container in the stack reported `max 0` except
+        # postgres (1471). The 65M of shared-memory zones alone (5 proxy_cache keys_zones + 8
+        # limit_req/limit_conn zones) sit on top of worker heaps and TLS buffers.
+        #
+        # This RAISES the stack's total, against a host already ~130% overcommitted — deliberately.
+        # The budget for it exists on paper: this file reserves 2×768M for wetter-getter, which is
+        # scaled to 0 and has no container at all. Suffocating the one process every single request
+        # passes through is the worse trade.
+        limits: { cpus: "1.5", memory: 512M }
+        reservations: { memory: 64M }
   # Warmer is idle ~99 % of the time (sleeps 6 h between sweeps); the cap only bounds the burst,
   # and its reservation is tiny — so it does not meaningfully change the whole-stack budget above.
   warmer:
     environment:
-      NODE_OPTIONS: --max-old-space-size=192
+      # Heap 192→128: measured peak RSS is 151M for the WHOLE container, so a 192M heap ceiling was
+      # never reachable inside a 256M cgroup anyway.
+      NODE_OPTIONS: --max-old-space-size=128
     deploy:
       resources:
-        limits: { cpus: "0.4", memory: 256M }
+        # 256→192M (2026-08-19): memory.peak 151M across a full sweep (2,331 URLs incl. the 328
+        # sitemap chunks and the Googlebot-path leg), memory.events `max 0` — never near the ceiling.
+        # Gives back 64M of the 256M the proxy needs above.
+        limits: { cpus: "0.4", memory: 192M }
         reservations: { memory: 32M }

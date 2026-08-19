@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${path}`;
   const title = ps("en", "country.metaTitle", { country });
   const description = ps("en", "country.metaDesc", { country });
-  const images = ogCityImage(country, "", "en", title);
+  const images = ogCityImage(country, "", "en", title, { kind: "country", cc: cc });
   return {
     title,
     description,

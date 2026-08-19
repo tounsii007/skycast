@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "./robots";
+import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable } from "./robots";
+import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 describe("seoRobots — population-aware noindex gate", () => {
   it("returns undefined (indexable, inherits the site default) at/above the threshold", () => {
@@ -113,5 +114,87 @@ describe("microNicheRobots — hard crawl-budget floor for the thin-demand route
 
   it("fails SAFE (noindex) for a NaN population", () => {
     expect(microNicheRobots({ pop: Number.NaN }, true)).toEqual({ index: false, follow: true });
+  });
+});
+
+describe("generic district labels are not places", () => {
+  const d = (over: Record<string, unknown> = {}) =>
+    ({ pop: 127813, slug: "innenstadt", featureCode: "PPLX", ...over }) as Parameters<typeof cityIndexRobots>[0];
+
+  it("noindexes a positional district label whatever its population", () => {
+    // Frankfurt's centre carries 127,813 inhabitants and would clear every value check.
+    expect(cityIndexRobots(d())).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "stadtmitte", pop: 21841 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "sudstadt", pop: 40557 }))).toEqual({ index: false, follow: true });
+  });
+
+  it("requires the PPLX feature code — a real town of that name keeps its page", () => {
+    // "Centro"/"Zentrum" exist as genuine settlements; only the district record is gated.
+    expect(cityIndexRobots(d({ slug: "zentrum", featureCode: "PPL" }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "altstadt", featureCode: "PPLA2" }))).toBeUndefined();
+  });
+
+  it("leaves other PPLX sections alone — Manhattan is PPLX too", () => {
+    expect(cityIndexRobots(d({ slug: "manhattan", pop: 1_500_000 }))).toBeUndefined();
+    // 20,000 would fail on the ordinary 50k secondary floor, which says nothing about this gate —
+    // so the second case is checked above that floor.
+    expect(cityIndexRobots(d({ slug: "bayswater", pop: 80000 }))).toBeUndefined();
+  });
+  it("noindexes a BARE ordinal district — it names no place and is not even unique", () => {
+    // Bucharest's Sector 3 holds 385,439 people; the page would be titled "Weather in Sector 3".
+    expect(cityIndexRobots(d({ slug: "sector-3", pop: 385439 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "15e-arrondissement", pop: 227746 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "stadtbezirk-3", pop: 122547 }))).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(d({ slug: "circoscrizione", pop: 60000 }))).toEqual({ index: false, follow: true });
+  });
+
+  it("keeps the QUALIFIED form of the same district — that one is a real query", () => {
+    // The store holds both "13e Arrondissement" and "Paris 13e Arrondissement"; only the bare
+    // one is dropped, so the page people actually search for survives the gate.
+    expect(cityIndexRobots(d({ slug: "paris-13e-arrondissement", pop: 177833 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "marseille-13e-arrondissement", pop: 92261 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "sector-3-bucuresti", pop: 385439 }))).toBeUndefined();
+  });
+
+  it("does not catch real places whose name merely starts that way", () => {
+    // District Heights (MD) and Districtville are settlements, not positional labels.
+    expect(cityIndexRobots(d({ slug: "district-heights", pop: 60000 }))).toBeUndefined();
+    expect(cityIndexRobots(d({ slug: "sectorul-agricol-ilfov", pop: 60000 }))).toBeUndefined();
+  });
+});
+
+describe("primaryCityRobots — a shadowed twin is a second town, not a duplicate", () => {
+  const twin = (o: Partial<Parameters<typeof primaryCityRobots>[0]> = {}) =>
+    ({ pop: 27484, shadowed: true, region: "hesse", featureCode: "PPLA3", ...o });
+
+  it("indexes a substantial twin on its region-qualified page", () => {
+    // Hesse's Friedberg (27,484) had no indexable page anywhere: the bare URL is Bavaria's,
+    // and this one was noindex. The titles now differ, so they are not duplicates.
+    expect(primaryCityRobots(twin(), true)).toBeUndefined();
+  });
+
+  it("still holds back a small twin — it lives on a query it cannot win", () => {
+    expect(primaryCityRobots(twin({ pop: 9000 }), true)).toEqual({ index: false, follow: true });
+  });
+
+  it("needs a region: without one there is no page of its own to index", () => {
+    expect(primaryCityRobots(twin({ region: undefined }), true)).toEqual({ index: false, follow: true });
+  });
+
+  it("still refuses when the forecast is missing", () => {
+    expect(primaryCityRobots(twin(), false)).toEqual({ index: false, follow: true });
+  });
+
+  it("changes nothing for an ordinary city", () => {
+    const city = { pop: 30000, shadowed: false, featureCode: "PPL" };
+    expect(primaryCityRobots(city, true)).toEqual(cityDataRobots(city, true, PRIMARY_CITY_MIN_POP));
+    const tiny = { pop: 500, shadowed: false, featureCode: "PPL" };
+    expect(primaryCityRobots(tiny, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("does NOT leak into the secondary verticals, where the twin really would multiply", () => {
+    // ~16 near-duplicate pages per language is what the shadow rule exists to prevent.
+    expect(cityDataRobots(twin(), true)).toEqual({ index: false, follow: true });
+    expect(citySecondaryIndexable(twin())).toBe(false);
   });
 });

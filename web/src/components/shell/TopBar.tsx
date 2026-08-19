@@ -153,7 +153,7 @@ function LanguagePicker() {
         ref={triggerRef}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKey}
-        className="glass flex h-[38px] items-center gap-1.5 rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink"
+        className="glass flex h-[38px] items-center gap-1.5 rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink pointer-coarse:h-11"
         aria-label={t("lbl.language")}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -239,7 +239,7 @@ function InfoMenu() {
         <button
           onClick={() => setOpen((o) => !o)}
           onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); } }}
-          className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95"
+          className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 pointer-coarse:h-11 pointer-coarse:min-w-11"
           aria-label={menuLabel}
           aria-haspopup="menu"
           aria-expanded={open}
@@ -393,7 +393,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <button
           onClick={toggleUnits}
-          className="group relative glass grid h-[38px] place-items-center rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-95"
+          className="group relative glass grid h-[38px] place-items-center rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-95 pointer-coarse:h-11 pointer-coarse:min-w-11"
           aria-label={units === "metric" ? t("aria.toFahrenheit") : t("aria.toCelsius")}
           aria-pressed={units === "imperial"}
         >
@@ -403,7 +403,15 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <span className={units === "imperial" ? "text-brand" : ""}>°F</span>
           </span>
           {/* Explains both units on hover / keyboard focus. Anchored to the right so it
-              can't spill off the viewport edge; pure CSS, no runtime cost. */}
+              can't spill off the viewport edge; pure CSS, no runtime cost.
+              Hidden outright on coarse pointers: on Android a tap both applies
+              :hover until the next tap elsewhere and satisfies :focus-within, which
+              left this 167x72 box pinned over the page after every unit switch.
+              The button's aria-label carries the same meaning and the tip is
+              aria-hidden, so dropping it on touch loses nothing. Note that
+              `[@media(hover:hover)]:group-hover:` does NOT work here — Tailwind
+              emits no rule for that combination, silently killing the tooltip
+              everywhere; `pointer-coarse` is a built-in v4 variant and does. */}
           {(() => {
             const tip = UNIT_TIP[code] ?? UNIT_TIP.en;
             return (
@@ -412,7 +420,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
                 aria-hidden="true"
                 className={cn(
                   TOOLTIP_BOX,
-                  "end-0 top-full mt-2 flex w-max max-w-[75vw] flex-col gap-1 text-start text-xs leading-snug opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100",
+                  "end-0 top-full mt-2 flex w-max max-w-[75vw] flex-col gap-1 text-start text-xs leading-snug opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:hidden",
                 )}
               >
                 <span className="text-ink"><span className="font-semibold text-brand">°C</span> — {tip.c}</span>
@@ -451,7 +459,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
       <button
         onClick={onOpenSearch}
         aria-label={t("act.search")}
-        className="glass group flex h-[38px] w-full items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.99] lg:hidden"
+        className="glass group flex h-[38px] w-full items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.99] lg:hidden pointer-coarse:h-11"
       >
         <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
         <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>

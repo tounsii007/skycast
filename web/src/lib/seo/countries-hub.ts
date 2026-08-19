@@ -41,7 +41,7 @@ export function countriesHubMetadata(lang: string): Metadata {
   const s = countriesHubStrings(lang);
   const translated = countriesTranslated(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
-  const images = ogCityImage(s.heading, "", translated ? lang : "en", s.metaTitle);
+  const images = ogCityImage(s.heading, "", translated ? lang : "en", s.metaTitle, { kind: "country" });
   return {
     title: s.metaTitle,
     description: s.metaDesc,

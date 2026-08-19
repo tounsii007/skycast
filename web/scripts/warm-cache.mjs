@@ -19,9 +19,22 @@
 //   --skip-verticals  don't warm the event/beach/ski pages (default: warm them)
 //   --vertical-limit=N  top-N slugs per vertical (event/beach/ski) to warm (default 300)
 //   --skip-sitemaps   don't warm the /sitemaps/<cat>-<n>.xml chunks (default: warm them)
+//   --skip-locale-roots  don't warm `/` and the 33 localized roots (default: warm them)
+//   --warm-bot-paths  ALSO warm the content paths Googlebot crawled recently (from the nginx
+//                     access log at $NGINX_LOG_DIR, default /logs/nginx) — targets the cold heavy
+//                     verticals that surface as 5xx in Search Console. Off by default.
+//   --bot-window-min=N  how far back to read Googlebot paths (default 90 min)
+//   --bot-limit=N       cap on warmed Googlebot paths per run (default 800)
+//   --bot-tail-mb=N     how many MB from the end of the daily log to scan (default 64)
+//   --rps=N           target request rate across all workers (default 24 — below the 60 r/s wv_html
+//                     and 30 r/s edge nginx zones, so the warmer never bursts into its own throttle)
+//   --dry-run         list the URLs that WOULD be warmed and exit (no fetches)
 //
 // Cron example (every 6 h):
 //   0 */6 * * *  SITE_ORIGIN=https://weathervio.example node /app/scripts/warm-cache.mjs --top=500
+
+import { createReadStream, statSync } from "node:fs";
+import { createInterface } from "node:readline";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -49,6 +62,14 @@ const TIMEOUT_MS = Math.max(2000, Number(args.timeout) || 45_000);
 
 const now = () => new Date().toISOString().slice(11, 19);
 const log = (...m) => console.log(`[${now()}]`, ...m);
+
+// The localized entry points, one per translation language. MUST mirror TRANSLATION_LANGS in
+// src/lib/seo/i18n-seo.ts — warm-cache-locale-roots.test.ts fails if the two drift apart. (This is
+// a plain .mjs run by node with no build step, so the list is restated rather than imported.)
+const LOCALE_ROOTS = [
+  "de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg",
+  "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi",
+];
 
 // Popular /best-time-to-visit destinations — the ones people actually search ("beste Reisezeit
 // für Bali/Mexiko/Spanien"). These are NOT in the top-population city list, yet their pages are the
@@ -123,15 +144,143 @@ async function sitemapChunkUrls() {
   }
 }
 
+// ---- P0: warm the paths Googlebot is actually crawling -------------------------------------
+// The steady-state 5xx in Search Console are cold HEAVY VERTICALS (rain-nowcast / fire-weather /
+// solar-weather / flood-risk / outdoor-weather / heat-stress / …) that the city + vertical legs
+// above never touch: when Googlebot hits one mid cold-render — or during a brief upstream blip —
+// nginx returns 502/504 and the URL drops out of the crawl. This leg tails the nginx access log,
+// pulls the content paths Googlebot requested in the last `windowMin` minutes, and warms them, so
+// the NEXT crawl lands on a cached 200 (and `proxy_cache_use_stale` can even serve them straight
+// through an upstream blip). It reads only the TAIL of the daily file (bounded IO — the file grows
+// to hundreds of MB) and NEVER throws: any problem yields an empty list so the main warm run is
+// untouched. Enabled with --warm-bot-paths (the compose warmer passes it).
+
+const LOG_DIR = (process.env.NGINX_LOG_DIR || "/logs/nginx").replace(/\/+$/, "");
+
+/** A path worth warming: a real page, not an asset / API / OG image / sitemap (warmed elsewhere). */
+function isWarmablePath(u) {
+  if (!u || u[0] !== "/") return false;
+  if (u.startsWith("/api/") || u.startsWith("/_next/") || u.startsWith("/og/") ||
+      u.startsWith("/apple-icon") || u.startsWith("/icon") || u.startsWith("/manifest")) return false;
+  if (/\/sitemaps?\//.test(u) || u === "/sitemap.xml") return false; // sitemap chunks warmed separately
+  const base = u.split("?")[0];
+  if (base === "/favicon.ico" || base === "/robots.txt") return false;
+  if (/\.(js|css|png|jpe?g|svg|ico|woff2?|ttf|map|webp|gif|json|xml|txt|webmanifest)$/i.test(base)) return false;
+  return true;
+}
+
+/** Tail-read one daily log file, handing each recent Googlebot request to `onHit(uri, status, us)`.
+ *  Starts the read `tailBytes` from the end (dropping the first, partial line) so IO stays bounded
+ *  regardless of how large the day's file has grown. Resolves (never rejects) on any read error. */
+async function scanLogTail(path, cutoffMs, tailBytes, onHit) {
+  let size;
+  try { size = statSync(path).size; } catch { return; } // file absent (rotated away) → skip
+  const start = Math.max(0, size - tailBytes);
+  await new Promise((resolve) => {
+    const rl = createInterface({
+      input: createReadStream(path, { start, encoding: "utf8" }),
+      crlfDelay: Infinity,
+    });
+    let dropFragment = start > 0; // seeked mid-file → the first line is a fragment
+    rl.on("line", (line) => {
+      if (dropFragment) { dropFragment = false; return; }
+      if (line.indexOf("Googlebot") < 0) return;
+      // $time_iso8601 is the first whitespace-delimited field; bail on lines older than the cutoff.
+      const sp = line.indexOf(" ");
+      if (sp > 0) {
+        const t = Date.parse(line.slice(0, sp));
+        if (!Number.isNaN(t) && t < cutoffMs) return;
+      }
+      const m = /"[A-Z]+ (\S+) [^"]*"/.exec(line);
+      if (!m) return;
+      const st = /\bstatus=(\d+)/.exec(line);
+      const us = /\bus=(\d+)/.exec(line);
+      onHit(m[1], st ? +st[1] : 0, us ? +us[1] : 0);
+    });
+    rl.on("close", resolve);
+    rl.on("error", resolve);
+  });
+}
+
+/** Deduped content paths Googlebot requested in the last `windowMin` minutes. Paths that actually
+ *  returned a 5xx to Googlebot (edge status OR upstream us=5xx) are warmed FIRST — they are the ones
+ *  that dropped out of the crawl and most need a warm cache — then the budget is filled with the
+ *  most recently-crawled paths, capped at `limit`. Scans today's + yesterday's file (UTC) so a
+ *  window crossing midnight is covered. Returns { paths: [], failedCount: 0 } on any failure. */
+async function botRecentPaths({ windowMin, limit, tailBytes }) {
+  const cutoff = Date.now() - windowMin * 60_000;
+  const day = (ms) => new Date(ms).toISOString().slice(0, 10); // logs + filenames are UTC
+  const files = [...new Set([day(cutoff), day(Date.now())])].map((d) => `${LOG_DIR}/access-${d}.log`);
+  const rec = new Map(); // uri -> { failed } ; Map preserves first-seen (chronological) order
+  const onHit = (uri, status, us) => {
+    if (!isWarmablePath(uri)) return;
+    const failed = status >= 500 || us >= 500;
+    const prev = rec.get(uri);
+    if (prev) { if (failed) prev.failed = true; return; }
+    rec.set(uri, { failed });
+  };
+  for (const f of files) await scanLogTail(f, cutoff, tailBytes, onHit);
+  // reverse() turns chronological order into most-recent-first within each bucket.
+  const all = [...rec.entries()];
+  const failedPaths = all.filter(([, v]) => v.failed).map(([u]) => u).reverse();
+  const okPaths = all.filter(([, v]) => !v.failed).map(([u]) => u).reverse();
+  const paths = [...failedPaths, ...okPaths].slice(0, limit);
+  return { paths, failedCount: Math.min(failedPaths.length, paths.length) };
+}
+
 /** GET one URL just to trigger (and store) its ISR render; body is discarded. */
+/** Back-off steps (ms) for a 429. Short, because the edge zone refills at 30 r/s — the point is to
+ *  fall in step with the limiter, not to wait out a long ban. */
+const RETRY_429_DELAYS_MS = [250, 1000, 3000];
+
+/** Target request rate, shared across all workers. Deliberately BELOW the tightest nginx limiter
+ *  this script passes through: `wv_html` is 60 r/s and `edge` (sitemaps) 30 r/s per IP, so 24 r/s
+ *  leaves headroom for both plus whatever real traffic shares the bucket.
+ *
+ *  WHY pacing and not just the 429 retry: concurrency alone does not bound the RATE. A warm page
+ *  answers in ~5 ms, so six workers issue ~1,200 r/s against a 60 r/s zone — the retry then papers
+ *  over a burst the script should never have sent. Measured on 2026-08-19 with retry alone: all 328
+ *  sitemap chunks recovered, but 76 vertical pages (46 beach, 18 event, 12 ski) were STILL 429 after
+ *  three back-offs, i.e. left cold. Pacing removes the burst; the retry stays as the safety net for
+ *  when real traffic is also drawing on the same bucket.
+ *
+ *  Cost is nothing in practice: it bounds request STARTS, not in-flight work, so slow cold renders
+ *  (the ones worth warming) still overlap freely. ~2,300 URLs at 24 r/s is a ~96 s floor per cycle
+ *  against a 900 s interval. --rps overrides. */
+const TARGET_RPS = Math.max(1, Math.min(500, Number(args.rps) || 24));
+const RATE_GAP_MS = 1000 / TARGET_RPS;
+let nextSlotAt = 0;
+
+/** Claim the next slot in the shared rate budget, then wait for it. */
+async function pace() {
+  const now = Date.now();
+  const slot = Math.max(now, nextSlotAt);
+  nextSlotAt = slot + RATE_GAP_MS;
+  const wait = slot - now;
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+}
+
 async function warm(url) {
   const t0 = Date.now();
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
-    await res.arrayBuffer(); // drain so the connection is reusable
-    return { url, status: res.status, ms: Date.now() - t0 };
-  } catch (e) {
-    return { url, status: 0, ms: Date.now() - t0, err: e?.name || String(e) };
+  // A 429 means WE outran the edge rate limiter, and the page stays cold — the one outcome this
+  // script exists to prevent. Measured after the 2026-08-18 deploy: 68 of the 328 sitemap chunks
+  // came back 429, i.e. a fifth of exactly the files whose cold render (~43 s) is why sitemap
+  // warming was added. Retry with a short back-off instead of widening the limiter: exempting the
+  // internal ranges in nginx would also exempt every IPv6 visitor, since they arrive masked as the
+  // Docker gateway (see the IPv6 client-IP fix).
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await pace(); // stay under the nginx per-IP rate rather than burst into it and retry
+      const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "follow" });
+      await res.arrayBuffer(); // drain so the connection is reusable
+      if (res.status === 429 && attempt < RETRY_429_DELAYS_MS.length) {
+        await new Promise((r) => setTimeout(r, RETRY_429_DELAYS_MS[attempt]));
+        continue;
+      }
+      return { url, status: res.status, ms: Date.now() - t0, throttled: attempt > 0 || undefined };
+    } catch (e) {
+      return { url, status: 0, ms: Date.now() - t0, err: e?.name || String(e) };
+    }
   }
 }
 
@@ -179,6 +328,19 @@ async function main() {
     for (const s of sk) urls.push(`${SITE}/ski-weather/${s}`);
     log(`+ verticals: ${ev.length}/${events.length} events, ${be.length}/${beaches.length} beaches, ${sk.length}/${ski.length} ski`);
   }
+  // Warm the LOCALE ROOTS — every legged above builds bare/English paths, so a localized entry
+  // point was only ever warmed by accident, when --warm-bot-paths happened to catch it in the
+  // 90-minute Googlebot window. Measured 2026-08-18: of 155,053 warmer requests just 3,668 (2.4 %)
+  // carried a language prefix, and the roots specifically were warmed 8 times all day — while /de
+  // took 567 real hits at a 2.84 s average with 93 of them over 5 s, against 0.21 s for `/`. Every
+  // deploy empties the ISR cache and the next visitor from a non-English market pays that render.
+  // 34 URLs per cycle is nothing next to the ~1,500 this script already issues.
+  // `--skip-locale-roots` disables this leg.
+  if (!("skip-locale-roots" in args)) {
+    urls.push(`${SITE}/`);
+    for (const l of LOCALE_ROOTS) urls.push(`${SITE}/${l}`);
+    log(`+ ${LOCALE_ROOTS.length + 1} locale roots`);
+  }
   // Warm the sitemap CHUNKS themselves — the files Google fetches and the slowest cold render on
   // the site (a cold air-quality chunk measured ~43 s, tipping past Google's fetch timeout →
   // "Allgemeiner HTTP-Fehler" in Search Console). Enumerated from the live index. `--skip-sitemaps`
@@ -188,11 +350,32 @@ async function main() {
     for (const u of chunks) urls.push(u);
     log(`+ ${chunks.length} sitemap chunks`);
   }
+  // P0 — warm exactly what Googlebot is currently crawling (from the nginx access-log tail). This
+  // is the leg that targets the steady-state 5xx: the cold heavy verticals no other leg covers.
+  // Off unless --warm-bot-paths is passed (the compose warmer enables it). --bot-window-min (default
+  // 90), --bot-limit (default 800), --bot-tail-mb (default 64) tune it. Never throws.
+  if ("warm-bot-paths" in args) {
+    const windowMin = Math.max(5, Number(args["bot-window-min"]) || 90);
+    const botLimit = Math.max(1, Number(args["bot-limit"]) || 800);
+    const tailBytes = Math.max(1, Number(args["bot-tail-mb"]) || 64) * 1024 * 1024;
+    const { paths: botPaths, failedCount } = await botRecentPaths({ windowMin, limit: botLimit, tailBytes });
+    for (const p of botPaths) urls.push(`${SITE}${p}`);
+    log(`+ ${botPaths.length} Googlebot paths (last ${windowMin} min, cap ${botLimit}${failedCount ? `, ${failedCount} recent 5xx first` : ""})`);
+  }
+
+  // --dry-run: list what WOULD be warmed and exit (verify log parsing on the VPS before enabling).
+  if ("dry-run" in args) {
+    log(`dry-run: ${urls.length} URLs (not fetching)`);
+    for (const u of urls) console.log(u.startsWith(SITE) ? u.slice(SITE.length) || "/" : u);
+    process.exit(0);
+  }
 
   let ok = 0;
   let slow = 0;
   let fail = 0;
   let sum = 0;
+  let throttled = 0;
+  let stillThrottled = 0;
   const t0 = Date.now();
   const results = await pool(urls, CONCURRENCY, warm);
   for (const r of results) {
@@ -200,9 +383,14 @@ async function main() {
     if (r.status >= 200 && r.status < 400) ok++;
     else fail++;
     if (r.ms > 3000) slow++;
+    if (r.throttled) throttled++;
+    if (r.status === 429) stillThrottled++;
   }
   const wall = ((Date.now() - t0) / 1000).toFixed(1);
-  log(`done: ${ok}/${urls.length} ok, ${fail} failed, ${slow} slow(>3s), avg ${Math.round(sum / (urls.length || 1))} ms, wall ${wall}s`);
+  // Report the throttling explicitly: a page left at 429 is a page still cold, and a silent count
+  // would read as "warmed everything" when a fifth of the sitemap chunks were refused.
+  const thr = throttled ? `, ${throttled} retried after 429${stillThrottled ? ` (${stillThrottled} STILL 429 — left cold)` : ""}` : "";
+  log(`done: ${ok}/${urls.length} ok, ${fail} failed, ${slow} slow(>3s), avg ${Math.round(sum / (urls.length || 1))} ms, wall ${wall}s${thr}`);
   // Surface the slowest cold renders — these are the ones warming most benefits.
   const worst = results.filter((r) => r.status).sort((a, b) => b.ms - a.ms).slice(0, 5);
   for (const r of worst) log(`  slow ${r.ms} ms  ${r.url.replace(SITE, "")}`);

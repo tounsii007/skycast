@@ -230,17 +230,19 @@ public class SeoController {
     }
 
     @GetMapping("/paths-above-pop")
-    @Operation(summary = "Up to `cap` canonical city paths, pop-desc, all with population >= minPop")
+    @Operation(summary = "Up to `cap` canonical city paths, pop-desc, all with population >= minPop"
+            + " (strict=true drops the admin-seat exemption, for the micro-niche sitemap floor)")
     public List<String> pathsAbovePop(
             @RequestParam @Min(0) long minPop,
-            @RequestParam @Min(1) @Max(2_000_000) int cap) {
-        return seo.cityPathsAbovePop(minPop, cap);
+            @RequestParam @Min(1) @Max(2_000_000) int cap,
+            @RequestParam(defaultValue = "false") boolean strict) {
+        return seo.cityPathsAbovePop(minPop, cap, strict);
     }
 
     @GetMapping("/shadowed-paths")
-    @Operation(summary = "Region-qualified 3-level paths for shadowed same-name twins")
-    public List<String> shadowedPaths() {
-        return seo.shadowedCityPaths();
+    @Operation(summary = "Region-qualified 3-level paths for shadowed same-name twins (population >= minPop)")
+    public List<String> shadowedPaths(@RequestParam(defaultValue = "10000") long minPop) {
+        return seo.shadowedCityPaths(minPop);
     }
 
     @GetMapping("/sitemap/count")

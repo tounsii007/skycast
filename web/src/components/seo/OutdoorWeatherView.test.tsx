@@ -7,9 +7,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 // "More for" interlinks and the FAQ — plus the graceful "unavailable" shell when the forecast is
 // down, and that a localized language renders NATIVE copy at the /<lang> URL.
 
-const resolveCityLoose = vi.hoisted(() => vi.fn());
+const resolveCityLooseAny = vi.hoisted(() => vi.fn());
 const getForecastCached = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/db/seo", () => ({ resolveCityLoose, topCityParams: vi.fn() }));
+vi.mock("@/lib/db/seo", () => ({ topCityParams: vi.fn() }));
+// The view resolves through resolve-city-server (place store → pool → country-slug recovery →
+// geocode), NOT the bare db/seo lookup — see resolveCityLooseAny.
+vi.mock("@/lib/seo/resolve-city-server", () => ({ resolveCityLooseAny }));
 vi.mock("@/lib/seo/air-cached", () => ({ getForecastCached }));
 vi.mock("@/lib/seo/data-quality", () => ({ hasForecastData: (fc: unknown) => !!fc }));
 vi.mock("@/lib/place-i18n", () => ({
@@ -60,7 +63,7 @@ const FC = {
 
 describe("OutdoorWeatherView", () => {
   beforeEach(() => {
-    resolveCityLoose.mockResolvedValue({ city: CITY });
+    resolveCityLooseAny.mockResolvedValue({ city: CITY });
     getForecastCached.mockResolvedValue(FC);
   });
 
