@@ -47,8 +47,8 @@ describe("city page headings use the disambiguated label", () => {
  * variant branch — four call sites, and the first pass covered exactly one of them.
  */
 const ROUTES = {
-  "weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/weather/[...slug]/page.tsx"), "utf8"),
-  "[lang]/weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/[lang]/weather/[...slug]/page.tsx"), "utf8"),
+  "weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/(en)/weather/[...slug]/page.tsx"), "utf8"),
+  "[lang]/weather/[...slug]": readFileSync(resolve(process.cwd(), "src/app/(intl)/[lang]/weather/[...slug]/page.tsx"), "utf8"),
 };
 
 describe.each(Object.entries(ROUTES))("%s builds its <title> from the label", (_name, src) => {

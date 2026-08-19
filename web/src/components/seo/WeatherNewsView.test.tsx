@@ -28,10 +28,10 @@ vi.mock("@/lib/seo/og-url", () => ({ ogCityImage: () => [{ url: "https://og.test
 vi.mock("@/lib/seo/lastmod", () => ({ CONTENT_EPOCH: "2026-01-01" }));
 vi.mock("@/lib/seo/jsonld", () => ({ trailLd: () => ({}), jsonLdScript: () => "{}" }));
 vi.mock("@/components/ads", () => ({ AdInArticle: () => null }));
-vi.mock("@/app/weather-news/[slug]/NewsHeader", () => ({
+vi.mock("@/app/(en)/weather-news/[slug]/NewsHeader", () => ({
   NewsHeader: ({ topic, lang }: { topic: string; lang?: string }) => <div data-hero data-topic={topic} data-lang={lang ?? "auto"} />,
 }));
-vi.mock("@/app/weather-news/[slug]/NewsRanking", () => ({
+vi.mock("@/app/(en)/weather-news/[slug]/NewsRanking", () => ({
   NewsRanking: ({ rows, lang }: { rows: unknown[]; lang?: string }) => <div data-ranking data-rows={rows.length} data-lang={lang ?? "auto"} />,
 }));
 

@@ -4,7 +4,7 @@ import { isViewTranslated } from "./view-seo";
 import { SEO_LANGS } from "./i18n-seo";
 import { SITE_URL } from "@/lib/site";
 
-// The app-views migrated to localized SSR + reciprocal hreflang (app/[lang]/<view>).
+// The app-views migrated to localized SSR + reciprocal hreflang (app/(intl)/[lang]/<view>).
 const MIGRATED = ["hourly", "longrange", "severe", "aviation", "travel", "copilot", "map"] as const;
 
 function langs(view: string, lang: string) {

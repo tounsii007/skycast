@@ -27,7 +27,7 @@ import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i1
 import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguation";
 import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
-import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
+import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";

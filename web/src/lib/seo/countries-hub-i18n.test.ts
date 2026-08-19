@@ -72,7 +72,7 @@ describe("Latin-script languages carry no look-alike Cyrillic/Greek characters",
 describe("the countries hub has a localized twin wired into the proxy", () => {
   const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
   it("the twin exists and uses the localized metadata + explorer lang prop", () => {
-    const twin = read("src/app/[lang]/weather-countries/page.tsx");
+    const twin = read("src/app/(intl)/[lang]/weather-countries/page.tsx");
     expect(twin).toMatch(/countriesHubMetadata\(lang\)/);
     expect(twin).toMatch(/<CountriesExplorer[^>]*lang=\{seed\}/);
     expect(read("src/components/seo/CountriesExplorer.tsx")).toMatch(/lang \? tRoute : loc\.t/);

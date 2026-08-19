@@ -100,7 +100,7 @@ describe("the localized hub routes are real pages, not redirect shells", () => {
   const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
   const code = (rel: string) => read(rel).replace(/^\s*\/\/.*$/gm, "");
 
-  it.each(["src/app/[lang]/pollen/page.tsx", "src/app/[lang]/air-quality/page.tsx"])(
+  it.each(["src/app/(intl)/[lang]/pollen/page.tsx", "src/app/(intl)/[lang]/air-quality/page.tsx"])(
     "%s renders content instead of bouncing the visitor",
     (rel) => {
       const src = code(rel);
@@ -122,7 +122,7 @@ describe("the localized hub routes are real pages, not redirect shells", () => {
   );
 
   it("the event hub twin exists and is declared native in the proxy", () => {
-    const src = code("src/app/[lang]/event-weather/page.tsx");
+    const src = code("src/app/(intl)/[lang]/event-weather/page.tsx");
     expect(src).toMatch(/eventHubStrings/);
     expect(src).toMatch(/canonical: url/);
     // Without this the hub's ~12,000 SSR words — H1, filter labels, region headings,

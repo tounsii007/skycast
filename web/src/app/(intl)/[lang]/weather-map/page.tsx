@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { isSeoLang } from "@/lib/seo/i18n-seo";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { WeatherMapLoader } from "@/components/map/WeatherMapLoader";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { getBriefsDirect } from "@/lib/forecast-server";
+import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
+import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/MajorCitiesTable";
+import { cityWeatherPath } from "@/lib/slug";
+import { localizedCondition } from "@/lib/weather-codes";
+
+// Localized twin of /weather-map — see app/(intl)/[lang]/hourly/page.tsx for the pattern. Note /weather-map has
+// NO ViewBreadcrumb (the map itself is the visible title) and an sr-only heading.
+export const revalidate = 1800;
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return localizedViewMetadata({ view: "map", lang, titleKey: "page.mapTitle", descKey: "page.mapDesc", path: "/weather-map", ogEyebrow: "Weather Map", ogSubtitle: "Precipitation · wind · temperature · cloud" });
+}
+
+export default async function LocalizedMapPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isSeoLang(lang)) notFound();
+
+  let cityRows: CityConditionRow[] = [];
+  try {
+    const briefs = await getBriefsDirect(ANCHOR_CITIES.map((c) => ({ lat: c.lat, lon: c.lon })));
+    cityRows = ANCHOR_CITIES.map((c, i) => {
+      const b = briefs[i];
+      if (!b) return null;
+      return {
+        name: c.name,
+        country: c.country,
+        countryCode: c.countryCode,
+        href: cityWeatherPath(c.name, c.countryCode),
+        temp: Math.round(b.temperature),
+        high: Math.round(b.tempMax),
+        low: Math.round(b.tempMin),
+        code: b.weatherCode,
+        isDay: b.isDay,
+        condition: localizedCondition(b.weatherCode, lang),
+      } satisfies CityConditionRow;
+    }).filter((r): r is CityConditionRow => r != null && r.href.length > 0);
+  } catch {
+    /* upstream throttled → omit table */
+  }
+
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="map" lang={lang} />
+      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="sr-only" lang={lang} />
+      <Suspense>
+        <WeatherMapLoader />
+      </Suspense>
+      <AdBanner />
+      <AdMobileBanner />
+      <MajorCitiesTable rows={cityRows} lang={lang} />
+      <ViewFaq view="map" lang={lang} />
+      <ViewIntro view="map" lang={lang} />
+      <ViewExplore view="map" lang={lang} />
+    </div>
+  );
+}

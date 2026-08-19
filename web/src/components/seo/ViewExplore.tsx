@@ -95,7 +95,7 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
             <li key={c.path}>
               <Link
                 // viewCityTarget only ever returns /weather/…, /pollen/… or /air-quality/… —
-                // all three have app/[lang]/…/[...slug] twins, so the prefix always resolves.
+                // all three have app/(intl)/[lang]/…/[...slug] twins, so the prefix always resolves.
                 href={`${prefix}${viewCityTarget(view, c.path)}`}
                 // Grown to the 44px touch guidance on coarse pointers via padding (keeps
                 // items-baseline); see HomeExplore for the reasoning.

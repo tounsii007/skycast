@@ -123,6 +123,12 @@ const nextConfig: NextConfig = {
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
   experimental: {
+    // Serve app/global-not-found.tsx for URLs that match no route. REQUIRED here, not a nicety:
+    // the app has TWO root layouts (app/(en) and app/(intl) — see components/shell/RootDocument),
+    // and an unmatched URL belongs to neither route group. Without this flag Next falls back to
+    // its built-in bare <html><body> shell for /_not-found, which renders NotFoundView OUTSIDE
+    // <Providers> — and useLocale() throws there, turning every 404 into a 500.
+    globalNotFound: true,
     // Tree-shake the two barrel packages imported by name across the client tree — lucide-react
     // (~120 files) and framer-motion (~40, incl. every above-the-fold dashboard card). Without this
     // a `import { X } from "lucide-react"` can pull the whole barrel into a shared chunk; per-icon/

@@ -2,19 +2,24 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { viewCityTarget } from "@/lib/seo/internal-links";
+import { EN_DIR, INTL_DIR } from "@/test/app-tree";
 
 // Guard for the hub → per-city entry point. ViewMyPlace takes the route `segment` (and URL
 // `shape`) as props rather than importing the whole internal-links table into the client bundle,
 // so nothing at compile time stops a hub from passing a segment its own view does not map to —
 // the card would then link to a 404 for every visitor. This locks the two together, and fails if
 // a hub with a per-city route ships without the card at all.
-const APP = join(process.cwd(), "src", "app");
+//
+// The routes live in two route groups (app/(en) and app/(intl)/[lang]) — see src/test/app-tree.
+// Walking src/app directly would now find only the group folders and silently match nothing.
+const APP = join(process.cwd(), EN_DIR);
+const LANG = join(process.cwd(), INTL_DIR);
 const SEO = join(process.cwd(), "src", "components", "seo");
 const CARD = /<ViewMyPlace view="([a-z-]+)" segment="([a-z-]+)"( shape="(city|country-city)")?/g;
 
 function hubFiles(): string[] {
   const out: string[] = [];
-  for (const base of [APP, join(APP, "[lang]")]) {
+  for (const base of [APP, LANG]) {
     for (const entry of readdirSync(base, { withFileTypes: true })) {
       if (!entry.isDirectory() || entry.name.startsWith("[")) continue;
       const page = join(base, entry.name, "page.tsx");
@@ -25,7 +30,7 @@ function hubFiles(): string[] {
   return out.concat([join(SEO, "ClimateRiskHub.tsx"), join(SEO, "BestTimeHubView.tsx")]);
 }
 
-/** Does `src/app/<segment>/` expose a per-city route that accepts the given URL shape? A
+/** Does `src/app/(en)/<segment>/` expose a per-city route that accepts the given URL shape? A
  *  catch-all takes any depth, so it serves both; a single [slug] serves only the bare-city form. */
 function routeExists(segment: string, shape: string): boolean {
   const dir = join(APP, segment);

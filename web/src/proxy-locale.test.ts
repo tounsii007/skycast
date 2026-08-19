@@ -165,7 +165,7 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
 
   it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {
     // climate/weather-history/weather-compare graduated from hub-only: both the bare hub AND the
-    // per-place sub-path have localized twins under app/[lang], so both render natively (200, no
+    // per-place sub-path have localized twins under app/(intl)/[lang], so both render natively (200, no
     // rewrite) instead of the old EN-consolidating rewrite of the sub-path.
     const bare = proxy(req("/de/climate", al("de")));
     expect(bare.status).toBe(200);
@@ -199,7 +199,7 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
   });
 
   it("weather-records is full native now (hub + [country] twin), graduated from sub-page-only", () => {
-    // The hub gained a localized twin (app/[lang]/weather-records/page.tsx), so BOTH the bare hub
+    // The hub gained a localized twin (app/(intl)/[lang]/weather-records/page.tsx), so BOTH the bare hub
     // and the per-country sub-path render their native twin — neither falls through to the EN rewrite.
     const hub = proxy(req("/de/weather-records", al("de")));
     expect(hub.status).toBe(200);

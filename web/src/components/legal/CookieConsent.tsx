@@ -1,7 +1,7 @@
 "use client";
 
 // GDPR cookie / ad-consent banner. Shows once until the visitor chooses; the choice
-// drives Google Consent Mode v2 (see lib/ads/consent + the default in app/layout) so
+// drives Google Consent Mode v2 (see lib/ads/consent + the default in components/shell/RootDocument) so
 // personalised ads run only with consent, non-personalised otherwise. Localized via
 // legalT (English fallback). Modern glass card pinned bottom, clear of the mobile nav.
 import { useEffect, useState } from "react";

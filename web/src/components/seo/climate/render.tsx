@@ -1,6 +1,6 @@
 // Shared, fully-localised render + metadata for the four per-city climate-change
 // sub-pages. Both the bare-English routes (app/climate/[slug]/<seg>) and the
-// localized twins (app/[lang]/climate/[slug]/<seg>) are thin wrappers over these
+// localized twins (app/(intl)/[lang]/climate/[slug]/<seg>) are thin wrappers over these
 // two functions — so the page logic, the prose (from the dictionary) and the SEO
 // all live in ONE place and can never drift between languages.
 import type { Metadata } from "next";

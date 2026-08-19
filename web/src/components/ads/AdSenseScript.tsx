@@ -2,7 +2,7 @@ import Script from "next/script";
 import { ADS_ENABLED, adsenseScriptSrc } from "@/lib/ads/adConfig";
 
 /**
- * Loads the Google AdSense loader ONCE, globally. Mounted in app/layout.tsx.
+ * Loads the Google AdSense loader ONCE, globally. Mounted in components/shell/RootDocument.
  *
  * - Renders nothing unless ads are enabled AND a publisher id is configured, so
  *   no third-party script ships until you're actually monetizing.

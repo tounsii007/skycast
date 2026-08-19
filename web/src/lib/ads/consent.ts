@@ -1,6 +1,6 @@
 // Cookie / ad-consent store + Google Consent Mode v2 bridge. Client-only (guards on
 // `window`). The banner (components/legal/CookieConsent) reads/writes this; the AdSense
-// loader respects the stored choice via Consent Mode (defaults set in app/layout before
+// loader respects the stored choice via Consent Mode (defaults set in components/shell/RootDocument before
 // the loader runs) and a non-personalized-ads fallback.
 export type Consent = "all" | "essential";
 

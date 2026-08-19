@@ -24,7 +24,7 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe("every localized route hands ViewExplore its language", () => {
-  const pages = walk(resolve(process.cwd(), "src/app/[lang]")).filter((p) =>
+  const pages = walk(resolve(process.cwd(), "src/app/(intl)/[lang]")).filter((p) =>
     readFileSync(p, "utf8").includes("<ViewExplore"),
   );
 
@@ -92,7 +92,7 @@ describe("the components use the language they are given", () => {
     // Pin BOTH halves — the hook and the ternary — so the mechanism, not just a name, is guarded.
     expect(src).toMatch(/useRouteDict\(\)/);
     expect(src).toMatch(/lang \? tRoute : loc\.t/);
-    const route = read("src/app/[lang]/travel-weather/page.tsx");
+    const route = read("src/app/(intl)/[lang]/travel-weather/page.tsx");
     expect(route).toMatch(/<ExploreSection lang=\{lang\}/);
     // TravelExplorer's category tabs and filter chips render at SSR too (only the ranked grid is
     // skeleton-gated), so it takes the same lang override — otherwise the tabs stayed English
@@ -118,8 +118,8 @@ describe("the components use the language they are given", () => {
   it("the weather-cities directory has a localized twin with a native title", () => {
     // dir.* strings ship in all 33 languages; the twin serves them so /<lang>/weather-cities
     // gets its own <title> + self-canonical instead of the EN-consolidated one.
-    expect(() => read("src/app/[lang]/weather-cities/page.tsx")).not.toThrow();
-    const twin = read("src/app/[lang]/weather-cities/page.tsx");
+    expect(() => read("src/app/(intl)/[lang]/weather-cities/page.tsx")).not.toThrow();
+    const twin = read("src/app/(intl)/[lang]/weather-cities/page.tsx");
     expect(twin).toMatch(/citiesHubMetadata\(lang\)/);
     expect(twin).toMatch(/<CitiesDirectory[^>]*lang=\{seed\}/);
     expect(read("src/components/seo/CitiesDirectory.tsx")).toMatch(/lang \? tRoute : loc\.t/);

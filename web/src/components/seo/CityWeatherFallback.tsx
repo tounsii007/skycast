@@ -16,7 +16,7 @@ import type { Forecast } from "@/lib/types";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, fmtNum, tempColor, fmtZoned, localizeDigits } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
-import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
+import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { Cloud, Droplets, Eye, Gauge, SunMedium, Thermometer, Wind } from "lucide-react";
 
 export interface FallbackLabels {

@@ -32,12 +32,12 @@ describe("legal hub metadata is localized", () => {
 
   it("each page has a twin and is declared native in the proxy", () => {
     for (const page of Object.keys(LEGAL_PAGES)) {
-      expect(() => read(`src/app/[lang]/${page}/page.tsx`), page).not.toThrow();
-      expect(read(`src/app/[lang]/${page}/page.tsx`)).toMatch(/legalHubMetadata/);
+      expect(() => read(`src/app/(intl)/[lang]/${page}/page.tsx`), page).not.toThrow();
+      expect(read(`src/app/(intl)/[lang]/${page}/page.tsx`)).toMatch(/legalHubMetadata/);
     }
     const proxy = read("src/proxy.ts");
     expect(proxy).toMatch(/"about", "contact", "imprint", "privacy",/);
     // search must NOT be native (noindex)
-    expect(read("src/app/search/page.tsx")).toMatch(/index: false/);
+    expect(read("src/app/(en)/search/page.tsx")).toMatch(/index: false/);
   });
 });

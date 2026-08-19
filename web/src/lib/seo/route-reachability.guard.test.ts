@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, sep } from "node:path";
+import { EN_DIR, INTL_DIR } from "@/test/app-tree";
 
 /**
  * ── Every per-entity route must be reachable from OUTSIDE itself ──────────────────────────────
@@ -14,7 +15,7 @@ import { join, sep } from "node:path";
  *
  * A route linking itself is what makes that class invisible, so the rule here is deliberately
  * stricter than "is the string present":
- *   1. the route's own directories don't count (app/<seg>/… and app/[lang]/<seg>/…);
+ *   1. the route's own directories don't count (app/(en)/<seg>/… and app/(intl)/[lang]/<seg>/…);
  *   2. neither does its own view tree — whatever its page.tsx imports, which is where a
  *      self-referencing sibling mesh lives;
  *   3. comments don't count. Half the raw hits are prose mentioning the URL.
@@ -25,7 +26,11 @@ import { join, sep } from "node:path";
  */
 
 const SRC = "src";
-const APP = join(SRC, "app");
+// The routes live in two route groups (see src/test/app-tree): app/(en) is the un-prefixed
+// English tree, app/(intl)/[lang] its localized twin. Pointing at src/app itself would list
+// the GROUP folders, find no detail routes under them, and let this guard pass on nothing.
+const APP = EN_DIR;
+const LANG_APP = INTL_DIR;
 
 /** Routes that are infrastructure or entry points, not navigable destinations. */
 const NOT_DESTINATIONS = new Set([
@@ -87,7 +92,7 @@ function detailRoutes(): string[] {
 function ownViewTree(segment: string): Set<string> {
   const own = new Set<string>();
   const pages: string[] = [];
-  for (const base of [join(APP, segment), join(APP, "[lang]", segment)]) {
+  for (const base of [join(APP, segment), join(LANG_APP, segment)]) {
     if (!existsSync(base)) continue;
     for (const e of readdirSync(base, { withFileTypes: true })) {
       if (!e.isDirectory() || !e.name.startsWith("[")) continue; // detail routes only, skip the hub
@@ -125,7 +130,7 @@ describe("route reachability", () => {
     // The hub (app/<seg>/page.tsx) and static sub-hubs (app/<seg>/continent/…) stay in scope:
     // they are reachable from the nav, so a link from them is real reachability.
     const ownDirs: string[] = [];
-    for (const base of [join(APP, segment), join(APP, "[lang]", segment)]) {
+    for (const base of [join(APP, segment), join(LANG_APP, segment)]) {
       if (!existsSync(base)) continue;
       for (const e of readdirSync(base, { withFileTypes: true })) {
         if (e.isDirectory() && e.name.startsWith("[")) ownDirs.push(join(base, e.name) + sep);
