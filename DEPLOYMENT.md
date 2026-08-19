@@ -208,6 +208,15 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
   neustart-fest (übersteht Container-/Server-Neustarts und Deploys).
 - **Fotos ergänzen** (nach neuen Orten): `node wetter-getter-frontend/scripts/backfill-all-images.mjs ALL`
   — überspringt fertige Länder (`backfill_swept`), ergänzt neue Orte.
+- **Aufrufe eines Tages auswerten** (auf dem Server, im Compose-Verzeichnis):
+  ```bash
+  node scripts/analyse-aufrufe.mjs                  # gestern
+  node scripts/analyse-aufrufe.mjs --tag=2026-08-18 # bestimmter Tag
+  node scripts/analyse-aufrufe.mjs --json > tag.json
+  ```
+  Quelle sind die datumsgestempelten nginx-Logs (`logs/nginx/access-YYYY-MM-DD.log`).
+  Die App-Telemetrie (`/api/views/pages`, `/api/stats`) zählt **kumulativ** seit Beginn
+  und kann einen einzelnen Tag grundsätzlich nicht ausweisen — dafür ist das Log da.
 
 ---
 
