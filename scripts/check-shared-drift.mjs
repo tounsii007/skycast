@@ -1,4 +1,4 @@
-// Combined drift gate for the SKYCAST monorepo (ADR-001, option B-hardened).
+// Combined drift gate for the WEATHERVIO monorepo (ADR-001, option B-hardened).
 // Regenerates the shared/i18n canonical from the mobile app (the single source
 // of truth), then runs both drift guards. Exits non-zero if the mobile OR web
 // app diverges from the canonical.
@@ -20,12 +20,15 @@ function step(label, cmd, args, opts = {}) {
   return (r.status ?? 1) === 0;
 }
 
-// 1. Regenerate the canonical from mobile.
+// 1. Regenerate the canonical from mobile. The generator test SKIPS (and so exits 0)
+// unless the define below matches the one it reads, which makes a stale name here look
+// exactly like a successful regeneration — so keep it in step with
+// mobile/test/gen_shared_i18n_test.dart.
 if (
   !step(
     "regenerate canonical (mobile)",
     "flutter",
-    ["test", "--dart-define=SKYCAST_GEN=true", "test/gen_shared_i18n_test.dart"],
+    ["test", "--dart-define=WEATHERVIO_GEN=true", "test/gen_shared_i18n_test.dart"],
     { cwd: MOBILE },
   )
 ) {
@@ -43,7 +46,7 @@ ok =
 ok =
   step("web drift guard", "npx", ["vitest", "run", "src/test/shared-i18n-drift.test.ts"], {
     cwd: WEB,
-    env: { ...process.env, SKYCAST_SHARED: SHARED },
+    env: { ...process.env, WEATHERVIO_SHARED: SHARED },
   }) && ok;
 
 // 4. Logic-parity guards: both copilot engines must agree with the shared
@@ -57,7 +60,7 @@ ok =
 ok =
   step("web logic-parity guard", "npx", ["vitest", "run", "src/test/copilot-logic-parity.test.ts"], {
     cwd: WEB,
-    env: { ...process.env, SKYCAST_SHARED: SHARED },
+    env: { ...process.env, WEATHERVIO_SHARED: SHARED },
   }) && ok;
 
 if (!ok) {
