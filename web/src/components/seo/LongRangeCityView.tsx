@@ -24,6 +24,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -61,7 +62,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasLongRangeLocale) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasLongRangeLocale), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };

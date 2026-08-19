@@ -23,6 +23,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 const round = (n: number) => Math.round(n);
 const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { ...opts, timeZone: "UTC" });
@@ -51,7 +52,7 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHistoryLocale) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasHistoryLocale), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };

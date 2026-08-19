@@ -9,7 +9,14 @@ vi.mock("@/lib/db/seo", () => ({
   allCountrySlugs: async () => ["germany", "france"],
   cityCounts: async () => ({ DE: 100, FR: 100 }),
   topCityPaths: async (n: number) => Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
-  cityPathsAbovePop: async (_p: number, cap: number) => Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`),
+  // heavyChunk() renders /air-quality/germany/some-longer-city-name-<i>, and sitemapHreflang now
+  // strips the alternates of any city below LOCALIZED_SECONDARY_MIN_POP. This test measures the
+  // WORST-CASE chunk weight, so the fixture has to put those cities ABOVE the floor — otherwise it
+  // would silently start measuring a 2-alternate chunk and the 50 MB guard would stop guarding.
+  cityPathsAbovePop: async (_p: number, cap: number) => [
+    ...Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`),
+    ...Array.from({ length: 4000 }, (_, i) => `/weather/germany/some-longer-city-name-${i}`),
+  ],
   topWorldCities: async (n: number) =>
     Array.from({ length: Math.min(n, 30) }, (_, i) => ({
       name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: i === 0 ? 1_000 : 100_000 - i, slug: `city${i}`,
@@ -20,6 +27,12 @@ vi.mock("@/lib/db/seo", () => ({
       name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
     })),
   looseCitySlug: async (c: { slug: string }) => c.slug,
+  // The hreflang path is no longer DB-free: the localized-floor gate consults the category build,
+  // so this mock has to cover everything computeCategories() touches — same surface as the sibling
+  // sitemap-source.test.ts fixture.
+  regionHubPaths: async () => ["/weather/germany/bavaria", "/weather/france/normandy"],
+  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg"],
+  resolveBareSlug: async () => null,
 }));
 
 import { urlset, type Entry, SITEMAP_WARN_BYTES } from "./sitemap-render";
@@ -58,6 +71,29 @@ describe("sitemap-render — full-chunk byte size stays well under Google's 50 M
     expect(bytes).toBeLessThan(TARGET_BYTES);
     expect(bytes).toBeLessThan(SITEMAP_WARN_BYTES); // never even trips the 45 MB warn log
     expect(bytes).toBeLessThan(GOOGLE_HARD_BYTES); // never rejected by Google
+  });
+
+  // End-to-end at the XML level: the localized floor has to reach the rendered <xhtml:link> set,
+  // not just the sitemapHreflang return value. `some-longer-city-name-*` is above the floor in this
+  // fixture; `tiny-village` is in no set at all, which is what a sub-500k city looks like here.
+  it("renders alternates only for cities whose localized twins index", async () => {
+    const xml = await urlset(
+      [
+        { path: "/air-quality/germany/some-longer-city-name-0", priority: 0.8 },
+        { path: "/air-quality/germany/tiny-village", priority: 0.8 },
+      ],
+      "2026-08-19",
+      "daily",
+    );
+    const rows = xml.split("\n").filter((l) => l.startsWith("<url>"));
+    expect(rows).toHaveLength(2);
+    const alternates = (row: string) => (row.match(/<xhtml:link /g) ?? []).length;
+    expect(alternates(rows[0])).toBeGreaterThan(20);
+    // en + x-default only — the English self-reference, and nothing Google would have to fetch.
+    expect(alternates(rows[1])).toBe(2);
+    expect(rows[1]).toContain('hreflang="x-default"');
+    expect(rows[1]).toContain('hreflang="en"');
+    expect(rows[1]).not.toContain('hreflang="de"');
   });
 
   it("CHUNK was actually lowered (regression guard against the 8000 that ran ~32 MB)", () => {

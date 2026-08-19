@@ -14,6 +14,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { BASELINE_PERIOD, FUTURE_PERIOD } from "@/lib/climate-change-projection";
 import { getClimateDict, hasClimateLocale, fmt } from "@/lib/seo/climate-change-i18n";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 export type SubSeg = "future" | "temperature-change" | "heat-risk" | "rainfall-change";
 
@@ -68,7 +69,7 @@ export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, la
   const canonical = `${SITE_URL}${subPath(seg, slug, lang)}`;
   const enPath = subPathEn(seg, slug);
   const robots = cityDataRobotsLang(city, hasData, lang);
-  const languages = robots ? undefined : localizedHreflang(enPath, SITE_URL, hasClimateLocale);
+  const languages = robots ? undefined : cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateLocale), city);
   const ogLocale = BCP47[lang as keyof typeof BCP47]?.replace("-", "_");
   return {
     title,

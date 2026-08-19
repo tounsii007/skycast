@@ -13,6 +13,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RiverFlood } from "@/components/seo/RiverFlood";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 export const revalidate = 21600;
 
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots,
     title,
     description,
-    alternates: !robots && translated ? { canonical, languages: floodLanguages(path, SITE_URL) } : { canonical },
+    alternates: !robots && translated ? { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
   };

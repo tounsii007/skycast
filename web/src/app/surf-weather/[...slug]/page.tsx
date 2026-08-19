@@ -10,6 +10,7 @@ import { hasSurfData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { SurfWeather } from "@/components/seo/SurfWeather";
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: pathHreflang(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(pathHreflang(path, SITE_URL), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "surf", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "surf", cc: city.countryCode }) },
   };

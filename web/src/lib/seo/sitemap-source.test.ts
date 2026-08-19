@@ -3,16 +3,47 @@ import { describe, it, expect, vi } from "vitest";
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
 // Mock it with small fixtures: these tests verify the category/chunk MATHS + hreflang routing,
 // not the data source. Every category comes out non-empty and deduped.
+// The cities the per-city vertical cases below are written against. BIG clears the LOCALIZED
+// floor (500k) — its /<lang>/ twins index, so the sitemap advertises them; SMALL sits between the
+// English floor (50k) and the localized one — the English page indexes, every twin is
+// `noindex, follow`, so no alternate may be advertised. Both are real shapes: "secu" is a
+// Romanian village that the 50k-floor query returns via the admin-seat exemption.
+const BIG_CITY_PATHS = [
+  "/weather/romania/bucharest",
+  "/weather/germany/berlin",
+  "/weather/austria/innsbruck",
+  "/weather/spain/seville",
+  "/weather/france/lyon",
+  "/weather/denmark/esbjerg",
+  "/weather/greece/athens",
+  "/weather/italy/rome",
+  "/weather/germany/munich",
+  "/weather/poland/warsaw",
+];
+const SMALL_CITY_PATHS = ["/weather/romania/secu"];
+
 vi.mock("@/lib/db/seo", () => ({
   allCountrySlugs: async () => ["germany", "france"],
   cityCounts: async () => ({ DE: 100, FR: 100 }),
   topCityPaths: async (n: number) =>
     Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
-  cityPathsAbovePop: async (_minPop: number, cap: number) =>
-    Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`),
+  // Honour minPop: the 500k call (LOCALIZED_SECONDARY_MIN_POP) must return a STRICTLY smaller set
+  // than the 50k one, or the localized-floor gate is untested — every path would look eligible.
+  cityPathsAbovePop: async (minPop: number, cap: number) => {
+    const base = Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`);
+    return minPop >= 500_000
+      ? [...base, ...BIG_CITY_PATHS].slice(0, cap)
+      : [...base, ...BIG_CITY_PATHS, ...SMALL_CITY_PATHS].slice(0, cap);
+  },
+  // Three tiers, because the /climate + /climate-risk slug gate needs all three to be testable:
+  // city0 is sub-threshold (1k → not in editorialCities at all, so no cluster); city1–14 clear the
+  // localized floor (full cluster); city15+ sit between the two floors (English page indexes, twins
+  // are noindex → en + x-default only).
   topWorldCities: async (n: number) =>
     Array.from({ length: Math.min(n, 30) }, (_, i) => ({
-      name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: i === 0 ? 1_000 : 100_000 - i, slug: `city${i}`,
+      name: `City${i}`, countryCode: "DE", lat: i, lon: i,
+      pop: i === 0 ? 1_000 : i < 15 ? 1_000_000 - i : 100_000 - i,
+      slug: `city${i}`,
     })),
   // compare-pairs (imported by sitemap-source for the compare categories) also reads these:
   primaryCityPerCountry: async () =>
@@ -150,7 +181,6 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
   // Secondary per-city verticals with global coverage: each emits the full uniform cluster on-page
   // and has a localized twin, but shipped with null sitemap hreflang until now.
   it.each([
-    "/rain-nowcast/romania/secu",
     "/air-quality/romania/bucharest",
     "/solar-weather/germany/berlin",
     "/mountain-weather/austria/innsbruck",
@@ -168,6 +198,51 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     expect(h["x-default"]).toBe(`${URL}${path}`);
     expect(h["en"]).toBe(`${URL}${path}`);
     expect(h["de"]).toBe(`${URL}/de${path}`);
+  });
+
+  // The other side of the same rule. A city between the English floor (50k) and the localized one
+  // (500k) has an indexable English page and 33 `noindex, follow` twins, so the sitemap must
+  // advertise NO alternate — hreflang is a crawl instruction, and every alternate listed here is a
+  // fetch Google spends to discover a page it will never index. Measured live 19.08.2026:
+  // /air-quality/pakistan/bhawana shipped 35 alternates, 33 of them noindex.
+  it.each([
+    "/rain-nowcast/romania/secu",
+    "/air-quality/romania/secu",
+    "/uv-index/romania/secu",
+    "/pollen/romania/secu",
+    "/faq/romania/secu",
+    "/outdoor-weather/romania/secu",
+    "/weather-history/romania/secu",
+    "/long-range-forecast/romania/secu",
+  ])("%s below the localized floor advertises no /<lang>/ alternate", async (path) => {
+    const h = (await sitemapHreflang(path, URL))!;
+    expect(h).not.toBeNull();
+    expect(Object.keys(h).sort()).toEqual(["en", "x-default"]);
+    expect(h["en"]).toBe(`${URL}${path}`);
+    expect(h["x-default"]).toBe(`${URL}${path}`);
+  });
+
+  // The micro-niche pair is EXCLUDED from the localized floor on purpose: microNicheRobots gates
+  // English and every twin at the same 300k, so their clusters were already reciprocal. Guard the
+  // exclusion — folding them into the floor would silently strip alternates that do resolve.
+  it.each(["/soaring-weather/romania/secu", "/forecast-confidence/romania/secu"])(
+    "%s keeps its cluster (micro-niche floor is language-blind)",
+    async (path) => {
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(h["de"]).toBe(`${URL}/de${path}`);
+    },
+  );
+
+  // Sitemap and <head> must not disagree: cityHreflang applies the identical filter on the page.
+  it("the localized floor collapses /climate + /climate-risk to the English self-reference", async () => {
+    // city20 sits between the two floors; city1 clears the localized one.
+    expect(Object.keys((await sitemapHreflang("/climate/city20", URL))!).sort()).toEqual(["en", "x-default"]);
+    expect(Object.keys((await sitemapHreflang("/climate-risk/city20", URL))!).sort()).toEqual(["en", "x-default"]);
+    expect((await sitemapHreflang("/climate/city1", URL))!["de"]).toBe(`${URL}/de/climate/city1`);
+    expect((await sitemapHreflang("/climate-risk/city1", URL))!["de"]).toBe(`${URL}/de/climate-risk/city1`);
+    // city0 never reaches the editorial floor at all, so it has no cluster to gate in the first
+    // place — null, not a collapsed map. Guards against the gate inventing an entry.
+    expect(await sitemapHreflang("/climate-risk/city0", URL)).toBeNull();
   });
 
   // surf-weather is coverage-gated (inland cells noindex) and its sitemap list is unfiltered, so it

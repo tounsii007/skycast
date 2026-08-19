@@ -18,6 +18,7 @@ import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -37,7 +38,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasFaqCityLocale) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasFaqCityLocale), r.city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };

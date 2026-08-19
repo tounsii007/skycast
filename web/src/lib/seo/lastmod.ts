@@ -13,7 +13,14 @@ export interface CategorySitemapMeta {
 
 // Bump when the STRUCTURAL content of these page types materially changes (new copy, new
 // JSON-LD, layout). This is the honest "last editorial change" date — NOT the request time.
-export const CONTENT_EPOCH = "2026-07-14";
+//
+// 2026-08-19: the previous value (2026-07-14) predated the site's own launch (06.08.2026), so
+// every structural page claimed a last change from three weeks before it could be fetched, while
+// the corpus had in fact been rewritten repeatedly since: the region label reached every per-city
+// title (v1.20.35), the event hub gained its intro + FAQ (v1.20.46/47), 330 summit blurbs were
+// restructured (v1.20.54), and the hreflang cluster of every secondary vertical changes with this
+// commit. The epoch stays put until the next such change — that is what makes it a signal.
+export const CONTENT_EPOCH = "2026-08-19";
 
 // Categories whose pages embed a live forecast → genuinely fresh every day.
 const FORECAST_DRIVEN = new Set([

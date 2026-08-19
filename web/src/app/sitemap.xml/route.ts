@@ -1,6 +1,8 @@
 import { SITE_URL } from "@/lib/site";
 import { CHUNK, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
 import { cityChunkCountSafe } from "@/lib/db/seo";
+import { categorySitemapMeta } from "@/lib/seo/lastmod";
+import { sitemapResponse } from "@/lib/seo/sitemap-http";
 
 /**
  * The sitemap INDEX, served at the conventional /sitemap.xml (what crawlers auto-probe
@@ -30,11 +32,8 @@ import { cityChunkCountSafe } from "@/lib/db/seo";
  */
 export const dynamic = "force-dynamic";
 
-export async function GET(): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
   const now = new Date();
-  const lastmod = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
-  ).toISOString();
 
   const files: string[] = ["core-0"];
   for (const cat of await nonCityCategories()) {
@@ -45,11 +44,18 @@ export async function GET(): Promise<Response> {
   const cityChunks = await cityChunkCountSafe(CHUNK);
   for (let i = 0; i < cityChunks; i++) files.push(`cities-${i}`);
 
+  // Each child's lastmod comes from the SAME resolver the chunk route uses, so the two levels
+  // agree. They did not: the index stamped every one of its 328 entries with "today" while the
+  // chunks themselves reported the content epoch (2026-07-14) — measured live 19.08.2026. Google
+  // checks lastmod for plausibility and drops the signal entirely when it looks unreliable, and a
+  // parent that contradicts its own children on every single file is exactly that. Getting it
+  // right is what lets Google skip the ~90% of chunks that genuinely did not change.
   const entries = files
-    .map(
-      (f) =>
-        `  <sitemap><loc>${SITE_URL}/sitemaps/${f}.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`,
-    )
+    .map((f) => {
+      const category = f.replace(/-\d+$/, "");
+      const { lastmod } = categorySitemapMeta(category, now);
+      return `  <sitemap><loc>${SITE_URL}/sitemaps/${f}.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`;
+    })
     .join("\n");
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -58,10 +64,10 @@ export async function GET(): Promise<Response> {
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     `${entries}\n` +
     `</sitemapindex>\n`;
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
-    },
-  });
+  // The index's OWN lastmod is the newest of its children — it changes whenever any chunk does,
+  // which is precisely when a crawler needs to re-read it.
+  const newest = files
+    .map((f) => categorySitemapMeta(f.replace(/-\d+$/, ""), now).lastmod)
+    .reduce((a, b) => (a > b ? a : b), "1970-01-01T00:00:00.000Z");
+  return sitemapResponse(xml, newest, req);
 }

@@ -10,6 +10,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 /**
  * Localized <head> for a per-city /climate-risk page (English route + every /<lang> twin).
@@ -36,7 +37,7 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // canonicalises back to the English URL, so it takes the English gate (no noindex+canonical
   // conflict — the canonical fold-back already keeps the partly-English twin out of the index).
   const robots = cityDataRobotsLang(city, hasRiskData(brief), effLang);
-  const languages = localizedHreflang(`/climate-risk/${slug}`, SITE_URL, isCrTranslated);
+  const languages = cityHreflang(localizedHreflang(`/climate-risk/${slug}`, SITE_URL, isCrTranslated), city);
   const images = ogCityImage(city.name, enCountry, undefined, undefined, { kind: "climateRisk", cc: city.countryCode });
 
   return {

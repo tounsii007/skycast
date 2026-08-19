@@ -13,7 +13,7 @@ import {
   shadowedCityPaths,
 } from "@/lib/db/seo";
 import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
-import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "@/lib/seo/robots";
+import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
@@ -145,6 +145,14 @@ let cachedCategories: Promise<SitemapCategory[]> | null = null;
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
 let cachedLocalizable: Set<string> | null = null;
+// Cities whose LOCALIZED twins are indexable (pop >= LOCALIZED_SECONDARY_MIN_POP, not shadowed
+// — cityDataRobotsLang). Below this floor the /<lang>/ twin of a secondary vertical answers
+// `noindex, follow`, so its <xhtml:link> must not be advertised: see cityHreflang, which applies
+// the identical gate on the page itself. Two shapes because the two URL families differ —
+// `/weather/<country>/<city>` for the topCities-derived verticals, bare slugs for the editorial
+// single-segment ones (/climate/<slug>, /climate-risk/<slug>, /best-time-to-visit/<slug>).
+let cachedLocalizedTwinPaths: Set<string> | null = null;
+let cachedLocalizedTwinSlugs: Set<string> | null = null;
 
 // Memoize the PROMISE (the source arrays now stream from the Java-primary lib/db/seo), so the
 // whole build/revalidation shares one computation.
@@ -217,6 +225,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // every one of them. Each of the three families shipped 47,280 URLs: 141,840 of the sitemap's
   // 326,806 entries, 43% of it, all noindex. Measured live 17.08.2026, 18/18 sampled.
   const topMicroCities = await cityPathsAbovePop(MICRO_NICHE_MIN_POP, 100_000, true);
+  // STRICT again, and for the same reason: cityDataRobotsLang is a PURE population test with no
+  // admin-seat exemption, so the non-strict query would hand back ~46k admin seats whose localized
+  // twins are noindex — exactly the over-advertising this set exists to stop.
+  cachedLocalizedTwinPaths = new Set(await cityPathsAbovePop(LOCALIZED_SECONDARY_MIN_POP, 100_000, true));
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
@@ -260,6 +272,15 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
   const editorialCities = (await topWorldCities(2000)).filter((c) =>
     !c.shadowed && Number.isFinite(c.pop) && c.pop >= SECONDARY_CITY_MIN_POP
+  );
+  // Same localized floor, expressed in the slug shape the editorial verticals use. Derive the slug
+  // exactly as the /climate + /climate-risk + /best-time loop below does (DB canonical slug first,
+  // citySlug fallback), or a curated exonym — München → "munich" — would miss its own entry and
+  // silently lose alternates it is entitled to.
+  cachedLocalizedTwinSlugs = new Set(
+    editorialCities
+      .filter((c) => c.pop >= LOCALIZED_SECONDARY_MIN_POP)
+      .map((c) => (c.slug && c.slug.length ? c.slug : citySlug(c))),
   );
   const pollen = editorialCities
     .filter((c) => isPollenCoverage(c.lat, c.lon))
@@ -547,7 +568,77 @@ const SECONDARY_HUB_VIEW: Record<string, string> = {
   "/soaring-weather": "soaring",
 };
 
+// Per-city vertical prefixes whose LOCALIZED twin carries the 500k floor (cityDataRobotsLang)
+// while the English page indexes from 50k. `/soaring-weather/` and `/forecast-confidence/` are
+// deliberately ABSENT even though they are per-city verticals: microNicheRobots applies the same
+// 300k floor to English and every /<lang>/ twin alike, and their sitemap lists are already built
+// from topMicroCities — so their clusters are reciprocal as they stand.
+const LOCALIZED_FLOOR_CITY_VERTICALS = [
+  "/rain-nowcast/",
+  "/air-quality/",
+  "/solar-weather/",
+  "/mountain-weather/",
+  "/heat-stress/",
+  "/farming-weather/",
+  "/wind-energy/",
+  "/fire-weather/",
+  "/uv-index/",
+  "/pollen/",
+  "/outdoor-weather/",
+  "/faq/",
+  "/weather-history/",
+  "/long-range-forecast/",
+];
+
+// The editorial single-segment verticals gated by the same floor. Only the two whose sitemap
+// lists are built EXCLUSIVELY from editorialCities, so cachedLocalizedTwinSlugs is total over
+// them. `/best-time-to-visit/` is deliberately absent: line ~388 also pushes the curated
+// vacationSlugs() destinations (bali, santorini, …), which never pass through editorialCities —
+// gating on a set that does not describe them would strip alternates from pages that do emit
+// them. Its on-page gate still applies (BestTimeView holds the RESOLVED place and its real
+// population); the sitemap simply keeps advertising ~2k travel URLs it always did, instead of
+// the ~686k secondary-vertical URLs this gate is here to fix.
+const LOCALIZED_FLOOR_SLUG_VERTICAL = /^\/(?:climate|climate-risk)\/(?!continent\/|country\/)([^/]+)/;
+
+/**
+ * Are this URL's `/<lang>/` twins indexable? Mirrors cityDataRobotsLang for the families that
+ * carry a localized population floor, and answers `true` for everything else (hubs, curated
+ * entities, compare pairs, the primary /weather/ tree — none of which gate localized twins
+ * differently from English).
+ *
+ * Without this the sitemap advertised alternates the PAGE refuses to declare: cityHreflang now
+ * strips them on-page, so leaving the sitemap untouched would just move the contradiction from
+ * "page vs. reality" to "sitemap vs. page" — and Google reads both.
+ */
+async function localizedTwinsIndexable(path: string): Promise<boolean> {
+  const prefix = LOCALIZED_FLOOR_CITY_VERTICALS.find((v) => path.startsWith(v));
+  if (prefix) {
+    const rest = path.slice(prefix.length);
+    // Exactly <country>/<city>: anything else under these prefixes is not a city page these
+    // sets describe, so leave its cluster alone rather than guess.
+    if (rest.split("/").length !== 2) return true;
+    await buildCategories();
+    return cachedLocalizedTwinPaths!.has(`/weather/${rest}`);
+  }
+  const m = LOCALIZED_FLOOR_SLUG_VERTICAL.exec(path);
+  if (m) {
+    await buildCategories();
+    return cachedLocalizedTwinSlugs!.has(m[1]);
+  }
+  return true;
+}
+
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
+  const cluster = await hreflangCluster(path, siteUrl);
+  if (!cluster || (await localizedTwinsIndexable(path))) return cluster;
+  // Below the localized floor the cluster collapses to the English self-reference — the same
+  // shape cityHreflang leaves on the page, so sitemap and <head> stay byte-for-byte in agreement.
+  const gated: Record<string, string> = {};
+  for (const [lang, href] of Object.entries(cluster)) if (lang === "en" || lang === "x-default") gated[lang] = href;
+  return gated;
+}
+
+async function hreflangCluster(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   // Homepage: pass the EMPTY EN path (not "/"), so the alternates are `${siteUrl}` and
   // `${siteUrl}/<lang>` — matching the `/` route's on-page cluster exactly. pathHreflang("/")
   // would append a trailing slash (`${siteUrl}/de/`) and desync from the page.

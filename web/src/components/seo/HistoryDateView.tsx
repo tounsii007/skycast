@@ -18,6 +18,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 // Emoji per weather kind — a small, script-independent condition glyph for the day chip.
 const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
@@ -51,7 +52,7 @@ export async function historyDateMetadata(city: City, date: string, lang: PageLa
     title,
     description,
     robots: indexable ? undefined : { index: false, follow: true },
-    alternates: indexable ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHistoryLocale) } : { canonical },
+    alternates: indexable ? { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasHistoryLocale), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },
     twitter: { card: "summary_large_image", title, description, images },
   };

@@ -14,6 +14,7 @@ import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { RiverFlood } from "@/components/seo/RiverFlood";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 // GloFAS discharge updates daily; the snap + climatology fetch is heavy, so the long tail stays
 // on-demand ISR with a 6-hour window (matching the flood upstream's own cache).
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: floodLanguages(path, SITE_URL) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "flood", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "flood", cc: city.countryCode }) },
   };

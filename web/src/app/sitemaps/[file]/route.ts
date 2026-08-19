@@ -2,6 +2,7 @@ import { CHUNK, STATIC, nonCityCategories } from "@/lib/seo/sitemap-source";
 import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
+import { sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
 
 /**
@@ -51,13 +52,9 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
   );
 }
 
-export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }): Promise<Response> {
+export async function GET(req: Request, ctx: { params: Promise<{ file: string }> }): Promise<Response> {
   const { file } = await ctx.params;
   const now = new Date();
-  const headers = {
-    "Content-Type": "application/xml; charset=utf-8",
-    "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
-  };
 
   // <category>-<chunk>.xml — greedy category so hyphenated keys (air-quality,
   // best-weather, compare-picks) parse; the trailing -<digits> is the chunk index.
@@ -71,5 +68,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   const { lastmod, changefreq } = categorySitemapMeta(category, now);
   const body = await urlset(entries, lastmod, changefreq);
   warnIfNearLimit(file, body, entries.length);
-  return new Response(body, { headers });
+  // Same lastmod the INDEX advertises for this file (both call categorySitemapMeta), so the two
+  // levels can never contradict each other — and the ETag lets an unchanged chunk answer 304.
+  return sitemapResponse(body, lastmod, req);
 }

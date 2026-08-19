@@ -23,6 +23,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 // Daily cloud proxy from the WMO code (the daily payload carries no cloud-cover).
@@ -52,7 +53,7 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasOutdoorLocale) },
+    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasOutdoorLocale), r.city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[ogLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };

@@ -24,6 +24,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -112,7 +113,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
     robots,
     alternates: robots
       ? { canonical }
-      : { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBestTimeLocale) },
+      : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasBestTimeLocale), p) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
