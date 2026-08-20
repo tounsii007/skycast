@@ -330,6 +330,16 @@ services:
   # private network and uses the shared Spring backend as its PRIMARY weather
   # source (BACKEND_URL is server-side only, so the docker DNS name suffices).
   wetter-getter:
+    # DEACTIVATED (2026-08-20). Behind a profile, so no bare `docker compose up -d` starts it —
+    # and, more importantly, none BUILDS it: the service carries a build context, its image was
+    # deleted from the host to reclaim space, and Compose builds a missing image on the spot. On
+    # a box this RAM- and disk-tight, an unannounced second Next build in the middle of a deploy
+    # is exactly the kind of surprise that took the host down before.
+    #
+    # Nothing here is removed — the definition, the vhost in deploy/nginx.conf and the app in
+    # wetter-getter-frontend/ all stay. To bring it back:
+    #   docker compose --profile wettergetter up -d --build wetter-getter
+    profiles: ["wettergetter"]
     build:
       context: ./wetter-getter-frontend
       dockerfile: Dockerfile
@@ -392,7 +402,10 @@ services:
       - frontend
       - backend
       - api
-      - wetter-getter
+      # wetter-getter deliberately absent: it sits behind the `wettergetter` profile, and a
+      # depends_on would drag it back into every `up -d` — profile or not — which is the one
+      # thing the profile is there to prevent. nginx does not need it to start; its vhost simply
+      # answers 502 while the service is down, exactly as it does today.
     networks: [edge]
     restart: unless-stopped
 

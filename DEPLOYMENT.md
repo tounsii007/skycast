@@ -19,7 +19,7 @@ routet — es sind **zwei Websites** auf einem Server):
 |---|---|---|
 | `proxy` (nginx) | einziger öffentlicher Dienst, TLS + Routing | Port 443 |
 | `frontend` | **Weathervio** (SSR) | **Default-Host** (jede Domain ohne eigenen Vhost) |
-| `wetter-getter` | **WetterGetter.de** (SSR) | eigener **Vhost** (`wettergetter.*`) |
+| `wetter-getter` | **WetterGetter.de** (SSR) — **derzeit deaktiviert**, siehe unten | eigener **Vhost** (`wettergetter.*`) |
 | `backend` | Weathervio `/api/*` | intern |
 | `api` | Spring-Boot-Wetterquelle (`/api/v1`, Open-Meteo-Proxy) | intern |
 | `postgres` | Ortsdatenbank (7,5 M Orte) | nur loopback |
@@ -201,7 +201,18 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
   ```bash
   docker exec skycast-postgres pg_dump -U skycast -Fc skycast > /opt/skycast/backups/skycast-$(date +\%F).dump
   ```
-- **App-Update später (WetterGetter):** `git pull && docker compose up -d --build wetter-getter`
+- **WetterGetter ist deaktiviert (20.08.2026).** Der Dienst steht hinter dem Compose-Profil
+  `wettergetter` und wird von keinem gewöhnlichen `docker compose up -d` mehr gestartet — und
+  vor allem nicht mehr **gebaut**. Das ist der eigentliche Grund für das Profil: der Dienst hat
+  einen Build-Kontext, sein Image wurde vom Host gelöscht, und Compose baut ein fehlendes Image
+  ungefragt nach. Auf dieser RAM- und plattenknappen Maschine wäre ein zweiter Next-Build mitten
+  im Deploy genau die Überraschung, die den Host schon einmal lahmgelegt hat. Entfernt wurde
+  nichts: Definition, nginx-Vhost und die App unter `wetter-getter-frontend/` bleiben.
+  Wieder anschalten:
+  ```bash
+  docker compose --profile wettergetter up -d --build wetter-getter
+  ```
+- **App-Update später (WetterGetter, sofern aktiviert):** `git pull && docker compose --profile wettergetter up -d --build wetter-getter`
   (die Datenbank bleibt unberührt). Für **Weathervio** gilt die Sequenz unten — ein einfaches
   `up -d` nimmt dort beide Frontend-Replicas gleichzeitig aus dem Verkehr.
 - **Persistenz:** Das Postgres-Volume (`skycast-suite_skycast-pgdata`) macht die DB
