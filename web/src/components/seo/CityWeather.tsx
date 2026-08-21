@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, countrySlug, cityPath, citySlug } from "@/lib/seo/place-format";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { nearbyCities, topWorldCities, topEuropeCities } from "@/lib/db/seo";
 import { getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getForecastCached } from "@/lib/seo/air-cached";
@@ -356,6 +357,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   let vH1: string | null = null;
   let vLead: string | null = null;
   let vDays: typeof fc.daily = [];
+  // Evergreen per-place paragraph for the two THIN window pages. Measured live 21.08.2026,
+  // /tomorrow ran 520 words and /weekend 564 against 1242 on the base city page, and neither
+  // carried a sentence that was not a live reading. Sun geometry is the honest evergreen half of
+  // both questions: it sets the ceiling a single day can reach, and it is what makes the two days
+  // of a weekend differ by weather rather than by season. The 14-day and hourly pages are left
+  // alone — they measured 882/982 words at 0.164/0.096 similarity, i.e. neither thin nor duplicate.
+  const windowContext = variant === "tomorrow" || variant === "weekend" ? cityVerticalContext(variant, lang, city) : null;
   if (variant) {
     const vt = variantStrings(lang);
     // English lowercases the inline condition ("…clear sky…"); RTL scripts have no
@@ -640,6 +648,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <header>
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
+          {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
         </header>
 
         {/* Variant tabs — active state + a back-link to the overview. */}
@@ -909,6 +918,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <div className="relative z-10">
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
+          {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
         </div>
       </header>
 

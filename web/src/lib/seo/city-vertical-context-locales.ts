@@ -101,6 +101,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "The frame every plan here sits inside is fixed: {city} lies at {lat}, so usable light runs from {minDay} hours on the year's shortest day to {maxDay} on its longest. Around {solsticeMonth} the window is at its widest, and it is the forecast rather than the clock that decides the day.",
       "At {lat}, daylight in {city} swings {swing} hours between the two ends of the year — {minDay} at one, {maxDay} at the other. That is the part of an outdoor plan nobody has to predict; everything else is the weather laid on top of it.",
     ],
+    tomorrow: [
+      "How far tomorrow climbs between night and afternoon is set by sun angle before it is set by the air mass: at {lat} the midday sun reaches {maxElev}° around {solsticeMonth} and {eqElev}° at the equinoxes. A clear day near the top of that range heats far harder than a clear day near the bottom.",
+      "One day out is the horizon a forecast handles best, so what is left to explain is the frame: {city} sits at {lat}, its day runs between {minDay} and {maxDay} hours, and its midday sun tops out at {maxElev}°. Those three fix how much heating a single day can pick up here.",
+      "The ceiling on tomorrow is geometric. Over {city} the sun stands at most {maxElev}° high, and daylight lasts between {minDay} and {maxDay} hours depending on where in the year tomorrow falls — the weather decides where inside those limits the day lands, not the limits themselves.",
+    ],
+    weekend: [
+      "Two days side by side sit at essentially the same point in the year, so what separates Saturday from Sunday in {city} is passing weather rather than season. The frame around both: {lat}, with daylight running between {minDay} and {maxDay} hours across the year.",
+      "A weekend is the shortest span over which the season is effectively constant. At {lat}, daylight in {city} swings {swing} hours between the year's two ends, but across a single pair of days that curve barely moves — the difference between the two is weather, full stop.",
+      "Both days share one seasonal setting. {city} lies at {lat}, where the day is {maxDay} hours long at its longest and {minDay} at its shortest, and around {solsticeMonth} a weekend gets the widest window of light it will get all year.",
+    ],
   },
   de: {
     uv: [
@@ -193,6 +203,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Zeit im Freien wird in {city} durch das Tageslicht begrenzt, bevor sie durch das Wetter begrenzt wird. Bei {lat} dauert der längste Tag {maxDay} Stunden und der kürzeste {minDay} — eine Spanne von {swing} Stunden, die sich jedes Jahr wiederholt, was auch immer die Prognose sagt.",
       "Der Rahmen, in dem hier jede Planung steht, liegt fest: {city} liegt bei {lat}, das nutzbare Licht reicht also von {minDay} Stunden am kürzesten Tag des Jahres bis {maxDay} am längsten. Um den {solsticeMonth} herum ist das Fenster am weitesten, und dann entscheidet die Prognose über den Tag, nicht die Uhr.",
       "Bei {lat} schwankt das Tageslicht in {city} um {swing} Stunden zwischen den beiden Enden des Jahres — {minDay} am einen, {maxDay} am anderen. Das ist der Teil einer Outdoor-Planung, den niemand vorhersagen muss; alles Weitere ist das Wetter darüber.",
+    ],
+    tomorrow: [
+      "Wie weit morgen zwischen Nacht und Nachmittag steigt, entscheidet der Sonnenstand, bevor es die Luftmasse tut: Bei {lat} erreicht die Mittagssonne um den {solsticeMonth} herum {maxElev}° und zu den Tagundnachtgleichen {eqElev}°. Ein klarer Tag am oberen Ende dieser Spanne heizt weit stärker auf als einer am unteren.",
+      "Einen Tag voraus ist der Horizont, den eine Prognose am besten beherrscht — zu erklären bleibt also der Rahmen: {city} liegt bei {lat}, der Tag dauert zwischen {minDay} und {maxDay} Stunden, und die Mittagssonne kommt höchstens auf {maxElev}°. Diese drei Größen legen fest, wie viel Wärme ein einzelner Tag hier aufnehmen kann.",
+      "Die Obergrenze für morgen ist geometrisch. Über {city} steht die Sonne höchstens {maxElev}° hoch, und das Tageslicht dauert je nach Jahreszeit zwischen {minDay} und {maxDay} Stunden — das Wetter entscheidet, wo innerhalb dieser Grenzen der Tag landet, nicht über die Grenzen selbst.",
+    ],
+    weekend: [
+      "Zwei Tage nebeneinander liegen praktisch am selben Punkt des Jahres; was Samstag von Sonntag trennt, ist in {city} also das durchziehende Wetter und nicht die Jahreszeit. Der Rahmen um beide: {lat}, mit Tageslicht zwischen {minDay} und {maxDay} Stunden im Jahresverlauf.",
+      "Ein Wochenende ist die kürzeste Spanne, über die die Jahreszeit praktisch konstant bleibt. Bei {lat} schwankt das Tageslicht in {city} um {swing} Stunden zwischen den beiden Enden des Jahres, über ein einzelnes Tagespaar bewegt sich diese Kurve aber kaum — der Unterschied zwischen beiden ist reines Wetter.",
+      "Beide Tage teilen sich dieselbe jahreszeitliche Einstellung. {city} liegt bei {lat}, wo der Tag im Maximum {maxDay} Stunden hell ist und im Minimum {minDay}; um den {solsticeMonth} herum bekommt ein Wochenende das breiteste Lichtfenster des ganzen Jahres.",
     ],
   },
   es: {
@@ -287,6 +307,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "El marco en el que cabe cualquier plan aquí es fijo: {city} está en {lat}, así que la luz aprovechable va de {minDay} horas en el día más corto del año a {maxDay} en el más largo. Hacia {solsticeMonth} la ventana es la más amplia, y entonces decide el pronóstico y no el reloj.",
       "En {lat}, la luz del día en {city} oscila {swing} horas entre los dos extremos del año: {minDay} en uno, {maxDay} en el otro. Esa es la parte de un plan al aire libre que nadie tiene que predecir; el resto es el tiempo puesto encima.",
     ],
+    tomorrow: [
+      "Hasta dónde sube mañana entre la noche y la tarde lo decide la altura del sol antes que la masa de aire: en {lat} el sol de mediodía alcanza {maxElev}° hacia {solsticeMonth} y {eqElev}° en los equinoccios. Un día despejado en la parte alta de ese rango calienta mucho más que uno despejado en la parte baja.",
+      "A un día vista la previsión está en su mejor momento; lo que queda por explicar es el marco: {city} está en {lat}, el día dura entre {minDay} y {maxDay} horas y el sol de mediodía se queda en {maxElev}°. Esas tres cifras fijan cuánto calor puede acumular aquí una sola jornada.",
+      "El techo de mañana es geométrico. Sobre {city} el sol no pasa de {maxElev}° y la luz dura entre {minDay} y {maxDay} horas según el momento del año: el tiempo decide dónde cae el día dentro de esos límites, no los límites.",
+    ],
+    weekend: [
+      "Dos días seguidos ocupan prácticamente el mismo punto del año, así que lo que separa el sábado del domingo en {city} es el tiempo que pasa, no la estación. El marco de ambos: {lat}, con una duración del día de entre {minDay} y {maxDay} horas a lo largo del año.",
+      "Un fin de semana es el intervalo más corto en el que la estación se mantiene prácticamente constante. En {lat}, la luz del día en {city} oscila {swing} horas entre los dos extremos del año, pero sobre un solo par de días esa curva apenas se mueve: la diferencia entre ambos es tiempo meteorológico y nada más.",
+      "Los dos días comparten el mismo ajuste estacional. {city} está en {lat}, donde el día dura como mucho {maxDay} horas y como poco {minDay}; hacia {solsticeMonth} un fin de semana recibe la ventana de luz más amplia de todo el año.",
+    ],
   },
   fr: {
     uv: [
@@ -379,6 +409,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Le temps passé dehors à {city} est borné par la lumière du jour avant de l’être par la météo. À {lat}, le jour le plus long dure {maxDay} heures et le plus court {minDay} — un écart de {swing} heures qui revient chaque année, quoi que dise la prévision.",
       "Le cadre dans lequel s’inscrit tout projet ici est fixe : {city} se trouve à {lat}, la lumière utile va donc de {minDay} heures au jour le plus court de l’année à {maxDay} au plus long. Vers {solsticeMonth} la fenêtre est à son maximum, et c’est alors la prévision, non l’horloge, qui décide de la journée.",
       "À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l’année — {minDay} à l’une, {maxDay} à l’autre. C’est la part d’un projet en plein air que personne n’a à prévoir ; tout le reste est la météo posée par-dessus.",
+    ],
+    tomorrow: [
+      "Jusqu’où demain peut monter entre la nuit et l’après-midi tient d’abord à la hauteur du soleil, avant de tenir à la masse d’air : à {lat}, le soleil de midi atteint {maxElev}° vers {solsticeMonth} et {eqElev}° aux équinoxes. Une journée claire en haut de cette plage chauffe bien plus fort qu’une journée claire en bas.",
+      "À un jour d’échéance, la prévision est à son meilleur ; ce qu’il reste à expliquer, c’est le cadre : {city} se trouve à {lat}, la journée dure entre {minDay} et {maxDay} heures, et le soleil de midi plafonne à {maxElev}°. Ces trois chiffres fixent la quantité de chaleur qu’une seule journée peut accumuler ici.",
+      "Le plafond de demain est géométrique. Au-dessus de {city}, le soleil ne dépasse pas {maxElev}° et la lumière du jour dure entre {minDay} et {maxDay} heures selon le moment de l’année — la météo décide où la journée se place à l’intérieur de ces bornes, pas des bornes elles-mêmes.",
+    ],
+    weekend: [
+      "Deux jours côte à côte occupent pratiquement le même point de l’année : ce qui sépare samedi de dimanche à {city}, c’est donc la météo qui passe, pas la saison. Le cadre autour des deux : {lat}, avec une durée du jour comprise entre {minDay} et {maxDay} heures sur l’année.",
+      "Un week-end est le plus court intervalle sur lequel la saison reste pratiquement constante. À {lat}, la durée du jour à {city} varie de {swing} heures entre les deux extrémités de l’année, mais sur une seule paire de jours cette courbe bouge à peine — la différence entre les deux relève du temps qu’il fait, point.",
+      "Les deux jours partagent le même réglage saisonnier. {city} se situe à {lat}, où le jour dure au plus {maxDay} heures et au moins {minDay} ; vers {solsticeMonth}, un week-end bénéficie de la plus large fenêtre de lumière de toute l’année.",
     ],
   },
   it: {
@@ -473,6 +513,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "La cornice entro cui sta ogni programma qui è fissa: {city} si trova a {lat}, quindi la luce utile va da {minDay} ore nel giorno più corto dell’anno a {maxDay} nel più lungo. Attorno a {solsticeMonth} la finestra è al massimo, e a decidere la giornata è la previsione, non l’orologio.",
       "A {lat} la luce del giorno a {city} oscilla di {swing} ore fra i due estremi dell’anno — {minDay} da una parte, {maxDay} dall’altra. È la parte di un programma all’aperto che nessuno deve prevedere; tutto il resto è il meteo appoggiato sopra.",
     ],
+    tomorrow: [
+      "Quanto domani salirà fra notte e pomeriggio lo decide l’altezza del sole prima della massa d’aria: a {lat} il sole di mezzogiorno arriva a {maxElev}° attorno a {solsticeMonth} e a {eqElev}° agli equinozi. Una giornata serena nella parte alta di quell’intervallo scalda molto più di una serena nella parte bassa.",
+      "A un giorno di distanza la previsione dà il meglio di sé; quel che resta da spiegare è la cornice: {city} si trova a {lat}, la giornata dura fra {minDay} e {maxDay} ore e il sole di mezzogiorno si ferma a {maxElev}°. Questi tre numeri fissano quanto calore una singola giornata può accumulare qui.",
+      "Il tetto di domani è geometrico. Sopra {city} il sole non supera i {maxElev}° e la luce dura fra {minDay} e {maxDay} ore a seconda del punto dell’anno — il meteo decide dove la giornata si colloca entro quei limiti, non i limiti stessi.",
+    ],
+    weekend: [
+      "Due giorni affiancati stanno praticamente nello stesso punto dell’anno: a separare sabato da domenica a {city} è quindi il tempo di passaggio, non la stagione. La cornice attorno a entrambi: {lat}, con una durata del giorno fra {minDay} e {maxDay} ore nel corso dell’anno.",
+      "Un fine settimana è l’intervallo più breve su cui la stagione resta di fatto costante. A {lat} la luce del giorno a {city} oscilla di {swing} ore fra i due estremi dell’anno, ma su una singola coppia di giorni quella curva si muove appena: la differenza fra i due è meteo e basta.",
+      "Entrambi i giorni condividono la stessa impostazione stagionale. {city} si trova a {lat}, dove il giorno dura al massimo {maxDay} ore e al minimo {minDay}; attorno a {solsticeMonth} un fine settimana riceve la finestra di luce più ampia di tutto l’anno.",
+    ],
   },
   pt: {
     uv: [
@@ -565,6 +615,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "O tempo ao ar livre em {city} é limitado pela luz do dia antes de o ser pelo tempo. Em {lat}, o dia mais longo dura {maxDay} horas e o mais curto {minDay} — uma diferença de {swing} horas que se repete todos os anos, diga o que disser a previsão.",
       "O quadro em que assenta aqui qualquer plano é fixo: {city} fica em {lat}, pelo que a luz aproveitável vai de {minDay} horas no dia mais curto do ano a {maxDay} no mais longo. Por volta de {solsticeMonth} a janela é a mais ampla, e então decide a previsão, não o relógio.",
       "Em {lat}, a luz do dia em {city} oscila {swing} horas entre os dois extremos do ano — {minDay} num, {maxDay} no outro. É a parte de um plano ao ar livre que ninguém tem de prever; o resto é o tempo colocado por cima.",
+    ],
+    tomorrow: [
+      "Até onde amanhã sobe entre a noite e a tarde decide-o a altura do sol antes da massa de ar: em {lat}, o sol do meio-dia atinge {maxElev}° por volta de {solsticeMonth} e {eqElev}° nos equinócios. Um dia limpo no topo desse intervalo aquece muito mais do que um dia limpo na base.",
+      "A um dia de distância a previsão está no seu melhor; o que resta explicar é o enquadramento: {city} fica em {lat}, o dia dura entre {minDay} e {maxDay} horas e o sol do meio-dia fica-se por {maxElev}°. Estes três números fixam quanto calor um único dia consegue acumular aqui.",
+      "O tecto de amanhã é geométrico. Sobre {city} o sol não passa dos {maxElev}° e a luz dura entre {minDay} e {maxDay} horas conforme a altura do ano — o tempo decide onde o dia cai dentro desses limites, não os limites.",
+    ],
+    weekend: [
+      "Dois dias seguidos ocupam praticamente o mesmo ponto do ano, pelo que o que separa sábado de domingo em {city} é o tempo que passa e não a estação. O enquadramento de ambos: {lat}, com o dia a durar entre {minDay} e {maxDay} horas ao longo do ano.",
+      "Um fim de semana é o intervalo mais curto em que a estação se mantém praticamente constante. Em {lat}, a luz do dia em {city} oscila {swing} horas entre os dois extremos do ano, mas num único par de dias essa curva quase não se move — a diferença entre os dois é tempo, mais nada.",
+      "Os dois dias partilham o mesmo ajuste sazonal. {city} fica em {lat}, onde o dia dura no máximo {maxDay} horas e no mínimo {minDay}; por volta de {solsticeMonth} um fim de semana recebe a janela de luz mais ampla de todo o ano.",
     ],
   },
   nl: {
@@ -659,6 +719,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Het kader waarin elk plan hier past ligt vast: {city} ligt op {lat}, dus bruikbaar licht loopt van {minDay} uur op de kortste dag van het jaar tot {maxDay} op de langste. Rond {solsticeMonth} is het venster het breedst, en dan beslist de verwachting over de dag en niet de klok.",
       "Op {lat} schommelt het daglicht in {city} met {swing} uur tussen de twee uiteinden van het jaar — {minDay} aan de ene kant, {maxDay} aan de andere. Dat is het deel van een buitenplan dat niemand hoeft te voorspellen; de rest is het weer daaroverheen.",
     ],
+    tomorrow: [
+      "Hoe ver morgen tussen nacht en middag klimt, bepaalt de zonnestand eerder dan de luchtmassa: op {lat} bereikt de middagzon rond {solsticeMonth} {maxElev}° en op de equinoxen {eqElev}°. Een heldere dag boven in dat bereik warmt veel harder op dan een heldere dag onderin.",
+      "Eén dag vooruit is de horizon die een verwachting het best aankan; wat te verklaren blijft is het kader: {city} ligt op {lat}, de dag duurt tussen {minDay} en {maxDay} uur, en de middagzon komt hoogstens tot {maxElev}°. Die drie leggen vast hoeveel opwarming één dag hier kan oppikken.",
+      "Het plafond voor morgen is meetkundig. Boven {city} staat de zon hoogstens {maxElev}° hoog en duurt het daglicht tussen {minDay} en {maxDay} uur, afhankelijk van waar in het jaar morgen valt — het weer bepaalt waar binnen die grenzen de dag landt, niet de grenzen zelf.",
+    ],
+    weekend: [
+      "Twee dagen naast elkaar liggen vrijwel op hetzelfde punt in het jaar, dus wat zaterdag van zondag scheidt is in {city} het passerende weer en niet het seizoen. Het kader om beide: {lat}, met daglicht tussen {minDay} en {maxDay} uur door het jaar heen.",
+      "Een weekend is de kortste spanne waarover het seizoen praktisch constant blijft. Op {lat} schommelt het daglicht in {city} {swing} uur tussen de twee uiteinden van het jaar, maar over één dagenpaar beweegt die curve nauwelijks — het verschil tussen beide is puur weer.",
+      "Beide dagen delen dezelfde seizoensinstelling. {city} ligt op {lat}, waar de dag op zijn langst {maxDay} uur duurt en op zijn kortst {minDay}; rond {solsticeMonth} krijgt een weekend het breedste lichtvenster van het hele jaar.",
+    ],
   },
   sv: {
     uv: [
@@ -751,6 +821,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Tid utomhus i {city} begränsas av dagsljuset innan den begränsas av vädret. På {lat} varar den längsta dagen {maxDay} timmar och den kortaste {minDay} — en skillnad på {swing} timmar som återkommer varje år, vad prognosen än säger.",
       "Ramen som varje plan här ryms i ligger fast: {city} ligger på {lat}, så användbart ljus sträcker sig från {minDay} timmar på årets kortaste dag till {maxDay} på den längsta. Kring {solsticeMonth} är fönstret som bredast, och då är det prognosen och inte klockan som avgör dagen.",
       "På {lat} pendlar dagsljuset i {city} {swing} timmar mellan årets två ändar — {minDay} i den ena, {maxDay} i den andra. Det är den del av en utomhusplan som ingen behöver förutsäga; allt annat är vädret ovanpå.",
+    ],
+    tomorrow: [
+      "Hur högt imorgon klättrar mellan natt och eftermiddag avgörs av solhöjden före luftmassan: på {lat} når middagssolen {maxElev}° kring {solsticeMonth} och {eqElev}° vid dagjämningarna. En klar dag i den övre delen av det intervallet värms upp betydligt mer än en klar dag i den nedre.",
+      "En dag fram är den horisont en prognos hanterar bäst; kvar att förklara är ramen: {city} ligger på {lat}, dagen varar mellan {minDay} och {maxDay} timmar och middagssolen stannar vid {maxElev}°. De tre storheterna avgör hur mycket värme en enda dag kan plocka upp här.",
+      "Taket för imorgon är geometriskt. Över {city} står solen som högst {maxElev}° och ljuset varar mellan {minDay} och {maxDay} timmar beroende på var på året morgondagen faller — vädret avgör var inom de gränserna dagen hamnar, inte gränserna själva.",
+    ],
+    weekend: [
+      "Två dagar bredvid varandra ligger i praktiken på samma punkt i året, så det som skiljer lördag från söndag i {city} är vädret som passerar, inte årstiden. Ramen kring båda: {lat}, med dagsljus mellan {minDay} och {maxDay} timmar under året.",
+      "En helg är det kortaste spann över vilket årstiden i praktiken är konstant. På {lat} pendlar dagsljuset i {city} {swing} timmar mellan årets två ändar, men över ett enda dygnspar rör sig den kurvan knappt — skillnaden mellan de två är rent väder.",
+      "Båda dagarna delar samma årstidsinställning. {city} ligger på {lat}, där dagen som längst är {maxDay} timmar och som kortast {minDay}; kring {solsticeMonth} får en helg det bredaste ljusfönstret på hela året.",
     ],
   },
   da: {
@@ -845,6 +925,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Rammen, som enhver plan her ligger inden for, er fast: {city} ligger på {lat}, så brugbart lys rækker fra {minDay} timer på årets korteste dag til {maxDay} på den længste. Omkring {solsticeMonth} er vinduet bredest, og så er det prognosen og ikke uret, der afgør dagen.",
       "På {lat} svinger dagslyset i {city} {swing} timer mellem årets to ender — {minDay} i den ene, {maxDay} i den anden. Det er den del af en udendørsplan, ingen behøver forudsige; alt andet er vejret ovenpå.",
     ],
+    tomorrow: [
+      "Hvor højt i morgen klatrer mellem nat og eftermiddag, afgøres af solhøjden før luftmassen: på {lat} når middagssolen {maxElev}° omkring {solsticeMonth} og {eqElev}° ved jævndøgn. En klar dag i den øvre del af det interval varmes betydeligt mere op end en klar dag i den nedre.",
+      "En dag frem er den horisont, en prognose håndterer bedst; tilbage at forklare er rammen: {city} ligger på {lat}, dagen varer mellem {minDay} og {maxDay} timer, og middagssolen stopper ved {maxElev}°. De tre størrelser afgør, hvor meget varme en enkelt dag kan samle op her.",
+      "Loftet for i morgen er geometrisk. Over {city} står solen højst {maxElev}° oppe, og lyset varer mellem {minDay} og {maxDay} timer afhængigt af, hvor på året morgendagen falder — vejret afgør, hvor inden for de grænser dagen lander, ikke grænserne selv.",
+    ],
+    weekend: [
+      "To dage ved siden af hinanden ligger praktisk talt på samme punkt i året, så det, der skiller lørdag fra søndag i {city}, er vejret, der passerer, ikke årstiden. Rammen om begge: {lat}, med dagslys mellem {minDay} og {maxDay} timer gennem året.",
+      "En weekend er det korteste spænd, hvor årstiden i praksis er konstant. På {lat} svinger dagslyset i {city} {swing} timer mellem årets to ender, men over et enkelt dagpar rykker den kurve sig næsten ikke — forskellen mellem de to er rent vejr.",
+      "Begge dage deler samme årstidsindstilling. {city} ligger på {lat}, hvor dagen er højst {maxDay} timer og mindst {minDay}; omkring {solsticeMonth} får en weekend det bredeste lysvindue på hele året.",
+    ],
   },
   nb: {
     uv: [
@@ -937,6 +1027,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Tid utendørs i {city} avgrenses av dagslyset før den avgrenses av været. På {lat} varer den lengste dagen {maxDay} timer og den korteste {minDay} — en forskjell på {swing} timer som gjentar seg hvert år, uansett hva varselet sier.",
       "Rammen enhver plan her ligger innenfor, er fast: {city} ligger på {lat}, så brukbart lys strekker seg fra {minDay} timer på årets korteste dag til {maxDay} på den lengste. Rundt {solsticeMonth} er vinduet bredest, og da er det varselet og ikke klokka som avgjør dagen.",
       "På {lat} svinger dagslyset i {city} {swing} timer mellom årets to ender — {minDay} i den ene, {maxDay} i den andre. Det er den delen av en utendørsplan ingen trenger å forutsi; alt annet er været lagt oppå.",
+    ],
+    tomorrow: [
+      "Hvor høyt i morgen klatrer mellom natt og ettermiddag, avgjøres av solhøyden før luftmassen: på {lat} når middagssola {maxElev}° rundt {solsticeMonth} og {eqElev}° ved jevndøgn. En klar dag øverst i det intervallet varmes langt mer opp enn en klar dag nederst.",
+      "Én dag fram er horisonten en varsling håndterer best; igjen å forklare er rammen: {city} ligger på {lat}, dagen varer mellom {minDay} og {maxDay} timer, og middagssola stopper på {maxElev}°. De tre størrelsene avgjør hvor mye varme én enkelt dag kan plukke opp her.",
+      "Taket for i morgen er geometrisk. Over {city} står sola høyst {maxElev}° oppe, og lyset varer mellom {minDay} og {maxDay} timer avhengig av hvor på året morgendagen faller — været avgjør hvor innenfor de grensene dagen lander, ikke grensene selv.",
+    ],
+    weekend: [
+      "To dager ved siden av hverandre ligger praktisk talt på samme punkt i året, så det som skiller lørdag fra søndag i {city}, er været som passerer, ikke årstiden. Rammen rundt begge: {lat}, med dagslys mellom {minDay} og {maxDay} timer gjennom året.",
+      "En helg er det korteste spennet der årstiden i praksis er konstant. På {lat} svinger dagslyset i {city} {swing} timer mellom årets to ender, men over ett enkelt dagpar rører den kurven seg knapt — forskjellen mellom de to er rent vær.",
+      "Begge dagene deler samme årstidsinnstilling. {city} ligger på {lat}, der dagen er høyst {maxDay} timer og minst {minDay}; rundt {solsticeMonth} får en helg det bredeste lysvinduet i hele året.",
     ],
   },
   is: {
@@ -1031,6 +1131,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Ramminn sem hver áætlun hér rúmast innan er fastur: {city} liggur á {lat}, svo nýtanleg birta nær frá {minDay} klukkustundum á stysta degi ársins upp í {maxDay} á þeim lengsta. Um {solsticeMonth} er glugginn breiðastur, og þá ræður spáin deginum en ekki klukkan.",
       "Á {lat} sveiflast dagsbirtan í {city} um {swing} klukkustundir milli endanna tveggja á árinu — {minDay} við annan, {maxDay} við hinn. Það er sá hluti útivistaráætlunar sem enginn þarf að spá fyrir um; allt annað er veðrið ofan á.",
     ],
+    tomorrow: [
+      "Hversu hátt morgundagurinn klífur milli nætur og síðdegis ræðst af sólarhæðinni á undan loftmassanum: á {lat} nær hádegissólin {maxElev}° um {solsticeMonth} og {eqElev}° við jafndægur. Heiður dagur efst í því bili hitnar mun meira en heiður dagur neðst.",
+      "Einn dag fram í tímann er sá sjóndeildarhringur sem spá ræður best við; eftir stendur að útskýra rammann: {city} liggur á {lat}, dagurinn varir milli {minDay} og {maxDay} klukkustunda og hádegissólin stöðvast við {maxElev}°. Þessar þrjár stærðir ákveða hversu mikinn hita einn dagur getur safnað hér.",
+      "Þakið á morgundeginum er rúmfræðilegt. Yfir {city} stendur sólin hæst í {maxElev}° og birtan varir milli {minDay} og {maxDay} klukkustunda eftir því hvar á árinu morgundagurinn lendir — veðrið ræður hvar innan þeirra marka dagurinn lendir, ekki mörkunum sjálfum.",
+    ],
+    weekend: [
+      "Tveir dagar hlið við hlið liggja nánast á sama stað í árinu, svo það sem skilur laugardag frá sunnudegi í {city} er veðrið sem fer hjá, ekki árstíðin. Ramminn um báða: {lat}, með dagsbirtu á bilinu {minDay} til {maxDay} klukkustundir yfir árið.",
+      "Helgi er stysta bilið sem árstíðin helst nánast óbreytt yfir. Á {lat} sveiflast dagsbirtan í {city} um {swing} klukkustundir milli endanna tveggja á árinu, en yfir eitt dagapar hreyfist sú kúrfa varla — munurinn á dögunum tveimur er hreint veður.",
+      "Báðir dagarnir deila sömu árstíðastillingu. {city} liggur á {lat}, þar sem dagurinn er lengstur {maxDay} klukkustundir og stystur {minDay}; um {solsticeMonth} fær helgi breiðasta birtuglugga ársins.",
+    ],
   },
   fi: {
     uv: [
@@ -1123,6 +1233,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Ulkoiluaikaa kaupungissa {city} rajaa päivänvalo ennen kuin sitä rajaa sää. Leveysasteella {lat} pisin päivä kestää {maxDay} tuntia ja lyhin {minDay} — {swing} tunnin ero, joka toistuu joka vuosi, sanoi ennuste mitä tahansa.",
       "Kehys, johon jokainen suunnitelma täällä mahtuu, on kiinteä: {city} sijaitsee leveysasteella {lat}, joten käyttökelpoinen valo ulottuu {minDay} tunnista vuoden lyhimpänä päivänä {maxDay} tuntiin pisimpänä. {solsticeMonth} tienoilla ikkuna on leveimmillään, ja silloin päivän ratkaisee ennuste eikä kello.",
       "Leveysasteella {lat} päivänvalo kaupungissa {city} heilahtaa {swing} tuntia vuoden kahden ääripään välillä — {minDay} toisessa, {maxDay} toisessa. Se on se osa ulkoilusuunnitelmaa, jota kenenkään ei tarvitse ennustaa; kaikki muu on sään päälle asettuvaa.",
+    ],
+    tomorrow: [
+      "Kuinka korkealle huominen kiipeää yön ja iltapäivän välillä, ratkaisee auringon korkeus ennen ilmamassaa: leveysasteella {lat} keskipäivän aurinko yltää {maxElev} asteeseen {solsticeMonth} tienoilla ja {eqElev} asteeseen päiväntasauksissa. Selkeä päivä tuon vaihteluvälin yläpäässä lämpenee paljon voimakkaammin kuin selkeä päivä alapäässä.",
+      "Vuorokausi eteenpäin on se ennustejänne, jonka malli hallitsee parhaiten; selitettäväksi jää siis kehys: {city} sijaitsee leveysasteella {lat}, päivä kestää {minDay}–{maxDay} tuntia ja keskipäivän aurinko pysähtyy {maxElev} asteeseen. Nämä kolme määräävät, kuinka paljon lämpöä yksi päivä voi täällä kerätä.",
+      "Huomisen katto on geometrinen. Kaupungin {city} yllä aurinko on korkeimmillaan {maxElev} astetta ja valoa riittää {minDay}–{maxDay} tuntia sen mukaan, mihin kohtaan vuotta huominen osuu — sää ratkaisee, mihin noiden rajojen sisällä päivä asettuu, ei rajoja itseään.",
+    ],
+    weekend: [
+      "Kaksi peräkkäistä päivää ovat käytännössä samassa kohdassa vuotta, joten lauantain ja sunnuntain erottaa kaupungissa {city} ohi kulkeva sää eikä vuodenaika. Kehys molempien ympärillä: {lat}, päivänvaloa {minDay}–{maxDay} tuntia vuoden mittaan.",
+      "Viikonloppu on lyhin jakso, jonka yli vuodenaika pysyy käytännössä vakiona. Leveysasteella {lat} päivänvalo kaupungissa {city} heilahtaa {swing} tuntia vuoden kahden ääripään välillä, mutta yhden päiväparin yli tuo käyrä tuskin liikkuu — ero näiden kahden välillä on pelkkää säätä.",
+      "Molemmat päivät jakavat saman vuodenaika-asetuksen. {city} sijaitsee leveysasteella {lat}, jossa päivä on pisimmillään {maxDay} tuntia ja lyhimmillään {minDay}; {solsticeMonth} tienoilla viikonloppu saa koko vuoden leveimmän valoikkunan.",
     ],
   },
   et: {
@@ -1217,6 +1337,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Raam, millesse iga plaan siin mahub, on paigas: {city} asub laiuskraadil {lat}, nii et kasutatav valgus ulatub {minDay} tunnist aasta lühimal päeval {maxDay} tunnini pikimal. {solsticeMonth} paiku on aken kõige laiem ja siis otsustab päeva prognoos, mitte kell.",
       "Laiuskraadil {lat} kõigub päevavalgus linnas {city} {swing} tunni võrra aasta kahe otsa vahel — {minDay} ühes, {maxDay} teises. See on välisplaani see osa, mida kellelgi pole vaja ennustada; kõik muu on selle peale laotud ilm.",
     ],
+    tomorrow: [
+      "Kui kõrgele homne öö ja pärastlõuna vahel ronib, otsustab päikese kõrgus enne õhumassi: laiuskraadil {lat} ulatub keskpäevane päike {solsticeMonth} paiku {maxElev} kraadini ja võrdpäevsustel {eqElev} kraadini. Selge päev selle vahemiku ülaservas soojeneb palju tugevamalt kui selge päev alaservas.",
+      "Üks päev ette on see ennustushorisont, millega mudel kõige paremini toime tuleb; seletada jääb seega raam: {city} asub laiuskraadil {lat}, päev kestab {minDay} kuni {maxDay} tundi ja keskpäevane päike peatub {maxElev} kraadi juures. Need kolm suurust määravad, kui palju soojust suudab siin koguda üksainus päev.",
+      "Homse lagi on geomeetriline. Linna {city} kohal on päike kõige kõrgemal {maxElev} kraadi ja valgust jagub {minDay} kuni {maxDay} tunniks, sõltuvalt sellest, kuhu aastas homne langeb — ilm otsustab, kuhu nende piiride sees päev satub, mitte piire endid.",
+    ],
+    weekend: [
+      "Kaks kõrvuti päeva asuvad praktiliselt aasta samas punktis, nii et laupäeva ja pühapäeva eristab linnas {city} mööduv ilm, mitte aastaaeg. Raam mõlema ümber: {lat}, päevavalgust {minDay} kuni {maxDay} tundi aasta jooksul.",
+      "Nädalavahetus on lühim lõik, mille peal aastaaeg jääb praktiliselt muutumatuks. Laiuskraadil {lat} kõigub päevavalgus linnas {city} {swing} tunni võrra aasta kahe otsa vahel, kuid ühe päevapaari peal see kõver vaevu liigub — erinevus nende kahe vahel on puhas ilm.",
+      "Mõlemad päevad jagavad sama aastaaja seadistust. {city} asub laiuskraadil {lat}, kus päev on pikimalt {maxDay} ja lühimalt {minDay} tundi; {solsticeMonth} paiku saab nädalavahetus aasta laiema valgusakna.",
+    ],
   },
   pl: {
     uv: [
@@ -1309,6 +1439,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Czas spędzony na zewnątrz ogranicza w mieście {city} najpierw światło dnia, a dopiero potem pogoda. Na {lat} najdłuższy dzień trwa {maxDay} godzin, a najkrótszy {minDay} — różnica {swing} godzin, która powtarza się co roku, cokolwiek mówi prognoza.",
       "Rama, w której mieści się tu każdy plan, jest stała: {city} leży na {lat}, więc użyteczne światło sięga od {minDay} godzin w najkrótszym dniu roku do {maxDay} w najdłuższym. W okolicach {solsticeMonth} okno jest najszersze i wtedy o dniu decyduje prognoza, a nie zegar.",
       "Na {lat} światło dnia w mieście {city} waha się o {swing} godzin między dwoma końcami roku — {minDay} na jednym, {maxDay} na drugim. To ta część planu na zewnątrz, której nikt nie musi przewidywać; reszta to pogoda położona na wierzchu.",
+    ],
+    tomorrow: [
+      "Jak wysoko jutro wejdzie między nocą a popołudniem, decyduje wysokość słońca, zanim zdecyduje o tym masa powietrza: na {lat} południowe słońce sięga {maxElev}° w okolicach {solsticeMonth} i {eqElev}° w równonoce. Pogodny dzień w górnej części tego zakresu nagrzewa się o wiele mocniej niż pogodny dzień w dolnej.",
+      "Jeden dzień naprzód to horyzont, z którym prognoza radzi sobie najlepiej; do wyjaśnienia zostaje więc rama: {city} leży na {lat}, dzień trwa od {minDay} do {maxDay} godzin, a południowe słońce zatrzymuje się na {maxElev}°. Te trzy wielkości ustalają, ile ciepła może tu zebrać pojedynczy dzień.",
+      "Pułap jutrzejszego dnia jest geometryczny. Nad miastem {city} słońce nie przekracza {maxElev}°, a światło trwa od {minDay} do {maxDay} godzin zależnie od pory roku — pogoda decyduje, gdzie w tych granicach wyląduje dzień, a nie o samych granicach.",
+    ],
+    weekend: [
+      "Dwa dni obok siebie znajdują się praktycznie w tym samym punkcie roku, więc to, co dzieli sobotę od niedzieli w mieście {city}, to przechodząca pogoda, a nie pora roku. Rama wokół obu: {lat}, ze światłem dnia od {minDay} do {maxDay} godzin w ciągu roku.",
+      "Weekend to najkrótszy odcinek, na którym pora roku pozostaje praktycznie stała. Na {lat} światło dnia w mieście {city} waha się o {swing} godzin między dwoma końcami roku, ale na jednej parze dni ta krzywa ledwie drgnie — różnica między nimi to czysta pogoda.",
+      "Oba dni mają to samo ustawienie sezonowe. {city} leży na {lat}, gdzie dzień trwa najwyżej {maxDay} godzin, a najkrócej {minDay}; w okolicach {solsticeMonth} weekend dostaje najszersze okno światła w całym roku.",
     ],
   },
   cs: {
@@ -1403,6 +1543,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Rámec, do kterého se tu vejde každý plán, je pevný: {city} leží na {lat}, využitelné světlo tedy sahá od {minDay} hodin v nejkratším dni roku po {maxDay} v nejdelším. Kolem {solsticeMonth} je okno nejširší a tehdy o dni rozhoduje předpověď, ne hodiny.",
       "Na {lat} kolísá denní světlo ve městě {city} o {swing} hodin mezi oběma konci roku — {minDay} na jednom, {maxDay} na druhém. To je ta část plánu venku, kterou nikdo nemusí předpovídat; zbytek je počasí položené navrch.",
     ],
+    tomorrow: [
+      "Jak vysoko zítřek vystoupá mezi nocí a odpolednem, rozhoduje výška slunce dřív než vzduchová hmota: na {lat} polední slunce dosahuje {maxElev}° kolem {solsticeMonth} a {eqElev}° o rovnodennostech. Jasný den v horní části tohoto rozpětí se prohřeje mnohem víc než jasný den ve spodní.",
+      "Jeden den dopředu je horizont, který předpověď zvládá nejlépe; k vysvětlení tak zbývá rámec: {city} leží na {lat}, den trvá mezi {minDay} a {maxDay} hodinami a polední slunce se zastaví na {maxElev}°. Tyto tři veličiny určují, kolik tepla tu jediný den nabere.",
+      "Strop zítřka je geometrický. Nad městem {city} slunce nepřekročí {maxElev}° a světlo trvá mezi {minDay} a {maxDay} hodinami podle ročního období — počasí rozhoduje, kam v těchto mezích den dopadne, ne o mezích samotných.",
+    ],
+    weekend: [
+      "Dva dny vedle sebe leží prakticky ve stejném bodě roku, takže co ve městě {city} odděluje sobotu od neděle, je procházející počasí, ne roční doba. Rámec kolem obou: {lat}, se světlem mezi {minDay} a {maxDay} hodinami během roku.",
+      "Víkend je nejkratší úsek, na kterém zůstává roční doba prakticky konstantní. Na {lat} kolísá denní světlo ve městě {city} o {swing} hodin mezi oběma konci roku, ale na jediné dvojici dnů se ta křivka sotva pohne — rozdíl mezi nimi je čisté počasí.",
+      "Oba dny sdílejí stejné sezónní nastavení. {city} leží na {lat}, kde den trvá nejvýš {maxDay} hodin a nejméně {minDay}; kolem {solsticeMonth} dostane víkend nejširší světelné okno celého roku.",
+    ],
   },
   sk: {
     uv: [
@@ -1495,6 +1645,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Čas vonku obmedzuje v meste {city} najprv denné svetlo a až potom počasie. Na {lat} trvá najdlhší deň {maxDay} hodín a najkratší {minDay} — rozdiel {swing} hodín, ktorý sa opakuje každý rok, nech predpoveď hovorí čokoľvek.",
       "Rámec, do ktorého sa tu zmestí každý plán, je pevný: {city} leží na {lat}, využiteľné svetlo teda siaha od {minDay} hodín v najkratší deň roka po {maxDay} v najdlhší. Okolo {solsticeMonth} je okno najširšie a vtedy o dni rozhoduje predpoveď, nie hodiny.",
       "Na {lat} kolíše denné svetlo v meste {city} o {swing} hodín medzi oboma koncami roka — {minDay} na jednom, {maxDay} na druhom. To je tá časť plánu vonku, ktorú nikto nemusí predpovedať; zvyšok je počasie položené navrch.",
+    ],
+    tomorrow: [
+      "Ako vysoko zajtrajšok vystúpi medzi nocou a popoludním, rozhoduje výška slnka skôr než vzduchová hmota: na {lat} poludňajšie slnko dosahuje {maxElev}° okolo {solsticeMonth} a {eqElev}° pri rovnodennostiach. Jasný deň v hornej časti tohto rozpätia sa prehreje oveľa viac než jasný deň v spodnej.",
+      "Jeden deň dopredu je horizont, ktorý predpoveď zvláda najlepšie; na vysvetlenie tak zostáva rámec: {city} leží na {lat}, deň trvá medzi {minDay} a {maxDay} hodinami a poludňajšie slnko sa zastaví na {maxElev}°. Tieto tri veličiny určujú, koľko tepla tu jediný deň nazbiera.",
+      "Strop zajtrajška je geometrický. Nad mestom {city} slnko neprekročí {maxElev}° a svetlo trvá medzi {minDay} a {maxDay} hodinami podľa ročného obdobia — počasie rozhoduje, kam v týchto medziach deň dopadne, nie o medziach samotných.",
+    ],
+    weekend: [
+      "Dva dni vedľa seba ležia prakticky v tom istom bode roka, takže to, čo v meste {city} oddeľuje sobotu od nedele, je prechádzajúce počasie, nie ročné obdobie. Rámec okolo oboch: {lat}, so svetlom medzi {minDay} a {maxDay} hodinami počas roka.",
+      "Víkend je najkratší úsek, na ktorom zostáva ročné obdobie prakticky konštantné. Na {lat} kolíše denné svetlo v meste {city} o {swing} hodín medzi oboma koncami roka, ale na jedinej dvojici dní sa tá krivka sotva pohne — rozdiel medzi nimi je čisté počasie.",
+      "Oba dni zdieľajú rovnaké sezónne nastavenie. {city} leží na {lat}, kde deň trvá najviac {maxDay} hodín a najmenej {minDay}; okolo {solsticeMonth} dostane víkend najširšie svetelné okno celého roka.",
     ],
   },
   sl: {
@@ -1589,6 +1749,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Okvir, v katerega se tu umesti vsak načrt, je stalen: {city} leži na {lat}, uporabna svetloba torej sega od {minDay} ur na najkrajši dan v letu do {maxDay} na najdaljši. Okoli {solsticeMonth} je okno najširše in takrat o dnevu odloča napoved, ne ura.",
       "Na {lat} dnevna svetloba v mestu {city} niha za {swing} ur med obema koncema leta — {minDay} na enem, {maxDay} na drugem. To je tisti del načrta na prostem, ki ga nikomur ni treba napovedovati; vse drugo je vreme, položeno vrh tega.",
     ],
+    tomorrow: [
+      "Kako visoko se jutri povzpne med nočjo in popoldnevom, odloča višina sonca prej kot zračna masa: na {lat} opoldansko sonce doseže {maxElev}° okoli {solsticeMonth} in {eqElev}° ob enakonočjih. Jasen dan v zgornjem delu tega razpona se ogreje veliko močneje kot jasen dan v spodnjem.",
+      "En dan naprej je obzorje, ki ga napoved obvlada najbolje; pojasniti ostane torej okvir: {city} leži na {lat}, dan traja med {minDay} in {maxDay} urami, opoldansko sonce pa se ustavi pri {maxElev}°. Te tri količine določajo, koliko toplote lahko tu nabere en sam dan.",
+      "Strop jutrišnjega dne je geometrijski. Nad mestom {city} sonce ne preseže {maxElev}°, svetloba pa traja med {minDay} in {maxDay} urami glede na letni čas — vreme odloča, kam znotraj teh meja pade dan, ne pa o mejah samih.",
+    ],
+    weekend: [
+      "Dva dneva drug ob drugem sta praktično na isti točki leta, zato je tisto, kar v mestu {city} loči soboto od nedelje, mimoidoče vreme in ne letni čas. Okvir okoli obeh: {lat}, s svetlobo med {minDay} in {maxDay} urami čez leto.",
+      "Konec tedna je najkrajši razpon, na katerem letni čas ostane praktično nespremenjen. Na {lat} dnevna svetloba v mestu {city} niha za {swing} ur med obema koncema leta, a čez en sam par dni se ta krivulja komaj premakne — razlika med njima je čisto vreme.",
+      "Oba dneva si delita isto sezonsko nastavitev. {city} leži na {lat}, kjer dan traja največ {maxDay} ur in najmanj {minDay}; okoli {solsticeMonth} dobi konec tedna najširše okno svetlobe v vsem letu.",
+    ],
   },
   hr: {
     uv: [
@@ -1681,6 +1851,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Vrijeme provedeno vani u gradu {city} ograničava dnevno svjetlo prije nego vremenske prilike. Na {lat} najduži dan traje {maxDay} sati, a najkraći {minDay} — razlika od {swing} sati koja se ponavlja svake godine, što god prognoza govorila.",
       "Okvir u koji ovdje ulazi svaki plan je čvrst: {city} leži na {lat}, pa upotrebljivo svjetlo seže od {minDay} sati najkraćeg dana u godini do {maxDay} najdužeg. Oko {solsticeMonth} je prozor najširi i tada o danu odlučuje prognoza, a ne sat.",
       "Na {lat} dnevno svjetlo u gradu {city} koleba za {swing} sati između dva kraja godine — {minDay} na jednom, {maxDay} na drugom. To je onaj dio plana na otvorenom koji nitko ne mora predviđati; sve ostalo je vrijeme položeno na to.",
+    ],
+    tomorrow: [
+      "Koliko se sutra popne između noći i poslijepodneva, odlučuje visina sunca prije nego zračna masa: na {lat} podnevno sunce doseže {maxElev}° oko {solsticeMonth} i {eqElev}° o ravnodnevnicama. Vedar dan u gornjem dijelu tog raspona zagrije se mnogo jače nego vedar dan u donjem.",
+      "Jedan dan unaprijed je horizont s kojim prognoza izlazi najbolje na kraj; za objasniti ostaje okvir: {city} leži na {lat}, dan traje između {minDay} i {maxDay} sati, a podnevno sunce staje na {maxElev}°. Te tri veličine određuju koliko topline ovdje može pokupiti jedan jedini dan.",
+      "Strop sutrašnjeg dana je geometrijski. Nad gradom {city} sunce ne prelazi {maxElev}°, a svjetlo traje između {minDay} i {maxDay} sati ovisno o dobu godine — vrijeme odlučuje gdje unutar tih granica dan pada, a ne o samim granicama.",
+    ],
+    weekend: [
+      "Dva dana jedan uz drugi nalaze se praktički u istoj točki godine, pa je ono što u gradu {city} razdvaja subotu od nedjelje prolazno vrijeme, a ne godišnje doba. Okvir oko oba: {lat}, sa svjetlom između {minDay} i {maxDay} sati tijekom godine.",
+      "Vikend je najkraći raspon na kojem godišnje doba ostaje praktički nepromijenjeno. Na {lat} dnevno svjetlo u gradu {city} koleba za {swing} sati između dva kraja godine, ali na jednom paru dana ta se krivulja jedva pomakne — razlika između njih je čisto vrijeme.",
+      "Oba dana dijele istu sezonsku postavku. {city} leži na {lat}, gdje dan traje najviše {maxDay} sati i najmanje {minDay}; oko {solsticeMonth} vikend dobiva najširi prozor svjetla u cijeloj godini.",
     ],
   },
   bg: {
@@ -1775,6 +1955,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Рамката, в която тук се вписва всеки план, е постоянна: {city} се намира на {lat}, така че полезната светлина стига от {minDay} часа в най-краткия ден на годината до {maxDay} в най-дългия. Около {solsticeMonth} прозорецът е най-широк и тогава за деня решава прогнозата, а не часовникът.",
       "На {lat} дневната светлина в {city} се колебае с {swing} часа между двата края на годината — {minDay} в единия, {maxDay} в другия. Това е онази част от плана навън, която никой не трябва да предсказва; останалото е времето, положено отгоре.",
     ],
+    tomorrow: [
+      "Докъде ще се качи утре между нощта и следобеда, решава височината на слънцето преди въздушната маса: на {lat} обедното слънце достига {maxElev}° около {solsticeMonth} и {eqElev}° при равноденствията. Ясен ден в горния край на този диапазон се нагрява много по-силно от ясен ден в долния.",
+      "Един ден напред е хоризонтът, с който прогнозата се справя най-добре; за обясняване остава рамката: {city} се намира на {lat}, денят трае между {minDay} и {maxDay} часа, а обедното слънце спира на {maxElev}°. Тези три величини определят колко топлина може да събере тук един-единствен ден.",
+      "Таванът на утрешния ден е геометричен. Над {city} слънцето не надхвърля {maxElev}°, а светлината трае между {minDay} и {maxDay} часа според сезона — времето решава къде в тези граници пада денят, а не самите граници.",
+    ],
+    weekend: [
+      "Два съседни дни се намират практически в една и съща точка от годината, така че онова, което разделя съботата от неделята в {city}, е преминаващото време, а не сезонът. Рамката около двата: {lat}, със светлина между {minDay} и {maxDay} часа през годината.",
+      "Уикендът е най-краткият отрязък, на който сезонът остава практически постоянен. На {lat} дневната светлина в {city} се колебае с {swing} часа между двата края на годината, но върху една двойка дни тази крива едва помръдва — разликата между тях е чисто време.",
+      "И двата дни споделят една и съща сезонна настройка. {city} се намира на {lat}, където денят трае най-много {maxDay} часа и най-малко {minDay}; около {solsticeMonth} уикендът получава най-широкия светлинен прозорец за цялата година.",
+    ],
   },
   ru: {
     uv: [
@@ -1867,6 +2057,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Время на улице в городе {city} ограничивает сначала дневной свет и лишь затем погода. На {lat} самый длинный день длится {maxDay} часов, а самый короткий {minDay} — разница в {swing} часов, повторяющаяся каждый год, что бы ни говорил прогноз.",
       "Рамка, в которую здесь укладывается любой план, постоянна: {city} находится на {lat}, поэтому полезный свет тянется от {minDay} часов в самый короткий день года до {maxDay} в самый длинный. Около {solsticeMonth} окно шире всего, и тогда день решает прогноз, а не часы.",
       "На {lat} дневной свет в городе {city} колеблется на {swing} часов между двумя концами года — {minDay} на одном, {maxDay} на другом. Это та часть плана на открытом воздухе, которую никому не нужно предсказывать; всё остальное — погода поверх неё.",
+    ],
+    tomorrow: [
+      "Насколько высоко завтра поднимется между ночью и днём, решает высота солнца раньше, чем воздушная масса: на {lat} полуденное солнце достигает {maxElev}° около {solsticeMonth} и {eqElev}° в равноденствия. Ясный день в верхней части этого диапазона прогревается куда сильнее ясного дня в нижней.",
+      "На сутки вперёд прогноз работает лучше всего; объяснять остаётся рамку: {city} находится на {lat}, день длится от {minDay} до {maxDay} часов, а полуденное солнце останавливается на {maxElev}°. Эти три величины задают, сколько тепла способен набрать здесь один день.",
+      "Потолок завтрашнего дня — геометрический. Над городом {city} солнце не поднимается выше {maxElev}°, а свет длится от {minDay} до {maxDay} часов в зависимости от времени года: погода решает, куда внутри этих границ ляжет день, но не сами границы.",
+    ],
+    weekend: [
+      "Два соседних дня находятся практически в одной точке года, поэтому субботу от воскресенья в городе {city} отделяет проходящая погода, а не сезон. Рамка вокруг обоих: {lat}, со светлым временем от {minDay} до {maxDay} часов в течение года.",
+      "Выходные — самый короткий отрезок, на котором сезон остаётся практически неизменным. На {lat} дневной свет в городе {city} колеблется на {swing} часов между двумя концами года, но на одной паре дней эта кривая почти не сдвигается: разница между ними — чистая погода.",
+      "Оба дня разделяют одну сезонную настройку. {city} находится на {lat}, где день длится самое большее {maxDay} часов и самое меньшее {minDay}; около {solsticeMonth} выходные получают самое широкое световое окно за весь год.",
     ],
   },
   uk: {
@@ -1961,6 +2161,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Рамка, у яку тут вкладається будь-який план, стала: {city} розташоване на {lat}, тож корисне світло тягнеться від {minDay} годин у найкоротший день року до {maxDay} у найдовший. Близько {solsticeMonth} вікно найширше, і тоді про день вирішує прогноз, а не годинник.",
       "На {lat} денне світло в місті {city} коливається на {swing} годин між двома кінцями року — {minDay} на одному, {maxDay} на другому. Це та частина плану надворі, яку нікому не треба передбачати; усе решта — погода, покладена зверху.",
     ],
+    tomorrow: [
+      "Наскільки високо завтра підніметься між ніччю і другою половиною дня, вирішує висота сонця раніше, ніж повітряна маса: на {lat} полуденне сонце сягає {maxElev}° близько {solsticeMonth} і {eqElev}° у рівнодення. Ясний день у верхній частині цього діапазону прогрівається значно сильніше за ясний день у нижній.",
+      "На добу вперед прогноз працює найкраще; пояснити лишається рамку: {city} розташоване на {lat}, день триває від {minDay} до {maxDay} годин, а полуденне сонце зупиняється на {maxElev}°. Ці три величини задають, скільки тепла здатен набрати тут один день.",
+      "Стеля завтрашнього дня — геометрична. Над містом {city} сонце не піднімається вище {maxElev}°, а світло триває від {minDay} до {maxDay} годин залежно від пори року: погода вирішує, куди в цих межах ляже день, але не самі межі.",
+    ],
+    weekend: [
+      "Два сусідні дні перебувають практично в одній точці року, тож суботу від неділі в місті {city} відділяє погода, що проходить, а не сезон. Рамка навколо обох: {lat}, зі світлим часом від {minDay} до {maxDay} годин упродовж року.",
+      "Вихідні — найкоротший відрізок, на якому сезон лишається практично незмінним. На {lat} денне світло в місті {city} коливається на {swing} годин між двома кінцями року, але на одній парі днів ця крива майже не зсувається: різниця між ними — чиста погода.",
+      "Обидва дні поділяють одне сезонне налаштування. {city} розташоване на {lat}, де день триває щонайбільше {maxDay} годин і щонайменше {minDay}; близько {solsticeMonth} вихідні отримують найширше світлове вікно за весь рік.",
+    ],
   },
   ro: {
     uv: [
@@ -2053,6 +2263,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Timpul petrecut afară la {city} este limitat de lumina zilei înainte de a fi limitat de vreme. La {lat}, cea mai lungă zi ține {maxDay} ore, iar cea mai scurtă {minDay} — o diferență de {swing} ore care se repetă în fiecare an, orice ar spune prognoza.",
       "Cadrul în care intră aici orice plan este fix: {city} se află la {lat}, așa că lumina utilizabilă merge de la {minDay} ore în cea mai scurtă zi a anului la {maxDay} în cea mai lungă. În jurul lunii {solsticeMonth} fereastra este cea mai largă, iar atunci decide prognoza, nu ceasul.",
       "La {lat}, lumina zilei la {city} oscilează cu {swing} ore între cele două capete ale anului — {minDay} la unul, {maxDay} la celălalt. Aceasta este partea unui plan în aer liber pe care nimeni nu trebuie s-o prezică; restul este vremea așezată deasupra.",
+    ],
+    tomorrow: [
+      "Cât de sus urcă mâine între noapte și după-amiază decide înălțimea soarelui înaintea masei de aer: la {lat}, soarele de amiază ajunge la {maxElev}° în jurul lunii {solsticeMonth} și la {eqElev}° la echinocții. O zi senină în partea de sus a acestui interval încălzește mult mai puternic decât una senină în partea de jos.",
+      "La o zi distanță prognoza este la cel mai bun nivel al ei; ce rămâne de explicat este cadrul: {city} se află la {lat}, ziua ține între {minDay} și {maxDay} ore, iar soarele de amiază se oprește la {maxElev}°. Aceste trei cifre stabilesc câtă căldură poate aduna aici o singură zi.",
+      "Plafonul zilei de mâine este geometric. Deasupra orașului {city} soarele nu trece de {maxElev}°, iar lumina ține între {minDay} și {maxDay} ore, după momentul din an — vremea decide unde cade ziua în interiorul acestor limite, nu limitele însele.",
+    ],
+    weekend: [
+      "Două zile alăturate se află practic în același punct al anului, așa că ceea ce desparte sâmbăta de duminică la {city} este vremea care trece, nu anotimpul. Cadrul pentru amândouă: {lat}, cu ziua durând între {minDay} și {maxDay} ore de-a lungul anului.",
+      "Un weekend este cel mai scurt interval pe care anotimpul rămâne practic constant. La {lat}, lumina zilei la {city} oscilează cu {swing} ore între cele două capete ale anului, dar pe o singură pereche de zile această curbă abia se mișcă — diferența dintre cele două este vreme, atât.",
+      "Ambele zile împart aceeași setare sezonieră. {city} se află la {lat}, unde ziua ține cel mult {maxDay} ore și cel puțin {minDay}; în jurul lunii {solsticeMonth} un weekend primește cea mai largă fereastră de lumină din tot anul.",
     ],
   },
   el: {
@@ -2147,6 +2367,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Το πλαίσιο μέσα στο οποίο χωράει εδώ κάθε σχέδιο είναι σταθερό: η {city} βρίσκεται στις {lat}, οπότε το αξιοποιήσιμο φως εκτείνεται από {minDay} ώρες τη μικρότερη ημέρα του έτους έως {maxDay} τη μεγαλύτερη. Γύρω στον {solsticeMonth} το παράθυρο είναι στο ευρύτερό του, και τότε την ημέρα την κρίνει η πρόγνωση, όχι το ρολόι.",
       "Στις {lat} το φως της ημέρας στην πόλη {city} ταλαντεύεται κατά {swing} ώρες ανάμεσα στα δύο άκρα του έτους — {minDay} στο ένα, {maxDay} στο άλλο. Αυτό είναι το κομμάτι ενός υπαίθριου σχεδίου που δεν χρειάζεται να προβλέψει κανείς· όλα τα υπόλοιπα είναι ο καιρός από πάνω.",
     ],
+    tomorrow: [
+      "Πόσο ψηλά θα ανέβει το αύριο ανάμεσα στη νύχτα και το απόγευμα το κρίνει το ύψος του ήλιου πριν από την αέρια μάζα: στις {lat} ο μεσημβρινός ήλιος φτάνει τις {maxElev}° γύρω στον {solsticeMonth} και τις {eqElev}° στις ισημερίες. Μια αίθρια μέρα στο πάνω άκρο αυτού του εύρους θερμαίνεται πολύ περισσότερο από μια αίθρια μέρα στο κάτω.",
+      "Μία μέρα μπροστά είναι ο ορίζοντας που μια πρόγνωση χειρίζεται καλύτερα· μένει λοιπόν να εξηγηθεί το πλαίσιο: η {city} βρίσκεται στις {lat}, η μέρα διαρκεί από {minDay} έως {maxDay} ώρες και ο μεσημβρινός ήλιος σταματά στις {maxElev}°. Αυτά τα τρία ορίζουν πόση θερμότητα μπορεί να μαζέψει εδώ μία μόνο μέρα.",
+      "Το ταβάνι του αύριο είναι γεωμετρικό. Πάνω από την {city} ο ήλιος φτάνει το πολύ τις {maxElev}° και το φως κρατά από {minDay} έως {maxDay} ώρες ανάλογα με το σημείο του έτους — ο καιρός κρίνει πού μέσα σε αυτά τα όρια θα πέσει η μέρα, όχι τα ίδια τα όρια.",
+    ],
+    weekend: [
+      "Δύο διαδοχικές μέρες βρίσκονται πρακτικά στο ίδιο σημείο του έτους, οπότε αυτό που χωρίζει το Σάββατο από την Κυριακή στην πόλη {city} είναι ο καιρός που περνά, όχι η εποχή. Το πλαίσιο γύρω και από τις δύο: {lat}, με φως ημέρας από {minDay} έως {maxDay} ώρες μέσα στη χρονιά.",
+      "Ένα σαββατοκύριακο είναι το συντομότερο διάστημα στο οποίο η εποχή παραμένει πρακτικά σταθερή. Στις {lat} το φως της ημέρας στην πόλη {city} ταλαντεύεται κατά {swing} ώρες ανάμεσα στα δύο άκρα του έτους, αλλά πάνω σε ένα μόνο ζεύγος ημερών η καμπύλη αυτή μετά βίας κινείται — η διαφορά ανάμεσά τους είναι καθαρά καιρός.",
+      "Και οι δύο μέρες μοιράζονται την ίδια εποχική ρύθμιση. Η {city} βρίσκεται στις {lat}, όπου η μέρα κρατά το πολύ {maxDay} ώρες και το λιγότερο {minDay}· γύρω στον {solsticeMonth} ένα σαββατοκύριακο παίρνει το πιο πλατύ παράθυρο φωτός όλης της χρονιάς.",
+    ],
   },
   ca: {
     uv: [
@@ -2239,6 +2469,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "El temps a l'aire lliure a {city} el limita la llum del dia abans que el temps meteorològic. A {lat} el dia més llarg dura {maxDay} hores i el més curt {minDay}: una diferència de {swing} hores que es repeteix cada any, digui el que digui la previsió.",
       "El marc en què encaixa aquí qualsevol pla és fix: {city} és a {lat}, de manera que la llum aprofitable va de {minDay} hores el dia més curt de l'any a {maxDay} el més llarg. Cap a {solsticeMonth} la finestra és la més ampla, i llavors decideix la previsió i no el rellotge.",
       "A {lat}, la llum del dia a {city} oscil·la {swing} hores entre els dos extrems de l'any: {minDay} en un, {maxDay} en l'altre. Aquesta és la part d'un pla a l'aire lliure que ningú no ha de predir; la resta és el temps posat a sobre.",
+    ],
+    tomorrow: [
+      "Fins on puja demà entre la nit i la tarda ho decideix l'altura del sol abans que la massa d'aire: a {lat} el sol del migdia arriba a {maxElev}° cap a {solsticeMonth} i a {eqElev}° als equinoccis. Un dia serè a la part alta d'aquest interval escalfa molt més que un dia serè a la part baixa.",
+      "A un dia vista la previsió està al seu millor moment; el que queda per explicar és el marc: {city} és a {lat}, el dia dura entre {minDay} i {maxDay} hores i el sol del migdia es queda a {maxElev}°. Aquestes tres xifres fixen quanta calor pot acumular aquí una sola jornada.",
+      "El sostre de demà és geomètric. Sobre {city} el sol no passa de {maxElev}° i la llum dura entre {minDay} i {maxDay} hores segons el moment de l'any: el temps decideix on cau el dia dins d'aquests límits, no els límits.",
+    ],
+    weekend: [
+      "Dos dies seguits ocupen pràcticament el mateix punt de l'any, així que el que separa el dissabte del diumenge a {city} és el temps que passa, no l'estació. El marc de tots dos: {lat}, amb una durada del dia d'entre {minDay} i {maxDay} hores al llarg de l'any.",
+      "Un cap de setmana és l'interval més curt en què l'estació es manté pràcticament constant. A {lat}, la llum del dia a {city} oscil·la {swing} hores entre els dos extrems de l'any, però en un sol parell de dies aquesta corba a penes es mou: la diferència entre tots dos és temps meteorològic i prou.",
+      "Els dos dies comparteixen el mateix ajust estacional. {city} és a {lat}, on el dia dura com a màxim {maxDay} hores i com a mínim {minDay}; cap a {solsticeMonth} un cap de setmana rep la finestra de llum més ampla de tot l'any.",
     ],
   },
   lv: {
@@ -2333,6 +2573,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Ietvars, kurā šeit ietilpst jebkurš plāns, ir nemainīgs: {city} atrodas uz {lat}, tāpēc izmantojamā gaisma sniedzas no {minDay} stundām gada īsākajā dienā līdz {maxDay} garākajā. Ap {solsticeMonth} logs ir visplašākais, un tad par dienu izšķir prognoze, nevis pulkstenis.",
       "Uz {lat} dienasgaisma pilsētā {city} svārstās par {swing} stundām starp abiem gada galiem — {minDay} vienā, {maxDay} otrā. Tā ir tā āra plāna daļa, kas nevienam nav jāprognozē; viss pārējais ir laikapstākļi, kas uzklājas virsū.",
     ],
+    tomorrow: [
+      "Cik augstu rītdiena uzkāps starp nakti un pēcpusdienu, izšķir saules augstums pirms gaisa masas: uz {lat} pusdienlaika saule sasniedz {maxElev}° ap {solsticeMonth} un {eqElev}° ekvinokcijās. Skaidra diena šī diapazona augšgalā sasilst daudz stiprāk nekā skaidra diena apakšgalā.",
+      "Viena diena uz priekšu ir tas horizonts, ar kuru prognoze tiek galā vislabāk; paskaidrot atliek ietvaru: {city} atrodas uz {lat}, diena ilgst no {minDay} līdz {maxDay} stundām, un pusdienlaika saule apstājas pie {maxElev}°. Šie trīs lielumi nosaka, cik daudz siltuma šeit var savākt viena vienīga diena.",
+      "Rītdienas griesti ir ģeometriski. Virs pilsētas {city} saule ir augstākais {maxElev}°, un gaisma ilgst no {minDay} līdz {maxDay} stundām atkarībā no gadalaika — laikapstākļi izšķir, kur šajās robežās diena nolaidīsies, nevis pašas robežas.",
+    ],
+    weekend: [
+      "Divas blakus dienas atrodas praktiski vienā un tajā pašā gada punktā, tāpēc sestdienu no svētdienas pilsētā {city} šķir garāmejošie laikapstākļi, nevis gadalaiks. Ietvars ap abām: {lat}, ar dienasgaismu no {minDay} līdz {maxDay} stundām gada laikā.",
+      "Nedēļas nogale ir īsākais posms, kurā gadalaiks paliek praktiski nemainīgs. Uz {lat} dienasgaisma pilsētā {city} svārstās par {swing} stundām starp abiem gada galiem, bet vienā dienu pārī šī līkne gandrīz nekustas — atšķirība starp abām ir tīri laikapstākļi.",
+      "Abas dienas dala vienu un to pašu sezonas iestatījumu. {city} atrodas uz {lat}, kur diena ir garākais {maxDay} stundas un īsākais {minDay}; ap {solsticeMonth} nedēļas nogale saņem visa gada platāko gaismas logu.",
+    ],
   },
   lt: {
     uv: [
@@ -2425,6 +2675,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Laiką lauke mieste {city} pirmiausia riboja dienos šviesa, o tik paskui oras. Ties {lat} ilgiausia diena trunka {maxDay} valandų, o trumpiausia {minDay} — {swing} valandų skirtumas, kuris kartojasi kasmet, ką beskelbtų prognozė.",
       "Rėmas, į kurį čia telpa kiekvienas planas, yra pastovus: {city} yra ties {lat}, todėl naudinga šviesa siekia nuo {minDay} valandų trumpiausią metų dieną iki {maxDay} ilgiausią. Apie {solsticeMonth} langas plačiausias, ir tada dieną lemia prognozė, o ne laikrodis.",
       "Ties {lat} dienos šviesa mieste {city} svyruoja {swing} valandų tarp dviejų metų galų — {minDay} viename, {maxDay} kitame. Tai ta lauko plano dalis, kurios niekam nereikia prognozuoti; visa kita — ant jos užklotas oras.",
+    ],
+    tomorrow: [
+      "Kaip aukštai rytojus pakils tarp nakties ir popietės, lemia saulės aukštis anksčiau nei oro masė: ties {lat} vidudienio saulė pasiekia {maxElev}° apie {solsticeMonth} ir {eqElev}° lygiadieniais. Giedra diena šio intervalo viršuje įšyla kur kas stipriau nei giedra diena apačioje.",
+      "Viena diena į priekį yra tas horizontas, su kuriuo prognozė susidoroja geriausiai; paaiškinti lieka rėmas: {city} yra ties {lat}, diena trunka nuo {minDay} iki {maxDay} valandų, o vidudienio saulė sustoja ties {maxElev}°. Šie trys dydžiai nulemia, kiek šilumos čia gali surinkti viena diena.",
+      "Rytojaus lubos yra geometrinės. Virš miesto {city} saulė aukščiausiai pakyla iki {maxElev}°, o šviesos užtenka nuo {minDay} iki {maxDay} valandų, priklausomai nuo metų laiko — orai lemia, kur tose ribose atsidurs diena, o ne pačias ribas.",
+    ],
+    weekend: [
+      "Dvi gretimos dienos yra praktiškai tame pačiame metų taške, tad šeštadienį nuo sekmadienio mieste {city} skiria praeinantys orai, o ne metų laikas. Rėmas aplink abi: {lat}, su dienos šviesa nuo {minDay} iki {maxDay} valandų per metus.",
+      "Savaitgalis yra trumpiausias tarpsnis, per kurį metų laikas išlieka praktiškai pastovus. Ties {lat} dienos šviesa mieste {city} svyruoja {swing} valandų tarp dviejų metų galų, bet per vieną dienų porą ta kreivė vos pajuda — skirtumas tarp jų yra grynai orai.",
+      "Abi dienos dalijasi ta pačia sezonine nuostata. {city} yra ties {lat}, kur diena ilgiausiai trunka {maxDay} valandų, o trumpiausiai {minDay}; apie {solsticeMonth} savaitgalis gauna plačiausią metų šviesos langą.",
     ],
   },
   hu: {
@@ -2519,6 +2779,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "A keret, amelybe itt minden terv beleillik, rögzített: {city} a(z) {lat} szélességen fekszik, így a használható fény az év legrövidebb napján {minDay} órától a leghosszabbon {maxDay} óráig terjed. {solsticeMonth} tájékán a legszélesebb az ablak, és ilyenkor az előrejelzés dönt a napról, nem az óra.",
       "A(z) {lat} szélességen a nappali fény {city} esetében {swing} órát ingadozik az év két vége között — az egyiken {minDay}, a másikon {maxDay}. Ez a szabadtéri terv azon része, amelyet senkinek sem kell megjósolnia; minden más az erre rárakódó időjárás.",
     ],
+    tomorrow: [
+      "Hogy holnap meddig kúszik fel éjszaka és délután között, azt a nap magassága dönti el, még a légtömeg előtt: a(z) {lat} szélességen a déli nap {solsticeMonth} táján {maxElev}°-ig, a napéjegyenlőségek idején {eqElev}°-ig emelkedik. Egy derült nap e tartomány tetején sokkal jobban felmelegszik, mint egy derült nap az alján.",
+      "Egy nappal előre az a horizont, amellyel az előrejelzés a legjobban boldogul; magyarázatra így a keret marad: {city} a(z) {lat} szélességen fekszik, a nappal {minDay} és {maxDay} óra között tart, a déli nap pedig {maxElev}°-nál megáll. Ez a három szám szabja meg, mennyi hőt szedhet össze itt egyetlen nap.",
+      "A holnap plafonja geometriai. {city} fölött a nap legfeljebb {maxElev}°-ig jut, a világosság pedig az évszaktól függően {minDay} és {maxDay} óra között tart — az időjárás azt dönti el, hol landol a nap e határokon belül, nem magukat a határokat.",
+    ],
+    weekend: [
+      "Két egymás melletti nap gyakorlatilag ugyanazon a ponton áll az évben, így {city} esetében a szombatot a vasárnaptól az áthaladó időjárás választja el, nem az évszak. A keret mindkettő körül: {lat}, ahol a nappal az év során {minDay} és {maxDay} óra között tart.",
+      "A hétvége a legrövidebb szakasz, amelyen az évszak gyakorlatilag állandó marad. A(z) {lat} szélességen a nappali fény {city} esetében {swing} órát ingadozik az év két vége között, egyetlen nappáron viszont ez a görbe alig mozdul — a kettő közti különbség tiszta időjárás.",
+      "Mindkét nap ugyanazon az évszaki beállításon osztozik. {city} a(z) {lat} szélességen fekszik, ahol a nappal legfeljebb {maxDay}, legkevesebb {minDay} óra; {solsticeMonth} tájékán egy hétvége az egész év legszélesebb fényablakát kapja.",
+    ],
   },
   tr: {
     uv: [
@@ -2611,6 +2881,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} şehrinde açık havada geçirilen zamanı, hava durumundan önce gün ışığı sınırlar. {lat} enleminde en uzun gün {maxDay} saat, en kısa gün {minDay} saat sürer — tahmin ne derse desin her yıl yinelenen {swing} saatlik bir fark.",
       "Burada her planın içine oturduğu çerçeve sabittir: {city} {lat} enleminde yer alır, dolayısıyla kullanılabilir ışık yılın en kısa gününde {minDay} saatten en uzun gününde {maxDay} saate uzanır. {solsticeMonth} dolaylarında pencere en geniş hâlindedir ve o zaman güne saat değil tahmin karar verir.",
       "{lat} enleminde {city} şehrinde gün ışığı, yılın iki ucu arasında {swing} saat gidip gelir — birinde {minDay}, diğerinde {maxDay}. Bu, açık hava planının kimsenin tahmin etmesi gerekmeyen kısmıdır; gerisi bunun üstüne binen hava durumudur.",
+    ],
+    tomorrow: [
+      "Yarının gece ile öğleden sonra arasında ne kadar yükseleceğine, hava kütlesinden önce güneşin yüksekliği karar verir: {lat} enleminde öğle güneşi {solsticeMonth} dolaylarında {maxElev}°, ekinokslarda {eqElev}° yüksekliğe çıkar. Bu aralığın üst ucundaki açık bir gün, alt ucundaki açık bir günden çok daha fazla ısınır.",
+      "Bir gün ilerisi, bir tahminin en iyi başa çıktığı ufuktur; geriye açıklanacak olan çerçevedir: {city} {lat} enleminde yer alır, gün {minDay} ile {maxDay} saat arasında sürer ve öğle güneşi {maxElev}° derecede durur. Bu üç büyüklük, tek bir günün burada ne kadar ısı toplayabileceğini belirler.",
+      "Yarının tavanı geometriktir. {city} üzerinde güneş en fazla {maxElev}° yükselir ve ışık, yılın hangi noktasına denk geldiğine göre {minDay} ile {maxDay} saat arasında sürer — hava durumu, günün bu sınırlar içinde nereye düşeceğine karar verir, sınırların kendisine değil.",
+    ],
+    weekend: [
+      "Yan yana iki gün yılın neredeyse aynı noktasında durur; dolayısıyla {city} şehrinde cumartesiyi pazardan ayıran şey mevsim değil, geçip giden hava durumudur. İkisinin de çerçevesi: {lat} enlemi ve yıl boyunca {minDay} ile {maxDay} saat arasında değişen gün ışığı.",
+      "Hafta sonu, mevsimin pratikte sabit kaldığı en kısa aralıktır. {lat} enleminde {city} şehrinde gün ışığı yılın iki ucu arasında {swing} saat gidip gelir, ama tek bir gün çiftinde bu eğri neredeyse kıpırdamaz — ikisi arasındaki fark saf hava durumudur.",
+      "Her iki gün de aynı mevsim ayarını paylaşır. {city} {lat} enleminde yer alır; gün en uzun hâliyle {maxDay}, en kısa hâliyle {minDay} saattir ve {solsticeMonth} dolaylarında bir hafta sonu yılın en geniş ışık penceresini alır.",
     ],
   },
   ar: {
@@ -2705,6 +2985,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "الإطار الذي تندرج فيه كل خطة هنا ثابت: {city} تقع عند {lat}، فالضوء القابل للاستخدام يمتد من {minDay} ساعة في أقصر أيام السنة إلى {maxDay} ساعة في أطولها. ونحو {solsticeMonth} تبلغ النافذة أوسع حالاتها، وعندئذٍ يقرّر التوقّع مجرى اليوم لا الساعة.",
       "عند {lat} يتأرجح ضوء النهار في {city} بمقدار {swing} ساعة بين طرفَي السنة — {minDay} عند أحدهما و{maxDay} عند الآخر. هذا هو الجزء من خطة الهواء الطلق الذي لا يحتاج أحد إلى التنبؤ به؛ وما عداه هو الطقس فوقه.",
     ],
+    tomorrow: [
+      "إلى أي مدى يرتفع الغد بين الليل وبعد الظهر يحدّده ارتفاع الشمس قبل الكتلة الهوائية: عند {lat} تبلغ شمس الظهيرة {maxElev}° نحو {solsticeMonth} و{eqElev}° عند الاعتدالين. ويسخن يوم صافٍ في أعلى هذا المدى أكثر بكثير من يوم صافٍ في أسفله.",
+      "يوم واحد مقدّماً هو الأفق الذي يتقنه التوقّع أكثر من غيره، فيبقى شرح الإطار: {city} تقع عند {lat}، ويدوم النهار بين {minDay} و{maxDay} ساعة، وتتوقّف شمس الظهيرة عند {maxElev}°. هذه الثلاثة تحدّد كم من الحرارة يمكن ليوم واحد أن يجمعه هنا.",
+      "سقف الغد هندسي. فوق {city} لا ترتفع الشمس أكثر من {maxElev}°، ويدوم الضوء بين {minDay} و{maxDay} ساعة بحسب موقع الغد من السنة — والطقس يقرّر أين يقع اليوم داخل هذه الحدود، لا الحدود نفسها.",
+    ],
+    weekend: [
+      "يومان متجاوران يقعان عملياً عند النقطة نفسها من السنة، لذا فما يفصل السبت عن الأحد في {city} هو الطقس العابر لا الفصل. والإطار حولهما: {lat}، وضوء نهار يتراوح بين {minDay} و{maxDay} ساعة على مدار السنة.",
+      "عطلة نهاية الأسبوع هي أقصر مدى يبقى الفصل عبره ثابتاً عملياً. عند {lat} يتأرجح ضوء النهار في {city} بمقدار {swing} ساعة بين طرفَي السنة، لكن على زوج واحد من الأيام يكاد هذا المنحنى لا يتحرّك — والفارق بين اليومين طقس خالص.",
+      "يتشارك اليومان الضبط الفصلي نفسه. تقع {city} عند {lat}، حيث يبلغ النهار {maxDay} ساعة في أطول حالاته و{minDay} في أقصرها؛ ونحو {solsticeMonth} تحصل عطلة نهاية الأسبوع على أوسع نافذة ضوء في السنة كلها.",
+    ],
   },
   fa: {
     uv: [
@@ -2797,6 +3087,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "زمان بیرون از خانه در {city} پیش از آنکه هوا محدودش کند، روشنایی روز محدودش می‌کند. در عرض {lat} بلندترین روز {maxDay} ساعت و کوتاه‌ترین روز {minDay} ساعت طول می‌کشد — اختلافی {swing} ساعته که هر سال تکرار می‌شود، پیش‌بینی هرچه بگوید.",
       "قابی که هر برنامه‌ای اینجا در آن جا می‌گیرد ثابت است: {city} در عرض {lat} است، پس نور قابل استفاده از {minDay} ساعت در کوتاه‌ترین روز سال تا {maxDay} ساعت در بلندترین روز کشیده می‌شود. حوالی {solsticeMonth} این پنجره از همیشه بازتر است و آنگاه پیش‌بینی است که دربارهٔ روز تصمیم می‌گیرد، نه ساعت.",
       "در عرض {lat} روشنایی روز در {city} میان دو سر سال {swing} ساعت نوسان می‌کند — {minDay} ساعت در یک سر و {maxDay} ساعت در سر دیگر. این همان بخشی از برنامهٔ بیرون است که هیچ‌کس لازم نیست پیش‌بینی‌اش کند؛ باقی، هوایی است که روی آن می‌نشیند.",
+    ],
+    tomorrow: [
+      "اینکه فردا میان شب و بعدازظهر تا کجا بالا برود، پیش از تودهٔ هوا ارتفاع خورشید تعیین می‌کند: در عرض {lat} خورشید نیم‌روز حوالی {solsticeMonth} به {maxElev}° و در اعتدالین به {eqElev}° می‌رسد. یک روز صاف در بالای این بازه بسیار شدیدتر از یک روز صاف در پایین آن گرم می‌شود.",
+      "یک روز پیش‌رو افقی است که پیش‌بینی بهتر از هر بازهٔ دیگری از پس آن برمی‌آید؛ پس آنچه برای توضیح می‌ماند قاب است: {city} در عرض {lat} است، روز میان {minDay} و {maxDay} ساعت طول می‌کشد و خورشید نیم‌روز روی {maxElev}° می‌ایستد. همین سه کمیت تعیین می‌کنند یک روز اینجا چقدر گرما می‌تواند جمع کند.",
+      "سقف فردا هندسی است. بر فراز {city} خورشید حداکثر تا {maxElev}° بالا می‌رود و روشنایی بسته به اینکه فردا کجای سال بیفتد میان {minDay} و {maxDay} ساعت است — هوا تعیین می‌کند روز درون این حدود کجا بنشیند، نه خودِ حدود را.",
+    ],
+    weekend: [
+      "دو روز کنار هم عملاً در یک نقطهٔ سال قرار دارند، پس آنچه در {city} شنبه را از یکشنبه جدا می‌کند هوای در گذر است، نه فصل. قاب پیرامون هر دو: {lat} و روشنایی روزی که در طول سال میان {minDay} و {maxDay} ساعت در نوسان است.",
+      "آخر هفته کوتاه‌ترین بازه‌ای است که فصل در سراسر آن عملاً ثابت می‌ماند. در عرض {lat} روشنایی روز در {city} میان دو سر سال {swing} ساعت نوسان می‌کند، اما روی یک جفت روز این منحنی به‌سختی تکان می‌خورد — تفاوت میان آن دو، تماماً هواست.",
+      "هر دو روز یک تنظیم فصلی مشترک دارند. {city} در عرض {lat} است، جایی که روز در بلندترین حالت {maxDay} و در کوتاه‌ترین حالت {minDay} ساعت است؛ حوالی {solsticeMonth} یک آخر هفته پهن‌ترین پنجرهٔ نور کل سال را می‌گیرد.",
     ],
   },
   ja: {
@@ -2891,6 +3191,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "ここでのあらゆる計画が収まる枠は動きません。{city}は緯度{lat}にあり、使える光は一年で最も短い日の{minDay}時間から最も長い日の{maxDay}時間まで広がります。{solsticeMonth}ごろに窓は最も広くなり、そのときは時計ではなく予報が一日を決めます。",
       "緯度{lat}では、{city}の日照は一年の両端の間で{swing}時間振れます——一方が{minDay}時間、他方が{maxDay}時間です。屋外計画のうち誰も予測する必要のない部分がこれで、残りはその上に載る天気です。",
     ],
+    tomorrow: [
+      "明日が夜から午後にかけてどこまで上がるかは、気団よりも先に太陽高度が決めます。緯度{lat}では南中高度が{solsticeMonth}ごろに{maxElev}°、分点には{eqElev}°になります。この幅の上端にある晴天日は、下端の晴天日よりはるかに強く昇温します。",
+      "一日先は予報が最も得意とする範囲です。残る説明は枠組みになります。{city}は緯度{lat}にあり、昼の長さは{minDay}〜{maxDay}時間、南中高度は最大{maxElev}°です。この三つが、一日でどれだけ熱を蓄えられるかを決めます。",
+      "明日の上限は幾何学的なものです。{city}の上空で太陽は最高でも{maxElev}°までしか上がらず、明日が一年のどこに当たるかによって明るい時間は{minDay}〜{maxDay}時間になります。天気が決めるのはその範囲内のどこに落ち着くかであって、範囲そのものではありません。",
+    ],
+    weekend: [
+      "隣り合う二日は一年のほぼ同じ位置にあります。ですから{city}で土曜と日曜を分けるのは通り過ぎる天気であって、季節ではありません。両日を包む枠組みは緯度{lat}、そして一年を通じて{minDay}〜{maxDay}時間の日照です。",
+      "週末は、季節が実質的に一定とみなせる最短の期間です。緯度{lat}では{city}の日照が一年の両端の間で{swing}時間振れますが、たった二日ではこの曲線はほとんど動きません。二日の違いは、まるごと天気です。",
+      "二日は同じ季節設定を共有します。{city}は緯度{lat}にあり、昼は最長{maxDay}時間、最短{minDay}時間です。{solsticeMonth}ごろの週末は、一年で最も広い光の窓を得ます。",
+    ],
   },
   zh: {
     uv: [
@@ -2983,6 +3293,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "在{city}，户外时间先被日照长度限定，然后才轮到天气。在纬度 {lat}，最长的一天有 {maxDay} 小时，最短的只有 {minDay} 小时——无论预报怎么说，每年都会重复的 {swing} 小时之差。",
       "这里每一个计划所处的框架是固定的：{city}位于纬度 {lat}，可用的光从一年最短一天的 {minDay} 小时延伸到最长一天的 {maxDay} 小时。{solsticeMonth}前后窗口最宽，那时决定一天的是预报而不是钟表。",
       "在纬度 {lat}，{city}的日照在一年的两端之间摆动 {swing} 小时——一端 {minDay} 小时，另一端 {maxDay} 小时。这是户外计划中谁都不必预测的部分，其余的都是叠加在它之上的天气。",
+    ],
+    tomorrow: [
+      "明天从夜里到午后能爬多高，先由太阳高度决定，其次才是气团。在纬度 {lat}，正午太阳在{solsticeMonth}前后达到 {maxElev}°，二分点时为 {eqElev}°。位于这个区间上端的晴天，升温远比下端的晴天猛烈。",
+      "提前一天是预报最拿手的时段，剩下要解释的就是框架：{city}位于纬度 {lat}，白昼在 {minDay} 到 {maxDay} 小时之间，正午太阳最高停在 {maxElev}°。这三个量决定了这里一天最多能积攒多少热量。",
+      "明天的上限是几何的。{city}上空的太阳最高只到 {maxElev}°，白昼视明天落在一年的哪个位置而在 {minDay} 到 {maxDay} 小时之间。天气决定这一天落在这些界限中的哪个位置，而不是界限本身。",
+    ],
+    weekend: [
+      "相邻两天几乎处在一年中的同一位置，因此在{city}把周六和周日分开的是过境的天气，而不是季节。两天共同的框架是纬度 {lat}，以及全年在 {minDay} 到 {maxDay} 小时之间的日照。",
+      "周末是季节几乎可以视为不变的最短跨度。在纬度 {lat}，{city}的日照在一年的两端之间摆动 {swing} 小时，但在一对相邻的日子上，这条曲线几乎纹丝不动——两天之差完全来自天气。",
+      "两天共享同一套季节设定。{city}位于纬度 {lat}，白昼最长 {maxDay} 小时、最短 {minDay} 小时；{solsticeMonth}前后的周末，会拿到一年中最宽的光照窗口。",
     ],
   },
   ko: {
@@ -3077,6 +3397,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "여기서 모든 계획이 들어앉는 틀은 고정되어 있습니다. {city}은(는) 위도 {lat}에 있어 쓸 수 있는 빛은 한 해 가장 짧은 날의 {minDay}시간부터 가장 긴 날의 {maxDay}시간까지 이릅니다. {solsticeMonth}경 창은 가장 넓어지고, 그때는 시계가 아니라 예보가 하루를 결정합니다.",
       "위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오갑니다 — 한쪽은 {minDay}시간, 다른 쪽은 {maxDay}시간입니다. 야외 계획에서 아무도 예측할 필요가 없는 부분이 이것이고, 나머지는 그 위에 얹히는 날씨입니다.",
     ],
+    tomorrow: [
+      "내일이 밤과 오후 사이에 어디까지 오르는지는 기단보다 먼저 태양 고도가 정합니다. 위도 {lat}에서 정오의 태양은 {solsticeMonth}경 {maxElev}°, 분점에는 {eqElev}°까지 올라갑니다. 이 범위의 위쪽에 놓인 맑은 날은 아래쪽의 맑은 날보다 훨씬 강하게 데워집니다.",
+      "하루 앞은 예보가 가장 잘 다루는 시간대입니다. 그래서 남는 설명은 틀입니다. {city}은(는) 위도 {lat}에 있고, 낮은 {minDay}~{maxDay}시간이며, 정오의 태양은 최대 {maxElev}°에서 멈춥니다. 이 셋이 하루가 여기서 얼마나 열을 모을 수 있는지를 정합니다.",
+      "내일의 천장은 기하학적입니다. {city} 상공에서 태양은 최대 {maxElev}°까지만 오르고, 내일이 한 해의 어디에 놓이느냐에 따라 밝은 시간은 {minDay}~{maxDay}시간입니다. 날씨가 정하는 것은 그 한계 안에서 하루가 어디에 떨어지는지이지, 한계 자체가 아닙니다.",
+    ],
+    weekend: [
+      "나란한 두 날은 한 해에서 사실상 같은 지점에 있습니다. 그래서 {city}에서 토요일과 일요일을 가르는 것은 지나가는 날씨이지 계절이 아닙니다. 두 날을 감싸는 틀은 위도 {lat}, 그리고 한 해에 걸쳐 {minDay}~{maxDay}시간에 이르는 낮의 길이입니다.",
+      "주말은 계절이 사실상 일정하다고 볼 수 있는 가장 짧은 구간입니다. 위도 {lat}에서 {city}의 낮 길이는 한 해의 두 끝 사이에서 {swing}시간을 오가지만, 단 이틀 사이에 그 곡선은 거의 움직이지 않습니다. 두 날의 차이는 전부 날씨입니다.",
+      "두 날은 같은 계절 설정을 공유합니다. {city}은(는) 위도 {lat}에 있어 낮이 가장 길 때 {maxDay}시간, 가장 짧을 때 {minDay}시간입니다. {solsticeMonth}경의 주말은 한 해에서 가장 넓은 빛의 창을 얻습니다.",
+    ],
   },
   vi: {
     uv: [
@@ -3169,6 +3499,16 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Thời gian ngoài trời ở {city} bị giới hạn bởi ánh sáng ban ngày trước khi bị giới hạn bởi thời tiết. Ở vĩ độ {lat}, ngày dài nhất kéo dài {maxDay} giờ còn ngày ngắn nhất {minDay} giờ — chênh lệch {swing} giờ lặp lại mỗi năm, dù dự báo có nói gì.",
       "Khung mà mọi kế hoạch ở đây nằm trong đó là cố định: {city} ở vĩ độ {lat}, nên ánh sáng dùng được trải từ {minDay} giờ vào ngày ngắn nhất năm đến {maxDay} giờ vào ngày dài nhất. Quanh {solsticeMonth}, cửa sổ rộng nhất, và khi đó quyết định một ngày là dự báo chứ không phải đồng hồ.",
       "Ở vĩ độ {lat}, ánh sáng ban ngày tại {city} dao động {swing} giờ giữa hai đầu của năm — {minDay} giờ ở đầu này, {maxDay} giờ ở đầu kia. Đó là phần của một kế hoạch ngoài trời mà không ai phải dự báo; phần còn lại là thời tiết đặt lên trên.",
+    ],
+    tomorrow: [
+      "Ngày mai leo được đến đâu giữa đêm và buổi chiều là do độ cao mặt trời quyết định trước cả khối khí: ở vĩ độ {lat}, mặt trời giữa trưa đạt {maxElev}° vào khoảng {solsticeMonth} và {eqElev}° vào các điểm phân. Một ngày quang mây ở đầu trên của khoảng đó nóng lên mạnh hơn hẳn một ngày quang mây ở đầu dưới.",
+      "Một ngày phía trước là tầm dự báo xử lý tốt nhất; thứ còn lại cần giải thích là cái khung: {city} nằm ở vĩ độ {lat}, ngày dài từ {minDay} đến {maxDay} giờ, và mặt trời giữa trưa dừng ở {maxElev}°. Ba con số đó ấn định lượng nhiệt mà một ngày ở đây có thể tích được.",
+      "Trần của ngày mai là hình học. Trên {city}, mặt trời cao nhất chỉ tới {maxElev}°, và ánh sáng kéo dài từ {minDay} đến {maxDay} giờ tùy ngày mai rơi vào đâu trong năm — thời tiết quyết định ngày rơi vào chỗ nào bên trong các giới hạn ấy, chứ không quyết định chính các giới hạn.",
+    ],
+    weekend: [
+      "Hai ngày liền kề nằm gần như cùng một điểm trong năm, nên thứ tách thứ Bảy khỏi Chủ nhật ở {city} là thời tiết đi qua chứ không phải mùa. Khung bao quanh cả hai: vĩ độ {lat}, với ánh sáng ban ngày từ {minDay} đến {maxDay} giờ suốt cả năm.",
+      "Cuối tuần là khoảng ngắn nhất mà mùa gần như không đổi. Ở vĩ độ {lat}, ánh sáng ban ngày tại {city} dao động {swing} giờ giữa hai đầu của năm, nhưng trên một cặp ngày duy nhất, đường cong ấy hầu như không nhúc nhích — khác biệt giữa hai ngày là thời tiết, chỉ vậy.",
+      "Cả hai ngày dùng chung một thiết lập mùa. {city} ở vĩ độ {lat}, nơi ngày dài nhất {maxDay} giờ và ngắn nhất {minDay} giờ; quanh {solsticeMonth}, một cuối tuần nhận được cửa sổ ánh sáng rộng nhất cả năm.",
     ],
   },
 };

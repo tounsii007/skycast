@@ -34,7 +34,8 @@ export type ContextView =
   | "ski" | "beach" | "surf"
   | "soaring" | "confidence" | "besttime"
   | "flood" | "longrange"
-  | "air" | "outdoor";
+  | "air" | "outdoor"
+  | "tomorrow" | "weekend";
 
 export interface VerticalContextDict {
   /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {solsticeMonth}. */
@@ -94,6 +95,14 @@ export interface VerticalContextDict {
    *  the outdoor-planning constraint no forecast can move — and the one this vertical never
    *  stated, even though it decides how much of a day is usable at all. */
   outdoor: [string, string, string];
+  /** Placeholders: {city} {lat} {maxElev} {eqElev} {maxDay} {minDay} {solsticeMonth}. One day out
+   *  is the horizon a forecast handles best, so the evergreen half is the geometric ceiling on
+   *  how much heating a single day can pick up here. */
+  tomorrow: [string, string, string];
+  /** Placeholders: {city} {lat} {maxDay} {minDay} {swing} {solsticeMonth}. A weekend is the
+   *  shortest span over which the season is effectively constant — which is exactly why the
+   *  difference between its two days is weather rather than season. */
+  weekend: [string, string, string];
 }
 
 function hash(s: string): number {
