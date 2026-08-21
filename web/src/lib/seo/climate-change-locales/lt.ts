@@ -27,6 +27,8 @@ export const lt: ClimateChangeDict = {
   method: {
     title: "Kaip parengiamos šios projekcijos",
     body: "Skaičiai lygina 2031–2050 m. ateities laikotarpį su 1991–2020 m. PMO baziniu laikotarpiu, naudojant {models} didelės raiškos CMIP6 klimato modelių ansamblį, statistiškai detalizuotą iki maždaug 10 km ir sistemingai koreguotą pagal ERA5-Land. Kiekvienas rodiklis apskaičiuojamas atskirai kiekvienam modeliui, o tada suvidurkinamas kiekvieno modelio pokytis — pirmiausia imant skirtumą panaikinama kiekvieno modelio sisteminė paklaida, todėl prognozuojamas pokytis yra kur kas patikimesnis nei bet kurio pavienio modelio absoliuti reikšmė. Kiekvienoje kortelėje rodomas „modelių intervalas“ yra atskirų modelių sklaida — sąžiningas neapibrėžtumo matas; „sutarimas“ rodo, kiek jų sutaria dėl pokyčio krypties. Projekcijos apibūdina tikėtiną amžiaus vidurio klimatą, o ne konkrečių metų prognozę.",
+    summary: "Skaičiai lygina 2031–2050 m. laikotarpį su 1991–2020 m. PMO baziniu laikotarpiu, naudojant {models} detalizuotų CMIP6 klimato modelių ansamblį. Projekcijos apibūdina tikėtiną amžiaus vidurio klimatą, o ne konkrečių metų prognozę.",
+    readMore: "Visa metodika",
   },
   explore: { title: "Susipažinkite su {city}", currentClimate: "Dabartinis klimatas ir rekordai", forecast: "Orų prognozė", bestTime: "Geriausias laikas apsilankyti" },
   footer: {

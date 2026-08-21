@@ -27,6 +27,8 @@ export const de: ClimateChangeDict = {
   method: {
     title: "Wie diese Projektionen entstehen",
     body: "Die Werte vergleichen den Zukunftszeitraum 2031–2050 mit dem WMO-Referenzzeitraum 1991–2020, auf Basis eines Ensembles aus {models} hochauflösenden CMIP6-Klimamodellen, die statistisch auf etwa 10 km herunterskaliert und an ERA5-Land bias-korrigiert wurden. Jeder Indikator wird für jedes Modell einzeln berechnet und anschließend die modellweise Änderung gemittelt — indem zuerst die Differenz gebildet wird, hebt sich der systematische Bias jedes Modells auf, sodass die projizierte Änderung weit robuster ist als der Absolutwert eines einzelnen Modells. Die auf jeder Karte gezeigte „Modellspanne“ ist die Streuung über die einzelnen Modelle, ein ehrliches Maß der Unsicherheit; „Übereinstimmung“ gibt an, wie viele von ihnen sich über die Richtung der Änderung einig sind. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr.",
+    summary: "Die Werte vergleichen den Zeitraum 2031–2050 mit dem WMO-Referenzzeitraum 1991–2020, auf Basis eines Ensembles aus {models} herunterskalierten CMIP6-Klimamodellen. Projektionen beschreiben ein plausibles Klima der Jahrhundertmitte, keine Vorhersage für ein bestimmtes Jahr.",
+    readMore: "Vollständige Methodik",
   },
   explore: { title: "{city} entdecken", currentClimate: "Aktuelles Klima & Rekorde", forecast: "Wettervorhersage", bestTime: "Beste Reisezeit" },
   footer: {

@@ -27,6 +27,8 @@ export const sk: ClimateChangeDict = {
   method: {
     title: "Ako vznikajú tieto projekcie",
     body: "Hodnoty porovnávajú budúce obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} klimatických modelov CMIP6 s vysokým rozlíšením, štatisticky zjemnených na približne 10 km a korigovaných na skreslenie voči ERA5-Land. Každý ukazovateľ sa počíta zvlášť pre každý model a následne sa spriemeruje zmena model po modeli — tým, že sa najprv vypočíta rozdiel, sa vyruší systematické skreslenie každého modelu, takže projektovaná zmena je oveľa spoľahlivejšia než absolútna hodnota ktoréhokoľvek jednotlivého modelu. „Rozsah modelov“ zobrazený na každej karte je rozptyl medzi jednotlivými modelmi, úprimné vyjadrenie neistoty; „zhoda“ udáva, koľko z nich sa zhoduje na smere zmeny. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
+    summary: "Hodnoty porovnávajú obdobie 2031–2050 s referenčným obdobím WMO 1991–2020, pričom využívajú ansámbel {models} zjemnených klimatických modelov CMIP6. Projekcie opisujú pravdepodobnú klímu polovice storočia, nie predpoveď na konkrétny rok.",
+    readMore: "Úplná metodika",
   },
   explore: { title: "Preskúmajte {city}", currentClimate: "Aktuálna klíma a rekordy", forecast: "Predpoveď počasia", bestTime: "Najlepší čas na návštevu" },
   footer: {

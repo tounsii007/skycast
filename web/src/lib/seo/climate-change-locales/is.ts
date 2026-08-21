@@ -27,6 +27,8 @@ export const is: ClimateChangeDict = {
   method: {
     title: "Hvernig þessar spár eru gerðar",
     body: "Tölurnar bera framtíðartímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} háupplausnar CMIP6-loftslagslíkana sem eru tölfræðilega niðursköluð í um 10 km og skekkjuleiðrétt við ERA5-Land. Hver vísir er reiknaður sérstaklega fyrir hvert líkan og síðan er tekið meðaltal af breytingunni milli líkana — með því að taka mismuninn fyrst núllast kerfisbundin skekkja hvers líkans út, þannig að spáða breytingin er mun traustari en algildi nokkurs eins líkans. „Líkanabilið“ sem sýnt er á hverju spjaldi er dreifingin milli einstakra líkana, heiðarlegur mælikvarði á óvissu; „samhljómur“ er hversu mörg þeirra eru sammála um breytingarstefnuna. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
+    summary: "Tölurnar bera tímabilið 2031–2050 saman við WMO-grunnviðmiðið 1991–2020, með safni {models} niðurskalaðra CMIP6-loftslagslíkana. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár.",
+    readMore: "Öll aðferðafræðin",
   },
   explore: { title: "Kanna {city}", currentClimate: "Núverandi loftslag og met", forecast: "Veðurspá", bestTime: "Besti tími til að heimsækja" },
   footer: {

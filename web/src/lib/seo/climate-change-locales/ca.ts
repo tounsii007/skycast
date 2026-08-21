@@ -27,6 +27,8 @@ export const ca: ClimateChangeDict = {
   method: {
     title: "Com s'elaboren aquestes projeccions",
     body: "Les xifres comparen un període futur de 2031–2050 amb la referència de l'OMM de 1991–2020, mitjançant un conjunt de {models} models climàtics CMIP6 d'alta resolució amb reducció d'escala estadística fins a uns 10 km i correcció de biaix respecte a ERA5-Land. Cada indicador es calcula per separat per a cada model i després es fa la mitjana del canvi model per model — calcular primer la diferència cancel·la el biaix sistemàtic de cada model, de manera que el canvi projectat és molt més robust que el valor absolut de qualsevol model individual. El «rang de models» que es mostra a cada targeta és la dispersió entre els models individuals, una mesura honesta de la incertesa; la «coincidència» és quants d'ells concorden en la direcció del canvi. Les projeccions descriuen un clima plausible de mitjan segle, no una previsió per a cap any concret.",
+    summary: "Les xifres comparen el període 2031–2050 amb la referència de l'OMM de 1991–2020 mitjançant un conjunt de {models} models climàtics CMIP6 amb reducció d'escala. Les projeccions descriuen un clima plausible de mitjan segle, no una previsió per a cap any concret.",
+    readMore: "Metodologia completa",
   },
   explore: { title: "Explora {city}", currentClimate: "Clima actual i registres", forecast: "Previsió del temps", bestTime: "Millor època per visitar" },
   footer: {

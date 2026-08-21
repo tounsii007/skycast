@@ -155,7 +155,13 @@ export function ClimateChangeShell({
 
       <section className="rounded-3xl glass p-5" aria-label={d.method.title}>
         <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
-        <p className="mt-1 text-sm text-ink-soft">{fmt(d.method.body, { models: modelCount })}</p>
+        {/* The full 113-word methodology lives once, on the /climate hub, and is linked from
+            here. Repeating it verbatim on every city × sub-page was the largest single block of
+            duplicate text on the site; the summary keeps the E-E-A-T signal on the page. */}
+        <p className="mt-1 text-sm text-ink-soft">
+          {fmt(d.method.summary, { models: modelCount })}{" "}
+          <Link href={`${p}/climate#methodology`} className="underline decoration-white/25 underline-offset-2 transition hover:text-ink">{d.method.readMore}</Link>
+        </p>
       </section>
 
       <section className="rounded-3xl glass p-5">

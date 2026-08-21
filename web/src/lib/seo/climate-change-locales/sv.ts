@@ -27,6 +27,8 @@ export const sv: ClimateChangeDict = {
   method: {
     title: "Så tas dessa projektioner fram",
     body: "Siffrorna jämför en framtidsperiod 2031–2050 med WMO-referensen 1991–2020, med hjälp av en ensemble av {models} högupplösta CMIP6-klimatmodeller som statistiskt nedskalats till omkring 10 km och biaskorrigerats mot ERA5-Land. Varje indikator beräknas separat för varje modell och därefter medelvärdesbildas förändringen modell för modell — genom att först ta differensen upphävs varje modells systematiska bias, så den projicerade förändringen är betydligt mer robust än något enskilt modellvärde. Det ”modellintervall” som visas på varje kort är spridningen mellan de enskilda modellerna, ett ärligt mått på osäkerheten; ”samstämmighet” anger hur många av dem som är eniga om förändringens riktning. Projektioner beskriver ett troligt klimat kring mitten av seklet, inte en prognos för ett enskilt år.",
+    summary: "Siffrorna jämför perioden 2031–2050 med WMO-referensen 1991–2020, med hjälp av en ensemble av {models} nedskalade CMIP6-klimatmodeller. Projektioner beskriver ett troligt klimat kring mitten av seklet, inte en prognos för ett enskilt år.",
+    readMore: "Fullständig metod",
   },
   explore: { title: "Utforska {city}", currentClimate: "Nuvarande klimat & rekord", forecast: "Väderprognos", bestTime: "Bästa tiden att besöka" },
   footer: {

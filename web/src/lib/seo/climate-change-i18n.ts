@@ -46,7 +46,10 @@ export interface ClimateChangeDict {
     wetter: string; drier: string; // precip legend
   };
   /** methodology + footer */
-  method: { title: string; body: string };
+  /** body is rendered ONCE, on the /climate hub (#methodology). The four per-city
+   *  sub-pages carry summary + a link there instead — 113 identical words on 7.9k pages
+   *  was the single largest block of duplicate text on the site. */
+  method: { title: string; body: string; summary: string; readMore: string };
   explore: { title: string; currentClimate: string; forecast: string; bestTime: string };
   footer: { sources: string; computed: string };
   /** metric card labels + sub-labels (shared across pages) */
@@ -136,6 +139,8 @@ export const EN_DICT: ClimateChangeDict = {
   method: {
     title: "How these projections are made",
     body: "Figures compare a 2031–2050 future period with the 1991–2020 WMO baseline, using an ensemble of {models} high-resolution CMIP6 climate models statistically downscaled to about 10 km and bias-corrected to ERA5-Land. Each indicator is computed separately for every model and then the model-by-model change is averaged — taking the difference first cancels each model’s systematic bias, so the projected change is far more robust than any single model’s absolute value. The “model range” shown on each card is the spread across the individual models, an honest measure of uncertainty; “agreement” is how many of them concur on the direction of change. Projections describe a plausible mid-century climate, not a forecast for any particular year.",
+    summary: "Figures compare 2031–2050 with the 1991–2020 WMO baseline across an ensemble of {models} downscaled CMIP6 climate models. They describe a plausible mid-century climate, not a forecast for any particular year.",
+    readMore: "Full methodology",
   },
   explore: { title: "Explore {city}", currentClimate: "Current climate & records", forecast: "Weather forecast", bestTime: "Best time to visit" },
   footer: {

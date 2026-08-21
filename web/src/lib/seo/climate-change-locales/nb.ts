@@ -27,6 +27,8 @@ export const nb: ClimateChangeDict = {
   method: {
     title: "Slik lages disse framskrivningene",
     body: "Tallene sammenligner en framtidsperiode 2031–2050 med WMO-basisperioden 1991–2020, ved hjelp av et ensemble på {models} høyoppløselige CMIP6-klimamodeller som er statistisk nedskalert til om lag 10 km og skjevhetskorrigert mot ERA5-Land. Hver indikator beregnes separat for hver enkelt modell, og deretter beregnes gjennomsnittet av endringen modell for modell — ved å ta differansen først opphever man hver modells systematiske skjevhet, slik at den framskrevne endringen er langt mer robust enn den absolutte verdien fra én enkelt modell. «Modellspennet» som vises på hvert kort, er spredningen mellom de enkelte modellene, et ærlig mål på usikkerheten; «enighet» er hvor mange av dem som er samstemte om endringsretningen. Framskrivninger beskriver et sannsynlig klima ved midten av århundret, ikke en værmelding for et bestemt år.",
+    summary: "Tallene sammenligner perioden 2031–2050 med WMO-basisperioden 1991–2020, ved hjelp av et ensemble på {models} nedskalerte CMIP6-klimamodeller. Framskrivninger beskriver et sannsynlig klima ved midten av århundret, ikke en værmelding for et bestemt år.",
+    readMore: "Full metode",
   },
   explore: { title: "Utforsk {city}", currentClimate: "Dagens klima og rekorder", forecast: "Værvarsel", bestTime: "Beste tid å reise" },
   footer: {

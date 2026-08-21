@@ -27,6 +27,8 @@ export const vi: ClimateChangeDict = {
   method: {
     title: "Các dự tính này được xây dựng như thế nào",
     body: "Các số liệu so sánh giai đoạn tương lai 2031–2050 với nền tham chiếu WMO 1991–2020, sử dụng một tổ hợp gồm {models} mô hình khí hậu CMIP6 độ phân giải cao được hạ quy mô thống kê xuống khoảng 10 km và hiệu chỉnh sai lệch theo ERA5-Land. Mỗi chỉ số được tính riêng cho từng mô hình, sau đó lấy trung bình mức thay đổi của từng mô hình — việc lấy hiệu số trước sẽ triệt tiêu sai lệch hệ thống của mỗi mô hình, nên mức thay đổi dự tính vững chắc hơn nhiều so với giá trị tuyệt đối của bất kỳ mô hình đơn lẻ nào. “Khoảng mô hình” hiển thị trên mỗi thẻ là độ phân tán giữa các mô hình riêng lẻ, một thước đo trung thực về mức độ bất định; “mức đồng thuận” cho biết bao nhiêu mô hình nhất trí về hướng thay đổi. Các dự tính mô tả một khí hậu giữa thế kỷ hợp lý, không phải là dự báo cho một năm cụ thể nào.",
+    summary: "Các số liệu so sánh giai đoạn 2031–2050 với nền tham chiếu WMO 1991–2020, sử dụng một tổ hợp gồm {models} mô hình khí hậu CMIP6 đã hạ quy mô. Các dự tính mô tả một khí hậu giữa thế kỷ hợp lý, không phải là dự báo cho một năm cụ thể nào.",
+    readMore: "Phương pháp đầy đủ",
   },
   explore: { title: "Khám phá {city}", currentClimate: "Khí hậu hiện tại & kỷ lục", forecast: "Dự báo thời tiết", bestTime: "Thời điểm lý tưởng để ghé thăm" },
   footer: {

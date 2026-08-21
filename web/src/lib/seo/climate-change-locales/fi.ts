@@ -27,6 +27,8 @@ export const fi: ClimateChangeDict = {
   method: {
     title: "Miten nämä projektiot on tehty",
     body: "Luvut vertaavat tulevaisuuden jaksoa 2031–2050 WMO:n vertailukauteen 1991–2020 käyttäen ensembleä, jossa on {models} korkearesoluutioista CMIP6-ilmastomallia, jotka on tilastollisesti alaskaalattu noin 10 km:n tarkkuuteen ja harhakorjattu ERA5-Land-aineistoon. Jokainen indikaattori lasketaan erikseen kullekin mallille, minkä jälkeen mallikohtainen muutos keskiarvoistetaan — erotuksen laskeminen ensin kumoaa kunkin mallin systemaattisen harhan, joten projisoitu muutos on paljon vankempi kuin yhdenkään yksittäisen mallin absoluuttinen arvo. Kussakin kortissa näkyvä ”mallien vaihteluväli” on yksittäisten mallien välinen hajonta, rehellinen epävarmuuden mitta; ”yksimielisyys” kertoo, kuinka moni niistä on samaa mieltä muutoksen suunnasta. Projektiot kuvaavat uskottavaa vuosisadan puolivälin ilmastoa, eivät minkään yksittäisen vuoden ennustetta.",
+    summary: "Luvut vertaavat jaksoa 2031–2050 WMO:n vertailukauteen 1991–2020 käyttäen ensembleä, jossa on {models} alaskaalattua CMIP6-ilmastomallia. Projektiot kuvaavat uskottavaa vuosisadan puolivälin ilmastoa, eivät minkään yksittäisen vuoden ennustetta.",
+    readMore: "Koko menetelmä",
   },
   explore: { title: "Tutustu kohteeseen {city}", currentClimate: "Nykyilmasto ja ennätykset", forecast: "Sääennuste", bestTime: "Paras matkustusaika" },
   footer: {

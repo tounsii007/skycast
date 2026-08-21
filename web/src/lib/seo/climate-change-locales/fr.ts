@@ -27,6 +27,8 @@ export const fr: ClimateChangeDict = {
   method: {
     title: "Comment ces projections sont établies",
     body: "Les chiffres comparent une période future 2031–2050 à la référence OMM 1991–2020, à l’aide d’un ensemble de {models} modèles climatiques CMIP6 haute résolution, régionalisés statistiquement à environ 10 km et corrigés des biais sur ERA5-Land. Chaque indicateur est calculé séparément pour chaque modèle, puis la variation modèle par modèle est moyennée — prendre d’abord la différence annule le biais systématique de chaque modèle, si bien que l’évolution projetée est bien plus robuste que la valeur absolue d’un modèle isolé. La « fourchette des modèles » indiquée sur chaque carte correspond à la dispersion entre les modèles individuels, une mesure honnête de l’incertitude ; la « concordance » indique combien d’entre eux s’accordent sur le sens de l’évolution. Les projections décrivent un climat plausible du milieu du siècle, et non une prévision pour une année donnée.",
+    summary: "Les chiffres comparent la période 2031–2050 à la référence OMM 1991–2020, à l’aide d’un ensemble de {models} modèles climatiques CMIP6 régionalisés. Les projections décrivent un climat plausible du milieu du siècle, et non une prévision pour une année donnée.",
+    readMore: "Méthodologie complète",
   },
   explore: { title: "Explorer {city}", currentClimate: "Climat actuel et records", forecast: "Prévisions météo", bestTime: "Meilleure période pour visiter" },
   footer: {

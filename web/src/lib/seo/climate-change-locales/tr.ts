@@ -27,6 +27,8 @@ export const tr: ClimateChangeDict = {
   method: {
     title: "Bu projeksiyonlar nasıl hazırlanıyor",
     body: "Değerler, {models} adet yüksek çözünürlüklü CMIP6 iklim modelinden oluşan bir topluluk kullanılarak 2031–2050 gelecek dönemini 1991–2020 WMO referans dönemiyle karşılaştırır; modeller yaklaşık 10 km'ye istatistiksel olarak ölçek küçültülmüş ve ERA5-Land'e göre sapma düzeltmesi yapılmıştır. Her gösterge her model için ayrı ayrı hesaplanır ve ardından model bazındaki değişim ortalanır — önce farkın alınması her modelin sistematik sapmasını yok eder, dolayısıyla öngörülen değişim tek bir modelin mutlak değerinden çok daha sağlamdır. Her kartta gösterilen “model aralığı”, tekil modeller arasındaki yayılımdır ve belirsizliğin dürüst bir ölçüsüdür; “uyum” ise kaç modelin değişimin yönünde hemfikir olduğudur. Projeksiyonlar, belirli bir yıla dönük bir tahmin değil, akla yatkın bir yüzyıl ortası iklimini tanımlar.",
+    summary: "Değerler, {models} adet ölçeği küçültülmüş CMIP6 iklim modelinden oluşan bir topluluk kullanılarak 2031–2050 dönemini 1991–2020 WMO referans dönemiyle karşılaştırır. Projeksiyonlar, belirli bir yıla dönük bir tahmin değil, akla yatkın bir yüzyıl ortası iklimini tanımlar.",
+    readMore: "Yöntemin tamamı",
   },
   explore: { title: "{city} şehrini keşfedin", currentClimate: "Güncel iklim ve rekorlar", forecast: "Hava tahmini", bestTime: "Ziyaret için en iyi zaman" },
   footer: {

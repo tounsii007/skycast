@@ -27,6 +27,8 @@ export const sl: ClimateChangeDict = {
   method: {
     title: "Kako nastanejo te projekcije",
     body: "Vrednosti primerjajo prihodnje obdobje 2031–2050 z izhodiščem WMO 1991–2020, pri čemer uporabljajo ansambel {models} visokoločljivostnih podnebnih modelov CMIP6, statistično regionaliziranih na približno 10 km in korigiranih za pristranskost glede na ERA5-Land. Vsak kazalnik se izračuna posebej za vsak model, nato pa se sprememba po posameznih modelih povpreči — ker razliko vzamemo najprej, se sistematična pristranskost vsakega modela izniči, zato je projicirana sprememba veliko zanesljivejša od absolutne vrednosti katerega koli posameznega modela. »Razpon modelov«, prikazan na vsaki kartici, je razpršenost med posameznimi modeli, pošten pokazatelj negotovosti; »soglasje« pove, koliko se jih ujema glede smeri sprememb. Projekcije opisujejo verjetno podnebje sredine stoletja, ne napovedi za posamezno leto.",
+    summary: "Vrednosti primerjajo obdobje 2031–2050 z izhodiščem WMO 1991–2020, pri čemer uporabljajo ansambel {models} regionaliziranih podnebnih modelov CMIP6. Projekcije opisujejo verjetno podnebje sredine stoletja, ne napovedi za posamezno leto.",
+    readMore: "Celotna metodologija",
   },
   explore: { title: "Raziščite {city}", currentClimate: "Trenutno podnebje in rekordi", forecast: "Vremenska napoved", bestTime: "Najboljši čas za obisk" },
   footer: {

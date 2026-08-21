@@ -27,6 +27,8 @@ export const ro: ClimateChangeDict = {
   method: {
     title: "Cum sunt realizate aceste proiecții",
     body: "Cifrele compară perioada viitoare 2031–2050 cu perioada de referință OMM 1991–2020, folosind un ansamblu de {models} modele climatice CMIP6 de înaltă rezoluție, reduse statistic la scară de aproximativ 10 km și corectate pentru bias față de ERA5-Land. Fiecare indicator este calculat separat pentru fiecare model, iar apoi variația model cu model este mediată — calcularea diferenței mai întâi anulează biasul sistematic al fiecărui model, astfel încât schimbarea proiectată este mult mai robustă decât valoarea absolută a oricărui model individual. „Intervalul modelelor” afișat pe fiecare card reprezintă dispersia dintre modelele individuale, o măsură onestă a incertitudinii; „acordul” arată câte dintre ele concordă asupra direcției schimbării. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un anumit an.",
+    summary: "Cifrele compară perioada 2031–2050 cu perioada de referință OMM 1991–2020, folosind un ansamblu de {models} modele climatice CMIP6 reduse la scară. Proiecțiile descriu o climă plauzibilă la mijlocul secolului, nu o prognoză pentru un anumit an.",
+    readMore: "Metodologia completă",
   },
   explore: { title: "Explorează {city}", currentClimate: "Clima și recordurile actuale", forecast: "Prognoză meteo", bestTime: "Cea mai bună perioadă de vizitat" },
   footer: {

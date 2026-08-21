@@ -27,6 +27,8 @@ export const et: ClimateChangeDict = {
   method: {
     title: "Kuidas need prognoosid koostatakse",
     body: "Arvud võrdlevad tulevikuperioodi 2031–2050 WMO baasperioodiga 1991–2020, kasutades {models} kõrge lahutusvõimega CMIP6 kliimamudeli ansamblit, mis on statistiliselt allaskaleeritud umbes 10 km lahutusvõimeni ja süstemaatilise vea suhtes ERA5-Landi järgi korrigeeritud. Iga näitaja arvutatakse eraldi igale mudelile ning seejärel keskmistatakse mudelipõhine muutus — erinevuse võtmine tühistab kõigepealt iga mudeli süstemaatilise nihke, mistõttu prognoositav muutus on palju usaldusväärsem kui ükski üksikmudeli absoluutväärtus. Igal kaardil kuvatav „mudelivahemik“ näitab üksikmudelite hajumist, mis on aus ebakindluse mõõt; „nõustumine“ näitab, kui paljud neist ühtivad muutuse suunas. Prognoosid kirjeldavad usutavat sajandikeskpaiga kliimat, mitte ilmaennustust ühegi kindla aasta kohta.",
+    summary: "Arvud võrdlevad perioodi 2031–2050 WMO baasperioodiga 1991–2020, kasutades {models} allaskaleeritud CMIP6 kliimamudeli ansamblit. Prognoosid kirjeldavad usutavat sajandikeskpaiga kliimat, mitte ilmaennustust ühegi kindla aasta kohta.",
+    readMore: "Täielik metoodika",
   },
   explore: { title: "Avasta {city}", currentClimate: "Praegune kliima ja rekordid", forecast: "Ilmaprognoos", bestTime: "Parim külastusaeg" },
   footer: {

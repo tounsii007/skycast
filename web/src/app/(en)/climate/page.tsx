@@ -4,6 +4,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ClimateMethodology } from "@/components/seo/climate/ClimateMethodology";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { HubGuide } from "@/components/seo/HubGuide";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
@@ -30,6 +31,9 @@ export default function ClimatePage() {
           Sits between the listing and the closing block, separating sections rather than
           interrupting one. */}
       <AdMobileBanner />
+      {/* Canonical home of the CMIP6 methodology — the per-city sub-pages link here
+          instead of repeating the full text. */}
+      <ClimateMethodology />
       <ViewExplore view="climate" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (3rd unit on large screens). */}
       <AdBanner visibilityClassName="hidden lg:block" />

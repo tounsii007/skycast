@@ -27,6 +27,8 @@ export const pt: ClimateChangeDict = {
   method: {
     title: "Como se obtêm estas projeções",
     body: "Os valores comparam um período futuro de 2031–2050 com a referência da OMM de 1991–2020, recorrendo a um conjunto de {models} modelos climáticos CMIP6 de alta resolução, reduzidos estatisticamente de escala para cerca de 10 km e corrigidos de viés face ao ERA5-Land. Cada indicador é calculado separadamente para cada modelo e depois faz-se a média das mudanças modelo a modelo — ao calcular primeiro a diferença anula-se o viés sistemático de cada modelo, pelo que a mudança projetada é muito mais robusta do que o valor absoluto de qualquer modelo isolado. O «intervalo dos modelos» apresentado em cada cartão é a dispersão entre os modelos individuais, uma medida honesta da incerteza; a «concordância» indica quantos deles coincidem quanto ao sentido da mudança. As projeções descrevem um clima plausível para meados do século, não uma previsão para um ano em concreto.",
+    summary: "Os valores comparam o período 2031–2050 com a referência da OMM de 1991–2020, recorrendo a um conjunto de {models} modelos climáticos CMIP6 com redução de escala. As projeções descrevem um clima plausível para meados do século, não uma previsão para um ano em concreto.",
+    readMore: "Metodologia completa",
   },
   explore: { title: "Explorar {city}", currentClimate: "Clima atual e registos", forecast: "Previsão meteorológica", bestTime: "Melhor altura para visitar" },
   footer: {

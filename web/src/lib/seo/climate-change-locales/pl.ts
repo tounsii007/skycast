@@ -27,6 +27,8 @@ export const pl: ClimateChangeDict = {
   method: {
     title: "Jak powstają te projekcje",
     body: "Wartości porównują okres przyszły 2031–2050 z okresem bazowym WMO 1991–2020, wykorzystując zespół {models} wysokorozdzielczych modeli klimatycznych CMIP6 poddanych statystycznemu downscalingowi do około 10 km i skorygowanych względem ERA5-Land. Każdy wskaźnik jest obliczany osobno dla każdego modelu, a następnie uśrednia się zmiany model po modelu — dzięki temu, że najpierw obliczana jest różnica, znosi się systematyczne obciążenie każdego modelu, przez co prognozowana zmiana jest znacznie bardziej wiarygodna niż wartość bezwzględna z pojedynczego modelu. „Zakres modeli” pokazany na każdej karcie to rozrzut między poszczególnymi modelami — rzetelna miara niepewności; „zgodność” to liczba modeli, które są zgodne co do kierunku zmiany. Projekcje opisują prawdopodobny klimat połowy stulecia, a nie prognozę na konkretny rok.",
+    summary: "Wartości porównują okres 2031–2050 z okresem bazowym WMO 1991–2020, wykorzystując zespół {models} modeli klimatycznych CMIP6 poddanych downscalingowi. Projekcje opisują prawdopodobny klimat połowy stulecia, a nie prognozę na konkretny rok.",
+    readMore: "Pełna metodyka",
   },
   explore: { title: "Poznaj miasto {city}", currentClimate: "Obecny klimat i rekordy", forecast: "Prognoza pogody", bestTime: "Najlepszy czas na wizytę" },
   footer: {

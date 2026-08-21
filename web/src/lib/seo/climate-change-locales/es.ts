@@ -27,6 +27,8 @@ export const es: ClimateChangeDict = {
   method: {
     title: "Cómo se elaboran estas proyecciones",
     body: "Las cifras comparan un periodo futuro de 2031–2050 con la referencia de la OMM de 1991–2020, utilizando un conjunto de {models} modelos climáticos CMIP6 de alta resolución reducidos estadísticamente a unos 10 km y corregidos de sesgo respecto a ERA5-Land. Cada indicador se calcula por separado para cada modelo y luego se promedia el cambio modelo por modelo: calcular primero la diferencia cancela el sesgo sistemático de cada modelo, de modo que el cambio proyectado es mucho más robusto que el valor absoluto de cualquier modelo individual. El «rango de modelos» que se muestra en cada tarjeta es la dispersión entre los distintos modelos, una medida honesta de la incertidumbre; el «acuerdo» indica cuántos de ellos coinciden en la dirección del cambio. Las proyecciones describen un clima plausible de mediados de siglo, no un pronóstico para un año concreto.",
+    summary: "Las cifras comparan el periodo 2031–2050 con la referencia de la OMM de 1991–2020 mediante un conjunto de {models} modelos climáticos CMIP6 reducidos de escala. Las proyecciones describen un clima plausible de mediados de siglo, no un pronóstico para un año concreto.",
+    readMore: "Metodología completa",
   },
   explore: { title: "Explorar {city}", currentClimate: "Clima y registros actuales", forecast: "Previsión meteorológica", bestTime: "Mejor época para visitar" },
   footer: {

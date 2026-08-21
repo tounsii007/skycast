@@ -137,3 +137,40 @@ describe("climate sub-pages carry per-city context prose", () => {
     }
   });
 });
+
+describe("the methodology text lives once, not on every city page", () => {
+  // The 113-word method block used to be rendered verbatim on every /climate/<city>/<sub> page
+  // in every language — ~7.9k pages of identical prose, the single largest block of duplicate
+  // text on the site (measured: removing it drops sibling similarity 0.784 -> 0.747). It now
+  // sits once on the /climate hub; the sub-pages carry `summary` plus a link. These guards keep
+  // a future translation batch from quietly re-inflating the summary back into a second body.
+  const entries: Array<[string, ClimateChangeDict]> = [
+    ["en", EN_DICT],
+    ...(Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>),
+  ];
+
+  it("every language's summary is a fraction of the full body", () => {
+    for (const [lang, d] of entries) {
+      expect(d.method.summary.length, lang).toBeLessThan(d.method.body.length * 0.5);
+      expect(d.method.summary.length, lang).toBeGreaterThan(60);
+    }
+  });
+
+  it("every summary keeps the framing the page would otherwise lose", () => {
+    for (const [lang, d] of entries) {
+      // The ensemble size, the future period and the WMO baseline are the E-E-A-T claims; a
+      // summary that drops one of them is a worse page, not a shorter one.
+      expect(d.method.summary, lang).toContain("{models}");
+      expect(d.method.summary, lang).toContain("2031");
+      expect(d.method.summary, lang).toContain("1991");
+    }
+  });
+
+  it("readMore is a link label, not a sentence", () => {
+    for (const [lang, d] of entries) {
+      expect(d.method.readMore.trim().length, lang).toBeGreaterThan(2);
+      expect(d.method.readMore.length, lang).toBeLessThan(45);
+      expect(d.method.readMore, lang).not.toMatch(/[.!?]$/);
+    }
+  });
+});

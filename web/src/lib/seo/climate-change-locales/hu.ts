@@ -27,6 +27,8 @@ export const hu: ClimateChangeDict = {
   method: {
     title: "Hogyan készülnek ezek a projekciók",
     body: "Az adatok a 2031–2050 közötti jövőbeli időszakot hasonlítják össze az 1991–2020 közötti WMO-referenciaidőszakkal, {models} nagy felbontású CMIP6 éghajlati modellből álló sokaság alapján, amelyeket statisztikai leskálázással körülbelül 10 km-es felbontásra vittek le és az ERA5-Land alapján torzításkorrigáltak. Minden mutatót minden modellre külön számítanak ki, majd a modellenkénti változást átlagolják — a különbség előzetes képzése kioltja az egyes modellek szisztematikus torzítását, így a becsült változás sokkal megbízhatóbb, mint bármely egyedi modell abszolút értéke. Az egyes kártyákon feltüntetett „modelltartomány” az egyedi modellek közötti szórás, a bizonytalanság őszinte mértéke; az „egyetértés” azt mutatja, hányuk ért egyet a változás irányában. A projekciók egy valószínű évszázad közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést.",
+    summary: "Az adatok a 2031–2050 közötti időszakot hasonlítják össze az 1991–2020 közötti WMO-referenciaidőszakkal, {models} leskálázott CMIP6 éghajlati modellből álló sokaság alapján. A projekciók egy valószínű évszázad közepi éghajlatot írnak le, nem pedig egy adott évre szóló előrejelzést.",
+    readMore: "Teljes módszertan",
   },
   explore: { title: "{city} felfedezése", currentClimate: "Jelenlegi éghajlat és rekordok", forecast: "Időjárás-előrejelzés", bestTime: "Legjobb utazási időszak" },
   footer: {

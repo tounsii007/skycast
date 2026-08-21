@@ -27,6 +27,8 @@ export const nl: ClimateChangeDict = {
   method: {
     title: "Hoe deze projecties tot stand komen",
     body: "De cijfers vergelijken een toekomstperiode 2031–2050 met de WMO-referentieperiode 1991–2020, op basis van een ensemble van {models} hoge-resolutie CMIP6-klimaatmodellen die statistisch zijn neergeschaald naar ongeveer 10 km en bias-gecorrigeerd op ERA5-Land. Elke indicator wordt voor elk model afzonderlijk berekend en vervolgens wordt de verandering per model gemiddeld — door eerst het verschil te nemen valt de systematische bias van elk model weg, waardoor de geprojecteerde verandering veel robuuster is dan de absolute waarde van een afzonderlijk model. Het “modelbereik” op elke kaart is de spreiding tussen de afzonderlijke modellen, een eerlijke maat voor onzekerheid; “overeenstemming” geeft aan hoeveel modellen het eens zijn over de richting van de verandering. Projecties beschrijven een plausibel klimaat rond het midden van de eeuw, geen voorspelling voor een specifiek jaar.",
+    summary: "De cijfers vergelijken de periode 2031–2050 met de WMO-referentieperiode 1991–2020, op basis van een ensemble van {models} neergeschaalde CMIP6-klimaatmodellen. Projecties beschrijven een plausibel klimaat rond het midden van de eeuw, geen voorspelling voor een specifiek jaar.",
+    readMore: "Volledige methodiek",
   },
   explore: { title: "Ontdek {city}", currentClimate: "Huidig klimaat & records", forecast: "Weersverwachting", bestTime: "Beste reistijd" },
   footer: {
