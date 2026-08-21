@@ -123,7 +123,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "ja": {
     "page.floodRiskTitle": "洪水リスク",
-    "page.floodRiskDesc": "世界中のあらゆる地点の河川洪水リスク：現在の流量、平年値からの偏差、推移、GloFAS アンサンブルのばらつき、季節ごとの洪水リスク — 公式の警報ではなく、モデルによる参考情報です。",
+    "page.floodRiskDesc": "世界中のあらゆる地点の河川洪水リスク：現在の流量、平年値からの偏差、推移、GloFAS アンサンブルのばらつき、季節ごとの洪水リスク。公式の警報ではなく、モデルによる参考情報です。",
     "page.floodRiskLocalCta": "現在地の洪水リスクを見る",
     "page.riverWeatherTitle": "河川の状況",
     "page.riverWeatherDesc": "世界中のあらゆる地点の河川の状況：現在の流量、季節平年値との比較、推移、GloFAS アンサンブル予測、月別の流量パターン。",
@@ -131,7 +131,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "ko": {
     "page.floodRiskTitle": "홍수 위험",
-    "page.floodRiskDesc": "전 세계 모든 지점의 하천 홍수 위험: 현재 유량, 평년값 대비 편차, 추이, GloFAS 앙상블 분산 및 계절별 홍수 위험 — 공식 경보가 아닌 모델 참고 정보.",
+    "page.floodRiskDesc": "전 세계 모든 지점의 하천 홍수 위험: 현재 유량, 평년값 대비 편차, 추이, GloFAS 앙상블 분산 및 계절별 홍수 위험. 공식 경보가 아닌 모델 참고 정보입니다.",
     "page.floodRiskLocalCta": "내 위치의 홍수 위험 보기",
     "page.riverWeatherTitle": "하천 상황",
     "page.riverWeatherDesc": "전 세계 모든 지점의 하천 상황: 현재 유량, 계절 평년값 대비 유량, 추이, GloFAS 앙상블 예측 및 월별 유량 패턴.",
