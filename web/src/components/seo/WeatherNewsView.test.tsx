@@ -19,9 +19,11 @@ const getSnowDirect = vi.hoisted(() => vi.fn());
 const getMarineDirect = vi.hoisted(() => vi.fn());
 const getSolarDirect = vi.hoisted(() => vi.fn());
 const getFogBriefs = vi.hoisted(() => vi.fn());
+const getFireDirect = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/db/seo", () => ({ topCitiesOf, citiesInRegion }));
 vi.mock("@/lib/forecast-server", () => ({ getBriefsDirect, getAirBriefs, getAirQualityDirect, getSnowDirect, getMarineDirect, getSolarDirect, getFogBriefs }));
 vi.mock("@/lib/nowcast-server", () => ({ getNowcastDirect }));
+vi.mock("@/lib/fire-server", () => ({ getFireDirect }));
 vi.mock("@/lib/slug", () => ({ cityWeatherPath: (n: string) => `/weather/x/${n.toLowerCase()}` }));
 vi.mock("@/lib/seo/place-format", () => ({ cityPath: (c: { name: string }) => `/weather/de/${c.name.toLowerCase()}` }));
 vi.mock("@/lib/seo/og-url", () => ({ ogCityImage: () => [{ url: "https://og.test/x.png" }] }));
@@ -412,8 +414,16 @@ describe("WeatherNewsView", () => {
 
 describe("weatherNewsMetadata — Bundesland topics", () => {
   beforeEach(() => {
+    // A REGION topic (storm-nrw) pools through citiesInRegion; a whole-country one
+    // (fire-weather-spain, uv-index-chile, …) pools through topCitiesOf. This block used to mock
+    // only the first, so every whole-country topic saw an empty pool, failed the ≥5-city gate and
+    // was reported as thin — which is why the champion-batch expectation read as a product bug.
     citiesInRegion.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
+    topCitiesOf.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
     getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
+    getAirBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ usAqi: 40 + i * 5, pollen: 5 + i * 3 })));
+    getMarineDirect.mockImplementation((lat: number) => Promise.resolve({ waterTemp: 20 + (lat % 8), waveHeight: 0.5, wavePeriod: 6 }));
+    getFireDirect.mockImplementation((lat: number) => Promise.resolve({ score: 40 + (lat % 40), daysSinceRain: 3 + (lat % 10), current: { tempC: 30, windKmh: 20 } }));
   });
 
   it("uses the state's own copy and advertises only en + de + x-default", async () => {
