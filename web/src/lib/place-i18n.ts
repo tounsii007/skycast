@@ -876,6 +876,16 @@ const DE_PAREN_RIVER = /\s*\((?:Oder|Saale|Elbe|Werra|Weser|Havel|Spree|Rhein|Ma
 // "Kreisfreie Stadt München", "Stadt Köln", "Landkreis …", "Regierungsbezirk …".
 const DE_ADMIN_PREFIX = /^(?:kreisfreie stadt|stadtkreis|landkreis|regierungsbezirk|kreis|bezirk|stadt)\s+/i;
 
+// The same thing in the other languages the geocoder emits — this was German-only, so an
+// English row kept a qualifier that just restated the city and ate the width the region and
+// country needed: "Berlin — City of Berlin, New Hampshire, United States", "Springfield —
+// Township of Springfield, Missouri, …". On a 375px row that redundant prefix is ~20 of the
+// characters that get ellipsised off the END, which is where the disambiguating country sits.
+// Safe by construction: a stripped value is only DROPPED when it equals the city or the state,
+// so a genuine parent ("Township of Manheim" for a place called Marburg) still survives.
+const ADMIN_PREFIX_INTL =
+  /^(?:city|town|township|borough|village|municipality|county|parish|district|province|prefecture|canton|commune|comune|ville|municipio|gemeinde|gemeente|kommun|kommune|comuna|opstina|obec|gmina)\s+(?:of|de|di|du|des|del|van|d')?\s*/i;
+
 /** Short form of a German city name for the compact TOP BAR: "Marburg an der Lahn" →
  *  "Marburg", "Bad Homburg vor der Höhe" → "Bad Homburg", "Halle (Saale)" → "Halle".
  *  The hero keeps the full official name; this only trims the header. No-op for a name
@@ -936,7 +946,12 @@ export function placeContext(p: {
     // matches "Marburg an der Lahn" too. A genuine parent ("Landkreis München" for a
     // village named Garching) survives, since its stripped form ≠ that village's name.
     const firstSeg = low.split(",")[0].trim();
-    const stripped = low.replace(DE_ADMIN_PREFIX, "").replace(DE_QUALIFIER, "").replace(DE_PAREN_RIVER, "").trim();
+    const stripped = low
+      .replace(DE_ADMIN_PREFIX, "")
+      .replace(ADMIN_PREFIX_INTL, "")
+      .replace(DE_QUALIFIER, "")
+      .replace(DE_PAREN_RIVER, "")
+      .trim();
     if (
       low === nameLow || low === stateLow ||
       firstSeg === nameLow || firstSeg === stateLow ||

@@ -429,7 +429,14 @@ export function CommandSearch({ open, onClose }: Props) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, lang)}</span>
-                          <span className="block truncate text-xs text-ink-dim">
+                          {/* On a phone this line is ~199px wide and the parts that matter sit at
+                              its END: "Clark County, Ohio, United States" needs 209px, so the
+                              COUNTRY — the one thing that tells two same-named places apart — was
+                              always the part ellipsised away. Below sm it wraps to a second line
+                              instead; short contexts still occupy one, so rows only grow when the
+                              text actually needs it. Desktop keeps single-line truncation (measured
+                              302-388px available there, nothing clipped). */}
+                          <span className="block truncate text-xs text-ink-dim max-sm:overflow-hidden max-sm:whitespace-normal max-sm:[display:-webkit-box] max-sm:[-webkit-box-orient:vertical] max-sm:[-webkit-line-clamp:2]">
                             {[placeContext(p), localizedRegion(p.admin1, lang), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
                           </span>
                         </span>

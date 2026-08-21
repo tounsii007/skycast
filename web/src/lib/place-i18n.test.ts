@@ -221,6 +221,22 @@ describe("MENA exonyms — Arab/Iranian towns localize for ar/fa (travel Nearby)
 });
 
 describe("placeContext — distinguishing locality, minus upstream corruption", () => {
+  it("drops an admin value that only restates the city behind an ENGLISH qualifier", () => {
+    // Measured in the live search: "Berlin / City of Berlin, New Hampshire, United States" and
+    // "Springfield / Township of Springfield, Missouri, …". The prefix repeats the name and, on a
+    // 375px row, pushes the country off the end — the one part that disambiguates the row.
+    expect(placeContext({ name: "Berlin", admin1: "New Hampshire", admin2: "City of Berlin", countryCode: "US" })).toBeUndefined();
+    expect(placeContext({ name: "Berlin", admin1: "New Jersey", admin2: "Borough of Berlin", countryCode: "US" })).toBeUndefined();
+    expect(placeContext({ name: "Springfield", admin1: "Missouri", admin2: "Township of Springfield", countryCode: "US" })).toBeUndefined();
+    expect(placeContext({ name: "Oslo", admin1: "Minnesota", admin2: "City of Oslo", countryCode: "US" })).toBeUndefined();
+  });
+
+  it("keeps a GENUINE parent that merely carries the same kind of qualifier", () => {
+    // "Township of Manheim" is not Marburg — it is real, disambiguating context and must stay.
+    expect(placeContext({ name: "Marburg", admin1: "Pennsylvania", admin2: "Township of Manheim", countryCode: "US" })).toBe("Township of Manheim");
+    expect(placeContext({ name: "Garching", admin1: "Bayern", admin2: "Landkreis München", countryCode: "DE" })).toBe("Landkreis München");
+  });
+
   it("drops a reversed-Arabic admin value for ANY city, not just name-duplicates", () => {
     // Mahdia (TN): admin2 = "ةيدهملا" (= "المهدية" backwards), no cleaner level → nothing.
     expect(placeContext({ name: "المهدية", admin1: "المهدية", admin2: "ةيدهملا", countryCode: "TN" })).toBeUndefined();
