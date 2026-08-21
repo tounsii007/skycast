@@ -148,11 +148,15 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const sw = skiSeasonWindow(r.lat);
   const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
+  // FAQ — the snow-depth answer used to be the page summary verbatim; it now reads the depth
+  // AND says what that depth means for the pistes, which is the part a visitor cannot get from
+  // the number alone. Same for fresh snow and the snow line.
   const faqs = [
-    { q: t("faqQ1", { name }), a: summary },
-    { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name }) },
+    { q: t("faqQ1", { name }), a: snow.snowDepthCm != null ? t("faqA1", { name, base: depth, cond: cond.toLowerCase() }) : t("faqA1none", { name, cond: cond.toLowerCase() }) },
+    { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name, tempmax: round(snow.tempMax), tempmin: round(snow.tempMin) }) },
     { q: t("faqQ3", { name }), a: snow.freezingLevelM != null ? t("faqA3", { name, m: snow.freezingLevelM }) : t("faqA3none", { name }) },
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
+    { q: t("faqQ5", { name }), a: t("faqA5", { name, from: monthName(sw.from), to: monthName(sw.to) }) },
   ];
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
   // Unique per-resort descriptions for the structured data (mirrors BeachView): the curated blurb

@@ -191,10 +191,14 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const sw = seasonWindow(r.lat);
   const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = sw.year ? t("seasonYear", { name }) : t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
+  // FAQ — the beach-day question leads, because it is the one a visitor actually types, and it
+  // now has its own answer instead of repeating the page summary. The wave question only appears
+  // where the marine model returned a height, so no answer is ever a sentence with a gap in it.
   const faqs = [
-    { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water) }) : t("faqA1none", { name }) },
-    { q: t("faqQ2", { name }), a: summary },
+    { q: t("faqQ2", { name }), a: t("faqA2", { name, score, air: round(c.temperature), cond }) },
+    { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water), air: round(c.temperature) }) : t("faqA1none", { name, air: round(c.temperature) }) },
     { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
+    ...(marine?.waveHeight != null ? [{ q: t("faqQ5", { name }), a: t("faqA5", { name, wave: marine.waveHeight.toFixed(1) }) }] : []),
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   // Unique per-beach descriptions for the structured data: the curated blurb sentence

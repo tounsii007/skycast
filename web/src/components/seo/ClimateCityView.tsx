@@ -151,11 +151,53 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   ].filter((d) => d.n >= 1);
   const trend = clim.trend;
 
+  // FAQ — up to six questions, each with a written answer. The first one used to be the page
+  // summary verbatim, so the block opened by repeating a paragraph the reader had just passed
+  // instead of adding a sentence. Rain and record questions appear only where the data backs
+  // them, so an answer is never a template with a gap in it.
+  const wetIdx = clim.monthlyPrecipNormal.reduce<number | null>((best, v, i) => (v == null ? best : best == null || v > (clim.monthlyPrecipNormal[best] ?? -1) ? i : best), null);
+  const dryIdx = clim.monthlyPrecipNormal.reduce<number | null>((best, v, i) => (v == null ? best : best == null || v < (clim.monthlyPrecipNormal[best] ?? Infinity) ? i : best), null);
+  const hasRain = clim.baselinePrecip != null && wetIdx != null && dryIdx != null && wetIdx !== dryIdx;
   const faqs = [
-    { q: p("climate.city.faq.climateQ", { city: cityLoc }), a: summary },
-    { q: p("climate.city.faq.hottestQ", { city: cityLoc }), a: p("climate.city.faq.hottestA", { city: cityLoc, month: MONTHS_LONG[warmest.m], t: num(warmest.t) }) },
-    ...(td.hot >= 1 ? [{ q: p("climate.city.faq.hotDaysQ", { city: cityLoc }), a: p("climate.city.faq.hotDaysA", { city: cityLoc, n: num(Math.round(td.hot)), baseline: clim.baseline }) }] : []),
-    ...(trend ? [{ q: p("climate.city.faq.warmerQ", { city: cityLoc }), a: p("climate.city.faq.warmerA", { city: cityLoc, firstYear: trend.firstYear, slope: num(trend.slopePerDecade, 2), total: num(trend.totalChange, 1) }) }] : []),
+    {
+      q: p("climate.city.faq.climateQ", { city: cityLoc }),
+      a: p("climate.city.faq.climateA", {
+        city: cityLoc, coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t),
+        warmMonth: MONTHS_LONG[warmest.m], warmT: num(warmest.t),
+        swing: num(Math.abs(warmest.t - coolest.t), 1), baseline: clim.baseline,
+      }),
+    },
+    {
+      q: p("climate.city.faq.hottestQ", { city: cityLoc }),
+      a: p("climate.city.faq.hottestA", {
+        city: cityLoc, month: MONTHS_LONG[warmest.m], t: num(warmest.t),
+        coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t), baseline: clim.baseline,
+      }),
+    },
+    ...(hasRain ? [{
+      q: p("climate.city.faq.rainQ", { city: cityLoc }),
+      a: p("climate.city.faq.rainA", {
+        city: cityLoc, precip: num(clim.baselinePrecip as number), baseline: clim.baseline,
+        wetMonth: MONTHS_LONG[wetIdx as number], wetMm: num(clim.monthlyPrecipNormal[wetIdx as number] as number),
+        dryMonth: MONTHS_LONG[dryIdx as number], dryMm: num(clim.monthlyPrecipNormal[dryIdx as number] as number),
+      }),
+    }] : []),
+    ...(td.hot >= 1 ? [{
+      q: p("climate.city.faq.hotDaysQ", { city: cityLoc }),
+      a: p("climate.city.faq.hotDaysA", { city: cityLoc, n: num(Math.round(td.hot)), summer: num(Math.round(td.summer)), baseline: clim.baseline }),
+    }] : []),
+    ...(clim.warmest && clim.coldest ? [{
+      q: p("climate.city.faq.recordQ", { city: cityLoc }),
+      a: p("climate.city.faq.recordA", {
+        city: cityLoc, baseline: clim.baseline,
+        hot: num(clim.warmest.value, 1), hotDate: fmtDateLoc(clim.warmest.date, bcp),
+        cold: num(clim.coldest.value, 1), coldDate: fmtDateLoc(clim.coldest.date, bcp),
+      }),
+    }] : []),
+    ...(trend ? [{
+      q: p("climate.city.faq.warmerQ", { city: cityLoc }),
+      a: p("climate.city.faq.warmerA", { city: cityLoc, firstYear: trend.firstYear, slope: num(trend.slopePerDecade, 2), total: num(trend.totalChange, 1) }),
+    }] : []),
   ];
   const ld = jsonLdScript([
     trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
