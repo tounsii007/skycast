@@ -3,7 +3,7 @@
 
 export const seoSimple: Record<string, string> = {
  "home": "ホーム",
- "freshness": "最新の天気予報を随時更新。データ提供: Open-Meteo・MET Norway。",
+ "freshness": "最新の天気予報を随時更新。データ提供：Open-Meteo・MET Norway。",
  "feelsLike": "体感温度",
  "airPollen": "大気質・花粉",
  "forecast16": "16日間予報",
@@ -37,9 +37,9 @@ export const seoSimple: Record<string, string> = {
  "faqTempNow": "今の{c}の気温は？",
  "faqRain": "今日、{c}で雨は降りますか？",
  "faqTodayA": "{c}の今日の天気は{cond}、気温は{tmin}〜{tmax}°C、降水確率は{p}%です。上の時間別ストリップを見れば、暖かさやにわか雨が一日のどこに来るかが分かります。日中の気温幅だけを見るより、この並びのほうが役に立ちます。",
- "faqTomorrowQ": "{c}の明日の天気は?",
+ "faqTomorrowQ": "{c}の明日の天気は？",
  "faqTomorrowA": "{c}の明日は{cond}の見込みで、気温{tmin}〜{tmax}°C、降水確率{p}%です。翌日予報はモデルが出すもののなかで最も信頼できるので、これを基準に予定を組めます。下の16日間表示で、この傾向がどこまで続くかを確認できます。",
- "faqSourceQ": "{c}の気象データはどこから来ていますか?",
+ "faqSourceQ": "{c}の気象データはどこから来ていますか？",
  "faqSourceA": "{c}の予報は、ECMWFやGFSをはじめとする主要な全球モデルをOpen-Meteo経由で統合し、MET Norwayの高解像度モデルが対象地域をカバーする場合はそれも取り入れています。いずれも単一の観測所の値ではありません。{c}の座標そのものに対して計算し、新しいモデル実行が届くたびに更新しています。",
 };
 
@@ -51,7 +51,7 @@ export const psStrings: Record<string, string> = {
  "common.moreFor": "{city}の関連情報",
  "common.bestWeatherNow": "今、最も天気が良い場所",
  "common.details": "詳細",
- "common.freshness": "随時更新。データ提供: Open-Meteo（大気質・花粉はCAMS）。",
+ "common.freshness": "随時更新。データ提供：Open-Meteo（大気質・花粉はCAMS）。",
  "aqi.metaTitle": "{city}の大気質 — AQI・PM2.5・花粉",
  "aqi.metaDesc": "{city}（{country}）の最新の大気質。US AQI、PM2.5、PM10、オゾン、NO₂、健康へのアドバイスを毎時更新。",
  "aqi.h1": "{city}（{country}）の大気質",
