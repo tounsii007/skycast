@@ -196,3 +196,19 @@ function formatCoord(lang: PageLang, lat: number, lon: number, d: ClimateIntroDi
     lonDir: lon >= 0 ? E : W,
   });
 }
+
+/**
+ * Just the LATITUDE of a coordinate, in the language's own convention ("53,6°N", "北緯53.6度",
+ * "53.6° شمالاً"). Shares the compass markers and number style with the full coordinate above, so
+ * a page that prints only the latitude — the sun-geometry paragraph on /uv-index and
+ * /solar-weather — cannot drift from the one the climate intro prints.
+ */
+export function localizedLatitude(lang: PageLang, lat: number): string {
+  const d = CLIMATE_INTRO[lang];
+  const [N, S] = d?.compass ?? ["N", "S"];
+  const nf = new Intl.NumberFormat(latinDigits(BCP47[lang] ?? "en"), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // The CJK coordinate form prefixes the direction and suffixes the unit word; everything else
+  // suffixes a letter after the degree sign. Reuse the language's own coordFormat, halved.
+  const fmtOne = d?.coordFormat ? d.coordFormat.split(",")[0].replace(/\{lon\}|\{lonDir\}/g, "").trim() : "{lat}°{latDir}";
+  return fill(fmtOne, { lat: nf.format(Math.abs(lat)), latDir: lat >= 0 ? N : S });
+}

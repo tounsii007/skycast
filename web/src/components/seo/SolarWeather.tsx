@@ -27,6 +27,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -63,7 +64,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   // noindexed the page if it is null, so there is no second upstream call here.
   const data = await getSolarCached(city.lat, city.lon);
   if (!data || !hasSolarData(data)) {
-    return (
+  return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "solar.h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
@@ -200,6 +201,8 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     </div>
   );
 
+  // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("solar", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
@@ -215,6 +218,11 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       </nav>
 
       <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Evergreen sun-geometry paragraph — the per-place text this vertical never had.
+          Derived from latitude alone, so it is exact everywhere, stable across crawls and
+          genuinely about THIS city rather than a template with a name in it. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>

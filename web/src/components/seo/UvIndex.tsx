@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -110,6 +111,8 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
+  // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const sunContext = cityVerticalContext("uv", lang as never, city);
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, band: bandLabel.toLowerCase(), peak: n(data.peakUv, 1), time: data.peakTime ?? "—" }) },
     { q: p("faqQ2"), a: p("faqA2") },
@@ -149,6 +152,11 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
       </nav>
 
       <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+
+      {/* Evergreen sun-geometry paragraph — the per-place text this vertical never had.
+          Derived from latitude alone, so it is exact everywhere, stable across crawls and
+          genuinely about THIS city rather than a template with a name in it. */}
+      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

@@ -1,0 +1,86 @@
+// Pure solar geometry for a coordinate — the raw material for per-place EVERGREEN prose on the
+// sun-driven verticals (/uv-index, /solar-weather).
+//
+// WHY THIS EXISTS. Those pages carry no place-specific text at all: measured live on 21.08.2026,
+// two /uv-index pages shared 12 of 18 sentences verbatim and the only differences were the
+// interpolated city name and today's numbers. Live numbers do not count as distinguishing
+// content — they are different on the next crawl — so the pages read as one template applied to
+// 56,912 cities.
+//
+// The fix has to be text that is (a) genuinely about THIS place, (b) stable across crawls and
+// (c) true. Sun geometry is all three: it follows from latitude alone, it never changes, and on
+// a UV or solar page it is the single most relevant fact there is — UV tracks the sun's angle
+// far more closely than it tracks temperature, and a PV array's yield follows daylight hours.
+//
+// The formulas are the standard first-order astronomy used for daylight tables: a sinusoidal
+// solar declination and the sunrise hour-angle equation. Accurate to a few minutes of day length
+// and a few tenths of a degree of elevation — far inside what the prose claims.
+
+/** Earth's axial tilt (degrees) — the declination extreme at either solstice. */
+export const AXIAL_TILT = 23.44;
+
+const RAD = Math.PI / 180;
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+export interface SunGeometry {
+  /** Highest the midday sun gets, in degrees above the horizon (at the local summer solstice). */
+  maxNoonElevation: number;
+  /** Lowest midday sun, in degrees (at the local winter solstice). Negative = polar night. */
+  minNoonElevation: number;
+  /** Midday sun at the equinox, in degrees — the halfway reference. */
+  equinoxNoonElevation: number;
+  /** Longest day, in hours (24 where the sun does not set). */
+  maxDaylightHours: number;
+  /** Shortest day, in hours (0 where the sun does not rise). */
+  minDaylightHours: number;
+  /** True where the summer sun never sets / the winter sun never rises (|lat| > ~66.5°). */
+  hasMidnightSun: boolean;
+  hasPolarNight: boolean;
+  /** Calendar month (1-12) of the LOCAL summer solstice — June north of the equator, December south. */
+  summerSolsticeMonth: 6 | 12;
+  /** Calendar month (1-12) of the local winter solstice. */
+  winterSolsticeMonth: 6 | 12;
+}
+
+/** Day length in hours for a latitude at a given solar declination. */
+function daylightHours(latDeg: number, declDeg: number): number {
+  const lat = latDeg * RAD;
+  const decl = declDeg * RAD;
+  const cosH = -Math.tan(lat) * Math.tan(decl);
+  if (cosH <= -1) return 24; // sun never sets
+  if (cosH >= 1) return 0; // sun never rises
+  return (2 * Math.acos(cosH) * (180 / Math.PI)) / 15;
+}
+
+/** Midday sun elevation in degrees for a latitude at a given solar declination. */
+function noonElevation(latDeg: number, declDeg: number): number {
+  return 90 - Math.abs(latDeg - declDeg);
+}
+
+/**
+ * Solar geometry for a latitude. Everything here is a function of latitude alone — longitude
+ * only shifts the CLOCK time of solar noon, which the prose deliberately does not claim.
+ */
+export function sunGeometry(latDeg: number): SunGeometry {
+  const lat = clamp(latDeg, -90, 90);
+  const north = lat >= 0;
+  // The sun is highest when the declination is on the SAME side of the equator as the place.
+  const summerDecl = north ? AXIAL_TILT : -AXIAL_TILT;
+  const winterDecl = -summerDecl;
+  return {
+    maxNoonElevation: Math.min(90, noonElevation(lat, summerDecl)),
+    minNoonElevation: noonElevation(lat, winterDecl),
+    equinoxNoonElevation: noonElevation(lat, 0),
+    maxDaylightHours: daylightHours(lat, summerDecl),
+    minDaylightHours: daylightHours(lat, winterDecl),
+    hasMidnightSun: Math.abs(lat) > 90 - AXIAL_TILT,
+    hasPolarNight: Math.abs(lat) > 90 - AXIAL_TILT,
+    summerSolsticeMonth: north ? 6 : 12,
+    winterSolsticeMonth: north ? 12 : 6,
+  };
+}
+
+/** The localized name of a solstice month, e.g. "June" / "Juni" / "juin". */
+export function solsticeMonthName(month: 6 | 12, lang: string): string {
+  return new Date(Date.UTC(2001, month - 1, 15)).toLocaleDateString(lang, { month: "long", timeZone: "UTC" });
+}
