@@ -39,6 +39,18 @@ const SSR_EXPOSED_VIEWS = [
   "components/outlook/CountryMap.tsx",
   "components/outlook/DaySelector.tsx",
   "components/map/WeatherMap.tsx",
+  // The rest of the un-prefixed HOMEPAGE dashboard. HomeBody imports NINE components directly
+  // (no dynamic/ssr:false), so all nine server-render off the anchor seed — but only Metrics and
+  // TodayInsights were listed here, which is how CurrentHero kept shipping "conf.modelAgreement"
+  // and "lbl.unavailable" as visible text ABOVE the fold on the English tree long after the
+  // 2026-08-21 audit closed "m.rain" and "hum.dry" two components lower down the same page.
+  "components/dashboard/CurrentHero.tsx",
+  "components/dashboard/HourlyStrip.tsx",
+  "components/dashboard/TenDay.tsx",
+  "components/dashboard/AlertsCard.tsx",
+  "components/dashboard/DashboardGate.tsx",
+  "components/dashboard/CitySurroundings.tsx",
+  "components/dashboard/NearbyCities.tsx",
 ];
 
 /**
@@ -48,9 +60,14 @@ const SSR_EXPOSED_VIEWS = [
  *   • the day-label arrays in CountryMap/DaySelector
  * Adding a new layer or day label means its key must be seeded too.
  */
-const INDIRECT_KEY_SOURCES: { file: string; re: RegExp }[] = [
+const INDIRECT_KEY_SOURCES: { file: string; re: RegExp; prefix?: string }[] = [
   { file: "lib/outlook-layers.ts", re: /labelKey: "([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"/g },
   { file: "components/outlook/CountryMap.tsx", re: /"(outlook\.(?:today|tomorrow|dayAfter))"/g },
+  // CurrentHero renders t(confidenceLabelKey(confidence)), and that key is BUILT from the level
+  // (`conf.${c}`), so no literal exists for the scan above to find. Match the levels instead and
+  // prefix them. conf.unknown is deliberately NOT required: the badge is gated on
+  // confidence !== "unknown" (CurrentHero.tsx), so that key can never reach the HTML.
+  { file: "lib/forecast-confidence.ts", re: /"(high|medium|low)"/g, prefix: "conf." },
 ];
 
 function keysIn(file: string): string[] {
@@ -88,13 +105,25 @@ describe("views rendered without a route dictionary never SSR a raw i18n key", (
   });
 
   it("resolves the keys those views render through a lookup table", () => {
-    for (const { file, re } of INDIRECT_KEY_SOURCES) {
+    for (const { file, re, prefix } of INDIRECT_KEY_SOURCES) {
       const src = readFileSync(join(ROOT, file), "utf8");
-      const keys = [...src.matchAll(re)].map((m) => m[1]);
+      const keys = [...src.matchAll(re)].map((m) => `${prefix ?? ""}${m[1]}`);
       expect(keys.length, `no indirect keys found — did ${file} move?`).toBeGreaterThan(0);
       const unresolved = keys.filter((k) => !PAGE_EN_DICT[k] && !shellString("en", k));
       expect(unresolved, `add to PAGE_EN_DICT in i18n-shell.ts: ${unresolved.join(", ")}`).toEqual([]);
     }
+  });
+
+  // The conf.* entry above matches the level literals rather than the union, so a NEW level
+  // would be added to ForecastConfidence and silently skipped by that regex. Pin the union so
+  // that change breaks here instead of shipping a raw key.
+  it("the confidence levels are still exactly the ones the indirect check matches", () => {
+    const src = readFileSync(join(ROOT, "lib/forecast-confidence.ts"), "utf8");
+    const union = src.match(/export type ForecastConfidence =([^;]+);/)?.[1] ?? "";
+    const levels = [...union.matchAll(/"(\w+)"/g)].map((m) => m[1]).sort();
+    expect(levels, "a level was added — extend INDIRECT_KEY_SOURCES and seed its conf.* key").toEqual([
+      "high", "low", "medium", "unknown",
+    ]);
   });
 
   // The un-prefixed app-view pages pass a titleKey/descKey PROP to PageHeading / ViewBreadcrumb,
