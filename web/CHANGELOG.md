@@ -9,6 +9,23 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.21.0 — 2026-08-21
+
+- Changed: Merge origin/main into claude/faq-seo-optimization-0479sp (79bcd27)
+
+## v1.20.87 — 2026-08-21
+
+- Changed: the second half of the language pass, and seven defects in the English source (2edb470)
+- Added: **seo:** per-city context prose on the four climate sub-pages, 34 languages (a306ff3)
+
+## v1.20.99 — 2026-08-21
+
+- Fixed: **i18n:** the English homepage hero still shipped raw keys above the fold (704f8af)
+
+## v1.20.98 — 2026-08-21
+
+- Maintenance: **version:** the lockfile had been stuck at 1.15.0 for 82 releases (40497df)
+
 ## v1.20.97 — 2026-08-21
 
 - Changed: **ski:** a hand-written lead for one flagship per ski nation (c3aac79)
@@ -49,85 +66,101 @@ series occasionally interleaves where a shared file was touched.
 
 - Added: **seo:** evergreen sun-geometry prose on /uv-index and /solar-weather, 34 languages (c9dc1bc)
 
-## v1.20.87 — 2026-08-21
-
-- Added: **seo:** per-city context prose on the four climate sub-pages, 34 languages (a306ff3)
-
 ## v1.20.86 — 2026-08-21
 
 - Added: **seo:** localized city intro reaches English wording variety — 4 → 81 per language (5b36f24)
+- Changed: the four findings the bulk apply could not take (c026170)
 
 ## v1.20.85 — 2026-08-21
 
 - Fixed: **seo:** raw i18n keys on the English tree + 55k noindex surf URLs out of the sitemap (3d24910)
+- Changed: Merge origin/main into claude/faq-seo-optimization-0479sp (53af50f)
 
 ## v1.20.84 — 2026-08-21
 
 - Fixed: **nginx,robots:** allow every Google crawler, AI-training agents included (5b54bfc)
+- Changed: 545 corrections from the native review, 17 languages (e7c780f)
 
 ## v1.20.83 — 2026-08-21
 
 - Fixed: **nginx:** put Google's whole crawler fleet beyond the reach of every throttle (5bcb984)
+- Changed: **en:** the source sentence that made twenty translations end on a bare number (6e08a07)
 
 ## v1.20.82 — 2026-08-21
 
+- Changed: **uk:** the ski base answer takes the reviewer's wording, not my letter fix (bf3085a)
 - Fixed: **nginx:** block the one-shot IPv6 proxy fleets no rate limit can reach (ebf5c04)
 
 ## v1.20.81 — 2026-08-21
 
+- Fixed: **i18n:** a weather label inside a sentence is not the label on a chip (0291c52)
 - Fixed: **nginx:** drop survey scanners by UA and close the nameless-crawler gap (3ec321a)
 
 ## v1.20.80 — 2026-08-21
 
 - Fixed: **nginx,robots:** block AhrefsBot and make the Alibaba throttle actually bite (0d7fc56)
+- Tests: **news:** the champion-batch topics were never thin — the test pooled nothing (e9d13a7)
+
+## 2026-08-21 (pre-versioning) — 2026-08-21
+
+- Changed: Merge remote-tracking branch 'origin/main' into claude/faq-seo-optimization-0479sp (5ef1fc2)
+- Tests: **ads:** the fail-closed storage test was spying on nothing (27dff4d)
+- Fixed: **search:** stop reporting "no places found" before a search has run — and an outage as one (760ac47)
 
 ## v1.20.79 — 2026-08-21
 
+- Changed: **faq:** the compare page's key questions become a real FAQ (67da167)
 - Maintenance: **i18n:** drop the 170 banner strings nothing renders any more (5a78737)
 
 ## v1.20.78 — 2026-08-21
 
 - Docs: **privacy:** the policy still described a banner that no longer exists — 30 languages (de4ed2c)
+- Changed: **faq:** the event region hubs were never suppressed for a reason (d63c4a8)
 
 ## v1.20.77 — 2026-08-21
 
 - Fixed: **consent:** one CMP as the source of truth — drop our uncertified banner (4bbb408)
+- Changed: **cjk:** Japanese and Chinese copy writes punctuation full-width again (7080dfb)
 
 ## v1.20.76 — 2026-08-21
 
+- Changed: **faq:** the seven families that answered nothing now answer three questions (9c07bd9)
 - Fixed: **ads:** the AdSense snippet never reached the HTML — next/script renders nothing in the App Router (9a396c6)
 
 ## v1.20.75 — 2026-08-21
 
 - Fixed: **search:** rank the Open-Meteo fallback too, so a backend outage can't undo the ranking (e6e19ee)
+- Tests: **seo:** a FAQ gate that derives its key list instead of listing it (b801645)
 
 ## v1.20.74 — 2026-08-21
 
+- Changed: **faq:** no FAQ answer is the page's own lead any more (e3d6f3a)
 - Fixed: **dashboard:** kill the hydration mismatch on every render, and surface the ⌘K shortcut (988044e)
 
 ## v1.20.73 — 2026-08-21
 
 - Fixed: **search:** stop cutting the country off every result row on a phone (b729bad)
+- Changed: **faq:** the city page gets a real FAQ, not three lines (fa0eff0)
 
 ## v1.20.72 — 2026-08-21
 
 - Fixed: **search:** show that a search is running, and stop announcing the placeholder (a0467eb)
+- Changed: **faq:** airport, historic day and map-layer answers (06bcb37)
 
 ## v1.20.71 — 2026-08-21
 
 - Fixed: **compare:** the city picker stops calling a miss "search for a place", and is keyboard-usable (16e4e5f)
+- Changed: **faq:** climate, beach and ski answers say what the number means (e760f99)
 
 ## v1.20.70 — 2026-08-21
 
 - Fixed: **search:** the search language now reaches the geocoder, so regions stop being English (eed7f20)
+- Changed: **faq:** answers instead of readouts on the two weakest views (e7c04ab)
 
 ## v1.20.69 — 2026-08-21
 
 - Fixed: **search:** a city typed in the user's own language now finds that city (7f305ea)
-
-## 2026-08-21 (pre-versioning) — 2026-08-21
-
-- Fixed: **search:** stop reporting "no places found" before a search has run — and an outage as one (760ac47)
+- Changed: **faq:** one FAQ surface, answers visible without a click (55dca74)
 
 ## v1.20.68 — 2026-08-20
 
