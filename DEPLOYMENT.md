@@ -226,6 +226,14 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
 
 Die Reihenfolge ist nicht beliebig — jeder Schritt existiert wegen eines Vorfalls.
 
+> **Als ein Befehl:** `bash deploy/vps-update.sh` führt genau diese Reihenfolge aus und ergänzt,
+> was der Block unten dem Operator überlässt — Build-Cache und verwaiste Images **vor** dem Build
+> weggeräumt, RAM/Swap/Load/Top-Prozesse und freier Platz alle zwei Minuten protokolliert, harte
+> Untergrenze für den Plattenplatz, und der Build wird vollständig abgewartet. `DRY_RUN=1` zeigt
+> jeden Befehl, ohne etwas anzufassen. Die Reihenfolge-Invarianten hält
+> `deploy/vps-update.test.sh` fest, damit Skript und dieses Runbook nicht auseinanderlaufen.
+> Wer lieber Schritt für Schritt geht, nimmt weiterhin den Block hier:
+
 ```bash
 cd /opt/weathervio
 git status --porcelain          # deploy/nginx.conf darf NICHT lokal modifiziert sein (sonst kein ff-Pull)
