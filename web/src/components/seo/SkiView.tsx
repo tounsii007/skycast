@@ -5,7 +5,7 @@ import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react
 import { resolveSki, curatedSlug } from "@/lib/seo/curated";
 import { getSnowCached } from "@/lib/seo/air-cached";
 import { hasSnowData } from "@/lib/seo/data-quality";
-import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
@@ -152,7 +152,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   // AND says what that depth means for the pistes, which is the part a visitor cannot get from
   // the number alone. Same for fresh snow and the snow line.
   const faqs = [
-    { q: t("faqQ1", { name }), a: snow.snowDepthCm != null ? t("faqA1", { name, base: depth, cond: cond.toLowerCase() }) : t("faqA1none", { name, cond: cond.toLowerCase() }) },
+    { q: t("faqQ1", { name }), a: snow.snowDepthCm != null ? t("faqA1", { name, base: depth, cond: inlineCondition(snow.weatherCode, lang) }) : t("faqA1none", { name, cond: inlineCondition(snow.weatherCode, lang) }) },
     { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name, tempmax: round(snow.tempMax), tempmin: round(snow.tempMin) }) },
     { q: t("faqQ3", { name }), a: snow.freezingLevelM != null ? t("faqA3", { name, m: snow.freezingLevelM }) : t("faqA3none", { name }) },
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },

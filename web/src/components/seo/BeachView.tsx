@@ -6,7 +6,7 @@ import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
 import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
-import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
@@ -195,7 +195,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // now has its own answer instead of repeating the page summary. The wave question only appears
   // where the marine model returned a height, so no answer is ever a sentence with a gap in it.
   const faqs = [
-    { q: t("faqQ2", { name }), a: t("faqA2", { name, score, air: round(c.temperature), cond }) },
+    { q: t("faqQ2", { name }), a: t("faqA2", { name, score, air: round(c.temperature), cond: inlineCondition(c.weatherCode, lang) }) },
     { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water), air: round(c.temperature) }) : t("faqA1none", { name, air: round(c.temperature) }) },
     { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
     ...(marine?.waveHeight != null ? [{ q: t("faqQ5", { name }), a: t("faqA5", { name, wave: marine.waveHeight.toFixed(1) }) }] : []),

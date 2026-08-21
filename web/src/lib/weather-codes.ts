@@ -63,6 +63,28 @@ export function localizedCondition(code: number, locale = "en"): string {
   return conditionLabel(weatherKind(code), locale);
 }
 
+/** The kinds German labels with an ADJECTIVE (klar, teils bewölkt, bewölkt). The rest — Nebel,
+ *  Nieselregen, Regen, Schnee, Gewitter — are nouns, and German capitalizes a noun wherever it
+ *  stands. */
+const DE_ADJECTIVAL = new Set<WeatherKind>(["clear", "partly", "cloudy"]);
+
+/**
+ * A condition label for use INSIDE a sentence ("it is {cond} in Berlin"), as opposed to standing
+ * alone in a chip or under an icon, where the capitalized form is right.
+ *
+ * The FAQ answers got this wrong in both directions. Beach and city passed the label untouched,
+ * so a capital landed mid-sentence in every Latin-script language — "un temps Nuageux". Airport
+ * and ski called .toLowerCase() on it, which is right everywhere except the one language where it
+ * matters most: German turned "bei Nebel" into "bei nebel". Locale-aware, because Turkish
+ * lower-cases I to ı and a plain toLowerCase() would not.
+ */
+export function inlineCondition(code: number, locale = "en"): string {
+  const kind = weatherKind(code);
+  const label = conditionLabel(kind, locale);
+  if (locale.startsWith("de")) return DE_ADJECTIVAL.has(kind) ? label.toLocaleLowerCase("de") : label;
+  return label.toLocaleLowerCase(locale);
+}
+
 // Accent color tuned to the sky condition — drives gauges, glows, chips.
 export function kindAccent(kind: WeatherKind, isDay = true): string {
   switch (kind) {

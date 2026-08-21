@@ -10,7 +10,7 @@ import { getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
-import { weatherInfo, conditionLabel, popForCode } from "@/lib/weather-codes";
+import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
 import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits, tempColor } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
@@ -217,6 +217,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   })();
 
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
+  const condInline = inlineCondition(c.weatherCode, lang);
   const today = fc.daily[0];
 
   // A GeoPlace for THIS city so the seeded dashboard cards (air-quality, copilot,
@@ -417,10 +418,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // question exists because "where does this forecast come from" is asked of every weather site.
   const tomorrow = forecastDays[1];
   const faqs = [
+    // `condInline`, not `cond`: these labels land mid-sentence, where a capital is wrong in every
+    // Latin-script language — and where German still needs its nouns capitalized.
     ...(today
-      ? [{ q: t.faqWeatherToday(cityLoc), a: localizeDigits(t.faqTodayA(cityLoc, cond, round(today.tempMin), round(today.tempMax), round(today.precipitationProbability)), lang) }]
+      ? [{ q: t.faqWeatherToday(cityLoc), a: localizeDigits(t.faqTodayA(cityLoc, condInline, round(today.tempMin), round(today.tempMax), round(today.precipitationProbability)), lang) }]
       : []),
-    { q: t.faqTempNow(cityLoc), a: localizeDigits(t.faqTempA(cityLoc, round(c.temperature), cond, feels != null ? round(feels) : null), lang) },
+    { q: t.faqTempNow(cityLoc), a: localizeDigits(t.faqTempA(cityLoc, round(c.temperature), condInline, feels != null ? round(feels) : null), lang) },
   ];
   if (today) {
     faqs.push({
