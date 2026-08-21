@@ -64,9 +64,9 @@ const en: LegalDict = {
   "privacy.locationH": "Location",
   "privacy.locationBody": "If you use \"my location\", your browser asks for your permission and the coordinates are used once to fetch the local forecast. We do not store your precise location on our servers.",
   "privacy.cookiesH": "Cookies & local storage",
-  "privacy.cookiesBody": "Weathervio itself uses no tracking cookies. We use your browser's local storage to remember your settings. Third-party services (see below) may set cookies; where consent is required, the cookie banner lets you accept or reject them.",
+  "privacy.cookiesBody": "Weathervio itself uses no tracking cookies. We use your browser's local storage to remember your settings. Third-party services (see below) may set cookies; where consent is required, Google's certified consent management platform asks you first, and you can change or withdraw your choice at any time in that dialog.",
   "privacy.adsH": "Advertising (Google AdSense)",
-  "privacy.adsBody": "This site may display ads via Google AdSense. Google and its partners may use cookies and similar technologies to show and measure ads. In the EEA/UK/Switzerland, personalised advertising is shown only with your consent (collected via the cookie banner); otherwise ads are non-personalised. You can review Google's practices at policies.google.com/technologies/ads and manage settings at adssettings.google.com.",
+  "privacy.adsBody": "This site may display ads via Google AdSense. Google and its partners may use cookies and similar technologies to show and measure ads. Your privacy choices are collected by Google's certified consent management platform, which shows the notice required in your region: in the EEA, the UK and Switzerland personalised ads run only with your consent; elsewhere you are offered the choices your local law provides. Without consent, ads are non-personalised. You can review Google's practices at policies.google.com/technologies/ads and manage settings at adssettings.google.com.",
   "privacy.thirdH": "Third-party data sources",
   "privacy.thirdBody": "To deliver forecasts and maps, your request triggers calls to weather and map providers (e.g. Open-Meteo, MET Norway, and the map-tile providers). These providers receive the technical request data needed to serve the response. We choose providers that handle data responsibly.",
   "privacy.rightsH": "Your rights",
@@ -80,12 +80,6 @@ const en: LegalDict = {
   "privacy.contactH": "Contact",
   "privacy.contactBody": "For any privacy question or request, please use the contact details in the Imprint.",
 
-  // ── Cookie consent banner ────────────────────────────────────────────────────
-  "cookie.title": "Privacy & cookies",
-  "cookie.msg": "Weathervio keeps your settings on your device and doesn't track you. Only with your consent do we and Google use cookies for personalised ads — otherwise you still see non-personalised ones. Change this anytime.",
-  "cookie.accept": "Accept all",
-  "cookie.reject": "Only essential",
-  "cookie.learnMore": "Privacy Policy",
 };
 
 const de: LegalDict = {
@@ -128,9 +122,9 @@ const de: LegalDict = {
   "privacy.locationH": "Standort",
   "privacy.locationBody": "Wenn Sie die Funktion „Mein Standort“ nutzen, fragt Ihr Browser Ihre Erlaubnis ab, und die Koordinaten werden einmalig verwendet, um die lokale Vorhersage abzurufen. Ihren genauen Standort speichern wir nicht auf unseren Servern.",
   "privacy.cookiesH": "Cookies & lokaler Speicher",
-  "privacy.cookiesBody": "Weathervio selbst verwendet keine Tracking-Cookies. Wir nutzen den Local Storage Ihres Browsers, um Ihre Einstellungen zu merken. Drittanbieter (siehe unten) können Cookies setzen; soweit eine Einwilligung erforderlich ist, können Sie diese im Cookie-Banner annehmen oder ablehnen.",
+  "privacy.cookiesBody": "Weathervio selbst verwendet keine Tracking-Cookies. Wir nutzen den Local Storage Ihres Browsers, um Ihre Einstellungen zu merken. Drittanbieter (siehe unten) können Cookies setzen; soweit eine Einwilligung erforderlich ist, fragt Sie zuvor die zertifizierte Einwilligungsverwaltung von Google, und Sie können Ihre Auswahl dort jederzeit ändern oder widerrufen.",
   "privacy.adsH": "Werbung (Google AdSense)",
-  "privacy.adsBody": "Diese Seite kann Werbung über Google AdSense anzeigen. Google und seine Partner können Cookies und ähnliche Technologien einsetzen, um Anzeigen auszuspielen und zu messen. Im EWR/UK/in der Schweiz wird personalisierte Werbung nur mit Ihrer Einwilligung (über das Cookie-Banner) ausgespielt, andernfalls nicht-personalisierte Werbung. Googles Praktiken finden Sie unter policies.google.com/technologies/ads, Einstellungen unter adssettings.google.com.",
+  "privacy.adsBody": "Diese Seite kann Werbung über Google AdSense anzeigen. Google und seine Partner können Cookies und ähnliche Technologien einsetzen, um Anzeigen auszuspielen und zu messen. Ihre Datenschutzeinstellungen werden über die zertifizierte Einwilligungsverwaltung von Google erhoben, die den in Ihrer Region vorgeschriebenen Hinweis anzeigt: Im EWR, im Vereinigten Königreich und in der Schweiz wird personalisierte Werbung nur mit Ihrer Einwilligung ausgespielt; in anderen Regionen erhalten Sie die Wahlmöglichkeiten, die Ihr dortiges Recht vorsieht. Ohne Einwilligung ist die Werbung nicht personalisiert. Googles Praktiken finden Sie unter policies.google.com/technologies/ads, Einstellungen unter adssettings.google.com.",
   "privacy.thirdH": "Datenquellen von Drittanbietern",
   "privacy.thirdBody": "Zur Bereitstellung von Vorhersagen und Karten löst Ihre Anfrage Aufrufe bei Wetter- und Kartenanbietern aus (z. B. Open-Meteo, MET Norway sowie die Anbieter der Kartenkacheln). Diese erhalten die technischen Anfragedaten, die zur Beantwortung erforderlich sind. Wir wählen gezielt Anbieter aus, die verantwortungsvoll mit Daten umgehen.",
   "privacy.rightsH": "Ihre Rechte",
@@ -142,12 +136,7 @@ const de: LegalDict = {
   "privacy.changesH": "Änderungen dieser Erklärung",
   "privacy.changesBody": "Wir können diese Erklärung anpassen, wenn sich der Dienst weiterentwickelt. Das oben genannte Datum weist die jeweils aktuelle Fassung aus.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Für Datenschutzfragen oder -anliegen nutzen Sie bitte die Kontaktdaten im Impressum.",
-  "cookie.title": "Datenschutz & Cookies",
-  "cookie.msg": "Weathervio speichert Ihre Einstellungen auf Ihrem Gerät und trackt Sie nicht. Nur mit Ihrer Einwilligung setzen wir und Google Cookies für personalisierte Werbung – sonst sehen Sie nicht-personalisierte Anzeigen. Jederzeit änderbar.",
-  "cookie.accept": "Alle akzeptieren",
-  "cookie.reject": "Nur notwendige",
-  "cookie.learnMore": "Datenschutz"
+  "privacy.contactBody": "Für Datenschutzfragen oder -anliegen nutzen Sie bitte die Kontaktdaten im Impressum."
 };
 
 const fr: LegalDict = {
@@ -190,9 +179,9 @@ const fr: LegalDict = {
   "privacy.locationH": "Localisation",
   "privacy.locationBody": "Si vous utilisez « ma position », votre navigateur demande votre autorisation et les coordonnées servent une seule fois à récupérer les prévisions locales. Nous ne stockons pas votre position précise sur nos serveurs.",
   "privacy.cookiesH": "Cookies et stockage local",
-  "privacy.cookiesBody": "Weathervio lui-même n'utilise pas de cookies de suivi. Nous utilisons le stockage local de votre navigateur pour mémoriser vos réglages. Les services tiers (voir ci-dessous) peuvent déposer des cookies ; lorsque le consentement est requis, la bannière vous permet de les accepter ou de les refuser.",
+  "privacy.cookiesBody": "Weathervio lui-même n'utilise pas de cookies de suivi. Nous utilisons le stockage local de votre navigateur pour mémoriser vos réglages. Les services tiers (voir ci-dessous) peuvent déposer des cookies ; lorsque le consentement est requis, la plateforme de gestion du consentement certifiée de Google vous interroge au préalable, et vous pouvez y modifier ou retirer votre choix à tout moment.",
   "privacy.adsH": "Publicité (Google AdSense)",
-  "privacy.adsBody": "Ce site peut afficher des publicités via Google AdSense. Google et ses partenaires peuvent utiliser des cookies et technologies similaires pour diffuser et mesurer les annonces. Dans l'EEE/au Royaume-Uni/en Suisse, la publicité personnalisée n'est diffusée qu'avec votre consentement (recueilli via la bannière) ; sinon les annonces sont non personnalisées. Consultez policies.google.com/technologies/ads et gérez vos réglages sur adssettings.google.com.",
+  "privacy.adsBody": "Ce site peut afficher des publicités via Google AdSense. Google et ses partenaires peuvent utiliser des cookies et technologies similaires pour diffuser et mesurer les annonces. Vos choix en matière de confidentialité sont recueillis par la plateforme de gestion du consentement certifiée de Google, qui affiche l'avis requis dans votre région : dans l'EEE, au Royaume-Uni et en Suisse, la publicité personnalisée n'est diffusée qu'avec votre consentement ; ailleurs, les choix prévus par votre droit local vous sont proposés. Sans consentement, les annonces sont non personnalisées. Consultez policies.google.com/technologies/ads et gérez vos réglages sur adssettings.google.com.",
   "privacy.thirdH": "Sources de données tierces",
   "privacy.thirdBody": "Pour fournir les prévisions et les cartes, votre requête déclenche des appels à des fournisseurs météo et cartographiques (par ex. Open-Meteo, MET Norway et les fournisseurs de tuiles cartographiques). Ces fournisseurs reçoivent les données techniques de requête nécessaires à l'élaboration de la réponse. Nous privilégions des fournisseurs qui traitent les données de manière responsable.",
   "privacy.rightsH": "Vos droits",
@@ -204,12 +193,7 @@ const fr: LegalDict = {
   "privacy.changesH": "Modifications de cette politique",
   "privacy.changesBody": "Nous pouvons mettre à jour cette politique à mesure que le service évolue. La date ci-dessus indique la dernière version.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Pour toute question ou demande de confidentialité, utilisez les coordonnées des mentions légales.",
-  "cookie.title": "Confidentialité et cookies",
-  "cookie.msg": "Weathervio conserve vos réglages sur votre appareil et ne vous piste pas. Ce n'est qu'avec votre consentement que Google et nous utilisons des cookies à des fins de publicité personnalisée ; à défaut, vous voyez des publicités non personnalisées. Vous pouvez modifier ce choix à tout moment.",
-  "cookie.accept": "Tout accepter",
-  "cookie.reject": "Uniquement l’essentiel",
-  "cookie.learnMore": "Confidentialité"
+  "privacy.contactBody": "Pour toute question ou demande de confidentialité, utilisez les coordonnées des mentions légales."
 };
 
 const es: LegalDict = {
@@ -252,9 +236,9 @@ const es: LegalDict = {
   "privacy.locationH": "Ubicación",
   "privacy.locationBody": "Si utiliza la función «mi ubicación», su navegador le solicitará permiso y las coordenadas se emplearán una sola vez para obtener el pronóstico local. No almacenamos su ubicación precisa en nuestros servidores.",
   "privacy.cookiesH": "Cookies y almacenamiento local",
-  "privacy.cookiesBody": "Weathervio no utiliza por sí mismo cookies de seguimiento. Empleamos el almacenamiento local de su navegador para recordar sus ajustes. Los servicios de terceros (véase más abajo) pueden instalar cookies; cuando se requiera su consentimiento, el banner de cookies le permitirá aceptarlas o rechazarlas.",
+  "privacy.cookiesBody": "Weathervio no utiliza por sí mismo cookies de seguimiento. Empleamos el almacenamiento local de su navegador para recordar sus ajustes. Los servicios de terceros (véase más abajo) pueden instalar cookies; cuando se requiera su consentimiento, la plataforma de gestión del consentimiento certificada de Google se lo solicitará previamente, y podrá modificar o retirar su elección en ese mismo aviso en cualquier momento.",
   "privacy.adsH": "Publicidad (Google AdSense)",
-  "privacy.adsBody": "Este sitio puede mostrar anuncios a través de Google AdSense. Google y sus socios pueden emplear cookies y tecnologías similares para mostrar y medir la publicidad. En el EEE, el Reino Unido y Suiza, la publicidad personalizada solo se muestra con su consentimiento (recabado mediante el banner de cookies); en caso contrario, los anuncios no son personalizados. Puede consultar las prácticas de Google en policies.google.com/technologies/ads y gestionar sus ajustes en adssettings.google.com.",
+  "privacy.adsBody": "Este sitio puede mostrar anuncios a través de Google AdSense. Google y sus socios pueden emplear cookies y tecnologías similares para mostrar y medir la publicidad. Sus opciones de privacidad se recaban mediante la plataforma de gestión del consentimiento certificada de Google, que muestra el aviso exigido en su región: en el EEE, el Reino Unido y Suiza, la publicidad personalizada solo se muestra con su consentimiento; en otras regiones se le ofrecen las opciones que prevea su legislación local. Sin consentimiento, los anuncios no son personalizados. Puede consultar las prácticas de Google en policies.google.com/technologies/ads y gestionar sus ajustes en adssettings.google.com.",
   "privacy.thirdH": "Fuentes de datos de terceros",
   "privacy.thirdBody": "Para ofrecer pronósticos y mapas, su solicitud genera llamadas a proveedores meteorológicos y de mapas (p. ej., Open-Meteo, MET Norway y los proveedores de teselas de mapa). Dichos proveedores reciben los datos técnicos de la solicitud necesarios para atender la respuesta. Seleccionamos proveedores que tratan los datos de forma responsable.",
   "privacy.rightsH": "Sus derechos",
@@ -266,12 +250,7 @@ const es: LegalDict = {
   "privacy.changesH": "Cambios en esta política",
   "privacy.changesBody": "Podemos actualizar esta política a medida que el servicio evoluciona. La fecha que figura más arriba indica la versión más reciente.",
   "privacy.contactH": "Contacto",
-  "privacy.contactBody": "Para cualquier consulta o solicitud en materia de privacidad, utilice los datos de contacto que figuran en el Aviso legal.",
-  "cookie.title": "Su privacidad nos importa",
-  "cookie.msg": "Weathervio guarda sus ajustes en su dispositivo y no le rastrea. Solo con su consentimiento, Google y nosotros utilizamos cookies para mostrar anuncios personalizados; de lo contrario, verá anuncios no personalizados. Puede cambiar su elección en cualquier momento.",
-  "cookie.accept": "Aceptar todo",
-  "cookie.reject": "Solo esenciales",
-  "cookie.learnMore": "Privacidad"
+  "privacy.contactBody": "Para cualquier consulta o solicitud en materia de privacidad, utilice los datos de contacto que figuran en el Aviso legal."
 };
 
 const it: LegalDict = {
@@ -314,9 +293,9 @@ const it: LegalDict = {
   "privacy.locationH": "Posizione",
   "privacy.locationBody": "Se utilizzi «la mia posizione», il browser ti richiede l'autorizzazione e le coordinate vengono utilizzate una sola volta per ottenere le previsioni locali. Non memorizziamo la tua posizione esatta sui nostri server.",
   "privacy.cookiesH": "Cookie e archiviazione locale",
-  "privacy.cookiesBody": "Weathervio non utilizza cookie di tracciamento. Ricorriamo all'archiviazione locale del browser per memorizzare le tue impostazioni. I servizi di terzi (vedi sotto) possono installare cookie; ove sia richiesto il consenso, il banner ti consente di accettarli o rifiutarli.",
+  "privacy.cookiesBody": "Weathervio non utilizza cookie di tracciamento. Ricorriamo all'archiviazione locale del browser per memorizzare le tue impostazioni. I servizi di terzi (vedi sotto) possono installare cookie; ove sia richiesto il consenso, la piattaforma di gestione del consenso certificata di Google te lo chiede prima, e in quello stesso avviso puoi modificare o revocare la tua scelta in qualsiasi momento.",
   "privacy.adsH": "Pubblicità (Google AdSense)",
-  "privacy.adsBody": "Il presente sito può mostrare annunci tramite Google AdSense. Google e i suoi partner possono utilizzare cookie e tecnologie analoghe per la visualizzazione e la misurazione degli annunci. Nel SEE, nel Regno Unito e in Svizzera la pubblicità personalizzata viene mostrata soltanto previo tuo consenso (raccolto tramite il banner); in caso contrario gli annunci sono non personalizzati. Puoi consultare le prassi di Google su policies.google.com/technologies/ads e gestire le impostazioni su adssettings.google.com.",
+  "privacy.adsBody": "Il presente sito può mostrare annunci tramite Google AdSense. Google e i suoi partner possono utilizzare cookie e tecnologie analoghe per la visualizzazione e la misurazione degli annunci. Le tue scelte in materia di privacy vengono raccolte dalla piattaforma di gestione del consenso certificata di Google, che mostra l'informativa prevista nella tua area: nel SEE, nel Regno Unito e in Svizzera la pubblicità personalizzata viene mostrata soltanto previo tuo consenso; altrove ti vengono offerte le opzioni previste dalla normativa locale. In assenza di consenso gli annunci sono non personalizzati. Puoi consultare le prassi di Google su policies.google.com/technologies/ads e gestire le impostazioni su adssettings.google.com.",
   "privacy.thirdH": "Fonti di dati di terzi",
   "privacy.thirdBody": "Per fornire previsioni e mappe, la tua richiesta genera chiamate a fornitori di dati meteorologici e cartografici (ad es. Open-Meteo, MET Norway e i fornitori di tile cartografiche). Tali fornitori ricevono i dati tecnici della richiesta necessari per elaborare la risposta. Selezioniamo fornitori che trattano i dati in modo responsabile.",
   "privacy.rightsH": "I tuoi diritti",
@@ -328,12 +307,7 @@ const it: LegalDict = {
   "privacy.changesH": "Modifiche a questa informativa",
   "privacy.changesBody": "Potremo aggiornare la presente informativa con l'evolversi del servizio. La data sopra riportata indica l'ultima versione.",
   "privacy.contactH": "Contatti",
-  "privacy.contactBody": "Per qualsiasi domanda o richiesta in materia di privacy, utilizza i recapiti indicati nelle Note legali.",
-  "cookie.title": "Privacy e cookie",
-  "cookie.msg": "Weathervio conserva le tue impostazioni sul tuo dispositivo e non ti traccia. Solo con il tuo consenso noi e Google utilizziamo cookie per la pubblicità personalizzata; in caso contrario continui a vedere annunci non personalizzati. Puoi modificare questa scelta in qualsiasi momento.",
-  "cookie.accept": "Accetta tutto",
-  "cookie.reject": "Solo essenziali",
-  "cookie.learnMore": "Informativa sulla privacy"
+  "privacy.contactBody": "Per qualsiasi domanda o richiesta in materia di privacy, utilizza i recapiti indicati nelle Note legali."
 };
 
 const pt: LegalDict = {
@@ -376,9 +350,9 @@ const pt: LegalDict = {
   "privacy.locationH": "Localização",
   "privacy.locationBody": "Se usar «a minha localização», o navegador pede a sua permissão e as coordenadas são usadas uma vez para obter a previsão local. Não armazenamos a sua localização precisa nos nossos servidores.",
   "privacy.cookiesH": "Cookies e armazenamento local",
-  "privacy.cookiesBody": "A Weathervio em si não usa cookies de rastreio. Usamos o armazenamento local do navegador para memorizar as suas definições. Serviços de terceiros (ver abaixo) podem definir cookies; quando é necessário consentimento, o banner permite-lhe aceitá-los ou recusá-los.",
+  "privacy.cookiesBody": "A Weathervio em si não usa cookies de rastreio. Usamos o armazenamento local do navegador para memorizar as suas definições. Serviços de terceiros (ver abaixo) podem definir cookies; quando é necessário consentimento, a plataforma de gestão de consentimento certificada da Google pergunta-lhe primeiro, podendo alterar ou retirar a sua escolha nesse aviso a qualquer momento.",
   "privacy.adsH": "Publicidade (Google AdSense)",
-  "privacy.adsBody": "Este site pode apresentar anúncios através do Google AdSense. A Google e os seus parceiros podem utilizar cookies e tecnologias semelhantes para apresentar e medir anúncios. No EEE, no Reino Unido e na Suíça, a publicidade personalizada só é apresentada com o seu consentimento (recolhido através do banner de cookies); caso contrário, os anúncios são não personalizados. Pode consultar as práticas da Google em policies.google.com/technologies/ads e gerir as suas definições em adssettings.google.com.",
+  "privacy.adsBody": "Este site pode apresentar anúncios através do Google AdSense. A Google e os seus parceiros podem utilizar cookies e tecnologias semelhantes para apresentar e medir anúncios. As suas opções de privacidade são recolhidas pela plataforma de gestão de consentimento certificada da Google, que apresenta o aviso exigido na sua região: no EEE, no Reino Unido e na Suíça, a publicidade personalizada só é apresentada com o seu consentimento; noutras regiões são-lhe oferecidas as opções previstas na legislação local. Sem consentimento, os anúncios são não personalizados. Pode consultar as práticas da Google em policies.google.com/technologies/ads e gerir as suas definições em adssettings.google.com.",
   "privacy.thirdH": "Fontes de dados de terceiros",
   "privacy.thirdBody": "Para disponibilizar previsões e mapas, o seu pedido despoleta chamadas a fornecedores meteorológicos e de mapas (por exemplo, Open-Meteo, MET Norway e os fornecedores de mosaicos de mapa). Estes fornecedores recebem os dados técnicos do pedido necessários para prestar a resposta. Selecionamos fornecedores que tratam os dados de forma responsável.",
   "privacy.rightsH": "Os seus direitos",
@@ -390,12 +364,7 @@ const pt: LegalDict = {
   "privacy.changesH": "Alterações a esta política",
   "privacy.changesBody": "Podemos atualizar esta política à medida que o serviço evolui. A data acima indica a versão mais recente.",
   "privacy.contactH": "Contacto",
-  "privacy.contactBody": "Para qualquer questão ou pedido de privacidade, use os contactos da informação legal.",
-  "cookie.title": "Privacidade e cookies",
-  "cookie.msg": "A Weathervio guarda as suas definições no seu dispositivo e não o rastreia. Só com o seu consentimento é que nós e a Google utilizamos cookies para anúncios personalizados — caso contrário, continua a ver anúncios não personalizados. Pode alterar esta escolha a qualquer momento.",
-  "cookie.accept": "Aceitar tudo",
-  "cookie.reject": "Apenas essenciais",
-  "cookie.learnMore": "Política de privacidade"
+  "privacy.contactBody": "Para qualquer questão ou pedido de privacidade, use os contactos da informação legal."
 };
 
 const nl: LegalDict = {
@@ -438,9 +407,9 @@ const nl: LegalDict = {
   "privacy.locationH": "Locatie",
   "privacy.locationBody": "Als u 'mijn locatie' gebruikt, vraagt uw browser u om toestemming en worden de coördinaten eenmalig gebruikt om de lokale verwachting op te halen. Wij slaan uw precieze locatie niet op onze servers op.",
   "privacy.cookiesH": "Cookies en lokale opslag",
-  "privacy.cookiesBody": "Weathervio zelf gebruikt geen trackingcookies. Wij gebruiken de lokale opslag van uw browser om uw instellingen te onthouden. Diensten van derden (zie hieronder) kunnen cookies plaatsen; waar toestemming vereist is, kunt u deze via de cookiebanner aanvaarden of weigeren.",
+  "privacy.cookiesBody": "Weathervio zelf gebruikt geen trackingcookies. Wij gebruiken de lokale opslag van uw browser om uw instellingen te onthouden. Diensten van derden (zie hieronder) kunnen cookies plaatsen; waar toestemming vereist is, vraagt het gecertificeerde toestemmingsbeheerplatform van Google dit eerst aan u, en kunt u uw keuze daar op elk moment wijzigen of intrekken.",
   "privacy.adsH": "Advertenties (Google AdSense)",
-  "privacy.adsBody": "Deze site kan advertenties tonen via Google AdSense. Google en zijn partners kunnen cookies en vergelijkbare technologieën gebruiken om advertenties te tonen en te meten. In de EER, het VK en Zwitserland worden gepersonaliseerde advertenties uitsluitend met uw toestemming getoond (verzameld via de cookiebanner); anders zijn de advertenties niet-gepersonaliseerd. U kunt de werkwijze van Google raadplegen op policies.google.com/technologies/ads en uw instellingen beheren op adssettings.google.com.",
+  "privacy.adsBody": "Deze site kan advertenties tonen via Google AdSense. Google en zijn partners kunnen cookies en vergelijkbare technologieën gebruiken om advertenties te tonen en te meten. Uw privacykeuzes worden verzameld door het gecertificeerde toestemmingsbeheerplatform van Google, dat de in uw regio vereiste melding toont: in de EER, het VK en Zwitserland worden gepersonaliseerde advertenties uitsluitend met uw toestemming getoond; elders krijgt u de keuzes die uw lokale wetgeving biedt. Zonder toestemming zijn de advertenties niet-gepersonaliseerd. U kunt de werkwijze van Google raadplegen op policies.google.com/technologies/ads en uw instellingen beheren op adssettings.google.com.",
   "privacy.thirdH": "Externe gegevensbronnen",
   "privacy.thirdBody": "Om verwachtingen en kaarten te leveren, leidt uw verzoek tot aanroepen naar weer- en kaartaanbieders (bijv. Open-Meteo, MET Norway en de aanbieders van kaarttegels). Deze aanbieders ontvangen de technische verzoekgegevens die nodig zijn om het antwoord te leveren. Wij kiezen aanbieders die zorgvuldig met gegevens omgaan.",
   "privacy.rightsH": "Uw rechten",
@@ -452,12 +421,7 @@ const nl: LegalDict = {
   "privacy.changesH": "Wijzigingen in dit beleid",
   "privacy.changesBody": "Wij kunnen dit beleid aanpassen naarmate de dienst zich verder ontwikkelt. De datum hierboven geeft de meest recente versie aan.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Gebruik voor privacyvragen of -verzoeken de contactgegevens in het colofon.",
-  "cookie.title": "Privacy en cookies",
-  "cookie.msg": "Weathervio bewaart uw instellingen op uw apparaat en volgt u niet. Alleen met uw toestemming gebruiken wij en Google cookies voor gepersonaliseerde advertenties — anders krijgt u nog steeds niet-gepersonaliseerde advertenties te zien. U kunt dit altijd wijzigen.",
-  "cookie.accept": "Alles accepteren",
-  "cookie.reject": "Alleen essentiële",
-  "cookie.learnMore": "Privacybeleid"
+  "privacy.contactBody": "Gebruik voor privacyvragen of -verzoeken de contactgegevens in het colofon."
 };
 
 const pl: LegalDict = {
@@ -500,9 +464,9 @@ const pl: LegalDict = {
   "privacy.locationH": "Lokalizacja",
   "privacy.locationBody": "Jeśli skorzystasz z funkcji „moja lokalizacja”, przeglądarka poprosi Cię o zgodę, a współrzędne zostaną jednorazowo wykorzystane do pobrania lokalnej prognozy. Nie przechowujemy Twojej dokładnej lokalizacji na naszych serwerach.",
   "privacy.cookiesH": "Pliki cookie i pamięć lokalna",
-  "privacy.cookiesBody": "Sam Weathervio nie stosuje śledzących plików cookie. Korzystamy z pamięci lokalnej przeglądarki, aby zapamiętać Twoje ustawienia. Usługi zewnętrzne (zob. poniżej) mogą zapisywać pliki cookie; tam, gdzie wymagana jest zgoda, baner cookie umożliwia ich zaakceptowanie lub odrzucenie.",
+  "privacy.cookiesBody": "Sam Weathervio nie stosuje śledzących plików cookie. Korzystamy z pamięci lokalnej przeglądarki, aby zapamiętać Twoje ustawienia. Usługi zewnętrzne (zob. poniżej) mogą zapisywać pliki cookie; tam, gdzie wymagana jest zgoda, najpierw zapyta o nią certyfikowana platforma zarządzania zgodami Google, w której możesz w każdej chwili zmienić lub wycofać swój wybór.",
   "privacy.adsH": "Reklamy (Google AdSense)",
-  "privacy.adsBody": "Ta witryna może wyświetlać reklamy za pośrednictwem Google AdSense. Google i jego partnerzy mogą stosować pliki cookie oraz podobne technologie w celu wyświetlania i pomiaru skuteczności reklam. Na terenie EOG, Wielkiej Brytanii i Szwajcarii reklamy spersonalizowane są wyświetlane wyłącznie za Twoją zgodą (uzyskiwaną za pośrednictwem banera cookie); w przeciwnym razie wyświetlane są reklamy niespersonalizowane. Z praktykami Google możesz zapoznać się na policies.google.com/technologies/ads, a ustawieniami zarządzać na adssettings.google.com.",
+  "privacy.adsBody": "Ta witryna może wyświetlać reklamy za pośrednictwem Google AdSense. Google i jego partnerzy mogą stosować pliki cookie oraz podobne technologie w celu wyświetlania i pomiaru skuteczności reklam. Twoje wybory dotyczące prywatności zbiera certyfikowana platforma zarządzania zgodami Google, która wyświetla komunikat wymagany w Twoim regionie: na terenie EOG, w Wielkiej Brytanii i Szwajcarii reklamy spersonalizowane są wyświetlane wyłącznie za Twoją zgodą, a w pozostałych regionach otrzymujesz wybory przewidziane przez tamtejsze prawo. Bez zgody reklamy są niespersonalizowane. Z praktykami Google możesz zapoznać się na policies.google.com/technologies/ads, a ustawieniami zarządzać na adssettings.google.com.",
   "privacy.thirdH": "Zewnętrzne źródła danych",
   "privacy.thirdBody": "Aby dostarczać prognozy i mapy, Twoje żądanie powoduje nawiązanie połączeń z dostawcami danych pogodowych i map (np. Open-Meteo, MET Norway oraz dostawcami kafelków map). Otrzymują oni dane techniczne żądania niezbędne do udzielenia odpowiedzi. Wybieramy dostawców, którzy traktują dane w sposób odpowiedzialny.",
   "privacy.rightsH": "Twoje prawa",
@@ -514,12 +478,7 @@ const pl: LegalDict = {
   "privacy.changesH": "Zmiany tej polityki",
   "privacy.changesBody": "Możemy aktualizować tę politykę wraz z rozwojem usługi. Data powyżej wskazuje najnowszą wersję.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "We wszelkich sprawach dotyczących prywatności prosimy korzystać z danych kontaktowych podanych w nocie prawnej.",
-  "cookie.title": "Twoja prywatność jest ważna",
-  "cookie.msg": "Weathervio przechowuje Twoje ustawienia na Twoim urządzeniu i Cię nie śledzi. Wyłącznie za Twoją zgodą my oraz Google stosujemy pliki cookie do wyświetlania reklam spersonalizowanych — w przeciwnym razie nadal widzisz reklamy niespersonalizowane. Możesz zmienić ten wybór w dowolnej chwili.",
-  "cookie.accept": "Akceptuj wszystko",
-  "cookie.reject": "Tylko niezbędne",
-  "cookie.learnMore": "Polityka prywatności"
+  "privacy.contactBody": "We wszelkich sprawach dotyczących prywatności prosimy korzystać z danych kontaktowych podanych w nocie prawnej."
 };
 
 const ru: LegalDict = {
@@ -562,9 +521,9 @@ const ru: LegalDict = {
   "privacy.locationH": "Местоположение",
   "privacy.locationBody": "Если вы пользуетесь функцией «моё местоположение», браузер запрашивает у вас разрешение, и координаты используются однократно для получения прогноза по вашему местоположению. Мы не храним ваше точное местоположение на наших серверах.",
   "privacy.cookiesH": "Файлы cookie и локальное хранилище",
-  "privacy.cookiesBody": "Сам по себе Weathervio не использует отслеживающих файлов cookie. Мы используем локальное хранилище вашего браузера, чтобы запоминать ваши настройки. Сторонние сервисы (см. ниже) могут устанавливать файлы cookie; там, где требуется согласие, баннер cookie позволяет принять или отклонить их.",
+  "privacy.cookiesBody": "Сам по себе Weathervio не использует отслеживающих файлов cookie. Мы используем локальное хранилище вашего браузера, чтобы запоминать ваши настройки. Сторонние сервисы (см. ниже) могут устанавливать файлы cookie; там, где требуется согласие, его сначала запрашивает сертифицированная платформа управления согласием Google, и в этом же окне вы в любой момент можете изменить или отозвать свой выбор.",
   "privacy.adsH": "Реклама (Google AdSense)",
-  "privacy.adsBody": "На этом сайте может отображаться реклама через Google AdSense. Google и её партнёры могут использовать файлы cookie и аналогичные технологии для показа рекламы и оценки её эффективности. В ЕЭЗ, Великобритании и Швейцарии персонализированная реклама показывается только с вашего согласия (получаемого через баннер cookie); в противном случае реклама носит неперсонализированный характер. Ознакомиться с практиками Google можно на policies.google.com/technologies/ads, а управлять настройками — на adssettings.google.com.",
+  "privacy.adsBody": "На этом сайте может отображаться реклама через Google AdSense. Google и её партнёры могут использовать файлы cookie и аналогичные технологии для показа рекламы и оценки её эффективности. Ваш выбор в отношении конфиденциальности собирает сертифицированная платформа управления согласием Google, которая показывает уведомление, требуемое в вашем регионе: в ЕЭЗ, Великобритании и Швейцарии персонализированная реклама показывается только с вашего согласия; в других регионах вам предлагаются варианты, предусмотренные местным законодательством. Без согласия реклама носит неперсонализированный характер. Ознакомиться с практиками Google можно на policies.google.com/technologies/ads, а управлять настройками — на adssettings.google.com.",
   "privacy.thirdH": "Сторонние источники данных",
   "privacy.thirdBody": "Чтобы предоставить прогнозы и карты, ваш запрос инициирует обращения к поставщикам погодных данных и карт (например, Open-Meteo, MET Norway и поставщикам картографических тайлов). Эти поставщики получают технические данные запроса, необходимые для формирования ответа. Мы выбираем поставщиков, которые обращаются с данными ответственно.",
   "privacy.rightsH": "Ваши права",
@@ -576,12 +535,7 @@ const ru: LegalDict = {
   "privacy.changesH": "Изменения политики",
   "privacy.changesBody": "Мы можем обновлять настоящую политику по мере развития сервиса. Указанная выше дата отражает последнюю версию.",
   "privacy.contactH": "Контакты",
-  "privacy.contactBody": "По любым вопросам или запросам, связанным с конфиденциальностью, воспользуйтесь контактными данными, указанными в выходных данных.",
-  "cookie.title": "Конфиденциальность и файлы cookie",
-  "cookie.msg": "Weathervio хранит ваши настройки на вашем устройстве и не отслеживает вас. Только с вашего согласия мы и Google используем файлы cookie для показа персонализированной рекламы — в противном случае вы всё равно видите неперсонализированную. Вы можете изменить это в любой момент.",
-  "cookie.accept": "Принять все",
-  "cookie.reject": "Только необходимые",
-  "cookie.learnMore": "Конфиденциальность"
+  "privacy.contactBody": "По любым вопросам или запросам, связанным с конфиденциальностью, воспользуйтесь контактными данными, указанными в выходных данных."
 };
 
 const uk: LegalDict = {
@@ -624,9 +578,9 @@ const uk: LegalDict = {
   "privacy.locationH": "Місцезнаходження",
   "privacy.locationBody": "Якщо ви скористаєтеся функцією «моє місцезнаходження», браузер запитає у вас дозвіл, а координати буде використано одноразово для отримання місцевого прогнозу. Ми не зберігаємо ваше точне місцезнаходження на своїх серверах.",
   "privacy.cookiesH": "Файли cookie та локальне сховище",
-  "privacy.cookiesBody": "Сам застосунок Weathervio не використовує відстежувальних файлів cookie. Ми використовуємо локальне сховище вашого браузера, щоб запам’ятовувати ваші налаштування. Сторонні сервіси (див. нижче) можуть встановлювати файли cookie; там, де потрібна згода, банер файлів cookie дає змогу прийняти або відхилити їх.",
+  "privacy.cookiesBody": "Сам застосунок Weathervio не використовує відстежувальних файлів cookie. Ми використовуємо локальне сховище вашого браузера, щоб запам'ятовувати ваші налаштування. Сторонні сервіси (див. нижче) можуть встановлювати файли cookie; там, де потрібна згода, її спершу запитує сертифікована платформа керування згодою Google, і в цьому ж вікні ви будь-коли можете змінити або відкликати свій вибір.",
   "privacy.adsH": "Реклама (Google AdSense)",
-  "privacy.adsBody": "На цьому сайті може відображатися реклама через Google AdSense. Google та її партнери можуть використовувати файли cookie й подібні технології для показу та вимірювання ефективності реклами. У ЄЕЗ, Великій Британії та Швейцарії персоналізована реклама показується лише за вашою згодою (наданою через банер файлів cookie); в інших випадках реклама є неперсоналізованою. Ознайомитися з практиками Google можна на policies.google.com/technologies/ads, а керувати налаштуваннями — на adssettings.google.com.",
+  "privacy.adsBody": "На цьому сайті може відображатися реклама через Google AdSense. Google та її партнери можуть використовувати файли cookie й подібні технології для показу та вимірювання ефективності реклами. Ваш вибір щодо приватності збирає сертифікована платформа керування згодою Google, яка показує повідомлення, потрібне у вашому регіоні: у ЄЕЗ, Великій Британії та Швейцарії персоналізована реклама показується лише за вашою згодою; в інших регіонах вам пропонують варіанти, передбачені місцевим законодавством. Без згоди реклама є неперсоналізованою. Ознайомитися з практиками Google можна на policies.google.com/technologies/ads, а керувати налаштуваннями — на adssettings.google.com.",
   "privacy.thirdH": "Сторонні джерела даних",
   "privacy.thirdBody": "Щоб надати прогнози й карти, ваш запит ініціює звернення до постачальників погодних і картографічних даних (наприклад, Open-Meteo, MET Norway та постачальників картографічних тайлів). Ці постачальники отримують технічні дані запиту, потрібні для формування відповіді. Ми обираємо постачальників, які відповідально поводяться з даними.",
   "privacy.rightsH": "Ваші права",
@@ -638,12 +592,7 @@ const uk: LegalDict = {
   "privacy.changesH": "Зміни політики",
   "privacy.changesBody": "Ми можемо оновлювати цю політику в міру розвитку сервісу. Дата вище показує останню версію.",
   "privacy.contactH": "Контакти",
-  "privacy.contactBody": "З будь-яких питань чи запитів щодо конфіденційності скористайтеся контактними реквізитами, наведеними в розділі «Правова інформація».",
-  "cookie.title": "Ваша конфіденційність важлива",
-  "cookie.msg": "Weathervio зберігає ваші налаштування на вашому пристрої й не відстежує вас. Лише за вашою згодою ми та Google використовуємо файли cookie для персоналізованої реклами — інакше ви бачите неперсоналізовану. Ви можете змінити цей вибір будь-коли.",
-  "cookie.accept": "Прийняти все",
-  "cookie.reject": "Лише необхідні",
-  "cookie.learnMore": "Конфіденційність"
+  "privacy.contactBody": "З будь-яких питань чи запитів щодо конфіденційності скористайтеся контактними реквізитами, наведеними в розділі «Правова інформація»."
 };
 
 const ro: LegalDict = {
@@ -686,9 +635,9 @@ const ro: LegalDict = {
   "privacy.locationH": "Locație",
   "privacy.locationBody": "Dacă folosiți funcția „locația mea”, browserul dvs. vă solicită permisiunea, iar coordonatele sunt utilizate o singură dată pentru a obține prognoza locală. Nu stocăm locația dvs. exactă pe serverele noastre.",
   "privacy.cookiesH": "Cookie-uri și stocare locală",
-  "privacy.cookiesBody": "Weathervio în sine nu folosește cookie-uri de urmărire. Utilizăm stocarea locală a browserului dvs. pentru a reține setările. Serviciile terțe (a se vedea mai jos) pot plasa cookie-uri; acolo unde este necesar consimțământul, bannerul pentru cookie-uri vă permite să le acceptați sau să le respingeți.",
+  "privacy.cookiesBody": "Weathervio în sine nu folosește cookie-uri de urmărire. Utilizăm stocarea locală a browserului dvs. pentru a reține setările. Serviciile terțe (a se vedea mai jos) pot plasa cookie-uri; acolo unde este necesar consimțământul, vi-l solicită mai întâi platforma de gestionare a consimțământului certificată de Google, iar în aceeași fereastră vă puteți modifica sau retrage oricând alegerea.",
   "privacy.adsH": "Publicitate (Google AdSense)",
-  "privacy.adsBody": "Acest site poate afișa reclame prin Google AdSense. Google și partenerii săi pot folosi cookie-uri și tehnologii similare pentru a afișa și a măsura reclamele. În SEE/Regatul Unit/Elveția, publicitatea personalizată este afișată numai cu consimțământul dvs. (obținut prin bannerul pentru cookie-uri); în caz contrar, reclamele sunt nepersonalizate. Puteți consulta practicile Google la policies.google.com/technologies/ads și puteți gestiona setările la adssettings.google.com.",
+  "privacy.adsBody": "Acest site poate afișa reclame prin Google AdSense. Google și partenerii săi pot folosi cookie-uri și tehnologii similare pentru a afișa și a măsura reclamele. Opțiunile dvs. de confidențialitate sunt colectate de platforma de gestionare a consimțământului certificată de Google, care afișează notificarea impusă în regiunea dvs.: în SEE, în Regatul Unit și în Elveția, publicitatea personalizată este afișată numai cu consimțământul dvs.; în alte regiuni vi se oferă opțiunile prevăzute de legislația locală. Fără consimțământ, reclamele sunt nepersonalizate. Puteți consulta practicile Google la policies.google.com/technologies/ads și puteți gestiona setările la adssettings.google.com.",
   "privacy.thirdH": "Surse de date terțe",
   "privacy.thirdBody": "Pentru a livra prognoze și hărți, cererea dvs. declanșează apeluri către furnizori de date meteo și de hărți (de ex. Open-Meteo, MET Norway și furnizorii de dale de hartă). Acești furnizori primesc datele tehnice ale cererii, necesare pentru a genera răspunsul. Alegem furnizori care tratează datele în mod responsabil.",
   "privacy.rightsH": "Drepturile dvs.",
@@ -700,12 +649,7 @@ const ro: LegalDict = {
   "privacy.changesH": "Modificări ale acestei politici",
   "privacy.changesBody": "Putem actualiza această politică pe măsură ce serviciul evoluează. Data de mai sus arată cea mai recentă versiune.",
   "privacy.contactH": "Contact",
-  "privacy.contactBody": "Pentru orice întrebare sau solicitare privind confidențialitatea, vă rugăm să folosiți datele de contact din secțiunea Date legale.",
-  "cookie.title": "Confidențialitate și cookie-uri",
-  "cookie.msg": "Weathervio păstrează setările dvs. pe dispozitivul dvs. și nu vă urmărește. Numai cu consimțământul dvs. folosim, împreună cu Google, cookie-uri pentru reclame personalizate — în caz contrar veți vedea în continuare reclame nepersonalizate. Vă puteți schimba alegerea în orice moment.",
-  "cookie.accept": "Acceptă tot",
-  "cookie.reject": "Doar esențiale",
-  "cookie.learnMore": "Confidențialitate"
+  "privacy.contactBody": "Pentru orice întrebare sau solicitare privind confidențialitatea, vă rugăm să folosiți datele de contact din secțiunea Date legale."
 };
 
 const el: LegalDict = {
@@ -748,9 +692,9 @@ const el: LegalDict = {
   "privacy.locationH": "Τοποθεσία",
   "privacy.locationBody": "Αν χρησιμοποιήσετε «η τοποθεσία μου», το πρόγραμμα περιήγησης ζητά άδεια και οι συντεταγμένες χρησιμοποιούνται μία φορά για την τοπική πρόγνωση. Δεν αποθηκεύουμε την ακριβή σας τοποθεσία στους διακομιστές.",
   "privacy.cookiesH": "Cookies και τοπική αποθήκευση",
-  "privacy.cookiesBody": "Το ίδιο το Weathervio δεν χρησιμοποιεί cookies παρακολούθησης. Χρησιμοποιούμε την τοπική αποθήκευση του προγράμματος περιήγησης για να θυμόμαστε τις ρυθμίσεις. Υπηρεσίες τρίτων (βλ. παρακάτω) ενδέχεται να ορίσουν cookies· όπου απαιτείται συγκατάθεση, το banner σας επιτρέπει να τα αποδεχθείτε ή να τα απορρίψετε.",
+  "privacy.cookiesBody": "Το ίδιο το Weathervio δεν χρησιμοποιεί cookies παρακολούθησης. Χρησιμοποιούμε την τοπική αποθήκευση του προγράμματος περιήγησης για να θυμόμαστε τις ρυθμίσεις. Υπηρεσίες τρίτων (βλ. παρακάτω) ενδέχεται να ορίσουν cookies· όπου απαιτείται συγκατάθεση, σας τη ζητά πρώτα η πιστοποιημένη πλατφόρμα διαχείρισης συγκατάθεσης της Google, όπου μπορείτε ανά πάσα στιγμή να αλλάξετε ή να ανακαλέσετε την επιλογή σας.",
   "privacy.adsH": "Διαφήμιση (Google AdSense)",
-  "privacy.adsBody": "Ο ιστότοπος ενδέχεται να εμφανίζει διαφημίσεις μέσω Google AdSense. Η Google και οι συνεργάτες της ενδέχεται να χρησιμοποιούν cookies και παρόμοιες τεχνολογίες για προβολή και μέτρηση διαφημίσεων. Σε ΕΟΧ/ΗΒ/Ελβετία, η εξατομικευμένη διαφήμιση εμφανίζεται μόνο με τη συγκατάθεσή σας (μέσω banner)· αλλιώς οι διαφημίσεις είναι μη εξατομικευμένες. Δείτε policies.google.com/technologies/ads και ρυθμίσεις στο adssettings.google.com.",
+  "privacy.adsBody": "Ο ιστότοπος ενδέχεται να εμφανίζει διαφημίσεις μέσω Google AdSense. Η Google και οι συνεργάτες της ενδέχεται να χρησιμοποιούν cookies και παρόμοιες τεχνολογίες για προβολή και μέτρηση διαφημίσεων. Οι επιλογές σας για το απόρρητο συλλέγονται από την πιστοποιημένη πλατφόρμα διαχείρισης συγκατάθεσης της Google, η οποία εμφανίζει την ειδοποίηση που απαιτείται στην περιοχή σας: σε ΕΟΧ, ΗΒ και Ελβετία η εξατομικευμένη διαφήμιση εμφανίζεται μόνο με τη συγκατάθεσή σας· αλλού σας προσφέρονται οι επιλογές που προβλέπει η τοπική νομοθεσία. Χωρίς συγκατάθεση οι διαφημίσεις είναι μη εξατομικευμένες. Δείτε policies.google.com/technologies/ads και ρυθμίσεις στο adssettings.google.com.",
   "privacy.thirdH": "Πηγές δεδομένων τρίτων",
   "privacy.thirdBody": "Για προγνώσεις και χάρτες, το αίτημά σας ενεργοποιεί κλήσεις σε παρόχους καιρού και χαρτών (π.χ. Open-Meteo, MET Norway και παρόχους πλακιδίων χάρτη). Λαμβάνουν τα τεχνικά δεδομένα αιτήματος που απαιτούνται για την απάντηση. Επιλέγουμε παρόχους που χειρίζονται υπεύθυνα τα δεδομένα.",
   "privacy.rightsH": "Τα δικαιώματά σας",
@@ -762,12 +706,7 @@ const el: LegalDict = {
   "privacy.changesH": "Αλλαγές σε αυτή την πολιτική",
   "privacy.changesBody": "Ενδέχεται να επικαιροποιήσουμε αυτή την πολιτική καθώς εξελίσσεται η υπηρεσία. Η παραπάνω ημερομηνία δείχνει την πιο πρόσφατη έκδοση.",
   "privacy.contactH": "Επικοινωνία",
-  "privacy.contactBody": "Για οποιοδήποτε ερώτημα ή αίτημα απορρήτου, χρησιμοποιήστε τα στοιχεία επικοινωνίας στα νομικά στοιχεία.",
-  "cookie.title": "Απόρρητο και cookies",
-  "cookie.msg": "Το Weathervio διατηρεί τις ρυθμίσεις σας στη συσκευή σας και δεν σας παρακολουθεί. Μόνο με τη συγκατάθεσή σας χρησιμοποιούμε, εμείς και η Google, cookies για εξατομικευμένες διαφημίσεις — διαφορετικά εξακολουθείτε να βλέπετε μη εξατομικευμένες. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή.",
-  "cookie.accept": "Αποδοχή όλων",
-  "cookie.reject": "Μόνο απαραίτητα",
-  "cookie.learnMore": "Πολιτική απορρήτου"
+  "privacy.contactBody": "Για οποιοδήποτε ερώτημα ή αίτημα απορρήτου, χρησιμοποιήστε τα στοιχεία επικοινωνίας στα νομικά στοιχεία."
 };
 
 const cs: LegalDict = {
@@ -810,9 +749,9 @@ const cs: LegalDict = {
   "privacy.locationH": "Poloha",
   "privacy.locationBody": "Pokud použijete funkci „moje poloha“, prohlížeč si vyžádá váš souhlas a souřadnice se jednorázově použijí k načtení místní předpovědi. Vaši přesnou polohu na svých serverech neukládáme.",
   "privacy.cookiesH": "Cookies a místní úložiště",
-  "privacy.cookiesBody": "Samotný Weathervio nepoužívá žádné sledovací soubory cookie. K zapamatování vašeho nastavení využíváme místní úložiště prohlížeče. Služby třetích stran (viz níže) mohou soubory cookie nastavovat; tam, kde je vyžadován souhlas, vám lišta pro cookies umožní jejich přijetí či odmítnutí.",
+  "privacy.cookiesBody": "Samotný Weathervio nepoužívá žádné sledovací soubory cookie. K zapamatování vašeho nastavení využíváme místní úložiště prohlížeče. Služby třetích stran (viz níže) mohou soubory cookie nastavovat; tam, kde je vyžadován souhlas, si o něj nejprve řekne certifikovaná platforma pro správu souhlasu od Googlu, v níž můžete svou volbu kdykoli změnit nebo odvolat.",
   "privacy.adsH": "Reklama (Google AdSense)",
-  "privacy.adsBody": "Tyto stránky mohou zobrazovat reklamy prostřednictvím služby Google AdSense. Google a jeho partneři mohou k zobrazování a měření reklam používat soubory cookie a podobné technologie. V EHP, Spojeném království a Švýcarsku se personalizovaná reklama zobrazuje pouze s vaším souhlasem (uděleným prostřednictvím lišty pro cookies); v ostatních případech jsou reklamy nepersonalizované. S postupy společnosti Google se můžete seznámit na policies.google.com/technologies/ads a spravovat nastavení na adssettings.google.com.",
+  "privacy.adsBody": "Tyto stránky mohou zobrazovat reklamy prostřednictvím služby Google AdSense. Google a jeho partneři mohou k zobrazování a měření reklam používat soubory cookie a podobné technologie. Vaše volby v oblasti soukromí shromažďuje certifikovaná platforma pro správu souhlasu od Googlu, která zobrazuje oznámení vyžadované ve vašem regionu: v EHP, Spojeném království a Švýcarsku se personalizovaná reklama zobrazuje pouze s vaším souhlasem, v ostatních regionech vám jsou nabídnuty volby, které stanoví místní právo. Bez souhlasu jsou reklamy nepersonalizované. S postupy společnosti Google se můžete seznámit na policies.google.com/technologies/ads a spravovat nastavení na adssettings.google.com.",
   "privacy.thirdH": "Zdroje dat třetích stran",
   "privacy.thirdBody": "Aby bylo možné poskytovat předpovědi a mapy, vyvolá váš požadavek dotazy na poskytovatele počasí a map (např. Open-Meteo, MET Norway a poskytovatele mapových dlaždic). Tito poskytovatelé obdrží technické údaje požadavku nezbytné k poskytnutí odpovědi. Vybíráme poskytovatele, kteří s údaji nakládají odpovědně.",
   "privacy.rightsH": "Vaše práva",
@@ -824,12 +763,7 @@ const cs: LegalDict = {
   "privacy.changesH": "Změny těchto zásad",
   "privacy.changesBody": "Tyto zásady můžeme s dalším vývojem služby aktualizovat. Datum uvedené výše označuje nejnovější verzi.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "S jakýmkoli dotazem nebo žádostí týkající se ochrany osobních údajů se na nás obraťte prostřednictvím kontaktních údajů uvedených v tiráži.",
-  "cookie.title": "Na vašem soukromí záleží",
-  "cookie.msg": "Vaše nastavení uchováváme ve vašem zařízení a nesledujeme vás. Pouze s vaším souhlasem používáme my i Google soubory cookie k zobrazování personalizovaných reklam — jinak se vám i tak zobrazují nepersonalizované. Volbu můžete kdykoli změnit.",
-  "cookie.accept": "Přijmout vše",
-  "cookie.reject": "Jen nezbytné",
-  "cookie.learnMore": "Soukromí"
+  "privacy.contactBody": "S jakýmkoli dotazem nebo žádostí týkající se ochrany osobních údajů se na nás obraťte prostřednictvím kontaktních údajů uvedených v tiráži."
 };
 
 const sk: LegalDict = {
@@ -872,9 +806,9 @@ const sk: LegalDict = {
   "privacy.locationH": "Poloha",
   "privacy.locationBody": "Ak použijete funkciu „moja poloha“, prehliadač si vyžiada váš súhlas a súradnice sa jednorazovo použijú na získanie miestnej predpovede. Vašu presnú polohu na našich serveroch neukladáme.",
   "privacy.cookiesH": "Súbory cookie a lokálne úložisko",
-  "privacy.cookiesBody": "Samotný Weathervio nepoužíva sledovacie súbory cookie. Na zapamätanie vašich nastavení využívame lokálne úložisko prehliadača. Služby tretích strán (pozri nižšie) môžu ukladať súbory cookie; tam, kde sa vyžaduje súhlas, vám ich prijatie alebo odmietnutie umožňuje banner o súboroch cookie.",
+  "privacy.cookiesBody": "Samotný Weathervio nepoužíva sledovacie súbory cookie. Na zapamätanie vašich nastavení využívame lokálne úložisko prehliadača. Služby tretích strán (pozri nižšie) môžu ukladať súbory cookie; tam, kde sa vyžaduje súhlas, si oň najprv požiada certifikovaná platforma na správu súhlasu od Googlu, v ktorej môžete svoju voľbu kedykoľvek zmeniť alebo odvolať.",
   "privacy.adsH": "Reklama (Google AdSense)",
-  "privacy.adsBody": "Táto stránka môže zobrazovať reklamy prostredníctvom služby Google AdSense. Google a jeho partneri môžu na zobrazovanie a meranie reklám používať súbory cookie a podobné technológie. V EHP, Spojenom kráľovstve a Švajčiarsku sa personalizovaná reklama zobrazuje len s vaším súhlasom (získaným cez banner o súboroch cookie); v opačnom prípade sú reklamy nepersonalizované. Postupy spoločnosti Google si môžete pozrieť na policies.google.com/technologies/ads a nastavenia spravovať na adssettings.google.com.",
+  "privacy.adsBody": "Táto stránka môže zobrazovať reklamy prostredníctvom služby Google AdSense. Google a jeho partneri môžu na zobrazovanie a meranie reklám používať súbory cookie a podobné technológie. Vaše voľby v oblasti súkromia zhromažďuje certifikovaná platforma na správu súhlasu od Googlu, ktorá zobrazuje oznámenie vyžadované vo vašom regióne: v EHP, Spojenom kráľovstve a Švajčiarsku sa personalizovaná reklama zobrazuje len s vaším súhlasom, v ostatných regiónoch sa vám ponúknu voľby, ktoré stanovuje miestne právo. Bez súhlasu sú reklamy nepersonalizované. Postupy spoločnosti Google si môžete pozrieť na policies.google.com/technologies/ads a nastavenia spravovať na adssettings.google.com.",
   "privacy.thirdH": "Zdroje údajov tretích strán",
   "privacy.thirdBody": "Na poskytovanie predpovedí a máp spúšťa vaša požiadavka volania na poskytovateľov počasia a máp (napr. Open-Meteo, MET Norway a poskytovateľov mapových dlaždíc). Títo poskytovatelia dostávajú technické údaje požiadavky potrebné na doručenie odpovede. Vyberáme si poskytovateľov, ktorí s údajmi nakladajú zodpovedne.",
   "privacy.rightsH": "Vaše práva",
@@ -886,12 +820,7 @@ const sk: LegalDict = {
   "privacy.changesH": "Zmeny týchto zásad",
   "privacy.changesBody": "Tieto zásady môžeme s vývojom služby aktualizovať. Dátum uvedený vyššie označuje najnovšiu verziu.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "V prípade akejkoľvek otázky alebo žiadosti týkajúcej sa ochrany súkromia použite kontaktné údaje uvedené v tiráži.",
-  "cookie.title": "Na vašom súkromí záleží",
-  "cookie.msg": "Pre vaše nastavenia používame lokálne úložisko. S vaším súhlasom my a Google používame aj cookies na zobrazovanie personalizovaných reklám a ich meranie. Voľbu môžete kedykoľvek zmeniť.",
-  "cookie.accept": "Prijať všetko",
-  "cookie.reject": "Len nevyhnutné",
-  "cookie.learnMore": "Súkromie"
+  "privacy.contactBody": "V prípade akejkoľvek otázky alebo žiadosti týkajúcej sa ochrany súkromia použite kontaktné údaje uvedené v tiráži."
 };
 
 const hu: LegalDict = {
@@ -934,9 +863,9 @@ const hu: LegalDict = {
   "privacy.locationH": "Helymeghatározás",
   "privacy.locationBody": "Ha a „saját helyzetem” funkciót használja, a böngésző engedélyt kér, és a koordinátákat egyszer használjuk a helyi előrejelzéshez. Pontos helyzetét nem tároljuk a szervereinken.",
   "privacy.cookiesH": "Sütik és helyi tároló",
-  "privacy.cookiesBody": "Maga a Weathervio nem használ követő sütiket. Beállításai megjegyzéséhez a böngészője helyi tárolóját vesszük igénybe. A harmadik felek szolgáltatásai (lásd lentebb) sütiket helyezhetnek el; ahol hozzájárulás szükséges, a süti-sávon fogadhatja el vagy utasíthatja el őket.",
+  "privacy.cookiesBody": "Maga a Weathervio nem használ követő sütiket. Beállításai megjegyzéséhez a böngészője helyi tárolóját vesszük igénybe. A harmadik felek szolgáltatásai (lásd lentebb) sütiket helyezhetnek el; ahol hozzájárulás szükséges, azt először a Google tanúsított hozzájárulás-kezelő platformja kéri Öntől, és választását ugyanott bármikor módosíthatja vagy visszavonhatja.",
   "privacy.adsH": "Hirdetések (Google AdSense)",
-  "privacy.adsBody": "Az oldal a Google AdSense-en keresztül jeleníthet meg hirdetéseket. A Google és partnerei sütiket és hasonló technológiákat használhatnak a hirdetések megjelenítéséhez és méréséhez. Az EGT-ben, az Egyesült Királyságban és Svájcban személyre szabott hirdetés csak az Ön hozzájárulásával jelenik meg (amelyet a süti-sávon gyűjtünk); ennek hiányában a hirdetések nem személyre szabottak. A Google gyakorlatáról a policies.google.com/technologies/ads oldalon tájékozódhat, a beállításokat pedig az adssettings.google.com címen kezelheti.",
+  "privacy.adsBody": "Az oldal a Google AdSense-en keresztül jeleníthet meg hirdetéseket. A Google és partnerei sütiket és hasonló technológiákat használhatnak a hirdetések megjelenítéséhez és méréséhez. Az adatvédelmi döntéseit a Google tanúsított hozzájárulás-kezelő platformja gyűjti, amely az Ön régiójában előírt tájékoztatót jeleníti meg: az EGT-ben, az Egyesült Királyságban és Svájcban személyre szabott hirdetés csak az Ön hozzájárulásával jelenik meg, más régiókban pedig az ottani jog szerinti választási lehetőségeket kapja meg. Hozzájárulás hiányában a hirdetések nem személyre szabottak. A Google gyakorlatáról a policies.google.com/technologies/ads oldalon tájékozódhat, a beállításokat pedig az adssettings.google.com címen kezelheti.",
   "privacy.thirdH": "Harmadik felek adatforrásai",
   "privacy.thirdBody": "Az előrejelzések és térképek kiszolgálásához az Ön kérése hívásokat indít időjárás- és térképszolgáltatók (pl. Open-Meteo, MET Norway és a térképcsempe-szolgáltatók) felé. E szolgáltatók megkapják a válasz kiszolgálásához szükséges technikai kérésadatokat. Olyan szolgáltatókat választunk, amelyek felelősen kezelik az adatokat.",
   "privacy.rightsH": "Az Ön jogai",
@@ -948,12 +877,7 @@ const hu: LegalDict = {
   "privacy.changesH": "A tájékoztató módosításai",
   "privacy.changesBody": "A szolgáltatás fejlődésével frissíthetjük e tájékoztatót. A fenti dátum a legújabb verziót jelzi.",
   "privacy.contactH": "Kapcsolat",
-  "privacy.contactBody": "Bármilyen adatvédelmi kérdéshez vagy kérelemhez használja az impresszum elérhetőségeit.",
-  "cookie.title": "Adatvédelem és sütik",
-  "cookie.msg": "A Weathervio a beállításait az Ön eszközén tárolja, és nem követi Önt nyomon. Sütiket kizárólag az Ön hozzájárulásával használunk — mi és a Google — személyre szabott hirdetésekhez; ennek hiányában is csak nem személyre szabott hirdetéseket lát. Választását bármikor módosíthatja.",
-  "cookie.accept": "Összes elfogadása",
-  "cookie.reject": "Csak a szükségesek",
-  "cookie.learnMore": "Adatvédelem"
+  "privacy.contactBody": "Bármilyen adatvédelmi kérdéshez vagy kérelemhez használja az impresszum elérhetőségeit."
 };
 
 const sv: LegalDict = {
@@ -996,9 +920,9 @@ const sv: LegalDict = {
   "privacy.locationH": "Plats",
   "privacy.locationBody": "Om du använder ”min plats” ber din webbläsare om ditt tillstånd, och koordinaterna används en gång för att hämta den lokala prognosen. Vi lagrar inte din exakta position på våra servrar.",
   "privacy.cookiesH": "Cookies och lokal lagring",
-  "privacy.cookiesBody": "Weathervio använder i sig inga spårningscookies. Vi använder din webbläsares lokala lagring för att komma ihåg dina inställningar. Tredjepartstjänster (se nedan) kan sätta cookies; där samtycke krävs kan du acceptera eller avvisa dem via cookiebannern.",
+  "privacy.cookiesBody": "Weathervio använder i sig inga spårningscookies. Vi använder din webbläsares lokala lagring för att komma ihåg dina inställningar. Tredjepartstjänster (se nedan) kan sätta cookies; där samtycke krävs frågar Googles certifierade plattform för samtyckeshantering dig först, och där kan du när som helst ändra eller återkalla ditt val.",
   "privacy.adsH": "Annonser (Google AdSense)",
-  "privacy.adsBody": "Webbplatsen kan visa annonser via Google AdSense. Google och dess partner kan använda cookies och liknande teknik för att visa och mäta annonser. Inom EES, Storbritannien och Schweiz visas personanpassade annonser endast med ditt samtycke (som inhämtas via cookiebannern); i övriga fall är annonserna icke-personanpassade. Du kan läsa om Googles hantering på policies.google.com/technologies/ads och hantera dina inställningar på adssettings.google.com.",
+  "privacy.adsBody": "Webbplatsen kan visa annonser via Google AdSense. Google och dess partner kan använda cookies och liknande teknik för att visa och mäta annonser. Dina integritetsval samlas in av Googles certifierade plattform för samtyckeshantering, som visar det meddelande som krävs i din region: inom EES, Storbritannien och Schweiz visas personanpassade annonser endast med ditt samtycke, och i övriga regioner erbjuds du de val som din lokala lagstiftning ger. Utan samtycke är annonserna icke-personanpassade. Du kan läsa om Googles hantering på policies.google.com/technologies/ads och hantera dina inställningar på adssettings.google.com.",
   "privacy.thirdH": "Datakällor från tredje part",
   "privacy.thirdBody": "För att kunna leverera prognoser och kartor gör din begäran anrop till väder- och kartleverantörer (t.ex. Open-Meteo, MET Norway och leverantörerna av kartrutor). Dessa leverantörer tar emot de tekniska begärandeuppgifter som krävs för att kunna leverera svaret. Vi väljer leverantörer som hanterar uppgifter på ett ansvarsfullt sätt.",
   "privacy.rightsH": "Dina rättigheter",
@@ -1010,12 +934,7 @@ const sv: LegalDict = {
   "privacy.changesH": "Ändringar i policyn",
   "privacy.changesBody": "Vi kan komma att uppdatera denna policy i takt med att tjänsten utvecklas. Datumet ovan anger den senaste versionen.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Vid frågor eller ärenden som rör integritet, använd kontaktuppgifterna på informationssidan.",
-  "cookie.title": "Din integritet är viktig",
-  "cookie.msg": "Weathervio sparar dina inställningar på din enhet och spårar dig inte. Endast med ditt samtycke använder vi och Google cookies för personanpassade annonser — i annat fall ser du fortfarande icke-personanpassade annonser. Du kan ändra detta när som helst.",
-  "cookie.accept": "Acceptera alla",
-  "cookie.reject": "Endast nödvändiga",
-  "cookie.learnMore": "Integritet"
+  "privacy.contactBody": "Vid frågor eller ärenden som rör integritet, använd kontaktuppgifterna på informationssidan."
 };
 
 const da: LegalDict = {
@@ -1058,9 +977,9 @@ const da: LegalDict = {
   "privacy.locationH": "Placering",
   "privacy.locationBody": "Hvis du bruger ”min placering”, beder browseren om tilladelse, og koordinaterne bruges én gang til at hente den lokale prognose. Vi gemmer ikke din præcise placering på vores servere.",
   "privacy.cookiesH": "Cookies og lokal lagring",
-  "privacy.cookiesBody": "Weathervio anvender ikke selv sporingscookies. Vi bruger browserens lokale lagring til at huske dine indstillinger. Tredjepartstjenester (se nedenfor) kan sætte cookies; hvor der kræves samtykke, kan du acceptere eller afvise dem via cookiebanneret.",
+  "privacy.cookiesBody": "Weathervio anvender ikke selv sporingscookies. Vi bruger browserens lokale lagring til at huske dine indstillinger. Tredjepartstjenester (se nedenfor) kan sætte cookies; hvor der kræves samtykke, spørger Googles certificerede platform til samtykkestyring dig først, og der kan du til enhver tid ændre eller trække dit valg tilbage.",
   "privacy.adsH": "Annoncer (Google AdSense)",
-  "privacy.adsBody": "Webstedet kan vise annoncer via Google AdSense. Google og virksomhedens partnere kan anvende cookies og lignende teknologier til at vise og måle annoncer. I EØS, Storbritannien og Schweiz vises personaliserede annoncer kun med dit samtykke (indhentet via cookiebanneret); ellers vises der ikke-personaliserede annoncer. Du kan læse om Googles praksis på policies.google.com/technologies/ads og administrere dine indstillinger på adssettings.google.com.",
+  "privacy.adsBody": "Webstedet kan vise annoncer via Google AdSense. Google og virksomhedens partnere kan anvende cookies og lignende teknologier til at vise og måle annoncer. Dine privatlivsvalg indhentes af Googles certificerede platform til samtykkestyring, som viser den meddelelse, der kræves i din region: i EØS, Storbritannien og Schweiz vises personaliserede annoncer kun med dit samtykke, og i andre regioner tilbydes du de valg, som den lokale lovgivning giver. Uden samtykke er annoncerne ikke-personaliserede. Du kan læse om Googles praksis på policies.google.com/technologies/ads og administrere dine indstillinger på adssettings.google.com.",
   "privacy.thirdH": "Tredjeparts datakilder",
   "privacy.thirdBody": "For at kunne levere prognoser og kort udløser din anmodning kald til vejr- og kortudbydere (f.eks. Open-Meteo, MET Norway og udbyderne af korttiles). Disse udbydere modtager de tekniske anmodningsdata, der er nødvendige for at kunne besvare anmodningen. Vi vælger udbydere, der behandler data ansvarligt.",
   "privacy.rightsH": "Dine rettigheder",
@@ -1072,12 +991,7 @@ const da: LegalDict = {
   "privacy.changesH": "Ændringer i denne politik",
   "privacy.changesBody": "Vi kan opdatere politikken, efterhånden som tjenesten udvikler sig. Datoen ovenfor viser den seneste version.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Har du spørgsmål eller anmodninger vedrørende privatliv, bedes du benytte kontaktoplysningerne i kolofonen.",
-  "cookie.title": "Dit privatliv er vigtigt",
-  "cookie.msg": "Weathervio gemmer dine indstillinger på din enhed og sporer dig ikke. Kun med dit samtykke bruger vi og Google cookies til personaliserede annoncer — ellers ser du fortsat ikke-personaliserede annoncer. Du kan ændre dette når som helst.",
-  "cookie.accept": "Accepter alle",
-  "cookie.reject": "Kun nødvendige",
-  "cookie.learnMore": "Privatliv"
+  "privacy.contactBody": "Har du spørgsmål eller anmodninger vedrørende privatliv, bedes du benytte kontaktoplysningerne i kolofonen."
 };
 
 const fi: LegalDict = {
@@ -1120,9 +1034,9 @@ const fi: LegalDict = {
   "privacy.locationH": "Sijainti",
   "privacy.locationBody": "Jos käytät ”oma sijainti” -toimintoa, selaimesi pyytää sinulta luvan ja koordinaatteja käytetään kertaluonteisesti paikallisen sääennusteen hakemiseen. Emme tallenna tarkkaa sijaintiasi palvelimillemme.",
   "privacy.cookiesH": "Evästeet ja paikallinen tallennus",
-  "privacy.cookiesBody": "Weathervio ei itse käytä seurantaevästeitä. Käytämme selaimesi paikallista tallennustilaa asetustesi muistamiseen. Kolmannen osapuolen palvelut (ks. jäljempänä) voivat asettaa evästeitä; kun suostumus vaaditaan, evästebannerin kautta voit hyväksyä tai hylätä ne.",
+  "privacy.cookiesBody": "Weathervio ei itse käytä seurantaevästeitä. Käytämme selaimesi paikallista tallennustilaa asetustesi muistamiseen. Kolmannen osapuolen palvelut (ks. jäljempänä) voivat asettaa evästeitä; kun suostumus vaaditaan, sitä pyytää ensin Googlen sertifioitu suostumustenhallinta-alusta, jossa voit milloin tahansa muuttaa tai peruuttaa valintasi.",
   "privacy.adsH": "Mainonta (Google AdSense)",
-  "privacy.adsBody": "Sivustolla voidaan näyttää mainoksia Google AdSensen kautta. Google ja sen kumppanit voivat käyttää evästeitä ja vastaavia tekniikoita mainosten näyttämiseen ja mittaamiseen. ETA-alueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä personoituja mainoksia näytetään vain suostumuksellasi (joka kerätään evästebannerin kautta); muutoin mainokset ovat ei-personoituja. Voit tutustua Googlen käytäntöihin osoitteessa policies.google.com/technologies/ads ja hallita asetuksia osoitteessa adssettings.google.com.",
+  "privacy.adsBody": "Sivustolla voidaan näyttää mainoksia Google AdSensen kautta. Google ja sen kumppanit voivat käyttää evästeitä ja vastaavia tekniikoita mainosten näyttämiseen ja mittaamiseen. Yksityisyyttä koskevat valintasi kerää Googlen sertifioitu suostumustenhallinta-alusta, joka näyttää alueellasi vaaditun ilmoituksen: ETA-alueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä personoituja mainoksia näytetään vain suostumuksellasi, ja muilla alueilla saat ne valinnat, jotka paikallinen lainsäädäntö tarjoaa. Ilman suostumusta mainokset ovat ei-personoituja. Voit tutustua Googlen käytäntöihin osoitteessa policies.google.com/technologies/ads ja hallita asetuksia osoitteessa adssettings.google.com.",
   "privacy.thirdH": "Kolmannen osapuolen tietolähteet",
   "privacy.thirdBody": "Ennusteiden ja karttojen toimittamiseksi pyyntösi käynnistää kutsuja sää- ja karttapalveluihin (esimerkiksi Open-Meteo, MET Norway ja karttalaattojen tarjoajat). Nämä palveluntarjoajat saavat vastauksen toimittamiseen tarvittavat tekniset pyyntötiedot. Valitsemme palveluntarjoajat, jotka käsittelevät tietoja vastuullisesti.",
   "privacy.rightsH": "Oikeutesi",
@@ -1134,12 +1048,7 @@ const fi: LegalDict = {
   "privacy.changesH": "Muutokset tähän selosteeseen",
   "privacy.changesBody": "Voimme päivittää tätä selostetta palvelun kehittyessä. Yllä oleva päivämäärä osoittaa uusimman version.",
   "privacy.contactH": "Yhteystiedot",
-  "privacy.contactBody": "Kaikissa tietosuojaa koskevissa kysymyksissä ja pyynnöissä pyydämme sinua käyttämään julkaisutiedoissa ilmoitettuja yhteystietoja.",
-  "cookie.title": "Tietosuoja ja evästeet",
-  "cookie.msg": "Weathervio säilyttää asetuksesi laitteellasi eikä seuraa toimintaasi. Vain suostumuksellasi me ja Google käytämme evästeitä personoituihin mainoksiin – muutoin näet ei-personoituja mainoksia. Voit muuttaa valintaasi milloin tahansa.",
-  "cookie.accept": "Hyväksy kaikki",
-  "cookie.reject": "Vain välttämättömät",
-  "cookie.learnMore": "Tietosuojaseloste"
+  "privacy.contactBody": "Kaikissa tietosuojaa koskevissa kysymyksissä ja pyynnöissä pyydämme sinua käyttämään julkaisutiedoissa ilmoitettuja yhteystietoja."
 };
 
 const nb: LegalDict = {
@@ -1182,9 +1091,9 @@ const nb: LegalDict = {
   "privacy.locationH": "Posisjon",
   "privacy.locationBody": "Hvis du bruker «min posisjon», ber nettleseren om tillatelse fra deg, og koordinatene brukes én gang for å hente det lokale værvarselet. Vi lagrer ikke din nøyaktige posisjon på serverne våre.",
   "privacy.cookiesH": "Informasjonskapsler og lokal lagring",
-  "privacy.cookiesBody": "Weathervio bruker i seg selv ingen sporingskapsler. Vi bruker nettleserens lokale lagring til å huske innstillingene dine. Tredjepartstjenester (se nedenfor) kan sette informasjonskapsler; der det kreves samtykke, kan du godta eller avvise dem via samtykkebanneret.",
+  "privacy.cookiesBody": "Weathervio bruker i seg selv ingen sporingskapsler. Vi bruker nettleserens lokale lagring til å huske innstillingene dine. Tredjepartstjenester (se nedenfor) kan sette informasjonskapsler; der det kreves samtykke, spør Googles sertifiserte plattform for samtykkehåndtering deg først, og der kan du når som helst endre eller trekke tilbake valget ditt.",
   "privacy.adsH": "Annonser (Google AdSense)",
-  "privacy.adsBody": "Dette nettstedet kan vise annonser via Google AdSense. Google og selskapets partnere kan bruke informasjonskapsler og lignende teknologi for å vise og måle annonser. I EØS, Storbritannia og Sveits vises persontilpassede annonser kun med ditt samtykke (innhentet via samtykkebanneret); ellers vises ikke-persontilpassede annonser. Du kan lese om Googles praksis på policies.google.com/technologies/ads og administrere innstillingene dine på adssettings.google.com.",
+  "privacy.adsBody": "Dette nettstedet kan vise annonser via Google AdSense. Google og selskapets partnere kan bruke informasjonskapsler og lignende teknologi for å vise og måle annonser. Personvernvalgene dine samles inn av Googles sertifiserte plattform for samtykkehåndtering, som viser varselet som kreves i din region: i EØS, Storbritannia og Sveits vises persontilpassede annonser kun med ditt samtykke, og i andre regioner får du valgene som lokal lovgivning gir. Uten samtykke vises ikke-persontilpassede annonser. Du kan lese om Googles praksis på policies.google.com/technologies/ads og administrere innstillingene dine på adssettings.google.com.",
   "privacy.thirdH": "Tredjeparts datakilder",
   "privacy.thirdBody": "For å levere værvarsler og kart medfører forespørselen din kall til vær- og kartleverandører (f.eks. Open-Meteo, MET Norway og leverandørene av kartfliser). Disse leverandørene mottar de tekniske forespørselsdataene som er nødvendige for å levere svaret. Vi velger leverandører som behandler opplysninger på en ansvarlig måte.",
   "privacy.rightsH": "Dine rettigheter",
@@ -1196,12 +1105,7 @@ const nb: LegalDict = {
   "privacy.changesH": "Endringer i denne erklæringen",
   "privacy.changesBody": "Vi kan oppdatere erklæringen etter hvert som tjenesten utvikler seg. Datoen over viser den nyeste versjonen.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Har du spørsmål eller forespørsler om personvern, ber vi deg bruke kontaktopplysningene i kolofonen.",
-  "cookie.title": "Personvern og informasjonskapsler",
-  "cookie.msg": "Weathervio lagrer innstillingene dine på enheten din og sporer deg ikke. Kun med ditt samtykke bruker vi og Google informasjonskapsler til persontilpassede annonser — ellers ser du fortsatt ikke-persontilpassede annonser. Du kan endre dette når som helst.",
-  "cookie.accept": "Godta alle",
-  "cookie.reject": "Kun nødvendige",
-  "cookie.learnMore": "Personvern"
+  "privacy.contactBody": "Har du spørsmål eller forespørsler om personvern, ber vi deg bruke kontaktopplysningene i kolofonen."
 };
 
 const bg: LegalDict = {
@@ -1244,9 +1148,9 @@ const bg: LegalDict = {
   "privacy.locationH": "Местоположение",
   "privacy.locationBody": "Ако използвате „моето местоположение“, браузърът иска разрешение и координатите се използват еднократно за местната прогноза. Не съхраняваме точното ви местоположение на сървърите си.",
   "privacy.cookiesH": "Бисквитки и локално хранилище",
-  "privacy.cookiesBody": "Самият Weathervio не използва проследяващи бисквитки. Използваме локалното хранилище на браузъра, за да запомним настройките ви. Услуги на трети страни (вижте по-долу) може да поставят бисквитки; където е необходимо съгласие, банерът ви позволява да ги приемете или отхвърлите.",
+  "privacy.cookiesBody": "Самият Weathervio не използва проследяващи бисквитки. Използваме локалното хранилище на браузъра, за да запомним настройките ви. Услуги на трети страни (вижте по-долу) може да поставят бисквитки; където е необходимо съгласие, то се иска първо от сертифицираната платформа на Google за управление на съгласието, в която можете по всяко време да промените или оттеглите избора си.",
   "privacy.adsH": "Реклама (Google AdSense)",
-  "privacy.adsBody": "Сайтът може да показва реклами чрез Google AdSense. Google и партньорите му може да използват бисквитки и подобни технологии за показване и измерване на реклами. В ЕИП/Обединеното кралство/Швейцария персонализирани реклами се показват само с вашето съгласие (получено чрез банера за бисквитки); в противен случай рекламите са неперсонализирани. Можете да се запознаете с практиките на Google на policies.google.com/technologies/ads и да управлявате настройките си на adssettings.google.com.",
+  "privacy.adsBody": "Сайтът може да показва реклами чрез Google AdSense. Google и партньорите му може да използват бисквитки и подобни технологии за показване и измерване на реклами. Изборът ви относно поверителността се събира от сертифицираната платформа на Google за управление на съгласието, която показва съобщението, изисквано във вашия регион: в ЕИП, Обединеното кралство и Швейцария персонализирани реклами се показват само с вашето съгласие, а в други региони получавате възможностите, предвидени от местното законодателство. Без съгласие рекламите са неперсонализирани. Можете да се запознаете с практиките на Google на policies.google.com/technologies/ads и да управлявате настройките си на adssettings.google.com.",
   "privacy.thirdH": "Източници на данни от трети страни",
   "privacy.thirdBody": "За да предоставим прогнози и карти, вашата заявка задейства обръщения към доставчици на метеорологични данни и карти (напр. Open-Meteo, MET Norway и доставчиците на картови плочки). Тези доставчици получават техническите данни от заявката, необходими за предоставянето на отговора. Избираме доставчици, които боравят отговорно с данните.",
   "privacy.rightsH": "Вашите права",
@@ -1258,12 +1162,7 @@ const bg: LegalDict = {
   "privacy.changesH": "Промени в тази политика",
   "privacy.changesBody": "Може да актуализираме политиката с развитието на услугата. Датата по-горе показва най-новата версия.",
   "privacy.contactH": "Контакт",
-  "privacy.contactBody": "За всеки въпрос или искане относно поверителността използвайте данните за контакт в информацията за доставчика.",
-  "cookie.title": "Поверителността ви е важна",
-  "cookie.msg": "Weathervio съхранява настройките ви на вашето устройство и не ви проследява. Само с вашето съгласие ние и Google използваме бисквитки за персонализирани реклами — в противен случай виждате неперсонализирани. Можете да промените избора си по всяко време.",
-  "cookie.accept": "Приемане на всички",
-  "cookie.reject": "Само необходими",
-  "cookie.learnMore": "Поверителност"
+  "privacy.contactBody": "За всеки въпрос или искане относно поверителността използвайте данните за контакт в информацията за доставчика."
 };
 
 const hr: LegalDict = {
@@ -1306,9 +1205,9 @@ const hr: LegalDict = {
   "privacy.locationH": "Lokacija",
   "privacy.locationBody": "Ako koristite mogućnost „moja lokacija”, vaš preglednik zatražit će vaše dopuštenje, a koordinate se jednokratno upotrebljavaju za dohvaćanje lokalne prognoze. Vašu točnu lokaciju ne pohranjujemo na svojim poslužiteljima.",
   "privacy.cookiesH": "Kolačići i lokalna pohrana",
-  "privacy.cookiesBody": "Sam Weathervio ne koristi kolačiće za praćenje. Lokalnu pohranu vašeg preglednika koristimo kako bismo zapamtili vaše postavke. Usluge trećih strana (vidjeti u nastavku) mogu postavljati kolačiće; ondje gdje je potrebna privola, traka s obaviješću o kolačićima omogućuje vam da ih prihvatite ili odbijete.",
+  "privacy.cookiesBody": "Sam Weathervio ne koristi kolačiće za praćenje. Lokalnu pohranu vašeg preglednika koristimo kako bismo zapamtili vaše postavke. Usluge trećih strana (vidjeti u nastavku) mogu postavljati kolačiće; ondje gdje je potrebna privola, prvo je zatraži Googleova certificirana platforma za upravljanje privolama, u kojoj svoj izbor možete u svakom trenutku izmijeniti ili povući.",
   "privacy.adsH": "Oglašavanje (Google AdSense)",
-  "privacy.adsBody": "Ove stranice mogu prikazivati oglase putem usluge Google AdSense. Google i njegovi partneri mogu upotrebljavati kolačiće i slične tehnologije radi prikazivanja i mjerenja oglasa. U EGP-u, Ujedinjenoj Kraljevini i Švicarskoj personalizirani oglasi prikazuju se samo uz vašu privolu (prikupljenu putem trake s obaviješću o kolačićima); u suprotnom prikazuju se nepersonalizirani oglasi. Googleove postupke možete pregledati na policies.google.com/technologies/ads, a postavkama upravljati na adssettings.google.com.",
+  "privacy.adsBody": "Ove stranice mogu prikazivati oglase putem usluge Google AdSense. Google i njegovi partneri mogu upotrebljavati kolačiće i slične tehnologije radi prikazivanja i mjerenja oglasa. Vaše odabire u pogledu privatnosti prikuplja Googleova certificirana platforma za upravljanje privolama, koja prikazuje obavijest propisanu u vašoj regiji: u EGP-u, Ujedinjenoj Kraljevini i Švicarskoj personalizirani oglasi prikazuju se samo uz vašu privolu, a u ostalim regijama nude vam se mogućnosti koje predviđa lokalno pravo. Bez privole oglasi su nepersonalizirani. Googleove postupke možete pregledati na policies.google.com/technologies/ads, a postavkama upravljati na adssettings.google.com.",
   "privacy.thirdH": "Izvori podataka trećih strana",
   "privacy.thirdBody": "Radi isporuke prognoza i karata vaš zahtjev pokreće pozive prema pružateljima vremenskih i kartografskih podataka (npr. Open-Meteo, MET Norway te pružateljima kartografskih pločica). Ti pružatelji primaju tehničke podatke iz zahtjeva potrebne za pružanje odgovora. Biramo pružatelje koji odgovorno postupaju s podacima.",
   "privacy.rightsH": "Vaša prava",
@@ -1320,12 +1219,7 @@ const hr: LegalDict = {
   "privacy.changesH": "Izmjene ove politike",
   "privacy.changesBody": "Ova Pravila možemo ažurirati kako se usluga razvija. Datum naveden gore označava najnoviju verziju.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Za sva pitanja ili zahtjeve u vezi s privatnošću koristite kontaktne podatke navedene u Impresumu.",
-  "cookie.title": "Vaša privatnost nam je važna",
-  "cookie.msg": "Weathervio pohranjuje vaše postavke na vašem uređaju i ne prati vas. Samo uz vašu privolu mi i Google koristimo kolačiće za personalizirane oglase — u suprotnom i dalje vidite nepersonalizirane. Ovaj izbor možete promijeniti u bilo kojem trenutku.",
-  "cookie.accept": "Prihvati sve",
-  "cookie.reject": "Samo nužni",
-  "cookie.learnMore": "Pravila o privatnosti"
+  "privacy.contactBody": "Za sva pitanja ili zahtjeve u vezi s privatnošću koristite kontaktne podatke navedene u Impresumu."
 };
 
 const sl: LegalDict = {
@@ -1368,9 +1262,9 @@ const sl: LegalDict = {
   "privacy.locationH": "Lokacija",
   "privacy.locationBody": "Če uporabite možnost »moja lokacija«, vas brskalnik zaprosi za dovoljenje, koordinate pa se enkratno uporabijo za pridobitev lokalne napovedi. Vaše natančne lokacije ne shranjujemo na svojih strežnikih.",
   "privacy.cookiesH": "Piškotki in lokalna shramba",
-  "privacy.cookiesBody": "Sam Weathervio ne uporablja sledilnih piškotkov. Lokalno shrambo vašega brskalnika uporabljamo za shranjevanje vaših nastavitev. Storitve tretjih oseb (glejte spodaj) lahko nastavijo piškotke; kadar je potrebna privolitev, vam pasica o piškotkih omogoča, da jih sprejmete ali zavrnete.",
+  "privacy.cookiesBody": "Sam Weathervio ne uporablja sledilnih piškotkov. Lokalno shrambo vašega brskalnika uporabljamo za shranjevanje vaših nastavitev. Storitve tretjih oseb (glejte spodaj) lahko nastavijo piškotke; kadar je potrebna privolitev, jo najprej zahteva Googlova potrjena platforma za upravljanje privolitev, v kateri lahko svojo izbiro kadar koli spremenite ali prekličete.",
   "privacy.adsH": "Oglaševanje (Google AdSense)",
-  "privacy.adsBody": "Ta stran lahko prikazuje oglase prek storitve Google AdSense. Google in njegovi partnerji lahko za prikazovanje in merjenje oglasov uporabljajo piškotke in podobne tehnologije. V EGP, Združenem kraljestvu in Švici se prilagojeni oglasi prikazujejo le z vašo privolitvijo (pridobljeno prek pasice o piškotkih); sicer so oglasi neprilagojeni. Prakse družbe Google si lahko ogledate na policies.google.com/technologies/ads, nastavitve pa uredite na adssettings.google.com.",
+  "privacy.adsBody": "Ta stran lahko prikazuje oglase prek storitve Google AdSense. Google in njegovi partnerji lahko za prikazovanje in merjenje oglasov uporabljajo piškotke in podobne tehnologije. Vaše odločitve glede zasebnosti zbira Googlova potrjena platforma za upravljanje privolitev, ki prikaže obvestilo, zahtevano v vaši regiji: v EGP, Združenem kraljestvu in Švici se prilagojeni oglasi prikazujejo le z vašo privolitvijo, v drugih regijah pa so vam ponujene možnosti, ki jih določa tamkajšnje pravo. Brez privolitve so oglasi neprilagojeni. Prakse družbe Google si lahko ogledate na policies.google.com/technologies/ads, nastavitve pa uredite na adssettings.google.com.",
   "privacy.thirdH": "Viri podatkov tretjih oseb",
   "privacy.thirdBody": "Za prikaz napovedi in zemljevidov vaša zahteva sproži klice ponudnikom vremenskih podatkov in zemljevidov (npr. Open-Meteo, MET Norway ter ponudnikom zemljevidnih ploščic). Ti ponudniki prejmejo tehnične podatke zahteve, ki so potrebni za pripravo odgovora. Izbiramo ponudnike, ki s podatki ravnajo odgovorno.",
   "privacy.rightsH": "Vaše pravice",
@@ -1382,12 +1276,7 @@ const sl: LegalDict = {
   "privacy.changesH": "Spremembe te politike",
   "privacy.changesBody": "Politiko lahko posodabljamo z razvojem storitve. Zgornji datum prikazuje najnovejšo različico.",
   "privacy.contactH": "Stik",
-  "privacy.contactBody": "Za vsa vprašanja ali zahteve glede zasebnosti uporabite kontaktne podatke iz pravnih informacij.",
-  "cookie.title": "Vaša zasebnost je pomembna",
-  "cookie.msg": "Vaše nastavitve hranimo v lokalni shrambi vaše naprave. Le z vašo privolitvijo mi in Google uporabljamo piškotke za prikazovanje in merjenje prilagojenih oglasov; sicer še vedno vidite neprilagojene oglase. Izbiro lahko kadar koli spremenite.",
-  "cookie.accept": "Sprejmi vse",
-  "cookie.reject": "Samo nujni",
-  "cookie.learnMore": "Zasebnost"
+  "privacy.contactBody": "Za vsa vprašanja ali zahteve glede zasebnosti uporabite kontaktne podatke iz pravnih informacij."
 };
 
 const lt: LegalDict = {
@@ -1430,9 +1319,9 @@ const lt: LegalDict = {
   "privacy.locationH": "Vietovė",
   "privacy.locationBody": "Jei naudojatės funkcija „mano vietovė“, naršyklė paprašo jūsų leidimo, o koordinatės vieną kartą panaudojamos vietos orų prognozei gauti. Tikslios jūsų vietovės mūsų serveriuose nesaugome.",
   "privacy.cookiesH": "Slapukai ir vietinė saugykla",
-  "privacy.cookiesBody": "Pati Weathervio nenaudoja sekimo slapukų. Jūsų nustatymams įsiminti naudojame naršyklės vietinę saugyklą. Trečiųjų šalių paslaugos (žr. toliau) gali įrašyti slapukus; kai reikalingas sutikimas, slapukų juosta leidžia jiems pritarti arba juos atmesti.",
+  "privacy.cookiesBody": "Pati Weathervio nenaudoja sekimo slapukų. Jūsų nustatymams įsiminti naudojame naršyklės vietinę saugyklą. Trečiųjų šalių paslaugos (žr. toliau) gali įrašyti slapukus; kai reikalingas sutikimas, jo pirmiausia paprašo sertifikuota Google sutikimų valdymo platforma, kurioje savo pasirinkimą galite bet kada pakeisti arba atšaukti.",
   "privacy.adsH": "Reklama (Google AdSense)",
-  "privacy.adsBody": "Ši svetainė gali rodyti reklamą per Google AdSense. Google ir jos partneriai gali naudoti slapukus bei panašias technologijas reklamai rodyti ir jos veiksmingumui matuoti. EEE, Jungtinėje Karalystėje ir Šveicarijoje suasmeninta reklama rodoma tik gavus jūsų sutikimą (surinktą per slapukų juostą); priešingu atveju reklama yra nesuasmeninta. Su Google praktika galite susipažinti adresu policies.google.com/technologies/ads, o nustatymus tvarkyti adresu adssettings.google.com.",
+  "privacy.adsBody": "Ši svetainė gali rodyti reklamą per Google AdSense. Google ir jos partneriai gali naudoti slapukus bei panašias technologijas reklamai rodyti ir jos veiksmingumui matuoti. Jūsų privatumo pasirinkimus renka sertifikuota Google sutikimų valdymo platforma, kuri parodo jūsų regione privalomą pranešimą: EEE, Jungtinėje Karalystėje ir Šveicarijoje suasmeninta reklama rodoma tik gavus jūsų sutikimą, o kituose regionuose jums siūlomi vietos teisės numatyti pasirinkimai. Be sutikimo reklama yra nesuasmeninta. Su Google praktika galite susipažinti adresu policies.google.com/technologies/ads, o nustatymus tvarkyti adresu adssettings.google.com.",
   "privacy.thirdH": "Trečiųjų šalių duomenų šaltiniai",
   "privacy.thirdBody": "Kad pateiktume prognozes ir žemėlapius, jūsų užklausa inicijuoja kreipimąsi į orų ir žemėlapių paslaugų teikėjus (pvz., Open-Meteo, MET Norway ir žemėlapių plytelių teikėjus). Šie teikėjai gauna techninius užklausos duomenis, būtinus atsakymui pateikti. Renkamės teikėjus, kurie duomenis tvarko atsakingai.",
   "privacy.rightsH": "Jūsų teisės",
@@ -1444,12 +1333,7 @@ const lt: LegalDict = {
   "privacy.changesH": "Šios politikos pakeitimai",
   "privacy.changesBody": "Galime atnaujinti šią politiką paslaugai tobulėjant. Data viršuje rodo naujausią versiją.",
   "privacy.contactH": "Kontaktai",
-  "privacy.contactBody": "Visais privatumo klausimais ar prašymais naudokite teisinės informacijos kontaktus.",
-  "cookie.title": "Jūsų privatumas svarbus",
-  "cookie.msg": "Jūsų nustatymai saugomi jūsų įrenginyje ir mes jūsų nesekame. Tik gavę jūsų sutikimą mes ir Google naudojame slapukus suasmenintai reklamai — priešingu atveju vis tiek matysite nesuasmenintą reklamą. Šį pasirinkimą galite bet kada pakeisti.",
-  "cookie.accept": "Priimti viską",
-  "cookie.reject": "Tik būtini",
-  "cookie.learnMore": "Privatumas"
+  "privacy.contactBody": "Visais privatumo klausimais ar prašymais naudokite teisinės informacijos kontaktus."
 };
 
 const lv: LegalDict = {
@@ -1492,9 +1376,9 @@ const lv: LegalDict = {
   "privacy.locationH": "Atrašanās vieta",
   "privacy.locationBody": "Ja izmantojat “mana atrašanās vieta”, pārlūks lūdz atļauju, un koordinātas izmanto vienreiz, lai iegūtu vietējo prognozi. Jūsu precīzu atrašanās vietu serveros neglabājam.",
   "privacy.cookiesH": "Sīkdatnes un lokālā krātuve",
-  "privacy.cookiesBody": "Pati Weathervio neizmanto izsekošanas sīkdatnes. Jūsu iestatījumu iegaumēšanai izmantojam pārlūka lokālo krātuvi. Trešo pušu pakalpojumi (skatiet zemāk) var iestatīt sīkdatnes; ja nepieciešama piekrišana, sīkdatņu josla ļauj tās pieņemt vai noraidīt.",
+  "privacy.cookiesBody": "Pati Weathervio neizmanto izsekošanas sīkdatnes. Jūsu iestatījumu iegaumēšanai izmantojam pārlūka lokālo krātuvi. Trešo pušu pakalpojumi (skatiet zemāk) var iestatīt sīkdatnes; ja nepieciešama piekrišana, to vispirms pieprasa Google sertificētā piekrišanas pārvaldības platforma, kurā savu izvēli varat jebkurā laikā mainīt vai atsaukt.",
   "privacy.adsH": "Reklāma (Google AdSense)",
-  "privacy.adsBody": "Vietne var rādīt reklāmas, izmantojot Google AdSense. Google un partneri var izmantot sīkdatnes un līdzīgas tehnoloģijas reklāmu rādīšanai un mērīšanai. EEZ/Apvienotajā Karalistē/Šveicē personalizēta reklāma tiek rādīta tikai ar jūsu piekrišanu (caur joslu); citādi reklāmas ir nepersonalizētas. Sk. policies.google.com/technologies/ads un iestatījumus adssettings.google.com.",
+  "privacy.adsBody": "Vietne var rādīt reklāmas, izmantojot Google AdSense. Google un partneri var izmantot sīkdatnes un līdzīgas tehnoloģijas reklāmu rādīšanai un mērīšanai. Jūsu privātuma izvēles apkopo Google sertificētā piekrišanas pārvaldības platforma, kas parāda jūsu reģionā prasīto paziņojumu: EEZ, Apvienotajā Karalistē un Šveicē personalizēta reklāma tiek rādīta tikai ar jūsu piekrišanu, bet citos reģionos jums tiek piedāvātas vietējos tiesību aktos paredzētās izvēles. Bez piekrišanas reklāmas ir nepersonalizētas. Sk. policies.google.com/technologies/ads un iestatījumus adssettings.google.com.",
   "privacy.thirdH": "Trešo pušu datu avoti",
   "privacy.thirdBody": "Lai sniegtu prognozes un kartes, jūsu pieprasījums izraisa izsaukumus laikapstākļu un karšu pakalpojumu sniedzējiem (piemēram, Open-Meteo, MET Norway un karšu elementu (tile) sniedzējiem). Šie sniedzēji saņem atbildes sagatavošanai nepieciešamos tehniskos pieprasījuma datus. Izvēlamies sniedzējus, kas datus apstrādā atbildīgi.",
   "privacy.rightsH": "Jūsu tiesības",
@@ -1506,12 +1390,7 @@ const lv: LegalDict = {
   "privacy.changesH": "Izmaiņas šajā politikā",
   "privacy.changesBody": "Mēs varam atjaunināt šo politiku, pakalpojumam attīstoties. Datums augšā norāda jaunāko versiju.",
   "privacy.contactH": "Kontakti",
-  "privacy.contactBody": "Visos privātuma jautājumos vai pieprasījumos izmantojiet juridiskās informācijas kontaktus.",
-  "cookie.title": "Privātums un sīkdatnes",
-  "cookie.msg": "Jūsu iestatījumiem izmantojam lokālo krātuvi. Ar jūsu piekrišanu mēs un Google izmantojam arī sīkdatnes, lai rādītu personalizētas reklāmas un tās mērītu. Savu izvēli varat jebkurā laikā mainīt.",
-  "cookie.accept": "Pieņemt visu",
-  "cookie.reject": "Tikai nepieciešamie",
-  "cookie.learnMore": "Privātuma politika"
+  "privacy.contactBody": "Visos privātuma jautājumos vai pieprasījumos izmantojiet juridiskās informācijas kontaktus."
 };
 
 const et: LegalDict = {
@@ -1554,9 +1433,9 @@ const et: LegalDict = {
   "privacy.locationH": "Asukoht",
   "privacy.locationBody": "Kui kasutate valikut „minu asukoht“, küsib teie brauser selleks luba ning koordinaate kasutatakse ühekordselt kohaliku ilmaprognoosi pärimiseks. Teie täpset asukohta me oma serverites ei säilita.",
   "privacy.cookiesH": "Küpsised ja kohalik salvestus",
-  "privacy.cookiesBody": "Weathervio ise ei kasuta jälgimisküpsiseid. Teie seadete meelespidamiseks kasutame brauseri local storage't. Kolmandate osapoolte teenused (vt allpool) võivad küpsiseid seada; kui nõusolek on nõutav, saate küpsiseriba kaudu neid vastu võtta või tagasi lükata.",
+  "privacy.cookiesBody": "Weathervio ise ei kasuta jälgimisküpsiseid. Teie seadete meelespidamiseks kasutame brauseri local storage't. Kolmandate osapoolte teenused (vt allpool) võivad küpsiseid seada; kui nõusolek on nõutav, küsib seda esmalt Google'i sertifitseeritud nõusolekuhalduse platvorm, kus saate oma valikut igal ajal muuta või tagasi võtta.",
   "privacy.adsH": "Reklaam (Google AdSense)",
-  "privacy.adsBody": "See sait võib kuvada reklaame Google AdSense'i kaudu. Google ja tema partnerid võivad reklaamide kuvamiseks ja mõõtmiseks kasutada küpsiseid ja sarnaseid tehnoloogiaid. EMPs, Ühendkuningriigis ja Šveitsis kuvatakse isikupärastatud reklaame üksnes teie nõusolekul (mis kogutakse küpsiseriba kaudu); vastasel juhul on reklaamid isikupärastamata. Google'i tavadega saate tutvuda aadressil policies.google.com/technologies/ads ning oma seadeid hallata aadressil adssettings.google.com.",
+  "privacy.adsBody": "See sait võib kuvada reklaame Google AdSense'i kaudu. Google ja tema partnerid võivad reklaamide kuvamiseks ja mõõtmiseks kasutada küpsiseid ja sarnaseid tehnoloogiaid. Teie privaatsusvalikud kogub Google'i sertifitseeritud nõusolekuhalduse platvorm, mis kuvab teie piirkonnas nõutava teate: EMPs, Ühendkuningriigis ja Šveitsis kuvatakse isikupärastatud reklaame üksnes teie nõusolekul ning muudes piirkondades pakutakse teile kohaliku õigusega ette nähtud valikuid. Nõusolekuta on reklaamid isikupärastamata. Google'i tavadega saate tutvuda aadressil policies.google.com/technologies/ads ning oma seadeid hallata aadressil adssettings.google.com.",
   "privacy.thirdH": "Kolmandate osapoolte andmeallikad",
   "privacy.thirdBody": "Prognooside ja kaartide edastamiseks käivitab teie päring pöördumised ilma- ja kaarditeenuse pakkujate poole (nt Open-Meteo, MET Norway ja kaardiplaatide pakkujad). Need pakkujad saavad vastuse edastamiseks vajalikud tehnilised päringuandmed. Valime pakkujad, kes käitlevad andmeid vastutustundlikult.",
   "privacy.rightsH": "Teie õigused",
@@ -1568,12 +1447,7 @@ const et: LegalDict = {
   "privacy.changesH": "Selle poliitika muudatused",
   "privacy.changesBody": "Võime seda poliitikat teenuse arenedes ajakohastada. Ülaltoodud kuupäev näitab kõige uuemat versiooni.",
   "privacy.contactH": "Kontakt",
-  "privacy.contactBody": "Kõigi privaatsusalaste küsimuste või taotluste korral kasutage impressumis toodud kontaktandmeid.",
-  "cookie.title": "Teie privaatsus on oluline",
-  "cookie.msg": "Weathervio hoiab teie seadeid teie seadmes ega jälgi teid. Ainult teie nõusolekul kasutame meie ja Google küpsiseid isikupärastatud reklaamide jaoks — vastasel juhul näete siiski isikupärastamata reklaame. Saate seda valikut igal ajal muuta.",
-  "cookie.accept": "Nõustu kõigega",
-  "cookie.reject": "Ainult vajalikud",
-  "cookie.learnMore": "Privaatsus"
+  "privacy.contactBody": "Kõigi privaatsusalaste küsimuste või taotluste korral kasutage impressumis toodud kontaktandmeid."
 };
 
 const ca: LegalDict = {
@@ -1616,9 +1490,9 @@ const ca: LegalDict = {
   "privacy.locationH": "Ubicació",
   "privacy.locationBody": "Si feu servir «la meva ubicació», el navegador us demana permís i les coordenades s'utilitzen una sola vegada per obtenir la previsió local. No emmagatzemem la vostra ubicació precisa als nostres servidors.",
   "privacy.cookiesH": "Galetes i emmagatzematge local",
-  "privacy.cookiesBody": "El mateix Weathervio no utilitza galetes de seguiment. Fem servir l'emmagatzematge local del navegador per recordar la vostra configuració. Els serveis de tercers (vegeu-los més avall) poden instal·lar galetes; quan cal consentiment, el bàner de galetes us permet acceptar-les o rebutjar-les.",
+  "privacy.cookiesBody": "El mateix Weathervio no utilitza galetes de seguiment. Fem servir l'emmagatzematge local del navegador per recordar les vostres preferències. Els serveis de tercers (vegeu més avall) poden instal·lar galetes; quan cal consentiment, primer us el demana la plataforma de gestió del consentiment certificada de Google, on podeu modificar o retirar la vostra elecció en qualsevol moment.",
   "privacy.adsH": "Publicitat (Google AdSense)",
-  "privacy.adsBody": "Aquest lloc pot mostrar anuncis mitjançant Google AdSense. Google i els seus socis poden utilitzar galetes i tecnologies similars per mostrar i mesurar els anuncis. A l'EEE, el Regne Unit i Suïssa, la publicitat personalitzada només es mostra amb el vostre consentiment (recollit a través del bàner de galetes); en cas contrari, els anuncis no són personalitzats. Podeu consultar les pràctiques de Google a policies.google.com/technologies/ads i gestionar la configuració a adssettings.google.com.",
+  "privacy.adsBody": "Aquest lloc pot mostrar anuncis mitjançant Google AdSense. Google i els seus socis poden utilitzar galetes i tecnologies similars per mostrar i mesurar els anuncis. Les vostres opcions de privadesa les recull la plataforma de gestió del consentiment certificada de Google, que mostra l'avís exigit a la vostra regió: a l'EEE, al Regne Unit i a Suïssa la publicitat personalitzada només es mostra amb el vostre consentiment, i en altres regions se us ofereixen les opcions que preveu la legislació local. Sense consentiment, els anuncis no són personalitzats. Podeu consultar les pràctiques de Google a policies.google.com/technologies/ads i gestionar la configuració a adssettings.google.com.",
   "privacy.thirdH": "Fonts de dades de tercers",
   "privacy.thirdBody": "Per oferir previsions i mapes, la vostra sol·licitud genera crides a proveïdors meteorològics i de mapes (per exemple, Open-Meteo, MET Norway i els proveïdors de tessel·les de mapa). Aquests proveïdors reben les dades tècniques de la sol·licitud necessàries per oferir la resposta. Triem proveïdors que tracten les dades de manera responsable.",
   "privacy.rightsH": "Els vostres drets",
@@ -1630,12 +1504,7 @@ const ca: LegalDict = {
   "privacy.changesH": "Canvis en aquesta política",
   "privacy.changesBody": "Podem actualitzar aquesta política a mesura que el servei evoluciona. La data que consta més amunt indica la versió més recent.",
   "privacy.contactH": "Contacte",
-  "privacy.contactBody": "Per a qualsevol consulta o sol·licitud de privadesa, feu servir les dades de contacte de l'avís legal.",
-  "cookie.title": "La vostra privadesa és important",
-  "cookie.msg": "Fem servir l'emmagatzematge local per desar la vostra configuració i no us fem cap seguiment. Només amb el vostre consentiment, nosaltres i Google utilitzem galetes per mostrar anuncis personalitzats i mesurar-los; en cas contrari, veureu igualment anuncis no personalitzats. Podeu modificar la vostra elecció en qualsevol moment.",
-  "cookie.accept": "Accepta-ho tot",
-  "cookie.reject": "Només essencials",
-  "cookie.learnMore": "Política de privadesa"
+  "privacy.contactBody": "Per a qualsevol consulta o sol·licitud de privadesa, feu servir les dades de contacte de l'avís legal."
 };
 
 const is_: LegalDict = {
@@ -1678,9 +1547,9 @@ const is_: LegalDict = {
   "privacy.locationH": "Staðsetning",
   "privacy.locationBody": "Ef þú notar „mín staðsetning“ óskar vafrinn eftir leyfi þínu og hnitin eru notuð í eitt skipti til að sækja spá fyrir svæðið. Við geymum ekki nákvæma staðsetningu þína á netþjónum okkar.",
   "privacy.cookiesH": "Vafrakökur og staðbundin geymsla",
-  "privacy.cookiesBody": "Weathervio sjálft notar engar rakningarkökur. Við notum staðbundna geymslu vafrans til að muna stillingarnar þínar. Þjónustur þriðja aðila (sjá hér að neðan) kunna að setja kökur; þar sem samþykkis er krafist getur þú samþykkt þær eða hafnað í samþykkisborðanum.",
+  "privacy.cookiesBody": "Weathervio sjálft notar engar rakningarkökur. Við notum staðbundna geymslu vafrans til að muna stillingarnar þínar. Þjónustur þriðja aðila (sjá hér að neðan) kunna að setja kökur; þar sem samþykkis er krafist biður vottaða samþykkisstjórnunarkerfi Google þig fyrst um það, og þar getur þú hvenær sem er breytt vali þínu eða afturkallað það.",
   "privacy.adsH": "Auglýsingar (Google AdSense)",
-  "privacy.adsBody": "Þessi síða kann að birta auglýsingar í gegnum Google AdSense. Google og samstarfsaðilar fyrirtækisins kunna að nota kökur og sambærilega tækni til að birta og mæla auglýsingar. Á EES-svæðinu, í Bretlandi og Sviss eru sérsniðnar auglýsingar einungis birtar með samþykki þínu (sem safnað er í samþykkisborðanum); að öðrum kosti eru auglýsingar ósérsniðnar. Þú getur kynnt þér verklag Google á policies.google.com/technologies/ads og stýrt stillingum á adssettings.google.com.",
+  "privacy.adsBody": "Þessi síða kann að birta auglýsingar í gegnum Google AdSense. Google og samstarfsaðilar fyrirtækisins kunna að nota kökur og sambærilega tækni til að birta og mæla auglýsingar. Persónuverndarval þitt er safnað af vottaða samþykkisstjórnunarkerfi Google, sem birtir þá tilkynningu sem krafist er á þínu svæði: á EES-svæðinu, í Bretlandi og Sviss eru sérsniðnar auglýsingar einungis birtar með samþykki þínu, en annars staðar færðu þá valkosti sem staðbundin löggjöf kveður á um. Án samþykkis eru auglýsingar ósérsniðnar. Þú getur kynnt þér verklag Google á policies.google.com/technologies/ads og stýrt stillingum á adssettings.google.com.",
   "privacy.thirdH": "Gagnaveitur þriðja aðila",
   "privacy.thirdBody": "Til að afhenda spár og kort kallar beiðni þín á veður- og kortaveitur (t.d. Open-Meteo, MET Norway og veitur kortaflísa). Þessar veitur fá þau tæknilegu beiðnigögn sem nauðsynleg eru til að afgreiða svarið. Við veljum veitur sem fara ábyrgt með gögn.",
   "privacy.rightsH": "Réttindi þín",
@@ -1692,12 +1561,7 @@ const is_: LegalDict = {
   "privacy.changesH": "Breytingar á þessari stefnu",
   "privacy.changesBody": "Við gætum uppfært þessa stefnu eftir því sem þjónustan þróast. Dagsetningin að ofan sýnir nýjustu útgáfuna.",
   "privacy.contactH": "Hafa samband",
-  "privacy.contactBody": "Vegna hvers kyns persónuverndarspurninga eða beiðna, notaðu tengiliðaupplýsingarnar í lögboðnum upplýsingum.",
-  "cookie.title": "Persónuvernd og vafrakökur",
-  "cookie.msg": "Við notum staðbundna geymslu fyrir stillingar þínar. Með samþykki þínu notum við og Google einnig kökur til að birta sérsniðnar auglýsingar og mæla þær. Þú getur breytt vali þínu hvenær sem er.",
-  "cookie.accept": "Samþykkja allt",
-  "cookie.reject": "Aðeins nauðsynlegar",
-  "cookie.learnMore": "Persónuvernd"
+  "privacy.contactBody": "Vegna hvers kyns persónuverndarspurninga eða beiðna, notaðu tengiliðaupplýsingarnar í lögboðnum upplýsingum."
 };
 
 const tr: LegalDict = {
@@ -1740,9 +1604,9 @@ const tr: LegalDict = {
   "privacy.locationH": "Konum",
   "privacy.locationBody": "„Konumum“ özelliğini kullanırsanız, tarayıcınız sizden izin ister ve koordinatlarınız yerel hava tahminini getirmek için yalnızca bir kez kullanılır. Kesin konumunuzu sunucularımızda saklamayız.",
   "privacy.cookiesH": "Çerezler ve yerel depolama",
-  "privacy.cookiesBody": "Weathervio'nun kendisi hiçbir izleme çerezi kullanmaz. Ayarlarınızı hatırlamak için tarayıcınızın yerel depolamasını kullanırız. Üçüncü taraf hizmetleri (aşağıya bakın) çerez yerleştirebilir; onay gerektiği durumlarda çerez bildirimi bunları kabul etmenize veya reddetmenize olanak tanır.",
+  "privacy.cookiesBody": "Weathervio'nun kendisi hiçbir izleme çerezi kullanmaz. Ayarlarınızı hatırlamak için tarayıcınızın yerel depolamasını kullanırız. Üçüncü taraf hizmetleri (aşağıya bakın) çerez yerleştirebilir; onay gerektiği durumlarda bunu önce Google'ın sertifikalı onay yönetimi platformu sizden ister ve tercihinizi orada dilediğiniz zaman değiştirebilir veya geri alabilirsiniz.",
   "privacy.adsH": "Reklam (Google AdSense)",
-  "privacy.adsBody": "Bu sitede Google AdSense aracılığıyla reklam gösterilebilir. Google ve iş ortakları, reklamları göstermek ve ölçmek için çerezler ve benzer teknolojiler kullanabilir. AEA/Birleşik Krallık/İsviçre'de kişiselleştirilmiş reklamlar yalnızca onayınızla (çerez bildirimi aracılığıyla toplanır) gösterilir; aksi takdirde reklamlar kişiselleştirilmez. Google'ın uygulamalarını policies.google.com/technologies/ads adresinden inceleyebilir, ayarları adssettings.google.com üzerinden yönetebilirsiniz.",
+  "privacy.adsBody": "Bu sitede Google AdSense aracılığıyla reklam gösterilebilir. Google ve iş ortakları, reklamları göstermek ve ölçmek için çerezler ve benzer teknolojiler kullanabilir. Gizlilik tercihleriniz, bölgenizde zorunlu olan bildirimi gösteren Google'ın sertifikalı onay yönetimi platformu tarafından toplanır: AEA, Birleşik Krallık ve İsviçre'de kişiselleştirilmiş reklamlar yalnızca onayınızla gösterilir; diğer bölgelerde ise yerel mevzuatın öngördüğü seçenekler size sunulur. Onay verilmediğinde reklamlar kişiselleştirilmez. Google'ın uygulamalarını policies.google.com/technologies/ads adresinden inceleyebilir, ayarları adssettings.google.com üzerinden yönetebilirsiniz.",
   "privacy.thirdH": "Üçüncü taraf veri kaynakları",
   "privacy.thirdBody": "Hava tahminlerini ve haritaları sunabilmek için isteğiniz, hava durumu ve harita sağlayıcılarına (ör. Open-Meteo, MET Norway ve harita döşemesi sağlayıcıları) çağrılar tetikler. Bu sağlayıcılar, yanıtı sunmak için gereken teknik istek verilerini alır. Verileri sorumlu biçimde işleyen sağlayıcıları seçiyoruz.",
   "privacy.rightsH": "Haklarınız",
@@ -1754,12 +1618,7 @@ const tr: LegalDict = {
   "privacy.changesH": "Bu politikadaki değişiklikler",
   "privacy.changesBody": "Hizmet geliştikçe bu politikayı güncelleyebiliriz. Yukarıdaki tarih en son sürümü gösterir.",
   "privacy.contactH": "İletişim",
-  "privacy.contactBody": "Her türlü gizlilik sorusu veya talebi için künyedeki iletişim bilgilerini kullanın.",
-  "cookie.title": "Gizlilik ve çerezler",
-  "cookie.msg": "Weathervio ayarlarınızı cihazınızda tutar ve sizi takip etmez. Yalnızca onayınızla, biz ve Google kişiselleştirilmiş reklamlar için çerez kullanırız; aksi takdirde yine kişiselleştirilmemiş reklamlar görürsünüz. Bunu istediğiniz zaman değiştirebilirsiniz.",
-  "cookie.accept": "Tümünü kabul et",
-  "cookie.reject": "Yalnızca gerekli",
-  "cookie.learnMore": "Gizlilik Politikası"
+  "privacy.contactBody": "Her türlü gizlilik sorusu veya talebi için künyedeki iletişim bilgilerini kullanın."
 };
 
 const ar: LegalDict = {
@@ -1802,9 +1661,9 @@ const ar: LegalDict = {
   "privacy.locationH": "الموقع الجغرافي",
   "privacy.locationBody": "إذا استخدمت خاصية «موقعي»، يطلب متصفحك موافقتك، وتُستخدم الإحداثيات مرة واحدة لجلب التوقّعات المحلية. ولا نخزّن موقعك الدقيق على خوادمنا.",
   "privacy.cookiesH": "ملفات تعريف الارتباط والتخزين المحلي",
-  "privacy.cookiesBody": "لا يستخدم Weathervio بحدّ ذاته أي ملفات تعريف ارتباط للتتبّع. وإنما نستخدم التخزين المحلي في متصفحك لحفظ إعداداتك. وقد تضع خدمات الأطراف الأخرى (انظر أدناه) ملفات تعريف ارتباط؛ وحيثما تُشترَط الموافقة، يتيح لك شريط ملفات تعريف الارتباط قبولها أو رفضها.",
+  "privacy.cookiesBody": "لا يستخدم Weathervio بحدّ ذاته أي ملفات تعريف ارتباط للتتبّع. وإنما نستخدم التخزين المحلي في متصفحك لحفظ إعداداتك. وقد تضع خدمات الأطراف الأخرى (انظر أدناه) ملفات تعريف ارتباط؛ وحيثما تُشترَط الموافقة، تطلبها منك أولاً منصة إدارة الموافقة المعتمدة من Google، ويمكنك من خلالها تغيير اختيارك أو سحبه في أي وقت.",
   "privacy.adsH": "الإعلانات (Google AdSense)",
-  "privacy.adsBody": "قد يعرض هذا الموقع إعلانات عبر Google AdSense. وقد تستخدم Google وشركاؤها ملفات تعريف الارتباط وتقنيات مماثلة لعرض الإعلانات وقياس أدائها. وفي المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، لا تُعرض الإعلانات المخصّصة إلا بموافقتك (التي تُجمَع عبر شريط ملفات تعريف الارتباط)؛ وفيما عدا ذلك تكون الإعلانات غير مخصّصة. ويمكنك الاطّلاع على ممارسات Google على policies.google.com/technologies/ads وإدارة الإعدادات على adssettings.google.com.",
+  "privacy.adsBody": "قد يعرض هذا الموقع إعلانات عبر Google AdSense. وقد تستخدم Google وشركاؤها ملفات تعريف الارتباط وتقنيات مماثلة لعرض الإعلانات وقياس أدائها. وتُجمَع خياراتك المتعلقة بالخصوصية عبر منصة إدارة الموافقة المعتمدة من Google، التي تعرض الإشعار المطلوب في منطقتك: ففي المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا لا تُعرض الإعلانات المخصّصة إلا بموافقتك، وفي المناطق الأخرى تُتاح لك الخيارات التي ينص عليها القانون المحلي. وبدون موافقة تكون الإعلانات غير مخصّصة. ويمكنك الاطّلاع على ممارسات Google على policies.google.com/technologies/ads وإدارة الإعدادات على adssettings.google.com.",
   "privacy.thirdH": "مصادر بيانات الطرف الثالث",
   "privacy.thirdBody": "لتقديم التوقّعات والخرائط، يؤدّي طلبك إلى إجراء استدعاءات لمزوّدي بيانات الطقس والخرائط (مثل Open-Meteo وMET Norway ومزوّدي مربّعات الخرائط). ويتلقّى هؤلاء المزوّدون بيانات الطلب التقنية اللازمة لتقديم الاستجابة. ونحن نحرص على اختيار مزوّدين يتعاملون مع البيانات بمسؤولية.",
   "privacy.rightsH": "حقوقك",
@@ -1816,12 +1675,7 @@ const ar: LegalDict = {
   "privacy.changesH": "تغييرات هذه السياسة",
   "privacy.changesBody": "قد نحدّث هذه السياسة مع تطوّر الخدمة. ويشير التاريخ المذكور أعلاه إلى أحدث إصدار منها.",
   "privacy.contactH": "اتصل بنا",
-  "privacy.contactBody": "لأي استفسار أو طلب يتعلق بالخصوصية، يُرجى استخدام بيانات الاتصال الواردة في بيانات الناشر.",
-  "cookie.title": "خصوصيتك تهمّنا",
-  "cookie.msg": "نحفظ إعداداتك على جهازك ولا نتعقّبك. ولا نستخدم نحن وGoogle ملفات تعريف الارتباط لعرض إعلانات مخصّصة إلا بموافقتك — وفيما عدا ذلك ستظل ترى إعلانات غير مخصّصة. ويمكنك تغيير هذا الاختيار في أي وقت.",
-  "cookie.accept": "قبول الكل",
-  "cookie.reject": "الضرورية فقط",
-  "cookie.learnMore": "الخصوصية"
+  "privacy.contactBody": "لأي استفسار أو طلب يتعلق بالخصوصية، يُرجى استخدام بيانات الاتصال الواردة في بيانات الناشر."
 };
 
 const fa: LegalDict = {
@@ -1864,9 +1718,9 @@ const fa: LegalDict = {
   "privacy.locationH": "موقعیت مکانی",
   "privacy.locationBody": "اگر از گزینه «موقعیت من» استفاده کنید، مرورگر شما اجازه شما را درخواست می‌کند و از مختصات، یک‌بار برای دریافت پیش‌بینی محلی استفاده می‌شود. ما موقعیت دقیق شما را روی سرورهای خود ذخیره نمی‌کنیم.",
   "privacy.cookiesH": "کوکی‌ها و حافظه محلی",
-  "privacy.cookiesBody": "خود Weathervio از هیچ کوکی ردیابی استفاده نمی‌کند. ما برای به‌خاطر سپردن تنظیمات شما از حافظه محلی مرورگرتان استفاده می‌کنیم. سرویس‌های شخص ثالث (به بخش زیر مراجعه کنید) ممکن است کوکی تنظیم کنند؛ در مواردی که کسب رضایت الزامی است، نوار کوکی امکان پذیرش یا رد آن‌ها را در اختیار شما قرار می‌دهد.",
+  "privacy.cookiesBody": "خود Weathervio از هیچ کوکی ردیابی استفاده نمی‌کند. ما برای به‌خاطر سپردن تنظیمات شما از حافظه محلی مرورگرتان استفاده می‌کنیم. سرویس‌های شخص ثالث (به بخش زیر مراجعه کنید) ممکن است کوکی تنظیم کنند؛ در مواردی که کسب رضایت الزامی است، نخست پلتفرم مدیریت رضایت تأییدشدهٔ Google آن را از شما درخواست می‌کند و می‌توانید انتخاب خود را همان‌جا هر زمان تغییر دهید یا پس بگیرید.",
   "privacy.adsH": "تبلیغات (Google AdSense)",
-  "privacy.adsBody": "این سایت ممکن است تبلیغاتی را از طریق Google AdSense نمایش دهد. Google و شرکای آن ممکن است برای نمایش و اندازه‌گیری تبلیغات از کوکی‌ها و فناوری‌های مشابه استفاده کنند. در منطقه اقتصادی اروپا (EEA)، بریتانیا و سوئیس، تبلیغات شخصی‌سازی‌شده تنها با رضایت شما (که از طریق نوار کوکی دریافت می‌شود) نمایش داده می‌شود؛ در غیر این صورت تبلیغات به‌صورت غیرشخصی نمایش داده خواهد شد. می‌توانید رویه‌های Google را در policies.google.com/technologies/ads بررسی کنید و تنظیمات مربوط را در adssettings.google.com مدیریت نمایید.",
+  "privacy.adsBody": "این سایت ممکن است تبلیغاتی را از طریق Google AdSense نمایش دهد. Google و شرکای آن ممکن است برای نمایش و اندازه‌گیری تبلیغات از کوکی‌ها و فناوری‌های مشابه استفاده کنند. انتخاب‌های شما در زمینهٔ حریم خصوصی توسط پلتفرم مدیریت رضایت تأییدشدهٔ Google گردآوری می‌شود که اعلان الزامی در منطقهٔ شما را نمایش می‌دهد: در منطقه اقتصادی اروپا (EEA)، بریتانیا و سوئیس تبلیغات شخصی‌سازی‌شده تنها با رضایت شما نمایش داده می‌شود و در سایر مناطق گزینه‌هایی که قوانین محلی پیش‌بینی کرده‌اند در اختیار شما قرار می‌گیرد. بدون رضایت، تبلیغات به‌صورت غیرشخصی نمایش داده خواهد شد. می‌توانید رویه‌های Google را در policies.google.com/technologies/ads بررسی کنید و تنظیمات مربوط را در adssettings.google.com مدیریت نمایید.",
   "privacy.thirdH": "منابع داده شخص ثالث",
   "privacy.thirdBody": "برای ارائه پیش‌بینی‌ها و نقشه‌ها، درخواست شما موجب فراخوانی ارائه‌دهندگان داده‌های هواشناسی و نقشه (مانند Open-Meteo، MET Norway و ارائه‌دهندگان کاشی نقشه) می‌شود. این ارائه‌دهندگان تنها داده‌های فنی درخواست را که برای پاسخ‌دهی لازم است دریافت می‌کنند. ما ارائه‌دهندگانی را برمی‌گزینیم که داده‌ها را مسئولانه مدیریت می‌کنند.",
   "privacy.rightsH": "حقوق شما",
@@ -1878,12 +1732,7 @@ const fa: LegalDict = {
   "privacy.changesH": "تغییرات این سیاست",
   "privacy.changesBody": "ممکن است این سیاست را همگام با تحول این خدمت به‌روزرسانی کنیم. تاریخ مندرج در بالا، جدیدترین نسخه را نشان می‌دهد.",
   "privacy.contactH": "تماس",
-  "privacy.contactBody": "برای هرگونه پرسش یا درخواست درباره حریم خصوصی، لطفاً از اطلاعات تماس مندرج در اطلاعات ناشر استفاده کنید.",
-  "cookie.title": "حریم خصوصی و کوکی‌ها",
-  "cookie.msg": "Weathervio تنظیمات شما را روی دستگاه خودتان نگه می‌دارد و شما را ردیابی نمی‌کند. تنها با رضایت شما، ما و Google از کوکی‌ها برای نمایش تبلیغات شخصی‌سازی‌شده استفاده می‌کنیم — در غیر این صورت همچنان تبلیغات غیرشخصی می‌بینید. می‌توانید این انتخاب را هر زمان تغییر دهید.",
-  "cookie.accept": "پذیرش همه",
-  "cookie.reject": "فقط ضروری",
-  "cookie.learnMore": "سیاست حریم خصوصی"
+  "privacy.contactBody": "برای هرگونه پرسش یا درخواست درباره حریم خصوصی، لطفاً از اطلاعات تماس مندرج در اطلاعات ناشر استفاده کنید."
 };
 
 /** Per-locale dictionaries. English is complete and the fallback for everything. (30/30) */
@@ -1891,7 +1740,7 @@ export const LEGAL: Record<string, LegalDict> = {
   en, de, fr, es, it, pt, nl, pl, ru, uk, ro, el, cs, sk, hu, sv, da, fi, nb, bg,
   hr, sl, lt, lv, et, ca, is: is_, tr, ar, fa,
   // en-US reuses US English's legal copy (= English).
-  "en-US": en,
+  "en-US": en
 };
 
 // Machine-first languages (ja, zh, ko, vi, …) from the i18n-locales modules.

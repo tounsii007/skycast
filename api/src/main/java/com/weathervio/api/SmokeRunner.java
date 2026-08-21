@@ -34,7 +34,7 @@ public class SmokeRunner implements CommandLineRunner {
     public void run(String... args) {
         log.info("================ Weathervio API — live aggregation smoke ================");
 
-        var places = geocoding.search("San Francisco");
+        var places = geocoding.search("San Francisco", "en");
         log.info("geocode 'San Francisco' -> {} hits; first = {}", places.size(),
                 places.isEmpty() ? "none" : places.get(0).name() + " (" + places.get(0).countryCode() + ")");
 

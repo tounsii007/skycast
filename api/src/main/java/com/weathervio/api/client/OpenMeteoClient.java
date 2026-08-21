@@ -72,21 +72,27 @@ public class OpenMeteoClient {
      * pinning the negative result for 24h, so a corrected spelling (or a place newly indexed upstream)
      * is picked up quickly. The two {@code unless} guards are mutually exclusive, so each call lands
      * in exactly one cache; a lookup checks both and returns the first that has the key.
+     *
+     * <p>{@code lang} selects the language the upstream returns place and region names in. It used
+     * to be hardcoded to {@code en}, which is why the German UI showed "Free Hanseatic City of
+     * Bremen" and "Georgia, Vereinigte Staaten" in production: the country is localized client-side
+     * from its ISO code, the REGION is not — it can only come from upstream. It is part of the cache
+     * key, so a German and an English lookup for the same place never alias.
      */
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     @Caching(cacheable = {
-            @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase()",
+            @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase() + '|' + #lang",
                     unless = "#result == null || !#result.path('results').isArray() || #result.path('results').isEmpty()"),
-            @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase()",
+            @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase() + '|' + #lang",
                     unless = "#result == null || (#result.path('results').isArray() && !#result.path('results').isEmpty())")
     })
-    public JsonNode geocode(String query) {
+    public JsonNode geocode(String query, String lang) {
         String url = OpenMeteoUrls.authenticate(
                 OpenMeteoUrls.endpoint(props.upstream().geocoding(), apiKey)
-                        + "?name={q}&count=10&language=en&format=json", apiKey);
+                        + "?name={q}&count=10&language={lang}&format=json", apiKey);
         JsonNode root = http.get()
-                .uri(url, query)
+                .uri(url, query, lang)
                 .retrieve()
                 .body(JsonNode.class);
         return guardErrorFlag(root, "geocode " + query);

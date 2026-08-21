@@ -329,6 +329,8 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "Vị trí không khả dụng",
  "search.currentLocation": "Vị trí hiện tại",
  "search.emptyHint": "Tìm một địa điểm",
+ "search.failed": "Tìm kiếm tạm thời không khả dụng.",
+ "search.resultCount": "Đã tìm thấy {n} địa điểm",
  "sidebar.favEmpty": "Đánh dấu sao một thành phố để ghim vào đây",
  "sidebar.recentEmpty": "Những nơi bạn ghé qua sẽ hiện ở đây",
  "map.zoomLevel": "Thu phóng",
@@ -1000,12 +1002,7 @@ export const legal: Record<string, string> = {
  "privacy.changesH": "Thay đổi đối với chính sách này",
  "privacy.changesBody": "Chúng tôi có thể cập nhật chính sách này khi dịch vụ phát triển. Ngày nêu trên cho biết phiên bản mới nhất.",
  "privacy.contactH": "Liên hệ",
- "privacy.contactBody": "Đối với mọi câu hỏi hay yêu cầu về quyền riêng tư, vui lòng dùng thông tin liên hệ trong phần Thông tin pháp lý.",
- "cookie.title": "Quyền riêng tư & cookie",
- "cookie.msg": "Weathervio lưu cài đặt của bạn ngay trên thiết bị và không theo dõi bạn. Chỉ khi có sự đồng ý của bạn, chúng tôi và Google mới dùng cookie cho quảng cáo cá nhân hóa — nếu không, bạn vẫn thấy quảng cáo không cá nhân hóa. Bạn có thể thay đổi điều này bất cứ lúc nào.",
- "cookie.accept": "Chấp nhận tất cả",
- "cookie.reject": "Chỉ thiết yếu",
- "cookie.learnMore": "Chính sách Quyền riêng tư"
+ "privacy.contactBody": "Đối với mọi câu hỏi hay yêu cầu về quyền riêng tư, vui lòng dùng thông tin liên hệ trong phần Thông tin pháp lý."
 };
 
 export const conditions: { conditions: Record<string, string>; uv: string[]; aqi: string[] } = {

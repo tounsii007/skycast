@@ -47,15 +47,59 @@ const WEATHERVIO_API_ORIGIN = (() => {
  *  covered by static hashes; the only alternative is a per-request nonce. A nonce is
  *  infeasible here: SSR HTML is served from a SHARED nginx micro-cache (one cached
  *  body reused for many visitors), so a per-request nonce baked into the HTML would
- *  mismatch a freshly-generated CSP header and blank every page. There are NO external
- *  ad/script origins (AdSense is used only for revenue REPORTING, not on-page), so
- *  'unsafe-inline' does not widen script loading to any third party. Compensating
- *  controls keep residual XSS risk low: all ~50 inline JSON-LD blocks escape `<`
- *  (jsonld.ts, unit-tested), every data/img/connect origin collapses to 'self'
- *  (all upstreams proxied server-side), and object-src/base-uri/frame-src/
- *  frame-ancestors are locked down below. Revisit if the HTML edge-cache strategy
- *  changes (then a middleware nonce becomes viable). style-src 'unsafe-inline' is
- *  required for Tailwind/framer-motion/MapLibre inline styles. */
+ *  mismatch a freshly-generated CSP header and blank every page. Compensating controls
+ *  keep residual XSS risk low: all ~50 inline JSON-LD blocks escape `<` (jsonld.ts,
+ *  unit-tested), every data origin collapses to 'self' (all upstreams proxied
+ *  server-side), and object-src/base-uri/frame-ancestors stay locked down below.
+ *  Revisit if the HTML edge-cache strategy changes (then a middleware nonce becomes
+ *  viable). style-src 'unsafe-inline' is required for Tailwind/framer-motion/MapLibre
+ *  inline styles.
+ *
+ *  GOOGLE AD ORIGINS. This policy used to end at 'self' on the strength of "AdSense is
+ *  used only for revenue REPORTING, not on-page". That stopped being true when the
+ *  AdSense loader went into <head> on every public page (components/ads/AdSenseScript),
+ *  so the origins it needs are enumerated below. Without them the CSP does not degrade
+ *  the ad layer, it deletes it: the browser refuses the loader outright (script-src) and
+ *  every creative, which AdSense renders in a cross-origin iframe, dies on frame-src
+ *  'none'. Note that the parent CSP does NOT reach inside those iframes — each ad
+ *  document carries its own — so this widening buys ads without handing advertiser code
+ *  any authority over our page. 'unsafe-eval' is deliberately still NOT granted: the
+ *  loader itself does not need it. */
+
+// The Google hosts the on-page ad stack actually contacts. Kept as one list per directive
+// (rather than a wildcard like *.googlesyndication.com) so every added origin is a
+// deliberate, reviewable line.
+const AD_SCRIPT_SRC = [
+  "https://pagead2.googlesyndication.com", // the adsbygoogle.js loader itself
+  "https://tpc.googlesyndication.com", // creative/companion serving
+  "https://googleads.g.doubleclick.net", // ad request + fill
+  "https://partner.googleadservices.com", // AFS/partner tag
+  "https://adservice.google.com", // ad selection
+  "https://www.googletagservices.com", // legacy tag services
+  "https://ep2.adtrafficquality.google", // Google's invalid-traffic / spam signals
+];
+const AD_FRAME_SRC = [
+  // AdSense renders EVERY creative into a cross-origin iframe from one of these. pagead2 is
+  // easy to miss because it is also the script host: besides serving adsbygoogle.js, the
+  // loader immediately opens a hidden same-host iframe of its own, and leaving it out logs
+  // "Framing 'https://pagead2.googlesyndication.com/' violates … frame-src" on every page
+  // load (observed against this policy before it was listed).
+  "https://pagead2.googlesyndication.com",
+  "https://googleads.g.doubleclick.net",
+  "https://tpc.googlesyndication.com",
+  "https://www.google.com",
+  // Google's invalid-traffic subsystem frames from either endpoint and rotates between them.
+  "https://ep1.adtrafficquality.google",
+  "https://ep2.adtrafficquality.google",
+];
+const AD_CONNECT_SRC = [
+  "https://pagead2.googlesyndication.com",
+  "https://googleads.g.doubleclick.net",
+  "https://tpc.googlesyndication.com",
+  "https://adservice.google.com",
+  "https://ep1.adtrafficquality.google",
+  "https://ep2.adtrafficquality.google",
+];
 function contentSecurityPolicy(): string {
   const dev = process.env.NODE_ENV !== "production";
   const directives: Record<string, string[]> = {
@@ -63,18 +107,24 @@ function contentSecurityPolicy(): string {
     "base-uri": ["'self'"],
     "object-src": ["'none'"],
     "frame-ancestors": ["'none'"], // mirrors X-Frame-Options: DENY (who may embed US)
-    "frame-src": ["'none'"], // the app embeds no iframes → block any injected one
+    // The app itself embeds no iframes; the ONLY permitted ones are AdSense creatives.
+    "frame-src": AD_FRAME_SRC,
     "form-action": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
+    "script-src": ["'self'", "'unsafe-inline'", ...AD_SCRIPT_SRC, ...(dev ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
     // Tiles + flags are now same-origin (served by /api/tiles), so 'self' covers
     // them; data:/blob: remain for inline icons and MapLibre's blob textures.
-    "img-src": ["'self'", "data:", "blob:"],
+    // `https:` is here for ad creatives ONLY: an AdSense image ad and its impression
+    // pixels come from whichever advertiser CDN won the auction, so the set is not
+    // enumerable. Images carry no execution privilege, so this is the one directive
+    // where a scheme-wide source is an acceptable trade for a working ad layer.
+    "img-src": ["'self'", "data:", "blob:", "https:"],
     "font-src": ["'self'", "data:"],
     "worker-src": ["'self'", "blob:"], // MapLibre GL spins up a blob web worker
     "connect-src": [
       "'self'", // every data/tile fetch goes through our same-origin /api/* routes
       ...(WEATHERVIO_API_ORIGIN ? [WEATHERVIO_API_ORIGIN] : []), // optional backend
+      ...AD_CONNECT_SRC, // ad requests + viewability/IVT beacons the loader sends
       ...(dev ? ["ws:", "wss:"] : []), // HMR socket
     ],
     "manifest-src": ["'self'"],

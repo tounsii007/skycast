@@ -17,8 +17,16 @@ public class GeocodingService {
 
     private final OpenMeteoClient client;
 
-    public List<GeoPlace> search(String query) {
-        JsonNode root = client.geocode(query);
+    /** Language the upstream should return place/region names in when the caller names none.
+     *  Matches the geocoder's own default, so an unspecified lang behaves exactly as before. */
+    private static final String DEFAULT_LANG = "en";
+
+    /** Place search in the caller's language. The language reaches the upstream (and the cache key),
+     *  because a row's REGION name — "Land Berlin" vs "Berlin", "Bayern" vs "Bavaria" — exists only
+     *  in the upstream response; the client can localize the country from its ISO code but not this. */
+    public List<GeoPlace> search(String query, String lang) {
+        String language = (lang == null || lang.isBlank()) ? DEFAULT_LANG : lang;
+        JsonNode root = client.geocode(query, language);
         List<GeoPlace> out = new ArrayList<>();
         JsonNode results = root == null ? null : root.get("results");
         if (results == null) return out;

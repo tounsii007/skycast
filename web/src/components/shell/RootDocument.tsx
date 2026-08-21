@@ -17,7 +17,6 @@
 // Emitting the correct lang from the app is what lets that filter — and the validator loss — go.
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "@/app/globals.css";
 import { Providers } from "@/components/shell/Providers";
 import { AppShell } from "@/components/shell/AppShell";
@@ -28,7 +27,6 @@ import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
 import { I18nSeed } from "@/components/i18n/I18nSeed";
 import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
-import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -40,6 +38,26 @@ import type { Dict } from "@/lib/i18n-dict";
 // preloaded files and the same CSS variables.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+
+// Google Consent Mode v2 defaults: DENIED for everything, unconditionally.
+//
+// This used to read `localStorage['weathervio-consent']` and default to `granted` when a previous
+// visit had answered our own banner "accept all". That had to go together with the banner. Google's
+// certified CMP is now the only thing that may grant consent, and it is the only thing that knows
+// whether a stored choice is still valid — it carries the TCF purposes, the vendor list and its own
+// expiry, none of which that one localStorage string could represent. Leaving the read in place
+// would have been worse than dead code: a returning visitor who clicked "accept all" months ago
+// would have had ad_storage GRANTED before the CMP had said a word, on a key nothing writes any
+// more and no UI can withdraw.
+//
+// Denied-by-default costs nothing, because that is exactly what Consent Mode is built for: the tag
+// loads, holds cookieless, and `wait_for_update` gives the CMP 500 ms to upgrade the signal before
+// anything is sent. Kept as a module constant so the inline script below is a static string — see
+// the comment at its call site for why it is not a next/script tag.
+const CONSENT_DEFAULT_SCRIPT = `
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+`;
 
 export function RootDocument({
   lang,
@@ -72,8 +90,8 @@ export function RootDocument({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body suppressHydrationWarning>
-        {/* Early connection hints for third-party ad/analytics origins (only when
-            ads are enabled) — hoisted into <head> by React. */}
+        {/* Early connection hints for the third-party ad origins — emitted whenever the
+            AdSense loader ships — hoisted into <head> by React. */}
         <ResourceHints />
         {/* Theme no-flash: stamps html[data-theme] from the stored preference
             (dark | light | system) synchronously, before anything paints, so a
@@ -81,20 +99,25 @@ export function RootDocument({
             script string lives in lib/theme.ts next to the provider that owns
             the same rules (ADR-0005). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH_SCRIPT }} />
+        {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader, so nothing
+            is stored or sent until Google's CMP has collected a choice and issued the
+            'update'. A PLAIN inline script, like the theme one above, NOT next/script: in the App
+            Router `strategy="beforeInteractive"` does not emit a script tag at all, it
+            queues the source on `self.__next_s` for Next's client runtime to run once the
+            main bundle has downloaded and executed — far too late to still be "before the
+            loader", which React hoists into <head> as a plain async tag. Inline and
+            parser-executed, this runs while the document is still being parsed.
+            It sits ABOVE the i18n seeds deliberately: those serialize ~43 KB of dictionary
+            JSON, and every byte between <head> and this tag is parsing the async loader
+            could finish downloading during. Nothing here depends on them, so keeping the
+            consent state the first thing after the theme script leaves the loader almost
+            no window in which to win the race. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         {/* Per-locale i18n seed: the English dictionary is the universal fallback and is
             serialized on every page so the client LocaleProvider reads it synchronously
             (no all-languages bundle). A localized route seeds its own language on top. */}
         <I18nSeed locale="en" />
         {seedLocale && seedLocale !== "en" ? <I18nSeed locale={seedLocale} /> : null}
-        {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader so ad
-            cookies are denied until the visitor consents (carried over from any prior
-            choice in localStorage). The cookie banner calls consent 'update' on choice. */}
-        <Script id="consent-default" strategy="beforeInteractive">{`
-          window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-          var c=null;try{c=localStorage.getItem('weathervio-consent');}catch(e){}
-          var g=c==='all'?'granted':'denied';
-          gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:'denied',wait_for_update:500});
-        `}</Script>
         {/* Site-wide Organization + WebSite(SearchAction) identity graph — one entity
             home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
@@ -111,8 +134,22 @@ export function RootDocument({
           <RouteDictProvider dict={dict}>
             <AppShell footer={<SeoFooter />}>{children}</AppShell>
           </RouteDictProvider>
-          {/* GDPR consent banner — localized; drives Consent Mode for AdSense. */}
-          <CookieConsent />
+          {/* NO consent banner of our own — ONE CMP is the source of truth. Consent is
+              collected by Google's certified CMP, configured in the AdSense account and delivered
+              by the loader in <head>.
+              Why ours went, precisely: it was not certified, so it never satisfied the EEA
+              requirement on its own, and running it ALONGSIDE the CMP made things worse than
+              having neither — both wrote Consent Mode signals, so a visitor could reject in the
+              CMP and have our banner grant afterwards, with the last writer winning.
+              What this does NOT assume is that consent only matters in the EEA. It does not:
+              India's DPDP Act is consent-based, South Korea's PIPA requires opt-in for ad
+              personalisation, Quebec's Law 25 is strict, and the US state laws require opt-out
+              plus Global Privacy Control. Those regions are covered by ENABLING the matching
+              message types in Google's CMP (GDPR, US states, and the other regional cookie
+              messages) — they are configuration, not defaults, so they must be switched on in the
+              account. Coverage lives there now, in one place, instead of being split between a
+              certified CMP and a homegrown banner that could contradict it.
+              The denied-by-default above covers the window before the CMP has loaded. */}
           {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
               blocker is detected AND after the cookie choice (never stacks). Never
               gates content; dismissible; SEO-safe (see components/ads/AdblockNotice). */}
@@ -123,8 +160,9 @@ export function RootDocument({
         <ServiceWorker />
         {/* Field Core Web Vitals → GA (gtag already loaded); measurement only. */}
         <WebVitals />
-        {/* Google AdSense loader — renders nothing unless ads are enabled AND a
-            publisher id is configured (NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID). */}
+        {/* Google AdSense loader. Rendered here, but React HOISTS it into <head> — which
+            is where AdSense verification and policy review look for the snippet. One tag
+            covers both root layouts, since both render this document. */}
         <AdSenseScript />
       </body>
     </html>

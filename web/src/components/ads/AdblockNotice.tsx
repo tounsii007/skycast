@@ -5,14 +5,14 @@
 // gates content, is one-tap dismissible, and snoozes for two weeks after a dismiss.
 // See lib/ads/adblock for the SEO/policy rationale and the CSP-safe detection.
 //
-// Gating (all must hold): ads configured (env + client id) · not premium · the visitor
-// has already answered the cookie banner (so two bottom cards never stack) · not snoozed.
+// Gating (all must hold): ads configured (env + client id) · not premium · no consent
+// dialog in the way (so two bottom cards never stack) · not snoozed.
 // Client-only + mount-gated → no SSR/hydration mismatch, no CLS (fixed overlay).
 
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 import { ADS_ENABLED, ADSENSE_CLIENT_ID } from "@/lib/ads/adConfig";
-import { getConsent } from "@/lib/ads/consent";
+import { onConsentUiSettled } from "@/lib/ads/cmp";
 import { usePremium } from "@/lib/ads/usePremium";
 import {
   detectAdBlock,
@@ -47,21 +47,15 @@ export function AdblockNotice() {
       }, DETECT_DELAY_MS);
     };
 
-    // Don't stack over the cookie banner: wait until a consent choice exists. If the
-    // visitor hasn't chosen yet, start once they do (setConsent fires this event).
-    const onConsent = () => {
-      if (getConsent() !== null) {
-        schedule();
-        window.removeEventListener("weathervio-consent", onConsent);
-      }
-    };
-    if (getConsent() !== null) schedule();
-    else window.addEventListener("weathervio-consent", onConsent);
+    // Don't stack over the consent dialog. That used to mean "wait for OUR banner's stored
+    // choice"; the banner is gone, so ask the CMP that replaced it instead (lib/ads/cmp).
+    // Settled = answered, or already-stored choice, or no CMP message in this region.
+    const stopWaiting = onConsentUiSettled(schedule);
 
     return () => {
       alive = false;
       if (timer != null) window.clearTimeout(timer);
-      window.removeEventListener("weathervio-consent", onConsent);
+      stopWaiting();
     };
   }, [isPremium]);
 
@@ -100,7 +94,7 @@ export function AdblockNotice() {
                 type="button"
                 onClick={dismiss}
                 // Deeper violet so white text clears WCAG AA (white on the light dark-theme accent
-                // #8b7bff is only 3.3:1); #6a4fe0 gives ~5.4:1 in both themes. Mirrors CookieConsent.
+                // #8b7bff is only 3.3:1); #6a4fe0 gives ~5.4:1 in both themes.
                 className="rounded-xl bg-[#6a4fe0] px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
               >
                 {t.dismiss}

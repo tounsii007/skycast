@@ -329,6 +329,8 @@ export const ui: Record<string, string> = {
  "map.locateUnavailable": "위치를 확인할 수 없음",
  "search.currentLocation": "현재 위치",
  "search.emptyHint": "장소를 검색하세요",
+ "search.failed": "검색을 일시적으로 사용할 수 없습니다.",
+ "search.resultCount": "{n}개 장소를 찾았습니다",
  "sidebar.favEmpty": "도시를 즐겨찾기하면 여기에 고정됩니다",
  "sidebar.recentEmpty": "방문한 장소가 여기에 표시됩니다",
  "map.zoomLevel": "확대/축소 수준",
@@ -1000,12 +1002,7 @@ export const legal: Record<string, string> = {
  "privacy.changesH": "본 방침의 변경",
  "privacy.changesBody": "당사는 서비스가 발전함에 따라 본 방침을 업데이트할 수 있습니다. 위에 표시된 날짜가 최신 버전을 나타냅니다.",
  "privacy.contactH": "문의",
- "privacy.contactBody": "개인정보 관련 질문이나 요청은 운영자 정보의 연락처를 이용해 주세요.",
- "cookie.title": "개인정보 및 쿠키",
- "cookie.msg": "Weathervio는 귀하의 설정을 기기에 보관하며 귀하를 추적하지 않습니다. 귀하가 동의하실 때만 당사와 Google이 맞춤형 광고에 쿠키를 사용하며, 그렇지 않으면 비맞춤형 광고가 표시됩니다. 이 설정은 언제든지 변경하실 수 있습니다.",
- "cookie.accept": "모두 수락",
- "cookie.reject": "필수만 허용",
- "cookie.learnMore": "개인정보 처리방침"
+ "privacy.contactBody": "개인정보 관련 질문이나 요청은 운영자 정보의 연락처를 이용해 주세요."
 };
 
 export const conditions: { conditions: Record<string, string>; uv: string[]; aqi: string[] } = {

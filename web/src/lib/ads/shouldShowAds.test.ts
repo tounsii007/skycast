@@ -55,9 +55,25 @@ describe("shouldShowAds — fail-closed ad gate", () => {
     }
   });
 
-  it("is off without a publisher id", async () => {
-    const { shouldShowAds } = await load({ ...FULL, NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID: "" });
-    expect(shouldShowAds({ format: "banner" })).toBe(false);
+  it("falls back to the built-in publisher id when the env var is absent or blank", async () => {
+    // The publisher id is the ONE value in adConfig with a real default (see the comment on
+    // DEFAULT_ADSENSE_CLIENT_ID): it is public, it must match /ads.txt and every
+    // <ins data-ad-client> byte for byte, and defaulting it to "" used to make a forgotten
+    // build arg silently strip the AdSense loader from the whole site. So "no publisher id"
+    // is no longer a reachable state — an empty env var resolves to the built-in id, and ads
+    // stay gated by ADS_ENABLED and the per-format slot ids instead.
+    for (const v of ["", "   "]) {
+      const cfg = await load({ ...FULL, NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID: v });
+      const { ADSENSE_CLIENT_ID } = await import("./adConfig");
+      expect(ADSENSE_CLIENT_ID, `env=${JSON.stringify(v)}`).toBe("ca-pub-2680086583238027");
+      expect(cfg.shouldShowAds({ format: "banner" }), `env=${JSON.stringify(v)}`).toBe(true);
+    }
+  });
+
+  it("lets an explicit publisher id env var override the built-in default", async () => {
+    await load({ ...FULL, NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID: "ca-pub-9999999999999999" });
+    const { ADSENSE_CLIENT_ID } = await import("./adConfig");
+    expect(ADSENSE_CLIENT_ID).toBe("ca-pub-9999999999999999");
   });
 
   it("is off for a named format whose slot id is missing", async () => {

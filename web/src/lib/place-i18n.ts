@@ -555,16 +555,28 @@ const CJK_EXONYMS: Record<string, { ja: string; zh: string; ko: string; vi: stri
   "Zanjan": { ja: "ザンジャーン", zh: "赞詹", ko: "잔잔", vi: "Zanjan" },
   "Zurich": { ja: "チューリッヒ", zh: "苏黎世", ko: "취리히", vi: "Zurich" },
 };
+/** Register every spelling of `entry` that is not already claimed, first-wins.
+ *
+ *  Merging names onto an EXISTING entry (Object.assign / entry.ar = …) used to stop there, so a
+ *  spelling added by a later table was reachable as OUTPUT but never as INPUT: "Tokyo" localized
+ *  to "東京", yet looking "東京" up found nothing, because Tokyo already existed in CITY_EXONYMS
+ *  and so took the merge branch. That silently held for every city present in the base table —
+ *  i.e. exactly the well-known ones — and it is what made the reverse lookup (and therefore the
+ *  Japanese/Chinese/Korean place search) come up empty. */
+function registerSpellings(entry: Names): void {
+  for (const spelling of Object.values(entry)) {
+    const key = spelling.toLowerCase();
+    if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, entry);
+  }
+}
+
 for (const [en, n] of Object.entries(CJK_EXONYMS)) {
   const entry = CITY_LOOKUP.get(en.toLowerCase());
   if (entry) {
     Object.assign(entry, n);
+    registerSpellings(entry);
   } else {
-    const fresh: Names = { en, ...n };
-    for (const sp of Object.values(fresh)) {
-      const key = sp.toLowerCase();
-      if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, fresh);
-    }
+    registerSpellings({ en, ...n });
   }
 }
 
@@ -577,12 +589,9 @@ for (const [en, n] of Object.entries(MENA_EXONYMS)) {
   if (entry) {
     if (!entry.ar) entry.ar = n.ar;
     if (n.fa && !entry.fa) entry.fa = n.fa;
+    registerSpellings(entry);
   } else {
-    const fresh: Names = n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar };
-    for (const sp of Object.values(fresh)) {
-      const key = sp.toLowerCase();
-      if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, fresh);
-    }
+    registerSpellings(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar });
   }
 }
 
@@ -613,6 +622,32 @@ const CITY_NORM = new Map<string, Names>();
 for (const [spelling, entry] of CITY_LOOKUP) {
   const nk = normKey(spelling);
   if (nk && !CITY_NORM.has(nk)) CITY_NORM.set(nk, entry);
+}
+
+/**
+ * Reverse of {@link localizedCity}: the ENGLISH (exonym-table canonical) name for a city
+ * typed in ANY of the 34 curated languages — "Roma"/"Rzym"/"Ρώμη"/"روما" → "Rome",
+ * "東京" → "Tokyo", "Москва" → "Moscow", "Genève" → "Geneva".
+ *
+ * The geocoder upstream indexes only the local + English spellings and matches on the
+ * `name` column alone, so a user typing their own language's exonym for a FOREIGN city
+ * got either the wrong place ("Roma" → a commune in Romania, Rome absent) or nothing at
+ * all (every non-Latin script: 東京, Москва, القاهرة, 서울, Αθήνα → 0 results). Feeding the
+ * canonical English name alongside the raw query is what makes those searches resolve —
+ * see lib/geo-query-alias.ts and app/api/geocode/route.ts.
+ *
+ * Returns undefined when the name is unknown to the table or already IS the English form,
+ * so callers can skip the extra upstream lookup in the common case.
+ */
+export function canonicalEnglishName(name: string | undefined): string | undefined {
+  const raw = (name || "").trim();
+  if (!raw) return undefined;
+  // Exact spelling first (the only path that can resolve a non-Latin script, since
+  // normKey() strips every non-Latin character and would fold "東京" to an empty key).
+  const entry = CITY_LOOKUP.get(raw.toLowerCase()) ?? CITY_NORM.get(normKey(raw));
+  const en = entry?.en?.trim();
+  if (!en) return undefined;
+  return en.toLowerCase() === raw.toLowerCase() ? undefined : en;
 }
 
 /**
@@ -841,6 +876,16 @@ const DE_PAREN_RIVER = /\s*\((?:Oder|Saale|Elbe|Werra|Weser|Havel|Spree|Rhein|Ma
 // "Kreisfreie Stadt München", "Stadt Köln", "Landkreis …", "Regierungsbezirk …".
 const DE_ADMIN_PREFIX = /^(?:kreisfreie stadt|stadtkreis|landkreis|regierungsbezirk|kreis|bezirk|stadt)\s+/i;
 
+// The same thing in the other languages the geocoder emits — this was German-only, so an
+// English row kept a qualifier that just restated the city and ate the width the region and
+// country needed: "Berlin — City of Berlin, New Hampshire, United States", "Springfield —
+// Township of Springfield, Missouri, …". On a 375px row that redundant prefix is ~20 of the
+// characters that get ellipsised off the END, which is where the disambiguating country sits.
+// Safe by construction: a stripped value is only DROPPED when it equals the city or the state,
+// so a genuine parent ("Township of Manheim" for a place called Marburg) still survives.
+const ADMIN_PREFIX_INTL =
+  /^(?:city|town|township|borough|village|municipality|county|parish|district|province|prefecture|canton|commune|comune|ville|municipio|gemeinde|gemeente|kommun|kommune|comuna|opstina|obec|gmina)\s+(?:of|de|di|du|des|del|van|d')?\s*/i;
+
 /** Short form of a German city name for the compact TOP BAR: "Marburg an der Lahn" →
  *  "Marburg", "Bad Homburg vor der Höhe" → "Bad Homburg", "Halle (Saale)" → "Halle".
  *  The hero keeps the full official name; this only trims the header. No-op for a name
@@ -901,7 +946,12 @@ export function placeContext(p: {
     // matches "Marburg an der Lahn" too. A genuine parent ("Landkreis München" for a
     // village named Garching) survives, since its stripped form ≠ that village's name.
     const firstSeg = low.split(",")[0].trim();
-    const stripped = low.replace(DE_ADMIN_PREFIX, "").replace(DE_QUALIFIER, "").replace(DE_PAREN_RIVER, "").trim();
+    const stripped = low
+      .replace(DE_ADMIN_PREFIX, "")
+      .replace(ADMIN_PREFIX_INTL, "")
+      .replace(DE_QUALIFIER, "")
+      .replace(DE_PAREN_RIVER, "")
+      .trim();
     if (
       low === nameLow || low === stateLow ||
       firstSeg === nameLow || firstSeg === stateLow ||

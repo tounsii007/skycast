@@ -16,7 +16,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,7 +47,7 @@ class LocationControllerTest {
 
     @Test
     void geocodeValidQueryReturns200WithJsonArray() throws Exception {
-        given(geocodingService.search(anyString())).willReturn(List.of(berlin()));
+        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
                 .andExpect(status().isOk())
@@ -58,7 +60,7 @@ class LocationControllerTest {
 
     @Test
     void geocodeAllowsLettersSpacesAndPunctuation() throws Exception {
-        given(geocodingService.search(anyString())).willReturn(List.of());
+        given(geocodingService.search(anyString(), anyString())).willReturn(List.of());
 
         // "São Paulo, D'Avila-Town." exercises the unicode letters, space, comma, apostrophe,
         // hyphen and dot the @Pattern whitelist permits — must NOT be rejected.
@@ -97,8 +99,40 @@ class LocationControllerTest {
     }
 
     @Test
+    void geocodeForwardsTheRequestedLanguage() throws Exception {
+        // The REGION of a row ("Land Berlin" vs "Berlin") exists only in the upstream response, so
+        // the language has to travel all the way down. Hardcoding "en" here is what made the German
+        // UI show "Free Hanseatic City of Bremen" and "Georgia, Vereinigte Staaten" in production.
+        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("lang", "de"))
+                .andExpect(status().isOk());
+
+        then(geocodingService).should().search(eq("Berlin"), eq("de"));
+    }
+
+    @Test
+    void geocodeDefaultsToEnglishWhenNoLanguageIsGiven() throws Exception {
+        // An older caller that omits lang must keep the previous behaviour exactly.
+        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
+                .andExpect(status().isOk());
+
+        then(geocodingService).should().search(eq("Berlin"), eq("en"));
+    }
+
+    @Test
+    void geocodeRejectsAMalformedLanguage() throws Exception {
+        // Arbitrary text must never reach the upstream query string.
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("lang", "de&count=999"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
     void geocodeUpstreamFailureMapsTo502() throws Exception {
-        given(geocodingService.search(anyString()))
+        given(geocodingService.search(anyString(), anyString()))
                 .willThrow(new UpstreamException("geocoder returned no body"));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))

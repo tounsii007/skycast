@@ -203,4 +203,73 @@ describe("CommandSearch overlay", () => {
       vi.unstubAllGlobals();
     }
   });
+  it("keeps the panel busy while the debounced search is on its way (U6)", async () => {
+    // Between the second character and the response there is no hint, no results and — before
+    // this — nothing at all: the panel body collapsed to the location row and jumped back open
+    // when results landed. Placeholder rows hold the height and mark the listbox busy.
+    geocode.mockClear();
+    renderOpen(true);
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    fireEvent.change(input, { target: { value: "Ber" } });
+
+    expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "true");
+    // The pre-search hint must NOT be what fills the gap — a search IS running.
+    expect(screen.queryByText("Search for a place")).not.toBeInTheDocument();
+
+    await screen.findByText("Berlin");
+    await waitFor(() => expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "false"));
+  });
+
+  it("announces the result COUNT once the search lands, and stays silent before that", async () => {
+    geocode.mockClear();
+    renderOpen(true);
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    fireEvent.change(input, { target: { value: "Berlin" } });
+
+    // Announcing on every keystroke drowns out the result; it used to read out the PLACEHOLDER.
+    expect(screen.getByRole("status")).toHaveTextContent("");
+
+    await screen.findByText("Berlin");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 places found"));
+  });
+
+  it("gives the search field a real accessible name and input hygiene (U9)", () => {
+    renderOpen(true);
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    expect(input).toHaveAccessibleName(new RegExp(PLACEHOLDER_PREFIX));
+    expect(input).toHaveAttribute("type", "search");
+    expect(input).toHaveAttribute("autocomplete", "off");
+    expect(input).toHaveAttribute("spellcheck", "false");
+    expect(input).toHaveAttribute("enterkeyhint", "search");
+    // /api/geocode 400s past 120 chars, and the UI could only report that as an outage with a
+    // Retry button that could never succeed. The field no longer lets the query get there.
+    expect(input).toHaveAttribute("maxlength", "120");
+  });
+  it("forgets the query when the dialog closes, so reopening starts clean", async () => {
+    // The reset hung on requestAnimationFrame, which a backgrounded tab never runs — closing
+    // and reopening then showed the previous search still sitting there.
+    geocode.mockClear();
+    const { rerender } = render(
+      <LocaleProvider>
+        <CommandSearch open onClose={vi.fn()} />
+      </LocaleProvider>,
+    );
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    fireEvent.change(input, { target: { value: "Berlin" } });
+    await screen.findByText("Berlin");
+
+    rerender(
+      <LocaleProvider>
+        <CommandSearch open={false} onClose={vi.fn()} />
+      </LocaleProvider>,
+    );
+    rerender(
+      <LocaleProvider>
+        <CommandSearch open onClose={vi.fn()} />
+      </LocaleProvider>,
+    );
+
+    expect(screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX))).toHaveValue("");
+    expect(screen.queryByRole("option")).not.toBeInTheDocument();
+  });
 });

@@ -36,7 +36,14 @@ public class LocationController {
             @Size(max = 64, message = "query must be at most 64 characters")
             @Pattern(regexp = "[\\p{L}\\p{M} .,'\\-]{1,64}",
                     message = "query may contain only letters, spaces and . , ' -")
-            String q) {
-        return geocodingService.search(q);
+            String q,
+            // Language for the returned place/region names. Optional and defaulted, so an older
+            // caller that omits it keeps the previous English behaviour. Validated to an ISO-639
+            // code (with an optional region) so arbitrary text can never reach the upstream query.
+            @RequestParam(required = false, defaultValue = "en")
+            @Pattern(regexp = "[a-z]{2}(-[A-Za-z]{2})?",
+                    message = "lang must be an ISO-639 code, optionally with a region")
+            String lang) {
+        return geocodingService.search(q, lang);
     }
 }

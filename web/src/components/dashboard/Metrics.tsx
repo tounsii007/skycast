@@ -18,6 +18,20 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { ACCENTS, tint } from "@/lib/colors";
 
 /* ------------------------------ Air quality ------------------------------ */
+/**
+ * Round a trig-derived SVG coordinate before it becomes an attribute.
+ *
+ * React logged a hydration mismatch on every dashboard render — the wind dial's tick marks came
+ * back as `x1="18.43078061834695"` from the server and `x1={18.430780618346958}` in the browser.
+ * `60 + 48 * Math.sin(a)` is not guaranteed to produce a bit-identical double on both sides once
+ * the bundler has had a go at constant-folding it, and React compares the SERIALISED attribute.
+ * Three decimals is far finer than a 120-unit viewBox can resolve, and identical on both sides.
+ * Reproduced in an extension-free browser, so this was never a browser-extension artefact.
+ */
+function svgCoord(n: number): number {
+  return Math.round(n * 1000) / 1000;
+}
+
 export function AirQualityCard() {
   const { place } = useLocation();
   const { t, code, tag } = useLocale();
@@ -134,10 +148,10 @@ function Sun({ cx, cy, reduce }: { cx: number; cy: number; reduce: boolean }) {
           return (
             <line
               key={i}
-              x1={cx + inner * Math.cos(a)}
-              y1={cy + inner * Math.sin(a)}
-              x2={cx + outer * Math.cos(a)}
-              y2={cy + outer * Math.sin(a)}
+              x1={svgCoord(cx + inner * Math.cos(a))}
+              y1={svgCoord(cy + inner * Math.sin(a))}
+              x2={svgCoord(cx + outer * Math.cos(a))}
+              y2={svgCoord(cy + outer * Math.sin(a))}
               stroke="#ffd27a"
               strokeWidth={1.05}
               strokeLinecap="round"
@@ -307,8 +321,8 @@ export function SunriseSunsetCard() {
 
   // Sun position along the daylight arc (frac = elapsed daylight).
   const angle = Math.PI * (1 - frac);
-  const cx = 50 + 42 * Math.cos(angle);
-  const cy = 56 - 42 * Math.sin(angle);
+  const cx = svgCoord(50 + 42 * Math.cos(angle));
+  const cy = svgCoord(56 - 42 * Math.sin(angle));
 
   // The current weather drives the scene: clear → bright sun, overcast → muted +
   // drifting clouds, rain/snow → clouds + falling precip; at night → moon + stars.
@@ -538,10 +552,10 @@ function WindCompass({ direction, speedKmh, color }: { direction: number; speedK
         return (
           <line
             key={i}
-            x1={60 + r1 * Math.sin(a)}
-            y1={60 - r1 * Math.cos(a)}
-            x2={60 + 52 * Math.sin(a)}
-            y2={60 - 52 * Math.cos(a)}
+            x1={svgCoord(60 + r1 * Math.sin(a))}
+            y1={svgCoord(60 - r1 * Math.cos(a))}
+            x2={svgCoord(60 + 52 * Math.sin(a))}
+            y2={svgCoord(60 - 52 * Math.cos(a))}
             stroke={card ? "var(--color-ink-dim)" : "var(--color-border-strong)"}
             strokeWidth={card ? 1.4 : 1}
             strokeLinecap="round"
@@ -582,8 +596,8 @@ function WindCompass({ direction, speedKmh, color }: { direction: number; speedK
         return (
           <text
             key={d}
-            x={60 + 38 * Math.sin(a)}
-            y={60 - 38 * Math.cos(a) + 3}
+            x={svgCoord(60 + 38 * Math.sin(a))}
+            y={svgCoord(60 - 38 * Math.cos(a) + 3)}
             textAnchor="middle"
             fontSize="8.5"
             fontWeight={deg === 0 ? 700 : 500}

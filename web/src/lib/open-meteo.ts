@@ -165,7 +165,11 @@ export async function geocode(
   const url =
     `${API_GEOCODE}?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(language)}` +
     (count ? `&count=${count}` : "");
-  const data = await getJSON<RawGeo>(url, signal);
+  // ONE retry, not the default three. Geocoding is a type-ahead: the full 400/800/1600ms
+  // ladder kept the spinner up for ~3.9s per keystroke-burst during a backend outage (and
+  // spent 4 requests doing it) before the UI could say anything at all. A search box has to
+  // fail fast — the user's next keystroke is a better recovery than a fourth attempt.
+  const data = await getJSON<RawGeo>(url, signal, undefined, 1);
   return (data.results ?? []).map(mapGeo);
 }
 

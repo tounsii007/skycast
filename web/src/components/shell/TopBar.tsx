@@ -16,6 +16,16 @@ import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { cn } from "@/lib/cn";
 import { TOOLTIP_BOX } from "@/components/ui/chart-tooltip";
 
+// Which modifier the ⌘K/Ctrl-K hint should name. Read through useSyncExternalStore rather than
+// an effect: React uses the SERVER snapshot while hydrating and swaps to the client one right
+// after, so there is no hydration mismatch and no setState-in-effect. The server can't know the
+// platform, so it renders the Ctrl form and only an Apple device re-renders to ⌘.
+const APPLE_PLATFORM = {
+  subscribe: () => () => {},
+  get: () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent),
+  server: () => false,
+};
+
 // Explains the °C / °F toggle to the user (a hover/focus tooltip). Local 30-locale
 // table — Celsius/Fahrenheit are proper nouns; only the system word + hint localize.
 const UNIT_TIP: Record<string, { c: string; f: string; hint: string }> = {
@@ -309,6 +319,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // The place this SEO page is about (set by SetPagePlace); overrides the saved
   // place in the header so deep-link arrivals show the city they landed on.
   const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
+  const isApple = useSyncExternalStore(APPLE_PLATFORM.subscribe, APPLE_PLATFORM.get, APPLE_PLATFORM.server);
   // The TOP BAR stays compact: a German place shows its short form ("Marburg"), while the
   // hero keeps the full "Marburg an der Lahn". shortCityName is a no-op for other countries.
   const barCanonical = canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude });
@@ -385,6 +396,12 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         >
           <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
           <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>
+          {/* The ⌘K / Ctrl-K shortcut exists (AppShell binds it) but nothing said so, which made
+              it findable only by accident. Decorative: aria-hidden, because the button already
+              has its own label and a screen-reader user reaches search by other means. */}
+          <kbd className="hidden shrink-0 rounded-md border border-border px-1.5 py-0.5 font-sans text-[10px] font-medium leading-none text-ink-dim xl:block" aria-hidden="true">
+            {isApple ? "⌘" : "Ctrl"} K
+          </kbd>
         </button>
 
         <LocateButton />
