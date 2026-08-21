@@ -69,10 +69,10 @@ const BASE: Record<string, Record<string, string>> = {
     faqA3none: "Snow-line data is not available for {name} right now.",
     faqQ4: "Are conditions good for skiing at {name} right now?",
     faqA4: "It depends on fresh snowfall, snow depth, temperature and wind — all shown above. Recent snow with sub-zero temperatures and light wind rates best. Always check the resort's official snow and avalanche report before heading out.",
-    faqA1: "{name} has a base of {base} cm, and conditions are rated {cond}. Depth is what keeps the pistes covered through a thaw: roughly 30 cm carries a groomed run, while off-piste generally wants a metre or more to bury the rocks underneath.",
-    faqA1none: "Snow-depth data is not available for {name} right now, so conditions are rated {cond} from temperature, wind and recent snowfall instead. The depth reading returns as soon as the model reports again for this altitude.",
+    faqA1: "{name} has a base of {base} cm — currently {cond}. Depth is what keeps the pistes covered through a thaw: roughly 30 cm carries a groomed run, while off-piste generally wants a metre or more to bury the rocks underneath.",
+    faqA1none: "Snow-depth data is not available for {name} right now, so the rating comes from temperature, wind and recent snowfall instead — currently {cond}. The depth reading returns as soon as the model reports again for this altitude.",
     faqQ5: "When is the ski season at {name}?",
-    faqA5: "The main season at {name} usually runs from {from} to {to}, set by the resort's latitude and altitude rather than by a fixed date. The edges of that window depend on the year: a warm autumn pushes the opening back, and a cold spring holds the upper pistes open well past the point where the base lower down has gone.",
+    faqA5: "The main season at {name} usually runs from {from} to {to}, set by the resort's latitude and altitude rather than by a fixed date. The edges of that window depend on the year: a warm autumn pushes the opening back, and a cold spring holds the upper pistes open well past the point the base has gone.",
   },
   de: {
     metaTitle: "Schneebericht & Skiwetter {name} — Schneehöhe & Neuschnee",

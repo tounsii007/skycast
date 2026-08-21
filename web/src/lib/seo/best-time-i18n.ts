@@ -58,7 +58,7 @@ const BASE: Record<string, Record<string, string>> = {
     avg: "avg",
     // FAQ
     faqQ1: "When is the best time to visit {name}?",
-    faqA1: "The best months to visit {name} are {months}, when average temperatures sit near {temp} °C and conditions are at their driest and most comfortable. That window comes from ten years of climate data rather than one season, so it describes what to expect rather than what any single year did. The month-by-month table below shows the full picture.",
+    faqA1: "The best time to visit {name} is {months}, when average temperatures sit near {temp} °C and conditions are at their driest and most comfortable. That window comes from ten years of climate data rather than one season, so it describes what to expect rather than what any single year did. The month-by-month table below shows the full picture.",
     faqA1none: "There is no single stand-out window for {name} — its months sit close enough together that the choice comes down to what you want from the trip rather than to the climate. The month-by-month table below gives average temperature and rainfall for all twelve, which is the better way to read a destination like this.",
     faqQ2: "What is the weather like in {name} year-round?",
     faqA2: "Average monthly temperatures in {name} range from {min}°C in {coolMonth} to {max}°C in {warmMonth}. On average {name} sees about {summer} warm days (≥25°C) and {hot} hot days (≥30°C) a year.",

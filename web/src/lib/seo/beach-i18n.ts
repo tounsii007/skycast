@@ -62,7 +62,7 @@ const BASE: Record<string, Record<string, string>> = {
     faqA3: "The UV index at {name} peaks at about {uv} today, which counts as {uvlabel}. UV is at its strongest for the two hours either side of solar noon, and it reflects off water and pale sand, so exposure at the shore runs higher than the same index reads inland.",
     faqQ4: "When is the best time to go to the beach at {name}?",
     faqA4: "The most comfortable hours at {name} are usually mid-morning and late afternoon, either side of the midday UV peak. Check the sea temperature and today's UV above to pick your window.",
-    faqA2: "{name} scores {score} out of 100 for a beach day today, with the air at {air} °C and conditions {cond}. The score weighs air and sea temperature most heavily, then sunshine and wave height — the four things that decide whether a day at the shore is worth the trip. The five-day outlook above shows whether tomorrow is the better bet.",
+    faqA2: "{name} scores {score} out of 100 for a beach day today: {cond}, with the air at {air} °C. The score weighs air and sea temperature most heavily, then sunshine and wave height — the four things that decide whether a day at the shore is worth the trip. The five-day outlook above shows whether tomorrow is the better bet.",
     faqQ5: "How big are the waves at {name}?",
     faqA5: "Waves at {name} are running about {wave} m. Up to roughly half a metre is easy swimming; around one metre is choppy but manageable for a confident swimmer; beyond that the water is better watched than entered, and any current runs stronger. Wave height is one of the four parts of the beach-comfort score above.",
     spfAdvice: "Sun protection is recommended around midday.",
