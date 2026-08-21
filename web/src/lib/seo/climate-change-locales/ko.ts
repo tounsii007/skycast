@@ -63,7 +63,7 @@ export const ko: ClimateChangeDict = {
     modelRangeLine: "모델 범위 {low}°C ~ {high}°C · {models}개 모델 중 {pct}% 일치 · {category} 온난화",
     whatChanges: "{city}에서 달라지는 것",
     trajectoryTitle: "연간 기온, 1991 → 2050",
-    trajectoryNote: "점선은 1991–2020년 기준선 평균({baseline}°C)과 2031–2050년 전망 평균({future}°C)을 나타냅니다. 2021–2030년 10년은 생략하여 기준선과 미래를 명확히 대비했습니다.",
+    trajectoryNote: "점선은 {city}의 1991–2020년 기준 평균({baseline} °C)과 2031–2050년 전망 평균({future} °C)을 나타내며, 그 사이의 {delta} °C가 이 페이지의 주제입니다. 2021–2030년 10년은 생략하여 기준선과 미래를 명확히 대비했습니다.",
     seasonTitle: "가장 크게 더워지는 계절",
     faq: [
       { q: "2050년까지 {city} 지역은 더 더워질까요?", a: "그렇습니다. 2031–2050년까지 {city}의 연평균 기온은 {models}개 모델 기후 앙상블을 기반으로 1991–2020년 기준선 대비 약 {delta} °C 상승할 것으로 전망됩니다(모델 범위 {low} ~ {high} °C) — {category} 온난화입니다." },
@@ -103,7 +103,7 @@ export const ko: ClimateChangeDict = {
     typicalYear: "{city}의 평년: 현재 대 21세기 중반",
     indicators: "더위 및 추위 지표",
     agreeTitle: "폭염일에 대한 모델 간 일치도는 얼마나 되나요?",
-    agreeBody: "{models}개 모델에 걸쳐 연간 폭염일 변화량은 {low}에서 {high}까지 분포합니다. 막대는 그 분포와 함께 앙상블 평균을 표시합니다.",
+    agreeBody: "{models}개 모델 전체에서 {city} 지역의 폭염일 변화는 연간 {low}일에서 {high}일에 걸쳐 있으며, 앙상블 평균은 {hotDelta}일입니다. 막대는 이 폭을 보여줍니다.",
     faq: [
       { q: "2050년까지 {city}에는 폭염일이 며칠이나 될까요?", a: "{city} 지역은 2031–2050년까지 연중 약 {hotFut}일의 폭염일(30 °C 초과)에 이를 것으로 전망되며, 이는 1991–2020년 기준선의 {hotBase}일에서 증가한 것으로 연중 {hotDelta}일의 변화입니다(모델 범위 {low} ~ {high})." },
       { q: "{city} 지역은 밤도 더 더워질까요?", a: "그렇습니다. 열대야(20 °C 초과 유지)는 연중 약 {tropDelta} 변할 것으로 전망되며, {tropBase}일에서 {tropFut}일로 늘어납니다 — 따뜻한 밤은 폭염 기간 동안 신체가 회복할 기회를 줄입니다." },
@@ -118,10 +118,10 @@ export const ko: ClimateChangeDict = {
     headline: "2031–2050년까지 연간 강수량",
     directionLine: "{direction} 추세 · {models}개 모델 중 {pct}%가 변화 방향에 일치",
     seasonShift: "계절별 강수 변화",
-    seasonShiftNote: "파랑 = 더 습함, 황색 = 더 건조함. 더 습한 겨울과 더 건조한 여름(또는 그 반대)으로의 이동은 연간 총량이 그대로 보여도 물 공급과 가뭄 위험을 재편합니다.",
+    seasonShiftNote: "파랑 = 더 습함, 황색 = 더 건조함. {city} 지역에서 가장 크게 움직이는 것은 {shiftSeason} 분기로 {shiftPct}이며, 연간 변화는 {annPct}입니다. 총량이 거의 그대로여도 분포는 이렇게 이동합니다.",
     indicators: "강수 및 강도 지표",
     totalVsIntensity: "총량 대 강도",
-    totalVsIntensityNote: "연간 총량이 거의 변하지 않아도, 비는 더 적은 횟수에 더 세차게 내릴 수 있습니다. 현재와 21세기 중반의 평년을 비교하면:",
+    totalVsIntensityNote: "{city} 지역은 연간 약 {base} mm의 비에서 {fut} mm로 이동하고, 가장 비가 많은 하루는 {rxDelta} mm 변합니다. 현재와 21세기 중반의 전형적인 한 해 비교:",
     wetter: "더 습해질", drier: "더 건조해질", aboutSame: "전체적으로 비슷할",
     faq: [
       { q: "2050년까지 {city} 지역은 더 습해질까요, 건조해질까요?", a: "{city} 지역은 {direction} 것으로 전망됩니다 — 연간 강수량은 2031–2050년까지 약 {annPct} 변하며, 연간 약 {base} mm에서 {fut} mm로 바뀝니다(모델 범위 {low} ~ {high} mm)." },

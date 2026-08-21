@@ -63,7 +63,7 @@ export const fr: ClimateChangeDict = {
     modelRangeLine: "Fourchette des modèles de {low} °C à {high} °C · {pct} % des {models} modèles concordent · réchauffement {category}",
     whatChanges: "Ce qui change à {city}",
     trajectoryTitle: "Température annuelle, 1991 → 2050",
-    trajectoryNote: "Les lignes en pointillés marquent la moyenne de référence 1991–2020 ({baseline} °C) et la moyenne projetée 2031–2050 ({future} °C). La décennie 2021–2030 est omise afin que la comparaison oppose nettement la référence à la période future.",
+    trajectoryNote: "Les pointillés marquent la moyenne de référence 1991–2020 ({baseline} °C) et la moyenne projetée 2031–2050 ({future} °C) pour {city} — les {delta} °C qui les séparent sont le sujet de cette page. La décennie 2021–2030 est omise afin que la comparaison oppose nettement la référence à la période future.",
     seasonTitle: "Quelle saison se réchauffe le plus",
     faq: [
       { q: "{city} sera-t-elle plus chaude d’ici 2050 ?", a: "Oui. D’ici 2031–2050, la température moyenne annuelle à {city} devrait augmenter d’environ {delta} °C par rapport à la référence 1991–2020 (fourchette des modèles de {low} à {high} °C), d’après un ensemble climatique de {models} modèles — un réchauffement {category}." },
@@ -103,7 +103,7 @@ export const fr: ClimateChangeDict = {
     typicalYear: "Une année typique à {city} : aujourd’hui vs milieu du siècle",
     indicators: "Indicateurs de chaleur et de froid",
     agreeTitle: "Dans quelle mesure les modèles concordent-ils sur les jours de chaleur ?",
-    agreeBody: "Parmi les {models} modèles, la variation du nombre de jours de chaleur par an s’étend de {low} à {high}. La barre montre cette dispersion avec la moyenne d’ensemble indiquée.",
+    agreeBody: "Sur les {models} modèles, l’évolution des jours de chaleur à {city} va de {low} à {high} par an, pour une moyenne d’ensemble de {hotDelta}. La barre montre cet écart.",
     faq: [
       { q: "Combien de jours de chaleur {city} connaîtra-t-elle d’ici 2050 ?", a: "{city} devrait atteindre environ {hotFut} jours de chaleur par an (au-dessus de 30 °C) d’ici 2031–2050, contre {hotBase} pour la référence 1991–2020 — une variation de {hotDelta} par an (fourchette des modèles de {low} à {high})." },
       { q: "Les nuits vont-elles devenir plus chaudes à {city} ?", a: "Oui. Les nuits tropicales (restant au-dessus de 20 °C) devraient évoluer d’environ {tropDelta} par an, passant de {tropBase} à {tropFut} — des nuits chaudes laissent moins de répit à l’organisme pour récupérer pendant les canicules." },
@@ -118,10 +118,10 @@ export const fr: ClimateChangeDict = {
     headline: "Précipitations annuelles d’ici 2031–2050",
     directionLine: "{direction} · {pct} % des {models} modèles concordent sur le sens",
     seasonShift: "Déplacement saisonnier des précipitations",
-    seasonShiftNote: "Bleu = plus humide, ambre = plus sec. Un déplacement vers des hivers plus humides et des étés plus secs (ou l’inverse) remodèle l’approvisionnement en eau et le risque de sécheresse, même lorsque le total annuel paraît inchangé.",
+    seasonShiftNote: "Bleu = plus humide, ambre = plus sec. À {city}, c’est le trimestre {shiftSeason} qui bouge le plus, à {shiftPct}, face à une évolution annuelle de {annPct} — c’est ainsi que la répartition se déplace alors que le total bouge à peine.",
     indicators: "Indicateurs de précipitations et d’intensité",
     totalVsIntensity: "Total vs intensité",
-    totalVsIntensityNote: "Même lorsque le total annuel bouge à peine, la pluie peut tomber en épisodes moins nombreux mais plus intenses. Comparaison de l’année typique aujourd’hui et au milieu du siècle :",
+    totalVsIntensityNote: "{city} passe d’environ {base} mm de pluie par an à {fut} mm, tandis que sa journée la plus arrosée évolue de {rxDelta} mm. Comparaison de l’année type aujourd’hui et au milieu du siècle :",
     wetter: "plus humide", drier: "plus sèche", aboutSame: "globalement aussi humide",
     faq: [
       { q: "{city} deviendra-t-elle plus humide ou plus sèche d’ici 2050 ?", a: "{city} devrait devenir {direction} — les précipitations annuelles évoluent d’environ {annPct} d’ici 2031–2050, passant d’environ {base} mm à {fut} mm par an (fourchette des modèles de {low} à {high} mm)." },

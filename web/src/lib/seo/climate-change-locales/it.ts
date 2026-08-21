@@ -63,7 +63,7 @@ export const it: ClimateChangeDict = {
     modelRangeLine: "Intervallo dei modelli da {low}°C a {high}°C · {pct}% dei {models} modelli concordano · riscaldamento {category}",
     whatChanges: "Cosa cambia a {city}",
     trajectoryTitle: "Temperatura annuale, 1991 → 2050",
-    trajectoryNote: "Le linee tratteggiate indicano la media di riferimento 1991–2020 ({baseline}°C) e la media proiettata 2031–2050 ({future}°C). Il decennio 2021–2030 è omesso affinché il confronto sia un netto contrasto riferimento-futuro.",
+    trajectoryNote: "Le linee tratteggiate indicano la media di riferimento 1991–2020 ({baseline} °C) e la media proiettata 2031–2050 ({future} °C) per {city}: i {delta} °C tra le due sono il tema di questa pagina. Il decennio 2021–2030 è omesso affinché il confronto sia un netto contrasto riferimento-futuro.",
     seasonTitle: "Quale stagione si riscalda di più",
     faq: [
       { q: "{city} diventerà più calda entro il 2050?", a: "Sì. Entro il 2031–2050, la temperatura media annuale a {city} dovrebbe aumentare di circa {delta} °C rispetto al riferimento 1991–2020 (intervallo dei modelli da {low} a {high} °C), sulla base di un insieme climatico di {models} modelli — riscaldamento {category}." },
@@ -103,7 +103,7 @@ export const it: ClimateChangeDict = {
     typicalYear: "Un anno tipico a {city}: oggi e a metà secolo",
     indicators: "Indicatori di caldo e freddo",
     agreeTitle: "Quanto concordano i modelli sui giorni caldi?",
-    agreeBody: "Tra i {models} modelli, la variazione dei giorni caldi all'anno va da {low} a {high}. La barra mostra tale dispersione con la media d'insieme evidenziata.",
+    agreeBody: "Sui {models} modelli, la variazione dei giorni caldi a {city} va da {low} a {high} all’anno, con una media d’insieme di {hotDelta}. La barra mostra quella dispersione.",
     faq: [
       { q: "Quanti giorni caldi avrà {city} entro il 2050?", a: "{city} dovrebbe raggiungere circa {hotFut} giorni caldi all'anno (sopra i 30 °C) entro il 2031–2050, rispetto a {hotBase} nel riferimento 1991–2020 — una variazione di {hotDelta} all'anno (intervallo dei modelli da {low} a {high})." },
       { q: "Le notti diventeranno più calde a {city}?", a: "Sì. Le notti tropicali (che restano sopra i 20 °C) dovrebbero variare di circa {tropDelta} all'anno, da {tropBase} a {tropFut} — le notti calde danno al corpo meno possibilità di recuperare durante le ondate di calore." },
@@ -118,10 +118,10 @@ export const it: ClimateChangeDict = {
     headline: "Precipitazioni annuali entro il 2031–2050",
     directionLine: "{direction} · {pct}% dei {models} modelli concordano sulla direzione",
     seasonShift: "Spostamento stagionale delle precipitazioni",
-    seasonShiftNote: "Blu = più piovoso, ambra = più secco. Uno spostamento verso inverni più piovosi ed estati più secche (o viceversa) ridisegna l'approvvigionamento idrico e il rischio di siccità anche quando il totale annuale sembra invariato.",
+    seasonShiftNote: "Blu = più piovoso, ambra = più secco. A {city} il trimestre che si sposta di più è {shiftSeason}, con {shiftPct}, a fronte di una variazione annua di {annPct}: è così che la distribuzione cambia mentre il totale resta quasi fermo.",
     indicators: "Indicatori di precipitazioni e intensità",
     totalVsIntensity: "Totale e intensità",
-    totalVsIntensityNote: "Anche quando il totale annuale cambia appena, la pioggia può cadere in rovesci meno numerosi e più intensi. Confrontando l'anno tipico di oggi e di metà secolo:",
+    totalVsIntensityNote: "{city} passa da circa {base} mm di pioggia all’anno a {fut} mm, mentre il suo giorno più piovoso cambia di {rxDelta} mm. L’anno tipico oggi e a metà secolo a confronto:",
     wetter: "più piovosa", drier: "più secca", aboutSame: "complessivamente altrettanto piovosa",
     faq: [
       { q: "{city} diventerà più piovosa o più secca entro il 2050?", a: "{city} dovrebbe diventare {direction} — le precipitazioni annuali variano di circa {annPct} entro il 2031–2050, da circa {base} mm a {fut} mm all'anno (intervallo dei modelli da {low} a {high} mm)." },

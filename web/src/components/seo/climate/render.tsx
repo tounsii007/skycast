@@ -92,7 +92,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
 
         <Panel title={d.future.trajectoryTitle} aside={<span className="text-[11px] text-ink-dim">{d.ui.ensembleMean}</span>}>
           <TrajectoryChart trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} futureMean={proj.meanTemp.future} d={d} />
-          <p className="mt-2 text-xs text-ink-soft">{fmt(d.future.trajectoryNote, { baseline: oneDp(proj.meanTemp.baseline), future: oneDp(proj.meanTemp.future) })}</p>
+          <p className="mt-2 text-xs text-ink-soft">{fmt(d.future.trajectoryNote, { city: city.name, baseline: oneDp(proj.meanTemp.baseline), future: oneDp(proj.meanTemp.future), delta: signed(proj.meanTemp.delta) })}</p>
         </Panel>
 
         <Panel title={fmt(d.future.seasonTitle, { city: city.name })} aside={<span className="text-[11px] text-ink-dim">{d.ui.degChange}</span>}>
@@ -207,7 +207,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         </Panel>
 
         <Panel title={d.heatRisk.agreeTitle}>
-          <p className="mb-3 text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0) })}</p>
+          <p className="mb-3 text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, city: city.name, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0), hotDelta: signed(proj.hotDays.delta, 0) })}</p>
           <ModelRangeBar metric={proj.hotDays} unit=" d" d={d} />
         </Panel>
       </ClimateChangeShell>
@@ -217,6 +217,10 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
   // rainfall-change
   const annPct = proj.annualPrecip.pctChange ?? 0;
   const direction = annPct > 3 ? d.rainfall.wetter : annPct < -3 ? d.rainfall.drier : d.rainfall.aboutSame;
+  // The season whose rainfall moves furthest in EITHER direction — what the bar chart above the
+  // caption actually shows, and the reason the caption can be about this city rather than about
+  // seasonal shifts in general.
+  const biggestShift = [...proj.seasons].sort((a, b) => Math.abs(b.precipPct ?? 0) - Math.abs(a.precipPct ?? 0))[0];
   return (
     <ClimateChangeShell {...shellProps}>
       <section className="rounded-3xl glass p-5">
@@ -234,7 +238,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
 
       <Panel title={d.rainfall.seasonShift} aside={<span className="text-[11px] text-ink-dim">{d.ui.pctChange}</span>}>
         <SeasonPrecipBars seasons={proj.seasons} labels={labels} />
-        <p className="mt-3 text-xs text-ink-soft">{d.rainfall.seasonShiftNote}</p>
+        <p className="mt-3 text-xs text-ink-soft">{fmt(d.rainfall.seasonShiftNote, { city: city.name, shiftSeason: labels[biggestShift.season], shiftPct: pctStr(biggestShift.precipPct ?? 0), annPct: pctStr(annPct) })}</p>
       </Panel>
 
       <Panel title={d.rainfall.indicators}>
@@ -251,7 +255,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
       </Panel>
 
       <Panel title={d.rainfall.totalVsIntensity}>
-        <p className="mb-3 text-sm text-ink-soft">{d.rainfall.totalVsIntensityNote}</p>
+        <p className="mb-3 text-sm text-ink-soft">{fmt(d.rainfall.totalVsIntensityNote, { city: city.name, base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future), rxDelta: signed(proj.maxDailyPrecip.delta) })}</p>
         <CompareBars
           tone="wet"
           d={d}

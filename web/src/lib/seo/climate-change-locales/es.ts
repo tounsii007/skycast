@@ -63,7 +63,7 @@ export const es: ClimateChangeDict = {
     modelRangeLine: "Rango de modelos de {low}°C a {high}°C · {pct}% de {models} modelos coinciden · calentamiento {category}",
     whatChanges: "Qué cambia en {city}",
     trajectoryTitle: "Temperatura anual, 1991 → 2050",
-    trajectoryNote: "Las líneas discontinuas marcan la media de referencia de 1991–2020 ({baseline}°C) y la media proyectada de 2031–2050 ({future}°C). La década de 2021–2030 se omite para que la comparación sea un contraste limpio entre la referencia y el futuro.",
+    trajectoryNote: "Las líneas discontinuas marcan la media de referencia 1991–2020 ({baseline} °C) y la media proyectada 2031–2050 ({future} °C) de {city}: los {delta} °C que las separan son el asunto de esta página. La década de 2021–2030 se omite para que la comparación sea un contraste limpio entre la referencia y el futuro.",
     seasonTitle: "Qué estación se calienta más",
     faq: [
       { q: "¿Hará más calor en {city} para 2050?", a: "Sí. Para 2031–2050, se proyecta que la temperatura media anual en {city} aumente unos {delta} °C respecto a la referencia de 1991–2020 (rango de modelos de {low} a {high} °C), basado en un conjunto climático de {models} modelos: un calentamiento {category}." },
@@ -103,7 +103,7 @@ export const es: ClimateChangeDict = {
     typicalYear: "Un año típico en {city}: ahora frente a mediados de siglo",
     indicators: "Indicadores de calor y frío",
     agreeTitle: "¿Cuánto coinciden los modelos en los días de calor?",
-    agreeBody: "Entre los {models} modelos, el cambio en los días de calor al año abarca de {low} a {high}. La barra muestra esa dispersión con la media del conjunto marcada.",
+    agreeBody: "En los {models} modelos, el cambio de los días de calor en {city} va de {low} a {high} al año, con una media de conjunto de {hotDelta}. La barra muestra esa amplitud.",
     faq: [
       { q: "¿Cuántos días de calor tendrá {city} para 2050?", a: "Se proyecta que {city} alcance unos {hotFut} días de calor al año (por encima de 30 °C) para 2031–2050, frente a {hotBase} en la referencia de 1991–2020: un cambio de {hotDelta} al año (rango de modelos de {low} a {high})." },
       { q: "¿Las noches serán más cálidas en {city}?", a: "Sí. Se proyecta que las noches tropicales (que se mantienen por encima de 20 °C) cambien en unos {tropDelta} al año, de {tropBase} a {tropFut}: las noches cálidas dan al cuerpo menos oportunidad de recuperarse durante las olas de calor." },
@@ -118,10 +118,10 @@ export const es: ClimateChangeDict = {
     headline: "Precipitación anual para 2031–2050",
     directionLine: "{direction} · {pct}% de {models} modelos coinciden en la dirección",
     seasonShift: "Desplazamiento estacional de la precipitación",
-    seasonShiftNote: "Azul = más húmedo, ámbar = más seco. Un desplazamiento hacia inviernos más húmedos y veranos más secos (o a la inversa) reconfigura el suministro de agua y el riesgo de sequía incluso cuando el total anual parece inalterado.",
+    seasonShiftNote: "Azul = más húmedo, ámbar = más seco. En {city} el trimestre que más se desplaza es {shiftSeason}, con {shiftPct}, frente a un cambio anual de {annPct}: así se desplaza el reparto mientras el total apenas se mueve.",
     indicators: "Indicadores de precipitación e intensidad",
     totalVsIntensity: "Total frente a intensidad",
-    totalVsIntensityNote: "Aunque el total anual apenas varíe, la lluvia puede caer en episodios menos frecuentes y más intensos. Comparando el año típico ahora y a mediados de siglo:",
+    totalVsIntensityNote: "{city} pasa de unos {base} mm de lluvia al año a {fut} mm, mientras que su día más lluvioso cambia en {rxDelta} mm. El año típico de hoy y el de mediados de siglo, comparados:",
     wetter: "más húmedo", drier: "más seco", aboutSame: "en conjunto igual de húmedo",
     faq: [
       { q: "¿{city} será más húmedo o más seco para 2050?", a: "Se proyecta que {city} se vuelva {direction}: la precipitación anual cambia alrededor de {annPct} para 2031–2050, de aproximadamente {base} mm a {fut} mm al año (rango de modelos de {low} a {high} mm)." },

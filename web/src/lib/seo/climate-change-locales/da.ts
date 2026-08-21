@@ -63,7 +63,7 @@ export const da: ClimateChangeDict = {
     modelRangeLine: "Modelinterval {low}°C til {high}°C · {pct}% af {models} modeller er enige · {category} opvarmning",
     whatChanges: "Hvad ændrer sig i {city}",
     trajectoryTitle: "Årlig temperatur, 1991 → 2050",
-    trajectoryNote: "De stiplede linjer markerer gennemsnittet for referenceperioden 1991–2020 ({baseline}°C) og det fremskrevne gennemsnit for 2031–2050 ({future}°C). Årtiet 2021–2030 er udeladt, så sammenligningen bliver en ren kontrast mellem referenceperiode og fremtid.",
+    trajectoryNote: "De stiplede linjer markerer referencegennemsnittet 1991–2020 ({baseline} °C) og det fremskrevne gennemsnit 2031–2050 ({future} °C) for {city} — de {delta} °C derimellem er det, denne side handler om. Årtiet 2021–2030 er udeladt, så sammenligningen bliver en ren kontrast mellem referenceperiode og fremtid.",
     seasonTitle: "Hvilken årstid varmes mest op",
     faq: [
       { q: "Bliver {city} varmere frem mod 2050?", a: "Ja. Frem mod 2031–2050 forventes den årlige middeltemperatur i {city} at stige med omkring {delta} °C sammenlignet med referenceperioden 1991–2020 (modelinterval {low} til {high} °C), baseret på et klimaensemble med {models} modeller — {category} opvarmning." },
@@ -103,7 +103,7 @@ export const da: ClimateChangeDict = {
     typicalYear: "Et typisk år i {city}: nu vs. midten af århundredet",
     indicators: "Varme- og kuldeindikatorer",
     agreeTitle: "Hvor enige er modellerne om varme dage?",
-    agreeBody: "På tværs af de {models} modeller spænder ændringen i varme dage om året fra {low} til {high}. Bjælken viser denne spredning med ensemblegennemsnittet markeret.",
+    agreeBody: "På tværs af de {models} modeller strækker ændringen i varme dage for {city} sig fra {low} til {high} om året, med et ensemblegennemsnit på {hotDelta}. Bjælken viser den spredning.",
     faq: [
       { q: "Hvor mange varme dage får {city} frem mod 2050?", a: "{city} forventes at nå omkring {hotFut} varme dage om året (over 30 °C) frem mod 2031–2050, op fra {hotBase} i referenceperioden 1991–2020 — en ændring på {hotDelta} om året (modelinterval {low} til {high})." },
       { q: "Bliver nætterne varmere i {city}?", a: "Ja. Tropenætter (som forbliver over 20 °C) forventes at ændre sig med omkring {tropDelta} om året, fra {tropBase} til {tropFut} — lune nætter giver kroppen mindre mulighed for at komme sig under hedebølger." },
@@ -118,10 +118,10 @@ export const da: ClimateChangeDict = {
     headline: "Årlig nedbør frem mod 2031–2050",
     directionLine: "{direction} · {pct}% af {models} modeller er enige om retningen",
     seasonShift: "Sæsonmæssig forskydning af nedbøren",
-    seasonShiftNote: "Blå = vådere, ravgul = tørrere. En forskydning mod vådere vintre og tørrere somre (eller omvendt) omformer vandforsyning og tørkerisiko, selv når den årlige sum ser uændret ud.",
+    seasonShiftNote: "Blå = vådere, ravgul = tørrere. I {city} flytter kvartalet {shiftSeason} sig mest, med {shiftPct}, mod en årsændring på {annPct} — sådan kan fordelingen forskyde sig, mens summen næsten ikke rykker sig.",
     indicators: "Nedbørs- og intensitetsindikatorer",
     totalVsIntensity: "Sum vs. intensitet",
-    totalVsIntensityNote: "Selv når den årlige sum næsten ikke ændrer sig, kan regnen falde i færre og kraftigere byger. Sammenligning af et typisk år nu og midt i århundredet:",
+    totalVsIntensityNote: "{city} går fra omkring {base} mm regn om året til {fut} mm, mens den vådeste enkeltdag ændres med {rxDelta} mm. Det typiske år nu og midt i århundredet, sammenlignet:",
     wetter: "vådere", drier: "tørrere", aboutSame: "omtrent lige så vådt samlet set",
     faq: [
       { q: "Bliver {city} vådere eller tørrere frem mod 2050?", a: "{city} forventes at blive {direction} — den årlige nedbør ændrer sig med omkring {annPct} frem mod 2031–2050, fra cirka {base} mm til {fut} mm om året (modelinterval {low} til {high} mm)." },

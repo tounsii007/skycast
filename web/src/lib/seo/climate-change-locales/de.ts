@@ -63,7 +63,7 @@ export const de: ClimateChangeDict = {
     modelRangeLine: "Modellspanne {low} °C bis {high} °C · {pct}% von {models} Modellen einig · {category} Erwärmung",
     whatChanges: "Was sich in {city} ändert",
     trajectoryTitle: "Jahrestemperatur, 1991 → 2050",
-    trajectoryNote: "Gestrichelte Linien markieren das Mittel des Referenzzeitraums 1991–2020 ({baseline} °C) und das projizierte Mittel 2031–2050 ({future} °C). Das Jahrzehnt 2021–2030 wird ausgelassen, damit der Vergleich ein sauberer Kontrast zwischen Referenzzeitraum und Zukunft bleibt.",
+    trajectoryNote: "Die gestrichelten Linien markieren den Referenzmittelwert 1991–2020 ({baseline} °C) und den projizierten Mittelwert 2031–2050 ({future} °C) für {city} — die {delta} °C dazwischen sind das Thema dieser Seite. Das Jahrzehnt 2021–2030 wird ausgelassen, damit der Vergleich ein sauberer Kontrast zwischen Referenzzeitraum und Zukunft bleibt.",
     seasonTitle: "Welche Jahreszeit sich am stärksten erwärmt",
     faq: [
       { q: "Wird es in {city} bis 2050 heißer?", a: "Ja. Bis 2031–2050 wird die Jahresmitteltemperatur in {city} voraussichtlich um etwa {delta} °C gegenüber dem Referenzzeitraum 1991–2020 steigen (Modellspanne {low} bis {high} °C), basierend auf einem Klimaensemble aus {models} Modellen — {category} Erwärmung." },
@@ -103,7 +103,7 @@ export const de: ClimateChangeDict = {
     typicalYear: "Ein typisches Jahr in {city}: heute vs. Jahrhundertmitte",
     indicators: "Hitze- & Kälteindikatoren",
     agreeTitle: "Wie einig sind sich die Modelle bei den heißen Tagen?",
-    agreeBody: "Über die {models} Modelle reicht die Änderung der heißen Tage pro Jahr von {low} bis {high}. Der Balken zeigt diese Streuung mit markiertem Ensemble-Mittel.",
+    agreeBody: "Über die {models} Modelle hinweg reicht die Änderung der heißen Tage für {city} von {low} bis {high} pro Jahr, bei einem Ensemblemittel von {hotDelta}. Der Balken zeigt diese Spanne.",
     faq: [
       { q: "Wie viele heiße Tage wird {city} bis 2050 haben?", a: "In {city} sind bis 2031–2050 voraussichtlich etwa {hotFut} heiße Tage pro Jahr (über 30 °C) zu erwarten, gegenüber {hotBase} im Referenzzeitraum 1991–2020 — eine Änderung von {hotDelta} pro Jahr (Modellspanne {low} bis {high})." },
       { q: "Werden die Nächte in {city} heißer?", a: "Ja. Tropennächte (durchgehend über 20 °C) ändern sich voraussichtlich um etwa {tropDelta} pro Jahr, von {tropBase} auf {tropFut} — warme Nächte geben dem Körper während Hitzewellen weniger Gelegenheit zur Erholung." },
@@ -118,10 +118,10 @@ export const de: ClimateChangeDict = {
     headline: "Jahresniederschlag bis 2031–2050",
     directionLine: "{direction} · {pct}% von {models} Modellen einig über die Richtung",
     seasonShift: "Saisonale Niederschlagsverschiebung",
-    seasonShiftNote: "Blau = feuchter, Bernstein = trockener. Eine Verschiebung hin zu feuchteren Wintern und trockeneren Sommern (oder umgekehrt) verändert Wasserversorgung und Dürrerisiko, selbst wenn die Jahressumme unverändert wirkt.",
+    seasonShiftNote: "Blau = feuchter, Bernstein = trockener. Am stärksten verschiebt sich in {city} das Quartal {shiftSeason} mit {shiftPct}, gegenüber einer Jahresänderung von {annPct} — so kann sich die Verteilung verschieben, während die Summe kaum nachgibt.",
     indicators: "Niederschlags- & Intensitätsindikatoren",
     totalVsIntensity: "Summe vs. Intensität",
-    totalVsIntensityNote: "Selbst wenn sich die Jahressumme kaum bewegt, kann Regen in weniger, dafür heftigeren Schüben fallen. Vergleich des typischen Jahres heute und zur Jahrhundertmitte:",
+    totalVsIntensityNote: "{city} geht von etwa {base} mm Regen pro Jahr auf {fut} mm, während sich der nasseste einzelne Tag um {rxDelta} mm ändert. Das typische Jahr heute und zur Jahrhundertmitte im Vergleich:",
     wetter: "feuchter", drier: "trockener", aboutSame: "insgesamt etwa gleich feucht",
     faq: [
       { q: "Wird {city} bis 2050 feuchter oder trockener?", a: "{city} wird voraussichtlich {direction} — der Jahresniederschlag ändert sich bis 2031–2050 um etwa {annPct}, von rund {base} mm auf {fut} mm pro Jahr (Modellspanne {low} bis {high} mm)." },

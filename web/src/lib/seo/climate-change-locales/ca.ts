@@ -63,7 +63,7 @@ export const ca: ClimateChangeDict = {
     modelRangeLine: "Rang de models de {low}°C a {high}°C · el {pct}% de {models} models coincideixen · escalfament {category}",
     whatChanges: "Què canvia a {city}",
     trajectoryTitle: "Temperatura anual, 1991 → 2050",
-    trajectoryNote: "Les línies discontínues marquen la mitjana de referència de 1991–2020 ({baseline}°C) i la mitjana projectada de 2031–2050 ({future}°C). S'omet la dècada de 2021–2030 perquè la comparació sigui un contrast net entre referència i futur.",
+    trajectoryNote: "Les línies discontínues marquen la mitjana de referència 1991–2020 ({baseline} °C) i la mitjana projectada 2031–2050 ({future} °C) de {city}: els {delta} °C que les separen són el tema d'aquesta pàgina. S'omet la dècada de 2021–2030 perquè la comparació sigui un contrast net entre referència i futur.",
     seasonTitle: "Quina estació s'escalfa més",
     faq: [
       { q: "Farà més calor a {city} el 2050?", a: "Sí. Cap al 2031–2050, es projecta que la temperatura mitjana anual a {city} augmenti uns {delta} °C respecte a la referència de 1991–2020 (rang de models de {low} a {high} °C), basat en un conjunt climàtic de {models} models — un escalfament {category}." },
@@ -103,7 +103,7 @@ export const ca: ClimateChangeDict = {
     typicalYear: "Un any típic a {city}: ara i a mitjan segle",
     indicators: "Indicadors de calor i fred",
     agreeTitle: "Quant coincideixen els models sobre els dies de calor?",
-    agreeBody: "Entre els {models} models, el canvi en els dies de calor a l'any va de {low} a {high}. La barra mostra aquesta dispersió amb la mitjana del conjunt marcada.",
+    agreeBody: "En els {models} models, el canvi dels dies de calor a {city} va de {low} a {high} l'any, amb una mitjana de conjunt de {hotDelta}. La barra mostra aquesta amplitud.",
     faq: [
       { q: "Quants dies de calor tindrà {city} el 2050?", a: "Es projecta que {city} arribi a uns {hotFut} dies de calor a l'any (per sobre de 30 °C) cap al 2031–2050, per sobre dels {hotBase} de la referència de 1991–2020 — un canvi de {hotDelta} a l'any (rang de models de {low} a {high})." },
       { q: "Seran més càlides les nits a {city}?", a: "Sí. Es projecta que les nits tropicals (que es mantenen per sobre de 20 °C) canviïn uns {tropDelta} a l'any, de {tropBase} a {tropFut} — les nits càlides deixen menys marge al cos per recuperar-se durant les onades de calor." },
@@ -118,10 +118,10 @@ export const ca: ClimateChangeDict = {
     headline: "Precipitació anual cap al 2031–2050",
     directionLine: "{direction} · el {pct}% de {models} models coincideixen en la direcció",
     seasonShift: "Canvi estacional de la precipitació",
-    seasonShiftNote: "Blau = més humit, ambre = més sec. Un desplaçament cap a hiverns més humits i estius més secs (o a la inversa) reconfigura el subministrament d'aigua i el risc de sequera fins i tot quan el total anual sembla no canviar.",
+    seasonShiftNote: "Blau = més humit, ambre = més sec. A {city} el trimestre que més es desplaça és {shiftSeason}, amb {shiftPct}, davant un canvi anual de {annPct}: així es desplaça el repartiment mentre el total gairebé no es mou.",
     indicators: "Indicadors de precipitació i intensitat",
     totalVsIntensity: "Total i intensitat",
-    totalVsIntensityNote: "Fins i tot quan el total anual gairebé no varia, la pluja pot caure en episodis menys freqüents i més intensos. Comparant l'any típic d'ara i el de mitjan segle:",
+    totalVsIntensityNote: "{city} passa d'uns {base} mm de pluja l'any a {fut} mm, mentre que el seu dia més plujós canvia en {rxDelta} mm. L'any típic d'avui i el de mitjan segle, comparats:",
     wetter: "més humit", drier: "més sec", aboutSame: "aproximadament igual d'humit en conjunt",
     faq: [
       { q: "Serà {city} més humida o més seca el 2050?", a: "Es projecta que {city} esdevingui {direction} — la precipitació anual canvia aproximadament {annPct} cap al 2031–2050, des d'uns {base} mm fins a {fut} mm a l'any (rang de models de {low} a {high} mm)." },

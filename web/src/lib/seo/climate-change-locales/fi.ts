@@ -63,7 +63,7 @@ export const fi: ClimateChangeDict = {
     modelRangeLine: "Mallien vaihteluväli {low} °C – {high} °C · {pct} % {models} mallista samaa mieltä · {category} lämpeneminen",
     whatChanges: "Mikä muuttuu kaupungissa {city}",
     trajectoryTitle: "Vuoden lämpötila, 1991 → 2050",
-    trajectoryNote: "Katkoviivat osoittavat vertailukauden 1991–2020 keskiarvon ({baseline} °C) ja jakson 2031–2050 projisoidun keskiarvon ({future} °C). Vuosikymmen 2021–2030 jätetään pois, jotta vertailu on selkeä vertailukauden ja tulevaisuuden vastakkainasettelu.",
+    trajectoryNote: "Katkoviivat merkitsevät vertailukauden 1991–2020 keskiarvon ({baseline} °C) ja projisoidun 2031–2050 keskiarvon ({future} °C) kaupungille {city} — niiden välinen {delta} °C on tämän sivun aihe. Vuosikymmen 2021–2030 jätetään pois, jotta vertailu on selkeä vertailukauden ja tulevaisuuden vastakkainasettelu.",
     seasonTitle: "Mikä vuodenaika lämpenee eniten",
     faq: [
       { q: "Lämpeneekö {city} vuoteen 2050 mennessä?", a: "Kyllä. Vuosiin 2031–2050 mennessä kaupungin {city} vuoden keskilämpötila nousee ennusteiden mukaan noin {delta} °C verrattuna vertailukauteen 1991–2020 (mallien vaihteluväli {low}–{high} °C), perustuen {models} mallin ilmastoensembleen — {category} lämpeneminen." },
@@ -103,7 +103,7 @@ export const fi: ClimateChangeDict = {
     typicalYear: "Tyypillinen vuosi kaupungissa {city}: nyt vs. vuosisadan puoliväli",
     indicators: "Helle- ja kylmyysindikaattorit",
     agreeTitle: "Kuinka yksimielisiä mallit ovat hellepäivistä?",
-    agreeBody: "{models} mallin välillä hellepäivien vuotuinen muutos vaihtelee {low}:sta {high}:een. Palkki näyttää tämän hajonnan ja ensemblen keskiarvon merkittynä.",
+    agreeBody: "{models} mallin joukossa hellepäivien muutos kaupungissa {city} ulottuu välille {low}–{high} vuodessa, ensemblekeskiarvon ollessa {hotDelta}. Palkki näyttää tuon hajonnan.",
     faq: [
       { q: "Kuinka monta hellepäivää kaupungissa {city} on vuonna 2050?", a: "Kaupunki {city} yltää ennusteiden mukaan noin {hotFut} hellepäivään vuodessa (yli 30 °C) vuosiin 2031–2050 mennessä, kun vertailukaudella 1991–2020 niitä oli {hotBase} — muutos on {hotDelta} vuodessa (mallien vaihteluväli {low}–{high})." },
       { q: "Muuttuvatko yöt lämpimämmiksi kaupungissa {city}?", a: "Kyllä. Trooppisten öiden (pysyvät yli 20 °C:ssa) määrä muuttuu ennusteiden mukaan noin {tropDelta} vuodessa, {tropBase}:sta {tropFut}:ään — lämpimät yöt antavat elimistölle vähemmän mahdollisuuksia toipua hellejaksojen aikana." },
@@ -118,10 +118,10 @@ export const fi: ClimateChangeDict = {
     headline: "Vuosisademäärä vuosiin 2031–2050 mennessä",
     directionLine: "{direction} · {pct} % {models} mallista samaa mieltä suunnasta",
     seasonShift: "Kausittainen sademäärän muutos",
-    seasonShiftNote: "Sininen = sateisempi, keltainen = kuivempi. Siirtymä kohti sateisempia talvia ja kuivempia kesiä (tai päinvastoin) muokkaa vesihuoltoa ja kuivuusriskiä silloinkin, kun vuosisumma näyttää muuttumattomalta.",
+    seasonShiftNote: "Sininen = sateisempi, keltainen = kuivempi. Kaupungissa {city} eniten siirtyy vuosineljännes {shiftSeason}, {shiftPct}, kun vuosimuutos on {annPct} — näin jakauma siirtyy, vaikka kokonaissumma tuskin liikkuu.",
     indicators: "Sademäärä- ja intensiteetti-indikaattorit",
     totalVsIntensity: "Kokonaismäärä vs. intensiteetti",
-    totalVsIntensityNote: "Vaikka vuosisumma tuskin liikkuisi, sade voi tulla harvempina ja rankempina purkauksina. Verrataan tyypillistä vuotta nyt ja vuosisadan puolivälissä:",
+    totalVsIntensityNote: "{city} siirtyy noin {base} millimetristä sadetta vuodessa {fut} millimetriin, ja sen sateisin yksittäinen päivä muuttuu {rxDelta} mm. Tyypillinen vuosi nyt ja vuosisadan puolivälissä vertailussa:",
     wetter: "sateisemmaksi", drier: "kuivemmaksi", aboutSame: "kokonaisuudessaan suunnilleen yhtä sateiseksi",
     faq: [
       { q: "Muuttuuko {city} sateisemmaksi vai kuivemmaksi vuoteen 2050 mennessä?", a: "Kaupunki {city} muuttuu ennusteiden mukaan {direction} — vuosisademäärä muuttuu noin {annPct} vuosiin 2031–2050 mennessä, noin {base} mm:stä {fut} mm:iin vuodessa (mallien vaihteluväli {low}–{high} mm)." },

@@ -63,7 +63,7 @@ export const sl: ClimateChangeDict = {
     modelRangeLine: "Razpon modelov od {low} °C do {high} °C · {pct} % od {models} modelov se strinja · {category} segrevanje",
     whatChanges: "Kaj se spremeni v mestu {city}",
     trajectoryTitle: "Letna temperatura, 1991 → 2050",
-    trajectoryNote: "Črtkane črte označujejo izhodiščno povprečje 1991–2020 ({baseline} °C) in projicirano povprečje 2031–2050 ({future} °C). Desetletje 2021–2030 je izpuščeno, da je primerjava čist kontrast izhodišče–prihodnost.",
+    trajectoryNote: "Črtkani črti označujeta izhodiščno povprečje 1991–2020 ({baseline} °C) in projicirano povprečje 2031–2050 ({future} °C) za mesto {city} — {delta} °C med njima je tema te strani. Desetletje 2021–2030 je izpuščeno, da je primerjava čist kontrast izhodišče–prihodnost.",
     seasonTitle: "Katera sezona se najbolj ogreje",
     faq: [
       { q: "Ali bo {city} do leta 2050 toplejši?", a: "Da. Do obdobja 2031–2050 naj bi letna povprečna temperatura v mestu {city} narasla za približno {delta} °C v primerjavi z izhodiščem 1991–2020 (razpon modelov od {low} do {high} °C), na podlagi podnebnega ansambla {models} modelov — {category} segrevanje." },
@@ -103,7 +103,7 @@ export const sl: ClimateChangeDict = {
     typicalYear: "Značilno leto v mestu {city}: zdaj v primerjavi s sredino stoletja",
     indicators: "Kazalniki vročine in mraza",
     agreeTitle: "Koliko se modeli strinjajo glede vročih dni?",
-    agreeBody: "Med {models} modeli sprememba vročih dni na leto sega od {low} do {high}. Stolpec prikazuje to razpršenost z označenim povprečjem ansambla.",
+    agreeBody: "Med {models} modeli sega sprememba števila vročih dni v mestu {city} od {low} do {high} na leto, ob ansambelskem povprečju {hotDelta}. Stolpec prikazuje ta razpon.",
     faq: [
       { q: "Koliko vročih dni bo imel {city} do leta 2050?", a: "{city} naj bi do obdobja 2031–2050 dosegel približno {hotFut} vročih dni na leto (nad 30 °C), več kot {hotBase} v izhodišču 1991–2020 — sprememba za {hotDelta} na leto (razpon modelov od {low} do {high})." },
       { q: "Ali bodo noči v mestu {city} toplejše?", a: "Da. Tropske noči (ki ostanejo nad 20 °C) naj bi se spremenile za približno {tropDelta} na leto, z {tropBase} na {tropFut} — tople noči dajejo telesu manj možnosti za okrevanje med vročinskimi valovi." },
@@ -118,10 +118,10 @@ export const sl: ClimateChangeDict = {
     headline: "Letne padavine do 2031–2050",
     directionLine: "{direction} · {pct} % od {models} modelov se strinja glede smeri",
     seasonShift: "Sezonski premik padavin",
-    seasonShiftNote: "Modra = bolj mokro, jantarna = bolj suho. Premik proti bolj mokrim zimam in bolj suhim poletjem (ali obratno) preoblikuje oskrbo z vodo in tveganje suše, tudi ko se letna vsota zdi nespremenjena.",
+    seasonShiftNote: "Modra = bolj mokro, jantarna = bolj suho. V mestu {city} se najbolj premakne četrtletje {shiftSeason}, in sicer za {shiftPct}, ob letni spremembi {annPct} — tako se razporeditev premakne, čeprav se vsota komaj gane.",
     indicators: "Kazalniki padavin in intenzivnosti",
     totalVsIntensity: "Skupna količina v primerjavi z intenzivnostjo",
-    totalVsIntensityNote: "Tudi ko se letna vsota komaj spremeni, lahko dež pade v manj, a močnejših sunkih. Primerjava značilnega leta zdaj in v sredini stoletja:",
+    totalVsIntensityNote: "{city} gre s približno {base} mm padavin na leto na {fut} mm, medtem ko se najbolj moker posamezen dan spremeni za {rxDelta} mm. Tipično leto danes in sredi stoletja v primerjavi:",
     wetter: "bolj moker", drier: "bolj suh", aboutSame: "približno enako moker",
     faq: [
       { q: "Ali bo {city} do leta 2050 bolj moker ali bolj suh?", a: "{city} naj bi postal {direction} — letne padavine se do obdobja 2031–2050 spremenijo za približno {annPct}, z okoli {base} mm na {fut} mm na leto (razpon modelov od {low} do {high} mm)." },

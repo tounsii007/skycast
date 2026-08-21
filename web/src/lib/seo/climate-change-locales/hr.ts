@@ -63,7 +63,7 @@ export const hr: ClimateChangeDict = {
     modelRangeLine: "Raspon modela {low}°C do {high}°C · {pct}% od {models} modela slaže se · {category} zatopljenje",
     whatChanges: "Što se mijenja u gradu {city}",
     trajectoryTitle: "Godišnja temperatura, 1991. → 2050.",
-    trajectoryNote: "Isprekidane linije označavaju prosjek referentnog razdoblja 1991–2020. ({baseline}°C) i projicirani prosjek 2031–2050. ({future}°C). Desetljeće 2021–2030. izostavljeno je kako bi usporedba bila jasan kontrast referentnog razdoblja i budućnosti.",
+    trajectoryNote: "Isprekidane crte označavaju referentni prosjek 1991–2020. ({baseline} °C) i projicirani prosjek 2031–2050. ({future} °C) za grad {city} — {delta} °C između njih tema je ove stranice. Desetljeće 2021–2030. izostavljeno je kako bi usporedba bila jasan kontrast referentnog razdoblja i budućnosti.",
     seasonTitle: "Koje se godišnje doba najviše zagrijava",
     faq: [
       { q: "Hoće li grad {city} postati topliji do 2050.?", a: "Da. Do 2031–2050. predviđa se da će godišnja srednja temperatura u gradu {city} porasti za otprilike {delta} °C u usporedbi s referentnim razdobljem 1991–2020. (raspon modela {low} do {high} °C), na temelju klimatskog ansambla od {models} modela — {category} zatopljenje." },
@@ -103,7 +103,7 @@ export const hr: ClimateChangeDict = {
     typicalYear: "Tipična godina u gradu {city}: sada u odnosu na sredinu stoljeća",
     indicators: "Pokazatelji vrućine i hladnoće",
     agreeTitle: "Koliko se modeli slažu oko vrućih dana?",
-    agreeBody: "Među {models} modela, promjena broja vrućih dana godišnje proteže se od {low} do {high}. Traka prikazuje taj rasap s označenom srednjom vrijednošću ansambla.",
+    agreeBody: "Kroz {models} modela promjena broja vrućih dana u gradu {city} seže od {low} do {high} godišnje, uz prosjek ansambla od {hotDelta}. Traka prikazuje taj raspon.",
     faq: [
       { q: "Koliko će vrućih dana imati {city} do 2050.?", a: "Predviđa se da će {city} dosegnuti otprilike {hotFut} vrućih dana godišnje (iznad 30 °C) do 2031–2050., u porastu s {hotBase} u referentnom razdoblju 1991–2020. — promjena od {hotDelta} godišnje (raspon modela {low} do {high})." },
       { q: "Hoće li noći postati toplije u gradu {city}?", a: "Da. Predviđa se da će se tropske noći (koje ostaju iznad 20 °C) promijeniti za otprilike {tropDelta} godišnje, s {tropBase} na {tropFut} — tople noći daju tijelu manje prilike za oporavak tijekom toplinskih valova." },
@@ -118,10 +118,10 @@ export const hr: ClimateChangeDict = {
     headline: "Godišnja količina oborina do 2031–2050.",
     directionLine: "{direction} · {pct}% od {models} modela slaže se oko smjera",
     seasonShift: "Sezonski pomak oborina",
-    seasonShiftNote: "Plavo = vlažnije, jantarno = suše. Pomak prema vlažnijim zimama i sušim ljetima (ili obrnuto) preoblikuje opskrbu vodom i rizik od suše čak i kada godišnji zbroj izgleda nepromijenjeno.",
+    seasonShiftNote: "Plavo = vlažnije, jantarno = suše. U gradu {city} najviše se pomiče tromjesečje {shiftSeason}, i to za {shiftPct}, naspram godišnje promjene od {annPct} — tako se raspodjela pomiče iako se zbroj jedva mijenja.",
     indicators: "Pokazatelji oborina i intenziteta",
     totalVsIntensity: "Ukupno u odnosu na intenzitet",
-    totalVsIntensityNote: "Čak i kada se godišnji zbroj jedva mijenja, kiša može padati u rjeđim, obilnijim naletima. Usporedba tipične godine sada i sredinom stoljeća:",
+    totalVsIntensityNote: "{city} ide s otprilike {base} mm oborine godišnje na {fut} mm, dok se najkišovitiji pojedinačni dan mijenja za {rxDelta} mm. Tipična godina danas i sredinom stoljeća u usporedbi:",
     wetter: "vlažnije", drier: "suše", aboutSame: "ukupno otprilike jednako vlažno",
     faq: [
       { q: "Hoće li {city} postati vlažniji ili suši do 2050.?", a: "Predviđa se da će {city} postati {direction} — godišnja količina oborina mijenja se za otprilike {annPct} do 2031–2050., s otprilike {base} mm na {fut} mm godišnje (raspon modela {low} do {high} mm)." },

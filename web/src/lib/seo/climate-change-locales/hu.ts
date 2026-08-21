@@ -63,7 +63,7 @@ export const hu: ClimateChangeDict = {
     modelRangeLine: "Modelltartomány {low}°C-tól {high}°C-ig · a {models} modell {pct}%-a egyetért · {category} felmelegedés",
     whatChanges: "Mi változik {city} városában",
     trajectoryTitle: "Éves hőmérséklet, 1991 → 2050",
-    trajectoryNote: "A szaggatott vonalak az 1991–2020 közötti referenciaidőszak átlagát ({baseline}°C) és a 2031–2050 közötti becsült átlagot ({future}°C) jelölik. A 2021–2030 közötti évtizedet kihagytuk, hogy az összehasonlítás tiszta referencia–jövő kontraszt legyen.",
+    trajectoryNote: "A szaggatott vonalak {city} 1991–2020 közötti referenciaátlagát ({baseline} °C) és 2031–2050 közötti előrevetített átlagát ({future} °C) jelölik — a köztük lévő {delta} °C ennek az oldalnak a tárgya. A 2021–2030 közötti évtizedet kihagytuk, hogy az összehasonlítás tiszta referencia–jövő kontraszt legyen.",
     seasonTitle: "Melyik évszak melegszik a leginkább",
     faq: [
       { q: "Melegebb lesz-e {city} 2050-re?", a: "Igen. 2031–2050-re {city} éves átlaghőmérséklete várhatóan körülbelül {delta} °C-kal emelkedik az 1991–2020 közötti referenciaidőszakhoz képest (modelltartomány {low}–{high} °C), egy {models} modellből álló éghajlati sokaság alapján — {category} felmelegedés." },
@@ -103,7 +103,7 @@ export const hu: ClimateChangeDict = {
     typicalYear: "Egy tipikus év {city} városában: most és évszázad közepén",
     indicators: "Hőség- és hidegmutatók",
     agreeTitle: "Mennyire értenek egyet a modellek a hőségnapokban?",
-    agreeBody: "A {models} modell között az évi hőségnapok változása {low}-tól {high}-ig terjed. A sáv ezt a szórást mutatja, a sokasági átlag megjelölésével.",
+    agreeBody: "A {models} modell között a hőségnapok változása {city} esetében évi {low} és {high} között mozog, {hotDelta} sokaságátlag mellett. A sáv ezt a szórást mutatja.",
     faq: [
       { q: "Hány hőségnapja lesz {city} városának 2050-re?", a: "{city} városa 2031–2050-re várhatóan évente körülbelül {hotFut} hőségnapot (30 °C felett) ér el, szemben az 1991–2020 közötti referenciaidőszak {hotBase} értékével — évi {hotDelta}-os változás (modelltartomány {low}–{high})." },
       { q: "Melegebbek lesznek az éjszakák {city} városában?", a: "Igen. A trópusi éjszakák (amelyek 20 °C felett maradnak) várhatóan évente körülbelül {tropDelta}-val változnak, {tropBase}-ról {tropFut}-ra — a meleg éjszakák kevesebb esélyt adnak a szervezetnek a regenerálódásra a hőhullámok idején." },
@@ -118,10 +118,10 @@ export const hu: ClimateChangeDict = {
     headline: "Éves csapadék 2031–2050-re",
     directionLine: "{direction} · a {models} modell {pct}%-a egyetért az irányban",
     seasonShift: "Évszakos csapadékeltolódás",
-    seasonShiftNote: "Kék = csapadékosabb, borostyán = szárazabb. A csapadékosabb telek és szárazabb nyarak (vagy a fordítottja) felé való eltolódás átalakítja a vízellátást és az aszálykockázatot még akkor is, ha az éves összeg változatlannak tűnik.",
+    seasonShiftNote: "Kék = csapadékosabb, borostyán = szárazabb. {city} esetében a legnagyobb évszakos elmozdulás a {shiftSeason} negyedév, {shiftPct} mértékben, a {annPct} éves változással szemben — így tolódhat el az eloszlás akkor is, ha az összeg alig mozdul.",
     indicators: "Csapadék- és intenzitásmutatók",
     totalVsIntensity: "Összeg és intenzitás",
-    totalVsIntensityNote: "Még ha az éves összeg alig mozdul is, az eső kevesebb, hevesebb zápor formájában eshet. A tipikus év összehasonlítása most és évszázad közepén:",
+    totalVsIntensityNote: "{city} évi mintegy {base} mm csapadékról {fut} mm-re megy, miközben a legcsapadékosabb egyetlen napja {rxDelta} mm-rel változik. A mai és a század közepi tipikus év összevetve:",
     wetter: "csapadékosabb", drier: "szárazabb", aboutSame: "összességében nagyjából ugyanolyan csapadékos",
     faq: [
       { q: "Csapadékosabb vagy szárazabb lesz {city} 2050-re?", a: "{city} városa várhatóan {direction} lesz — az éves csapadék 2031–2050-re körülbelül {annPct}-kal változik, évente nagyjából {base} mm-ről {fut} mm-re (modelltartomány {low}–{high} mm)." },

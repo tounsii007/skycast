@@ -57,7 +57,7 @@ describe("shared component templates fill cleanly (EN)", () => {
       fmt(EN_DICT.footer.sources, { models: 3 }),
       fmt(EN_DICT.footer.computed, { when: "1 Jan 2050" }),
       fmt(EN_DICT.future.modelRangeLine, { low: "+2", high: "+3", pct: 100, models: 3, category: "strong" }),
-      fmt(EN_DICT.future.trajectoryNote, { baseline: "10.0", future: "12.0" }),
+      fmt(EN_DICT.future.trajectoryNote, { city: "X", baseline: "10.0", future: "12.0", delta: "+2.0" }),
       fmt(EN_DICT.ui.stripesCaption, { baseline: "1991–2020" }),
       fmt(EN_DICT.metrics.seasonTotal, { months: "Jun–Aug" }),
       fmt(EN_DICT.ui.agree, { pct: 80 }),
@@ -195,6 +195,39 @@ describe("every translated context variant interpolates cleanly", () => {
           seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
         }
         expect(seen.size, `${lang}/${seg}: not every context variant is reachable`).toBe(4);
+      }
+    }
+  });
+});
+
+describe("the chart captions name the city they sit under", () => {
+  // These four were the last fully generic paragraphs on the climate sub-pages: the same
+  // sentences under every city's chart in every language. They now interpolate the values the
+  // chart above them actually shows, which is why the var sets below mirror render.tsx exactly —
+  // a caption that names {shiftSeason} but is rendered without it would print an empty gap.
+  const VARS: Record<string, Record<string, string | number>> = {
+    "future.trajectoryNote": { city: "Testville", baseline: "10.0", future: "12.0", delta: "+2.0" },
+    "heatRisk.agreeBody": { models: 7, city: "Testville", low: "+4", high: "+31", hotDelta: "+18" },
+    "rainfall.seasonShiftNote": { city: "Testville", shiftSeason: "Jun–Aug", shiftPct: "+7 %", annPct: "+2 %" },
+    "rainfall.totalVsIntensityNote": { city: "Testville", base: "620", fut: "640", rxDelta: "+4.1" },
+  };
+  const pick = (d: ClimateChangeDict, path: string): string => {
+    const [section, key] = path.split(".");
+    return (d as unknown as Record<string, Record<string, string>>)[section][key];
+  };
+
+  it("fills cleanly and mentions the city in every language", () => {
+    const entries: Array<[string, ClimateChangeDict]> = [
+      ["en", EN_DICT],
+      ...(Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>),
+    ];
+    for (const [lang, d] of entries) {
+      for (const [path, vars] of Object.entries(VARS)) {
+        const raw = pick(d, path);
+        expect(raw, `${lang}/${path}: caption is not place-aware`).toContain("{city}");
+        const out = fmt(raw, vars);
+        expect(hasLeftoverToken(out), `${lang}/${path}: leftover {token} in "${out}"`).toBe(false);
+        expect(out).toContain("Testville");
       }
     }
   });

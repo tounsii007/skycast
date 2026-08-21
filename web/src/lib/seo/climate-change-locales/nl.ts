@@ -63,7 +63,7 @@ export const nl: ClimateChangeDict = {
     modelRangeLine: "Modelbereik {low}°C tot {high}°C · {pct}% van de {models} modellen eens · {category} opwarming",
     whatChanges: "Wat verandert er in {city}",
     trajectoryTitle: "Jaartemperatuur, 1991 → 2050",
-    trajectoryNote: "De stippellijnen markeren het referentiegemiddelde 1991–2020 ({baseline}°C) en het geprojecteerde gemiddelde 2031–2050 ({future}°C). Het decennium 2021–2030 is weggelaten zodat de vergelijking een zuiver contrast tussen referentie en toekomst is.",
+    trajectoryNote: "De streeplijnen markeren het referentiegemiddelde 1991–2020 ({baseline} °C) en het geprojecteerde gemiddelde 2031–2050 ({future} °C) voor {city} — de {delta} °C daartussen is waar deze pagina over gaat. Het decennium 2021–2030 is weggelaten zodat de vergelijking een zuiver contrast tussen referentie en toekomst is.",
     seasonTitle: "Welk seizoen warmt het sterkst op",
     faq: [
       { q: "Wordt {city} warmer tegen 2050?", a: "Ja. Tegen 2031–2050 zal de jaargemiddelde temperatuur in {city} naar verwachting met ongeveer {delta} °C stijgen ten opzichte van de referentieperiode 1991–2020 (modelbereik {low} tot {high} °C), op basis van een klimaatensemble van {models} modellen — {category} opwarming." },
@@ -103,7 +103,7 @@ export const nl: ClimateChangeDict = {
     typicalYear: "Een typisch jaar in {city}: nu versus midden van de eeuw",
     indicators: "Hitte- en koude-indicatoren",
     agreeTitle: "Hoezeer zijn de modellen het eens over hete dagen?",
-    agreeBody: "Over de {models} modellen loopt de verandering in hete dagen per jaar van {low} tot {high}. De balk toont die spreiding met het ensemblegemiddelde gemarkeerd.",
+    agreeBody: "Over de {models} modellen loopt de verandering in hete dagen voor {city} van {low} tot {high} per jaar, met een ensemblegemiddelde van {hotDelta}. De balk toont die spreiding.",
     faq: [
       { q: "Hoeveel hete dagen krijgt {city} tegen 2050?", a: "{city} bereikt naar verwachting ongeveer {hotFut} hete dagen per jaar (boven 30 °C) tegen 2031–2050, tegenover {hotBase} in de referentieperiode 1991–2020 — een verandering van {hotDelta} per jaar (modelbereik {low} tot {high})." },
       { q: "Worden de nachten warmer in {city}?", a: "Ja. Tropische nachten (die boven 20 °C blijven) veranderen naar verwachting met ongeveer {tropDelta} per jaar, van {tropBase} naar {tropFut} — warme nachten geven het lichaam minder kans om te herstellen tijdens hittegolven." },
@@ -118,10 +118,10 @@ export const nl: ClimateChangeDict = {
     headline: "Jaarlijkse neerslag tegen 2031–2050",
     directionLine: "{direction} · {pct}% van de {models} modellen eens over de richting",
     seasonShift: "Verschuiving van neerslag per seizoen",
-    seasonShiftNote: "Blauw = natter, oranje = droger. Een verschuiving naar nattere winters en drogere zomers (of omgekeerd) hertekent de watervoorziening en het droogterisico, zelfs wanneer het jaartotaal onveranderd lijkt.",
+    seasonShiftNote: "Blauw = natter, oranje = droger. In {city} verschuift het kwartaal {shiftSeason} het sterkst, met {shiftPct}, tegenover een jaarverandering van {annPct} — zo kan de verdeling verschuiven terwijl het totaal nauwelijks beweegt.",
     indicators: "Neerslag- en intensiteitsindicatoren",
     totalVsIntensity: "Totaal versus intensiteit",
-    totalVsIntensityNote: "Zelfs wanneer het jaartotaal nauwelijks beweegt, kan de regen in minder maar zwaardere buien vallen. Een vergelijking van het typische jaar nu en rond het midden van de eeuw:",
+    totalVsIntensityNote: "{city} gaat van ongeveer {base} mm regen per jaar naar {fut} mm, terwijl de natste enkele dag met {rxDelta} mm verandert. Het typische jaar nu en midden deze eeuw vergeleken:",
     wetter: "natter", drier: "droger", aboutSame: "in totaal ongeveer even nat",
     faq: [
       { q: "Wordt {city} natter of droger tegen 2050?", a: "{city} wordt naar verwachting {direction} — de jaarlijkse neerslag verandert met ongeveer {annPct} tegen 2031–2050, van ruwweg {base} mm naar {fut} mm per jaar (modelbereik {low} tot {high} mm)." },

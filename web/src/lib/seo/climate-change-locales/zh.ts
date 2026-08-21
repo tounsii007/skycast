@@ -63,7 +63,7 @@ export const zh: ClimateChangeDict = {
     modelRangeLine: "模式范围 {low}°C 至 {high}°C · {models} 个模式中 {pct}% 一致 · {category}升温",
     whatChanges: "{city}会发生哪些变化",
     trajectoryTitle: "年气温，1991 → 2050",
-    trajectoryNote: "虚线标示 1991–2020 年基准平均值（{baseline}°C）和 2031–2050 年预估平均值（{future}°C）。省略 2021–2030 十年，使对比成为基准与未来之间的清晰对照。",
+    trajectoryNote: "虚线标示{city} 1991–2020 年基准平均值（{baseline} °C）和 2031–2050 年预估平均值（{future} °C），两者相差的 {delta} °C 正是本页的主题。省略 2021–2030 十年，使对比成为基准与未来之间的清晰对照。",
     seasonTitle: "哪个季节升温最多",
     faq: [
       { q: "到 2050 年{city}会变得更热吗？", a: "会。到 2031–2050 年，{city}的年平均气温相较 1991–2020 年基准预计将升高约 {delta} °C（模式范围 {low} 至 {high} °C），基于一个 {models} 模式气候集合——属{category}升温。" },
@@ -103,7 +103,7 @@ export const zh: ClimateChangeDict = {
     typicalYear: "{city}的典型年份：当下与本世纪中期对比",
     indicators: "高温与低温指标",
     agreeTitle: "各模式对高温日的一致度有多高？",
-    agreeBody: "在 {models} 个模式之间，每年高温日的变化从 {low} 到 {high} 不等。柱状图显示该离散度并标出集合平均值。",
+    agreeBody: "在 {models} 个模式中，{city}高温日的变化跨越每年 {low} 到 {high} 天，集合平均为 {hotDelta} 天。柱条显示这一离散度。",
     faq: [
       { q: "到 2050 年{city}会有多少个高温日？", a: "到 2031–2050 年，{city}每年预计将达到约 {hotFut} 个高温日（高于 30 °C），高于 1991–2020 年基准的 {hotBase} 个——每年变化 {hotDelta} 个（模式范围 {low} 至 {high}）。" },
       { q: "{city}的夜间会变得更热吗？", a: "会。热带夜（保持在 20 °C 以上）预计每年变化约 {tropDelta} 个，由 {tropBase} 个增至 {tropFut} 个——暖夜使人体在热浪期间更难恢复。" },
@@ -118,10 +118,10 @@ export const zh: ClimateChangeDict = {
     headline: "2031–2050 年年降水量",
     directionLine: "{direction} · {models} 个模式中 {pct}% 在方向上一致",
     seasonShift: "季节性降水变化",
-    seasonShiftNote: "蓝色 = 更湿，琥珀色 = 更干。即便年总量看似不变，冬季转湿、夏季转干（或相反）的转变也会重塑供水和干旱风险。",
+    seasonShiftNote: "蓝色 = 更湿，琥珀色 = 更干。{city}移动最大的是 {shiftSeason} 季度，为 {shiftPct}，而年变化为 {annPct}。年总量几乎不变时，分配就是这样发生转移的。",
     indicators: "降水与强度指标",
     totalVsIntensity: "总量与强度对比",
-    totalVsIntensityNote: "即便年总量几乎不变，降雨也可能以更少、更强的阵性方式落下。对比当下与本世纪中期的典型年份：",
+    totalVsIntensityNote: "{city}从每年约 {base} mm 降雨变为 {fut} mm，而全年最湿的一天变化 {rxDelta} mm。当前与本世纪中期典型年份的对比：",
     wetter: "更湿", drier: "更干", aboutSame: "总体降水大致相当",
     faq: [
       { q: "到 2050 年{city}会变得更湿还是更干？", a: "{city}预计将变得{direction}——到 2031–2050 年，年降水量变化约 {annPct}，由每年约 {base} mm 变为 {fut} mm（模式范围 {low} 至 {high} mm）。" },

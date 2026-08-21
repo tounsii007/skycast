@@ -175,7 +175,7 @@ export const EN_DICT: ClimateChangeDict = {
     modelRangeLine: "Model range {low}°C to {high}°C · {pct}% of {models} models agree · {category} warming",
     whatChanges: "What changes in {city}",
     trajectoryTitle: "Annual temperature, 1991 → 2050",
-    trajectoryNote: "Dashed lines mark the 1991–2020 baseline mean ({baseline}°C) and the 2031–2050 projected mean ({future}°C). The 2021–2030 decade is omitted so the comparison is a clean baseline-vs-future contrast.",
+    trajectoryNote: "Dashed lines mark {city}'s 1991–2020 baseline mean ({baseline} °C) and its 2031–2050 projected mean ({future} °C) — the {delta} °C between them is what this page is about. The 2021–2030 decade is left out so the contrast stays baseline-vs-future.",
     seasonTitle: "Which season warms most",
     faq: [
       { q: "Will {city} get hotter by 2050?", a: "Yes. By 2031–2050, the annual mean temperature in {city} is projected to rise by about {delta} °C compared with the 1991–2020 baseline (model range {low} to {high} °C), based on a {models}-model climate ensemble — {category} warming." },
@@ -215,7 +215,7 @@ export const EN_DICT: ClimateChangeDict = {
     typicalYear: "A typical year in {city}: now vs mid-century",
     indicators: "Heat & cold indicators",
     agreeTitle: "How much do the models agree on hot days?",
-    agreeBody: "Across the {models} models, the change in hot days per year spans {low} to {high}. The bar shows that spread with the ensemble mean marked.",
+    agreeBody: "Across the {models} models, the change in hot days for {city} spans {low} to {high} a year, with the ensemble mean at {hotDelta}. The bar shows that spread.",
     faq: [
       { q: "How many hot days will {city} have by 2050?", a: "{city} is projected to reach about {hotFut} hot days a year (above 30 °C) by 2031–2050, up from {hotBase} in the 1991–2020 baseline — a change of {hotDelta} per year (model range {low} to {high})." },
       { q: "Will nights get hotter in {city}?", a: "Yes. Tropical nights (staying above 20 °C) are projected to change by about {tropDelta} per year, from {tropBase} to {tropFut} — warm nights give the body less chance to recover during heatwaves." },
@@ -230,10 +230,10 @@ export const EN_DICT: ClimateChangeDict = {
     headline: "Annual rainfall by 2031–2050",
     directionLine: "{direction} · {pct}% of {models} models agree on the direction",
     seasonShift: "Seasonal rainfall shift",
-    seasonShiftNote: "Blue = wetter, amber = drier. A shift toward wetter winters and drier summers (or the reverse) reshapes water supply and drought risk even when the annual total looks unchanged.",
+    seasonShiftNote: "Blue = wetter, amber = drier. {city}'s largest seasonal move is the {shiftSeason} quarter at {shiftPct}, against an annual change of {annPct} — which is how the balance can shift while the total barely does.",
     indicators: "Rainfall & intensity indicators",
     totalVsIntensity: "Total vs intensity",
-    totalVsIntensityNote: "Even when the yearly total barely moves, rain can fall in fewer, heavier bursts. Comparing the typical year now and mid-century:",
+    totalVsIntensityNote: "{city} goes from about {base} mm of rain a year to {fut} mm, while its wettest single day changes by {rxDelta} mm. Comparing the typical year now and mid-century:",
     wetter: "wetter", drier: "drier", aboutSame: "about as wet overall",
     faq: [
       { q: "Will {city} get wetter or drier by 2050?", a: "{city} is projected to become {direction} — annual rainfall changes by about {annPct} by 2031–2050, from roughly {base} mm to {fut} mm a year (model range {low} to {high} mm)." },

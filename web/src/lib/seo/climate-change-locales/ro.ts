@@ -63,7 +63,7 @@ export const ro: ClimateChangeDict = {
     modelRangeLine: "Interval de modele de la {low}°C la {high}°C · {pct}% dintre cele {models} modele sunt de acord · încălzire {category}",
     whatChanges: "Ce se schimbă în {city}",
     trajectoryTitle: "Temperatura anuală, 1991 → 2050",
-    trajectoryNote: "Liniile întrerupte marchează media perioadei de referință 1991–2020 ({baseline}°C) și media proiectată pentru 2031–2050 ({future}°C). Deceniul 2021–2030 este omis, astfel încât comparația să fie un contrast clar între referință și viitor.",
+    trajectoryNote: "Liniile întrerupte marchează media de referință 1991–2020 ({baseline} °C) și media proiectată 2031–2050 ({future} °C) pentru {city} — cele {delta} °C dintre ele sunt subiectul acestei pagini. Deceniul 2021–2030 este omis, astfel încât comparația să fie un contrast clar între referință și viitor.",
     seasonTitle: "Ce sezon se încălzește cel mai mult",
     faq: [
       { q: "Va deveni {city} mai cald până în 2050?", a: "Da. Până în 2031–2050, temperatura medie anuală în {city} este proiectată să crească cu aproximativ {delta} °C față de perioada de referință 1991–2020 (interval de modele de la {low} la {high} °C), bazat pe un ansamblu climatic de {models} modele — încălzire {category}." },
@@ -103,7 +103,7 @@ export const ro: ClimateChangeDict = {
     typicalYear: "Un an tipic în {city}: acum față de mijlocul secolului",
     indicators: "Indicatori de căldură și frig",
     agreeTitle: "Cât de mult concordă modelele privind zilele caniculare?",
-    agreeBody: "Între cele {models} modele, variația zilelor caniculare pe an se întinde de la {low} la {high}. Bara arată această dispersie, cu media ansamblului marcată.",
+    agreeBody: "Pe cele {models} modele, schimbarea zilelor caniculare la {city} merge de la {low} la {high} pe an, cu o medie de ansamblu de {hotDelta}. Bara arată această amplitudine.",
     faq: [
       { q: "Câte zile caniculare va avea {city} până în 2050?", a: "{city} este proiectat să atingă aproximativ {hotFut} zile caniculare pe an (peste 30 °C) până în 2031–2050, în creștere de la {hotBase} în perioada de referință 1991–2020 — o variație de {hotDelta} pe an (interval de modele de la {low} la {high})." },
       { q: "Vor deveni nopțile mai calde în {city}?", a: "Da. Nopțile tropicale (care rămân peste 20 °C) sunt proiectate să varieze cu aproximativ {tropDelta} pe an, de la {tropBase} la {tropFut} — nopțile calde oferă organismului mai puține șanse de a se reface în timpul valurilor de caniculă." },
@@ -118,10 +118,10 @@ export const ro: ClimateChangeDict = {
     headline: "Precipitații anuale până în 2031–2050",
     directionLine: "{direction} · {pct}% dintre cele {models} modele sunt de acord asupra direcției",
     seasonShift: "Deplasarea sezonieră a precipitațiilor",
-    seasonShiftNote: "Albastru = mai umed, chihlimbariu = mai uscat. O deplasare către ierni mai umede și veri mai uscate (sau invers) remodelează alimentarea cu apă și riscul de secetă chiar și atunci când totalul anual pare neschimbat.",
+    seasonShiftNote: "Albastru = mai umed, chihlimbariu = mai uscat. La {city}, trimestrul care se deplasează cel mai mult este {shiftSeason}, cu {shiftPct}, față de o schimbare anuală de {annPct} — așa se mută repartiția în timp ce totalul aproape nu se clintește.",
     indicators: "Indicatori de precipitații și intensitate",
     totalVsIntensity: "Total față de intensitate",
-    totalVsIntensityNote: "Chiar și atunci când totalul anual abia se schimbă, ploaia poate cădea în averse mai puține și mai intense. Comparând anul tipic de acum și de la mijlocul secolului:",
+    totalVsIntensityNote: "{city} trece de la circa {base} mm de ploaie pe an la {fut} mm, în timp ce cea mai ploioasă zi a sa se modifică cu {rxDelta} mm. Anul tipic de acum și cel de la mijlocul secolului, comparate:",
     wetter: "mai umed", drier: "mai uscat", aboutSame: "cam la fel de umed în ansamblu",
     faq: [
       { q: "Va deveni {city} mai umed sau mai uscat până în 2050?", a: "{city} este proiectat să devină {direction} — precipitațiile anuale variază cu aproximativ {annPct} până în 2031–2050, de la aproximativ {base} mm la {fut} mm pe an (interval de modele de la {low} la {high} mm)." },
