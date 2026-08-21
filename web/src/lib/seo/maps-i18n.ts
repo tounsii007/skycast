@@ -177,7 +177,7 @@ const BASE: Record<string, Record<string, string>> = {
     "dataTitle": "Daten & Aktualisierung",
     "dataNote": "Die {name}-Ebene basiert auf führenden globalen Wettermodellen (Open-Meteo und MET Norway), wird stündlich aktualisiert und ist für jeden Ort der Welt verfügbar — nicht nur für große Städte. Da sie modellbasiert ist und nicht auf einer einzelnen Bodenstation beruht, ist die Abdeckung wirklich weltweit und von Land zu Land konsistent.",
     "faqTitle": "Häufige Fragen",
-    "faqShowsQ": "Was zeigt die {name}-Karte?",
+    "faqShowsQ": "Was zeigt die Karte {name}?",
     "faqLiveQ": "Ist die {name}-Karte live?",
     "faqLiveA": "Ja. Der Layer {name} wird aus dem jeweils neuesten globalen Modelllauf aufgebaut und vorwärts animiert — Sie sehen also das aktuelle Feld und kein gespeichertes Bild. Öffnen Sie die interaktive Karte, um überall auf der Erde zu navigieren, durch die Einzelbilder zu gehen und den Wert unter dem Mauszeiger abzulesen.",
     "faqAccuracyQ": "Wie genau ist die {name}-Karte?",
