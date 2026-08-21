@@ -4,6 +4,8 @@
 // is exactly what made the search box return "no place found" for even Cologne / Mahdia / Köln.
 // The backend response (GeoPlace[]) is mapped to the Open-Meteo `{results:[…]}` shape so the client
 // mapper (lib/open-meteo geocode()) stays unchanged. Cached ~1h (place coordinates are static).
+// Every path — backend, fallback, and the alias merge — ranks its rows by the same effective
+// population (see ADMIN_POP_FLOOR), so which source answered can never change which city leads.
 import { withApiCounter } from "@/lib/api-stats";
 import { OM, jsonError, proxyJson, safeLang } from "../_upstream";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "@/lib/api/internal-auth";
@@ -127,7 +129,8 @@ function rankPopOm(r: OmResult): number {
  * move the problem: putting the alias hits first would bury a good literal match, putting them
  * last would leave Rome below a Lesotho village. Population is what actually separates
  * "the city they meant" from "a hamlet that shares the spelling" — Rome 2.7 M vs Roma/LS 14 k.
- * Applied ONLY on the merged path; a query with no alias keeps its upstream order byte for byte.
+ * Also used with a single set, to rank the plain Open-Meteo fallback by the same rule the
+ * backend path uses — see the note at the fallback call site.
  */
 function mergeRanked(sets: OmResult[][], count: number): OmResult[] {
   const seen = new Set<string>();
@@ -204,11 +207,33 @@ async function __GET(req: Request): Promise<Response> {
   }
 
   // FALLBACK: Open-Meteo geocoding (free tier — rate-limited; used only if the backend is down).
-  // Streamed VERBATIM (not re-serialised) so the client mapper sees exactly the upstream body.
   const upstream =
     `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
     `&language=${encodeURIComponent(lang)}&format=json`;
-  return proxyJson(upstream, CACHE_1H, req.signal);
+  const res = await proxyJson(upstream, CACHE_1H, req.signal);
+  // 429 / 502 / 504 pass through untouched — the client's backoff depends on the status.
+  if (!res.ok) return res;
+  // Ranked with the SAME rule as the backend and the merged path. The fallback used to hand
+  // back the upstream order as-is, so the moment the backend went down the search regressed to
+  // the pre-ADMIN_POP_FLOOR behaviour ("Marburg" → the 885-person Queensland hamlet above the
+  // German Kreisstadt, which is stored with population 0). One ranking rule, all three paths.
+  // The body is otherwise preserved field for field, so the client mapper is unaffected.
+  const text = await res.text();
+  try {
+    const body = JSON.parse(text) as { results?: OmResult[] };
+    if (Array.isArray(body.results)) {
+      return Response.json(
+        { ...body, results: mergeRanked([body.results], count) },
+        { headers: { "cache-control": CACHE_1H } },
+      );
+    }
+  } catch {
+    /* not the shape we expect — hand the upstream body back unchanged */
+  }
+  return new Response(text, {
+    status: 200,
+    headers: { "content-type": "application/json", "cache-control": CACHE_1H },
+  });
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts

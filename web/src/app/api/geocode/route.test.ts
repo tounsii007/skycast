@@ -85,6 +85,25 @@ describe("GET /api/geocode", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("ranks the FALLBACK rows too, so a backend outage cannot resurrect the Marburg bug", async () => {
+    // Open-Meteo orders by its own relevance, so the 885-person Queensland hamlet led and the
+    // German Kreisstadt (stored with population 0, feature_code PPLA3) trailed. Before this the
+    // fallback handed that order straight through — the ranking existed only on the backend path.
+    const upstream = {
+      generationtime_ms: 0.4,
+      results: [
+        { id: 2, name: "Marburg", latitude: -27.56, longitude: 152.6, country_code: "AU", population: 885, feature_code: "PPL" },
+        { id: 1, name: "Marburg", latitude: 50.8, longitude: 8.77, country_code: "DE", population: 0, feature_code: "PPLA3" },
+      ],
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => upstreamJson(upstream)));
+
+    const body = (await GET(get("q=Marburg")).then((r) => r.json())) as typeof upstream;
+    expect(body.results.map((r) => r.country_code)).toEqual(["DE", "AU"]);
+    // Everything else about the payload is preserved field for field.
+    expect(body.generationtime_ms).toBe(0.4);
+  });
+
   it("passes a 429 through and maps a 5xx to 502", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("rate", { status: 429 })));
     expect((await GET(get("q=Vienna"))).status).toBe(429);
