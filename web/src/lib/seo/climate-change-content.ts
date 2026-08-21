@@ -40,8 +40,9 @@ function hash(s: string): number {
   return h;
 }
 
-/** Pick one of the two context variants for this city + sub-page. */
-const pickContext = (variants: [string, string], city: City, seg: SubSeg): string =>
+/** Pick one of the context variants for this city + sub-page. Four per section: with two,
+ *  half of all sibling pairs collided on the same wording (measured live). */
+const pickContext = (variants: readonly string[], city: City, seg: SubSeg): string =>
   variants[hash(`${city.name}|${city.countryCode}|${seg}`) % variants.length];
 
 export function buildContent(seg: SubSeg, city: City, country: string, proj: ClimateProjection, d: ClimateChangeDict, lang: string): Content {

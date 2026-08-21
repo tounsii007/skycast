@@ -110,7 +110,7 @@ describe("climate sub-pages carry per-city context prose", () => {
   const cityOf = (name: string, cc = "DE") =>
     ({ name, countryCode: cc, lat: 52.5, lon: 13.4, pop: 100000 }) as unknown as City;
 
-  it("uses both variants across a realistic set of cities", () => {
+  it("uses all four variants across a realistic set of cities", () => {
     for (const seg of SEGS) {
       const seen = new Set<string>();
       for (let i = 0; i < 200; i++) {
@@ -118,7 +118,7 @@ describe("climate sub-pages carry per-city context prose", () => {
         // Strip the interpolated values so what is compared is the VARIANT, not the numbers.
         seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
       }
-      expect(seen.size, `${seg}: only one context variant is ever selected`).toBe(2);
+      expect(seen.size, `${seg}: not every context variant is reachable`).toBe(4);
     }
   });
 
@@ -171,6 +171,31 @@ describe("the methodology text lives once, not on every city page", () => {
       expect(d.method.readMore.trim().length, lang).toBeGreaterThan(2);
       expect(d.method.readMore.length, lang).toBeLessThan(45);
       expect(d.method.readMore, lang).not.toMatch(/[.!?]$/);
+    }
+  });
+});
+
+describe("every translated context variant interpolates cleanly", () => {
+  // 264 hand-authored strings landed here across 33 languages; a single mistyped token
+  // ({precipbase} for {precipBase}) would ship a literal brace to a crawler on ~7.9k pages.
+  // Rendering every variant of every language against a synthetic projection catches that.
+  const city = { name: "Testville", countryCode: "DE", lat: 52.5, lon: 13.4, pop: 100000 } as unknown as City;
+
+  it("fills every token in all four variants of all four sub-pages", () => {
+    for (const [lang, dict] of Object.entries(CLIMATE_CHANGE_DICT) as Array<[string, ClimateChangeDict]>) {
+      for (const seg of SEGS) {
+        // buildContent picks ONE variant per city, so vary the name until all four are seen.
+        const seen = new Set<string>();
+        for (let i = 0; i < 200 && seen.size < 4; i++) {
+          const c = buildContent(seg, { ...city, name: `City${i}` } as City, "Germany", proj, dict, lang);
+          expect(hasLeftoverToken(c.context), `${lang}/${seg}: leftover {token} in "${c.context}"`).toBe(false);
+          // zh/ja pack a whole paragraph into ~58 characters, so this floor only catches an
+          // empty or one-clause slot — it is not a word-count check.
+          expect(c.context.length, `${lang}/${seg}: empty context paragraph`).toBeGreaterThan(40);
+          seen.add(c.context.replace(/[\d.,+−%°]+/g, "#").replace(/City\d+/g, "§"));
+        }
+        expect(seen.size, `${lang}/${seg}: not every context variant is reachable`).toBe(4);
+      }
     }
   });
 });

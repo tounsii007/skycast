@@ -57,7 +57,7 @@ export const zh: ClimateChangeDict = {
   future: {
     h1: "到 2050 年{city}的气候变化",
     lead: "到 2031–2050 年，{country}{city}相较 1991–2020 年基准预计将升温约 {delta} °C——属{category}升温——每年将增加 {hotDays} 个高温日，年降水量变化约为 {precipPct}。基于一个 {models} 模式气候集合。",
-    context: ["变化在一年中并不均匀：升温最明显的是{season}，达{seasonDelta} °C，而霜夜每年变化{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}——两者相加，才是{city}的建筑真正感受到的。", "在年度数字之下，{city}逐季变化：{season}为{seasonDelta} °C，每年热带夜{tropDelta}、霜夜{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}。"],
+    context: ["变化在一年中并不均匀：升温最明显的是{season}，达{seasonDelta} °C，而霜夜每年变化{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}——两者相加，才是{city}的建筑真正感受到的。", "在年度数字之下，{city}逐季变化：{season}为{seasonDelta} °C，每年热带夜{tropDelta}、霜夜{frostDelta}。制冷需求变化{cddPct}，供暖需求变化{hddPct}。", "问题不只在气温：年降水量从约 {precipBase} mm 移到 {precipFut} mm，高温日则从每年 {hotBase} 天变为 {hotFut} 天。在{city}，两者同步移动，正是这种组合决定了升温的实际体感。", "能源这一面由两个数字决定：制冷需求变化 {cddPct}，供暖需求变化 {hddPct}。它们背后是每年 {hotBase} 天上升到 {hotFut} 天的高温日，以及 {frostDelta} 天的霜冻日变化。"],
     headlineWarming: "2031–2050 年预估升温",
     vsBaseline: "相对 1991–2020",
     modelRangeLine: "模式范围 {low}°C 至 {high}°C · {models} 个模式中 {pct}% 一致 · {category}升温",
@@ -75,7 +75,7 @@ export const zh: ClimateChangeDict = {
   temperature: {
     h1: "{city}会升温多少？",
     lead: "到 2031–2050 年，{country}{city}相较 1991–2020 年基准预计将升温约 {delta} °C——属{category}升温，其中{season}升幅最大。基于一个 {models} 模式气候集合。",
-    context: ["以绝对值计，年平均气温从{baseAbs} °C升至{futAbs} °C。退得最快的是一年中的寒冷一端：每年霜夜{frostDelta}、冰冻日{iceDelta}，而高温日为{hotDelta}。", "这是整年的位移，而不只是更热的夏天——年平均从{baseAbs} °C到{futAbs} °C，每年霜夜{frostDelta}、冰冻日{iceDelta}、高温日{hotDelta}。"],
+    context: ["以绝对值计，年平均气温从{baseAbs} °C升至{futAbs} °C。退得最快的是一年中的寒冷一端：每年霜夜{frostDelta}、冰冻日{iceDelta}，而高温日为{hotDelta}。", "这是整年的位移，而不只是更热的夏天——年平均从{baseAbs} °C到{futAbs} °C，每年霜夜{frostDelta}、冰冻日{iceDelta}、高温日{hotDelta}。", "移动最大的季节是{season}，从约 {seasonBase} °C 到 {seasonFut} °C——仅这一个季节就有 {seasonDelta} °C 的落差。{futAbs} °C 的年平均值正是对这种不均衡的平均。", "在 {models} 个模式中，年值落在 {low} °C 到 {high} °C 之间，这一离散度正是答案中诚实的部分。无论落在哪一端，{city}的霜冻日每年变化 {frostDelta} 天，高温日变化 {hotDelta} 天。"],
     headline: "2031–2050 年年升温",
     agreeLine: "{models} 个模式中 {pct}% 一致 · {category}升温",
     stripesNote: "每条色带 = 相对 1991–2020 年平均值的一年",
@@ -95,7 +95,7 @@ export const zh: ClimateChangeDict = {
   heatRisk: {
     h1: "{city}未来的高温风险",
     lead: "到 2031–2050 年，{country}{city}每年预计将出现约 {hotFut} 个高温日（高于 30 °C）和 {tropFut} 个热带夜（高于 20 °C）——高于 1991–2020 年基准的 {hotBase} 个和 {tropBase} 个。预估高温暴露程度：{heatClass}。基于一个 {models} 模式集合。",
-    context: ["压力落在夜间的程度不亚于白天，因此制冷需求变化{cddPct}，而供暖需求变动{hddPct}。霜夜每年变化{frostDelta}，冰冻日变化{iceDelta}，寒季不再抵消暖季。", "让这一暴露水平变得沉重的是夜晚：制冷需求{cddPct}对供暖需求{hddPct}，每年{frostDelta}个霜夜——{city}的一年在炎热的一半扩张时失去了寒冷的压舱物。"],
+    context: ["压力落在夜间的程度不亚于白天，因此制冷需求变化{cddPct}，而供暖需求变动{hddPct}。霜夜每年变化{frostDelta}，冰冻日变化{iceDelta}，寒季不再抵消暖季。", "让这一暴露水平变得沉重的是夜晚：制冷需求{cddPct}对供暖需求{hddPct}，每年{frostDelta}个霜夜——{city}的一年在炎热的一半扩张时失去了寒冷的压舱物。", "两个计数要放在一起读：高温日从每年 {hotBase} 天变为 {hotFut} 天，热带夜从 {tropBase} 夜变为 {tropFut} 夜。决定{city}的一段热天在入夜后是否缓解的，是后一个数字。", "{models} 个模式把高温日的变化置于每年 {low} 到 {high} 天之间，这是该估计诚实的宽度。与之并列，热带夜每年变化 {tropDelta} 夜，霜冻日变化 {frostDelta} 天。"],
     exposureLabel: "2031–2050 年预估高温暴露程度",
     exposureIn: "在{city}，{note}。",
     hotDaysUnit: "高温日 / 年",
@@ -114,7 +114,7 @@ export const zh: ClimateChangeDict = {
   rainfall: {
     h1: "{city}会变得更湿还是更干？",
     lead: "到 2031–2050 年，{country}{city}预计将变得{direction}：年降水量变化约 {annPct}（{base} → {fut} mm/年），而强降雨日每年变化 {heavyDelta} 个。即便年总量几乎不变，季节间的分配也会发生改变。基于一个 {models} 模式集合。",
-    context: ["一年中雨水何时落下，与落下多少同样重要：{seasonList}。全年最大日降水量变化{rxDelta} mm，因此相近的年总量可能以更少但更猛的暴雨到来。", "{city}的季节分布为{seasonList}——而全年最大日降水量变化{rxDelta} mm，说明强度与总量各走各的。"],
+    context: ["一年中雨水何时落下，与落下多少同样重要：{seasonList}。全年最大日降水量变化{rxDelta} mm，因此相近的年总量可能以更少但更猛的暴雨到来。", "{city}的季节分布为{seasonList}——而全年最大日降水量变化{rxDelta} mm，说明强度与总量各走各的。", "这里总量与暴雨各自独立移动：年值从约 {base} mm 移到 {fut} mm，而日降水达 20 mm 及以上的天数每年变化 {heavyDelta} 天。总量持平，最湿的一天仍可能更猛。", "{models} 个模式将年变化框定在 {low} 到 {high} mm 之间，因此方向比精确数值更有分量。{city}的强降雨日每年变化 {heavyDelta} 天，全年最湿一日变化 {rxDelta} mm。"],
     headline: "2031–2050 年年降水量",
     directionLine: "{direction} · {models} 个模式中 {pct}% 在方向上一致",
     seasonShift: "季节性降水变化",
