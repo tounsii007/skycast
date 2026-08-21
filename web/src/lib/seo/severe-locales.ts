@@ -26,6 +26,8 @@ export const SEVERE_EN: Record<string, string> = {
   linkExtremes: "Current extremes",
   linkGlobal: "Global severe weather",
   faqQ1: "Are there any weather warnings in {country} right now?",
+    faqA1: "Yes — there are {n} active official warnings for {country} right now. They come from the national meteorological service through EUMETNET's Meteoalarm feed, and this page mirrors that feed rather than issuing warnings of its own. Each entry below carries its severity level, the region it covers and the window it runs for.",
+    faqA1none: "No — there are no active official warnings for {country} right now. This page mirrors the national meteorological service through EUMETNET's Meteoalarm and updates within minutes of a new storm, wind, rain, snow, heat or cold alert being issued, so an empty list here means an empty list at the source.",
   faqQ2: "Who issues official weather warnings for {country}?",
   faqA2: "Official warnings for {country} are published through EUMETNET's Meteoalarm — the coordinated European system fed by each country's national meteorological service. This page mirrors that feed.",
   faqQ3: "What do the warning levels mean?",

@@ -58,6 +58,8 @@ const BASE: Record<string, Record<string, string>> = {
     avg: "avg",
     // FAQ
     faqQ1: "When is the best time to visit {name}?",
+    faqA1: "The best months to visit {name} are {months}, when average temperatures sit near {temp} °C and conditions are at their driest and most comfortable. That window comes from ten years of climate data rather than one season, so it describes what to expect rather than what any single year did. The month-by-month table below shows the full picture.",
+    faqA1none: "There is no single stand-out window for {name} — its months sit close enough together that the choice comes down to what you want from the trip rather than to the climate. The month-by-month table below gives average temperature and rainfall for all twelve, which is the better way to read a destination like this.",
     faqQ2: "What is the weather like in {name} year-round?",
     faqA2: "Average monthly temperatures in {name} range from {min}°C in {coolMonth} to {max}°C in {warmMonth}. On average {name} sees about {summer} warm days (≥25°C) and {hot} hot days (≥30°C) a year.",
     faqQ3: "Which month has the least rain in {name}?",
@@ -109,6 +111,8 @@ const BASE: Record<string, Record<string, string>> = {
     "season.Winter": "Winter", "season.Spring": "Frühling", "season.Summer": "Sommer", "season.Autumn": "Herbst",
     avg: "Schnitt",
     faqQ1: "Wann ist die beste Reisezeit für {name}?",
+    faqA1: "Die beste Reisezeit für {name} sind {months}, wenn die Durchschnittstemperaturen bei rund {temp} °C liegen und es am trockensten und angenehmsten ist. Dieses Fenster stammt aus zehn Jahren Klimadaten und nicht aus einer einzelnen Saison — es beschreibt also, was zu erwarten ist, nicht was ein bestimmtes Jahr gebracht hat. Die Monatstabelle unten zeigt das vollständige Bild.",
+    faqA1none: "Für {name} gibt es kein einzelnes herausragendes Zeitfenster — die Monate liegen so nah beieinander, dass die Wahl eher von den eigenen Reisewünschen abhängt als vom Klima. Die Monatstabelle unten nennt Durchschnittstemperatur und Niederschlag für alle zwölf Monate, und das ist bei einem solchen Ziel der bessere Zugang.",
     faqQ2: "Wie ist das Wetter in {name} das ganze Jahr über?",
     faqA2: "Die durchschnittlichen Monatstemperaturen in {name} reichen von {min} °C im {coolMonth} bis {max} °C im {warmMonth}. Im Schnitt hat {name} etwa {summer} warme Tage (≥25 °C) und {hot} heiße Tage (≥30 °C) pro Jahr.",
     faqQ3: "In welchem Monat regnet es in {name} am wenigsten?",

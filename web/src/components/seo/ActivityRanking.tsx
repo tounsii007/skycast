@@ -138,7 +138,8 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
     ? S.summaryBest(act, localizedCity(best.city.name, lang), `${best.score}`)
     : S.summaryNone(act);
   const faqs = [
-    { q: S.faqQ1(act), a: summary },
+    // Own answer instead of the page summary verbatim — the ranking's own leader, and why it leads.
+    { q: S.faqQ1(act), a: best ? S.faqA1(act, localizedCity(best.city.name, lang), `${best.score}`) : S.faqA1none(act) },
     { q: S.faqQ2(act), a: S.faqA2(act) },
     { q: S.faqQ3(act), a: S.faqA3(act) },
   ];

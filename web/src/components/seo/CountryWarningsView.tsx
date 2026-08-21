@@ -64,7 +64,8 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
 
   const summary = warns.length ? s("summaryActive", { n: num(warns.length), country }) : s("summaryNone", { country });
   const faqs = [
-    { q: s("faqQ1", { country }), a: summary },
+    // Own answer instead of the page summary verbatim.
+    { q: s("faqQ1", { country }), a: warns.length ? s("faqA1", { country, n: num(warns.length) }) : s("faqA1none", { country }) },
     { q: s("faqQ2", { country }), a: s("faqA2", { country }) },
     { q: s("faqQ3"), a: s("faqA3") },
   ];

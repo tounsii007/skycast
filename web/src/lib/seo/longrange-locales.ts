@@ -33,6 +33,7 @@ export const LONGRANGE_EN: Record<string, string> = {
   linkClimate: "Climate & averages",
   linkHistory: "Weather history",
   faqQ1: "What is the long-range forecast for {city}?",
+    faqA1: "The detailed forecast for {city} runs day by day through {forecastTo}, which is as far as numerical models stay genuinely predictive. Beyond that the page switches to the climatological normal for the date — what the season typically brings — because a day-by-day forecast four weeks out would be a guess dressed as a number.",
   faqQ2: "How far ahead is the {city} forecast reliable?",
   faqA2: "Numerical models are genuinely predictive to about 14–16 days. This page shows that detailed forecast first; for weeks 3–6 it shows the climatological normal (what's typical for the date) from ERA5 — a guide, not a precise forecast.",
   faqQ3: "What weather is typical in {city} over the next month?",

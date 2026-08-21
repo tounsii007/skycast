@@ -44,6 +44,15 @@ export interface VariantStrings {
   /** Variant-specific FAQ question ("What's the weather tomorrow in {c}?" …); the
    *  answer reuses the already-localized lead, so only the question is templated. */
   faqQ: Record<ForecastVariant, (c: string) => string>;
+  /** The ANSWER to faqQ. Used to be the page lead reused verbatim — which on a variant page
+   *  is a data line ("Tomorrow in Berlin, Germany: cloudy, 12–21°C, 30% chance"), so the FAQ
+   *  opened by repeating the paragraph above it in fourteen words. */
+  faqA: {
+    tomorrow: (c: string, cond: string, range: string, p: string) => string;
+    weekend: (c: string, days: string) => string;
+    "14-days": (c: string, lo: string, hi: string) => string;
+    hourly: (c: string, temp: string, cond: string) => string;
+  };
   /** 14-day trend narrative — a second, data-driven unique paragraph (range,
    *  warmest/coolest day, wet-day count) beyond the lead. All values pre-formatted. */
   detail14: (lo: string, hi: string, hiDay: string, hiTemp: string, loDay: string, wet: string) => string;
@@ -86,6 +95,12 @@ function build(M: Record<string, string>): VariantStrings {
       weekend: (c) => sub(M["faqQ.weekend"], { c }),
       "14-days": (c) => sub(M["faqQ.14-days"], { c }),
       hourly: (c) => sub(M["faqQ.hourly"], { c }),
+    },
+    faqA: {
+      tomorrow: (c, cond, range, p) => sub(M["faqA.tomorrow"], { c, cond, range, p }),
+      weekend: (c, days) => sub(M["faqA.weekend"], { c, days }),
+      "14-days": (c, lo, hi) => sub(M["faqA.14-days"], { c, lo, hi }),
+      hourly: (c, temp, cond) => sub(M["faqA.hourly"], { c, temp, cond }),
     },
     detail14: (lo, hi, hiDay, hiTemp, loDay, wet) => sub(M["detail.14-days"], { lo, hi, hiDay, hiTemp, loDay, wet }),
   };

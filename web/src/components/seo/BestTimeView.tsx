@@ -311,7 +311,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
   const th = clim.thresholdNormal;
   const faqs = [
-    { q: t("faqQ1", { name: p.name }), a: summary },
+    // Own answer instead of the page summary verbatim.
+    { q: t("faqQ1", { name: p.name }), a: bestNames.length ? t("faqA1", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) }) : t("faqA1none", { name: p.name }) },
     { q: t("faqQ2", { name: p.name }), a: t("faqA2", { name: p.name, min: round(tMin), coolMonth: coolestMonth ? MONTHS_LONG[coolestMonth.m] : "", max: round(tMax), warmMonth: warmestMonth ? MONTHS_LONG[warmestMonth.m] : "", summer: round(th.summer), hot: round(th.hot) }) },
     { q: t("faqQ3", { name: p.name }), a: driest ? t("faqA3", { name: p.name, month: MONTHS_LONG[driest.m], mm: round(driest.rain as number) }) : t("faqA3none", { name: p.name }) },
   ];

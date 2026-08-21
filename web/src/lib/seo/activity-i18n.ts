@@ -40,6 +40,8 @@ export interface ActivityStrings {
   otherLink: (act: string) => string;
   faqHeading: string;
   faqQ1: (act: string) => string;
+  faqA1: (act: string, city: string, score: string) => string;
+  faqA1none: (act: string) => string;
   faqQ2: (act: string) => string;
   faqA2: (act: string) => string;
   faqQ3: (act: string) => string;
@@ -68,6 +70,8 @@ function build(M: Record<string, string>): ActivityStrings {
     otherLink: (act) => sub(M.otherLink, { act }),
     faqHeading: M.faqHeading,
     faqQ1: (act) => sub(M.faqQ1, { act }),
+    faqA1: (act, city, score) => sub(M.faqA1, { act, city, score }),
+    faqA1none: (act) => sub(M.faqA1none, { act }),
     faqQ2: (act) => sub(M.faqQ2, { act }),
     faqA2: (act) => sub(M.faqA2, { act }),
     faqQ3: (act) => sub(M.faqQ3, { act }),

@@ -119,7 +119,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
 
   const faqs = [
-    { q: s("faqQ1", { city: cityLoc }), a: summary },
+    // Own answer instead of the page summary verbatim.
+    { q: s("faqQ1", { city: cityLoc }), a: s("faqA1", { city: cityLoc, forecastTo: dShort(lr.forecastTo, bcp) }) },
     { q: s("faqQ2", { city: cityLoc }), a: s("faqA2") },
     ...(lr.outlook.length && outlookMean != null ? [{ q: s("faqQ3", { city: cityLoc }), a: s("faqA3", { city: cityLoc, mean: num(outlookMean) }) }] : []),
   ];

@@ -355,6 +355,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // with a variant-specific H1 + summary; tomorrow/weekend also get a focused card.
   let vH1: string | null = null;
   let vLead: string | null = null;
+  // The variant FAQ's own answer. Kept separate from vLead: the lead is the page's opening
+  // data line, and reusing it as the answer made the FAQ repeat the paragraph above it.
+  let vFaqA: string | null = null;
   let vDays: typeof fc.daily = [];
   if (variant) {
     const vt = variantStrings(lang);
@@ -367,6 +370,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       vH1 = vt.h1.tomorrow(cityLabel);
       if (d) {
         vLead = vt.tomorrowLead(cityLoc, countryLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
+        vFaqA = vt.faqA.tomorrow(cityLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
         vDays = [d];
       }
     } else if (variant === "weekend") {
@@ -378,6 +382,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       if (we.length) {
         const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join("; ");
         vLead = vt.weekendLead(cityLoc, countryLoc, days);
+        vFaqA = vt.faqA.weekend(cityLoc, days);
         vDays = we;
       }
     } else if (variant === "14-days") {
@@ -385,9 +390,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const hi = Math.max(...fc.daily.map((d) => d.tempMax));
       vH1 = vt.h1["14-days"](cityLabel);
       vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
+      vFaqA = vt.faqA["14-days"](cityLoc, `${round(lo)}`, `${round(hi)}`);
     } else if (variant === "hourly") {
       vH1 = vt.h1.hourly(cityLabel);
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
+      vFaqA = vt.faqA.hourly(cityLoc, `${round(c.temperature)}°C`, cnd(cond));
     }
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
     // a partial MET Norway fallback): use the 14-day range lead — genuine, URL-unique forecast
@@ -397,6 +404,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const lo = Math.min(...fc.daily.map((d) => d.tempMin));
       const hi = Math.max(...fc.daily.map((d) => d.tempMax));
       vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
+      vFaqA = vt.faqA["14-days"](cityLoc, `${round(lo)}`, `${round(hi)}`);
     }
   }
 
@@ -524,11 +532,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // per-variant visualisations are built up across later iterations.
   if (variant) {
     const vProvenance = provenanceText(lang, cityLoc);
-    // Variant-specific FAQ (localized question + the variant's own lead as answer)
-    // + a stable "current temperature" Q&A, emitted as FAQPage JSON-LD for this URL.
+    // Variant FAQ: the variant's own question, then the base page's answers. It used to be
+    // two entries — the variant lead reused as an answer, plus the temperature Q&A — which
+    // left /tomorrow, /weekend, /14-days and /hourly with the thinnest FAQ of any city URL.
+    // Deduped by question text so /tomorrow does not ask its own question twice.
+    const vHeadQ = variantStrings(lang).faqQ[variant](cityLoc);
     const vFaqs = [
-      { q: variantStrings(lang).faqQ[variant](cityLoc), a: vLead ?? summary },
-      faqs[1],
+      { q: vHeadQ, a: vFaqA ?? vLead ?? summary },
+      ...faqs.slice(1).filter((f) => f.q !== vHeadQ),
     ];
     const vLd = jsonLdScript([
       breadcrumbLd(city, weatherPrefix),
