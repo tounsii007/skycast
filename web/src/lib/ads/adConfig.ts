@@ -1,8 +1,11 @@
 /**
  * Central Google AdSense configuration — the SINGLE source of truth for the
- * whole ad layer. Every value is fed by `NEXT_PUBLIC_*` env vars; NO real id is
- * ever hardcoded. Pure module (no React, no "use client") so it can be imported
- * from both server and client components.
+ * whole ad layer. Every value is fed by `NEXT_PUBLIC_*` env vars. Pure module
+ * (no React, no "use client") so it can be imported from both server and
+ * client components.
+ *
+ * The SLOT ids stay env-only (empty until configured). The PUBLISHER id does
+ * not — see DEFAULT_ADSENSE_CLIENT_ID below for why it carries a real default.
  *
  * IMPORTANT — Next.js only inlines `process.env.NEXT_PUBLIC_*` into the CLIENT
  * bundle when it is referenced as a STATIC literal. A dynamic lookup
@@ -21,8 +24,32 @@ const clean = (v: string | undefined): string => (v ?? "").trim();
 /** Master on/off switch. Ads render ONLY when this is exactly "true". */
 export const ADS_ENABLED = clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADS_ENABLED) === "true";
 
-/** Publisher id, e.g. "ca-pub-1234567890123456". Empty until configured. */
-export const ADSENSE_CLIENT_ID = clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID);
+/**
+ * Weathervio's AdSense publisher id.
+ *
+ * This one value DOES carry a real default, deliberately, unlike everything else in this
+ * module:
+ *
+ * 1. It is not a secret. It ships inlined in the client bundle, stands in the loader URL of
+ *    every served page, and is published verbatim at /ads.txt (app/ads.txt/route.ts) — where
+ *    being publicly readable is the entire point of the file.
+ * 2. It must be IDENTICAL in three places (the loader URL, every <ins data-ad-client>, and
+ *    /ads.txt) or AdSense treats the inventory as unauthorized. One constant makes drift
+ *    impossible; three separately-supplied build args make it a matter of time.
+ * 3. Defaulting to "" made a forgotten build arg fail SILENTLY: no loader in the HTML, so the
+ *    property never verifies and nothing anywhere reports why. The image is built from
+ *    docker-compose build args (Dockerfile: ARG NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID), and
+ *    NEXT_PUBLIC_* is inlined at BUILD time, so an env var absent from the builder's shell is
+ *    gone for the life of the image.
+ *
+ * The env var still wins when set, so a fork, a staging property or a second publisher account
+ * can override it without touching code.
+ */
+const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-2680086583238027";
+
+/** Publisher id, e.g. "ca-pub-1234567890123456". Env override, else the id above. */
+export const ADSENSE_CLIENT_ID =
+  clean(process.env.NEXT_PUBLIC_WEATHERVIO_ADSENSE_CLIENT_ID) || DEFAULT_ADSENSE_CLIENT_ID;
 
 /** Per-format ad-unit slot ids (each a ~10-digit string from the AdSense UI). */
 export const ADSENSE_SLOTS = {
